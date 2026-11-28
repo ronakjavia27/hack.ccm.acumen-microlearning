@@ -1,7 +1,11 @@
 # CLAUDE.md — Permanent instructions for Claude (hack.CCM)
 
+@AGENTS.md
+
+> `AGENTS.md` (imported above, so it is always in context) is the **reference manual**: file-by-file purposes, every CLI flag, env var, pipeline and data-flow. This file holds the **rules and the workflow**. `PROJECT_STATUS.md` is the **live state**, `docs/ARCHITECTURE.md` the **technical map**. If two files disagree, the code wins — fix the docs in the same commit.
+
 Read this first in **every** chat. Then read `PROJECT_STATUS.md` (what is happening now) and, when you need to find code, `docs/ARCHITECTURE.md` + the graphify map.
-Full reference of CLI flags / env vars / pipelines lives in `AGENTS.md` — do not duplicate it here.
+CLI flags / env vars / pipelines live in `AGENTS.md` — do not duplicate them here; link to them.
 
 ## 0. Multi-chat sync protocol (MANDATORY)
 Several chats edit this repo. The repo is the shared memory; chat memory is not.
@@ -42,9 +46,17 @@ Source of truth: `design-system/hack-ccm/MASTER.md` (page overrides in `design-s
 - 44px touch targets, visible focus rings, `prefers-reduced-motion`, keyboard-first study flows (space flip, 1–4 rate, A–E answer, Ctrl/Cmd‑K search). Mobile-first: test ~375px width, no horizontal overflow.
 - Minimal motion, standard density. No new color/font without updating MASTER.md.
 
-## 5. Coding practices
+## 5. Which file do I update?
+| Change | Update |
+|---|---|
+| Work started/finished, bug found/fixed, priority change | `PROJECT_STATUS.md` |
+| New/removed file, route, KV key, data shape, dependency, env var | `docs/ARCHITECTURE.md` (+ `AGENTS.md` if it is a CLI flag, pipeline, config or env var) |
+| New rule, convention or workflow | `CLAUDE.md` |
+| Code only | nothing — `graphify-out/` regenerates itself |
+
+## 6. Coding practices
 - Python 3, match surrounding style; small focused diffs; no drive-by refactors in the 6.5k-line `revamped_webapp.py` (its HTML/JS is one inline f-string — escape `{}` as `{{ }}`).
-- Check before committing: `python -c "import webapp_redefined"` (import order/sytax), and for UI changes run `uvicorn webapp_redefined:app --port 8000` and exercise the page (Playwright/Chromium is available; use `--trace off`).
+- Check before committing: `python -c "import webapp_redefined"` (import order/syntax), and for UI changes run `uvicorn webapp_redefined:app --port 8000` and exercise the page (Playwright/Chromium is available; use `--trace off`).
 - Prefer editing existing modules over adding root-level scripts. New pipeline script ⇒ ledger (sha256 skip), `--dry-run`, `--max`, logging.
 - New API route ⇒ document it in `docs/ARCHITECTURE.md`. New data file/key ⇒ document shape there too.
 - Commit messages: imperative, explain why. Commit docs updates with the code.

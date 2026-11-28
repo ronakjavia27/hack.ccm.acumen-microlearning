@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Technical map of hack.CCM
 
-Keep in sync with code (see `CLAUDE.md` §0). For CLI flags and env vars see `AGENTS.md`. For call-graph exploration use `graphify-out/GRAPH_REPORT.md` and `graphify query/explain/path`.
+Keep in sync with code (see `CLAUDE.md` §0, §5). `AGENTS.md` is the companion reference for CLI flags, pipelines and env vars (imported by `CLAUDE.md`). For call-graph exploration use `graphify-out/GRAPH_REPORT.md` and `graphify query/explain/path`.
 
 ## 1. High-level
 ```
@@ -54,13 +54,20 @@ Import order is load-bearing: `webapp_google` first, then `redefined_ui` (copies
 | `auth:session:{sid}` | `{email, created_at}`, TTL `SESSION_MAX_AGE` |
 | `auth:oauth:state:{state}` | OAuth state, TTL 600s |
 | `auth:access_defaults` | default per-user access flags |
-| `user:{email}:{key}` | per-user data: bookmarks/folders, study progress (cards SM-2, mcq, notes, activity) |
+| `user:{email}:bookmarks` | bookmarks + folders |
+| `user:{email}:progress` | study progress: `cards{uuid:{e,i,d,r,l}}` (SM-2), `mcq{qid:{n,c,a,t}}`, `notes{id:{p,r}}`, `activity{YYYY-MM-DD:n}` (400 days), `last{note,deck,at}`; caps 20000/20000/3000 |
 
 ## 4. HTTP API
-**Base app (`revamped_webapp.py`, also exposed by redefined app):** `GET /` (classic UI), `GET /api/debug`, `POST /api/signup|login|logout`, `GET /api/me`, admin: `GET /api/admin/users`, `GET|PUT /api/admin/users/defaults`, `PUT|DELETE /api/admin/users/{email}`; `GET|POST|DELETE /api/bookmarks`, `POST|DELETE /api/bookmarks/folders`; `GET /api/summary`, `GET /export/print`, `GET /api/search`, `GET /api/pearls`, `GET /api/trials`, `/api/trials/stats`, `/api/trial/{slug}`, `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}`, `GET /favicon.ico`.
-**Google (`webapp_google.py`):** `/api/auth/google*` (start + callback).
-**Redefined (`redefined_ui.py`):** `GET /` (SPA), `GET /classic`, `GET /api/redefined/{bootstrap,note,related,guideline,pearls,mcqs,progress}`, `PATCH /api/redefined/progress`.
-**Console (`dashboard_app.py` → `dashboard/app.py`, port 8878):** `/console`, `/console/api/*` (CRUD summaries/pearls/flashcards/theory, cascade, backup, push, audit).
+Auth: cookie `hackccm_sess` (30 days; `Secure` when `VERCEL=1`) → KV session. Locally (`VERCEL` unset, `LOCAL_DEV_MODE`) requests auto-login as a dev user. Feature flags (`FEATURE_FLAGS`): papers, guidelines, pearls, trials, trials_detail, condensed_trials, search, bookmarks, theory. Defaults all on except `condensed_trials` and `theory`; admins always have all; per-user overrides in `user.features`. `redefined_ui._has_feature` turns `theory` ON by default for non-admins unless explicitly disabled.
+
+**Base app (`revamped_webapp.py`, re-exposed by the redefined app):**
+`GET /` (classic UI), `GET /api/debug` (KV backend), `POST /api/signup`, `POST /api/login`, `POST /api/logout`, `GET /api/me`; admin (requires `is_admin`): `GET /api/admin/users`, `GET|PUT /api/admin/users/defaults`, `PUT|DELETE /api/admin/users/{email}`; bookmarks (max 500 items / 10 folders; kinds paper, guideline, pearl, trial, condensed, flashcard, note): `GET|POST|DELETE /api/bookmarks`, `POST|DELETE /api/bookmarks/folders`; content: `GET /api/summary`, `GET /export/print`, `GET /api/search`, `GET /api/pearls`, `GET /api/trials`, `GET /api/trials/stats`, `GET /api/trial/{slug}`, `GET /api/condensed-trials`, `GET /api/condensed-trial/{system}/{name}`, `GET /favicon.ico`.
+
+**Google (`webapp_google.py`):** `GET /api/auth/google` (start), `POST /api/auth/google` (credential/token sign-in), `GET /api/auth/google/callback`. Needs env `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`.
+
+**Redefined (`redefined_ui.py`):** `GET /` (SPA), `GET /classic`, `GET /api/redefined/bootstrap` (catalog + feature map), `/note?id=`, `/related?ref=`, `/guideline?file_name=`, `/pearls`, `/mcqs?ids=|system=&subtopic=` (excludes `status: rejected`), `GET|PATCH /api/redefined/progress`. All require login (401) and the relevant feature (403).
+
+**Console (`dashboard_app.py` standalone, port 8878; router `dashboard/app.py`, prefix `/console`):** `GET /console`, `/console/api/{info,modules,subtopics,audit}`, generic CRUD `GET /api/{kind}`, `GET|PUT|DELETE /api/{kind}/{id}`, `POST /api/{kind}/bulk-status|bulk-delete`, `GET /api/summaries/{id}/content`, `POST /api/summaries/{id}/cascade-preview`, `POST /api/update-pearls-bulk`, flashcards `POST /api/flashcards/{id}/regenerate-card|reclassify`, git push `POST /api/push`, `GET /api/push/{job}`, `POST /api/push-all`, backups `GET|POST /api/backup`, `POST /api/backup/restore`, `GET /api/backup/verify/{name}`, accounts `GET|PUT /api/accounts/defaults`, `GET /api/accounts/features/definitions`, `GET /api/accounts`, `GET|PUT|DELETE /api/accounts/{email}`. Kinds are auto-registered from the JSON stores (summaries, pearls, flashcards, theory). The console has no auth of its own — run it locally only, never deploy it.
 
 ## 5. Key flows
 - **Sign-in:** Google OAuth (`webapp_google`) or email/password → session id cookie → KV `auth:session:*`; gating helpers in `revamped_webapp` check `auth:users:{email}` flags (`theory` etc.).
@@ -69,8 +76,8 @@ Import order is load-bearing: `webapp_google` first, then `redefined_ui` (copies
 - **Admin edits:** console edits JSON atomically → optional PushWorker git push → cascade updates pearls when summary system/subtopic changes.
 
 ## 6. Dependencies
-Python (`requirements.txt`): fastapi, uvicorn, requests, openai, google-genai, together, pypdf, PyMuPDF, pdf2image, pytesseract, openpyxl, python-dotenv, beautifulsoup4. Dev tool: `graphifyy` (auto-installed by `scripts/sync_graph.sh`). External: OpenRouter, Gemini, Upstash Redis, Google OAuth, Vercel, Gmail SMTP (`syncer.py`), Google Sheets (subscribers).
-Env: see `.env.example` and `AGENTS.md` (API keys, `KV_*`, `MCQ_DIR`, `THEORY_PROCESSED_DIR`, `FLASHCARD_LLM_*`, `QUESTION_LLM_*`, Google OAuth client id/secret).
+Python (`requirements.txt`): pypdf, together, openai, python-dotenv, openpyxl, google-genai, PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4, python-docx. Dev tool: `graphifyy` (auto-installed by `scripts/sync_graph.sh`). External: OpenRouter, Gemini, Upstash Redis, Google OAuth, Vercel, Gmail SMTP (`syncer.py`), Google Sheets (subscribers).
+Env: `.env.example` and `AGENTS.md` (LLM keys/models). Web runtime: `VERCEL` (=1 in production; enables login requirement + Secure cookies), `KV_REST_API_URL`/`KV_REST_API_TOKEN` (or `KV_URL`/`KV_TOKEN`; `KV_LOCAL=1` forces the local file), `OAUTH_CLIENT_ID`/`OAUTH_CLIENT_SECRET`, `MCQ_DIR`. Pipelines: `THEORY_PROCESSED_DIR`, `FLASHCARD_LLM_*`, `QUESTION_LLM_*`.
 
 ## 7. Graphify auto-sync
 `SessionStart` hook → `scripts/sync_graph.sh` → (install `graphifyy`, `graphify hook install`, `graphify update .`). Git hooks refresh on commit/checkout/merge/rewrite; `.gitattributes` registers the `graphify` union-merge driver for `graph.json`. Machine-local files (`manifest.json`, `.graphify_root`, build-state, dated backups, `cache/`) are git-ignored via `graphify-out/.gitignore`.

@@ -4,11 +4,14 @@
 AI-powered clinical microlearning platform. Ingests medical PDFs, extracts structured summaries and clinical pearls via LLMs, and serves them through a FastAPI web dashboard.
 
 ## Shared memory (read first, every chat)
+Several chats work on this repo; these files are how they stay in sync. `CLAUDE.md` imports this file, and this file links back — together they are the single entry point. Workflow rules: `CLAUDE.md` §0.
+
 | File | Purpose |
 |------|---------|
 | `CLAUDE.md` | Permanent rules: multi-chat sync protocol, architecture/safety/design/coding rules, graphify usage |
 | `PROJECT_STATUS.md` | Live state: completed, in progress (claimed files), bugs, recent changes, next priorities — **update before ending a chat** |
 | `docs/ARCHITECTURE.md` | Technical map: files, data stores/KV keys, APIs, flows, dependencies |
+| `AGENTS.md` (this file) | Reference manual: file purposes, CLI flags, env vars, pipelines, data flow |
 | `graphify-out/` | Auto-updating code graph (`GRAPH_REPORT.md`, `graph.json`); kept fresh by the SessionStart hook + git hooks via `scripts/sync_graph.sh` |
 
 ## Project Structure
