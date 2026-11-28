@@ -12,6 +12,8 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `redefined_ui.py` | **Theory-first portal (live UI)** — imports `revamped_webapp` read-only, reuses all its routes, serves the new SPA at `/` (old UI at `/classic`). Study: Today, Topics (theory hubs), Flashcards (SM-2), MCQs (tutor/exam), Pearls; Reference: Guidelines; Evidence: Papers, Trials. Adds `/api/redefined/*` (bootstrap, note, related, guideline, pearls, mcqs, progress). `theory` is on by default for non-admins here unless an admin explicitly turns it off. |
 | `webapp_redefined.py` | **Vercel entrypoint** (see `vercel.json`) — imports `webapp_google` first (Google OAuth routes + landing), then `redefined_ui`; `app = redefined_ui.app` |
 | `webapp_google.py` | Wraps `revamped_webapp` and adds the Google OAuth landing page + `/api/auth/google*` routes (imported by `webapp_redefined.py`) |
+| `ingest_watcher.py` | **Drop-folder pipeline**: watches `DROP_FOLDER` (.env) for `.md` theory notes → place+classify → flashcards → pearls → MCQs → linker → one batched git push (see section below) |
+| `theory_pearls.py` | Pearls from classified theory notes into `pearls.json` (type `Theory`, `file_name` = note rel path; replaces on content change) |
 | `mcq_generator.py` | Builds single-best-answer MCQs from theory notes + guidelines into `output_files/mcqs/` (validated, options shuffled, sha256 ledger) |
 | `dashboard_app.py` | Admin console at `/console` (port 8878) — wraps `dashboard/` |
 | `generator.py` | PDF ingestion pipeline (Pass 1: summaries, Pass 2: pearls) |
@@ -94,6 +96,8 @@ quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 | `master_error_list_YYYY-MM.txt` | Monthly error logs (JSONL format, auto-rotated) |
 | `flashcards_ledger.json` | Flashcard generator progress (sha256 per input file → deck/md paths) |
 | `mcq_ledger.json` | MCQ generator progress (sha256 per source → question ids + store path) |
+| `ingest_ledger.json` | Drop-folder pipeline state: sha256 + per-step status (place/classify/flashcards/pearls/mcqs) per dropped file (git-ignored, with `ingest.log`, `ingest.lock`) |
+| `theory_pearls_ledger.json` | sha256 per theory note → pearls extracted (skip unchanged) |
 | `generator.log` | Audit log for each generator run |
 | `emails.csv` | Synced subscriber list (from Google Sheets) |
 | `.console_edits.log` | Dashboard edit audit trail |
@@ -111,6 +115,7 @@ python revamped_webapp.py               # Local: serves at http://localhost:8000
 # Run locally with: uvicorn revamped_webapp:app --port 8000  (no __main__ block).
 uvicorn redefined_ui:app --port 8000   # New theory-first portal (old UI at /classic)
 uvicorn webapp_redefined:app --port 8000  # Same as production: redefined UI + Google OAuth landing
+python ingest_watcher.py               # Watch DROP_FOLDER: drop a .md -> theory, flashcards, pearls, MCQs -> git push
 python mcq_generator.py                # Generate MCQs for new/changed theory notes + guidelines
 # On Vercel the entrypoint is webapp_redefined.py (webapp_google + redefined_ui).
 ```
@@ -138,6 +143,13 @@ FLASHCARD_LLM_BASE_URL  # Defaults to OpenRouter
 |----------|----------|---------------|
 | `--llm openrouter` (default) | OpenRouter | Pass 1 `OPENROUTER_SUMMARY_MODEL` (deepseek-ai/DeepSeek-V4-Pro) · Pass 1.5 `SUBTOPIC_LLM_MODEL` (openai/gpt-oss-20b) · Pass 2 `OPENROUTER_PEARLS_MODEL` (openai/gpt-oss-20b) |
 | `--llm gemini` | Google Gemini | Pass 1 `GEMINI_SUMMARY_MODEL` (gemini-3.6-flash) · Pass 1.5 `GEMINI_SUBTOPIC_MODEL` (gemini-3.1-flash-lite) · Pass 2 `GEMINI_PEARLS_MODEL` (gemini-3.6-flash) |
+
+### Drop-folder ingest
+```
+DROP_FOLDER             # folder watched by ingest_watcher.py (.md only)
+INGEST_QUIET_SECONDS    # quiet window before the batched git push (default 60)
+INGEST_AUTO_PUSH        # 1 (default) | 0 = process but never push
+```
 
 ### Pearl Extraction (Pass 2)
 - OpenRouter: `openai/gpt-oss-20b` → fallback `openai/gpt-oss-120b`; Gemini: `gemini-3.6-flash`
@@ -231,6 +243,7 @@ FLASHCARD_LLM_BASE_URL  # Defaults to OpenRouter
 python flashcards.py                # generate: process every new/changed file (default command)
 python flashcards.py watch          # keep watching flashcards_input/ for new/changed files
 python flashcards.py theory         # generate from theory notes (THEORY/processed, env THEORY_PROCESSED_DIR)
+python flashcards.py theory --root "output_files/Theory MDs" --file "Pulmonology/ARDS/x.md"   # classified portal notes (used by ingest_watcher.py)
 python flashcards.py tag            # LLM re-tag store cards missing subtopic tags
 python flashcards.py fronts         # generate missing front questions (QUESTION_LLM_* model)
 python flashcards.py status         # pending input + store summary
@@ -275,6 +288,26 @@ python mcq_generator.py status          # store + pending summary
 ```
 Theory sources come from `revamped_webapp.load_theory_notes()` (same taxonomy as the portal, BOOKS/ skipped); guidelines from `sent_summaries.json` → `recommendation_blocks` + `key_pearls`. Each question is validated (4–5 unique options, answer in range, no "all/none of the above", explanation ≥30 chars, deduped stem) and saved as `status: "published"` (auto-publish: live on the portal at next push). Re-running replaces a changed source's previous questions.
 
+### `ingest_watcher.py` — Drop-folder Pipeline (watch → production)
+```
+python ingest_watcher.py                # watch DROP_FOLDER (default command; watchdog events + polling fallback)
+python ingest_watcher.py once           # process pending drops, push, exit  (--file NAME for one file)
+python ingest_watcher.py status         # pending drops, incomplete/failed files, recent runs
+
+--dry-run     Print the plan, run nothing (no log writes)
+--no-push     Process but do not git push (also INGEST_AUTO_PUSH=0)
+--force       Re-run every step even if unchanged
+--llm openrouter|gemini   Provider for flashcards/pearls/MCQs/linker (default openrouter)
+--verbose
+```
+Per file, strictly one at a time (single-writer `ingest.lock`): **place** (copy to `output_files/Theory MDs/`, overwriting an already-classified copy) → **classify** (`classify_theory.py --file`, → `{System}/{Subtopic}/`; on failure the flat copy is removed so unclassified notes never reach the portal) → **flashcards** (`flashcards.py theory --root "output_files/Theory MDs" --file <rel>`; with `--force` old engine cards for that note are replaced) → **pearls** (`theory_pearls.py --file <rel>`) → **mcqs** (`mcq_generator.py --source theory --file <rel>`, auto-published) → incremental **linker**. After all pending files and `INGEST_QUIET_SECONDS` of quiet: `git pull --rebase --autostash origin main` then `syncer.git_sync(mode="data", note="ingest: <files>")` once (batched commit → Vercel redeploy). Files are detected only after size+mtime are stable (`FILE_STABILITY_WAIT`); `~$*`, dotfiles, `.tmp`, `.crdownload` ignored. Idempotent: same content = no-op; edited content (same file name) regenerates derived content in place. A failed step is logged (`master_error_list_*`, `ingest.log`), the source is copied to `quarantine/{date}/errors/`, other files continue, and only failed steps retry (10-min back-off in watch mode). Removing a file from the drop folder never deletes published content. Caveat: the console's push worker and the watcher can both touch git; the watcher retries on `index.lock` contention.
+
+### `theory_pearls.py` — Pearls from Theory Notes
+```
+python theory_pearls.py [--file "Pulmonology/ARDS/x.md"] [--spec Pulmonology] [--max N] [--force] [--dry-run] [--llm openrouter|gemini]
+```
+Reads classified notes (`output_files/Theory MDs/{System}/{Subtopic}/*.md`, `BOOKS/` skipped), chunks to ≤4×7.5K chars, runs `execute_pearl_extraction`, replaces that note's earlier pearls (same `file_name`) and appends via `generator.append_pearls_to_json`.
+
 ### `esbicm_parser.py` — ESBICM Trial Parsing
 ```
 --pdf-path PATH    Override PDF location
@@ -309,6 +342,16 @@ Incremental cross-linker. For each entity (paper/guideline from `sent_summaries.
 **Auto-linking in generator.py**: every `generator.py` run (any mode; in watch-mode also on Ctrl-C exit) triggers an incremental cross-linking pass when it finishes, so new/updated content is automatically linked to the whole catalog — `--no-link` skips it, `--dry-run` never runs it, and the generator forwards its own `--llm gemini` choice to the linker (no prompt, never blocks). Since the ledger is content-hashed, a fully-linked catalog makes that pass a no-op.
 
 ## Data Flow Summary
+
+```
+.md dropped in DROP_FOLDER  (ingest_watcher.py)
+    ├─ place → classify_theory.py → output_files/Theory MDs/{System}/{Subtopic}/x.md
+    ├─ flashcards.py theory --root → output_files/flashcards/
+    ├─ theory_pearls.py → pearls.json
+    ├─ mcq_generator.py → output_files/mcqs/   (auto-published; users can report → console MCQs)
+    ├─ acumen_core/linker.py → output_files/related_links.json
+    └─ quiet window → syncer.git_sync(mode="data") → push main → Vercel redeploy
+```
 
 ```
 PDF in input_pdfs/

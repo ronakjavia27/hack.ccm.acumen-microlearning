@@ -1,0 +1,510 @@
+"""
+ingest_watcher.py - drop-folder pipeline for theory notes.
+
+Drop a .md file into DROP_FOLDER (set in .env). The watcher waits until the file
+is stable, then runs, one file at a time:
+
+    1. place   copy into output_files/Theory MDs/ (overwrites an already-placed copy)
+    2. classify  classify_theory.py  -> Theory MDs/{System}/{Subtopic}/
+    3. flashcards  flashcards.py theory --root "Theory MDs"   (tag + fronts)
+    4. pearls    theory_pearls.py                              -> pearls.json
+    5. mcqs      mcq_generator.py                              (auto-published)
+    6. link      acumen_core.linker (incremental)
+    7. push      ONE batched git push (syncer.git_sync mode=data) after a quiet window
+
+Every step is idempotent (hash ledgers in the underlying scripts + ingest_ledger.json),
+so re-saving an unchanged file is a no-op and an edited file updates in place.
+Failed files are copied to quarantine/{date}/errors/ and logged to the monthly
+master_error_list; a later run retries only the failed steps.
+
+Usage:
+    python ingest_watcher.py                 # watch DROP_FOLDER (default command)
+    python ingest_watcher.py once            # process what's there now, push, exit
+    python ingest_watcher.py status          # pending drops + recent runs + failures
+    python ingest_watcher.py once --file notes.md   # one file (name or path in the drop folder)
+
+    --dry-run        print the plan, run nothing
+    --no-push        process but do not git push (also: INGEST_AUTO_PUSH=0)
+    --llm openrouter|gemini   provider for every LLM step (default openrouter)
+    --force          re-run all steps even if unchanged
+    --verbose
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from datetime import datetime
+
+from acumen_core import config as cfg
+from acumen_core.errors import write_error
+from acumen_core.tracking import load_json_safe, save_json_atomic
+
+PROJECT_DIR = cfg.PROJECT_DIR
+THEORY_DIR = cfg.THEORY_MDS_DIR
+STEPS = ("place", "classify", "flashcards", "pearls", "mcqs")
+PY = sys.executable
+DRY_RUN = False   # set from --dry-run: no log file writes
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+
+# ---------------------------------------------------------------------------
+# logging / ledger / lock
+# ---------------------------------------------------------------------------
+
+def log(msg, args=None, always=True):
+    line = f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}  {msg}"
+    if always or (args and args.verbose):
+        print(line, flush=True)
+    if DRY_RUN:
+        return
+    try:
+        with open(cfg.INGEST_LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
+def load_ledger():
+    d = load_json_safe(cfg.INGEST_LEDGER_FILE, {})
+    return d if isinstance(d, dict) else {}
+
+
+def save_ledger(ledger):
+    save_json_atomic(cfg.INGEST_LEDGER_FILE, ledger)
+
+
+def _pid_alive(pid):
+    if pid <= 0:
+        return False
+    try:
+        os.kill(pid, 0)
+    except PermissionError:
+        return True
+    except (OSError, ProcessLookupError, SystemError):
+        return False
+    return True
+
+
+def acquire_lock():
+    """Single watcher per repo. Returns True when this process owns the lock."""
+    try:
+        if os.path.exists(cfg.INGEST_LOCK_FILE):
+            try:
+                with open(cfg.INGEST_LOCK_FILE, "r", encoding="utf-8") as f:
+                    holder = json.load(f)
+                if _pid_alive(int(holder.get("pid") or 0)) and int(holder["pid"]) != os.getpid():
+                    print(f"Another ingest run is active (PID {holder['pid']}). Exiting.")
+                    return False
+            except (OSError, ValueError, KeyError, json.JSONDecodeError):
+                pass
+        with open(cfg.INGEST_LOCK_FILE, "w", encoding="utf-8") as f:
+            json.dump({"pid": os.getpid(), "start": time.time()}, f)
+    except OSError:
+        pass
+    return True
+
+
+def release_lock():
+    try:
+        os.remove(cfg.INGEST_LOCK_FILE)
+    except OSError:
+        pass
+
+
+# ---------------------------------------------------------------------------
+# helpers
+# ---------------------------------------------------------------------------
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def is_candidate(name):
+    n = name.lower()
+    if not n.endswith(".md"):
+        return False
+    if name.startswith(("~$", ".", ".~lock")) or n.endswith((".tmp", ".crdownload")):
+        return False
+    return True
+
+
+def scan_drop_folder():
+    """{abs path: (size, mtime)} for every candidate .md in DROP_FOLDER (recursive)."""
+    found = {}
+    for root, dirs, files in os.walk(cfg.DROP_FOLDER):
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        for fn in files:
+            if is_candidate(fn):
+                p = os.path.join(root, fn)
+                try:
+                    st = os.stat(p)
+                    found[p] = (st.st_size, st.st_mtime)
+                except OSError:
+                    pass
+    return found
+
+
+def find_placed(name):
+    """Existing classified copy of `name` under Theory MDs (BOOKS excluded) -> abs path or None."""
+    best = None
+    for root, dirs, files in os.walk(THEORY_DIR):
+        dirs[:] = [d for d in dirs if d != cfg.THEORY_BOOKS_FOLDER and not d.startswith(".")]
+        if root == THEORY_DIR:
+            continue            # flat files are unclassified
+        if name in files:
+            p = os.path.join(root, name)
+            if best is None or os.path.getmtime(p) > os.path.getmtime(best):
+                best = p
+    return best
+
+
+def rel_theory(path):
+    return os.path.relpath(path, THEORY_DIR).replace("\\", "/")
+
+
+def run(cmd, args, label):
+    """Run one pipeline script. Returns (ok, tail_of_output)."""
+    log(f"    $ {' '.join(os.path.basename(c) if c == PY else c for c in cmd)}", args, always=False)
+    try:
+        r = subprocess.run(cmd, cwd=PROJECT_DIR, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+    except OSError as e:
+        return False, str(e)
+    out = (r.stdout or "") + (r.stderr or "")
+    if args.verbose:
+        print(out)
+    try:
+        with open(cfg.INGEST_LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(f"--- {label} (exit {r.returncode}) ---\n{out[-4000:]}\n")
+    except OSError:
+        pass
+    # scripts print [X] lines on per-item failure while still exiting 0
+    failed = r.returncode != 0 or "[X]" in out
+    return (not failed), out[-500:]
+
+
+# ---------------------------------------------------------------------------
+# per-file pipeline
+# ---------------------------------------------------------------------------
+
+def process_file(path, args, ledger):
+    """Run every step for one dropped file. Returns True when all steps are ok."""
+    name = os.path.basename(path)
+    digest = sha256_file(path)
+    entry = ledger.get(name, {})
+    changed = entry.get("sha256") != digest
+    prior_rel = entry.get("rel")
+    if changed:
+        entry = {"sha256": digest, "steps": {}, "first_seen": entry.get("first_seen") or datetime.now().isoformat(timespec="seconds")}
+    steps = entry.setdefault("steps", {})
+    if not args.force and not changed and all(steps.get(s) == "ok" for s in STEPS):
+        log(f"[~] Unchanged, skipping: {name}", args, always=False)
+        return True
+    force = args.force or (changed and bool(prior_rel))       # edited note -> regenerate derived content
+    log(f"[>] {name}{'  (changed)' if changed and prior_rel else ''}")
+    llm = ["--llm", args.llm]
+
+    if args.dry_run:
+        for s in STEPS:
+            log(f"    [o] would run: {s}")
+        return True
+
+    def fail(step, msg):
+        steps[step] = "failed"
+        entry["last_error"] = f"{step}: {msg}"[:500]
+        entry["updated"] = datetime.now().isoformat(timespec="seconds")
+        ledger[name] = entry
+        save_ledger(ledger)
+        write_error(name, f"ingest_{step}", msg[:500], action="log_only")
+        log(f"    [X] {step} failed: {msg[:200]}")
+        quarantine_dir = os.path.join(PROJECT_DIR, "quarantine", datetime.now().strftime("%Y-%m-%d"), "errors")
+        try:
+            os.makedirs(quarantine_dir, exist_ok=True)
+            shutil.copy2(path, os.path.join(quarantine_dir, name))
+        except OSError:
+            pass
+        return False
+
+    # 1. place ------------------------------------------------------------
+    if args.force or changed or steps.get("place") != "ok":
+        placed = find_placed(name)
+        dest = placed or os.path.join(THEORY_DIR, name)
+        try:
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copy2(path, dest)
+        except OSError as e:
+            return fail("place", str(e))
+        steps["place"] = "ok"
+        if placed:
+            steps["classify"] = "ok"          # already classified; content overwritten in place
+
+    # 2. classify ---------------------------------------------------------
+    placed = find_placed(name)
+    if placed is None or steps.get("classify") != "ok":
+        ok, tail = run([PY, "classify_theory.py", "--file", name], args, f"classify {name}")
+        placed = find_placed(name)
+        if not ok or placed is None:
+            flat = os.path.join(THEORY_DIR, name)
+            if placed is None and os.path.exists(flat):
+                try:
+                    os.remove(flat)            # never leave an unclassified note on the portal
+                except OSError:
+                    pass
+            return fail("classify", tail or "note was not placed in a System/Subtopic folder")
+        steps["classify"] = "ok"
+    rel = rel_theory(placed)
+    entry["rel"] = rel
+
+    # 3-5. derived content ------------------------------------------------
+    plan = [
+        ("flashcards", [PY, "flashcards.py", "theory", "--root", THEORY_DIR, "--file", rel] + llm
+         + (["--force"] if force else [])),
+        ("pearls", [PY, "theory_pearls.py", "--file", rel, "--llm", args.llm]
+         + (["--force"] if force else [])),
+        ("mcqs", [PY, "mcq_generator.py", "--source", "theory", "--file", rel, "--llm", args.llm]
+         + (["--force"] if force else [])),
+    ]
+    all_ok = True
+    for step, cmd in plan:
+        if steps.get(step) == "ok" and not force:
+            continue
+        ok, tail = run(cmd, args, f"{step} {rel}")
+        if ok:
+            steps[step] = "ok"
+            log(f"    [OK] {step}", args, always=False)
+        else:
+            steps[step] = "failed"
+            entry["last_error"] = f"{step}: {tail}"[:500]
+            write_error(name, f"ingest_{step}", tail[:500], action="log_only")
+            log(f"    [X] {step} failed (will retry next run): {tail[-160:]!r}")
+            all_ok = False
+
+    entry["updated"] = datetime.now().isoformat(timespec="seconds")
+    if all_ok:
+        entry.pop("last_error", None)
+    ledger[name] = entry
+    save_ledger(ledger)
+    if all_ok:
+        log(f"[OK] {name} -> {rel}")
+    return all_ok
+
+
+def link_catalog(args):
+    ok, tail = run([PY, "-m", "acumen_core.linker", "--llm", args.llm, "--no-prompt"], args, "linker")
+    log("    [OK] linker" if ok else f"    [!] linker did not complete: {tail[-120:]!r}")
+
+
+# ---------------------------------------------------------------------------
+# push
+# ---------------------------------------------------------------------------
+
+def push(args, names):
+    note = "ingest: " + ", ".join(names[:5]) + (f" +{len(names) - 5} more" if len(names) > 5 else "")
+    if args.dry_run:
+        log(f"[o] would push: {note}")
+        return True
+    git = lambda *a: subprocess.run(["git", *a], cwd=PROJECT_DIR, capture_output=True, text=True)
+    r = git("pull", "--rebase", "--autostash", "origin", "main")
+    if r.returncode != 0:
+        log(f"[X] git pull --rebase failed, not pushing: {(r.stderr or r.stdout).strip()[:300]}")
+        return False
+    import syncer
+    for attempt in range(3):             # the console's push worker may briefly hold .git/index.lock
+        try:
+            if syncer.git_sync(mode="data", skip_verify=False, note=note):
+                return True
+        except Exception as e:
+            log(f"[X] push attempt {attempt + 1} raised: {e}")
+        time.sleep(5 * (attempt + 1))
+    log("[X] push failed after retries; changes stay committed/staged locally")
+    return False
+
+
+# ---------------------------------------------------------------------------
+# commands
+# ---------------------------------------------------------------------------
+
+def require_drop_folder():
+    if not cfg.DROP_FOLDER:
+        print("[X] DROP_FOLDER is not set. Add DROP_FOLDER=<path> to .env.")
+        return False
+    if not os.path.isdir(cfg.DROP_FOLDER):
+        print(f"[X] DROP_FOLDER does not exist: {cfg.DROP_FOLDER}")
+        return False
+    return True
+
+
+def pending_files(ledger, force=False):
+    out = []
+    for p in sorted(scan_drop_folder()):
+        e = ledger.get(os.path.basename(p), {})
+        done = all(e.get("steps", {}).get(s) == "ok" for s in STEPS)
+        if force or not done or e.get("sha256") != sha256_file(p):
+            out.append(p)
+    return out
+
+
+def process_batch(files, args, ledger):
+    processed, failed = [], []
+    for p in files:
+        try:
+            ok = process_file(p, args, ledger)
+        except Exception as e:                      # one bad file must not stop the queue
+            log(f"[X] {os.path.basename(p)}: unexpected error: {e}")
+            write_error(os.path.basename(p), "ingest", str(e), action="log_only")
+            ok = False
+        (processed if ok else failed).append(os.path.basename(p))
+    if processed and not args.dry_run:
+        link_catalog(args)
+    return processed, failed
+
+
+def cmd_once(args):
+    if not require_drop_folder() or not acquire_lock():
+        return 1
+    try:
+        ledger = load_ledger()
+        if args.file:
+            p = args.file if os.path.isfile(args.file) else os.path.join(cfg.DROP_FOLDER, args.file)
+            if not os.path.isfile(p):
+                print(f"[X] File not found: {args.file}")
+                return 1
+            files = [p]
+        else:
+            files = pending_files(ledger, args.force)
+        if not files:
+            log("[~] Nothing to do.")
+            return 0
+        processed, failed = process_batch(files, args, ledger)
+        if processed and want_push(args):
+            push(args, processed)
+        log(f"Done: {len(processed)} ok, {len(failed)} failed.")
+        return 1 if failed else 0
+    finally:
+        release_lock()
+
+
+def want_push(args):
+    return cfg.INGEST_AUTO_PUSH and not args.no_push
+
+
+def cmd_watch(args):
+    if not require_drop_folder() or not acquire_lock():
+        return 1
+    wake = threading.Event()
+    try:
+        from watchdog.events import FileSystemEventHandler
+        from watchdog.observers import Observer
+
+        class H(FileSystemEventHandler):
+            def on_any_event(self, event):
+                if not event.is_directory:
+                    wake.set()
+        obs = Observer()
+        obs.schedule(H(), cfg.DROP_FOLDER, recursive=True)
+        obs.start()
+        mode = "watchdog + polling"
+    except Exception:
+        obs, mode = None, "polling only (pip install watchdog for instant detection)"
+    log(f"Watching {cfg.DROP_FOLDER}  [{mode}]  push={'on' if want_push(args) else 'off'}  quiet={cfg.INGEST_QUIET_SECONDS}s")
+
+    ledger = load_ledger()
+    stable = {}                 # path -> (signature, first time seen with that signature)
+    batch_names, last_activity = [], None
+    try:
+        while True:
+            now = time.time()
+            current = scan_drop_folder()
+            ready = []
+            for p, sig in current.items():
+                if stable.get(p, (None, 0))[0] != sig:
+                    stable[p] = (sig, now)
+                    continue
+                if now - stable[p][1] >= cfg.FILE_STABILITY_WAIT:
+                    e = ledger.get(os.path.basename(p), {})
+                    done = all(e.get("steps", {}).get(s) == "ok" for s in STEPS)
+                    if not done or e.get("sha256") != sha256_file(p):
+                        if e.get("retry_after", 0) <= now:
+                            ready.append(p)
+            for p in list(stable):
+                if p not in current:
+                    stable.pop(p)
+            if ready:
+                processed, failed = process_batch(ready, args, ledger)
+                batch_names += processed
+                last_activity = time.time()
+                for p in ready:     # back off retries of failed files (10 min)
+                    n = os.path.basename(p)
+                    if n in failed:
+                        ledger.setdefault(n, {})["retry_after"] = time.time() + 600
+            elif (batch_names and last_activity and want_push(args)
+                  and now - last_activity >= cfg.INGEST_QUIET_SECONDS):
+                if push(args, batch_names):
+                    batch_names, last_activity = [], None
+                else:
+                    last_activity = time.time()     # retry after another quiet window
+            wake.wait(timeout=cfg.POLL_INTERVAL)
+            wake.clear()
+    except KeyboardInterrupt:
+        log("Stopping...")
+        if batch_names and want_push(args):
+            push(args, batch_names)
+        return 0
+    finally:
+        if obs:
+            obs.stop()
+        release_lock()
+
+
+def cmd_status(args):
+    ledger = load_ledger()
+    print(f"DROP_FOLDER: {cfg.DROP_FOLDER or '(not set)'}")
+    if cfg.DROP_FOLDER and os.path.isdir(cfg.DROP_FOLDER):
+        pend = pending_files(ledger)
+        print(f"Pending drops: {len(pend)}")
+        for p in pend:
+            print(f"  - {os.path.basename(p)}")
+    ok = [n for n, e in ledger.items() if all(e.get("steps", {}).get(s) == "ok" for s in STEPS)]
+    bad = {n: e for n, e in ledger.items() if n not in ok}
+    print(f"Ledger: {len(ok)} complete, {len(bad)} incomplete")
+    for n, e in sorted(bad.items()):
+        print(f"  ! {n}: {e.get('last_error', 'incomplete')}")
+    recent = sorted(ledger.items(), key=lambda kv: kv[1].get("updated", ""), reverse=True)[:5]
+    if recent:
+        print("Recent:")
+        for n, e in recent:
+            print(f"  {e.get('updated', '?')}  {n} -> {e.get('rel', '?')}")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Drop-folder ingest pipeline for theory notes")
+    ap.add_argument("command", nargs="?", default="watch", choices=["watch", "once", "status"])
+    ap.add_argument("--file", help="(once) one file: name inside DROP_FOLDER or a path")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--llm", choices=["openrouter", "gemini"], default="openrouter")
+    ap.add_argument("--verbose", action="store_true")
+    args = ap.parse_args()
+    global DRY_RUN
+    DRY_RUN = args.dry_run
+    return {"watch": cmd_watch, "once": cmd_once, "status": cmd_status}[args.command](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -272,6 +272,32 @@ web_app2.py
     endpoints. Reads from JSON data sources.
   - Usage: uvicorn web_app2:app
 
+ingest_watcher.py
+  - Purpose: Drop-folder pipeline. Watches DROP_FOLDER (.env) for .md theory
+    notes; per file: place + classify (classify_theory.py), flashcards
+    (flashcards.py theory --root), pearls (theory_pearls.py), MCQs
+    (mcq_generator.py), incremental linker, then one batched git push
+    (syncer.git_sync mode=data).
+  - State: ingest_ledger.json, ingest.log, ingest.lock (all git-ignored).
+  - Usage: python ingest_watcher.py [watch|once|status] [--dry-run --no-push --llm --force]
+
+theory_pearls.py
+  - Purpose: Extract clinical pearls from classified theory notes into
+    pearls.json (type "Theory", file_name = note path). Replaces a note's old
+    pearls when its content hash changes. Ledger: theory_pearls_ledger.json.
+
+mcq_generator.py
+  - Purpose: Single-best-answer MCQs from theory notes + guidelines into
+    output_files/mcqs/{System}/{Subtopic}.json (auto-published). Ledger: mcq_ledger.json.
+
+redefined_ui.py / webapp_redefined.py
+  - Purpose: Live theory-first portal (Vercel entrypoint is webapp_redefined.py).
+    MCQ reports: POST /api/redefined/mcqs/report -> KV key mcqreport:*.
+
+dashboard/modules/mcqs.py
+  - Purpose: Console MCQs section: list (reported first), edit, reject/restore,
+    dismiss reports (reports read from the shared KV).
+
 ================================================================================
   END OF INDEX
 ================================================================================

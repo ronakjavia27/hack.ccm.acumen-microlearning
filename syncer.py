@@ -153,7 +153,7 @@ def verify_before_sync(verbose=False):
 # =====================================================================
 # GIT SYNC MODES
 # =====================================================================
-def git_sync(mode="all", verbose=False, skip_verify=False, dry_run=False):
+def git_sync(mode="all", verbose=False, skip_verify=False, dry_run=False, note=""):
     """Stage, commit, and push based on mode."""
     print(f"\n  [GIT-SYNC] Mode: {mode}")
 
@@ -214,7 +214,7 @@ def git_sync(mode="all", verbose=False, skip_verify=False, dry_run=False):
     # Commit
     if AUTO_COMMIT:
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
-        commit_msg = f"{COMMIT_PREFIX} - {now_str} ({mode})"
+        commit_msg = f"{COMMIT_PREFIX} - {now_str} ({mode})" + (f" {note}" if note else "")
         result = run_git("commit", "-m", commit_msg)
         if result.returncode != 0:
             print(f"  [!] Commit failed: {result.stderr.strip()}")
