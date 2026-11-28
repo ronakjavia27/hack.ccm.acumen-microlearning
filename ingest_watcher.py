@@ -84,15 +84,11 @@ def save_ledger(ledger):
 
 
 def _pid_alive(pid):
+    """Windows-safe liveness check (os.kill(pid, 0) is not valid on Windows)."""
     if pid <= 0:
         return False
-    try:
-        os.kill(pid, 0)
-    except PermissionError:
-        return True
-    except (OSError, ProcessLookupError, SystemError):
-        return False
-    return True
+    from acumen_core.linker import _pid_alive as alive
+    return alive(pid)
 
 
 def acquire_lock():
@@ -142,14 +138,25 @@ def is_candidate(name):
     return True
 
 
+_warned_dupes = set()
+
+
 def scan_drop_folder():
-    """{abs path: (size, mtime)} for every candidate .md in DROP_FOLDER (recursive)."""
-    found = {}
+    """{abs path: (size, mtime)} for every candidate .md in DROP_FOLDER (recursive).
+    Notes are keyed by file name, so a second file with the same name in another
+    subfolder is ignored (with a one-time warning)."""
+    found, names = {}, {}
     for root, dirs, files in os.walk(cfg.DROP_FOLDER):
-        dirs[:] = [d for d in dirs if not d.startswith(".")]
-        for fn in files:
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        for fn in sorted(files):
             if is_candidate(fn):
                 p = os.path.join(root, fn)
+                if fn in names:
+                    if p not in _warned_dupes:
+                        _warned_dupes.add(p)
+                        log(f"[!] Duplicate file name ignored: {p} (already using {names[fn]}). Rename it to ingest.")
+                    continue
+                names[fn] = p
                 try:
                     st = os.stat(p)
                     found[p] = (st.st_size, st.st_mtime)
@@ -312,25 +319,62 @@ def link_catalog(args):
 # push
 # ---------------------------------------------------------------------------
 
+def publish_paths():
+    """Pipeline outputs only. Code, .env and anything else on this PC is never pushed."""
+    cands = [
+        cfg.THEORY_MDS_DIR, cfg.FLASHCARDS_DIR, cfg.FLASHCARDS_INDEX_FILE,
+        os.path.join(cfg.OUTPUT_DIR, "mcqs"), cfg.RELATED_LINKS_FILE, cfg.PEARLS_JSON,
+        cfg.FLASHCARDS_LEDGER_FILE, os.path.join(PROJECT_DIR, "mcq_ledger.json"),
+        cfg.THEORY_PEARLS_LEDGER_FILE, cfg.LINKS_LEDGER_FILE,
+    ]
+    return [os.path.relpath(p, PROJECT_DIR).replace("\\", "/") for p in cands if os.path.exists(p)]
+
+
+def git(*a):
+    return subprocess.run(["git", *a], cwd=PROJECT_DIR, capture_output=True, text=True)
+
+
+def unpushed_count():
+    r = git("rev-list", "--count", "origin/main..HEAD")
+    return int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip().isdigit() else -1
+
+
 def push(args, names):
+    """Stage ONLY pipeline outputs, commit, rebase onto origin/main, push, verify.
+    Returns True only when nothing is left unpushed."""
     note = "ingest: " + ", ".join(names[:5]) + (f" +{len(names) - 5} more" if len(names) > 5 else "")
+    paths = publish_paths()
     if args.dry_run:
-        log(f"[o] would push: {note}")
+        log(f"[o] would commit+push ({note}): {', '.join(paths)}")
         return True
-    git = lambda *a: subprocess.run(["git", *a], cwd=PROJECT_DIR, capture_output=True, text=True)
+    r = git("add", "-A", "--", *paths)
+    if r.returncode != 0:
+        log(f"[X] git add failed: {r.stderr.strip()[:300]}")
+        return False
+    if git("diff", "--cached", "--quiet").returncode != 0:
+        msg = f"hack.CCM Ingest - {datetime.now().strftime('%Y-%m-%d %H:%M')} {note}"
+        r = git("commit", "-m", msg)
+        if r.returncode != 0:
+            log(f"[X] git commit failed: {(r.stderr or r.stdout).strip()[:300]}")
+            return False
+        log(f"[OK] committed: {msg}")
+    git("fetch", "origin", "main")
+    if unpushed_count() == 0:
+        log("[~] Nothing to push.")
+        return True
     r = git("pull", "--rebase", "--autostash", "origin", "main")
     if r.returncode != 0:
-        log(f"[X] git pull --rebase failed, not pushing: {(r.stderr or r.stdout).strip()[:300]}")
+        git("rebase", "--abort")
+        log(f"[X] rebase onto origin/main failed (conflict?), nothing pushed: {(r.stderr or r.stdout).strip()[:300]}")
         return False
-    import syncer
     for attempt in range(3):             # the console's push worker may briefly hold .git/index.lock
-        try:
-            if syncer.git_sync(mode="data", skip_verify=False, note=note):
-                return True
-        except Exception as e:
-            log(f"[X] push attempt {attempt + 1} raised: {e}")
+        r = git("push", "origin", "HEAD:main")
+        if r.returncode == 0 and unpushed_count() == 0:
+            log("[OK] pushed to origin/main")
+            return True
+        log(f"[X] push attempt {attempt + 1} failed: {(r.stderr or r.stdout).strip()[:200]}")
         time.sleep(5 * (attempt + 1))
-    log("[X] push failed after retries; changes stay committed/staged locally")
+    log("[X] push failed after retries; commit stays local and will be retried")
     return False
 
 

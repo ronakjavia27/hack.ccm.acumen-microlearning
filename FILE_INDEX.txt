@@ -277,7 +277,7 @@ ingest_watcher.py
     notes; per file: place + classify (classify_theory.py), flashcards
     (flashcards.py theory --root), pearls (theory_pearls.py), MCQs
     (mcq_generator.py), incremental linker, then one batched git push
-    (syncer.git_sync mode=data).
+    (allowlisted outputs only, rebase, push to main).
   - State: ingest_ledger.json, ingest.log, ingest.lock (all git-ignored).
   - Usage: python ingest_watcher.py [watch|once|status] [--dry-run --no-push --llm --force]
 
