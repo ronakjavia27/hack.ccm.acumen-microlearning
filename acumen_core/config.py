@@ -251,6 +251,28 @@ GEMINI_SUBTOPIC_MODEL = os.getenv("GEMINI_SUBTOPIC_MODEL", "gemini-3.1-flash-lit
 SUBTOPIC_TEMPERATURE = 0.1
 SUBTOPIC_MAX_TOKENS = 256
 
+# =====================================================================
+# PIPELINE PROFILES (see acumen_core/llm_profiles.py)
+# One switch picks the provider for the WHOLE drop-folder pipeline; each task
+# has its own model per provider. Existing env names keep working.
+#   PIPELINE_LLM=openrouter|gemini
+# Tasks: summary, pearls, flashcards, fronts, mcqs, classify, linking, subtopic
+# =====================================================================
+PIPELINE_LLM = (os.getenv("PIPELINE_LLM") or "openrouter").strip().lower()
+if PIPELINE_LLM not in ("openrouter", "gemini"):
+    PIPELINE_LLM = "openrouter"
+GEMINI_OPENAI_BASE_URL = os.getenv("GEMINI_OPENAI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
+
+# OpenRouter profile (summary/pearls/flashcards/fronts/linking/subtopic models are defined above)
+OPENROUTER_MCQ_MODEL = os.getenv("OPENROUTER_MCQ_MODEL") or FLASHCARD_LLM_MODEL
+OPENROUTER_CLASSIFY_MODEL = os.getenv("OPENROUTER_CLASSIFY_MODEL") or "openai/gpt-oss-120b"
+
+# Gemini profile
+GEMINI_FLASHCARD_MODEL = os.getenv("GEMINI_FLASHCARD_MODEL") or GEMINI_SUMMARY_MODEL
+GEMINI_FRONTS_MODEL = os.getenv("GEMINI_FRONTS_MODEL") or GEMINI_SUBTOPIC_MODEL
+GEMINI_MCQ_MODEL = os.getenv("GEMINI_MCQ_MODEL") or GEMINI_SUMMARY_MODEL
+GEMINI_CLASSIFY_MODEL = os.getenv("GEMINI_CLASSIFY_MODEL") or GEMINI_SUMMARY_MODEL
+
 # Cross-linking cheap model: env override, else the subtopic model (fast gpt-oss).
 LINKING_LLM_MODEL = os.getenv("LINKING_LLM_MODEL") or SUBTOPIC_LLM_MODEL
 # Cross-linking Gemini model: env override, else the subtopic flash-lite model.

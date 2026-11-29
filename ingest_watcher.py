@@ -20,12 +20,14 @@ master_error_list; a later run retries only the failed steps.
 Usage:
     python ingest_watcher.py                 # watch DROP_FOLDER (default command)
     python ingest_watcher.py once            # process what's there now, push, exit
-    python ingest_watcher.py status          # pending drops + recent runs + failures
+    python ingest_watcher.py retry           # clear "blocked" flags (after fixing a key) and process again
+    python ingest_watcher.py status          # provider/models, pending drops, failures, blocked files
     python ingest_watcher.py once --file notes.md   # one file (name or path in the drop folder)
 
     --dry-run        print the plan, run nothing
     --no-push        process but do not git push (also: INGEST_AUTO_PUSH=0)
-    --llm openrouter|gemini   provider for every LLM step (default openrouter)
+    --llm openrouter|gemini   provider for EVERY step incl. classification (default: PIPELINE_LLM in .env)
+    --no-preflight   skip the startup key check
     --force          re-run all steps even if unchanged
     --verbose
 """
@@ -42,6 +44,7 @@ import time
 from datetime import datetime
 
 from acumen_core import config as cfg
+from acumen_core import llm_profiles as lp
 from acumen_core.errors import write_error
 from acumen_core.tracking import load_json_safe, save_json_atomic
 
@@ -49,6 +52,8 @@ PROJECT_DIR = cfg.PROJECT_DIR
 THEORY_DIR = cfg.THEORY_MDS_DIR
 STEPS = ("place", "classify", "flashcards", "pearls", "mcqs")
 PY = sys.executable
+MAX_ATTEMPTS = 3   # failed attempts per file content before giving up (until edited / `retry`)
+CHILD_ENV = None   # env for pipeline subprocesses (carries PIPELINE_LLM)
 DRY_RUN = False   # set from --dry-run: no log file writes
 
 try:
@@ -188,7 +193,7 @@ def run(cmd, args, label):
     log(f"    $ {' '.join(os.path.basename(c) if c == PY else c for c in cmd)}", args, always=False)
     try:
         r = subprocess.run(cmd, cwd=PROJECT_DIR, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace")
+                           encoding="utf-8", errors="replace", env=CHILD_ENV)
     except OSError as e:
         return False, str(e)
     out = (r.stdout or "") + (r.stderr or "")
@@ -208,6 +213,22 @@ def run(cmd, args, label):
 # per-file pipeline
 # ---------------------------------------------------------------------------
 
+def note_failure(entry, step, msg):
+    """Count a failed attempt; an auth/quota error blocks retries until the file is edited
+    or `retry`/--force is used (so a bad key can never cause an endless retry loop)."""
+    att = entry.setdefault("attempts", {})
+    att[step] = att.get(step, 0) + 1
+    entry["last_error"] = f"{step}: {msg}"[:500]
+    if lp.is_auth_or_quota_error(msg):
+        entry["blocked"] = f"{step}: API key/quota problem - fix .env, then run `python ingest_watcher.py retry`"
+    elif att[step] >= MAX_ATTEMPTS:
+        entry["blocked"] = f"{step}: failed {att[step]} times - check ingest.log, then run `python ingest_watcher.py retry`"
+
+
+def is_blocked(entry):
+    return bool(entry.get("blocked"))
+
+
 def process_file(path, args, ledger):
     """Run every step for one dropped file. Returns True when all steps are ok."""
     name = os.path.basename(path)
@@ -218,6 +239,9 @@ def process_file(path, args, ledger):
     if changed:
         entry = {"sha256": digest, "steps": {}, "first_seen": entry.get("first_seen") or datetime.now().isoformat(timespec="seconds")}
     steps = entry.setdefault("steps", {})
+    if not args.force and not changed and is_blocked(entry):
+        log(f"[!] Skipping {name}: {entry['blocked']}")
+        return False
     if not args.force and not changed and all(steps.get(s) == "ok" for s in STEPS):
         log(f"[~] Unchanged, skipping: {name}", args, always=False)
         return True
@@ -232,7 +256,7 @@ def process_file(path, args, ledger):
 
     def fail(step, msg):
         steps[step] = "failed"
-        entry["last_error"] = f"{step}: {msg}"[:500]
+        note_failure(entry, step, msg)
         entry["updated"] = datetime.now().isoformat(timespec="seconds")
         ledger[name] = entry
         save_ledger(ledger)
@@ -262,7 +286,7 @@ def process_file(path, args, ledger):
     # 2. classify ---------------------------------------------------------
     placed = find_placed(name)
     if placed is None or steps.get("classify") != "ok":
-        ok, tail = run([PY, "classify_theory.py", "--file", name], args, f"classify {name}")
+        ok, tail = run([PY, "classify_theory.py", "--file", name, "--provider", args.llm], args, f"classify {name}")
         placed = find_placed(name)
         if not ok or placed is None:
             flat = os.path.join(THEORY_DIR, name)
@@ -295,14 +319,15 @@ def process_file(path, args, ledger):
             log(f"    [OK] {step}", args, always=False)
         else:
             steps[step] = "failed"
-            entry["last_error"] = f"{step}: {tail}"[:500]
+            note_failure(entry, step, tail)
             write_error(name, f"ingest_{step}", tail[:500], action="log_only")
             log(f"    [X] {step} failed (will retry next run): {tail[-160:]!r}")
             all_ok = False
 
     entry["updated"] = datetime.now().isoformat(timespec="seconds")
     if all_ok:
-        entry.pop("last_error", None)
+        for k in ("last_error", "blocked", "attempts"):
+            entry.pop(k, None)
     ledger[name] = entry
     save_ledger(ledger)
     if all_ok:
@@ -382,6 +407,25 @@ def push(args, names):
 # commands
 # ---------------------------------------------------------------------------
 
+def run_preflight(args):
+    """Fail fast on missing/invalid keys for the chosen provider. Returns True when ready."""
+    if args.dry_run or args.no_preflight:
+        return True
+    prof = lp.profile(args.llm)
+    print(f"Provider: {args.llm}")
+    for t in lp.PIPELINE_TASKS:
+        print(f"  {t:<11} {prof[t]}")
+    problems = lp.preflight(args.llm, live=True)
+    if problems:
+        print("\n[X] Not starting - fix these in .env first (nothing was processed):")
+        for p in problems:
+            print("   -", p)
+        print("    (use --no-preflight to skip this check)")
+        return False
+    print("  [OK] keys verified\n")
+    return True
+
+
 def require_drop_folder():
     if not cfg.DROP_FOLDER:
         print("[X] DROP_FOLDER is not set. Add DROP_FOLDER=<path> to .env.")
@@ -397,7 +441,8 @@ def pending_files(ledger, force=False):
     for p in sorted(scan_drop_folder()):
         e = ledger.get(os.path.basename(p), {})
         done = all(e.get("steps", {}).get(s) == "ok" for s in STEPS)
-        if force or not done or e.get("sha256") != sha256_file(p):
+        changed = e.get("sha256") != sha256_file(p)
+        if force or changed or (not done and not is_blocked(e)):
             out.append(p)
     return out
 
@@ -418,7 +463,7 @@ def process_batch(files, args, ledger):
 
 
 def cmd_once(args):
-    if not require_drop_folder() or not acquire_lock():
+    if not require_drop_folder() or not run_preflight(args) or not acquire_lock():
         return 1
     try:
         ledger = load_ledger()
@@ -447,7 +492,7 @@ def want_push(args):
 
 
 def cmd_watch(args):
-    if not require_drop_folder() or not acquire_lock():
+    if not require_drop_folder() or not run_preflight(args) or not acquire_lock():
         return 1
     wake = threading.Event()
     try:
@@ -481,7 +526,8 @@ def cmd_watch(args):
                 if now - stable[p][1] >= cfg.FILE_STABILITY_WAIT:
                     e = ledger.get(os.path.basename(p), {})
                     done = all(e.get("steps", {}).get(s) == "ok" for s in STEPS)
-                    if not done or e.get("sha256") != sha256_file(p):
+                    changed = e.get("sha256") != sha256_file(p)
+                    if changed or (not done and not is_blocked(e)):
                         if e.get("retry_after", 0) <= now:
                             ready.append(p)
             for p in list(stable):
@@ -514,9 +560,24 @@ def cmd_watch(args):
         release_lock()
 
 
+def cmd_retry(args):
+    """Clear blocked/attempt flags on incomplete files, then process them."""
+    ledger = load_ledger()
+    n = 0
+    for e in ledger.values():
+        if e.get("blocked") or e.get("attempts"):
+            for k in ("blocked", "attempts", "retry_after"):
+                e.pop(k, None)
+            n += 1
+    save_ledger(ledger)
+    print(f"Cleared retry blocks on {n} file(s).")
+    return cmd_once(args)
+
+
 def cmd_status(args):
     ledger = load_ledger()
     print(f"DROP_FOLDER: {cfg.DROP_FOLDER or '(not set)'}")
+    print(f"Provider: {args.llm}  " + ", ".join(f"{t}={lp.model_for(t, args.llm)}" for t in lp.PIPELINE_TASKS))
     if cfg.DROP_FOLDER and os.path.isdir(cfg.DROP_FOLDER):
         pend = pending_files(ledger)
         print(f"Pending drops: {len(pend)}")
@@ -527,6 +588,8 @@ def cmd_status(args):
     print(f"Ledger: {len(ok)} complete, {len(bad)} incomplete")
     for n, e in sorted(bad.items()):
         print(f"  ! {n}: {e.get('last_error', 'incomplete')}")
+        if e.get("blocked"):
+            print(f"      BLOCKED: {e['blocked']}")
     recent = sorted(ledger.items(), key=lambda kv: kv[1].get("updated", ""), reverse=True)[:5]
     if recent:
         print("Recent:")
@@ -537,17 +600,22 @@ def cmd_status(args):
 
 def main():
     ap = argparse.ArgumentParser(description="Drop-folder ingest pipeline for theory notes")
-    ap.add_argument("command", nargs="?", default="watch", choices=["watch", "once", "status"])
+    ap.add_argument("command", nargs="?", default="watch", choices=["watch", "once", "retry", "status"])
     ap.add_argument("--file", help="(once) one file: name inside DROP_FOLDER or a path")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-push", action="store_true")
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--llm", choices=["openrouter", "gemini"], default="openrouter")
+    ap.add_argument("--llm", choices=["openrouter", "gemini"], default=None,
+                    help="provider for the WHOLE pipeline (default: PIPELINE_LLM from .env)")
+    ap.add_argument("--no-preflight", action="store_true", help="skip the startup key check")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
-    global DRY_RUN
+    global DRY_RUN, CHILD_ENV
     DRY_RUN = args.dry_run
-    return {"watch": cmd_watch, "once": cmd_once, "status": cmd_status}[args.command](args)
+    args.llm = lp.provider(args.llm)
+    cfg.PIPELINE_LLM = args.llm
+    CHILD_ENV = {**os.environ, "PIPELINE_LLM": args.llm}      # every pipeline script runs the same profile
+    return {"watch": cmd_watch, "once": cmd_once, "retry": cmd_retry, "status": cmd_status}[args.command](args)
 
 
 if __name__ == "__main__":

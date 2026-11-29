@@ -25,6 +25,13 @@ DROP-FOLDER PIPELINE (theory notes -> flashcards, pearls, MCQs -> production)
      console's MCQs section), links it to the catalog, and after a quiet
      window (INGEST_QUIET_SECONDS, default 60) does ONE git push to main
      which redeploys the Vercel portal.
+  Provider: set PIPELINE_LLM=openrouter or gemini in .env. ONE provider runs the whole
+     pipeline (classification, flashcards, fronts, pearls, MCQs, linker). A Gemini-only
+     setup needs just PRIMARY_GEMINI_API_KEY; an OpenRouter-only setup just
+     OPENROUTER_API_KEY. See the PIPELINE PROVIDER PROFILES block in .env.example for
+     the model variable of each task. On start the watcher prints the models and checks
+     the keys; a bad key stops it (never an endless retry loop). After fixing a key:
+     python ingest_watcher.py retry
   Other commands:
      python ingest_watcher.py once              process what is there, push, exit
      python ingest_watcher.py status            pending drops, failures, recent runs

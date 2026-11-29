@@ -195,15 +195,19 @@ def collect(args):
 # ---------------------------------------------------------------------------
 
 def call_llm(args, user_content):
-    if args.api_key or args.model or args.llm != "gemini":
-        return execute_openai_compat(
-            SYSTEM_PROMPT, user_content,
-            api_key=args.api_key or FLASHCARD_LLM_API_KEY_(),
-            model=args.model or FLASHCARD_LLM_MODEL_(),
-            base_url=args.base_url or FLASHCARD_LLM_BASE_URL_(),
-            temperature=TEMPERATURE_MCQ, max_tokens=MAX_TOKENS_MCQ, json_mode=True,
-        )
-    return execute_with_gemini(SYSTEM_PROMPT, user_content, "mcq")
+    """Default: the 'mcqs' task of the chosen provider profile. Explicit
+    --api-key/--model/--base-url go straight to that OpenAI-compatible endpoint."""
+    if not (args.api_key or args.model or args.base_url):
+        from acumen_core import llm_profiles as lp
+        return lp.llm_call("mcqs", SYSTEM_PROMPT, user_content, prov=args.llm, json_mode=True,
+                           temperature=TEMPERATURE_MCQ, max_tokens=MAX_TOKENS_MCQ)
+    return execute_openai_compat(
+        SYSTEM_PROMPT, user_content,
+        api_key=args.api_key or FLASHCARD_LLM_API_KEY_(),
+        model=args.model or FLASHCARD_LLM_MODEL_(),
+        base_url=args.base_url or FLASHCARD_LLM_BASE_URL_(),
+        temperature=TEMPERATURE_MCQ, max_tokens=MAX_TOKENS_MCQ, json_mode=True,
+    )
 
 
 def FLASHCARD_LLM_API_KEY_():
@@ -383,7 +387,7 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="Preview only: no API calls, no writes")
     p.add_argument("--verbose", action="store_true")
     prov = p.add_mutually_exclusive_group()
-    prov.add_argument("--llm", choices=["openrouter", "gemini"], default="openrouter")
+    prov.add_argument("--llm", choices=["openrouter", "gemini"], default=_cfg.PIPELINE_LLM)
     prov.add_argument("--gemini", action="store_true", help="Same as --llm gemini")
     p.add_argument("--api-key", help="Direct OpenAI-compatible API key")
     p.add_argument("--model", help="Model name override")
@@ -391,6 +395,7 @@ def main():
     args = p.parse_args()
     if args.gemini:
         args.llm = "gemini"
+    _cfg.PIPELINE_LLM = args.llm
     args.per_source = max(1, args.per_source)
     (cmd_status if args.command == "status" else cmd_generate)(args)
 

@@ -272,6 +272,11 @@ web_app2.py
     endpoints. Reads from JSON data sources.
   - Usage: uvicorn web_app2:app
 
+acumen_core/llm_profiles.py
+  - Purpose: PIPELINE_LLM provider switch (openrouter|gemini) + one model per task
+    (summary, pearls, flashcards, fronts, mcqs, classify, linking, subtopic);
+    llm_call(), preflight(), auth/quota error detection.
+
 ingest_watcher.py
   - Purpose: Drop-folder pipeline. Watches DROP_FOLDER (.env) for .md theory
     notes; per file: place + classify (classify_theory.py), flashcards

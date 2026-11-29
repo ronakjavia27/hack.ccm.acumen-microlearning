@@ -19,7 +19,7 @@ import os
 import sys
 
 from acumen_core.config import (
-    PEARLS_JSON, THEORY_MDS_DIR, THEORY_BOOKS_FOLDER, THEORY_PEARLS_LEDGER_FILE,
+    PEARLS_JSON, PIPELINE_LLM, THEORY_MDS_DIR, THEORY_BOOKS_FOLDER, THEORY_PEARLS_LEDGER_FILE,
 )
 from acumen_core.llm import chunk_text, execute_pearl_extraction
 from acumen_core.tracking import load_json_safe, save_json_atomic
@@ -105,7 +105,7 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--verbose", action="store_true")
-    ap.add_argument("--llm", choices=["openrouter", "gemini"], default="openrouter")
+    ap.add_argument("--llm", choices=["openrouter", "gemini"], default=PIPELINE_LLM)
     args = ap.parse_args()
 
     targets = collect(args)

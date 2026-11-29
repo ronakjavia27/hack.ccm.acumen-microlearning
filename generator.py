@@ -65,7 +65,7 @@ from pypdf import PdfReader
 from acumen_core.config import (
     BASE_INPUT_DIR, SUB_DIRS, OUTPUT_DIR, QUARANTINE_BASE,
     EXCEL_TRACKER_FILE, JSON_TRACKER_FILE, PEARLS_JSON, PEARLS_TRACKER,
-    PEARLS_JSON_FIELDS, PROJECT_DIR,
+    PEARLS_JSON_FIELDS, PROJECT_DIR, PIPELINE_LLM,
     OPENROUTER_API_KEY, OPENROUTER_PEARLS_MODEL,
     SUBTOPIC_LLM_MODEL, GEMINI_SUBTOPIC_MODEL,
     get_error_list_path,
@@ -1183,7 +1183,7 @@ EXAMPLES:
     parser.add_argument("--reprocess", type=str, default=None, help="Force re-process a specific PDF")
     parser.add_argument("--extract-pearls", type=str, default=None,
                         help="Run Pass 2 only on one specific existing JSON file")
-    parser.add_argument("--llm", choices=["openrouter", "gemini"], default="openrouter",
+    parser.add_argument("--llm", choices=["openrouter", "gemini"], default=PIPELINE_LLM,
                         help="LLM provider for both Pass 1 and Pass 2 (default: openrouter)")
     parser.add_argument("--no-link", action="store_true",
                         help="Skip the automatic incremental cross-linking step")

@@ -33,6 +33,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 |------|---------|
 | `config.py` | Central config: paths, API keys, model names, extraction params, `SYSTEM_TO_SPECIALTY` mapping, `CONDENSATION_MODELS` |
 | `schema.py` | `EXTRACTION_SYSTEM_PROMPT`, ARTICLE/GUIDELINE JSON schemas, field validation sets (`ARTICLE_REQUIRED_FIELDS`, `VALID_SPECIALTY_VALUES`, etc.) |
+| `llm_profiles.py` | **Provider profiles**: `PIPELINE_LLM=openrouter|gemini` + one model per task (`summary, pearls, flashcards, fronts, mcqs, classify, linking, subtopic`). `model_for(task)`, `profile()`, `llm_call(task, …)` (OpenRouter chat API, or Gemini's OpenAI-compatible endpoint with primary→backup key failover), `preflight()` (key check + one tiny live call), `is_auth_or_quota_error()` |
 | `llm.py` | LLM client abstraction — OpenRouter + Gemini. Functions: `call_chat_api`, `call_gemini_api`, `call_openrouter_api`, `execute_with_fallback`, `execute_with_gemini`, `execute_pearl_extraction`, `classify_subtopic`, `chunk_text`, `merge_chunks_programmatically` |
 | `ocr.py` | OCR for scanned PDFs via PyMuPDF + pytesseract + Gemini Vision |
 | `markdown.py` | `apply_markdown_emphasis` — bolds clinical numbers/units/keywords |
@@ -150,6 +151,21 @@ DROP_FOLDER             # folder watched by ingest_watcher.py (.md only)
 INGEST_QUIET_SECONDS    # quiet window before the batched git push (default 60)
 INGEST_AUTO_PUSH        # 1 (default) | 0 = process but never push
 ```
+
+### Pipeline provider profiles (`acumen_core/llm_profiles.py`)
+`PIPELINE_LLM=openrouter|gemini` in `.env` selects ONE provider for the whole drop-folder pipeline (every script defaults its `--llm` to it; `ingest_watcher.py --llm X` overrides it for the run and exports it to every step). Each task has its own model per provider:
+
+| Task | OpenRouter (needs `OPENROUTER_API_KEY`) | Gemini (needs `PRIMARY_GEMINI_API_KEY`, optional `BACKUP_GEMINI_API_KEY`) |
+|------|------|------|
+| summary (papers, pass 1) | `OPENROUTER_SUMMARY_MODEL` | `GEMINI_SUMMARY_MODEL` |
+| pearls | `OPENROUTER_PEARLS_MODEL` (+ `_FALLBACK`) | `GEMINI_PEARLS_MODEL` |
+| flashcards (convert + tag) | `FLASHCARD_LLM_MODEL` | `GEMINI_FLASHCARD_MODEL` (default = summary model) |
+| fronts (card questions) | `QUESTION_LLM_MODEL` | `GEMINI_FRONTS_MODEL` (default = subtopic flash-lite) |
+| mcqs | `OPENROUTER_MCQ_MODEL` (default = `FLASHCARD_LLM_MODEL`) | `GEMINI_MCQ_MODEL` (default = summary model) |
+| classify (theory placement) | `OPENROUTER_CLASSIFY_MODEL` (default `openai/gpt-oss-120b`) | `GEMINI_CLASSIFY_MODEL` (default = summary model) |
+| linking / subtopic | `LINKING_LLM_MODEL` / `SUBTOPIC_LLM_MODEL` | `GEMINI_LINKING_MODEL` / `GEMINI_SUBTOPIC_MODEL` |
+
+Gemini-profile calls for flashcards/fronts/mcqs/classify go through Gemini's OpenAI-compatible endpoint (`GEMINI_OPENAI_BASE_URL`), so a Gemini-only `.env` never touches OpenRouter. Explicit `--api-key/--model/--base-url` flags still override. `classify_theory.py` takes `--provider` (provider) and `--llm` (model override).
 
 ### Pearl Extraction (Pass 2)
 - OpenRouter: `openai/gpt-oss-20b` → fallback `openai/gpt-oss-120b`; Gemini: `gemini-3.6-flash`
@@ -297,9 +313,11 @@ python ingest_watcher.py status         # pending drops, incomplete/failed files
 --dry-run     Print the plan, run nothing (no log writes)
 --no-push     Process but do not git push (also INGEST_AUTO_PUSH=0)
 --force       Re-run every step even if unchanged
---llm openrouter|gemini   Provider for flashcards/pearls/MCQs/linker (default openrouter)
+--llm openrouter|gemini   Provider profile for EVERY step incl. classification (default PIPELINE_LLM)
+--no-preflight  Skip the startup key check
 --verbose
 ```
+Commands: `watch` (default) · `once` · `retry` (clear blocked flags after fixing a key, then process) · `status` (provider + model per task, pending, failures, BLOCKED files). **Startup preflight** prints the model per task and verifies every key needed by the chosen provider with one tiny live call each; a missing/invalid key aborts before anything is processed. **No retry loops:** an auth/quota error blocks that file immediately, any other failure blocks it after 3 attempts (per content hash); blocked files are skipped until the note is edited, or `retry`/`--force`.
 Per file, strictly one at a time (single-writer `ingest.lock`): **place** (copy to `output_files/Theory MDs/`, overwriting an already-classified copy) → **classify** (`classify_theory.py --file`, → `{System}/{Subtopic}/`; on failure the flat copy is removed so unclassified notes never reach the portal) → **flashcards** (`flashcards.py theory --root "output_files/Theory MDs" --file <rel>`; with `--force` old engine cards for that note are replaced) → **pearls** (`theory_pearls.py --file <rel>`) → **mcqs** (`mcq_generator.py --source theory --file <rel>`, auto-published) → incremental **linker**. After all pending files and `INGEST_QUIET_SECONDS` of quiet it publishes ONCE: `git add -A` of an **explicit allowlist only** (Theory MDs, flashcards store + index, mcqs, related_links, pearls.json, the ingest/MCQ/flashcards/links ledgers — never code or `.env`; local code edits stay unpushed) → commit → `git pull --rebase --autostash origin main` (conflict ⇒ `rebase --abort`, logged, nothing pushed) → `git push origin HEAD:main`, treated as done only when `git rev-list origin/main..HEAD` is 0 (retried next quiet window otherwise) → Vercel redeploy. Notes are keyed by file name; a duplicate name in another drop subfolder is ignored with a warning. Files are detected only after size+mtime are stable (`FILE_STABILITY_WAIT`); `~$*`, dotfiles, `.tmp`, `.crdownload` ignored. Idempotent: same content = no-op; edited content (same file name) regenerates derived content in place. A failed step is logged (`master_error_list_*`, `ingest.log`), the source is copied to `quarantine/{date}/errors/`, other files continue, and only failed steps retry (10-min back-off in watch mode). Removing a file from the drop folder never deletes published content. Caveats: the console's push worker and the watcher can both touch git (the watcher retries on `index.lock` contention); editing a note regenerates its flashcards/MCQs with new ids (per-user SM-2 progress, MCQ history and open reports for the old ids are orphaned, and a console-rejected question returns as published).
 
 ### `theory_pearls.py` — Pearls from Theory Notes
