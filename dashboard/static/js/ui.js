@@ -25,7 +25,6 @@ export function openSheet({ title, body, footer = '', onclose }) {
   $('#sheetTitle').textContent = title || '';
   $('#sheetBody').innerHTML = body;
   $('#sheetFoot').innerHTML = footer;
-  $('#sheetFoot').classList.toggle('hide', !footer);
   $('#sheetBody').scrollTop = 0;
   $('#sheet').classList.add('show');
   $('#scrim').classList.add('show');

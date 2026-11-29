@@ -296,7 +296,7 @@ def cmd_theory(args):
                 print(f"  [~] Too short, skipping: {rel}")
                 skipped += 1
                 continue
-            specialty = rel.split("/")[0]
+            specialty = rel.split("/")[0] if "/" in rel else "General"
             systems = canonical_systems(specialty)
             if args.dry_run:
                 print(f"  [o] Would process: {rel} -> {systems[0]}")

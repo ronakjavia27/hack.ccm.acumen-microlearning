@@ -34,7 +34,7 @@ export function mountList(el, cfg) {
   function filtered() {
     const q = st.q.toLowerCase();
     return st.rows.filter(r => {
-      for (const f of cfg.filters || []) { const v = st.f[f.key]; if (v && f.get(r) !== v) return false; }
+      for (const f of cfg.filters || []) { const v = st.f[f.key]; if (v && (f.match ? !f.match(r, v) : f.get(r) !== v)) return false; }
       return !q || cfg.search(r).toLowerCase().includes(q);
     });
   }

@@ -2,7 +2,8 @@ import { $, $$, esc, debounce, theme, closeSheet, toast } from './ui.js';
 import { get } from './api.js';
 import { store, load, pushAll, renderPush } from './store.js';
 import { overview } from './views/overview.js';
-import { summaries, pearls, theory, flashcards } from './views/content.js';
+import { summaries, pearls, flashcards } from './views/content.js';
+import { theory } from './views/theory.js';
 import { mcqs, badge } from './views/mcqs.js';
 import { accounts, backups, audit, maintenance } from './views/system.js';
 

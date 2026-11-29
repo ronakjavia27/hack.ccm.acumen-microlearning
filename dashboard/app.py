@@ -164,6 +164,32 @@ async def api_health():
     return {"ok": True, "auth_required": bool(os.getenv("CONSOLE_TOKEN"))}
 
 
+@router.post("/api/theory/generate", dependencies=[Depends(require_token)])
+async def api_theory_generate(body: Dict[str, Any]):
+    """Generate flashcards and/or MCQs for selected theory notes (background job)."""
+    from .modules import theory as theory_mod
+    try:
+        return theory_mod.start_generate(
+            [str(i) for i in body.get("ids", [])], list(body.get("what", [])),
+            per_source=int(body.get("per_source") or 8),
+            regenerate=bool(body.get("regenerate")), gemini=bool(body.get("gemini")))
+    except ItemNotFound as e:
+        raise HTTPException(404, str(e))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except RuntimeError as e:
+        raise HTTPException(409, str(e))
+
+
+@router.get("/api/theory/generate/{job_id}", dependencies=[Depends(require_token)])
+async def api_theory_generate_status(job_id: str):
+    from .modules import theory as theory_mod
+    try:
+        return theory_mod.job_status(job_id)
+    except ItemNotFound:
+        raise HTTPException(404, "job not found")
+
+
 # =========================================================================
 # Fixed-name API endpoints (MUST come before /api/{kind})
 # =========================================================================
