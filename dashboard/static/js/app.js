@@ -3,7 +3,7 @@ import { get } from './api.js';
 import { store, load, pushAll, renderPush } from './store.js';
 import { overview } from './views/overview.js';
 import { summaries, pearls, theory, flashcards } from './views/content.js';
-import { mcqs } from './views/mcqs.js';
+import { mcqs, badge } from './views/mcqs.js';
 import { accounts, backups, audit, maintenance } from './views/system.js';
 
 const VIEWS = {
@@ -86,5 +86,5 @@ window.addEventListener('hashchange', route);
 renderRail();
 renderPush();
 route();
-get('/mcqs/stats').then(s => { const b = $('[data-nav="mcqs"] .count'); if (b) { b.textContent = s.by_status.draft; b.classList.toggle('alert', s.by_status.draft > 0); } }).catch(() => {});
+load('mcqs').then(badge).catch(() => {});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/console/sw.js', { scope: '/console/' }).catch(() => {});

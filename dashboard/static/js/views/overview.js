@@ -9,22 +9,22 @@ export async function overview(el, go) {
     <div class="section-title">Recent activity</div><div class="list" id="oact"><div class="empty">Loading…</div></div>`;
   const safe = (p) => p.catch(() => null);
   const [s, p, t, f, m, a] = await Promise.all([safe(load('summaries')), safe(load('pearls')), safe(load('theory')), safe(load('flashcards')),
-    safe(get('/mcqs/stats')), safe(get('/audit?n=8'))]);
+    safe(load('mcqs')), safe(get('/audit?n=8'))]);
   const n = (x) => (x ? x.length : '—');
   const cards = (f || []).reduce((acc, d) => acc + (d.card_count || 0), 0);
   const pub = (s || []).filter(x => x.show_on_web === 'Yes').length;
-  $('#osub', el).textContent = `${n(s)} summaries · ${n(p)} pearls · ${cards} flashcards · ${m ? m.total : '—'} MCQs`;
+  $('#osub', el).textContent = `${n(s)} summaries · ${n(p)} pearls · ${cards} flashcards · ${n(m)} MCQs`;
   const tile = (label, v, view, cls = '') => `<button class="stat ${cls}" data-go="${view}"><b>${v}</b><span>${label}</span></button>`;
   $('#ostats', el).innerHTML = [
     tile('Summaries', n(s), 'summaries'), tile('Published', pub, 'summaries', 'ok'), tile('Pearls', n(p), 'pearls'),
     tile('Theory docs', n(t), 'theory'), tile('Flashcard decks', n(f), 'flashcards'), tile('Flashcards', cards, 'flashcards'),
-    tile('MCQs approved', m ? m.by_status.approved : '—', 'mcqs', 'ok'),
+    tile('MCQs live', m ? m.filter(x => x.status !== 'rejected').length : '—', 'mcqs', 'ok'),
   ].join('');
-  const draft = m ? m.by_status.draft : 0;
+  const draft = m ? m.filter(x => x.reports > 0).length : 0;
   const pendingCards = (f || []).reduce((acc, d) => acc + (d.pending_count || 0), 0);
   const failed = (s || []).filter(x => x.md_generated !== 'Yes' || (x.parsing_notes && x.parsing_notes !== 'Success')).length;
   $('#otodo', el).innerHTML = [
-    tile('MCQ drafts to review', draft, 'mcqs', draft ? 'warn' : ''),
+    tile('MCQs reported by learners', draft, 'mcqs', draft ? 'warn' : ''),
     tile('Flashcards pending', pendingCards, 'flashcards', pendingCards ? 'warn' : ''),
     tile('Summaries needing attention', failed, 'maintenance', failed ? 'bad' : ''),
     `<button class="stat ${store.dirty.size ? 'warn' : ''}" data-push="1"><b>${store.dirty.size}</b><span>Saved edits not pushed${store.dirty.size ? ' — tap to push' : ''}</span></button>`,

@@ -20,6 +20,7 @@ from .modules.summaries import get_content as summaries_get_content
 from .storage import REPO_ROOT, PUSH, audit_tail, LOCKS, audit, read_json
 from . import backup as backup_mod
 from .cascade import cascade_summary_update, cascade_preview
+from .modules import mcqs as mcq_mod
 from .modules.accounts import list_users, get_user, update_user, delete_user, get_defaults, save_defaults, FEATURE_FLAGS, FEATURE_LABELS
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -163,30 +164,6 @@ async def api_health():
     return {"ok": True, "auth_required": bool(os.getenv("CONSOLE_TOKEN"))}
 
 
-@router.get("/api/mcqs/stats", dependencies=[Depends(require_token)])
-async def api_mcq_stats():
-    from .modules import mcqs
-    return mcqs.stats()
-
-
-@router.post("/api/mcqs/generate", dependencies=[Depends(require_token)])
-async def api_mcq_generate(body: Dict[str, Any]):
-    from .modules import mcqs
-    try:
-        return mcqs.start_generate(body or {})
-    except RuntimeError as e:
-        raise HTTPException(409, str(e))
-
-
-@router.get("/api/mcqs/generate/{job_id}", dependencies=[Depends(require_token)])
-async def api_mcq_generate_status(job_id: str):
-    from .modules import mcqs
-    try:
-        return mcqs.job_status(job_id)
-    except ItemNotFound:
-        raise HTTPException(404, "job not found")
-
-
 # =========================================================================
 # Fixed-name API endpoints (MUST come before /api/{kind})
 # =========================================================================
@@ -293,6 +270,37 @@ async def api_backup_restore(body: Dict[str, Any]):
 @router.get("/api/backup/verify/{name}", dependencies=[Depends(require_token)])
 async def api_backup_verify(name: str):
     return backup_mod.verify_backup(name)
+
+
+# =========================================================================
+# MCQs (auto-published; user reports flagged here)
+# =========================================================================
+@router.get("/api/mcqs", dependencies=[Depends(require_token)])
+async def api_mcqs_list(system: str = "", q: str = "", reported: str = ""):
+    return mcq_mod.list_items({"system": system, "q": q, "reported": reported})
+
+
+@router.get("/api/mcqs/{qid}", dependencies=[Depends(require_token)])
+async def api_mcqs_get(qid: str):
+    try:
+        return mcq_mod.get_item(qid)
+    except ItemNotFound:
+        raise HTTPException(404, "MCQ not found")
+
+
+@router.put("/api/mcqs/{qid}", dependencies=[Depends(require_token)])
+async def api_mcqs_update(qid: str, body: Dict[str, Any]):
+    try:
+        return mcq_mod.update_item(qid, body)
+    except ItemNotFound:
+        raise HTTPException(404, "MCQ not found")
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.post("/api/mcqs/{qid}/resolve-reports", dependencies=[Depends(require_token)])
+async def api_mcqs_resolve(qid: str, body: Dict[str, Any]):
+    return mcq_mod.resolve_reports(qid, str(body.get("note", "")))
 
 
 # =========================================================================

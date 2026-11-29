@@ -125,6 +125,17 @@ THEORY_BOOKS_DIR = os.path.join(THEORY_MDS_DIR, "BOOKS")                     # c
 THEORY_BOOKS_FOLDER = "BOOKS"                                                # reserved subfolder name for chaptered books
 THEORY_PROCESSED_DIR = os.getenv("THEORY_PROCESSED_DIR", "C:/RONAK/AI Projects/ACUMEN/THEORY/processed")  # theory notes for flashcards.py theory
 
+# =====================================================================
+# DROP-FOLDER INGEST (ingest_watcher.py)
+# =====================================================================
+DROP_FOLDER = os.getenv("DROP_FOLDER", "")                                  # watched for new/changed .md notes
+INGEST_LEDGER_FILE = os.path.join(PROJECT_DIR, "ingest_ledger.json")        # sha256 + per-step status per dropped file
+INGEST_LOG_FILE = os.path.join(PROJECT_DIR, "ingest.log")                   # append-only pipeline log
+INGEST_LOCK_FILE = os.path.join(PROJECT_DIR, "ingest.lock")                 # single-writer lock
+INGEST_QUIET_SECONDS = int(os.getenv("INGEST_QUIET_SECONDS", "60"))         # quiet window before the batched git push
+INGEST_AUTO_PUSH = os.getenv("INGEST_AUTO_PUSH", "1").strip().lower() not in ("0", "false", "no", "off")
+THEORY_PEARLS_LEDGER_FILE = os.path.join(PROJECT_DIR, "theory_pearls_ledger.json")  # sha256 per theory note -> pearls extracted
+
 # THEORY folder abbreviations -> canonical subtopic-vocab system(s)
 # (used by flashcards.py tagging; composite dirs get union vocab)
 THEORY_SPEC_TO_CANONICAL = {
