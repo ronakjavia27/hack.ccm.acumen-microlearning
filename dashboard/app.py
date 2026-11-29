@@ -131,15 +131,6 @@ async def dashboard_index(request: Request):
     return resp
 
 
-@router.get("/classic", response_class=HTMLResponse, include_in_schema=False)
-async def dashboard_classic(request: Request):
-    """Previous single-file console, kept until the rebuild reaches parity."""
-    _ensure_bootstrap()
-    if not _token_ok(request):
-        return HTMLResponse(LOGIN_HTML, status_code=401, headers=NO_CACHE)
-    return HTMLResponse((STATIC_DIR / "dashboard.html").read_text(encoding="utf-8"), headers=NO_CACHE)
-
-
 @router.get("/static/{path:path}", include_in_schema=False)
 async def dashboard_static(path: str):
     base = STATIC_DIR.resolve()
@@ -162,6 +153,32 @@ async def dashboard_sw():
 @router.get("/api/health")
 async def api_health():
     return {"ok": True, "auth_required": bool(os.getenv("CONSOLE_TOKEN"))}
+
+
+@router.post("/api/theory/generate", dependencies=[Depends(require_token)])
+async def api_theory_generate(body: Dict[str, Any]):
+    """Generate flashcards and/or MCQs for selected theory notes (background job)."""
+    from .modules import theory as theory_mod
+    try:
+        return theory_mod.start_generate(
+            [str(i) for i in body.get("ids", [])], list(body.get("what", [])),
+            per_source=int(body.get("per_source") or 8),
+            regenerate=bool(body.get("regenerate")), gemini=bool(body.get("gemini")))
+    except ItemNotFound as e:
+        raise HTTPException(404, str(e))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except RuntimeError as e:
+        raise HTTPException(409, str(e))
+
+
+@router.get("/api/theory/generate/{job_id}", dependencies=[Depends(require_token)])
+async def api_theory_generate_status(job_id: str):
+    from .modules import theory as theory_mod
+    try:
+        return theory_mod.job_status(job_id)
+    except ItemNotFound:
+        raise HTTPException(404, "job not found")
 
 
 # =========================================================================

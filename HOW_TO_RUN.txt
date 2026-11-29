@@ -291,9 +291,11 @@ FILE LAYOUT (dashboard-specific):
       __init__.py         Module registry (ModuleSpec, bootstrap)
       summaries.py        Summary CRUD (ledger + file system)
       pearls.py           Pearl CRUD (inline visibility field)
-      theory.py           Theory CRUD (nested recommendation blocks)
+      theory.py           Theory notes (output_files/Theory MDs): edit, coverage, generate
+      mcqs.py             MCQ triage (reports, reject/restore, edit)
     static/
-      dashboard.html      Single-page web UI
+      index.html          Console shell (mobile-first SPA, PWA)
+      css/ js/            Design tokens, styles, ES-module views
 
   ccm_backup.py           CLI entry point for backup operations
   theory.json              Seeded automatically on first dashboard load

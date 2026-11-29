@@ -147,33 +147,6 @@ export function pearls(el) {
   });
 }
 
-/* ================= Theory ================= */
-export function theory(el) {
-  mountList(el, {
-    kind: 'theory', title: 'Theory', sub: 'Validated theory documents',
-    grid: '1fr 260px', headers: ['Title', 'Specialty · status'],
-    main: r => `<div class="t">${esc(r.title)}</div><div class="s">${r.sections_count || 0} sections · ${r.subtopic_count || 0} subtopics</div>`,
-    meta: r => `<span class="tag">${esc(r.specialty || '—')}</span>${pill(statusOf(r))}`,
-    search: r => [r.title, r.id, r.specialty].join(' '),
-    filters: [{ key: 'specialty', label: 'All specialties', get: r => r.specialty }],
-    open: (r, reload) => {
-      const raw = r._raw || {};
-      const cur = r.validation_status || 'needs_review';
-      const sh = openSheet({ title: r.title, body: `${seg(['needs_review', 'reviewed', 'approved'], cur)}
-        <label class="f"><span>Title</span><input type="text" id="f_title" value="${esc(r.title)}"></label>
-        <label class="f"><span>Specialty</span><input type="text" id="f_specialty" value="${esc(r.specialty || '')}"></label>
-        <div class="section-title">Content fields</div><div id="ceRoot">${contentEditor(raw)}</div>`, footer: footer() });
-      wire('theory', r.id, () => {
-        const edits = collectContent($('#ceRoot', sh.body), raw);
-        edits.validation = Object.assign({}, edits.validation, { status: segVal(sh.body) });
-        const f = { _raw: edits };
-        const t = val(sh.body, 'f_title'); if (t) f.title = t;
-        return f;
-      }, reload, 'this theory document');
-    },
-  });
-}
-
 /* ================= Flashcards (decks + card reader) ================= */
 export function flashcards(el) {
   const ctl = mountList(el, {

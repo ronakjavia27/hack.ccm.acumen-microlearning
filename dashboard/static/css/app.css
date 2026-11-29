@@ -97,6 +97,7 @@ label.f>span{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;t
 .sheet header{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + var(--safe-t));border-bottom:1px solid var(--line)}
 .sheet header h2{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sheet .body{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.sheet footer:empty{display:none}
 .sheet footer{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;padding-bottom:calc(12px + var(--safe-b));border-top:1px solid var(--line);background:var(--surface)}
 .seg{display:flex;gap:4px;padding:4px;background:var(--bg-2);border-radius:var(--r-sm);margin-bottom:16px}
 .seg button{flex:1;min-height:38px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:600;color:var(--ink-2)}

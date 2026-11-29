@@ -50,12 +50,12 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `storage.py` | Atomic JSON writer, git push worker (`PushWorker`), edit locks (`EditLockManager`), audit log |
 | `cascade.py` | `cascade_preview()` + `cascade_apply()` — when summary system/subtopic changes, update all matching pearls |
 | `backup.py` | `create_backup()` (tree.tar.gz + git bundle + manifest), `restore_backup()`, `list_backups()`, `verify_backup()` |
-| `static/dashboard.html` | Single-page admin UI (Vue-like vanilla JS) |
+| `static/index.html` + `css/` + `js/` | Mobile-first admin console SPA (vanilla ES modules, no build step) |
 | `modules/__init__.py` | Bootstrap — scans `*.json` files and registers CRUD specs per kind |
 | `modules/summaries.py` | Summary CRUD |
 | `modules/pearls.py` | Pearl CRUD |
 | `modules/flashcards.py` | Flashcard CRUD + card regeneration. Reads the unified store `output_files/flashcards/{System}/{Subtopic}.json` (deck id `System/Subtopic`). Specialty change = reclassify: moves every card's (system, subtopic) file. Card LLM-edit writes back to the authored md in `flashcards_input/` when the card is md-sourced. Delete removes the subtopic file (authored md kept). |
-| `modules/theory.py` | Theory note CRUD |
+| `modules/theory.py` | Theory notes = markdown files in `output_files/Theory MDs/` (id = relative path; same taxonomy as the portal; BOOKS/ skipped; `THEORY_MDS_DIR` overrides). Edit markdown/title, move (system/subtopic), delete; per-note counts of flashcards (cards with `source_file` = note path) and MCQs (`source.ref` = note path); `POST /console/api/theory/generate` runs `flashcards.py theory --root … --file …` / `mcq_generator.py --source theory --file …` as a background job (`GET …/generate/{job}`) |
 
 ### Data Directories
 ```
@@ -414,9 +414,10 @@ PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4
 
 ## Console Dashboard
 - `dashboard_app.py` → `http://localhost:8878/console`
-- Mobile-first vanilla ES-module SPA (no build step): `dashboard/static/index.html` + `css/{tokens,app}.css` + `js/{app,api,ui,store,list}.js` + `js/views/{overview,content,mcqs,system}.js`. Design tokens match the learner portal (`redefined_ui.py`), light/dark. Desktop = left rail, mobile (<860px) = bottom tab bar + bottom-sheet editors. Installable PWA (`manifest.webmanifest`, `sw.js`). Previous single-file UI kept at `/console/classic` (`dashboard.html`) until parity is confirmed.
+- Mobile-first vanilla ES-module SPA (no build step): `dashboard/static/index.html` + `css/{tokens,app}.css` + `js/{app,api,ui,store,list}.js` + `js/views/{overview,content,mcqs,system}.js`. Design tokens match the learner portal (`redefined_ui.py`), light/dark. Desktop = left rail, mobile (<860px) = bottom tab bar + bottom-sheet editors. Installable PWA (`manifest.webmanifest`, `sw.js`).
 - **MCQ Review** (`dashboard/modules/mcqs.py`, explicit `/console/api/mcqs*` routes): questions are auto-published; the new console's MCQ view is a triage queue (learner-reported first, then browse-all) with edit / reject / restore / dismiss-reports, keyboard shortcuts (R reject, K keep, E edit, arrows). Edits are saved locally and pushed with the ⬆ button.
-- **Tailscale/mobile hosting**: `python dashboard_app.py --host <tailscale-ip> --no-reload` (or `tailscale serve`). Set `CONSOLE_TOKEN` in `.env` to require a shared secret (`/console?token=…` sets a cookie; API also accepts `X-Console-Token`); unset = open (as before). `THEORY_VALIDATED_DIR` overrides the theory module's Windows default path.
+- **Tailscale/mobile hosting**: `python dashboard_app.py --host <tailscale-ip> --no-reload` (or `tailscale serve`). Set `CONSOLE_TOKEN` in `.env` to require a shared secret (`/console?token=…` sets a cookie; API also accepts `X-Console-Token`); unset = open (as before).
+- **Theory tab**: lists the notes in `output_files/Theory MDs/`, edit/preview/save/move/delete, coverage filter (No flashcards / No MCQs), and bulk or per-note **Generate…** for flashcards and/or MCQs.
 - CRUD for summaries, pearls, flashcards, theory
 - Cascade reclassification when summary system/subtopic changes
 - Git push from UI via async `PushWorker`
