@@ -131,15 +131,6 @@ async def dashboard_index(request: Request):
     return resp
 
 
-@router.get("/classic", response_class=HTMLResponse, include_in_schema=False)
-async def dashboard_classic(request: Request):
-    """Previous single-file console, kept until the rebuild reaches parity."""
-    _ensure_bootstrap()
-    if not _token_ok(request):
-        return HTMLResponse(LOGIN_HTML, status_code=401, headers=NO_CACHE)
-    return HTMLResponse((STATIC_DIR / "dashboard.html").read_text(encoding="utf-8"), headers=NO_CACHE)
-
-
 @router.get("/static/{path:path}", include_in_schema=False)
 async def dashboard_static(path: str):
     base = STATIC_DIR.resolve()

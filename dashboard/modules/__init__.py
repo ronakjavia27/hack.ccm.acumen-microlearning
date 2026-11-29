@@ -9,7 +9,7 @@ self-contained module with this shape:
 
 The dashboard FastAPI sub-app walks this registry to mount every module's
 endpoints automatically, so adding a new content type is "drop in module +
-call register()" — no changes to app.py / dashboard.html needed (the UI
+call register()" — no changes to app.py / the console UI needed (the UI
 reads `/api/modules` for the sidebar spec).
 """
 from __future__ import annotations
