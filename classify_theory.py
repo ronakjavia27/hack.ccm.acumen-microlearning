@@ -116,7 +116,7 @@ def classify_batch(client, model, notes, provider=None):
         except Exception as e:
             last_error = e
             print("    [X] classify attempt {} failed: {}".format(attempt + 1, e))
-            if lp.is_auth_or_quota_error(e):
+            if lp.is_hard_auth_error(e):
                 break                      # a bad/unfunded key will not fix itself: fail fast, no retry loop
             if attempt < MAX_RETRIES - 1:
                 time.sleep(3 * (attempt + 1))

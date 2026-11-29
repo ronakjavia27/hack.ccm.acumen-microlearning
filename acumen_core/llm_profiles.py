@@ -89,7 +89,7 @@ def base_url_for(prov=None, task=None):
 
 
 def llm_call(task, system_prompt, user_prompt, prov=None, json_mode=True,
-             temperature=0.2, max_tokens=8192, model=None):
+             temperature=0.2, max_tokens=8192, model=None, max_retries=None):
     """Run `task` on the chosen provider with that task's model. Returns a parsed dict
     (json_mode) or text. Raises on failure (callers decide how to degrade)."""
     from .llm import execute_openai_compat
@@ -105,7 +105,7 @@ def llm_call(task, system_prompt, user_prompt, prov=None, json_mode=True,
             return execute_openai_compat(
                 system_prompt, user_prompt, api_key=key, model=mdl,
                 base_url=base_url_for(prov, task), temperature=temperature,
-                max_tokens=max_tokens, json_mode=json_mode,
+                max_tokens=max_tokens, json_mode=json_mode, max_retries=max_retries,
             )
         except Exception as e:
             last = e
@@ -115,25 +115,42 @@ def llm_call(task, system_prompt, user_prompt, prov=None, json_mode=True,
 
 
 def is_auth_or_quota_error(err):
+    """Errors where trying the BACKUP key is worthwhile (bad key, no credit, rate limit)."""
     m = str(err).lower()
-    return any(t in m for t in (
-        "401", "403", "invalid api key", "api key not valid", "incorrect api key",
-        "unauthorized", "permission", "insufficient", "quota", "credit", "billing",
-        "no api key", "no cookie auth", "resource_exhausted",
-    ))
+    return is_hard_auth_error(err) or any(t in m for t in (
+        "429", "rate limit", "quota", "resource_exhausted", "too many requests"))
+
+
+def is_hard_auth_error(err):
+    """Errors that will NOT fix themselves: bad/missing key, no credit, unknown model.
+    Rate limits are deliberately excluded (they are ordinary, retryable attempts)."""
+    m = str(err).lower()
+    if any(t in m for t in (
+            "401", "403", "invalid api key", "api key not valid", "incorrect api key",
+            "unauthorized", "permission denied", "no api key", "no cookie auth",
+            "402", "insufficient credit", "insufficient_quota", "payment required", "billing")):
+        return True
+    return "model" in m and any(t in m for t in ("not found", "does not exist", "no endpoints", "not a valid model", "404"))
 
 
 def preflight(prov=None, tasks=PIPELINE_TASKS, live=True):
-    """Return a list of problem strings (empty = ready). Missing keys are always
-    checked; with live=True one 8-token call per distinct (model) verifies the key works."""
+    """Return (problems, warnings). Problems block start-up: a missing key, a missing
+    Gemini SDK, or a live call that fails with a HARD error (bad key / no credit / unknown
+    model). Timeouts, 429s, empty replies and network errors are only warnings, so a flaky
+    connection at boot (e.g. Task Scheduler before Wi-Fi) never stops a healthy setup."""
     prov = provider(prov)
-    problems = []
+    problems, warnings = [], []
     for t in tasks:
         if not keys_for(prov, t):
             need = "PRIMARY_GEMINI_API_KEY" if prov == "gemini" else "OPENROUTER_API_KEY"
             problems.append(f"[{prov}] task '{t}' has no API key ({need})")
+    if prov == "gemini":
+        try:
+            import google.genai  # noqa: F401  (pearls + linker use the native SDK)
+        except Exception:
+            problems.append("[gemini] the 'google-genai' package is not installed (pip install google-genai)")
     if problems or not live:
-        return problems
+        return problems, warnings
     checked = set()
     for t in tasks:
         mdl = model_for(t, prov)
@@ -142,7 +159,8 @@ def preflight(prov=None, tasks=PIPELINE_TASKS, live=True):
         checked.add((prov, mdl))
         try:
             llm_call(t, "Reply with the single word: ok", "ping", prov=prov, json_mode=False,
-                     max_tokens=16, temperature=0.0)
+                     max_tokens=256, temperature=0.0, max_retries=1)
         except Exception as e:
-            problems.append(f"[{prov}] task '{t}' model '{mdl}' failed a live check: {str(e)[:160]}")
-    return problems
+            msg = f"[{prov}] task '{t}' model '{mdl}': {str(e)[:160]}"
+            (problems if is_hard_auth_error(e) else warnings).append(msg)
+    return problems, warnings

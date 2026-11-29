@@ -193,7 +193,10 @@ def run(cmd, args, label):
     log(f"    $ {' '.join(os.path.basename(c) if c == PY else c for c in cmd)}", args, always=False)
     try:
         r = subprocess.run(cmd, cwd=PROJECT_DIR, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", env=CHILD_ENV)
+                           encoding="utf-8", errors="replace", env=CHILD_ENV,
+                           timeout=cfg.INGEST_STEP_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return False, f"step timed out after {cfg.INGEST_STEP_TIMEOUT}s (stuck LLM call?)"
     except OSError as e:
         return False, str(e)
     out = (r.stdout or "") + (r.stderr or "")
@@ -204,9 +207,9 @@ def run(cmd, args, label):
             f.write(f"--- {label} (exit {r.returncode}) ---\n{out[-4000:]}\n")
     except OSError:
         pass
-    # scripts print [X] lines on per-item failure while still exiting 0
-    failed = r.returncode != 0 or "[X]" in out
-    return (not failed), out[-500:]
+    # Success = exit code only. Scripts print "[X] ..." for recovered problems (e.g. a 401 on the
+    # primary Gemini key before the backup succeeds), so output text is never used to judge success.
+    return r.returncode == 0, out[-500:]
 
 
 # ---------------------------------------------------------------------------
@@ -219,7 +222,7 @@ def note_failure(entry, step, msg):
     att = entry.setdefault("attempts", {})
     att[step] = att.get(step, 0) + 1
     entry["last_error"] = f"{step}: {msg}"[:500]
-    if lp.is_auth_or_quota_error(msg):
+    if lp.is_hard_auth_error(msg):
         entry["blocked"] = f"{step}: API key/quota problem - fix .env, then run `python ingest_watcher.py retry`"
     elif att[step] >= MAX_ATTEMPTS:
         entry["blocked"] = f"{step}: failed {att[step]} times - check ingest.log, then run `python ingest_watcher.py retry`"
@@ -415,7 +418,11 @@ def run_preflight(args):
     print(f"Provider: {args.llm}")
     for t in lp.PIPELINE_TASKS:
         print(f"  {t:<11} {prof[t]}")
-    problems = lp.preflight(args.llm, live=True)
+    if prof["flashcards"] == prof["summary"]:
+        print("  (note: flashcards/fronts/MCQs use the summary model - set a cheaper one, see .env.example)")
+    problems, warnings = lp.preflight(args.llm, live=True)
+    for w in warnings:
+        print("  [!] could not verify (continuing):", w)
     if problems:
         print("\n[X] Not starting - fix these in .env first (nothing was processed):")
         for p in problems:

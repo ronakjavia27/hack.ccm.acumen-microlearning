@@ -305,6 +305,7 @@ def process(src, args, ledger):
     seen = {norm_stem(q.get("stem", "")) for q in store["questions"]}
 
     made = []
+    llm_errors = 0
     for i, chunk in enumerate(chunks, 1):
         user = (f"Write {per_chunk} questions.\nTOPIC: {src['system']} > {src['subtopic']} > {src['title']}\n\n"
                 f"SOURCE ({src['kind']}, part {i}/{len(chunks)}):\n{chunk}")
@@ -312,6 +313,7 @@ def process(src, args, ledger):
             res = call_llm(args, user)
         except Exception as e:  # network / quota / parse — keep going with other sources
             print(f"   LLM error: {e}")
+            llm_errors += 1
             continue
         items = res.get("questions") if isinstance(res, dict) else res
         for raw in items or []:
@@ -326,6 +328,8 @@ def process(src, args, ledger):
     made = made[: args.per_source]
     if not made:
         print("   no valid questions")
+        if llm_errors:
+            args._failures = getattr(args, "_failures", 0) + 1     # every LLM call failed: report a failure
         return 0
     store["questions"].extend(made)
     write_store(store)
@@ -352,7 +356,9 @@ def cmd_generate(args):
     total = 0
     for s in srcs:
         total += process(s, args, ledger)
-    print(f"Done. {total} new questions.")
+    failures = getattr(args, "_failures", 0)
+    print(f"Done. {total} new questions." + (f" {failures} source(s) failed." if failures else ""))
+    return 1 if failures else 0
 
 
 def cmd_status(args):
@@ -397,7 +403,7 @@ def main():
         args.llm = "gemini"
     _cfg.PIPELINE_LLM = args.llm
     args.per_source = max(1, args.per_source)
-    (cmd_status if args.command == "status" else cmd_generate)(args)
+    return (cmd_status if args.command == "status" else cmd_generate)(args) or 0
 
 
 if __name__ == "__main__":

@@ -169,7 +169,7 @@ MAX_TOKENS_FLASHCARDS = 8192
 # Dedicated flashcard-processing LLM (convert/tag/regenerate) — a cheap model so
 # the flashcard layer never burns the high-end default. Override in .env:
 #   FLASHCARD_LLM_MODEL="..."  FLASHCARD_LLM_API_KEY="..."  FLASHCARD_LLM_BASE_URL="..."
-FLASHCARD_LLM_MODEL = os.getenv("FLASHCARD_LLM_MODEL") or OPENROUTER_MODEL
+FLASHCARD_LLM_MODEL = os.getenv("FLASHCARD_LLM_MODEL") or os.getenv("OPENROUTER_FLASHCARD_MODEL") or OPENROUTER_MODEL
 FLASHCARD_LLM_API_KEY = os.getenv("FLASHCARD_LLM_API_KEY") or OPENROUTER_API_KEY
 FLASHCARD_LLM_BASE_URL = os.getenv("FLASHCARD_LLM_BASE_URL") or OPENROUTER_BASE_URL
 
@@ -178,7 +178,7 @@ FLASHCARD_LLM_BASE_URL = os.getenv("FLASHCARD_LLM_BASE_URL") or OPENROUTER_BASE_
 #   QUESTION_LLM_MODEL="..."  QUESTION_LLM_API_KEY="..."  QUESTION_LLM_BASE_URL="..."
 # Defaults to the flashcard model so a single cheap FLASHCARD_LLM_MODEL covers
 # convert/tag/fronts unless a dedicated question model is set.
-QUESTION_LLM_MODEL = os.getenv("QUESTION_LLM_MODEL") or FLASHCARD_LLM_MODEL
+QUESTION_LLM_MODEL = os.getenv("QUESTION_LLM_MODEL") or os.getenv("OPENROUTER_FRONTS_MODEL") or FLASHCARD_LLM_MODEL
 QUESTION_LLM_API_KEY = os.getenv("QUESTION_LLM_API_KEY") or OPENROUTER_API_KEY
 QUESTION_LLM_BASE_URL = os.getenv("QUESTION_LLM_BASE_URL") or OPENROUTER_BASE_URL
 TEMPERATURE_QUESTION = 0.2
@@ -261,6 +261,8 @@ SUBTOPIC_MAX_TOKENS = 256
 PIPELINE_LLM = (os.getenv("PIPELINE_LLM") or "openrouter").strip().lower()
 if PIPELINE_LLM not in ("openrouter", "gemini"):
     PIPELINE_LLM = "openrouter"
+LLM_REQUEST_TIMEOUT = int(os.getenv("LLM_REQUEST_TIMEOUT", "240"))   # seconds per OpenAI-compatible request (no 10-minute hangs)
+INGEST_STEP_TIMEOUT = int(os.getenv("INGEST_STEP_TIMEOUT", "1800"))    # seconds per pipeline step subprocess
 GEMINI_OPENAI_BASE_URL = os.getenv("GEMINI_OPENAI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
 
 # OpenRouter profile (summary/pearls/flashcards/fronts/linking/subtopic models are defined above)

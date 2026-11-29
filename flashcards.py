@@ -319,6 +319,7 @@ def cmd_theory(args):
             failed += 1
         time.sleep(0.3)
     print(f"Done: {done} processed, {skipped} skipped, {failed} failed.")
+    return 1 if failed else 0
 
 
 def cmd_tag(args):
@@ -487,7 +488,7 @@ def main():
             print("[X] No flashcard LLM key set. Add FLASHCARD_LLM_API_KEY/OPENROUTER_API_KEY to .env or pass --api-key.")
             sys.exit(1)
 
-    args.func(args)
+    sys.exit(args.func(args) or 0)
 
 
 if __name__ == "__main__":

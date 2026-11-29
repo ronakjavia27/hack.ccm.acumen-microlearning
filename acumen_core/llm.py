@@ -691,7 +691,8 @@ def execute_openai_compat(
     last_error = None
 
     from openai import OpenAI
-    client = OpenAI(api_key=key, base_url=endpoint)
+    from acumen_core.config import LLM_REQUEST_TIMEOUT
+    client = OpenAI(api_key=key, base_url=endpoint, timeout=LLM_REQUEST_TIMEOUT, max_retries=0)
     for attempt in range(max_retries):
         try:
             print(f"    Compat[{mdl}]: {endpoint} (attempt {attempt + 1}/{max_retries})")
