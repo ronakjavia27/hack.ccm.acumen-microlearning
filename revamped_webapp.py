@@ -378,6 +378,76 @@ document.getElementById('signupForm').onsubmit=async function(e){e.preventDefaul
 
 # ---- End auth ----
 
+# ---------------------------------------------------------------------------
+# Loader cache. Content files only change on deploy (Vercel's filesystem is
+# read-only), so each loader's result is kept in memory and reused. Locally the
+# console and pipelines edit files in place, so the cache is keyed on the
+# (path, mtime, size) of every file the loader reads and reloads on any change.
+# Cached values are shared between requests: callers must not mutate them.
+# ---------------------------------------------------------------------------
+import functools
+import threading
+
+_LOADER_CACHE = {}
+_LOADER_LOCK = threading.Lock()
+_READONLY_FS = bool(os.environ.get("VERCEL"))
+
+
+def _files_sig(files=(), dirs=()):
+    sig = []
+    for path in files:
+        try:
+            st = os.stat(path)
+            sig.append((path, st.st_mtime_ns, st.st_size))
+        except OSError:
+            sig.append((path, None, None))
+    for base in dirs:
+        for root, _, fnames in os.walk(base):
+            for fn in fnames:
+                fp = os.path.join(root, fn)
+                try:
+                    st = os.stat(fp)
+                except OSError:
+                    continue
+                sig.append((fp, st.st_mtime_ns, st.st_size))
+    return tuple(sorted(sig, key=lambda x: x[0]))
+
+
+def _cached_loader(files=(), dirs=()):
+    """Cache a no-argument loader; files/dirs are callables or sequences of
+    paths it reads (resolved at call time so env/config overrides apply)."""
+    def deco(fn):
+        key = fn.__name__
+
+        @functools.wraps(fn)
+        def wrapper():
+            hit = _LOADER_CACHE.get(key)
+            if hit is not None and _READONLY_FS:
+                return hit[1]
+            f = files() if callable(files) else files
+            d = dirs() if callable(dirs) else dirs
+            sig = _files_sig(f, d)
+            if hit is not None and hit[0] == sig:
+                return hit[1]
+            with _LOADER_LOCK:
+                hit = _LOADER_CACHE.get(key)
+                if hit is not None and hit[0] == sig:
+                    return hit[1]
+                val = fn()
+                _LOADER_CACHE[key] = (sig, val)
+                return val
+        wrapper.uncached = fn
+        return wrapper
+    return deco
+
+
+from acumen_core.config import (  # noqa: E402
+    FLASHCARDS_DIR as _FLASHCARD_DIR,
+    FLASHCARDS_INDEX_FILE as _FLASHCARD_INDEX,
+    THEORY_MDS_DIR as _THEORY_DIR,
+)
+
+@_cached_loader(files=lambda: [JSON_TRACKER_FILE])
 def load_approved_ledger():
     if not os.path.exists(JSON_TRACKER_FILE):
         return []
@@ -387,6 +457,7 @@ def load_approved_ledger():
     except (json.JSONDecodeError, Exception):
         return []
 
+@_cached_loader(files=lambda: [PEARLS_JSON, "sent_summaries.json"])
 def load_pearls():
     if not os.path.exists(PEARLS_JSON):
         return []
@@ -422,6 +493,7 @@ def load_pearls():
     except (json.JSONDecodeError, Exception):
         return []
 
+@_cached_loader(files=lambda: [ESBICM_INDEX_PATH])
 def load_trial_index():
     if not os.path.exists(ESBICM_INDEX_PATH):
         return []
@@ -431,6 +503,7 @@ def load_trial_index():
     except (json.JSONDecodeError, Exception):
         return []
 
+@_cached_loader(files=lambda: [_FLASHCARD_INDEX], dirs=lambda: [_FLASHCARD_DIR])
 def load_flashcard_decks():
     """Load flashcard decks from the unified store (output_files/flashcards/).
     One deck per (system, subtopic) file; cards carry explicit front/back."""
@@ -471,6 +544,7 @@ def load_flashcard_decks():
     return decks
 
 
+@_cached_loader(dirs=lambda: [_THEORY_DIR])
 def load_theory_notes():
     """Load Theory Topics: every file under output_files/Theory MDs/ (any
     extension) rendered as markdown by the portal. Notes are organized into
@@ -536,6 +610,7 @@ def load_theory_notes():
     notes.sort(key=lambda n: (n.get("system") or "", n.get("subtopic") or "", n["title"].lower()))
     return notes
 
+@_cached_loader(files=lambda: [JSON_TRACKER_FILE], dirs=lambda: [OUTPUT_DIR])
 def load_related_links():
     """Load output_files/related_links.json (precomputed by acumen_core/linker.py).
 
@@ -623,6 +698,7 @@ def load_related_links():
         "entity_count": data.get("entity_count", 0),
     }
 
+@_cached_loader(dirs=lambda: [CONDENSED_TRIALS_DIR])
 def load_condensed_trial_index():
     if not os.path.exists(CONDENSED_TRIALS_DIR):
         return []

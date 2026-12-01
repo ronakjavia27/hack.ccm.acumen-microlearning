@@ -119,6 +119,7 @@ def _articles():
     return out
 
 
+@legacy._cached_loader(dirs=lambda: [MCQ_DIR])
 def _load_mcq_store():
     """All MCQ subtopic files -> flat list of questions (with system/subtopic)."""
     out = []
@@ -170,6 +171,45 @@ def _find_summary_json(file_name, system="", type_=""):
 # API
 # ---------------------------------------------------------------------------
 
+_DERIVED = {}
+
+
+def _derived(key, src, fn):
+    """fn(src), recomputed only when the cached loader hands back a new object."""
+    hit = _DERIVED.get(key)
+    if hit is not None and hit[0] is src:
+        return hit[1]
+    val = fn(src)
+    _DERIVED[key] = (src, val)
+    return val
+
+
+def _pearl_topics(pearls):
+    out = {}
+    for p in pearls:
+        s = p.get("system")
+        if not (isinstance(s, str) and s.strip()):
+            continue
+        t = str(p.get("subtopic") or "").strip() or s
+        out.setdefault(s, {})
+        out[s][t] = out[s].get(t, 0) + 1
+    return out
+
+
+def _note_index(theory_notes):
+    notes = []
+    for n in theory_notes:
+        md = str(n.get("md") or "")
+        notes.append({
+            "id": n.get("id"), "rel": n.get("rel"), "title": n.get("title"),
+            "system": n.get("system") or "General", "subtopic": n.get("subtopic") or "General",
+            "date_added": n.get("date_added"),
+            "words": len(md.split()),
+            "heads": len(re.findall(r"^#{2,3}\s", md, re.M)),
+        })
+    return notes
+
+
 @app.get("/api/redefined/bootstrap")
 async def redefined_bootstrap(request: Request):
     user = _user_or_401(request)
@@ -179,14 +219,7 @@ async def redefined_bootstrap(request: Request):
 
     articles = _articles() if (features["papers"] or features["guidelines"]) else []
     pearls = legacy.load_pearls() if features["pearls"] else []
-    pearl_topics = {}
-    for p in pearls:
-        s = p.get("system")
-        if not (isinstance(s, str) and s.strip()):
-            continue
-        t = str(p.get("subtopic") or "").strip() or s
-        pearl_topics.setdefault(s, {})
-        pearl_topics[s][t] = pearl_topics[s].get(t, 0) + 1
+    pearl_topics = _derived("pearl_topics", pearls, _pearl_topics) if pearls else {}
     pearl_of_day = None
     if pearls:
         p = pearls[datetime.utcnow().toordinal() % len(pearls)]
@@ -196,18 +229,8 @@ async def redefined_bootstrap(request: Request):
     condensed = legacy.load_condensed_trial_index() if features["condensed_trials"] else []
     theory_on = features["theory"]
     decks = legacy.load_flashcard_decks() if theory_on else []
-    notes = []
-    if theory_on:
-        for n in legacy.load_theory_notes():
-            md = str(n.get("md") or "")
-            notes.append({
-                "id": n.get("id"), "rel": n.get("rel"), "title": n.get("title"),
-                "system": n.get("system") or "General", "subtopic": n.get("subtopic") or "General",
-                "date_added": n.get("date_added"),
-                "words": len(md.split()),
-                "heads": len(re.findall(r"^#{2,3}\s", md, re.M)),
-            })
-    mcqs = _mcq_index(_load_mcq_store()) if theory_on else []
+    notes = _derived("notes", legacy.load_theory_notes(), _note_index) if theory_on else []
+    mcqs = _derived("mcqs", _load_mcq_store(), _mcq_index) if theory_on else []
 
     colors = dict(legacy.SPEC_COLORS)
     colors.update(legacy.ESBICM_SPEC_COLORS)
