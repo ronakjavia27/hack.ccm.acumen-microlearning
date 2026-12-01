@@ -82,7 +82,7 @@ function navMeta(id){
   if(id==='trials')return '<span class="count">'+(D.trials.length+D.condensed.length)+'</span>';
   if(id==='saved'){var k=Object.keys(BM.items||{}).length;return k?'<span class="count">'+k+'</span>':''}
   return ''}
-function curNav(){return S.view==='topic'?'topics':S.view}
+function curNav(){return S.view==='topic'?'topics':S.view==='digest'?'today':S.view==='pending'?'cards':S.view}
 function renderNav(){
   var h='',t='',ev=false;
   NAV.forEach(function(n){
@@ -103,8 +103,9 @@ window.addEventListener('popstate',function(){if(S.view==='topic')saveReading();
 function readURL(){var u=new URL(location);S.view=u.searchParams.get('v')||'today';S.params={};u.searchParams.forEach(function(v,k){if(k!=='v')S.params[k]=v})}
 
 document.addEventListener('click',function(e){
-  var g=e.target.closest('[data-go]');if(g){e.preventDefault();var p={};Object.keys(g.dataset).forEach(function(k){if(/^p[a-z]/.test(k))p[k.slice(1).toLowerCase()]=g.dataset[k]});closeReader();closeDrawer();go(g.dataset.go,p);return}
-  var a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();if(['menu','closeDrawer','theme'].indexOf(a.dataset.act)<0)closeDrawer();ACT[a.dataset.act](a);return}
+  if(acctOpen&&!e.target.closest('#acctMenu')&&!e.target.closest('#avatar'))closeAcct();
+  var g=e.target.closest('[data-go]');if(g){e.preventDefault();var p={};Object.keys(g.dataset).forEach(function(k){if(/^p[a-z]/.test(k))p[k.slice(1).toLowerCase()]=g.dataset[k]});closeReader();closeDrawer();closeAcct();go(g.dataset.go,p);return}
+  var a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();if(['menu','closeDrawer','theme'].indexOf(a.dataset.act)<0){closeDrawer();closeAcct()}ACT[a.dataset.act](a);return}
   var b=e.target.closest('[data-bm]');if(b){var ref=b.dataset.bm,icon=b.classList.contains('save');toggleBM(ref,JSON.parse(b.dataset.meta)).then(function(){var on=!!BM.items[ref];b.classList.toggle(icon?'on':'saved',on);b.innerHTML=ic(on?'i-bmf':'i-bm')+(icon?'':(on?'Saved':'Save'));renderNav()});return}
   var o;
   if((o=e.target.closest('[data-article]'))){openArticle(D.articles.find(function(x){return x.id===o.dataset.article}));return}
@@ -112,6 +113,8 @@ document.addEventListener('click',function(e){
   if((o=e.target.closest('[data-trial]'))){openTrial(o.dataset.trial);return}
   if((o=e.target.closest('[data-cond]'))){var p2=o.dataset.cond.split('|');openCond(p2[0],p2[1]);return}
   if((o=e.target.closest('[data-ref]'))){openRef(o.dataset.ref);return}
+  if((o=e.target.closest('[data-unsave]'))){toggleBM(o.dataset.unsave,{}).then(function(){renderNav();if(S.view==='saved')render()});return}
+  if((o=e.target.closest('[data-dg]'))){openDigest(o.dataset.dg);return}
 });
 var ACT={
   about:function(){modal(md(D.disclaimer)+'<hr>'+md(D.credits),[['Close','']])},
@@ -136,6 +139,7 @@ VIEWS.today=function(){
   var h='<section class="hello"><div><span class="eyebrow">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span>'+
     '<h1>Today</h1><p class="muted" style="margin:8px 0 0">'+(sk?sk+'-day study streak':'No study logged yet today')+'</p></div>'+
     '<div class="week" role="img" aria-label="Study activity over the last 7 days">'+week+'</div></section>';
+  h+=digestCardHTML();
   if(th){
     h+='<section class="actions">';
     if(pick){var p=PR.notes[pick.id]||{};
@@ -301,14 +305,14 @@ VIEWS.cards=function(){
   return h+'</div>'};
 function startCards(decks,mode){
   var q=[],newq=[];decks.forEach(function(d){if(!d)return;d.cards.forEach(function(c){var it={deck:d,card:c};if(mode==='browse')q.push(it);else if(isDue(c.id))q.push(it);else if(!cardState(c.id))newq.push(it)})});
-  if(mode!=='browse')q=shuffle(q).concat(newq.slice(0,Math.max(0,20-Math.min(q.length,20))));
+  if(mode==='due')q=shuffle(q);else if(mode!=='browse')q=shuffle(q).concat(newq.slice(0,Math.max(0,20-Math.min(q.length,20))));
   if(!q.length){toast('Nothing due right now');return}
   closeReader();S.cards.session={mode:mode,queue:q,i:0,flipped:false,done:false,stats:{1:0,2:0,3:0,4:0},n:0};
   if(S.view==='topic')saveReading();S.view='cards';S.params={};setURL('cards');renderNav();render();window.scrollTo(0,0)}
 ACT.reviewAll=function(){startCards(D.decks,'review')};
 ACT.browseDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'browse')};
 function cardStudy(){var Sx=S.cards.session,it=Sx.queue[Sx.i],c=it.card,d=it.deck,st=cardState(c.id),bm='flashcard:'+c.id,on=!!BM.items[bm];
-  var h='<div class="study"><div class="study-head"><button class="btn sm" data-act="endCards">'+ic('i-left')+'Decks</button><div><span class="eyebrow">'+esc(d.specialty)+(Sx.mode==='browse'?' · browse':' · review')+'</span><div class="serif" style="font-size:20px;font-weight:600">'+esc(d.title)+'</div></div>'+
+  var h='<div class="study"><div class="study-head"><button class="btn sm" data-act="endCards">'+ic('i-left')+(Sx.digest?'Digest':'Decks')+'</button><div><span class="eyebrow">'+esc(d.specialty)+(Sx.mode==='browse'?' · browse':' · review')+'</span><div class="serif" style="font-size:20px;font-weight:600">'+esc(d.title)+'</div></div>'+
    '<span class="mono muted" style="margin-left:auto;white-space:nowrap">'+(Sx.i+1)+' / '+Sx.queue.length+'</span><button class="save'+(on?' on':'')+'" data-bm="'+esc(bm)+'" data-meta="'+esc(JSON.stringify({kind:'flashcard',title:c.front||d.title,system:d.specialty,type:'Flashcard',locator:{deck:d.id,card:c.id}}))+'" aria-label="Save card">'+ic(on?'i-bmf':'i-bm')+'</button></div>'+
    '<div class="progress" role="progressbar" aria-valuenow="'+Sx.i+'" aria-valuemax="'+Sx.queue.length+'"><i style="width:'+(Sx.i/Sx.queue.length*100)+'%"></i></div>'+
    '<div class="flip'+(Sx.flipped?' on':'')+'" id="flip" role="button" tabindex="0" aria-label="Flip card"><div class="flip-in">'+
@@ -321,15 +325,15 @@ function cardStudy(){var Sx=S.cards.session,it=Sx.queue[Sx.i],c=it.card,d=it.dec
 function cardSummary(){var Sx=S.cards.session,s=Sx.stats,td=totalDue();
   return '<div class="study"><div class="card summary"><span class="eyebrow">Session complete</span><div class="big">'+Sx.n+'</div><div class="muted">cards '+(Sx.mode==='browse'?'browsed':'reviewed')+'</div>'+
    (Sx.mode==='browse'?'':'<div class="kgrid"><div><b style="color:var(--bad)">'+s[1]+'</b><span>Again</span></div><div><b style="color:var(--warn)">'+s[2]+'</b><span>Hard</span></div><div><b style="color:var(--ok)">'+s[3]+'</b><span>Good</span></div><div><b style="color:var(--info)">'+s[4]+'</b><span>Easy</span></div></div>')+
-   '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn" data-act="endCards">Back to decks</button>'+(td?'<button class="btn primary" data-act="reviewAll">Review '+td+' more due</button>':'<button class="btn primary" data-go="mcq">Try some MCQs</button>')+'</div></div></div>'}
+   '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">'+(Sx.digest?'<button class="btn primary" data-act="endCards">Back to digest</button>':'<button class="btn" data-act="endCards">Back to decks</button>'+(td?'<button class="btn primary" data-act="reviewAll">Review '+td+' more due</button>':'<button class="btn primary" data-go="mcq">Try some MCQs</button>'))+'</div></div></div>'}
 AFTER.cards=function(){var f=$('#flip');if(f){f.onclick=function(){ACT.flip()};mathify(f)}};
 ACT.flip=function(){var Sx=S.cards.session;if(!Sx||Sx.done)return;if(Sx.mode==='browse'){Sx.flipped=!Sx.flipped;$('#flip').classList.toggle('on',Sx.flipped);return}Sx.flipped=!Sx.flipped;render()};
 ACT.rate=function(b){var Sx=S.cards.session,it=Sx.queue[Sx.i],q=typeof b==='number'?b:+b.dataset.q;queue('cards',it.card.id,sm2(cardState(it.card.id),q));Sx.stats[q]++;Sx.n++;bump(1);
   if(q===1&&Sx.queue.filter(function(x){return x.card.id===it.card.id}).length<3)Sx.queue.push(it);
-  Sx.i++;Sx.flipped=false;if(Sx.i>=Sx.queue.length)Sx.done=true;render()};
+  Sx.i++;Sx.flipped=false;if(Sx.i>=Sx.queue.length){Sx.done=true;if(Sx.digest)markDigest('cards')}render()};
 ACT.cnext=function(){var Sx=S.cards.session;Sx.i++;Sx.n++;Sx.flipped=false;if(Sx.i>=Sx.queue.length){Sx.done=true;bump(Sx.n)}render()};
 ACT.cprev=function(){var Sx=S.cards.session;if(Sx.i>0){Sx.i--;Sx.n=Math.max(0,Sx.n-1);Sx.flipped=false;render()}};
-ACT.endCards=function(){S.cards.session=null;renderNav();render()};
+ACT.endCards=function(){var dg=S.cards.session&&S.cards.session.digest;S.cards.session=null;if(dg){go('digest');return}renderNav();render()};
 
 /* ---------------- MCQ ---------------- */
 VIEWS.mcq=function(){var M=S.mcq;if(M.run)return M.run.done?mcqResults():mcqQuestion();
@@ -358,10 +362,10 @@ function pickMcqs(cfg,all){var base=D.mcqs.filter(function(q){return (!cfg.spec|
   if(!a.length&&cfg.filter==='unseen'&&!all)a=base;
   return all?a:shuffle(a).slice(0,cfg.n).map(function(q){return q.id})}
 ACT.mStart=function(){startMcq(pickMcqs(S.mcq.cfg),S.mcq.cfg.mode)};
-function startMcq(ids,mode){if(!ids.length){toast('No questions match');return}mode=mode||'tutor';
+function startMcq(ids,mode,digest){if(!ids.length){toast('No questions match');return}mode=mode||'tutor';
   api('/api/redefined/mcqs?ids='+encodeURIComponent(ids.join(','))).then(function(r){var qs=(r.questions||[]).map(function(q){return Object.assign({},q,{shown:shuffle(q.options||[])})});
     if(!qs.length){toast('Could not load questions');return}
-    closeReader();S.mcq.run={mode:mode,qs:qs,i:0,ans:{},flag:{},done:false,start:Date.now(),limit:mode==='exam'?qs.length*90:0};
+    closeReader();S.mcq.run={mode:mode,qs:qs,i:0,ans:{},flag:{},done:false,start:Date.now(),limit:mode==='exam'?qs.length*90:0};if(digest)S.mcq.run.digest=true;
     if(S.view==='topic')saveReading();S.view='mcq';S.params={};setURL('mcq');renderNav();render();window.scrollTo(0,0);tick()})}
 function tick(){clearInterval(tick._t);var R=S.mcq.run;if(!R||R.mode!=='exam')return;tick._t=setInterval(function(){var R2=S.mcq.run;if(!R2||R2.done){clearInterval(tick._t);return}
   var left=R2.limit-Math.floor((Date.now()-R2.start)/1000),el=$('#timer');if(el){el.textContent=fmtT(left);el.style.color=left<60?'var(--bad)':''}if(left<=0){clearInterval(tick._t);finishMcq()}},1000)}
@@ -399,22 +403,23 @@ ACT.mFlag=function(){var R=S.mcq.run,q=R.qs[R.i];R.flag[q.id]=!R.flag[q.id];rend
 ACT.mFinish=function(){var R=S.mcq.run,un=R.qs.filter(function(q){return R.ans[q.id]==null}).length;
   if(R.mode==='exam'&&un)modal('<h3 style="margin-top:0">Submit with '+un+' unanswered?</h3><p>Unanswered questions count as incorrect.</p>',[['Keep going',''],['Submit',finishMcq]]);else finishMcq()};
 ACT.mQuit=function(){var R=S.mcq.run;if(Object.keys(R.ans).length&&!R.done){modal('<h3 style="margin-top:0">End this set?</h3><p>'+(R.mode==='tutor'?'Answers so far are already saved to your record.':'Your answers will be scored now.')+'</p>',[['Cancel',''],['End set',finishMcq]])}else{clearInterval(tick._t);S.mcq.run=null;render()}};
-function finishMcq(){var R=S.mcq.run;if(!R||R.done)return;clearInterval(tick._t);if(R.mode==='exam')R.qs.forEach(function(q){if(R.ans[q.id]!=null)record(q,R.ans[q.id])});R.done=true;R.secs=Math.floor((Date.now()-R.start)/1000);render();window.scrollTo(0,0)}
+function finishMcq(){var R=S.mcq.run;if(!R||R.done)return;clearInterval(tick._t);if(R.mode==='exam')R.qs.forEach(function(q){if(R.ans[q.id]!=null)record(q,R.ans[q.id])});R.done=true;R.secs=Math.floor((Date.now()-R.start)/1000);if(R.digest)markDigest('mcqs');render();window.scrollTo(0,0)}
 function mcqResults(){var R=S.mcq.run,ok=R.qs.filter(function(q){return R.ans[q.id]===q.answer}).length,pct=Math.round(ok/R.qs.length*100),by={};
   R.qs.forEach(function(q){var k=q.subtopic;by[k]=by[k]||{n:0,c:0};by[k].n++;if(R.ans[q.id]===q.answer)by[k].c++});
   return '<div class="qwrap"><span class="eyebrow">Set complete</span><h1 class="pt">'+(ok+' of '+R.qs.length+' correct')+'</h1>'+
    '<div class="card score"><div class="donut" style="--p:'+pct+'" role="img" aria-label="'+pct+' percent correct"><div><span><b>'+pct+'%</b><small>'+ok+' / '+R.qs.length+'</small></span></div></div><div style="width:100%"><div class="topicbars">'+
    Object.keys(by).map(function(k){var v=by[k];return '<div><span>'+esc(trunc(k,28))+'</span><span class="bar"><i style="width:'+(v.c/v.n*100)+'%;background:'+(v.c/v.n>=.6?'var(--ok)':'var(--bad)')+'"></i></span><span class="mono muted">'+v.c+'/'+v.n+'</span></div>'}).join('')+
    '</div><p class="muted" style="margin:16px 0 0;font-size:14px">'+fmtT(R.secs)+' total · '+R.mode+' mode</p></div></div>'+
-   '<div style="display:flex;gap:10px;margin:18px 0;flex-wrap:wrap"><button class="btn" data-act="mNew">New set</button>'+(ok<R.qs.length?'<button class="btn primary" data-act="mRetry">'+ic('i-shuffle')+'Retry the '+(R.qs.length-ok)+' missed</button>':'')+'</div><h2 class="sec">Review answers</h2><div class="card list">'+
+   '<div style="display:flex;gap:10px;margin:18px 0;flex-wrap:wrap">'+(R.digest?'<button class="btn" data-act="mBackDigest">Back to digest</button>':'<button class="btn" data-act="mNew">New set</button>')+(ok<R.qs.length?'<button class="btn primary" data-act="mRetry">'+ic('i-shuffle')+'Retry the '+(R.qs.length-ok)+' missed</button>':'')+'</div><h2 class="sec">Review answers</h2><div class="card list">'+
    R.qs.map(function(q,i){var a=R.ans[q.id],good=a===q.answer,ans=(q.options||[]).find(function(o){return o.key===q.answer});
      return '<details class="qrev"><summary><span class="tag '+(good?'ok':'bad')+'">'+(i+1)+'</span><span style="flex:1">'+mdi(trunc(q.stem,170))+'</span>'+ic('i-right','color:var(--muted)')+'</summary>'+
       '<div style="margin:10px 0 0 40px"><p style="margin:0 0 6px"><b>Answer:</b> '+mdi(ans?ans.text:q.answer)+'</p><p class="serif" style="margin:0;color:var(--ink-2);line-height:1.6">'+mdi(q.explanation)+'</p></div></details>'}).join('')+'</div></div>'}
 ACT.mNew=function(){S.mcq.run=null;render()};
+ACT.mBackDigest=function(){S.mcq.run=null;go('digest')};
 ACT.mRetry=function(){var R=S.mcq.run;startMcq(R.qs.filter(function(q){return R.ans[q.id]!==q.answer}).map(function(q){return q.id}),'tutor')};
 
 /* ---------------- Pearls ---------------- */
-VIEWS.pearls=function(){var P=S.pearls;if(S.params&&Object.keys(S.params).length){if(S.params.mode)P.mode=S.params.mode==='quick'?'quick':'grid';if(S.params.system!=null){P.system=S.params.system;P.subtopic='';P.items=[];P.qf=null}S.params={}}
+VIEWS.pearls=function(){var P=S.pearls;if(S.params&&Object.keys(S.params).length){if(S.params.mode)P.mode=S.params.mode==='quick'?'quick':'grid';if(S.params.system!=null){P.system=S.params.system;P.subtopic=S.params.subtopic||'';P.items=[];P.qf=null}S.params={}}
   var tops=D.pearl_topics||{},sys={};Object.keys(tops).forEach(function(s){sys[s]=Object.keys(tops[s]).reduce(function(a,k){return a+tops[s][k]},0)});
   var h='<span class="eyebrow">Study</span><h1 class="pt">Clinical pearls</h1><p class="psub">'+Number(D.pearl_count).toLocaleString()+' one-line takeaways. Quick-fire them like flashcards, or browse with recall mode.</p>'+
    '<div class="toolbar"><div class="seg" role="group" aria-label="Mode"><button data-pm="quick" aria-pressed="'+(P.mode==='quick')+'">Quick-fire</button><button data-pm="grid" aria-pressed="'+(P.mode==='grid')+'">Browse</button></div>'+
@@ -434,7 +439,7 @@ AFTER.pearls=function(){var P=S.pearls,t=null;
   if(P.items.length)drawPearls();else loadPearls(true)};
 function pq(extra){var P=S.pearls;return '/api/redefined/pearls?q='+encodeURIComponent(P.q)+'&system='+encodeURIComponent(P.system)+'&subtopic='+encodeURIComponent(P.subtopic)+(extra||'')}
 function loadPearls(reset){var P=S.pearls;if(reset){P.page=1;P.items=[]}api(pq('&limit=36&page='+P.page)).then(function(r){P.items=P.items.concat(r.pearls||[]);P.total=r.total||0;P.pages=r.pages||1;drawPearls()})}
-function pearlSave(p){var ref='pearl:'+p.id,on=!!BM.items[ref];return '<button class="save'+(on?' on':'')+'" data-bm="'+esc(ref)+'" data-meta="'+esc(JSON.stringify({kind:'pearl',title:trunc(p.pearl,120),system:p.system||'',type:p.type||''}))+'" aria-label="Save pearl">'+ic(on?'i-bmf':'i-bm')+'</button>'}
+function pearlSave(p){var ref='pearl:'+p.id,on=!!BM.items[ref];return '<button class="save'+(on?' on':'')+'" data-bm="'+esc(ref)+'" data-meta="'+esc(JSON.stringify({kind:'pearl',title:trunc(p.pearl,600),system:p.system||'',type:p.type||'',locator:{file_name:p.file_name||'',subtopic:p.subtopic||''}}))+'" aria-label="Save pearl">'+ic(on?'i-bmf':'i-bm')+'</button>'}
 function drawPearls(){var P=S.pearls;if(!$('#pGrid'))return;$('#pCount').textContent=P.total.toLocaleString()+' pearls';
   $('#pGrid').innerHTML=P.items.length?P.items.map(function(p){return '<article class="card pearl" style="--c:'+color(p.system)+'"><p>'+mdi(p.pearl)+'</p><div class="src"><span>'+pill(p.system)+'<span style="display:block;margin-top:8px">'+esc(trunc(p.source_paper,110))+'</span></span>'+pearlSave(p)+'</div></article>'}).join(''):'<div class="card empty">No pearls match.</div>';
   $('#pMore').innerHTML=P.page<P.pages?'<button class="btn" id="pMoreBtn">Load more pearls</button>':'';var m=$('#pMoreBtn');if(m)m.onclick=function(){P.page++;loadPearls(false)}}
@@ -484,11 +489,15 @@ function openGuideline(a){if(!a)return;var ref='guideline:'+a.file_name;
 /* ---------------- Saved ---------------- */
 VIEWS.saved=function(){var items=Object.keys(BM.items||{}).map(function(k){return BM.items[k]}).sort(function(a,b){return (b.added_at||'').localeCompare(a.added_at||'')});
   var label={note:'Theory topics',flashcard:'Flashcards',pearl:'Pearls',guideline:'Guidelines',paper:'Papers',trial:'Trials',condensed:'Condensed trials'};
-  var h='<span class="eyebrow">Your library</span><h1 class="pt">Saved</h1><p class="psub">Everything you bookmarked, synced to your account.</p>';
-  if(!items.length)return h+'<div class="card empty">Nothing saved yet. Use the bookmark button on any topic, card, pearl or guideline.</div>';
+  var h='<span class="eyebrow">Your library</span><h1 class="pt">Saved</h1><p class="psub">'+items.length+' item'+(items.length===1?'':'s')+', synced to your account</p>';
+  if(!items.length)return h+'<div class="card empty">Nothing saved yet. Use the bookmark button on any topic, card, pearl, paper or trial</div>';
   Object.keys(label).forEach(function(k){var g=items.filter(function(i){return i.kind===k});if(!g.length)return;
-    h+='<h2 class="sec">'+label[k]+' <span class="mono muted" style="font-size:13px">'+g.length+'</span></h2><div class="card list">'+g.map(function(i){return '<button class="row" style="--c:'+color(i.system)+'" data-ref="'+esc(i.ref)+'"><span class="stripe"></span><span><div class="t">'+esc(i.title)+'</div><div class="m"><span>'+esc(i.system||'')+'</span></div></span><span class="r">'+ic('i-right','color:var(--muted)')+'</span></button>'}).join('')+'</div>'});
+    h+='<h2 class="sec">'+label[k]+' <span class="mono muted" style="font-size:13px">'+g.length+'</span></h2><div class="card list">'+g.map(savedRow).join('')+'</div>'});
   return h};
+AFTER.saved=function(){var ids=Object.keys(BM.items||{}).filter(function(k){return k.indexOf('pearl:')===0&&(BM.items[k].title||'').length<=300}).map(function(k){return k.slice(6)}).slice(0,50);if(!ids.length)return;
+  api('/api/redefined/pearls?limit=50&ids='+encodeURIComponent(ids.join(','))).then(function(r){(r.pearls||[]).forEach(function(p){var b=document.querySelector('.srow [data-ref="'+CSS.escape('pearl:'+p.id)+'"] .t');if(b&&S.view==='saved')b.innerHTML=mdi(p.pearl)})}).catch(function(){})};
+function savedRow(i){return '<div class="srow"><button class="row" style="--c:'+color(i.system)+'" data-ref="'+esc(i.ref)+'"><span class="stripe"></span><span class="rb"><div class="t'+(i.kind==='pearl'?' serif':'')+'">'+esc(i.title)+'</div><div class="m"><span>'+esc(i.system||'')+'</span></div></span><span class="r">'+ic('i-right','color:var(--muted)')+'</span></button>'+
+  '<button class="unsave" data-unsave="'+esc(i.ref)+'" aria-label="Remove from Saved" title="Remove from Saved">'+ic('i-bmf')+'</button></div>'}
 
 /* ---------------- Evidence: papers + trials (secondary) ---------------- */
 function articleRow(a){return '<button class="row" style="--c:'+color(a.system)+'" data-article="'+esc(a.id)+'"><span class="stripe"></span><span class="rb"><div class="t serif clamp">'+esc(a.title)+'</div><div class="m"><span class="tag neu">'+esc(a.type)+'</span><span>'+esc(a.system)+(a.subtopic&&a.subtopic!==a.system?'<span class="x-m"> › '+esc(a.subtopic)+'</span>':'')+'</span><span class="x-m">'+esc(trunc(a.journal,46))+'</span>'+(a.year?'<span>'+esc(a.year)+'</span>':'')+'</div></span><span class="r">'+ic('i-right','color:var(--muted)')+'</span></button>'}
@@ -521,7 +530,7 @@ function trList(){var T=S.trials,cond=T.src==='condensed'&&D.condensed.length,q=
 /* ---------------- Reader (slide-over for guidelines/papers/trials) ---------------- */
 function openReader(top,body){$('#readerTop').innerHTML=top+'<button class="icon-btn" data-act="closeReader" aria-label="Close" style="margin-left:auto">'+ic('i-x')+'</button>';
   $('#readerBody').innerHTML=body;$('#readerBody').scrollTop=0;$('#reader').classList.add('on');$('#scrim').classList.add('on');setTimeout(function(){var b=$('#readerTop [data-act=closeReader]');if(b)b.focus()},50)}
-function closeReader(){$('#reader').classList.remove('on');if(!$('#palette').classList.contains('on')&&!$('#drawer').classList.contains('on'))$('#scrim').classList.remove('on')}
+function closeReader(){var was=$('#reader').classList.contains('on');$('#reader').classList.remove('on');if(was&&(S.view==='saved'||S.view==='digest'))render();if(!$('#palette').classList.contains('on')&&!$('#drawer').classList.contains('on'))$('#scrim').classList.remove('on')}
 function openDrawer(){$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#menuBtn').setAttribute('aria-expanded','true');setTimeout(function(){$('#drawerClose').focus()},30)}
 function closeDrawer(){var d=$('#drawer');if(!d.classList.contains('on'))return;d.classList.remove('on');$('#menuBtn').setAttribute('aria-expanded','false');if(!$('#reader').classList.contains('on')&&!$('#palette').classList.contains('on'))$('#scrim').classList.remove('on')}
 ACT.menu=function(){if($('#drawer').classList.contains('on')){closeDrawer();$('#menuBtn').focus()}else openDrawer()};
@@ -555,7 +564,7 @@ function openRef(ref){var i=ref.indexOf(':'),k=ref.slice(0,i),v=ref.slice(i+1);
   if(k==='deck'){var d=D.decks.find(function(x){return x.id===v});if(d)startCards([d],'review');return}
   if(k==='trial'){openTrial(v);return}
   if(k==='condensed'){var j=v.indexOf(':');openCond(v.slice(0,j),v.slice(j+1));return}
-  if(k==='pearl'){var it=BM.items[ref]||{};openReader('',pill(it.system||'Pearl')+'<h1 class="rt">Saved pearl</h1><div class="prose"><p>'+mdi(it.title)+'</p></div>');return}
+  if(k==='pearl'){openPearl(v,BM.items[ref]);return}
   if(k==='flashcard'){var loc=(BM.items[ref]||{}).locator||{},dk=D.decks.find(function(x){return x.id===loc.deck});if(dk){var c=dk.cards.find(function(x){return x.id===v})||dk.cards[0];closeReader();S.cards.session={mode:'browse',queue:[{deck:dk,card:c}],i:0,flipped:false,done:false,stats:{1:0,2:0,3:0,4:0},n:0};S.view='cards';setURL('cards');renderNav();render()}}}
 
 /* ---------------- Bookmarks ---------------- */
@@ -571,7 +580,7 @@ $('#palInput').addEventListener('input',function(e){clearTimeout(palT);var q=e.t
 function score(h,w){h=norm(h);var s=0;for(var i=0;i<w.length;i++){var k=h.indexOf(w[i]);if(k<0)return 0;s+=k===0?3:1}return s}
 function palSearch(q){var w=norm(q).split(' ').filter(Boolean),G=[];
   var take=function(arr,fn,lim){return arr.map(function(x){return [score(fn(x),w),x]}).filter(function(p){return p[0]}).sort(function(a,b){return b[0]-a[0]}).slice(0,lim).map(function(p){return p[1]})};
-  if(!w.length){G.push({g:'Jump to',items:NAV.filter(function(n){return n.id&&(!n.feat||D.features[n.feat])}).map(function(n){return {t:n.label,s:'',run:function(){go(n.id)}}})})}
+  if(!w.length){G.push({g:'Jump to',items:NAV.filter(function(n){return n.id&&(!n.feat||D.features[n.feat])}).map(function(n){return {t:n.label,s:'',run:function(){go(n.id)}}}).concat(extraJumps())})}
   else{var nt=take(D.notes,function(n){return n.title+' '+n.subtopic+' '+n.system},6);if(nt.length)G.push({g:'Topics',items:nt.map(function(n){return {t:n.title,s:n.system,run:function(){go('topic',{id:n.id})}}})});
     var dk=take(D.decks,function(d){return d.title+' '+d.specialty+' '+(d.subtopics||[]).join(' ')},3);if(dk.length)G.push({g:'Flashcard decks',items:dk.map(function(d){return {t:d.title,s:d.cards.length+' cards',run:function(){startCards([d],'review')}}})});
     var mt={};D.mcqs.forEach(function(x){var k=x.s+'|'+x.t;mt[k]=(mt[k]||0)+1});var mk=take(Object.keys(mt),function(k){return k.replace('|',' ')},3);if(mk.length)G.push({g:'MCQs',items:mk.map(function(k){var p=k.split('|');return {t:p[1],s:mt[k]+' MCQs',run:function(){startMcq(pickMcqs({spec:p[0],topic:p[1],n:20,filter:'all'}),'tutor')}}})});
@@ -589,7 +598,7 @@ document.addEventListener('keydown',function(e){var inF=/INPUT|TEXTAREA|SELECT/.
   if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!inF)){e.preventDefault();openPalette();return}
   if($('#palette').classList.contains('on')){if(e.key==='Escape')closePalette();else if(e.key==='ArrowDown'){e.preventDefault();palSel=Math.min(palSel+1,palItems.length-1);palMark()}else if(e.key==='ArrowUp'){e.preventDefault();palSel=Math.max(palSel-1,0);palMark()}else if(e.key==='Enter'&&palItems[palSel]){var it=palItems[palSel];closePalette();it.run()}return}
   if($('#modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
-  if(e.key==='Escape'){closeReader();closeDrawer();return}
+  if(e.key==='Escape'){closeReader();closeDrawer();closeAcct();return}
   if(inF||e.metaKey||e.ctrlKey||e.altKey||$('#reader').classList.contains('on'))return;
   var C=S.cards.session;
   if(S.view==='cards'&&C&&!C.done){
@@ -611,9 +620,104 @@ function modal(html,buttons){$('#modalBody').innerHTML=html;$('#modalFoot').inne
   $('#modalFoot').onclick=function(e){var b=e.target.closest('[data-mb]');if(!b)return;var fn=buttons[+b.dataset.mb][1];closeModal();if(typeof fn==='function')fn()};setTimeout(function(){var f=$('#modalFoot .primary');if(f)f.focus()},30)}
 function closeModal(){$('#modal').classList.remove('on')}
 function syncTheme(){var dark=document.documentElement.dataset.theme==='dark',b2=$('#themeBtn2');if(b2)b2.innerHTML=ic(dark?'i-sun':'i-moon')+(dark?'Light mode':'Dark mode');$('#themeBtn').innerHTML=ic(dark?'i-sun':'i-moon');$('#themeBtn').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
-function toggleTheme(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hc2-theme',t);syncTheme()}
+function toggleTheme(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hc2-theme',t);syncTheme();if(acctOpen)buildAcct()}
 $('#themeBtn').onclick=toggleTheme;ACT.theme=toggleTheme;
-$('#avatar').onclick=function(){modal('<h2 style="margin-top:0">'+esc(D.user.name)+'</h2><p class="mono muted">'+esc(D.user.email)+'</p><p><a href="'+esc(D.links.subscribe)+'" target="_blank" rel="noopener">Subscribe to the email digest</a> · <a href="'+esc(D.links.unsubscribe)+'" target="_blank" rel="noopener">Unsubscribe</a></p>',D.local_dev?[['Close','']]:[['Sign out',ACT.logout],['Close','']])};
+/* ---------------- Daily digest, pending, pearl reader, account menu ---------------- */
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function seededShuffle(a,seed){var s=hashStr(seed)||1,b=a.slice();for(var i=b.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;var j=Math.floor(s/4294967296*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+var cardIdx=null;
+function cardIndex(){if(!cardIdx){cardIdx={};D.decks.forEach(function(d){d.cards.forEach(function(c){cardIdx[c.id]={deck:d,card:c}})})}return cardIdx}
+function pickDay(list,kind,key){if(!list.length)return null;var l=list.slice().sort(function(a,b){var x=key(a),y=key(b);return x<y?-1:x>y?1:0});return l[hashStr(today()+'|'+kind)%l.length]}
+function digestSave(){var st=S.digest;try{localStorage.setItem('hc2-digest-'+st.day,JSON.stringify({cards:st.cards,mcqs:st.mcqs,done:st.done}))}catch(e){}}
+function digestState(){var day=today();if(S.digest&&S.digest.day===day)return S.digest;
+  var st={cards:null,mcqs:null,done:{}};try{var raw=localStorage.getItem('hc2-digest-'+day);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('hc2-digest-')===0&&k!=='hc2-digest-'+day)localStorage.removeItem(k)})}catch(e){}
+  st.day=day;st.done=st.done||{};
+  st.paper=D.features.papers?pickDay(D.articles.filter(isPaper),'paper',function(a){return a.file_name}):null;
+  var tl=D.features.trials&&D.trials.length?D.trials:(D.features.condensed_trials&&D.condensed.length?D.condensed:[]);
+  st.trial=tl.length?pickDay(tl,'trial',function(t){return t.slug||t.name}):null;st.trialCond=!!(tl.length&&tl===D.condensed);
+  st.guideline=D.features.guidelines?pickDay(D.articles.filter(isGuideline),'guideline',function(a){return a.file_name}):null;
+  S.digest=st;
+  if(D.features.theory){
+    if(!st.cards){var all=Object.keys(cardIndex()),due=all.filter(isDue),neu=all.filter(function(id){return !cardState(id)}),rest=all.filter(function(id){return cardState(id)&&!isDue(id)});
+      st.cards=seededShuffle(due,day+'cd').concat(seededShuffle(neu,day+'cn'),seededShuffle(rest,day+'cr')).slice(0,5)}
+    if(!st.mcqs){var ids=D.mcqs.map(function(q){return q.id}),unseen=ids.filter(function(i){return !PR.mcq[i]}),wrong=ids.filter(function(i){return PR.mcq[i]&&PR.mcq[i].a===0}),rest2=ids.filter(function(i){return PR.mcq[i]&&PR.mcq[i].a!==0});
+      st.mcqs=seededShuffle(unseen,day+'mu').concat(seededShuffle(wrong,day+'mw'),seededShuffle(rest2,day+'mr')).slice(0,5)}}
+  digestSave();return st}
+function digestItems(){var st=digestState(),o=[];
+  if(st.paper)o.push({kind:'paper'});if(st.trial)o.push({kind:'trial'});if(st.guideline)o.push({kind:'guideline'});
+  if(st.cards&&st.cards.filter(function(id){return cardIndex()[id]}).length)o.push({kind:'cards'});
+  if(st.mcqs&&st.mcqs.length)o.push({kind:'mcqs'});return o}
+function digestDone(){var it=digestItems(),st=digestState();return it.filter(function(k){return st.done[k.kind]}).length}
+function markDigest(kind){var st=digestState();if(st.done[kind])return;st.done[kind]=1;digestSave();if(kind==='paper'||kind==='trial'||kind==='guideline')bump(1)}
+function digestCardHTML(){var it=digestItems();if(!it.length)return '';var st=digestState();
+  return '<button class="card digest" data-go="digest"><span class="dg-t"><span class="dg-h">Daily digest</span><span class="muted">'+it.length+' items · '+digestDone()+' of '+it.length+' done</span></span>'+
+    '<span class="dg-dots" aria-hidden="true">'+it.map(function(k){return '<i class="'+(st.done[k.kind]?'on':'')+'"></i>'}).join('')+'</span>'+ic('i-arrow','color:var(--accent)')+'</button>'}
+function dgTop(label,st,kind){return '<span class="dg-top"><span class="lb">'+label+'</span>'+(st.done[kind]?'<span class="dn" title="Done">'+ic('i-check')+'</span>':'')+'</span>'}
+function digestCard(kind,st){
+  if(kind==='paper'){var a=st.paper;return '<button class="card dg-item" data-dg="paper">'+dgTop('Paper of the day',st,'paper')+'<span class="tt serif">'+esc(a.title)+'</span><span class="m"><span class="tag neu">'+esc(a.type)+'</span><span>'+esc(a.system)+'</span>'+(a.year?'<span>'+esc(a.year)+'</span>':'')+'</span></button>'}
+  if(kind==='trial'){var t=st.trial,sp=st.trialCond?t.system:t.specialty;return '<button class="card dg-item" data-dg="trial">'+dgTop('Trial of the day',st,'trial')+'<span class="tt">'+esc(t.trial_name)+'</span>'+(t.one_liner?'<span class="one">'+esc(t.one_liner)+'</span>':'')+'<span class="m"><span class="tag '+resTag(t.result_category)+'">'+esc(t.result_category||'—')+'</span><span>'+esc(sp||'')+'</span>'+(t.year?'<span>'+t.year+'</span>':'')+'</span></button>'}
+  if(kind==='guideline'){var g=st.guideline;return '<button class="card dg-item" data-dg="guideline">'+dgTop('Guideline of the day',st,'guideline')+'<span class="tt serif">'+esc(g.title)+'</span><span class="m"><span>'+esc(g.system)+'</span>'+(g.year?'<span>'+esc(g.year)+'</span>':'')+'</span></button>'}
+  if(kind==='cards'){var ids=st.cards.filter(function(id){return cardIndex()[id]}),due=ids.filter(isDue).length,neu=ids.filter(function(i){return !cardState(i)}).length;return '<button class="card dg-item" data-dg="cards">'+dgTop('Flashcards',st,'cards')+'<span class="tt">'+ids.length+' cards to review</span><span class="m"><span>'+due+' due</span><span>'+neu+' new</span></span></button>'}
+  var n=st.mcqs.length,un=st.mcqs.filter(function(i){return !PR.mcq[i]}).length;return '<button class="card dg-item" data-dg="mcqs">'+dgTop('MCQs',st,'mcqs')+'<span class="tt">'+n+' questions</span><span class="m"><span>'+un+' unseen</span><span>Tutor mode</span></span></button>'}
+VIEWS.digest=function(){var it=digestItems(),st=digestState(),done=digestDone();
+  var h='<span class="eyebrow">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span><h1 class="pt">Daily digest</h1><p class="psub">'+(it.length?done+' of '+it.length+' done':'Nothing to show yet')+'</p>';
+  if(!it.length)return h+'<div class="card empty">The digest fills in once papers, trials, guidelines or theory are available</div>';
+  return h+'<div class="dgrid">'+it.map(function(k){return digestCard(k.kind,st)}).join('')+'</div>'};
+function openDigest(kind){var st=digestState();
+  if(kind==='paper'){markDigest('paper');openArticle(st.paper)}
+  else if(kind==='trial'){markDigest('trial');if(st.trialCond)openCond(st.trial.system,st.trial.name);else openTrial(st.trial.slug)}
+  else if(kind==='guideline'){markDigest('guideline');openGuideline(st.guideline)}
+  else if(kind==='cards')startCardSet(st.cards,true);
+  else if(kind==='mcqs')startMcq(st.mcqs,'tutor',true)}
+function startCardSet(ids,digest){var q=ids.map(function(id){return cardIndex()[id]}).filter(Boolean);if(!q.length){toast('No cards available');return}
+  closeReader();S.cards.session={mode:'review',queue:q,i:0,flipped:false,done:false,stats:{1:0,2:0,3:0,4:0},n:0,digest:!!digest};
+  if(S.view==='topic')saveReading();S.view='cards';S.params={};setURL('cards');renderNav();render();window.scrollTo(0,0)}
+
+function wrongMcqIds(){return D.mcqs.filter(function(q){var p=PR.mcq[q.id];return p&&p.a===0}).map(function(q){return q.id})}
+function pendingCount(){return D.features.theory?totalDue()+wrongMcqIds().length:0}
+VIEWS.pending=function(){var due=totalDue(),wrong=wrongMcqIds(),decks=D.decks.map(function(d){return [d,deckStats(d).due]}).filter(function(x){return x[1]}).sort(function(a,b){return b[1]-a[1]});
+  return '<span class="eyebrow">Study</span><h1 class="pt">Pending repetition</h1><p class="psub">Cards scheduled for review and questions you answered incorrectly</p>'+
+    '<div class="pgrid"><section class="card pcard"><span class="lb">Flashcards due</span><span class="big">'+due+'</span>'+
+    (decks.length?'<div class="plist">'+decks.slice(0,8).map(function(x){return '<button class="prow" data-act="reviewDeck" data-deck="'+esc(x[0].id)+'"><span>'+esc(x[0].title)+'</span><span class="mono muted">'+x[1]+' due</span></button>'}).join('')+'</div><button class="btn primary" data-act="reviewDue">Start review</button>':'<p class="muted">Nothing due</p>')+'</section>'+
+    '<section class="card pcard"><span class="lb">MCQs to revisit</span><span class="big">'+wrong.length+'</span>'+(wrong.length?'<p class="muted">Answered incorrectly</p><button class="btn primary" data-act="retryWrong">Retry '+Math.min(20,wrong.length)+'</button>':'<p class="muted">Nothing to revisit</p>')+'</section></div>'};
+ACT.reviewDue=function(){startCards(D.decks,'due')};
+ACT.reviewDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'due')};
+ACT.retryWrong=function(){startMcq(shuffle(wrongMcqIds()).slice(0,20),'tutor')};
+function extraJumps(){var o=[];if(digestItems().length)o.push({t:'Daily digest',s:'',run:function(){go('digest')}});if(D.features.theory)o.push({t:'Pending repetition',s:'',run:function(){go('pending')}});return o}
+
+var artStem=null;
+function stemOf(f){return String(f||'').replace(/\.[A-Za-z0-9]+$/,'')}
+function pearlArticle(p){if(!artStem){artStem={};D.articles.forEach(function(a){artStem[stemOf(a.file_name)]=a})}return artStem[stemOf(p.file_name)]||null}
+function pearlNote(p){return D.notes.find(function(n){return n.system===p.system&&n.subtopic===p.subtopic})||null}
+function openPearl(id,saved){openReader('','<div class="empty">Loading…</div>');
+  api('/api/redefined/pearls?ids='+encodeURIComponent(id)+'&limit=1').then(function(r){var p=(r.pearls||[])[0],loc=(saved&&saved.locator)||{};
+    if(!p&&saved)p={id:id,pearl:saved.title,system:saved.system,subtopic:loc.subtopic||'',source_paper:'',type:saved.type,file_name:loc.file_name||''};
+    if(!p){$('#readerBody').innerHTML='<div class="card empty">Pearl not found</div>';return}
+    renderPearl(p)})}
+function renderPearl(p){var ref='pearl:'+p.id,art=pearlArticle(p),note=pearlNote(p),
+    meta={kind:'pearl',title:trunc(p.pearl,600),system:p.system||'',type:p.type||'',locator:{file_name:p.file_name||'',subtopic:p.subtopic||''}},acts='';
+  setReaderTop(bmBtn(ref,meta));
+  if(art)acts+='<button class="btn" data-article="'+esc(art.id)+'">'+ic(isGuideline(art)?'i-guide':'i-paper')+'Open source '+(isGuideline(art)?'guideline':'paper')+'</button>';
+  else if(p.doi)acts+='<a class="btn" href="'+esc(doi(p.doi))+'" target="_blank" rel="noopener">'+ic('i-ext')+'Source (DOI)</a>';
+  if(note)acts+='<button class="btn" data-go="topic" data-pid="'+esc(note.id)+'">'+ic('i-book')+'Open topic</button>';
+  acts+='<button class="btn" data-go="pearls" data-pmode="quick" data-psystem="'+esc(p.system||'')+'" data-psubtopic="'+esc(p.subtopic||'')+'">'+ic('i-bolt')+'More pearls</button>';
+  $('#readerBody').innerHTML=pill(p.system||'Pearl',p.subtopic&&p.subtopic!==p.system?p.subtopic:'')+'<blockquote class="pq">'+mdi(p.pearl)+'</blockquote>'+(p.source_paper?'<p class="psrc">'+esc(p.source_paper)+'</p>':'')+'<div class="ractions">'+acts+'</div>'}
+
+var acctOpen=false;
+function buildAcct(){var dark=document.documentElement.dataset.theme==='dark',it=[],di=digestItems(),pc=pendingCount();
+  if(di.length)it.push('<button class="acct-item" role="menuitem" data-go="digest">'+ic('i-cal')+'<span>Daily digest</span><span class="n">'+digestDone()+' of '+di.length+'</span></button>');
+  if(D.features.bookmarks)it.push('<button class="acct-item" role="menuitem" data-go="saved">'+ic('i-bm')+'<span>Saved</span><span class="n">'+Object.keys(BM.items||{}).length+'</span></button>');
+  if(D.features.theory)it.push('<button class="acct-item" role="menuitem" data-go="pending">'+ic('i-repeat')+'<span>Pending repetition</span><span class="n'+(pc?' hot':'')+'">'+pc+'</span></button>');
+  it.push('<button class="acct-item" role="menuitem" data-act="theme">'+ic(dark?'i-sun':'i-moon')+'<span>'+(dark?'Light mode':'Dark mode')+'</span></button>');
+  $('#acctMenu').innerHTML='<div class="acct-head"><b>'+esc(D.user.name)+'</b><span class="mono">'+esc(D.user.email)+'</span></div>'+it.join('')+'<div class="acct-sep"></div>'+
+    '<a class="acct-item" role="menuitem" href="'+esc(D.links.subscribe)+'" target="_blank" rel="noopener">'+ic('i-msg')+'<span>Subscribe to email digest</span></a>'+
+    '<a class="acct-item" role="menuitem" href="'+esc(D.links.unsubscribe)+'" target="_blank" rel="noopener">'+ic('i-ext')+'<span>Unsubscribe</span></a>'+
+    (D.local_dev?'':'<button class="acct-item" role="menuitem" data-act="logout">'+ic('i-logout')+'<span>Sign out</span></button>')}
+function toggleAcct(){if(acctOpen){closeAcct();return}closeDrawer();buildAcct();$('#acctMenu').classList.add('on');acctOpen=true;$('#avatar').setAttribute('aria-expanded','true')}
+function closeAcct(){if(!acctOpen)return;$('#acctMenu').classList.remove('on');acctOpen=false;$('#avatar').setAttribute('aria-expanded','false')}
+$('#avatar').onclick=function(e){e.stopPropagation();toggleAcct()};
+
 syncTheme();
 Promise.all([api('/api/redefined/bootstrap'),api('/api/redefined/progress').catch(function(){return null})]).then(function(r){
   D=r[0];if(r[1])PR=Object.assign(PR,r[1]);

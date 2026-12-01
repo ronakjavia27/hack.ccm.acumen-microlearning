@@ -163,7 +163,7 @@ def _bookmark_item(body, existing=None):
         item.update({
             "ref": ref,
             "kind": kind,
-            "title": str(body.get("title", ""))[:300] or ref,
+            "title": str(body.get("title", ""))[:600] or ref,
             "system": str(body.get("system", ""))[:80],
             "type": str(body.get("type", ""))[:40],
             "locator": body.get("locator") if isinstance(body.get("locator"), dict) else {},
@@ -172,7 +172,7 @@ def _bookmark_item(body, existing=None):
     else:
         item["ref"] = ref
         if body.get("title"):
-            item["title"] = str(body["title"])[:300]
+            item["title"] = str(body["title"])[:600]
         if body.get("system") is not None:
             item["system"] = str(body["system"])[:80]
         if body.get("type") is not None:

@@ -380,20 +380,23 @@ async def redefined_guideline(request: Request, file_name: str, system: str = ""
 
 @app.get("/api/redefined/pearls")
 async def redefined_pearls(request: Request, q: str = "", system: str = "", subtopic: str = "",
-                           page: int = 1, limit: int = 36, shuffle: int = 0):
+                           page: int = 1, limit: int = 36, shuffle: int = 0, ids: str = ""):
     user = _user_or_401(request)
     _require(user, "pearls")
     ql = q.lower().strip()
     st = subtopic.lower().strip()
     rows = []
+    want = {i for i in ids.split(",")[:50] if i}
     for p in legacy.load_pearls():
+        if want and str(p.get("id")) not in want:
+            continue
         if system and p.get("system") != system:
             continue
         if st and st != str(p.get("subtopic") or p.get("system") or "").lower().strip():
             continue
         if ql and ql not in (str(p.get("pearl", "")) + " " + str(p.get("source_paper", ""))).lower():
             continue
-        rows.append({k: p.get(k) for k in ("id", "pearl", "system", "subtopic", "source_paper", "type", "doi")})
+        rows.append({k: p.get(k) for k in ("id", "pearl", "system", "subtopic", "source_paper", "type", "doi", "file_name")})
     if shuffle:
         random.Random(shuffle).shuffle(rows)
     limit = max(1, min(limit, 200))
@@ -558,6 +561,8 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
 <symbol id="i-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M9 12h12M9 19h12M5 8v11M5 12h2M5 19h2"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 </defs></svg>
 
@@ -582,7 +587,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
       <div class="top-actions">
         <div class="streak" id="streak" title="Study streak"><svg class="i"><use href="#i-flame"/></svg><b id="streakN">0</b><span>day streak</span></div>
         <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button>
-        <button class="avatar" id="avatar" aria-label="Account">?</button>
+        <button class="avatar" id="avatar" aria-label="Account" aria-haspopup="menu" aria-expanded="false">?</button>
       </div>
     </header>
     <main class="content" id="view" tabindex="-1"></main>
@@ -614,6 +619,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
   <div class="pal-foot"><span>↑↓ move</span><span>↵ open</span><span>/ or Ctrl K anywhere</span></div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card"><div class="mb prose" id="modalBody"></div><div class="mf" id="modalFoot"></div></div></div>
+<div class="acct" id="acctMenu" role="menu" aria-label="Account"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="/assets/redefined.js?v=__JS_V__"></script>
