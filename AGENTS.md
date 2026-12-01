@@ -9,7 +9,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | File | Purpose |
 |------|---------|
 | `revamped_webapp.py` | THE public knowledge portal (serves `/`, auth-gated) — single FastAPI app, JS/CSS inline in one giant HTML f-string |
-| `redefined_ui.py` | **Theory-first portal (live UI)** — imports `revamped_webapp` read-only, reuses all its routes, serves the new SPA at `/` (old UI at `/classic`). Study: Today, Topics (theory hubs), Flashcards (SM-2), MCQs (tutor/exam), Pearls; Reference: Guidelines; Evidence: Papers, Trials. Adds `/api/redefined/*` (bootstrap, note, related, guideline, pearls, mcqs, progress). `theory` is on by default for non-admins here unless an admin explicitly turns it off. |
+| `redefined_ui.py` | **Theory-first portal (live UI)** — imports `revamped_webapp` read-only, reuses all its routes, serves the new SPA at `/`. Study: Today, Topics (theory hubs), Flashcards (SM-2), MCQs (tutor/exam), Pearls; Reference: Guidelines; Evidence: Papers, Trials. Adds `/api/redefined/*` (bootstrap, note, related, guideline, pearls, mcqs, progress). `theory` is on by default for non-admins here unless an admin explicitly turns it off. |
 | `webapp_redefined.py` | **Vercel entrypoint** (see `vercel.json`) — imports `webapp_google` first (Google OAuth routes + landing), then `redefined_ui`; `app = redefined_ui.app` |
 | `webapp_google.py` | Wraps `revamped_webapp` and adds the Google OAuth landing page + `/api/auth/google*` routes (imported by `webapp_redefined.py`) |
 | `ingest_watcher.py` | **Drop-folder pipeline**: watches `DROP_FOLDER` (.env) for `.md` theory notes → place+classify → flashcards → pearls → MCQs → linker → one batched git push (see section below) |
@@ -113,7 +113,7 @@ python maintainer.py                   # Health report
 python dashboard_app.py                # Admin console → http://localhost:8878/console
 python revamped_webapp.py               # Local: serves at http://localhost:8000 (see note below)
 # Run locally with: uvicorn revamped_webapp:app --port 8000  (no __main__ block).
-uvicorn redefined_ui:app --port 8000   # New theory-first portal (old UI at /classic)
+uvicorn redefined_ui:app --port 8000   # New theory-first portal
 uvicorn webapp_redefined:app --port 8000  # Same as production: redefined UI + Google OAuth landing
 python ingest_watcher.py               # Watch DROP_FOLDER: drop a .md -> theory, flashcards, pearls, MCQs -> git push
 python mcq_generator.py                # Generate MCQs for new/changed theory notes + guidelines
@@ -407,7 +407,7 @@ PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4
 ```
 
 ## Vercel Deployment
-- Entrypoint: `webapp_redefined.py` (see `vercel.json`) — imports `webapp_google` (Google OAuth landing + routes on `revamped_webapp.app`), then `redefined_ui` (copies those routes, serves the theory-first UI at `/`, old UI at `/classic`). Import order matters: `redefined_ui` copies routes at import time.
+- Entrypoint: `webapp_redefined.py` (see `vercel.json`) — imports `webapp_google` (Google OAuth landing + routes on `revamped_webapp.app`), then `redefined_ui` (copies those routes, serves the theory-first UI at `/`). Import order matters: `redefined_ui` copies routes at import time.
 - Rollback to the old UI: point `vercel.json` back at `webapp_google.py`
 - URL: `hack-ccm-acumen-microlearning.vercel.app`
 - Serves the public knowledge portal with papers, guidelines, pearls, and trials views

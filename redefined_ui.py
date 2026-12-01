@@ -7,7 +7,6 @@ it defines (auth, bookmarks, summaries, trials, print export, admin), and
 serves a study-first single-page UI at `/`.
 
     uvicorn redefined_ui:app --port 8000      # new UI at  /
-                                              # old UI at  /classic
 
 Focus: Theory topics -> Flashcards (spaced repetition) -> MCQs -> Pearls ->
 Guidelines. Papers and trials live in a secondary "Evidence" group.
@@ -48,7 +47,7 @@ import revamped_webapp as legacy
 
 app = FastAPI(title="hack.CCM — redefined UI")
 
-# Re-use every legacy route except the old home page, which moves to /classic.
+# Re-use every legacy route except the old home page (the old UI was removed).
 for _route in legacy.app.router.routes:
     if getattr(_route, "path", None) == "/":
         continue
@@ -58,12 +57,6 @@ MCQ_DIR = os.getenv("MCQ_DIR", os.path.join(legacy.OUTPUT_DIR, "mcqs"))
 PROGRESS_KEY = "progress"
 PROGRESS_LIMITS = {"cards": 20000, "mcq": 20000, "notes": 3000}
 ACTIVITY_DAYS = 400
-
-
-@app.get("/classic", response_class=HTMLResponse)
-async def classic_ui(request: Request):
-    """The previous portal, unchanged."""
-    return await legacy.render_dashboard(request, Response())
 
 
 # ---------------------------------------------------------------------------
@@ -959,7 +952,6 @@ details.full summary{cursor:pointer;min-height:48px;display:flex;align-items:cen
     <div class="rail-foot">
       <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About &amp; credits</button>
       <button class="nav-btn" data-act="feedback"><svg class="i"><use href="#i-msg"/></svg>Send feedback</button>
-      <button class="nav-btn" data-act="classic"><svg class="i"><use href="#i-left"/></svg>Classic view</button>
       <button class="nav-btn" data-act="logout" id="logoutBtn"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
     </div>
   </aside>
@@ -1109,7 +1101,6 @@ document.addEventListener('click',function(e){
 var ACT={
   about:function(){modal(md(D.disclaimer)+'<hr>'+md(D.credits),[['Close','']])},
   feedback:function(){window.open(D.links.feedback,'_blank','noopener')},
-  classic:function(){location.href='/classic'},
   logout:function(){flush();fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(function(){location.href='/'})},
   palette:function(){openPalette()},
   closeReader:function(){closeReader()}
