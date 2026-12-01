@@ -259,13 +259,13 @@ main_app.py
     HTML portal. Reads from sent_summaries.json + pearls.json. Features:
     specialty/article-type filtering, search, feedback/subscribe forms.
   - Deployment: Deleted. revamped_webapp.py (via webapp_google.py) is the Vercel entrypoint.
-  - Usage: uvicorn revamped_webapp:app  OR  vercel dev
+  - Usage: uvicorn redefined_ui:app  OR  vercel dev
 
 revamped_webapp.py
   - Purpose: Refactored version of the FastAPI microlearning portal. Reads
     JSON data sources (sent_summaries.json + pearls.json) with improved
     data loading and HTML rendering.
-  - Usage: uvicorn revamped_webapp:app
+  - Usage: uvicorn redefined_ui:app
 
 web_app.py
   - Purpose: Earlier FastAPI web portal version. Reads from Excel tracker
