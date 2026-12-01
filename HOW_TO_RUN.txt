@@ -169,7 +169,7 @@ MODES:
   (no args)    Same as --mode all (git sync)
   --mode all           Git add -A, commit, push (DEFAULT)
   --mode data          Git all files EXCEPT web app files
-  --mode web           Git ONLY web app files (revamped_webapp.py + webapp_google.py + vercel.json)
+  --mode web           Git ONLY web app files (WEB_APP_FILES in acumen_core/config.py)
   --mode pearls        Git ONLY pearls.json + sent_summaries.json
   --mode email         Send pending emails to subscribers
   --mode subscribers   Sync Google Sheets -> emails.csv

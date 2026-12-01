@@ -17,6 +17,11 @@ PROJECT_DIR = _PROJECT_DIR
 BASE_INPUT_DIR = os.path.join(PROJECT_DIR, "input_pdfs")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "output_files")
 PORTAL_STATIC_DIR = os.path.join(PROJECT_DIR, "portal_static")   # portal page CSS/JS served at /assets/
+# Files that make up the deployed portal (relative to PROJECT_DIR); syncer.py --mode web stages only these.
+WEB_APP_FILES = [
+    "webapp_redefined.py", "webapp_google.py", "redefined_ui.py", "revamped_webapp.py",
+    "portal", "portal_static", "vercel.json", ".vercelignore", "requirements.txt",
+]
 QUARANTINE_BASE = os.path.join(PROJECT_DIR, "quarantine")
 
 SUB_DIRS = {
@@ -189,6 +194,7 @@ MAX_TOKENS_QUESTION = 256
 # TRIAL CONDENSATION
 # =====================================================================
 CONDENSED_TRIALS_DIR = os.path.join(PROJECT_DIR, "output_files", "trials_database_condensed")
+ESBICM_TRIALS_INDEX_FILE = os.path.join(OUTPUT_DIR, "esbicm_trials", "esbicm_trials_index.json")  # portal ESBICM trial index
 CONDENSATION_PROGRESS_FILE = os.path.join(PROJECT_DIR, "trial_condensation_progress.json")
 CONDENSATION_PROMPT_FILE = os.path.join(PROJECT_DIR, "trial_condensation_prompt.md")
 TRIALS_DATABASE_DIR = os.path.join(PROJECT_DIR, "trials_database")

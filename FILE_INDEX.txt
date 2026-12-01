@@ -265,10 +265,14 @@ main_app.py
   - Usage: uvicorn redefined_ui:app  OR  vercel dev
 
 revamped_webapp.py
-  - Purpose: Refactored version of the FastAPI microlearning portal. Reads
-    JSON data sources (sent_summaries.json + pearls.json) with improved
-    data loading and HTML rendering.
+  - Purpose: Portal backend app shell. Builds the FastAPI app from portal/,
+    keeps LANDING_HTML + the sign-in "/" route, re-exports portal.* names.
   - Usage: uvicorn redefined_ui:app
+
+portal/ (settings.py, auth.py, loaders.py, bookmarks.py, content.py, render.py)
+  - Purpose: Portal backend code split out of revamped_webapp.py: texts and
+    paths, auth + admin routes, cached data loaders, bookmarks, content
+    routes (summaries, print, search, pearls, trials), rendering helpers.
 
 web_app.py
   - Purpose: Earlier FastAPI web portal version. Reads from Excel tracker

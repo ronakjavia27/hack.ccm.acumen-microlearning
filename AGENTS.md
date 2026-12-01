@@ -8,7 +8,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 ### Root Entry Points
 | File | Purpose |
 |------|---------|
-| `revamped_webapp.py` | Portal backend module (auth, KV, bookmarks, summaries, trials, theory/flashcard loaders, admin, `/api/*` routes). No longer serves the study UI: its `/` is the sign-in landing only; the UI lives in `redefined_ui.py`. |
+| `revamped_webapp.py` | Portal backend app shell (130 lines): builds the FastAPI `app` from the `portal/` package, holds `LANDING_HTML` (replaced by `webapp_google` at import) and the sign-in `/` route, and re-exports every `portal.*` name so `revamped_webapp.X` / `legacy.X` keep working. The study UI lives in `redefined_ui.py`. |
 | `redefined_ui.py` | **Theory-first portal (live UI)** — imports `revamped_webapp` read-only, reuses all its routes, serves the new SPA at `/`. Study: Today, Topics (theory hubs), Flashcards (SM-2), MCQs (tutor/exam), Pearls; Reference: Guidelines; Evidence: Papers, Trials. Adds `/api/redefined/*` (bootstrap, note, related, guideline, pearls, mcqs, progress). `theory` is on by default for non-admins here unless an admin explicitly turns it off. |
 | `webapp_redefined.py` | **Vercel entrypoint** (see `vercel.json`) — imports `webapp_google` first (Google OAuth routes + landing), then `redefined_ui`; `app = redefined_ui.app` |
 | `webapp_google.py` | Wraps `revamped_webapp` and adds the Google OAuth landing page + `/api/auth/google*` routes (imported by `webapp_redefined.py`) |
@@ -27,6 +27,18 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `generate_preview.py` | Preview generation helper |
 | `scrape_foundational_trials.py` | Web-scrapes trial data |
 | `backfill_markdown.py` | Backfill markdown rendering for old summaries |
+
+### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
+| File | Purpose |
+|------|---------|
+| `settings.py` | Form links, disclaimer / credits / trial-disclaimer texts, colour maps, data paths (imported from `acumen_core/config.py`) |
+| `auth.py` | Password hashing, sessions, local-dev auto-login, `FEATURE_FLAGS` + feature checks, per-user KV data; routes `/api/signup`, `/api/login`, `/api/logout`, `/api/me`, `/api/debug`, `/api/admin/users*` |
+| `loaders.py` | `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_condensed_trial`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` + `_cached_loader` |
+| `bookmarks.py` | `/api/bookmarks*` (items + folders, KV `user:{email}:bookmarks`) |
+| `content.py` | `/api/summary`, `/export/print`, `/api/search`, `/api/pearls`, `/api/trials*`, `/api/trial/{slug}`, `/api/condensed-trial*`, `/favicon.ico` |
+| `render.py` | `format_new_schema_as_markdown`, `render_printable`, `extract_search_text`, `extract_metadata` |
+
+Routers are attached by appending `router.routes` to `app.router.routes` (not `include_router`), because `redefined_ui` copies routes one by one and filters on `route.path`. Module dependency order: `settings` → `auth`, `loaders`, `render` → `bookmarks`, `content`; never import `revamped_webapp` from inside `portal/`.
 
 ### Core Library: `acumen_core/`
 | File | Purpose |
@@ -222,7 +234,7 @@ INGEST_AUTO_PUSH        # 1 (default) | 0 = process but never push
 ```
 --mode all              Git add -A, commit, push (default)
 --mode data             Git all except web app files
---mode web              Git web app files only (revamped_webapp.py + webapp_google.py + vercel.json)
+--mode web              Git web app files only (`WEB_APP_FILES` in acumen_core/config.py: portal code, portal/, portal_static/, vercel.json, .vercelignore, requirements.txt)
 --mode pearls           Git pearls.json + sent_summaries.json
 --mode email            Dispatch pending emails
 --mode subscribers      Sync Google Sheets → emails.csv
@@ -408,7 +420,7 @@ PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4
 
 ## Vercel Deployment
 - Entrypoint: `webapp_redefined.py` (see `vercel.json`) — imports `webapp_google` (Google OAuth landing + routes on `revamped_webapp.app`), then `redefined_ui` (copies those routes, serves the theory-first UI at `/`). Import order matters: `redefined_ui` copies routes at import time.
-- Loader cache: `revamped_webapp._cached_loader` keeps `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` (and `redefined_ui._load_mcq_store`) in memory. On Vercel (`VERCEL` set, read-only FS) results live for the instance; locally they reload when any read file's mtime/size changes. Returned objects are shared — never mutate them; `fn.uncached()` bypasses the cache.
+- Loader cache: `portal.loaders._cached_loader` (re-exported as `revamped_webapp._cached_loader`) keeps `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` (and `redefined_ui._load_mcq_store`) in memory. On Vercel (`VERCEL` set, read-only FS) results live for the instance; locally they reload when any read file's mtime/size changes. Returned objects are shared — never mutate them; `fn.uncached()` bypasses the cache.
 - HTTP caching: `redefined_ui._RevalidateMiddleware` adds a weak `ETag` + `Cache-Control: private, no-cache` + `Vary: Cookie` to every 200 GET response (304 on matching `If-None-Match`). It skips responses that set cookies or already set `Cache-Control`. Never send `public`/`s-maxage` on authenticated responses — Vercel's edge would share them across users.
 - Page assets: the SPA's CSS/JS live in `portal_static/redefined.css` and `portal_static/redefined.js` (`PORTAL_STATIC_DIR` in `acumen_core/config.py`), loaded into memory at import and served by `redefined_ui` at `GET /assets/{name}?v=<sha256[:12]>`. With the matching `v` they are sent `public, max-age=31536000, s-maxage=31536000, immutable`; `PAGE_HTML` is the 11 KB shell with the hashes substituted. Edit the JS/CSS in those files, not in `redefined_ui.py`. The tiny theme script stays inline in `<head>` to avoid a flash of the wrong theme.
 - Rollback to the old UI: point `vercel.json` back at `webapp_google.py`
