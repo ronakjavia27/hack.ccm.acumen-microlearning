@@ -90,6 +90,12 @@ Dockerfile
 requirements.txt
   - Purpose: Python pip dependencies for the project.
 
+requirements-pipeline.txt
+  - Purpose: Full pip dependencies for local pipelines/console (requirements.txt is the slim Vercel set).
+
+.vercelignore
+  - Purpose: Excludes backups, logs, console and pipeline data from the Vercel bundle.
+
 .env (not committed / ignored)
   - Purpose: Stores API keys (TOGETHER_API_KEY, PRIMARY_GEMINI_API_KEY,
     BACKUP_GEMINI_API_KEY, GMAIL credentials, etc.). Loaded by dotenv.

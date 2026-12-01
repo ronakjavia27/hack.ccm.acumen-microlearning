@@ -1,0 +1,26 @@
+# Keep the Vercel bundle small. The portal only reads: *.py at root, acumen_core/,
+# output_files/, pearls.json, sent_summaries.json, article_types.txt, subtopic_mapping.json.
+.git
+.env
+local_kv.json
+node_modules
+backups/
+graphify-out/
+design-system/
+scripts/
+data/
+dashboard/
+trials_database/
+flashcards_input/
+*.log
+.console_edits.log
+master_error_list_*.txt
+health_report.json
+*_progress.json
+*_ledger.json
+format_updates_log.txt
+package.json
+package-lock.json
+pnpm-lock.yaml
+requirements-pipeline.txt
+Dockerfile

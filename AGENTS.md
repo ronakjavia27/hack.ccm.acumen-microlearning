@@ -105,7 +105,7 @@ quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 ## Running
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-pipeline.txt
 cp .env.example .env   # fill in API keys
 
 python generator.py                    # Watch mode (default: openrouter)
@@ -400,7 +400,7 @@ PDF in input_pdfs/
 - **File naming**: output file = `{basename}.json` (same stem as PDF). pearl `file_name` = `{basename}.json`
 - **Audit trail**: `generator.log`, `.console_edits.log`, `master_error_list_*.txt`
 
-## Dependencies (requirements.txt)
+## Dependencies (requirements-pipeline.txt = full; requirements.txt = slim Vercel portal: fastapi, requests, python-dotenv, openpyxl)
 ```
 pypdf, together, openai, python-dotenv, openpyxl, google-genai,
 PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4

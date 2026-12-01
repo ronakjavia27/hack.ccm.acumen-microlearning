@@ -4,7 +4,7 @@ Full project reference lives in **AGENTS.md** (structure, CLI reference, data fl
 
 ## Run
 ```bash
-pip install -r requirements.txt && cp .env.example .env     # fill keys
+pip install -r requirements-pipeline.txt && cp .env.example .env     # fill keys
 python ingest_watcher.py          # drop-folder pipeline (DROP_FOLDER in .env): .md -> theory, flashcards, pearls, MCQs -> git push
 python dashboard_app.py           # admin console http://localhost:8878/console
 uvicorn webapp_redefined:app --port 8000   # portal as in production (redefined UI + Google OAuth)
