@@ -558,6 +558,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
 <symbol id="i-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M9 12h12M9 19h12M5 8v11M5 12h2M5 19h2"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 </defs></svg>
 
 <div class="readbar" id="readbar"></div>
@@ -576,6 +577,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
   </aside>
   <div class="main">
     <header class="topbar" id="topbar">
+      <button class="icon-btn menu-btn" data-act="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
       <button class="search-trigger" data-act="palette" aria-label="Search everything"><svg class="i"><use href="#i-search"/></svg><span>Search</span><span class="kbd">Ctrl K</span></button>
       <div class="top-actions">
         <div class="streak" id="streak" title="Study streak"><svg class="i"><use href="#i-flame"/></svg><b id="streakN">0</b><span>day streak</span></div>
@@ -589,6 +591,19 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
 
 <div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-top">
+    <a class="brand" href="?v=today" data-go="today"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2-4 3 9 3-13 2.5 8H22"/></svg></span><span class="brand-name">hack.CCM <span>study</span></span></a>
+    <button class="icon-btn" data-act="closeDrawer" id="drawerClose" aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <nav id="drawerNav" aria-label="Menu"></nav>
+  <div class="rail-foot">
+    <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About &amp; credits</button>
+    <button class="nav-btn" data-act="feedback"><svg class="i"><use href="#i-msg"/></svg>Send feedback</button>
+    <button class="nav-btn" data-act="theme" id="themeBtn2"></button>
+    <button class="nav-btn" data-act="logout" id="logoutBtn2"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
+  </div>
+</aside>
 <aside class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Reader">
   <div class="reader-top" id="readerTop"></div>
   <div class="reader-body" id="readerBody"></div>
