@@ -90,6 +90,15 @@ Dockerfile
 requirements.txt
   - Purpose: Python pip dependencies for the project.
 
+requirements-pipeline.txt
+  - Purpose: Full pip dependencies for local pipelines/console (requirements.txt is the slim Vercel set).
+
+portal_static/redefined.css, portal_static/redefined.js
+  - Purpose: Portal SPA stylesheet and script (served by redefined_ui at /assets/, content-hashed, long-cached).
+
+.vercelignore
+  - Purpose: Excludes backups, logs, console and pipeline data from the Vercel bundle.
+
 .env (not committed / ignored)
   - Purpose: Stores API keys (TOGETHER_API_KEY, PRIMARY_GEMINI_API_KEY,
     BACKUP_GEMINI_API_KEY, GMAIL credentials, etc.). Loaded by dotenv.
@@ -253,13 +262,17 @@ main_app.py
     HTML portal. Reads from sent_summaries.json + pearls.json. Features:
     specialty/article-type filtering, search, feedback/subscribe forms.
   - Deployment: Deleted. revamped_webapp.py (via webapp_google.py) is the Vercel entrypoint.
-  - Usage: uvicorn revamped_webapp:app  OR  vercel dev
+  - Usage: uvicorn redefined_ui:app  OR  vercel dev
 
 revamped_webapp.py
-  - Purpose: Refactored version of the FastAPI microlearning portal. Reads
-    JSON data sources (sent_summaries.json + pearls.json) with improved
-    data loading and HTML rendering.
-  - Usage: uvicorn revamped_webapp:app
+  - Purpose: Portal backend app shell. Builds the FastAPI app from portal/,
+    keeps LANDING_HTML + the sign-in "/" route, re-exports portal.* names.
+  - Usage: uvicorn redefined_ui:app
+
+portal/ (settings.py, auth.py, loaders.py, bookmarks.py, content.py, render.py)
+  - Purpose: Portal backend code split out of revamped_webapp.py: texts and
+    paths, auth + admin routes, cached data loaders, bookmarks, content
+    routes (summaries, print, search, pearls, trials), rendering helpers.
 
 web_app.py
   - Purpose: Earlier FastAPI web portal version. Reads from Excel tracker

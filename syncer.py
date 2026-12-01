@@ -11,7 +11,7 @@ USAGE (single commands or combine):
     python syncer.py                              # Git add -A, commit, push (default)
     python syncer.py --mode all                   # Git add -A, commit, push
     python syncer.py --mode data                  # Git all except web app files
-    python syncer.py --mode web                   # Git web app files only (revamped_webapp.py + webapp_google.py + vercel.json)
+    python syncer.py --mode web                   # Git web app files only (WEB_APP_FILES: portal code, assets, Vercel config)
     python syncer.py --mode pearls                # Git pearls.json + sent_summaries.json
     python syncer.py --mode email                 # Dispatch pending emails
     python syncer.py --mode subscribers           # Sync Google Sheets -> emails.csv
@@ -35,7 +35,7 @@ from email.message import EmailMessage
 
 from acumen_core.config import (
     PROJECT_DIR, EXCEL_TRACKER_FILE, JSON_TRACKER_FILE,
-    OUTPUT_DIR, PEARLS_JSON,
+    OUTPUT_DIR, PEARLS_JSON, WEB_APP_FILES,
 )
 from acumen_core.tracking import load_all_entries_from_json, save_json_atomic
 
@@ -173,7 +173,7 @@ def git_sync(mode="all", verbose=False, skip_verify=False, dry_run=False):
     if dry_run:
         print("  [Dry-run] Would stage, commit, and push.")
         by_mode = {
-            "web": ["revamped_webapp.py", "webapp_google.py", "vercel.json"],
+            "web": WEB_APP_FILES,
             "data": ["all except web app files"],
             "pearls": ["pearls.json", "sent_summaries.json"],
             "all": ["all (respecting .gitignore)"],
@@ -187,15 +187,13 @@ def git_sync(mode="all", verbose=False, skip_verify=False, dry_run=False):
     # Stage based on mode
     if mode == "web":
         print("  Staging web app files only...")
-        run_git("add", "revamped_webapp.py")
-        run_git("add", "webapp_google.py")
-        run_git("add", "vercel.json")
+        for path in WEB_APP_FILES:
+            run_git("add", "-A", "--", path)
     elif mode == "data":
         print("  Staging all files except web app files...")
         run_git("add", "-A")
-        run_git("reset", "revamped_webapp.py")
-        run_git("reset", "webapp_google.py")
-        run_git("reset", "vercel.json")
+        for path in WEB_APP_FILES:
+            run_git("reset", "-q", "--", path)
     elif mode == "pearls":
         print("  Staging pearls.json + sent_summaries.json...")
         run_git("add", "pearls.json")
@@ -623,7 +621,7 @@ def main():
 Examples:
   python syncer.py --mode all                   # Git add -A, commit, push
   python syncer.py --mode data                  # Git all except web app files
-  python syncer.py --mode web                   # Git web app files only (revamped_webapp.py + webapp_google.py + vercel.json)
+  python syncer.py --mode web                   # Git web app files only (WEB_APP_FILES: portal code, assets, Vercel config)
   python syncer.py --mode pearls                # Git pearls.json + sent_summaries.json
   python syncer.py --mode email                  # Dispatch pending emails
   python syncer.py --mode subscribers            # Sync Google Sheets -> emails.csv

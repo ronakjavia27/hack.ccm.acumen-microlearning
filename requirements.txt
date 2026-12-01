@@ -1,15 +1,6 @@
-pypdf
-together
-openai
-python-dotenv
-openpyxl
-google-genai
-PyMuPDF
-pdf2image
-pytesseract
+# Slim runtime deps for the Vercel portal (webapp_redefined -> webapp_google -> redefined_ui -> revamped_webapp).
+# Full pipeline/admin deps (ingest, OCR, LLMs, console) live in requirements-pipeline.txt.
 fastapi
-uvicorn
 requests
-beautifulsoup4
-python-docx
-watchdog
+python-dotenv
+openpyxl   # acumen_core.tracking imports it at module top level (pulled in by flashcards/linking)
