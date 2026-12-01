@@ -309,3 +309,23 @@ where you can change settings like:
   - Git settings         (remote, branch, commit prefix)
 
 Just edit the VARIABLE = VALUE lines. No coding knowledge needed.
+
+================================================================================
+PORTAL (redefined UI): digest, saved, admin users
+================================================================================
+  uvicorn webapp_redefined:app --port 8000     (Google OAuth + redefined UI, as on Vercel)
+  uvicorn redefined_ui:app --port 8010         (local dev; auto-signs in as admin@gmail.com)
+
+  Daily digest   ?v=digest   paper/trial/guideline by date hash (same for all users),
+                 5 flashcards + 5 MCQs per user; picks and done flags are kept per day
+                 in the browser (localStorage hc2-digest-YYYY-MM-DD).
+  Pending        ?v=pending  cards due + MCQs answered wrong.
+  Saved          ?v=saved    full pearl reader (source paper, topic, more pearls); unsave
+                 from the row or the reader.
+  Users (admin)  ?v=users    avatar menu -> Users: accounts, access defaults, per-user
+                 profile / admin / feature switches, delete, and a progress panel to
+                 view, edit activity days, clear single MCQ/topic/deck entries or reset
+                 sections. An admin cannot delete or demote their own account.
+  Note: deleting a user scans every stored session, so it can be slow with many sessions.
+  A push to main redeploys production (Vercel).
+

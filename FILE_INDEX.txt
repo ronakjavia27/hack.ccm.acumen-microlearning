@@ -306,6 +306,15 @@ mcq_generator.py
 redefined_ui.py / webapp_redefined.py
   - Purpose: Live theory-first portal (Vercel entrypoint is webapp_redefined.py).
     MCQ reports: POST /api/redefined/mcqs/report -> KV key mcqreport:*.
+    Views: Today (with Daily digest card), Topics (List/Outline/Tiles), Flashcards, MCQs,
+    Pearls, Guidelines, Saved, Papers, Trials (list rows), Daily digest (?v=digest),
+    Pending repetition (?v=pending), Users (?v=users, admins only).
+    Mobile hamburger drawer lists every section; avatar menu: Daily digest, Saved,
+    Pending repetition, Users (admin), light/dark, subscribe, sign out.
+    GET /api/redefined/pearls takes ids=a,b,c (max 50) for the Saved pearl reader.
+    Admin-only: GET /api/redefined/admin/defaults, GET /api/redefined/admin/user?email=,
+    POST /api/redefined/admin/user/progress (reset / remove / activity edits, logged to
+    KV admin:audit). portal/auth.py blocks an admin deleting or demoting themselves.
 
 dashboard/modules/mcqs.py
   - Purpose: Console MCQs section: list (reported first), edit, reject/restore,
