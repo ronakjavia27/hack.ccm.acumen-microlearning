@@ -93,6 +93,9 @@ requirements.txt
 requirements-pipeline.txt
   - Purpose: Full pip dependencies for local pipelines/console (requirements.txt is the slim Vercel set).
 
+portal_static/redefined.css, portal_static/redefined.js
+  - Purpose: Portal SPA stylesheet and script (served by redefined_ui at /assets/, content-hashed, long-cached).
+
 .vercelignore
   - Purpose: Excludes backups, logs, console and pipeline data from the Vercel bundle.
 

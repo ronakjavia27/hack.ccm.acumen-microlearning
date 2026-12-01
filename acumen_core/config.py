@@ -16,6 +16,7 @@ load_dotenv(dotenv_path=os.path.join(_PROJECT_DIR, ".env"))
 PROJECT_DIR = _PROJECT_DIR
 BASE_INPUT_DIR = os.path.join(PROJECT_DIR, "input_pdfs")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "output_files")
+PORTAL_STATIC_DIR = os.path.join(PROJECT_DIR, "portal_static")   # portal page CSS/JS served at /assets/
 QUARANTINE_BASE = os.path.join(PROJECT_DIR, "quarantine")
 
 SUB_DIRS = {
