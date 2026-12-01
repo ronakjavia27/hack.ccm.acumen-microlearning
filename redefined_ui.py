@@ -615,6 +615,29 @@ select.sel{min-height:44px;padding:0 12px;border:1px solid var(--line);backgroun
 .tcard:hover{border-color:var(--line-2);box-shadow:var(--shadow-md)}
 .tcard .tt{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
 .tcard .tm{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.ring.sm{width:20px;height:20px} .ring.sm::after{width:14px;height:14px}
+.trow{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,160px) 64px 64px 52px;gap:12px;align-items:center;min-height:44px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%}
+.trow:last-child{border-bottom:0}
+.trow:hover{background:var(--surface-2)}
+.trow .tt{display:block;font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .sub{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--muted)}
+.trow .sub .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .n{font:13px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.trow .tbody{min-width:0}
+.mm{display:none;font-size:13px;color:var(--muted);margin-top:4px} .mm .c{display:none}
+details.og{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-bottom:12px;overflow:hidden}
+details.og summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;cursor:pointer;list-style:none;font-weight:500}
+details.og summary::-webkit-details-marker{display:none}
+details.og summary:hover{background:var(--surface-2)}
+details.og summary .chev{color:var(--muted);transition:transform .16s var(--ease)}
+details.og[open] summary .chev{transform:rotate(90deg)}
+details.og summary .n{margin-left:auto;font:13px var(--mono);color:var(--muted);white-space:nowrap}
+details.og[open] summary{border-bottom:1px solid var(--line)}
+.m2{display:none}
+.tbar2{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.tbar2 .push{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg button svg{width:16px;height:16px} .seg button{display:inline-flex;align-items:center;gap:8px}
+
 
 /* ---------- Topic hub ---------- */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:8px 0 4px}
@@ -866,6 +889,25 @@ details.full summary{cursor:pointer;min-height:48px;display:flex;align-items:cen
   .tabbar svg{width:22px;height:22px}
   .tabbar button[aria-current="page"]{color:var(--accent)}
 }
+@media (max-width:1100px){
+  .trow{grid-template-columns:24px minmax(0,1fr) 64px 64px 52px}
+  .trow .sub{display:none}
+  .mm{display:block}
+}
+@media (max-width:860px){
+  .trow{grid-template-columns:24px minmax(0,1fr)}
+  .trow .n{display:none}
+  .trow .tt{white-space:normal}
+  .mm .c{display:inline}
+  .tree{display:none}
+  .not-m{display:none!important}
+  .m2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .m2 .sel{width:100%;min-width:0}
+  .tbar2:empty{display:none}
+  .topics .toolbar .seg{width:100%}
+  .topics .toolbar .seg button{flex:1;justify-content:center}
+  .tbar2 .push{margin-left:0;width:100%}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -901,6 +943,9 @@ details.full summary{cursor:pointer;min-height:48px;display:flex;align-items:cen
 <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18L9 6l5 12M5.8 14h6.4M15 18l3-7 3 7M16 16h4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M9 12h12M9 19h12M5 8v11M5 12h2M5 19h2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 </defs></svg>
 
 <div class="readbar" id="readbar"></div>
@@ -1124,28 +1169,66 @@ ACT.daily=function(){if(!D.mcqs.length){go('mcq');return}startMcq(pickMcqs({spec
 /* ---------------- Topics ---------------- */
 VIEWS.topics=function(){
   var T=S.topics;if(S.params&&S.params.spec!=null){T.spec=S.params.spec;S.params={}}
-  var specs=count(D.notes,'system');
-  return '<span class="eyebrow">Study</span><h1 class="pt">Theory topics</h1><p class="psub">'+D.notes.length+' structured notes, each linked to its own flashcards, MCQs, pearls and guidelines. Read first, then practise.</p>'+
+  if(!T.view){try{T.view=localStorage.getItem('hc2-tview')}catch(e){}if(['list','outline','tiles'].indexOf(T.view)<0)T.view='list';T.status='all';T.sort='sub';T.open={}}
+  var specs=count(D.notes,'system'),base=D.notes.filter(function(n){return !T.spec||n.system===T.spec}),sc={all:base.length,new:0,prog:0,read:0};
+  base.forEach(function(n){sc[tstat(n)]++});
+  var views=[['list','i-list','List'],['outline','i-outline','Outline'],['tiles','i-grid','Tiles']],stats=[['all','All'],['new','Unread'],['prog','In progress'],['read','Read']];
+  var extra=T.view==='list'?'<span class="push not-m"><label class="muted" for="tsort" style="font-size:13px">Sort</label><select class="sel" id="tsort"><option value="sub">Subtopic</option><option value="az">A–Z</option><option value="short">Shortest first</option><option value="long">Longest first</option></select></span>':
+    T.view==='outline'?'<span class="push"><button class="btn sm" data-act="tExpand">Expand all</button><button class="btn sm" data-act="tCollapse">Collapse all</button></span>':'';
+  return '<span class="eyebrow">Study</span><h1 class="pt">Theory topics</h1><p class="psub not-m">'+D.notes.length+' structured notes, each linked to its own flashcards, MCQs, pearls and guidelines. Read first, then practise.</p>'+
     '<div class="topics"><nav class="tree" aria-label="Specialties"><div class="rail-label" style="padding-top:0">Specialty</div>'+
     '<button data-tspec="" aria-pressed="'+(!T.spec)+'">All topics<span class="c">'+D.notes.length+'</span></button>'+
     keysBy(specs).map(function(s){return '<button data-tspec="'+esc(s)+'" aria-pressed="'+(T.spec===s)+'"><span class="dot" style="--c:'+color(s)+'"></span>'+esc(s)+'<span class="c">'+specs[s]+'</span></button>'}).join('')+
-    '</nav><div><div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search topics" value="'+esc(T.q)+'" aria-label="Search topics"></label></div><div id="tlist"></div></div></div>'};
-AFTER.topics=function(){
-  $$('[data-tspec]').forEach(function(b){b.onclick=function(){S.topics.spec=b.dataset.tspec;render()}});
-  $('#tq').addEventListener('input',function(e){S.topics.q=e.target.value;tlist()});tlist()};
+    '</nav><div><div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search topics" value="'+esc(T.q)+'" aria-label="Search topics"></label>'+
+    '<div class="m2"><select class="sel" id="tspecm" aria-label="Specialty"><option value="">All specialties</option>'+keysBy(specs).map(function(s){return '<option value="'+esc(s)+'"'+(T.spec===s?' selected':'')+'>'+esc(s)+' ('+specs[s]+')</option>'}).join('')+'</select><select class="sel" id="tstm" aria-label="Reading status">'+stats.map(function(x){return '<option value="'+x[0]+'"'+(T.status===x[0]?' selected':'')+'>'+x[1]+' ('+sc[x[0]]+')</option>'}).join('')+'</select></div>'+
+    '<div class="seg" role="group" aria-label="Layout">'+views.map(function(v){return '<button data-tvw="'+v[0]+'" aria-pressed="'+(T.view===v[0])+'">'+ic(v[1])+v[2]+'</button>'}).join('')+'</div></div>'+
+    '<div class="tbar2"><div class="chips not-m" role="group" aria-label="Reading status">'+stats.map(function(x){return '<button class="chip" data-tst="'+x[0]+'" aria-pressed="'+(T.status===x[0])+'">'+x[1]+' <span class="mono" style="opacity:.6;font-size:12px">'+sc[x[0]]+'</span></button>'}).join('')+'</div>'+extra+'</div>'+
+    '<p class="count-line" id="tcount"></p><div id="tlist"></div></div></div>'};
+AFTER.topics=function(){var T=S.topics;
+  $$('[data-tspec]').forEach(function(b){b.onclick=function(){T.spec=b.dataset.tspec;render()}});
+  var sm=$('#tspecm');if(sm)sm.onchange=function(){T.spec=sm.value;render()};
+  var st=$('#tstm');if(st)st.onchange=function(){T.status=st.value;render()};
+  $$('[data-tvw]').forEach(function(b){b.onclick=function(){T.view=b.dataset.tvw;try{localStorage.setItem('hc2-tview',T.view)}catch(e){}render()}});
+  $$('[data-tst]').forEach(function(b){b.onclick=function(){T.status=b.dataset.tst;render()}});
+  var so=$('#tsort');if(so){so.value=T.sort;so.onchange=function(){T.sort=so.value;tlist()}}
+  $('#tq').addEventListener('input',function(e){T.q=e.target.value;tlist()});tlist()};
+ACT.tExpand=function(){$$('details.og').forEach(function(d){d.open=true})};
+ACT.tCollapse=function(){$$('details.og').forEach(function(d){d.open=false})};
+function tstat(n){var p=PR.notes[n.id]||{};return p.r?'read':(p.p>0?'prog':'new')}
 function topicBadges(n){var b='',dk=decksFor(n),mq=mcqsFor(n);
   if(dk.length)b+='<span class="tag acc">'+dk.reduce(function(a,d){return a+d.cards.length},0)+' cards</span>';
   if(mq.length)b+='<span class="tag info">'+mq.length+' MCQs</span>';
   b+='<span class="tag neu">'+readMins(n)+' min</span>';return b}
-function ringHTML(n){var p=PR.notes[n.id]||{};if(p.r)return '<span class="ringwrap" title="Read"><span class="ring done"></span>'+ic('i-check','position:absolute;width:16px;height:16px;color:var(--accent-ink)')+'</span>';
-  return '<span class="ring" style="--p:'+Math.round(p.p||0)+'" title="'+Math.round(p.p||0)+'% read"></span>'}
+function ringHTML(n,sm){var p=PR.notes[n.id]||{},c=sm?' sm':'',z=sm?12:16;
+  if(p.r)return '<span class="ringwrap" title="Read"><span class="ring done'+c+'"></span>'+ic('i-check','position:absolute;width:'+z+'px;height:'+z+'px;color:var(--accent-ink)')+'</span>';
+  return '<span class="ring'+c+'" style="--p:'+Math.round(p.p||0)+'" title="'+Math.round(p.p||0)+'% read"></span>'}
+var TSORT={sub:function(a,b){return a.system.localeCompare(b.system)||a.subtopic.localeCompare(b.subtopic)||a.title.localeCompare(b.title)},
+  az:function(a,b){return a.title.localeCompare(b.title)},short:function(a,b){return (a.words||0)-(b.words||0)},long:function(a,b){return (b.words||0)-(a.words||0)}};
+function trowHTML(n,sub,tip){var dk=decksFor(n),mq=mcqsFor(n),cards=dk.reduce(function(a,d){return a+d.cards.length},0);
+  return '<button class="trow" data-go="topic" data-pid="'+esc(n.id)+'">'+ringHTML(n,true)+
+    '<span class="tbody"><span class="tt" title="'+esc(n.title)+'">'+esc(n.title)+'</span><span class="mm">'+(sub?'<span class="s">'+esc(sub)+'</span>':'')+'<span class="c">'+(sub?' · ':'')+(cards?cards+' cards · ':'')+(mq.length?mq.length+' MCQs · ':'')+readMins(n)+' min</span></span></span>'+
+    '<span class="sub"'+(tip?' title="'+esc(tip)+'"':'')+'>'+(sub?'<span class="dot" style="--c:'+color(n.system)+'"></span><span class="t">'+esc(sub)+'</span>':'')+'</span>'+
+    '<span class="n">'+(cards?cards+' cards':'–')+'</span><span class="n">'+(mq.length?mq.length+' MCQs':'–')+'</span><span class="n">'+readMins(n)+' min</span></button>'}
 function tlist(){
-  var T=S.topics,q=norm(T.q),rows=D.notes.filter(function(n){return (!T.spec||n.system===T.spec)&&(!q||q.split(' ').every(function(w){return norm(n.title+' '+n.subtopic+' '+n.system).indexOf(w)>-1}))});
-  if(!rows.length){$('#tlist').innerHTML='<div class="card empty">No topics match.</div>';return}
-  var groups={};rows.forEach(function(n){var k=(T.spec?'':n.system+' › ')+n.subtopic;(groups[k]=groups[k]||[]).push(n)});
-  $('#tlist').innerHTML=Object.keys(groups).sort().map(function(k){var ns=groups[k];
-    return '<section class="tgroup"><h3>'+(T.spec?'':'<span class="dot" style="--c:'+color(ns[0].system)+'"></span>')+esc(k)+'<span class="ln"></span><span class="mono muted" style="font-size:12px">'+ns.length+'</span></h3><div class="tcards">'+
-      ns.map(function(n){return '<button class="tcard" data-go="topic" data-pid="'+esc(n.id)+'">'+ringHTML(n)+'<span><span class="tt">'+esc(n.title)+'</span><span class="tm">'+topicBadges(n)+'</span></span></button>'}).join('')+'</div></section>'}).join('')}
+  var T=S.topics,q=norm(T.q),el=$('#tlist'),rows=D.notes.filter(function(n){return (!T.spec||n.system===T.spec)&&(T.status==='all'||tstat(n)===T.status)&&(!q||q.split(' ').every(function(w){return norm(n.title+' '+n.subtopic+' '+n.system).indexOf(w)>-1}))});
+  $('#tcount').textContent=rows.length+' topic'+(rows.length===1?'':'s');
+  if(!rows.length){el.innerHTML='<div class="card empty">No topics match.</div>';return}
+  var html='';
+  if(T.view==='list'){
+    html='<div class="card list">'+rows.slice().sort(TSORT[T.sort]||TSORT.sub).map(function(n){return trowHTML(n,n.subtopic,n.system+' · '+n.subtopic)}).join('')+'</div>'}
+  else if(T.view==='outline'){
+    var by={};rows.forEach(function(n){var k=T.spec?n.subtopic:n.system;(by[k]=by[k]||[]).push(n)});
+    var force=!!(T.spec||q),ln=PR.last&&PR.last.note;
+    html=Object.keys(by).sort().map(function(k){var ns=by[k].sort(TSORT.az),def=force||ns.some(function(n){return n.id===ln}),open=T.open[k]!==undefined?T.open[k]:def,read=ns.filter(function(n){return tstat(n)==='read'}).length;
+      return '<details class="og" data-og="'+esc(k)+'" data-def="'+(def?1:0)+'"'+(open?' open':'')+'><summary><svg class="i chev" aria-hidden="true"><use href="#i-right"/></svg>'+(T.spec?'':'<span class="dot" style="--c:'+color(k)+'"></span>')+esc(k)+'<span class="n">'+read+' / '+ns.length+' read</span></summary>'+
+        ns.map(function(n){return trowHTML(n,'')}).join('')+'</details>'}).join('')}
+  else{
+    var groups={};rows.forEach(function(n){var k=(T.spec?'':n.system+' › ')+n.subtopic;(groups[k]=groups[k]||[]).push(n)});
+    html=Object.keys(groups).sort().map(function(k){var ns=groups[k];
+      return '<section class="tgroup"><h3>'+(T.spec?'':'<span class="dot" style="--c:'+color(ns[0].system)+'"></span>')+esc(k)+'<span class="ln"></span><span class="mono muted" style="font-size:12px">'+ns.length+'</span></h3><div class="tcards">'+
+        ns.map(function(n){return '<button class="tcard" data-go="topic" data-pid="'+esc(n.id)+'">'+ringHTML(n)+'<span><span class="tt">'+esc(n.title)+'</span><span class="tm">'+topicBadges(n)+'</span></span></button>'}).join('')+'</div></section>'}).join('')}
+  el.innerHTML=html;
+  $$('details.og',el).forEach(function(d){d.addEventListener('toggle',function(){var k=d.dataset.og,def=d.dataset.def==='1';if(d.open===def)delete T.open[k];else T.open[k]=d.open})})}
 function decksFor(n){var st=norm(n.subtopic),tt=norm(n.title);return D.decks.filter(function(d){if(d.specialty!==n.system)return false;var dt=norm(d.title);
   return dt===st||(st&&st.indexOf(dt)>-1)||(st&&dt.indexOf(st)>-1)||(d.subtopics||[]).some(function(s){return norm(s)===st})||tt.indexOf(dt)>-1})}
 function mcqsFor(n){return D.mcqs.filter(function(q){return q.src===n.rel||(q.s===n.system&&q.t===n.subtopic)})}
