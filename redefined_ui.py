@@ -522,6 +522,8 @@ h2.sec .link{margin-left:auto;font-weight:400;font-size:14.5px}
 /* ---------- Atoms ---------- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .pill{width:fit-content;display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);padding:4px 8px;border-radius:6px;background:var(--bg-2);color:var(--ink-2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pill{min-width:0}
+.pill .pl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
 .tag{font:500 11px/1 var(--mono);padding:4px 8px;border-radius:6px;white-space:nowrap;}
 .tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.bad{background:var(--bad-soft);color:var(--bad)}
@@ -778,6 +780,11 @@ details.qrev summary::-webkit-details-marker{display:none}
 .qf{max-width:720px;margin:0 auto}
 .qf .card{padding:32px 36px;min-height:300px;display:flex;flex-direction:column;gap:16px}
 .qf blockquote{margin:0;font-family:var(--serif);font-size:24px;line-height:1.5;flex:1}
+.qfh{display:flex;align-items:center;gap:8px;min-width:0}
+.qfh .save{margin-left:auto}
+.qfoot{display:flex;align-items:flex-end;gap:16px}
+.qfoot .src{flex:1;min-width:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.qcount{flex:none;margin-left:auto;font:13px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
 .qf .actions2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .qf .actions2 button{min-height:60px;font-size:16px}
 
@@ -1013,7 +1020,7 @@ function keysBy(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]||a.
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function today(){return ymd(new Date())}
 function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return ymd(d)}
-function pill(s,extra){return '<span class="pill"><span class="dot" style="--c:'+color(s)+'"></span>'+esc(s)+(extra?' · '+esc(extra):'')+'</span>'}
+function pill(s,extra){var t=esc(s)+(extra?' · '+esc(extra):'');return '<span class="pill" title="'+t+'"><span class="dot" style="--c:'+color(s)+'"></span><span class="pl">'+t+'</span></span>'}
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1800)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 var isGuideline=function(a){return (a.type||'').toLowerCase()==='guideline'}, isPaper=function(a){return !isGuideline(a)};
@@ -1303,7 +1310,7 @@ ACT.reviewAll=function(){startCards(D.decks,'review')};
 ACT.browseDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'browse')};
 function cardStudy(){var Sx=S.cards.session,it=Sx.queue[Sx.i],c=it.card,d=it.deck,st=cardState(c.id),bm='flashcard:'+c.id,on=!!BM.items[bm];
   var h='<div class="study"><div class="study-head"><button class="btn sm" data-act="endCards">'+ic('i-left')+'Decks</button><div><span class="eyebrow">'+esc(d.specialty)+(Sx.mode==='browse'?' · browse':' · review')+'</span><div class="serif" style="font-size:20px;font-weight:600">'+esc(d.title)+'</div></div>'+
-   '<span class="mono muted" style="margin-left:auto">'+(Sx.i+1)+' / '+Sx.queue.length+'</span><button class="save'+(on?' on':'')+'" data-bm="'+esc(bm)+'" data-meta="'+esc(JSON.stringify({kind:'flashcard',title:c.front||d.title,system:d.specialty,type:'Flashcard',locator:{deck:d.id,card:c.id}}))+'" aria-label="Save card">'+ic(on?'i-bmf':'i-bm')+'</button></div>'+
+   '<span class="mono muted" style="margin-left:auto;white-space:nowrap">'+(Sx.i+1)+' / '+Sx.queue.length+'</span><button class="save'+(on?' on':'')+'" data-bm="'+esc(bm)+'" data-meta="'+esc(JSON.stringify({kind:'flashcard',title:c.front||d.title,system:d.specialty,type:'Flashcard',locator:{deck:d.id,card:c.id}}))+'" aria-label="Save card">'+ic(on?'i-bmf':'i-bm')+'</button></div>'+
    '<div class="progress" role="progressbar" aria-valuenow="'+Sx.i+'" aria-valuemax="'+Sx.queue.length+'"><i style="width:'+(Sx.i/Sx.queue.length*100)+'%"></i></div>'+
    '<div class="flip'+(Sx.flipped?' on':'')+'" id="flip" role="button" tabindex="0" aria-label="Flip card"><div class="flip-in">'+
    '<div class="card face front"><span class="eyebrow" style="margin-bottom:18px">'+esc(c.subtopic||'Question')+(st||Sx.mode==='browse'?'':' · new')+'</span><div class="q">'+esc(c.front||'Recall the key points')+'</div><span class="hint">tap or press space to reveal</span></div>'+
@@ -1437,8 +1444,8 @@ function qfLoad(){var P=S.pearls;if(P.qf&&P.qf.items.length){qfDraw();return}
 function qfDraw(){var Q=S.pearls.qf,el=$('#qf');if(!el||!Q)return;if(!Q.items.length){el.innerHTML='<div class="card empty">No pearls match.</div>';return}
   if(Q.i>=Q.items.length){el.innerHTML='<div class="card summary"><span class="eyebrow">Round complete</span><div class="big">'+Q.knew+'</div><div class="muted">pearls you already knew · '+Q.again+' to revisit</div><div style="margin-top:18px"><button class="btn primary" data-act="qfAgain">'+ic('i-shuffle')+'Another round</button></div></div>';return}
   var p=Q.items[Q.i];
-  el.innerHTML='<div class="progress"><i style="width:'+(Q.i/Q.items.length*100)+'%"></i></div><div class="card"><div style="display:flex;align-items:center;gap:8px">'+pill(p.system,p.subtopic&&p.subtopic!==p.system?trunc(p.subtopic,30):'')+'<span class="mono muted" style="margin-left:auto;font-size:13px">'+(Q.i+1)+' / '+Q.items.length+'</span>'+pearlSave(p)+'</div>'+
-   '<blockquote>'+mdi(p.pearl)+'</blockquote><div class="muted" style="font-size:13.5px">'+esc(trunc(p.source_paper,140))+'</div></div>'+
+  el.innerHTML='<div class="progress"><i style="width:'+(Q.i/Q.items.length*100)+'%"></i></div><div class="card"><div class="qfh">'+pill(p.system,p.subtopic&&p.subtopic!==p.system?trunc(p.subtopic,30):'')+pearlSave(p)+'</div>'+
+   '<blockquote>'+mdi(p.pearl)+'</blockquote><div class="qfoot"><span class="src">'+esc(trunc(p.source_paper,140))+'</span><span class="qcount" aria-label="Pearl '+(Q.i+1)+' of '+Q.items.length+'">'+(Q.i+1)+' / '+Q.items.length+'</span></div></div>'+
    '<div class="actions2"><button class="btn" data-act="qfNo" style="color:var(--bad)">'+ic('i-x')+'Didn’t know</button><button class="btn primary" data-act="qfYes">'+ic('i-check')+'Knew it</button></div><p class="keys" style="text-align:center"><span class="kbd">←</span> didn’t know · <span class="kbd">→</span> knew it</p>'}
 ACT.qfYes=function(){var Q=S.pearls.qf;Q.knew++;Q.i++;bump(1);qfDraw()};
 ACT.qfNo=function(){var Q=S.pearls.qf;Q.again++;Q.items.push(Q.items[Q.i]);Q.i++;bump(1);qfDraw()};
