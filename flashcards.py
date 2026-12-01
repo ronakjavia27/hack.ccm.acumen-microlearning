@@ -263,23 +263,30 @@ def cmd_generate(args):
 
 
 def cmd_theory(args):
-    if not os.path.isdir(THEORY_PROCESSED_DIR):
-        print(f"[X] Theory directory not found: {THEORY_PROCESSED_DIR}")
-        print("    Set THEORY_PROCESSED_DIR in .env to override.")
+    root = getattr(args, "root", None) or THEORY_PROCESSED_DIR
+    if not os.path.isdir(root):
+        print(f"[X] Theory directory not found: {root}")
+        print("    Set THEORY_PROCESSED_DIR in .env to override, or pass --root.")
         return
-    targets = collect_targets(THEORY_PROCESSED_DIR, args, exts=(".md",))
+    targets = collect_targets(root, args, exts=(".md",))
     if not targets:
-        print(f"[~] No .md notes found in {THEORY_PROCESSED_DIR}")
+        print(f"[~] No .md notes found in {root}")
         return
     if args.max > 0:
         targets = targets[:args.max]
-    print(f"Found {len(targets)} note(s) in {THEORY_PROCESSED_DIR}")
+    print(f"Found {len(targets)} note(s) in {root}")
     done = skipped = failed = 0
     for t in targets:
-        rel = os.path.relpath(t, THEORY_PROCESSED_DIR).replace("\\", "/")
-        if not args.force:
-            existing = [1 for _s, _sub, c in fc.store_cards_all() if c.get("source_file") == rel]
-            if existing:
+        rel = os.path.relpath(t, root).replace("\\", "/")
+        # engine cards already generated from this note (re-generation replaces them)
+        old_ids = [(c.get("id")) for _s, _sub, c in fc.store_cards_all()
+                   if c.get("source_file") == rel and c.get("source") == "engine"]
+        if old_ids and not args.force:
+            print(f"  [~] Already in store (use --force to regenerate): {rel}")
+            skipped += 1
+            continue
+        if not old_ids and not args.force:
+            if any(c.get("source_file") == rel for _s, _sub, c in fc.store_cards_all()):
                 print(f"  [~] Already in store (use --force to regenerate): {rel}")
                 skipped += 1
                 continue
@@ -289,15 +296,18 @@ def cmd_theory(args):
                 print(f"  [~] Too short, skipping: {rel}")
                 skipped += 1
                 continue
-            specialty = rel.split("/")[0]
+            specialty = rel.split("/")[0] if "/" in rel else "General"
             systems = canonical_systems(specialty)
             if args.dry_run:
                 print(f"  [o] Would process: {rel} -> {systems[0]}")
                 done += 1
                 continue
-            store_cards = import_raw_source(t, title, text, systems, args,
-                                            root=THEORY_PROCESSED_DIR)
+            store_cards = import_raw_source(t, title, text, systems, args, root=root)
             if store_cards:
+                new_ids = {c.get("id") for c in store_cards}
+                for cid in old_ids:
+                    if cid not in new_ids:
+                        fc.remove_card(cid)
                 done += 1
             else:
                 failed += 1
@@ -442,6 +452,8 @@ def main():
         if name == "generate":
             p.add_argument("--as-is", action="store_true",
                            help="Import one '==='-separated markdown file verbatim (requires --file)")
+        if name == "theory":
+            p.add_argument("--root", help="Notes root (default THEORY_PROCESSED_DIR); --file/--spec are relative to it")
         add_provider_args(p)
         p.set_defaults(func=func)
 

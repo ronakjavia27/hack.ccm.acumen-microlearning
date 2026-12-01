@@ -14,6 +14,29 @@ QUICK START
 3. Run:    python generator.py
    This watches the input folder and processes PDFs one by one
 
+DROP-FOLDER PIPELINE (theory notes -> flashcards, pearls, MCQs -> production)
+--------------------------------------------------------------------------
+  1. In .env set:   DROP_FOLDER=C:/path/to/your/drop/folder
+  2. Run:           python ingest_watcher.py
+  3. Save/copy any .md note into that folder. The watcher waits until the
+     file is stable, then (one file at a time) places + classifies it into
+     output_files/Theory MDs/{System}/{Subtopic}/, generates flashcards,
+     pearls and MCQs (MCQs auto-publish; users can Report them, flagged in the
+     console's MCQs section), links it to the catalog, and after a quiet
+     window (INGEST_QUIET_SECONDS, default 60) does ONE git push to main
+     which redeploys the Vercel portal.
+  Other commands:
+     python ingest_watcher.py once              process what is there, push, exit
+     python ingest_watcher.py status            pending drops, failures, recent runs
+     python ingest_watcher.py once --dry-run    show the plan, change nothing
+     python ingest_watcher.py --no-push         process but never push (or INGEST_AUTO_PUSH=0)
+  Edited file = same name, new content: derived content is regenerated in place.
+  Failed steps are logged to master_error_list_*.txt + ingest.log, the source is
+  copied to quarantine/{date}/errors/, and only the failed steps are retried.
+  Run on boot (Windows): Task Scheduler "At log on" -> python ingest_watcher.py
+  (or NSSM: nssm install hackccm-ingest python ingest_watcher.py). Needs the
+  repo's git credentials to be able to push non-interactively.
+
 THE THREE SCRIPTS
 -----------------
   generator.py    Ingests PDFs, creates summaries + pearls (daily use)
@@ -268,9 +291,11 @@ FILE LAYOUT (dashboard-specific):
       __init__.py         Module registry (ModuleSpec, bootstrap)
       summaries.py        Summary CRUD (ledger + file system)
       pearls.py           Pearl CRUD (inline visibility field)
-      theory.py           Theory CRUD (nested recommendation blocks)
+      theory.py           Theory notes (output_files/Theory MDs): edit, coverage, generate
+      mcqs.py             MCQ triage (reports, reject/restore, edit)
     static/
-      dashboard.html      Single-page web UI
+      index.html          Console shell (mobile-first SPA, PWA)
+      css/ js/            Design tokens, styles, ES-module views
 
   ccm_backup.py           CLI entry point for backup operations
   theory.json              Seeded automatically on first dashboard load
