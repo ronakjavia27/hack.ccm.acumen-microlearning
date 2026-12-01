@@ -53,6 +53,53 @@ for _route in legacy.app.router.routes:
         continue
     app.router.routes.append(_route)
 
+class _RevalidateMiddleware:
+    """ETag + `Cache-Control: private, no-cache` on successful GET responses.
+
+    Browsers keep a copy and revalidate on every load; an unchanged response
+    comes back as an empty 304 instead of the full body (bootstrap is ~0.5 MB).
+    Always correct: the server still builds the response and compares hashes.
+    `private` keeps per-user JSON out of Vercel's shared edge cache. Responses
+    that set cookies or already carry Cache-Control are passed through as-is."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "GET":
+            return await self.app(scope, receive, send)
+        start, chunks = {}, []
+
+        async def _send(msg):
+            if msg["type"] == "http.response.start":
+                start.update(msg)
+                return
+            if msg["type"] != "http.response.body":
+                return await send(msg)
+            chunks.append(msg.get("body", b""))
+            if msg.get("more_body"):
+                return
+            body = b"".join(chunks)
+            headers = list(start.get("headers") or [])
+            names = {k.lower() for k, _ in headers}
+            if start.get("status") != 200 or b"set-cookie" in names or b"cache-control" in names:
+                await send(start)
+                return await send({"type": "http.response.body", "body": body})
+            etag = 'W/"%s"' % hashlib.sha1(body).hexdigest()[:24]
+            extra = [(b"etag", etag.encode()), (b"cache-control", b"private, no-cache"), (b"vary", b"Cookie")]
+            inm = dict(scope.get("headers") or []).get(b"if-none-match", b"").decode("latin-1")
+            if etag in [t.strip() for t in inm.split(",")]:
+                await send({"type": "http.response.start", "status": 304, "headers": extra})
+                return await send({"type": "http.response.body", "body": b""})
+            headers = [(k, v) for k, v in headers if k.lower() != b"vary"] + extra
+            await send({"type": "http.response.start", "status": 200, "headers": headers})
+            await send({"type": "http.response.body", "body": body})
+
+        await self.app(scope, receive, _send)
+
+
+app.add_middleware(_RevalidateMiddleware)
+
 MCQ_DIR = os.getenv("MCQ_DIR", os.path.join(legacy.OUTPUT_DIR, "mcqs"))
 PROGRESS_KEY = "progress"
 PROGRESS_LIMITS = {"cards": 20000, "mcq": 20000, "notes": 3000}

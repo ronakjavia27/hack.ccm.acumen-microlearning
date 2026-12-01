@@ -409,6 +409,7 @@ PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4
 ## Vercel Deployment
 - Entrypoint: `webapp_redefined.py` (see `vercel.json`) — imports `webapp_google` (Google OAuth landing + routes on `revamped_webapp.app`), then `redefined_ui` (copies those routes, serves the theory-first UI at `/`). Import order matters: `redefined_ui` copies routes at import time.
 - Loader cache: `revamped_webapp._cached_loader` keeps `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` (and `redefined_ui._load_mcq_store`) in memory. On Vercel (`VERCEL` set, read-only FS) results live for the instance; locally they reload when any read file's mtime/size changes. Returned objects are shared — never mutate them; `fn.uncached()` bypasses the cache.
+- HTTP caching: `redefined_ui._RevalidateMiddleware` adds a weak `ETag` + `Cache-Control: private, no-cache` + `Vary: Cookie` to every 200 GET response (304 on matching `If-None-Match`). It skips responses that set cookies or already set `Cache-Control`. Never send `public`/`s-maxage` on authenticated responses — Vercel's edge would share them across users.
 - Rollback to the old UI: point `vercel.json` back at `webapp_google.py`
 - URL: `hack-ccm-acumen-microlearning.vercel.app`
 - Serves the public knowledge portal with papers, guidelines, pearls, and trials views
