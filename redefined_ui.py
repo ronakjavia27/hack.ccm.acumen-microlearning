@@ -257,6 +257,21 @@ def _note_index(theory_notes):
     return notes
 
 
+# Trial list rows carry only what the list, filters and search read; the reader
+# fetches the full trial from /api/trial/{slug} or /api/condensed-trial/... .
+TRIAL_ROW_KEYS = ("trial_name", "slug", "specialty", "result_category", "year", "sample_size", "one_liner")
+CONDENSED_ROW_KEYS = ("system", "name", "trial_name", "one_liner", "result_category", "sample_size", "year",
+                      "keywords_str")
+
+
+def _trial_rows(index):
+    return [{k: t.get(k) for k in TRIAL_ROW_KEYS} for t in index]
+
+
+def _condensed_rows(index):
+    return [{k: t.get(k) for k in CONDENSED_ROW_KEYS} for t in index]
+
+
 @app.get("/api/redefined/bootstrap")
 async def redefined_bootstrap(request: Request):
     user = _user_or_401(request)
@@ -272,8 +287,9 @@ async def redefined_bootstrap(request: Request):
         p = pearls[datetime.utcnow().toordinal() % len(pearls)]
         pearl_of_day = {k: p.get(k) for k in ("id", "pearl", "system", "subtopic", "source_paper", "type")}
 
-    trials = legacy.load_trial_index() if features["trials"] else []
-    condensed = legacy.load_condensed_trial_index() if features["condensed_trials"] else []
+    trials = _derived("trials", legacy.load_trial_index(), _trial_rows) if features["trials"] else []
+    condensed = (_derived("condensed", legacy.load_condensed_trial_index(), _condensed_rows)
+                 if features["condensed_trials"] else [])
     theory_on = features["theory"]
     decks = legacy.load_flashcard_decks() if theory_on else []
     notes = _derived("notes", legacy.load_theory_notes(), _note_index) if theory_on else []
