@@ -358,6 +358,8 @@ async def api_admin_users_update(email: str, request: Request, body: dict):
     if not user:
         raise HTTPException(status_code=401, detail="Login required")
     _require_admin(user)
+    if email.strip().lower() == str(user.get("email", "")).strip().lower() and body.get("is_admin") is False:
+        raise HTTPException(status_code=400, detail="You cannot remove your own admin access")
     result = _admin_user_update(email, body)
     if not result:
         raise HTTPException(status_code=404, detail="User not found")
@@ -369,6 +371,8 @@ async def api_admin_users_delete(email: str, request: Request):
     if not user:
         raise HTTPException(status_code=401, detail="Login required")
     _require_admin(user)
+    if email.strip().lower() == str(user.get("email", "")).strip().lower():
+        raise HTTPException(status_code=400, detail="You cannot delete your own account")
     if not _admin_user_delete(email):
         raise HTTPException(status_code=404, detail="User not found")
     return {"ok": True}

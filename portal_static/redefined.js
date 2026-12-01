@@ -684,7 +684,7 @@ VIEWS.pending=function(){var due=totalDue(),wrong=wrongMcqIds(),decks=D.decks.ma
 ACT.reviewDue=function(){startCards(D.decks,'due')};
 ACT.reviewDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'due')};
 ACT.retryWrong=function(){startMcq(shuffle(wrongMcqIds()).slice(0,20),'tutor')};
-function extraJumps(){var o=[];if(digestItems().length)o.push({t:'Daily digest',s:'',run:function(){go('digest')}});if(D.features.theory)o.push({t:'Pending repetition',s:'',run:function(){go('pending')}});return o}
+function extraJumps(){var o=[];if(digestItems().length)o.push({t:'Daily digest',s:'',run:function(){go('digest')}});if(D.features.theory)o.push({t:'Pending repetition',s:'',run:function(){go('pending')}});if(D.user.is_admin)o.push({t:'Users',s:'Admin',run:function(){go('users')}});return o}
 
 var artStem=null;
 function stemOf(f){return String(f||'').replace(/\.[A-Za-z0-9]+$/,'')}
@@ -704,11 +704,91 @@ function renderPearl(p){var ref='pearl:'+p.id,art=pearlArticle(p),note=pearlNote
   acts+='<button class="btn" data-go="pearls" data-pmode="quick" data-psystem="'+esc(p.system||'')+'" data-psubtopic="'+esc(p.subtopic||'')+'">'+ic('i-bolt')+'More pearls</button>';
   $('#readerBody').innerHTML=pill(p.system||'Pearl',p.subtopic&&p.subtopic!==p.system?p.subtopic:'')+'<blockquote class="pq">'+mdi(p.pearl)+'</blockquote>'+(p.source_paper?'<p class="psrc">'+esc(p.source_paper)+'</p>':'')+'<div class="ractions">'+acts+'</div>'}
 
+/* ---------------- Admin: users and per-user progress ---------------- */
+var UA={list:null,defs:null,q:'',loading:false,cur:null,data:null,deckIds:{},err:''};
+function adminApi(url,method,body){return fetch(url,{method:method||'GET',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:body==null?undefined:JSON.stringify(body)}).then(function(r){if(r.status===401){location.reload();return {}}return r.json().then(function(j){if(!r.ok)throw new Error(j.detail||('HTTP '+r.status));return j})})}
+function flagLabel(k){k=String(k).replace(/_/g,' ');return k.charAt(0).toUpperCase()+k.slice(1)}
+function userName(u){return ((u.first_name||'')+' '+(u.last_name||'')).trim()||u.email}
+function loadUsers(){if(!D.user.is_admin||UA.loading)return;UA.loading=true;UA.err='';
+  Promise.all([adminApi('/api/admin/users'),adminApi('/api/redefined/admin/defaults')]).then(function(r){UA.list=r[0]||[];UA.defs=Object.assign({},r[1]);UA.loading=false;if(S.view==='users')render()})
+    .catch(function(e){UA.loading=false;UA.list=[];UA.defs=UA.defs||{};UA.err=e.message;if(S.view==='users')render()})}
+function usersListHTML(){var q=UA.q.toLowerCase().trim(),L=UA.list.filter(function(u){return !q||[u.email,u.first_name,u.last_name,u.workplace,u.city].join(' ').toLowerCase().indexOf(q)>=0});
+  if(!L.length)return '<div class="card empty">No users found</div>';
+  return '<div class="card list">'+L.map(function(u){return '<button class="row" data-uopen="'+esc(u.email)+'" style="--c:'+(u.is_admin?'var(--accent)':'var(--line-2)')+'"><span class="stripe"></span><span class="rb"><div class="t">'+esc(userName(u))+(u.is_admin?' <span class="tag neu">Admin</span>':'')+'</div><div class="m"><span>'+esc(u.email)+'</span>'+(u.workplace?'<span>'+esc(u.workplace)+'</span>':'')+(u.city?'<span>'+esc(u.city)+'</span>':'')+(u.created_at?'<span>Joined '+esc(String(u.created_at).slice(0,10))+'</span>':'')+'</div></span><span class="r">'+ic('i-right','color:var(--muted)')+'</span></button>'}).join('')+'</div>'}
+function usersCount(){var n=UA.list.length,q=UA.q.trim();return q?'Filtered from '+n+' accounts':n+' account'+(n===1?'':'s')}
+VIEWS.users=function(){if(!D.user.is_admin)return '<div class="card empty">This page is for admins</div>';
+  var h='<span class="eyebrow">Administration</span><h1 class="pt">Users</h1><p class="psub" id="ucount">'+(UA.list?usersCount():'Loading accounts')+'</p>';
+  if(UA.err)h+='<div class="card empty">Could not load users: '+esc(UA.err)+'</div>';
+  if(UA.list===null||UA.err)return h;
+  h+='<section class="card upanel"><h2 class="sec" style="margin-top:0">Access defaults</h2><p class="muted" style="margin:0 0 12px">Apply to every user. A per-user switch overrides them.</p><div class="chips">'+
+    Object.keys(UA.defs).map(function(k){return '<button class="chip" data-dflag="'+esc(k)+'" aria-pressed="'+(!!UA.defs[k])+'">'+esc(flagLabel(k))+'</button>'}).join('')+'</div><div class="uactions"><button class="btn primary" data-act="saveDefaults">Save defaults</button></div></section>';
+  h+='<div class="usearch"><input class="inp" id="usearch" type="search" placeholder="Search by email, name or workplace" autocomplete="off" aria-label="Search users" value="'+esc(UA.q)+'"><button class="btn" data-act="usersRefresh">Refresh</button></div><div id="ulist">'+usersListHTML()+'</div>';
+  return h};
+AFTER.users=function(){if(UA.list===null&&D.user.is_admin)loadUsers();var i=$('#usearch');if(i)i.oninput=function(){UA.q=i.value;$('#ulist').innerHTML=usersListHTML();$('#ucount').textContent=usersCount()}};
+ACT.usersRefresh=function(){UA.list=null;render()};
+ACT.saveDefaults=function(){adminApi('/api/admin/users/defaults','PUT',UA.defs).then(function(d){UA.defs=Object.assign({},d);toast('Defaults saved')}).catch(function(e){toast('Failed: '+e.message)})};
+
+function openUser(email){UA.cur=email;openReader('','<div class="empty">Loading…</div>');loadUser(email)}
+function loadUser(email,keep){return adminApi('/api/redefined/admin/user?email='+encodeURIComponent(email)).then(function(r){if(UA.cur!==email)return;var st=$('#readerBody').scrollTop;renderUser(r);if(keep)$('#readerBody').scrollTop=st})
+  .catch(function(e){$('#readerBody').innerHTML='<div class="card empty">'+esc(e.message)+'</div>'})}
+function effFlag(u,k){var f=u.features||{};return f[k]===true?true:f[k]===false?false:!!(UA.defs&&UA.defs[k])}
+function isSelf(u){return String(u.email).toLowerCase()===String(D.user.email).toLowerCase()}
+function ustat(l,v,s){return '<div class="ustat"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+function urow(main,sub,btn){return '<div class="udl"><div class="ut"><div>'+main+'</div>'+(sub?'<div class="muted mono" style="font-size:12.5px">'+sub+'</div>':'')+'</div>'+btn+'</div>'}
+function renderUser(r){UA.data=r;var u=r.user,s=r.summary,self=isSelf(u),flags=Object.keys(UA.defs||{});
+  var acc=s.mcq.attempts?Math.round(s.mcq.correct/s.mcq.attempts*100)+'% correct':'No answers yet';
+  var h='<span class="eyebrow">'+(u.is_admin?'Admin account':'User account')+'</span><h1 class="rt">'+esc(userName(u))+'</h1><p class="mono muted" style="margin:0 0 4px;overflow-wrap:anywhere">'+esc(u.email)+'</p><p class="muted" style="margin:0 0 20px">'+(u.created_at?'Joined '+esc(String(u.created_at).slice(0,10)):'')+(s.last_active?' · Last active '+esc(s.last_active):' · No activity yet')+'</p>';
+  h+='<h2 class="sec">Progress</h2><div class="ustats">'+
+    ustat('Flashcards',s.cards.n,s.cards.due+' due')+ustat('MCQs answered',s.mcq.answered,acc)+ustat('Topics read',s.notes.read,s.notes.started+' started')+
+    ustat('Streak',s.streak+(s.streak===1?' day':' days'),s.days_active+(s.days_active===1?' active day':' active days'))+ustat('Wrong MCQs',s.mcq.wrong,'To revisit')+
+    ustat('Saved items',Object.keys(s.bookmarks).reduce(function(a,k){return a+s.bookmarks[k]},0),Object.keys(s.bookmarks).map(function(k){return s.bookmarks[k]+' '+k}).join(' · ')||'None')+'</div>';
+  // activity
+  h+='<h2 class="sec">Activity, last 14 days</h2><div class="card list">'+r.activity.slice().reverse().map(function(a){return '<div class="udl"><div class="ut mono">'+esc(a.d)+'</div><input class="inp num" type="number" min="0" max="10000" inputmode="numeric" data-uact="'+esc(a.d)+'" value="'+a.n+'" aria-label="Items done on '+esc(a.d)+'"></div>'}).join('')+'</div><p class="muted" style="font-size:13px;margin:8px 0 0">Items done per day drive the streak. Set a day to 0 to clear it.</p>';
+  // flashcards by deck
+  var by={},other=[];Object.keys(r.cards).forEach(function(id){var x=cardIndex()[id];if(x){(by[x.deck.id]=by[x.deck.id]||{t:x.deck.title,ids:[]}).ids.push(id)}else other.push(id)});
+  UA.deckIds={};var deckRows=Object.keys(by).sort(function(a,b){return by[a].t.localeCompare(by[b].t)}).map(function(k){UA.deckIds[k]=by[k].ids;return urow(esc(by[k].t),by[k].ids.length+' cards reviewed','<button class="btn sm" data-udeck="'+esc(k)+'">Reset</button>')});
+  if(other.length){UA.deckIds.__other=other;deckRows.push(urow('Cards from removed decks',other.length+' cards','<button class="btn sm" data-udeck="__other">Reset</button>'))}
+  h+='<h2 class="sec">Flashcards by deck</h2>'+(deckRows.length?'<div class="card list">'+deckRows.join('')+'</div>':'<div class="card empty">No cards reviewed</div>');
+  // wrong mcqs
+  var wr=Object.keys(r.mcq).filter(function(k){return r.mcq[k].a===0});
+  h+='<h2 class="sec">MCQs to revisit <span class="mono muted" style="font-size:13px">'+wr.length+'</span></h2>'+(wr.length?'<div class="card list">'+wr.slice(0,50).map(function(id){var q=D.mcqs.find(function(x){return x.id===id});return urow(esc(q?q.s+' · '+q.t:'Removed question'),r.mcq[id].c+' of '+r.mcq[id].n+' correct','<button class="btn sm" data-urm="mcq" data-uid="'+esc(id)+'">Clear</button>')}).join('')+'</div>'+(wr.length>50?'<p class="muted" style="font-size:13px;margin:8px 0 0">Showing 50 of '+wr.length+'. Use Reset MCQs to clear all.</p>':''):'<div class="card empty">Nothing to revisit</div>');
+  // topics
+  var nk=Object.keys(r.notes).map(function(id){var n=D.notes.find(function(x){return x.id===id});return {id:id,t:n?n.title:'Removed topic',p:r.notes[id]}}).sort(function(a,b){return a.t.localeCompare(b.t)});
+  h+='<h2 class="sec">Topic progress <span class="mono muted" style="font-size:13px">'+nk.length+'</span></h2>'+(nk.length?'<div class="card list">'+nk.slice(0,100).map(function(n){return urow(esc(n.t),n.p.r?'Read':Math.round((n.p.p||0)*100)+'% read','<button class="btn sm" data-urm="notes" data-uid="'+esc(n.id)+'">Clear</button>')}).join('')+'</div>'+(nk.length>100?'<p class="muted" style="font-size:13px;margin:8px 0 0">Showing 100 of '+nk.length+'. Use Reset topics to clear all.</p>':''):'<div class="card empty">No topics started</div>');
+  // reset
+  h+='<h2 class="sec">Reset</h2><div class="chips"><button class="btn sm" data-ureset="cards">Reset flashcards</button><button class="btn sm" data-ureset="mcq">Reset MCQs</button><button class="btn sm" data-ureset="notes">Reset topics</button><button class="btn sm" data-ureset="activity">Reset activity and streak</button><button class="btn sm" data-ureset="bookmarks">Clear saved items</button><button class="btn sm danger" data-ureset="all">Reset all progress</button></div>';
+  // profile
+  h+='<h2 class="sec">Profile</h2><div class="ugrid2">'+[['first_name','First name'],['last_name','Last name'],['workplace','Workplace'],['city','City']].map(function(f){return '<label class="field" style="margin:0"><span class="lb">'+f[1]+'</span><input class="inp" id="uf-'+f[0]+'" value="'+esc(u[f[0]]||'')+'" maxlength="80" autocomplete="off"></label>'}).join('')+'</div><div class="uactions"><button class="btn primary" data-usave="1">Save profile</button></div>';
+  // access
+  h+='<h2 class="sec">Access</h2><div class="chips"><button class="chip" data-uadmin="1" aria-pressed="'+(!!u.is_admin)+'"'+(self?' title="You cannot change your own admin access"':'')+'>Admin</button>'+
+    flags.map(function(k){return '<button class="chip" data-uflag="'+esc(k)+'" aria-pressed="'+(u.is_admin||effFlag(u,k))+'"'+(u.is_admin?' disabled':'')+'>'+esc(flagLabel(k))+'</button>'}).join('')+'</div>'+(u.is_admin?'<p class="muted" style="font-size:13px;margin:8px 0 0">Admins always have every feature.</p>':'');
+  // danger
+  h+='<h2 class="sec">Delete account</h2><p class="muted" style="margin:0 0 12px">Removes the account and its sessions. Progress and saved items stay in storage until cleared above.</p><button class="btn danger" data-udel="1"'+(self?' disabled title="You cannot delete your own account"':'')+'>Delete user</button>';
+  $('#readerBody').innerHTML=h}
+function adminProgress(body,msg){body.email=UA.cur;return adminApi('/api/redefined/admin/user/progress','POST',body).then(function(){toast(msg||'Updated');return loadUser(UA.cur,true)}).catch(function(e){toast('Failed: '+e.message)})}
+function adminUserPut(body,msg){var email=UA.cur;return adminApi('/api/admin/users/'+encodeURIComponent(email),'PUT',body).then(function(nu){UA.list=(UA.list||[]).map(function(x){return x.email===email?Object.assign({},x,nu):x});toast(msg||'Saved');return loadUser(email,true)}).catch(function(e){toast('Failed: '+e.message);return loadUser(email,true)})}
+var RESET_TXT={cards:'all flashcard progress',mcq:'all MCQ results',notes:'all topic reading progress',activity:'the activity history and streak',bookmarks:'all saved items',all:'flashcards, MCQs, topic progress, activity and streak (saved items are kept)'};
+document.addEventListener('click',function(e){var o;
+  if((o=e.target.closest('[data-uopen]'))){openUser(o.dataset.uopen);return}
+  if((o=e.target.closest('[data-dflag]'))){var k=o.dataset.dflag;UA.defs[k]=!UA.defs[k];o.setAttribute('aria-pressed',String(!!UA.defs[k]));return}
+  if(!UA.cur||!UA.data||!$('#reader').classList.contains('on'))return;
+  var u=UA.data.user;
+  if((o=e.target.closest('[data-uadmin]'))){if(isSelf(u)){toast('You cannot change your own admin access');return}adminUserPut({is_admin:!u.is_admin},u.is_admin?'Admin removed':'Admin granted');return}
+  if((o=e.target.closest('[data-uflag]'))){if(o.disabled)return;var f={};Object.keys(UA.defs).forEach(function(k){f[k]=effFlag(u,k)});f[o.dataset.uflag]=!f[o.dataset.uflag];adminUserPut({features:f},'Access updated');return}
+  if(e.target.closest('[data-usave]')){var b={};['first_name','last_name','workplace','city'].forEach(function(k){b[k]=$('#uf-'+k).value});adminUserPut(b,'Profile saved');return}
+  if((o=e.target.closest('[data-ureset]'))){var sec=o.dataset.ureset;modal('<p>Reset '+RESET_TXT[sec]+' for <b>'+esc(u.email)+'</b>? This cannot be undone.</p>',[['Cancel'],['Reset',function(){adminProgress({reset:[sec]},'Reset done')}]]);return}
+  if((o=e.target.closest('[data-urm]'))){var rm={};rm[o.dataset.urm]=[o.dataset.uid];adminProgress({remove:rm},'Cleared');return}
+  if((o=e.target.closest('[data-udeck]'))){var ids=UA.deckIds[o.dataset.udeck]||[];modal('<p>Reset '+ids.length+' reviewed cards for <b>'+esc(u.email)+'</b>? This cannot be undone.</p>',[['Cancel'],['Reset',function(){adminProgress({remove:{cards:ids}},'Deck reset')}]]);return}
+  if(e.target.closest('[data-udel]')){if(isSelf(u))return;modal('<p>Delete <b>'+esc(u.email)+'</b>? This removes the account and its sessions and cannot be undone.</p>',[['Cancel'],['Delete',function(){toast('Deleting…');adminApi('/api/admin/users/'+encodeURIComponent(u.email),'DELETE').then(function(){UA.list=(UA.list||[]).filter(function(x){return x.email!==u.email});UA.cur=null;closeReader();toast('User deleted');if(S.view==='users')render()}).catch(function(er){toast('Failed: '+er.message)})}]]);return}
+});
+document.addEventListener('change',function(e){var o=e.target.closest&&e.target.closest('[data-uact]');if(!o||!UA.cur)return;var n=Math.max(0,Math.min(10000,parseInt(o.value,10)||0)),m={};m[o.dataset.uact]=n;adminProgress({activity:m},'Activity updated')});
+
 var acctOpen=false;
 function buildAcct(){var dark=document.documentElement.dataset.theme==='dark',it=[],di=digestItems(),pc=pendingCount();
   if(di.length)it.push('<button class="acct-item" role="menuitem" data-go="digest">'+ic('i-cal')+'<span>Daily digest</span><span class="n">'+digestDone()+' of '+di.length+'</span></button>');
   if(D.features.bookmarks)it.push('<button class="acct-item" role="menuitem" data-go="saved">'+ic('i-bm')+'<span>Saved</span><span class="n">'+Object.keys(BM.items||{}).length+'</span></button>');
   if(D.features.theory)it.push('<button class="acct-item" role="menuitem" data-go="pending">'+ic('i-repeat')+'<span>Pending repetition</span><span class="n'+(pc?' hot':'')+'">'+pc+'</span></button>');
+  if(D.user.is_admin)it.push('<button class="acct-item" role="menuitem" data-go="users">'+ic('i-users')+'<span>Users</span><span class="n">'+(UA.list?UA.list.length:'')+'</span></button>');
   it.push('<button class="acct-item" role="menuitem" data-act="theme">'+ic(dark?'i-sun':'i-moon')+'<span>'+(dark?'Light mode':'Dark mode')+'</span></button>');
   $('#acctMenu').innerHTML='<div class="acct-head"><b>'+esc(D.user.name)+'</b><span class="mono">'+esc(D.user.email)+'</span></div>'+it.join('')+'<div class="acct-sep"></div>'+
     '<a class="acct-item" role="menuitem" href="'+esc(D.links.subscribe)+'" target="_blank" rel="noopener">'+ic('i-msg')+'<span>Subscribe to email digest</span></a>'+

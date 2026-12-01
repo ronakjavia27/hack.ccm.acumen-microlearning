@@ -500,6 +500,151 @@ async def redefined_progress_patch(request: Request, body: dict):
 
 
 # ---------------------------------------------------------------------------
+# Admin: per-user progress (view / edit / reset). Admin-only; accounts and
+# feature flags use the portal's existing /api/admin/users* routes.
+# ---------------------------------------------------------------------------
+
+ADMIN_RESET_SECTIONS = ("cards", "mcq", "notes", "activity", "last", "bookmarks")
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _admin_or_403(request):
+    user = _user_or_401(request)
+    legacy._require_admin(user)
+    return user
+
+
+def _admin_target(email):
+    email = str(email or "").strip()
+    target = legacy._admin_user_get(email) if email else None
+    if not target:
+        raise HTTPException(status_code=404, detail="User not found")
+    return email, target
+
+
+def _admin_audit(actor, email, action):
+    """Short capped trail of admin writes (KV key admin:audit)."""
+    try:
+        log = legacy._kv_get("admin:audit")
+        log = log if isinstance(log, list) else []
+        log.append({"at": datetime.utcnow().isoformat(timespec="seconds"),
+                    "by": actor.get("email", ""), "user": email, "action": action})
+        legacy._kv_set("admin:audit", log[-200:])
+    except Exception:
+        pass
+
+
+@app.get("/api/redefined/admin/defaults")
+async def redefined_admin_defaults(request: Request):
+    """Access defaults as this portal applies them: "theory" is on unless an
+    admin stored an explicit value (see _has_feature)."""
+    _admin_or_403(request)
+    raw = legacy._kv_get("auth:access_defaults")
+    eff = dict(legacy._access_defaults())
+    if not (isinstance(raw, dict) and "theory" in raw):
+        eff["theory"] = True
+    return eff
+
+
+@app.get("/api/redefined/admin/user")
+async def redefined_admin_user(request: Request, email: str):
+    _admin_or_403(request)
+    email, target = _admin_target(email)
+    p = _clean_progress(legacy._user_data(email, PROGRESS_KEY))
+    cards, mcq, notes, act = p["cards"], p["mcq"], p["notes"], p["activity"]
+    today = datetime.utcnow().date()
+    ymd = lambda d: d.strftime("%Y-%m-%d")
+
+    due = sum(1 for v in cards.values() if isinstance(v, dict) and v.get("d") and v["d"] <= ymd(today))
+    attempts = sum(int(v.get("n", 0) or 0) for v in mcq.values() if isinstance(v, dict))
+    correct = sum(int(v.get("c", 0) or 0) for v in mcq.values() if isinstance(v, dict))
+    wrong = sum(1 for v in mcq.values() if isinstance(v, dict) and v.get("a") == 0)
+    read = sum(1 for v in notes.values() if isinstance(v, dict) and v.get("r"))
+
+    day = today if int(act.get(ymd(today), 0) or 0) > 0 else today - timedelta(days=1)
+    streak = 0
+    while int(act.get(ymd(day), 0) or 0) > 0:
+        streak += 1
+        day -= timedelta(days=1)
+    days14 = [{"d": ymd(today - timedelta(days=i)), "n": int(act.get(ymd(today - timedelta(days=i)), 0) or 0)}
+              for i in range(13, -1, -1)]
+    active = sorted((k for k, v in act.items() if int(v or 0) > 0), reverse=True)
+
+    bm = legacy._user_data(email, "bookmarks")
+    kinds = {}
+    for it in (bm.get("items") or {}).values():
+        if isinstance(it, dict):
+            kinds[it.get("kind", "?")] = kinds.get(it.get("kind", "?"), 0) + 1
+
+    return {
+        "user": target,
+        "summary": {
+            "cards": {"n": len(cards), "due": due},
+            "mcq": {"answered": len(mcq), "attempts": attempts, "correct": correct, "wrong": wrong},
+            "notes": {"started": len(notes), "read": read},
+            "streak": streak, "last_active": active[0] if active else "",
+            "days_active": len(active), "bookmarks": kinds,
+        },
+        "cards": {k: (v.get("d", "") if isinstance(v, dict) else "") for k, v in list(cards.items())[:5000]},
+        "mcq": {k: {"n": v.get("n", 0), "c": v.get("c", 0), "a": v.get("a")}
+                for k, v in list(mcq.items())[:3000] if isinstance(v, dict)},
+        "notes": {k: {"p": v.get("p", 0), "r": v.get("r", 0)}
+                  for k, v in list(notes.items())[:1000] if isinstance(v, dict)},
+        "activity": days14,
+        "last": p["last"],
+    }
+
+
+@app.post("/api/redefined/admin/user/progress")
+async def redefined_admin_user_progress(request: Request, body: dict):
+    """Edit one user's progress. Body: email, plus any of
+       reset    [cards|mcq|notes|activity|last|bookmarks|all]
+       remove   {cards|mcq|notes: [ids]}
+       activity {YYYY-MM-DD: count (0 or null clears the day)}"""
+    actor = _admin_or_403(request)
+    email, _ = _admin_target(body.get("email"))
+    data = _clean_progress(legacy._user_data(email, PROGRESS_KEY))
+    did = []
+
+    reset = body.get("reset") or []
+    if isinstance(reset, str):
+        reset = [reset]
+    if "all" in reset:
+        reset = [s for s in ADMIN_RESET_SECTIONS if s != "bookmarks"] + [s for s in reset if s == "bookmarks"]
+    for sec in [s for s in reset if s in ADMIN_RESET_SECTIONS]:
+        if sec == "bookmarks":
+            legacy._save_user_data(email, "bookmarks", {"items": {}, "folders": {}})
+        else:
+            data[sec] = {}
+        did.append(f"reset {sec}")
+
+    remove = body.get("remove")
+    if isinstance(remove, dict):
+        for sec in ("cards", "mcq", "notes"):
+            ids = remove.get(sec)
+            if isinstance(ids, list) and ids:
+                for i in ids[:5000]:
+                    data[sec].pop(str(i), None)
+                did.append(f"remove {min(len(ids), 5000)} {sec}")
+
+    edits = body.get("activity")
+    if isinstance(edits, dict):
+        for d, n in list(edits.items())[:60]:
+            if not _DATE_RE.match(str(d)):
+                continue
+            if n is None or int(n or 0) <= 0:
+                data["activity"].pop(str(d), None)
+            else:
+                data["activity"][str(d)] = min(int(n), 10000)
+            did.append(f"activity {d}={n}")
+
+    legacy._save_user_data(email, PROGRESS_KEY, data)
+    if did:
+        _admin_audit(actor, email, "; ".join(did)[:300])
+    return {"ok": True, "did": did}
+
+
+# ---------------------------------------------------------------------------
 # Page
 # ---------------------------------------------------------------------------
 
@@ -563,6 +708,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
 <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 </defs></svg>
 
