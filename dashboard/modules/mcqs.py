@@ -106,6 +106,11 @@ def update_item(qid: str, fields: Dict[str, Any]) -> Dict[str, Any]:
             raise ValueError(f"invalid status {v!r}")
         if k == "answer" and v not in [o.get("key") for o in q.get("options", [])]:
             raise ValueError("answer must match an option key")
+        if k == "pearl":
+            # Optional field: an empty editor value must not create an empty key or a spurious "Saved".
+            v = str(v or "").strip()
+            if not v and not q.get(k):
+                continue
         if q.get(k) != v:
             q[k] = v
             changed.append(k)
