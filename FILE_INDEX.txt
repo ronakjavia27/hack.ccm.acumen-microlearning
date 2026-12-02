@@ -302,6 +302,8 @@ theory_pearls.py
 mcq_generator.py
   - Purpose: Single-best-answer MCQs from theory notes + guidelines into
     output_files/mcqs/{System}/{Subtopic}.json (auto-published). Ledger: mcq_ledger.json.
+    Questions may carry `pearl` and `origin: "seed"` (hand-written jump-start set, 3 per theory
+    note; never replaced by the generator).
 
 redefined_ui.py / webapp_redefined.py
   - Purpose: Live theory-first portal (Vercel entrypoint is webapp_redefined.py).
