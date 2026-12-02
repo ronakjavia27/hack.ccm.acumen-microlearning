@@ -16,6 +16,8 @@ Store (read by redefined_ui.py)
       "options": [{"key": "A", "text": "..."}, ...],      # 4-5 options
       "answer": "B", "explanation": "...",
       "difficulty": "easy|medium|hard", "tags": [...],
+      "pearl": "1-2 line take-home (optional; present on hand-seeded questions)",
+      "origin": "seed",                                    # only on hand-seeded questions; the generator never replaces them
       "source": {"kind": "theory|guideline", "ref": "...", "title": "..."},
       "status": "published", "created_at": "..."
     }]
@@ -297,7 +299,9 @@ def process(src, args, ledger):
     store = load_store(src["system"], src["subtopic"])
     # Replace this source's previous questions (re-generation on change / --force).
     old_ids = set(prev.get("ids") or [])
-    store["questions"] = [q for q in store["questions"] if q.get("id") not in old_ids]
+    # Hand-seeded questions (origin == "seed") are never replaced.
+    store["questions"] = [q for q in store["questions"]
+                          if q.get("id") not in old_ids or q.get("origin") == "seed"]
     seen = {norm_stem(q.get("stem", "")) for q in store["questions"]}
 
     made = []

@@ -64,6 +64,7 @@ export function mcqs(el) {
       <div class="stem">${esc(q.stem)}</div>
       ${(q.options || []).map(o => `<div class="opt ${o.key === q.answer ? 'correct' : ''}"><span class="k">${esc(o.key)}</span><span>${esc(o.text)}</span></div>`).join('')}
       <div class="expl"><b>Explanation.</b> ${esc(q.explanation)}</div>
+      ${q.pearl ? `<div class="expl"><b>Pearl.</b> ${esc(q.pearl)}</div>` : ''}
       ${reps.length ? `<div class="expl" style="background:var(--bad-soft)"><b>${reps.length} open report(s)</b><ul style="margin:6px 0 0;padding-left:18px">${reps.map(r => `<li><b>${esc(r.reason)}</b>${r.note ? ': ' + esc(r.note) : ''} <span class="small muted">${esc(r.at || '')}</span></li>`).join('')}</ul></div>` : ''}
       <div class="small muted" style="margin-top:10px">${q.source ? 'Source: ' + esc((q.source.title || q.source.ref || '')) : ''}</div>`;
     const rejected = q.status === 'rejected';
@@ -105,13 +106,14 @@ export function mcqs(el) {
         <div class="section-title" style="margin-top:0">Options (read-only) — choose the correct one</div>
         ${(q.options || []).map(o => `<label style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><input type="radio" name="e_ans" value="${esc(o.key)}" ${q.answer === o.key ? 'checked' : ''} style="width:22px;height:22px;flex:none"><b>${esc(o.key)}</b><span>${esc(o.text)}</span></label>`).join('')}
         <label class="f"><span>Explanation</span><textarea id="e_expl" rows="5">${esc(q.explanation)}</textarea></label>
+        <label class="f"><span>Pearl</span><textarea id="e_pearl" rows="2">${esc(q.pearl || '')}</textarea></label>
         <label class="f"><span>Difficulty</span><select id="e_diff">${selectOptions(DIFFS, q.difficulty)}</select></label>`,
       footer: `<button class="btn primary" id="e_save">Save</button>`,
     });
     $('#e_save', sh.foot).onclick = async () => {
       const sel = $('input[name=e_ans]:checked', sh.body);
       try {
-        const r = await put('/mcqs/' + enc(q.id), { stem: $('#e_stem', sh.body).value, explanation: $('#e_expl', sh.body).value, difficulty: $('#e_diff', sh.body).value, ...(sel ? { answer: sel.value } : {}) });
+        const r = await put('/mcqs/' + enc(q.id), { stem: $('#e_stem', sh.body).value, explanation: $('#e_expl', sh.body).value, pearl: $('#e_pearl', sh.body).value, difficulty: $('#e_diff', sh.body).value, ...(sel ? { answer: sel.value } : {}) });
         if (r.updated) markDirty('mcqs', q.id, r.affected_paths);
         toast(r.updated ? 'Saved.' : 'No changes.');
         closeSheet(); await refresh(true);

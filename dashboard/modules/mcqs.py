@@ -21,7 +21,7 @@ from ..storage import REPO_ROOT, audit, read_json, write_json_atomic
 
 MCQ_DIR = os.getenv("MCQ_DIR", str(REPO_ROOT / "output_files" / "mcqs"))
 REPORT_PREFIX = "mcqreport:"
-EDITABLE = ("stem", "explanation", "answer", "difficulty", "status")
+EDITABLE = ("stem", "explanation", "pearl", "answer", "difficulty", "status")
 STATUSES = ("published", "draft", "approved", "rejected")
 
 
