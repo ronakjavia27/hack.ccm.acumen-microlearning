@@ -117,7 +117,15 @@ def update_item(qid: str, fields: Dict[str, Any]) -> Dict[str, Any]:
     if changed:
         write_json_atomic(path, d)
     audit("mcqs", qid, "update", {k: fields[k] for k in changed})
-    return {"id": qid, "updated": bool(changed), "affected_paths": [_rel(path)]}
+    out = {"id": qid, "updated": bool(changed), "affected_paths": [_rel(path)]}
+    try:  # non-blocking quality hint: option lengths should be within +/-10 chars of the answer
+        from acumen_core.mcq_quality import option_length_issues
+        keys = [o.get("key") for o in q.get("options", [])]
+        if q.get("answer") in keys and option_length_issues(q["options"], keys.index(q["answer"])):
+            out["warnings"] = ["option lengths differ from the correct option by more than 10 characters"]
+    except Exception:
+        pass
+    return out
 
 
 def resolve_reports(qid: str, note: str = "") -> Dict[str, Any]:
