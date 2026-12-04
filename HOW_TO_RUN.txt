@@ -22,7 +22,8 @@ DROP-FOLDER PIPELINE (theory notes -> flashcards, pearls, MCQs -> production)
      file is stable, then (one file at a time) places + classifies it into
      output_files/Theory MDs/{System}/{Subtopic}/, generates flashcards,
      pearls and MCQs (MCQs auto-publish; users can Report them, flagged in the
-     console's MCQs section), links it to the catalog, and after a quiet
+     console's MCQs section; a hand-seeded starter set of 201 MCQs with pearls already lives in
+     output_files/mcqs/ and is kept by the generator), links it to the catalog, and after a quiet
      window (INGEST_QUIET_SECONDS, default 60) does ONE git push to main
      which redeploys the Vercel portal.
   Other commands:

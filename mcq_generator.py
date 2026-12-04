@@ -16,6 +16,8 @@ Store (read by redefined_ui.py)
       "options": [{"key": "A", "text": "..."}, ...],      # 4-5 options
       "answer": "B", "explanation": "...",
       "difficulty": "easy|medium|hard", "tags": [...],
+      "pearl": "1-2 line take-home (optional; present on hand-seeded questions)",
+      "origin": "seed",                                    # only on hand-seeded questions; the generator never replaces them
       "source": {"kind": "theory|guideline", "ref": "...", "title": "..."},
       "status": "published", "created_at": "..."
     }]
@@ -45,6 +47,7 @@ import uuid
 from datetime import datetime
 
 from acumen_core import config as _cfg
+from acumen_core.mcq_quality import OPTION_LEN_TOL, option_length_issues
 from acumen_core.llm import chunk_text, execute_openai_compat, execute_with_gemini
 from acumen_core.tracking import save_json_atomic
 
@@ -67,8 +70,11 @@ Rules:
 - Use ONLY facts stated in the SOURCE text. Do not invent numbers, drugs or trials.
 - Prefer short clinical vignettes (patient, findings, question). Pure recall is allowed
   for definitions, thresholds and landmark-trial results.
-- Exactly one correct option. 4 or 5 options, all plausible, similar length,
-  mutually exclusive. Never use "all of the above", "none of the above", "both A and B".
+- Exactly one correct option. 4 or 5 options, all plausible, mutually exclusive.
+- OPTION LENGTH (hard rule, checked by code): every wrong option must be within +/-10
+  CHARACTERS of the correct option's length. Keep options short (about 3-10 words), same
+  grammatical form, no extra qualifiers or clauses on the correct option. Put numbers,
+  caveats and rationale in the explanation, never only in the correct option. Never use "all of the above", "none of the above", "both A and B".
 - The explanation (2-4 sentences) says why the answer is right AND why the strongest
   distractor is wrong, citing the source wording.
 - difficulty: "easy" (recall), "medium" (apply), "hard" (integrate / exam trap).
@@ -237,6 +243,8 @@ def validate(raw, seen):
         return None, "answer_index out of range"
     if any(BANNED.search(o) for o in opts):
         return None, "banned option wording"
+    if option_length_issues(opts, ai):
+        return None, "option length spread"
     if len(expl) < 30:
         return None, "explanation too short"
     key = norm_stem(stem)
@@ -264,6 +272,36 @@ def validate(raw, seen):
 # ---------------------------------------------------------------------------
 # store
 # ---------------------------------------------------------------------------
+
+def retry_option_lengths(args, rejected):
+    """One retry for questions rejected for option-length spread: ask the LLM to rewrite only the
+    options so every wrong option is within +/-OPTION_LEN_TOL characters of the correct one."""
+    if not rejected:
+        return []
+    lines = []
+    for raw in rejected:
+        opts = [str(o).strip() for o in raw.get("options") or []]
+        try:
+            ai = int(raw.get("answer_index"))
+        except (TypeError, ValueError):
+            continue
+        lines.append({"stem": raw.get("stem"), "options": opts, "answer_index": ai,
+                      "explanation": raw.get("explanation"), "difficulty": raw.get("difficulty"),
+                      "tags": raw.get("tags"),
+                      "option_lengths": [len(o) for o in opts]})
+    user = (f"These questions failed the option-length rule: every wrong option must be within "
+            f"+/-{OPTION_LEN_TOL} characters of the correct option (answer_index). Rewrite ONLY the "
+            f"options (shorten the correct option and/or write realistic wrong options of equal "
+            f"length; no filler words). Keep stem, answer_index meaning and explanation. Return the "
+            f"same JSON shape {{\"questions\": [...]}}.\n\n{json.dumps(lines, ensure_ascii=False)}")
+    try:
+        res = call_llm(args, user)
+    except Exception as e:
+        print(f"   LLM retry error: {e}")
+        return []
+    items = res.get("questions") if isinstance(res, dict) else res
+    return [r for r in items or [] if isinstance(r, dict)]
+
 
 def load_store(system, subtopic):
     d = load_json(store_path(system, subtopic), {})
@@ -297,7 +335,9 @@ def process(src, args, ledger):
     store = load_store(src["system"], src["subtopic"])
     # Replace this source's previous questions (re-generation on change / --force).
     old_ids = set(prev.get("ids") or [])
-    store["questions"] = [q for q in store["questions"] if q.get("id") not in old_ids]
+    # Hand-seeded questions (origin == "seed") are never replaced.
+    store["questions"] = [q for q in store["questions"]
+                          if q.get("id") not in old_ids or q.get("origin") == "seed"]
     seen = {norm_stem(q.get("stem", "")) for q in store["questions"]}
 
     made = []
@@ -310,12 +350,22 @@ def process(src, args, ledger):
             print(f"   LLM error: {e}")
             continue
         items = res.get("questions") if isinstance(res, dict) else res
+        too_long = []
         for raw in items or []:
             if not isinstance(raw, dict):
                 continue
             q, why = validate(raw, seen)
             if not q:
                 log(args, "rejected:", why, "|", str(raw.get("stem", ""))[:70])
+                if why == "option length spread":
+                    too_long.append(raw)
+                continue
+            q["source"] = {"kind": src["kind"], "ref": src["ref"], "title": src["title"]}
+            made.append(q)
+        for raw in retry_option_lengths(args, too_long):  # one retry, then drop
+            q, why = validate(raw, seen)
+            if not q:
+                log(args, "rejected after retry:", why, "|", str(raw.get("stem", ""))[:70])
                 continue
             q["source"] = {"kind": src["kind"], "ref": src["ref"], "title": src["title"]}
             made.append(q)
