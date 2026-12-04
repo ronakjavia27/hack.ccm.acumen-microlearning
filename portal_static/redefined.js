@@ -128,17 +128,26 @@ var ACT={
 var VIEWS={}, AFTER={};
 function render(){var v=VIEWS[S.view]?S.view:'today';$('#view').innerHTML=VIEWS[v]();if(AFTER[v])AFTER[v]();$('#readbar').style.transform='scaleX(0)'}
 
+/* Seven-day activity drawn as a monitor trace: one QRS-style spike per day, height = items done */
+function weekTraceHTML(){var W=252,BASE=48,STEP=36,HALF=18,names=['S','M','T','W','T','F','S'],past='M0 '+BASE,now='',hits='',lab='';
+  for(var i=6;i>=0;i--){var idx=6-i,cx=idx*STEP+HALF,dd=new Date();dd.setDate(dd.getDate()-i);var k=ymd(dd),n=PR.activity[k]||0,h=n?Math.round(8+Math.min(n,40)*0.8):0,seg;
+    if(n)seg='L'+(cx-14)+' '+BASE+'Q'+(cx-10)+' '+(BASE-3)+' '+(cx-6)+' '+BASE+'L'+(cx-4)+' '+BASE+'L'+(cx-2)+' '+(BASE+3)+'L'+cx+' '+(BASE-h)+'L'+(cx+2)+' '+(BASE+5)+'L'+(cx+4)+' '+BASE+'Q'+(cx+10)+' '+(BASE-5)+' '+(cx+16)+' '+BASE;
+    else seg='L'+(cx+16)+' '+BASE;
+    if(i===0)now='M'+(idx*STEP)+' '+BASE+seg.replace(/^L/,'L')+'L'+W+' '+BASE;else past+=seg+'L'+((idx+1)*STEP)+' '+BASE;
+    hits+='<rect x="'+(idx*STEP)+'" y="0" width="'+STEP+'" height="64" fill="transparent"><title>'+n+' item'+(n===1?'':'s')+'</title></rect>';
+    lab+='<span'+(i===0?' class="today"':'')+'>'+names[dd.getDay()]+'</span>'}
+  var grid='';for(var x=0;x<=W;x+=STEP)grid+='M'+x+' 0V64';for(var y=16;y<=48;y+=16)grid+='M0 '+y+'H'+W;
+  return '<div class="monitor" role="img" aria-label="Study activity over the last 7 days"><svg viewBox="0 0 '+W+' 64" aria-hidden="true" focusable="false"><path class="gr" d="'+grid+'"/><path class="tr" d="'+past+'"/><path class="tr now" d="'+now+'"/><circle class="cur" cx="'+(W-2)+'" cy="'+BASE+'" r="2.5"/>'+hits+'</svg><div class="wl" aria-hidden="true">'+lab+'</div></div>'}
+
 /* ---------------- Today ---------------- */
 VIEWS.today=function(){
   var hr=new Date().getHours(), greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   var th=D.features.theory, due=th?totalDue():0, neu=th?totalNew():0;
   var last=PR.last&&PR.last.note&&noteById(PR.last.note), pick=last||suggestNote(), sk=streak();
-  var week='', days=['S','M','T','W','T','F','S'];
-  for(var i=6;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);var k=ymd(dd),n=PR.activity[k]||0;
-    week+='<div class="'+(i===0?'today':'')+'"><i class="'+(n?'on':'')+'" style="height:'+(8+Math.min(n,40))+'px" title="'+n+' items"></i>'+days[dd.getDay()]+'</div>'}
+  var week=weekTraceHTML();
   var h='<section class="hello"><div><span class="eyebrow">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span>'+
     '<h1>Today</h1><p class="muted" style="margin:8px 0 0">'+(sk?sk+'-day study streak':'No study logged yet today')+'</p></div>'+
-    '<div class="week" role="img" aria-label="Study activity over the last 7 days">'+week+'</div></section>';
+    week+'</section>';
   h+=digestCardHTML();
   if(th){
     h+='<section class="actions">';
@@ -312,12 +321,13 @@ function startCards(decks,mode){
 ACT.reviewAll=function(){startCards(D.decks,'review')};
 ACT.browseDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'browse')};
 function cardStudy(){var Sx=S.cards.session,it=Sx.queue[Sx.i],c=it.card,d=it.deck,st=cardState(c.id),bm='flashcard:'+c.id,on=!!BM.items[bm];
+  var left=Sx.queue.length-Sx.i-1,stk=left>=2?' s2':left===1?' s1':'';
   var h='<div class="study"><div class="study-head"><button class="btn sm" data-act="endCards">'+ic('i-left')+(Sx.digest?'Digest':'Decks')+'</button><div><span class="eyebrow">'+esc(d.specialty)+(Sx.mode==='browse'?' · browse':' · review')+'</span><div class="serif" style="font-size:20px;font-weight:600">'+esc(d.title)+'</div></div>'+
    '<span class="mono muted" style="margin-left:auto;white-space:nowrap">'+(Sx.i+1)+' / '+Sx.queue.length+'</span><button class="save'+(on?' on':'')+'" data-bm="'+esc(bm)+'" data-meta="'+esc(JSON.stringify({kind:'flashcard',title:c.front||d.title,system:d.specialty,type:'Flashcard',locator:{deck:d.id,card:c.id}}))+'" aria-label="Save card">'+ic(on?'i-bmf':'i-bm')+'</button></div>'+
    '<div class="progress" role="progressbar" aria-valuenow="'+Sx.i+'" aria-valuemax="'+Sx.queue.length+'"><i style="width:'+(Sx.i/Sx.queue.length*100)+'%"></i></div>'+
-   '<div class="flip'+(Sx.flipped?' on':'')+'" id="flip" role="button" tabindex="0" aria-label="Flip card"><div class="flip-in">'+
-   '<div class="card face front"><span class="eyebrow" style="margin-bottom:18px">'+esc(c.subtopic||'Question')+(st||Sx.mode==='browse'?'':' · new')+'</span><div class="q">'+esc(c.front||'Recall the key points')+'</div><span class="hint">tap or press space to reveal</span></div>'+
-   '<div class="card face back"><span class="eyebrow" style="margin-bottom:4px">Answer</span><div class="prose">'+md(c.back)+'</div></div></div></div>';
+   '<div class="deckstack'+stk+'"><div class="flip'+(Sx.flipped?' on':'')+'" id="flip" role="button" tabindex="0" aria-label="Flip card"><div class="flip-in">'+
+   '<div class="card face paper front"><span class="eyebrow" style="margin-bottom:18px">'+esc(c.subtopic||'Question')+(st||Sx.mode==='browse'?'':' · new')+'</span><div class="q">'+esc(c.front||'Recall the key points')+'</div><span class="hint">tap or press space to reveal</span></div>'+
+   '<div class="card face paper back"><span class="eyebrow" style="margin-bottom:4px">Answer</span><div class="prose">'+md(c.back)+'</div></div></div></div></div>';
   if(Sx.mode==='browse')h+='<div class="reveal" style="gap:10px"><button class="btn" data-act="cprev"'+(Sx.i?'':' disabled')+'>'+ic('i-left')+'Previous</button><button class="btn primary" data-act="cnext">'+(Sx.i<Sx.queue.length-1?'Next':'Finish')+ic('i-right')+'</button></div>';
   else if(!Sx.flipped)h+='<div class="reveal"><button class="btn primary" data-act="flip" style="min-width:220px">Show answer</button></div>';
   else h+='<div class="rate" role="group" aria-label="How well did you recall it?">'+[[1,'again','Again'],[2,'hard','Hard'],[3,'good','Good'],[4,'easy','Easy']].map(function(r){return '<button class="'+r[1]+'" data-act="rate" data-q="'+r[0]+'">'+r[2]+'<small>'+r[0]+' · '+previewIv(st,r[0])+'</small></button>'}).join('')+'</div>';
