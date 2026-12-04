@@ -360,7 +360,8 @@ details.qrev summary::-webkit-details-marker{display:none}
 .recall .pearl p{filter:blur(6px);cursor:pointer;user-select:none}
 .recall .pearl.revealed p{filter:none}
 .pearl .src{font-size:13px;color:var(--muted);display:flex;gap:12px;align-items:flex-start}
-.pearl .src span{flex:1}
+.pearl .src>span:first-child{flex:1;min-width:0}
+.pearl .srct{display:block;margin-top:8px;line-height:1.5;overflow-wrap:anywhere}
 .save{border:0;background:none;color:var(--muted);width:40px;height:40px;display:grid;place-items:center;border-radius:8px;flex:none}
 .save:hover{background:var(--bg-2)} .save.on{color:var(--accent)}
 .qf{max-width:720px;margin:0 auto}

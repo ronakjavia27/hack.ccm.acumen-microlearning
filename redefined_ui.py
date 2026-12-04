@@ -232,6 +232,16 @@ def _derived(key, src, fn):
     return val
 
 
+_PEARL_KEYS = ("id", "pearl", "system", "subtopic", "source_paper", "type", "doi", "file_name")
+
+
+def _pearl_pack(pearls):
+    """(version hash, compact rows) for the client-side pearl cache."""
+    rows = [{k: p.get(k) for k in _PEARL_KEYS} for p in pearls]
+    ver = hashlib.sha1(json.dumps(rows, separators=(",", ":"), sort_keys=True).encode()).hexdigest()[:12]
+    return ver, rows
+
+
 def _pearl_topics(pearls):
     out = {}
     for p in pearls:
@@ -308,6 +318,7 @@ async def redefined_bootstrap(request: Request):
         "features": features,
         "articles": articles,
         "pearl_count": len(pearls),
+        "pearl_ver": _derived("pearl_pack", pearls, _pearl_pack)[0] if pearls else "",
         "pearl_topics": pearl_topics,
         "pearl_of_day": pearl_of_day,
         "trials": trials,
@@ -376,6 +387,15 @@ async def redefined_guideline(request: Request, file_name: str, system: str = ""
     out = {k: d.get(k) for k in keep}
     out["markdown"] = md
     return out
+
+
+@app.get("/api/redefined/pearls/all")
+async def redefined_pearls_all(request: Request):
+    """Every pearl once, for the browser's IndexedDB cache (keyed by bootstrap pearl_ver)."""
+    user = _user_or_401(request)
+    _require(user, "pearls")
+    ver, rows = _derived("pearl_pack", legacy.load_pearls(), _pearl_pack)
+    return {"ver": ver, "pearls": rows}
 
 
 @app.get("/api/redefined/pearls")

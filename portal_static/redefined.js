@@ -119,7 +119,7 @@ document.addEventListener('click',function(e){
 var ACT={
   about:function(){modal(md(D.disclaimer)+'<hr>'+md(D.credits),[['Close','']])},
   feedback:function(){window.open(D.links.feedback,'_blank','noopener')},
-  logout:function(){flush();fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(function(){location.href='/'})},
+  logout:function(){flush();try{idbSet('pearls',null)}catch(e){}fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(function(){location.href='/'})},
   palette:function(){openPalette()},
   closeReader:function(){closeReader()}
 };
@@ -428,6 +428,33 @@ ACT.mNew=function(){S.mcq.run=null;render()};
 ACT.mBackDigest=function(){S.mcq.run=null;go('digest')};
 ACT.mRetry=function(){var R=S.mcq.run;startMcq(R.qs.filter(function(q){return R.ans[q.id]!==q.answer}).map(function(q){return q.id}),'tutor')};
 
+/* ---------------- Pearl cache: whole set in IndexedDB (keyed by D.pearl_ver), filtered in the browser ---------------- */
+var PEARLS=null,PEARLS_S=null,pearlsP=null;
+function idb(){return new Promise(function(res,rej){try{var r=indexedDB.open('hc2',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}})}
+function idbGet(k){return idb().then(function(db){return new Promise(function(res,rej){var q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})})}
+function idbSet(k,v){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)}})})}
+function pearlsUse(rows){PEARLS=rows;PEARLS_S=rows.map(function(p){return ((p.pearl||'')+' '+(p.source_paper||'')).toLowerCase()});return rows}
+function pearlsReady(){if(PEARLS)return Promise.resolve(PEARLS);if(pearlsP)return pearlsP;
+  if(!D.features.pearls||!D.pearl_ver)return Promise.resolve(null);
+  pearlsP=idbGet('pearls').catch(function(){return null}).then(function(c){if(c&&c.ver===D.pearl_ver&&c.rows)return pearlsUse(c.rows);
+    return api('/api/redefined/pearls/all').then(function(r){if(!r||!r.pearls)return null;pearlsUse(r.pearls);idbSet('pearls',{ver:r.ver,rows:r.pearls}).catch(function(){});return PEARLS})})
+    .catch(function(){return null}).then(function(x){if(!x)pearlsP=null;return x});
+  return pearlsP}
+/* Same filters as GET /api/redefined/pearls; falls back to it when the cache is unavailable */
+function pearlsApi(o){return pearlsReady().then(function(rows){
+  if(!rows)return api('/api/redefined/pearls?'+Object.keys(o).map(function(k){return k+'='+encodeURIComponent(o[k])}).join('&'));
+  var ql=String(o.q||'').toLowerCase().trim(),st=String(o.subtopic||'').toLowerCase().trim(),sys=o.system||'',want=null,out=[];
+  if(o.ids){want={};String(o.ids).split(',').slice(0,50).forEach(function(i){if(i)want[i]=1})}
+  for(var i=0;i<rows.length;i++){var p=rows[i];
+    if(want&&!want[String(p.id)])continue;
+    if(sys&&p.system!==sys)continue;
+    if(st&&st!==String(p.subtopic||p.system||'').toLowerCase().trim())continue;
+    if(ql&&PEARLS_S[i].indexOf(ql)<0)continue;
+    out.push(p)}
+  if(o.shuffle)out=seededShuffle(out,'pq'+o.shuffle);
+  var lim=Math.max(1,Math.min(+o.limit||36,200)),pg=Math.max(1,+o.page||1);
+  return {pearls:out.slice((pg-1)*lim,pg*lim),total:out.length,pages:Math.max(1,Math.ceil(out.length/lim))}})}
+
 /* ---------------- Pearls ---------------- */
 VIEWS.pearls=function(){var P=S.pearls;if(S.params&&Object.keys(S.params).length){if(S.params.mode)P.mode=S.params.mode==='quick'?'quick':'grid';if(S.params.system!=null){P.system=S.params.system;P.subtopic=S.params.subtopic||'';P.items=[];P.qf=null}S.params={}}
   var tops=D.pearl_topics||{},sys={};Object.keys(tops).forEach(function(s){sys[s]=Object.keys(tops[s]).reduce(function(a,k){return a+tops[s][k]},0)});
@@ -447,19 +474,18 @@ AFTER.pearls=function(){var P=S.pearls,t=null;
   $('#pRecall').onclick=function(){P.recall=!P.recall;render()};
   $('#pGrid').addEventListener('click',function(e){var p=e.target.closest('.pearl');if(p&&P.recall&&!e.target.closest('.save'))p.classList.toggle('revealed')});
   if(P.items.length)drawPearls();else loadPearls(true)};
-function pq(extra){var P=S.pearls;return '/api/redefined/pearls?q='+encodeURIComponent(P.q)+'&system='+encodeURIComponent(P.system)+'&subtopic='+encodeURIComponent(P.subtopic)+(extra||'')}
-function loadPearls(reset){var P=S.pearls;if(reset){P.page=1;P.items=[]}api(pq('&limit=36&page='+P.page)).then(function(r){P.items=P.items.concat(r.pearls||[]);P.total=r.total||0;P.pages=r.pages||1;drawPearls()})}
+function loadPearls(reset){var P=S.pearls;if(reset){P.page=1;P.items=[];var g=$('#pGrid');if(g&&!PEARLS)g.innerHTML='<div class="card empty">Loading pearls…</div>'}pearlsApi({q:P.q,system:P.system,subtopic:P.subtopic,limit:36,page:P.page}).then(function(r){P.items=P.items.concat(r.pearls||[]);P.total=r.total||0;P.pages=r.pages||1;drawPearls()})}
 function pearlSave(p){var ref='pearl:'+p.id,on=!!BM.items[ref];return '<button class="save'+(on?' on':'')+'" data-bm="'+esc(ref)+'" data-meta="'+esc(JSON.stringify({kind:'pearl',title:trunc(p.pearl,600),system:p.system||'',type:p.type||'',locator:{file_name:p.file_name||'',subtopic:p.subtopic||''}}))+'" aria-label="Save pearl">'+ic(on?'i-bmf':'i-bm')+'</button>'}
 function drawPearls(){var P=S.pearls;if(!$('#pGrid'))return;$('#pCount').textContent=P.total.toLocaleString()+' pearls';
-  $('#pGrid').innerHTML=P.items.length?P.items.map(function(p){return '<article class="card pearl" style="--c:'+color(p.system)+'"><p>'+mdi(p.pearl)+'</p><div class="src"><span>'+pill(p.system)+'<span style="display:block;margin-top:8px">'+esc(trunc(p.source_paper,110))+'</span></span>'+pearlSave(p)+'</div></article>'}).join(''):'<div class="card empty">No pearls match.</div>';
+  $('#pGrid').innerHTML=P.items.length?P.items.map(function(p){return '<article class="card pearl" style="--c:'+color(p.system)+'"><p>'+mdi(p.pearl)+'</p><div class="src"><span>'+pill(p.system)+'<span class="srct">'+esc(p.source_paper)+'</span></span>'+pearlSave(p)+'</div></article>'}).join(''):'<div class="card empty">No pearls match.</div>';
   $('#pMore').innerHTML=P.page<P.pages?'<button class="btn" id="pMoreBtn">Load more pearls</button>':'';var m=$('#pMoreBtn');if(m)m.onclick=function(){P.page++;loadPearls(false)}}
 function qfLoad(){var P=S.pearls;if(P.qf&&P.qf.items.length){qfDraw();return}
-  api(pq('&limit=30&shuffle='+(1+Math.random()*1e6|0))).then(function(r){P.qf={items:r.pearls||[],i:0,knew:0,again:0};qfDraw()})}
+  pearlsApi({q:P.q,system:P.system,subtopic:P.subtopic,limit:30,shuffle:1+Math.random()*1e6|0}).then(function(r){P.qf={items:r.pearls||[],i:0,knew:0,again:0};qfDraw()})}
 function qfDraw(){var Q=S.pearls.qf,el=$('#qf');if(!el||!Q)return;if(!Q.items.length){el.innerHTML='<div class="card empty">No pearls match.</div>';return}
   if(Q.i>=Q.items.length){el.innerHTML='<div class="card summary"><span class="eyebrow">Round complete</span><div class="big">'+Q.knew+'</div><div class="muted">pearls you already knew · '+Q.again+' to revisit</div><div style="margin-top:18px"><button class="btn primary" data-act="qfAgain">'+ic('i-shuffle')+'Another round</button></div></div>';return}
   var p=Q.items[Q.i];
   el.innerHTML='<div class="progress"><i style="width:'+(Q.i/Q.items.length*100)+'%"></i></div><div class="card"><div class="qfh">'+pill(p.system,p.subtopic&&p.subtopic!==p.system?trunc(p.subtopic,30):'')+pearlSave(p)+'</div>'+
-   '<blockquote>'+mdi(p.pearl)+'</blockquote><div class="qfoot"><span class="src">'+esc(trunc(p.source_paper,140))+'</span><span class="qcount" aria-label="Pearl '+(Q.i+1)+' of '+Q.items.length+'">'+(Q.i+1)+' / '+Q.items.length+'</span></div></div>'+
+   '<blockquote>'+mdi(p.pearl)+'</blockquote><div class="qfoot"><span class="src">'+esc(p.source_paper)+'</span><span class="qcount" aria-label="Pearl '+(Q.i+1)+' of '+Q.items.length+'">'+(Q.i+1)+' / '+Q.items.length+'</span></div></div>'+
    '<div class="actions2"><button class="btn" data-act="qfNo" style="color:var(--bad)">'+ic('i-x')+'Didn’t know</button><button class="btn primary" data-act="qfYes">'+ic('i-check')+'Knew it</button></div><p class="keys" style="text-align:center"><span class="kbd">←</span> didn’t know · <span class="kbd">→</span> knew it</p>'}
 ACT.qfYes=function(){var Q=S.pearls.qf;Q.knew++;Q.i++;bump(1);qfDraw()};
 ACT.qfNo=function(){var Q=S.pearls.qf;Q.again++;Q.items.push(Q.items[Q.i]);Q.i++;bump(1);qfDraw()};
@@ -505,7 +531,7 @@ VIEWS.saved=function(){var items=Object.keys(BM.items||{}).map(function(k){retur
     h+='<h2 class="sec">'+label[k]+' <span class="mono muted" style="font-size:13px">'+g.length+'</span></h2><div class="card list">'+g.map(savedRow).join('')+'</div>'});
   return h};
 AFTER.saved=function(){var ids=Object.keys(BM.items||{}).filter(function(k){return k.indexOf('pearl:')===0&&(BM.items[k].title||'').length<=300}).map(function(k){return k.slice(6)}).slice(0,50);if(!ids.length)return;
-  api('/api/redefined/pearls?limit=50&ids='+encodeURIComponent(ids.join(','))).then(function(r){(r.pearls||[]).forEach(function(p){var b=document.querySelector('.srow [data-ref="'+CSS.escape('pearl:'+p.id)+'"] .t');if(b&&S.view==='saved')b.innerHTML=mdi(p.pearl)})}).catch(function(){})};
+  pearlsApi({limit:50,ids:ids.join(',')}).then(function(r){(r.pearls||[]).forEach(function(p){var b=document.querySelector('.srow [data-ref="'+CSS.escape('pearl:'+p.id)+'"] .t');if(b&&S.view==='saved')b.innerHTML=mdi(p.pearl)})}).catch(function(){})};
 function savedRow(i){return '<div class="srow"><button class="row" style="--c:'+color(i.system)+'" data-ref="'+esc(i.ref)+'"><span class="stripe"></span><span class="rb"><div class="t'+(i.kind==='pearl'?' serif':'')+'">'+esc(i.title)+'</div><div class="m"><span>'+esc(i.system||'')+'</span></div></span><span class="r">'+ic('i-right','color:var(--muted)')+'</span></button>'+
   '<button class="unsave" data-unsave="'+esc(i.ref)+'" aria-label="Remove from Saved" title="Remove from Saved">'+ic('i-bmf')+'</button></div>'}
 
@@ -701,7 +727,7 @@ function stemOf(f){return String(f||'').replace(/\.[A-Za-z0-9]+$/,'')}
 function pearlArticle(p){if(!artStem){artStem={};D.articles.forEach(function(a){artStem[stemOf(a.file_name)]=a})}return artStem[stemOf(p.file_name)]||null}
 function pearlNote(p){return D.notes.find(function(n){return n.system===p.system&&n.subtopic===p.subtopic})||null}
 function openPearl(id,saved){openReader('','<div class="empty">Loading…</div>');
-  api('/api/redefined/pearls?ids='+encodeURIComponent(id)+'&limit=1').then(function(r){var p=(r.pearls||[])[0],loc=(saved&&saved.locator)||{};
+  pearlsApi({ids:id,limit:1}).then(function(r){var p=(r.pearls||[])[0],loc=(saved&&saved.locator)||{};
     if(!p&&saved)p={id:id,pearl:saved.title,system:saved.system,subtopic:loc.subtopic||'',source_paper:'',type:saved.type,file_name:loc.file_name||''};
     if(!p){$('#readerBody').innerHTML='<div class="card empty">Pearl not found</div>';return}
     renderPearl(p)})}
@@ -814,6 +840,7 @@ Promise.all([api('/api/redefined/bootstrap'),api('/api/redefined/progress').catc
   if(D.local_dev){$('#logoutBtn').style.display='none';$('#logoutBtn2').style.display='none'}
   $('#avatar').textContent=(D.user.name||'?').charAt(0).toUpperCase();
   readURL();renderStreak();renderNav();render();
+  if(D.features.pearls&&D.pearl_ver)setTimeout(pearlsReady,2500);
   loadBM().then(function(){renderNav();if(S.view==='saved'||S.view==='topic')render()});
   if(D.disclaimer&&!localStorage.getItem('hc2-disclaimer-ok'))modal(md(D.disclaimer),[['I understand',function(){localStorage.setItem('hc2-disclaimer-ok','1')}]]);
 });

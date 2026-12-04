@@ -315,6 +315,8 @@ redefined_ui.py / webapp_redefined.py
     Mobile hamburger drawer lists every section; avatar menu: Daily digest, Saved,
     Pending repetition, Users (admin), light/dark, subscribe, sign out.
     GET /api/redefined/pearls takes ids=a,b,c (max 50) for the Saved pearl reader.
+    Pearl cache: bootstrap pearl_ver + GET /api/redefined/pearls/all; browser keeps the set in
+    IndexedDB and filters/searches locally (falls back to the paged endpoint).
     Admin-only: GET /api/redefined/admin/defaults, GET /api/redefined/admin/user?email=,
     POST /api/redefined/admin/user/progress (reset / remove / activity edits, logged to
     KV admin:audit). portal/auth.py blocks an admin deleting or demoting themselves.
