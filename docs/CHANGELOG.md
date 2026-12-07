@@ -2,6 +2,14 @@
 
 Chronological record of **meaningful** changes (features, behaviour, data contracts, infra, docs structure). Newest first. Trivial typo/CSS tweaks do not belong here; use `git log` for those.
 
+## 2026-12-07 — Repo cleanup: unused files moved to `archive/`
+- **Type:** refactor
+- **Features:** G-10 (retired)
+- **Summary:** Moved files nothing in the code used into git-ignored `archive/` (paths mirrored, restore with `mv`): `Dockerfile`, `backfill_markdown.py`, `package.json`/`package-lock.json`/`pnpm-lock.yaml`, `data/auth_kv.json`, `scripts/test_auth.py`, `pearls_processed.json`, `pearl_updater_progress.json`, `trial_condensation_progress.json`, `health_report.json`, `format_updates_log.txt`, `linker*.log`, `generator.log`, `master_error_list_2026-0{7,8}.txt`, `backups/*` (two snapshots, 95 MB), `graphify-out/`. Untracked with `git rm --cached`; `.gitignore` extended. Resolves PROJECT_STATUS items 4, 8 and risks R2, R5, R9. Git history keeps the old copies.
+- **Files:** `.gitignore`, `archive/README.md`, docs
+- **Dependencies checked:** grep of imports/config constants (FORMAT_LOG_FILE, CONDENSATION_*, PEARLS tracker .xlsx unaffected); `dashboard/backup.py` tolerates a missing `backups/`; logs are recreated on next run.
+- **Verification:** see completion report
+
 **Entry format** (copy for each change):
 
 ```

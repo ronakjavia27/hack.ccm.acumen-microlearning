@@ -23,11 +23,9 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `flashcards.py` | Single script for ALL flashcard work: generate (md decks + raw files), watch, theory notes, tag, fronts, status |
 | `esbicm_parser.py` | Parses ESBICM trial PDF (~400 trials) into structured JSON |
 | `condense_trials.py` | Condenses scraped trial JSON into hack.CCM schema |
-| `backfill_markdown.py` | Backfill markdown for existing summaries |
 | `build_trials_organsystem.py` | Build trials by organ system index |
 | `generate_preview.py` | Preview generation helper |
 | `scrape_foundational_trials.py` | Web-scrapes trial data |
-| `backfill_markdown.py` | Backfill markdown rendering for old summaries |
 
 ### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
 | File | Purpose |
@@ -93,7 +91,8 @@ output_files/
   mcqs/{System}/{Subtopic}.json             — MCQ store (from mcq_generator.py; questions with options/answer/explanation/source, status published|rejected (auto-published; legacy draft/approved still shown); override dir with MCQ_DIR)
   Theory MDs/                               — Theory Topics notes (any extension; markdown, first `# ` line = title)
 
-backups/                                    — Full repo snapshots
+backups/                                    — Console-created snapshots (git-ignored; old ones moved to archive/)
+archive/                                    — Git-ignored dumping ground for retired files (see archive/README.md)
 quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 ```
 
@@ -106,8 +105,7 @@ quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 | `pearls.json` | All extracted clinical pearls (~2000+) |
 | `pearls_processed.xlsx` | Pearl extraction tracker (which files have pearls) |
 | `subtopic_mapping.json` | Registry of completed subtopic assignments (auto-filled by generator Pass 1.5) |
-| `pearl_updater_progress.json` | Batch pearl operation progress |
-| `health_report.json` | Auto-generated health report |
+| `health_report.json` | Auto-generated health report (git-ignored) |
 | `health_report.md` | Markdown version of health report |
 | `master_error_list_YYYY-MM.txt` | Monthly error logs (JSONL format, auto-rotated) |
 | `flashcards_ledger.json` | Flashcard generator progress (sha256 per input file → deck/md paths) |

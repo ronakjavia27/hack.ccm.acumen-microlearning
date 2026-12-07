@@ -63,7 +63,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | G-07 | Cross-linker | `python acumen_core/linker.py` | all entities → `related_links.json` | `links_ledger.json`, `linker.lock` |
 | G-08 | Maintainer | `python maintainer.py` | reconcile / validate / repair / reclassify / health report | – |
 | G-09 | Syncer | `python syncer.py --mode …` | git add/commit/push; email dispatch; subscriber sync | `sent_summaries.xlsx` `email_pushed` |
-| G-10 | Markdown backfill | `python backfill_markdown.py` | summaries → add `clinical_summary_markdown` | – |
+| G-10 | Markdown backfill (**retired**, script archived 2026-12-07; it imported a missing module) | `archive/backfill_markdown.py` | summaries → add `clinical_summary_markdown` | – |
 
 ## D. Cross-cutting capabilities
 
