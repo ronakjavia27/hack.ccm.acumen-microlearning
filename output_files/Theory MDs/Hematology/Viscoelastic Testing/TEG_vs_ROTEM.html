@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEG versus ROTEM — viscoelastic testing modes, parameters and bleeding algorithms</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🩸 TEG versus ROTEM</h1>
+  <p>Viscoelastic haemostatic assays · principle, parameters, assay modes, clinical use and pitfalls</p>
+  <div class="chips"><span>Principle</span><span>Parameter crosswalk</span><span>TEG modes</span><span>ROTEM modes</span><span>Bleeding algorithm</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#core">1 Principle</a><a href="#param">2 Parameters</a><a href="#modes">3 Assay modes</a><a href="#compare">4 Compare</a><a href="#use">5 Clinical use</a><a href="#lim">6 Limits</a><a href="#algo">7 Algorithm</a><a href="#recall">8 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="core">
+<h2><span class="num">1</span> Core principle</h2>
+<p>TEG (thromboelastography) and ROTEM (rotational thromboelastometry) are whole-blood <b>viscoelastic haemostatic assays (VHAs)</b>. They give a dynamic bedside picture of clot initiation, propagation, strength and breakdown. They are conceptually similar but <b>not numerically interchangeable</b>: mechanics, activators, reagents, algorithms and reference ranges differ.</p>
+<p>About 300 µL of citrated or fresh whole blood is analysed at 37 °C under low shear. A pin and cup oscillate relative to each other; as the platelet-fibrin clot strengthens, motion is transmitted to the sensor and drawn as a time-amplitude trace. Later amplitude loss reflects clot retraction or fibrinolysis.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Phase</th><th>Biology</th><th>Determinants</th><th>Question</th></tr>
+<tr><td>Initiation</td><td>Initial thrombin and fibrin formation</td><td>Factor activity, heparin, DOACs, severe hypothermia or acidosis</td><td>Delayed enzymatic initiation?</td></tr>
+<tr><td>Propagation</td><td>Thrombin burst, fibrin polymerisation, platelet recruitment</td><td>Fibrinogen, platelets, factor XIII</td><td>Does the clot build promptly?</td></tr>
+<tr><td>Maximum strength</td><td>Stable platelet-fibrin clot</td><td>Platelets plus fibrinogen; factor XIII</td><td>Is the clot strong enough?</td></tr>
+<tr><td>Lysis</td><td>Clot breakdown</td><td>Plasmin, activators and inhibitors, retraction</td><td>Pathological fibrinolysis?</td></tr>
+</table></div>
+<div class="call warn"><b>Nuance:</b> amplitude is an ex vivo mechanical signal, not a measure of any single factor or of in vivo haemostasis. It misses shear-dependent primary haemostasis and vWF function.</div>
+<h3>Mechanical difference</h3>
+<div class="grid g2">
+  <div class="card teal"><h4>TEG</h4><ul><li>Cup oscillates, pin stationary.</li><li>Torque passes from cup through the clot to the pin.</li></ul></div>
+  <div class="card blue"><h4>ROTEM</h4><ul><li>Pin oscillates, cup stationary.</li><li>Pin meets increasing resistance as the clot firms.</li></ul></div>
+</div>
+</section>
+
+<section id="param">
+<h2><span class="num">2</span> Parameter crosswalk</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Domain</th><th>TEG</th><th>ROTEM</th><th>Meaning</th></tr>
+<tr><td>Initiation</td><td>R time (rapid TEG: ACT)</td><td>CT</td><td>Time to 2 mm amplitude</td></tr>
+<tr><td>Early propagation</td><td>K time</td><td>CFT</td><td>Time from 2 to 20 mm; shorter is faster</td></tr>
+<tr><td>Propagation rate</td><td>Alpha angle</td><td>Alpha angle</td><td>Slope of clot growth</td></tr>
+<tr><td>Clot strength</td><td>MA</td><td>MCF</td><td>Maximum strength, mostly platelet-fibrin</td></tr>
+<tr><td>Early strength</td><td>Early amplitudes (newer systems)</td><td>A5, A10, A20</td><td>Faster treatment decisions</td></tr>
+<tr><td>Fibrinolysis</td><td>LY30, CL30</td><td>LI30, ML, CLI</td><td>Amplitude loss after maximum</td></tr>
+</table></div>
+<h3>Interpretation key</h3>
+<ul>
+<li><b>Long R or CT:</b> factor deficiency, anticoagulant, dilution, residual heparin.</li>
+<li><b>Long K or CFT, low alpha:</b> slow propagation, especially low functional fibrinogen; thrombocytopenia may contribute.</li>
+<li><b>Low MA or MCF:</b> weak clot from low fibrinogen, platelets, or both.</li>
+<li><b>High LY30 or ML:</b> hyperfibrinolysis.</li>
+<li><b>Short R/CT, steep alpha, high MA/MCF:</b> hypercoagulable phenotype; do not start antithrombotics from this alone.</li>
+</ul>
+<div class="call warn"><b>Never</b> apply a ROTEM threshold to TEG, or the reverse. Validate cut-offs locally for the exact platform, reagent and context.</div>
+</section>
+
+<section id="modes">
+<h2><span class="num">3</span> Assay modes</h2>
+<h3>TEG</h3>
+<div class="tw"><table class="wrap">
+<tr><th>Mode</th><th>Principle</th><th>Use</th></tr>
+<tr><td>Kaolin TEG</td><td>Contact (intrinsic) activation</td><td>Global baseline; post-cardiac surgery bleeding</td></tr>
+<tr><td>Rapid TEG</td><td>Tissue factor plus kaolin</td><td>Fast result in trauma and massive haemorrhage</td></tr>
+<tr><td>Heparinase TEG</td><td>Heparinase neutralises heparin</td><td>Is a long R due to residual heparin? Post-CPB, ECMO</td></tr>
+<tr><td>Functional fibrinogen</td><td>GPIIb/IIIa inhibition isolates fibrin</td><td>Fibrinogen versus platelet deficit</td></tr>
+<tr><td>Platelet Mapping</td><td>AA and ADP channels</td><td>Aspirin or P2Y12 inhibition; not a stand-alone bleeding predictor</td></tr>
+</table></div>
+<h3>ROTEM</h3>
+<div class="tw"><table class="wrap">
+<tr><th>Mode</th><th>Principle</th><th>Use</th></tr>
+<tr><td>EXTEM</td><td>Tissue factor</td><td>First-line bleeding screen: trauma, obstetrics, liver transplant, cardiac surgery</td></tr>
+<tr><td>INTEM</td><td>Ellagic acid contact activation</td><td>Intrinsic pathway; compare with HEPTEM</td></tr>
+<tr><td>HEPTEM</td><td>INTEM plus heparinase</td><td>Residual heparin after CPB</td></tr>
+<tr><td>FIBTEM</td><td>EXTEM plus cytochalasin D (platelet inhibition)</td><td>Functional fibrinogen; early hypofibrinogenaemia</td></tr>
+<tr><td>APTEM</td><td>EXTEM plus aprotinin</td><td>Confirms suppressible hyperfibrinolysis</td></tr>
+<tr><td>NATEM</td><td>Minimal activation</td><td>Slower, less standardised; not for urgent haemorrhage</td></tr>
+</table></div>
+<h3>High-yield ROTEM patterns</h3>
+<div class="tw"><table class="wrap">
+<tr><th>Pattern</th><th>Meaning</th></tr>
+<tr><td>EXTEM CT long, HEPTEM CT normal</td><td>Heparin effect; not factor deficiency</td></tr>
+<tr><td>EXTEM and FIBTEM A5/MCF both low</td><td>Functional fibrinogen deficit: replace fibrinogen</td></tr>
+<tr><td>EXTEM MCF low, FIBTEM preserved</td><td>Platelet deficit or dysfunction</td></tr>
+<tr><td>EXTEM ML high, APTEM corrects</td><td>Hyperfibrinolysis</td></tr>
+<tr><td>EXTEM CT long, FIBTEM adequate</td><td>Factor deficiency or anticoagulant effect</td></tr>
+</table></div>
+<div class="call pearl"><b>Pearl:</b> first decide if the problem is initiation, fibrinogen, platelets or lysis. FFP for every abnormal trace risks overload, dilution and needless exposure.</div>
+</section>
+
+<section id="compare">
+<h2><span class="num">4</span> TEG versus ROTEM</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Domain</th><th>TEG</th><th>ROTEM</th></tr>
+<tr><td>Measurement</td><td>Whole-blood viscoelastic clot dynamics</td><td>Same</td></tr>
+<tr><td>Initiation panels</td><td>Kaolin, rapid TEG, heparinase</td><td>EXTEM, INTEM, HEPTEM</td></tr>
+<tr><td>Fibrinogen isolation</td><td>Functional fibrinogen</td><td>FIBTEM</td></tr>
+<tr><td>Antifibrinolysis check</td><td>Lysis indices</td><td>APTEM vs EXTEM</td></tr>
+<tr><td>Platelet pharmacology</td><td>Platelet Mapping</td><td>Separate testing by system</td></tr>
+<tr><td>Early amplitude</td><td>Newer systems</td><td>A5, A10 embedded in algorithms</td></tr>
+<tr><td>Evidence</td><td colspan="2">Strongest in cardiac surgery, liver transplantation and trauma for both</td></tr>
+</table></div>
+<p>Pick one platform based on local expertise and a validated protocol; neither is universally superior.</p>
+</section>
+
+<section id="use">
+<h2><span class="num">5</span> Clinical uses</h2>
+<div class="grid g2">
+  <div class="card red"><h4>Major trauma</h4><ul><li>Run a rapid VHA early with Hb, platelets, PT/INR, Clauss fibrinogen, ionised calcium, temperature and acid-base.</li><li>Control bleeding and correct physiology first (warming, calcium, perfusion).</li><li>Give TXA promptly; do not wait for VHA.</li><li>Fibrinogen concentrate or cryoprecipitate for functional deficit, or Clauss fibrinogen ≤1.5 g/L with major bleeding.</li><li>Prolonged initiation: look for warfarin, DOAC, heparin; use PCC, plasma or specific reversal by cause.</li><li>Low global strength with preserved fibrin: consider platelets.</li></ul></div>
+  <div class="card purple"><h4>Cardiac surgery and CPB</h4><ul><li>Residual heparin, dilution, consumption, platelet dysfunction, hypofibrinogenaemia coexist.</li><li>Pair INTEM with HEPTEM, or kaolin TEG with heparinase TEG.</li><li>VHA-guided algorithms reduce transfusion in bleeding patients; routine testing to predict bleeding is not recommended.</li></ul></div>
+  <div class="card green"><h4>Liver disease and transplant</h4><ul><li>Useful for low fibrinogen and hyperfibrinolysis in transplant or procedural bleeding.</li><li>Cirrhosis has rebalanced haemostasis: abnormal INR or VHA alone does not mean bleeding risk.</li></ul></div>
+  <div class="card orange"><h4>Obstetric haemorrhage and ECMO</h4><ul><li>FIBTEM or functional fibrinogen finds fibrinogen deficit faster than lab assays; use in active severe bleeding.</li><li>ECMO: not the sole heparin monitor; combine with anti-Xa or aPTT/ACT, platelets, fibrinogen.</li></ul></div>
+</div>
+<div class="grid g2">
+  <div class="trial"><span class="tag neutral">Neutral</span><div class="t">ITACTIC</div><div class="meta">Baksaas-Aasen et al. · Intensive Care Med 2021 · trauma</div><div class="row">VHA-guided vs conventional-test-guided resuscitation: no difference in the primary outcome.</div><div class="take">VHA works only inside a good algorithm.</div></div>
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">Gonzalez trauma trial</div><div class="meta">Ann Surg 2016 · single centre</div><div class="row">TEG-guided vs conventional massive transfusion: better survival with TEG guidance.</div><div class="take">Small single-centre study; verify details.</div></div>
+</div>
+</section>
+
+<section id="lim">
+<h2><span class="num">6</span> Advantages and limitations</h2>
+<div class="grid g2">
+  <div class="card green"><h4>Advantages</h4><ul><li>Whole blood includes platelet-fibrin interaction, unlike PT/INR and aPTT.</li><li>Shows initiation, propagation, strength and lysis.</li><li>Rapid point-of-care results; early amplitudes within minutes.</li><li>Separates fibrinogen from platelet deficit and detects hyperfibrinolysis.</li><li>Can reduce transfusion in cardiac surgery pathways.</li></ul></div>
+  <div class="card red"><h4>Limitations</h4><ul><li>Low shear: misses vWF-dependent adhesion, vWD and qualitative platelet defects.</li><li>Standard MA/MCF poorly reflects aspirin or P2Y12 effect.</li><li>Not a thrombin generation assay.</li><li>Varies with device, reagent, delay, temperature; needs QA and trained staff.</li><li>High MA or MCF alone is not an indication for anticoagulation.</li><li>Surgical bleeding stays surgical.</li></ul></div>
+</div>
+<div class="call warn"><b>Platelet function trap:</b> the 2023 European trauma guideline advises against routine point-of-care platelet function monitoring in trauma with suspected platelet dysfunction or prior antiplatelet exposure.</div>
+<div class="call warn"><b>Biggest trap:</b> a test without a time-critical, multidisciplinary protocol adds delay and inappropriate products.</div>
+</section>
+
+<section id="algo">
+<h2><span class="num">7</span> Bedside algorithm</h2>
+<p>In an actively bleeding patient run a VHA with platelet count, Clauss fibrinogen and PT/INR/aPTT, then:</p>
+<div class="tw"><table class="wrap">
+<tr><th>Finding</th><th>Action</th></tr>
+<tr><td>Delayed initiation (R or CT long)</td><td>Check heparin, DOAC, warfarin, dilution, consumption; use the paired heparinase test.</td></tr>
+<tr><td>Weak fibrin signal (functional fibrinogen or FIBTEM low)</td><td>Fibrinogen concentrate or cryoprecipitate per protocol.</td></tr>
+<tr><td>Low global strength, fibrin preserved</td><td>Platelet deficit or dysfunction likely; check count and context.</td></tr>
+<tr><td>Excess lysis (LY30 or ML high)</td><td>Treat hyperfibrinolysis; integrate TXA timing and cause.</td></tr>
+<tr><td>Near-normal VHA, ongoing bleeding</td><td>Look for a mechanical source; consider drugs, vWD, platelet dysfunction, hypothermia, acidosis.</td></tr>
+</table></div>
+<div class="call info"><b>Added:</b> published ROTEM algorithms commonly trigger fibrinogen replacement at about FIBTEM A5 ≤8–10 mm. Treat this as an example and use your local validated threshold.</div>
+</section>
+
+<section id="recall">
+<h2><span class="num">8</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What do TEG and ROTEM measure?</summary><div class="a">Whole-blood viscoelastic clot dynamics: initiation, propagation, strength and lysis.</div></details>
+<details class="fc"><summary>Are TEG and ROTEM values interchangeable?</summary><div class="a">No; reagents, mechanics and reference ranges differ.</div></details>
+<details class="fc"><summary>Sample volume and temperature?</summary><div class="a">About 300 µL whole blood at 37 °C.</div></details>
+<details class="fc"><summary>Which part moves in TEG?</summary><div class="a">The cup oscillates; the pin is stationary.</div></details>
+<details class="fc"><summary>Which part moves in ROTEM?</summary><div class="a">The pin oscillates; the cup is stationary.</div></details>
+<details class="fc"><summary>TEG and ROTEM initiation parameters?</summary><div class="a">R time (TEG) and CT (ROTEM): time to 2 mm amplitude.</div></details>
+<details class="fc"><summary>Propagation parameters?</summary><div class="a">K time and alpha angle (TEG); CFT and alpha angle (ROTEM).</div></details>
+<details class="fc"><summary>Clot strength parameters?</summary><div class="a">MA (TEG) and MCF (ROTEM).</div></details>
+<details class="fc"><summary>Fibrinolysis parameters?</summary><div class="a">LY30, CL30 (TEG); LI30, ML, CLI (ROTEM).</div></details>
+<details class="fc"><summary>What does a long R or CT suggest?</summary><div class="a">Factor deficiency, anticoagulant, dilution or residual heparin.</div></details>
+<details class="fc"><summary>What do low MA or MCF suggest?</summary><div class="a">Low fibrinogen, platelet deficit or dysfunction, or both.</div></details>
+<details class="fc"><summary>What does high LY30 or ML mean?</summary><div class="a">Hyperfibrinolysis.</div></details>
+<details class="fc"><summary>Is a hypercoagulable trace an indication for anticoagulation?</summary><div class="a">No; it is a phenotype, not a treatment trigger.</div></details>
+<details class="fc"><summary>Rapid TEG reagent?</summary><div class="a">Tissue factor plus kaolin.</div></details>
+<details class="fc"><summary>Purpose of heparinase TEG?</summary><div class="a">Shows whether a long R is due to residual heparin.</div></details>
+<details class="fc"><summary>Functional fibrinogen TEG principle?</summary><div class="a">GPIIb/IIIa inhibition removes platelet contribution.</div></details>
+<details class="fc"><summary>What does Platelet Mapping assess?</summary><div class="a">Aspirin (AA) and P2Y12 (ADP) platelet inhibition.</div></details>
+<details class="fc"><summary>What does EXTEM use?</summary><div class="a">Tissue factor activation.</div></details>
+<details class="fc"><summary>What does INTEM use?</summary><div class="a">Ellagic acid contact activation.</div></details>
+<details class="fc"><summary>What is HEPTEM?</summary><div class="a">INTEM with heparinase to reveal heparin effect.</div></details>
+<details class="fc"><summary>What is FIBTEM?</summary><div class="a">EXTEM with cytochalasin D to isolate fibrinogen contribution.</div></details>
+<details class="fc"><summary>What is APTEM?</summary><div class="a">EXTEM with aprotinin to confirm hyperfibrinolysis.</div></details>
+<details class="fc"><summary>EXTEM CT long, HEPTEM CT normal?</summary><div class="a">Heparin effect.</div></details>
+<details class="fc"><summary>EXTEM MCF low, FIBTEM normal?</summary><div class="a">Platelet deficit or dysfunction.</div></details>
+<details class="fc"><summary>EXTEM and FIBTEM both low?</summary><div class="a">Functional fibrinogen deficit.</div></details>
+<details class="fc"><summary>In trauma, should TXA wait for VHA?</summary><div class="a">No; give TXA early.</div></details>
+<details class="fc"><summary>European trauma guideline fibrinogen trigger?</summary><div class="a">Major bleeding with functional fibrinogen deficit or Clauss fibrinogen ≤1.5 g/L.</div></details>
+<details class="fc"><summary>Best use of VHA after CPB?</summary><div class="a">Paired intrinsic and heparinase tests to find residual heparin.</div></details>
+<details class="fc"><summary>Why can VHA be normal in vWD?</summary><div class="a">Low-shear assay misses vWF-dependent platelet adhesion.</div></details>
+<details class="fc"><summary>VHA as sole ECMO heparin monitor?</summary><div class="a">No; combine with anti-Xa or aPTT/ACT, platelets, fibrinogen.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: repository theory note; European trauma guideline 2023; ITACTIC (2021); Gonzalez (Ann Surg 2016) · Educational summary, verify against current local protocols.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+</body>
+</html>

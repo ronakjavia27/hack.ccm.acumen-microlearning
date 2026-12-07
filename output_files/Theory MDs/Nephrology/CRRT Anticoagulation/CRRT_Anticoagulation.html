@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anticoagulation During CRRT — citrate, heparin and no-anticoagulation strategies</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>💉 Anticoagulation During CRRT</h1>
+  <p>Critical care nephrology · circuit patency versus bleeding, citrate first-line</p>
+  <div class="chips"><span>Regional citrate</span><span>UFH and LMWH</span><span>No anticoagulation</span><span>Citrate toxicity</span><span>KDIGO 2012</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#why">1 Why</a><a href="#options">2 Options</a><a href="#rca">3 Citrate</a><a href="#ufh">4 Heparins</a><a href="#bleed">5 High bleeding risk</a><a href="#evid">6 Evidence</a><a href="#algo">7 Algorithm</a><a href="#recall">8 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="why">
+<h2><span class="num">1</span> Why anticoagulate in CRRT</h2>
+<p>The aim is to keep the extracorporeal circuit open while limiting bleeding, filter clotting and metabolic complications. <b>Regional citrate anticoagulation (RCA)</b> is first-line in most guidelines; <b>unfractionated heparin (UFH)</b> is the main alternative when citrate is contraindicated.</p>
+<ul><li>Prevent clotting, prolong filter life, keep clearance steady.</li><li>Avoid repeated circuit changes: less blood loss, cost and nursing workload.</li><li>Balance against bleeding in coagulopathy, thrombocytopenia and recent surgery.</li></ul>
+</section>
+
+<section id="options">
+<h2><span class="num">2</span> Strategies at a glance</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Strategy</th><th>When</th><th>Key points</th></tr>
+<tr class="plasma"><td>Regional citrate (RCA)</td><td>First-line in most patients (KDIGO 2B)</td><td>Pre-filter citrate chelates calcium; post-filter calcium replaces it to avoid systemic hypocalcemia.</td></tr>
+<tr><td>Systemic UFH or LMWH</td><td>Low bleeding risk, citrate unavailable or contraindicated (KDIGO 2C)</td><td>UFH infusion with aPTT or anti-Xa monitoring; LMWH once or twice daily with anti-Xa.</td></tr>
+<tr><td>No anticoagulation</td><td>High bleeding risk, severe coagulopathy, recent major surgery, active bleeding</td><td>Saline flushes, blood flow &gt;200 mL/min, predilution; expect shorter filter life.</td></tr>
+<tr><td>Other</td><td>HIT, severe liver failure, local protocols</td><td>Nafamostat (mainly Japan), argatroban or bivalirudin (HIT), prostacyclin (adjunct).</td></tr>
+</table></div>
+</section>
+
+<section id="rca">
+<h2><span class="num">3</span> Regional citrate anticoagulation</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Mechanism</h4><ul><li>Citrate chelates ionised calcium (iCa) in the circuit and blocks the calcium-dependent cascade.</li><li>Citrate goes in pre-filter (arterial limb): trisodium citrate or ACD-A.</li><li>Calcium goes in post-filter (venous limb) to keep systemic iCa normal.</li><li>Liver, muscle and kidney metabolise citrate to bicarbonate, so there is a risk of metabolic alkalosis.</li></ul></div>
+  <div class="card blue"><h4>Targets</h4><div class="kv"><span>Filter iCa 0.25–0.35 mmol/L</span><span>Systemic iCa 1.0–1.2 mmol/L</span></div><ul><li>Monitor circuit iCa, systemic iCa, total calcium, acid-base and sodium.</li><li>Calcium infusion titrated to systemic iCa.</li></ul></div>
+</div>
+<h3>Citrate accumulation marker</h3>
+<div class="formula">Total calcium : ionised calcium (systemic)  normal &lt;2.1,  &gt;2.5 = citrate toxicity</div>
+<p>A ratio above 2.5 suggests accumulation: reduce or stop citrate and switch to heparin or no anticoagulation.</p>
+<div class="grid g2">
+  <div class="card red"><h4>Cautions and contraindications</h4><ul><li>Severe liver failure (poor citrate metabolism)</li><li>Severe shock with poor perfusion (low clearance)</li><li>Unstable severe acid-base disturbance</li><li>Refractory hypocalcemia</li><li>Not in SCUF mode (citrate not cleared)</li></ul></div>
+  <div class="card orange"><h4>Complications</h4><ul><li>Citrate accumulation, metabolic alkalosis</li><li>Hypocalcemia, hypernatremia with trisodium citrate</li><li>iCa measurement or sampling errors</li></ul></div>
+</div>
+<div class="call warn"><b>Pitfall:</b> A pre-filter calcium infusion cancels the citrate effect. Calcium always goes post-filter.</div>
+<div class="call pearl"><b>Pearl:</b> RCA is regional, not “no anticoagulation”; the patient is only minimally anticoagulated systemically.</div>
+</section>
+
+<section id="ufh">
+<h2><span class="num">4</span> UFH, LMWH and non-drug measures</h2>
+<div class="grid g2">
+  <div class="card purple"><h4>Unfractionated heparin</h4>
+    <div class="kv"><span>Prime 5,000–10,000 U in 1 L saline</span><span>Bolus 1,000–5,000 U (optional)</span><span>5–20 U/kg/h (typical 8–10)</span></div>
+    <ul><li>Target aPTT 1–1.4× control or anti-Xa 0.25–0.35 IU/mL.</li><li>Cheap, available, reversible with protamine (100 U heparin ≈ 1 mg protamine).</li><li>Pitfalls: bleeding, HIT, heparin resistance (antithrombin deficiency), frequent monitoring.</li></ul></div>
+  <div class="card blue"><h4>LMWH</h4>
+    <ul><li>Once or twice daily, weight-based (e.g. enoxaparin 0.5–1 mg/kg).</li><li>Anti-Xa target 0.25–0.35 IU/mL.</li><li>Predictable kinetics, but accumulates in renal failure, harder to reverse, more bleeding than UFH.</li><li>Avoid in severe AKI unless anti-Xa monitored.</li></ul></div>
+</div>
+<h3>Non-anticoagulant ways to prolong circuit life</h3>
+<ul><li>Blood flow rate &gt;200 mL/min to reduce stasis</li><li>Predilution mode to reduce hemoconcentration</li><li>Careful priming, minimise blood-air contact</li><li>Biocompatible membranes</li><li>If no anticoagulation: saline flush 50–200 mL every 30–60 min</li></ul>
+<div class="call info"><b>Note:</b> When a filter clots despite anticoagulation, check blood flow, predilution fraction, air bubbles and catheter position before escalating the anticoagulant. For heparin resistance, think antithrombin deficiency; replace it or switch to RCA.</div>
+</section>
+
+<section id="bleed">
+<h2><span class="num">5</span> High bleeding risk and HIT</h2>
+<ul><li><b>Preferred:</b> RCA if no contraindication; effect is regional with minimal systemic anticoagulation.</li><li><b>Alternatives:</b> no anticoagulation with saline flushes; nafamostat (short half-life protease inhibitor, mainly Japan); epoprostenol as adjunct to low-dose heparin.</li><li><b>HIT or heparin contraindication:</b> RCA, or argatroban or bivalirudin (nafamostat where available).</li></ul>
+<div class="tw"><table class="wrap">
+<tr><th>Agent</th><th>Pitfalls</th><th>Management</th></tr>
+<tr><td>Citrate</td><td>Accumulation, alkalosis, hypocalcemia, hypernatremia</td><td>Total:iCa ratio &lt;2.1, systemic iCa, acid-base; reduce dose or switch.</td></tr>
+<tr><td>UFH</td><td>Bleeding, HIT, resistance</td><td>aPTT or anti-Xa, platelets, protamine if needed.</td></tr>
+<tr><td>LMWH</td><td>Accumulation in AKI, bleeding</td><td>Anti-Xa; avoid in severe AKI.</td></tr>
+<tr><td>None</td><td>Frequent clotting</td><td>High flow, predilution, flushes.</td></tr>
+</table></div>
+</section>
+
+<section id="evid">
+<h2><span class="num">6</span> Guidelines and evidence</h2>
+<div class="grid g2">
+  <div class="trial"><span class="tag benefit">Guideline</span><div class="t">KDIGO AKI 2012</div><div class="meta">Grade 2B / 2C</div><div class="row">Use RCA rather than heparin in CRRT without citrate contraindication (2B).</div><div class="row">If citrate is contraindicated, use UFH or LMWH rather than other anticoagulants (2C).</div><div class="take">KDIGO also suggests RCA over no anticoagulation in patients at increased bleeding risk.</div></div>
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">RICH</div><div class="meta">Zarbock et al. · JAMA 2020 · 638 patients, ICU CRRT</div><div class="row">Citrate vs heparin: median filter life 47 h vs 26 h.</div><div class="row">90-day mortality no different (about 51% vs 54%).</div><div class="take">Longer filter life with citrate, no survival difference.</div></div>
+  <div class="trial"><span class="tag mixed">Mixed</span><div class="t">Meta-analyses 2023–2024 and local audit</div><div class="meta">Repository note</div><div class="row">RCA vs UFH: longer filter life, fewer bleeding events.</div><div class="row">Single centre 2026: about 37% of circuits still failed before 72 h.</div><div class="take">Technique and monitoring still matter.</div></div>
+</div>
+<div class="call warn"><b>Verify:</b> RICH figures are quoted from the published abstract from memory; check the paper before citing.</div>
+</section>
+
+<section id="algo">
+<h2><span class="num">7</span> Simple algorithm</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Situation</th><th>Choice</th></tr>
+<tr><td>Start CRRT, no citrate contraindication</td><td>RCA; monitor filter iCa, systemic iCa, total:iCa ratio and acid-base.</td></tr>
+<tr><td>Citrate contraindicated, low bleeding risk</td><td>UFH, aPTT 1–1.4× control.</td></tr>
+<tr><td>High bleeding risk</td><td>RCA, or no anticoagulation with flushes; nafamostat or prostacyclin if available.</td></tr>
+<tr><td>HIT or heparin contraindicated</td><td>Argatroban or bivalirudin, or RCA.</td></tr>
+</table></div>
+</section>
+
+<section id="recall">
+<h2><span class="num">8</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>First-line anticoagulation in CRRT?</summary><div class="a">Regional citrate anticoagulation (KDIGO 2B).</div></details>
+<details class="fc"><summary>Main alternative when citrate is contraindicated?</summary><div class="a">UFH (or LMWH), KDIGO 2C.</div></details>
+<details class="fc"><summary>Why anticoagulate a CRRT circuit?</summary><div class="a">Prevent clotting, prolong filter life, keep clearance, reduce blood loss and workload.</div></details>
+<details class="fc"><summary>How does citrate anticoagulate?</summary><div class="a">Chelates ionised calcium in the circuit, blocking the calcium-dependent cascade.</div></details>
+<details class="fc"><summary>Where is citrate infused?</summary><div class="a">Pre-filter (arterial limb).</div></details>
+<details class="fc"><summary>Where is calcium infused in RCA?</summary><div class="a">Post-filter (venous limb); pre-filter calcium negates citrate.</div></details>
+<details class="fc"><summary>Target filter ionised calcium in RCA?</summary><div class="a">0.25–0.35 mmol/L.</div></details>
+<details class="fc"><summary>Target systemic ionised calcium in RCA?</summary><div class="a">1.0–1.2 mmol/L.</div></details>
+<details class="fc"><summary>Marker of citrate accumulation?</summary><div class="a">Total calcium : ionised calcium ratio &gt;2.5.</div></details>
+<details class="fc"><summary>Normal total:ionised calcium ratio?</summary><div class="a">&lt;2.1.</div></details>
+<details class="fc"><summary>Action if citrate toxicity is suspected?</summary><div class="a">Reduce or stop citrate; consider switching to heparin.</div></details>
+<details class="fc"><summary>What is citrate metabolised to, and what risk results?</summary><div class="a">Bicarbonate; metabolic alkalosis.</div></details>
+<details class="fc"><summary>Contraindications or cautions for RCA?</summary><div class="a">Severe liver failure, severe shock, unstable acid-base disorder, refractory hypocalcemia, SCUF mode.</div></details>
+<details class="fc"><summary>Electrolyte risk of trisodium citrate?</summary><div class="a">Hypernatremia.</div></details>
+<details class="fc"><summary>Typical UFH infusion rate in CRRT?</summary><div class="a">5–20 U/kg/h, typically 8–10 U/kg/h.</div></details>
+<details class="fc"><summary>UFH monitoring targets?</summary><div class="a">aPTT 1–1.4× control or anti-Xa 0.25–0.35 IU/mL.</div></details>
+<details class="fc"><summary>UFH circuit priming dose?</summary><div class="a">5,000–10,000 U in 1 L saline.</div></details>
+<details class="fc"><summary>Heparin reversal and ratio?</summary><div class="a">Protamine; about 1 mg per 100 U heparin.</div></details>
+<details class="fc"><summary>Pitfalls of UFH in CRRT?</summary><div class="a">Bleeding, HIT, heparin resistance (antithrombin deficiency), frequent monitoring.</div></details>
+<details class="fc"><summary>Why avoid LMWH in severe AKI?</summary><div class="a">Renal accumulation, bleeding, difficult reversal; needs anti-Xa monitoring.</div></details>
+<details class="fc"><summary>Blood flow to prolong circuit life?</summary><div class="a">&gt;200 mL/min.</div></details>
+<details class="fc"><summary>Why use predilution?</summary><div class="a">Reduces hemoconcentration in the filter.</div></details>
+<details class="fc"><summary>Saline flush schedule if no anticoagulation?</summary><div class="a">50–200 mL every 30–60 min.</div></details>
+<details class="fc"><summary>Anticoagulation choice in HIT?</summary><div class="a">Argatroban or bivalirudin (nafamostat where available), or RCA.</div></details>
+<details class="fc"><summary>What is nafamostat?</summary><div class="a">Short half-life protease inhibitor used mainly in Japan.</div></details>
+<details class="fc"><summary>Filter clots despite anticoagulation: what to check first?</summary><div class="a">Blood flow, predilution fraction, air bubbles, catheter position.</div></details>
+<details class="fc"><summary>RICH trial: median filter life, citrate vs heparin?</summary><div class="a">47 h vs 26 h.</div></details>
+<details class="fc"><summary>RICH trial: effect on 90-day mortality?</summary><div class="a">No difference.</div></details>
+<details class="fc"><summary>Is RCA the same as no anticoagulation?</summary><div class="a">No; it is regional and the patient is minimally anticoagulated.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: KDIGO AKI guideline 2012; Zarbock et al., JAMA 2020 (RICH); repository theory note · Educational summary, verify against current local protocols.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+</body>
+</html>
