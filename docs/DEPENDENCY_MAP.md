@@ -1,0 +1,130 @@
+# hack.CCM — Dependency Map
+
+> Verified 2026-12-07 from the Python AST import graph, route tables, and reads of the JS/Python call sites. Feature IDs are defined in [FEATURES.md](FEATURES.md).
+> **Direction convention:** "A → B" means *A depends on B* (B is upstream of A). Changing B can break A.
+> Re-derive the module graph with the snippet in the `architecture-audit` skill rather than trusting this page blindly.
+
+## 1. Python module graph (import dependencies)
+
+```mermaid
+flowchart TD
+  subgraph core[acumen_core]
+    config; kv; errors; tracking; schema; markdown; mcq_quality; subtopics_config; vocabulary; llm; ocr; flashcards_core[flashcards]; linking; linker
+  end
+  errors --> config
+  tracking --> config
+  llm --> config & subtopics_config
+  vocabulary --> config & subtopics_config
+  ocr --> llm
+  flashcards_core --> config & llm & ocr & subtopics_config & tracking
+  linking --> config & flashcards_core & llm & subtopics_config & tracking
+  linker --> config
+
+  subgraph portal_pkg[portal/]
+    p_settings[settings]; p_auth[auth]; p_loaders[loaders]; p_render[render]; p_bm[bookmarks]; p_content[content]
+  end
+  p_settings --> config
+  p_auth --> kv
+  p_loaders --> p_settings & config & linking
+  p_bm --> p_auth
+  p_content --> p_auth & p_loaders & p_render & p_settings
+
+  revamped[revamped_webapp] --> portal_pkg
+  wgoogle[webapp_google] --> revamped
+  rui[redefined_ui] --> revamped & config
+  wredef[webapp_redefined] --> wgoogle & rui
+
+  subgraph console[dashboard/]
+    d_app[app]; d_storage[storage]; d_cascade[cascade]; d_backup[backup]; d_mods[modules/*]
+  end
+  d_app --> d_storage & d_cascade & d_backup & d_mods & kv & config
+  d_mods --> d_storage & kv & flashcards_core & mcq_quality
+  dapp[dashboard_app] --> d_app
+
+  gen[generator] --> config & errors & linker & llm & markdown & ocr & schema & subtopics_config & tracking & vocabulary
+  maint[maintainer] --> config & errors & llm & markdown & schema & tracking & vocabulary
+  fcs[flashcards.py] --> config & llm & flashcards_core
+  ctheory[classify_theory] --> config & flashcards_core
+  tpearls[theory_pearls] --> config & llm & tracking
+  tpearls -. lazy .-> gen
+  mcqg[mcq_generator] --> llm & mcq_quality & tracking
+  mcqg -. lazy: load_theory_notes .-> revamped
+  iw[ingest_watcher] --> errors & linker & tracking
+  iw -. subprocess .-> ctheory & fcs & tpearls & mcqg
+  syncer --> config & tracking
+```
+
+**Surprising edges (verified):**
+- `mcq_generator.py` imports `revamped_webapp` (the whole portal app) just to call `load_theory_notes()` (`mcq_generator.py:134`). Portal import-time side effects therefore run inside a pipeline.
+- `theory_pearls.py` lazily imports `generator` (1,238 lines, pulls OCR/LLM stack) only for `append_pearls_to_json` (`theory_pearls.py:86`).
+- `portal/loaders.py` imports `acumen_core.linking` → `flashcards` → `ocr` → `llm` (heavy chain) on the portal side, lazily inside `load_related_links` / `load_flashcard_decks`.
+- `ingest_watcher.py` calls the other pipelines as **subprocesses**, so their CLI flags (`--file`, `--root`, `--source`, `--llm`, `--force`) are a hidden API. Changing a flag breaks ingest without any import error.
+- `dashboard/modules/theory.py` also spawns `flashcards.py` and `mcq_generator.py` as subprocesses (same hidden API).
+
+## 2. Data-contract dependencies (the real coupling)
+
+Each row is a shared data shape. Change the producer and every consumer must be re-checked.
+
+| Contract | Producers | Consumers |
+|---|---|---|
+| **Theory note path** `Theory MDs/{System}/{Subtopic}/{file}.md` (`rel`) | `ingest_watcher` place+`classify_theory`; console `modules/theory.py` (move) | `load_theory_notes`; `mcq_generator.theory_sources` (`source.ref = rel`); `flashcards.py theory` (`source_file`); `theory_pearls` (`file_name`); `linking.theory_entities` (`theory:<rel>`); console coverage counts; JS `mcqsFor` (`q.src===n.rel`), `noteFromSrc`; bookmarks `note:` refs |
+| **Note `id` = file name only** | `load_theory_notes` | `PR.notes[id]` progress, `/api/redefined/note?id=`, bookmarks, `suggestNote`. Not unique across folders (see R7) |
+| **Flashcard UUID** | `acumen_core/flashcards` (uuid, position-matched reuse) | `PR.cards[uuid]` progress, bookmarks `flashcard:<uuid>`, digest `hc2-digest-*`, console edit |
+| **MCQ id** (uuid / uuid5 for seeds) | `mcq_generator`, seeds, console | `PR.mcq[id]`, `mcqreport:{id}:*`, digest, `/api/redefined/mcqs?ids=` |
+| **MCQ question schema** `{stem, options[{key,text}], answer, explanation, pearl?, difficulty, source{kind,ref,title}, status, origin?}` | generator, seeds, console editor (`EDITABLE`) | `_load_mcq_store`, `_mcq_index`, JS `mcqQuestion`, `mcqResults`, console MCQ view |
+| **Progress shape** `cards{id:{e,i,d,r,l}} mcq{id:{n,c,a,t}} notes{id:{p,r}} activity{date:n} last` | `redefined.js` (`queue`, `bump`) via PATCH | `redefined_admin_user` (reads `d`, `n`, `c`, `a`, `r`), `admin/user/progress`, `pendingCount`, digest |
+| **Bookmark `ref`** `kind:identifier` | JS `bmBtn/pearlSave/…` | `portal/bookmarks.py` (`BOOKMARK_KINDS`), `openRef`, `savedRow`, admin summary |
+| **Deck id** `System/Subtopic` | `acumen_core.flashcards` store layout | `load_flashcard_decks`, `linking.deck_entities` (`deck:<id>`), console reclassify |
+| **Pearl row** `{id, pearl, system, subtopic, source_paper, type, doi, file_name, …}` | `generator` Pass 2, `theory_pearls`, console | `load_pearls`, `_PEARL_KEYS`, IndexedDB cache (`pearl_ver`), `pearlArticle` (matches `file_name` stem to article), `pearlNote` (system+subtopic → note), `cascade_apply` (by `file_name`) |
+| **Summary ledger entry** (`sent_summaries.json`) `{file_name, system, subtopic, type, title, …}` | `generator`, `maintainer`, console | `_articles()` (id = array index), `load_pearls` system backfill, `_find_summary_json`, `linking.summaries_entities`, `mcq_generator.guideline_sources` |
+| **System/Subtopic vocabulary** | `subtopics.json` | `classify_theory`, `flashcards` tag, `llm.classify_subtopic`, `vocabulary`, console subtopics API; folder names must match or notes/decks/MCQs fragment |
+| **Related-link id** `theory:<rel>` / `paper:<file>` / `deck:<System/Subtopic>` | `linking.entity_catalog` | `load_related_links`, `/api/redefined/related`, JS `openRef` |
+| **Feature flags list** | `portal.auth.FEATURE_FLAGS` (9, incl. `bookmarks`) | `redefined_bootstrap` features map, JS `D.features.*`, `dashboard/modules/accounts.FEATURE_FLAGS` (8, **no `bookmarks`**), admin Users UI |
+| **KV key schema** | `portal/auth`, `bookmarks`, `redefined_ui`, `webapp_google`, `dashboard/modules/{accounts,mcqs}` | each other (see ARCHITECTURE §5.2) |
+| **Static asset hash** | `redefined_ui` reads `portal_static/*` at import | `PAGE_HTML` `?v=` substitution; editing JS/CSS needs a restart/redeploy |
+
+## 3. Feature → upstream / downstream
+
+"Upstream" = must keep working for the feature to work. "Downstream" = features that break if this one changes.
+
+| Feature | Upstream (depends on) | Downstream (impacted by changes) |
+|---|---|---|
+| **P-01/P-03 Auth** | `acumen_core.kv`, `portal/auth.py` cookie/session | *Every* portal route (`_get_session_user`), P-02, P-16, P-20, P-21, C-07 (shares `auth:users`) |
+| **P-02 Google** | P-01 session helpers, `OAUTH_*` env, `PRODUCTION_DOMAIN` constant | Landing page (swaps `LANDING_HTML`), import order in `webapp_redefined` |
+| **P-04 Bootstrap** | loaders (X-07), feature flags, `_has_feature`, all content files | **Whole SPA** — any key renamed here breaks `redefined.js` (`D.*`); size grows with content |
+| **P-07 Theory** | G-01/G-02 output, `load_theory_notes`, `theory_notes_meta.json` | P-08 (deck↔note matching in `decksFor` via normalised titles), P-09 (`mcqsFor`), P-15, P-16 (`note:`), P-17, P-06, C-05, G-04/05/06/07 (all read note files) |
+| **P-08 Flashcards** | G-04, `load_flashcard_decks`, `sm2`, progress (P-20), bookmarks (P-16) | P-06, P-17, P-05 (due counts), P-21 (admin due calc), C-04 |
+| **P-09 MCQs** | G-06/seeds/C-06, `_load_mcq_store`, progress (P-20), report endpoint | P-06, P-17 (wrong list), P-05, P-21, C-06 (reports), console MCQ counts in C-05 |
+| **P-10 Pearls** | G-03 Pass 2, G-05, `pearls.json`, IndexedDB cache | P-06 none; P-16 (`pearl:`), P-15, `pearl_of_day` in P-04/P-05, C-03, C-02 cascade |
+| **P-11/P-12 Guidelines/Papers** | G-03, `sent_summaries.json`, summary JSON files | P-06 (digest picks), P-15, P-16, P-19, G-06 (guideline MCQs), G-07 (links) |
+| **P-13/P-14 Trials** | external trial data (no in-repo producer), `ESBICM_INDEX_PATH`, `CONDENSED_TRIALS_DIR` | P-06 (digest), P-18 |
+| **P-15 Related** | G-07, `entity_catalog` (summaries + notes + decks) | Any entity id change (P-07/P-08/P-11/P-12) invalidates edges until re-linked |
+| **P-16 Saved** | P-01, KV bookmarks, `BOOKMARK_KINDS`, ref formats | P-21 (admin counts/reset) |
+| **P-20 Progress** | P-01, KV | P-05, P-06, P-07, P-08, P-09, P-17, P-21 |
+| **P-21 Admin users** | P-01 admin flag, `/api/admin/users*`, `/api/redefined/admin/*`, `FEATURE_FLAGS` | All feature gating; audit log |
+| **C-05 Theory console** | `modules/theory.py` (same taxonomy rule as portal), subprocess CLIs of G-04/G-06 | Portal P-07 on next push; flashcard/MCQ ids regenerate (orphans progress) |
+| **C-06 MCQ triage** | KV `mcqreport:*`, MCQ files, `mcq_quality` | P-09 (rejected hidden after push) |
+| **C-08 Push** | git state of the author's checkout | Production content; can collide with G-01 pushes |
+| **G-01 Ingest** | G-02, G-04, G-05, G-06, G-07 (subprocess CLIs), git | P-07, P-08, P-09, P-10, P-15, production deploy |
+| **G-03 Generator** | `llm`, `schema`, `ocr`, `vocabulary`, `tracking`, G-07 | P-10, P-11, P-12, P-15, C-02, G-06 (guideline MCQs), `maintainer` |
+| **G-06 MCQ generator** | `revamped_webapp.load_theory_notes`, `llm`, `mcq_quality` | P-09, P-17, C-06 |
+| **G-07 Linker** | `linking.entity_catalog` ← summaries + notes + decks | P-15 |
+
+## 4. Change-impact quick matrix
+
+Find the file you are changing → read which features/files you must re-check.
+
+| If you change… | Re-check |
+|---|---|
+| `portal/auth.py` (flags, session, user shape) | `redefined_ui._has_feature`, `webapp_google`, `dashboard/modules/accounts.py`, `redefined.js` `D.features`, admin Users UI, `scripts/test_auth.py` |
+| `portal/loaders.py` return shapes | `redefined_ui` (`_articles`, `_note_index`, `_pearl_pack`, bootstrap), `mcq_generator.theory_sources`, `linking`, JS consumers |
+| `redefined_ui.py` bootstrap keys | `redefined.js` (`D.*`), console never reads them |
+| `redefined.js` progress fields (`e,i,d,r,l,n,c,a,t,p,r`) | `redefined_ui._clean_progress`, `PROGRESS_LIMITS`, `redefined_admin_user`, `admin/user/progress`, digest, pending |
+| `acumen_core/flashcards.py` store layout | `load_flashcard_decks`, `dashboard/modules/flashcards.py`, `linking.deck_entities`, `classify_theory`, `flashcards.py`, `flashcards_index.json` |
+| `acumen_core/config.py` path constants | every pipeline, `portal/settings`, console, `.vercelignore` allow-list, `WEB_APP_FILES` (syncer) |
+| `acumen_core/llm.py` signatures | `generator`, `maintainer`, `flashcards.py`, `classify_theory`, `theory_pearls`, `mcq_generator`, `linking`, console regenerate |
+| MCQ schema or `mcq_quality` | `mcq_generator.validate`, `dashboard/modules/mcqs.EDITABLE`, `_mcq_index`, JS MCQ views, 201 seeded questions |
+| Taxonomy (`subtopics.json`, folder names) | notes, flashcard files, MCQ files, pearls `system/subtopic`, `decksFor`, console theory move, cascade, linker |
+| CLI flags of `flashcards.py` / `mcq_generator.py` / `theory_pearls.py` / `classify_theory.py` | `ingest_watcher.run` calls, `dashboard/modules/theory.py` job spawner |
+| `vercel.json` / import order in `webapp_redefined.py` | production routing, Google OAuth, every route copied into `redefined_ui.app` |
+| KV key names | portal auth/bookmarks/progress, console accounts/mcqs, `scripts/*`, any stored production data (needs migration) |
