@@ -78,7 +78,7 @@ There is no test suite; verify with real execution. Use `KV_LOCAL=1` so nothing 
 7. Report honestly: what ran, what passed/failed, and what could not be tested (e.g. Google OAuth, Upstash KV, Vercel runtime).
 
 ## 10. Update documentation (mandatory)
-Update every doc the change touches, in the same change:
+Run the `doc-feature` skill (one-sentence summary of the change) or do the updates by hand. Update every doc the change touches, in the same change:
 - `docs/CHANGELOG.md` — new entry (format at top of that file).
 - `docs/FEATURES.md` — new/changed/removed features (never reuse an ID).
 - `docs/DEPENDENCY_MAP.md` — new imports, data contracts, route/flag/KV changes, impact-matrix rows.
