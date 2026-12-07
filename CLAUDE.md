@@ -34,7 +34,8 @@ A change is **meaningful** unless it is a typo, comment, or pure style tweak wit
 3. **Regression test the changed feature and every dependent feature** (no suite exists: import `webapp_redefined`, hit affected endpoints with `KV_LOCAL=1` + `TestClient`, `node --check portal_static/redefined.js`, `--dry-run` for pipelines). Say plainly what could not be tested.
 4. **Update docs in the same change:** `docs/CHANGELOG.md` always; `docs/FEATURES.md`, `docs/DEPENDENCY_MAP.md`, `docs/ARCHITECTURE.md`, `PROJECT_STATUS.md`, `AGENTS.md`/`FILE_INDEX.txt`/`HOW_TO_RUN.txt`, `.env.example` as applicable.
 5. **Get approval first** for significant changes (data/KV/API contract, auth or feature flags, >3 files, content/id regeneration, anything that deploys on push).
-6. Run the **`architecture-audit` skill** periodically and before large refactors; fix drift through `feature-change`.
+6. **Docs shortcut:** `/doc-feature <one sentence>` syncs CHANGELOG/FEATURES/DEPENDENCY_MAP/etc. from the actual diff after any feature change.
+7. Run the **`architecture-audit` skill** periodically and before large refactors; fix drift through `feature-change`.
 
 ## Couplings that bite (details in DEPENDENCY_MAP)
 - Portal import order: `webapp_google` → `redefined_ui`; `portal/*` never imports `revamped_webapp`, which re-exports every `portal` name (renames break `legacy.X` callers).
