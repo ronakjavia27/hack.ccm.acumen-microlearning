@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASPECTS and PC-ASPECTS — early CT scoring in acute ischemic stroke</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🧠 ASPECTS and PC-ASPECTS</h1>
+  <p>Neurocritical care · early CT scoring of ischemic stroke, reperfusion triage and ICU use</p>
+  <div class="chips"><span>Score method</span><span>10 MCA regions</span><span>PC weights</span><span>Large-core trials</span><span>ICU pitfalls</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#concept">1 Concept</a><a href="#aspects">2 ASPECTS</a><a href="#pc">3 PC-ASPECTS</a><a href="#compare">4 Compare</a><a href="#evidence">5 Evidence</a><a href="#icu">6 ICU use</a><a href="#pitfalls">7 Pitfalls</a><a href="#recall">8 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="concept">
+<h2><span class="num">1</span> Concept</h2>
+<p><b>ASPECTS</b> (Alberta Stroke Program Early CT Score) is a 10-point semiquantitative score on baseline non-contrast CT (NCCT) for <b>acute anterior-circulation, usually MCA-territory, ischemic stroke</b>. A normal scan scores 10; one point is subtracted for each of 10 predefined regions with early ischemic change. It was described by Barber et al. (Lancet 2000).</p>
+<div class="formula">ASPECTS = 10 − number of involved regions</div>
+<p>Early ischemic change on CT means any of:</p>
+<ul><li>Focal hypoattenuation (hypodensity)</li><li>Loss of grey–white matter differentiation (e.g. insular ribbon, lentiform nucleus)</li><li>Cortical swelling or sulcal effacement</li></ul>
+<div class="call info"><b>Note:</b> ASPECTS is a decision-support tool for infarct burden. It is never an isolated treatment cut-off: integrate time from onset, NIHSS, occlusion site, collaterals, perfusion or MRI core and premorbid function.</div>
+</section>
+
+<section id="aspects">
+<h2><span class="num">2</span> ASPECTS: regions and interpretation</h2>
+<h3>Two axial levels</h3>
+<p>Score at two levels: the <b>basal ganglia level</b> (C, L, IC, I, M1, M2, M3) and the <b>supraganglionic level</b> just above the ganglionic structures (M4, M5, M6).</p>
+<div class="tw"><table class="wrap">
+<tr><th>Region</th><th>Abbrev.</th><th>Axial level</th></tr>
+<tr><td>Caudate nucleus</td><td>C</td><td>Basal ganglia</td></tr>
+<tr><td>Lentiform nucleus</td><td>L</td><td>Basal ganglia</td></tr>
+<tr><td>Internal capsule</td><td>IC</td><td>Basal ganglia</td></tr>
+<tr><td>Insular ribbon</td><td>I</td><td>Basal ganglia</td></tr>
+<tr><td>Anterior MCA cortex</td><td>M1</td><td>Basal ganglia</td></tr>
+<tr><td>Lateral MCA cortex at insular level</td><td>M2</td><td>Basal ganglia</td></tr>
+<tr><td>Posterior MCA cortex</td><td>M3</td><td>Basal ganglia</td></tr>
+<tr><td>Anterior MCA cortex above basal ganglia</td><td>M4</td><td>Supraganglionic</td></tr>
+<tr><td>Lateral MCA cortex above basal ganglia</td><td>M5</td><td>Supraganglionic</td></tr>
+<tr><td>Posterior MCA cortex above basal ganglia</td><td>M6</td><td>Supraganglionic</td></tr>
+</table></div>
+<div class="call mnemo"><b>Memory aid:</b> 4 deep structures (C, L, IC, I) plus 6 cortical MCA zones (M1–M6) = 10 regions.</div>
+<p><b>Worked example.</b> Early change in insula, lentiform nucleus, M2 and M5 gives 10 − 4 = <b>6</b>.</p>
+
+<h3>Interpretation</h3>
+<div class="tw"><table class="wrap">
+<tr><th>ASPECTS</th><th>General meaning</th></tr>
+<tr><td>10</td><td>No visible early ischemic change</td></tr>
+<tr><td>8–9</td><td>Small infarct burden</td></tr>
+<tr><td>6–7</td><td>Moderate early ischemic involvement</td></tr>
+<tr><td>0–5</td><td>Extensive ischemic change, large infarct burden</td></tr>
+</table></div>
+<p>A lower score generally signals a larger established core, poorer functional prognosis and higher risk of hemorrhagic transformation. In the original work, ASPECTS ≤7 predicted functional dependence and symptomatic intracerebral hemorrhage after thrombolysis. It is <b>not</b> an absolute treatment cut-off.</p>
+</section>
+
+<section id="pc">
+<h2><span class="num">3</span> PC-ASPECTS (posterior circulation)</h2>
+<p>A 10-point score for early ischemic change in posterior-circulation stroke, mainly basilar artery occlusion and vertebrobasilar ischemia (Puetz et al. 2008). Start at 10 and subtract weighted points.</p>
+<div class="tw"><table>
+<tr><th>Structure</th><th>Points deducted</th></tr>
+<tr><td>Left thalamus</td><td>1</td></tr>
+<tr><td>Right thalamus</td><td>1</td></tr>
+<tr><td>Left occipital lobe</td><td>1</td></tr>
+<tr><td>Right occipital lobe</td><td>1</td></tr>
+<tr><td>Left cerebellar hemisphere</td><td>1</td></tr>
+<tr><td>Right cerebellar hemisphere</td><td>1</td></tr>
+<tr class="plasma"><td>Pons</td><td>2</td></tr>
+<tr class="plasma"><td>Midbrain</td><td>2</td></tr>
+<tr><td>Maximum deduction</td><td>10</td></tr>
+</table></div>
+<div class="formula">PC-ASPECTS = 10 − weighted points for involved regions</div>
+<p>Pons and midbrain carry 2 points each because they hold the pathways for consciousness, respiratory drive, ocular motor function and corticospinal tracts, and their involvement predicts coma or locked-in syndrome.</p>
+<p><b>Worked example.</b> Right cerebellum (−1), left thalamus (−1), pons (−2): 10 − 4 = <b>6</b>.</p>
+<div class="call warn"><b>Pitfall:</b> The posterior fossa suffers beam-hardening artifact, so early brainstem ischemia is often invisible on NCCT. A normal early scan does not exclude it; obtain CTA early, and consider MRI-DWI.</div>
+</section>
+
+<section id="compare">
+<h2><span class="num">4</span> ASPECTS versus PC-ASPECTS</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Feature</th><th>ASPECTS</th><th>PC-ASPECTS</th></tr>
+<tr><td>Territory</td><td>Anterior circulation (MCA)</td><td>Posterior circulation</td></tr>
+<tr><td>Typical setting</td><td>ICA or M1 large-vessel occlusion</td><td>Basilar or vertebrobasilar occlusion</td></tr>
+<tr><td>Imaging</td><td>Baseline NCCT (also CTA-source images, DWI-MRI)</td><td>NCCT; CTA-source images can add information</td></tr>
+<tr><td>Start score</td><td>10</td><td>10</td></tr>
+<tr><td>Scored regions</td><td>10 MCA regions</td><td>Thalami, occipital lobes, cerebellar hemispheres, pons, midbrain</td></tr>
+<tr><td>Weighting</td><td>1 point per region</td><td>Pons and midbrain = 2 points each</td></tr>
+<tr><td>Main purpose</td><td>Estimate core and treatment suitability</td><td>Estimate ischemic burden and prognosis</td></tr>
+</table></div>
+</section>
+
+<section id="evidence">
+<h2><span class="num">5</span> Evidence: low ASPECTS and thrombectomy</h2>
+<p>Early thrombectomy trials (e.g. HERMES pooled trials, ESCAPE) selected patients with ASPECTS ≥6, and the 2019 AHA/ASA guideline tied the strongest recommendation to ASPECTS ≥6. Large-core trials in 2022–2024 enrolled ASPECTS 3–5 or large cores and shifted practice.</p>
+<div class="grid g2">
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">RESCUE-Japan LIMIT</div><div class="meta">Yoshimura et al. · NEJM 2022 · ASPECTS 3–5, ICA or M1 occlusion</div>
+    <div class="row">Thrombectomy plus medical care vs medical care alone.</div><div class="row">mRS 0–3 at 90 days: 31.0% vs 12.7%. More intracranial hemorrhage with thrombectomy.</div><div class="take">First RCT to show benefit at ASPECTS 3–5.</div></div>
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">SELECT2</div><div class="meta">Sarraj et al. · NEJM 2023 · ASPECTS 3–5 or core ≥50 mL on imaging</div>
+    <div class="row">Thrombectomy vs medical management.</div><div class="row">Better 90-day mRS distribution (generalised OR about 1.5).</div><div class="take">Benefit with large core, with more hemorrhage.</div></div>
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">ANGEL-ASPECT</div><div class="meta">Huo et al. · NEJM 2023 · ASPECTS 3–5 or large core on perfusion</div>
+    <div class="row">Thrombectomy vs medical management in China.</div><div class="row">Better 90-day mRS distribution (common OR about 1.4).</div><div class="take">Consistent with SELECT2.</div></div>
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">LASTE</div><div class="meta">Bendszus et al. · NEJM 2024 · large core, ASPECTS ≤5</div>
+    <div class="row">Thrombectomy vs medical care.</div><div class="row">Better mRS shift (OR about 1.6) and lower mortality at 90 days (about 36% vs 56%).</div><div class="take">Also reduces mortality in the very large core group.</div></div>
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">ATTENTION and BAOCHE</div><div class="meta">Tao et al. and Jovin et al. · NEJM 2022 · basilar occlusion, mainly NIHSS ≥6 / ≥10, PC-ASPECTS ≥6</div>
+    <div class="row">Thrombectomy vs best medical care.</div><div class="row">Good outcome (mRS 0–3) about 46% vs about 23%, with more symptomatic hemorrhage.</div><div class="take">Supports thrombectomy in basilar occlusion when PC-ASPECTS is 6 or more.</div></div>
+</div>
+<div class="call warn"><b>Verify:</b> trial effect sizes above are quoted from memory of the published abstracts; confirm exact figures before teaching or citing.</div>
+<div class="call pearl"><b>Pearl:</b> A low ASPECTS should prompt individualised review, not automatic nihilism. Selected patients with ASPECTS 3–5 and good collaterals now benefit from thrombectomy.</div>
+</section>
+
+<section id="icu">
+<h2><span class="num">6</span> ICU use</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>1. Triage workflow</h4>
+    <ol><li>NCCT to exclude hemorrhage.</li><li>Score ASPECTS (anterior) or PC-ASPECTS (posterior).</li><li>CTA for ICA, M1, M2 or basilar occlusion.</li><li>CT perfusion or MRI if onset is unknown, late, or the CT score is unclear.</li></ol>
+    <div class="small">Posterior clues: vertigo, diplopia, dysarthria, ataxia, quadriparesis, abnormal pupils, coma, unexplained respiratory failure.</div></div>
+  <div class="card blue"><h4>2. Reperfusion decisions</h4>
+    <div class="lbl use">Modifiers</div>
+    <ul><li>Site of occlusion, NIHSS, clinical–radiological mismatch</li><li>Age and premorbid function</li><li>Time last known well</li><li>Collaterals and core volume (CTP or DWI)</li><li>Mass effect or hemorrhagic transformation</li></ul></div>
+  <div class="card purple"><h4>3. Prognostication</h4>
+    <ul><li>Helps anticipate edema, malignant MCA infarction, brainstem swelling and herniation.</li><li>Also anticipates airway need, aspiration risk, rehab complexity.</li><li>Serial neurological examination matters more than one score.</li><li>Delay prognostication until sedation, seizures, hypoxemia, hypotension, hypoglycemia, fever and metabolic causes are corrected.</li></ul></div>
+  <div class="card orange"><h4>4. Monitoring intensity</h4>
+    <ul><li>Consciousness and pupils; new cranial nerve deficits</li><li>Respiratory pattern and airway reflexes</li><li>Blood pressure and cerebral perfusion</li><li>Temperature, glucose, oxygenation, CO2</li><li>Edema, hydrocephalus, hemorrhagic transformation</li></ul></div>
+</div>
+<div class="call info"><b>Surgery:</b> a falling ASPECTS or extensive early hypodensity in large MCA infarction should trigger early neurosurgical discussion about decompressive hemicraniectomy. Cerebellar or brainstem deterioration may need posterior-fossa decompression or treatment of obstructive hydrocephalus.</div>
+</section>
+
+<section id="pitfalls">
+<h2><span class="num">7</span> Practical pitfalls</h2>
+<ul>
+<li><b>ASPECTS is not NIHSS.</b> NIHSS underestimates posterior-circulation stroke and brainstem dysfunction.</li>
+<li><b>Do not score chronic change.</b> Old infarcts, leukoaraiosis, atrophy and motion artifact reduce reliability.</li>
+<li><b>One low score is not an absolute contraindication</b> to thrombectomy.</li>
+<li><b>Normal early posterior CT is not reassuring.</b></li>
+<li><b>Confirm doubtful findings</b> with CTA, CT perfusion, MRI-DWI or expert neuroradiology review.</li>
+<li><b>Document</b> side, regions, modality and time, e.g. “ASPECTS 6 on baseline NCCT, left insula, caudate, M2 and M5.”</li>
+</ul>
+<div class="call pearl"><b>Pearl:</b> ASPECTS estimates anterior infarct burden, PC-ASPECTS does the same for the posterior circulation with pons and midbrain weighted double. Use both for rapid communication, reperfusion triage and monitoring intensity, never as the sole basis for prognosis.</div>
+</section>
+
+<section id="recall">
+<h2><span class="num">8</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What does ASPECTS stand for?</summary><div class="a">Alberta Stroke Program Early CT Score.</div></details>
+<details class="fc"><summary>On which scan and territory is ASPECTS scored?</summary><div class="a">Baseline non-contrast CT, acute anterior-circulation (MCA-territory) ischemic stroke.</div></details>
+<details class="fc"><summary>How is ASPECTS calculated?</summary><div class="a">10 minus the number of the 10 MCA regions showing early ischemic change.</div></details>
+<details class="fc"><summary>Which CT signs count as early ischemic change?</summary><div class="a">Focal hypoattenuation, loss of grey–white differentiation, cortical swelling or sulcal effacement.</div></details>
+<details class="fc"><summary>Which regions are scored at the basal ganglia level?</summary><div class="a">Caudate (C), lentiform (L), internal capsule (IC), insula (I), M1, M2, M3.</div></details>
+<details class="fc"><summary>Which regions are scored at the supraganglionic level?</summary><div class="a">M4, M5 and M6.</div></details>
+<details class="fc"><summary>What ASPECTS does a normal CT score?</summary><div class="a">10.</div></details>
+<details class="fc"><summary>Early change in insula, lentiform, M2 and M5: ASPECTS?</summary><div class="a">10 − 4 = 6.</div></details>
+<details class="fc"><summary>What ASPECTS range suggests extensive ischemic change?</summary><div class="a">0–5.</div></details>
+<details class="fc"><summary>What ASPECTS range suggests a small infarct burden?</summary><div class="a">8–9.</div></details>
+<details class="fc"><summary>Is ASPECTS an absolute treatment cut-off?</summary><div class="a">No. It is interpreted with time, NIHSS, occlusion site, collaterals, perfusion or MRI core and premorbid function.</div></details>
+<details class="fc"><summary>What ASPECTS threshold did early thrombectomy trials commonly use?</summary><div class="a">6 or more.</div></details>
+<details class="fc"><summary>Which ASPECTS range did RESCUE-Japan LIMIT, SELECT2 and ANGEL-ASPECT study?</summary><div class="a">Large cores, with ASPECTS 3–5 (SELECT2 and ANGEL-ASPECT also allowed large core volumes on perfusion or MRI).</div></details>
+<details class="fc"><summary>RESCUE-Japan LIMIT: mRS 0–3 at 90 days?</summary><div class="a">31.0% with thrombectomy vs 12.7% with medical care.</div></details>
+<details class="fc"><summary>What is a recurring downside of thrombectomy in large-core stroke?</summary><div class="a">More intracranial hemorrhage.</div></details>
+<details class="fc"><summary>What does PC-ASPECTS stand for?</summary><div class="a">Posterior Circulation Alberta Stroke Program Early CT Score.</div></details>
+<details class="fc"><summary>Which PC-ASPECTS structures cost 2 points each?</summary><div class="a">Pons and midbrain.</div></details>
+<details class="fc"><summary>Which PC-ASPECTS structures cost 1 point each?</summary><div class="a">Left and right thalamus, occipital lobe and cerebellar hemisphere.</div></details>
+<details class="fc"><summary>Why are pons and midbrain double weighted?</summary><div class="a">They control consciousness, respiratory drive, ocular movement and corticospinal pathways; damage predicts coma or locked-in syndrome.</div></details>
+<details class="fc"><summary>Right cerebellum, left thalamus and pons infarcted: PC-ASPECTS?</summary><div class="a">10 − (1 + 1 + 2) = 6.</div></details>
+<details class="fc"><summary>PC-ASPECTS threshold used in ATTENTION and BAOCHE for basilar thrombectomy?</summary><div class="a">6 or more.</div></details>
+<details class="fc"><summary>Why can early posterior-fossa CT mislead?</summary><div class="a">Beam-hardening artifact hides early ischemia; a normal CT does not exclude brainstem infarction. Get CTA, consider MRI-DWI.</div></details>
+<details class="fc"><summary>Which scan identifies the occlusion after NCCT?</summary><div class="a">CT angiography (ICA, M1, M2 or basilar).</div></details>
+<details class="fc"><summary>When to add CT perfusion or MRI?</summary><div class="a">Unknown or late onset, or an uncertain CT score.</div></details>
+<details class="fc"><summary>Which surgery should be discussed early in large MCA infarction?</summary><div class="a">Decompressive hemicraniectomy.</div></details>
+<details class="fc"><summary>When should ICU prognostication after stroke be done?</summary><div class="a">After confounders (sedation, seizures, hypoxemia, hypotension, hypoglycemia, fever, metabolic encephalopathy) are corrected.</div></details>
+<details class="fc"><summary>Which chronic findings can falsely lower ASPECTS?</summary><div class="a">Old infarcts, leukoaraiosis, atrophy, motion artifact.</div></details>
+<details class="fc"><summary>How should an ASPECTS report be documented?</summary><div class="a">Score, side, regions involved, imaging modality and time.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: Barber 2000 (Lancet); Puetz 2008; RESCUE-Japan LIMIT, SELECT2, ANGEL-ASPECT, LASTE, ATTENTION, BAOCHE (NEJM 2022–2024); AHA/ASA 2019 · Educational summary, verify against current local protocols.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+</body>
+</html>
