@@ -39,6 +39,7 @@ Enforced by `acumen_core/html_topic_check.py` (`scripts/validate_topic_html.py`)
 - Runs it in `<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox">` without `allow-same-origin`: scripts run, but `localStorage`, cookies, `parent.document` and the API are unreachable. Do not rely on storage; keep state in the DOM.
 - Injects a bridge script that reports the content height (so the page scrolls in the portal, not inside the frame), the `h2`/`h3` list (portal TOC), and in-page `#anchor` clicks (the portal scrolls). Give headings stable text; ids are added when missing.
 - External `http(s)` links open in a new tab.
+- Adds an **Expand** button under every table with 4+ columns or one that overflows its box (`data-noexpand` on the `<table>` opts out). It opens the table full screen in a portal overlay, landscape on phones (orientation lock, else rotated 90 degrees), with an x to close. The overlay re-renders the table from this file's own `<style>` blocks, so keep table styling in plain CSS selectors on `table`/`th`/`td`/`.tw`, use `<th>` for headers and make the first column the row label. Nothing to add to the HTML.
 - Hides the portal's A-/A+ buttons (the page sets its own type).
 
 ## Markdown sidecar (what the pipeline reads)
