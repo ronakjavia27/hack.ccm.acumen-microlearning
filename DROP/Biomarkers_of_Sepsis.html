@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biomarkers of Sepsis: Old and New</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🧪 Biomarkers of Sepsis: Old and New</h1>
+  <p>Critical care · CRP, PCT, lactate, cytokines, presepsin, CD64, sTREM-1, MR-proADM, mHLA-DR, omics</p>
+  <div class="chips"><span>Ideal marker</span><span>Kinetics</span><span>Established</span><span>Emerging</span><span>Bedside use</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#ideal">2 Ideal marker</a><a href="#kinetics">3 Kinetics</a><a href="#old">4 Established</a><a href="#new">5 Emerging</a><a href="#prog">6 Prognostic</a><a href="#compare">7 Comparison</a><a href="#use">8 At the bedside</a><a href="#evidence">9 Evidence</a><a href="#pearls">10 Pitfalls</a><a href="#future">11 Future</a><a href="#sources">12 Sources</a><a href="#recall">13 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> No single biomarker diagnoses sepsis, tracks it and guides therapy. Lactate guides resuscitation and carries prognosis. PCT is best used to stop antibiotics, not to start them. Presepsin, CD64 and sTREM-1 are the most promising diagnostic newcomers; MR-proADM and suPAR are prognostic; mHLA-DR identifies immunoparalysis. Every value is read with the bedside picture and as a trend.</div>
+<p>A sepsis biomarker is a measurable indicator of the presence, severity or course of the dysregulated host response to infection.<sup class="cite"><a href="#ref-1">[1]</a></sup> Sepsis is a heterogeneous syndrome with several phenotypes, so a single universal marker is unlikely; the working strategy is a few complementary markers interpreted with clinical judgement, cultures and imaging.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+<div class="grid g3">
+  <div class="card teal"><h4>Diagnostic</h4><p>Is there bacterial infection? CRP, PCT, presepsin, CD64, sTREM-1, IL-6.</p></div>
+  <div class="card purple"><h4>Prognostic</h4><p>How sick, how likely to die? Lactate and its clearance, MR-proADM, suPAR, IL-6, angiopoietin-2.</p></div>
+  <div class="card orange"><h4>Therapy-guiding</h4><p>Resuscitate or stop? Lactate for resuscitation, PCT for stopping antibiotics, mHLA-DR for immunostimulation (investigational).</p></div>
+</div>
+</section>
+
+<section id="ideal">
+<h2><span class="num">2</span> The ideal marker and how markers are classified</h2>
+<div class="grid g2">
+  <div class="card blue"><h4>Properties of an ideal sepsis biomarker</h4><ul>
+    <li>High sensitivity and specificity for infection versus sterile inflammation.</li>
+    <li>Fast turnaround, ideally under 1 hour, at the point of care.</li>
+    <li>Separates bacterial, viral and fungal causes.</li>
+    <li>Tracks severity and organ dysfunction.</li>
+    <li>Guides starting, narrowing and stopping antibiotics.</li>
+    <li>Predicts mortality and organ failure.</li>
+    <li>Stable, standardised assay; low cost.</li>
+    <li>Little distortion by renal failure, trauma, surgery or immunosuppression.</li></ul>
+    <p class="small">No marker in current use meets all of these.</p></div>
+  <div class="card teal"><h4>Marker families</h4>
+  <div class="tw"><table class="wrap">
+  <tr><th>Family</th><th>Examples</th></tr>
+  <tr><td>Acute-phase proteins</td><td>CRP, PCT</td></tr>
+  <tr><td>Cytokines</td><td>IL-6, IL-10, TNF-α, IL-27</td></tr>
+  <tr><td>Cell-surface or soluble receptors</td><td>CD64, mHLA-DR, sTREM-1, suPAR, presepsin</td></tr>
+  <tr><td>Endothelial</td><td>MR-proADM, angiopoietin-2</td></tr>
+  <tr><td>Coagulation</td><td>Platelets, INR, fibrinogen, D-dimer</td></tr>
+  <tr><td>Metabolic and organ injury</td><td>Lactate, cystatin C, troponin, bilirubin</td></tr>
+  <tr><td>DAMPs and pattern-recognition molecules</td><td>cfDNA, HMGB-1, pentraxin-3, LBP</td></tr>
+  <tr><td>Omics</td><td>miRNA, lncRNA, gene-expression panels, metabolomics</td></tr>
+  <tr><td>Derived indices</td><td>NLR, PLR, SII</td></tr>
+  </table></div></div>
+</div>
+</section>
+
+<section id="kinetics">
+<h2><span class="num">3</span> Kinetics: when each marker rises</h2>
+<p>Timing decides when a marker is useful. A normal value drawn too early does not exclude sepsis; repeat it.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Marker</th><th>Starts to rise</th><th>Peak</th><th>Half-life</th><th>Comment</th></tr>
+<tr><td>IL-6</td><td>1–2 h</td><td>Early, short-lived</td><td>Short (hours)</td><td>Earliest cytokine marker; drives hepatic CRP synthesis</td></tr>
+<tr><td>TNF-α</td><td>1–2 h</td><td>Transient</td><td>Minutes</td><td>Too fleeting for late use</td></tr>
+<tr><td>PCT</td><td>2–4 h</td><td>6–24 h</td><td>About 22–26 h</td><td>Falls slowly, so useful for trends</td></tr>
+<tr><td>Presepsin</td><td>2–3 h</td><td>3–6 h</td><td>—</td><td>Rises about as early as PCT</td></tr>
+<tr><td>CD64 (neutrophil)</td><td>4–6 h</td><td>—</td><td>—</td><td>Needs flow cytometry</td></tr>
+<tr><td>CRP</td><td>6–12 h</td><td>24–48 h</td><td>About 19 h</td><td>Slow; good for trends, poor for early detection</td></tr>
+<tr><td>sTREM-1</td><td>6–8 h</td><td>—</td><td>—</td><td>Unstable in plasma</td></tr>
+<tr><td>Lactate</td><td>Immediate</td><td>—</td><td>Minutes to hours</td><td>Reflects current perfusion and metabolism</td></tr>
+<tr><td>mHLA-DR</td><td>Days (sustained fall)</td><td>—</td><td>—</td><td>Marks immunoparalysis, a late event</td></tr>
+</table></div>
+<p class="small">Onset times are review-derived ranges, not guideline cut-offs.<sup class="cite"><a href="#ref-3">[3]</a></sup></p>
+</section>
+
+<section id="old">
+<h2><span class="num">4</span> Established markers</h2>
+<div class="tabs" data-tabs="old">
+  <button class="on" data-tab="crp">CRP</button>
+  <button data-tab="pct">PCT</button>
+  <button data-tab="lac">Lactate</button>
+  <button data-tab="cyt">Cytokines and indices</button>
+  <button data-tab="coag">Coagulation</button>
+</div>
+<div class="panel on" data-panel="old:crp"><h4 class="ptitle">C-reactive protein</h4>
+  <ul><li>Made by hepatocytes under IL-6, IL-1 and TNF-α; binds phosphocholine on microbes and dying cells and activates complement.</li>
+  <li>Rises at 6–12 h, peaks at 24–48 h, half-life about 19 h.</li>
+  <li>High sensitivity, low specificity: trauma, surgery, burns, pancreatitis, malignancy and autoimmune flares all raise it, and it does not separate bacterial from viral illness.</li>
+  <li>Cheap and widely available. Serial trends beat a single value, and combining CRP with PCT improves performance.</li></ul>
+</div>
+<div class="panel" data-panel="old:pct"><h4 class="ptitle">Procalcitonin</h4>
+  <ul><li>The 116-amino-acid precursor of calcitonin. In bacterial infection many tissues (liver, lung, kidney, fat) release it into the blood; IFN-γ from viral infection suppresses it, which gives relative bacterial specificity.</li>
+  <li>Rises at 2–4 h, peaks at 6–24 h, half-life about 22–26 h. AUC for sepsis diagnosis about 0.77–0.84.</li></ul>
+  <div class="grid g2">
+    <div class="card red"><h4>False positives</h4><ul><li>Major surgery, severe trauma, burns</li><li>Cardiogenic or prolonged shock, pancreatitis</li><li>Medullary thyroid and small-cell lung cancer</li><li>Renal failure (reduced clearance); neonates in the first 48 h</li></ul></div>
+    <div class="card green"><h4>False negatives</h4><ul><li>Very early infection (under 2 h)</li><li>Localised infection without bacteraemia</li><li>Some immunosuppressed patients</li><li>Fungal and intracellular pathogens</li></ul></div>
+  </div>
+  <div class="call info"><b>Use it to stop, not to start.</b> A low PCT rules bacterial sepsis out better than a high one rules it in.</div>
+</div>
+<div class="panel" data-panel="old:lac"><h4 class="ptitle">Lactate</h4>
+  <p>Lactate rises with impaired oxygen delivery (type A) and with impaired mitochondrial oxygen use (type B). Adrenergic stimulation also drives aerobic glycolysis in skeletal muscle without hypoxia, so a high value is not always hypoperfusion.</p>
+  <ul><li>Lactate of 4 mmol/L or more is severe hyperlactataemia and is strongly linked with circulatory failure and death.</li>
+  <li>Sepsis-3 septic shock requires vasopressors to keep MAP at 65 mmHg or more <b>and</b> lactate above 2 mmol/L despite adequate fluids.</li>
+  <li>Persistent elevation after resuscitation and poor clearance predict death better than a single admission value.</li>
+  <li>SSC 2021 suggests guiding resuscitation to lower an elevated lactate (weak recommendation, low-quality evidence), never in isolation.<sup class="cite"><a href="#ref-4">[4]</a></sup></li></ul>
+  <p><b>Non-septic causes:</b> seizures, liver failure, metformin toxicity, regional ischaemia, malignancy, beta-agonists.</p>
+</div>
+<div class="panel" data-panel="old:cyt"><h4 class="ptitle">Cytokines and cell indices</h4>
+  <ul><li><b>IL-6:</b> earliest rising marker, mirrors the cytokine storm and correlates with organ failure. Short half-life, not a bedside test everywhere, and raised by trauma and surgery.</li>
+  <li><b>IL-10:</b> anti-inflammatory; early rise is compensatory, but sustained high levels point to immunosuppression (CARS) and secondary infection.</li>
+  <li><b>TNF-α:</b> prototypic pro-inflammatory cytokine with a transient peak; little use late.</li>
+  <li><b>Ratios:</b> IL-6/IL-10 and the systemic immune-inflammation index SII = (neutrophils × platelets) / lymphocytes carry prognostic information beyond a single cytokine.</li>
+  <li><b>WBC, NLR, PLR:</b> nonspecific; NLR and PLR discriminate poorly for diagnosis.</li></ul>
+</div>
+<div class="panel" data-panel="old:coag"><h4 class="ptitle">Coagulation markers</h4>
+  <ul><li>Platelets, INR, aPTT, fibrinogen, D-dimer, antithrombin and protein C reflect sepsis-induced coagulopathy.</li>
+  <li>Thrombocytopenia and a high D-dimer track with mortality; protein C deficiency tracks with worse outcome.</li>
+  <li>D-dimer and fibrinogen are nonspecific; read trends. Use the ISTH or sepsis-induced coagulopathy score for DIC rather than a single test.</li></ul>
+</div>
+</section>
+
+<section id="new">
+<h2><span class="num">5</span> Emerging markers</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Presepsin (sCD14-ST) <span class="pill teal">Diagnostic</span></h4>
+  <p>A 13–15 kDa fragment shed when monocyte CD14 binds the LPS–LBP complex (CD14 is the TLR4 co-receptor). Rises at 2–3 h.</p>
+  <ul><li>Meta-analytic AUC about 0.89 for sepsis diagnosis.</li><li>Less distorted by trauma and surgery than PCT; point-of-care assays exist.</li><li>Rises in renal failure; cutoffs vary by population and assay.</li></ul></div>
+  <div class="card blue"><h4>Neutrophil CD64 <span class="pill blue">Diagnostic</span></h4>
+  <p>High-affinity IgG receptor (FcγRI), upregulated on neutrophils by IFN-γ and G-CSF within 4–6 h.</p>
+  <ul><li>Among the best diagnostic performers in network meta-analysis; separates bacterial from viral infection.</li><li>Needs flow cytometry and is hard to repeat serially, which limits bedside use.</li></ul></div>
+  <div class="card purple"><h4>sTREM-1 <span class="pill purple">Diagnostic</span></h4>
+  <p>Soluble form of an amplifier of TLR-driven inflammation on neutrophils and monocytes. Higher in localised infection such as pneumonia and peritonitis.</p>
+  <ul><li>Pooled diagnostic odds ratio about 20 in a 19-study meta-analysis; evidence quality is low.</li><li>Unstable in plasma, assays not standardised, raised in sterile inflammation.</li></ul></div>
+  <div class="card orange"><h4>suPAR <span class="pill amber">Prognostic</span></h4>
+  <p>Soluble urokinase receptor from immune and endothelial cells.</p>
+  <ul><li>Poor at separating sepsis from SIRS.</li><li>Prognostic: AUC about 0.78–0.81 for mortality; high levels carry roughly threefold risk of death.</li><li>Stable in plasma; also raised in malignancy and cardiovascular disease.</li></ul></div>
+  <div class="card green"><h4>MR-proADM <span class="pill green">Prognostic</span></h4>
+  <p>Stable fragment standing in for adrenomedullin, a vasodilator peptide that protects the endothelial barrier; reflects endothelial dysfunction and vasodilatory shock.</p>
+  <ul><li>Strongest mortality association among common markers in the SISPCT secondary analysis (1089 patients).<sup class="cite"><a href="#ref-5">[5]</a></sup></li><li>A falling PCT with persistently high MR-proADM flags a patient who is not recovering.</li></ul></div>
+  <div class="card red"><h4>mHLA-DR <span class="pill red">Immune status</span></h4>
+  <p>Monocyte class II HLA by flow cytometry. Persistent low expression marks monocyte deactivation, the hallmark of sepsis-induced immunoparalysis.</p>
+  <ul><li>Identifies candidates for immunostimulation (IL-7, IFN-γ, PD-1/PD-L1 blockade).</li><li>Biomarker-guided immunotherapy remains investigational; trial results are mixed.</li></ul></div>
+</div>
+<h3>Other markers, mostly research-stage</h3>
+<div class="tw"><table class="wrap">
+<tr><th>Marker</th><th>What it is</th><th>Why it matters</th></tr>
+<tr><td>IL-27</td><td>Cytokine from antigen-presenting cells (p28 + EBI3)</td><td>Separates bacterial from viral fever in children; adult data limited</td></tr>
+<tr><td>Calprotectin (S100A8/A9)</td><td>Neutrophil cytosolic protein</td><td>Reflects neutrophil activation; signals bacterial superinfection in viral sepsis</td></tr>
+<tr><td>Cell-free DNA</td><td>Released by dying cells and NETs; acts as a DAMP (TLR9, NLRP3)</td><td>Tracks severity and mortality; nonspecific</td></tr>
+<tr><td>Pentraxin-3</td><td>Pattern-recognition molecule from endothelium and phagocytes</td><td>Local tissue inflammation, unlike hepatic CRP</td></tr>
+<tr><td>Angiopoietin-2</td><td>Tie-2 antagonist stored in Weibel-Palade bodies</td><td>Vascular leak and organ dysfunction; Ang-1/Ang-2 ratio</td></tr>
+<tr><td>sIL-7R, LGALS3BP, GDF-15</td><td>T-cell and stress markers</td><td>Mortality prediction in cohort studies</td></tr>
+<tr><td>Cystatin C</td><td>GFR marker</td><td>May flag kidney injury earlier than creatinine</td></tr>
+<tr><td>LBP</td><td>Acute-phase protein that hands LPS to CD14</td><td>Moderate accuracy</td></tr>
+<tr><td>Pancreatic stone protein</td><td>Acute-phase protein</td><td>Diagnostic and prognostic signal in paediatric sepsis cohorts</td></tr>
+<tr><td>miRNA, lncRNA, circRNA</td><td>Regulatory RNAs, stable in plasma and exosomes</td><td>Preclinical; complex assays, no standard</td></tr>
+<tr><td>Gene-expression panels</td><td>Whole-blood transcriptomic signatures</td><td>Define hyper- versus hypo-inflammatory endotypes with very different mortality; still exploratory</td></tr>
+</table></div>
+<p class="small">Single-centre cohorts and reviews supply the thresholds for these markers; none is a guideline cut-off.</p>
+</section>
+
+<section id="prog">
+<h2><span class="num">6</span> Prognosis, immunoparalysis and endotypes</h2>
+<div class="grid g2">
+  <div class="card purple"><h4>Two faces of the response</h4>
+  <p>Early sepsis is hyperinflammatory (cytokine storm); many survivors then enter a prolonged immunosuppressed phase (CARS, immunoparalysis) with secondary infection.</p>
+  <ul><li>Hyper-inflammatory markers: IL-6, TNF-α, ferritin.</li><li>Immunoparalysis markers: low mHLA-DR, high IL-10, low lymphocyte counts.</li></ul></div>
+  <div class="card orange"><h4>Endotypes</h4>
+  <p>Transcriptomic profiling splits sepsis into hyper-inflammatory and hypo-inflammatory endotypes with very different mortality in cohort studies. The aim is to give anakinra-type therapy to one group and immunostimulation to the other. Models trained on single cohorts often fail on new ones (dataset shift), so prospective validation is the gate.</p></div>
+</div>
+</section>
+
+<section id="compare">
+<h2><span class="num">7</span> Master comparison</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Marker</th><th>Best role</th><th>Onset</th><th>Strength</th><th>Weakness</th></tr>
+<tr><td>CRP</td><td>Trend, inflammation screen</td><td>6–12 h</td><td>Cheap, universal</td><td>Nonspecific; slow</td></tr>
+<tr><td>PCT</td><td>Rule out bacterial sepsis; stop antibiotics</td><td>2–4 h</td><td>Relative bacterial specificity; stewardship evidence</td><td>False positives (surgery, trauma, burns); renal clearance</td></tr>
+<tr><td>Lactate</td><td>Resuscitation target; prognosis</td><td>Immediate</td><td>Guideline-endorsed; dynamic</td><td>Many non-septic causes</td></tr>
+<tr><td>IL-6</td><td>Early signal; severity</td><td>1–2 h</td><td>Earliest rise</td><td>Short-lived; limited availability</td></tr>
+<tr><td>Presepsin</td><td>Early diagnosis</td><td>2–3 h</td><td>Early; point-of-care</td><td>Renal failure; cutoffs vary</td></tr>
+<tr><td>CD64</td><td>Bacterial versus viral</td><td>4–6 h</td><td>Strong diagnostic accuracy</td><td>Flow cytometry</td></tr>
+<tr><td>sTREM-1</td><td>Localised infection</td><td>6–8 h</td><td>Good in pneumonia, peritonitis</td><td>Unstable; low-quality evidence</td></tr>
+<tr><td>suPAR</td><td>Prognosis</td><td>Variable</td><td>Stable in plasma</td><td>Not diagnostic</td></tr>
+<tr><td>MR-proADM</td><td>Prognosis; endothelial status</td><td>Hours</td><td>Strongest mortality association</td><td>Cost, access, cutoffs</td></tr>
+<tr><td>mHLA-DR</td><td>Immunoparalysis</td><td>Days</td><td>Selects patients for immunostimulation</td><td>Flow cytometry; investigational</td></tr>
+<tr><td>Omics panels</td><td>Endotyping</td><td>Days</td><td>Precision approach</td><td>Not validated for care</td></tr>
+</table></div>
+<div class="call info"><b>Network meta-analysis (2025):</b> 78 studies and 34,234 patients compared qSOFA, SIRS and seven biomarkers (PCT, CRP, IL-6, presepsin, CD64, sTREM-1, LBP). CD64 ranked highest, then sTREM-1 and presepsin, and every biomarker beat the clinical scores at identifying Sepsis-3 sepsis.<sup class="cite"><a href="#ref-6">[6]</a></sup> Rankings from network models are not interchangeable with pooled single-marker odds ratios.</div>
+</section>
+
+<section id="use">
+<h2><span class="num">8</span> At the bedside</h2>
+<div class="algo">
+  <div class="row"><div class="a"><b>Suspected sepsis, deciding whether to start antibiotics</b></div><div class="arr">→</div><div class="b"><b>Clinical judgement</b>SSC 2021 suggests against adding PCT to clinical evaluation to decide when to start antimicrobials. Give antibiotics within the hour when shock is present or sepsis is likely.<sup class="cite"><a href="#ref-4">[4]</a></sup></div></div>
+  <div class="row"><div class="a"><b>Hypotension or high lactate</b></div><div class="arr">→</div><div class="b"><b>Resuscitate and re-measure</b>Fluids, vasopressors, source control. Repeat lactate if above 2 mmol/L and use capillary refill time as an adjunct perfusion measure.</div></div>
+  <div class="row"><div class="a"><b>Improving, source controlled, duration unclear</b></div><div class="arr">→</div><div class="b"><b>Use PCT to stop</b>SSC 2021 suggests PCT plus clinical evaluation to decide when to discontinue antimicrobials.</div></div>
+  <div class="row"><div class="a"><b>Not improving, PCT falling but MR-proADM high</b></div><div class="arr">→</div><div class="b"><b>Reassess</b>Look for undrained source, resistant organism, new infection or immunoparalysis.</div></div>
+</div>
+<div class="steps">
+  <div class="s"><b>Anchor on the patient</b>Haemodynamics, source, organ dysfunction and SOFA come first.</div>
+  <div class="s"><b>Pick the question</b>Diagnosis, severity, or when to stop; choose the marker for that question.</div>
+  <div class="s"><b>Time the sample</b>Draw at baseline and 24–48 h; one early normal value does not exclude sepsis.</div>
+  <div class="s"><b>Read the context</b>Surgery, trauma, burns, renal failure and immunosuppression all distort values.</div>
+  <div class="s"><b>Follow the trend</b>Serial kinetics outperform any single number.</div>
+</div>
+</section>
+
+<section id="evidence">
+<h2><span class="num">9</span> Key evidence</h2>
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">PRORATA</div><div class="meta">Intensive Care Medicine 2010 · French ICUs · PCT-guided antibiotics</div><div class="row">PCT-guided starting and stopping reduced antibiotic exposure by about 2.7 days without increasing 28-day mortality.<sup class="cite"><a href="#ref-7">[7]</a></sup></div><div class="take">Conceived as a non-inferiority trial; the effect was on duration, not survival.</div></div>
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">SAPS</div><div class="meta">Lancet Infectious Diseases 2016 · Netherlands · 1575 ICU patients</div><div class="row">PCT-guided discontinuation shortened treatment (5 versus 7 days) and was associated with lower 28-day mortality (20% versus 25%).<sup class="cite"><a href="#ref-8">[8]</a></sup></div><div class="take">Open-label; mortality was a safety end point, so read the survival signal with care.</div></div>
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">ANDROMEDA-SHOCK</div><div class="meta">JAMA 2019 · septic shock · capillary refill versus lactate targets</div><div class="row">28-day mortality was similar between a capillary-refill-guided and a lactate-guided strategy, which supports capillary refill as an adjunct.<sup class="cite"><a href="#ref-4">[4]</a></sup></div><div class="take">Lactate is not the only perfusion target.</div></div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pitfalls and pearls</h2>
+<div class="grid g2">
+  <div class="call warn"><b>PCT after surgery or trauma.</b> It rises without infection; interpret the trend, not the first value.</div>
+  <div class="call warn"><b>Renal failure.</b> PCT and presepsin clear slowly and read high.</div>
+  <div class="call warn"><b>Lactate is not diagnostic.</b> It rises with seizures, liver failure, metformin and adrenergic drugs.</div>
+  <div class="call warn"><b>suPAR is not a diagnostic test.</b> It cannot separate sepsis from SIRS.</div>
+</div>
+<div class="call pearl"><b>Lactate clearance beats a single value.</b> Persistently high lactate after resuscitation signals a worse outlook than a high admission value that falls.</div>
+<div class="call pearl"><b>PCT rules out better than it rules in.</b></div>
+<div class="call pearl"><b>mHLA-DR</b> is the marker that points to immunostimulation, still investigational.</div>
+<div class="call mnemo"><b>Pick the marker by the question:</b> early signal = IL-6; start or stop antibiotics = PCT; perfusion = lactate; prognosis = MR-proADM or suPAR; immune state = mHLA-DR.</div>
+</section>
+
+<section id="future">
+<h2><span class="num">11</span> Future directions</h2>
+<ul>
+<li>Point-of-care multiplex panels (PCT, presepsin, MR-proADM, lactate on one device).</li>
+<li>Machine learning that uses marker kinetics and electronic-record data; most models remain hypothesis-generating until externally validated.</li>
+<li>Endotype-specific panels for targeted immunomodulation (anakinra for hyper-inflammation, IL-7 for immunoparalysis) tested in biomarker-selected adaptive platform trials.</li>
+<li>Single-cell and spatial transcriptomics and multi-omics integration for fine immune phenotyping.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">12</span> Sources</h2>
+<p class="small">Review articles, the SSC 2021 guideline and trial reports. Thresholds quoted from reviews are study ranges, not guideline cut-offs; confirm with local protocol. Retrieved 2026-12-07.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12168739/" target="_blank" rel="noopener noreferrer">Sepsis biomarkers: review of diagnostic, prognostic and therapeutic biomarkers, PubMed Central PMC12168739</a></li>
+<li id="ref-2"><a href="https://www.wjgnet.com/2220-3141/full/v12/i4/188.htm" target="_blank" rel="noopener noreferrer">Sepsis biomarkers, World Journal of Critical Care Medicine 2023;12(4)</a></li>
+<li id="ref-3"><a href="https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2026.1734588/full" target="_blank" rel="noopener noreferrer">Biomarkers in sepsis: review, Frontiers in Immunology 2026</a></li>
+<li id="ref-4"><a href="https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021" target="_blank" rel="noopener noreferrer">Evans et al. Surviving Sepsis Campaign: international guidelines 2021, Crit Care Med 2021</a></li>
+<li id="ref-5"><a href="https://link.springer.com/10.1186/s13054-018-2001-5" target="_blank" rel="noopener noreferrer">MR-proADM to identify disease severity and mortality risk in sepsis, SISPCT secondary analysis, Crit Care 2018</a></li>
+<li id="ref-6"><a href="https://pubmed.ncbi.nlm.nih.gov/40245524/" target="_blank" rel="noopener noreferrer">Systematic review and Bayesian network meta-analysis of sepsis biomarkers, PubMed 40245524</a></li>
+<li id="ref-7"><a href="https://www.thebottomline.org.uk/summaries/icm/prorata/" target="_blank" rel="noopener noreferrer">Bouadma et al. PRORATA trial, procalcitonin to reduce antibiotic exposure in ICU, summary</a></li>
+<li id="ref-8"><a href="https://pubmed.ncbi.nlm.nih.gov/26947523/" target="_blank" rel="noopener noreferrer">de Jong et al. SAPS trial, procalcitonin-guided antibiotic discontinuation in ICU, Lancet Infect Dis 2016</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">13</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Name the three jobs of a sepsis biomarker.</summary><div class="a">Diagnostic, prognostic and therapy-guiding.</div></details>
+<details class="fc"><summary>CRP: onset, peak and half-life?</summary><div class="a">Rises at 6–12 h, peaks at 24–48 h, half-life about 19 h.</div></details>
+<details class="fc"><summary>Why is CRP a weak sepsis discriminator?</summary><div class="a">High sensitivity but low specificity; trauma, surgery, burns and pancreatitis also raise it.</div></details>
+<details class="fc"><summary>PCT: onset, peak and half-life?</summary><div class="a">Rises at 2–4 h, peaks at 6–24 h, half-life about 22–26 h.</div></details>
+<details class="fc"><summary>What suppresses PCT production?</summary><div class="a">IFN-γ from viral infection, giving PCT relative bacterial specificity.</div></details>
+<details class="fc"><summary>Best use of PCT in sepsis?</summary><div class="a">Ruling out bacterial infection and deciding when to stop antibiotics.</div></details>
+<details class="fc"><summary>SSC 2021 on PCT to start antimicrobials?</summary><div class="a">Suggests against adding PCT to clinical evaluation to decide when to start antimicrobials.</div></details>
+<details class="fc"><summary>SSC 2021 on PCT to stop antimicrobials?</summary><div class="a">Suggests using PCT plus clinical evaluation to decide when to discontinue when source control is adequate and duration is unclear.</div></details>
+<details class="fc"><summary>Give four causes of false-positive PCT.</summary><div class="a">Major surgery, severe trauma, burns, cardiogenic or prolonged shock, pancreatitis, renal failure, medullary thyroid carcinoma.</div></details>
+<details class="fc"><summary>Give two causes of false-negative PCT.</summary><div class="a">Very early infection (under 2 h) and localised infection without bacteraemia.</div></details>
+<details class="fc"><summary>PRORATA result?</summary><div class="a">PCT-guided antibiotics cut exposure by about 2.7 days without raising 28-day mortality.</div></details>
+<details class="fc"><summary>SAPS result?</summary><div class="a">PCT-guided stopping: 5 versus 7 days of antibiotics; 28-day mortality 20% versus 25% (open-label).</div></details>
+<details class="fc"><summary>Type A versus type B lactate rise?</summary><div class="a">Type A: impaired oxygen delivery. Type B: impaired mitochondrial oxygen use or adrenergic aerobic glycolysis.</div></details>
+<details class="fc"><summary>Lactate threshold for severe hyperlactataemia?</summary><div class="a">4 mmol/L or more.</div></details>
+<details class="fc"><summary>Sepsis-3 septic shock criteria?</summary><div class="a">Vasopressors needed for MAP 65 mmHg or more and lactate above 2 mmol/L despite adequate fluids.</div></details>
+<details class="fc"><summary>SSC 2021 on lactate?</summary><div class="a">Suggests guiding resuscitation to lower an elevated lactate (weak, low-quality evidence), not in isolation.</div></details>
+<details class="fc"><summary>What did ANDROMEDA-SHOCK compare?</summary><div class="a">Capillary-refill-guided versus lactate-guided resuscitation in septic shock; 28-day mortality was similar.</div></details>
+<details class="fc"><summary>Earliest rising cytokine marker?</summary><div class="a">IL-6, within 1–2 h.</div></details>
+<details class="fc"><summary>What does sustained high IL-10 suggest?</summary><div class="a">Immunosuppression (CARS) and risk of secondary infection.</div></details>
+<details class="fc"><summary>Formula for SII?</summary><div class="a">(Neutrophils × platelets) / lymphocytes.</div></details>
+<details class="fc"><summary>What is presepsin?</summary><div class="a">A 13–15 kDa soluble CD14 fragment released when monocyte CD14 binds the LPS–LBP complex.</div></details>
+<details class="fc"><summary>Presepsin: onset and main caveat?</summary><div class="a">Rises at 2–3 h; accumulates in renal failure and cutoffs vary.</div></details>
+<details class="fc"><summary>What is neutrophil CD64?</summary><div class="a">The high-affinity IgG receptor FcγRI, upregulated on neutrophils within 4–6 h of infection.</div></details>
+<details class="fc"><summary>Main limit of CD64 at the bedside?</summary><div class="a">It needs flow cytometry and is hard to repeat serially.</div></details>
+<details class="fc"><summary>Order of diagnostic performance in the 2025 network meta-analysis?</summary><div class="a">CD64, then sTREM-1, then presepsin; all beat qSOFA and SIRS.</div></details>
+<details class="fc"><summary>Where is sTREM-1 most useful?</summary><div class="a">Localised infections such as pneumonia and peritonitis; it is unstable in plasma.</div></details>
+<details class="fc"><summary>Is suPAR diagnostic or prognostic?</summary><div class="a">Prognostic; it cannot separate sepsis from SIRS.</div></details>
+<details class="fc"><summary>What does MR-proADM stand in for, and why?</summary><div class="a">Adrenomedullin, which is unstable; the mid-regional fragment is stable.</div></details>
+<details class="fc"><summary>Which common marker had the strongest mortality association in the SISPCT analysis?</summary><div class="a">MR-proADM.</div></details>
+<details class="fc"><summary>What does falling mHLA-DR show?</summary><div class="a">Monocyte deactivation, sepsis-induced immunoparalysis.</div></details>
+<details class="fc"><summary>What is angiopoietin-2?</summary><div class="a">A Tie-2 antagonist released from Weibel-Palade bodies that causes endothelial leak.</div></details>
+<details class="fc"><summary>Why do omics models fail in practice?</summary><div class="a">Dataset shift, label noise, confounding and information leakage; they need prospective external validation.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: SSC 2021 guideline, review articles and trial reports, retrieved 2026-12-07 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
