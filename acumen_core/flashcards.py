@@ -225,7 +225,8 @@ def llm_convert_to_markdown(text, title, llm="openrouter", verbose=False, api_ke
     When api_key or model is given, a direct OpenAI-compatible call is used
     (base_url defaults to OpenRouter). Otherwise the default openrouter path
     uses the dedicated flashcard model (FLASHCARD_LLM_*)."""
-    from .llm import execute_openai_compat, execute_with_gemini
+    from .llm import execute_openai_compat
+    from . import llm_profiles as lp
 
     user_prompt = (
         f"Source title: {title}\n\nSource content:\n{text}\n\n"
@@ -239,7 +240,8 @@ def llm_convert_to_markdown(text, title, llm="openrouter", verbose=False, api_ke
                 json_mode=False,
             )
         elif llm == "gemini":
-            result = execute_with_gemini(CONVERT_SYSTEM_PROMPT, user_prompt, "flashcards")
+            result = lp.llm_call("flashcards", CONVERT_SYSTEM_PROMPT, user_prompt, prov="gemini", json_mode=False,
+                                 temperature=0.2, max_tokens=8192)
         else:
             result = flashcard_llm(CONVERT_SYSTEM_PROMPT, user_prompt)
         return _extract_markdown(result) or None
@@ -299,7 +301,8 @@ def tag_cards_with_llm(cards, systems, llm="openrouter", verbose=False, api_key=
     When api_key or model is given, a direct OpenAI-compatible call is used
     (base_url defaults to OpenRouter). Otherwise the dedicated flashcard model
     (FLASHCARD_LLM_*) is used, unless llm == 'gemini' (provider chain)."""
-    from .llm import execute_openai_compat, execute_with_gemini
+    from .llm import execute_openai_compat
+    from . import llm_profiles as lp
     if not systems:
         if verbose:
             print("    [~] No canonical systems — skipping tags")
@@ -327,7 +330,8 @@ def tag_cards_with_llm(cards, systems, llm="openrouter", verbose=False, api_key=
                 json_mode=True,
             )
         elif llm == "gemini":
-            result = execute_with_gemini(system_prompt, user_prompt, "flashcards")
+            result = lp.llm_call("flashcards", system_prompt, user_prompt, prov="gemini", json_mode=True,
+                                 temperature=0.2, max_tokens=8192)
         else:
             result = flashcard_llm(system_prompt, user_prompt, json_mode=True)
     except Exception as e:
@@ -414,11 +418,13 @@ def generate_card_question(deck_title, subtopic, content, api_key=None, model=No
         MAX_TOKENS_QUESTION,
     )
     from .llm import execute_openai_compat
+    from . import llm_profiles as lp
 
+    gemini = lp.provider() == "gemini" and not (api_key or model or base_url)
     key = api_key or QUESTION_LLM_API_KEY
     mdl = model or QUESTION_LLM_MODEL
     endpoint = base_url or QUESTION_LLM_BASE_URL
-    if not key:
+    if not key and not gemini:
         return None
 
     snippet = (content or "").strip()
@@ -430,16 +436,20 @@ def generate_card_question(deck_title, subtopic, content, api_key=None, model=No
         f"Card content:\n{snippet}"
     )
     try:
-        result = execute_openai_compat(
-            QUESTION_SYSTEM_PROMPT,
-            user_prompt,
-            api_key=key,
-            model=mdl,
-            base_url=endpoint,
-            temperature=TEMPERATURE_QUESTION,
-            max_tokens=MAX_TOKENS_QUESTION,
-            json_mode=False,
-        )
+        if gemini:
+            result = lp.llm_call("fronts", QUESTION_SYSTEM_PROMPT, user_prompt, json_mode=False,
+                                 temperature=TEMPERATURE_QUESTION, max_tokens=MAX_TOKENS_QUESTION)
+        else:
+            result = execute_openai_compat(
+                QUESTION_SYSTEM_PROMPT,
+                user_prompt,
+                api_key=key,
+                model=mdl,
+                base_url=endpoint,
+                temperature=TEMPERATURE_QUESTION,
+                max_tokens=MAX_TOKENS_QUESTION,
+                json_mode=False,
+            )
     except Exception as e:
         if verbose:
             print(f"    [X] Question generation failed: {e}")
@@ -499,6 +509,15 @@ def flashcard_llm(system_prompt, user_prompt, json_mode=False, verbose=False, ma
         TEMPERATURE_FLASHCARDS,
     )
     from .llm import execute_openai_compat
+    from . import llm_profiles as lp
+    if lp.provider() == "gemini":
+        try:
+            return lp.llm_call("flashcards", system_prompt, user_prompt, json_mode=json_mode,
+                               temperature=TEMPERATURE_FLASHCARDS, max_tokens=max_tokens or MAX_TOKENS_FLASHCARDS)
+        except Exception as e:
+            if verbose:
+                print(f"    [X] Gemini flashcard call failed: {e}")
+            return None
     key = FLASHCARD_LLM_API_KEY
     if not key:
         if verbose:

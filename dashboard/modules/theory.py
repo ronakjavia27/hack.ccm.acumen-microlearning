@@ -100,6 +100,18 @@ def _coverage() -> Dict[str, Any]:
     return {"fc": fc_direct, "fc_sub": fc_sub, "mcq": mcq_direct, "mcq_sub": mcq_sub}
 
 
+_HTML_EXT = (".html", ".htm")
+
+
+def _sibling_html(path: Path) -> Optional[Path]:
+    """The interactive HTML that a generated .md sidecar belongs to (None for a plain note)."""
+    for ext in _HTML_EXT:
+        cand = path.with_suffix(ext)
+        if cand.is_file():
+            return cand
+    return None
+
+
 def _notes(with_md: bool = False) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
     if not THEORY_DIR.is_dir():
@@ -114,6 +126,8 @@ def _notes(with_md: bool = False) -> List[Dict[str, Any]]:
             rel_s = str(rel).replace("\\", "/")
             if rel_s == META_NAME or rel_s.upper().startswith(BOOKS + "/") or fn.startswith("."):
                 continue
+            if fn.lower().endswith(_HTML_EXT):
+                continue                  # an interactive topic is listed once, through its .md sidecar
             entry = meta.get(rel_s) or {}
             parts = rel.parts
             system = entry.get("system") or (parts[0] if len(parts) > 1 else "General")
@@ -126,6 +140,7 @@ def _notes(with_md: bool = False) -> List[Dict[str, Any]]:
                 "system": system, "specialty": system, "subtopic": subtopic,
                 "words": len(text.split()),
                 "updated": datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d"),
+                "fmt": "html" if _sibling_html(path) else "md",
                 "fc_count": cov["fc"].get(rel_s, 0),
                 "mcq_count": cov["mcq"].get(rel_s, 0),
                 "fc_subtopic": cov["fc_sub"].get((system, subtopic), 0),
@@ -173,7 +188,11 @@ def update_item(item_id: str, fields: Dict[str, Any]) -> Dict[str, Any]:
     meta_dirty = False
     new_id = item_id
 
+    sib = _sibling_html(path)
     if "md" in fields and isinstance(fields["md"], str) and fields["md"] != cur["md"]:
+        if sib is not None:
+            raise ValueError(f"{path.name} is generated from {sib.name}; edit the HTML and re-ingest "
+                             "(python -m acumen_core.html_to_md --file ...), not the markdown")
         tmp = path.with_suffix(path.suffix + ".tmp")
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             f.write(fields["md"])
@@ -195,6 +214,11 @@ def update_item(item_id: str, fields: Dict[str, Any]) -> Dict[str, Any]:
             raise ValueError(f"a note named {path.name!r} already exists in {sys_new}/{sub_new}")
         dest_dir.mkdir(parents=True, exist_ok=True)
         old_path = path
+        if sib is not None:
+            if (dest_dir / sib.name).exists():
+                raise ValueError(f"{sib.name!r} already exists in {sys_new}/{sub_new}")
+            os.replace(sib, dest_dir / sib.name)
+            paths += [_rel_repo(sib), _rel_repo(dest_dir / sib.name)]
         os.replace(path, dest)
         new_id = str(dest.relative_to(THEORY_DIR)).replace("\\", "/")
         entry = meta.pop(item_id, {})
@@ -222,8 +246,12 @@ def update_item(item_id: str, fields: Dict[str, Any]) -> Dict[str, Any]:
 def delete_item(item_id: str) -> Dict[str, Any]:
     path = _resolve(item_id)
     meta = _meta()
+    sib = _sibling_html(path)
     path.unlink()
     paths = [_rel_repo(path)]
+    if sib is not None:
+        sib.unlink()
+        paths.append(_rel_repo(sib))
     if meta.pop(item_id, None) is not None:
         write_json_atomic(THEORY_DIR / META_NAME, meta)
         paths.append(_rel_repo(THEORY_DIR / META_NAME))

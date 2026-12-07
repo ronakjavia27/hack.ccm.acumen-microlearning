@@ -252,6 +252,44 @@ function decksFor(n){var st=norm(n.subtopic),tt=norm(n.title);return D.decks.fil
   return dt===st||(st&&st.indexOf(dt)>-1)||(st&&dt.indexOf(st)>-1)||(d.subtopics||[]).some(function(s){return norm(s)===st})||tt.indexOf(dt)>-1})}
 function mcqsFor(n){return D.mcqs.filter(function(q){return q.src===n.rel||(q.s===n.system&&q.t===n.subtopic)})}
 
+/* ---------------- Interactive HTML topics: sandboxed auto-height frame ---------------- */
+/* The topic's own HTML runs in <iframe sandbox="allow-scripts ..."> WITHOUT allow-same-origin, so its script cannot reach
+   portal cookies, storage or the API. hcBridge is injected into its srcdoc and talks to the portal through postMessage only. */
+function hcBridge(tok){
+  var d=document,de=d.documentElement,last=0,sent='',P=parent;
+  function post(m){m.hc=tok;try{P.postMessage(m,'*')}catch(e){}}
+  function ids(){var hs=Array.prototype.slice.call(d.querySelectorAll('h2,h3'));hs.forEach(function(h,i){if(!h.id)h.id='hcs'+i});return hs}
+  function measure(){var hs=ids(),h=Math.ceil(de.getBoundingClientRect().height),ys=hs.map(function(e){return Math.round(e.getBoundingClientRect().top+(window.pageYOffset||0))}),k=h+'|'+ys.join(',');
+    if(k!==sent){sent=k;post({t:'h',h:h,ys:ys})}}
+  function sendToc(){post({t:'toc',items:ids().map(function(e){return {id:e.id,l:e.tagName==='H2'?2:3,x:(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,90)}})})}
+  function fit(){measure();last=Date.now()}
+  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+    if(h.charAt(0)==='#'){e.preventDefault();var t=h.length>1?d.getElementById(h.slice(1)):null;post({t:'a',y:t?Math.round(t.getBoundingClientRect().top+(window.pageYOffset||0)):0})}
+    else if(/^https?:/i.test(h)){a.target='_blank';a.rel='noopener noreferrer'}});
+  addEventListener('message',function(e){var m=e.data;if(m&&(m.hcTheme==='dark'||m.hcTheme==='light')){de.setAttribute('data-theme',m.hcTheme);fit()}});
+  function start(){sendToc();fit();post({t:'ready'});if(window.ResizeObserver){var ro=new ResizeObserver(fit);ro.observe(de);ro.observe(d.body)}
+    d.addEventListener('toggle',function(){setTimeout(fit,0)},true);d.addEventListener('click',function(){setTimeout(fit,60)});setInterval(function(){if(Date.now()-last>900)fit()},1200)}
+  if(d.readyState==='complete')start();else addEventListener('load',start)}
+var HF={tok:'',el:null,ys:[],items:[]};
+function mountHtmlTopic(el,html,title){
+  var th=document.documentElement.dataset.theme==='dark'?'dark':'light',tok='hc'+Math.random().toString(36).slice(2),
+  inject='<script>('+hcBridge.toString()+')('+JSON.stringify(tok)+')<\/script>',doc=String(html||'');
+  doc=/<html[^>]*>/i.test(doc)?doc.replace(/<html([^>]*)>/i,function(m,a){return '<html'+a.replace(/\sdata-(theme|embedded)(=("[^"]*"|'[^']*'|\S+))?/gi,'')+' data-theme="'+th+'" data-embedded="">'}):'<html data-theme="'+th+'" data-embedded=""><head></head><body>'+doc+'</body></html>';
+  doc=/<head[^>]*>/i.test(doc)?doc.replace(/<head[^>]*>/i,function(m){return m+inject}):doc.replace(/<html[^>]*>/i,function(m){return m+'<head>'+inject+'</head>'});
+  var f=document.createElement('iframe');f.className='htmlframe';f.id='htmlFrame';f.title=title||'Topic';f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','no-referrer');
+  f.style.height=Math.round(Math.max(420,innerHeight*.8))+'px';HF={tok:tok,el:f,ys:[],items:[]};el.innerHTML='';el.appendChild(f);f.srcdoc=doc}
+function frameTop(){return HF.el?HF.el.getBoundingClientRect().top:0}
+function scrollToFrameY(y){scrollTo({top:Math.max(0,scrollY+frameTop()+y-84),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function postFrameTheme(){if(HF.el&&HF.el.contentWindow)try{HF.el.contentWindow.postMessage({hcTheme:document.documentElement.dataset.theme==='dark'?'dark':'light'},'*')}catch(e){}}
+function buildFrameToc(items){var toc=$('#toc');if(!toc)return;if(!items||items.length<3){toc.innerHTML='';return}
+  toc.innerHTML='<div class="eyebrow" style="margin-bottom:10px">On this page</div>'+items.map(function(it,i){return '<a href="#'+esc(it.id)+'" class="h'+it.l+'" data-toc="'+esc(it.id)+'" data-i="'+i+'">'+esc(trunc(it.x,60))+'</a>'}).join('');
+  $$('a',toc).forEach(function(a){a.onclick=function(e){e.preventDefault();var y=HF.ys[+a.dataset.i];if(y!=null)scrollToFrameY(y)}})}
+window.addEventListener('message',function(e){var m=e.data;if(!HF.el||e.source!==HF.el.contentWindow||!m||m.hc!==HF.tok)return;
+  if(m.t==='h'){var h=+m.h;if(h>=100&&h<=300000)HF.el.style.height=h+'px';HF.ys=Array.isArray(m.ys)?m.ys.map(Number):HF.ys;onScrollRead()}
+  else if(m.t==='toc'){HF.items=(Array.isArray(m.items)?m.items:[]).slice(0,200).map(function(i){return {id:String(i.id||'').slice(0,80),l:+i.l===3?3:2,x:String(i.x||'')}});buildFrameToc(HF.items)}
+  else if(m.t==='a'){scrollToFrameY(+m.y||0)}
+  else if(m.t==='ready'){postFrameTheme()}});
+
 /* ---------------- Topic hub ---------------- */
 VIEWS.topic=function(){
   var n=noteById((S.params||{}).id);if(!n)return '<div class="card empty">Topic not found. <a href="?v=topics" data-go="topics">Back to topics</a></div>';
@@ -262,9 +300,9 @@ VIEWS.topic=function(){
    '<div class="hub-meta">'+pill(n.system,n.subtopic)+'<span>'+ic('i-clock')+readMins(n)+' min read</span><span id="pctTxt">'+Math.round(S.topic.maxP)+'% read</span></div>'+
    '<div class="hub-actions"><button class="btn'+(done?' saved':' primary')+'" data-act="markRead">'+ic('i-check')+(done?'Read':'Mark as read')+'</button>'+
    '<button class="btn'+(on?' saved':'')+'" data-bm="'+esc(ref)+'" data-meta="'+esc(JSON.stringify({kind:'note',title:n.title,system:n.system,type:'Theory',locator:{note:n.id}}))+'">'+ic(on?'i-bmf':'i-bm')+(on?'Saved':'Save')+'</button>'+
-   '<button class="btn" data-act="fs" data-d="-1" aria-label="Smaller text">A−</button><button class="btn" data-act="fs" data-d="1" aria-label="Larger text">A+</button>'+
+   (n.fmt==='html'?'':'<button class="btn" data-act="fs" data-d="-1" aria-label="Smaller text">A−</button><button class="btn" data-act="fs" data-d="1" aria-label="Larger text">A+</button>')+
    (D.features.print_notes?'<a class="btn" href="/export/print?kind=note&file_name='+encodeURIComponent(n.id)+'&title='+encodeURIComponent(n.title)+'" target="_blank" rel="noopener">'+ic('i-print')+'Print</a>':'')+'</div></header>'+
-   '<div class="prose" id="noteBody"><div class="empty">Loading…</div></div></article>'+
+   '<div class="prose'+(n.fmt==='html'?' htmlnote':'')+'" id="noteBody"><div class="empty">Loading…</div></div></article>'+
    '<aside class="prac" aria-label="Practise this topic"><div class="card"><h4>Practise this topic</h4>'+
    dk.map(function(d){var st=deckStats(d);return '<button class="pa" data-act="studyDeck" data-deck="'+esc(d.id)+'"><span class="ic">'+ic('i-cards')+'</span><span><b>'+esc(d.title)+'</b><small>'+d.cards.length+' cards · '+st.due+' due · '+st.neu+' new</small></span></button>'}).join('')+
    (mq.length?'<button class="pa" data-act="topicMcq"><span class="ic">'+ic('i-quiz')+'</span><span><b>'+mq.length+' MCQs</b><small>Tutor mode, instant explanations</small></span></button>':'')+
@@ -273,7 +311,9 @@ VIEWS.topic=function(){
 AFTER.topic=function(){
   if(!S.topic||!$('#noteBody'))return;var n=S.topic.note;
   api('/api/redefined/note?id='+encodeURIComponent(n.id)).then(function(d){
-    var el=$('#noteBody');if(!el)return;var body=String(d.md||'').replace(/^\s*(<img[^\n]*\n)?\s*#\s+.*\n/,'').replace(/\[\^[\w.-]+\](?!:)/g,'');el.innerHTML=md(body);mathify(el);buildToc(el);onScrollRead()});
+    var el=$('#noteBody');if(!el)return;
+    if(d.fmt==='html'&&d.html){mountHtmlTopic(el,d.html,n.title);return}
+    HF.el=null;var body=String(d.md||'').replace(/^\s*(<img[^\n]*\n)?\s*#\s+.*\n/,'').replace(/\[\^[\w.-]+\](?!:)/g,'');el.innerHTML=md(body);mathify(el);buildToc(el);onScrollRead()});
   var pearlBox=function(rows,lbl){var el=$('#tPearls');if(!el)return;el.innerHTML='<h4>Pearls'+(lbl?' · '+esc(lbl):'')+'</h4>'+(rows.length?rows.map(function(p){return '<div class="mini-pearl">'+mdi(trunc(p.pearl,220))+'</div>'}).join('')+
       '<div style="margin-top:10px"><button class="btn sm" data-go="pearls" data-pmode="quick" data-psystem="'+esc(n.system)+'">'+ic('i-bolt')+'Quick-fire '+esc(n.system)+'</button></div>':'<p class="muted" style="margin:0;font-size:14px">No pearls yet.</p>')};
   if(D.features.pearls)api('/api/redefined/pearls?system='+encodeURIComponent(n.system)+'&subtopic='+encodeURIComponent(n.subtopic)+'&limit=5').then(function(r){
@@ -289,7 +329,7 @@ var readT=null;
 function onScrollRead(){if(S.view!=='topic'||!S.topic)return;var el=$('#noteBody');if(!el)return;var r=el.getBoundingClientRect(),vh=innerHeight;if(r.height<200)return;
   var p=Math.max(0,Math.min(100,(vh-r.top)/r.height*100));$('#readbar').style.transform='scaleX('+(p/100)+')';
   if(p>S.topic.maxP+1){S.topic.maxP=p;var t=$('#pctTxt');if(t)t.textContent=Math.round(p)+'% read';clearTimeout(readT);readT=setTimeout(saveReading,1500)}
-  var cur=null;$$('#noteBody h2,#noteBody h3').forEach(function(h){if(h.getBoundingClientRect().top<120)cur=h.id});$$('#toc a').forEach(function(a){a.classList.toggle('on',a.dataset.toc===cur)})}
+  var cur=null;if(HF.el&&HF.items.length){var ft=frameTop();HF.items.forEach(function(it,i){if(HF.ys[i]!=null&&ft+HF.ys[i]<120)cur=it.id})}else $$('#noteBody h2,#noteBody h3').forEach(function(h){if(h.getBoundingClientRect().top<120)cur=h.id});$$('#toc a').forEach(function(a){a.classList.toggle('on',a.dataset.toc===cur)})}
 function saveReading(){if(!S.topic)return;var n=S.topic.note,old=PR.notes[n.id]||{},p=Math.round(S.topic.maxP);if(p<=(old.p||0)&&!(p>=92&&!old.r))return;
   var v={p:Math.max(p,old.p||0)};if(old.r)v.r=old.r;if(p>=92&&!old.r){v.r=today();bump(1);toast('Topic marked as read')}queue('notes',n.id,v)}
 window.addEventListener('scroll',function(){$('#topbar').classList.toggle('scrolled',scrollY>4);onScrollRead()},{passive:true});
@@ -656,7 +696,7 @@ function modal(html,buttons){$('#modalBody').innerHTML=html;$('#modalFoot').inne
   $('#modalFoot').onclick=function(e){var b=e.target.closest('[data-mb]');if(!b)return;var fn=buttons[+b.dataset.mb][1];closeModal();if(typeof fn==='function')fn()};setTimeout(function(){var f=$('#modalFoot .primary');if(f)f.focus()},30)}
 function closeModal(){$('#modal').classList.remove('on')}
 function syncTheme(){var dark=document.documentElement.dataset.theme==='dark',b2=$('#themeBtn2');if(b2)b2.innerHTML=ic(dark?'i-sun':'i-moon')+(dark?'Light mode':'Dark mode');$('#themeBtn').innerHTML=ic(dark?'i-sun':'i-moon');$('#themeBtn').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
-function toggleTheme(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hc2-theme',t);syncTheme();if(acctOpen)buildAcct()}
+function toggleTheme(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hc2-theme',t);syncTheme();postFrameTheme();if(acctOpen)buildAcct()}
 $('#themeBtn').onclick=toggleTheme;ACT.theme=toggleTheme;
 /* ---------------- Daily digest, pending, pearl reader, account menu ---------------- */
 function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}

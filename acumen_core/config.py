@@ -175,7 +175,7 @@ MAX_TOKENS_FLASHCARDS = 8192
 # Dedicated flashcard-processing LLM (convert/tag/regenerate) — a cheap model so
 # the flashcard layer never burns the high-end default. Override in .env:
 #   FLASHCARD_LLM_MODEL="..."  FLASHCARD_LLM_API_KEY="..."  FLASHCARD_LLM_BASE_URL="..."
-FLASHCARD_LLM_MODEL = os.getenv("FLASHCARD_LLM_MODEL") or OPENROUTER_MODEL
+FLASHCARD_LLM_MODEL = os.getenv("FLASHCARD_LLM_MODEL") or os.getenv("OPENROUTER_FLASHCARD_MODEL") or OPENROUTER_MODEL
 FLASHCARD_LLM_API_KEY = os.getenv("FLASHCARD_LLM_API_KEY") or OPENROUTER_API_KEY
 FLASHCARD_LLM_BASE_URL = os.getenv("FLASHCARD_LLM_BASE_URL") or OPENROUTER_BASE_URL
 
@@ -184,7 +184,7 @@ FLASHCARD_LLM_BASE_URL = os.getenv("FLASHCARD_LLM_BASE_URL") or OPENROUTER_BASE_
 #   QUESTION_LLM_MODEL="..."  QUESTION_LLM_API_KEY="..."  QUESTION_LLM_BASE_URL="..."
 # Defaults to the flashcard model so a single cheap FLASHCARD_LLM_MODEL covers
 # convert/tag/fronts unless a dedicated question model is set.
-QUESTION_LLM_MODEL = os.getenv("QUESTION_LLM_MODEL") or FLASHCARD_LLM_MODEL
+QUESTION_LLM_MODEL = os.getenv("QUESTION_LLM_MODEL") or os.getenv("OPENROUTER_FRONTS_MODEL") or FLASHCARD_LLM_MODEL
 QUESTION_LLM_API_KEY = os.getenv("QUESTION_LLM_API_KEY") or OPENROUTER_API_KEY
 QUESTION_LLM_BASE_URL = os.getenv("QUESTION_LLM_BASE_URL") or OPENROUTER_BASE_URL
 TEMPERATURE_QUESTION = 0.2
@@ -257,6 +257,30 @@ SUBTOPIC_LLM_MODEL = os.getenv("SUBTOPIC_LLM_MODEL", "openai/gpt-oss-20b")
 GEMINI_SUBTOPIC_MODEL = os.getenv("GEMINI_SUBTOPIC_MODEL", "gemini-3.1-flash-lite")
 SUBTOPIC_TEMPERATURE = 0.1
 SUBTOPIC_MAX_TOKENS = 256
+
+# =====================================================================
+# PIPELINE PROFILES (see acumen_core/llm_profiles.py)
+# One switch picks the provider for the WHOLE drop-folder pipeline; each task
+# has its own model per provider. Existing env names keep working.
+#   PIPELINE_LLM=openrouter|gemini
+# Tasks: summary, pearls, flashcards, fronts, mcqs, classify, linking, subtopic
+# =====================================================================
+PIPELINE_LLM = (os.getenv("PIPELINE_LLM") or "openrouter").strip().lower()
+if PIPELINE_LLM not in ("openrouter", "gemini"):
+    PIPELINE_LLM = "openrouter"
+LLM_REQUEST_TIMEOUT = int(os.getenv("LLM_REQUEST_TIMEOUT", "240"))   # seconds per OpenAI-compatible request (no 10-minute hangs)
+INGEST_STEP_TIMEOUT = int(os.getenv("INGEST_STEP_TIMEOUT", "1800"))    # seconds per pipeline step subprocess
+GEMINI_OPENAI_BASE_URL = os.getenv("GEMINI_OPENAI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
+
+# OpenRouter profile (summary/pearls/flashcards/fronts/linking/subtopic models are defined above)
+OPENROUTER_MCQ_MODEL = os.getenv("OPENROUTER_MCQ_MODEL") or FLASHCARD_LLM_MODEL
+OPENROUTER_CLASSIFY_MODEL = os.getenv("OPENROUTER_CLASSIFY_MODEL") or "openai/gpt-oss-120b"
+
+# Gemini profile
+GEMINI_FLASHCARD_MODEL = os.getenv("GEMINI_FLASHCARD_MODEL") or GEMINI_SUMMARY_MODEL
+GEMINI_FRONTS_MODEL = os.getenv("GEMINI_FRONTS_MODEL") or GEMINI_SUBTOPIC_MODEL
+GEMINI_MCQ_MODEL = os.getenv("GEMINI_MCQ_MODEL") or GEMINI_SUMMARY_MODEL
+GEMINI_CLASSIFY_MODEL = os.getenv("GEMINI_CLASSIFY_MODEL") or GEMINI_SUMMARY_MODEL
 
 # Cross-linking cheap model: env override, else the subtopic model (fast gpt-oss).
 LINKING_LLM_MODEL = os.getenv("LINKING_LLM_MODEL") or SUBTOPIC_LLM_MODEL

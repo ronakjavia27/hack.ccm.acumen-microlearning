@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IV Fluids — DrNB CCM Rapid Review</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>💧 IV Fluids — Rapid Review</h1>
+  <p>DrNB / DM Critical Care final exam · composition · osmolarity · indications · contraindications · trials · protocols</p>
+  <div class="chips"><span>Physiology</span><span>Master tables</span><span>18 fluid cards</span><span>35+ trials</span><span>Protocols</span><span>Formulas</span><span>Flashcards</span></div>
+</header>
+
+<nav class="toc"><div class="inner">
+  <a href="#phys">1 Physiology</a>
+  <a href="#table">2 Composition</a>
+  <a href="#cryst">3 Crystalloids</a>
+  <a href="#colloid">4 Colloids</a>
+  <a href="#special">5 Specialty</a>
+  <a href="#trials">6 Trials</a>
+  <a href="#steward">7 Stewardship</a>
+  <a href="#clinical">8 Scenarios</a>
+  <a href="#formula">9 Formulas</a>
+  <a href="#pearls">10 One-liners</a>
+  <a href="#flash">11 Flashcards</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 1 PHYSIOLOGY ================= -->
+<section id="phys">
+<h2><span class="num">1</span> Physiology at a glance</h2>
+
+<div class="grid g2">
+  <div class="card teal">
+    <h4>Body fluid compartments (70 kg man)</h4>
+    <table class="wrap" style="min-width:0">
+      <tr><th>Compartment</th><th>% body wt</th><th>Litres</th></tr>
+      <tr><td>Total body water</td><td>60%</td><td>42 L</td></tr>
+      <tr><td>ICF (⅔ TBW)</td><td>40%</td><td>28 L</td></tr>
+      <tr><td>ECF (⅓ TBW)</td><td>20%</td><td>14 L</td></tr>
+      <tr><td>&nbsp;&nbsp;Interstitial (¾ ECF)</td><td>15%</td><td>10.5 L</td></tr>
+      <tr><td>&nbsp;&nbsp;Plasma (¼ ECF)</td><td>5%</td><td>3.5 L</td></tr>
+    </table>
+    <p class="small">TBW: 0.6 × wt (men), 0.5 (women, elderly men), 0.45 (elderly women). Blood volume ≈ 70 mL/kg adult, 80 mL/kg child, 85–90 mL/kg neonate.</p>
+  </div>
+
+  <div class="card teal">
+    <h4>Where does 1 L go? (classic teaching, after equilibration)</h4>
+    <div class="dist">
+      <div class="r"><span>D5W</span><div class="bar"><i style="width:8%"></i></div><b>~80 mL</b></div>
+      <div class="r"><span>0.45% NaCl</span><div class="bar"><i style="width:17%"></i></div><b>~170 mL</b></div>
+      <div class="r"><span>NS / RL / PL</span><div class="bar"><i style="width:25%"></i></div><b>~250 mL</b></div>
+      <div class="r"><span>5% albumin</span><div class="bar"><i style="width:80%;background:var(--purple)"></i></div><b>~700–1000</b></div>
+      <div class="r"><span>20% albumin (100 mL)</span><div class="bar"><i style="width:100%;background:var(--purple)"></i></div><b>~400–450</b></div>
+    </div>
+    <p class="small">Plasma expansion is <b>context-sensitive</b>: retention is higher in hypovolaemia / low capillary pressure and lower when glycocalyx is damaged (sepsis). Real-world crystalloid:colloid ratio ≈ <b>1.4 : 1</b> (SAFE), not 3–4 : 1.</p>
+  </div>
+</div>
+
+<div class="grid g2" style="margin-top:12px">
+  <div class="card teal">
+    <h4>Revised Starling & the glycocalyx</h4>
+    <ul>
+      <li>Endothelial glycocalyx layer (EGL) is the true semipermeable barrier; oncotic gradient is across EGL, not the whole interstitium.</li>
+      <li><b>"No-absorption rule"</b> (Levick & Michel; Woodcock 2012): at steady state there is no reabsorption at the venous end. Filtered fluid returns via <b>lymphatics</b>.</li>
+      <li>Infusing colloid at <i>low</i> capillary pressure gives little advantage over crystalloid; at <i>normal/high</i> pressure colloid retains better.</li>
+      <li>Glycocalyx damaged by: sepsis, hypervolaemia (ANP release), hyperglycaemia, surgery, trauma, ischaemia–reperfusion.</li>
+    </ul>
+  </div>
+  <div class="card teal">
+    <h4>Stewart approach — why saline acidifies</h4>
+    <ul>
+      <li><b>SID</b> = (Na + K + Ca + Mg) − (Cl + lactate) ≈ <b>40–42</b> in plasma.</li>
+      <li>NS SID = <b>0</b> → dilutes plasma SID → <b>hyperchloraemic (non-AG) metabolic acidosis</b>.</li>
+      <li>A fluid with SID ≈ <b>24 mEq/L</b> (= plasma HCO₃⁻) causes no change in pH (Morgan). SID &gt;24 → alkalinising; &lt;24 → acidifying.</li>
+      <li>Hyperchloraemia → macula densa Cl⁻ sensing → <b>tubuloglomerular feedback</b> → afferent vasoconstriction ↓GFR, ↓renal cortical perfusion (Chowdhury 2012 MRI study).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="call mnemo"><b>Mnemonic — NICE "5 Rs":</b> <b>R</b>esuscitation · <b>R</b>outine maintenance · <b>R</b>eplacement · <b>R</b>edistribution · <b>R</b>eassessment.</div>
+</section>
+
+<!-- ================= 2 MASTER TABLE ================= -->
+<section id="table">
+<h2><span class="num">2</span> Master composition table</h2>
+<p class="small">Values in mmol/L unless stated. Osm = calculated osmolarity (mOsm/L); "Measured" = in-vivo osmolality (mOsm/kg) — explains why RL is hypotonic. Brand values vary slightly; swipe table sideways on phone →</p>
+
+<div class="tw"><table>
+<thead><tr><th>Fluid</th><th>Na</th><th>K</th><th>Cl</th><th>Ca</th><th>Mg</th><th>Buffer</th><th>Glucose g/L</th><th>Osm (calc)</th><th>Measured</th><th>pH</th><th>SID*</th></tr></thead>
+<tbody>
+<tr class="plasma"><td>Plasma</td><td>140</td><td>4–5</td><td>100</td><td>2.2–2.6</td><td>0.8–1</td><td>HCO₃ 24</td><td>~1</td><td>290</td><td>285–295</td><td>7.4</td><td>~42</td></tr>
+<tr class="grp"><td colspan="12">Saline-based crystalloids</td></tr>
+<tr><td>0.9% NaCl (NS)</td><td>154</td><td>0</td><td>154</td><td>0</td><td>0</td><td>—</td><td>0</td><td>308</td><td>~286</td><td>5.5 (4.5–7)</td><td>0</td></tr>
+<tr><td>0.45% NaCl (½NS)</td><td>77</td><td>0</td><td>77</td><td>0</td><td>0</td><td>—</td><td>0</td><td>154</td><td>~143</td><td>5.5</td><td>0</td></tr>
+<tr><td>0.18% NaCl + 4% dex</td><td>31</td><td>0</td><td>31</td><td>0</td><td>0</td><td>—</td><td>40</td><td>284</td><td>—</td><td>4.5</td><td>0</td></tr>
+<tr class="grp"><td colspan="12">Balanced crystalloids</td></tr>
+<tr><td>Ringer's Lactate (USP)</td><td>130</td><td>4</td><td>109</td><td>1.4</td><td>0</td><td>Lactate 28</td><td>0</td><td>273</td><td>~254</td><td>6.5</td><td>~28</td></tr>
+<tr><td>Hartmann's</td><td>131</td><td>5</td><td>111</td><td>2</td><td>0</td><td>Lactate 29</td><td>0</td><td>278</td><td>~255</td><td>6.5</td><td>~29</td></tr>
+<tr><td>Plasma-Lyte 148 / A</td><td>140</td><td>5</td><td>98</td><td>0</td><td>1.5</td><td>Acetate 27 + Gluconate 23</td><td>0</td><td>294</td><td>~271</td><td>7.4 (A)</td><td>~50</td></tr>
+<tr><td>Sterofundin ISO</td><td>145</td><td>4</td><td>127</td><td>2.5</td><td>1</td><td>Acetate 24 + Malate 5</td><td>0</td><td>309</td><td>—</td><td>5.1–5.9</td><td>~29</td></tr>
+<tr class="grp"><td colspan="12">Dextrose-containing</td></tr>
+<tr><td>5% Dextrose (D5W)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>50</td><td>252–278</td><td>—</td><td>4.0 (3.5–6.5)</td><td>—</td></tr>
+<tr><td>10% Dextrose</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>100</td><td>505–555</td><td>—</td><td>4.0</td><td>—</td></tr>
+<tr><td>DNS (D5 + 0.9% NaCl)</td><td>154</td><td>0</td><td>154</td><td>0</td><td>0</td><td>—</td><td>50</td><td>~560</td><td>—</td><td>4.0</td><td>0</td></tr>
+<tr><td>D5 + 0.45% NaCl</td><td>77</td><td>0</td><td>77</td><td>0</td><td>0</td><td>—</td><td>50</td><td>~406</td><td>—</td><td>4.0</td><td>0</td></tr>
+<tr class="grp"><td colspan="12">Hypertonic</td></tr>
+<tr><td>3% NaCl</td><td>513</td><td>0</td><td>513</td><td>0</td><td>0</td><td>—</td><td>0</td><td>1026</td><td>—</td><td>5.0</td><td>0</td></tr>
+<tr><td>7.5% NaCl</td><td>1283</td><td>0</td><td>1283</td><td>0</td><td>0</td><td>—</td><td>0</td><td>2566</td><td>—</td><td>5.0</td><td>0</td></tr>
+<tr><td>23.4% NaCl</td><td>4004</td><td>0</td><td>4004</td><td>0</td><td>0</td><td>—</td><td>0</td><td>8008</td><td>—</td><td>5.0</td><td>0</td></tr>
+<tr><td>8.4% NaHCO₃</td><td>1000</td><td>0</td><td>0</td><td>0</td><td>0</td><td>HCO₃ 1000</td><td>0</td><td>2000</td><td>—</td><td>8.0</td><td>1000</td></tr>
+<tr><td>20% Mannitol</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>1098</td><td>—</td><td>4.5–7</td><td>—</td></tr>
+<tr class="grp"><td colspan="12">Colloids</td></tr>
+<tr><td>Albumin 4–5%</td><td>130–160</td><td>&lt;2</td><td>~128</td><td>0</td><td>0</td><td>Octanoate (stabiliser)</td><td>0</td><td>~260–300</td><td>4%: ~260</td><td>6.4–7.4</td><td>—</td></tr>
+<tr><td>Albumin 20–25%</td><td>50–160†</td><td>&lt;2</td><td>var.</td><td>0</td><td>0</td><td>Octanoate</td><td>0</td><td>~300</td><td>—</td><td>6.4–7.4</td><td>—</td></tr>
+<tr><td>HES 6% 130/0.4 (Voluven)</td><td>154</td><td>0</td><td>154</td><td>0</td><td>0</td><td>—</td><td>0</td><td>308</td><td>—</td><td>4–5.5</td><td>0</td></tr>
+<tr><td>Succinylated gelatin 4% (Gelofusine)</td><td>154</td><td>0</td><td>120</td><td>0</td><td>0</td><td>—</td><td>0</td><td>274</td><td>—</td><td>7.4</td><td>34</td></tr>
+<tr><td>Urea-linked gelatin 3.5% (Haemaccel)</td><td>145</td><td>5.1</td><td>145</td><td>6.25</td><td>0</td><td>—</td><td>0</td><td>~301</td><td>—</td><td>7.3</td><td>—</td></tr>
+</tbody></table></div>
+<p class="small">*SID = effective strong ion difference after metabolisable anions (lactate, acetate, gluconate) are metabolised. †"Salt-poor" albumin — Na content brand-dependent.</p>
+
+<h3>Indian maintenance / replacement fluids (Isolyte series)</h3>
+<p class="small">Frequently asked in Indian exams. Values in mEq/L, approximate — always check the label of the brand on your shelf.</p>
+<div class="tw"><table>
+<thead><tr><th>Fluid</th><th>Na</th><th>K</th><th>Cl</th><th>Other</th><th>Dextrose</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Isolyte-P (paediatric)</td><td>25</td><td>20</td><td>22</td><td>Mg 3, acetate 23, HPO₄ 3</td><td>5%</td><td>Paediatric maintenance (hypotonic — risk of hyponatraemia)</td></tr>
+<tr><td>Isolyte-M (maintenance)</td><td>40</td><td>35</td><td>40</td><td>Acetate 20, HPO₄ 15</td><td>5%</td><td>Adult maintenance; high K — avoid in renal failure/hyperK</td></tr>
+<tr><td>Isolyte-G (gastric)</td><td>63</td><td>17</td><td>150</td><td>NH₄⁺ 70</td><td>5%</td><td>Gastric loss / vomiting with metabolic alkalosis. <b>C/I liver failure</b> (NH₄⁺)</td></tr>
+<tr><td>Isolyte-E (extracellular)</td><td>140</td><td>10</td><td>103</td><td>Ca 5, Mg 3, acetate 47, citrate 8</td><td>5%</td><td>ECF replacement; acetate → alkalinising</td></tr>
+</tbody></table></div>
+
+<div class="call pearl"><b>Exam pearl:</b> "Iso-osmolar but physiologically hypotonic" — D5W, DNS, D5½NS and 0.18% NaCl/4% dex all look iso/hypertonic in the bag, but once glucose is metabolised they deliver <b>free water</b> → hospital-acquired hyponatraemia (esp. children, post-op, SIADH states).</div>
+
+<div class="grid g3">
+  <div class="card blue"><h4>Free-water content</h4>
+  <ul><li>D5W: 100%</li><li>0.18% NaCl/4% dex: ~80%</li><li>½NS / D5½NS: 50%</li><li>RL: ~10–15% (hypotonic)</li><li>NS, PL: ~0%</li></ul></div>
+  <div class="card blue"><h4>Calories</h4>
+  <ul><li>Dextrose monohydrate = <b>3.4 kcal/g</b></li><li>D5 = 170 kcal/L · D10 = 340 · D25 = 850 · D50 = 1700</li><li>Glucose ≥ 50–100 g/day prevents starvation ketosis</li></ul></div>
+  <div class="card blue"><h4>Peripheral line limit</h4>
+  <ul><li>Osmolarity &gt; <b>900 mOsm/L</b> → central line (ASPEN; some use 800–850)</li><li>D10 ok peripherally; D25/D50 bolus only, flush well</li><li>3% NaCl acceptable peripherally; 23.4% central only</li></ul></div>
+</div>
+</section>
+
+<!-- ================= 3 CRYSTALLOIDS ================= -->
+<section id="cryst">
+<h2><span class="num">3</span> Crystalloids — fluid cards</h2>
+
+<div class="grid g2">
+
+<div class="card blue">
+<h4>0.9% Sodium Chloride ("Normal" saline)</h4>
+<div class="kv"><span>Na 154</span><span>Cl 154</span><span>308 mOsm/L</span><span>pH 5.5</span><span>SID 0</span></div>
+<div class="lbl ind">Indications</div>
+<ul><li>Hypochloraemic metabolic alkalosis (vomiting, NG losses)</li><li><b>TBI / raised ICP</b> — preferred over hypotonic RL/PL (BaSICS TBI subgroup)</li><li>Hypovolaemic hyponatraemia; cerebral salt wasting</li><li>Co-administration with blood products (no Ca)</li><li>Diluent for most drugs</li></ul>
+<div class="lbl ci">Contraindications / cautions</div>
+<ul><li>Large-volume resuscitation → hyperchloraemic acidosis, AKI signal (SMART)</li><li>Hypernatraemia, hyperchloraemia, CHF</li><li>SIADH: worsens Na if urine (Na+K) &gt; 154</li></ul>
+<div class="call warn" style="margin:8px 0 0"><b>Not "normal":</b> Na and Cl both supraphysiological; Cl is 50% above plasma.</div>
+</div>
+
+<div class="card blue">
+<h4>Ringer's Lactate / Hartmann's</h4>
+<div class="kv"><span>Na 130</span><span>K 4</span><span>Cl 109</span><span>Ca 1.4</span><span>Lactate 28</span><span>273 (meas. ~254)</span></div>
+<div class="lbl ind">Indications</div>
+<ul><li>Resuscitation in sepsis, trauma, burns (Parkland), surgery</li><li>Acute pancreatitis (preferred, WATERFALL used LR)</li><li>Cholera / diarrhoeal dehydration (WHO Plan C)</li><li>Dengue shock</li></ul>
+<div class="lbl ci">Contraindications / cautions</div>
+<ul><li><b>Hypotonic</b> → avoid in TBI, cerebral oedema</li><li>Same line as <b>citrated blood</b> (Ca → clotting; traditional teaching)</li><li><b>Ceftriaxone</b> in neonates (Ca-ceftriaxone precipitate)</li><li>Severe liver failure (lactate clearance ↓, may falsely ↑ lactate); lactic acidosis with impaired metabolism</li><li>Metabolic alkalosis</li></ul>
+<div class="call pearl" style="margin:8px 0 0"><b>Myth-buster:</b> RL is <i>safe in hyperkalaemia</i> — K 4 is below plasma; NS worsens K via acidosis-induced shift (O'Malley 2005, renal transplant). Lactate is ~50% D-, 50% L-isomer (racemic); converted to HCO₃⁻ in liver (≈ 1:1).</div>
+</div>
+
+<div class="card blue">
+<h4>Plasma-Lyte 148 / Plasma-Lyte A · Sterofundin ISO</h4>
+<div class="kv"><span>Na 140</span><span>K 5</span><span>Cl 98</span><span>Mg 1.5</span><span>Acetate 27</span><span>Gluconate 23</span><span>294</span></div>
+<div class="lbl ind">Indications</div>
+<ul><li>Large-volume resuscitation, sepsis, DKA (faster resolution vs NS)</li><li>Cardiopulmonary bypass prime, perioperative</li><li>Compatible with blood (no Ca) — can run in same line</li><li>Paediatric isotonic maintenance base (PIMS trial, with 5% dex)</li></ul>
+<div class="lbl ci">Contraindications / cautions</div>
+<ul><li>Hypotonic in vivo (~271) → caution TBI (BaSICS: ↑ mortality in TBI subgroup)</li><li>Metabolic alkalosis; hyperkalaemia (relative); hypermagnesaemia</li><li>Acetate: vasodilation / myocardial depression at very high loads (dialysate data)</li><li>Gluconate: false-positive <b>galactomannan</b> reported with older formulations</li><li>Cost; not universally available in India</li></ul>
+<p class="small">Sterofundin ISO (B. Braun): Na 145, K 4, Ca 2.5, Mg 1, Cl 127, acetate 24, malate 5 — contains Ca, more isotonic (309).</p>
+</div>
+
+<div class="card blue">
+<h4>0.45% NaCl (Half-normal saline)</h4>
+<div class="kv"><span>Na 77</span><span>Cl 77</span><span>154 mOsm/L</span><span>50% free water</span></div>
+<div class="lbl ind">Indications</div>
+<ul><li>Hypernatraemia with volume depletion (after initial resuscitation)</li><li>DKA after initial resus if corrected Na normal/high</li><li>HHS when Na rising after initial NS</li></ul>
+<div class="lbl ci">Contraindications / cautions</div>
+<ul><li>Hypotonic — <b>never for resuscitation</b></li><li>Hyponatraemia, raised ICP, post-op / SIADH-prone</li><li>Hypotonic &lt;154 can cause haemolysis if given rapidly in large amounts (in pure form &lt;0.45% avoided)</li></ul>
+</div>
+
+<div class="card blue">
+<h4>5% Dextrose (D5W) / 10% Dextrose</h4>
+<div class="kv"><span>50 g/L</span><span>170 kcal/L</span><span>~252–278 mOsm/L</span><span>pH 4</span></div>
+<div class="lbl ind">Indications</div>
+<ul><li>Free-water deficit: hypernatraemia</li><li>Hypoglycaemia prevention (insulin infusion, hyperK therapy, DKA when glucose &lt;250 mg/dL)</li><li>Drug diluent (amiodarone, nitroglycerin, amphotericin B — <b>dextrose only</b>)</li><li>D10: neonatal / paediatric glucose, hyperK cocktail, liver failure</li></ul>
+<div class="lbl ci">Contraindications / cautions</div>
+<ul><li>Resuscitation (only ~8% stays intravascular)</li><li>Raised ICP, acute stroke, TBI (free water + hyperglycaemia)</li><li>Hyponatraemia; Wernicke's — give <b>thiamine before glucose</b> in alcoholics/malnourished</li><li>Refeeding risk; hyperglycaemia</li><li>Not with blood (haemolysis/clumping)</li></ul>
+</div>
+
+<div class="card blue">
+<h4>DNS (D5 + 0.9% NaCl) · D5 ½NS · 0.18% NaCl / 4% dextrose</h4>
+<div class="kv"><span>DNS ~560</span><span>D5½NS ~406</span><span>0.18/4% = 284</span></div>
+<div class="lbl ind">Indications</div>
+<ul><li>DNS: maintenance with Na + calories; DKA once glucose &lt;250 mg/dL with ongoing need for Na</li><li>D5½NS: DKA/HHS after initial phase; post-op maintenance (+ KCl)</li><li>0.18%/4%: adult routine maintenance (NICE) — <b>not</b> in children</li></ul>
+<div class="lbl ci">Contraindications / cautions</div>
+<ul><li>All become hypotonic after glucose use → hyponatraemia</li><li>0.18%/4%: contraindicated in children &lt;16 y (UK NPSA 2007 alert after deaths from hyponatraemic encephalopathy)</li><li>Hyperglycaemia, raised ICP</li></ul>
+</div>
+
+</div>
+
+<div class="call info"><b>Balanced vs saline — exam summary:</b> Balanced crystalloids are <b>preferred</b> (SSC 2021: weak recommendation) given SMART + Hammond meta-analysis (89.5% probability of mortality benefit). <b>Exception = TBI</b> → use 0.9% NaCl.</div>
+</section>
+
+<!-- ================= 4 COLLOIDS ================= -->
+<section id="colloid">
+<h2><span class="num">4</span> Colloids — fluid cards</h2>
+
+<div class="grid g2">
+
+<div class="card purple">
+<h4>Human Albumin 4–5% (iso-oncotic)</h4>
+<div class="sub">66.5 kDa · t½ ~19 days (intravascular t½ ~16 h in health, shorter in sepsis) · ~60% interstitial pool · COP ~20 mmHg</div>
+<div class="lbl ind">Indications</div>
+<ul><li>Sepsis needing large volumes of crystalloid (SSC 2021, weak)</li><li>Plasmapheresis replacement fluid</li><li>Cardiac surgery priming (practice-dependent)</li></ul>
+<div class="lbl ci">Contraindications / cautions</div>
+<ul><li><b>TBI</b> — 4% albumin ↑ mortality (SAFE-TBI) → hypotonic (~260) ↑ICP</li><li>Heart failure / volume overload; severe anaemia (dilution)</li><li>Allergy (rare); cost; blood product consent</li></ul>
+</div>
+
+<div class="card purple">
+<h4>Human Albumin 20–25% (hyperoncotic, "salt-poor")</h4>
+<div class="sub">100 mL 20% ≈ 4–5× plasma expansion (pulls ISF) · 20 g in 100 mL</div>
+<div class="lbl ind">Indications (cirrhosis = most evidence)</div>
+<ul><li><b>SBP</b>: 1.5 g/kg day 1 + 1 g/kg day 3 (Sort 1999)</li><li><b>LVP &gt;5 L</b>: 6–8 g per litre removed (prevents post-paracentesis circulatory dysfunction)</li><li><b>HRS-AKI</b>: 1 g/kg (max 100 g) × 2 days for volume challenge; then 20–40 g/day with terlipressin</li><li>Long-term in uncomplicated ascites (ANSWER) — not universal practice</li><li>Hypoalbuminaemic ARDS with furosemide (Martin 2005, oxygenation)</li><li>Septic shock (ALBIOS post-hoc), ovarian hyperstimulation, burns rescue</li></ul>
+<div class="lbl ci">Contraindications / cautions</div>
+<ul><li>Fluid overload, pulmonary oedema (ATTIRE ↑ pulmonary oedema)</li><li>Severe anaemia, CHF; no role in nutrition-driven hypoalbuminaemia</li></ul>
+</div>
+
+<div class="card purple">
+<h4>Hydroxyethyl starch (HES)</h4>
+<div class="sub">Classified by concentration / MW (kDa) / molar substitution / C2:C6 ratio, e.g. 6% HES 130/0.4 (Voluven, tetrastarch)</div>
+<div class="lbl">Harms</div>
+<ul><li><b>AKI & RRT</b> (6S, CHEST, VISEP) — osmotic nephrosis</li><li>↑ mortality in sepsis (6S)</li><li>Coagulopathy: ↓ vWF, factor VIII, platelet function</li><li>Tissue deposition → <b>pruritus</b> (skin, reticuloendothelial)</li><li>Anaphylactoid reactions (low)</li></ul>
+<div class="lbl ci">Contraindications</div>
+<ul><li>Sepsis, critically ill, burns, renal impairment/RRT, coagulopathy, severe liver disease, ICH</li><li>EMA: restricted 2013 → suspension recommended 2018 → <b>withdrawal 2022</b>. SSC 2021: <b>strong recommendation against</b></li></ul>
+<div class="call mnemo" style="margin:8px 0 0"><b>"HES Hurts the 3 K's":</b> Kidney (RRT), Klotting (coagulopathy), Krazy itch (pruritus).</div>
+</div>
+
+<div class="card purple">
+<h4>Gelatins</h4>
+<div class="sub">Bovine collagen derived · MW ~30–35 kDa · volume effect ~70–80%, lasts 2–3 h</div>
+<ul><li><b>Succinylated</b> (Gelofusine 4%): Na 154, Cl 120</li><li><b>Urea-linked</b> (Haemaccel 3.5%): high Ca (6.25) &amp; K 5.1 → <b>don't mix with citrated blood</b></li></ul>
+<div class="lbl ci">Cautions</div>
+<ul><li><b>Highest anaphylaxis</b> rate of synthetic colloids except dextran (~0.35%)</li><li>Possible AKI and bleeding signal (meta-analyses); prion/bovine concerns</li><li>SSC 2021: weak recommendation <b>against</b> gelatin</li></ul>
+</div>
+
+<div class="card purple">
+<h4>Dextrans (Dextran 40 / Dextran 70)</h4>
+<div class="sub">Bacterial (Leuconostoc) polysaccharide; Dextran 40 = LMW, improves microcirculation</div>
+<div class="lbl use">Uses</div>
+<ul><li>Microvascular / free-flap surgery (anti-sludging), DVT prophylaxis historically</li></ul>
+<div class="lbl ci">Problems</div>
+<ul><li>Most anaphylactoid of colloids — Dextran 1 hapten (Promit) pre-dose</li><li><b>Interferes with cross-matching</b> (rouleaux) — draw sample first</li><li>Platelet dysfunction, ↓ vWF/VIII; AKI (Dextran 40 — osmotic nephrosis/tubular obstruction)</li><li>False ↑ blood glucose with some assays</li><li>Max ~1.5 g/kg/day</li></ul>
+</div>
+
+<div class="card purple">
+<h4>Colloid comparison — anaphylaxis & coagulopathy</h4>
+<table class="wrap" style="min-width:0">
+<tr><th>Property</th><th>Rank (high → low)</th></tr>
+<tr><td>Anaphylactoid</td><td>Dextran &gt; Gelatin &gt; HES &gt; Albumin</td></tr>
+<tr><td>Coagulopathy</td><td>Dextran &gt; HES &gt; Gelatin &gt; Albumin</td></tr>
+<tr><td>Volume effect duration</td><td>HES ≈ Albumin &gt; Dextran 70 &gt; Gelatin</td></tr>
+<tr><td>AKI signal</td><td>HES &gt; Dextran &gt; Gelatin &gt; Albumin</td></tr>
+</table>
+<p class="small">Osmotic nephrosis is caused by: HES, dextran, mannitol, sucrose-containing IVIG, contrast.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ================= 5 SPECIALTY ================= -->
+<section id="special">
+<h2><span class="num">5</span> Specialty / concentrated fluids</h2>
+
+<div class="grid g2">
+
+<div class="card orange">
+<h4>3% Hypertonic saline</h4>
+<div class="kv"><span>Na 513</span><span>1026 mOsm/L</span><span>Peripheral OK</span></div>
+<div class="lbl ind">Indications</div>
+<ul><li><b>Severe symptomatic hyponatraemia</b>: 150 mL over 20 min (EU 2014) or 100 mL over 10 min (US 2013) — repeat up to ×3 till Na ↑ 4–6 mmol/L or symptoms resolve</li><li>Raised ICP: 250 mL bolus (or 2–5 mL/kg); continuous 0.5–1 mL/kg/h to Na 145–155</li><li>Moderate symptoms: 1 mL/kg/h (≈ +1 mmol/L/h)</li></ul>
+<div class="lbl ci">Cautions</div>
+<ul><li>Overcorrection → <b>ODS</b>: limit ≤ 10 mmol/L/24 h (≤ 8 if high risk: Na ≤ 105, alcoholism, malnutrition, hypoK, liver disease)</li><li>Volume overload, CHF, hyperchloraemia</li><li>1 mL/kg 3% raises Na ~1 mmol/L (rule of thumb)</li></ul>
+</div>
+
+<div class="card orange">
+<h4>23.4% / 7.5% NaCl</h4>
+<div class="kv"><span>23.4% = 4 mmol/mL</span><span>8008 mOsm/L</span><span>Central only</span></div>
+<ul><li>23.4%: <b>30 mL over 10–20 min via central line</b> for ICP crisis / transtentorial herniation (≈ 120 mmol Na)</li><li>7.5%: prehospital TBI / haemorrhagic shock studies (ROC 2010 — no benefit, stopped)</li><li>Risks: hypotension with rapid push, phlebitis, ODS if hyponatraemic, rebound ICP</li></ul>
+</div>
+
+<div class="card orange">
+<h4>Mannitol 20% / 10%</h4>
+<div class="kv"><span>20% = 1098 mOsm/L</span><span>100 g/500 mL</span><span>0.25–1 g/kg</span></div>
+<div class="lbl ind">Indications</div>
+<ul><li>Raised ICP (onset 15–30 min; immediate effect = ↓ blood viscosity → reflex vasoconstriction)</li><li>Acute angle-closure glaucoma; historical: rhabdo, TURP</li></ul>
+<div class="lbl ci">Contraindications</div>
+<ul><li>Anuria / established AKI, CHF, pulmonary oedema, hypovolaemia, hypotension</li><li>Serum osm &gt;320 or <b>osmolar gap &gt;20</b> (accumulation → AKI)</li><li>Rebound ICP (crosses disrupted BBB); crystallises in cold — <b>use in-line filter</b></li></ul>
+<div class="call pearl" style="margin:8px 0 0"><b>HTS vs Mannitol:</b> Equivalent ICP reduction; HTS preferred in hypovolaemia/hypotension (volume expander), mannitol causes osmotic diuresis → hypovolaemia.</div>
+</div>
+
+<div class="card orange">
+<h4>Sodium bicarbonate</h4>
+<table class="wrap" style="min-width:0">
+<tr><th>Strength</th><th>HCO₃</th><th>Osm</th></tr>
+<tr><td>8.4%</td><td>1 mmol/mL</td><td>2000</td></tr>
+<tr><td>7.5% (common in India)</td><td>0.9 mmol/mL</td><td>~1786</td></tr>
+<tr><td>4.2% (neonates)</td><td>0.5 mmol/mL</td><td>1000</td></tr>
+<tr><td>1.26% / 1.4% (isotonic)</td><td>150 / 167 mmol/L</td><td>300 / 333</td></tr>
+</table>
+<div class="lbl ind">Indications</div>
+<ul><li>Severe acidaemia (pH ≤ 7.2) with <b>AKI</b> (BICAR-ICU)</li><li>TCA / Na-channel blocker toxicity (QRS &gt;100 ms): 1–2 mmol/kg</li><li>Hyperkalaemia with acidosis (adjunct); salicylate toxicity (urinary alkalinisation)</li><li>NAGMA with HCO₃ loss (diarrhoea, RTA)</li></ul>
+<div class="lbl ci">Cautions</div>
+<ul><li>Hypernatraemia, volume overload, hypokalaemia, ↓ ionised Ca, CO₂ generation (needs ventilation → intracellular acidosis), extravasation necrosis</li><li>Not for lactic acidosis/DKA routinely; HCO₃ deficit = 0.5 × wt × (24 − HCO₃)</li></ul>
+</div>
+
+<div class="card orange">
+<h4>Potassium chloride</h4>
+<div class="kv"><span>15% KCl = 2 mmol/mL</span><span>10 mL amp = 20 mmol</span></div>
+<ul><li>Peripheral: ≤ <b>10 mmol/h</b>, concentration ≤ 40 mmol/L (up to 60 tolerated)</li><li>Central with ECG monitor: 20 mmol/h (up to 40 in life-threatening hypoK)</li><li>Never IV push; always diluted, mix well (layering in bag)</li><li>~10 mmol KCl raises serum K ≈ 0.1 mmol/L (normal kidneys)</li><li>Correct Mg first if refractory hypokalaemia</li></ul>
+</div>
+
+<div class="card orange">
+<h4>Calcium salts</h4>
+<table class="wrap" style="min-width:0">
+<tr><th>10 mL of 10%</th><th>Elemental Ca</th><th>mmol</th></tr>
+<tr><td>Ca gluconate</td><td>93 mg</td><td>2.2</td></tr>
+<tr><td>Ca chloride</td><td>273 mg</td><td>6.8</td></tr>
+</table>
+<ul><li>CaCl₂ = <b>3× gluconate</b>; central line preferred (vesicant)</li><li>Hyperkalaemia: 30 mL Ca gluconate 10% (UK) / 10 mL CaCl₂; repeat if ECG persists</li><li>Massive transfusion: keep iCa &gt; 1.1 mmol/L</li><li>Don't mix with NaHCO₃ (precipitate) or ceftriaxone; caution digoxin toxicity</li></ul>
+</div>
+
+<div class="card orange">
+<h4>Magnesium sulphate</h4>
+<div class="kv"><span>50%: 1 g/2 mL</span><span>1 g = 4 mmol = 8 mEq</span></div>
+<ul><li>Torsades: 2 g IV over 1–2 min (pulseless) / 10–15 min</li><li>Eclampsia (Zuspan/Pritchard): 4 g IV load ± 10 g IM; maintenance 1 g/h; therapeutic 4–7 mEq/L</li><li>Acute severe asthma: 2 g over 20 min</li><li>Toxicity: loss of patellar reflex (7–10 mEq/L) → resp depression → cardiac arrest; antidote Ca gluconate 10 mL 10%</li></ul>
+</div>
+
+<div class="card orange">
+<h4>Hypertonic dextrose & phosphate</h4>
+<ul><li><b>D25</b> (250 g/L, ~1260–1390 mOsm) and <b>D50</b> (500 g/L, ~2525 mOsm): hypoglycaemia — 25 g (50 mL D50 or 100 mL D25)</li><li>Paediatric: D10 2–5 mL/kg (avoid D50 in children)</li><li>Hyperkalaemia: 10 U regular insulin + 25 g dextrose; monitor glucose 4–6 h</li><li><b>Phosphate</b>: K-phos (K 4.4 mmol + PO₄ 3 mmol/mL) or Na glycerophosphate (Glycophos: 1 mmol PO₄ + 2 mmol Na/mL); 0.08–0.16 mmol/kg over 6 h; watch Ca</li></ul>
+</div>
+
+</div>
+</section>
+
+<!-- ================= 6 TRIALS ================= -->
+<section id="trials">
+<h2><span class="num">6</span> Landmark trials</h2>
+<p class="small">Tag = effect on primary outcome. Numbers are primary outcome intervention vs control.</p>
+
+<h3>A. Balanced crystalloids vs saline</h3>
+<div class="grid g2">
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">SPLIT</div><div class="meta">Young · JAMA 2015 · 2,278 ICU (NZ), mostly post-op</div>
+<div class="row">Plasma-Lyte 148 vs 0.9% NaCl (median ~2 L)</div><div class="row">AKI 9.6% vs 9.2% — no difference in AKI, RRT, mortality</div><div class="take">Low-volume, low-risk population; pilot for PLUS.</div></div>
+
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">SMART</div><div class="meta">Semler · NEJM 2018 · 15,802 ICU adults (Vanderbilt), cluster-crossover</div>
+<div class="row">Balanced (LR / PL) vs 0.9% NaCl</div><div class="row">MAKE30: <b>14.3% vs 15.4%</b> (OR 0.90). Sepsis subgroup 30-d mortality 25.2% vs 29.4%</div><div class="take">First large trial favouring balanced fluids; NNT ~94.</div></div>
+
+<div class="trial"><span class="tag mixed">Mixed</span><div class="t">SALT-ED</div><div class="meta">Self · NEJM 2018 · 13,347 non-critically ill ED patients</div>
+<div class="row">Balanced vs saline</div><div class="row">Hospital-free days: no difference (primary). MAKE30 4.7% vs 5.6% (secondary, favours balanced)</div><div class="take">Companion to SMART in non-ICU patients.</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">BaSICS</div><div class="meta">Zampieri · JAMA 2021 · 11,052 ICU (Brazil), 2×2 factorial</div>
+<div class="row">Plasma-Lyte vs saline; slow (333 mL/h) vs fast (999 mL/h) bolus</div><div class="row">90-d mortality 26.4% vs 27.2% (NS). Infusion speed: no difference</div><div class="take"><b>TBI subgroup: harm with Plasma-Lyte</b> → use saline in TBI.</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">PLUS</div><div class="meta">Finfer · NEJM 2022 · 5,037 ICU (ANZ)</div>
+<div class="row">Plasma-Lyte 148 vs 0.9% NaCl</div><div class="row">90-d mortality 21.8% vs 22.0%; no difference AKI / RRT</div><div class="take">Double-blind; saline not shown harmful.</div></div>
+
+<div class="trial"><span class="tag mixed">Probable benefit</span><div class="t">Hammond meta-analysis</div><div class="meta">NEJM Evidence 2022 · 13 RCTs · 35,884 patients</div>
+<div class="row">Balanced vs saline: RR 0.96 (0.91–1.01)</div><div class="row">Bayesian: <b>89.5% probability</b> balanced fluids reduce mortality</div><div class="take">Basis for "balanced preferred, saline in TBI".</div></div>
+
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">Self — DKA secondary analysis</div><div class="meta">JAMA Netw Open 2020 · 172 DKA (SMART + SALT-ED)</div>
+<div class="row">Balanced vs saline</div><div class="row">DKA resolution faster: median 13.0 h vs 16.9 h</div><div class="take">ADA 2024 consensus allows balanced crystalloids in DKA.</div></div>
+
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">PIMS (paediatric maintenance)</div><div class="meta">McNab · Lancet 2015 · 690 hospitalised children</div>
+<div class="row">Isotonic (PL148 + 5% dex) vs hypotonic (0.45% NaCl + 5% dex)</div><div class="row">Hyponatraemia <b>4% vs 11%</b></div><div class="take">AAP 2018: isotonic maintenance for children 28 d–18 y.</div></div>
+</div>
+
+<h3>B. Albumin & colloids vs crystalloid</h3>
+<div class="grid g2">
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">SAFE</div><div class="meta">Finfer · NEJM 2004 · 6,997 ICU (ANZ)</div>
+<div class="row">4% albumin vs 0.9% NaCl</div><div class="row">28-d mortality 20.9% vs 21.1% (RR 0.99). Fluid ratio albumin:saline ≈ <b>1 : 1.4</b></div><div class="take">Albumin safe overall; sepsis subgroup trend benefit (RR 0.87); TBI trend harm.</div></div>
+
+<div class="trial"><span class="tag harm">Harm</span><div class="t">SAFE-TBI</div><div class="meta">NEJM 2007 · 460 TBI patients (post hoc of SAFE)</div>
+<div class="row">4% albumin vs saline</div><div class="row">24-month mortality <b>33.2% vs 20.4%</b>; GCS 3–8: 41.8% vs 22.2%</div><div class="take">Mechanism: hypotonic albumin (~260 mOsm) → ↑ ICP (Cooper 2013).</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">ALBIOS</div><div class="meta">Caironi · NEJM 2014 · 1,818 severe sepsis (Italy)</div>
+<div class="row">20% albumin to target ≥ 30 g/L + crystalloid vs crystalloid</div><div class="row">90-d mortality 41.1% vs 43.6% (NS). ↑ MAP, ↓ net fluid balance</div><div class="take">Post hoc septic shock: 43.6% vs 49.9% (hypothesis-generating).</div></div>
+
+<div class="trial"><span class="tag mixed">Mixed</span><div class="t">CRISTAL</div><div class="meta">Annane · JAMA 2013 · 2,857 hypovolaemic shock</div>
+<div class="row">Any colloid vs any crystalloid</div><div class="row">28-d mortality 25.4% vs 27.0% (NS); 90-d 30.7% vs 34.2% (secondary, favours colloid)</div><div class="take">Open-label, mixed colloids incl. HES.</div></div>
+
+<div class="trial"><span class="tag harm">Harm</span><div class="t">VISEP</div><div class="meta">Brunkhorst · NEJM 2008 · 537 severe sepsis</div>
+<div class="row">10% HES 200/0.5 vs modified Ringer's (+ intensive insulin arm)</div><div class="row">AKI 34.9% vs 22.8%; RRT 31.0% vs 18.8%; trend ↑ mortality at high doses</div><div class="take">Insulin arm stopped early — hypoglycaemia.</div></div>
+
+<div class="trial"><span class="tag harm">Harm</span><div class="t">6S</div><div class="meta">Perner · NEJM 2012 · 804 severe sepsis (Scandinavia)</div>
+<div class="row">6% HES 130/0.42 vs Ringer's acetate</div><div class="row">90-d death <b>51% vs 43%</b> (RR 1.17); RRT 22% vs 16%</div><div class="take">Even "modern" tetrastarch kills in sepsis.</div></div>
+
+<div class="trial"><span class="tag harm">Harm (RRT)</span><div class="t">CHEST</div><div class="meta">Myburgh · NEJM 2012 · 7,000 ICU (ANZ)</div>
+<div class="row">6% HES 130/0.4 vs 0.9% NaCl</div><div class="row">90-d mortality 18.0% vs 17.0% (NS); RRT <b>7.0% vs 5.8%</b>; more pruritus</div><div class="take">Together with 6S → EMA withdrawal of HES.</div></div>
+
+<div class="trial"><span class="tag harm">Harm</span><div class="t">FEAST</div><div class="meta">Maitland · NEJM 2011 · 3,141 African children, febrile illness + impaired perfusion</div>
+<div class="row">Bolus 20–40 mL/kg albumin or saline vs no bolus</div><div class="row">48-h mortality <b>10.6% / 10.5% vs 7.3%</b></div><div class="take">Boluses harmful in resource-limited settings without ICU (excluded severe hypotension, gastroenteritis, malnutrition).</div></div>
+</div>
+
+<h3>C. Fluid volume & resuscitation strategy</h3>
+<div class="grid g2">
+<div class="trial"><span class="tag benefit">Benefit (VFD)</span><div class="t">FACTT</div><div class="meta">ARDSNet · NEJM 2006 · 1,000 ALI/ARDS</div>
+<div class="row">Conservative vs liberal fluid (CVP / PAOP-guided, after shock resolved)</div><div class="row">60-d mortality 25.5% vs 28.4% (NS); ventilator-free days <b>14.6 vs 12.1</b>; no ↑ RRT</div><div class="take">"FACTT-lite" protocol widely used for ARDS de-resuscitation.</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">CLASSIC</div><div class="meta">Meyhoff · NEJM 2022 · 1,554 septic shock (ICU)</div>
+<div class="row">Restrictive vs standard IV fluid after initial resuscitation</div><div class="row">90-d mortality 42.3% vs 42.1%</div><div class="take">Restriction safe but not superior; ~1.8 L less fluid.</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">CLOVERS</div><div class="meta">NHLBI PETAL · NEJM 2023 · 1,563 sepsis-induced hypotension</div>
+<div class="row">Restrictive (early vasopressors) vs liberal fluids (after 1–3 L)</div><div class="row">90-d death before discharge 14.0% vs 14.9% — stopped for futility</div><div class="take">Early vasopressor strategy is an acceptable option.</div></div>
+
+<div class="trial"><span class="tag harm">Harm (restrictive)</span><div class="t">RELIEF</div><div class="meta">Myles · NEJM 2018 · 3,000 major abdominal surgery</div>
+<div class="row">Restrictive (zero-balance) vs modestly liberal</div><div class="row">Disability-free survival 81.9% vs 82.3%; AKI <b>8.6% vs 5.0%</b>, SSI ↑ in restrictive</div><div class="take">Avoid overly restrictive intra-op regimens; aim modestly liberal (+1–2 L).</div></div>
+
+<div class="trial"><span class="tag harm">Harm (aggressive)</span><div class="t">WATERFALL</div><div class="meta">de-Madaria · NEJM 2022 · 249 acute pancreatitis (stopped early)</div>
+<div class="row">Aggressive LR (20 mL/kg + 3 mL/kg/h) vs moderate (10 mL/kg if hypovolaemic + 1.5 mL/kg/h)</div><div class="row">Fluid overload <b>20.5% vs 6.3%</b>; no ↓ in severe pancreatitis (22.1% vs 17.3%)</div><div class="take">Moderate, goal-directed LR in pancreatitis.</div></div>
+
+<div class="trial"><span class="tag mixed">Trend benefit</span><div class="t">ANDROMEDA-SHOCK</div><div class="meta">Hernández · JAMA 2019 · 424 septic shock</div>
+<div class="row">CRT-targeted vs lactate-targeted resuscitation</div><div class="row">28-d mortality 34.9% vs 43.4% (p = 0.06); less organ dysfunction at 72 h, less fluid</div><div class="take">SSC 2021: CRT as adjunct to guide resuscitation.</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">ProCESS / ARISE / ProMISe</div><div class="meta">2014–15 · PRISM meta-analysis NEJM 2017 (3,723 pts)</div>
+<div class="row">EGDT (Rivers 2001: CVP 8–12, MAP ≥65, ScvO₂ ≥70%) vs usual care</div><div class="row">No mortality benefit; EGDT ↑ ICU use & cost</div><div class="take">End of protocolised CVP/ScvO₂ targets.</div></div>
+
+<div class="trial"><span class="tag mixed">Mixed</span><div class="t">PROPPR (trauma)</div><div class="meta">Holcomb · JAMA 2015 · 680 major trauma</div>
+<div class="row">Plasma:platelets:RBC 1:1:1 vs 1:1:2</div><div class="row">24-h (12.7 vs 17.0%) & 30-d mortality NS; death by exsanguination at 24 h <b>9.2% vs 14.6%</b></div><div class="take">Damage-control resuscitation: minimise crystalloid in haemorrhage.</div></div>
+</div>
+
+<h3>D. Albumin in cirrhosis</h3>
+<div class="grid g2">
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">Sort et al.</div><div class="meta">NEJM 1999 · 126 cirrhosis with SBP</div>
+<div class="row">Cefotaxime + albumin (1.5 g/kg d1, 1 g/kg d3) vs cefotaxime</div><div class="row">Renal impairment <b>10% vs 33%</b>; in-hospital mortality <b>10% vs 29%</b></div><div class="take">Highest benefit if bilirubin &gt;4 mg/dL or creatinine &gt;1 mg/dL.</div></div>
+
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">ANSWER</div><div class="meta">Caraceni · Lancet 2018 · 440 uncomplicated ascites (Italy)</div>
+<div class="row">Long-term albumin 40 g twice weekly × 2 wk, then 40 g weekly vs SMT</div><div class="row">18-month survival ↑ (HR 0.62); fewer complications</div><div class="take">Open-label; contrasts with MACHT (no benefit, lower dose).</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral / harm</span><div class="t">ATTIRE</div><div class="meta">China · NEJM 2021 · 777 hospitalised decompensated cirrhosis (UK)</div>
+<div class="row">Daily 20% albumin to target ≥ 35 g/L vs standard care</div><div class="row">Composite (infection, renal dysfunction, death) 29.7% vs 30.2%; more pulmonary oedema</div><div class="take">Don't "chase" serum albumin numbers.</div></div>
+
+<div class="trial"><span class="tag benefit">Benefit (HRS reversal)</span><div class="t">CONFIRM</div><div class="meta">Wong · NEJM 2021 · 300 HRS type 1 (HRS-AKI)</div>
+<div class="row">Terlipressin + albumin vs placebo + albumin</div><div class="row">Verified HRS reversal <b>32% vs 17%</b>; more respiratory failure</div><div class="take">Avoid terlipressin if SpO₂ &lt;90% or volume overload.</div></div>
+</div>
+
+<h3>E. Bicarbonate, hypertonic saline, contrast</h3>
+<div class="grid g2">
+<div class="trial"><span class="tag mixed">Subgroup benefit</span><div class="t">BICAR-ICU</div><div class="meta">Jaber · Lancet 2018 · 389 severe metabolic acidaemia (pH ≤ 7.20)</div>
+<div class="row">4.2% NaHCO₃ to pH ≥ 7.30 vs none</div><div class="row">Primary composite NS overall; <b>AKIN 2–3 subgroup: ↓ 28-d mortality & ↓ RRT</b></div><div class="take">Consider bicarb in severe acidaemia with moderate–severe AKI.</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">SALSA</div><div class="meta">Baek · JAMA Intern Med 2021 · 178 symptomatic hyponatraemia</div>
+<div class="row">Rapid intermittent bolus (RIB) vs slow continuous infusion of 3% NaCl</div><div class="row">Overcorrection 17.2% vs 24.2% (NS); RIB needed less re-lowering therapy (41.4% vs 57.1%)</div><div class="take">Bolus approach is safe and effective.</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">COBI</div><div class="meta">Roquilly · JAMA 2021 · 370 moderate–severe TBI</div>
+<div class="row">Continuous 20% saline (target Na 145–155) ≥ 48 h vs standard care</div><div class="row">6-month GOS-E: no difference</div><div class="take">No role for prophylactic continuous hyperosmolar therapy.</div></div>
+
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">PRESERVE</div><div class="meta">Weisbord · NEJM 2018 · 5,177 high-risk angiography</div>
+<div class="row">IV bicarbonate vs saline; NAC vs placebo (2×2)</div><div class="row">No difference in death, dialysis, persistent renal impairment</div><div class="take">Isotonic saline hydration is enough; NAC/bicarb not needed. (AMACING 2017: no prophylaxis non-inferior in moderate risk.)</div></div>
+</div>
+
+<div class="call warn"><b>Trial trap:</b> SAFE used <b>4%</b> albumin (hypotonic) — the TBI harm is attributed to <b>hypotonicity</b>, not albumin per se. ALBIOS used <b>20%</b> albumin.</div>
+</section>
+
+<!-- ================= 7 STEWARDSHIP ================= -->
+<section id="steward">
+<h2><span class="num">7</span> Fluid stewardship & responsiveness</h2>
+
+<div class="grid g2">
+<div class="card teal">
+<h4>ROSE model (Malbrain)</h4>
+<table class="wrap" style="min-width:0">
+<tr><th>Phase</th><th>Timing</th><th>Goal</th></tr>
+<tr><td><b>R</b>escue / Resuscitation</td><td>Minutes</td><td>Save life — boluses, positive balance</td></tr>
+<tr><td><b>O</b>ptimisation</td><td>Hours</td><td>Organ rescue — titrate to responsiveness</td></tr>
+<tr><td><b>S</b>tabilisation</td><td>Days</td><td>Organ support — zero/neutral balance</td></tr>
+<tr><td><b>E</b>vacuation (de-resuscitation)</td><td>Days–weeks</td><td>Organ recovery — negative balance (diuretics / UF)</td></tr>
+</table>
+</div>
+
+<div class="card teal">
+<h4>The 4 D's of fluid therapy</h4>
+<ul><li><b>Drug</b> — choose the right fluid (balanced vs saline vs albumin)</li><li><b>Dose</b> — volume/rate; fluid challenge 250–500 mL in 10–15 min (4 mL/kg)</li><li><b>Duration</b> — stop when no longer responsive or need resolves</li><li><b>De-escalation</b> — stop/withdraw when not needed</li></ul>
+<p class="small">Also: <b>4 Questions</b> — When to start? When to stop? When to start removing? When to stop removing?</p>
+</div>
+
+<div class="card teal">
+<h4>Fluid responsiveness — thresholds</h4>
+<table class="wrap" style="min-width:0">
+<tr><th>Test</th><th>Positive</th><th>Limitation</th></tr>
+<tr><td>Passive leg raise (PLR)</td><td>↑ CO / VTI ≥ <b>10%</b></td><td>IAH, pain; needs real-time CO</td></tr>
+<tr><td>Fluid challenge</td><td>↑ SV/CO ≥ 10–15%</td><td>Fluid given irreversibly</td></tr>
+<tr><td>Mini-fluid challenge (100 mL / 1 min)</td><td>↑ VTI ≥ 10%</td><td>Echo precision</td></tr>
+<tr><td>PPV</td><td>&gt; <b>12–13%</b> (grey zone 9–13)</td><td>Needs VT ≥ 8 mL/kg, sinus, no spont effort, HR/RR &gt; 3.6</td></tr>
+<tr><td>SVV</td><td>&gt; 10–12%</td><td>Same as PPV</td></tr>
+<tr><td>End-expiratory occlusion (EEO, 15 s)</td><td>↑ CO ≥ <b>5%</b></td><td>Needs 15 s hold</td></tr>
+<tr><td>Tidal volume challenge (6→8 mL/kg)</td><td>ΔPPV ≥ <b>3.5%</b></td><td>Low-VT ventilation</td></tr>
+<tr><td>IVC distensibility (ventilated)</td><td>&gt; 18% (Barbier) / &gt; 12% (Feissel)</td><td>IAH, spontaneous breathing</td></tr>
+<tr><td>IVC collapsibility (spont.)</td><td>&gt; 40–50%</td><td>Poor accuracy</td></tr>
+</table>
+<p class="small">CVP is a poor predictor of fluid responsiveness (Marik 2008/2013 meta-analyses). Only ~50% of haemodynamically unstable ICU patients are fluid-responsive.</p>
+</div>
+
+<div class="card teal">
+<h4>Fluid overload & de-resuscitation</h4>
+<ul><li><b>FO%</b> = (fluid in − fluid out, L) / admission weight (kg) × 100 → &gt; <b>10%</b> associated with ↑ mortality (esp. AKI, paediatrics)</li><li><b>Fluid creep</b> (Van Regenmortel ICM 2018): drug diluents + line-flush fluids = ~33% of daily ICU fluid — more than resuscitation fluid</li><li><b>VExUS</b> (venous excess US): IVC &gt; 2 cm + hepatic, portal (pulsatility ≥ 30%/50%), intrarenal venous Doppler → grades 0–3; grade 3 predicts AKI</li><li>Organs hurt by oedema: lung (ARDS), gut (IAH/ACS), kidney (renal venous congestion — "encapsulated organ"), heart, brain, wound healing</li><li>Tools: diuretics (± albumin), RRT with net UF, FACTT-lite, PAL (PEEP + Albumin + Lasix) in capillary leak</li></ul>
+</div>
+</div>
+
+<div class="card green" style="margin-top:12px">
+<h4>Surviving Sepsis Campaign 2021 — fluid recommendations</h4>
+<div class="tw" style="margin:6px 0 0"><table class="wrap">
+<tr><th>Recommendation</th><th>Strength / evidence</th></tr>
+<tr><td>≥ 30 mL/kg IV crystalloid within first 3 h in sepsis-induced hypoperfusion/shock</td><td>Weak, low</td></tr>
+<tr><td>Use dynamic measures over physical exam / static parameters to guide fluids</td><td>Weak, very low</td></tr>
+<tr><td>Capillary refill time as adjunct to other measures of perfusion</td><td>Weak, low</td></tr>
+<tr><td>Guide resuscitation to ↓ lactate in elevated lactate</td><td>Weak, low</td></tr>
+<tr><td>Crystalloids as first-line fluid</td><td>Strong, moderate</td></tr>
+<tr><td><b>Balanced crystalloids over saline</b></td><td>Weak, low</td></tr>
+<tr><td>Albumin in patients who received large volumes of crystalloid</td><td>Weak, moderate</td></tr>
+<tr><td><b>Against starches</b></td><td>Strong, high</td></tr>
+<tr><td>Against gelatin</td><td>Weak, moderate</td></tr>
+<tr><td>Restrictive vs liberal fluids in first 24 h</td><td>Insufficient evidence</td></tr>
+<tr><td>Target MAP 65 mmHg; norepinephrine first-line; peripheral NE acceptable to avoid delay</td><td>Strong / weak</td></tr>
+</table></div>
+</div>
+</section>
+
+<!-- ================= 8 CLINICAL ================= -->
+<section id="clinical">
+<h2><span class="num">8</span> Clinical scenarios — what to give</h2>
+
+<div class="grid g2">
+
+<div class="card green"><h4>Diabetic ketoacidosis (ADA 2024)</h4>
+<ul><li>Initial: isotonic saline <b>or balanced crystalloid</b>, 1–1.5 L in first hour (15–20 mL/kg), then 250–500 mL/h (500–1000 mL/h for first 2–4 h in ADA 2024)</li><li>Switch to 0.45% NaCl if corrected Na normal/high</li><li>Add dextrose (D5 / D10) when glucose &lt; <b>250 mg/dL</b>; continue insulin till ketoacidosis resolves</li><li>K: <b>hold insulin if K &lt; 3.3</b>; add 20–30 mmol/L K if 3.3–5.0</li><li>Bicarbonate only if pH &lt; 7.0</li><li>Corrected Na = measured Na + 1.6 × [(glucose − 100)/100] (2.4 factor per Hillier when glucose &gt;400)</li></ul></div>
+
+<div class="card green"><h4>HHS</h4>
+<ul><li>Fluids are the mainstay — deficit ~ 100–220 mL/kg (avg 9 L)</li><li>0.9% NaCl first; aim osmolality fall 3–8 mOsm/kg/h; glucose fall ≤ 90–100 mg/dL/h</li><li>Na fall ≤ 10 mmol/L/24 h; switch to 0.45% if osmolality not falling despite adequate fluid</li><li>Insulin only after fluids have begun lowering glucose (JBDS) — low dose 0.05 U/kg/h</li></ul></div>
+
+<div class="card green"><h4>Burns</h4>
+<ul><li><b>Parkland</b>: RL 4 mL/kg/%TBSA in 24 h — ½ in first 8 h <b>from time of burn</b>, ½ in next 16 h</li><li><b>Modified Brooke</b>: 2 mL/kg/%TBSA (ABA now suggests starting 2–4)</li><li>Children: 3 mL/kg/%TBSA + dextrose-containing maintenance</li><li>Indication: &gt; 20% TBSA adults, &gt; 10–15% children (2nd & 3rd degree only)</li><li>Titrate to UO <b>0.5 mL/kg/h</b> adult (30–50 mL/h), 1 mL/kg/h child &lt; 30 kg; electrical burns 1–1.5 mL/kg/h</li><li>Avoid <b>"fluid creep"</b> (&gt; 6 mL/kg/%TBSA) → ACS, compartment syndrome; albumin rescue if exceeding</li></ul></div>
+
+<div class="card green"><h4>Acute pancreatitis</h4>
+<ul><li>Ringer's lactate preferred (anti-inflammatory signal, Wu 2011)</li><li>Moderate goal-directed: 10 mL/kg bolus only if hypovolaemic, then 1.5 mL/kg/h (WATERFALL)</li><li>Reassess at 3, 12, 24, 48 h; avoid aggressive fluids → ACS, ARDS</li><li>Avoid HES</li></ul></div>
+
+<div class="card green"><h4>Traumatic brain injury / raised ICP</h4>
+<ul><li>Fluid: <b>0.9% NaCl</b> (avoid hypotonic RL, PL, 4% albumin, dextrose)</li><li>Keep Na 135–145 (higher when treating ICP); osm &lt; 320 with mannitol</li><li>Osmotherapy: 3% NaCl 250 mL or 23.4% 30 mL (central), or mannitol 0.25–1 g/kg</li><li>Avoid hypotension: SBP ≥ 100 (50–69 y) / ≥ 110 (15–49, &gt;70) mmHg (BTF 4th ed)</li></ul></div>
+
+<div class="card green"><h4>Haemorrhagic shock / trauma</h4>
+<ul><li>Damage-control resuscitation: early blood products 1:1:1, <b>limit crystalloid</b> (&lt; 1 L)</li><li>Permissive hypotension: SBP 80–90 / MAP 50–65 until haemostasis (<b>not in TBI</b>)</li><li>TXA within 3 h (CRASH-2): 1 g over 10 min + 1 g over 8 h</li><li>Correct lethal triad / diamond: hypothermia, acidosis, coagulopathy, <b>hypocalcaemia</b></li></ul></div>
+
+<div class="card green"><h4>Dengue shock (WHO / NVBDCP — Indian favourite)</h4>
+<ul><li><b>Compensated shock</b>: isotonic crystalloid 5–10 mL/kg/h × 1 h → if better: 5–7 mL/kg/h × 1–2 h → 3–5 mL/kg/h × 2–4 h → 2–3 mL/kg/h; continue 24–48 h</li><li><b>Hypotensive shock</b>: 20 mL/kg bolus over 15 min (crystalloid/colloid) → if better 10 mL/kg/h × 1 h then taper</li><li>Not improving: check Hct — ↑Hct → colloid bolus; ↓Hct → suspect bleeding, transfuse</li><li>Use <b>ideal body weight</b> in obese; critical (leak) phase lasts 24–48 h — stop fluids early when leak ends (reabsorption phase → overload)</li></ul></div>
+
+<div class="card green"><h4>Cholera / severe dehydration (WHO Plan C)</h4>
+<ul><li>Ringer's lactate 100 mL/kg</li><li>Age ≥ 1 y: 30 mL/kg in <b>30 min</b>, then 70 mL/kg in <b>2½ h</b></li><li>Infant &lt; 1 y: 30 mL/kg in <b>1 h</b>, then 70 mL/kg in <b>5 h</b></li><li>Start ORS (~5 mL/kg/h) as soon as patient can drink</li></ul></div>
+
+<div class="card green"><h4>Cirrhosis</h4>
+<ul><li>SBP: albumin 1.5 g/kg d1 + 1 g/kg d3</li><li>LVP &gt; 5 L: 6–8 g albumin per litre removed</li><li>HRS-AKI: stop diuretics/nephrotoxins → albumin 1 g/kg (max 100 g) × 2 d → terlipressin + albumin 20–40 g/day</li><li>Avoid large NS volumes (Na retention, ascites)</li><li>Severe liver failure: watch lactate with RL; hypoglycaemia → dextrose</li></ul></div>
+
+<div class="card green"><h4>Rhabdomyolysis</h4>
+<ul><li>Early aggressive isotonic crystalloid; target UO <b>200–300 mL/h</b> (~3 mL/kg/h)</li><li>CK &gt; 5000 → high AKI risk; McMahon score ≥ 6</li><li>Bicarbonate / mannitol: no proven benefit (Brown 2004)</li><li>Watch hyperK, hypoCa (don't treat hypoCa unless symptomatic — rebound hyperCa)</li></ul></div>
+
+<div class="card green"><h4>Hyponatraemia</h4>
+<ul><li>Severe symptoms: 3% NaCl bolus (see §5); target ↑ 4–6 mmol/L</li><li>Limits: ≤ 10 mmol/L in 24 h (≤ 8 high-risk); re-lower with D5W ± DDAVP if overshoot</li><li>Hypovolaemic: 0.9% NaCl (watch for aquaresis once volume restored → rapid ↑Na)</li><li>SIADH: fluid restriction; NS worsens Na if urine (Na+K) &gt; 154; urea / tolvaptan</li></ul></div>
+
+<div class="card green"><h4>Hypernatraemia</h4>
+<ul><li>Hypovolaemic: isotonic first to restore volume, then hypotonic (D5W / 0.45%)</li><li>Free-water deficit = TBW × (Na/140 − 1)</li><li>Chronic (&gt; 48 h): ≤ 10–12 mmol/L/day (cerebral oedema risk, mainly paediatric); acute: can correct faster (~1 mmol/L/h)</li><li>Enteral free water is an option; DI → DDAVP</li></ul></div>
+
+<div class="card green"><h4>Contrast-associated AKI</h4>
+<ul><li>Isotonic saline 1 mL/kg/h 6–12 h pre & post (0.5 mL/kg/h if EF &lt; 35% / CHF)</li><li>No benefit of bicarbonate or NAC (PRESERVE)</li><li>LVEDP-guided hydration (POSEIDON 2014) ↓ CA-AKI</li></ul></div>
+
+<div class="card green"><h4>Maintenance fluids</h4>
+<ul><li><b>Adults (NICE CG174)</b>: water 25–30 mL/kg/day; Na, K, Cl ~1 mmol/kg/day each; glucose 50–100 g/day</li><li><b>Children (Holliday–Segar 4-2-1)</b>: 4 mL/kg/h first 10 kg + 2 mL/kg/h next 10 kg + 1 mL/kg/h each kg &gt; 20 (= 100/50/20 mL/kg/day)</li><li>Children: isotonic with dextrose (AAP 2018) at ~70–80% of Holliday–Segar if at risk of ADH excess</li><li>Obese: use ideal/adjusted body weight; cap ~2.5 L/day</li><li>Count fluid creep; enteral route as soon as possible</li></ul></div>
+
+<div class="card green"><h4>Perioperative / ERAS</h4>
+<ul><li>Avoid prolonged fasting (clear fluids up to 2 h; carb loading)</li><li>Intra-op: zero-balance to modestly liberal (RELIEF); balanced crystalloid; GDFT in high-risk</li><li>Post-op: early oral intake, stop IV by POD 1</li><li>"Third space" is a myth — no need to replace 10 mL/kg/h</li></ul></div>
+
+</div>
+</section>
+
+<!-- ================= 9 FORMULAS ================= -->
+<section id="formula">
+<h2><span class="num">9</span> Formula sheet</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Osmolality & sodium</h4>
+<div class="formula">Calc osm = 2 Na + Glucose/18 + BUN/2.8  (mg/dL)</div>
+<div class="formula">Osmolar gap = Measured − Calculated  (normal &lt; 10)</div>
+<div class="formula">Effective osm (tonicity) = 2 Na + Glucose/18</div>
+<div class="formula">Corrected Na = Na + 1.6 × (Glucose − 100)/100</div>
+<div class="formula">Free water deficit = TBW × (Na/140 − 1)</div>
+<div class="formula">Na deficit = TBW × (Target Na − Current Na)</div>
+</div>
+<div class="card teal"><h4>Adrogué–Madias</h4>
+<div class="formula">ΔNa per 1 L = (Infusate Na − Serum Na) / (TBW + 1)</div>
+<div class="formula">With K: (Infusate Na + K − Serum Na) / (TBW + 1)</div>
+<p class="small">Example: 70 kg man, Na 110, 1 L 3% NaCl → (513 − 110)/(42 + 1) ≈ <b>+9.4 mmol/L</b>. So 3% at ~1 mL/kg ≈ +1 mmol/L.</p>
+<p class="small">Tends to <b>underestimate</b> actual rise (ignores ongoing urine water loss) → monitor Na every 2–4 h.</p>
+</div>
+<div class="card teal"><h4>Acid–base</h4>
+<div class="formula">HCO₃ deficit = 0.5 × wt × (24 − HCO₃)</div>
+<div class="formula">AG = Na − (Cl + HCO₃)  ;  Corrected AG = AG + 2.5 × (4 − Alb g/dL)</div>
+<div class="formula">SIDa = Na + K + Ca + Mg − Cl − Lactate</div>
+<div class="formula">Δgap/Δratio = (AG − 12)/(24 − HCO₃)</div>
+</div>
+<div class="card teal"><h4>Volumes & rates</h4>
+<div class="formula">FO% = (In − Out L) / Admission wt kg × 100</div>
+<div class="formula">Parkland = 4 × kg × %TBSA (½ in 8 h)</div>
+<div class="formula">Drops/min = Volume (mL) × drop factor / time (min)</div>
+<p class="small">Drop factor: macro-drip 15–20 gtt/mL (India IV sets usually 15 or 20); micro-drip 60 gtt/mL (gtt/min = mL/h).</p>
+<div class="formula">Albumin for LVP = 6–8 g × litres removed</div>
+</div>
+</div>
+</section>
+
+<!-- ================= 10 ONE-LINERS ================= -->
+<section id="pearls">
+<h2><span class="num">10</span> High-yield one-liners & myths</h2>
+<div class="grid g2">
+<div class="card teal"><h4>One-liners</h4>
+<ul class="oneliner">
+<li>NS calculated osmolarity is 308 but measured osmolality ~286 (osmotic coefficient 0.93) → effectively isotonic.</li>
+<li>RL is the most <b>hypotonic</b> common resuscitation fluid (~254 mOsm/kg).</li>
+<li>Plasma-Lyte has <b>no calcium</b> → compatible with blood; Sterofundin & RL contain Ca.</li>
+<li>Lactate in RL → HCO₃⁻ in liver; acetate (PL) → HCO₃⁻ in muscle & other tissues (faster, liver-independent).</li>
+<li>Gluconate is a poor buffer — mostly excreted unchanged.</li>
+<li>Only D5W is truly "free water" — ~ 1/12 stays intravascular.</li>
+<li>Albumin is made only in the liver (~10–15 g/day); it is a negative acute-phase reactant.</li>
+<li>Albumin carries ~75–80% of plasma oncotic pressure.</li>
+<li>Haemaccel has the highest Ca of colloids → clot with citrated blood.</li>
+<li>Dextran interferes with blood grouping — draw cross-match sample first.</li>
+<li>EMA withdrew HES licences in 2022 after repeated non-compliance with restrictions.</li>
+<li>0.18% NaCl/4% dextrose banned for children &lt;16 y in the UK (NPSA 2007).</li>
+<li>Bicarbonate generates CO₂ — must increase ventilation; paradoxical CSF/intracellular acidosis.</li>
+<li>CaCl₂ 10% has 3× the elemental Ca of Ca gluconate 10%.</li>
+<li>1 g MgSO₄ = 4 mmol = 8 mEq Mg.</li>
+<li>15% KCl: 10 mL = 20 mmol K.</li>
+<li>Hyperchloraemia independently associated with AKI and mortality in observational ICU data.</li>
+</ul></div>
+
+<div class="card red"><h4>Myths vs facts</h4>
+<ul class="oneliner">
+<li><b>Myth:</b> RL is contraindicated in hyperkalaemia. <b>Fact:</b> NS causes more hyperK (acidosis-shift) — O'Malley 2005.</li>
+<li><b>Myth:</b> RL raises lactate significantly. <b>Fact:</b> Clinically trivial rise with normal liver function.</li>
+<li><b>Myth:</b> Colloids need ⅓ the volume of crystalloids. <b>Fact:</b> ~1 : 1.4 (SAFE), 1 : 1.1–1.5 in trials.</li>
+<li><b>Myth:</b> Albumin is harmful (Cochrane 1998). <b>Fact:</b> SAFE showed equivalence, harm only in TBI.</li>
+<li><b>Myth:</b> CVP guides fluid responsiveness. <b>Fact:</b> No better than a coin toss (Marik).</li>
+<li><b>Myth:</b> Third-space losses need replacement intra-op. <b>Fact:</b> Not supported; drives overload.</li>
+<li><b>Myth:</b> RL can never run with blood. <b>Fact:</b> Studies show no clotting with rapid co-infusion; still avoid with citrated products in slow infusions (traditional).</li>
+<li><b>Myth:</b> Fluid is harmless. <b>Fact:</b> Fluids are drugs — dose-dependent toxicity (FO% &gt; 10% ↑ mortality).</li>
+</ul></div>
+</div>
+
+<div class="call mnemo"><b>Mnemonic — what NOT to give in TBI ("HARD-D"):</b> <b>H</b>ypotonic fluids · <b>A</b>lbumin 4% · <b>R</b>inger's lactate · <b>D</b>extrose · <b>D</b>elay osmotherapy. Give 0.9% NaCl.</div>
+<div class="call mnemo"><b>Albumin in cirrhosis "1.5 · 1 · 8 · 1":</b> SBP 1.5 g/kg d1 → 1 g/kg d3 · LVP 8 g/L (6–8) · HRS 1 g/kg.</div>
+</section>
+
+<!-- ================= 11 FLASHCARDS ================= -->
+<section id="flash">
+<h2><span class="num">11</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Na and Cl content of 0.9% NaCl?</summary><div class="a">154 mmol/L each; osmolarity 308 mOsm/L; SID 0.</div></details>
+<details class="fc"><summary>Composition of Ringer's lactate?</summary><div class="a">Na 130, K 4, Cl 109, Ca 1.4 (2.7 mEq), lactate 28; 273 mOsm/L (measured ~254).</div></details>
+<details class="fc"><summary>Buffers in Plasma-Lyte 148?</summary><div class="a">Acetate 27 + gluconate 23 mmol/L; also Mg 1.5, no Ca.</div></details>
+<details class="fc"><summary>Which trial showed 4% albumin increases mortality in TBI?</summary><div class="a">SAFE-TBI (NEJM 2007): 24-month mortality 33.2% vs 20.4%.</div></details>
+<details class="fc"><summary>Primary outcome & result of SMART?</summary><div class="a">MAKE30: 14.3% balanced vs 15.4% saline (OR 0.90), 15,802 ICU adults.</div></details>
+<details class="fc"><summary>Which trial found Plasma-Lyte harmful in TBI subgroup?</summary><div class="a">BaSICS (JAMA 2021).</div></details>
+<details class="fc"><summary>6S trial — fluids and finding?</summary><div class="a">HES 130/0.42 vs Ringer's acetate in severe sepsis: ↑ 90-d death (51 vs 43%) and RRT.</div></details>
+<details class="fc"><summary>CHEST trial — finding?</summary><div class="a">HES 130/0.4 vs saline in 7000 ICU pts: no mortality difference, ↑ RRT (7.0 vs 5.8%), ↑ pruritus.</div></details>
+<details class="fc"><summary>ALBIOS albumin concentration & target?</summary><div class="a">20% albumin, target serum albumin ≥ 30 g/L; no 90-d mortality benefit.</div></details>
+<details class="fc"><summary>FEAST — key result?</summary><div class="a">Fluid boluses in African children ↑ 48-h mortality (10.6% vs 7.3%).</div></details>
+<details class="fc"><summary>CLOVERS compared?</summary><div class="a">Restrictive (early vasopressor) vs liberal fluid in sepsis-induced hypotension — no difference (14.0 vs 14.9%).</div></details>
+<details class="fc"><summary>CLASSIC compared?</summary><div class="a">Restrictive vs standard IV fluid after initial resuscitation in septic shock — 90-d mortality 42.3 vs 42.1%.</div></details>
+<details class="fc"><summary>WATERFALL — conclusion?</summary><div class="a">Aggressive LR in acute pancreatitis ↑ fluid overload (20.5 vs 6.3%) without benefit.</div></details>
+<details class="fc"><summary>FACTT benefit?</summary><div class="a">Conservative fluids in ARDS ↑ ventilator-free days (14.6 vs 12.1); no mortality difference.</div></details>
+<details class="fc"><summary>Albumin dose in SBP?</summary><div class="a">1.5 g/kg on day 1 and 1 g/kg on day 3 (Sort 1999).</div></details>
+<details class="fc"><summary>Albumin dose for large-volume paracentesis?</summary><div class="a">6–8 g per litre removed if &gt; 5 L.</div></details>
+<details class="fc"><summary>Na concentration of 3% saline?</summary><div class="a">513 mmol/L; 1026 mOsm/L.</div></details>
+<details class="fc"><summary>Dose of 23.4% NaCl for herniation?</summary><div class="a">30 mL over 10–20 min via central line (~120 mmol Na).</div></details>
+<details class="fc"><summary>Osmolarity of 20% mannitol? Stop when?</summary><div class="a">1098 mOsm/L. Stop if serum osm &gt; 320 or osmolar gap &gt; 20.</div></details>
+<details class="fc"><summary>8.4% NaHCO₃ concentration?</summary><div class="a">1 mmol/mL HCO₃⁻ and Na⁺; 2000 mOsm/L.</div></details>
+<details class="fc"><summary>BICAR-ICU — which subgroup benefited?</summary><div class="a">AKIN 2–3 AKI: ↓ 28-day mortality and ↓ RRT.</div></details>
+<details class="fc"><summary>Max peripheral KCl infusion rate?</summary><div class="a">10 mmol/h (concentration ≤ 40 mmol/L).</div></details>
+<details class="fc"><summary>Elemental Ca in 10 mL 10% Ca gluconate vs CaCl₂?</summary><div class="a">93 mg (2.2 mmol) vs 273 mg (6.8 mmol).</div></details>
+<details class="fc"><summary>Parkland formula?</summary><div class="a">4 mL/kg/%TBSA RL in 24 h; half in first 8 h from time of burn.</div></details>
+<details class="fc"><summary>Holliday–Segar 4-2-1 for 25 kg child?</summary><div class="a">40 + 20 + 5 = 65 mL/h.</div></details>
+<details class="fc"><summary>When to add dextrose in DKA?</summary><div class="a">When glucose &lt; 250 mg/dL (ADA 2024); keep insulin running.</div></details>
+<details class="fc"><summary>PLR positive threshold?</summary><div class="a">↑ cardiac output / VTI ≥ 10%.</div></details>
+<details class="fc"><summary>EEO test positive threshold?</summary><div class="a">↑ CO ≥ 5% with 15-second end-expiratory hold.</div></details>
+<details class="fc"><summary>Rule for NS worsening hyponatraemia in SIADH?</summary><div class="a">If urine (Na + K) &gt; infusate Na (154), NS will lower serum Na further.</div></details>
+<details class="fc"><summary>SSC 2021: strength of recommendation against starches?</summary><div class="a">Strong recommendation, high-quality evidence.</div></details>
+<details class="fc"><summary>Ideal SID of a resuscitation fluid?</summary><div class="a">~24 mEq/L (equal to plasma HCO₃⁻) — neither acidifying nor alkalinising.</div></details>
+<details class="fc"><summary>Hammond meta-analysis probability of benefit?</summary><div class="a">89.5% probability that balanced crystalloids reduce mortality (RR 0.96).</div></details>
+<details class="fc"><summary>Dengue compensated shock initial rate?</summary><div class="a">Isotonic crystalloid 5–10 mL/kg/h over 1 h, then taper.</div></details>
+<details class="fc"><summary>WHO Plan C for a 5-year-old with cholera?</summary><div class="a">RL 30 mL/kg in 30 min, then 70 mL/kg in 2½ h.</div></details>
+<details class="fc"><summary>Isolyte-G — special ingredient and contraindication?</summary><div class="a">Ammonium chloride (NH₄⁺ 70 mEq/L) — for gastric loss alkalosis; contraindicated in liver failure.</div></details>
+<details class="fc"><summary>PIMS trial — conclusion?</summary><div class="a">Isotonic maintenance in children ↓ hyponatraemia (4% vs 11%) vs hypotonic.</div></details>
+</div>
+</section>
+
+</main>
+<footer>DrNB / DM CCM rapid review · Values are typical; brand formulations vary — verify against product labels and current guidelines before clinical use.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+</body>
+</html>
