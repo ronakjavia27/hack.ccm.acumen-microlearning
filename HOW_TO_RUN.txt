@@ -26,6 +26,11 @@ DROP-FOLDER PIPELINE (theory notes -> flashcards, pearls, MCQs -> production)
      output_files/mcqs/ and is kept by the generator), links it to the catalog, and after a quiet
      window (INGEST_QUIET_SECONDS, default 60) does ONE git push to main
      which redeploys the Vercel portal.
+  Interactive HTML topics: drop Name.html instead of a .md. It is validated
+  (python scripts/validate_topic_html.py Name.html), converted locally to a .md sidecar
+  (python -m acumen_core.html_to_md --file Name.html) and stored beside it; flashcards,
+  pearls and MCQs are generated from the sidecar, the portal shows the HTML in a
+  sandboxed frame. Generate HTML with the hackccm-html-topic skill (built-in light/dark).
   Other commands:
      python ingest_watcher.py once              process what is there, push, exit
      python ingest_watcher.py status            pending drops, failures, recent runs

@@ -5,6 +5,7 @@ import os
 import json
 import re
 from datetime import datetime
+from html.parser import HTMLParser
 
 from portal.settings import CONDENSED_TRIALS_DIR, ESBICM_INDEX_PATH, JSON_TRACKER_FILE, OUTPUT_DIR, PEARLS_JSON
 
@@ -175,12 +176,66 @@ def load_flashcard_decks():
     return decks
 
 
+_HTML_EXT = (".html", ".htm")
+
+
+class _TextOnly(HTMLParser):
+    """Stdlib fallback for an interactive .html topic that has no .md sidecar yet:
+    visible text + title, headings as markdown. (The pipeline writes the real
+    sidecar with acumen_core.html_to_md; this only keeps the portal from breaking.)"""
+    _SKIP = {"script", "style", "noscript", "svg", "head", "template", "nav", "button"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.title, self._skip, self._in_title = [], "", 0, False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self._in_title = True
+        if tag in self._SKIP:
+            self._skip += 1
+        elif tag in ("h1", "h2", "h3", "h4"):
+            self.out.append("\n\n" + "#" * int(tag[1]) + " ")
+        elif tag in ("p", "li", "tr", "div", "section", "br", "details", "summary"):
+            self.out.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+        if tag in self._SKIP and self._skip:
+            self._skip -= 1
+        elif tag in ("h1", "h2", "h3", "h4"):
+            self.out.append("\n\n")
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+        elif not self._skip:
+            self.out.append(data)
+
+
+def _html_to_text(html):
+    p = _TextOnly()
+    try:
+        p.feed(html)
+    except Exception:
+        pass
+    text = re.sub(r"[ \t\xa0]+", " ", "".join(p.out))
+    text = re.sub(r"\n\s*\n+", "\n\n", text).strip()
+    return re.sub(r"\s+", " ", p.title).strip(), text
+
+
 @_cached_loader(dirs=lambda: [_THEORY_DIR])
 def load_theory_notes():
     """Load Theory Topics: every file under output_files/Theory MDs/ (any
     extension) rendered as markdown by the portal. Notes are organized into
     {Specialty}/{Subtopic}/ subfolders (see classify_theory.py); a sidecar
-    theory_notes_meta.json provides clean titles + taxonomy overrides."""
+    theory_notes_meta.json provides clean titles + taxonomy overrides.
+
+    An interactive topic is Name.html plus a generated Name.md sidecar
+    (acumen_core/html_to_md): one note, id = the .md filename, fmt="html",
+    html_rel = the .html path. The portal shows the HTML; every pipeline step
+    reads the .md. An .html with no sidecar yet is still listed (text fallback)."""
     notes = []
     base = os.path.join(OUTPUT_DIR, "Theory MDs")
     if not os.path.isdir(base):
@@ -197,15 +252,29 @@ def load_theory_notes():
         dirs[:] = [d for d in dirs if not d.startswith(".")]
         if root == base:
             fnames = [f for f in fnames if f != "theory_notes_meta.json"]
+        stems = {os.path.splitext(f)[0] for f in fnames if not f.lower().endswith(_HTML_EXT)}
         for fn in sorted(fnames):
             path = os.path.join(root, fn)
             if not os.path.isfile(path):
                 continue
+            is_html = fn.lower().endswith(_HTML_EXT)
+            if is_html and os.path.splitext(fn)[0] in stems:
+                continue                      # paired with its .md sidecar: that row carries it
             try:
                 with open(path, "r", encoding="utf-8", errors="replace") as f:
                     md_in = f.read()
             except Exception:
                 continue
+            html_path, html_title = "", ""
+            if is_html:                       # orphan HTML (sidecar not generated yet)
+                html_path = path
+                html_title, md_in = _html_to_text(md_in)
+            else:
+                for ext in _HTML_EXT:
+                    cand = os.path.splitext(path)[0] + ext
+                    if os.path.isfile(cand):
+                        html_path = cand
+                        break
             rel = os.path.relpath(path, base)
             rel_slash = rel.replace(os.sep, "/")
             # The reserved BOOKS/ subfolder (chaptered books) is quarantined from
@@ -218,7 +287,7 @@ def load_theory_notes():
             system = m_entry.get("system") or (parts[0] if len(parts) > 1 else "General")
             subtopic = m_entry.get("subtopic") or (parts[1] if len(parts) > 1 else "General")
             # title: manifest > first heading (any level, after any leading img) > cleaned filename
-            title = m_entry.get("title") or ""
+            title = m_entry.get("title") or html_title or ""
             if not title:
                 body_head = md_in
                 if body_head.startswith("<img") and "\n" in body_head:
@@ -237,6 +306,8 @@ def load_theory_notes():
                 "subtopic": subtopic,
                 "rel": rel_slash,
                 "date_added": date_added,
+                "fmt": "html" if html_path else "md",
+                "html_rel": os.path.relpath(html_path, base).replace(os.sep, "/") if html_path else "",
             })
     notes.sort(key=lambda n: (n.get("system") or "", n.get("subtopic") or "", n["title"].lower()))
     return notes
