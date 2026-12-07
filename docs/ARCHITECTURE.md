@@ -24,7 +24,7 @@ A clinical-microlearning platform for critical care. Three cooperating programs 
 - **LLMs:** OpenRouter (default) and Google Gemini via `acumen_core/llm.py`; OpenAI-compatible direct calls via `execute_openai_compat`.
 - **Storage:** JSON files in git; Upstash REST KV (`acumen_core/kv.py`) with a local-file fallback.
 - **Hosting:** Vercel `@vercel/python` (`vercel.json` routes everything to `webapp_redefined.py`). `requirements.txt` is the slim portal set; `requirements-pipeline.txt` is the full set.
-- **Node:** `package.json` lists tailwind/puppeteer/@vercel/analytics; **no code in the repo imports them** (see risk R9).
+- **Node:** none. `package.json` and lockfiles were unused and moved to `archive/` (2026-12-07).
 
 ## 3. Runtime topology
 
@@ -112,7 +112,7 @@ Hard rules that exist because of how this is wired:
 | `mcqreport:{qid}:{userhash}` | `POST /api/redefined/mcqs/report` | one open report per user per question |
 | `admin:audit` | `redefined_ui._admin_audit` | last 200 admin edits |
 
-`data/auth_kv.json` is a stale committed dump of test accounts (see R5).
+`data/auth_kv.json` (stale test accounts) was moved to `archive/` and untracked (2026-12-07).
 
 ## 6. Request lifecycle (portal) **(verified)**
 
@@ -149,7 +149,7 @@ Hard rules that exist because of how this is wired:
 | Upstash Redis REST | `acumen_core/kv.py` | `KV_REST_API_URL`/`KV_URL`, `KV_REST_API_TOKEN`/`KV_TOKEN`, `KV_LOCAL=1` forces file |
 | Gmail SMTP + Google Sheets subscribers | `syncer.py` | credentials hard-coded in source (R1) |
 | GitHub / Vercel | `ingest_watcher.py`, console `PushWorker`, `syncer.py` | git remote `origin`; Vercel auto-deploys `main` |
-| Tesseract / poppler | `acumen_core/ocr.py`, `Dockerfile` | system packages |
+| Tesseract / poppler | `acumen_core/ocr.py` | system packages |
 
 ## 9. Concurrency and locking **(verified)**
 
@@ -163,8 +163,8 @@ Hard rules that exist because of how this is wired:
 
 - **Build:** none. Vercel installs `requirements.txt`; `.vercelignore` strips pipeline/console/data folders from the bundle.
 - **Deploy:** push to `main` ⇒ Vercel redeploy. Pipelines and the console are the normal pushers.
-- **Tests:** **none automated.** `scripts/test_auth.py` is a manual diagnostic that re-implements hashing inline and does not import the portal's auth code. No CI (`.github/` absent). Verification today = import the app and exercise endpoints (see CLAUDE.md "Verification").
-- **Container:** `Dockerfile` is stale (R2).
+- **Tests:** **none automated.** `scripts/test_auth.py` (archived 2026-12-07) only re-implemented hashing inline. No CI (`.github/` absent). Verification today = import the app and exercise endpoints (see CLAUDE.md "Verification").
+- **Container:** none; the stale `Dockerfile` was archived 2026-12-07.
 
 ## 11. Architectural risks
 
