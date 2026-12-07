@@ -43,6 +43,10 @@ DROP-FOLDER PIPELINE (theory notes -> flashcards, pearls, MCQs -> production)
      python ingest_watcher.py status            pending drops, failures, recent runs
      python ingest_watcher.py once --dry-run    show the plan, change nothing
      python ingest_watcher.py --no-push         process but never push (or INGEST_AUTO_PUSH=0)
+     Progress: every step prints [..] start, a heartbeat every 30 s while it runs, and [OK]/[X] with
+     its duration; the linker prints LINKING... (--verbose adds full step output).
+     After a successful push the dropped file (.md or .html) is deleted from DROP_FOLDER once the
+     placed copy is verified identical, tracked and pushed (INGEST_DELETE_SOURCE=0 keeps it).
   Edited file = same name, new content: derived content is regenerated in place.
   Failed steps are logged to master_error_list_*.txt + ingest.log, the source is
   copied to quarantine/{date}/errors/, and only the failed steps are retried.
