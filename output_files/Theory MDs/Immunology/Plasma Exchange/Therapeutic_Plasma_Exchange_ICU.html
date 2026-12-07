@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Therapeutic Plasma Exchange in the ICU — modalities, ASFA indications and safety</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🔁 Therapeutic Plasma Exchange in the ICU</h1>
+  <p>Critical care · mechanism, modalities, ASFA indications, replacement fluids, complications</p>
+  <div class="chips"><span>Mechanism</span><span>Modalities</span><span>ASFA categories</span><span>Replacement fluid</span><span>Complications</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#mech">1 Mechanism</a><a href="#mod">2 Modalities</a><a href="#ind">3 Indications</a><a href="#fluid">4 Fluids and dosing</a><a href="#safe">5 Safety</a><a href="#evid">6 Evidence</a><a href="#recall">7 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="mech">
+<h2><span class="num">1</span> Definition and mechanism</h2>
+<p><b>Therapeutic plasma exchange (PLEX or TPE)</b> removes the patient's plasma extracorporeally and replaces it with donor plasma or albumin.</p>
+<div class="grid g2">
+  <div class="card red"><h4>Removes</h4><ul><li>Autoantibodies, immune complexes</li><li>Cytokines, complement</li><li>Toxins and abnormal proteins (e.g. IgM in macroglobulinemia)</li><li>Free hemoglobin, ultra-large vWF multimers</li></ul></div>
+  <div class="card green"><h4>Replaces</h4><ul><li>Coagulation factors, albumin</li><li>ADAMTS13 (in TTP), depending on replacement fluid</li></ul></div>
+</div>
+<h3>Dose per session</h3>
+<div class="formula">Exchange volume = 1–1.5 × total plasma volume (TPV)</div>
+<div class="formula">TPV ≈ 40–45 mL/kg   (≈ 65 mL/kg × (1 − Hct))</div>
+<div class="call warn"><b>Correction:</b> the repository note writes TPV as 40 mL/kg × (1 − Hct), which double-counts the hematocrit. Plasma volume is about 40–45 mL/kg, or about 65 mL/kg of blood volume × (1 − Hct). Example: 70 kg, Hct 0.40 gives about 2.7–2.8 L.</div>
+</section>
+
+<section id="mod">
+<h2><span class="num">2</span> Modalities</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Modality</th><th>Principle</th><th>Pros</th><th>Cons</th><th>ICU use</th></tr>
+<tr><td>Centrifugal</td><td>Cells and plasma separated by density; plasma removed, cells returned</td><td>Efficient for large volumes; suits cellular disorders (RBC exchange in sickle cell); less anticoagulant</td><td>Needs apheresis machine; more hemodynamic shifts; costly</td><td>TTP, sickle crisis, high immunoglobulin load</td></tr>
+<tr><td>Membrane filtration</td><td>Plasma filtered across a membrane, as in dialysis</td><td>Runs on CRRT machines; better hemodynamic tolerance; widely available</td><td>Lower clearance of very large molecules; membrane clogging</td><td>Sepsis, ALF or ACLF, vasculitis, cytokine storm</td></tr>
+<tr><td>Selective adsorption</td><td>Column removes IgG or IgM</td><td>Selective; no plasma replacement; less transfusion risk</td><td>Limited availability; expensive</td><td>Refractory autoimmune disease, transplant rejection</td></tr>
+</table></div>
+<div class="call info"><b>Note:</b> most ICUs use membrane PLEX on the CRRT platform; centrifugal PLEX via the apheresis unit is used for TTP, sickle cell and neurological indications.</div>
+</section>
+
+<section id="ind">
+<h2><span class="num">3</span> Indications (ASFA classification)</h2>
+<p>ASFA categories: I first-line, II second-line or adjunct, III individualised decision, IV not effective. The repository note groups items loosely; the ASFA 2023 category is added where it differs.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Category</th><th>Conditions</th><th>Notes</th></tr>
+<tr class="grp"><td colspan="3">Category I: first-line</td></tr>
+<tr><td>TTP</td><td>Removes anti-ADAMTS13 antibody, replaces ADAMTS13</td><td>Daily until platelets normal and hemolysis resolved</td></tr>
+<tr><td>Guillain–Barré syndrome</td><td>Faster recovery, fewer ventilator days</td><td></td></tr>
+<tr><td>Myasthenic crisis</td><td>Severe bulbar or respiratory involvement; pre-op</td><td></td></tr>
+<tr><td>Hyperviscosity</td><td>E.g. Waldenström with IgM spike</td><td></td></tr>
+<tr><td>Acute liver failure</td><td>High-volume PLEX; bridge to transplant</td><td>Low-volume also reported with fewer complications</td></tr>
+<tr><td>ANCA vasculitis with DAH; anti-GBM disease</td><td>Severe pulmonary hemorrhage or renal involvement</td><td>Note groups these as Category II; ASFA lists DAH and dialysis-independent anti-GBM as I</td></tr>
+<tr class="grp"><td colspan="3">Category II: second-line or adjunct</td></tr>
+<tr><td>ANCA with severe RPGN</td><td>Creatinine ≥300 µmol/L or rapid decline</td><td>PEXIVAS: no overall mortality benefit</td></tr>
+<tr><td>NMO or steroid-refractory demyelination</td><td>Rescue for steroid-unresponsive relapse</td><td></td></tr>
+<tr><td>Catastrophic antiphospholipid syndrome</td><td></td><td></td></tr>
+<tr><td>Sickle cell, severe crisis with multiorgan failure</td><td>May avoid ECMO in selected cases</td><td>Note: grade 2B</td></tr>
+<tr class="grp"><td colspan="3">Category III–IV: rescue or experimental</td></tr>
+<tr><td>Septic shock with multiorgan failure</td><td>Observational data suggest benefit; RCTs mixed</td><td>Not for routine use</td></tr>
+<tr><td>ACLF</td><td>Meta-analysis: better 30-day, 90-day, 1-year survival</td><td>ASFA Category III</td></tr>
+<tr><td>Cytokine storm (HLH, severe SIRS)</td><td></td><td></td></tr>
+</table></div>
+<div class="call pearl"><b>Pearl:</b> TTP: thrombocytopenia plus microangiopathic hemolysis plus organ ischemia means start PLEX immediately. Do not wait for the ADAMTS13 level.</div>
+</section>
+
+<section id="fluid">
+<h2><span class="num">4</span> Replacement fluid and regimen</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Fluid</th><th>Contains</th><th>Use</th></tr>
+<tr><td>Fresh frozen plasma</td><td>Coagulation factors, ADAMTS13, complement</td><td>TTP (FFP or cryo-poor plasma), coagulopathy, ALF, bleeding risk</td></tr>
+<tr><td>5% albumin with saline</td><td>No coagulation factors</td><td>Most autoimmune and neurological indications</td></tr>
+<tr><td>Albumin plus plasma</td><td>Tailored</td><td>Vasculitis, ALF, complex cases</td></tr>
+</table></div>
+<div class="tw"><table class="wrap">
+<tr><th>Condition</th><th>Frequency and duration</th></tr>
+<tr><td>TTP</td><td>Daily until platelets &gt;150 × 10⁹/L for 2 days, LDH falling, no new schistocytes</td></tr>
+<tr><td>Severe DAH, anti-GBM</td><td>Daily until controlled</td></tr>
+<tr><td>GBS</td><td>5 exchanges, alternate days over 1–2 weeks</td></tr>
+<tr><td>Myasthenia</td><td>3–5 sessions</td></tr>
+<tr><td>ALF or ACLF</td><td>Protocol dependent, often 3–5 sessions</td></tr>
+</table></div>
+<div class="call info"><b>Added:</b> in TTP PLEX is combined with corticosteroids, rituximab and, where available, caplacizumab (HERCULES, NEJM 2019: faster platelet normalisation).</div>
+</section>
+
+<section id="safe">
+<h2><span class="num">5</span> Contraindications and complications</h2>
+<div class="grid g2">
+  <div class="card red"><h4>Cautions</h4><ul><li>Uncontrolled hemodynamic instability</li><li>Active uncontrolled sepsis (especially in ALF protocols)</li><li>Severe coagulopathy with active bleeding (careful FFP replacement)</li><li>Recent GI bleed; platelets &lt;20 × 10⁹/L without cover; no adequate access</li><li>Pregnancy is not a contraindication</li></ul></div>
+  <div class="card orange"><h4>Complications</h4><ul><li>Access: infection, thrombosis, bleeding, arterial puncture</li><li>Transfusion: TRALI, TACO, allergic reactions</li><li>Metabolic: citrate toxicity with hypocalcemia, hypokalemia, hypomagnesemia</li><li>Immunologic: loss of protective antibodies, infection</li><li>Hypotension during exchange</li></ul></div>
+</div>
+<div class="call warn"><b>Pitfall:</b> citrate toxicity (perioral tingling, QT prolongation, tetany). Give IV calcium gluconate during PLEX and monitor Ca²⁺, K⁺, Mg²⁺, coagulation and hemodynamics.</div>
+</section>
+
+<section id="evid">
+<h2><span class="num">6</span> Evidence</h2>
+<div class="grid g2">
+  <div class="trial"><span class="tag neutral">Neutral</span><div class="t">PEXIVAS</div><div class="meta">Walsh et al. · NEJM 2020 · severe ANCA vasculitis</div><div class="row">PLEX did not reduce death or ESKD; more serious infections at 1 year.</div><div class="take">Still considered for severe DAH or rapidly progressive renal failure in KDIGO 2024.</div></div>
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">ALF and ACLF meta-analyses</div><div class="meta">2023–2025 (repository note)</div><div class="row">Mortality RR about 0.70 at 30 days, 0.81 at 90 days, 0.85 at 1 year.</div><div class="take">Early PLEX improves native liver survival in ALF (INR ≥4 or encephalopathy).</div></div>
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">GBS and myasthenic crisis</div><div class="meta">Classic trials</div><div class="row">Faster recovery, less ventilation, better function.</div><div class="take">PLEX or IVIG are equivalent choices in GBS.</div></div>
+</div>
+<div class="call pearl"><b>Pearl:</b> Sepsis: avoid routine PLEX; consider only in trials or selected cytokine storm or TAMOF cases.</div>
+</section>
+
+<section id="recall">
+<h2><span class="num">7</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What is therapeutic plasma exchange?</summary><div class="a">Extracorporeal removal of plasma with replacement by donor plasma or albumin.</div></details>
+<details class="fc"><summary>What does PLEX remove?</summary><div class="a">Autoantibodies, immune complexes, cytokines, complement, toxins, abnormal proteins, free hemoglobin, ultra-large vWF multimers.</div></details>
+<details class="fc"><summary>Dose of one PLEX session?</summary><div class="a">1–1.5 × total plasma volume.</div></details>
+<details class="fc"><summary>Approximate plasma volume?</summary><div class="a">About 40–45 mL/kg (or about 65 mL/kg of blood volume × (1 − Hct)).</div></details>
+<details class="fc"><summary>Advantage of centrifugal PLEX?</summary><div class="a">Efficient large-volume exchange; suits cellular disorders; less anticoagulant.</div></details>
+<details class="fc"><summary>Advantage of membrane PLEX?</summary><div class="a">Runs on CRRT machines; better hemodynamic tolerance; widely available.</div></details>
+<details class="fc"><summary>Limit of membrane PLEX?</summary><div class="a">Lower clearance of very large molecules; membrane clogging.</div></details>
+<details class="fc"><summary>What is immunoadsorption?</summary><div class="a">Column removal of IgG or IgM without plasma replacement.</div></details>
+<details class="fc"><summary>Why PLEX in TTP?</summary><div class="a">Removes anti-ADAMTS13 antibody and replaces ADAMTS13.</div></details>
+<details class="fc"><summary>When to start PLEX in suspected TTP?</summary><div class="a">Immediately; do not wait for the ADAMTS13 level.</div></details>
+<details class="fc"><summary>Replacement fluid in TTP?</summary><div class="a">FFP (or cryo-poor plasma).</div></details>
+<details class="fc"><summary>End point of PLEX in TTP?</summary><div class="a">Platelets &gt;150 × 10⁹/L for 2 days, LDH down, no new schistocytes.</div></details>
+<details class="fc"><summary>Which neuromuscular emergencies are Category I?</summary><div class="a">Guillain–Barré syndrome and myasthenic crisis.</div></details>
+<details class="fc"><summary>Number of exchanges in GBS?</summary><div class="a">5 over 1–2 weeks.</div></details>
+<details class="fc"><summary>Sessions for myasthenic crisis?</summary><div class="a">3–5.</div></details>
+<details class="fc"><summary>Hyperviscosity example?</summary><div class="a">Waldenström macroglobulinemia with IgM spike.</div></details>
+<details class="fc"><summary>PLEX role in acute liver failure?</summary><div class="a">High-volume PLEX as first-line or bridge; improves native liver survival.</div></details>
+<details class="fc"><summary>Replacement fluid in ALF?</summary><div class="a">FFP for factor replacement.</div></details>
+<details class="fc"><summary>PEXIVAS result?</summary><div class="a">No reduction in death or ESKD with PLEX in ANCA vasculitis; more serious infections.</div></details>
+<details class="fc"><summary>When is PLEX still considered in ANCA vasculitis?</summary><div class="a">Severe DAH or rapidly progressive renal failure.</div></details>
+<details class="fc"><summary>ACLF meta-analysis mortality RRs?</summary><div class="a">About 0.70 (30 d), 0.81 (90 d), 0.85 (1 y).</div></details>
+<details class="fc"><summary>Role of PLEX in septic shock?</summary><div class="a">Not routine; observational benefit, RCTs mixed; selected TAMOF or cytokine storm only.</div></details>
+<details class="fc"><summary>Metabolic complications of PLEX?</summary><div class="a">Citrate hypocalcemia, hypokalemia, hypomagnesemia.</div></details>
+<details class="fc"><summary>Signs of citrate toxicity?</summary><div class="a">Perioral tingling, QT prolongation, tetany; treat with IV calcium.</div></details>
+<details class="fc"><summary>Transfusion complications?</summary><div class="a">TRALI, TACO, allergic reactions.</div></details>
+<details class="fc"><summary>Immunological complication?</summary><div class="a">Loss of protective antibodies, raising infection risk.</div></details>
+<details class="fc"><summary>Is pregnancy a contraindication?</summary><div class="a">No.</div></details>
+<details class="fc"><summary>Main cautions for starting PLEX?</summary><div class="a">Uncontrolled shock, active uncontrolled sepsis, severe coagulopathy with bleeding, no access.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: repository theory note; ASFA guidelines 2023; PEXIVAS (NEJM 2020); HERCULES (NEJM 2019) · Educational summary, verify against current local protocols.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+</body>
+</html>
