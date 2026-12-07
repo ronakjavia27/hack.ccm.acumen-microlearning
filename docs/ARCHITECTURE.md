@@ -89,6 +89,7 @@ Hard rules that exist because of how this is wired:
 | Path | Producer | Portal reader | Notes |
 |---|---|---|---|
 | `output_files/Theory MDs/{System}/{Subtopic}/*.md` + `theory_notes_meta.json` | `ingest_watcher` (place) → `classify_theory.py`; console Theory tab | `portal.loaders.load_theory_notes` | Note `id` = **file name only**; `rel` = path. `BOOKS/` skipped. |
+| `output_files/Theory MDs/{System}/{Subtopic}/Name.html` beside generated `Name.md` (interactive topic) | `ingest_watcher` (contract check `html_topic_check`, sidecar `html_to_md`); author skill `hackccm-html-topic` | `load_theory_notes` pairs them (`fmt:"html"`, `html_rel`); `/api/redefined/note` returns the HTML; SPA shows it in a sandboxed iframe | The `.md` sidecar is generated and never hand-edited; it feeds classify, flashcards, pearls, MCQs, linker, search and print. Table Expand viewer is portal-only (no server part). |
 | `output_files/flashcards/{System}/{Subtopic}.json` + `flashcards_index.json` | `flashcards.py`, `acumen_core.flashcards`, console | `load_flashcard_decks` (via `fc.load_flashcards_index`/`load_subtopic_file`) | Deck id = `System/Subtopic`; cards have UUID ids. |
 | `output_files/mcqs/{System}/{Subtopic}.json` | `mcq_generator.py`, console MCQ editor, hand-seeded | `redefined_ui._load_mcq_store` | `status: rejected` hidden; `origin: seed` preserved by generator. |
 | `pearls.json` | `generator.py` (Pass 2), `theory_pearls.py`, console, `maintainer.py` | `load_pearls` | Backfills `system` from `sent_summaries.json`. |
@@ -121,7 +122,8 @@ Hard rules that exist because of how this is wired:
 3. Heavy bodies are lazy: `/api/redefined/note`, `/guideline`, `/mcqs?ids=` (returns full questions **with answers**), `/pearls/all` (cached in IndexedDB keyed by `pearl_ver`), legacy `/api/trial/{slug}`, `/api/condensed-trial/{system}/{name}`.
 4. All progress is computed **client-side** and synced with a debounced `PATCH /api/redefined/progress` (1.2 s, `keepalive` on `pagehide`). The server stores whatever fits the size caps; it does not recompute scores.
 5. Every 200 GET passes `_RevalidateMiddleware` (weak ETag, `private, no-cache`, `Vary: Cookie`; 304 on match).
-6. Loader results are cached per process by `_cached_loader`; on Vercel they never refresh until redeploy, locally they refresh on mtime/size change. Cached objects are shared — never mutate them.
+6. HTML topics: the SPA fetches the note (`html` field), builds `srcdoc` with an injected bridge and renders it in `<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox">` (no `allow-same-origin`); the frame posts height, headings and anchor clicks to the portal with a per-mount token, and the portal posts the theme back. The Expand viewer (`#tblView`, `<iframe sandbox="">`) re-parses the stored HTML with `DOMParser`. Cards and Topics are URL-driven by `spec`; Serendipity seen sets live in `localStorage` only (per user, per device).
+7. Loader results are cached per process by `_cached_loader`; on Vercel they never refresh until redeploy, locally they refresh on mtime/size change. Cached objects are shared — never mutate them.
 
 ## 7. Calculation / business-logic engines
 

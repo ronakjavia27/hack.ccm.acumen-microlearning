@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-07 · baseline audit · branch `ccr-ded7e660-c5d5mj` (not pushed)_
+_Last updated: 2026-12-07 · docs synced after HTML topics, table viewer, Serendipity and specialty-first landings (on `main`)_
 
 ## Snapshot
 
@@ -8,7 +8,8 @@ _Last updated: 2026-12-07 · baseline audit · branch `ccr-ded7e660-c5d5mj` (not
 |---|---|
 | Production | Vercel, deploys from `main`; entrypoint `webapp_redefined.py` |
 | Content (counted on disk and via the local bootstrap smoke test) | 284 summaries/guidelines · 3,242 pearls · 72 theory notes served by the portal loader (bootstrap) · 10 flashcard decks · 130 flashcards · 201 MCQs (all hand-seeded, `origin:"seed"`) |
-| Latest content/UI work | MCQ seeding + option-length gate (Dec 2026), pearl browser cache, skeuomorphic flashcards + activity monitor (see `git log`) |
+| Latest content/UI work | Interactive HTML topics + table viewer, Serendipity (pearls, cards), specialty-first Cards/Topics (2026-12-07); MCQ seeding + option-length gate, pearl browser cache, skeuomorphic flashcards + activity monitor (see `git log`) |
+| Theory notes (measured 2026-12-07 via `load_theory_notes`) | 20 served by the loader, 12 of them interactive HTML (`fmt:"html"`); the earlier "72" figure in this file was not reproduced by this run; difference not investigated (see uncertainty 3) |
 | Automated tests / CI | **none** |
 | Docs | `AGENTS.md` (reference), `docs/*` (architecture, features, dependency map, changelog), `.claude/skills/*` (workflows) |
 
@@ -49,6 +50,9 @@ Ranked by impact. Every item was verified in code on 2026-12-07 unless marked.
 | R12 | Med | Doc/config drift: `AGENTS.md` and `FILE_INDEX.txt` list scripts that do not exist (`esbicm_parser.py`, `condense_trials.py`, `build_trials_organsystem.py`, `generate_preview.py`, `scrape_foundational_trials.py`, …) so **trial data has no producer in the repo**; `config.py` points at missing `trial_condensation_prompt.md` / `specialties.txt`; `webapp_redefined.py` docstring promises a `/classic` route that does not exist; production domain is `hackccm.vercel.app` in code (`PRODUCTION_DOMAIN`) but `hack-ccm-acumen-microlearning.vercel.app` in AGENTS.md; `.env.example` omits `OAUTH_CLIENT_ID/SECRET`, `KV_*`, `CONSOLE_TOKEN`, `MCQ_DIR`, `THEORY_PROCESSED_DIR`, `LINKING_LLM_MODEL`. | see FEATURES.md §E |
 | R13 | Med | Two independent git pushers: the console `PushWorker` runs `git push origin HEAD` (whatever branch is checked out) and `ingest_watcher` runs `git push origin HEAD:main`; no mutual lock beyond retry on `index.lock`. | `dashboard/storage.py:~272`, `ingest_watcher.py:342-380` |
 | R14 | Low-Med | Hidden couplings: `mcq_generator` imports the whole portal app to read notes; `theory_pearls` imports `generator`; `ingest_watcher` and console `theory.py` call other pipelines via CLI flags (an untyped API); streak is computed in local time in JS but UTC in `redefined_admin_user`; four separate atomic-JSON writers; the theory taxonomy rule is duplicated in `portal/loaders.py` and `dashboard/modules/theory.py`. | DEPENDENCY_MAP §1-2 |
+| R15 | Low-Med | HTML topics: the table viewer's full-screen landscape on phones relies on `requestFullscreen` + `screen.orientation.lock`, which was only tested in desktop Chromium emulation; the CSS-rotate fallback is the verified path. The table index sent by the frame must match document order in the stored HTML (re-parsed with DOMParser). | `portal_static/redefined.js` `openTableView`, `tvLayout`; `docs/CHANGELOG.md` 2026-12-07 |
+| R16 | Low | HTML topic authoring depends on the pipeline PC having `beautifulsoup4` (`requirements-pipeline.txt`); without it the watcher cannot convert and the file fails its place step. The generated `.md` sidecar is overwritten on re-ingest, so manual sidecar edits are lost (console refuses them). Contract limits (400 KB, no external resources) are enforced only by the watcher and `scripts/validate_topic_html.py`, not by the portal. | `ingest_watcher.py`, `acumen_core/html_to_md.py`, `dashboard/modules/theory.py` |
+| R17 | Low | Serendipity seen sets are per device in `localStorage` (not in KV): a new device or cleared storage starts over, and they are not visible to the admin Users page. Regenerated pearl ids / card uuids leave stale entries (harmless). Cards/Topics landings now open on specialty tiles, so saved habits and links without `spec` change behaviour; deep links with `spec` work. | `portal_static/redefined.js` (`sgKey`, `cardsSpec`, `VIEWS.topics`) |
 
 ## Areas where mapping is still uncertain
 
