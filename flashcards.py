@@ -47,7 +47,7 @@ MAX_RAW_CARDS = 60
 def add_provider_args(parser):
     provider = parser.add_mutually_exclusive_group()
     provider.add_argument("--llm", choices=["openrouter", "gemini"],
-                          help="LLM provider (default: openrouter)")
+                          help="LLM provider (default: PIPELINE_LLM from .env, else openrouter)")
     provider.add_argument("--openrouter", action="store_true", help="Use OpenRouter (same as --llm openrouter)")
     provider.add_argument("--gemini", action="store_true", help="Use Google Gemini (same as --llm gemini)")
     parser.add_argument("--api-key", help="Override API key for an OpenAI-compatible endpoint")
@@ -60,7 +60,10 @@ def resolve_llm(args):
         return args.llm
     if args.gemini:
         return "gemini"
-    return "openrouter"
+    if getattr(args, "openrouter", False):
+        return "openrouter"
+    from acumen_core.config import PIPELINE_LLM
+    return PIPELINE_LLM
 
 
 def canonical_systems(specialty):
@@ -316,6 +319,7 @@ def cmd_theory(args):
             failed += 1
         time.sleep(0.3)
     print(f"Done: {done} processed, {skipped} skipped, {failed} failed.")
+    return 1 if failed else 0
 
 
 def cmd_tag(args):
@@ -462,6 +466,8 @@ def main():
         args.func = cmd_generate
         args.command = "generate"
     args.llm = resolve_llm(args)
+    import acumen_core.config as _cfg
+    _cfg.PIPELINE_LLM = args.llm          # single source of truth for the per-task profile
 
     if args.as_is:
         if not args.file:
@@ -482,7 +488,7 @@ def main():
             print("[X] No flashcard LLM key set. Add FLASHCARD_LLM_API_KEY/OPENROUTER_API_KEY to .env or pass --api-key.")
             sys.exit(1)
 
-    args.func(args)
+    sys.exit(args.func(args) or 0)
 
 
 if __name__ == "__main__":

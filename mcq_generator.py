@@ -201,15 +201,19 @@ def collect(args):
 # ---------------------------------------------------------------------------
 
 def call_llm(args, user_content):
-    if args.api_key or args.model or args.llm != "gemini":
-        return execute_openai_compat(
-            SYSTEM_PROMPT, user_content,
-            api_key=args.api_key or FLASHCARD_LLM_API_KEY_(),
-            model=args.model or FLASHCARD_LLM_MODEL_(),
-            base_url=args.base_url or FLASHCARD_LLM_BASE_URL_(),
-            temperature=TEMPERATURE_MCQ, max_tokens=MAX_TOKENS_MCQ, json_mode=True,
-        )
-    return execute_with_gemini(SYSTEM_PROMPT, user_content, "mcq")
+    """Default: the 'mcqs' task of the chosen provider profile. Explicit
+    --api-key/--model/--base-url go straight to that OpenAI-compatible endpoint."""
+    if not (args.api_key or args.model or args.base_url):
+        from acumen_core import llm_profiles as lp
+        return lp.llm_call("mcqs", SYSTEM_PROMPT, user_content, prov=args.llm, json_mode=True,
+                           temperature=TEMPERATURE_MCQ, max_tokens=MAX_TOKENS_MCQ)
+    return execute_openai_compat(
+        SYSTEM_PROMPT, user_content,
+        api_key=args.api_key or FLASHCARD_LLM_API_KEY_(),
+        model=args.model or FLASHCARD_LLM_MODEL_(),
+        base_url=args.base_url or FLASHCARD_LLM_BASE_URL_(),
+        temperature=TEMPERATURE_MCQ, max_tokens=MAX_TOKENS_MCQ, json_mode=True,
+    )
 
 
 def FLASHCARD_LLM_API_KEY_():
@@ -341,6 +345,7 @@ def process(src, args, ledger):
     seen = {norm_stem(q.get("stem", "")) for q in store["questions"]}
 
     made = []
+    llm_errors = 0
     for i, chunk in enumerate(chunks, 1):
         user = (f"Write {per_chunk} questions.\nTOPIC: {src['system']} > {src['subtopic']} > {src['title']}\n\n"
                 f"SOURCE ({src['kind']}, part {i}/{len(chunks)}):\n{chunk}")
@@ -348,6 +353,7 @@ def process(src, args, ledger):
             res = call_llm(args, user)
         except Exception as e:  # network / quota / parse — keep going with other sources
             print(f"   LLM error: {e}")
+            llm_errors += 1
             continue
         items = res.get("questions") if isinstance(res, dict) else res
         too_long = []
@@ -372,6 +378,8 @@ def process(src, args, ledger):
     made = made[: args.per_source]
     if not made:
         print("   no valid questions")
+        if llm_errors:
+            args._failures = getattr(args, "_failures", 0) + 1     # every LLM call failed: report a failure
         return 0
     store["questions"].extend(made)
     write_store(store)
@@ -398,7 +406,9 @@ def cmd_generate(args):
     total = 0
     for s in srcs:
         total += process(s, args, ledger)
-    print(f"Done. {total} new questions.")
+    failures = getattr(args, "_failures", 0)
+    print(f"Done. {total} new questions." + (f" {failures} source(s) failed." if failures else ""))
+    return 1 if failures else 0
 
 
 def cmd_status(args):
@@ -433,7 +443,7 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="Preview only: no API calls, no writes")
     p.add_argument("--verbose", action="store_true")
     prov = p.add_mutually_exclusive_group()
-    prov.add_argument("--llm", choices=["openrouter", "gemini"], default="openrouter")
+    prov.add_argument("--llm", choices=["openrouter", "gemini"], default=_cfg.PIPELINE_LLM)
     prov.add_argument("--gemini", action="store_true", help="Same as --llm gemini")
     p.add_argument("--api-key", help="Direct OpenAI-compatible API key")
     p.add_argument("--model", help="Model name override")
@@ -441,8 +451,9 @@ def main():
     args = p.parse_args()
     if args.gemini:
         args.llm = "gemini"
+    _cfg.PIPELINE_LLM = args.llm
     args.per_source = max(1, args.per_source)
-    (cmd_status if args.command == "status" else cmd_generate)(args)
+    return (cmd_status if args.command == "status" else cmd_generate)(args) or 0
 
 
 if __name__ == "__main__":

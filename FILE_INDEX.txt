@@ -285,6 +285,11 @@ web_app2.py
     endpoints. Reads from JSON data sources.
   - Usage: uvicorn web_app2:app
 
+acumen_core/llm_profiles.py
+  - Purpose: PIPELINE_LLM provider switch (openrouter|gemini) + one model per task
+    (summary, pearls, flashcards, fronts, mcqs, classify, linking, subtopic);
+    llm_call(), preflight(), auth/quota error detection.
+
 acumen_core/html_to_md.py
   - Purpose: Local HTML -> markdown converter for interactive HTML topics (writes the
     generated .md sidecar every pipeline step reads). python -m acumen_core.html_to_md --file X.html | --all

@@ -27,6 +27,7 @@ from datetime import datetime
 from openai import OpenAI
 
 from acumen_core.config import OPENROUTER_API_KEY, OPENROUTER_BASE_URL
+from acumen_core import config as _cfg, llm_profiles as lp
 from acumen_core.flashcards import normalize_subtopic
 
 THEORY_DIR = os.path.join("output_files", "Theory MDs")
@@ -83,7 +84,9 @@ def _extract_json(raw):
         raise
 
 
-def classify_batch(client, model, notes):
+def classify_batch(client, model, notes, provider=None):
+    """One LLM call per batch. `client` is only used for an explicit --api-key/--base-url
+    override; otherwise the call goes through the provider profile (task 'classify')."""
     lines = []
     for n in notes:
         stem = os.path.splitext(n["name"])[0]
@@ -92,24 +95,29 @@ def classify_batch(client, model, notes):
     last_error = None
     for attempt in range(MAX_RETRIES):
         try:
-            resp = client.chat.completions.create(
-                model=model,
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": user_content},
-                ],
-                temperature=0.2,
-                max_tokens=4000,
-                response_format={"type": "json_object"},
-            )
-            content = resp.choices[0].message.content or ""
-            data = _extract_json(content)
+            if client is not None:
+                resp = client.chat.completions.create(
+                    model=model,
+                    messages=[
+                        {"role": "system", "content": SYSTEM_PROMPT},
+                        {"role": "user", "content": user_content},
+                    ],
+                    temperature=0.2,
+                    max_tokens=4000,
+                    response_format={"type": "json_object"},
+                )
+                data = _extract_json(resp.choices[0].message.content or "")
+            else:
+                data = lp.llm_call("classify", SYSTEM_PROMPT, user_content, prov=provider,
+                                   json_mode=True, temperature=0.2, max_tokens=4000, model=model)
             if not isinstance(data.get("notes"), list):
                 raise ValueError("Missing 'notes' array")
             return data["notes"]
         except Exception as e:
             last_error = e
             print("    [X] classify attempt {} failed: {}".format(attempt + 1, e))
+            if lp.is_hard_auth_error(e):
+                break                      # a bad/unfunded key will not fix itself: fail fast, no retry loop
             if attempt < MAX_RETRIES - 1:
                 time.sleep(3 * (attempt + 1))
     raise last_error or RuntimeError("Classification exhausted")
@@ -202,10 +210,15 @@ def main():
     ap.add_argument("--max", type=int, default=0, help="cap at N notes (0 = unlimited)")
     ap.add_argument("--file", default="", help="only process one file name")
     ap.add_argument("--force", action="store_true", help="re-process even if already indexed")
-    ap.add_argument("--llm", default=DEFAULT_MODEL, help="OpenRouter model (default: gpt-oss-120b)")
+    ap.add_argument("--provider", choices=["openrouter", "gemini"], default=None,
+                    help="LLM provider (default: PIPELINE_LLM from .env)")
+    ap.add_argument("--llm", default=None, help="model override (default: the provider profile's 'classify' model)")
     ap.add_argument("--api-key", default="", help="override API key")
     ap.add_argument("--base-url", default="", help="override base URL")
     args = ap.parse_args()
+    args.provider = lp.provider(args.provider)
+    _cfg.PIPELINE_LLM = args.provider
+    args.llm = args.llm or lp.model_for("classify", args.provider)
 
     if not os.path.isdir(THEORY_DIR):
         print("[X] Theory directory not found: {}".format(THEORY_DIR))
@@ -256,9 +269,9 @@ def main():
             print("[~] No unprocessed flat notes found. Use --force to re-run.")
         return
 
-    print("Found {} note(s) to classify ({})".format(len(flat), args.llm))
+    print("Found {} note(s) to classify ({} / {})".format(len(flat), args.provider, args.llm))
     client = None
-    if not args.dry_run:
+    if not args.dry_run and (args.api_key or args.base_url):
         client = _client(args.api_key, args.base_url)
 
     results = []
@@ -271,7 +284,7 @@ def main():
                                 "specialty": "General", "subtopic": "General"})
             continue
         try:
-            batch_results = classify_batch(client, args.llm, batch)
+            batch_results = classify_batch(client, args.llm, batch, provider=args.provider)
             results.extend(batch_results)
         except Exception as e:
             print("    [X] Batch failed: {}".format(e))
