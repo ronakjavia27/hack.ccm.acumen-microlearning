@@ -3,7 +3,7 @@
 /* =========================================================== core */
 var D=null, BM={items:{},folders:{}}, PR={cards:{},mcq:{},notes:{},activity:{},last:{}};
 var S={view:'today', params:{}, topics:{spec:'',q:''}, topic:null, cards:{session:null}, mcq:{run:null, cfg:{spec:'',topic:'',n:10,mode:'tutor',filter:'all'}},
-       pearls:{mode:'grid',q:'',system:'',subtopic:'',page:1,items:[],total:0,pages:1,recall:false,qf:null},
+       pearls:{mode:'grid',q:'',system:'',subtopic:'',page:1,items:[],total:0,pages:1,qf:null},
        gl:{q:'',spec:''}, lib:{spec:'',type:'',q:'',sort:'new',limit:40}, trials:{src:'esbicm',q:'',spec:'',res:'',limit:40}};
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -186,26 +186,34 @@ function mcqAccuracyText(){var t=mcqTotals();return t.n?Math.round(t.c/t.n*100)+
 ACT.daily=function(){if(!D.mcqs.length){go('mcq');return}startMcq(pickMcqs({spec:'',topic:'',n:10,filter:'unseen'}),'tutor')};
 
 /* ---------------- Topics ---------------- */
+function sysTile(s,specs,sp){var n=specs[s],read=D.notes.filter(function(x){return x.system===s&&PR.notes[x.id]&&PR.notes[x.id].r}).length;
+  return '<button class="sys" style="--c:'+color(s)+'" data-go="topics" data-pspec="'+esc(s)+'"><span class="hd"><span class="sw"></span>'+esc(s)+'</span>'+
+   '<span class="nums"><span><b>'+n+'</b> topic'+(n===1?'':'s')+'</span><span><b>'+read+'</b> read</span>'+(sp.cards[s]?'<span><b>'+sp.cards[s]+'</b> cards</span>':'')+(sp.mcq[s]?'<span><b>'+sp.mcq[s]+'</b> MCQs</span>':'')+'</span>'+
+   '<span class="bar" title="'+read+' of '+n+' read"><i class="b1" style="width:'+(read/n*100)+'%"></i></span></button>'}
 VIEWS.topics=function(){
-  var T=S.topics;if(S.params&&S.params.spec!=null){T.spec=S.params.spec;S.params={}}
+  var T=S.topics;S.params={};
   if(!T.view){try{T.view=localStorage.getItem('hc2-tview')}catch(e){}if(['list','outline','tiles'].indexOf(T.view)<0)T.view='list';T.status='all';T.sort='sub';T.open={}}
-  var specs=count(D.notes,'system'),base=D.notes.filter(function(n){return !T.spec||n.system===T.spec}),sc={all:base.length,new:0,prog:0,read:0};
+  var specs=count(D.notes,'system'),u=new URL(location);T.spec=u.searchParams.get('v')==='topics'?(u.searchParams.get('spec')||''):'';if(T.spec&&!specs[T.spec])T.spec='';
+  if(!T.spec){var sp=specSummary();
+    return '<span class="eyebrow">Study</span><h1 class="pt">Theory topics</h1><p class="psub">'+D.notes.length+' structured notes, each linked to its own flashcards, MCQs, pearls and guidelines. Pick a specialty to start reading.</p>'+
+     '<div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search all topics" value="'+esc(T.q)+'" aria-label="Search topics"></label></div>'+
+     '<div class="sysgrid" id="tsys"'+(norm(T.q)?' hidden':'')+'>'+keysBy(specs).map(function(s){return sysTile(s,specs,sp)}).join('')+'</div><p class="count-line" id="tcount"></p><div id="tlist"></div>'}
+  var base=D.notes.filter(function(n){return n.system===T.spec}),sc={all:base.length,new:0,prog:0,read:0};
   base.forEach(function(n){sc[tstat(n)]++});
   var views=[['list','i-list','List'],['outline','i-outline','Outline'],['tiles','i-grid','Tiles']],stats=[['all','All'],['new','Unread'],['prog','In progress'],['read','Read']];
   var extra=T.view==='list'?'<span class="push not-m"><label class="muted" for="tsort" style="font-size:13px">Sort</label><select class="sel" id="tsort"><option value="sub">Subtopic</option><option value="az">A–Z</option><option value="short">Shortest first</option><option value="long">Longest first</option></select></span>':
     T.view==='outline'?'<span class="push"><button class="btn sm" data-act="tExpand">Expand all</button><button class="btn sm" data-act="tCollapse">Collapse all</button></span>':'';
-  return '<span class="eyebrow">Study</span><h1 class="pt">Theory topics</h1><p class="psub not-m">'+D.notes.length+' structured notes, each linked to its own flashcards, MCQs, pearls and guidelines. Read first, then practise.</p>'+
+  return '<div class="crumbs"><button data-go="topics">Topics</button>›<span>'+esc(T.spec)+'</span></div><h1 class="pt">'+esc(T.spec)+'</h1><p class="psub not-m">'+base.length+' topic'+(base.length===1?'':'s')+' · '+sc.read+' read. Choose a layout and start reading.</p>'+
     '<div class="topics"><nav class="tree" aria-label="Specialties"><div class="rail-label" style="padding-top:0">Specialty</div>'+
-    '<button data-tspec="" aria-pressed="'+(!T.spec)+'">All topics<span class="c">'+D.notes.length+'</span></button>'+
-    keysBy(specs).map(function(s){return '<button data-tspec="'+esc(s)+'" aria-pressed="'+(T.spec===s)+'"><span class="dot" style="--c:'+color(s)+'"></span>'+esc(s)+'<span class="c">'+specs[s]+'</span></button>'}).join('')+
-    '</nav><div><div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search topics" value="'+esc(T.q)+'" aria-label="Search topics"></label>'+
+    '<button data-go="topics" aria-pressed="false">‹ All specialties<span class="c">'+D.notes.length+'</span></button>'+
+    keysBy(specs).map(function(s){return '<button data-go="topics" data-pspec="'+esc(s)+'" aria-pressed="'+(T.spec===s)+'"><span class="dot" style="--c:'+color(s)+'"></span>'+esc(s)+'<span class="c">'+specs[s]+'</span></button>'}).join('')+
+    '</nav><div><div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search in '+esc(T.spec)+'" value="'+esc(T.q)+'" aria-label="Search topics"></label>'+
     '<div class="m2"><select class="sel" id="tspecm" aria-label="Specialty"><option value="">All specialties</option>'+keysBy(specs).map(function(s){return '<option value="'+esc(s)+'"'+(T.spec===s?' selected':'')+'>'+esc(s)+' ('+specs[s]+')</option>'}).join('')+'</select><select class="sel" id="tstm" aria-label="Reading status">'+stats.map(function(x){return '<option value="'+x[0]+'"'+(T.status===x[0]?' selected':'')+'>'+x[1]+' ('+sc[x[0]]+')</option>'}).join('')+'</select></div>'+
     '<div class="seg" role="group" aria-label="Layout">'+views.map(function(v){return '<button data-tvw="'+v[0]+'" aria-pressed="'+(T.view===v[0])+'">'+ic(v[1])+v[2]+'</button>'}).join('')+'</div></div>'+
     '<div class="tbar2"><div class="chips not-m" role="group" aria-label="Reading status">'+stats.map(function(x){return '<button class="chip" data-tst="'+x[0]+'" aria-pressed="'+(T.status===x[0])+'">'+x[1]+' <span class="mono" style="opacity:.6;font-size:12px">'+sc[x[0]]+'</span></button>'}).join('')+'</div>'+extra+'</div>'+
     '<p class="count-line" id="tcount"></p><div id="tlist"></div></div></div>'};
 AFTER.topics=function(){var T=S.topics;
-  $$('[data-tspec]').forEach(function(b){b.onclick=function(){T.spec=b.dataset.tspec;render()}});
-  var sm=$('#tspecm');if(sm)sm.onchange=function(){T.spec=sm.value;render()};
+  var sm=$('#tspecm');if(sm)sm.onchange=function(){go('topics',sm.value?{spec:sm.value}:null)};
   var st=$('#tstm');if(st)st.onchange=function(){T.status=st.value;render()};
   $$('[data-tvw]').forEach(function(b){b.onclick=function(){T.view=b.dataset.tvw;try{localStorage.setItem('hc2-tview',T.view)}catch(e){}render()}});
   $$('[data-tst]').forEach(function(b){b.onclick=function(){T.status=b.dataset.tst;render()}});
@@ -229,13 +237,15 @@ function trowHTML(n,sub,tip){var dk=decksFor(n),mq=mcqsFor(n),cards=dk.reduce(fu
     '<span class="sub"'+(tip?' title="'+esc(tip)+'"':'')+'>'+(sub?'<span class="dot" style="--c:'+color(n.system)+'"></span><span class="t">'+esc(sub)+'</span>':'')+'</span>'+
     '<span class="n">'+(cards?cards+' cards':'–')+'</span><span class="n">'+(mq.length?mq.length+' MCQs':'–')+'</span><span class="n">'+readMins(n)+' min</span></button>'}
 function tlist(){
-  var T=S.topics,q=norm(T.q),el=$('#tlist'),rows=D.notes.filter(function(n){return (!T.spec||n.system===T.spec)&&(T.status==='all'||tstat(n)===T.status)&&(!q||q.split(' ').every(function(w){return norm(n.title+' '+n.subtopic+' '+n.system).indexOf(w)>-1}))});
+  var T=S.topics,q=norm(T.q),el=$('#tlist'),land=!T.spec;
+  if(land){var ts=$('#tsys');if(ts)ts.hidden=!!q;if(!q){el.innerHTML='';$('#tcount').textContent='';return}}
+  var view=land?'list':T.view,rows=D.notes.filter(function(n){return (!T.spec||n.system===T.spec)&&(land||T.status==='all'||tstat(n)===T.status)&&(!q||q.split(' ').every(function(w){return norm(n.title+' '+n.subtopic+' '+n.system).indexOf(w)>-1}))});
   $('#tcount').textContent=rows.length+' topic'+(rows.length===1?'':'s');
   if(!rows.length){el.innerHTML='<div class="card empty">No topics match.</div>';return}
   var html='';
-  if(T.view==='list'){
+  if(view==='list'){
     html='<div class="card list">'+rows.slice().sort(TSORT[T.sort]||TSORT.sub).map(function(n){return trowHTML(n,n.subtopic,n.system+' · '+n.subtopic)}).join('')+'</div>'}
-  else if(T.view==='outline'){
+  else if(view==='outline'){
     var by={};rows.forEach(function(n){var k=T.spec?n.subtopic:n.system;(by[k]=by[k]||[]).push(n)});
     var force=!!(T.spec||q),ln=PR.last&&PR.last.note;
     html=Object.keys(by).sort().map(function(k){var ns=by[k].sort(TSORT.az),def=force||ns.some(function(n){return n.id===ln}),open=T.open[k]!==undefined?T.open[k]:def,read=ns.filter(function(n){return tstat(n)==='read'}).length;
@@ -370,29 +380,39 @@ ACT.studyDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.d
 ACT.topicMcq=function(){startMcq(shuffle(mcqsFor(S.topic.note)).slice(0,20).map(function(q){return q.id}),'tutor')};
 
 /* ---------------- Flashcards ---------------- */
+function cardsSpec(){var u=new URL(location);return u.searchParams.get('v')==='cards'?(u.searchParams.get('spec')||''):''}
+function specDeckStats(decks){var o={due:0,neu:0,learned:0,mast:0,total:0,decks:decks.length};decks.forEach(function(d){var s=deckStats(d);o.due+=s.due;o.neu+=s.neu;o.learned+=s.learned;o.mast+=s.mast;o.total+=s.total});return o}
 VIEWS.cards=function(){
   var C=S.cards;if(C.session)return C.session.done?cardSummary():cardStudy();
-  var due=totalDue(),neu=totalNew();
-  var h='<span class="eyebrow">Study</span><h1 class="pt">Flashcards</h1><p class="psub">Spaced repetition: rate each card honestly and it returns just before you would forget it.</p>'+
-   '<div class="card banner"><div><span class="eyebrow">Due today</span><div class="big">'+due+'</div></div><div class="muted" style="flex:1;min-width:200px">'+(due?'Cards scheduled for review across all decks.':'All caught up on reviews.')+(neu?' '+neu+' new cards waiting.':'')+'</div>'+
-   '<button class="btn primary" data-act="reviewAll"'+(due+neu?'':' disabled')+'>'+ic('i-cards')+(due?'Review '+due+' due':'Learn 20 new cards')+'</button></div><div class="deckgrid">';
-  D.decks.forEach(function(d){var st=deckStats(d);
-    h+='<div class="card deck">'+(st.due?'<span class="tag acc due-b">'+st.due+' due</span>':'')+pill(d.specialty)+'<h3>'+esc(d.title)+'</h3>'+
-     '<div class="stats"><span><b>'+st.total+'</b> cards</span><span><b>'+st.learned+'</b> learned</span><span><b>'+st.mast+'</b> mastered</span></div>'+
-     '<div class="bar" title="'+st.mast+' mastered, '+st.learned+' learned"><i class="b1" style="width:'+(st.mast/st.total*100)+'%"></i><i class="b2" style="width:'+((st.learned-st.mast)/st.total*100)+'%"></i></div>'+
-     '<div class="btns"><button class="btn primary sm" data-act="studyDeck" data-deck="'+esc(d.id)+'">'+(st.due?'Review '+st.due:'Study')+'</button><button class="btn sm" data-act="browseDeck" data-deck="'+esc(d.id)+'">Browse all</button></div></div>'});
+  var spec=cardsSpec(),decks=D.decks.filter(function(d){return !spec||d.specialty===spec});if(spec&&!decks.length){spec='';decks=D.decks}
+  var st=specDeckStats(decks),due=st.due,neu=st.neu,
+  head=spec?'<div class="crumbs"><button data-go="cards">Flashcards</button>›<span>'+esc(spec)+'</span></div><h1 class="pt">'+esc(spec)+'</h1><p class="psub">'+decks.length+' deck'+(decks.length===1?'':'s')+' · '+st.total+' cards. Pick a subtopic to study.</p>':
+   '<span class="eyebrow">Study</span><h1 class="pt">Flashcards</h1><p class="psub">Spaced repetition: rate each card honestly and it returns just before you would forget it. Pick a specialty to see its decks.</p>',
+  h=head+'<div class="card banner"><div><span class="eyebrow">Due today'+(spec?' · '+esc(spec):'')+'</span><div class="big">'+due+'</div></div><div class="muted" style="flex:1;min-width:200px">'+(due?'Cards scheduled for review '+(spec?'in this specialty.':'across all decks.'):'All caught up on reviews.')+(neu?' '+neu+' new cards waiting.':'')+'</div>'+
+   '<button class="btn primary" data-act="reviewAll"'+(due+neu?'':' disabled')+'>'+ic('i-cards')+(due?'Review '+due+' due':'Learn 20 new cards')+'</button><button class="btn" data-act="sgCards" data-sys="'+esc(spec)+'">'+ic('i-shuffle')+'Serendipity</button></div>';
+  if(!spec){var by={},cnt={};D.decks.forEach(function(d){(by[d.specialty]=by[d.specialty]||[]).push(d);cnt[d.specialty]=(cnt[d.specialty]||0)+d.cards.length});
+    return h+'<div class="sysgrid">'+keysBy(cnt).map(function(s){var t=specDeckStats(by[s]);
+      return '<button class="sys" style="--c:'+color(s)+'" data-go="cards" data-pspec="'+esc(s)+'">'+(t.due?'<span class="tag acc due-b">'+t.due+' due</span>':'')+'<span class="hd"><span class="sw"></span>'+esc(s)+'</span>'+
+       '<span class="nums"><span><b>'+t.decks+'</b> deck'+(t.decks===1?'':'s')+'</span><span><b>'+t.total+'</b> cards</span><span><b>'+t.mast+'</b> mastered</span></span>'+
+       '<span class="bar" title="'+t.mast+' mastered, '+t.learned+' learned of '+t.total+'"><i class="b1" style="width:'+(t.mast/t.total*100)+'%"></i><i class="b2" style="width:'+((t.learned-t.mast)/t.total*100)+'%"></i></span></button>'}).join('')+'</div>'}
+  h+='<div class="deckgrid">';
+  decks.forEach(function(d){var s=deckStats(d);
+    h+='<div class="card deck">'+(s.due?'<span class="tag acc due-b">'+s.due+' due</span>':'')+'<h3>'+esc(d.title)+'</h3>'+
+     '<div class="stats"><span><b>'+s.total+'</b> cards</span><span><b>'+s.learned+'</b> learned</span><span><b>'+s.mast+'</b> mastered</span></div>'+
+     '<div class="bar" title="'+s.mast+' mastered, '+s.learned+' learned"><i class="b1" style="width:'+(s.mast/s.total*100)+'%"></i><i class="b2" style="width:'+((s.learned-s.mast)/s.total*100)+'%"></i></div>'+
+     '<div class="btns"><button class="btn primary sm" data-act="studyDeck" data-deck="'+esc(d.id)+'">'+(s.due?'Review '+s.due:'Study')+'</button><button class="btn sm" data-act="browseDeck" data-deck="'+esc(d.id)+'">Browse all</button></div></div>'});
   return h+'</div>'};
 function startCards(decks,mode){
   var q=[],newq=[];decks.forEach(function(d){if(!d)return;d.cards.forEach(function(c){var it={deck:d,card:c};if(mode==='browse')q.push(it);else if(isDue(c.id))q.push(it);else if(!cardState(c.id))newq.push(it)})});
   if(mode==='due')q=shuffle(q);else if(mode!=='browse')q=shuffle(q).concat(newq.slice(0,Math.max(0,20-Math.min(q.length,20))));
   if(!q.length){toast('Nothing due right now');return}
   closeReader();S.cards.session={mode:mode,queue:q,i:0,flipped:false,done:false,stats:{1:0,2:0,3:0,4:0},n:0};
-  if(S.view==='topic')saveReading();S.view='cards';S.params={};setURL('cards');renderNav();render();window.scrollTo(0,0)}
-ACT.reviewAll=function(){startCards(D.decks,'review')};
+  if(S.view==='topic')saveReading();var sp=cardsSpec();S.view='cards';S.params={};setURL('cards',sp?{spec:sp}:null);renderNav();render();window.scrollTo(0,0)}
+ACT.reviewAll=function(){var sp=cardsSpec();startCards(sp?D.decks.filter(function(d){return d.specialty===sp}):D.decks,'review')};
 ACT.browseDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'browse')};
 function cardStudy(){var Sx=S.cards.session,it=Sx.queue[Sx.i],c=it.card,d=it.deck,st=cardState(c.id),bm='flashcard:'+c.id,on=!!BM.items[bm];
   var left=Sx.queue.length-Sx.i-1,stk=left>=2?' s2':left===1?' s1':'';
-  var h='<div class="study"><div class="study-head"><button class="btn sm" data-act="endCards">'+ic('i-left')+(Sx.digest?'Digest':'Decks')+'</button><div><span class="eyebrow">'+esc(d.specialty)+(Sx.mode==='browse'?' · browse':' · review')+'</span><div class="serif" style="font-size:20px;font-weight:600">'+esc(d.title)+'</div></div>'+
+  var h='<div class="study"><div class="study-head"><button class="btn sm" data-act="endCards">'+ic('i-left')+(Sx.digest?'Digest':'Decks')+'</button><div><span class="eyebrow">'+esc(d.specialty)+(Sx.sg?' · serendipity':Sx.mode==='browse'?' · browse':' · review')+'</span><div class="serif" style="font-size:20px;font-weight:600">'+esc(d.title)+'</div></div>'+
    '<span class="mono muted" style="margin-left:auto;white-space:nowrap">'+(Sx.i+1)+' / '+Sx.queue.length+'</span><button class="save'+(on?' on':'')+'" data-bm="'+esc(bm)+'" data-meta="'+esc(JSON.stringify({kind:'flashcard',title:c.front||d.title,system:d.specialty,type:'Flashcard',locator:{deck:d.id,card:c.id}}))+'" aria-label="Save card">'+ic(on?'i-bmf':'i-bm')+'</button></div>'+
    '<div class="progress" role="progressbar" aria-valuenow="'+Sx.i+'" aria-valuemax="'+Sx.queue.length+'"><i style="width:'+(Sx.i/Sx.queue.length*100)+'%"></i></div>'+
    '<div class="deckstack'+stk+'"><div class="flip'+(Sx.flipped?' on':'')+'" id="flip" role="button" tabindex="0" aria-label="Flip card"><div class="flip-in">'+
@@ -405,13 +425,13 @@ function cardStudy(){var Sx=S.cards.session,it=Sx.queue[Sx.i],c=it.card,d=it.dec
 function cardSummary(){var Sx=S.cards.session,s=Sx.stats,td=totalDue();
   return '<div class="study"><div class="card summary"><span class="eyebrow">Session complete</span><div class="big">'+Sx.n+'</div><div class="muted">cards '+(Sx.mode==='browse'?'browsed':'reviewed')+'</div>'+
    (Sx.mode==='browse'?'':'<div class="kgrid"><div><b style="color:var(--bad)">'+s[1]+'</b><span>Again</span></div><div><b style="color:var(--warn)">'+s[2]+'</b><span>Hard</span></div><div><b style="color:var(--ok)">'+s[3]+'</b><span>Good</span></div><div><b style="color:var(--info)">'+s[4]+'</b><span>Easy</span></div></div>')+
-   '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">'+(Sx.digest?'<button class="btn primary" data-act="endCards">Back to digest</button>':'<button class="btn" data-act="endCards">Back to decks</button>'+(td?'<button class="btn primary" data-act="reviewAll">Review '+td+' more due</button>':'<button class="btn primary" data-go="mcq">Try some MCQs</button>'))+'</div></div></div>'}
+   '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">'+(Sx.sg?'<button class="btn" data-act="endCards">Back to decks</button><button class="btn primary" data-act="sgAgainC">'+ic('i-shuffle')+'Another round</button><button class="btn" data-act="sgChangeC">Change</button><button class="btn" data-act="sgResetNow" data-k="c" data-sys="'+esc(Sx.sg.system||'')+'">Reset seen</button>':Sx.digest?'<button class="btn primary" data-act="endCards">Back to digest</button>':'<button class="btn" data-act="endCards">Back to decks</button>'+(td?'<button class="btn primary" data-act="reviewAll">Review '+td+' more due</button>':'<button class="btn primary" data-go="mcq">Try some MCQs</button>'))+'</div></div></div>'}
 AFTER.cards=function(){var f=$('#flip');if(f){f.onclick=function(){ACT.flip()};mathify(f)}};
 ACT.flip=function(){var Sx=S.cards.session;if(!Sx||Sx.done)return;if(Sx.mode==='browse'){Sx.flipped=!Sx.flipped;$('#flip').classList.toggle('on',Sx.flipped);return}Sx.flipped=!Sx.flipped;render()};
 ACT.rate=function(b){var Sx=S.cards.session,it=Sx.queue[Sx.i],q=typeof b==='number'?b:+b.dataset.q;queue('cards',it.card.id,sm2(cardState(it.card.id),q));Sx.stats[q]++;Sx.n++;bump(1);
   if(q===1&&Sx.queue.filter(function(x){return x.card.id===it.card.id}).length<3)Sx.queue.push(it);
   Sx.i++;Sx.flipped=false;if(Sx.i>=Sx.queue.length){Sx.done=true;if(Sx.digest)markDigest('cards')}render()};
-ACT.cnext=function(){var Sx=S.cards.session;Sx.i++;Sx.n++;Sx.flipped=false;if(Sx.i>=Sx.queue.length){Sx.done=true;bump(Sx.n)}render()};
+ACT.cnext=function(){var Sx=S.cards.session;if(Sx.sg)sgAdd('c',String(Sx.queue[Sx.i].card.id));Sx.i++;Sx.n++;Sx.flipped=false;if(Sx.i>=Sx.queue.length){Sx.done=true;bump(Sx.n)}render()};
 ACT.cprev=function(){var Sx=S.cards.session;if(Sx.i>0){Sx.i--;Sx.n=Math.max(0,Sx.n-1);Sx.flipped=false;render()}};
 ACT.endCards=function(){var dg=S.cards.session&&S.cards.session.digest;S.cards.session=null;if(dg){go('digest');return}renderNav();render()};
 
@@ -525,24 +545,77 @@ function pearlsApi(o){return pearlsReady().then(function(rows){
   var lim=Math.max(1,Math.min(+o.limit||36,200)),pg=Math.max(1,+o.page||1);
   return {pearls:out.slice((pg-1)*lim,pg*lim),total:out.length,pages:Math.max(1,Math.ceil(out.length/lim))}})}
 
+/* ---------------- Serendipity: random unseen pearls / cards; the seen list lives on this device ---------------- */
+var SG={sets:{}},SGD={kind:'p',n:10,system:'',confirm:false};
+function sgKey(k){return 'hc2-sg-'+k+'-'+hashStr(String((D.user&&D.user.email)||'').toLowerCase())}
+function sgSeen(k){if(!SG.sets[k]){var s={};try{(JSON.parse(localStorage.getItem(sgKey(k))||'[]')||[]).forEach(function(i){s[i]=1})}catch(e){}SG.sets[k]=s}return SG.sets[k]}
+function sgSave(k){try{localStorage.setItem(sgKey(k),JSON.stringify(Object.keys(sgSeen(k))))}catch(e){}}
+function sgAdd(k,id){var s=sgSeen(k);if(!s[id]){s[id]=1;sgSave(k)}}
+function sgReset(k,ids){if(!ids)SG.sets[k]={};else{var s=sgSeen(k);ids.forEach(function(i){delete s[i]})}sgSave(k)}
+function sgPool(kind){var o=[];if(kind==='p')(PEARLS||[]).forEach(function(p){o.push({id:String(p.id),system:p.system||'Other'})});
+  else D.decks.forEach(function(d){d.cards.forEach(function(c){o.push({id:String(c.id),system:d.specialty})})});return o}
+function sgCounts(kind){var pool=sgPool(kind),seen=sgSeen(kind),by={},tot={n:0,u:0};pool.forEach(function(x){var b=by[x.system]||(by[x.system]={n:0,u:0});b.n++;tot.n++;if(!seen[x.id]){b.u++;tot.u++}});return {by:by,tot:tot,pool:pool}}
+function sgScope(c){return SGD.system?(c.by[SGD.system]||{n:0,u:0}):c.tot}
+function sgBody(){var G=SGD,unit=G.kind==='p'?'pearls':'cards';
+  if(G.kind==='p'&&!PEARLS)return '<div class="sgd"><h3 class="sg-h">Serendipity</h3><p class="muted">Loading pearls…</p></div>';
+  var c=sgCounts(G.kind),sel=sgScope(c),specs=Object.keys(c.by).sort(function(a,b){return c.by[b].n-c.by[a].n||a.localeCompare(b)});
+  return '<div class="sgd"><h3 class="sg-h">Serendipity</h3><p class="muted" style="margin:0">A random handful of '+unit+' you have not seen yet. Whatever you see is remembered on this device, so the next round is fresh.</p>'+
+   '<div class="sg-l">How many '+unit+'?</div><div class="sg-n" role="group" aria-label="Number of '+unit+'">'+[5,10,20,30].map(function(n){return '<button class="chip" data-sgn="'+n+'" aria-pressed="'+(G.n===n)+'">'+n+'</button>'}).join('')+
+   '<input class="sg-in" id="sgN" type="number" min="1" max="50" inputmode="numeric" value="'+G.n+'" aria-label="Custom number"></div>'+
+   '<label class="sg-l" for="sgSys" style="display:block">Which specialty?</label><select class="sel" id="sgSys" style="width:100%"><option value="">All specialties ('+c.tot.u+' unread)</option>'+
+   specs.map(function(s){return '<option value="'+esc(s)+'"'+(G.system===s?' selected':'')+'>'+esc(s)+' ('+c.by[s].u+' unread)</option>'}).join('')+'</select>'+
+   '<p class="sg-st"><b>'+sel.u+'</b> of '+sel.n+' '+unit+' unread'+(sel.n-sel.u?' · '+(sel.n-sel.u)+' seen':'')+'</p>'+
+   (sel.u?'':'<p class="sg-warn">Everything here is seen. Reset to start over.</p>')+
+   (sel.n-sel.u?'<button class="btn sm" id="sgReset"'+(G.confirm?' style="color:var(--bad)"':'')+'>'+(G.confirm?'Tap again to reset':'Reset seen'+(G.system?' in '+esc(G.system):''))+'</button>':'')+'</div>'}
+function sgRefresh(){$('#modalBody').innerHTML=sgBody();sgBind()}
+function sgBind(){var b=$('#modalBody');
+  $$('[data-sgn]',b).forEach(function(x){x.onclick=function(){SGD.n=+x.dataset.sgn;SGD.confirm=false;sgRefresh()}});
+  var n=$('#sgN');if(n){n.oninput=function(){var v=Math.max(1,Math.min(50,parseInt(n.value,10)||1));SGD.n=v;$$('[data-sgn]',b).forEach(function(x){x.setAttribute('aria-pressed',String(+x.dataset.sgn===v))})};n.onchange=function(){n.value=SGD.n}}
+  var s=$('#sgSys');if(s)s.onchange=function(){SGD.system=s.value;SGD.confirm=false;sgRefresh()};
+  var r=$('#sgReset');if(r)r.onclick=function(){if(!SGD.confirm){SGD.confirm=true;sgRefresh();return}
+    var c=sgCounts(SGD.kind);sgReset(SGD.kind,SGD.system?c.pool.filter(function(x){return x.system===SGD.system}).map(function(x){return x.id}):null);SGD.confirm=false;sgRefresh();toast('Seen list reset')};
+  var go=$('#modalFoot .primary');if(go)go.disabled=!(SGD.kind==='p'&&!PEARLS?false:sgScope(sgCounts(SGD.kind)).u)}
+function openSerendipity(kind,preset){SGD.kind=kind;SGD.system=preset||'';SGD.confirm=false;modal(sgBody(),[['Cancel',''],['Go',function(){if(SGD.kind==='p')sgStartPearls();else sgStartCards()}]]);sgBind();
+  if(kind==='p'&&!PEARLS)pearlsReady().then(function(r){if(!$('#modal').classList.contains('on')||!$('#modalBody').querySelector('.sg-h'))return;if(r)sgRefresh();else $('#modalBody').innerHTML='<div class="sgd"><h3 class="sg-h">Serendipity</h3><p class="muted">Pearls are not available right now.</p></div>'})}
+function sgStartPearls(){var G=SGD;if(!PEARLS){toast('Pearls are still loading, try again');return}
+  var seen=sgSeen('p'),map={},ids=[];PEARLS.forEach(function(p){var id=String(p.id);map[id]=p;if((!G.system||(p.system||'Other')===G.system)&&!seen[id])ids.push(id)});
+  if(!ids.length){toast('Everything here is seen. Reset to start over.');openSerendipity('p',G.system);return}
+  var pick=shuffle(ids).slice(0,G.n);if(pick.length<G.n)toast('Only '+pick.length+' unseen left');
+  var P=S.pearls;P.mode='quick';P.system=G.system;P.subtopic='';P.q='';P.items=[];
+  P.qf={items:pick.map(function(i){return map[i]}),i:0,knew:0,again:0,sg:{n:G.n,system:G.system,count:pick.length}};
+  if(S.view==='pearls')render();else go('pearls')}
+function sgStartCards(){var G=SGD,c=sgCounts('c'),seen=sgSeen('c'),idx={};D.decks.forEach(function(d){d.cards.forEach(function(x){idx[String(x.id)]={deck:d,card:x}})});
+  var ids=c.pool.filter(function(x){return (!G.system||x.system===G.system)&&!seen[x.id]}).map(function(x){return x.id});
+  if(!ids.length){toast('Everything here is seen. Reset to start over.');openSerendipity('c',G.system);return}
+  var pick=shuffle(ids).slice(0,G.n);if(pick.length<G.n)toast('Only '+pick.length+' unseen left');
+  closeReader();if(S.view==='topic')saveReading();
+  S.cards.session={mode:'browse',queue:pick.map(function(i){return idx[i]}),i:0,flipped:false,done:false,stats:{1:0,2:0,3:0,4:0},n:0,sg:{n:G.n,system:G.system,count:pick.length}};
+  S.view='cards';S.params={};setURL('cards',G.system?{spec:G.system}:null);renderNav();render();window.scrollTo(0,0)}
+ACT.sgPearls=function(){openSerendipity('p',S.pearls.system)};
+ACT.sgCards=function(b){openSerendipity('c',b&&b.dataset.sys||'')};
+ACT.sgAgainP=function(){var g=S.pearls.qf.sg;SGD.kind='p';SGD.n=g.n;SGD.system=g.system;sgStartPearls()};
+ACT.sgChangeP=function(){var g=S.pearls.qf.sg;SGD.n=g.n;openSerendipity('p',g.system)};
+ACT.sgAgainC=function(){var g=S.cards.session.sg;SGD.kind='c';SGD.n=g.n;SGD.system=g.system;S.cards.session=null;sgStartCards()};
+ACT.sgChangeC=function(){var g=S.cards.session.sg;SGD.n=g.n;S.cards.session=null;render();openSerendipity('c',g.system)};
+ACT.sgResetNow=function(b){var k=b.dataset.k,sys=b.dataset.sys||'',u=k==='p'?'pearl':'card';
+  modal('<h3 style="margin-top:0">Reset seen '+u+'s?</h3><p>'+(sys?'Every '+u+' in '+esc(sys)+' becomes unread again.':'Every '+u+' becomes unread again.')+'</p>',[['Cancel',''],['Reset',function(){var c=sgCounts(k);sgReset(k,sys?c.pool.filter(function(x){return x.system===sys}).map(function(x){return x.id}):null);toast('Seen list reset');render()}]])};
+
 /* ---------------- Pearls ---------------- */
 VIEWS.pearls=function(){var P=S.pearls;if(S.params&&Object.keys(S.params).length){if(S.params.mode)P.mode=S.params.mode==='quick'?'quick':'grid';if(S.params.system!=null){P.system=S.params.system;P.subtopic=S.params.subtopic||'';P.items=[];P.qf=null}S.params={}}
   var tops=D.pearl_topics||{},sys={};Object.keys(tops).forEach(function(s){sys[s]=Object.keys(tops[s]).reduce(function(a,k){return a+tops[s][k]},0)});
-  var h='<span class="eyebrow">Study</span><h1 class="pt">Clinical pearls</h1><p class="psub">'+Number(D.pearl_count).toLocaleString()+' one-line takeaways. Quick-fire them like flashcards, or browse with recall mode.</p>'+
-   '<div class="toolbar"><div class="seg" role="group" aria-label="Mode"><button data-pm="quick" aria-pressed="'+(P.mode==='quick')+'">Quick-fire</button><button data-pm="grid" aria-pressed="'+(P.mode==='grid')+'">Browse</button></div>'+
+  var h='<span class="eyebrow">Study</span><h1 class="pt">Clinical pearls</h1><p class="psub">'+Number(D.pearl_count).toLocaleString()+' one-line takeaways. Quick-fire them, browse at leisure, or leave it to Serendipity. Pick your poison; every road ends a little smarter.</p>'+
+   '<div class="toolbar"><div class="seg" role="group" aria-label="Mode"><button data-pm="quick" aria-pressed="'+(P.mode==='quick')+'">Quick-fire</button><button data-pm="grid" aria-pressed="'+(P.mode==='grid')+'">Browse</button></div><button class="btn" data-act="sgPearls">'+ic('i-shuffle')+'Serendipity</button>'+
    '<select class="sel" id="pSys" aria-label="Specialty"><option value="">All specialties</option>'+keysBy(sys).map(function(s){return '<option value="'+esc(s)+'"'+(P.system===s?' selected':'')+'>'+esc(s)+' ('+sys[s]+')</option>'}).join('')+'</select>'+
    (P.system?'<select class="sel" id="pSub" aria-label="Subtopic"><option value="">All subtopics</option>'+keysBy(tops[P.system]||{}).map(function(s){return '<option value="'+esc(s)+'"'+(P.subtopic===s?' selected':'')+'>'+esc(trunc(s,40))+' ('+tops[P.system][s]+')</option>'}).join('')+'</select>':'')+
-   (P.mode==='grid'?'<label class="input">'+ic('i-search')+'<input id="pQ" placeholder="Search pearls" value="'+esc(P.q)+'" aria-label="Search pearls"></label><button class="btn'+(P.recall?' saved':'')+'" id="pRecall" aria-pressed="'+P.recall+'">'+ic('i-eye')+'Recall mode</button>':'')+'</div>';
+   (P.mode==='grid'?'<label class="input">'+ic('i-search')+'<input id="pQ" placeholder="Search pearls" value="'+esc(P.q)+'" aria-label="Search pearls"></label>':'')+'</div>';
   if(P.mode==='quick')return h+'<div id="qf" class="qf"><div class="card empty">Loading…</div></div>';
-  return h+'<p class="count-line" id="pCount"></p><div class="pearls'+(P.recall?' recall':'')+'" id="pGrid"></div><div style="display:flex;justify-content:center;padding:16px" id="pMore"></div>'};
+  return h+'<p class="count-line" id="pCount"></p><div class="pearls" id="pGrid"></div><div style="display:flex;justify-content:center;padding:16px" id="pMore"></div>'};
 AFTER.pearls=function(){var P=S.pearls,t=null;
   $$('[data-pm]').forEach(function(b){b.onclick=function(){P.mode=b.dataset.pm;render()}});
   $('#pSys').onchange=function(e){P.system=e.target.value;P.subtopic='';P.items=[];P.qf=null;render()};
   var sub=$('#pSub');if(sub)sub.onchange=function(e){P.subtopic=e.target.value;P.items=[];P.qf=null;render()};
   if(P.mode==='quick'){qfLoad();return}
   $('#pQ').addEventListener('input',function(e){clearTimeout(t);t=setTimeout(function(){P.q=e.target.value;loadPearls(true)},220)});
-  $('#pRecall').onclick=function(){P.recall=!P.recall;render()};
-  $('#pGrid').addEventListener('click',function(e){var p=e.target.closest('.pearl');if(p&&P.recall&&!e.target.closest('.save'))p.classList.toggle('revealed')});
   if(P.items.length)drawPearls();else loadPearls(true)};
 function loadPearls(reset){var P=S.pearls;if(reset){P.page=1;P.items=[];var g=$('#pGrid');if(g&&!PEARLS)g.innerHTML='<div class="card empty">Loading pearls…</div>'}pearlsApi({q:P.q,system:P.system,subtopic:P.subtopic,limit:36,page:P.page}).then(function(r){P.items=P.items.concat(r.pearls||[]);P.total=r.total||0;P.pages=r.pages||1;drawPearls()})}
 function pearlSave(p){var ref='pearl:'+p.id,on=!!BM.items[ref];return '<button class="save'+(on?' on':'')+'" data-bm="'+esc(ref)+'" data-meta="'+esc(JSON.stringify({kind:'pearl',title:trunc(p.pearl,600),system:p.system||'',type:p.type||'',locator:{file_name:p.file_name||'',subtopic:p.subtopic||''}}))+'" aria-label="Save pearl">'+ic(on?'i-bmf':'i-bm')+'</button>'}
@@ -552,13 +625,16 @@ function drawPearls(){var P=S.pearls;if(!$('#pGrid'))return;$('#pCount').textCon
 function qfLoad(){var P=S.pearls;if(P.qf&&P.qf.items.length){qfDraw();return}
   pearlsApi({q:P.q,system:P.system,subtopic:P.subtopic,limit:30,shuffle:1+Math.random()*1e6|0}).then(function(r){P.qf={items:r.pearls||[],i:0,knew:0,again:0};qfDraw()})}
 function qfDraw(){var Q=S.pearls.qf,el=$('#qf');if(!el||!Q)return;if(!Q.items.length){el.innerHTML='<div class="card empty">No pearls match.</div>';return}
+  if(Q.i>=Q.items.length&&Q.sg){var cn=sgCounts('p'),left=(Q.sg.system?(cn.by[Q.sg.system]||{u:0}):cn.tot).u;
+    el.innerHTML='<div class="card summary"><span class="eyebrow">Serendipity round complete</span><div class="big">'+Q.sg.count+'</div><div class="muted">pearls seen · '+Q.again+' to revisit · '+left+' unread left'+(Q.sg.system?' in '+esc(Q.sg.system):'')+'</div>'+
+     '<div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn primary" data-act="sgAgainP">'+ic('i-shuffle')+'Another round</button><button class="btn" data-act="sgChangeP">Change</button><button class="btn" data-act="sgResetNow" data-k="p" data-sys="'+esc(Q.sg.system||'')+'">Reset seen</button></div></div>';return}
   if(Q.i>=Q.items.length){el.innerHTML='<div class="card summary"><span class="eyebrow">Round complete</span><div class="big">'+Q.knew+'</div><div class="muted">pearls you already knew · '+Q.again+' to revisit</div><div style="margin-top:18px"><button class="btn primary" data-act="qfAgain">'+ic('i-shuffle')+'Another round</button></div></div>';return}
   var p=Q.items[Q.i];
   el.innerHTML='<div class="progress"><i style="width:'+(Q.i/Q.items.length*100)+'%"></i></div><div class="card"><div class="qfh">'+pill(p.system,p.subtopic&&p.subtopic!==p.system?trunc(p.subtopic,30):'')+pearlSave(p)+'</div>'+
    '<blockquote>'+mdi(p.pearl)+'</blockquote><div class="qfoot"><span class="src">'+esc(p.source_paper)+'</span><span class="qcount" aria-label="Pearl '+(Q.i+1)+' of '+Q.items.length+'">'+(Q.i+1)+' / '+Q.items.length+'</span></div></div>'+
-   '<div class="actions2"><button class="btn" data-act="qfNo" style="color:var(--bad)">'+ic('i-x')+'Didn’t know</button><button class="btn primary" data-act="qfYes">'+ic('i-check')+'Knew it</button></div><p class="keys" style="text-align:center"><span class="kbd">←</span> didn’t know · <span class="kbd">→</span> knew it</p>'}
-ACT.qfYes=function(){var Q=S.pearls.qf;Q.knew++;Q.i++;bump(1);qfDraw()};
-ACT.qfNo=function(){var Q=S.pearls.qf;Q.again++;Q.items.push(Q.items[Q.i]);Q.i++;bump(1);qfDraw()};
+   '<div class="actions2"><button class="btn" data-act="qfNo" style="color:var(--bad)">'+ic('i-x')+'Didn’t know</button><button class="btn primary" data-act="qfYes">'+ic('i-check')+'Knew it</button></div>'}
+ACT.qfYes=function(){var Q=S.pearls.qf;if(Q.sg)sgAdd('p',String(Q.items[Q.i].id));Q.knew++;Q.i++;bump(1);qfDraw()};
+ACT.qfNo=function(){var Q=S.pearls.qf;if(Q.sg)sgAdd('p',String(Q.items[Q.i].id));Q.again++;Q.items.push(Q.items[Q.i]);Q.i++;bump(1);qfDraw()};
 ACT.qfAgain=function(){S.pearls.qf=null;qfLoad()};
 
 /* ---------------- Guidelines ---------------- */
