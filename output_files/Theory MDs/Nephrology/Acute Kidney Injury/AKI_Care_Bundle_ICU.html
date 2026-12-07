@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKI Care Bundle for the ICU — KDIGO triggers, actions, RRT and referral</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🩺 AKI Care Bundle for the ICU</h1>
+  <p>Critical care nephrology · KDIGO triggers, first-hour actions, nephrotoxin review, RRT triggers and referral</p>
+  <div class="chips"><span>KDIGO staging</span><span>First hour</span><span>Fluids and MAP</span><span>Drug review</span><span>RRT timing</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#def">1 Definition</a><a href="#first">2 First hour</a><a href="#work">3 Work-up</a><a href="#hemo">4 Hemodynamics</a><a href="#drugs">5 Drugs</a><a href="#cause">6 Causes</a><a href="#rrt">7 RRT</a><a href="#refer">8 Referral</a><a href="#check">9 Checklist</a><a href="#recall">10 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="def">
+<h2><span class="num">1</span> Definition, rationale and staging</h2>
+<p>An AKI care bundle is a short set of evidence-based actions delivered together, every time, once AKI is detected. It targets early recognition, hemodynamic optimisation, nephrotoxin avoidance and timely escalation, and reduces variation in care. Reviews suggest bundles improve process measures and may reduce AKI progression, dialysis and mortality, but heterogeneity is high.</p>
+<h3>KDIGO definition (any one)</h3>
+<ul><li>Creatinine rise ≥26.5 µmol/L (0.3 mg/dL) within 48 h</li><li>Creatinine ≥1.5× baseline within 7 days</li><li>Urine output &lt;0.5 mL/kg/h for ≥6 h</li></ul>
+<div class="tw"><table class="wrap">
+<tr><th>Stage</th><th>Creatinine</th><th>Urine output</th></tr>
+<tr><td>1</td><td>1.5–1.9× baseline, or rise ≥26.5 µmol/L</td><td>&lt;0.5 mL/kg/h for 6–12 h</td></tr>
+<tr><td>2</td><td>2.0–2.9× baseline</td><td>&lt;0.5 mL/kg/h for ≥12 h</td></tr>
+<tr><td>3</td><td>≥3× baseline, or ≥354 µmol/L, or RRT started</td><td>&lt;0.3 mL/kg/h for ≥24 h, or anuria ≥12 h</td></tr>
+</table></div>
+<div class="call pearl"><b>Pearl:</b> In ICU, oliguria usually appears before the creatinine rises. Trigger the bundle on urine output criteria, do not wait for creatinine.</div>
+<p><b>Activate</b> on a lab alert (stage 1–3 flag), or clinical triggers: oliguria or anuria, rising creatinine trend, or high-risk context (sepsis, major surgery, contrast, nephrotoxins).</p>
+</section>
+
+<section id="first">
+<h2><span class="num">2</span> Immediate assessment (first 30–60 minutes)</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>ABCDE and scores</h4><ul><li>Airway, Breathing, Circulation, Disability, Exposure; NEWS2 or SOFA.</li><li>Document vitals, perfusion, capillary refill, mental state.</li></ul></div>
+  <div class="card red"><h4>Sepsis screen</h4><ul><li>Temperature, WBC, HR, RR, lactate, source search.</li><li>If suspected, start the sepsis bundle at the same time: cultures, lactate, broad-spectrum antibiotics, fluids, oxygen, urine output.</li></ul></div>
+  <div class="card blue"><h4>Volume status</h4><ul><li>Hypo-, eu- or hypervolemic from history, exam (JVP, edema, crackles) and dynamic indices (PLR, PPV, ultrasound).</li><li>Start a strict fluid balance chart.</li></ul></div>
+  <div class="card orange"><h4>Bladder and obstruction</h4><ul><li>Palpate for a distended bladder; bladder scan if retention suspected.</li><li>Catheterise if critical or retention confirmed; no routine catheters otherwise.</li></ul></div>
+</div>
+</section>
+
+<section id="work">
+<h2><span class="num">3</span> Initial investigations</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Domain</th><th>What to do</th></tr>
+<tr><td>Bloods</td><td>U&amp;E, creatinine, bicarbonate and chloride, FBC, CRP, LFT, bone profile, glucose, lactate. Blood gas if stage 3, severe acidosis, or K⁺ &gt;6.0 mmol/L.</td></tr>
+<tr><td>Urine</td><td>Dipstick with documentation; culture if infection suspected; protein:creatinine ratio if protein ≥1+ or intrinsic disease suspected.</td></tr>
+<tr><td>Imaging</td><td>Renal tract ultrasound immediately if urosepsis with suspected obstruction or high post-renal suspicion; within 24 h if no clear cause or no improvement. Consider non-contrast CT KUB if stones suspected and ultrasound is inconclusive.</td></tr>
+<tr><td>Selective renal screen</td><td>For hematuria, proteinuria, suspected GN, vasculitis, myeloma or systemic disease: ANA, ANCA, anti-GBM, C3/C4, immunoglobulins, serum free light chains, myeloma screen; CK if rhabdomyolysis.</td></tr>
+</table></div>
+</section>
+
+<section id="hemo">
+<h2><span class="num">4</span> Hemodynamics and fluids</h2>
+<div class="tw"><table class="wrap">
+<tr><th>State</th><th>Action</th></tr>
+<tr><td>Hypovolemic or hypotensive</td><td>Crystalloid bolus (e.g. 500 mL balanced crystalloid or 0.9% saline over &lt;15 min), then reassess; repeat by response and dynamic indices; avoid uncontrolled loading. Early vasopressor if fluid-refractory; MAP ≥65 mmHg, higher if chronic hypertension (individualise).</td></tr>
+<tr><td>Euvolemic</td><td>Maintain perfusion; avoid dehydration and overload; conservative fluids once shock resolves.</td></tr>
+<tr><td>Hypervolemic or pulmonary edema</td><td>Fluid restriction (often 1–1.5 L/24 h, individualised); loop diuretic if not anuric and no contraindication; watch response.</td></tr>
+<tr><td>Ongoing</td><td>Hourly urine output if unstable, at least 4-hourly otherwise; daily weight; reassess fluid status daily and with any change.</td></tr>
+</table></div>
+<div class="call warn"><b>Pitfall:</b> Fluid creep. After initial resuscitation move to a conservative strategy; cumulative positive balance independently predicts worse outcomes. Prolonged hypotension while chasing fluid worsens renal perfusion; start norepinephrine early when fluid-refractory.</div>
+<div class="call info"><b>Fluid type:</b> balanced crystalloid reduced major adverse kidney events at 30 days versus saline in SMART (Semler, NEJM 2018): 14.3% vs 15.4%.</div>
+</section>
+
+<section id="drugs">
+<h2><span class="num">5</span> Medication review and nephrotoxin avoidance</h2>
+<p>Do an immediate review and repeat it daily.</p>
+<div class="grid g2">
+  <div class="card red"><h4>Stop or hold</h4><ul><li>NSAIDs, ACE inhibitors, ARBs, direct renin inhibitors</li><li>Metformin if eGFR &lt;30 mL/min/1.73 m² or lactate raised or unstable</li><li>Consider holding SGLT2 inhibitors in acute illness</li></ul></div>
+  <div class="card blue"><h4>Dose-adjust</h4><ul><li>Antibiotics (vancomycin, aminoglycosides, beta-lactams), anticoagulants and DOACs, insulin, opioids, gabapentinoids</li><li>Involve pharmacy early; avoid under-dosing antibiotics (use extended or continuous infusions and TDM where available)</li></ul></div>
+  <div class="card orange"><h4>Avoid or minimise</h4><ul><li>Iodinated contrast: defer non-essential scans; lowest dose and hydration if essential</li><li>Aminoglycosides unless essential, with TDM</li><li>High-dose vancomycin without AUC monitoring</li></ul></div>
+  <div class="card green"><h4>Glucose</h4><ul><li>Avoid sustained glucose &gt;180 mg/dL; target 140–180 mg/dL in most ICU patients.</li></ul></div>
+</div>
+</section>
+
+<section id="cause">
+<h2><span class="num">6</span> Treat the cause and complications</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Problem</th><th>Management</th></tr>
+<tr><td>Sepsis</td><td>Source control, antibiotics, hemodynamic support.</td></tr>
+<tr><td>Obstruction</td><td>Prompt decompression (catheter, nephrostomy, stent); urgent urology or interventional radiology for pyonephrosis or septic obstruction.</td></tr>
+<tr><td>Rhabdomyolysis</td><td>Isotonic fluids; monitor CK, K⁺, Ca²⁺; alkalinisation only in select cases (limited evidence).</td></tr>
+<tr><td>GN, vasculitis, interstitial nephritis</td><td>Early nephrology; immunosuppression after work-up.</td></tr>
+<tr><td>Hyperkalemia</td><td>Protocol: IV calcium (stabilise), insulin-glucose, β-agonist, bicarbonate if acidotic (shift), diuretics, binders, dialysis (eliminate).</td></tr>
+<tr><td>Metabolic acidosis</td><td>Treat cause; bicarbonate for severe acidemia with hemodynamic compromise, knowing its limits.</td></tr>
+<tr><td>Overload refractory to diuretics</td><td>Early CRRT rather than prolonged diuretic trials in unstable patients.</td></tr>
+</table></div>
+</section>
+
+<section id="rrt">
+<h2><span class="num">7</span> RRT triggers and timing</h2>
+<p>Discuss urgently and consider RRT when any of these persist despite optimal medical therapy:</p>
+<ul><li>Refractory hyperkalemia (e.g. K⁺ &gt;6.5 mmol/L with ECG changes, or recurrent)</li><li>Severe metabolic acidosis (pH &lt;7.1–7.2) with hemodynamic instability</li><li>Fluid overload with hypoxemia or pulmonary edema unresponsive to diuretics</li><li>Uremic complications: encephalopathy, pericarditis, bleeding</li><li>Oliguria or anuria with rapid creatinine rise and no improvement</li></ul>
+<p>KDIGO advises deciding on clinical context, not arbitrary creatinine or urea cut-offs. Avoid pre-emptive dialysis in stable patients without clear indications, and do not delay it in unstable patients with uncontrolled acidosis or volume overload.</p>
+<div class="grid g2">
+  <div class="trial"><span class="tag neutral">Neutral</span><div class="t">STARRT-AKI</div><div class="meta">STARRT-AKI Investigators · NEJM 2020 · critically ill AKI</div><div class="row">Accelerated vs standard RRT initiation.</div><div class="row">90-day mortality 43.9% vs 43.7%; more RRT dependence at 90 days with accelerated (10.4% vs 6.0%).</div><div class="take">No benefit of early start without urgent indication.</div></div>
+  <div class="trial"><span class="tag mixed">Mixed</span><div class="t">ELAIN</div><div class="meta">Zarbock et al. · JAMA 2016 · single centre, surgical ICU</div><div class="row">Early (KDIGO stage 2 plus NGAL) vs delayed RRT.</div><div class="row">90-day mortality 39.3% vs 54.7%.</div><div class="take">Not reproduced in the larger multicentre trials.</div></div>
+</div>
+<div class="call warn"><b>Verify:</b> trial figures are quoted from memory of the published abstracts; confirm before citing.</div>
+</section>
+
+<section id="refer">
+<h2><span class="num">8</span> Escalation, referral and follow-up</h2>
+<div class="grid g2">
+  <div class="card purple"><h4>Monitoring and senior review</h4><ul><li>Daily U&amp;E, creatinine, bicarbonate until resolved; more often in stage 2–3 or unstable patients.</li><li>Senior (registrar or consultant) review for all stage 2–3 AKI or any red flags.</li><li>Critical care referral: instability, multiorgan failure, vasoactive need, severe acidosis, refractory hyperkalemia, pulmonary edema, anticipated RRT.</li></ul></div>
+  <div class="card teal"><h4>Nephrology referral (same day or within 12 h)</h4><ul><li>All stage 3 AKI</li><li>Suspected GN or vasculitis; rapidly worsening function; need for dialysis</li><li>Kidney transplant recipient with any AKI</li><li>Unexplained AKI with significant proteinuria or hematuria</li><li>Consider: recurrent AKI, AKI on advanced CKD, complex electrolyte or acid-base disorder</li></ul></div>
+  <div class="card orange"><h4>Urology or interventional</h4><ul><li>Obstruction not relieved by catheter</li><li>Suspected pyonephrosis</li><li>Stone disease needing urgent decompression</li></ul></div>
+  <div class="card green"><h4>Discharge and follow-up</h4><ul><li>Record AKI stage, cause, peak creatinine, dialysis need.</li><li>List drugs stopped and the plan to restart (ACEi/ARB, diuretics, metformin, SGLT2).</li><li>Repeat bloods and urine at 1–2 weeks, then 3 months; BP monitoring.</li><li>CKD surveillance and sick-day rules.</li></ul></div>
+</div>
+</section>
+
+<section id="check">
+<h2><span class="num">9</span> Checklist</h2>
+<div class="tw"><table class="wrap">
+<tr><th>When</th><th>Items</th></tr>
+<tr><td>Within 1 h</td><td>ABCDE and NEWS2/SOFA; sepsis screen; volume status and strict fluid chart; bladder palpation or scan; bloods; urinalysis; hold NSAIDs, ACEi/ARB, metformin, consider SGLT2; renal dose review with pharmacy.</td></tr>
+<tr><td>6–24 h</td><td>Renal tract ultrasound; targeted renal screen; optimise hemodynamics (fluids or vasopressor, diuretic or restriction); treat hyperkalemia, acidosis, pulmonary edema; senior review and referral.</td></tr>
+<tr><td>Daily</td><td>U&amp;E, creatinine, bicarbonate; medication review; fluid status, urine output and net balance; discharge follow-up plan.</td></tr>
+</table></div>
+<div class="call info"><b>Evidence anchors:</b> KDIGO AKI guideline 2012 (definition, staging, RRT principles), NICE CG169 (AKI), NHS Think Kidneys bundle. PrevAKI (Meersch et al., Intensive Care Med 2017) tested a KDIGO bundle in high-risk cardiac surgery guided by urinary TIMP-2×IGFBP7 and reduced AKI; confirm exact figures before citing.</div>
+</section>
+
+<section id="recall">
+<h2><span class="num">10</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What is an AKI care bundle?</summary><div class="a">A small set of high-impact interventions delivered together, every time, to all eligible patients once AKI is detected.</div></details>
+<details class="fc"><summary>KDIGO creatinine criteria for AKI?</summary><div class="a">Rise ≥26.5 µmol/L (0.3 mg/dL) within 48 h, or ≥1.5× baseline within 7 days.</div></details>
+<details class="fc"><summary>KDIGO urine output criterion for AKI?</summary><div class="a">&lt;0.5 mL/kg/h for ≥6 h.</div></details>
+<details class="fc"><summary>KDIGO stage 2 creatinine?</summary><div class="a">2.0–2.9× baseline.</div></details>
+<details class="fc"><summary>KDIGO stage 3 criteria?</summary><div class="a">≥3× baseline, ≥354 µmol/L, RRT started, urine &lt;0.3 mL/kg/h ≥24 h, or anuria ≥12 h.</div></details>
+<details class="fc"><summary>Which AKI sign often appears first in ICU?</summary><div class="a">Oliguria, before the creatinine rises.</div></details>
+<details class="fc"><summary>What do you start alongside the bundle if sepsis is suspected?</summary><div class="a">The sepsis bundle: cultures, lactate, antibiotics, fluids, oxygen, urine output.</div></details>
+<details class="fc"><summary>How is volume status assessed?</summary><div class="a">History, exam (JVP, edema, crackles) and dynamic indices (PLR, PPV, ultrasound).</div></details>
+<details class="fc"><summary>When catheterise in AKI?</summary><div class="a">If critically ill or retention confirmed; not routinely.</div></details>
+<details class="fc"><summary>Blood gas indications in AKI?</summary><div class="a">Stage 3, severe acidosis, or K⁺ &gt;6.0 mmol/L.</div></details>
+<details class="fc"><summary>When send urine protein:creatinine ratio?</summary><div class="a">Protein ≥1+ on dipstick or intrinsic renal disease suspected.</div></details>
+<details class="fc"><summary>Timing of renal ultrasound?</summary><div class="a">Immediately if obstruction or urosepsis suspected; within 24 h if no clear cause or no improvement.</div></details>
+<details class="fc"><summary>Typical hypovolemia bolus?</summary><div class="a">500 mL balanced crystalloid (or 0.9% saline) over &lt;15 min, then reassess.</div></details>
+<details class="fc"><summary>MAP target in AKI with shock?</summary><div class="a">≥65 mmHg, higher if chronic hypertension (individualised).</div></details>
+<details class="fc"><summary>Fluid restriction for overload?</summary><div class="a">Often 1–1.5 L/24 h, individualised, with loop diuretic if not anuric.</div></details>
+<details class="fc"><summary>Urine output monitoring frequency?</summary><div class="a">Hourly if unstable, at least 4-hourly otherwise.</div></details>
+<details class="fc"><summary>What is fluid creep?</summary><div class="a">Excess cumulative positive balance after resuscitation, linked to worse outcomes.</div></details>
+<details class="fc"><summary>Which drugs are held in AKI?</summary><div class="a">NSAIDs, ACEi, ARBs, direct renin inhibitors; metformin if eGFR &lt;30 or lactate high; consider SGLT2 inhibitors.</div></details>
+<details class="fc"><summary>ICU glucose target?</summary><div class="a">140–180 mg/dL; avoid sustained &gt;180.</div></details>
+<details class="fc"><summary>Contrast strategy in unstable AKI?</summary><div class="a">Defer non-essential; if essential use lowest dose and hydration, avoid other nephrotoxins.</div></details>
+<details class="fc"><summary>Treatment of post-renal AKI?</summary><div class="a">Prompt decompression (catheter, nephrostomy, stent).</div></details>
+<details class="fc"><summary>Hyperkalemia treatment categories?</summary><div class="a">Stabilise (IV calcium), shift (insulin-glucose, β-agonist, bicarbonate), eliminate (diuretics, binders, dialysis).</div></details>
+<details class="fc"><summary>RRT triggers?</summary><div class="a">Refractory hyperkalemia, pH &lt;7.1–7.2 with instability, fluid overload unresponsive to diuretics, uremic complications.</div></details>
+<details class="fc"><summary>Does KDIGO set creatinine or urea cut-offs for RRT?</summary><div class="a">No; decide on clinical context.</div></details>
+<details class="fc"><summary>STARRT-AKI result?</summary><div class="a">No mortality benefit from accelerated RRT (43.9% vs 43.7%) and more RRT dependence.</div></details>
+<details class="fc"><summary>ELAIN trial result?</summary><div class="a">Early RRT reduced 90-day mortality (39.3% vs 54.7%) in a single-centre surgical ICU.</div></details>
+<details class="fc"><summary>Who gets same-day nephrology referral?</summary><div class="a">Stage 3 AKI, suspected GN or vasculitis, worsening function, RRT need, transplant recipients, unexplained proteinuria or hematuria.</div></details>
+<details class="fc"><summary>Who needs ICU referral?</summary><div class="a">Instability, multiorgan failure, vasoactive support, severe acidosis, refractory hyperkalemia, pulmonary edema, anticipated RRT.</div></details>
+<details class="fc"><summary>Follow-up bloods after AKI?</summary><div class="a">At 1–2 weeks, then at 3 months, plus blood pressure monitoring.</div></details>
+<details class="fc"><summary>Why long-term CKD surveillance after AKI?</summary><div class="a">AKI is a strong risk factor for incident CKD and progression.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: KDIGO AKI 2012; NICE and NHS Think Kidneys AKI bundle; SMART, STARRT-AKI, ELAIN; repository theory note · Educational summary, verify against current local protocols.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+</body>
+</html>

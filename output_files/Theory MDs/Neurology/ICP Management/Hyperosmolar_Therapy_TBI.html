@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperosmolar Therapy in TBI — mannitol versus hypertonic saline</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🧂 Hyperosmolar Therapy in TBI</h1>
+  <p>Neurocritical care · mannitol versus hypertonic saline for raised ICP</p>
+  <div class="chips"><span>Mechanism</span><span>Hemodynamics and kidney</span><span>Efficacy</span><span>Dosing</span><span>Choosing the agent</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#mech">1 Mechanism</a><a href="#hemo">2 Hemodynamics</a><a href="#eff">3 Efficacy</a><a href="#dose">4 Dosing</a><a href="#adv">5 Adverse effects</a><a href="#choose">6 Choosing</a><a href="#recall">7 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="mech">
+<h2><span class="num">1</span> Overview and mechanism</h2>
+<p>Mannitol and hypertonic saline (HTS) are both first-line hyperosmolar agents for raised ICP in traumatic brain injury. Evidence shows comparable mortality and long-term neurological outcome, with HTS giving more sustained ICP reduction, better CPP and fewer treatment failures in several meta-analyses.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Feature</th><th>Mannitol</th><th>Hypertonic saline</th></tr>
+<tr><td>Mechanism</td><td>Osmotic diuretic: gradient across an intact BBB pulls water from the brain, then excreted in urine</td><td>Raises serum Na⁺ and osmolality, draws water out of the brain, and expands intravascular volume</td></tr>
+<tr><td>Onset / peak</td><td>10–20 min / 30–60 min</td><td>10–20 min / 30–60 min</td></tr>
+<tr><td>Duration</td><td>About 1.5–3 h</td><td>About 3–6 h</td></tr>
+<tr><td>Rheology</td><td>Lowers blood viscosity, improving microcirculation</td><td>Minimal rheologic effect</td></tr>
+<tr><td>BBB dependence</td><td>Needs a relatively intact BBB; may accumulate and cause rebound ICP if disrupted</td><td>Works with some BBB disruption; less rebound</td></tr>
+</table></div>
+</section>
+
+<section id="hemo">
+<h2><span class="num">2</span> Hemodynamic and renal effects</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Parameter</th><th>Mannitol</th><th>HTS</th></tr>
+<tr><td>Volume</td><td>Brief expansion, then diuresis and net depletion; hypovolemia and hypotension risk</td><td>Expands volume, improves preload and MAP; useful in hypotension</td></tr>
+<tr><td>BP</td><td>May fall</td><td>May rise</td></tr>
+<tr><td>CPP</td><td>Modest rise</td><td>Greater, more sustained rise (meta-analysis +5.5 to +9 mmHg at 30–120 min)</td></tr>
+<tr><td>Kidney</td><td>Osmotic nephrosis; AKI with cumulative dose, especially &gt;200 g/day or osmolality &gt;320 mOsm/kg</td><td>Safer for the kidney; hypernatremia risk</td></tr>
+<tr><td>Electrolytes</td><td>Dilutional hyponatremia, possible hyperkalemia</td><td>Hypernatremia, hyperchloremic acidosis with large volumes</td></tr>
+<tr><td>Monitoring target</td><td>Osmolality &lt;320 mOsm/kg</td><td>Na⁺ often 145–155 mEq/L; avoid acute &gt;160</td></tr>
+</table></div>
+</section>
+
+<section id="eff">
+<h2><span class="num">3</span> Efficacy and evidence</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Outcome</th><th>Finding (HTS vs mannitol)</th></tr>
+<tr><td>ICP at 30–60 min</td><td>No significant difference</td></tr>
+<tr><td>ICP at 90–120 min</td><td>Lower with HTS: MD −2.33 mmHg</td></tr>
+<tr><td>ICP treatment failure</td><td>Fewer with HTS: RR 0.39 (95% CI 0.18–0.81)</td></tr>
+<tr><td>Mortality</td><td>Trend to lower with HTS: RR 0.69 (0.45–1.04), P=0.08</td></tr>
+<tr><td>Favorable neurological outcome</td><td>No difference: RR 1.28 (0.86–1.90)</td></tr>
+<tr><td>ICU stay</td><td>About 1.2 days shorter with HTS (one analysis)</td></tr>
+<tr><td>Days with high ICP and low CPP</td><td>0.6 vs 2.4 days (observational cohort)</td></tr>
+</table></div>
+<div class="grid g2">
+  <div class="trial"><span class="tag mixed">Meta-analysis</span><div class="t">Burgess 2016</div><div class="meta">7 RCTs, 191 patients, severe TBI</div><div class="row">No mortality or neurological difference; HTS had fewer ICP treatment failures.</div></div>
+  <div class="trial"><span class="tag mixed">Meta-analysis</span><div class="t">Li 2019</div><div class="meta">12 RCTs, 464 patients</div><div class="row">HTS: lower late ICP, higher CPP, trend to lower mortality, no outcome difference.</div></div>
+  <div class="trial"><span class="tag neutral">Neutral</span><div class="t">Pediatric TBI cohort</div><div class="meta">JAMA Netw Open 2025 · 518 children</div><div class="row">No survival or functional difference; HTS better ICP and CPP reduction.</div></div>
+  <div class="trial"><span class="tag neutral">Ongoing</span><div class="t">SOS (Sugar or Salt)</div><div class="meta">UK multicentre RCT</div><div class="row">Equi-osmolar boluses; primary outcome GOSE at 6 months. Check whether results are published.</div></div>
+</div>
+<div class="call info"><b>Guideline:</b> Brain Trauma Foundation 4th edition finds insufficient evidence to prefer one agent; individualise. It uses an ICP treatment threshold of 22 mmHg. Prehospital HTS in TBI showed no outcome benefit (Bulger, JAMA 2010).</div>
+<div class="call pearl"><b>Pearl:</b> HTS gives better sustained ICP and CPP control, but no proven mortality or functional advantage.</div>
+</section>
+
+<section id="dose">
+<h2><span class="num">4</span> Dosing and monitoring</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Aspect</th><th>Mannitol</th><th>HTS</th></tr>
+<tr><td>Concentration</td><td>20% (200 mg/mL)</td><td>3%, 7.5%, 23.4%</td></tr>
+<tr><td>Bolus</td><td>0.25–1 g/kg IV over 10–20 min</td><td>3%: 2–5 mL/kg; 23.4%: 30 mL via central line</td></tr>
+<tr><td>Infusion</td><td>Not recommended</td><td>3% at 0.5–1 mL/kg/h for sustained control</td></tr>
+<tr><td>Monitor</td><td>Osmolality, creatinine, urine output, electrolytes</td><td>Na⁺, osmolality, volume, acid-base</td></tr>
+<tr><td>Limits</td><td>Avoid &gt;200 g/day or osmolality &gt;320 mOsm/kg</td><td>No strict limit; avoid Na⁺ &gt;160 mEq/L acutely</td></tr>
+<tr><td>Rebound</td><td>Higher</td><td>Lower</td></tr>
+</table></div>
+</section>
+
+<section id="adv">
+<h2><span class="num">5</span> Adverse effects and contraindications</h2>
+<div class="grid g2">
+  <div class="card orange"><h4>Mannitol</h4><ul><li>Hypovolemia and hypotension; dose-dependent AKI</li><li>Hyponatremia, hyperkalemia; rebound ICP</li><li>Contraindicated: severe renal failure, anuria, severe dehydration, osmolality &gt;320 mOsm/kg</li></ul></div>
+  <div class="card blue"><h4>Hypertonic saline</h4><ul><li>Hypernatremia, hyperchloremic acidosis, volume overload, pulmonary edema in heart failure</li><li>Osmotic demyelination with rapid Na⁺ rise: limit to ≤10–12 mEq/L per 24 h</li><li>Relative contraindications: severe hypernatremia, uncontrolled heart failure, severe acidosis</li></ul></div>
+</div>
+<div class="call warn"><b>Pitfall:</b> repeated mannitol without osmolality checks causes AKI and rebound ICP. Check osmolality every 6–12 h and keep it below 320 mOsm/kg. With HTS check Na⁺ every 4–6 h at first.</div>
+<div class="call info"><b>Added:</b> start HTS cautiously in a patient with chronic hyponatremia, where rapid correction raises demyelination risk.</div>
+</section>
+
+<section id="choose">
+<h2><span class="num">6</span> Choosing the agent</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Scenario</th><th>Preferred</th><th>Why</th></tr>
+<tr><td>Hypotension or instability</td><td>HTS</td><td>Expands volume, supports MAP and CPP</td></tr>
+<tr><td>Renal impairment or AKI risk</td><td>HTS</td><td>Mannitol is nephrotoxic at dose</td></tr>
+<tr><td>Refractory ICP after mannitol</td><td>HTS</td><td>Longer duration, works after mannitol failure</td></tr>
+<tr><td>Severe hypernatremia (Na⁺ &gt;155–160)</td><td>Mannitol</td><td>Avoids worsening hypernatremia</td></tr>
+<tr><td>Osmolality &gt;320 mOsm/kg</td><td>HTS</td><td>Mannitol contraindicated</td></tr>
+<tr><td>Sustained ICP control</td><td>HTS infusion</td><td>Stable effect</td></tr>
+<tr><td>Resource-limited setting</td><td>Mannitol</td><td>Cheap and universal; 23.4% is costly and a vesicant needing central access</td></tr>
+</table></div>
+<div class="call pearl"><b>Pearl:</b> in a hypotensive TBI patient choose HTS; a hypernatremic or hypertensive patient favours mannitol.</div>
+</section>
+
+<section id="recall">
+<h2><span class="num">7</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Mechanism of mannitol?</summary><div class="a">Osmotic diuretic; creates a gradient across an intact BBB and pulls water from the brain.</div></details>
+<details class="fc"><summary>Mechanism of HTS?</summary><div class="a">Raises serum Na⁺ and osmolality, draws brain water out, expands intravascular volume.</div></details>
+<details class="fc"><summary>Onset and peak of both agents?</summary><div class="a">Onset 10–20 min; peak 30–60 min.</div></details>
+<details class="fc"><summary>Duration of mannitol effect?</summary><div class="a">About 1.5–3 h.</div></details>
+<details class="fc"><summary>Duration of HTS effect?</summary><div class="a">About 3–6 h.</div></details>
+<details class="fc"><summary>Rheologic effect of mannitol?</summary><div class="a">Lowers blood viscosity and improves microcirculatory flow.</div></details>
+<details class="fc"><summary>Why can mannitol cause rebound ICP?</summary><div class="a">It can accumulate when the BBB is disrupted.</div></details>
+<details class="fc"><summary>Which agent expands intravascular volume?</summary><div class="a">HTS.</div></details>
+<details class="fc"><summary>CPP effect of HTS in meta-analysis?</summary><div class="a">+5.5 to +9 mmHg at 30–120 min.</div></details>
+<details class="fc"><summary>Mannitol osmolality limit?</summary><div class="a">Keep serum osmolality &lt;320 mOsm/kg.</div></details>
+<details class="fc"><summary>Mannitol daily dose limit?</summary><div class="a">Avoid &gt;200 g/day.</div></details>
+<details class="fc"><summary>Sodium target with HTS?</summary><div class="a">Often 145–155 mEq/L; avoid acute &gt;160.</div></details>
+<details class="fc"><summary>ICP reduction at 90–120 min, HTS vs mannitol?</summary><div class="a">HTS lower by 2.33 mmHg.</div></details>
+<details class="fc"><summary>ICP treatment failure RR with HTS?</summary><div class="a">0.39 (95% CI 0.18–0.81).</div></details>
+<details class="fc"><summary>Mortality with HTS vs mannitol?</summary><div class="a">Trend to lower (RR 0.69, P=0.08); not significant.</div></details>
+<details class="fc"><summary>Favorable outcome difference?</summary><div class="a">None (RR 1.28, 0.86–1.90).</div></details>
+<details class="fc"><summary>BTF 4th edition position?</summary><div class="a">Insufficient evidence to prefer one agent; individualise.</div></details>
+<details class="fc"><summary>ICP treatment threshold in BTF 4th edition?</summary><div class="a">22 mmHg.</div></details>
+<details class="fc"><summary>Mannitol bolus dose?</summary><div class="a">0.25–1 g/kg IV over 10–20 min.</div></details>
+<details class="fc"><summary>3% saline bolus and infusion?</summary><div class="a">2–5 mL/kg bolus; 0.5–1 mL/kg/h infusion.</div></details>
+<details class="fc"><summary>23.4% saline bolus and route?</summary><div class="a">30 mL via central line.</div></details>
+<details class="fc"><summary>Mannitol continuous infusion?</summary><div class="a">Not recommended.</div></details>
+<details class="fc"><summary>Maximum Na⁺ rise to avoid demyelination?</summary><div class="a">Limit to ≤10–12 mEq/L per 24 h.</div></details>
+<details class="fc"><summary>Preferred agent in hypotensive TBI?</summary><div class="a">HTS.</div></details>
+<details class="fc"><summary>Preferred agent with severe hypernatremia?</summary><div class="a">Mannitol.</div></details>
+<details class="fc"><summary>Preferred agent when osmolality &gt;320?</summary><div class="a">HTS.</div></details>
+<details class="fc"><summary>Preferred agent in resource-limited settings?</summary><div class="a">Mannitol (cheap, universal).</div></details>
+<details class="fc"><summary>Metabolic complication of large-volume HTS?</summary><div class="a">Hyperchloremic metabolic acidosis.</div></details>
+<details class="fc"><summary>Which agent has dose-dependent AKI?</summary><div class="a">Mannitol.</div></details>
+<details class="fc"><summary>SOS trial primary outcome?</summary><div class="a">GOSE at 6 months.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: repository theory note; Burgess 2016; Li 2019; Brain Trauma Foundation 4th edition; Bulger JAMA 2010 · Educational summary, verify against current local protocols.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+</body>
+</html>

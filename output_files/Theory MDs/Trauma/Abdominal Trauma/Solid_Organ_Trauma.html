@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solid organ trauma: spleen, liver and kidney</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>Solid organ trauma</h1>
+  <p>DrNB/DM CCM · Spleen, liver and kidney injury: grading, resuscitation, non-operative management and ICU care</p>
+  <div class="chips"><span>AAST OIS 2018</span><span>WSES classes I to IV</span><span>Non-operative management</span><span>Angioembolisation</span><span>Damage control</span><span>ICU monitoring</span></div>
+</header>
+
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a>
+  <a href="#resus">2 Resuscitation</a>
+  <a href="#imaging">3 Imaging</a>
+  <a href="#aast">4 AAST grades</a>
+  <a href="#wses">5 WSES classes</a>
+  <a href="#spleen">6 Spleen</a>
+  <a href="#liver">7 Liver</a>
+  <a href="#kidney">8 Kidney</a>
+  <a href="#icu">9 ICU care</a>
+  <a href="#pitfalls">10 Pitfalls</a>
+  <a href="#evidence">11 Evidence</a>
+  <a href="#sources">12 Sources</a>
+  <a href="#recall">13 Flashcards</a>
+</div></nav>
+
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<p>Spleen, liver and kidney injuries are managed by physiology first and anatomy second. Haemodynamic status picks the pathway, the AAST grade refines it, and associated injuries decide whether non-operative management (NOM) is possible at all.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup> NOM now ranges from observation alone to angiography with embolisation, and it is the default for the stable patient.<sup class="cite"><a href="#ref-3">[3]</a></sup></p>
+
+<div class="call pearl"><b>In 30 seconds</b>
+<ul>
+<li>Unstable (SBP &lt;90 mmHg, or SBP &gt;90 mmHg needing boluses, transfusion or vasopressors; transient responders included) means theatre. This is WSES class IV at any AAST grade.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
+<li>Stable or stabilised means contrast CT, then NOM for WSES I to III spleen and liver, and for AAST I to V kidney.<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup></li>
+<li>Arterial blush on CT in a stable patient means angioembolisation first-line in spleen, liver and kidney.</li>
+<li>Splenic NOM failure without embolisation: 2 to 10% grades I to II, 10 to 20% grade III, 40 to 43% grade IV, up to 70 to 75% grade V.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
+<li>In ICU: serial haemoglobin, a monitored bed for high-grade injury, early VTE prophylaxis, and bladder pressure if the abdomen tightens.</li>
+</ul></div>
+
+<div class="grid g3">
+  <div class="card teal">
+    <h4>Spleen</h4>
+    <div class="sub">Most grade-dependent NOM failure</div>
+    <div class="kv"><span>WSES I = AAST I to II</span><span>WSES II = III</span><span>WSES III = IV to V</span></div>
+    <ul>
+      <li>Angiography with possible embolisation for all stable WSES III adults, even without blush</li>
+      <li>Asplenia needs vaccination against 3 organisms</li>
+    </ul>
+  </div>
+  <div class="card blue">
+    <h4>Liver</h4>
+    <div class="sub">NOM first for stable WSES I to III</div>
+    <div class="kv"><span>CT before NOM</span><span>AE if blush</span><span>ICU for WSES II to III</span></div>
+    <ul>
+      <li>Bile, abscess and delayed bleed are the late problems</li>
+      <li>Packing is the safest temporary control of severe retrohepatic venous injury</li>
+    </ul>
+  </div>
+  <div class="card purple">
+    <h4>Kidney</h4>
+    <div class="sub">NOM even for stable grade IV to V</div>
+    <div class="kv"><span>CT with delayed phase</span><span>AE for extravasation</span><span>Stent urinoma</span></div>
+    <ul>
+      <li>Urine extravasation alone is not an indication for acute surgery</li>
+      <li>A devascularised kidney alone is not an indication for surgery</li>
+    </ul>
+  </div>
+</div>
+<div class="call mnemo"><b>Mnemonic:</b> <b>S</b>table <b>C</b>T <b>B</b>lush <b>E</b>mbolise: Stable patient, CT, Blush, Embolise. Unstable, no scan, theatre.</div>
+</section>
+
+<section id="resus">
+<h2><span class="num">2</span> Primary survey and resuscitation</h2>
+<p>Bleeding control comes before organ-specific decisions. Transfer to a trauma centre, early bleeding control and damage control resuscitation sit in the European guideline's first recommendations.<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+
+<div class="grid g2">
+  <div class="card red">
+    <h4>Haemodynamically unstable (adult)</h4>
+    <ul>
+      <li>Admission SBP &lt;90 mmHg</li>
+      <li>SBP &gt;90 mmHg but needing boluses, transfusion or vasopressors</li>
+      <li>Transient responders count as unstable</li>
+      <li>Supporting markers: base excess worse than −5 mmol/L, shock index &gt;1, 4 to 6 or more PRBC units within 24 h</li>
+    </ul><sup class="cite"><a href="#ref-1">[1]</a></sup>
+  </div>
+  <div class="card green">
+    <h4>Haemodynamically stable (adult)</h4>
+    <ul>
+      <li>BP &gt;90 mmHg and HR &lt;100/min after fluids</li>
+      <li>BP constant or improving</li>
+    </ul>
+    <div class="sub">Children: normal SBP is 90 mmHg + 2 × age in years; lower limit 70 mmHg + 2 × age.</div>
+  </div>
+</div>
+
+<h3>Damage control resuscitation in four moves</h3>
+<div class="steps">
+  <div class="s"><b>Restrict volume</b>SBP 80 to 90 mmHg (MAP 50 to 60) until major bleeding stops, if no brain injury.</div>
+  <div class="s"><b>Give blood early</b>Balanced products; Hb 70 to 90 g/L if transfusing. Massive transfusion protocols run between 1:1:1 and 1:1:2.</div>
+  <div class="s"><b>Tranexamic acid</b>1 g over 10 min, then 1 g over 8 h, within 3 h of injury.</div>
+  <div class="s"><b>Correct physiology</b>Fibrinogen, platelets, ionised calcium, and keep the patient warm.</div>
+</div>
+
+<h3>Resuscitation targets (ESA 2023)</h3>
+<div class="tw"><table class="wrap">
+  <tr><th>Item</th><th>Target or action</th><th>Grade</th></tr>
+  <tr><td>Systolic BP (no TBI)</td><td>80 to 90 mmHg (MAP 50 to 60 mmHg) until major bleeding is controlled</td><td>1B</td></tr>
+  <tr><td>Severe TBI (GCS ≤8)</td><td>MAP ≥80 mmHg</td><td>1C</td></tr>
+  <tr><td>Vasopressor</td><td>Noradrenaline if restricted volume fails to reach target; dobutamine for myocardial dysfunction</td><td>1C</td></tr>
+  <tr><td>Fluid</td><td>Balanced crystalloid or 0.9% saline to start; saline capped at 1 to 1.5 L; avoid Ringer's lactate in severe head trauma; restrict colloids</td><td>1B / 1C</td></tr>
+  <tr><td>Haemoglobin</td><td>70 to 90 g/L when transfusing</td><td>1C</td></tr>
+  <tr><td>Temperature</td><td>Prevent heat loss, rewarm to normothermia (36 to 37 °C)</td><td>1C</td></tr>
+  <tr class="plasma"><td>Tranexamic acid</td><td>1 g IV over 10 min then 1 g IV over 8 h, as soon as possible and within 3 h; do not wait for viscoelastic results</td><td>1A</td></tr>
+  <tr><td>Fibrinogen</td><td>Clauss fibrinogen ≤1.5 g/L or viscoelastic deficiency: concentrate or cryoprecipitate, initial 3 to 4 g (15 to 20 cryoprecipitate units)</td><td>1C (dose 2C)</td></tr>
+  <tr><td>Platelets</td><td>Above 50 × 10⁹/L in ongoing bleeding; above 100 × 10⁹/L in TBI</td><td>2C</td></tr>
+  <tr><td>Ionised calcium</td><td>Keep 1.1 to 1.3 mmol/L; correct promptly if &lt;0.9 mmol/L</td><td>1C</td></tr>
+  <tr><td>REBOA</td><td>Consider in non-compressible life-threatening haemorrhage to bridge to control; survival evidence conflicting</td><td>2C</td></tr>
+  <tr><td>Damage control surgery</td><td>Haemorrhagic shock, ongoing bleeding or coagulopathy; hypothermia, acidosis, inaccessible injury or long procedures also trigger it</td><td>1B / 1C</td></tr>
+</table></div><sup class="cite"><a href="#ref-5">[5]</a></sup>
+<div class="call warn"><b>Pitfall:</b> A transient responder is an unstable patient. NOM is reserved for centres with immediate operating theatre, angiography and blood access (liver WSES II to III, 2B; kidney, 2C).<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+</section>
+
+<section id="imaging">
+<h2><span class="num">3</span> Imaging and triage</h2>
+<p>The first test follows haemodynamics: E-FAST in the unstable patient, contrast CT in the stable or stabilised one.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+
+<div class="tw"><table class="wrap">
+  <tr><th>Modality</th><th>Role</th><th>Limits and numbers</th></tr>
+  <tr><td>E-FAST</td><td>Rapid detection of intra-abdominal free fluid (1A)</td><td>False negatives with clotted blood or poor views; paediatric sensitivity 42 to 52%</td></tr>
+  <tr><td>Contrast CT</td><td>Gold standard in stable or stabilised patients (1A); always before NOM in liver injury (2A)</td><td>Sensitivity and specificity about 96 to 100% (liver). Dual-phase (arterial and portal venous) recommended for vascular injury; delayed excretory phase when renal injury is known or suspected</td></tr>
+  <tr><td>Diagnostic peritoneal lavage</td><td>Option in low-resource settings</td><td>Complications up to 2%</td></tr>
+  <tr><td>Contrast-enhanced US</td><td>Follow-up at 48 to 72 h for spleen WSES II or higher; kidney IV to V within 48 h as an alternative to CT</td><td>Not a first test in high-energy multi-trauma (renal US not recommended initially, 1C)</td></tr>
+</table></div><sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-6">[6]</a></sup>
+
+<h3>Triage algorithm</h3>
+<div class="algo">
+  <div class="row"><div class="a"><b>1 · Unstable</b>SBP &lt;90 mmHg or needs boluses, blood or pressors</div><div class="arr">→</div><div class="b"><b>Action</b>E-FAST, damage control resuscitation, operating theatre (WSES IV). REBOA may bridge (liver and kidney 2B).</div></div>
+  <div class="row"><div class="a"><b>2 · Transient responder</b>Responds then deteriorates</div><div class="arr">→</div><div class="b"><b>Action</b>Treat as unstable. NOM only with immediate OR, angiography and blood.</div></div>
+  <div class="row"><div class="a"><b>3 · Stable, CT arterial blush</b>Contrast extravasation, pseudoaneurysm or AV fistula</div><div class="arr">→</div><div class="b"><b>Action</b>Angioembolisation first-line (spleen, liver 2B, kidney 1C).</div></div>
+  <div class="row"><div class="a"><b>4 · Stable, no blush, WSES I to II</b>No other injury needing surgery</div><div class="arr">→</div><div class="b"><b>Action</b>NOM with serial examination and haemoglobin.</div></div>
+  <div class="row"><div class="a"><b>5 · CT contraindications to NOM</b>Free air; free fluid without solid organ injury; peritonitis; hollow viscus injury; evisceration; impalement</div><div class="arr">→</div><div class="b"><b>Action</b>Laparotomy.</div></div>
+</div>
+<p class="small">Kidney imaging indications: blunt trauma with hypotension plus haematuria, or high-energy deceleration regardless of haematuria (2B); penetrating trauma in every stable or stabilised patient (1B).<sup class="cite"><a href="#ref-4">[4]</a></sup> Liver CT contraindications to NOM include free intra- or retroperitoneal air and high-energy penetrating trauma.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+</section>
+
+<section id="aast">
+<h2><span class="num">4</span> AAST organ injury scale, 2018 revision</h2>
+<p>Grade by the highest level of assessment: imaging, operative or pathologic. With multiple injuries to one organ, advance one grade up to grade III (for the kidney this applies to bilateral injuries). A vascular injury means pseudoaneurysm or AV fistula; CT cannot tell them apart.<sup class="cite"><a href="#ref-6">[6]</a></sup></p>
+
+<div class="tabs" data-tabs="aast">
+  <button class="on" data-tab="spleen">Spleen</button>
+  <button data-tab="liver">Liver</button>
+  <button data-tab="kidney">Kidney</button>
+</div>
+<div class="panel on" data-panel="aast:spleen"><h4 class="ptitle">AAST 2018: spleen</h4>
+<div class="tw"><table class="wrap">
+  <tr><th>Grade</th><th>Injury description</th></tr>
+  <tr><td>I</td><td>Subcapsular haematoma &lt;10% surface area; laceration &lt;1 cm deep; capsular tear</td></tr>
+  <tr><td>II</td><td>Subcapsular haematoma 10 to 50% surface area; intraparenchymal haematoma &lt;5 cm; laceration 1 to 3 cm deep</td></tr>
+  <tr><td>III</td><td>Subcapsular haematoma &gt;50% or expanding; ruptured subcapsular or parenchymal haematoma; intraparenchymal haematoma ≥5 cm; laceration &gt;3 cm deep or involving trabecular vessels</td></tr>
+  <tr><td>IV</td><td>Laceration of segmental or hilar vessels with &gt;25% devascularisation; any injury with splenic vascular injury or active bleeding confined within the splenic capsule</td></tr>
+  <tr><td>V</td><td>Shattered spleen; splenic vascular injury with active bleeding extending beyond the spleen into the peritoneum</td></tr>
+</table></div></div>
+<div class="panel" data-panel="aast:liver"><h4 class="ptitle">AAST 2018: liver</h4>
+<div class="tw"><table class="wrap">
+  <tr><th>Grade</th><th>Injury description</th></tr>
+  <tr><td>I</td><td>Subcapsular haematoma &lt;10% surface area; laceration &lt;1 cm deep; capsular tear</td></tr>
+  <tr><td>II</td><td>Subcapsular haematoma 10 to 50% surface area; intraparenchymal haematoma &lt;10 cm; laceration 1 to 3 cm deep and up to 10 cm long</td></tr>
+  <tr><td>III</td><td>Subcapsular haematoma &gt;50% or expanding; ruptured subcapsular or parenchymal haematoma; intraparenchymal haematoma &gt;10 cm; laceration &gt;3 cm deep; vascular injury with active bleeding contained within the parenchyma</td></tr>
+  <tr><td>IV</td><td>Parenchymal disruption involving 25 to 75% of a hepatic lobe or 1 to 3 Couinaud segments; vascular injury with active bleeding breaching the parenchyma into the peritoneum</td></tr>
+  <tr><td>V</td><td>Parenchymal disruption involving &gt;75% of a hepatic lobe; juxtavenous injury (retrohepatic vena cava or central major hepatic veins)</td></tr>
+</table></div></div>
+<div class="panel" data-panel="aast:kidney"><h4 class="ptitle">AAST 2018: kidney</h4>
+<div class="tw"><table class="wrap">
+  <tr><th>Grade</th><th>Injury description</th></tr>
+  <tr><td>I</td><td>Subcapsular haematoma (non-expanding) or contusion without laceration</td></tr>
+  <tr><td>II</td><td>Perirenal haematoma confined to Gerota fascia; laceration up to 1 cm deep without urinary extravasation</td></tr>
+  <tr><td>III</td><td>Laceration &gt;1 cm deep without collecting-system rupture or extravasation; any vascular injury or active bleeding contained within Gerota fascia</td></tr>
+  <tr><td>IV</td><td>Laceration into the collecting system with urinary extravasation; renal pelvis laceration or complete ureteropelvic disruption; segmental renal artery or vein injury; segmental or complete infarction from vessel thrombosis without active bleeding; active bleeding beyond Gerota fascia into the retroperitoneum or peritoneum</td></tr>
+  <tr><td>V</td><td>Main renal artery or vein laceration or hilar avulsion; devascularised kidney with active bleeding; shattered kidney with loss of identifiable parenchymal anatomy</td></tr>
+</table></div></div><sup class="cite"><a href="#ref-6">[6]</a></sup>
+
+<div class="call info"><b>CT language:</b> a vascular injury (pseudoaneurysm or AV fistula) is a focal contrast collection that falls in attenuation on delayed images. Active bleeding is a focal or diffuse collection that grows in size or attenuation on the delayed phase.<sup class="cite"><a href="#ref-6">[6]</a></sup></div>
+<div class="call pearl"><b>2018 changes:</b> a spleen or liver with active bleeding or vascular injury is graded up (spleen grade IV for bleeding confined to the capsule, grade V when bleeding reaches the peritoneum). In the kidney, all collecting-system injuries and segmental vessel injuries are grade IV, and a devascularised kidney with active bleeding is grade V.<sup class="cite"><a href="#ref-6">[6]</a></sup></div>
+</section>
+
+<section id="wses">
+<h2><span class="num">5</span> WSES classes and first-line management</h2>
+<p>WSES merges anatomy and physiology: classes I to III are haemodynamically stable and map onto AAST grade bands; class IV is any unstable patient.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+
+<div class="tw"><table class="wrap">
+  <tr><th>WSES class</th><th>AAST</th><th>Haemodynamics</th><th>Spleen</th><th>Liver</th><th>Kidney</th></tr>
+  <tr><td>I (minor)</td><td>I to II</td><td>Stable</td><td>NOM with serial clinical, laboratory and imaging checks; embolisation if blush</td><td>NOM after CT (2A); embolisation first-line if blush (2B)</td><td>NOM (1B); no follow-up imaging needed (2B)</td></tr>
+  <tr><td>II (moderate)</td><td>III</td><td>Stable</td><td>NOM; low threshold for embolisation with failure risk factors; no routine embolisation without extravasation</td><td>NOM (2A); embolisation if blush; ICU (2B)</td><td>NOM (1B); follow-up imaging guided by clinical state (2B)</td></tr>
+  <tr><td>III (severe)</td><td>IV to V (kidney also any grade with arterial dissection or occlusion)</td><td>Stable</td><td>NOM with angiography and possible embolisation for all stable adults, monitored HDU/ICU bed</td><td>NOM when no other injury needs surgery (2A); embolisation if blush; ICU</td><td>NOM (1B); embolisation for extravasation, pseudoaneurysm, AV fistula, non-self-limiting haematuria (1C); CT or US within 48 h</td></tr>
+  <tr class="plasma"><td>IV</td><td>Any (I to V)</td><td>Unstable</td><td>Operative management (splenectomy)</td><td>Operative management (2A)</td><td>Operative management for non-responders (2A); REBOA may bridge (2B)</td></tr>
+</table></div><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>
+<div class="call warn"><b>Pitfall:</b> Physiology outranks grade. A minor lesion with instability often needs operative management, because the bleeding source may lie elsewhere.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+
+<h3>Splenic NOM failure by AAST grade (without embolisation)</h3>
+<div class="dist">
+  <div class="r"><span>AAST I to II</span><div class="bar"><i style="width:10%"></i></div><span>2 to 10%</span></div>
+  <div class="r"><span>AAST III</span><div class="bar"><i style="width:20%"></i></div><span>10 to 20%</span></div>
+  <div class="r"><span>AAST IV</span><div class="bar"><i style="width:43%"></i></div><span>40 to 43%</span></div>
+  <div class="r"><span>AAST V</span><div class="bar"><i style="width:75%"></i></div><span>up to 70 to 75%</span></div>
+</div><sup class="cite"><a href="#ref-3">[3]</a></sup>
+
+<div class="widget">
+  <div class="wh"><b>WSES class finder</b><span class="pill amber">teaching model</span></div>
+  <p class="small">Schematic summary of the table above. Pick organ, AAST grade and haemodynamics.</p>
+  <div class="small">Organ</div>
+  <div class="pchips" data-grp="organ"><button class="on" data-v="spleen">Spleen</button><button data-v="liver">Liver</button><button data-v="kidney">Kidney</button></div>
+  <div class="small">AAST grade</div>
+  <div class="pchips" data-grp="grade"><button data-v="1">I</button><button data-v="2">II</button><button class="on" data-v="3">III</button><button data-v="4">IV</button><button data-v="5">V</button></div>
+  <div class="small">Haemodynamics</div>
+  <div class="pchips" data-grp="hemo"><button class="on" data-v="stable">Stable</button><button data-v="unstable">Unstable</button></div>
+  <div class="explain" style="margin-top:12px">
+    <div><h5>WSES class</h5><span id="wf-class">WSES II (moderate)</span></div>
+    <div><h5>First-line</h5><span id="wf-first">NOM; embolisation first-line if arterial blush; low threshold for embolisation with NOM-failure risk factors (age over 55, high ISS, transfusion need, anticoagulation, HIV, cirrhosis, drug addiction).</span></div>
+    <div><h5>Add-ons</h5><span id="wf-add">Routine embolisation without extravasation is not recommended; CEUS or CT at 48 to 72 h; Hb/Hct every 8 h; admit up to 3 days; LMWH at 48 to 72 h.</span></div>
+  </div>
+</div>
+</section>
+
+<section id="spleen">
+<h2><span class="num">6</span> Spleen</h2>
+<p>The splenic recommendations come from the 2017 WSES guideline and its 2022 update. Adult NOM is attempted in stable patients regardless of grade when no other injury needs surgery (2A).<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+
+<div class="tw"><table class="wrap">
+  <tr><th>Topic</th><th>Recommendation</th></tr>
+  <tr class="grp"><td colspan="2">Selection</td></tr>
+  <tr><td>NOM contraindicated</td><td>Unresponsive instability or peritonitis, hollow viscus injury, evisceration, impalement (1A). With severe TBI and WSES II to III, NOM only if OR or angioembolisation is rapidly available, otherwise splenectomy (1C).</td></tr>
+  <tr><td>Splenectomy</td><td>Instability, peritonitis, evisceration, impalement (2A); moderate or severe lesions where monitoring or rapid embolisation is unavailable (2A); failed NOM with persistent instability, significant haematocrit drop or continuous transfusion (2A). Laparoscopic splenectomy is not recommended in early bleeding trauma (2A).</td></tr>
+  <tr><td>Salvage</td><td>Partial splenic salvage in adults is debated (2B); in children preservation should be attempted whenever possible (2B).</td></tr>
+  <tr class="grp"><td colspan="2">Angioembolisation (SAE)</td></tr>
+  <tr><td>First-line</td><td>Stable patient with arterial blush on CT, any grade.</td></tr>
+  <tr><td>WSES II</td><td>Routine SAE without extravasation is not recommended. Low threshold when risk factors exist: age over 55, high ISS, transfusion need in the ED or first 24 h, anticoagulation, HIV, cirrhosis, drug addiction.</td></tr>
+  <tr><td>WSES III</td><td>Angiography with possible SAE for all stable adults, even without blush, at experienced centres.</td></tr>
+  <tr><td>Technique</td><td>Proximal SAE preferred; distal embolisation causes more minor complications, mainly segmental infarction. Coils preferred over temporary agents (1C).</td></tr>
+  <tr class="grp"><td colspan="2">Monitoring and recovery</td></tr>
+  <tr><td>Haemoglobin</td><td>WSES II to III: continuous pulse pressure, HR and SpO₂ with Hb/Hct every 8 h. WSES I: every 12 to 24 h if uncomplicated.</td></tr>
+  <tr><td>Admission</td><td>1 day (WSES I) to 3 days (WSES II to III); high-grade injury in a monitored setting (HDU/ICU).</td></tr>
+  <tr><td>Imaging</td><td>CEUS or CT at 48 to 72 h for WSES II or higher; repeat CT in admission for moderate or severe injury, falling haematocrit, vascular anomaly, coagulopathy or neurological impairment (2A).</td></tr>
+  <tr><td>Mobilisation</td><td>WSES I within 24 h; WSES II after 2 days; WSES III after 2 days if three Hb values 8 h apart are within 10% and the patient is stable.</td></tr>
+  <tr><td>VTE</td><td>Mechanical prophylaxis unless absolutely contraindicated (2A). LMWH within 24 h for WSES I and within 48 to 72 h for WSES II to III. Spleen injury without ongoing bleeding is not an absolute contraindication (2A).</td></tr>
+  <tr><td>After discharge</td><td>Clinic review at 5 to 7 days with education on rupture risk. Activity restriction 4 to 6 weeks for minor and up to 2 to 4 months for moderate or severe injury (2C).</td></tr>
+</table></div><sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>
+
+<h3>After splenectomy or total vascular exclusion</h3>
+<div class="grid g2">
+  <div class="card orange">
+    <h4>Vaccination (OPSI prevention)</h4>
+    <ul>
+      <li><i>S. pneumoniae</i>, <i>H. influenzae</i> and <i>N. meningitidis</i> (1A)</li>
+      <li>Start no sooner than 14 days after splenectomy (2C)</li>
+      <li>Discharge before day 15 with a high risk of missing it: vaccinate before discharge (1B)</li>
+      <li>Annual influenza vaccine for patients over 6 months (1C)</li>
+    </ul>
+  </div>
+  <div class="card red">
+    <h4>Standby antibiotics</h4>
+    <ul>
+      <li>Treat sudden unexplained fever or constitutional symptoms promptly (2A)</li>
+      <li>Adults: amoxicillin 3 g, then 1 g every 8 h; with beta-lactam allergy, levofloxacin 500 mg or moxifloxacin 400 mg every 24 h</li>
+      <li>Animal bites: amoxicillin/clavulanate for 5 days</li>
+    </ul>
+  </div>
+</div><sup class="cite"><a href="#ref-1">[1]</a></sup>
+</section>
+
+<section id="liver">
+<h2><span class="num">7</span> Liver</h2>
+<p>NOM is the treatment of choice for stable WSES I to III liver injury without another injury needing surgery (2A). Contrast CT always comes before NOM (2A).<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+
+<div class="tw"><table class="wrap">
+  <tr><th>Topic</th><th>Recommendation</th></tr>
+  <tr class="grp"><td colspan="2">Non-operative pathway</td></tr>
+  <tr><td>Selection</td><td>Transient responders (WSES II to III) get NOM only in selected centres with immediate surgery, OR, angiography and blood (2B).</td></tr>
+  <tr><td>Angioembolisation</td><td>May be first-line in stable patients with arterial blush on CT (2B). In stable children, blush alone is not an absolute indication (2B).</td></tr>
+  <tr><td>Monitoring</td><td>Serial clinical examination and laboratory tests (2A); haemoglobin every 6 h for at least 24 h. ICU admission for WSES II to III (2B).</td></tr>
+  <tr><td>Interval laparoscopy</td><td>May be considered (2C).</td></tr>
+  <tr class="grp"><td colspan="2">Operative pathway (WSES IV)</td></tr>
+  <tr><td>Priorities</td><td>Control haemorrhage and bile leak, with early damage control resuscitation (2A). Avoid early major hepatic resection; consider it later for devitalised tissue by experienced surgeons (2B).</td></tr>
+  <tr><td>Packing</td><td>Least risky temporary option for severe retrohepatic venous injury.</td></tr>
+  <tr><td>Embolisation after damage control</td><td>Useful for persistent arterial bleeding (2A).</td></tr>
+  <tr><td>REBOA</td><td>May bridge unstable patients to definitive control (2B).</td></tr>
+  <tr><td>Abdominal closure</td><td>Temporary closure if compartment syndrome risk is high or a second look is planned.</td></tr>
+  <tr class="grp"><td colspan="2">Supportive care</td></tr>
+  <tr><td>VTE</td><td>Mechanical prophylaxis in all without absolute contraindication (2A). LMWH as soon as possible, safe in selected NOM patients (2B); VTE rates are over fourfold when LMWH starts after 72 h. Individualise anticoagulant reversal (1C).</td></tr>
+  <tr><td>Feeding and mobility</td><td>Enteral feeding as soon as possible (2A), oral intake typically 24 to 48 h after injury; early mobilisation in stable patients (2A).</td></tr>
+  <tr><td>Follow-up</td><td>Routine follow-up imaging is not indicated; image for clinical suspicion of complications. Most lesions heal in about 4 months; normal activity at 3 to 4 months after moderate or severe injury.</td></tr>
+</table></div><sup class="cite"><a href="#ref-2">[2]</a></sup>
+<div class="call pearl"><b>Pearl:</b> After the bleeding phase, the liver problems are biliary and infective: most bilomas regress spontaneously, so drain only the symptomatic or infected ones, and drain intrahepatic abscesses percutaneously.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+</section>
+
+<section id="kidney">
+<h2><span class="num">8</span> Kidney</h2>
+<p>The WSES kidney classes use the same four bands: minor I (AAST I to II), moderate II (III), severe III (IV to V, or any grade with arterial dissection or occlusion) and unstable IV.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+
+<div class="tw"><table class="wrap">
+  <tr><th>Topic</th><th>Recommendation</th></tr>
+  <tr class="grp"><td colspan="2">Imaging</td></tr>
+  <tr><td>Standard</td><td>Contrast CT with delayed urographic phase in stable or stabilised adults, and in severely injured children when kidney or urinary injury is suspected (1A).</td></tr>
+  <tr><td>Children</td><td>CT with delayed phase for high-energy, penetrating or decelerating trauma, or a haematocrit drop with any haematuria (2A). Under 50 RBC/HPF and minimal findings: US, CEUS, Doppler and blood tests may suffice (2A).</td></tr>
+  <tr class="grp"><td colspan="2">Management</td></tr>
+  <tr><td>NOM</td><td>Treatment of choice for stable or stabilised AAST I to V lesions (1B). Transient responders only with immediate OR and ICU (2C). Isolated urinary extravasation is not an absolute contraindication (1B).</td></tr>
+  <tr><td>Angioembolisation</td><td>Stable or stabilised patients with arterial extravasation, pseudoaneurysm, AV fistula or non-self-limiting gross haematuria (1C). Not for negative angiography (1C). Solitary kidney with moderate or severe arterial extravasation: AE first (1C). Repeat AE if the first fails (1C).</td></tr>
+  <tr><td>Main renal artery injury</td><td>AE or stenting in specialised centres if warm ischaemia time is under 240 min (2C).</td></tr>
+  <tr><td>Surgery</td><td>Unstable non-responders (2A). Severe renal vascular injury without self-limiting bleeding (1C). Main renal vein injury without self-limiting bleeding: surgery, not AE (1C). Pulsatile or expanding haematoma, or pedicle avulsion. Not on their own: a devascularised kidney (2A) or urine extravasation. Renal pelvis injury not amenable to endoscopic or percutaneous repair: delayed surgery (2B).</td></tr>
+  <tr><td>Urinoma</td><td>Non-resolving urinomas are common after NOM; ureteric stent or percutaneous drainage. Renal pelvis injury does not contraindicate NOM.</td></tr>
+  <tr class="grp"><td colspan="2">Follow-up</td></tr>
+  <tr><td>Imaging</td><td>AAST I to II: none required (2B). Moderate and severe: guided by clinical state (2B). AAST IV to V: CT with excretory phase if extravasation is possible, or US/CEUS, within 48 h (2A). No routine repeat CT.</td></tr>
+  <tr><td>Hypertension</td><td>Reported 0 to 6.6%; patients normotensive just after injury usually stay so. Nephrectomy may be considered for unrelenting hypertension when the contralateral kidney functions.</td></tr>
+  <tr><td>Activity</td><td>Reduced activity until gross haematuria resolves. Return to sport 2 to 6 weeks for minor or moderate injury, 6 to 12 months for severe; avoid sport until microscopic haematuria resolves (2B).</td></tr>
+</table></div><sup class="cite"><a href="#ref-4">[4]</a></sup>
+<div class="call info"><b>Study-derived CT predictors of NOM failure:</b> contrast blush, perirenal haematoma &gt;3.5 cm, medial laceration with extravasation, and no contrast in the ureter. Moderate or severe injury with at least two predictors carries high NOM failure rates. These are study ranges, not guideline cut-offs; confirm with local protocol.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+</section>
+
+<section id="icu">
+<h2><span class="num">9</span> ICU care of NOM and damage control</h2>
+<p>The ICU phase combines three jobs: detect re-bleeding early, avoid secondary insults such as hypothermia, coagulopathy and abdominal hypertension, and start prophylaxis at the earliest safe moment.</p>
+
+<div class="steps">
+  <div class="s"><b>Monitor</b>Pulse pressure, HR, SpO₂ continuously; Hb/Hct every 8 h (spleen WSES II to III), every 6 h for 24 h (liver).</div>
+  <div class="s"><b>Image on trigger</b>Falling Hb, new instability, vascular anomaly or coagulopathy: repeat CT, then angiography.</div>
+  <div class="s"><b>Prevent</b>Mechanical VTE prophylaxis at once; LMWH within 24 h (spleen WSES I) or 48 to 72 h (WSES II to III); do not delay beyond 72 h.</div>
+  <div class="s"><b>Feed and move</b>Enteral nutrition early; mobilise when Hb is stable on serial checks.</div>
+</div>
+
+<h3>Intra-abdominal hypertension and abdominal compartment syndrome</h3>
+<div class="formula">IAH: sustained IAP ≥12 mmHg · ACS: IAP &gt;20 mmHg with new organ dysfunction · APP = MAP − IAP</div>
+<div class="tw"><table class="wrap">
+  <tr><th>IAH grade</th><th>IAP</th><th>Comment</th></tr>
+  <tr><td>I</td><td>12 to 15 mmHg</td><td>Normal IAP 0 to 5 to 7 mmHg</td></tr>
+  <tr><td>II</td><td>16 to 20 mmHg</td><td></td></tr>
+  <tr><td>III</td><td>21 to 25 mmHg</td><td>With new organ failure this is ACS</td></tr>
+  <tr><td>IV</td><td>&gt;25 mmHg</td><td></td></tr>
+</table></div><sup class="cite"><a href="#ref-7">[7]</a></sup>
+<p class="small">Technique: patient supine, 25 mL sterile saline into the empty bladder, transducer zeroed at the midaxillary line, read at end-expiration after 60 s, in mmHg. WSACS recommends protocolised IAP monitoring, avoidance of sustained IAH and decompressive laparotomy for overt ACS.<sup class="cite"><a href="#ref-7">[7]</a></sup></p>
+<div class="call warn"><b>Pitfall:</b> Over-resuscitation is a recognised contributor to intra-abdominal hypertension. Cap saline at 1 to 1.5 L, restrict colloids and move to blood products early.<sup class="cite"><a href="#ref-5">[5]</a></sup><sup class="cite"><a href="#ref-7">[7]</a></sup></div>
+</section>
+
+<section id="pitfalls">
+<h2><span class="num">10</span> Complications, pitfalls and pearls</h2>
+<div class="tw"><table class="wrap">
+  <tr><th>Complication</th><th>Frequency</th><th>Management</th></tr>
+  <tr><td>Liver re-bleeding</td><td>1.7 to 5.9%; mortality up to 18%</td><td>Angiography and embolisation first (2A)</td></tr>
+  <tr><td>Hepatic artery pseudoaneurysm</td><td></td><td>Angiography and embolisation to prevent rupture (2A)</td></tr>
+  <tr><td>Hemobilia</td><td></td><td>Suggests a ruptured intrahepatic pseudoaneurysm; embolisation is treatment of choice</td></tr>
+  <tr><td>Intrahepatic abscess</td><td>0.6 to 7%</td><td>Percutaneous drainage (2A)</td></tr>
+  <tr><td>Biloma, bilhaemia, biliary fistula</td><td>Biliary complications 2.8 to 30%; most bilomas regress</td><td>Symptomatic or infected biloma: percutaneous drainage (2A). Complex: combined percutaneous and endoscopic (2B). Delayed fistula: lavage or drainage with endoscopic stenting (2B). ERCP for intrahepatic bilio-venous fistula.</td></tr>
+  <tr><td>Splenic infarction after SAE</td><td>More with distal embolisation</td><td>Mostly minor; prefer proximal SAE</td></tr>
+  <tr><td>Overwhelming post-splenectomy infection</td><td></td><td>Vaccinate; standby antibiotics; treat fever promptly</td></tr>
+  <tr><td>Non-resolving urinoma</td><td>Common after kidney NOM</td><td>Ureteric stent or percutaneous drainage</td></tr>
+  <tr><td>Post-traumatic hypertension</td><td>0 to 6.6%</td><td>Nephrectomy for unrelenting cases with a functioning contralateral kidney</td></tr>
+  <tr><td>VTE</td><td>Over fourfold if LMWH starts after 72 h (liver)</td><td>Mechanical prophylaxis at once, LMWH early</td></tr>
+</table></div><sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>
+
+<div class="grid g2">
+  <div class="call warn"><b>Pitfall:</b> Grade-based NOM without a monitored bed. Grade IV to V spleen fails NOM in 40 to 75% of cases without embolisation.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+  <div class="call warn"><b>Pitfall:</b> Sending a kidney to theatre for a devascularised kidney or urinoma alone. Neither is an indication for acute surgery.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+  <div class="call warn"><b>Pitfall:</b> TXA later than 3 h. In CRASH-2, death from bleeding rose when it was given after 3 h (4.4% vs 3.1%).<sup class="cite"><a href="#ref-8">[8]</a></sup></div>
+  <div class="call warn"><b>Pitfall:</b> Skipping CT before NOM in a stable liver patient. CT always precedes NOM (2A).<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+</div>
+<div class="call pearl"><b>Pearl:</b> Stable plus blush equals embolise; unstable equals operate. The grade only decides how long and how closely you watch.</div>
+<div class="call pearl"><b>Pearl:</b> WSES III spleen: angiography for every stable adult, blush or not, at an experienced centre.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+</section>
+
+<section id="evidence">
+<h2><span class="num">11</span> Evidence</h2>
+<div class="grid g2">
+  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">CRASH-2</div><div class="meta">CRASH-2 collaborators · Lancet 2010 · n = 20,211 adult trauma patients, 274 hospitals in 40 countries</div>
+    <div class="row">Tranexamic acid (1 g over 10 min, then 1 g over 8 h) vs placebo within 8 h of injury.</div>
+    <div class="row">All-cause mortality 14.5% vs 16.0% (RR 0.91, 95% CI 0.85 to 0.97, p = 0.0035). Given at 1 to 3 h, death from bleeding 4.8% vs 6.1% (RR 0.79, 0.64 to 0.97). Given after 3 h, 4.4% vs 3.1% (RR 1.44, 1.12 to 1.84).<sup class="cite"><a href="#ref-8">[8]</a></sup></div>
+    <div class="take">Give TXA early and within 3 h; later use may harm.</div></div>
+  <div class="trial"><span class="tag neutral">Neutral</span><div class="t">PROPPR</div><div class="meta">Holcomb · JAMA 2015 · n = 680, 12 level I trauma centres</div>
+    <div class="row">Plasma:platelets:RBC 1:1:1 (338) vs 1:1:2 (342) in patients predicted to need massive transfusion.</div>
+    <div class="row">Mortality at 24 h 12.7% vs 17.0% (p = 0.12); at 30 days 22.4% vs 26.1%. Exsanguination by 24 h 9.2% vs 14.6% (p = 0.03); haemostasis 86% vs 78% (p = 0.006).<sup class="cite"><a href="#ref-9">[9]</a></sup></div>
+    <div class="take">No primary mortality difference; 1:1:1 achieved haemostasis more often and cut early exsanguination.</div></div>
+</div>
+<div class="call info"><b>Evidence base:</b> the organ-specific recommendations above are guideline statements with mostly conditional or low-to-moderate quality evidence (grades 1 to 2, A to C). The thresholds in risk-factor lists are study-derived ranges, not guideline cut-offs; confirm with local protocol.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">12</span> Sources</h2>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5562999" target="_blank" rel="noopener noreferrer">Coccolini F et al. Splenic trauma: WSES classification and guidelines for adult and pediatric patients. World J Emerg Surg 2017;12:40</a></li>
+<li id="ref-2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7106618" target="_blank" rel="noopener noreferrer">Coccolini F et al. Liver trauma: WSES 2020 guidelines. World J Emerg Surg 2020;15:24</a></li>
+<li id="ref-3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9560023" target="_blank" rel="noopener noreferrer">WSES guidelines on splenic trauma, 2022 update. World J Emerg Surg 2022 (PMID 36224617)</a></li>
+<li id="ref-4"><a href="https://link.springer.com/article/10.1186/s13017-019-0274-x" target="_blank" rel="noopener noreferrer">WSES kidney and urogenital trauma guidelines. World J Emerg Surg 2019 (doi 10.1186/s13017-019-0274-x)</a></li>
+<li id="ref-5"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/" target="_blank" rel="noopener noreferrer">Rossaint R et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care 2023</a></li>
+<li id="ref-6"><a href="https://doi.org/10.1097/ta.0000000000002058" target="_blank" rel="noopener noreferrer">Kozar RA et al. Organ injury scaling 2018 update: spleen, liver, and kidney. J Trauma Acute Care Surg 2018;85(6):1119-1122</a></li>
+<li id="ref-7"><a href="https://link.springer.com/article/10.1007/s00134-013-2906-z" target="_blank" rel="noopener noreferrer">Kirkpatrick AW et al. Intra-abdominal hypertension and the abdominal compartment syndrome: WSACS consensus definitions and guidelines. Intensive Care Med 2013;39:1190-1206</a></li>
+<li id="ref-8"><a href="https://researchonline.lshtm.ac.uk/3305" target="_blank" rel="noopener noreferrer">CRASH-2 collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage. Lancet 2010;376:23-32</a></li>
+<li id="ref-9"><a href="https://pubmed.ncbi.nlm.nih.gov/25647203/" target="_blank" rel="noopener noreferrer">Holcomb JB et al. PROPPR randomized clinical trial: plasma, platelets and red cells 1:1:1 vs 1:1:2. JAMA 2015;313(5):471-482</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">13</span> Flashcards: tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>WSES definition of haemodynamic instability in an adult?</summary><div class="a">Admission SBP &lt;90 mmHg, or SBP &gt;90 mmHg needing boluses, transfusion or vasopressors. Transient responders count as unstable.</div></details>
+<details class="fc"><summary>WSES definition of a stable adult?</summary><div class="a">BP &gt;90 mmHg and HR &lt;100/min after fluids, with BP constant or improving.</div></details>
+<details class="fc"><summary>Supporting markers of instability in the WSES spleen guideline?</summary><div class="a">Base excess worse than −5 mmol/L, shock index &gt;1, 4 to 6 or more PRBC units within 24 h.</div></details>
+<details class="fc"><summary>WSES class IV?</summary><div class="a">Any AAST grade (I to V), haemodynamically unstable. Operative management.</div></details>
+<details class="fc"><summary>How do WSES I, II and III map to AAST in stable patients?</summary><div class="a">WSES I = AAST I to II; WSES II = AAST III; WSES III = AAST IV to V (kidney also any grade with arterial dissection or occlusion).</div></details>
+<details class="fc"><summary>Imaging of choice in the stable or stabilised patient?</summary><div class="a">Contrast CT (1A). E-FAST is the rapid first test for free fluid, especially when unstable.</div></details>
+<details class="fc"><summary>What CT phases does the AAST 2018 update recommend?</summary><div class="a">Dual-phase (arterial and portal venous) for vascular injury; delayed excretory phase when renal injury is known or suspected.</div></details>
+<details class="fc"><summary>How does CT distinguish vascular injury from active bleeding?</summary><div class="a">Vascular injury (pseudoaneurysm or AV fistula): focal collection that falls in attenuation on delayed images. Active bleeding: collection that grows in size or attenuation on the delayed phase.</div></details>
+<details class="fc"><summary>AAST multiple-injury rule?</summary><div class="a">Advance one grade for multiple injuries to one organ, up to grade III (kidney: bilateral injuries).</div></details>
+<details class="fc"><summary>AAST 2018 spleen grade IV?</summary><div class="a">Laceration of segmental or hilar vessels with &gt;25% devascularisation, or splenic vascular injury or active bleeding confined within the capsule.</div></details>
+<details class="fc"><summary>AAST 2018 spleen grade V?</summary><div class="a">Shattered spleen, or splenic vascular injury with active bleeding extending beyond the spleen into the peritoneum.</div></details>
+<details class="fc"><summary>AAST 2018 liver grade IV?</summary><div class="a">Parenchymal disruption of 25 to 75% of a hepatic lobe (1 to 3 Couinaud segments), or active bleeding breaching the parenchyma into the peritoneum.</div></details>
+<details class="fc"><summary>AAST 2018 liver grade V?</summary><div class="a">Parenchymal disruption of &gt;75% of a lobe, or juxtavenous injury (retrohepatic vena cava or central major hepatic veins).</div></details>
+<details class="fc"><summary>AAST 2018 kidney grade IV, in short?</summary><div class="a">Collecting-system laceration with extravasation, renal pelvis or ureteropelvic disruption, segmental artery or vein injury, segmental or complete infarction, or active bleeding beyond Gerota fascia.</div></details>
+<details class="fc"><summary>AAST 2018 kidney grade V?</summary><div class="a">Main renal artery or vein laceration or hilar avulsion, devascularised kidney with active bleeding, or shattered kidney.</div></details>
+<details class="fc"><summary>Splenic NOM failure rate by grade without embolisation?</summary><div class="a">2 to 10% grades I to II; 10 to 20% grade III; 40 to 43% grade IV; up to 70 to 75% grade V.</div></details>
+<details class="fc"><summary>First-line therapy for a stable patient with splenic arterial blush?</summary><div class="a">Splenic artery embolisation, any grade (conditional recommendation, moderate-quality evidence).</div></details>
+<details class="fc"><summary>Risk factors that lower the SAE threshold in WSES II spleen?</summary><div class="a">Age over 55, high ISS, ED or first-24-h transfusion need, anticoagulation, HIV, cirrhosis, drug addiction.</div></details>
+<details class="fc"><summary>Spleen WSES III in a stable adult?</summary><div class="a">Angiography with possible embolisation for all, even without blush, at centres with adequate experience.</div></details>
+<details class="fc"><summary>Proximal vs distal splenic embolisation?</summary><div class="a">Proximal preferred. Distal causes more minor complications, mainly segmental infarction.</div></details>
+<details class="fc"><summary>Indications for splenectomy in adults?</summary><div class="a">Instability, peritonitis, evisceration, impalement; failed NOM with persistent instability, significant haematocrit drop or continuous transfusion (2A).</div></details>
+<details class="fc"><summary>Post-splenectomy vaccines and timing?</summary><div class="a">S. pneumoniae, H. influenzae, N. meningitidis (1A); no sooner than 14 days after splenectomy (2C); before discharge if leaving before day 15 with high risk of missing (1B); annual influenza vaccine.</div></details>
+<details class="fc"><summary>LMWH timing after splenic injury on NOM?</summary><div class="a">Within 24 h for WSES I; within 48 to 72 h for WSES II to III, absent specific complications.</div></details>
+<details class="fc"><summary>Splenic Hb monitoring frequency?</summary><div class="a">WSES II to III: Hb/Hct every 8 h with continuous HR, pulse pressure and SpO₂. WSES I: every 12 to 24 h.</div></details>
+<details class="fc"><summary>Follow-up imaging for splenic NOM?</summary><div class="a">CEUS or CT at 48 to 72 h for WSES II or higher.</div></details>
+<details class="fc"><summary>Conditions for NOM of a liver injury?</summary><div class="a">Stable WSES I to III with no other injury needing surgery (2A), and contrast CT beforehand (2A).</div></details>
+<details class="fc"><summary>Liver complication rates?</summary><div class="a">Abscess 0.6 to 7%; biliary complications including bilhaemia 2.8 to 30%; re-bleeding 1.7 to 5.9% with mortality up to 18%.</div></details>
+<details class="fc"><summary>What does hemobilia suggest after liver trauma?</summary><div class="a">A ruptured intrahepatic pseudoaneurysm; embolisation is the treatment of choice.</div></details>
+<details class="fc"><summary>Safest temporary control of severe retrohepatic venous injury?</summary><div class="a">Liver packing.</div></details>
+<details class="fc"><summary>Liver healing time and return to normal activity?</summary><div class="a">Most lesions heal in about 4 months; normal activity at 3 to 4 months after moderate or severe injury.</div></details>
+<details class="fc"><summary>CT indications in blunt renal trauma?</summary><div class="a">Hypotension plus haematuria, or high-energy deceleration regardless of haematuria (2B). Penetrating trauma: all stable or stabilised patients (1B).</div></details>
+<details class="fc"><summary>When is angioembolisation indicated in renal trauma?</summary><div class="a">Stable or stabilised with arterial extravasation, pseudoaneurysm, AV fistula or non-self-limiting gross haematuria (1C). Not for a negative angiogram.</div></details>
+<details class="fc"><summary>Which renal findings are not, on their own, indications for acute surgery?</summary><div class="a">A devascularised kidney (2A) and urine extravasation alone.</div></details>
+<details class="fc"><summary>Renal injury needing surgery rather than AE?</summary><div class="a">Main renal vein injury without self-limiting bleeding (1C); also pulsatile or expanding haematoma and pedicle avulsion.</div></details>
+<details class="fc"><summary>Tranexamic acid regimen in major trauma?</summary><div class="a">1 g IV over 10 min, then 1 g over 8 h, as soon as possible and within 3 h of injury (1A).</div></details>
+<details class="fc"><summary>CRASH-2 effect of TXA given after 3 h?</summary><div class="a">Death from bleeding 4.4% vs 3.1% (RR 1.44, 95% CI 1.12 to 1.84).</div></details>
+<details class="fc"><summary>Permissive hypotension targets?</summary><div class="a">SBP 80 to 90 mmHg (MAP 50 to 60 mmHg) until bleeding stops, if no brain injury (1B). Severe TBI: MAP ≥80 mmHg (1C).</div></details>
+<details class="fc"><summary>Fibrinogen trigger and starting dose in major bleeding?</summary><div class="a">Clauss fibrinogen ≤1.5 g/L (or viscoelastic deficiency): 3 to 4 g, equal to 15 to 20 cryoprecipitate units.</div></details>
+<details class="fc"><summary>WSACS definitions of IAH and ACS?</summary><div class="a">IAH: sustained IAP ≥12 mmHg. ACS: sustained IAP &gt;20 mmHg with new organ dysfunction or failure. APP = MAP − IAP.</div></details>
+<details class="fc"><summary>PROPPR key results?</summary><div class="a">1:1:1 vs 1:1:2 (n = 680): no significant difference in 24-h (12.7% vs 17.0%) or 30-day mortality; haemostasis 86% vs 78%; exsanguination by 24 h 9.2% vs 14.6%.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: WSES splenic (2017, 2022 update), liver (2020) and kidney (2019) trauma guidelines; AAST organ injury scale 2018 update; ESA European bleeding guideline 2023; CRASH-2; PROPPR; WSACS 2013. Retrieved 7 December 2026. Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+<script>
+(function(){
+var T={
+spleen:{
+ 1:["NOM with serial clinical, laboratory and imaging evaluation; embolisation if arterial blush.","Hb/Hct every 12 to 24 h if uncomplicated; admit about 1 day; mobilise within 24 h; LMWH within 24 h."],
+ 2:["NOM; embolisation first-line if arterial blush; low threshold for embolisation with NOM-failure risk factors (age over 55, high ISS, transfusion need, anticoagulation, HIV, cirrhosis, drug addiction).","Routine embolisation without extravasation is not recommended; CEUS or CT at 48 to 72 h; Hb/Hct every 8 h; admit up to 3 days; LMWH at 48 to 72 h."],
+ 3:["NOM with angiography and possible embolisation for all stable adults, even without blush, at experienced centres.","Monitored HDU/ICU bed; Hb/Hct every 8 h; CEUS or CT at 48 to 72 h; mobilise after 2 days if three Hb values 8 h apart are within 10%; proximal SAE preferred."],
+ 4:["Operative management (splenectomy). NOM is contraindicated with unresponsive instability, peritonitis, hollow viscus injury, evisceration or impalement.","Damage control resuscitation; tranexamic acid within 3 h; after splenectomy vaccinate against S. pneumoniae, H. influenzae and N. meningitidis from day 14 (before discharge if leaving before day 15 with a high risk of missing it)."]},
+liver:{
+ 1:["NOM after contrast CT (2A) with serial examination and laboratory tests.","Haemoglobin every 6 h for at least 24 h; early mobilisation; enteral feeding as soon as possible; mechanical VTE prophylaxis."],
+ 2:["NOM (2A); angioembolisation first-line if arterial blush (2B).","ICU admission (2B); LMWH as soon as possible in selected patients (2B); transient responders only at centres with immediate OR, angiography and blood (2B)."],
+ 3:["NOM when stable and no other injury needs surgery (2A); angioembolisation first-line if arterial blush (2B).","ICU admission; delayed haemorrhage or pseudoaneurysm: angiography and embolisation (2A); watch for biliary complications (2.8 to 30%) and abscess (0.6 to 7%)."],
+ 4:["Operative management (2A): control haemorrhage and bile leak with early damage control resuscitation.","Avoid early major resection; packing is the least risky temporary option for severe retrohepatic venous injury; REBOA may bridge (2B); embolisation for persistent arterial bleeding after damage control (2A); temporary abdominal closure if compartment syndrome risk is high."]},
+kidney:{
+ 1:["NOM, the treatment of choice for stable or stabilised AAST I to V (1B).","No follow-up imaging required for AAST I to II (2B); reduced activity until gross haematuria resolves."],
+ 2:["NOM (1B); follow-up imaging guided by clinical state (2B).","Embolisation for arterial extravasation, pseudoaneurysm, AV fistula or non-self-limiting gross haematuria (1C); reduced activity until gross haematuria resolves."],
+ 3:["NOM (1B) for stable or stabilised AAST IV to V; any grade with arterial dissection or occlusion is also WSES III.","Embolisation for extravasation, pseudoaneurysm, AV fistula or non-self-limiting haematuria (1C); CT with excretory phase or US/CEUS within 48 h (2A); stent or drain a non-resolving urinoma."],
+ 4:["Operative management for unstable non-responders (2A).","REBOA may bridge (2B); main renal vein injury without self-limiting bleeding needs surgery, not embolisation (1C); pulsatile or expanding haematoma or pedicle avulsion: surgery."]}
+};
+var N={1:"WSES I (minor)",2:"WSES II (moderate)",3:"WSES III (severe)",4:"WSES IV (unstable)"};
+var S={organ:"spleen",grade:"3",hemo:"stable"};
+function upd(){
+ var w=S.hemo==="unstable"?4:(+S.grade<=2?1:(+S.grade===3?2:3));
+ var t=T[S.organ][w];
+ document.getElementById("wf-class").textContent=N[w]+(w===4?": any AAST grade":"");
+ document.getElementById("wf-first").textContent=t[0];
+ document.getElementById("wf-add").textContent=t[1];
+}
+document.querySelectorAll(".pchips[data-grp]").forEach(function(g){
+ g.querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){
+   g.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+   S[g.dataset.grp]=b.dataset.v;upd();
+  });
+ });
+});
+})();
+</script>
+</body>
+</html>

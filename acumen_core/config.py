@@ -140,6 +140,8 @@ INGEST_LOG_FILE = os.path.join(PROJECT_DIR, "ingest.log")                   # ap
 INGEST_LOCK_FILE = os.path.join(PROJECT_DIR, "ingest.lock")                 # single-writer lock
 INGEST_QUIET_SECONDS = int(os.getenv("INGEST_QUIET_SECONDS", "60"))         # quiet window before the batched git push
 INGEST_AUTO_PUSH = os.getenv("INGEST_AUTO_PUSH", "1").strip().lower() not in ("0", "false", "no", "off")
+INGEST_DELETE_SOURCE = os.getenv("INGEST_DELETE_SOURCE", "1").strip().lower() not in ("0", "false", "no", "off")  # delete the dropped file once its note is pushed
+INGEST_HEARTBEAT_SECONDS = int(os.getenv("INGEST_HEARTBEAT_SECONDS", "30"))   # progress line while a step runs
 THEORY_PEARLS_LEDGER_FILE = os.path.join(PROJECT_DIR, "theory_pearls_ledger.json")  # sha256 per theory note -> pearls extracted
 
 # THEORY folder abbreviations -> canonical subtopic-vocab system(s)
@@ -270,6 +272,7 @@ if PIPELINE_LLM not in ("openrouter", "gemini"):
     PIPELINE_LLM = "openrouter"
 LLM_REQUEST_TIMEOUT = int(os.getenv("LLM_REQUEST_TIMEOUT", "240"))   # seconds per OpenAI-compatible request (no 10-minute hangs)
 INGEST_STEP_TIMEOUT = int(os.getenv("INGEST_STEP_TIMEOUT", "1800"))    # seconds per pipeline step subprocess
+MCQ_PER_NOTE = int(os.getenv("MCQ_PER_NOTE", "8"))                    # MCQs generated per dropped note
 GEMINI_OPENAI_BASE_URL = os.getenv("GEMINI_OPENAI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
 
 # OpenRouter profile (summary/pearls/flashcards/fronts/linking/subtopic models are defined above)
