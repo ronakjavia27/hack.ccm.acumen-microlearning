@@ -2,6 +2,8 @@
 
 Full project reference lives in **AGENTS.md** (structure, CLI reference, data flow, config). Read it first; keep it updated when you add or change files, CLI flags, env vars, ledgers or endpoints. `FILE_INDEX.txt` and `HOW_TO_RUN.txt` are the secondary indexes — update them too.
 
+Architecture docs (verified against code; may drift, so confirm in code): `docs/ARCHITECTURE.md` · `docs/FEATURES.md` (feature IDs) · `docs/DEPENDENCY_MAP.md` (upstream/downstream, data contracts, impact matrix) · `docs/CHANGELOG.md` · `PROJECT_STATUS.md` (open risks, pending work).
+
 ## Run
 ```bash
 pip install -r requirements-pipeline.txt && cp .env.example .env     # fill keys
@@ -21,3 +23,24 @@ python mcq_generator.py           # MCQs for new/changed theory notes + guidelin
 - Vercel entrypoint is `webapp_redefined.py` (import order matters: `webapp_google` then `redefined_ui`). A push to `main` redeploys production.
 - MCQs auto-publish; reported ones are flagged in the console MCQs section, where reject/restore edits the store file and needs a push.
 - Only push to the branch you were assigned; never commit `.env`, `local_kv.json` or other secrets.
+
+## Mandatory workflow for meaningful changes
+A change is **meaningful** unless it is a typo, comment, or pure style tweak with no behaviour, data or contract effect.
+1. **Use the `feature-change` skill** for any add/modify/fix/remove of a feature, endpoint, data format, pipeline step or UI behaviour. It runs: understand → investigate → dependency analysis → impact assessment → plan → approval (significant changes) → implement → test → docs → completion report.
+2. **Dependency analysis is required before editing.** Check `docs/DEPENDENCY_MAP.md`, then verify with grep/code. Never invent dependencies; mark unconfirmed ones "unverified".
+3. **Regression test the changed feature and every dependent feature** (no suite exists: import `webapp_redefined`, hit affected endpoints with `KV_LOCAL=1` + `TestClient`, `node --check portal_static/redefined.js`, `--dry-run` for pipelines). Say plainly what could not be tested.
+4. **Update docs in the same change:** `docs/CHANGELOG.md` always; `docs/FEATURES.md`, `docs/DEPENDENCY_MAP.md`, `docs/ARCHITECTURE.md`, `PROJECT_STATUS.md`, `AGENTS.md`/`FILE_INDEX.txt`/`HOW_TO_RUN.txt`, `.env.example` as applicable.
+5. **Get approval first** for significant changes (data/KV/API contract, auth or feature flags, >3 files, content/id regeneration, anything that deploys on push).
+6. Run the **`architecture-audit` skill** periodically and before large refactors; fix drift through `feature-change`.
+
+## Couplings that bite (details in DEPENDENCY_MAP)
+- Portal import order: `webapp_google` → `redefined_ui`; `portal/*` never imports `revamped_webapp`, which re-exports every `portal` name (renames break `legacy.X` callers).
+- Feature-flag logic lives in 3 places (`portal/auth.py`, `redefined_ui._has_feature`, `dashboard/modules/accounts.py`) — change all together.
+- Progress, bookmarks, MCQ reports are keyed by note `id`/card uuid/MCQ id; changing ids orphans user data in KV.
+- `ingest_watcher.py` and console `theory.py` call `flashcards.py`/`mcq_generator.py`/`theory_pearls.py`/`classify_theory.py` by CLI flag — keep flags stable.
+- SM-2, scoring, streak and digest logic live only in `portal_static/redefined.js`.
+
+## Safety
+- Never print, copy or commit secrets (a hard-coded SMTP credential already exists in `syncer.py`; do not spread it). Never contact production KV from local runs (`KV_LOCAL=1`).
+- Do not push, open PRs, or run LLM-calling pipelines without explicit user approval.
+- Do not delete existing documentation without stating why.

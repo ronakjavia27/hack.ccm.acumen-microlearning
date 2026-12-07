@@ -1,0 +1,86 @@
+# hack.CCM — Feature Inventory
+
+> Verified against code 2026-12-07. Feature IDs (`P-*` portal, `C-*` console, `G-*` pipeline, `X-*` cross-cutting) are referenced by [DEPENDENCY_MAP.md](DEPENDENCY_MAP.md) and the `feature-change` skill. Add a row here when you add a feature; never reuse an ID.
+> "Gate" = the feature flag in `portal.auth.FEATURE_FLAGS` that controls it.
+
+## A. Learner portal (`redefined_ui.py` + `portal_static/redefined.{js,css}` + `portal/`)
+
+SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
+
+| ID | Feature | View / route | Gate | Data read | User data written | Key code |
+|---|---|---|---|---|---|---|
+| P-01 | Sign-in / sign-up (password) | landing HTML, `POST /api/signup`, `/api/login`, `/api/logout`, `GET /api/me` | – | KV `auth:users` | KV `auth:users`, `auth:session` | `portal/auth.py` |
+| P-02 | Google sign-in | `/api/auth/google` (GET+POST), `/api/auth/google/callback` | – | Google tokeninfo / token endpoint | KV users, sessions, oauth state | `webapp_google.py` |
+| P-03 | Local-dev auto-login (admin) | any request when `VERCEL != "1"` | – | – | KV `auth:users:admin@gmail.com` | `portal.auth._get_session_user` |
+| P-04 | Bootstrap catalog | `GET /api/redefined/bootstrap` | all flags | ledger, pearls, trials, decks, notes, MCQ index | – | `redefined_ui.redefined_bootstrap` |
+| P-05 | Today dashboard (suggested note, streak, activity monitor, due counts, pearl of the day) | `?v=today` | – | bootstrap, progress | – | `redefined.js` `weekTraceHTML`, `suggestNote`, `streak` |
+| P-06 | Daily digest (1 paper, 1 trial, 1 guideline, 5 cards, 5 MCQs) | `?v=digest` | by item type | bootstrap + progress | `localStorage hc2-digest-YYYY-MM-DD`; activity bump | `digestState`, `pickDay`, `seededShuffle` |
+| P-07 | Theory Topics (hubs, reader, TOC, reading progress, mark-read, font size) | `?v=topics`, `?v=topic`; `GET /api/redefined/note` | `theory` | notes, decks, MCQ index | progress.notes | `tlist`, `saveReading`, `ACT.markRead` |
+| P-08 | Flashcards (SM-2, decks, flip/single face, saved-only) | `?v=cards` | `theory` | decks | progress.cards, bookmarks (`flashcard:`) | `sm2`, `startCards`, `cardStudy` |
+| P-09 | MCQs (tutor/exam, timer, flag, review, report) | `?v=mcq`; `GET /api/redefined/mcqs`; `POST …/mcqs/report` | `theory` | MCQ store | progress.mcq, KV `mcqreport:*` | `startMcq`, `record`, `finishMcq` |
+| P-10 | Pearls (search, filters, shuffle, quick-fire, IndexedDB cache) | `?v=pearls`; `/api/redefined/pearls`, `/pearls/all` | `pearls` | `pearls.json` | bookmarks (`pearl:`) | `pearlsReady`, `_pearl_pack` |
+| P-11 | Guidelines list + reader | `?v=guidelines`; `GET /api/redefined/guideline` | `guidelines` | `sent_summaries.json`, summary JSON | bookmarks (`guideline:`) | `gList`, `openGuideline` |
+| P-12 | Papers library + reader | `?v=papers`; `GET /api/summary` | `papers` | ledger, summary JSON | bookmarks (`paper:`) | `lList`, `openArticle`, `portal/content.py` |
+| P-13 | Trials (ESBICM index) + reader | `?v=trials`; `/api/trials*`, `/api/trial/{slug}` | `trials`, `trials_detail` | `esbicm_trials_index.json` | bookmarks (`trial:`) | `trList`, `openTrial` |
+| P-14 | Condensed trials | `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}` | `condensed_trials` (default **off**) | `trials_database_condensed/` | bookmarks (`condensed:`) | `openCond` |
+| P-15 | Related-links modal | `GET /api/redefined/related?ref=` | – (auth only) | `related_links.json` | – | `load_related_links`, `openRef` |
+| P-16 | Saved (bookmarks + folders, tags) | `?v=saved`; `/api/bookmarks*` | `bookmarks` | KV bookmarks | KV bookmarks | `portal/bookmarks.py`, `savedRow` |
+| P-17 | Pending repetition (due cards + wrongly answered MCQs) | `?v=pending` | `theory` | progress | – | `pendingCount`, `wrongMcqIds` |
+| P-18 | Global search palette (Ctrl/Cmd-K) | client-side over bootstrap; legacy `GET /api/search` | `search` | bootstrap | – | `palSearch`, `score` |
+| P-19 | Print/export of a summary | `GET /export/print` | `papers`/`guidelines` | summary JSON | – | `portal/content.py`, `portal/render.py` |
+| P-20 | Progress sync | `GET/PATCH /api/redefined/progress` | auth | KV progress | KV progress | `redefined_progress_patch`, `flush` |
+| P-21 | Admin: Users page (accounts, defaults, per-user progress view/edit/reset) | `?v=users`; `/api/admin/users*`, `/api/redefined/admin/*` | admin | KV | KV users, progress, bookmarks, `admin:audit` | `redefined.js` `renderUser`; `redefined_ui` admin block |
+| P-22 | Theme, font size, accessibility, keyboard flows | client | – | – | `localStorage hc2-theme`, `hc2-fs` | `toggleTheme` |
+| P-23 | HTTP caching (ETag, immutable assets) | middleware + `GET /assets/{name}` | – | – | – | `_RevalidateMiddleware` |
+
+## B. Admin console (`dashboard_app.py`, `dashboard/`)
+
+| ID | Feature | Route prefix `/console/api` | Code |
+|---|---|---|---|
+| C-01 | Overview / health / info | `/info`, `/health`, `/modules` | `dashboard/app.py`, `js/views/overview.js` |
+| C-02 | Summaries CRUD (+ cascade preview/apply to pearls) | `/summaries*`, `/summaries/{id}/cascade-preview` | `modules/summaries.py`, `cascade.py` |
+| C-03 | Pearls CRUD (+ bulk update) | `/pearls*`, `/update-pearls-bulk` | `modules/pearls.py` |
+| C-04 | Flashcards CRUD, LLM regenerate card, reclassify deck | `/flashcards*` | `modules/flashcards.py`, `acumen_core/flashcards.py` |
+| C-05 | Theory notes: edit/preview/move/delete, coverage filters, bulk Generate (spawns `flashcards.py` / `mcq_generator.py` as background job) | `/theory*`, `/theory/generate[/{job}]` | `modules/theory.py`, `js/views/theory.js` |
+| C-06 | MCQ triage (reported first, edit/reject/restore/dismiss) | `/mcqs*` | `modules/mcqs.py`, `js/views/mcqs.js` |
+| C-07 | Accounts & access defaults | `/accounts*` | `modules/accounts.py` |
+| C-08 | Git push (async single-flight), push-all | `/push`, `/push/{job}`, `/push-all` | `storage.PushWorker` |
+| C-09 | Backup / restore / verify | `/backup*` | `backup.py` |
+| C-10 | Audit log | `/audit` | `storage.audit_tail`, `.console_edits.log` |
+| C-11 | Optional token gate | `CONSOLE_TOKEN` | `dashboard.app.require_token` |
+| C-12 | Generic CRUD routes `/{kind}`, `/{kind}/{id:path}`, bulk-status/bulk-delete | catch-alls declared **last** | `dashboard/app.py` |
+
+## C. Content pipelines (CLI)
+
+| ID | Pipeline | Command | Inputs → outputs | Idempotency |
+|---|---|---|---|---|
+| G-01 | Drop-folder ingest | `python ingest_watcher.py [once\|status]` | `DROP_FOLDER/*.md` → theory + flashcards + pearls + MCQs + links → one git push | `ingest_ledger.json` (git-ignored) |
+| G-02 | Theory classification | `classify_theory.py --file` | flat note → `{System}/{Subtopic}/` + `theory_notes_meta.json` | meta file |
+| G-03 | PDF summaries (Pass 1/1.5/2) | `python generator.py` | `input_pdfs/` → `output_files/{System}/{Type}/*.json`, `sent_summaries.json(.xlsx)`, `pearls.json`, `subtopic_mapping.json`; then auto-links | `sent_summaries.json`, quarantine |
+| G-04 | Flashcards | `python flashcards.py [watch\|theory\|tag\|fronts\|status]` | `flashcards_input/` or theory notes → `output_files/flashcards/` + index | `flashcards_ledger.json` |
+| G-05 | Theory pearls | `python theory_pearls.py` | theory notes → `pearls.json` | `theory_pearls_ledger.json` |
+| G-06 | MCQ generator | `python mcq_generator.py [status]` | theory notes + guideline summaries → `output_files/mcqs/` | `mcq_ledger.json`; keeps `origin:"seed"` |
+| G-07 | Cross-linker | `python acumen_core/linker.py` | all entities → `related_links.json` | `links_ledger.json`, `linker.lock` |
+| G-08 | Maintainer | `python maintainer.py` | reconcile / validate / repair / reclassify / health report | – |
+| G-09 | Syncer | `python syncer.py --mode …` | git add/commit/push; email dispatch; subscriber sync | `sent_summaries.xlsx` `email_pushed` |
+| G-10 | Markdown backfill | `python backfill_markdown.py` | summaries → add `clinical_summary_markdown` | – |
+
+## D. Cross-cutting capabilities
+
+| ID | Capability | Where |
+|---|---|---|
+| X-01 | Central config/paths | `acumen_core/config.py` |
+| X-02 | LLM abstraction + fallback chains | `acumen_core/llm.py` |
+| X-03 | KV abstraction | `acumen_core/kv.py` |
+| X-04 | Atomic JSON + trackers | `acumen_core/tracking.py`, `dashboard/storage.py` |
+| X-05 | Error log (monthly JSONL) | `acumen_core/errors.py` |
+| X-06 | Subtopic vocabulary | `acumen_core/subtopics.json`, `subtopics_config.py`, `vocabulary.py` |
+| X-07 | Loader cache | `portal/loaders._cached_loader` |
+| X-08 | MCQ option-length gate | `acumen_core/mcq_quality.py` |
+| X-09 | Taxonomy (System → Subtopic) shared by notes, decks, MCQs, pearls | folder names + `subtopics.json` + `SYSTEM_TO_SPECIALTY` / `THEORY_SPEC_TO_CANONICAL` |
+
+## E. Documented but **not present** in the repo
+
+`AGENTS.md`/`FILE_INDEX.txt` still describe these; the files do not exist (verified with `ls`). Trial data therefore has no in-repo producer.
+
+`esbicm_parser.py`, `condense_trials.py`, `build_trials_organsystem.py`, `generate_preview.py`, `scrape_foundational_trials.py`, `master_app.py` (referenced by `Dockerfile`), `trial_condensation_prompt.md` (referenced by `config.py`), `specialties.txt`, plus the legacy files listed in `FILE_INDEX.txt` (`main_app.py`, `web_app.py`, …).
