@@ -33,7 +33,7 @@ Usage:
     --llm openrouter|gemini   provider for EVERY step incl. classification (default: PIPELINE_LLM in .env)
     --no-preflight   skip the startup key check
     --force          re-run all steps even if unchanged
-    --verbose
+    --verbose        also print each step's full output (progress lines always show)
 """
 
 import argparse
@@ -206,27 +206,52 @@ def rel_theory(path):
 
 
 def run(cmd, args, label):
-    """Run one pipeline script. Returns (ok, tail_of_output)."""
+    """Run one pipeline script with live progress. Prints a start line, a heartbeat every
+    INGEST_HEARTBEAT_SECONDS (elapsed + the script's last output line) and an OK/X line with
+    the duration, so a long LLM step never looks stuck. Returns (ok, tail_of_output)."""
+    log(f"    [..] {label}")
     log(f"    $ {' '.join(os.path.basename(c) if c == PY else c for c in cmd)}", args, always=False)
+    t0 = time.time()
     try:
-        r = subprocess.run(cmd, cwd=PROJECT_DIR, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", env=CHILD_ENV,
-                           timeout=cfg.INGEST_STEP_TIMEOUT)
-    except subprocess.TimeoutExpired:
-        return False, f"step timed out after {cfg.INGEST_STEP_TIMEOUT}s (stuck LLM call?)"
+        p = subprocess.Popen(cmd, cwd=PROJECT_DIR, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             text=True, encoding="utf-8", errors="replace", env=CHILD_ENV)
     except OSError as e:
         return False, str(e)
-    out = (r.stdout or "") + (r.stderr or "")
+    buf, last = [], [""]
+
+    def pump():
+        for line in p.stdout:
+            buf.append(line)
+            if line.strip():
+                last[0] = line.strip()[:110]
+    reader = threading.Thread(target=pump, daemon=True)
+    reader.start()
+    deadline = t0 + cfg.INGEST_STEP_TIMEOUT
+    while True:
+        try:
+            p.wait(timeout=max(1, min(cfg.INGEST_HEARTBEAT_SECONDS, deadline - time.time())))
+            break
+        except subprocess.TimeoutExpired:
+            if time.time() >= deadline:
+                p.kill()
+                reader.join(5)
+                log(f"    [X] {label} timed out after {cfg.INGEST_STEP_TIMEOUT}s")
+                return False, f"step timed out after {cfg.INGEST_STEP_TIMEOUT}s (stuck LLM call?)"
+            log(f"    [..] {label} still running ({int(time.time() - t0)}s)" + (f" | {last[0]}" if last[0] else ""))
+    reader.join(10)
+    out = "".join(buf)
+    secs = int(time.time() - t0)
+    log(f"    [OK] {label} ({secs}s)" if p.returncode == 0 else f"    [X] {label} exit {p.returncode} ({secs}s)")
     if args.verbose:
         print(out)
     try:
         with open(cfg.INGEST_LOG_FILE, "a", encoding="utf-8") as f:
-            f.write(f"--- {label} (exit {r.returncode}) ---\n{out[-4000:]}\n")
+            f.write(f"--- {label} (exit {p.returncode}) ---\n{out[-4000:]}\n")
     except OSError:
         pass
     # Success = exit code only. Scripts print "[X] ..." for recovered problems (e.g. a 401 on the
     # primary Gemini key before the backup succeeds), so output text is never used to judge success.
-    return r.returncode == 0, out[-500:]
+    return p.returncode == 0, out[-500:]
 
 
 # ---------------------------------------------------------------------------
@@ -294,6 +319,7 @@ def process_file(path, args, ledger):
 
     # 1. place ------------------------------------------------------------
     if args.force or changed or steps.get("place") != "ok":
+        log(f"    [..] place ({'validate + convert HTML' if html else 'copy'})")
         placed = find_placed(mdn)
         dest = placed or os.path.join(THEORY_DIR, mdn)
         try:
@@ -327,6 +353,7 @@ def process_file(path, args, ledger):
             except OSError as e:
                 return fail("place", str(e))
         steps["place"] = "ok"
+        log("    [OK] place")
         if placed:
             steps["classify"] = "ok"          # already classified; content overwritten in place
 
@@ -374,7 +401,6 @@ def process_file(path, args, ledger):
     for step, ok, tail in results:
         if ok:
             steps[step] = "ok"
-            log(f"    [OK] {step}", args, always=False)
         else:
             steps[step] = "failed"
             note_failure(entry, step, tail)
@@ -394,8 +420,10 @@ def process_file(path, args, ledger):
 
 
 def link_catalog(args):
-    ok, tail = run([PY, "-m", "acumen_core.linker", "--llm", args.llm, "--no-prompt"], args, "linker")
-    log("    [OK] linker" if ok else f"    [!] linker did not complete: {tail[-120:]!r}")
+    log("LINKING...  (cross-linking the whole catalog; this can take a few minutes)")
+    ok, tail = run([PY, "-m", "acumen_core.linker", "--llm", args.llm, "--no-prompt"], args, "LINKING")
+    if not ok:
+        log(f"    [!] LINKING did not complete: {tail[-120:]!r}")
 
 
 # ---------------------------------------------------------------------------
@@ -459,6 +487,59 @@ def push(args, names):
         time.sleep(5 * (attempt + 1))
     log("[X] push failed after retries; commit stays local and will be retried")
     return False
+
+
+def _delete_blocker(path, name, entry):
+    """Why a dropped file must NOT be deleted yet (None = safe: published and identical)."""
+    if not all(entry.get("steps", {}).get(s) == "ok" for s in STEPS) or entry.get("blocked"):
+        return "not all steps ok"
+    digest = sha256_file(path)
+    if entry.get("sha256") != digest:
+        return "file changed since it was processed"
+    placed = find_placed(md_name(name))
+    if placed is None:
+        return "placed note not found"
+    mine = placed if not is_html(name) else os.path.splitext(placed)[0] + os.path.splitext(name)[1].lower()
+    if not os.path.isfile(mine) or sha256_file(mine) != digest:
+        return "placed copy differs from the dropped file"
+    paths = [mine] + ([placed] if is_html(name) else [])
+    for q in paths:
+        rel = os.path.relpath(q, PROJECT_DIR).replace("\\", "/")
+        if git("ls-files", "--error-unmatch", "--", rel).returncode != 0:
+            return f"{rel} is not tracked by git"
+        if git("diff", "--quiet", "HEAD", "--", rel).returncode != 0:
+            return f"{rel} has uncommitted changes"
+    if unpushed_count() != 0:
+        return "commits not pushed yet"
+    return None
+
+
+def delete_published_sources(paths, ledger, args):
+    """After a successful push remove each dropped file whose note (html + md) is placed,
+    identical and on origin/main. Anything unverified stays in DROP_FOLDER and is logged."""
+    if not cfg.INGEST_DELETE_SOURCE or args.dry_run:
+        return 0
+    n = 0
+    for p in paths:
+        name = os.path.basename(p)
+        if not os.path.isfile(p):
+            continue
+        entry = ledger.get(name, {})
+        why = _delete_blocker(p, name, entry)
+        if why:
+            log(f"[~] Kept in drop folder: {name} ({why})")
+            continue
+        try:
+            os.remove(p)
+        except OSError as e:
+            log(f"[!] Could not delete {name} from the drop folder: {e}")
+            continue
+        entry["published"] = entry.get("sha256")
+        ledger[name] = entry
+        save_ledger(ledger)
+        log(f"[OK] Removed from drop folder (published): {name}")
+        n += 1
+    return n
 
 
 # ---------------------------------------------------------------------------
@@ -542,7 +623,8 @@ def cmd_once(args):
             return 0
         processed, failed = process_batch(files, args, ledger)
         if processed and want_push(args):
-            push(args, processed)
+            if push(args, processed):
+                delete_published_sources([p for p in files if os.path.basename(p) in processed], ledger, args)
         log(f"Done: {len(processed)} ok, {len(failed)} failed.")
         return 1 if failed else 0
     finally:
@@ -575,12 +657,18 @@ def cmd_watch(args):
 
     ledger = load_ledger()
     stable = {}                 # path -> (signature, first time seen with that signature)
-    batch_names, last_activity = [], None
+    batch_names, batch_paths, last_activity = [], {}, None
     try:
         while True:
             now = time.time()
             current = scan_drop_folder()
             ready = []
+            if not batch_names:         # identical re-drop of an already published note: just clean up
+                stale = [p for p in current if ledger.get(os.path.basename(p), {}).get("published")
+                         and ledger[os.path.basename(p)].get("published") == ledger[os.path.basename(p)].get("sha256")]
+                if stale:
+                    delete_published_sources(stale, ledger, args)
+                    current = scan_drop_folder()
             for p, sig in current.items():
                 if stable.get(p, (None, 0))[0] != sig:
                     stable[p] = (sig, now)
@@ -598,6 +686,7 @@ def cmd_watch(args):
             if ready:
                 processed, failed = process_batch(ready, args, ledger)
                 batch_names += processed
+                batch_paths.update({os.path.basename(p): p for p in ready if os.path.basename(p) in processed})
                 last_activity = time.time()
                 for p in ready:     # back off retries of failed files (10 min)
                     n = os.path.basename(p)
@@ -606,7 +695,8 @@ def cmd_watch(args):
             elif (batch_names and last_activity and want_push(args)
                   and now - last_activity >= cfg.INGEST_QUIET_SECONDS):
                 if push(args, batch_names):
-                    batch_names, last_activity = [], None
+                    delete_published_sources(list(batch_paths.values()), ledger, args)
+                    batch_names, batch_paths, last_activity = [], {}, None
                 else:
                     last_activity = time.time()     # retry after another quiet window
             wake.wait(timeout=cfg.POLL_INTERVAL)
@@ -614,7 +704,8 @@ def cmd_watch(args):
     except KeyboardInterrupt:
         log("Stopping...")
         if batch_names and want_push(args):
-            push(args, batch_names)
+            if push(args, batch_names):
+                delete_published_sources(list(batch_paths.values()), ledger, args)
         return 0
     finally:
         if obs:
