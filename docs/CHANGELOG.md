@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-07 — Watcher progress output, LINKING message, delete published drops
+- **Type:** feature
+- **Features:** G-01
+- **Summary:** `run()` streams each step with a start line, a heartbeat every 30 s (elapsed + last script line) and an OK/X line with duration; the linker prints `LINKING...`. After a push that leaves nothing unpushed, dropped `.md`/`.html` files are deleted from `DROP_FOLDER` once the placed copy is verified identical, tracked and committed (`INGEST_DELETE_SOURCE`, default on).
+- **Files:** `ingest_watcher.py`, `acumen_core/config.py`, `.env.example`, `AGENTS.md`, `HOW_TO_RUN.txt`
+- **Dependencies checked:** watcher only; pipeline scripts, CLI flags, ledger fields (one new optional `published`) and stored content unchanged
+- **Verification:** stubbed subprocess heartbeat/exit-code test; temp git repo (bare origin) delete test: unpushed, edited-placed-copy and failed-step files kept, verified file removed; `status` command runs. Real push, live LLM runs and Windows file locking not tested
+- **Docs updated:** this file, AGENTS.md, HOW_TO_RUN.txt, .env.example
+- **Follow-ups:** none
+
 ## 2026-12-07 — Establish dependency-aware documentation and change-management system
 - **Type:** docs
 - **Features:** all (inventory only; no application code changed)
