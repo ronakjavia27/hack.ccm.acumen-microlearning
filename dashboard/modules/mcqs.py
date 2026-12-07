@@ -21,7 +21,7 @@ from ..storage import REPO_ROOT, audit, read_json, write_json_atomic
 
 MCQ_DIR = os.getenv("MCQ_DIR", str(REPO_ROOT / "output_files" / "mcqs"))
 REPORT_PREFIX = "mcqreport:"
-EDITABLE = ("stem", "explanation", "answer", "difficulty", "status")
+EDITABLE = ("stem", "explanation", "pearl", "answer", "difficulty", "status")
 STATUSES = ("published", "draft", "approved", "rejected")
 
 
@@ -106,13 +106,26 @@ def update_item(qid: str, fields: Dict[str, Any]) -> Dict[str, Any]:
             raise ValueError(f"invalid status {v!r}")
         if k == "answer" and v not in [o.get("key") for o in q.get("options", [])]:
             raise ValueError("answer must match an option key")
+        if k == "pearl":
+            # Optional field: an empty editor value must not create an empty key or a spurious "Saved".
+            v = str(v or "").strip()
+            if not v and not q.get(k):
+                continue
         if q.get(k) != v:
             q[k] = v
             changed.append(k)
     if changed:
         write_json_atomic(path, d)
     audit("mcqs", qid, "update", {k: fields[k] for k in changed})
-    return {"id": qid, "updated": bool(changed), "affected_paths": [_rel(path)]}
+    out = {"id": qid, "updated": bool(changed), "affected_paths": [_rel(path)]}
+    try:  # non-blocking quality hint: option lengths should be within +/-10 chars of the answer
+        from acumen_core.mcq_quality import option_length_issues
+        keys = [o.get("key") for o in q.get("options", [])]
+        if q.get("answer") in keys and option_length_issues(q["options"], keys.index(q["answer"])):
+            out["warnings"] = ["option lengths differ from the correct option by more than 10 characters"]
+    except Exception:
+        pass
+    return out
 
 
 def resolve_reports(qid: str, note: str = "") -> Dict[str, Any]:

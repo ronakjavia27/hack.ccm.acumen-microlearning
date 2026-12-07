@@ -1,24 +1,24 @@
 {
   "version": 2,
-  "generated_at": "2026-08-04T13:48:17",
-  "total_cards": 103,
+  "generated_at": "2026-12-02T16:48:18",
+  "total_cards": 130,
   "systems": {
     "Cardiology": {
       "Acute Coronary Syndromes": {
         "file": "acute-coronary-syndromes.json",
-        "count": 27
+        "count": 23
       },
       "Acute Heart Failure": {
         "file": "acute-heart-failure.json",
-        "count": 12
+        "count": 15
       },
       "Aortic Diseases": {
         "file": "aortic-diseases.json",
-        "count": 7
+        "count": 14
       },
       "Cardiac Arrest & Post-Cardiac Arrest Care": {
         "file": "cardiac-arrest-post-cardiac-arrest-care.json",
-        "count": 7
+        "count": 14
       },
       "Cardiac Imaging": {
         "file": "cardiac-imaging.json",
@@ -26,14 +26,10 @@
       },
       "Cardiogenic Shock": {
         "file": "cardiogenic-shock.json",
-        "count": 6
+        "count": 15
       },
       "Chronic Heart Failure": {
         "file": "chronic-heart-failure.json",
-        "count": 5
-      },
-      "General": {
-        "file": "general.json",
         "count": 11
       },
       "Hemodynamic Monitoring": {
@@ -42,7 +38,11 @@
       },
       "Pulmonary Hypertension": {
         "file": "pulmonary-hypertension.json",
-        "count": 2
+        "count": 8
+      },
+      "Venous Thromboembolism": {
+        "file": "venous-thromboembolism.json",
+        "count": 4
       }
     }
   },
@@ -130,54 +130,6 @@
       "source": "engine",
       "status": "active",
       "updated_at": "2026-08-02T09:43:43"
-    },
-    "92bf794b-bc63-4a04-a93a-e5ad50dafcb1": {
-      "slug": "acs-classification-mi-types",
-      "front": "How is ACS classified and what defines the different MI types?",
-      "system": "Cardiology",
-      "subtopic": "Acute Coronary Syndromes",
-      "tags": [
-        "Acute Coronary Syndromes"
-      ],
-      "source": "md",
-      "status": "pending",
-      "updated_at": "2026-08-04T09:08:58"
-    },
-    "86bb147d-0468-4d57-a15b-a76317a48cb0": {
-      "slug": "stemi-ecg-criteria-lead-selection",
-      "front": "What are the ECG criteria for diagnosing STEMI requiring immediate reperfusion?",
-      "system": "Cardiology",
-      "subtopic": "Acute Coronary Syndromes",
-      "tags": [
-        "Acute Coronary Syndromes"
-      ],
-      "source": "md",
-      "status": "pending",
-      "updated_at": "2026-08-04T09:08:58"
-    },
-    "9060d756-cc83-4806-b193-a4c1955c2483": {
-      "slug": "lbbb-pacing-sgarbossa-criteria",
-      "front": "What are the Sgarbossa criteria for diagnosing MI in LBBB or paced rhythm?",
-      "system": "Cardiology",
-      "subtopic": "Acute Coronary Syndromes",
-      "tags": [
-        "Acute Coronary Syndromes"
-      ],
-      "source": "md",
-      "status": "pending",
-      "updated_at": "2026-08-04T09:08:58"
-    },
-    "a73f0030-b840-418e-ace5-a46e46023ffd": {
-      "slug": "acs-pathophysiology-plaque-thrombosis",
-      "front": "What are the three main pathophysiologic pathways in acute coronary syndrome?",
-      "system": "Cardiology",
-      "subtopic": "Acute Coronary Syndromes",
-      "tags": [
-        "Acute Coronary Syndromes"
-      ],
-      "source": "md",
-      "status": "pending",
-      "updated_at": "2026-08-04T09:08:58"
     },
     "3833f660-04f1-4998-91e9-557795b28578": {
       "slug": "initial-management-of-nstemi",
@@ -518,15 +470,55 @@
     },
     "294204d0-d8f9-431e-adb4-6e4ad6670385": {
       "slug": "ppcm-definition",
-      "front": "",
+      "front": "What is peripartum cardiomyopathy (PPCM), and when does it present?",
       "system": "Cardiology",
       "subtopic": "Acute Heart Failure",
       "tags": [
-        "Acute Heart Failure"
+        "Acute Heart Failure",
+        "Chronic Heart Failure"
       ],
       "source": "md",
       "status": "pending",
-      "updated_at": "2026-08-04T13:48:02"
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "fdbb4a41-7627-4d2d-9dbb-76eaa68fc3eb": {
+      "slug": "ppcm-clinical-criteria",
+      "front": "What are the diagnostic criteria for PPCM?",
+      "system": "Cardiology",
+      "subtopic": "Acute Heart Failure",
+      "tags": [
+        "Acute Heart Failure",
+        "Chronic Heart Failure"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "405ec557-6c99-4503-8e05-0e792f1be368": {
+      "slug": "ppcm-risk-factors",
+      "front": "Which risk factors are associated with peripartum cardiomyopathy?",
+      "system": "Cardiology",
+      "subtopic": "Acute Heart Failure",
+      "tags": [
+        "Acute Heart Failure",
+        "Chronic Heart Failure"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "6f76ee2f-81a1-4e5b-b99a-dfb03eff02af": {
+      "slug": "ppcm-differential-diagnosis",
+      "front": "What is the differential diagnosis for a peripartum woman with new heart failure?",
+      "system": "Cardiology",
+      "subtopic": "Acute Heart Failure",
+      "tags": [
+        "Acute Heart Failure",
+        "Chronic Heart Failure"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
     },
     "66fcc55a-3d09-4b00-a410-c19616396a87": {
       "slug": "anatomical-classification",
@@ -613,6 +605,92 @@
       "source": "engine",
       "status": "active",
       "updated_at": "2026-08-02T09:45:54"
+    },
+    "3cb3649c-4003-4588-bd91-22c7db71c798": {
+      "slug": "acute-aortic-syndrome-presentation",
+      "front": "What are the typical presentation and examination findings of acute aortic dissection?",
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases",
+      "tags": [
+        "Aortic Diseases"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "b8e4aee2-725e-418b-8cb6-5961251f6920": {
+      "slug": "bp-heart-rate-targets-in-dissection",
+      "front": "What are the blood pressure and heart rate targets and drug sequence in acute aortic dissection?",
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases",
+      "tags": [
+        "Aortic Diseases",
+        "Hypertensive Emergencies"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "0a7fa023-41ff-4c9c-8aa5-dbfd4367686c": {
+      "slug": "acute-aortic-syndrome-variants-imh-pau",
+      "front": "What are intramural haematoma and penetrating aortic ulcer, and how do they differ from classic dissection?",
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases",
+      "tags": [
+        "Aortic Diseases"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "3dce95d0-c17e-4af6-90dc-c749c420235e": {
+      "slug": "aortic-dissection-risk-factors-genetic-syndromes",
+      "front": "What are the risk factors and inherited conditions associated with aortic dissection?",
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases",
+      "tags": [
+        "Aortic Diseases"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "41d3182b-a77b-4319-a535-f263dc82c696": {
+      "slug": "thoracic-aortic-aneurysm-surgery-thresholds",
+      "front": "What size thresholds trigger elective repair of a thoracic aortic aneurysm?",
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases",
+      "tags": [
+        "Aortic Diseases"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "fad92e43-7289-47ee-a52b-611e6d6b6a41": {
+      "slug": "ruptured-aaa-permissive-hypotension",
+      "front": "How is a ruptured abdominal aortic aneurysm recognised and managed initially?",
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases",
+      "tags": [
+        "Aortic Diseases",
+        "Cardiogenic Shock"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "32df7fb0-35b5-450b-958c-a7187584e74d": {
+      "slug": "type-b-dissection-complicated-vs-uncomplicated",
+      "front": "How are complicated and uncomplicated Type B aortic dissections defined and managed?",
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases",
+      "tags": [
+        "Aortic Diseases"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
     },
     "1dd7f81c-a621-416e-9ea1-3b382f30fd76": {
       "slug": "cpr-physiology-quality-targets",
@@ -702,6 +780,92 @@
       "source": "engine",
       "status": "active",
       "updated_at": "2026-08-02T09:28:31"
+    },
+    "1a220a88-f728-49eb-a34d-b9e0a7112cec": {
+      "slug": "reversible-causes-hs-and-ts",
+      "front": "What are the reversible causes of cardiac arrest (Hs and Ts)?",
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care",
+      "tags": [
+        "Cardiac Arrest & Post-Cardiac Arrest Care"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "cba47da4-0d65-44b4-843b-36ddf41f79eb": {
+      "slug": "defibrillation-and-drug-timing",
+      "front": "What are the defibrillation and drug doses in adult cardiac arrest?",
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care",
+      "tags": [
+        "Cardiac Arrest & Post-Cardiac Arrest Care"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "644b0b2c-e107-4c6f-a228-b437dc3190e9": {
+      "slug": "capnography-in-cardiac-arrest",
+      "front": "What does end-tidal CO2 (ETCO2) tell you during CPR?",
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care",
+      "tags": [
+        "Cardiac Arrest & Post-Cardiac Arrest Care"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "0be18f0c-451c-49e6-a37c-204bfc2d4f6c": {
+      "slug": "post-rosc-coronary-angiography-timing",
+      "front": "When should coronary angiography be performed after return of spontaneous circulation (ROSC)?",
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care",
+      "tags": [
+        "Cardiac Arrest & Post-Cardiac Arrest Care",
+        "Acute Coronary Syndromes"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "2c7cb43d-cc0f-4ca8-bf85-7a8b4660be14": {
+      "slug": "neuroprognostication-after-cardiac-arrest",
+      "front": "How should neurological prognosis be assessed after cardiac arrest?",
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care",
+      "tags": [
+        "Cardiac Arrest & Post-Cardiac Arrest Care"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "b8195023-0d3c-4e32-9609-b491c4876a64": {
+      "slug": "ecpr-selection-and-evidence",
+      "front": "Which patients are candidates for ECPR and what is the trial evidence?",
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care",
+      "tags": [
+        "Cardiac Arrest & Post-Cardiac Arrest Care",
+        "Mechanical Circulatory Support"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "c1917224-cd7c-443f-96e7-667b6f33030c": {
+      "slug": "cardiac-arrest-special-situations",
+      "front": "How does management change in cardiac arrest in pregnancy, hypothermia or suspected PE?",
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care",
+      "tags": [
+        "Cardiac Arrest & Post-Cardiac Arrest Care"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
     },
     "f01ef9fb-acbb-4685-b7f4-19a5556d559e": {
       "slug": "echocardiographic-diagnosis",
@@ -905,6 +1069,122 @@
       "status": "active",
       "updated_at": "2026-08-04T09:07:46"
     },
+    "fc3a83b6-562b-4223-ae78-5d41ca8bc0ec": {
+      "slug": "norepinephrine-dosing-shock",
+      "front": "What is the starting dose, titration and maximum dose of norepinephrine in shock?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock",
+        "Hemodynamic Monitoring"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "bb43fabf-e7c0-439f-b79f-188f9300e208": {
+      "slug": "epinephrine-phenylephrine-dosing-shock",
+      "front": "What are the initial doses, titration and maximum doses of epinephrine and phenylephrine in shock?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock",
+        "Hemodynamic Monitoring"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "f5cc576b-3167-4cce-a508-7930adc20518": {
+      "slug": "dopamine-dobutamine-milrinone-dosing-shock",
+      "front": "What are the dose ranges of dopamine, dobutamine and milrinone in shock?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock",
+        "Hemodynamic Monitoring"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "5454764d-f273-4311-885d-07966209bb89": {
+      "slug": "vasopressin-levosimendan-angiotensin-ii-dosing-shock",
+      "front": "What are the doses of vasopressin, levosimendan and angiotensin II used in shock?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock",
+        "Hemodynamic Monitoring"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "524e2c77-9fa6-4f2f-bf3c-1a1b323253b8": {
+      "slug": "cardiogenic-shock-definition-profile",
+      "front": "How is cardiogenic shock defined and what is its typical haemodynamic profile?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock",
+        "Hemodynamic Monitoring"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "2a5ab607-1833-4701-ac0d-4ef0fcd3e88e": {
+      "slug": "cardiogenic-shock-etiologies-and-mi-complications",
+      "front": "What are the causes of cardiogenic shock and which mechanical complications of MI cause it?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock",
+        "Acute Coronary Syndromes"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "cdbaf713-ada4-4555-ab29-b597dac0c530": {
+      "slug": "revascularization-in-mi-cardiogenic-shock",
+      "front": "What is the evidence for revascularisation strategy in cardiogenic shock complicating acute MI?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock",
+        "Acute Coronary Syndromes"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "ac0d4a99-085d-4b34-b747-0f08bf4b6640": {
+      "slug": "vasopressor-and-inotrope-choice-in-cs",
+      "front": "Which vasopressor and inotrope should be used first in cardiogenic shock?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
+    "50f63fe4-2431-43c0-84fa-17c8a8d9a8de": {
+      "slug": "mcs-evidence-in-cardiogenic-shock",
+      "front": "What does trial evidence show for IABP, Impella and VA-ECMO in cardiogenic shock?",
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock",
+      "tags": [
+        "Cardiogenic Shock",
+        "Mechanical Circulatory Support"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:48:13"
+    },
     "f99a4499-6ecc-472c-ae14-6014c65bf73b": {
       "slug": "pathophysiology-hemodynamics",
       "front": "What is the pathophysiology of HFpEF?",
@@ -967,115 +1247,79 @@
       "status": "active",
       "updated_at": "2026-08-02T09:29:14"
     },
-    "fdbb4a41-7627-4d2d-9dbb-76eaa68fc3eb": {
-      "slug": "ppcm-clinical-criteria",
-      "front": "",
+    "e3393efb-3e31-45c5-a2f4-e26321bc868d": {
+      "slug": "hf-classification-by-ejection-fraction",
+      "front": "How is heart failure classified by ejection fraction?",
       "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
+      "subtopic": "Chronic Heart Failure",
+      "tags": [
+        "Chronic Heart Failure"
+      ],
+      "source": "manual",
       "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
+      "updated_at": "2026-12-02T16:47:56"
     },
-    "405ec557-6c99-4503-8e05-0e792f1be368": {
-      "slug": "ppcm-risk-factors",
-      "front": "- **Maternal age**: > 30–35 years  \n- **Parity**: multiparity or grand multiparity  \n- **Ethnicity**: higher incidence in African descent  \n- **Pregnancy complications**: pre‑eclampsia, eclampsia, gestational hypertension, long‑term beta‑agonist tocolysis  \n- **Multiple gestation**: twins or higher ",
+    "9ed2bc57-52d9-42dd-92f1-c7e237a1b700": {
+      "slug": "hfref-four-pillars-gdmt",
+      "front": "What are the four pillars of guideline-directed medical therapy for HFrEF?",
       "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
+      "subtopic": "Chronic Heart Failure",
+      "tags": [
+        "Chronic Heart Failure"
+      ],
+      "source": "manual",
       "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
+      "updated_at": "2026-12-02T16:47:56"
     },
-    "6f76ee2f-81a1-4e5b-b99a-dfb03eff02af": {
-      "slug": "ppcm-differential-diagnosis",
-      "front": "| Category | Differential Conditions |\n|----------|--------------------------|\n| **Pregnancy‑related** | Pre‑eclampsia / eclampsia; normal third‑trimester/postpartum physiologic changes |\n| **Pre‑existing/unmasked heart disease** | Dilated cardiomyopathy; valvular disease (e.g., mitral stenosis); co",
+    "84750d98-2374-415e-91bf-994606fff6d9": {
+      "slug": "hf-icd-and-crt-indications",
+      "front": "What are the indications for ICD and cardiac resynchronisation therapy (CRT) in chronic HFrEF?",
       "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
+      "subtopic": "Chronic Heart Failure",
+      "tags": [
+        "Chronic Heart Failure"
+      ],
+      "source": "manual",
       "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
+      "updated_at": "2026-12-02T16:47:56"
     },
-    "b4a86c09-fc21-4712-81f1-313954d4bd1c": {
-      "slug": "vte-genetic-risk-factors",
-      "front": "",
+    "945ee836-ed7d-4256-a309-5e1321e20ee2": {
+      "slug": "hfpef-treatment",
+      "front": "How is HFpEF treated?",
       "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
+      "subtopic": "Chronic Heart Failure",
+      "tags": [
+        "Chronic Heart Failure"
+      ],
+      "source": "manual",
       "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
+      "updated_at": "2026-12-02T16:47:56"
     },
-    "bec4a032-1106-425b-b3ca-894e4eb764be": {
-      "slug": "vte-medical-condition-risk-factors",
-      "front": "",
+    "23a4f694-2d2c-49fc-bda2-93d06ac294e3": {
+      "slug": "advanced-hf-triggers-and-referral",
+      "front": "What features should trigger referral for advanced heart failure therapies?",
       "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
+      "subtopic": "Chronic Heart Failure",
+      "tags": [
+        "Chronic Heart Failure",
+        "Mechanical Circulatory Support"
+      ],
+      "source": "manual",
       "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
+      "updated_at": "2026-12-02T16:47:56"
     },
-    "cb71b3fd-eb9d-4020-982b-14d083e04898": {
-      "slug": "vte-lifestyle-situational-risk-factors",
-      "front": "",
+    "27864f99-a356-4ded-8fe3-c93a5373c42a": {
+      "slug": "hf-diuretic-and-decongestion-strategy",
+      "front": "How should diuretics be dosed and decongestion assessed in heart failure?",
       "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
+      "subtopic": "Chronic Heart Failure",
+      "tags": [
+        "Chronic Heart Failure",
+        "Acute Heart Failure"
+      ],
+      "source": "manual",
       "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
-    },
-    "bdcf9630-88a4-4b2a-bb5b-581aab471ced": {
-      "slug": "vte-inflammatory-other-factors",
-      "front": "- **Autoimmune disorders**: lupus, inflammatory bowel disease  \n- **Dehydration** (↑ blood viscosity)  \n- **Certain medications** that alter coagulation",
-      "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
-      "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
-    },
-    "fc3a83b6-562b-4223-ae78-5d41ca8bc0ec": {
-      "slug": "norepinephrine-dosing-shock",
-      "front": "",
-      "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
-      "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
-    },
-    "bb43fabf-e7c0-439f-b79f-188f9300e208": {
-      "slug": "epinephrine-phenylephrine-dosing-shock",
-      "front": "",
-      "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
-      "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
-    },
-    "f5cc576b-3167-4cce-a508-7930adc20518": {
-      "slug": "dopamine-dobutamine-milrinone-dosing-shock",
-      "front": "",
-      "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
-      "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
-    },
-    "5454764d-f273-4311-885d-07966209bb89": {
-      "slug": "vasopressin-levosimendan-angiotensin-ii-dosing-shock",
-      "front": "",
-      "system": "Cardiology",
-      "subtopic": "General",
-      "tags": [],
-      "source": "md",
-      "status": "active",
-      "updated_at": "2026-08-04T13:48:02"
+      "updated_at": "2026-12-02T16:47:56"
     },
     "ca530129-2a7b-444c-b2c4-10ff202cb6a4": {
       "slug": "shock-definition-pathophysiology",
@@ -1297,6 +1541,136 @@
       "source": "engine",
       "status": "active",
       "updated_at": "2026-08-02T09:27:45"
+    },
+    "b366697e-d352-49ba-a12e-af89f5121e14": {
+      "slug": "ph-hemodynamic-definitions",
+      "front": "How is pulmonary hypertension defined haemodynamically, and how are pre- and post-capillary PH distinguished?",
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension",
+      "tags": [
+        "Pulmonary Hypertension",
+        "Hemodynamic Monitoring"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:47:56"
+    },
+    "165064e6-5e99-456b-9f4f-1678ace09f52": {
+      "slug": "ph-echo-and-diagnostic-pathway",
+      "front": "How is pulmonary hypertension suspected on echo, and what is the diagnostic pathway to confirm it?",
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension",
+      "tags": [
+        "Pulmonary Hypertension",
+        "Cardiac Imaging"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:47:56"
+    },
+    "fe0d2359-2b0b-47bc-8da6-ccf881e0b964": {
+      "slug": "acute-rv-failure-icu-management",
+      "front": "What are the management priorities in acute RV failure from pulmonary hypertension in the ICU?",
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension",
+      "tags": [
+        "Pulmonary Hypertension",
+        "Cardiogenic Shock",
+        "Acute Heart Failure"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:47:56"
+    },
+    "e6c410e3-76d5-4914-a65c-d33bcf3a6f83": {
+      "slug": "ventilation-strategy-in-ph-rv-failure",
+      "front": "How should mechanical ventilation be adjusted in a patient with pulmonary hypertension and RV failure?",
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension",
+      "tags": [
+        "Pulmonary Hypertension",
+        "Acute Heart Failure"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:47:56"
+    },
+    "0c2847b7-490d-49d2-a69c-3168b3350c2e": {
+      "slug": "high-risk-pe-rv-strain-reperfusion",
+      "front": "How is acute pulmonary embolism with RV strain risk-stratified and when is reperfusion needed?",
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension",
+      "tags": [
+        "Pulmonary Hypertension",
+        "Cardiogenic Shock"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:47:56"
+    },
+    "c4bfe689-b17c-4eb3-9f36-366790a646cf": {
+      "slug": "pah-specific-therapy-classes",
+      "front": "What are the main classes of PAH-specific drugs and what are the key ICU cautions?",
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension",
+      "tags": [
+        "Pulmonary Hypertension"
+      ],
+      "source": "manual",
+      "status": "active",
+      "updated_at": "2026-12-02T16:47:56"
+    },
+    "b4a86c09-fc21-4712-81f1-313954d4bd1c": {
+      "slug": "vte-genetic-risk-factors",
+      "front": "Which inherited conditions predispose to venous thromboembolism (VTE)?",
+      "system": "Cardiology",
+      "subtopic": "Venous Thromboembolism",
+      "tags": [
+        "Venous Thromboembolism",
+        "Pulmonary Hypertension"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "bec4a032-1106-425b-b3ca-894e4eb764be": {
+      "slug": "vte-medical-condition-risk-factors",
+      "front": "Which medical conditions and exposures increase the risk of VTE?",
+      "system": "Cardiology",
+      "subtopic": "Venous Thromboembolism",
+      "tags": [
+        "Venous Thromboembolism",
+        "Pulmonary Hypertension"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "cb71b3fd-eb9d-4020-982b-14d083e04898": {
+      "slug": "vte-lifestyle-situational-risk-factors",
+      "front": "Which lifestyle and situational factors raise VTE risk?",
+      "system": "Cardiology",
+      "subtopic": "Venous Thromboembolism",
+      "tags": [
+        "Venous Thromboembolism",
+        "Pulmonary Hypertension"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
+    },
+    "bdcf9630-88a4-4b2a-bb5b-581aab471ced": {
+      "slug": "vte-inflammatory-other-factors",
+      "front": "Which inflammatory conditions and other factors contribute to VTE?",
+      "system": "Cardiology",
+      "subtopic": "Venous Thromboembolism",
+      "tags": [
+        "Venous Thromboembolism",
+        "Pulmonary Hypertension"
+      ],
+      "source": "md",
+      "status": "active",
+      "updated_at": "2026-12-02T16:45:23"
     }
   },
   "card_locations": {
@@ -1325,22 +1699,6 @@
       "subtopic": "Acute Coronary Syndromes"
     },
     "e162f053-17dd-44f2-b66e-7a93a31667d6": {
-      "system": "Cardiology",
-      "subtopic": "Acute Coronary Syndromes"
-    },
-    "92bf794b-bc63-4a04-a93a-e5ad50dafcb1": {
-      "system": "Cardiology",
-      "subtopic": "Acute Coronary Syndromes"
-    },
-    "86bb147d-0468-4d57-a15b-a76317a48cb0": {
-      "system": "Cardiology",
-      "subtopic": "Acute Coronary Syndromes"
-    },
-    "9060d756-cc83-4806-b193-a4c1955c2483": {
-      "system": "Cardiology",
-      "subtopic": "Acute Coronary Syndromes"
-    },
-    "a73f0030-b840-418e-ace5-a46e46023ffd": {
       "system": "Cardiology",
       "subtopic": "Acute Coronary Syndromes"
     },
@@ -1456,6 +1814,18 @@
       "system": "Cardiology",
       "subtopic": "Acute Heart Failure"
     },
+    "fdbb4a41-7627-4d2d-9dbb-76eaa68fc3eb": {
+      "system": "Cardiology",
+      "subtopic": "Acute Heart Failure"
+    },
+    "405ec557-6c99-4503-8e05-0e792f1be368": {
+      "system": "Cardiology",
+      "subtopic": "Acute Heart Failure"
+    },
+    "6f76ee2f-81a1-4e5b-b99a-dfb03eff02af": {
+      "system": "Cardiology",
+      "subtopic": "Acute Heart Failure"
+    },
     "66fcc55a-3d09-4b00-a410-c19616396a87": {
       "system": "Cardiology",
       "subtopic": "Aortic Diseases"
@@ -1484,6 +1854,34 @@
       "system": "Cardiology",
       "subtopic": "Aortic Diseases"
     },
+    "3cb3649c-4003-4588-bd91-22c7db71c798": {
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases"
+    },
+    "b8e4aee2-725e-418b-8cb6-5961251f6920": {
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases"
+    },
+    "0a7fa023-41ff-4c9c-8aa5-dbfd4367686c": {
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases"
+    },
+    "3dce95d0-c17e-4af6-90dc-c749c420235e": {
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases"
+    },
+    "41d3182b-a77b-4319-a535-f263dc82c696": {
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases"
+    },
+    "fad92e43-7289-47ee-a52b-611e6d6b6a41": {
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases"
+    },
+    "32df7fb0-35b5-450b-958c-a7187584e74d": {
+      "system": "Cardiology",
+      "subtopic": "Aortic Diseases"
+    },
     "1dd7f81c-a621-416e-9ea1-3b382f30fd76": {
       "system": "Cardiology",
       "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
@@ -1509,6 +1907,34 @@
       "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
     },
     "94db6500-cfe5-4cec-a67b-7bee6f9a5f1d": {
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
+    },
+    "1a220a88-f728-49eb-a34d-b9e0a7112cec": {
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
+    },
+    "cba47da4-0d65-44b4-843b-36ddf41f79eb": {
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
+    },
+    "644b0b2c-e107-4c6f-a228-b437dc3190e9": {
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
+    },
+    "0be18f0c-451c-49e6-a37c-204bfc2d4f6c": {
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
+    },
+    "2c7cb43d-cc0f-4ca8-bf85-7a8b4660be14": {
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
+    },
+    "b8195023-0d3c-4e32-9609-b491c4876a64": {
+      "system": "Cardiology",
+      "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
+    },
+    "c1917224-cd7c-443f-96e7-667b6f33030c": {
       "system": "Cardiology",
       "subtopic": "Cardiac Arrest & Post-Cardiac Arrest Care"
     },
@@ -1576,6 +2002,42 @@
       "system": "Cardiology",
       "subtopic": "Cardiogenic Shock"
     },
+    "fc3a83b6-562b-4223-ae78-5d41ca8bc0ec": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
+    "bb43fabf-e7c0-439f-b79f-188f9300e208": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
+    "f5cc576b-3167-4cce-a508-7930adc20518": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
+    "5454764d-f273-4311-885d-07966209bb89": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
+    "524e2c77-9fa6-4f2f-bf3c-1a1b323253b8": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
+    "2a5ab607-1833-4701-ac0d-4ef0fcd3e88e": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
+    "cdbaf713-ada4-4555-ab29-b597dac0c530": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
+    "ac0d4a99-085d-4b34-b747-0f08bf4b6640": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
+    "50f63fe4-2431-43c0-84fa-17c8a8d9a8de": {
+      "system": "Cardiology",
+      "subtopic": "Cardiogenic Shock"
+    },
     "f99a4499-6ecc-472c-ae14-6014c65bf73b": {
       "system": "Cardiology",
       "subtopic": "Chronic Heart Failure"
@@ -1596,49 +2058,29 @@
       "system": "Cardiology",
       "subtopic": "Chronic Heart Failure"
     },
-    "fdbb4a41-7627-4d2d-9dbb-76eaa68fc3eb": {
+    "e3393efb-3e31-45c5-a2f4-e26321bc868d": {
       "system": "Cardiology",
-      "subtopic": "General"
+      "subtopic": "Chronic Heart Failure"
     },
-    "405ec557-6c99-4503-8e05-0e792f1be368": {
+    "9ed2bc57-52d9-42dd-92f1-c7e237a1b700": {
       "system": "Cardiology",
-      "subtopic": "General"
+      "subtopic": "Chronic Heart Failure"
     },
-    "6f76ee2f-81a1-4e5b-b99a-dfb03eff02af": {
+    "84750d98-2374-415e-91bf-994606fff6d9": {
       "system": "Cardiology",
-      "subtopic": "General"
+      "subtopic": "Chronic Heart Failure"
     },
-    "b4a86c09-fc21-4712-81f1-313954d4bd1c": {
+    "945ee836-ed7d-4256-a309-5e1321e20ee2": {
       "system": "Cardiology",
-      "subtopic": "General"
+      "subtopic": "Chronic Heart Failure"
     },
-    "bec4a032-1106-425b-b3ca-894e4eb764be": {
+    "23a4f694-2d2c-49fc-bda2-93d06ac294e3": {
       "system": "Cardiology",
-      "subtopic": "General"
+      "subtopic": "Chronic Heart Failure"
     },
-    "cb71b3fd-eb9d-4020-982b-14d083e04898": {
+    "27864f99-a356-4ded-8fe3-c93a5373c42a": {
       "system": "Cardiology",
-      "subtopic": "General"
-    },
-    "bdcf9630-88a4-4b2a-bb5b-581aab471ced": {
-      "system": "Cardiology",
-      "subtopic": "General"
-    },
-    "fc3a83b6-562b-4223-ae78-5d41ca8bc0ec": {
-      "system": "Cardiology",
-      "subtopic": "General"
-    },
-    "bb43fabf-e7c0-439f-b79f-188f9300e208": {
-      "system": "Cardiology",
-      "subtopic": "General"
-    },
-    "f5cc576b-3167-4cce-a508-7930adc20518": {
-      "system": "Cardiology",
-      "subtopic": "General"
-    },
-    "5454764d-f273-4311-885d-07966209bb89": {
-      "system": "Cardiology",
-      "subtopic": "General"
+      "subtopic": "Chronic Heart Failure"
     },
     "ca530129-2a7b-444c-b2c4-10ff202cb6a4": {
       "system": "Cardiology",
@@ -1711,6 +2153,46 @@
     "ea109d0e-aae8-4bab-bf77-67ea3f6641bf": {
       "system": "Cardiology",
       "subtopic": "Pulmonary Hypertension"
+    },
+    "b366697e-d352-49ba-a12e-af89f5121e14": {
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension"
+    },
+    "165064e6-5e99-456b-9f4f-1678ace09f52": {
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension"
+    },
+    "fe0d2359-2b0b-47bc-8da6-ccf881e0b964": {
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension"
+    },
+    "e6c410e3-76d5-4914-a65c-d33bcf3a6f83": {
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension"
+    },
+    "0c2847b7-490d-49d2-a69c-3168b3350c2e": {
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension"
+    },
+    "c4bfe689-b17c-4eb3-9f36-366790a646cf": {
+      "system": "Cardiology",
+      "subtopic": "Pulmonary Hypertension"
+    },
+    "b4a86c09-fc21-4712-81f1-313954d4bd1c": {
+      "system": "Cardiology",
+      "subtopic": "Venous Thromboembolism"
+    },
+    "bec4a032-1106-425b-b3ca-894e4eb764be": {
+      "system": "Cardiology",
+      "subtopic": "Venous Thromboembolism"
+    },
+    "cb71b3fd-eb9d-4020-982b-14d083e04898": {
+      "system": "Cardiology",
+      "subtopic": "Venous Thromboembolism"
+    },
+    "bdcf9630-88a4-4b2a-bb5b-581aab471ced": {
+      "system": "Cardiology",
+      "subtopic": "Venous Thromboembolism"
     }
   }
 }

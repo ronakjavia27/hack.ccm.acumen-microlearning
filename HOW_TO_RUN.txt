@@ -22,7 +22,8 @@ DROP-FOLDER PIPELINE (theory notes -> flashcards, pearls, MCQs -> production)
      file is stable, then (one file at a time) places + classifies it into
      output_files/Theory MDs/{System}/{Subtopic}/, generates flashcards,
      pearls and MCQs (MCQs auto-publish; users can Report them, flagged in the
-     console's MCQs section), links it to the catalog, and after a quiet
+     console's MCQs section; a hand-seeded starter set of 201 MCQs with pearls already lives in
+     output_files/mcqs/ and is kept by the generator), links it to the catalog, and after a quiet
      window (INGEST_QUIET_SECONDS, default 60) does ONE git push to main
      which redeploys the Vercel portal.
   Provider: set PIPELINE_LLM=openrouter or gemini in .env. ONE provider runs the whole
@@ -176,7 +177,7 @@ MODES:
   (no args)    Same as --mode all (git sync)
   --mode all           Git add -A, commit, push (DEFAULT)
   --mode data          Git all files EXCEPT web app files
-  --mode web           Git ONLY web app files (revamped_webapp.py + webapp_google.py + vercel.json)
+  --mode web           Git ONLY web app files (WEB_APP_FILES in acumen_core/config.py)
   --mode pearls        Git ONLY pearls.json + sent_summaries.json
   --mode email         Send pending emails to subscribers
   --mode subscribers   Sync Google Sheets -> emails.csv
@@ -268,7 +269,7 @@ CONSOLE ENVIRONMENT:
   PYTHONPATH is set automatically; just run from repo root.
 
   Quick start (from repo root):
-    pip install -r requirements.txt
+    pip install -r requirements-pipeline.txt
     uvicorn dashboard_app:app --host 0.0.0.0 --port 8878
 
   Or:
@@ -298,9 +299,11 @@ FILE LAYOUT (dashboard-specific):
       __init__.py         Module registry (ModuleSpec, bootstrap)
       summaries.py        Summary CRUD (ledger + file system)
       pearls.py           Pearl CRUD (inline visibility field)
-      theory.py           Theory CRUD (nested recommendation blocks)
+      theory.py           Theory notes (output_files/Theory MDs): edit, coverage, generate
+      mcqs.py             MCQ triage (reports, reject/restore, edit)
     static/
-      dashboard.html      Single-page web UI
+      index.html          Console shell (mobile-first SPA, PWA)
+      css/ js/            Design tokens, styles, ES-module views
 
   ccm_backup.py           CLI entry point for backup operations
   theory.json              Seeded automatically on first dashboard load
@@ -314,3 +317,23 @@ where you can change settings like:
   - Git settings         (remote, branch, commit prefix)
 
 Just edit the VARIABLE = VALUE lines. No coding knowledge needed.
+
+================================================================================
+PORTAL (redefined UI): digest, saved, admin users
+================================================================================
+  uvicorn webapp_redefined:app --port 8000     (Google OAuth + redefined UI, as on Vercel)
+  uvicorn redefined_ui:app --port 8010         (local dev; auto-signs in as admin@gmail.com)
+
+  Daily digest   ?v=digest   paper/trial/guideline by date hash (same for all users),
+                 5 flashcards + 5 MCQs per user; picks and done flags are kept per day
+                 in the browser (localStorage hc2-digest-YYYY-MM-DD).
+  Pending        ?v=pending  cards due + MCQs answered wrong.
+  Saved          ?v=saved    full pearl reader (source paper, topic, more pearls); unsave
+                 from the row or the reader.
+  Users (admin)  ?v=users    avatar menu -> Users: accounts, access defaults, per-user
+                 profile / admin / feature switches, delete, and a progress panel to
+                 view, edit activity days, clear single MCQ/topic/deck entries or reset
+                 sections. An admin cannot delete or demote their own account.
+  Note: deleting a user scans every stored session, so it can be slow with many sessions.
+  A push to main redeploys production (Vercel).
+

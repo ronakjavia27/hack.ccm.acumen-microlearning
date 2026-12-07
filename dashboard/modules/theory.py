@@ -1,168 +1,320 @@
-"""Theory content module — reads from validated theory directory.
+"""Theory content module — notes in output_files/Theory MDs/ (what the portal shows).
 
-# Scans the validated theory directory recursively for JSON
-# files. Each file becomes a theory item. No ledger/index file — the filesystem
-# is the source of truth.
+Item id = path relative to Theory MDs/ (e.g. "Cardiology/Shock/Septic Shock.md").
+Taxonomy matches revamped_webapp.load_theory_notes(): folder = {System}/{Subtopic}/,
+theory_notes_meta.json can override title/system/subtopic; BOOKS/ is skipped.
+
+The console can edit a note's markdown/title, move it to another system/subtopic,
+delete it, see which notes have flashcards / MCQs generated from them, and kick
+off generation (flashcards.py theory / mcq_generator.py) for selected notes.
 """
 from __future__ import annotations
 
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import uuid
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+from acumen_core import config as _cfg
 
 from . import ModuleSpec, ItemNotFound
 from ..storage import REPO_ROOT, read_json, write_json_atomic, audit
 
-VALIDATED_DIR = Path("C:/RONAK/AI Projects/ACUMEN/THEORY/validated")
+THEORY_DIR = Path(os.getenv("THEORY_MDS_DIR") or _cfg.THEORY_MDS_DIR)
+META_NAME = "theory_notes_meta.json"
+BOOKS = getattr(_cfg, "THEORY_BOOKS_FOLDER", "BOOKS").upper()
+FLASHCARDS_DIR = Path(_cfg.FLASHCARDS_DIR)
+MCQ_DIR = Path(os.getenv("MCQ_DIR") or (Path(_cfg.OUTPUT_DIR) / "mcqs"))
+_BAD = re.compile(r'[<>:"|?*\x00-\x1f]')
 
 
-def _walk() -> List[Dict[str, Any]]:
-    """Scan VALIDATED_DIR recursively for JSON files and return items."""
-    items = []
-    if not VALIDATED_DIR.is_dir():
-        return items
-    for f in sorted(VALIDATED_DIR.rglob("*.json")):
-        try:
-            data = read_json(f, default={})
-        except Exception:
-            continue
-        if not isinstance(data, dict) or not data:
-            continue
-        rel = f.relative_to(VALIDATED_DIR)
-        item_id = str(rel.with_suffix("")).replace("\\", "/").strip()
-        items.append({
-            "id": item_id,
-            "title": data.get("title", ""),
-            "specialty": data.get("specialty", rel.parent.name),
-            "validation_status": data.get("validation", {}).get("status", "needs_review"),
-            "subtopic_count": len(data.get("subtopics", [])),
-            "sections_count": len(data.get("sections", {})),
-            "_source": str(f),
-            "_raw": data,
-        })
-    return items
+# ---------------------------------------------------------------- helpers
+def _rel_repo(p: Path) -> str:
+    try:
+        return str(p.resolve().relative_to(REPO_ROOT)).replace("\\", "/")
+    except ValueError:
+        return str(p)
 
 
-def _find(rows: List[Dict[str, Any]], item_id: str) -> Optional[Dict[str, Any]]:
-    for r in rows:
-        if r["id"] == item_id:
-            return r
-    return None
+def _meta() -> Dict[str, Any]:
+    m = read_json(THEORY_DIR / META_NAME, default={})
+    return m if isinstance(m, dict) else {}
 
 
-def list_items(filters: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
-    rows = _walk()
-    f = filters or {}
-    kw = f.get("q", "").lower().strip()
-    specialty = f.get("specialty", "")
-    status = f.get("status", "")
-    out = []
-    for r in rows:
-        if specialty and r.get("specialty", "") != specialty:
-            continue
-        if status and r.get("validation_status", "") != status:
-            continue
-        if kw:
-            hay = " ".join([
-                str(r.get("title", "")),
-                str(r.get("id", "")),
-                str(r.get("specialty", "")),
-            ]).lower()
-            if kw not in hay:
+def _resolve(item_id: str) -> Path:
+    base = THEORY_DIR.resolve()
+    p = (base / item_id).resolve()
+    if base not in p.parents or not p.is_file():
+        raise ItemNotFound(f"theory/{item_id}")
+    return p
+
+
+def _title_of(text: str, fn: str, entry: Dict[str, Any]) -> str:
+    if entry.get("title"):
+        return entry["title"]
+    body = text
+    if body.startswith("<img") and "\n" in body:
+        body = body.split("\n", 1)[1]
+    m = re.search(r"^\s*#{1,6}\s+(.+?)\s*$", body, re.M)
+    if m and m.group(1).strip():
+        return m.group(1).strip()
+    return os.path.splitext(fn)[0].replace("_", " ")
+
+
+def _read(p: Path) -> str:
+    with open(p, "r", encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def _coverage() -> Dict[str, Any]:
+    """Direct links (cards/questions generated from a note) + subtopic-level totals."""
+    fc_direct: Dict[str, int] = {}
+    fc_sub: Dict[tuple, int] = {}
+    if FLASHCARDS_DIR.is_dir():
+        for p in FLASHCARDS_DIR.rglob("*.json"):
+            d = read_json(p, default={}) or {}
+            cards = d.get("cards") or []
+            key = (d.get("system", ""), d.get("subtopic", ""))
+            fc_sub[key] = fc_sub.get(key, 0) + len(cards)
+            for c in cards:
+                sf = c.get("source_file")
+                if sf:
+                    fc_direct[sf] = fc_direct.get(sf, 0) + 1
+    mcq_direct: Dict[str, int] = {}
+    mcq_sub: Dict[tuple, int] = {}
+    if MCQ_DIR.is_dir():
+        for p in MCQ_DIR.rglob("*.json"):
+            d = read_json(p, default={}) or {}
+            key = (d.get("system", ""), d.get("subtopic", ""))
+            for q in d.get("questions") or []:
+                mcq_sub[key] = mcq_sub.get(key, 0) + 1
+                src = q.get("source") or {}
+                if src.get("kind") == "theory" and src.get("ref"):
+                    mcq_direct[src["ref"]] = mcq_direct.get(src["ref"], 0) + 1
+    return {"fc": fc_direct, "fc_sub": fc_sub, "mcq": mcq_direct, "mcq_sub": mcq_sub}
+
+
+def _notes(with_md: bool = False) -> List[Dict[str, Any]]:
+    out: List[Dict[str, Any]] = []
+    if not THEORY_DIR.is_dir():
+        return out
+    meta = _meta()
+    cov = _coverage()
+    for root, dirs, fnames in os.walk(THEORY_DIR):
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        for fn in sorted(fnames):
+            path = Path(root) / fn
+            rel = path.relative_to(THEORY_DIR)
+            rel_s = str(rel).replace("\\", "/")
+            if rel_s == META_NAME or rel_s.upper().startswith(BOOKS + "/") or fn.startswith("."):
                 continue
-        # Strip _raw from list results for performance
-        item = {k: v for k, v in r.items() if k != "_raw"}
-        out.append(item)
+            entry = meta.get(rel_s) or {}
+            parts = rel.parts
+            system = entry.get("system") or (parts[0] if len(parts) > 1 else "General")
+            # same taxonomy rule as the portal (revamped_webapp.load_theory_notes)
+            subtopic = entry.get("subtopic") or (parts[1] if len(parts) > 1 else "General")
+            text = _read(path)
+            item = {
+                "id": rel_s,
+                "title": _title_of(text, fn, entry),
+                "system": system, "specialty": system, "subtopic": subtopic,
+                "words": len(text.split()),
+                "updated": datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d"),
+                "fc_count": cov["fc"].get(rel_s, 0),
+                "mcq_count": cov["mcq"].get(rel_s, 0),
+                "fc_subtopic": cov["fc_sub"].get((system, subtopic), 0),
+                "mcq_subtopic": cov["mcq_sub"].get((system, subtopic), 0),
+            }
+            if with_md:
+                item["md"] = text
+            out.append(item)
     return out
 
 
+# ---------------------------------------------------------------- CRUD
+def list_items(filters: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
+    f = filters or {}
+    kw = (f.get("q") or "").lower().strip()
+    rows = _notes()
+    if f.get("system"):
+        rows = [r for r in rows if r["system"] == f["system"]]
+    if kw:
+        rows = [r for r in rows if kw in (r["title"] + " " + r["id"] + " " + r["subtopic"]).lower()]
+    return rows
+
+
 def get_item(item_id: str) -> Dict[str, Any]:
-    rows = _walk()
-    r = _find(rows, item_id)
-    if r is None:
-        raise ItemNotFound(f"theory {item_id}")
-    return r
+    p = _resolve(item_id)
+    rows = {r["id"]: r for r in _notes(with_md=True)}
+    if item_id not in rows:
+        raise ItemNotFound(f"theory/{item_id}")
+    return rows[item_id]
+
+
+def _safe(name: str) -> str:
+    name = _BAD.sub("", str(name)).strip().strip(".")
+    if not name or name in (".", "..") or "/" in name or "\\" in name:
+        raise ValueError(f"invalid folder name: {name!r}")
+    return name
 
 
 def update_item(item_id: str, fields: Dict[str, Any]) -> Dict[str, Any]:
-    rows = _walk()
-    r = _find(rows, item_id)
-    if r is None:
-        raise ItemNotFound(f"theory {item_id}")
+    cur = get_item(item_id)
+    path = _resolve(item_id)
+    paths: List[str] = []
+    changed = False
+    meta = _meta()
+    meta_dirty = False
+    new_id = item_id
 
-    source = Path(r["_source"])
-    old = dict(r["_raw"])
+    if "md" in fields and isinstance(fields["md"], str) and fields["md"] != cur["md"]:
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(fields["md"])
+        os.replace(tmp, path)
+        paths.append(_rel_repo(path))
+        changed = True
 
-    # If client sends _raw, replace the full content
-    if "_raw" in fields and isinstance(fields["_raw"], dict):
-        new_content = dict(fields["_raw"])
-        dirty = new_content != old
-    else:
-        # Otherwise merge individual fields
-        new_content = dict(old)
-        dirty = False
-        for k, v in fields.items():
-            if k in ("_raw", "_source"):
-                continue
-            if str(new_content.get(k, "")) != str(v):
-                new_content[k] = v
-                dirty = True
+    title = fields.get("title")
+    if isinstance(title, str) and title.strip() and title.strip() != cur["title"]:
+        meta.setdefault(item_id, {})["title"] = title.strip()
+        meta_dirty = True
 
-    if not dirty:
-        return {"id": item_id, "updated": False, "affected_paths": []}
+    sys_new = str(fields.get("system") or cur["system"]).strip()
+    sub_new = str(fields.get("subtopic") or cur["subtopic"]).strip()
+    if (sys_new, sub_new) != (cur["system"], cur["subtopic"]):
+        dest_dir = THEORY_DIR / _safe(sys_new) / _safe(sub_new)
+        dest = dest_dir / path.name
+        if dest.exists():
+            raise ValueError(f"a note named {path.name!r} already exists in {sys_new}/{sub_new}")
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        old_path = path
+        os.replace(path, dest)
+        new_id = str(dest.relative_to(THEORY_DIR)).replace("\\", "/")
+        entry = meta.pop(item_id, {})
+        entry.update(system=sys_new, subtopic=sub_new)
+        meta[new_id] = entry
+        meta_dirty = True
+        paths += [_rel_repo(old_path), _rel_repo(dest)]
+        path = dest
+        changed = True
+        parent = old_path.parent
+        while parent != THEORY_DIR and parent.is_dir() and not any(parent.iterdir()):
+            parent.rmdir()
+            parent = parent.parent
 
-    write_json_atomic(source, new_content)
-    audit("theory", item_id, "update", note=f"saved to {source.name}")
-    return {
-        "id": item_id,
-        "updated": True,
-        "affected_paths": [],
-    }
+    if meta_dirty:
+        write_json_atomic(THEORY_DIR / META_NAME, meta)
+        paths.append(_rel_repo(THEORY_DIR / META_NAME))
+        changed = True
+
+    if changed:
+        audit("theory", new_id, "update", fields={k: 1 for k in fields if k != "md"} | ({"md": 1} if "md" in fields else {}))
+    return {"id": new_id, "updated": changed, "affected_paths": list(dict.fromkeys(paths))}
 
 
 def delete_item(item_id: str) -> Dict[str, Any]:
-    rows = _walk()
-    r = _find(rows, item_id)
-    if r is None:
-        raise ItemNotFound(f"theory {item_id}")
-    source = Path(r["_source"])
-    if source.exists():
-        source.unlink()
-    audit("theory", item_id, "delete", note=f"deleted {source}")
-    return {"id": item_id, "deleted": True, "affected_paths": []}
-
-
-def bulk_set_status(ids: List[str], status: str) -> Dict[str, Any]:
-    """Update validation.status on validated files."""
-    rows = _walk()
-    touched = 0
-    for r in rows:
-        if r["id"] in ids:
-            source = Path(r["_source"])
-            data = dict(r["_raw"])
-            validation = dict(data.get("validation", {}))
-            validation["status"] = status
-            data["validation"] = validation
-            write_json_atomic(source, data)
-            touched += 1
-    audit("theory", ",".join(ids), "bulk_status", note=status)
-    return {"touched": touched, "status": status, "affected_paths": []}
+    path = _resolve(item_id)
+    meta = _meta()
+    path.unlink()
+    paths = [_rel_repo(path)]
+    if meta.pop(item_id, None) is not None:
+        write_json_atomic(THEORY_DIR / META_NAME, meta)
+        paths.append(_rel_repo(THEORY_DIR / META_NAME))
+    parent = path.parent
+    while parent != THEORY_DIR and parent.is_dir() and not any(parent.iterdir()):
+        parent.rmdir()
+        parent = parent.parent
+    audit("theory", item_id, "delete")
+    return {"deleted": True, "affected_paths": paths}
 
 
 def bulk_delete(ids: List[str]) -> Dict[str, Any]:
-    rows = _walk()
-    deleted = 0
-    for r in rows:
-        if r["id"] in ids:
-            source = Path(r["_source"])
-            if source.exists():
-                source.unlink()
-                deleted += 1
-    audit("theory", ",".join(ids), "bulk_delete", note=f"deleted={deleted}")
-    return {"deleted": deleted, "affected_paths": []}
+    n, paths = 0, []
+    for i in ids:
+        try:
+            r = delete_item(i)
+            n += 1
+            paths += r["affected_paths"]
+        except ItemNotFound:
+            pass
+    return {"deleted": n, "affected_paths": list(dict.fromkeys(paths))}
+
+
+# ---------------------------------------------------------------- generation job
+JOBS: Dict[str, Dict[str, Any]] = {}
+_LOCK = threading.Lock()
+
+
+def start_generate(ids: List[str], what: List[str], per_source: int = 8,
+                   regenerate: bool = False, gemini: bool = False) -> Dict[str, Any]:
+    what = [w for w in what if w in ("flashcards", "mcqs")]
+    if not ids or not what:
+        raise ValueError("ids and what (flashcards|mcqs) required")
+    for i in ids:
+        _resolve(i)  # 404 early
+    with _LOCK:
+        if any(j["status"] == "running" for j in JOBS.values()):
+            raise RuntimeError("a generation job is already running")
+        tasks = []
+        for i in ids:
+            for w in what:
+                if w == "flashcards":
+                    cmd = [sys.executable, "flashcards.py", "theory", "--root", str(THEORY_DIR), "--file", i]
+                else:
+                    cmd = [sys.executable, "mcq_generator.py", "--source", "theory", "--file", i,
+                           "--per-source", str(int(per_source))]
+                if regenerate:
+                    cmd.append("--force")
+                if gemini:
+                    cmd.append("--gemini")
+                tasks.append({"id": i, "what": w, "status": "pending", "log": "", "cmd": cmd})
+        job = {"job_id": uuid.uuid4().hex[:12], "status": "running", "total": len(tasks), "done": 0,
+               "tasks": tasks, "started_at": time.time(), "finished_at": 0}
+        JOBS[job["job_id"]] = job
+
+    def run():
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
+        for t in tasks:
+            t["status"] = "running"
+            try:
+                r = subprocess.run(t["cmd"], cwd=str(REPO_ROOT), capture_output=True, text=True,
+                                   encoding="utf-8", errors="replace", timeout=1800, env=env)
+                t["log"] = ((r.stdout or "") + (r.stderr or ""))[-1500:]
+                bad = r.returncode != 0 or "LLM error" in t["log"] or "[X]" in t["log"]
+                t["status"] = "failed" if bad else "done"
+            except Exception as e:  # noqa: BLE001
+                t["log"] = str(e)
+                t["status"] = "failed"
+            job["done"] += 1
+        job["status"] = "failed" if all(t["status"] == "failed" for t in tasks) else "done"
+        job["finished_at"] = time.time()
+        audit("theory", job["job_id"], "generate", note=f"{len(ids)} notes: {','.join(what)} -> {job['status']}")
+
+    threading.Thread(target=run, daemon=True).start()
+    return public_job(job)
+
+
+def public_job(job: Dict[str, Any]) -> Dict[str, Any]:
+    j = {k: v for k, v in job.items() if k != "tasks"}
+    j["tasks"] = [{k: v for k, v in t.items() if k != "cmd"} for t in job["tasks"]]
+    return j
+
+
+def job_status(job_id: str) -> Dict[str, Any]:
+    if job_id not in JOBS:
+        raise ItemNotFound(job_id)
+    return public_job(JOBS[job_id])
 
 
 SPEC = ModuleSpec(
-    name="theory",
+    name="Theory",
     kind="theory",
     id_field="id",
     list_fn=list_items,
@@ -170,5 +322,5 @@ SPEC = ModuleSpec(
     update_fn=update_item,
     delete_fn=delete_item,
     bulk_delete_fn=bulk_delete,
-    bulk_status_fn=bulk_set_status,
+    has_visibility_flag=False,
 )

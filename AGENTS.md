@@ -8,8 +8,8 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 ### Root Entry Points
 | File | Purpose |
 |------|---------|
-| `revamped_webapp.py` | THE public knowledge portal (serves `/`, auth-gated) — single FastAPI app, JS/CSS inline in one giant HTML f-string |
-| `redefined_ui.py` | **Theory-first portal (live UI)** — imports `revamped_webapp` read-only, reuses all its routes, serves the new SPA at `/` (old UI at `/classic`). Study: Today, Topics (theory hubs), Flashcards (SM-2), MCQs (tutor/exam), Pearls; Reference: Guidelines; Evidence: Papers, Trials. Adds `/api/redefined/*` (bootstrap, note, related, guideline, pearls, mcqs, progress). `theory` is on by default for non-admins here unless an admin explicitly turns it off. |
+| `revamped_webapp.py` | Portal backend app shell (130 lines): builds the FastAPI `app` from the `portal/` package, holds `LANDING_HTML` (replaced by `webapp_google` at import) and the sign-in `/` route, and re-exports every `portal.*` name so `revamped_webapp.X` / `legacy.X` keep working. The study UI lives in `redefined_ui.py`. |
+| `redefined_ui.py` | **Theory-first portal (live UI)** — imports `revamped_webapp` read-only, reuses all its routes, serves the new SPA at `/`. Study: Today, Topics (theory hubs), Flashcards (SM-2), MCQs (tutor/exam), Pearls; Reference: Guidelines; Evidence: Papers, Trials. Adds `/api/redefined/*` (bootstrap, note, related, guideline, pearls, mcqs, progress). `GET /api/redefined/pearls` also takes `ids=a,b,c` (max 50, exact lookup, rows include `file_name`) for the Saved pearl reader. Pearls are cached in the browser: bootstrap carries `pearl_ver` (hash of the pearl rows); `GET /api/redefined/pearls/all` returns every pearl once (feature-gated) and the client keeps it in IndexedDB (`hc2` db, key `pearls`, cleared on sign-out), then filters, searches, shuffles and looks up ids locally. It falls back to the paged endpoint if IndexedDB is unavailable. Views: Today shows a Daily digest card (`?v=digest`: paper/trial/guideline picked client-side by date hash, 5 flashcards and 5 MCQs per user, ids and done flags in `localStorage` `hc2-digest-YYYY-MM-DD`); `?v=pending` lists cards due and MCQs answered wrong; the account button opens a menu (digest, Saved, Pending, theme). Saved rows carry an unsave button; bookmark titles cap at 600 chars (`portal/auth.py`). Admins get a **Users** page (`?v=users`, avatar menu): accounts, access defaults, per-user profile/admin/feature switches, delete, and a per-user progress panel (view, edit activity days, clear single MCQ/topic/deck entries, reset sections). Admin-only endpoints: `GET /api/redefined/admin/defaults` (defaults with "theory" on unless stored explicitly; the legacy `/api/admin/users/defaults` shows it off), `GET /api/redefined/admin/user?email=` (summary + progress), `POST /api/redefined/admin/user/progress` (`reset`, `remove`, `activity`); writes are logged to KV `admin:audit` (last 200). `portal/auth.py` rejects an admin deleting or demoting their own account. `theory` is on by default for non-admins here unless an admin explicitly turns it off. |
 | `webapp_redefined.py` | **Vercel entrypoint** (see `vercel.json`) — imports `webapp_google` first (Google OAuth routes + landing), then `redefined_ui`; `app = redefined_ui.app` |
 | `webapp_google.py` | Wraps `revamped_webapp` and adds the Google OAuth landing page + `/api/auth/google*` routes (imported by `webapp_redefined.py`) |
 | `ingest_watcher.py` | **Drop-folder pipeline**: watches `DROP_FOLDER` (.env) for `.md` theory notes → place+classify → flashcards → pearls → MCQs → linker → one batched git push (see section below) |
@@ -27,6 +27,18 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `generate_preview.py` | Preview generation helper |
 | `scrape_foundational_trials.py` | Web-scrapes trial data |
 | `backfill_markdown.py` | Backfill markdown rendering for old summaries |
+
+### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
+| File | Purpose |
+|------|---------|
+| `settings.py` | Form links, disclaimer / credits / trial-disclaimer texts, colour maps, data paths (imported from `acumen_core/config.py`) |
+| `auth.py` | Password hashing, sessions, local-dev auto-login, `FEATURE_FLAGS` + feature checks, per-user KV data; routes `/api/signup`, `/api/login`, `/api/logout`, `/api/me`, `/api/debug`, `/api/admin/users*` |
+| `loaders.py` | `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_condensed_trial`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` + `_cached_loader` |
+| `bookmarks.py` | `/api/bookmarks*` (items + folders, KV `user:{email}:bookmarks`) |
+| `content.py` | `/api/summary`, `/export/print`, `/api/search`, `/api/pearls`, `/api/trials*`, `/api/trial/{slug}`, `/api/condensed-trial*`, `/favicon.ico` |
+| `render.py` | `format_new_schema_as_markdown`, `render_printable`, `extract_search_text`, `extract_metadata` |
+
+Routers are attached by appending `router.routes` to `app.router.routes` (not `include_router`), because `redefined_ui` copies routes one by one and filters on `route.path`. Module dependency order: `settings` → `auth`, `loaders`, `render` → `bookmarks`, `content`; never import `revamped_webapp` from inside `portal/`.
 
 ### Core Library: `acumen_core/`
 | File | Purpose |
@@ -51,12 +63,12 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `storage.py` | Atomic JSON writer, git push worker (`PushWorker`), edit locks (`EditLockManager`), audit log |
 | `cascade.py` | `cascade_preview()` + `cascade_apply()` — when summary system/subtopic changes, update all matching pearls |
 | `backup.py` | `create_backup()` (tree.tar.gz + git bundle + manifest), `restore_backup()`, `list_backups()`, `verify_backup()` |
-| `static/dashboard.html` | Single-page admin UI (Vue-like vanilla JS) |
+| `static/index.html` + `css/` + `js/` | Mobile-first admin console SPA (vanilla ES modules, no build step) |
 | `modules/__init__.py` | Bootstrap — scans `*.json` files and registers CRUD specs per kind |
 | `modules/summaries.py` | Summary CRUD |
 | `modules/pearls.py` | Pearl CRUD |
 | `modules/flashcards.py` | Flashcard CRUD + card regeneration. Reads the unified store `output_files/flashcards/{System}/{Subtopic}.json` (deck id `System/Subtopic`). Specialty change = reclassify: moves every card's (system, subtopic) file. Card LLM-edit writes back to the authored md in `flashcards_input/` when the card is md-sourced. Delete removes the subtopic file (authored md kept). |
-| `modules/theory.py` | Theory note CRUD |
+| `modules/theory.py` | Theory notes = markdown files in `output_files/Theory MDs/` (id = relative path; same taxonomy as the portal; BOOKS/ skipped; `THEORY_MDS_DIR` overrides). Edit markdown/title, move (system/subtopic), delete; per-note counts of flashcards (cards with `source_file` = note path) and MCQs (`source.ref` = note path); `POST /console/api/theory/generate` runs `flashcards.py theory --root … --file …` / `mcq_generator.py --source theory --file …` as a background job (`GET …/generate/{job}`) |
 
 ### Data Directories
 ```
@@ -106,15 +118,15 @@ quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 ## Running
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-pipeline.txt
 cp .env.example .env   # fill in API keys
 
 python generator.py                    # Watch mode (default: openrouter)
 python maintainer.py                   # Health report
 python dashboard_app.py                # Admin console → http://localhost:8878/console
-python revamped_webapp.py               # Local: serves at http://localhost:8000 (see note below)
-# Run locally with: uvicorn revamped_webapp:app --port 8000  (no __main__ block).
-uvicorn redefined_ui:app --port 8000   # New theory-first portal (old UI at /classic)
+python redefined_ui.py                # (no __main__) run: uvicorn redefined_ui:app --port 8000
+# Local: uvicorn redefined_ui:app --port 8000 (old inline UI removed from revamped_webapp)
+uvicorn redefined_ui:app --port 8000   # New theory-first portal
 uvicorn webapp_redefined:app --port 8000  # Same as production: redefined UI + Google OAuth landing
 python ingest_watcher.py               # Watch DROP_FOLDER: drop a .md -> theory, flashcards, pearls, MCQs -> git push
 python mcq_generator.py                # Generate MCQs for new/changed theory notes + guidelines
@@ -238,7 +250,7 @@ Gemini-profile calls for flashcards/fronts/mcqs/classify go through Gemini's Ope
 ```
 --mode all              Git add -A, commit, push (default)
 --mode data             Git all except web app files
---mode web              Git web app files only (revamped_webapp.py + webapp_google.py + vercel.json)
+--mode web              Git web app files only (`WEB_APP_FILES` in acumen_core/config.py: portal code, portal/, portal_static/, vercel.json, .vercelignore, requirements.txt)
 --mode pearls           Git pearls.json + sent_summaries.json
 --mode email            Dispatch pending emails
 --mode subscribers      Sync Google Sheets → emails.csv
@@ -284,11 +296,13 @@ python flashcards.py --as-is --file CVS/deck.md   # verbatim '==='-separated mar
 
 - Raw sources: LLM convert (`llm_convert_to_markdown`, markdown `## ` cards) → store cards `source="engine"` → LLM-tag against the subtopics vocab (`THEORY_SPEC_TO_CANONICAL` system mapping, `normalize_subtopic` fuzzy+acronym match, 1-3 tags/card) → auto front questions (`ensure_fronts`, QUESTION_LLM_* model).
 - Authored md decks: imported via `acumen_core.flashcards.cards_from_markdown_deck` — re-imports match existing store cards by position and update in place (stable UUIDs, preserved tags/status/edit_history); md sections removed since last import get their store cards deleted.
+- **Position matching caveat:** `load_import_meta` matches by the order cards appear in the store traversal (index `card_locations`), not md order, and re-imports reuse each matched card's tags. Keep an md deck's sections in the same order as its cards sit in the store (grouped by deck file) and set tags in the store before importing; otherwise UUIDs/tags swap. Deck = `tags[0]`; with no LLM key import with `--no-tag` (`flashcards.py` still demands a key, so call `process_file` directly).
+- `source: "manual"` cards (no `source_file`) are hand-written store cards added without an input md (Cardiology expansion 2026-12: PH, chronic HF, cardiogenic shock, aortic, cardiac arrest decks; `data.needs_clinical_review` = true until a clinician signs off). Edit them in the store/console, not via md. `flashcards-data.md` holds PPCM (Acute HF), shock vasopressor dosing (Cardiogenic Shock) and VTE (Venous Thromboembolism deck); the old ACS md deck was removed because its cards duplicated the engine ones.
 - `--as-is` transport: one `.md`/`.txt` file whose cards are separated by standalone `===` lines (3+ equals) → each block = one store card (`source="md"`), content kept **verbatim** (only `---` inside a block still splits front/back). Block heading (`#`/`##`/`###`) becomes the subtopic hint, else first non-empty line. A `===` directly under a heading/text line (no blank line) is a setext underline, not a separator. After transport, the normal LLM enrichment applies (subtopic tags + front questions, unless `--no-tag`/`--no-fronts`). Implemented by `parse_separator_deck` + shared `cards_from_parsed_deck` (same position-matched UUID reuse as authored decks).
 - `theory` mode walks `THEORY_PROCESSED_DIR` (default `C:/RONAK/AI Projects/ACUMEN/THEORY/processed`; override in `.env`) and skips notes already in the store by `source_file` unless `--force`.
 - When `--api-key` or `--model` is set, convert/tag/fronts calls go directly to an OpenAI-compatible endpoint (`execute_openai_compat` in `acumen_core/llm.py`, base_url defaulting to OpenRouter) instead of the configured provider chain.
 
-**Portal Theory section** (`revamped_webapp.py`, run via `uvicorn revamped_webapp:app` — it has no `__main__` block): hero with two mode cards — **Theory Topics** (rendered markdown notes from `output_files/Theory MDs/`, any file extension; title from first `# ` line; loaded by `load_theory_notes()`) and **Flashcards** (unified store). Flashcards loads decks via `load_flashcard_decks()` from `output_files/flashcards/` subtopic files (deck id `System/Subtopic`; cards carry explicit `front`/`back`/`tags`, UUID ids, no `---` divider). Features: specialty chips, deck search (incl. front/back/tags), subtopic chips when exactly one specialty active (filter decks + restrict card navigation; non-matching dots dimmed/disabled), deck list, card reader with Next/Prev + keyboard arrows, Single-face/Flip view toggle, per-card save via bookmarks API (kind `flashcard`, ref `flashcard:{uuid}`; locator stores `{deck, card: uuid, cardIdx}`), "Saved only" filter, jump dots. Flip mode shows `front` on the front face and `back` on the back; browsers without `backface-visibility` support get a `.no-3d` display-swap fallback (faces never stack). Single-face mode shows the back only. Global search adds "Flashcards" and "Theory Topics" result groups with deep links (`data-theory-card` uuid / `data-theory-note`); URL deep links supported: `?theory=flashcards[&system=…&subtopic=…&card=<uuid>]` and `?theory=notes[&note=<id>]`. Console reader likewise shows the question as a small label above the answer.
+**Portal Theory section** (loaders in `revamped_webapp.py`, UI in `redefined_ui.py`; run via `uvicorn redefined_ui:app`): hero with two mode cards — **Theory Topics** (rendered markdown notes from `output_files/Theory MDs/`, any file extension; title from first `# ` line; loaded by `load_theory_notes()`) and **Flashcards** (unified store). Flashcards loads decks via `load_flashcard_decks()` from `output_files/flashcards/` subtopic files (deck id `System/Subtopic`; cards carry explicit `front`/`back`/`tags`, UUID ids, no `---` divider). Features: specialty chips, deck search (incl. front/back/tags), subtopic chips when exactly one specialty active (filter decks + restrict card navigation; non-matching dots dimmed/disabled), deck list, card reader with Next/Prev + keyboard arrows, Single-face/Flip view toggle, per-card save via bookmarks API (kind `flashcard`, ref `flashcard:{uuid}`; locator stores `{deck, card: uuid, cardIdx}`), "Saved only" filter, jump dots. Flip mode shows `front` on the front face and `back` on the back; browsers without `backface-visibility` support get a `.no-3d` display-swap fallback (faces never stack). Single-face mode shows the back only. Global search adds "Flashcards" and "Theory Topics" result groups with deep links (`data-theory-card` uuid / `data-theory-note`); URL deep links supported: `?theory=flashcards[&system=…&subtopic=…&card=<uuid>]` and `?theory=notes[&note=<id>]`. Console reader likewise shows the question as a small label above the answer.
 
 ### `mcq_generator.py` — MCQ Generation
 ```
@@ -302,7 +316,9 @@ python mcq_generator.py status          # store + pending summary
 --llm openrouter|gemini | --gemini   Provider (default openrouter via FLASHCARD_LLM_* model)
 --api-key K --model M [--base-url U] Direct OpenAI-compatible call
 ```
-Theory sources come from `revamped_webapp.load_theory_notes()` (same taxonomy as the portal, BOOKS/ skipped); guidelines from `sent_summaries.json` → `recommendation_blocks` + `key_pearls`. Each question is validated (4–5 unique options, answer in range, no "all/none of the above", explanation ≥30 chars, deduped stem) and saved as `status: "published"` (auto-publish: live on the portal at next push). Re-running replaces a changed source's previous questions.
+Theory sources come from `revamped_webapp.load_theory_notes()` (same taxonomy as the portal, BOOKS/ skipped); guidelines from `sent_summaries.json` → `recommendation_blocks` + `key_pearls`. Each question is validated (4–5 unique options, answer in range, no "all/none of the above", **every wrong option within ±10 characters of the correct option's length** (`acumen_core/mcq_quality.py`; one LLM retry that rewrites only the options, then the question is dropped), explanation ≥30 chars, deduped stem) and saved as `status: "published"` (auto-publish: live on the portal at next push). Re-running replaces a changed source's previous questions (matched by the ledger's ids), but never hand-seeded ones: questions with `origin: "seed"` are kept.
+
+**Hand-seeded MCQs (Dec 2026 jump-start):** 201 questions (3 per theory note, 67 notes, statistics notes and BOOKS excluded) were written directly into `output_files/mcqs/{System}/{Subtopic}.json` without the LLM pipeline. They carry `origin: "seed"`, deterministic uuid5 ids, exactly 4 options with the answer spread evenly over A–D, a 50–100 word `explanation`, and a 1–2 line `pearl` (optional field on any question; shown under the explanation in the portal's tutor/review views and the console MCQ card/editor, `pearl` is console-editable). Each `source.ref` equals the portal's note `rel`, so the topic hub counts them and the "Read: note" button works. They are not in `mcq_ledger.json`; the generator will add its own questions alongside them.
 
 ### `ingest_watcher.py` — Drop-folder Pipeline (watch → production)
 ```
@@ -411,28 +427,34 @@ PDF in input_pdfs/
 - **Error logging**: monthly rotation to `master_error_list_YYYY-MM.txt` (JSONL)
 - **Specialties** (23): Cardiology, Pulmonology, Infectious Diseases, Neurology, Nephrology, Gastroenterology, Hematology, Hepatology, Immunology, Sepsis, Trauma, Endocrinology, General, Multisystem, Nutrition, Obstetrics And Gynecology, Rheumatology, Toxicology, Oncology, Surgery, Cardiothoracic, Vascular, Other
 - **Type values**: Review, RCT, Meta-analysis, Guideline, Observational, Case Series, Trial, Other
-- **Dashboard specialties** in `revamped_webapp.py` `SPEC_COLORS` dict: 24 entries (slightly different from above)
+- `SPEC_COLORS` in `revamped_webapp.py` is a leftover palette dict (24 entries); the old dashboard that used it was removed
 - **Sent summaries tracking**: dual-tracked in both JSON + Excel
 - **Subtopics**: auto-assigned via LLM during generation (generator Pass 1.5 — see `classify_subtopic()` in `acumen_core/llm.py`); stored in `subtopics.json` (master vocabulary, its keys = the specialty list) + `subtopic_mapping.json` (auto-filled registry). Retired manual tools (`subtopic_mapper.py`, `bulk_subtopic_classifier.py`, `specialties.txt`/`subtopics.txt`, `pending_subtopics.json`) are quarantined under `quarantine/{date}/subtopic-mapping/`.
 - **LLM provider fallback**: OpenRouter pass chains try their primary then fallback model; Gemini chains primary key then backup key (no Together/DeepSeek remnants)
 - **File naming**: output file = `{basename}.json` (same stem as PDF). pearl `file_name` = `{basename}.json`
 - **Audit trail**: `generator.log`, `.console_edits.log`, `master_error_list_*.txt`
 
-## Dependencies (requirements.txt)
+## Dependencies (requirements-pipeline.txt = full; requirements.txt = slim Vercel portal: fastapi, requests, python-dotenv, openpyxl)
 ```
 pypdf, together, openai, python-dotenv, openpyxl, google-genai,
 PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4
 ```
 
 ## Vercel Deployment
-- Entrypoint: `webapp_redefined.py` (see `vercel.json`) — imports `webapp_google` (Google OAuth landing + routes on `revamped_webapp.app`), then `redefined_ui` (copies those routes, serves the theory-first UI at `/`, old UI at `/classic`). Import order matters: `redefined_ui` copies routes at import time.
+- Entrypoint: `webapp_redefined.py` (see `vercel.json`) — imports `webapp_google` (Google OAuth landing + routes on `revamped_webapp.app`), then `redefined_ui` (copies those routes, serves the theory-first UI at `/`). Import order matters: `redefined_ui` copies routes at import time.
+- Loader cache: `portal.loaders._cached_loader` (re-exported as `revamped_webapp._cached_loader`) keeps `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` (and `redefined_ui._load_mcq_store`) in memory. On Vercel (`VERCEL` set, read-only FS) results live for the instance; locally they reload when any read file's mtime/size changes. Returned objects are shared — never mutate them; `fn.uncached()` bypasses the cache.
+- HTTP caching: `redefined_ui._RevalidateMiddleware` adds a weak `ETag` + `Cache-Control: private, no-cache` + `Vary: Cookie` to every 200 GET response (304 on matching `If-None-Match`). It skips responses that set cookies or already set `Cache-Control`. Never send `public`/`s-maxage` on authenticated responses — Vercel's edge would share them across users.
+- Page assets: the SPA's CSS/JS live in `portal_static/redefined.css` and `portal_static/redefined.js` (`PORTAL_STATIC_DIR` in `acumen_core/config.py`), loaded into memory at import and served by `redefined_ui` at `GET /assets/{name}?v=<sha256[:12]>`. With the matching `v` they are sent `public, max-age=31536000, s-maxage=31536000, immutable`; `PAGE_HTML` is the 11 KB shell with the hashes substituted. Edit the JS/CSS in those files, not in `redefined_ui.py`. The tiny theme script stays inline in `<head>` to avoid a flash of the wrong theme.
 - Rollback to the old UI: point `vercel.json` back at `webapp_google.py`
 - URL: `hack-ccm-acumen-microlearning.vercel.app`
 - Serves the public knowledge portal with papers, guidelines, pearls, and trials views
 
 ## Console Dashboard
 - `dashboard_app.py` → `http://localhost:8878/console`
-- Single-page vanilla JS app (`dashboard/static/dashboard.html`)
+- Mobile-first vanilla ES-module SPA (no build step): `dashboard/static/index.html` + `css/{tokens,app}.css` + `js/{app,api,ui,store,list}.js` + `js/views/{overview,content,mcqs,system}.js`. Design tokens match the learner portal (`redefined_ui.py`), light/dark. Desktop = left rail, mobile (<860px) = bottom tab bar + bottom-sheet editors. Installable PWA (`manifest.webmanifest`, `sw.js`).
+- **MCQ Review** (`dashboard/modules/mcqs.py`, explicit `/console/api/mcqs*` routes): questions are auto-published; the new console's MCQ view is a triage queue (learner-reported first, then browse-all) with edit / reject / restore / dismiss-reports, keyboard shortcuts (R reject, K keep, E edit, arrows). Edits are saved locally and pushed with the ⬆ button.
+- **Tailscale/mobile hosting**: `python dashboard_app.py --host <tailscale-ip> --no-reload` (or `tailscale serve`). Set `CONSOLE_TOKEN` in `.env` to require a shared secret (`/console?token=…` sets a cookie; API also accepts `X-Console-Token`); unset = open (as before).
+- **Theory tab**: lists the notes in `output_files/Theory MDs/`, edit/preview/save/move/delete, coverage filter (No flashcards / No MCQs), and bulk or per-note **Generate…** for flashcards and/or MCQs.
 - CRUD for summaries, pearls, flashcards, theory
 - Cascade reclassification when summary system/subtopic changes
 - Git push from UI via async `PushWorker`
