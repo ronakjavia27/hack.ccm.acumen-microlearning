@@ -21,4 +21,5 @@ python mcq_generator.py           # MCQs for new/changed theory notes + guidelin
 - Portal and console share the KV store (`acumen_core/kv.py`); production-only data (accounts, bookmarks, MCQ reports) lives there, not in git.
 - Vercel entrypoint is `webapp_redefined.py` (import order matters: `webapp_google` then `redefined_ui`). A push to `main` redeploys production.
 - MCQs auto-publish; reported ones are flagged in the console MCQs section, where reject/restore edits the store file and needs a push.
+- Interactive topics: the portal serves `Name.html`; the generated `Name.md` sidecar (html_to_md, never hand-edited) feeds classify/flashcards/pearls/MCQs/linker. Drop `.html` in `DROP_FOLDER`; contract errors or a thin sidecar block the file until it is edited. Pipeline PC needs `requirements-pipeline.txt` (bs4).
 - Only push to the branch you were assigned; never commit `.env`, `local_kv.json` or other secrets.

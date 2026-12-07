@@ -290,9 +290,22 @@ acumen_core/llm_profiles.py
     (summary, pearls, flashcards, fronts, mcqs, classify, linking, subtopic);
     llm_call(), preflight(), auth/quota error detection.
 
+acumen_core/html_to_md.py
+  - Purpose: Local HTML -> markdown converter for interactive HTML topics (writes the
+    generated .md sidecar every pipeline step reads). python -m acumen_core.html_to_md --file X.html | --all
+
+acumen_core/html_topic_check.py, scripts/validate_topic_html.py
+  - Purpose: Contract check for HTML topics (no external resources, dark scheme, title, h2s, size).
+
+.claude/skills/hackccm-html-topic/ (SKILL.md, contract.md, template.html)
+  - Purpose: Skill that generates a compliant HTML topic with built-in light/dark colour schemes.
+
+output_files/Theory MDs/Multisystem/IV Fluids/
+  - Purpose: First HTML topic (IV_Fluids_DrNB_CCM.html + generated .md sidecar); reference example for the skill.
+
 ingest_watcher.py
   - Purpose: Drop-folder pipeline. Watches DROP_FOLDER (.env) for .md theory
-    notes; per file: place + classify (classify_theory.py), flashcards
+    notes (or interactive .html topics: validated, converted to a .md sidecar); per file: place + classify (classify_theory.py), flashcards
     (flashcards.py theory --root), pearls (theory_pearls.py), MCQs
     (mcq_generator.py), incremental linker, then one batched git push
     (allowlisted outputs only, rebase, push to main).

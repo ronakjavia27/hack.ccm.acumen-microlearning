@@ -165,8 +165,8 @@ def scan_notes(theory_dir):
             path = os.path.join(root, fn)
             if not os.path.isfile(path) or fn.startswith("."):
                 continue
-            if fn == "theory_notes_meta.json":
-                continue
+            if fn == "theory_notes_meta.json" or fn.lower().endswith((".html", ".htm")):
+                continue                      # interactive topics are indexed through their generated .md sidecar
             try:
                 with open(path, "r", encoding="utf-8", errors="replace") as f:
                     md = f.read()

@@ -1,10 +1,14 @@
 """
 ingest_watcher.py - drop-folder pipeline for theory notes.
 
-Drop a .md file into DROP_FOLDER (set in .env). The watcher waits until the file
+Drop a .md (or interactive .html) file into DROP_FOLDER (set in .env). The watcher waits until the file
 is stable, then runs, one file at a time:
 
     1. place   copy into output_files/Theory MDs/ (overwrites an already-placed copy)
+               An interactive .html topic (see .claude/skills/hackccm-html-topic) is
+               validated (acumen_core.html_topic_check), converted locally to a .md
+               sidecar (acumen_core.html_to_md), and both land together; every later
+               step reads the .md, the portal shows the .html.
     2. classify  classify_theory.py  -> Theory MDs/{System}/{Subtopic}/
     3. flashcards  flashcards.py theory --root "Theory MDs"   (tag + fronts)
     4. pearls    theory_pearls.py                              -> pearls.json
@@ -134,9 +138,21 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+HTML_EXT = (".html", ".htm")
+
+
+def is_html(name):
+    return name.lower().endswith(HTML_EXT)
+
+
+def md_name(name):
+    """Pipeline key for a drop: the .md a note is stored/processed as (html -> its sidecar)."""
+    return os.path.splitext(name)[0] + ".md" if is_html(name) else name
+
+
 def is_candidate(name):
     n = name.lower()
-    if not n.endswith(".md"):
+    if not n.endswith((".md",) + HTML_EXT):
         return False
     if name.startswith(("~$", ".", ".~lock")) or n.endswith((".tmp", ".crdownload")):
         return False
@@ -156,12 +172,13 @@ def scan_drop_folder():
         for fn in sorted(files):
             if is_candidate(fn):
                 p = os.path.join(root, fn)
-                if fn in names:
+                key = md_name(fn)
+                if key in names:
                     if p not in _warned_dupes:
                         _warned_dupes.add(p)
-                        log(f"[!] Duplicate file name ignored: {p} (already using {names[fn]}). Rename it to ingest.")
+                        log(f"[!] Duplicate file name ignored: {p} (already using {names[key]}). Rename it to ingest.")
                     continue
-                names[fn] = p
+                names[key] = p
                 try:
                     st = os.stat(p)
                     found[p] = (st.st_size, st.st_mtime)
@@ -235,6 +252,8 @@ def is_blocked(entry):
 def process_file(path, args, ledger):
     """Run every step for one dropped file. Returns True when all steps are ok."""
     name = os.path.basename(path)
+    html = is_html(name)
+    mdn = md_name(name)               # the .md every step after "place" works on
     digest = sha256_file(path)
     entry = ledger.get(name, {})
     changed = entry.get("sha256") != digest
@@ -275,24 +294,49 @@ def process_file(path, args, ledger):
 
     # 1. place ------------------------------------------------------------
     if args.force or changed or steps.get("place") != "ok":
-        placed = find_placed(name)
-        dest = placed or os.path.join(THEORY_DIR, name)
+        placed = find_placed(mdn)
+        dest = placed or os.path.join(THEORY_DIR, mdn)
         try:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
-            shutil.copy2(path, dest)
-        except OSError as e:
+            if html:
+                from acumen_core.html_to_md import html_to_md
+                from acumen_core.html_topic_check import check
+                with open(path, "r", encoding="utf-8", errors="replace") as f:
+                    src_html = f.read()
+                errs, warns = check(src_html)
+                for w in warns:
+                    log(f"    [!] {name}: {w}")
+                if errs:
+                    entry["blocked"] = "place: HTML contract errors - edit the file (python scripts/validate_topic_html.py), then re-drop"
+                    return fail("place", "HTML topic contract: " + "; ".join(errs))
+                sidecar = html_to_md(src_html, name)
+                if len(sidecar.split()) < 150 or "\n## " not in sidecar:
+                    entry["blocked"] = "place: HTML produced an empty/thin .md sidecar - check headings and text content"
+                    return fail("place", "HTML sidecar too thin (<150 words or no '##' sections)")
+                tmp = dest + ".tmp"
+                with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(sidecar)
+                os.replace(tmp, dest)
+            else:
+                shutil.copy2(path, dest)
+        except Exception as e:
             return fail("place", str(e))
+        if html and placed:                    # already classified: refresh the HTML beside its sidecar
+            try:
+                shutil.copy2(path, os.path.splitext(placed)[0] + os.path.splitext(name)[1].lower())
+            except OSError as e:
+                return fail("place", str(e))
         steps["place"] = "ok"
         if placed:
             steps["classify"] = "ok"          # already classified; content overwritten in place
 
     # 2. classify ---------------------------------------------------------
-    placed = find_placed(name)
+    placed = find_placed(mdn)
     if placed is None or steps.get("classify") != "ok":
-        ok, tail = run([PY, "classify_theory.py", "--file", name, "--provider", args.llm], args, f"classify {name}")
-        placed = find_placed(name)
+        ok, tail = run([PY, "classify_theory.py", "--file", mdn, "--provider", args.llm], args, f"classify {mdn}")
+        placed = find_placed(mdn)
         if not ok or placed is None:
-            flat = os.path.join(THEORY_DIR, name)
+            flat = os.path.join(THEORY_DIR, mdn)
             if placed is None and os.path.exists(flat):
                 try:
                     os.remove(flat)            # never leave an unclassified note on the portal
@@ -300,6 +344,13 @@ def process_file(path, args, ledger):
                     pass
             return fail("classify", tail or "note was not placed in a System/Subtopic folder")
         steps["classify"] = "ok"
+    if html:                                   # the HTML always sits beside its classified sidecar
+        target = os.path.splitext(placed)[0] + os.path.splitext(name)[1].lower()
+        try:
+            if not os.path.exists(target) or sha256_file(target) != digest:
+                shutil.copy2(path, target)
+        except OSError as e:
+            return fail("classify", f"could not place HTML beside its sidecar: {e}")
     rel = rel_theory(placed)
     entry["rel"] = rel
 

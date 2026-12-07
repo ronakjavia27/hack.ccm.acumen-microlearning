@@ -160,8 +160,8 @@ def theory_entities():
         dirs[:] = [d for d in dirs if not d.startswith(".")]
         dirs[:] = [d for d in dirs if d.upper() != "BOOKS"]
         for fn in sorted(fnames):
-            if fn == "theory_notes_meta.json":
-                continue
+            if fn == "theory_notes_meta.json" or fn.lower().endswith((".html", ".htm")):
+                continue                  # interactive topics are catalogued through their .md sidecar
             path = os.path.join(root, fn)
             if not os.path.isfile(path):
                 continue

@@ -44,7 +44,7 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse
 
 import revamped_webapp as legacy
-from acumen_core.config import PORTAL_STATIC_DIR
+from acumen_core.config import PORTAL_STATIC_DIR, THEORY_MDS_DIR as _THEORY_BASE
 
 app = FastAPI(title="hack.CCM — redefined UI")
 
@@ -262,6 +262,7 @@ def _note_index(theory_notes):
             "id": n.get("id"), "rel": n.get("rel"), "title": n.get("title"),
             "system": n.get("system") or "General", "subtopic": n.get("subtopic") or "General",
             "date_added": n.get("date_added"),
+            "fmt": n.get("fmt") or "md",
             "words": len(md.split()),
             "heads": len(re.findall(r"^#{2,3}\s", md, re.M)),
         })
@@ -344,6 +345,12 @@ async def redefined_note(request: Request, id: str):
     _require(user, "theory")
     for n in legacy.load_theory_notes():
         if n.get("id") == id or n.get("rel") == id:
+            if n.get("fmt") == "html" and n.get("html_rel"):
+                try:
+                    with open(os.path.join(_THEORY_BASE, n["html_rel"]), "r", encoding="utf-8", errors="replace") as f:
+                        return dict(n, html=f.read())
+                except OSError:
+                    pass
             return n
     return JSONResponse(status_code=404, content={"error": "Note not found"})
 
