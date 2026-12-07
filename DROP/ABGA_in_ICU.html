@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABGA in the ICU — interpretation, compensation, anion gap and hypokalemic acidosis</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🩸 Arterial Blood Gas Analysis in the ICU</h1>
+  <p>Critical care · normal values, stepwise interpretation, compensation rules, mixed disorders and hypokalemic acidosis</p>
+  <div class="chips"><span>Normal values</span><span>5-step method</span><span>Compensation formulas</span><span>Anion gap and delta</span><span>Hypokalemic acidosis</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#normal">2 Normal values</a><a href="#steps">3 Method</a><a href="#comp">4 Compensation</a><a href="#ag">5 Anion gap</a><a href="#vbg">6 ABG vs VBG</a><a href="#hypok">7 Acidosis + low K</a><a href="#pitfalls">8 Pitfalls</a><a href="#sources">9 Sources</a><a href="#recall">10 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> read pH first, find the primary process (PaCO₂ opposite to pH means respiratory; HCO₃⁻ with pH means metabolic), test compensation with the formula for that disorder, calculate the anion gap (corrected for albumin) in any metabolic acidosis, then check oxygenation. A value outside the expected compensation means a second disorder.</div>
+<p>Arterial blood gas analysis (ABGA) answers three bedside questions: is the patient <b>oxygenating</b> (PaO₂, SaO₂, P/F ratio), is <b>CO₂ being cleared</b> (PaCO₂), and what is the <b>acid–base state</b> (pH, HCO₃⁻, base excess, anion gap, lactate)?<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<div class="grid g2">
+  <div class="card teal"><h4>Common ICU uses</h4><ul><li>Titrate ventilation: mode, FiO₂, PEEP, rate</li><li>Gauge shock severity and response to fluids or vasopressors</li><li>Sepsis, DKA, renal failure, poisoning</li><li>Weaning readiness and post-extubation checks</li><li>Decisions on bicarbonate, dialysis or CRRT</li></ul></div>
+  <div class="card blue"><h4>What an ABG adds over a VBG</h4><ul><li>PaO₂ and P/F ratio</li><li>Reliable PaCO₂ in ventilated or unstable patients</li><li>Calculated A–a gradient when hypoxemia is unexplained</li></ul></div>
+</div>
+</section>
+
+<section id="normal">
+<h2><span class="num">2</span> Normal adult values</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Parameter</th><th>Normal</th><th>Meaning</th></tr>
+<tr><td>pH</td><td>7.35–7.45</td><td>&lt;7.35 acidemia; &gt;7.45 alkalemia</td></tr>
+<tr><td>PaCO₂</td><td>35–45 mmHg</td><td>Respiratory component</td></tr>
+<tr><td>PaO₂</td><td>75–100 mmHg on room air</td><td>&lt;60 mmHg is hypoxemia</td></tr>
+<tr><td>HCO₃⁻</td><td>22–26 mEq/L</td><td>Metabolic component</td></tr>
+<tr><td>SaO₂</td><td>95–100%</td><td>Oxygen saturation</td></tr>
+<tr><td>Base excess</td><td>−2 to +2 mEq/L</td><td>Metabolic deviation</td></tr>
+<tr><td>Lactate</td><td>&lt;2 mmol/L</td><td>Marker of hypoperfusion or impaired clearance</td></tr>
+<tr><td>Anion gap</td><td>8–12 mEq/L at albumin 4 g/dL</td><td>Reference ranges depend on the laboratory analyser</td></tr>
+</table></div>
+<p class="small">Laboratory ranges differ slightly; use your lab's reference intervals.</p>
+</section>
+
+<section id="steps">
+<h2><span class="num">3</span> Stepwise interpretation</h2>
+<div class="steps">
+  <div class="s"><b>pH</b>&lt;7.35 acidemia; &gt;7.45 alkalemia. A normal pH does not exclude a mixed disorder.</div>
+  <div class="s"><b>Primary process</b>Respiratory: PaCO₂ moves opposite to pH. Metabolic: HCO₃⁻ moves in the same direction as pH.</div>
+  <div class="s"><b>Compensation</b>Apply the expected-compensation formula. A value outside tolerance means a mixed disorder.</div>
+  <div class="s"><b>Anion gap</b>Calculate in metabolic acidosis; correct for albumin; then the delta ratio.</div>
+</div>
+<div class="call info"><b>Step 5, oxygenation:</b> P/F = PaO₂ / FiO₂ (normal above about 400, below 300 is impaired; ARDS grading uses ≤300, ≤200 and ≤100 with PEEP ≥5 cmH₂O). If hypoxemia is unexplained, calculate the A–a gradient: PAO₂ = FiO₂ × (Patm − 47) − PaCO₂ / 0.8, expected A–a about age/4 + 4 mmHg on room air.</div>
+</section>
+
+<section id="comp">
+<h2><span class="num">4</span> Compensation formulas</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Primary disorder</th><th>Expected compensation</th><th>Formula</th><th>Tolerance</th></tr>
+<tr><td>Metabolic acidosis</td><td>Hyperventilation</td><td>PaCO₂ = 1.5 × HCO₃⁻ + 8 (Winter's)</td><td>±2 mmHg</td></tr>
+<tr><td>Metabolic alkalosis</td><td>Hypoventilation</td><td>PaCO₂ = 40 + 0.6 × (HCO₃⁻ − 24)</td><td>±2 mmHg</td></tr>
+<tr><td>Acute respiratory acidosis</td><td>Small HCO₃⁻ rise</td><td>ΔHCO₃⁻ = 0.1 × ΔPaCO₂ (1 per 10 mmHg)</td><td>±3 mEq/L</td></tr>
+<tr><td>Chronic respiratory acidosis (&gt;3–5 days)</td><td>Renal retention</td><td>ΔHCO₃⁻ = 0.35 × ΔPaCO₂ (3.5 per 10 mmHg)</td><td></td></tr>
+<tr><td>Acute respiratory alkalosis</td><td>Small HCO₃⁻ fall</td><td>ΔHCO₃⁻ = 0.2 × ΔPaCO₂ (2 per 10 mmHg)</td><td>±3 mEq/L</td></tr>
+<tr><td>Chronic respiratory alkalosis</td><td>Renal excretion</td><td>ΔHCO₃⁻ = 0.4–0.5 × ΔPaCO₂ (4–5 per 10 mmHg)</td><td></td></tr>
+</table></div>
+<p class="small">Δ = change from normal (PaCO₂ 40 mmHg, HCO₃⁻ 24 mEq/L). Metabolic disorders: lungs compensate in minutes to hours. Respiratory disorders: kidneys take days.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<h3>Quick table of the six simple disorders</h3>
+<div class="tw"><table>
+<tr><th>Disorder</th><th>pH</th><th>PaCO₂</th><th>HCO₃⁻</th></tr>
+<tr><td>Metabolic acidosis</td><td>↓</td><td>↓</td><td>↓</td></tr>
+<tr><td>Metabolic alkalosis</td><td>↑</td><td>↑</td><td>↑</td></tr>
+<tr><td>Acute respiratory acidosis</td><td>↓</td><td>↑</td><td>↑ slight</td></tr>
+<tr><td>Chronic respiratory acidosis</td><td>↓ or normal</td><td>↑</td><td>↑ marked</td></tr>
+<tr><td>Acute respiratory alkalosis</td><td>↑</td><td>↓</td><td>↓ slight</td></tr>
+<tr><td>Chronic respiratory alkalosis</td><td>↑ or normal</td><td>↓</td><td>↓ marked</td></tr>
+</table></div>
+<div class="call warn"><b>Pitfall:</b> normal pH with abnormal PaCO₂ and HCO₃⁻ is a mixed disorder until proved otherwise, for example septic metabolic acidosis with respiratory alkalosis.</div>
+</section>
+
+<section id="ag">
+<h2><span class="num">5</span> Anion gap, delta ratio and bicarbonate</h2>
+<div class="formula">AG = Na⁺ − (Cl⁻ + HCO₃⁻)    normal 8–12 mEq/L</div>
+<div class="formula">Corrected AG = AG + 2.5 × (4.0 − albumin g/dL)</div>
+<div class="formula">Delta ratio = (AG − 12) / (24 − HCO₃⁻)</div>
+<div class="grid g2">
+  <div class="card orange"><h4>Why correct for albumin</h4><ul><li>Hypoalbuminemia lowers the measured gap and hides a high-gap acidosis.</li><li>ICU albumin is often 2–3 g/dL, so always correct.</li></ul></div>
+  <div class="card purple"><h4>Delta ratio reading</h4><ul><li>About 1–2: pure high-AG acidosis.</li><li>Below 1: high-AG acidosis plus a normal-AG acidosis.</li><li>Above 2: high-AG acidosis plus a metabolic alkalosis.</li></ul><div class="small">Rule of thumb; confirm with the clinical picture.</div></div>
+</div>
+<h3>Base deficit and bicarbonate dose</h3>
+<div class="formula">Base deficit ≈ 0.93 × (24 − HCO₃⁻)</div>
+<div class="formula">NaHCO₃ dose (mEq) = 0.3 × body weight (kg) × base deficit</div>
+<p>Use bicarbonate cautiously and treat the cause first. Lactate above 2 mmol/L flags hypoperfusion even when pH is normal.</p>
+</section>
+
+<section id="vbg">
+<h2><span class="num">6</span> ABG versus VBG</h2>
+<p>A meta-analysis of emergency department studies found venous pH about 0.03 lower than arterial, with narrow agreement; venous PCO₂ was about 4–5 mmHg higher, but the limits of agreement were too wide to replace an arterial value.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+<ul><li>VBG is acceptable for pH, HCO₃⁻ and base excess in stable patients.</li><li>Keep arterial sampling for PaO₂ and precise PaCO₂ in ventilated or unstable patients.</li><li>A venous PCO₂ is useful to screen for hypercapnia or follow a trend.</li></ul>
+</section>
+
+<section id="hypok">
+<h2><span class="num">7</span> Metabolic acidosis with hypokalemia</h2>
+<p>Most acidoses raise serum K⁺ because acidemia shifts potassium out of cells. Acidosis with <b>low</b> K⁺ points to large total-body potassium loss: gut bicarbonate and potassium loss, or renal potassium wasting with impaired acid excretion.</p>
+<div class="tabs" data-tabs="hk">
+  <button class="on" data-tab="gi">GI loss</button>
+  <button data-tab="rta">RTA</button>
+  <button data-tab="dka">DKA and others</button>
+</div>
+<div class="panel on" data-panel="hk:gi"><h4 class="ptitle">GI bicarbonate and potassium loss</h4>
+  <ul><li>Diarrhea, ileostomy, fistula, villous adenoma, VIPoma.</li><li>Normal-gap (hyperchloremic) acidosis; urine K⁺ low (&lt;15 mEq/L) because the kidney conserves potassium.</li><li>Urine anion gap negative (high NH₄⁺ excretion).</li><li>Replace with KCl.</li></ul></div>
+<div class="panel" data-panel="hk:rta"><h4 class="ptitle">Renal tubular acidosis</h4>
+  <div class="tw"><table class="wrap"><tr><th>Type</th><th>Defect</th><th>Urine pH</th><th>Clues</th></tr>
+  <tr><td>1 (distal)</td><td>H⁺ secretion</td><td>&gt;5.5</td><td>Nephrocalcinosis, stones, Sjögren, autoimmune; urine K⁺ high</td></tr>
+  <tr><td>2 (proximal)</td><td>HCO₃⁻ reabsorption</td><td>Can fall below 5.5</td><td>Fanconi: glycosuria, phosphaturia, aminoaciduria</td></tr>
+  <tr><td>4</td><td>Aldosterone deficiency or resistance</td><td>&lt;5.5</td><td>Hyperkalemia, so outside this differential</td></tr></table></div>
+  <p>Urine anion gap positive. Treat with alkali; potassium citrate or bicarbonate is preferred over KCl.</p></div>
+<div class="panel" data-panel="hk:dka"><h4 class="ptitle">DKA and rare causes</h4>
+  <ul><li>DKA: serum K⁺ is often normal or high at presentation despite total-body depletion; low K⁺ at presentation signals severe depletion (late presentation, diuretics, vomiting, diarrhea). High anion gap with ketones.</li><li>Toluene intoxication: ketoacidosis plus distal RTA.</li><li>Ureterosigmoidostomy or ureteroileostomy, acetazolamide, D-lactic acidosis in short bowel, hypokalemic periodic paralysis.</li></ul></div>
+<h3>Diagnostic path</h3>
+<div class="algo">
+  <div class="row"><div class="a"><b>1 · Anion gap</b>Normal: diarrhea, RTA. High: DKA, lactate, toxins, uremia.</div><div class="arr">→</div><div class="b"><b>Next</b>If normal gap, test urine electrolytes.</div></div>
+  <div class="row"><div class="a"><b>2 · Urine anion gap</b>(Na⁺ + K⁺) − Cl⁻ in urine.</div><div class="arr">→</div><div class="b"><b>Reading</b>Negative: GI loss. Positive: renal acidification defect (RTA).</div></div>
+  <div class="row"><div class="a"><b>3 · Urine K⁺</b>Spot urine potassium.</div><div class="arr">→</div><div class="b"><b>Reading</b>Below 15 mEq/L: extra-renal loss. Above 20 mEq/L: renal wasting.</div></div>
+</div>
+<h3>Management priorities</h3>
+<ol>
+<li><b>Correct the potassium first.</b> Severe (K⁺ &lt;2.5 mEq/L) or ECG changes: IV KCl 10–20 mEq/h via a central line with ECG monitoring (peripheral about 10 mEq/h), recheck every 2–4 h. Moderate (2.5–3.3): oral KCl 40–100 mEq/day divided, or IV 10 mEq/h if oral is not possible.</li>
+<li><b>Hold bicarbonate</b> until K⁺ is at least 3.3 mEq/L unless pH is below about 6.9–7.0: it drives potassium into cells.</li>
+<li><b>Replace magnesium</b> (Mg²⁺ below 0.75 mmol/L); refractory hypokalemia needs it.</li>
+<li><b>Isotonic crystalloid</b> to restore perfusion; balanced fluids avoid extra hyperchloremia.</li>
+<li><b>DKA:</b> start potassium before insulin when K⁺ is low; insulin is held until K⁺ is at least 3.3 mEq/L per the source note, and the 2024 consensus report gives the full protocol.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
+</ol>
+<div class="tw"><table class="wrap">
+<tr><th>Cause</th><th>Salt</th><th>Notes</th></tr>
+<tr><td>Diarrhea or GI loss</td><td>KCl</td><td>Replaces K⁺ and Cl⁻</td></tr>
+<tr><td>Type 1 RTA</td><td>K citrate or K bicarbonate</td><td>Alkalinizing salt; thiazide if nephrocalcinosis</td></tr>
+<tr><td>Type 2 RTA or Fanconi</td><td>K citrate plus NaHCO₃</td><td>Large alkali doses (10–15 mEq/kg/day); stop the cause (e.g. tenofovir)</td></tr>
+<tr><td>DKA</td><td>KCl; K phosphate if hypophosphatemic</td><td>Avoid K phosphate with renal failure</td></tr>
+<tr><td>Acetazolamide</td><td>K citrate or KCl</td><td>Stop the drug</td></tr>
+</table></div>
+</section>
+
+<section id="pitfalls">
+<h2><span class="num">8</span> Pitfalls</h2>
+<div class="call warn"><b>Pitfall:</b> Never judge metabolic acidosis from pH alone. Check Winter's formula; PaCO₂ above the expected range means a coexisting respiratory acidosis and impending fatigue.</div>
+<div class="call warn"><b>Pitfall:</b> A fast KCl infusion peripherally causes phlebitis; a fast central infusion without ECG monitoring risks arrhythmia.</div>
+<div class="call pearl"><b>Pearl:</b> Acidosis with hypokalemia is GI loss or RTA until proved otherwise; the urine anion gap separates them.</div>
+<div class="call mnemo"><b>Mnemonic:</b> ROME for the primary process: Respiratory Opposite (pH and PaCO₂ move opposite), Metabolic Equal (pH and HCO₃⁻ move together).</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">9</span> Sources</h2>
+<p class="small">Compensation formulas and tolerances follow standard acid–base references; potassium infusion rates and thresholds are common ICU practice. Confirm with local protocol. Retrieved 2026-12-07.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders" target="_blank" rel="noopener noreferrer">Acid-Base Disorders, MSD Manual Professional Edition</a></li>
+<li id="ref-2"><a href="https://pubmed.ncbi.nlm.nih.gov/23903783/" target="_blank" rel="noopener noreferrer">The role of venous blood gas in the emergency department: a systematic review and meta-analysis, Eur J Emerg Med 2014</a></li>
+<li id="ref-3"><a href="https://link.springer.com/article/10.1007/s00125-024-06183-8" target="_blank" rel="noopener noreferrer">Hyperglycaemic crises in adults with diabetes: a consensus report, Diabetologia 2024</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">10</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Three questions an ABG answers?</summary><div class="a">Oxygenation, ventilation (CO₂ clearance) and acid–base status.</div></details>
+<details class="fc"><summary>Normal pH?</summary><div class="a">7.35–7.45.</div></details>
+<details class="fc"><summary>Normal PaCO₂?</summary><div class="a">35–45 mmHg.</div></details>
+<details class="fc"><summary>Normal HCO₃⁻?</summary><div class="a">22–26 mEq/L.</div></details>
+<details class="fc"><summary>Normal base excess?</summary><div class="a">−2 to +2 mEq/L.</div></details>
+<details class="fc"><summary>Normal lactate?</summary><div class="a">&lt;2 mmol/L.</div></details>
+<details class="fc"><summary>Respiratory vs metabolic primary process?</summary><div class="a">Respiratory: PaCO₂ moves opposite to pH. Metabolic: HCO₃⁻ moves with pH.</div></details>
+<details class="fc"><summary>Winter's formula?</summary><div class="a">Expected PaCO₂ = 1.5 × HCO₃⁻ + 8 (±2 mmHg).</div></details>
+<details class="fc"><summary>Expected PaCO₂ in metabolic alkalosis?</summary><div class="a">40 + 0.6 × (HCO₃⁻ − 24) (±2 mmHg).</div></details>
+<details class="fc"><summary>Acute respiratory acidosis compensation?</summary><div class="a">HCO₃⁻ rises 1 mEq/L per 10 mmHg rise in PaCO₂.</div></details>
+<details class="fc"><summary>Chronic respiratory acidosis compensation?</summary><div class="a">HCO₃⁻ rises 3.5 mEq/L per 10 mmHg rise in PaCO₂.</div></details>
+<details class="fc"><summary>Acute respiratory alkalosis compensation?</summary><div class="a">HCO₃⁻ falls 2 mEq/L per 10 mmHg fall in PaCO₂.</div></details>
+<details class="fc"><summary>Chronic respiratory alkalosis compensation?</summary><div class="a">HCO₃⁻ falls 4–5 mEq/L per 10 mmHg fall in PaCO₂.</div></details>
+<details class="fc"><summary>How fast do lungs and kidneys compensate?</summary><div class="a">Lungs: minutes to hours. Kidneys: days.</div></details>
+<details class="fc"><summary>Anion gap formula and normal?</summary><div class="a">Na⁺ − (Cl⁻ + HCO₃⁻); 8–12 mEq/L.</div></details>
+<details class="fc"><summary>Albumin-corrected anion gap?</summary><div class="a">AG + 2.5 × (4.0 − albumin in g/dL).</div></details>
+<details class="fc"><summary>Delta ratio above 2 means?</summary><div class="a">High-AG acidosis with a concurrent metabolic alkalosis.</div></details>
+<details class="fc"><summary>Delta ratio below 1 means?</summary><div class="a">High-AG acidosis with a coexisting normal-AG acidosis.</div></details>
+<details class="fc"><summary>Base deficit formula?</summary><div class="a">About 0.93 × (24 − HCO₃⁻).</div></details>
+<details class="fc"><summary>Bicarbonate dose formula?</summary><div class="a">0.3 × weight (kg) × base deficit, in mEq.</div></details>
+<details class="fc"><summary>How is the P/F ratio calculated?</summary><div class="a">PaO₂ divided by FiO₂.</div></details>
+<details class="fc"><summary>Expected A–a gradient on room air?</summary><div class="a">About age/4 + 4 mmHg.</div></details>
+<details class="fc"><summary>Venous versus arterial pH?</summary><div class="a">Venous pH is about 0.03 lower; venous PCO₂ about 4–5 mmHg higher with wide limits.</div></details>
+<details class="fc"><summary>When must you use an ABG, not a VBG?</summary><div class="a">For PaO₂ and precise PaCO₂ in ventilated or unstable patients.</div></details>
+<details class="fc"><summary>Why does metabolic acidosis with low K⁺ matter?</summary><div class="a">It implies large potassium loss: GI loss or RTA (or late DKA).</div></details>
+<details class="fc"><summary>Urine anion gap in GI loss versus RTA?</summary><div class="a">Negative in GI loss; positive in RTA.</div></details>
+<details class="fc"><summary>Urine K⁺ clue to extra-renal loss?</summary><div class="a">&lt;15 mEq/L.</div></details>
+<details class="fc"><summary>Type 1 RTA urine pH?</summary><div class="a">Above 5.5 despite systemic acidosis.</div></details>
+<details class="fc"><summary>Which RTA types cause hypokalemia?</summary><div class="a">Types 1 and 2; type 4 causes hyperkalemia.</div></details>
+<details class="fc"><summary>Priority when acidosis and K⁺ below 2.5?</summary><div class="a">Replace potassium first with ECG monitoring; avoid bicarbonate until K⁺ is at least 3.3 mEq/L.</div></details>
+<details class="fc"><summary>Which potassium salt in type 1 RTA?</summary><div class="a">Potassium citrate or bicarbonate.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: acid–base references, ADA/EASD 2024 hyperglycaemic crises consensus, venous-arterial agreement meta-analysis; retrieved 2026-12-07 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
