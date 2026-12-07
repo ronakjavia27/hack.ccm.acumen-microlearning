@@ -1,0 +1,61 @@
+# PROJECT_STATUS
+
+_Last updated: 2026-12-07 · baseline audit · branch `ccr-ded7e660-c5d5mj` (not pushed)_
+
+## Snapshot
+
+| Item | State |
+|---|---|
+| Production | Vercel, deploys from `main`; entrypoint `webapp_redefined.py` |
+| Content (counted on disk and via the local bootstrap smoke test) | 284 summaries/guidelines · 3,242 pearls · 72 theory notes served by the portal loader (bootstrap) · 10 flashcard decks · 130 flashcards · 201 MCQs (all hand-seeded, `origin:"seed"`) |
+| Latest content/UI work | MCQ seeding + option-length gate (Dec 2026), pearl browser cache, skeuomorphic flashcards + activity monitor (see `git log`) |
+| Automated tests / CI | **none** |
+| Docs | `AGENTS.md` (reference), `docs/*` (architecture, features, dependency map, changelog), `.claude/skills/*` (workflows) |
+
+## Documentation baseline (this change)
+
+Created: `docs/ARCHITECTURE.md`, `docs/FEATURES.md`, `docs/DEPENDENCY_MAP.md`, `docs/CHANGELOG.md`, `PROJECT_STATUS.md`, `.claude/skills/feature-change/SKILL.md`, `.claude/skills/architecture-audit/SKILL.md`. Updated: `CLAUDE.md`. No application code was touched.
+
+## Pending work (needs the owner's decision — nothing here has been started)
+
+| # | Item | Why | Suggested first step |
+|---|---|---|---|
+| 1 | Rotate the Gmail app password in `syncer.py` and move it to `.env` | Secret is committed in git history (R1) | Rotate at Google first; code change second |
+| 2 | Validate Google ID token audience; whitelist OAuth `redirect` (R3) | Auth bypass / session leak risk | Small, isolated change in `webapp_google.py` — run `feature-change` |
+| 3 | Decide the single source of feature-flag defaults (R4) | Same user sees different access in portal vs console | Pick portal-redefined behaviour as canon, centralise in `portal/auth.py` |
+| 4 | Remove or regenerate stale `Dockerfile` (R2) | Cannot build | Decide if Docker is still wanted |
+| 5 | Add a minimal smoke-test script (import app, hit bootstrap/progress/MCQ with a test user, `KV_LOCAL=1`) | Zero regression coverage (R11) | New `scripts/smoke_portal.py`; wire into the `feature-change` skill |
+| 6 | Reconcile `AGENTS.md` / `FILE_INDEX.txt` / `HOW_TO_RUN.txt` with reality (R12) | Lists ~6 scripts that do not exist | Mark trial scripts as "external/not in repo" or restore them |
+| 7 | Make theory-note id unique (use `rel`) (R7) | Progress/bookmarks collide on duplicate file names | Needs a progress-key migration plan |
+| 8 | Delete `data/auth_kv.json` from git (R5) | Stale test sessions/hashes tracked | Confirm nobody uses it |
+
+## Architectural risks
+
+Ranked by impact. Every item was verified in code on 2026-12-07 unless marked.
+
+| ID | Severity | Risk | Evidence |
+|---|---|---|---|
+| R1 | **High** | A Gmail SMTP username + app password is hard-coded and committed. It is in git history even if removed now. (Value deliberately not repeated here.) | `syncer.py:76-80` |
+| R2 | Med | `Dockerfile` runs `master_app.py` (does not exist), `COPY .env .` (fails without it, bakes secrets if present), installs the **slim** `requirements.txt` (no pipeline deps). Image cannot work. | `Dockerfile`; `ls master_app.py` → missing; `.gitignore` lists `master_app.py` |
+| R3 | **High** | Google sign-in: `POST /api/auth/google` verifies the ID token via `tokeninfo` but **never compares `aud` to `OAUTH_CLIENT_ID`**, so a valid Google ID token minted for any other app is accepted. `redirect` from the query string is stored unvalidated and the session id is appended to it (`?hackccm_sess=<sid>`), so a crafted link can send a live session id to an arbitrary host; the landing JS then sets the session cookie non-HttpOnly. Exceptions return tracebacks to the client. | `webapp_google.py` lines ~148-153, 184-186, 311-372, 454-457 |
+| R4 | Med | Feature-flag logic exists three times with different defaults: `portal/auth.py` (`theory` default **off**, flags incl. `bookmarks`), `redefined_ui._has_feature` (`theory` default **on**), `dashboard/modules/accounts.py` (default off, **no `bookmarks`** flag). The console "defaults" screen therefore shows a different truth from what learners get. | the three files |
+| R5 | Med | `data/auth_kv.json` is tracked: test accounts with password hashes, session ids and OAuth state. | `git ls-files data` |
+| R6 | Med | Password hashing is one round of salted SHA-256; no rate limiting on login/signup; `/api/debug` is unauthenticated (leaks KV backend + VERCEL flag); local-dev mode auto-logs in as admin whenever `VERCEL != "1"` (any non-Vercel deployment, including the Dockerfile, is open admin). | `portal/auth.py:20-60,190-260` |
+| R7 | Med | Theory note `id` is the **file name only**; the same name in two folders collides in progress (`PR.notes[id]`), bookmarks and `/api/redefined/note`. Editing a note also regenerates card/MCQ ids, orphaning user progress (already documented in AGENTS.md). | `portal/loaders.py` (`"id": fn`), `redefined_ui.redefined_note` |
+| R8 | Low-Med | `/api/redefined/bootstrap` ships the entire catalog **including every flashcard's text** on each session; payload grows linearly with content (ETag only saves repeat loads). `/api/redefined/mcqs` returns answers to the client by design. | `redefined_ui.py:286-338` |
+| R9 | Low | `package.json` deps (tailwind, puppeteer, @vercel/analytics) are not imported anywhere in the repo. | grep of `*.js`/`*.py`/`*.html` |
+| R10 | Low-Med | Legacy `GET /api/search` walks **every** `*.json` under `output_files/` per request (includes MCQ, flashcard, trial, link files) and substring-matches via `extract_search_text`; slow and returns non-summary files. The SPA search is client-side and `redefined.js` never calls `/api/search` (grep-verified), so the route is dead weight for the current UI. | `portal/content.py:134-160` |
+| R11 | **High (process)** | No tests, no CI. `scripts/test_auth.py` re-implements the hash inline and never imports portal code, so it cannot catch regressions. SM-2, scoring and digest logic exist only in browser JS with no tests. | repo tree |
+| R12 | Med | Doc/config drift: `AGENTS.md` and `FILE_INDEX.txt` list scripts that do not exist (`esbicm_parser.py`, `condense_trials.py`, `build_trials_organsystem.py`, `generate_preview.py`, `scrape_foundational_trials.py`, …) so **trial data has no producer in the repo**; `config.py` points at missing `trial_condensation_prompt.md` / `specialties.txt`; `webapp_redefined.py` docstring promises a `/classic` route that does not exist; production domain is `hackccm.vercel.app` in code (`PRODUCTION_DOMAIN`) but `hack-ccm-acumen-microlearning.vercel.app` in AGENTS.md; `.env.example` omits `OAUTH_CLIENT_ID/SECRET`, `KV_*`, `CONSOLE_TOKEN`, `MCQ_DIR`, `THEORY_PROCESSED_DIR`, `LINKING_LLM_MODEL`. | see FEATURES.md §E |
+| R13 | Med | Two independent git pushers: the console `PushWorker` runs `git push origin HEAD` (whatever branch is checked out) and `ingest_watcher` runs `git push origin HEAD:main`; no mutual lock beyond retry on `index.lock`. | `dashboard/storage.py:~272`, `ingest_watcher.py:342-380` |
+| R14 | Low-Med | Hidden couplings: `mcq_generator` imports the whole portal app to read notes; `theory_pearls` imports `generator`; `ingest_watcher` and console `theory.py` call other pipelines via CLI flags (an untyped API); streak is computed in local time in JS but UTC in `redefined_admin_user`; four separate atomic-JSON writers; the theory taxonomy rule is duplicated in `portal/loaders.py` and `dashboard/modules/theory.py`. | DEPENDENCY_MAP §1-2 |
+
+## Areas where mapping is still uncertain
+
+1. **Pipeline internals not read line-by-line:** `generator.py` (1,238 lines), `maintainer.py` (1,416), `syncer.py` (653), `acumen_core/llm.py` (799), `acumen_core/flashcards.py` (1,013). Their imports, CLI and outputs are verified; internal edge cases are taken from `AGENTS.md`.
+2. **Console front-end** (`dashboard/static/js/**`) was inventoried by file and API surface, not traced call-by-call.
+3. **Theory note count:** the portal loader serves 72 notes (any extension, `BOOKS/` skipped); a plain `*.md` count found 58 and AGENTS.md says 67 notes carry MCQs (statistics notes excluded). The three numbers measure different things and were not reconciled.
+4. **Legacy routes with no SPA caller:** grep of `redefined.js` shows it never calls `/api/search`, `/api/pearls`, `/api/trials`, `/api/trials/stats` or `/api/condensed-trials` (it calls `/api/trial/`, `/api/condensed-trial/`, `/api/summary`, `/api/bookmarks*`, `/api/admin/users*`, `/export/print`). External callers (bookmarks, scripts) were not checked, so do not delete them without confirming.
+5. **Production KV contents and Vercel env vars** cannot be seen from the repo; flag defaults in production KV (`auth:access_defaults`) may differ from code defaults.
+6. **Trial data lineage** (ESBICM parse → condensed trials) cannot be traced because the producing scripts are absent.
+7. **Vercel behaviour at runtime** (cold-start cost of the bootstrap, loader cache sizing) was not measured.
