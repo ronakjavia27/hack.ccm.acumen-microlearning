@@ -303,10 +303,14 @@ acumen_core/html_topic_check.py, scripts/validate_topic_html.py
 output_files/Theory MDs/Multisystem/IV Fluids/
   - Purpose: First HTML topic (IV_Fluids_DrNB_CCM.html + generated .md sidecar); reference example for the skill.
 
+flashcard_engine.py
+  - Purpose: Flashcards for one theory note, separate from MCQs/pearls. Authored **Q:**/**A:** pairs become cards (no LLM);
+    LLM atomic cards only as fallback; validated before writing. python flashcard_engine.py --file <rel> [--force] | --audit
+
 ingest_watcher.py
   - Purpose: Drop-folder pipeline. Watches DROP_FOLDER (.env) for .md theory
     notes (or interactive .html topics: validated, converted to a .md sidecar); per file: place + classify (classify_theory.py), flashcards
-    (flashcards.py theory --root), pearls (theory_pearls.py), MCQs
+    (flashcard_engine.py), pearls (theory_pearls.py), MCQs
     (mcq_generator.py), incremental linker, then one batched git push
     (allowlisted outputs only, rebase, push to main).
   - State: ingest_ledger.json, ingest.log, ingest.lock (all git-ignored).

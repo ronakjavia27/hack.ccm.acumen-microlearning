@@ -355,19 +355,23 @@ def process_file(path, args, ledger):
     entry["rel"] = rel
 
     # 3-5. derived content ------------------------------------------------
+    # Three independent engines (own script, model and output validation); they write different
+    # stores, so they run concurrently. A failure only retries that engine.
     plan = [
-        ("flashcards", [PY, "flashcards.py", "theory", "--root", THEORY_DIR, "--file", rel] + llm
+        ("flashcards", [PY, "flashcard_engine.py", "--file", rel, "--llm", args.llm]
          + (["--force"] if force else [])),
         ("pearls", [PY, "theory_pearls.py", "--file", rel, "--llm", args.llm]
          + (["--force"] if force else [])),
-        ("mcqs", [PY, "mcq_generator.py", "--source", "theory", "--file", rel, "--llm", args.llm]
+        ("mcqs", [PY, "mcq_generator.py", "--source", "theory", "--file", rel, "--llm", args.llm,
+                  "--per-source", str(cfg.MCQ_PER_NOTE)]
          + (["--force"] if force else [])),
     ]
+    todo = [(st, cmd) for st, cmd in plan if not (steps.get(st) == "ok" and not force)]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, min(3, len(todo)))) as ex:
+        results = list(ex.map(lambda sc: (sc[0],) + run(sc[1], args, f"{sc[0]} {rel}"), todo))
     all_ok = True
-    for step, cmd in plan:
-        if steps.get(step) == "ok" and not force:
-            continue
-        ok, tail = run(cmd, args, f"{step} {rel}")
+    for step, ok, tail in results:
         if ok:
             steps[step] = "ok"
             log(f"    [OK] {step}", args, always=False)
