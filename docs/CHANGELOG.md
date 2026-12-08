@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the Neurocritical Care batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 15 neurocritical-care trials checked against PubMed abstracts. Corrections: CRASH re-labelled harm (2-week death 21.1% vs 17.9%, RR 1.18, P=0.0001); ISAT absolute-risk-reduction row retyped from RR to an absolute difference (6.9%, CI 2.5-11.3). IST and NASCIS III (bracken-iii) did not resolve in PubMed by DOI and stay at `source`.
+- **Files:** `trials_curation/35_pubmed_neuro.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files. Index now 146 pubmed / 89 reviewed / 91 source.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the Cardiovascular & Shock and Cardiac Arrest batches
 - **Type:** data
 - **Features:** P-13, P-14, X-13
