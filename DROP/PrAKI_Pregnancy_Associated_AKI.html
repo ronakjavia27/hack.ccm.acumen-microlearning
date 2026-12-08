@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pregnancy-Associated AKI (PrAKI)</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🤰 Pregnancy-Associated AKI (PrAKI)</h1>
+  <p>Definition, causes, physiology, work-up, management, RRT and prognosis</p>
+  <div class="chips"><span>Pre-eclampsia</span><span>Haemorrhage</span><span>Sepsis</span><span>HELLP / TMA</span><span>Postpartum</span><span>RRT</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#definition">2 Definition</a><a href="#causes">3 Causes</a><a href="#physiology">4 Physiology</a><a href="#workup">5 Work-up</a><a href="#management">6 Management</a><a href="#rrt">7 RRT</a><a href="#prognosis">8 Prognosis</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> PrAKI is acute kidney injury during pregnancy or in the first 6 weeks (42 days) after delivery. Leading causes are <b>hypertensive disorders (pre-eclampsia, eclampsia, HELLP)</b>, <b>obstetric haemorrhage</b> and <b>sepsis</b>; thrombotic microangiopathy (TTP, HUS) and acute fatty liver of pregnancy are rarer but critical. Pregnancy lowers baseline creatinine, so a small absolute rise matters, and many cases appear <b>after delivery</b>. Treat the cause, protect perfusion, avoid nephrotoxins, and dialyse for the usual indications.</div>
+<p>A 2025 consensus report from the 32nd Acute Disease Quality Initiative (ADQI) workgroup defines PrAKI as AKI during pregnancy and the postpartum period, and addresses causes, diagnosis, management and follow-up.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+</section>
+
+<section id="definition">
+<h2><span class="num">2</span> Definition and diagnosis</h2>
+<ul>
+<li><b>Window:</b> antenatal period through 6 weeks postpartum.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li><b>KDIGO criteria</b> are applied: creatinine rise of 0.3 mg/dL (26.5 µmol/L) within 48 hours, or 1.5 times baseline within 7 days, or urine output below 0.5 mL/kg/h for 6 hours. They are less validated in pregnancy, and routine kidney function testing is not standard in pregnant women, so a baseline creatinine is often missing, which makes staging harder.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li>The ADQI consensus suggests considering PrAKI when creatinine rises from baseline after a new insult, or when there is prolonged oliguria or anuria in pregnancy or postpartum (as quoted in the source note; read the wording in the report).</li>
+<li><b>Biomarkers</b> (NGAL, KIM-1, [TIMP-2]·[IGFBP7]) are not recommended for routine PrAKI diagnosis or staging because the evidence is insufficient.</li>
+<li><b>Staging:</b> apply KDIGO stages 1 to 3; higher stage means worse recovery and survival.</li>
+</ul>
+</section>
+
+<section id="causes">
+<h2><span class="num">3</span> Causes and risk factors</h2>
+<div class="grid g2">
+  <div class="card red"><h4>Common causes</h4><ul><li><b>Hypertensive disorders:</b> pre-eclampsia, eclampsia, HELLP syndrome.</li><li><b>Obstetric haemorrhage:</b> antepartum or postpartum.</li><li><b>Sepsis:</b> chorioamnionitis, puerperal sepsis, septic abortion.</li><li>Other: TTP or HUS, acute fatty liver of pregnancy, renal cortical necrosis, drugs (NSAIDs, aminoglycosides), urinary obstruction (rare).</li></ul></div>
+  <div class="card orange"><h4>Risk factors</h4><ul><li>Poor antenatal care and delayed recognition of fever or oliguria.</li><li>Uncontrolled hypertension and proteinuria.</li><li>Nephrotoxin exposure, prolonged labour, caesarean section with haemorrhage.</li><li>Pre-existing CKD or reduced renal reserve.</li></ul></div>
+</div>
+<p>Burden is higher where care is hard to reach: a 2025 systematic review reports a prevalence of 4 to 26% in poorer countries versus 1.0 to 2.8% in wealthier ones.<sup class="cite"><a href="#ref-2">[2]</a></sup> A large share of cases present in the postpartum period.</p>
+</section>
+
+<section id="physiology">
+<h2><span class="num">4</span> Pregnancy physiology and mechanisms</h2>
+<ul>
+<li>Systemic vasodilation in pregnancy raises renal plasma flow and GFR, so baseline creatinine is lower than in non-pregnant women. A creatinine that looks "normal" outside pregnancy can already mean significant loss of function. In pre-eclampsia assessment, a creatinine above 1.1 mg/dL (about 97 µmol/L) or a doubling is regarded as a severe feature.</li>
+<li><b>Pre-renal:</b> haemorrhage, septic vasodilation, cardiogenic shock.</li>
+<li><b>Intrinsic:</b> endothelial injury (pre-eclampsia, HELLP), microangiopathy (TTP, HUS), ischaemic or toxic tubular necrosis, cortical necrosis.</li>
+<li><b>Post-renal:</b> obstruction from clots, stones or uterine compression (rare).</li>
+<li>Hypertensive microvascular injury reduces renal perfusion even with normal or high cardiac output.</li>
+</ul>
+</section>
+
+<section id="workup">
+<h2><span class="num">5</span> Clinical picture and investigations</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Suspected cause</th><th>Clues and tests</th></tr>
+<tr><td>Pre-eclampsia, HELLP</td><td>Hypertension, proteinuria (protein:creatinine ratio), headache or visual symptoms, right upper quadrant pain; platelets, LDH, liver enzymes, smear</td></tr>
+<tr><td>Sepsis</td><td>Fever, lactate, cultures, uterine or other source</td></tr>
+<tr><td>TTP or HUS</td><td>Haemolysis with schistocytes, low haptoglobin, high reticulocytes, ADAMTS13 activity where available</td></tr>
+<tr><td>Haemorrhage</td><td>Bleeding, haemoglobin and coagulation profile</td></tr>
+<tr><td>Obstruction or chronic disease</td><td>Renal ultrasound (size, echogenicity, hydronephrosis) and prior records</td></tr>
+</table></div>
+<p>Baseline tests: creatinine, electrolytes, acid-base, FBC, coagulation, liver tests, urinalysis (protein, casts) and charted urine output. Consider a kidney biopsy only if the diagnosis stays unclear and would change management (suspected glomerulonephritis, cortical necrosis). Remember the overlap syndromes: pre-eclampsia with tubular necrosis, cortical necrosis, and TTP or HUS can look alike.</p>
+</section>
+
+<section id="management">
+<h2><span class="num">6</span> Management</h2>
+<div class="steps">
+  <div class="s"><b>Stabilise</b>ABCDE; secure the airway in eclampsia or severe sepsis; careful fluid resuscitation guided by clinical state and ultrasound, avoiding overload.</div>
+  <div class="s"><b>Blood pressure and seizures</b>Treat severe hypertension with labetalol, hydralazine or nifedipine. Give magnesium sulfate for seizure prevention and treatment in pre-eclampsia or eclampsia; because magnesium is cleared by the kidney, reduce the maintenance dose in AKI and monitor reflexes, respiratory rate, urine output and levels.</div>
+  <div class="s"><b>Treat the cause</b>Haemorrhage: transfusion and surgical or radiological control. Sepsis: early antibiotics and source control. HELLP and TTP or HUS: multidisciplinary care; plasma exchange for TTP; consider complement blockade in selected complement-mediated cases.</div>
+  <div class="s"><b>Protect the kidney</b>Avoid NSAIDs, aminoglycosides and contrast unless essential; dose-adjust renally cleared drugs; use diuretics only for volume overload, not to "treat" AKI.</div>
+  <div class="s"><b>Obstetric care</b>Fetal monitoring if antenatal; timing of delivery decided on maternal and fetal condition; after delivery, hourly urine output and daily creatinine for at least 48 to 72 hours in high-risk women; regular blood pressure checks and urine cultures in antenatal care as prevention.</div>
+</div>
+</section>
+
+<section id="rrt">
+<h2><span class="num">7</span> Renal replacement therapy</h2>
+<ul>
+<li><b>Indications</b> are the same as in other AKI: refractory fluid overload or pulmonary oedema, severe hyperkalaemia or acidosis, uraemic complications (encephalopathy, pericarditis), and oliguria or anuria with worsening azotaemia despite optimal care.</li>
+<li><b>Modality:</b> intermittent haemodialysis, SLED or CRRT according to haemodynamic stability and resources. Anticoagulation choice follows the bleeding risk (postpartum haemorrhage, HELLP thrombocytopenia): see the CRRT anticoagulation page.</li>
+<li>Delay in starting dialysis in late presenters is associated with worse outcomes; do not wait for severe uraemia once the indications are present.</li>
+</ul>
+</section>
+
+<section id="prognosis">
+<h2><span class="num">8</span> Complications and prognosis</h2>
+<ul>
+<li>Recovery depends on stage and cause: milder stages recover well; stage 3, cortical necrosis and delayed RRT carry more partial recovery, progression to CKD or end-stage disease, and death.</li>
+<li>Older and low-resource series report high maternal and perinatal mortality in severe PrAKI needing dialysis; current figures are lower where obstetric and renal care are timely.</li>
+<li>Hypertension and proteinuria can persist after delivery; AKI in pregnancy is a risk factor for later CKD, so arrange follow-up.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Mortality figures.</b> The note states maternal mortality of up to about 30% and perinatal mortality of about 60% in severe PrAKI. These figures come from older series and could not be matched to current data, so they are given in words only.</div>
+<div class="call warn"><b>Recovery percentages and dialysis timing.</b> The note's stage-specific recovery rates (85 to 100% for stages 1 and 2), the "80% postpartum" share and "start RRT within 72 hours" could not be matched to a source and are not reproduced.</div>
+<div class="call warn"><b>Items added.</b> Magnesium dose adjustment in AKI and the pregnancy-specific creatinine threshold were not in the note and are added from standard obstetric practice.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>PrAKI = AKI from pregnancy through 42 days postpartum, defined with KDIGO criteria.</li>
+<li>Think pre-eclampsia, haemorrhage and sepsis first; then TTP, HUS and fatty liver.</li>
+<li>Normal pregnancy creatinine is low: a small rise matters.</li>
+<li>Watch postpartum: many cases surface after delivery.</li>
+<li>Reduce magnesium sulfate dosing and monitor levels in AKI.</li>
+<li>Do not use novel biomarkers to diagnose PrAKI; follow creatinine and urine output.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">The 32nd ADQI consensus report (Nature Reviews Nephrology 2025) and a 2025 systematic review, plus the user's source note and standard obstetric practice; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pubmed.ncbi.nlm.nih.gov/40681846/" target="_blank" rel="noopener noreferrer">Pregnancy-associated acute kidney injury: consensus report of the 32nd Acute Disease Quality Initiative workgroup, Nat Rev Nephrol 2025</a></li>
+<li id="ref-2"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12429771/" target="_blank" rel="noopener noreferrer">Pregnancy-related acute kidney injury: causes and impact on perinatal outcomes, systematic review 2025</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What is PrAKI?</summary><div class="a">Acute kidney injury during pregnancy or within 6 weeks (42 days) after delivery.</div></details>
+<details class="fc"><summary>Which criteria define AKI in pregnancy?</summary><div class="a">KDIGO criteria, though less validated in pregnancy.</div></details>
+<details class="fc"><summary>Why does a small creatinine rise matter in pregnancy?</summary><div class="a">Baseline GFR is higher and creatinine lower because of renal vasodilation.</div></details>
+<details class="fc"><summary>Commonest causes of PrAKI?</summary><div class="a">Pre-eclampsia, eclampsia or HELLP, obstetric haemorrhage and sepsis.</div></details>
+<details class="fc"><summary>Rarer but critical causes?</summary><div class="a">TTP or HUS, acute fatty liver of pregnancy and renal cortical necrosis.</div></details>
+<details class="fc"><summary>When do many PrAKI cases present?</summary><div class="a">After delivery, in the postpartum period.</div></details>
+<details class="fc"><summary>Why is staging often hard in pregnancy?</summary><div class="a">Baseline creatinine is frequently unknown because kidney tests are not routine.</div></details>
+<details class="fc"><summary>Are novel biomarkers recommended for PrAKI?</summary><div class="a">No; evidence is insufficient.</div></details>
+<details class="fc"><summary>Prevalence of PrAKI in poorer versus wealthier countries (2025 review)?</summary><div class="a">4 to 26% versus 1.0 to 2.8%.</div></details>
+<details class="fc"><summary>Tests for HELLP?</summary><div class="a">Blood pressure, protein:creatinine ratio, platelets, LDH, liver enzymes and smear.</div></details>
+<details class="fc"><summary>Tests for TTP or HUS?</summary><div class="a">Smear for schistocytes, haptoglobin, reticulocytes and ADAMTS13 activity.</div></details>
+<details class="fc"><summary>Antihypertensives for severe hypertension in pregnancy?</summary><div class="a">Labetalol, hydralazine or nifedipine.</div></details>
+<details class="fc"><summary>Seizure drug in pre-eclampsia and eclampsia?</summary><div class="a">Magnesium sulfate, with dose reduction and monitoring in AKI.</div></details>
+<details class="fc"><summary>Treatment for TTP?</summary><div class="a">Plasma exchange.</div></details>
+<details class="fc"><summary>Drugs to avoid in PrAKI?</summary><div class="a">NSAIDs, aminoglycosides and unnecessary contrast.</div></details>
+<details class="fc"><summary>Role of diuretics in AKI?</summary><div class="a">For volume overload only, not to treat AKI itself.</div></details>
+<details class="fc"><summary>RRT indications in PrAKI?</summary><div class="a">Refractory overload or pulmonary oedema, severe hyperkalaemia or acidosis, uraemic complications, oliguria with worsening azotaemia.</div></details>
+<details class="fc"><summary>RRT modality choices?</summary><div class="a">Intermittent haemodialysis, SLED or CRRT according to stability and resources.</div></details>
+<details class="fc"><summary>Postpartum monitoring in high-risk women?</summary><div class="a">Hourly urine output and daily creatinine for at least 48 to 72 hours.</div></details>
+<details class="fc"><summary>Creatinine regarded as a severe feature in pre-eclampsia?</summary><div class="a">Above 1.1 mg/dL (about 97 µmol/L) or a doubling.</div></details>
+<details class="fc"><summary>When to consider kidney biopsy?</summary><div class="a">If the diagnosis stays unclear and would change management, such as suspected glomerulonephritis or cortical necrosis.</div></details>
+<details class="fc"><summary>Which stage carries the worst outcome?</summary><div class="a">Stage 3, especially with delayed RRT.</div></details>
+<details class="fc"><summary>Long-term follow-up after PrAKI?</summary><div class="a">Watch for persisting hypertension and proteinuria and for CKD.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: ADQI consensus report, systematic review, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
