@@ -132,12 +132,30 @@ select.sel{min-height:44px;padding:0 12px;border:1px solid var(--line);backgroun
 .hello{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:8px 0 24px}
 .hello h1{font-weight:500;font-size:32px;line-height:1.15;margin:8px 0 0}
 .monitor{margin-left:auto;width:268px;max-width:100%;padding:8px 8px 4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;box-shadow:var(--inset)}
-.monitor svg{display:block;width:100%;height:auto}
+.monitor svg{display:block;height:64px}
+.monitor .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;padding:0 2px 4px}
+.monitor .mrange{font-size:11px;color:var(--muted);white-space:nowrap}
+.monitor .mctl{display:flex;align-items:center;gap:4px}
+.monitor .mbtn,.monitor .mtoday{height:28px;min-width:28px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink-2);cursor:pointer;font:600 11px/1 var(--mono);padding:0 8px}
+.monitor .mbtn svg{width:14px;height:14px;display:block}
+.monitor .mbtn:not(.fwd) svg{transform:rotate(180deg)}
+.monitor .mbtn:hover,.monitor .mtoday:hover{color:var(--accent);border-color:var(--line-2)}
+.monitor .mbtn:focus-visible,.monitor .mtoday:focus-visible,.monitor .md:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.monitor .mtoday[hidden]{display:none}
+.monitor .mscroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab}
+.monitor .mscroll.drag{cursor:grabbing;user-select:none}
+.monitor .mtrack{position:relative}
+.monitor .mdays{position:absolute;inset:0;display:flex}
+.monitor .md{flex:0 0 36px;height:100%;padding:0;border:0;border-radius:6px;background:transparent;cursor:pointer}
+.monitor .md:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
 .monitor .gr{fill:none;stroke:var(--line);stroke-width:1}
 .monitor .tr{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .monitor .tr.now{stroke:var(--accent);stroke-width:2}
 .monitor .cur{fill:var(--accent)}
-.monitor .wl{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font:11px/1.8 var(--mono);color:var(--muted)}
+.monitor .wl{display:flex;text-align:center;font:11px/1.35 var(--mono);color:var(--muted);padding-top:2px}
+.monitor .wl span{flex:0 0 36px;display:flex;flex-direction:column;align-items:center}
+.monitor .wl i{font-style:normal}
+.monitor .wl em{font-style:normal;font-size:10px;opacity:.85}
 .monitor .wl .today{color:var(--ink);font-weight:600}
 .actions{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
 .act{position:relative;padding:24px;display:flex;flex-direction:column;gap:12px;text-align:left;min-height:210px;border:1px solid var(--line);overflow:hidden;transition:border-color .15s var(--ease),box-shadow .15s}
@@ -446,6 +464,7 @@ details.full summary{cursor:pointer;min-height:48px;display:flex;align-items:cen
   .content{padding:4px 16px 112px}
   .hello h1{font-size:26px}
   .monitor{margin-left:0;width:100%;max-width:300px}
+  .monitor .mbtn{display:none}
   .actions{grid-template-columns:minmax(0,1fr)}
   .spec-map{display:flex;flex-wrap:wrap;gap:8px}
   .spec{flex-direction:row;align-items:center;gap:8px;padding:0 12px;min-height:38px;border-radius:999px;font-size:14px}
@@ -620,3 +639,21 @@ details.full summary{cursor:pointer;min-height:48px;display:flex;align-items:cen
 .sg-in{width:84px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
 .sg-st{margin:14px 0 6px;color:var(--ink-2)}
 .sg-warn{margin:0 0 8px;color:var(--warn)}
+
+/* skeleton shown inside #view until the bootstrap call returns (cold start); render() replaces it */
+.skel{display:block;border-radius:10px;background:linear-gradient(90deg,var(--bg-2) 0%,var(--surface-2) 45%,var(--bg-2) 90%);background-size:220% 100%;animation:skel 1.4s ease-in-out infinite}
+@keyframes skel{from{background-position:120% 0}to{background-position:-60% 0}}
+.skelv{display:flex;flex-direction:column;gap:16px}
+.skelv .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:8px 0 8px}
+.skelv .sg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.skelv .sc{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:150px}
+.skelv .sr{display:flex;flex-direction:column;gap:10px;padding:16px}
+.skelnote{margin:0;color:var(--muted);font-size:13px;min-height:20px}
+.skelerr{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px}
+@media (max-width:760px){.skelv .sg{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+
+/* day sheet (what was done on a day) */
+.dsh .plist .prow{align-items:flex-start;padding:10px 0;min-height:0;gap:12px;font-family:var(--sans)}
+.dsh .plist .prow>span:first-child{font:500 15px/1.4 var(--sans);min-width:0;overflow-wrap:anywhere}
+.dsh .plist .prow .mono{font-size:12px;white-space:nowrap;flex:none;padding-top:2px}

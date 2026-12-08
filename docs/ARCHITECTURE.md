@@ -109,6 +109,7 @@ Hard rules that exist because of how this is wired:
 | `auth:access_defaults` | portal + console + `redefined_ui` | feature defaults |
 | `auth:oauth:state:{state}` | `webapp_google` | redirect target, TTL 600 s |
 | `user:{email}:progress` | `PATCH /api/redefined/progress`, admin reset | `{cards, mcq, notes, activity, last}` |
+| `user:{email}:history` | `PATCH /api/redefined/progress` (`history_add`), admin reset/edit of activity | `{date: {entryKey: {k,t,n,c?,at}}}`: what was done each day; read per day by `GET /api/redefined/history?day=`; separate from progress so `GET progress` stays small |
 | `user:{email}:bookmarks` | `portal/bookmarks.py` | `{items, folders}` (≤500 items, ≤10 folders) |
 | `mcqreport:{qid}:{userhash}` | `POST /api/redefined/mcqs/report` | one open report per user per question |
 | `admin:audit` | `redefined_ui._admin_audit` | last 200 admin edits |
@@ -120,7 +121,7 @@ Hard rules that exist because of how this is wired:
 1. `GET /` → `redefined_ui.redefined_home`: no session → `LANDING_HTML` (Google landing); session → `PAGE_HTML` shell that loads `/assets/redefined.{css,js}?v=<sha256[:12]>` (immutable cache).
 2. SPA calls `GET /api/redefined/bootstrap` once. It returns the **whole catalog**: articles, pearl topics, trials, decks **including all card text**, note index (no markdown bodies), MCQ index (no answers), colours, feature flags. Per-feature gating happens here (`_has_feature`).
 3. Heavy bodies are lazy: `/api/redefined/note`, `/guideline`, `/mcqs?ids=` (returns full questions **with answers**), `/pearls/all` (cached in IndexedDB keyed by `pearl_ver`), legacy `/api/trial/{slug}`, `/api/condensed-trial/{system}/{name}`.
-4. All progress is computed **client-side** and synced with a debounced `PATCH /api/redefined/progress` (1.2 s, `keepalive` on `pagehide`). The server stores whatever fits the size caps; it does not recompute scores.
+4. All progress is computed **client-side** and synced with a debounced `PATCH /api/redefined/progress` (1.2 s, `keepalive` on `pagehide`). The same PATCH carries `activity_date` (client local date for the day count) and `history_add` events; `flush()` returns its promise so the day sheet can flush before reading. The server stores whatever fits the size caps; it does not recompute scores.
 5. Every 200 GET passes `_RevalidateMiddleware` (weak ETag, `private, no-cache`, `Vary: Cookie`; 304 on match).
 6. HTML topics: the SPA fetches the note (`html` field), builds `srcdoc` with an injected bridge and renders it in `<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox">` (no `allow-same-origin`); the frame posts height, headings and anchor clicks to the portal with a per-mount token, and the portal posts the theme back. The Expand viewer (`#tblView`, `<iframe sandbox="">`) re-parses the stored HTML with `DOMParser`. Cards and Topics are URL-driven by `spec`; Serendipity seen sets live in `localStorage` only (per user, per device).
 7. Loader results are cached per process by `_cached_loader`; on Vercel they never refresh until redeploy, locally they refresh on mtime/size change. Cached objects are shared — never mutate them.

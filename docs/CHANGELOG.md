@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Scrollable activity trace with per-day history, cold-start skeleton
+- **Type:** feature
+- **Features:** P-27, P-28 (new); P-05, P-20 (changed)
+- **Summary:** (1) Today's monitor now scrolls back through every stored day (7 visible; drag, swipe, arrows, Today chip, arrow keys) and each day opens a sheet of what was done: topics read, cards by deck, MCQs by system (correct of total), pearls by specialty, digest reads. This needs a record of what was done, so the browser sends `history_add` events with the PATCH and the server keeps them in a new KV key `user:{email}:history` (`GET /api/redefined/history?day=`); earlier days keep only the count. The PATCH also takes `activity_date` (client local date) so the day count, streak and history agree with the user's day (the server used to count by UTC day). Admin Users shows the last 14 days of history; resetting activity or zeroing a day clears it. (2) Cold start: shimmer skeleton in the content area and nav until bootstrap returns, a "Waking the server" note after 6 s, and a retry card if bootstrap fails (it used to leave a blank page).
+- **Files:** `redefined_ui.py`, `portal_static/redefined.js`, `portal_static/redefined.css`
+- **Dependencies checked:** all `bump` call sites (topic read, card rating, card browse, MCQ record, pearl quick-fire incl. Serendipity, digest read); P-21 admin reset/edit; progress GET payload unchanged in size (history is a separate key read per day); streak logic unchanged. If the Vercel function itself is cold, the HTML is delayed and the skeleton cannot show; a static shell would be needed (not done).
+- **Verification:** `KV_LOCAL=1` TestClient: PATCH with history events, per-day GET, bad dates/kinds ignored, counts add up, admin reset clears history. Playwright (desktop 1280, mobile 390, dark, reduced motion): delayed and failed bootstrap, strip scroll/drag/arrows/Today chip, keyboard roving focus, day sheet content and topic link, real pearl events appear in today's sheet, no page overflow. Regression: `clicktest`, `digesttest`, `savedtest`, `pearltest`, `overflow`, `drawertest`, `sgtest`, `admintest` (the sandboxed-frame localStorage messages come from the test's init script). **Not tested:** real Vercel cold start, production KV size behaviour.
+- **Docs updated:** this file, FEATURES.md, DEPENDENCY_MAP.md, ARCHITECTURE.md, PROJECT_STATUS.md, AGENTS.md
+- **Follow-ups:** R18 in `PROJECT_STATUS.md`; optional static shell for true cold-start paint
+
 ## 2026-12-07 — Interactive HTML topics, table Expand viewer, Serendipity, specialty-first Cards and Topics
 - **Type:** feature
 - **Features:** P-24, P-25, P-26 (new); P-07, P-08, P-10 (changed); G-01, G-02, C-05 (html support); X-10, X-11, X-12 (new)

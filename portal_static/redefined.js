@@ -28,19 +28,25 @@ function resTag(r){r=(r||'').toLowerCase();return r.indexOf('harm')>-1?'bad':r.i
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 
 /* =========================================================== progress */
-var pending={cards:{},mcq:{},notes:{},activity_inc:0,last:null}, flushT=null;
+var pending={cards:{},mcq:{},notes:{},activity_inc:0,act_d:'',hist:[],last:null}, flushT=null, HIS={};
 function queue(kind,id,val){pending[kind][id]=val;PR[kind][id]=val;later()}
-function bump(n){pending.activity_inc+=n||1;var t=today();PR.activity[t]=(PR.activity[t]||0)+(n||1);later();renderStreak()}
+function hhmm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+/* history event {k:note|cards|mcq|pearls|read, key, t, n, c}: what was done today (the count alone lives in PR.activity) */
+function hist(ev){var d=today(),h=pending.hist,e=null;for(var i=0;i<h.length;i++)if(h[i].d===d&&h[i].key===ev.key){e=h[i];break}
+  if(e){e.n+=ev.n||1;e.c=(e.c||0)+(ev.c||0);e.at=hhmm()}else h.push({d:d,k:ev.k,key:ev.key,t:String(ev.t||'').slice(0,80),n:ev.n||1,c:ev.c||0,at:hhmm()});
+  delete HIS[d];if(h.length>=50)flush();else later()}
+function bump(n,ev){var t=today();if(pending.activity_inc&&pending.act_d&&pending.act_d!==t)flush();pending.activity_inc+=n||1;pending.act_d=t;PR.activity[t]=(PR.activity[t]||0)+(n||1);if(ev)hist(ev);later();renderStreak()}
 function setLast(o){pending.last=Object.assign(pending.last||{},o);PR.last=Object.assign(PR.last||{},o);later()}
 function later(){clearTimeout(flushT);flushT=setTimeout(flush,1200)}
 function flush(){
   var body={},any=false;
   ['cards','mcq','notes'].forEach(function(k){if(Object.keys(pending[k]).length){body[k]=pending[k];any=true}});
-  if(pending.activity_inc){body.activity_inc=pending.activity_inc;any=true}
+  if(pending.activity_inc){body.activity_inc=pending.activity_inc;body.activity_date=pending.act_d||today();any=true}
+  if(pending.hist.length){body.history_add=pending.hist;any=true}
   if(pending.last){body.last=pending.last;any=true}
-  if(!any)return;
-  pending={cards:{},mcq:{},notes:{},activity_inc:0,last:null};
-  fetch('/api/redefined/progress',{method:'PATCH',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(function(){});
+  if(!any)return Promise.resolve();
+  pending={cards:{},mcq:{},notes:{},activity_inc:0,act_d:'',hist:[],last:null};
+  return fetch('/api/redefined/progress',{method:'PATCH',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(function(){});
 }
 window.addEventListener('pagehide',flush);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
@@ -93,7 +99,7 @@ function renderNav(){
     if(TABS.indexOf(n.id)>-1)t+='<button data-go="'+n.id+'"'+cur+'>'+ic(n.icon)+'<span>'+(n.id==='cards'?'Cards':n.label)+'</span></button>';
   });
   if(ev)h+='</div>';
-  $('#nav').innerHTML=h;$('#drawerNav').innerHTML=h;$('#tabbar').innerHTML=t}
+  $('#nav').removeAttribute('aria-busy');$('#nav').innerHTML=h;$('#drawerNav').innerHTML=h;$('#tabbar').innerHTML=t}
 function setURL(view,params){var u=new URL(location);u.search='';u.searchParams.set('v',view);
   if(params)Object.keys(params).forEach(function(k){if(params[k]!=null&&params[k]!=='')u.searchParams.set(k,params[k])});history.pushState(null,'',u)}
 function go(view,params){
@@ -128,16 +134,57 @@ var ACT={
 var VIEWS={}, AFTER={};
 function render(){var v=VIEWS[S.view]?S.view:'today';$('#view').innerHTML=VIEWS[v]();if(AFTER[v])AFTER[v]();$('#readbar').style.transform='scaleX(0)'}
 
-/* Seven-day activity drawn as a monitor trace: one QRS-style spike per day, height = items done */
-function weekTraceHTML(){var W=252,BASE=48,STEP=36,HALF=18,names=['S','M','T','W','T','F','S'],past='M0 '+BASE,now='',hits='',lab='';
-  for(var i=6;i>=0;i--){var idx=6-i,cx=idx*STEP+HALF,dd=new Date();dd.setDate(dd.getDate()-i);var k=ymd(dd),n=PR.activity[k]||0,h=n?Math.round(8+Math.min(n,40)*0.8):0,seg;
+/* Study activity drawn as a monitor trace: one QRS-style spike per day, height = items done.
+   The strip scrolls back through every stored day (7 visible); each day is a button that opens what was done that day. */
+var TR={sl:null,end:null},TRSTEP=36,DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],HIST_SINCE='2026-12-07';
+function traceSpan(){var first='';for(var k in PR.activity)if((PR.activity[k]||0)>0&&(!first||k<first))first=k;if(!first)return 14;
+  return Math.max(14,Math.min(400,Math.round((new Date(today()+'T00:00:00')-new Date(first+'T00:00:00'))/864e5)+8))}
+function weekTraceHTML(){var N=traceSpan(),STEP=TRSTEP,W=N*STEP,BASE=48,HALF=18,past='M0 '+BASE,now='',lab='',btn='';
+  for(var i=N-1;i>=0;i--){var idx=N-1-i,cx=idx*STEP+HALF,dd=new Date();dd.setDate(dd.getDate()-i);var k=ymd(dd),n=PR.activity[k]||0,h=n?Math.round(8+Math.min(n,40)*0.8):0,seg;
     if(n)seg='L'+(cx-14)+' '+BASE+'Q'+(cx-10)+' '+(BASE-3)+' '+(cx-6)+' '+BASE+'L'+(cx-4)+' '+BASE+'L'+(cx-2)+' '+(BASE+3)+'L'+cx+' '+(BASE-h)+'L'+(cx+2)+' '+(BASE+5)+'L'+(cx+4)+' '+BASE+'Q'+(cx+10)+' '+(BASE-5)+' '+(cx+16)+' '+BASE;
     else seg='L'+(cx+16)+' '+BASE;
-    if(i===0)now='M'+(idx*STEP)+' '+BASE+seg.replace(/^L/,'L')+'L'+W+' '+BASE;else past+=seg+'L'+((idx+1)*STEP)+' '+BASE;
-    hits+='<rect x="'+(idx*STEP)+'" y="0" width="'+STEP+'" height="64" fill="transparent"><title>'+n+' item'+(n===1?'':'s')+'</title></rect>';
-    lab+='<span'+(i===0?' class="today"':'')+'>'+names[dd.getDay()]+'</span>'}
+    if(i===0)now='M'+(idx*STEP)+' '+BASE+seg+'L'+W+' '+BASE;else past+=seg+'L'+((idx+1)*STEP)+' '+BASE;
+    lab+='<span'+(i===0?' class="today"':'')+'><i>'+DOW[dd.getDay()].charAt(0)+'</i><em>'+(dd.getDate()===1?MONS[dd.getMonth()]:dd.getDate())+'</em></span>';
+    btn+='<button type="button" class="md" tabindex="'+(i===0?0:-1)+'" data-act="traceDay" data-day="'+k+'" aria-label="'+DOW[dd.getDay()]+' '+dd.getDate()+' '+MONS[dd.getMonth()]+', '+n+' item'+(n===1?'':'s')+(i===0?' (today)':'')+'"></button>'}
   var grid='';for(var x=0;x<=W;x+=STEP)grid+='M'+x+' 0V64';for(var y=16;y<=48;y+=16)grid+='M0 '+y+'H'+W;
-  return '<div class="monitor" role="img" aria-label="Study activity over the last 7 days"><svg viewBox="0 0 '+W+' 64" aria-hidden="true" focusable="false"><path class="gr" d="'+grid+'"/><path class="tr" d="'+past+'"/><path class="tr now" d="'+now+'"/><circle class="cur" cx="'+(W-2)+'" cy="'+BASE+'" r="2.5"/>'+hits+'</svg><div class="wl" aria-hidden="true">'+lab+'</div></div>'}
+  return '<div class="monitor"><div class="mhead"><span class="mrange mono" id="mRange" aria-hidden="true"></span><span class="mctl"><button type="button" class="mtoday" id="mToday" data-act="traceToday" hidden>Today</button>'+
+    '<button type="button" class="mbtn" data-act="traceBack" aria-label="Earlier days">'+ic('i-arrow')+'</button><button type="button" class="mbtn fwd" data-act="traceFwd" aria-label="Later days">'+ic('i-arrow')+'</button></span></div>'+
+    '<div class="mscroll" id="mScroll" data-n="'+N+'" role="group" aria-label="Study activity by day. Scroll sideways for earlier days; choose a day to see what was done."><div class="mtrack" style="width:'+W+'px">'+
+    '<svg width="'+W+'" height="64" viewBox="0 0 '+W+' 64" aria-hidden="true" focusable="false"><path class="gr" d="'+grid+'"/><path class="tr" d="'+past+'"/><path class="tr now" d="'+now+'"/><circle class="cur" cx="'+(W-2)+'" cy="'+BASE+'" r="2.5"/></svg>'+
+    '<div class="wl" aria-hidden="true">'+lab+'</div><div class="mdays" id="mDays">'+btn+'</div></div></div></div>'}
+function traceInit(){var s=$('#mScroll');if(!s)return;var N=+s.dataset.n,raf=0,fmt=function(i){var d=new Date();d.setDate(d.getDate()-(N-1-i));return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+  var sync=function(){raf=0;var end=s.scrollLeft>=s.scrollWidth-s.clientWidth-6;TR.sl=s.scrollLeft;TR.end=end;var t=$('#mToday');if(t)t.hidden=end;
+    var f=Math.max(0,Math.round(s.scrollLeft/TRSTEP)),l=Math.min(N-1,f+Math.max(1,Math.floor(s.clientWidth/TRSTEP))-1),r=$('#mRange');if(r)r.textContent=fmt(f)+' – '+fmt(l)};
+  s.scrollLeft=(TR.end===false&&TR.sl!=null)?TR.sl:s.scrollWidth;sync();
+  s.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(sync)},{passive:true});
+  var drag=false,moved=false,sx=0,s0=0;
+  s.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;drag=true;moved=false;sx=e.clientX;s0=s.scrollLeft});
+  s.addEventListener('pointermove',function(e){if(!drag)return;var d=e.clientX-sx;if(Math.abs(d)>4)moved=true;if(moved){s.classList.add('drag');s.scrollLeft=s0-d}});
+  var stop=function(){drag=false;s.classList.remove('drag');setTimeout(function(){moved=false},0)};
+  s.addEventListener('pointerup',stop);s.addEventListener('pointerleave',stop);s.addEventListener('pointercancel',stop);
+  s.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault()}},true);
+  var dy=$('#mDays');dy.addEventListener('keydown',function(e){var k=e.key,b=document.activeElement;if(!b||b.className!=='md')return;var to=k==='ArrowLeft'?b.previousElementSibling:k==='ArrowRight'?b.nextElementSibling:k==='Home'?dy.firstElementChild:k==='End'?dy.lastElementChild:null;
+    if(!to)return;e.preventDefault();b.tabIndex=-1;to.tabIndex=0;to.focus()})}
+function traceScroll(dx){var s=$('#mScroll');if(!s)return;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;s.scrollTo({left:dx==null?s.scrollWidth:s.scrollLeft+dx,behavior:rm?'auto':'smooth'})}
+ACT.traceBack=function(){traceScroll(-7*TRSTEP)};
+ACT.traceFwd=function(){traceScroll(7*TRSTEP)};
+ACT.traceToday=function(){traceScroll(null)};
+var HKIND={note:'Topics read',cards:'Flashcards',mcq:'MCQs',pearls:'Pearls',read:'Papers, guidelines and trials'};
+function daySheet(d,n,items,err){var dt=new Date(d+'T00:00:00'),h='<div class="dsh"><h2 class="serif" style="margin:0 0 4px">'+esc(dt.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</h2><p class="muted" style="margin:0 0 12px">'+(n?n+' item'+(n===1?'':'s')+' done':'Nothing logged')+'</p>';
+  if(err)return h+'<p class="muted">The details could not be loaded.</p></div>';
+  if(!items)return h+'<p class="muted">Loading…</p></div>';
+  if(!items.length)return h+(n?'<p class="muted">'+(d<HIST_SINCE?'What was done is recorded from 7 Dec 2026 onwards; earlier days keep only the count.':'No details were recorded for this day.')+'</p></div>':'</div>');
+  ['note','cards','mcq','pearls','read'].forEach(function(k){var rows=items.filter(function(x){return x.k===k});if(!rows.length)return;
+    h+='<span class="eyebrow" style="display:block;margin:16px 0 2px">'+HKIND[k]+'</span><div class="plist">'+rows.map(function(x){var id=String(x.key||'').replace(/^[a-z]+:/,''),meta=k==='note'?(x.at||''):k==='mcq'?(x.c||0)+' of '+x.n+' correct':k==='cards'?x.n+' card'+(x.n===1?'':'s'):k==='pearls'?x.n+' pearl'+(x.n===1?'':'s'):x.n;
+      var inner='<span>'+esc(x.t||id)+'</span><span class="mono muted">'+esc(String(meta))+'</span>';
+      if(k==='note'&&noteById(id))return '<button class="prow" data-go="topic" data-pid="'+esc(id)+'">'+inner+'</button>';
+      if(k==='cards'&&D.decks.some(function(z){return z.id===id}))return '<button class="prow" data-act="studyDeck" data-deck="'+esc(id)+'">'+inner+'</button>';
+      return '<div class="prow">'+inner+'</div>'}).join('')+'</div>'});
+  return h+'</div>'}
+ACT.traceDay=function(b){var d=b.dataset.day,n=PR.activity[d]||0,live=function(){return $('#modal').classList.contains('on')&&TR.day===d};TR.day=d;
+  modal(daySheet(d,n,null),[['Close']]);
+  flush().then(function(){return api('/api/redefined/history?day='+encodeURIComponent(d))}).then(function(r){if(!live())return;if(!r||!r.items)throw 0;HIS[d]=r.items;$('#modalBody').innerHTML=daySheet(d,n,r.items)}).catch(function(){if(live())$('#modalBody').innerHTML=daySheet(d,n,null,true)})};
+AFTER.today=function(){traceInit()};
 
 /* ---------------- Today ---------------- */
 VIEWS.today=function(){
@@ -371,10 +418,10 @@ function onScrollRead(){if(S.view!=='topic'||!S.topic)return;var el=$('#noteBody
   if(p>S.topic.maxP+1){S.topic.maxP=p;var t=$('#pctTxt');if(t)t.textContent=Math.round(p)+'% read';clearTimeout(readT);readT=setTimeout(saveReading,1500)}
   var cur=null;if(HF.el&&HF.items.length){var ft=frameTop();HF.items.forEach(function(it,i){if(HF.ys[i]!=null&&ft+HF.ys[i]<120)cur=it.id})}else $$('#noteBody h2,#noteBody h3').forEach(function(h){if(h.getBoundingClientRect().top<120)cur=h.id});$$('#toc a').forEach(function(a){a.classList.toggle('on',a.dataset.toc===cur)})}
 function saveReading(){if(!S.topic)return;var n=S.topic.note,old=PR.notes[n.id]||{},p=Math.round(S.topic.maxP);if(p<=(old.p||0)&&!(p>=92&&!old.r))return;
-  var v={p:Math.max(p,old.p||0)};if(old.r)v.r=old.r;if(p>=92&&!old.r){v.r=today();bump(1);toast('Topic marked as read')}queue('notes',n.id,v)}
+  var v={p:Math.max(p,old.p||0)};if(old.r)v.r=old.r;if(p>=92&&!old.r){v.r=today();bump(1,{k:'note',key:'note:'+n.id,t:n.title,n:1});toast('Topic marked as read')}queue('notes',n.id,v)}
 window.addEventListener('scroll',function(){$('#topbar').classList.toggle('scrolled',scrollY>4);onScrollRead()},{passive:true});
 ACT.markRead=function(b){var n=S.topic.note,old=PR.notes[n.id]||{};if(old.r){queue('notes',n.id,{p:old.p||0});b.classList.remove('saved');b.classList.add('primary');b.innerHTML=ic('i-check')+'Mark as read';return}
-  queue('notes',n.id,{p:100,r:today()});S.topic.maxP=100;bump(1);b.classList.add('saved');b.classList.remove('primary');b.innerHTML=ic('i-check')+'Read';toast('Topic marked as read')};
+  queue('notes',n.id,{p:100,r:today()});S.topic.maxP=100;bump(1,{k:'note',key:'note:'+n.id,t:n.title,n:1});b.classList.add('saved');b.classList.remove('primary');b.innerHTML=ic('i-check')+'Read';toast('Topic marked as read')};
 ACT.fs=function(b){var cur=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--read-fs'))||18,n=Math.max(15,Math.min(23,cur+(+b.dataset.d)));document.documentElement.style.setProperty('--read-fs',n+'px');localStorage.setItem('hc2-fs',n)};
 ACT.studyDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'review')};
 ACT.topicMcq=function(){startMcq(shuffle(mcqsFor(S.topic.note)).slice(0,20).map(function(q){return q.id}),'tutor')};
@@ -428,10 +475,10 @@ function cardSummary(){var Sx=S.cards.session,s=Sx.stats,td=totalDue();
    '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">'+(Sx.sg?'<button class="btn" data-act="endCards">Back to decks</button><button class="btn primary" data-act="sgAgainC">'+ic('i-shuffle')+'Another round</button><button class="btn" data-act="sgChangeC">Change</button><button class="btn" data-act="sgResetNow" data-k="c" data-sys="'+esc(Sx.sg.system||'')+'">Reset seen</button>':Sx.digest?'<button class="btn primary" data-act="endCards">Back to digest</button>':'<button class="btn" data-act="endCards">Back to decks</button>'+(td?'<button class="btn primary" data-act="reviewAll">Review '+td+' more due</button>':'<button class="btn primary" data-go="mcq">Try some MCQs</button>'))+'</div></div></div>'}
 AFTER.cards=function(){var f=$('#flip');if(f){f.onclick=function(){ACT.flip()};mathify(f)}};
 ACT.flip=function(){var Sx=S.cards.session;if(!Sx||Sx.done)return;if(Sx.mode==='browse'){Sx.flipped=!Sx.flipped;$('#flip').classList.toggle('on',Sx.flipped);return}Sx.flipped=!Sx.flipped;render()};
-ACT.rate=function(b){var Sx=S.cards.session,it=Sx.queue[Sx.i],q=typeof b==='number'?b:+b.dataset.q;queue('cards',it.card.id,sm2(cardState(it.card.id),q));Sx.stats[q]++;Sx.n++;bump(1);
+ACT.rate=function(b){var Sx=S.cards.session,it=Sx.queue[Sx.i],q=typeof b==='number'?b:+b.dataset.q;queue('cards',it.card.id,sm2(cardState(it.card.id),q));Sx.stats[q]++;Sx.n++;bump(1,{k:'cards',key:'cards:'+it.deck.id,t:it.deck.title,n:1});
   if(q===1&&Sx.queue.filter(function(x){return x.card.id===it.card.id}).length<3)Sx.queue.push(it);
   Sx.i++;Sx.flipped=false;if(Sx.i>=Sx.queue.length){Sx.done=true;if(Sx.digest)markDigest('cards')}render()};
-ACT.cnext=function(){var Sx=S.cards.session;if(Sx.sg)sgAdd('c',String(Sx.queue[Sx.i].card.id));Sx.i++;Sx.n++;Sx.flipped=false;if(Sx.i>=Sx.queue.length){Sx.done=true;bump(Sx.n)}render()};
+ACT.cnext=function(){var Sx=S.cards.session,cur=Sx.queue[Sx.i];if(Sx.sg)sgAdd('c',String(cur.card.id));hist({k:'cards',key:'cards:'+cur.deck.id,t:cur.deck.title,n:1});Sx.i++;Sx.n++;Sx.flipped=false;if(Sx.i>=Sx.queue.length){Sx.done=true;bump(Sx.n)}render()};
 ACT.cprev=function(){var Sx=S.cards.session;if(Sx.i>0){Sx.i--;Sx.n=Math.max(0,Sx.n-1);Sx.flipped=false;render()}};
 ACT.endCards=function(){var dg=S.cards.session&&S.cards.session.digest;S.cards.session=null;if(dg){go('digest');return}renderNav();render()};
 
@@ -490,7 +537,7 @@ function mcqQuestion(){var R=S.mcq.run,q=R.qs[R.i],a=R.ans[q.id],tutor=R.mode===
   return h+'<p class="keys"><span class="kbd">A</span>–<span class="kbd">E</span> answer · <span class="kbd">Enter</span> next</p></div>'}
 function noteFromSrc(q){var s=q.source||{};if(s.kind!=='theory')return null;return D.notes.find(function(n){return n.rel===s.ref})}
 ACT.mPick=function(b){var R=S.mcq.run,q=R.qs[R.i];if(R.mode==='tutor'&&R.ans[q.id]!=null)return;R.ans[q.id]=b.dataset.k;if(R.mode==='tutor')record(q,b.dataset.k);render()};
-function record(q,k){var p=PR.mcq[q.id]||{n:0,c:0},ok=k===q.answer;queue('mcq',q.id,{n:(p.n||0)+1,c:(p.c||0)+(ok?1:0),a:ok?1:0,t:today()});bump(1)}
+function record(q,k){var p=PR.mcq[q.id]||{n:0,c:0},ok=k===q.answer;queue('mcq',q.id,{n:(p.n||0)+1,c:(p.c||0)+(ok?1:0),a:ok?1:0,t:today()});bump(1,{k:'mcq',key:'mcq:'+(q.system||'MCQs'),t:q.system||'MCQs',n:1,c:ok?1:0})}
 ACT.mNext=function(){var R=S.mcq.run;if(R.i<R.qs.length-1){R.i++;render();window.scrollTo(0,0)}};
 ACT.mPrev=function(){var R=S.mcq.run;if(R.i>0){R.i--;render()}};
 ACT.mJump=function(b){S.mcq.run.i=+b.dataset.i;render()};
@@ -633,8 +680,8 @@ function qfDraw(){var Q=S.pearls.qf,el=$('#qf');if(!el||!Q)return;if(!Q.items.le
   el.innerHTML='<div class="progress"><i style="width:'+(Q.i/Q.items.length*100)+'%"></i></div><div class="card"><div class="qfh">'+pill(p.system,p.subtopic&&p.subtopic!==p.system?trunc(p.subtopic,30):'')+pearlSave(p)+'</div>'+
    '<blockquote>'+mdi(p.pearl)+'</blockquote><div class="qfoot"><span class="src">'+esc(p.source_paper)+'</span><span class="qcount" aria-label="Pearl '+(Q.i+1)+' of '+Q.items.length+'">'+(Q.i+1)+' / '+Q.items.length+'</span></div></div>'+
    '<div class="actions2"><button class="btn" data-act="qfNo" style="color:var(--bad)">'+ic('i-x')+'Didn’t know</button><button class="btn primary" data-act="qfYes">'+ic('i-check')+'Knew it</button></div>'}
-ACT.qfYes=function(){var Q=S.pearls.qf;if(Q.sg)sgAdd('p',String(Q.items[Q.i].id));Q.knew++;Q.i++;bump(1);qfDraw()};
-ACT.qfNo=function(){var Q=S.pearls.qf;if(Q.sg)sgAdd('p',String(Q.items[Q.i].id));Q.again++;Q.items.push(Q.items[Q.i]);Q.i++;bump(1);qfDraw()};
+ACT.qfYes=function(){var Q=S.pearls.qf,it=Q.items[Q.i];if(Q.sg)sgAdd('p',String(it.id));Q.knew++;Q.i++;bump(1,{k:'pearls',key:'pearls:'+(it.system||'Pearls'),t:it.system||'Pearls',n:1});qfDraw()};
+ACT.qfNo=function(){var Q=S.pearls.qf,it=Q.items[Q.i];if(Q.sg)sgAdd('p',String(it.id));Q.again++;Q.items.push(it);Q.i++;bump(1,{k:'pearls',key:'pearls:'+(it.system||'Pearls'),t:it.system||'Pearls',n:1});qfDraw()};
 ACT.qfAgain=function(){S.pearls.qf=null;qfLoad()};
 
 /* ---------------- Guidelines ---------------- */
@@ -801,6 +848,7 @@ document.addEventListener('keydown',function(e){var inF=/INPUT|TEXTAREA|SELECT/.
 function modal(html,buttons){$('#modalBody').innerHTML=html;$('#modalFoot').innerHTML=(buttons||[]).map(function(b,i){return '<button class="btn'+(i===buttons.length-1?' primary':'')+'" data-mb="'+i+'">'+b[0]+'</button>'}).join('');$('#modal').classList.add('on');
   $('#modalFoot').onclick=function(e){var b=e.target.closest('[data-mb]');if(!b)return;var fn=buttons[+b.dataset.mb][1];closeModal();if(typeof fn==='function')fn()};setTimeout(function(){var f=$('#modalFoot .primary');if(f)f.focus()},30)}
 function closeModal(){$('#modal').classList.remove('on')}
+$('#modalBody').addEventListener('click',function(e){if(e.target.closest('[data-go],[data-act]'))closeModal()});
 function syncTheme(){var dark=document.documentElement.dataset.theme==='dark',b2=$('#themeBtn2');if(b2)b2.innerHTML=ic(dark?'i-sun':'i-moon')+(dark?'Light mode':'Dark mode');$('#themeBtn').innerHTML=ic(dark?'i-sun':'i-moon');$('#themeBtn').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
 function toggleTheme(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hc2-theme',t);syncTheme();postFrameTheme();if(acctOpen)buildAcct()}
 $('#themeBtn').onclick=toggleTheme;ACT.theme=toggleTheme;
@@ -831,7 +879,7 @@ function digestItems(){var st=digestState(),o=[];
   if(st.cards&&st.cards.filter(function(id){return cardIndex()[id]}).length)o.push({kind:'cards'});
   if(st.mcqs&&st.mcqs.length)o.push({kind:'mcqs'});return o}
 function digestDone(){var it=digestItems(),st=digestState();return it.filter(function(k){return st.done[k.kind]}).length}
-function markDigest(kind){var st=digestState();if(st.done[kind])return;st.done[kind]=1;digestSave();if(kind==='paper'||kind==='trial'||kind==='guideline')bump(1)}
+function markDigest(kind){var st=digestState();if(st.done[kind])return;st.done[kind]=1;digestSave();if(kind==='paper'||kind==='trial'||kind==='guideline')bump(1,{k:'read',key:'read:'+kind,t:{paper:'Papers',trial:'Trials',guideline:'Guidelines'}[kind],n:1})}
 function digestCardHTML(){var it=digestItems();if(!it.length)return '';var st=digestState();
   return '<button class="card digest" data-go="digest"><span class="dg-t"><span class="dg-h">Daily digest</span><span class="muted">'+it.length+' items · '+digestDone()+' of '+it.length+' done</span></span>'+
     '<span class="dg-dots" aria-hidden="true">'+it.map(function(k){return '<i class="'+(st.done[k.kind]?'on':'')+'"></i>'}).join('')+'</span>'+ic('i-arrow','color:var(--accent)')+'</button>'}
@@ -926,6 +974,7 @@ function renderUser(r){UA.data=r;var u=r.user,s=r.summary,self=isSelf(u),flags=O
     ustat('Saved items',Object.keys(s.bookmarks).reduce(function(a,k){return a+s.bookmarks[k]},0),Object.keys(s.bookmarks).map(function(k){return s.bookmarks[k]+' '+k}).join(' · ')||'None')+'</div>';
   // activity
   h+='<h2 class="sec">Activity, last 14 days</h2><div class="card list">'+r.activity.slice().reverse().map(function(a){return '<div class="udl"><div class="ut mono">'+esc(a.d)+'</div><input class="inp num" type="number" min="0" max="10000" inputmode="numeric" data-uact="'+esc(a.d)+'" value="'+a.n+'" aria-label="Items done on '+esc(a.d)+'"></div>'}).join('')+'</div><p class="muted" style="font-size:13px;margin:8px 0 0">Items done per day drive the streak. Set a day to 0 to clear it.</p>';
+  var hd=Object.keys(r.history||{}).sort().reverse();if(hd.length)h+='<h2 class="sec">What was done</h2><div class="card list">'+hd.map(function(d){return '<div class="udl"><div class="ut mono">'+esc(d)+'</div><div style="flex:1;font-size:13px">'+r.history[d].map(function(x){return esc(x.t)+' ×'+x.n}).join(' · ')+'</div></div>'}).join('')+'</div>';
   // flashcards by deck
   var by={},other=[];Object.keys(r.cards).forEach(function(id){var x=cardIndex()[id];if(x){(by[x.deck.id]=by[x.deck.id]||{t:x.deck.title,ids:[]}).ids.push(id)}else other.push(id)});
   UA.deckIds={};var deckRows=Object.keys(by).sort(function(a,b){return by[a].t.localeCompare(by[b].t)}).map(function(k){UA.deckIds[k]=by[k].ids;return urow(esc(by[k].t),by[k].ids.length+' cards reviewed','<button class="btn sm" data-udeck="'+esc(k)+'">Reset</button>')});
@@ -981,7 +1030,10 @@ function closeAcct(){if(!acctOpen)return;$('#acctMenu').classList.remove('on');a
 $('#avatar').onclick=function(e){e.stopPropagation();toggleAcct()};
 
 syncTheme();
-Promise.all([api('/api/redefined/bootstrap'),api('/api/redefined/progress').catch(function(){return null})]).then(function(r){
+var slowT=setTimeout(function(){var n=$('#skelNote');if(n)n.textContent='Waking the server, this can take a few seconds…'},6000);
+function bootFail(){clearTimeout(slowT);var v=$('#view');v.removeAttribute('aria-busy');v.innerHTML='<div class="card skelerr" role="alert"><h2 class="serif" style="margin:0">Could not load hack.CCM</h2><p class="muted" style="margin:0">The server did not answer. Check your connection and try again.</p><button class="btn primary" id="bootRetry">Try again</button></div>';$('#bootRetry').onclick=function(){location.reload()}}
+Promise.all([api('/api/redefined/bootstrap'),api('/api/redefined/progress').catch(function(){return null})]).then(function(r){if(!r[0]||!r[0].user)throw new Error('bootstrap');return r}).then(function(r){
+  clearTimeout(slowT);$('#view').removeAttribute('aria-busy');
   D=r[0];if(r[1])PR=Object.assign(PR,r[1]);
   if(D.local_dev){$('#logoutBtn').style.display='none';$('#logoutBtn2').style.display='none'}
   $('#avatar').textContent=(D.user.name||'?').charAt(0).toUpperCase();
@@ -989,5 +1041,5 @@ Promise.all([api('/api/redefined/bootstrap'),api('/api/redefined/progress').catc
   if(D.features.pearls&&D.pearl_ver)setTimeout(pearlsReady,2500);
   loadBM().then(function(){renderNav();if(S.view==='saved'||S.view==='topic')render()});
   if(D.disclaimer&&!localStorage.getItem('hc2-disclaimer-ok'))modal(md(D.disclaimer),[['I understand',function(){localStorage.setItem('hc2-disclaimer-ok','1')}]]);
-});
+},bootFail);
 })();
