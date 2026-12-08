@@ -116,14 +116,15 @@
         "text": "HR 0.51 0.30–0.83"
       },
       "note": "Time-to-first HAP episode within 28 days",
+      "prefer_reported": true,
       "plot": {
-        "measure": "RR",
-        "value": 0.694,
+        "measure": "HR",
+        "value": 0.51,
         "ci": [
-          0.475,
-          1.013
+          0.3,
+          0.83
         ],
-        "source": "computed"
+        "source": "reported"
       }
     },
     {
@@ -136,8 +137,8 @@
         "text": "12 (SD 9)"
       },
       "effect": {
-        "measure": "Mean Diff",
-        "value": null,
+        "measure": "MD",
+        "value": 4.0,
         "ci": [
           2.0,
           7.0
@@ -450,8 +451,8 @@
     ],
     "conflicts": [],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "21427372",
+    "note": "Numbers checked against the PubMed abstract; added the mean difference in ventilation-free days (4 days, 95% CI 2 to 7)."
   }
 }

@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the Trauma, Hemorrhage & VTE batch; `prefer_reported` plot opt-in
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 12 trauma/haemorrhage/VTE trials checked against PubMed abstracts. Corrections: PROCOAG IQRs; ROX TXA primary row showed one-sided confidence limits as a CI (removed, percentages kept because the source denominators were not the analysed population); PAMPer 30-day mortality 23.2% vs 33.0%; HYPOLYTE ventilator-free-day difference added. Converter: an outcome may now carry `prefer_reported: true` (curation patch) so the plotted effect is the reported adjusted/time-to-event ratio instead of the crude computed RR; used on HYPOLYTE, where the crude RR CI crossed 1 but the reported HR (0.51, 0.30-0.83) did not. Default behaviour is unchanged.
+- **Files:** `scripts/unify_trials.py`, `trials_curation/39_pubmed_trauma.json`, `output_files/trials/`
+- **Dependencies checked:** `finish()` only; plot shape and the index `pip` are unchanged, and a second converter run writes 0 files.
+- **Verification:** converter run, spot check of patched records.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the General ICU batch
 - **Type:** data
 - **Features:** P-13, P-14, X-13

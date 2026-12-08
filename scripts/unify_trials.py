@@ -744,7 +744,11 @@ def finish(rec):
         eff.setdefault("ci", None)
         eff.setdefault("p", "")
         plot = None
-        if o["a"].get("total") and o["b"].get("total"):
+        reported_ok = is_ratio(eff.get("measure")) and eff.get("value") and eff.get("ci") and eff["ci"][0] > 0
+        if o.get("prefer_reported") and reported_ok:
+            # curated opt-in: an adjusted / time-to-event ratio is plotted instead of the crude RR
+            plot = {"measure": eff["measure"], "value": eff["value"], "ci": eff["ci"], "source": "reported"}
+        if not plot and o["a"].get("total") and o["b"].get("total"):
             c = computed_rr(o["a"], o["b"])
             if c:
                 plot = {"measure": "RR", "value": c["value"], "ci": c["ci"], "source": "computed"}

@@ -64,13 +64,13 @@
       "id": "a",
       "label": "Prehospital tranexamic acid",
       "detail": "Prehospital tranexamic acid (TXA) as either a 2 g bolus-only strategy or a 1 g bolus plus 1 g 8-hour in-hospital maintenance strategy.",
-      "n": 657
+      "n": null
     },
     {
       "id": "b",
       "label": "Placebo",
       "detail": "Matching placebo out-of-hospital infusion plus 8-hour in-hospital maintenance infusion.",
-      "n": 309
+      "n": null
     }
   ],
   "verdict": {
@@ -94,37 +94,26 @@
       "name": "Favourable functional outcome at 6 months (GOSE >4)",
       "role": "primary",
       "a": {
-        "events": 425,
-        "total": 657,
-        "text": "425/657 (65%)",
-        "pct": 64.7
+        "events": null,
+        "total": null,
+        "text": "65%",
+        "pct": 65
       },
       "b": {
-        "events": 192,
-        "total": 309,
-        "text": "192/309 (62%)",
-        "pct": 62.1
+        "events": null,
+        "total": null,
+        "text": "62%",
+        "pct": 62
       },
       "effect": {
-        "measure": "Adjusted difference",
+        "measure": "RD",
         "value": 3.5,
-        "ci": [
-          -0.9,
-          10.2
-        ],
+        "ci": null,
         "p": "0.16",
-        "text": "Adjusted difference 3.5% -0.9 to 10.2"
+        "text": "Difference 3.5% (one-sided confidence limits: -0.9 for benefit, 10.2 for harm)"
       },
       "note": "Combined TXA vs placebo; site-adjusted; primary endpoint; missing GOSE imputed",
-      "plot": {
-        "measure": "RR",
-        "value": 1.041,
-        "ci": [
-          0.938,
-          1.155
-        ],
-        "source": "computed"
-      }
+      "plot": null
     },
     {
       "name": "28-day mortality",
@@ -402,8 +391,8 @@
     ],
     "conflicts": [],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "32897344",
+    "note": "Numbers checked against the PubMed abstract; the primary 'CI' in the source was the one-sided confidence limits (-0.9 for benefit, 10.2 for harm), so no CI is shown, and the denominators (analysis population, not the 819 with 6-month data) were replaced by the reported percentages."
   }
 }
