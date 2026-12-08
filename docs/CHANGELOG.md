@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — 60 interactive HTML theory topics added to DROP (watcher input)
+- **Type:** data
+- **Features:** G-01 (ingest watcher input only; no code change)
+- **Summary:** 60 self-contained interactive topics (generated from the `DROP/RAW` notes with the hackccm-theory-html skill; sources checked against PubMed where possible, corrections to the source notes are listed in each page's Corrections section) added at `DROP/*.html`. Merging does not publish them: they go live only after `ingest_watcher.py` runs on the pipeline PC. Two earlier pages (`TEG_vs_ROTEM`, `Transcranial_Doppler_ICU`) are also added under `output_files/`.
+- **Files:** `DROP/*.html` (60), `output_files/Theory MDs/Hematology/Viscoelastic Testing/TEG_vs_ROTEM.html`, `output_files/Theory MDs/Neurology/Transcranial Doppler/Transcranial_Doppler_ICU.html`
+- **Dependencies checked:** ingest watcher (hash ledgers), flashcards/MCQ/pearls engines (read the generated `.md` sidecar), portal (reads `output_files/`).
+- **Verification:** `preflight.py` PASS on all 60 files; 1100 px and 390 px renders without overflow or console errors; `webapp_redefined` imports and `/` returns 200 with `KV_LOCAL=1`; `node --check portal_static/redefined.js`; `flashcard_engine.py --audit` run (read-only). Watcher and LLM pipelines were not run.
+- **Docs updated:** this entry only.
+- **Follow-ups:** 7 topics (`AKI_Care_Bundle_ICU`, `ASPECTS_PC_ASPECTS_Stroke_CT`, `Antiplatelet_Therapy_After_Stroke`, `CRRT_Anticoagulation`, `Intra_Abdominal_Hypertension_ACS`, `Pelvic_Trauma_ER_ICU`, `Therapeutic_Plasma_Exchange_ICU`) are already ingested on `main` from different versions of the HTML; re-ingesting the changed files changes their hashes and can regenerate cards with new ids (orphaning saved progress). Decide per topic before running the watcher on them.
+
 ## 2026-12-08 — Flashcard engine: two-tier cards, thin-card gate, console unified
 - **Type:** feature
 - **Features:** G-04, C-05

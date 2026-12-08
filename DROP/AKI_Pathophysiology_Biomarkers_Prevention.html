@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acute Kidney Injury in the ICU — pathophysiology, biomarkers and prevention</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🫘 Acute Kidney Injury in the ICU: Pathophysiology, Biomarkers and Prevention</h1>
+  <p>Critical care nephrology · KDIGO definition, mechanisms, TIMP-2·IGFBP7, NGAL, prevention bundles</p>
+  <div class="chips"><span>KDIGO criteria</span><span>Three mechanism domains</span><span>Biomarkers</span><span>Nephrotoxin stewardship</span><span>Contrast AKI</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#etiology">2 Etiology</a><a href="#patho">3 Pathophysiology</a><a href="#bio">4 Biomarkers</a><a href="#prev">5 Prevention</a><a href="#dx">6 Work-up</a><a href="#prog">7 Prognosis</a><a href="#sources">8 Sources</a><a href="#recall">9 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview and definition</h2>
+<div class="call pearl"><b>In 30 seconds:</b> AKI is defined and staged by creatinine and urine output. Creatinine lags, so risk assessment, urine output and stress biomarkers (TIMP-2·IGFBP7, NGAL) identify injury earlier. Sepsis-AKI is microcirculatory, inflammatory and mitochondrial, not just low flow. Prevention rests on perfusion pressure, balanced fluids without overload, and nephrotoxin stewardship.</div>
+<p>KDIGO defines AKI as any of: serum creatinine rise ≥0.3 mg/dL (26.5 µmol/L) within 48 h; creatinine ≥1.5 × baseline within 7 days; or urine output below 0.5 mL/kg/h for 6 h.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<div class="tw"><table class="wrap">
+<tr><th>Stage</th><th>Creatinine</th><th>Urine output</th></tr>
+<tr><td>1</td><td>1.5–1.9× baseline, or rise ≥0.3 mg/dL</td><td>&lt;0.5 mL/kg/h for 6–12 h</td></tr>
+<tr><td>2</td><td>2.0–2.9× baseline</td><td>&lt;0.5 mL/kg/h for ≥12 h</td></tr>
+<tr><td>3</td><td>≥3× baseline, or ≥4.0 mg/dL, or RRT started</td><td>&lt;0.3 mL/kg/h for ≥24 h, or anuria for 12 h</td></tr>
+</table></div>
+<ul><li>ICU incidence about 30–60%; severe AKI needing RRT about 5–10%.</li><li>Mortality, ventilation days, stay and cost all rise with stage; survivors face higher risk of CKD, ESKD and cardiovascular events.</li></ul>
+</section>
+
+<section id="etiology">
+<h2><span class="num">2</span> Classification and ICU precipitants</h2>
+<div class="grid g3">
+  <div class="card teal"><h4>Prerenal</h4><div class="sub">Hypoperfusion without intrinsic damage</div><ul><li>Reversible if corrected early</li></ul></div>
+  <div class="card orange"><h4>Intrinsic</h4><div class="sub">Tubular, interstitial, glomerular, vascular</div><ul><li>Ischemic, septic or toxic ATN</li><li>Acute interstitial nephritis</li><li>Glomerulonephritis, vasculitis</li><li>Thrombotic microangiopathy, malignant hypertension</li></ul></div>
+  <div class="card blue"><h4>Postrenal</h4><div class="sub">Obstruction</div><ul><li>Less common in ICU, but always exclude</li></ul></div>
+</div>
+<p><b>Common ICU precipitants:</b> sepsis and septic shock (most common), major cardiac or vascular surgery, hypovolemia, hemorrhage, burns, cardiorenal syndrome, nephrotoxins (aminoglycosides, vancomycin, amphotericin B, cisplatin, contrast, NSAIDs, ACEi or ARB when unstable), rhabdomyolysis, tumour lysis, hemolysis.</p>
+</section>
+
+<section id="patho">
+<h2><span class="num">3</span> Pathophysiology by mechanism domain</h2>
+<div class="tabs" data-tabs="pa">
+  <button class="on" data-tab="hemo">Hemodynamic</button>
+  <button data-tab="micro">Microcirculation</button>
+  <button data-tab="tub">Tubular</button>
+  <button data-tab="inf">Inflammation</button>
+  <button data-tab="mito">Oxidative and mitochondrial</button>
+  <button data-tab="x">Organ cross-talk</button>
+</div>
+<div class="panel on" data-panel="pa:hemo"><h4 class="ptitle">Hemodynamic mechanisms</h4>
+  <ul><li>Low renal blood flow and GFR from hypovolemia, hemorrhage, over-diuresis, low cardiac output or systemic vasodilation (sepsis, anaphylaxis, liver failure).</li><li>Renal venous congestion from right heart failure, high PEEP or abdominal compartment syndrome lowers net filtration pressure.</li></ul>
+  <div class="formula">GFR ≈ Kf × (Pgc − Pbs − πgc)</div>
+  <p>Anything that lowers glomerular capillary pressure (Pgc) or raises Bowman space pressure (Pbs) or oncotic pressure (πgc) lowers GFR.</p></div>
+<div class="panel" data-panel="pa:micro"><h4 class="ptitle">Microcirculatory and endothelial dysfunction</h4>
+  <ul><li>Sepsis does not simply cause global hypoperfusion.</li><li>Heterogeneous microvascular flow: some areas over-perfused, others ischemic.</li><li>Endothelial activation with glycocalyx shedding, capillary leak and edema.</li><li>Microthrombi from coagulopathy or DIC cause patchy ischemia.</li><li>Impaired autoregulation of afferent and efferent arterioles.</li></ul>
+  <p>Result: functional shunting and regional hypoxia despite a normal systemic pressure.</p></div>
+<div class="panel" data-panel="pa:tub"><h4 class="ptitle">Tubular injury and cell death</h4>
+  <ul><li>Ischemia or toxins deplete ATP, Na⁺/K⁺-ATPase fails, cells swell and lose polarity.</li><li>Cytoskeletal and tight junction loss lets filtrate back-leak.</li><li>Apoptosis and necrosis, mainly proximal tubule and thick ascending limb.</li><li>Casts (cellular, granular, pigmented) obstruct tubules and raise intratubular pressure, lowering GFR.</li></ul></div>
+<div class="panel" data-panel="pa:inf"><h4 class="ptitle">Inflammatory and immune mechanisms</h4>
+  <ul><li>DAMPs from injured tubules activate TLRs and the NLRP3 inflammasome, releasing IL-1β, IL-18, TNF-α and IL-6.</li><li>Neutrophil and macrophage infiltration add ROS and proteases.</li><li>Systemic inflammation (sepsis, SIRS, trauma, pancreatitis) amplifies local injury.</li></ul></div>
+<div class="panel" data-panel="pa:mito"><h4 class="ptitle">Oxidative stress and mitochondrial dysfunction</h4>
+  <ul><li>Ischemia-reperfusion causes an ROS burst with lipid peroxidation and DNA damage.</li><li>Mitochondrial dysfunction leaves persistent energy failure.</li><li>Outer medulla is most vulnerable: high metabolic demand, low oxygen tension.</li></ul></div>
+<div class="panel" data-panel="pa:x"><h4 class="ptitle">Organ cross-talk</h4>
+  <div class="tw"><table class="wrap"><tr><th>Axis</th><th>Mechanism</th></tr>
+  <tr><td>Heart–kidney</td><td>Low output, venous congestion, RAAS and sympathetic activation</td></tr>
+  <tr><td>Lung–kidney</td><td>High PEEP lowers venous return and congests the kidney; ARDS mediators</td></tr>
+  <tr><td>Liver–kidney</td><td>Cirrhosis: vasodilation, effective hypovolemia, toxins</td></tr>
+  <tr><td>Gut–kidney</td><td>Barrier failure, endotoxemia, systemic inflammation</td></tr></table></div></div>
+</section>
+
+<section id="bio">
+<h2><span class="num">4</span> Biomarkers</h2>
+<p>Creatinine reflects GFR, not injury, and lags 24–48 h; it is distorted by muscle mass, catabolism, drugs and fluid balance. Urine output is an early but non-specific signal affected by diuretics and fluids. Biomarkers fall into susceptibility, stress or early-injury, functional and prognostic groups.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Marker</th><th>Source and meaning</th><th>Use and limits</th></tr>
+<tr><td>[TIMP-2]·[IGFBP7]</td><td>Urine; tubular stress causing G1 cell-cycle arrest (TIMP-2 distal, IGFBP7 proximal)</td><td>Cleared to predict stage 2–3 AKI within 12 h; cut-off 0.3 (ng/mL)²/1000 means increased risk, 2.0 high risk (SAPPHIRE, OPAL)</td></tr>
+<tr><td>NGAL</td><td>Plasma and urine; rises within 2–6 h</td><td>Early detection after cardiac surgery, sepsis, contrast; high in inflammation, infection, CKD, malignancy</td></tr>
+<tr><td>KIM-1</td><td>Urine; proximal tubule adhesion molecule</td><td>Predicts AKI and long-term outcome; rises before creatinine</td></tr>
+<tr><td>IL-18</td><td>Urine; proximal tubule</td><td>Early detection, severity, mortality</td></tr>
+<tr><td>L-FABP</td><td>Urine; proximal tubule</td><td>Severity in sepsis and cardiac surgery</td></tr>
+<tr><td>Cystatin C</td><td>Serum or urine; freely filtered, less muscle-dependent</td><td>Earlier GFR signal than creatinine; affected by inflammation, steroids, thyroid disease</td></tr>
+<tr><td>DKK3, β2 and α1-microglobulin, GST-α/π, clusterin, calbindin</td><td>Tubular stress, dysfunction or segment-specific injury</td><td>Emerging</td></tr>
+<tr><td>sTNFR-1, sTREM-1, sICAM-1, sVCAM-1, sPDL-1</td><td>Endothelial and immune activation</td><td>Linked to severe AKI in critical illness</td></tr>
+</table></div>
+<h3>Using biomarkers</h3>
+<ul><li>Test high-risk patients (sepsis, major surgery, shock, nephrotoxins, contrast) at the exposure or ICU admission, then serially (for example 0, 6, 12, 24 h).</li><li>High stress marker plus clinical risk means subclinical or “pre-AKI”: intensify prevention.</li><li>KDIGO and ADQI: biomarkers refine risk and target prevention, but creatinine and urine output remain the definition.</li></ul>
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">BigpAK-2</div><div class="meta">Lancet 2025 · 34 centres, 8 European countries · major surgery</div><div class="row">Biomarker-selected patients (urinary [TIMP-2]·[IGFBP7] ≥0.3 plus a risk factor) given a KDIGO-based preventive bundle vs usual care: moderate or severe AKI within 72 h 14.4% vs 22.3% (OR 0.57; NNT about 12).<sup class="cite"><a href="#ref-2">[2]</a></sup></div><div class="take">The bundle was targeted at biomarker-positive patients; the trial was funded by the assay manufacturer.</div></div>
+</section>
+
+<section id="prev">
+<h2><span class="num">5</span> Prevention</h2>
+<div class="call pearl"><b>Best treatment is prevention.</b> Two pillars: hemodynamic and fluid optimisation, and nephrotoxin avoidance.</div>
+<div class="grid g2">
+  <div class="card teal"><h4>Perfusion pressure</h4><ul><li>MAP ≥65 mmHg in most patients; higher in chronic hypertension.</li><li>Norepinephrine first-line in septic shock.</li><li>Avoid prolonged hypotension before vasopressors.</li></ul></div>
+  <div class="card blue"><h4>Fluids</h4><ul><li>Rapid correction of hypovolemia with balanced crystalloids (Plasma-Lyte, Ringer lactate) rather than high-chloride fluids.</li><li>Avoid both persistent hypovolemia and fluid overload (venous congestion, edema, higher IAP).</li><li>After resuscitation, a conservative phase; de-resuscitate with diuretics or RRT if overloaded.</li></ul></div>
+  <div class="card purple"><h4>Cardiac output and congestion</h4><ul><li>Treat LV or RV failure, tamponade, severe valve disease.</li><li>Limit PEEP that harms hemodynamics.</li><li>Use echocardiography and dynamic indices to guide fluids and pressors.</li></ul></div>
+  <div class="card red"><h4>Nephrotoxin stewardship</h4><ul><li>Aminoglycosides: once daily, short course, levels.</li><li>Avoid vancomycin plus piperacillin-tazobactam when alternatives exist.</li><li>Liposomal amphotericin B; avoid NSAIDs and ACEi or ARB when unstable.</li><li>TDM (vancomycin AUC), renal dose adjustment, daily drug review.</li></ul></div>
+</div>
+<ul><li><b>Sepsis:</b> early recognition, cultures, antibiotics and source control reduce AKI indirectly.</li><li><b>Metabolic:</b> glucose 140–180 mg/dL; correct severe hypercalcemia, hyperuricemia and rhabdomyolysis early.</li></ul>
+<h3>Contrast-associated AKI</h3>
+<ul><li>Risk: CKD, diabetes, dehydration, heart failure, large volume.</li><li>Use the lowest feasible dose of iso- or low-osmolar contrast; IV isotonic saline before and after (for example 1 mL/kg/h for 6–12 h); avoid other nephrotoxins.</li><li>Sodium bicarbonate and N-acetylcysteine have mixed evidence and are not universally recommended.</li></ul>
+<div class="call info"><b>Biomarker-guided bundle:</b> stricter hemodynamic targets, nephrotoxin review, closer urine output and creatinine monitoring, early nephrology input.</div>
+</section>
+
+<section id="dx">
+<h2><span class="num">6</span> ICU work-up</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Domain</th><th>Items</th></tr>
+<tr><td>History</td><td>Baseline function, drugs, contrast, sepsis, surgery, hypotension episodes</td></tr>
+<tr><td>Examination</td><td>Volume status, perfusion, obstruction, heart failure</td></tr>
+<tr><td>Blood</td><td>Creatinine, urea, electrolytes, acid-base, CBC, LFT, CK</td></tr>
+<tr><td>Urine</td><td>Output trend; sediment (muddy brown casts in ATN; eosinophils in AIN, low specificity); FeNa, or FeUrea on diuretics</td></tr>
+<tr><td>Imaging</td><td>Renal ultrasound for obstruction; Doppler in selected cases</td></tr>
+</table></div>
+<p>Risk models combine age, CKD, diabetes, hypertension, sepsis, surgery type, contrast and nephrotoxins; biomarker-enhanced scores remain research or advanced practice.</p>
+</section>
+
+<section id="prog">
+<h2><span class="num">7</span> Complications and prognosis</h2>
+<ul><li>Fluid overload and pulmonary edema; hyperkalemia, hyperphosphatemia, hypocalcemia; metabolic acidosis</li><li>Uremic encephalopathy, pericarditis, bleeding; drug accumulation</li><li>Mortality rises with stage and RRT; survivors have CKD, ESKD, cardiovascular and recurrent AKI risk</li></ul>
+<div class="call pearl"><b>Pearl:</b> sepsis-AKI is not simple hypoperfusion; under- and over-resuscitation both harm the kidney.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">8</span> Sources</h2>
+<p class="small">Mechanisms and biomarker kinetics follow the repository note and standard reviews; KDIGO 2012 for definitions; BigpAK-2 for biomarker-guided prevention. Confirm with local protocol. Retrieved 2026-12-07.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://kdigo.org/guidelines/acute-kidney-injury/" target="_blank" rel="noopener noreferrer">KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney Int Suppl 2012</a></li>
+<li id="ref-2"><a href="https://pubmed.ncbi.nlm.nih.gov/41242333/" target="_blank" rel="noopener noreferrer">A preventive care strategy to reduce moderate or severe AKI after major surgery (BigpAK-2), Lancet 2025</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">9</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>KDIGO creatinine criteria for AKI?</summary><div class="a">Rise ≥0.3 mg/dL (26.5 µmol/L) within 48 h, or ≥1.5× baseline within 7 days.</div></details>
+<details class="fc"><summary>KDIGO urine output criterion?</summary><div class="a">&lt;0.5 mL/kg/h for 6 h.</div></details>
+<details class="fc"><summary>KDIGO stage 3 criteria?</summary><div class="a">Creatinine ≥3× baseline or ≥4.0 mg/dL, RRT started, urine &lt;0.3 mL/kg/h for ≥24 h, or anuria for 12 h.</div></details>
+<details class="fc"><summary>ICU incidence of AKI and of RRT-requiring AKI?</summary><div class="a">About 30–60% and about 5–10%.</div></details>
+<details class="fc"><summary>Most common ICU precipitant of AKI?</summary><div class="a">Sepsis and septic shock.</div></details>
+<details class="fc"><summary>Three anatomical categories of AKI?</summary><div class="a">Prerenal, intrinsic (renal) and postrenal.</div></details>
+<details class="fc"><summary>Hemodynamic equation for GFR?</summary><div class="a">GFR ≈ Kf × (Pgc − Pbs − πgc).</div></details>
+<details class="fc"><summary>How does venous congestion cause AKI?</summary><div class="a">High renal venous pressure (RV failure, high PEEP, abdominal compartment) lowers net filtration pressure.</div></details>
+<details class="fc"><summary>Why is sepsis-AKI not simple hypoperfusion?</summary><div class="a">Heterogeneous microvascular flow, endothelial activation, microthrombi, impaired autoregulation, inflammation and mitochondrial injury.</div></details>
+<details class="fc"><summary>Which tubular segments are most vulnerable?</summary><div class="a">Proximal tubule and thick ascending limb (outer medulla).</div></details>
+<details class="fc"><summary>How do tubular casts reduce GFR?</summary><div class="a">They obstruct tubules and raise intratubular pressure.</div></details>
+<details class="fc"><summary>Which inflammatory pathway do DAMPs activate in AKI?</summary><div class="a">TLRs and the NLRP3 inflammasome, releasing IL-1β, IL-18, TNF-α, IL-6.</div></details>
+<details class="fc"><summary>Why is creatinine a poor early marker?</summary><div class="a">It reflects GFR not injury, lags 24–48 h, and depends on muscle mass, catabolism, drugs and fluid balance.</div></details>
+<details class="fc"><summary>What does [TIMP-2]·[IGFBP7] measure?</summary><div class="a">Urinary markers of tubular stress and G1 cell-cycle arrest.</div></details>
+<details class="fc"><summary>[TIMP-2]·[IGFBP7] cut-offs?</summary><div class="a">0.3 (ng/mL)²/1000 increased risk; 2.0 high risk.</div></details>
+<details class="fc"><summary>Time window of [TIMP-2]·[IGFBP7] prediction?</summary><div class="a">Stage 2–3 AKI within 12 h.</div></details>
+<details class="fc"><summary>NGAL kinetics?</summary><div class="a">Rises within 2–6 h, earlier than creatinine.</div></details>
+<details class="fc"><summary>Limitations of NGAL?</summary><div class="a">Raised in systemic inflammation, infection, CKD and malignancy.</div></details>
+<details class="fc"><summary>KIM-1 is expressed where?</summary><div class="a">Proximal tubule; urinary marker of proximal damage.</div></details>
+<details class="fc"><summary>Advantage and limit of cystatin C?</summary><div class="a">Less muscle-dependent and earlier than creatinine; affected by inflammation, steroids and thyroid disease.</div></details>
+<details class="fc"><summary>Guideline stance on biomarkers?</summary><div class="a">They refine risk and target prevention; creatinine and urine output remain the definition.</div></details>
+<details class="fc"><summary>BigpAK-2 result?</summary><div class="a">Moderate or severe AKI at 72 h 14.4% vs 22.3% with a biomarker-targeted KDIGO bundle (OR 0.57).</div></details>
+<details class="fc"><summary>First-line vasopressor and MAP target?</summary><div class="a">Norepinephrine; MAP ≥65 mmHg, higher in chronic hypertension.</div></details>
+<details class="fc"><summary>Preferred resuscitation fluid for kidney protection?</summary><div class="a">Balanced crystalloid rather than high-chloride fluid.</div></details>
+<details class="fc"><summary>Harm of fluid overload to the kidney?</summary><div class="a">Venous congestion, interstitial edema and raised IAP reduce renal perfusion.</div></details>
+<details class="fc"><summary>Nephrotoxin combination to avoid?</summary><div class="a">Vancomycin plus piperacillin-tazobactam when alternatives exist.</div></details>
+<details class="fc"><summary>Which amphotericin formulation is safer?</summary><div class="a">Liposomal.</div></details>
+<details class="fc"><summary>ICU glucose target?</summary><div class="a">140–180 mg/dL.</div></details>
+<details class="fc"><summary>Contrast-AKI hydration example?</summary><div class="a">Isotonic saline about 1 mL/kg/h for 6–12 h around the procedure.</div></details>
+<details class="fc"><summary>Is N-acetylcysteine or bicarbonate routinely recommended for contrast AKI?</summary><div class="a">No; the evidence is mixed.</div></details>
+<details class="fc"><summary>Urine sediment in ATN versus AIN?</summary><div class="a">Muddy brown casts in ATN; eosinophils in AIN (low specificity).</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: KDIGO AKI guideline 2012, BigpAK-2 (Lancet 2025), ADQI biomarker consensus, repository note; retrieved 2026-12-07 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

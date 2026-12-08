@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multidrug-Resistant Gram-Negative Infections in the ICU — IDSA 2026 guidance</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🦠 Multidrug-Resistant Gram-Negative Infections in the ICU</h1>
+  <p>Critical care · ESBL-E, AmpC-E, CRE, DTR Pseudomonas, CRAB, S. maltophilia, PDR · IDSA 2026 guidance</p>
+  <div class="chips"><span>Definitions</span><span>Empiric approach</span><span>Organism by organism</span><span>Carbapenemase class</span><span>ICU dosing</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#defs">2 Definitions</a><a href="#empiric">3 Empiric</a><a href="#esbl">4 ESBL / AmpC</a><a href="#cre">5 CRE</a><a href="#dtr">6 DTR-PA</a><a href="#crab">7 CRAB</a><a href="#steno">8 S. maltophilia</a><a href="#pdr">9 PDR</a><a href="#dose">10 Dosing</a><a href="#summary">11 Summary</a><a href="#sources">12 Sources</a><a href="#recall">13 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> ESBL-E gets a carbapenem; AmpC-E gets cefepime (if MIC ≤8 µg/mL); CRE therapy follows the carbapenemase class (KPC: ceftazidime-avibactam, meropenem-vaborbactam or imipenem-relebactam; NDM/VIM/IMP: aztreonam-avibactam; OXA-48-like: ceftazidime-avibactam); DTR Pseudomonas: ceftolozane-tazobactam or cefiderocol for MBLs; CRAB: sulbactam-durlobactam plus a carbapenem; S. maltophilia: cefiderocol when moderate to severe.</div>
+<p>This note follows the IDSA 2026 guidance on antimicrobial-resistant gram-negative infections (v5.0, evidence to March 2026), which revised every question of the 2024 version.<sup class="cite"><a href="#ref-1">[1]</a></sup> Treatment suggestions assume the organism is identified and the chosen agent is shown active in vitro. Involve infectious diseases and use the unit-level antibiogram.</p>
+<div class="grid g2">
+  <div class="card teal"><h4>General rules (all organisms)</h4><ul><li>When two agents are equally effective, choose by toxicity, cost, ease of administration and formulary.</li><li>Duration is generally the same as for a susceptible organism with the same infection; resistance does not lengthen it. Count from the first active agent.</li><li>Switch IV to oral when the organism is susceptible to an oral agent with good tissue penetration, the patient is stable and absorption is adequate.</li><li>Separate colonization from infection every time, especially CRAB and S. maltophilia in respiratory or wound cultures.</li></ul></div>
+  <div class="card orange"><h4>New in the 2026 update</h4><ul><li>CRAB: sulbactam-durlobactam plus a carbapenem is preferred first-line.<sup class="cite"><a href="#ref-2">[2]</a></sup></li><li>NDM-CRE: aztreonam-avibactam, or ceftazidime-avibactam plus aztreonam.</li><li>S. maltophilia: cefiderocol promoted to preferred for moderate or severe infection.</li><li>Oral and urinary agents added: gepotidacin, pivmecillinam, sulopenem, cefepime-enmetazobactam, IV fosfomycin.</li></ul></div>
+</div>
+</section>
+
+<section id="defs">
+<h2><span class="num">2</span> Definitions</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>MDR</td><td>Non-susceptible to at least one agent in 3 or more antimicrobial categories (Magiorakos 2012)<sup class="cite"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td>XDR</td><td>Non-susceptible to at least one agent in all but 2 or fewer categories</td></tr>
+<tr><td>PDR</td><td>Non-susceptible to all agents in all categories tested</td></tr>
+<tr><td>DTR (P. aeruginosa)</td><td>Non-susceptible to all of piperacillin-tazobactam, ceftazidime, cefepime, aztreonam, meropenem, imipenem, ciprofloxacin and levofloxacin</td></tr>
+<tr><td>ESBL-E</td><td>Extended-spectrum β-lactamase-producing Enterobacterales (E. coli, K. pneumoniae, K. oxytoca)</td></tr>
+<tr><td>AmpC-E</td><td>Enterobacterales at moderate-to-high risk of clinically significant inducible AmpC</td></tr>
+<tr><td>CRE / CP-CRE</td><td>Resistant to at least one carbapenem, or carbapenemase-producing (KPC, NDM, VIM, IMP, OXA-48-like)</td></tr>
+<tr><td>CRAB</td><td>Carbapenem-resistant Acinetobacter baumannii</td></tr>
+<tr><td>MBL</td><td>Metallo-β-lactamase (NDM, VIM, IMP): zinc-dependent, not inhibited by avibactam, vaborbactam or relebactam; aztreonam is the old β-lactam that resists it</td></tr>
+</table></div>
+<h3>Screening rules of thumb</h3>
+<ul><li>E. coli, K. pneumoniae or K. oxytoca with ceftriaxone MIC ≥4 µg/mL: treat as presumed ESBL-E.</li><li>Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii (and Hafnia alvei): moderate-risk AmpC inducers; avoid third-generation cephalosporins even if reported susceptible.</li><li>Morganella, Providencia, Serratia: low AmpC risk; treat by susceptibility.</li></ul>
+</section>
+
+<section id="empiric">
+<h2><span class="num">3</span> Empiric approach before the pathogen is known</h2>
+<div class="steps">
+  <div class="s"><b>Assess MDRO risk</b>Prior MDRO within 12 months, antibiotics within 90 days, prior carbapenem or BL-BLI, prolonged ICU stay, device infection, high unit resistance, recent hospital abroad or transfer.</div>
+  <div class="s"><b>Choose cover</b>Use the patient's recent cultures and the unit antibiogram. In septic shock, cover CRAB or DTR-PA if locally prevalent until cultures return.</div>
+  <div class="s"><b>Send diagnostics</b>Cultures plus rapid multiplex PCR or carbapenemase panels (BioFire, Verigene, Xpert Carba-R) where available.</div>
+  <div class="s"><b>De-escalate at 48–72 h</b>Target by organism, carbapenemase class and susceptibility. Reassess source control and response daily.</div>
+</div>
+</section>
+
+<section id="esbl">
+<h2><span class="num">4</span> ESBL-E and AmpC-E</h2>
+<div class="tabs" data-tabs="oa">
+  <button class="on" data-tab="esbl">ESBL-E</button>
+  <button data-tab="ampc">AmpC-E</button>
+</div>
+<div class="panel on" data-panel="oa:esbl"><h4 class="ptitle">ESBL-E</h4>
+  <p>CTX-M-15 predominates in the US and India. ESBLs hydrolyse penicillins, cephalosporins and aztreonam but not carbapenems; co-resistance to fluoroquinolones, TMP-SMX and aminoglycosides is common.</p>
+  <div class="algo">
+    <div class="row"><div class="a"><b>Uncomplicated cystitis</b>ESBL-E</div><div class="arr">→</div><div class="b"><b>Action</b>Nitrofurantoin, TMP-SMX, single-dose aminoglycoside, pivmecillinam, gepotidacin or sulopenem (no hierarchy). Oral fosfomycin for E. coli only.</div></div>
+    <div class="row"><div class="a"><b>Pyelonephritis or complicated UTI</b>ESBL-E</div><div class="arr">→</div><div class="b"><b>Action</b>TMP-SMX, ciprofloxacin or levofloxacin if susceptible; otherwise cefepime-enmetazobactam or a carbapenem. Alternatives: IV fosfomycin (E. coli), aminoglycoside, piperacillin-tazobactam (not critically ill, no bacteremia).</div></div>
+    <div class="row"><div class="a"><b>Infection outside the urinary tract</b>Bacteremia, pneumonia, intra-abdominal, soft tissue</div><div class="arr">→</div><div class="b"><b>Action</b>Carbapenem. In critical illness or hypoalbuminemia prefer meropenem or imipenem over ertapenem. Alternative: cefepime-enmetazobactam. Step down to oral ciprofloxacin, levofloxacin or TMP-SMX if susceptible and stable.</div></div>
+  </div>
+  <div class="tw"><table class="wrap"><tr><th>Agent</th><th>Role in invasive ESBL-E</th></tr>
+  <tr><td>Cefepime</td><td>Avoid, even when the MIC reads susceptible (unreliable testing, trial signal of failure)</td></tr>
+  <tr><td>Piperacillin-tazobactam</td><td>Not suggested: higher mortality than meropenem in MERINO (30-day mortality 12.3% vs 3.7%)<sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+  <tr><td>Cefoxitin, cefotetan</td><td>Not suggested: limited outcome data</td></tr>
+  <tr><td>Ceftazidime-avibactam, meropenem-vaborbactam, imipenem-relebactam, ceftolozane-tazobactam, cefiderocol</td><td>Active but reserved for carbapenem-resistant infection</td></tr>
+  <tr><td>Nitrofurantoin, fosfomycin, amoxicillin-clavulanate, doxycycline, sulopenem</td><td>Not for bacteremia step-down</td></tr></table></div>
+  <div class="call info"><b>Exam trap:</b> if piperacillin-tazobactam was started empirically for an uncomplicated UTI that proves ESBL-E and the patient is improving, continue it; urinary concentrations are high.</div>
+</div>
+<div class="panel" data-panel="oa:ampc"><h4 class="ptitle">AmpC-E</h4>
+  <p>Avoid ceftriaxone, cefotaxime and ceftazidime for invasive infection with Enterobacter cloacae complex, K. aerogenes, C. freundii or H. alvei, even if susceptible: about 20% develop resistance on therapy through AmpC derepression.</p>
+  <div class="algo">
+    <div class="row"><div class="a"><b>Cefepime MIC ≤8 µg/mL (S or SDD)</b></div><div class="arr">→</div><div class="b"><b>Cefepime preferred</b>Weak inducer and stable to AmpC hydrolysis.</div></div>
+    <div class="row"><div class="a"><b>Cefepime MIC above 8 µg/mL</b></div><div class="arr">→</div><div class="b"><b>Carbapenem</b>Ertapenem if not critically ill and no CRE; meropenem or imipenem if severe. Cefepime-enmetazobactam if co-ESBL suspected.</div></div>
+  </div>
+  <ul><li>Piperacillin-tazobactam: avoid for invasive infection; tazobactam does not protect against AmpC.</li><li>TMP-SMX, fluoroquinolones and aminoglycosides are unaffected: good step-down once susceptible.</li><li>Mild, source-controlled infection already improving on ceftriaxone: finishing the course is reasonable.</li></ul>
+</div>
+</section>
+
+<section id="cre">
+<h2><span class="num">5</span> CRE: the carbapenemase class drives therapy</h2>
+<div class="call pearl"><b>Pearl:</b> highest-yield topic. Send a rapid molecular test for KPC, NDM, VIM, IMP and OXA-48-like before choosing an agent.</div>
+<div class="tw"><table class="wrap">
+<tr><th>Mechanism</th><th>Class</th><th>Preferred</th><th>Notes</th></tr>
+<tr><td>KPC</td><td>Serine (A)</td><td>Ceftazidime-avibactam, meropenem-vaborbactam, imipenem-relebactam</td><td>Meropenem-vaborbactam mildly favoured; on-treatment resistance to ceftazidime-avibactam about 10% vs under 3% for the carbapenem-BLIs</td></tr>
+<tr><td>NDM, VIM, IMP</td><td>Metallo (B)</td><td>Aztreonam-avibactam; alternative ceftazidime-avibactam plus aztreonam</td><td>KPC-active agents alone fail; cefiderocol is an alternative, with comparative data favouring aztreonam-avibactam<sup class="cite"><a href="#ref-2">[2]</a></sup></td></tr>
+<tr><td>OXA-48-like</td><td>Serine (D)</td><td>Ceftazidime-avibactam</td><td>Often coexists with porin loss or ESBL</td></tr>
+<tr><td>No carbapenemase (porin loss with ESBL or AmpC)</td><td>None</td><td>Extended-infusion carbapenem if MIC ≤1 µg/mL; otherwise the KPC agents</td><td>Confirm absence of a carbapenemase by molecular test</td></tr>
+</table></div>
+<p>For non-bacteremic, non-urinary infections, eravacycline or tigecycline are alternatives. A published commentary notes that penicillin-binding protein 3 changes in NDM-producing E. coli can compromise both aztreonam-avibactam and cefiderocol.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+<h3>New oral and urinary agents</h3>
+<ul><li><b>Gepotidacin:</b> oral, uncomplicated UTI only; active against most ESBL-E.</li><li><b>Pivmecillinam:</b> uncomplicated UTI; KPC hydrolyses mecillinam, so avoid if KPC suspected.</li><li><b>Oral sulopenem:</b> uncomplicated or complicated UTI step-down; not for bacteremia.</li><li><b>Cefepime-enmetazobactam:</b> ESBL-E alternative with better periplasmic penetration than tazobactam.</li><li><b>IV fosfomycin:</b> ESBL-E or CRE cUTI, preferably E. coli (K. pneumoniae often carries fosA); watch the sodium load.</li></ul>
+</section>
+
+<section id="dtr">
+<h2><span class="num">6</span> Difficult-to-treat resistance P. aeruginosa</h2>
+<div class="algo">
+  <div class="row"><div class="a"><b>MBL suspected or detected</b>NDM, VIM, IMP</div><div class="arr">→</div><div class="b"><b>Cefiderocol</b>Preferred for MBL-producing DTR-PA.</div></div>
+  <div class="row"><div class="a"><b>Pneumonia, no MBL</b></div><div class="arr">→</div><div class="b"><b>Ceftolozane-tazobactam</b>Preferred; comparative data favour it over ceftazidime-avibactam. Alternatives: ceftazidime-avibactam, imipenem-relebactam, cefiderocol.</div></div>
+  <div class="row"><div class="a"><b>Bacteremia, intra-abdominal, cUTI, soft tissue</b></div><div class="arr">→</div><div class="b"><b>Ceftolozane-tazobactam, ceftazidime-avibactam or imipenem-relebactam</b>Comparable evidence.</div></div>
+</div>
+<ul><li>Use monotherapy once susceptibility to one of the newer agents is confirmed; combination adds toxicity without better outcome.</li><li>Nebulised antibiotics: still not routine, but the 2026 stance is softer; consider as an adjunct in refractory pneumonia.</li><li>Resistance emerges on therapy in about 20% of isolates with these β-lactams: repeat cultures and susceptibility testing after clinical failure.</li></ul>
+</section>
+
+<section id="crab">
+<h2><span class="num">7</span> CRAB</h2>
+<div class="call warn"><b>Paradigm shift:</b> the 2026 guidance makes sulbactam-durlobactam plus a carbapenem the preferred first-line regimen for all invasive CRAB infection. Assess colonization versus infection first.</div>
+<div class="algo">
+  <div class="row"><div class="a"><b>Sulbactam-durlobactam available</b></div><div class="arr">→</div><div class="b"><b>Sulbactam-durlobactam + meropenem or imipenem</b>Best mortality data, especially pneumonia and bacteremia.</div></div>
+  <div class="row"><div class="a"><b>Not available</b></div><div class="arr">→</div><div class="b"><b>Bridge</b>High-dose ampicillin-sulbactam (27 g/day: 18 g ampicillin + 9 g sulbactam) plus at least one more active agent (polymyxin B, minocycline or cefiderocol) until sulbactam-durlobactam is obtained.</div></div>
+  <div class="row"><div class="a"><b>Resistant to sulbactam-durlobactam</b>Watch NDM-producing CRAB</div><div class="arr">→</div><div class="b"><b>Alternatives</b>Two non-sulbactam agents, or add sulbactam-durlobactam to cefiderocol.</div></div>
+</div>
+<div class="tw"><table class="wrap">
+<tr><th>2024</th><th>2026</th></tr>
+<tr><td>High-dose ampicillin-sulbactam preferred</td><td>Sulbactam-durlobactam + carbapenem preferred; ampicillin-sulbactam is an alternative or bridge</td></tr>
+<tr><td>Combination therapy discussed generally</td><td>Question removed; organised around the sulbactam-durlobactam algorithm</td></tr>
+<tr><td>Extended-infusion carbapenem as an option</td><td>Removed as a standalone option; remains the background partner</td></tr>
+<tr><td>Rifamycin combinations</td><td>Removed</td></tr>
+<tr><td>Not addressed</td><td>New guidance for NDM-producing CRAB</td></tr>
+</table></div>
+<ul><li>Avoid as monotherapy: meropenem, imipenem, rifamycins, nebulised antibiotics.</li><li>Cefiderocol: use in combination; it underperformed best available therapy in the CRAB subgroup of CREDIBLE-CR.</li><li>Tigecycline and minocycline are reasonable second agents; eravacycline is not suggested.</li></ul>
+</section>
+
+<section id="steno">
+<h2><span class="num">8</span> Stenotrophomonas maltophilia</h2>
+<p>Intrinsically resistant to carbapenems through chromosomal L1 and L2 β-lactamases; deterioration on a carbapenem should raise suspicion. Treat invasive infection, not colonization.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Severity</th><th>Regimen</th></tr>
+<tr><td>Mild</td><td>Monotherapy: high-dose minocycline, TMP-SMX or levofloxacin</td></tr>
+<tr><td>Moderate to severe</td><td>1. Cefiderocol monotherapy (a second agent may be added initially). 2. Ceftazidime-avibactam plus aztreonam. 3. Minocycline plus a second agent. 4. TMP-SMX plus a second agent. 5. Levofloxacin plus a second agent.</td></tr>
+</table></div>
+<ul><li>Never ceftazidime alone; CLSI advises against testing it for S. maltophilia.</li><li>Cefiderocol preference rests largely on susceptibility data and animal models; clinical outcome data are limited.</li><li>Tigecycline is no longer a suggested combination partner.</li></ul>
+</section>
+
+<section id="pdr">
+<h2><span class="num">9</span> Pandrug-resistant organisms: salvage approach</h2>
+<div class="steps">
+  <div class="s"><b>Confirm</b>Repeat AST at a reference lab by broth microdilution; disk diffusion is unreliable for polymyxins.</div>
+  <div class="s"><b>Source control</b>Drain abscess, remove device or line. No salvage regimen substitutes for it.</div>
+  <div class="s"><b>Combine</b>Polymyxin backbone plus high-dose extended-infusion carbapenem, with or without tigecycline or high-dose minocycline (tissue infections) or IV fosfomycin; use synergy testing if available.</div>
+  <div class="s"><b>Support</b>Named-patient access to new agents, inhaled adjuncts (colistin, tobramycin, amikacin), TDM, infection control, early ID consult.</div>
+</div>
+<div class="call info"><b>India:</b> ICMR surveillance has reported ICU imipenem resistance of about 28% in E. coli, 55% in K. pneumoniae and 62–87% in A. baumannii, with large regional and yearly variation. Many Indian ICUs therefore cover CRAB or CRE earlier in septic shock; anchor to the unit antibiogram.</div>
+</section>
+
+<section id="dose">
+<h2><span class="num">10</span> ICU dosing quick reference (adult, normal organ function)</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Agent</th><th>Typical dose</th><th>Infusion</th></tr>
+<tr><td>Meropenem (CRE, extended infusion)</td><td>2 g IV q8h</td><td>Over 3 h</td></tr>
+<tr><td>Ceftazidime-avibactam</td><td>2.5 g IV q8h</td><td>Over 2 h</td></tr>
+<tr><td>Meropenem-vaborbactam</td><td>4 g IV q8h</td><td>Over 3 h</td></tr>
+<tr><td>Imipenem-cilastatin-relebactam</td><td>1.25 g IV q6h</td><td>Over 30 min</td></tr>
+<tr><td>Ceftolozane-tazobactam</td><td>3 g IV q8h for pneumonia (lower for UTI)</td><td>Over 1 h</td></tr>
+<tr><td>Aztreonam-avibactam</td><td>Loading then maintenance by PK/PD nomogram</td><td>Per product information</td></tr>
+<tr><td>Cefiderocol</td><td>2 g IV q8h</td><td>Over 3 h</td></tr>
+<tr><td>Sulbactam-durlobactam</td><td>1 g / 1 g IV q6h plus a carbapenem</td><td>Over 3 h</td></tr>
+<tr><td>Ampicillin-sulbactam, high dose</td><td>9 g sulbactam/day (27 g total)</td><td>Divided q6–8h, extended</td></tr>
+<tr><td>Colistin (colistimethate)</td><td>Load 9 MU, then 3 MU q8h or 4.5 MU q12h</td><td>Target Css,avg 2–2.5 mg/L; TDM</td></tr>
+<tr><td>Polymyxin B</td><td>About 2.5 mg/kg/day divided q12h</td><td>No renal adjustment</td></tr>
+<tr><td>Minocycline</td><td>200 mg load, then 100 mg q12h IV or PO</td><td></td></tr>
+<tr><td>Tigecycline (high dose, off-label)</td><td>200 mg load, then 100 mg q12h</td><td>Standard 100/50 mg is under-dosed for MDR-GNB</td></tr>
+</table></div>
+<p class="small">Cross-check against the IDSA dosing table, your antimicrobial stewardship card and renal and hepatic function. Confirm with local protocol.</p>
+</section>
+
+<section id="summary">
+<h2><span class="num">11</span> One-page summary</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Organism</th><th>First reach for</th><th>MBL or special</th><th>Avoid</th></tr>
+<tr><td>ESBL-E invasive</td><td>Carbapenem</td><td>—</td><td>Cefepime, pip-tazo, cephamycins</td></tr>
+<tr><td>AmpC-E invasive</td><td>Cefepime (MIC ≤8)</td><td>—</td><td>Ceftriaxone, ceftazidime, pip-tazo</td></tr>
+<tr><td>CRE KPC</td><td>Ceftazidime-avibactam, mero-vaborbactam, imipenem-relebactam</td><td>—</td><td>Old carbapenems alone</td></tr>
+<tr><td>CRE NDM, VIM, IMP</td><td>—</td><td>Aztreonam-avibactam or CAZ-AVI + aztreonam</td><td>KPC-active BL-BLIs alone</td></tr>
+<tr><td>CRE OXA-48-like</td><td>Ceftazidime-avibactam</td><td>—</td><td>—</td></tr>
+<tr><td>DTR-PA</td><td>Ceftolozane-tazobactam (pneumonia); CZA, imipenem-relebactam otherwise</td><td>Cefiderocol</td><td>Unneeded combinations</td></tr>
+<tr><td>CRAB</td><td>Sulbactam-durlobactam + carbapenem</td><td>Two non-sulbactam agents, or sul-dur + cefiderocol</td><td>Carbapenem alone, rifamycins</td></tr>
+<tr><td>S. maltophilia</td><td>Cefiderocol (moderate to severe)</td><td>—</td><td>Ceftazidime alone</td></tr>
+</table></div>
+</section>
+
+<section id="sources">
+<h2><span class="num">12</span> Sources</h2>
+<p class="small">Treatment suggestions are IDSA 2026 guidance, not local protocol; confirm with local protocol and the unit antibiogram. Retrieved 2026-12-07.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://www.idsociety.org/practice-guideline/amr-guidance/" target="_blank" rel="noopener noreferrer">IDSA 2026 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections (v5.0)</a></li>
+<li id="ref-2"><a href="https://www.contagionlive.com/view/idsa-2026-guidance-makes-sulbactam-durlobactam-the-priority-for-crab-infections" target="_blank" rel="noopener noreferrer">IDSA 2026 guidance makes sulbactam-durlobactam the priority for CRAB infections, Contagion Live, 27 Oct 2026</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1111/j.1469-0691.2011.03570.x" target="_blank" rel="noopener noreferrer">Magiorakos et al. Multidrug-resistant, extensively drug-resistant and pandrug-resistant bacteria, Clin Microbiol Infect 2012</a></li>
+<li id="ref-4"><a href="https://doi.org/10.1001/jama.2018.3167" target="_blank" rel="noopener noreferrer">Harris et al. MERINO trial, JAMA 2018</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">13</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Define MDR, XDR and PDR.</summary><div class="a">MDR: non-susceptible to at least one agent in 3 or more categories. XDR: susceptible to only 1–2 categories. PDR: non-susceptible to all agents in all categories.</div></details>
+<details class="fc"><summary>Define DTR P. aeruginosa.</summary><div class="a">Non-susceptible to pip-tazo, ceftazidime, cefepime, aztreonam, meropenem, imipenem, ciprofloxacin and levofloxacin.</div></details>
+<details class="fc"><summary>Ceftriaxone MIC that triggers presumed ESBL-E?</summary><div class="a">≥4 µg/mL.</div></details>
+<details class="fc"><summary>Moderate-risk AmpC inducers?</summary><div class="a">Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii, Hafnia alvei.</div></details>
+<details class="fc"><summary>Low-risk AmpC organisms?</summary><div class="a">Morganella, Providencia, Serratia.</div></details>
+<details class="fc"><summary>Treatment of invasive ESBL-E?</summary><div class="a">A carbapenem; meropenem or imipenem rather than ertapenem if critically ill or hypoalbuminemic.</div></details>
+<details class="fc"><summary>Why avoid piperacillin-tazobactam in invasive ESBL-E?</summary><div class="a">Higher mortality than meropenem in MERINO (12.3% vs 3.7% at 30 days).</div></details>
+<details class="fc"><summary>Why avoid cefepime in invasive ESBL-E?</summary><div class="a">Unreliable susceptibility testing and failure signals.</div></details>
+<details class="fc"><summary>Preferred drug for AmpC-E invasive infection?</summary><div class="a">Cefepime if MIC ≤8 µg/mL.</div></details>
+<details class="fc"><summary>Why avoid ceftriaxone for Enterobacter?</summary><div class="a">About 20% develop resistance on therapy via AmpC derepression.</div></details>
+<details class="fc"><summary>What is a metallo-β-lactamase not inhibited by?</summary><div class="a">Avibactam, vaborbactam and relebactam.</div></details>
+<details class="fc"><summary>Which old β-lactam resists MBL hydrolysis?</summary><div class="a">Aztreonam.</div></details>
+<details class="fc"><summary>Preferred treatment for KPC CRE?</summary><div class="a">Ceftazidime-avibactam, meropenem-vaborbactam or imipenem-relebactam.</div></details>
+<details class="fc"><summary>On-treatment resistance for CAZ-AVI in KPC?</summary><div class="a">About 10%, versus under 3% for the carbapenem-BLIs.</div></details>
+<details class="fc"><summary>Preferred treatment for NDM, VIM or IMP CRE?</summary><div class="a">Aztreonam-avibactam; alternative ceftazidime-avibactam plus aztreonam.</div></details>
+<details class="fc"><summary>Preferred treatment for OXA-48-like CRE?</summary><div class="a">Ceftazidime-avibactam.</div></details>
+<details class="fc"><summary>CRE without a carbapenemase: when is a carbapenem usable?</summary><div class="a">Extended-infusion meropenem or imipenem if the MIC is ≤1 µg/mL.</div></details>
+<details class="fc"><summary>IV fosfomycin in CRE: which species and which caution?</summary><div class="a">Preferably E. coli (K. pneumoniae often carries fosA); sodium load.</div></details>
+<details class="fc"><summary>When should pivmecillinam be avoided?</summary><div class="a">When KPC is suspected; KPC hydrolyses mecillinam.</div></details>
+<details class="fc"><summary>Preferred DTR-PA agent for pneumonia?</summary><div class="a">Ceftolozane-tazobactam.</div></details>
+<details class="fc"><summary>Preferred DTR-PA agent if an MBL is present?</summary><div class="a">Cefiderocol.</div></details>
+<details class="fc"><summary>Combination versus monotherapy for DTR-PA?</summary><div class="a">Monotherapy once an active newer agent is confirmed.</div></details>
+<details class="fc"><summary>On-therapy resistance with newer anti-pseudomonal β-lactams?</summary><div class="a">About 20% of isolates; repeat cultures if treatment fails.</div></details>
+<details class="fc"><summary>Preferred first-line for invasive CRAB (2026)?</summary><div class="a">Sulbactam-durlobactam plus meropenem or imipenem.</div></details>
+<details class="fc"><summary>CRAB bridge when sulbactam-durlobactam is unavailable?</summary><div class="a">High-dose ampicillin-sulbactam (27 g/day) plus polymyxin B, minocycline or cefiderocol.</div></details>
+<details class="fc"><summary>Sulbactam-durlobactam resistant CRAB?</summary><div class="a">Two non-sulbactam agents, or add sulbactam-durlobactam to cefiderocol.</div></details>
+<details class="fc"><summary>CRAB monotherapies to avoid?</summary><div class="a">Meropenem, imipenem, rifamycins, nebulised antibiotics.</div></details>
+<details class="fc"><summary>Why is S. maltophilia hard to treat?</summary><div class="a">Intrinsic carbapenem resistance through L1/L2 β-lactamases.</div></details>
+<details class="fc"><summary>Preferred agent for moderate to severe S. maltophilia?</summary><div class="a">Cefiderocol.</div></details>
+<details class="fc"><summary>First steps when no guideline agent is active?</summary><div class="a">Confirm AST by broth microdilution and secure source control, then combination therapy with TDM and infection control.</div></details>
+<details class="fc"><summary>Sulbactam-durlobactam dose?</summary><div class="a">1 g / 1 g IV q6h over 3 h, plus a carbapenem.</div></details>
+<details class="fc"><summary>Colistin loading dose?</summary><div class="a">9 MU once, then 3 MU q8h or 4.5 MU q12h.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: IDSA 2026 AMR gram-negative guidance (v5.0), Magiorakos 2012, MERINO 2018, ICMR surveillance; retrieved 2026-12-07 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

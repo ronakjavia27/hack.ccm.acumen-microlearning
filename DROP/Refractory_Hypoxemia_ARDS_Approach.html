@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refractory Hypoxemia in ARDS</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🆘 Refractory Hypoxemia in ARDS</h1>
+  <p>Stepwise approach · prone positioning · neuromuscular blockade · inhaled vasodilators · ECMO</p>
+  <div class="chips"><span>Troubleshoot first</span><span>Lung protection</span><span>Prone</span><span>Paralysis</span><span>Steroids</span><span>ECMO</span><span>What not to use</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#first">2 First minutes</a><a href="#vent">3 Ventilation</a><a href="#rm">4 PEEP and recruitment</a><a href="#prone">5 Prone</a><a href="#nmb">6 Paralysis</a><a href="#ino">7 Inhaled vasodilators</a><a href="#ecmo">8 ECMO</a><a href="#avoid">9 Avoid</a><a href="#adj">10 Adjuncts</a><a href="#ladder">11 Ladder</a><a href="#sources">12 Sources</a><a href="#recall">13 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Refractory hypoxaemia in ARDS is persistent severe hypoxaemia (for example PaO₂/FiO₂ below 100) despite high FiO₂, adequate PEEP and lung-protective ventilation. There is no single agreed definition. First rule out reversible causes (equipment, tube, mucus plug, asynchrony, pneumothorax, embolus, cardiac cause, anaemia). Then escalate: optimise lung protection and PEEP, prone positioning for at least 16 hours a day in severe ARDS (the only rescue measure with a clear survival benefit in a large trial), selective paralysis, inhaled vasodilators as a bridge, and veno-venous ECMO in an expert centre for the sickest patients. Do not use high-frequency oscillation. Dexamethasone has trial support in established moderate to severe ARDS.</div>
+<p>Useful numbers: oxygenation index = mean airway pressure × FiO₂ × 100 ÷ PaO₂. Berlin severity: mild 200 to 300, moderate 100 to 200, severe below 100 (PaO₂/FiO₂ with PEEP 5 or more). Practical criteria used for the refractory label, such as PaO₂/FiO₂ below 100 on FiO₂ of 0.8 or more and PEEP of 10 or more, are conventions, not validated cut-offs.</p>
+</section>
+
+<section id="first">
+<h2><span class="num">2</span> First 5 minutes: rule out reversible causes</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Equipment and airway</h4><ul><li>Check delivered FiO₂ and the oxygen supply.</li><li>Confirm tube position and patency: capnography, auscultation, chest film.</li><li>Look for disconnection, kinks, water or a blocked heat-moisture exchanger.</li><li>Suction: mucus plug is common.</li></ul></div>
+  <div class="card purple"><h4>Asynchrony</h4><ul><li>Fighting the ventilator, double triggering, auto-PEEP.</li><li>Deepen sedation or give a bolus of neuromuscular blocker if needed to regain control.</li></ul></div>
+  <div class="card orange"><h4>Other causes</h4><ul><li>Pneumothorax (ultrasound; decompress if tension) and large pleural effusion.</li><li>Pulmonary embolism, cardiogenic oedema (echocardiography).</li><li>Haemoglobin: transfuse if below 7 g/dL to raise oxygen content.</li></ul></div>
+  <div class="card red"><h4>Drugs</h4><ul><li>Stop systemic pulmonary vasodilators (intravenous nitrates, nicardipine, milrinone) if possible: they increase V/Q mismatch.</li></ul></div>
+</div>
+</section>
+
+<section id="vent">
+<h2><span class="num">3</span> Optimise lung-protective ventilation</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Parameter</th><th>Target</th></tr>
+<tr><td>Tidal volume</td><td>4 to 6 mL/kg predicted body weight</td></tr>
+<tr><td>Plateau pressure</td><td>30 cmH₂O or less</td></tr>
+<tr><td>Driving pressure (plateau minus PEEP)</td><td>Below 15 cmH₂O where possible (strong association with mortality; not proven as a titration target)</td></tr>
+<tr><td>Respiratory rate</td><td>Set to hold pH at 7.25 or more; permissive hypercapnia acceptable</td></tr>
+<tr><td>Oxygenation goal</td><td>SpO₂ 88 to 95% (PaO₂ 55 to 80 mmHg) at the lowest safe FiO₂</td></tr>
+</table></div>
+</section>
+
+<section id="rm">
+<h2><span class="num">4</span> PEEP and recruitment manoeuvres</h2>
+<p>Choose PEEP by lung recruitability and tolerance, not by oxygenation alone (details on the PEEP titration page). Higher PEEP gave slightly better survival in pooled data from patients with PaO₂/FiO₂ below 200 but did not help unselected patients.</p>
+<div class="call warn"><b>Caution with aggressive recruitment:</b> in the ART trial (JAMA 2017) a strategy of lung recruitment with PEEP titrated to best compliance increased 28-day mortality (55.3%) compared with low PEEP (49.3%) in moderate to severe ARDS.<sup class="cite"><a href="#ref-1">[1]</a></sup> The ATS-led guideline recommends against prolonged high-pressure recruitment manoeuvres in moderate to severe ARDS. If a brief manoeuvre is used as a rescue, avoid it in haemodynamic instability, untreated pneumothorax or raised intracranial pressure, and follow it with a deliberate PEEP choice because the oxygenation gain is often short-lived.</div>
+<div class="call warn"><b>Correction to the source note:</b> the note lists a stepwise recruitment manoeuvre to PEEP 35 cmH₂O and a decremental trial starting from 20 to 25 cmH₂O as routine steps. Given ART, they are not routine and the specific recipe is not used here.</div>
+</section>
+
+<section id="prone">
+<h2><span class="num">5</span> Prone positioning</h2>
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">PROSEVA (NEJM 2013)</div><div class="meta">466 patients · severe ARDS: PaO₂/FiO₂ below 150, FiO₂ 0.6 or more, PEEP 5 or more, after 12 to 24 hours of stabilisation · prone at least 16 hours a day versus supine</div><div class="row">28-day mortality was 16.0% with proning and 32.8% with supine care (HR 0.39, 95% CI 0.25 to 0.63). 90-day mortality was 23.6% versus 41.0%.<sup class="cite"><a href="#ref-2">[2]</a></sup></div><div class="take">Prone positioning is the rescue measure with the strongest survival evidence. Start early and use long sessions.</div></div>
+<div class="grid g2">
+  <div class="card teal"><h4>How</h4><ul><li>Plan a team (at least three, more for obese or lined patients), secure all lines and tubes, and protect eyes, face and pressure points.</li><li>After turning, raise the head of the bed slightly (reverse Trendelenburg) to ease facial oedema.</li><li>Continue enteral feeding with prokinetics as needed.</li><li>Oxygenation rise of more than 10 mmHg within 30 minutes of turning predicts a sustained benefit in some series; its absence does not stop the session.</li><li>Return to supine and stop when oxygenation stays adequate (the PROSEVA rule: PaO₂/FiO₂ of 150 or more with PEEP 10 or less and FiO₂ 0.6 or less, 4 hours after supine).</li></ul></div>
+  <div class="card red"><h4>Contraindications and risks</h4><ul><li>Usually excluded: unstable spine or fractures, open chest or recent sternotomy, raised intracranial pressure, massive haemoptysis, severe haemodynamic instability, major abdominal surgery in the last days.</li><li>Relative and individual: anterior chest drains with air leak, recent pacemaker, burns, pregnancy (prone positioning can be performed with modification).</li><li>Complications: pressure injury, tube dislodgement, line loss, nerve injury, eye injury, transient instability.</li></ul></div>
+</div>
+</section>
+
+<section id="nmb">
+<h2><span class="num">6</span> Neuromuscular blockade</h2>
+<p>ACURASYS (2010) gave cisatracurium for 48 hours to patients with severe ARDS in the first 48 hours and found better adjusted 90-day survival (HR 0.68, 95% CI 0.48 to 0.98). ROSE (NEJM 2019) then compared early continuous cisatracurium with a light-sedation, usual-care strategy in moderate to severe ARDS and found no mortality difference at 90 days; it stopped early for futility.<sup class="cite"><a href="#ref-3">[3]</a></sup> The ESICM 2023 guideline does not recommend routine neuromuscular blockade.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+<div class="call info"><b>Use it selectively:</b> for persistent asynchrony or high plateau pressure despite deep sedation, during prone sessions if needed, for short periods, with train-of-four monitoring. Risks are weakness, missed seizures and awareness; use adequate sedation.</div>
+<div class="call warn"><b>Correction to the source note:</b> the note recommends early blockade for 48 hours in severe ARDS and omits ROSE, which did not confirm the ACURASYS result.</div>
+</section>
+
+<section id="ino">
+<h2><span class="num">7</span> Inhaled pulmonary vasodilators</h2>
+<p>Inhaled nitric oxide and inhaled prostacyclin dilate vessels in well-ventilated lung units and improve V/Q matching. Oxygenation improves quickly but mortality does not. Use them as a time-limited bridge (for example while arranging prone positioning or ECMO) and stop if there is no clear response.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Agent</th><th>Practical points</th></tr>
+<tr><td>Inhaled nitric oxide</td><td>Typically started at a few ppm up to about 20 ppm; needs dedicated delivery; watch methaemoglobin and renal function; wean slowly to avoid rebound pulmonary hypertension</td></tr>
+<tr><td>Inhaled epoprostenol (prostacyclin)</td><td>Nebulised continuous delivery; cheaper, no special gas equipment; short half-life, so interruptions matter; dose per local protocol</td></tr>
+</table></div>
+</section>
+
+<section id="ecmo">
+<h2><span class="num">8</span> Veno-venous ECMO</h2>
+<div class="trial"><span class="tag mixed">Mixed</span><div class="t">EOLIA (NEJM 2018)</div><div class="meta">249 patients with very severe ARDS · early ECMO versus continued conventional ventilation with rescue ECMO allowed</div><div class="row">60-day mortality was 35% with ECMO (44 of 124) and 46% with control (57 of 125): relative risk 0.76 (95% CI 0.55 to 1.04), p = 0.09, not significant. Many control patients crossed over to ECMO for refractory hypoxaemia (35 of 125), and their mortality was high (57%). A later individual-patient meta-analysis of CESAR and EOLIA found significantly lower 90-day mortality with ECMO.<sup class="cite"><a href="#ref-5">[5]</a></sup></div><div class="take">ECMO is a rescue for the sickest patients in experienced centres, not a routine step.</div></div>
+<div class="grid g2">
+  <div class="card teal"><h4>EOLIA entry criteria (any one, despite optimal care)</h4><ul><li>PaO₂/FiO₂ below 50 mmHg for more than 3 hours.</li><li>PaO₂/FiO₂ below 80 mmHg for more than 6 hours.</li><li>pH below 7.25 with PaCO₂ of 60 mmHg or more for more than 6 hours, with respiratory rate increased to 35 and plateau pressure limited to 32 cmH₂O.</li></ul></div>
+  <div class="card orange"><h4>Candidate and exclusions</h4><ul><li>Reversible lung disease, short duration of ventilation (many centres use about 7 days or less), able to be anticoagulated, no severe irreversible multi-organ failure or brain injury.</li><li>Severe immunosuppression, uncontrolled bleeding and prolonged high-pressure ventilation (more than about 10 to 14 days) reduce benefit.</li><li>Referral to an ECMO centre early, before the patient is too unstable to transfer.</li></ul></div>
+</div>
+<div class="call warn"><b>Correction to the source note:</b> the note gives "pH below 7.15" as an ECMO trigger; EOLIA used pH below 7.25 with PaCO₂ of 60 or more. CESAR's headline result was survival without severe disability at 6 months (63% versus 47%), and it tested referral to an ECMO centre, not ECMO alone. The note's complication rate (bleeding in 30 to 40%) could not be matched to a source.</div>
+</section>
+
+<section id="avoid">
+<h2><span class="num">9</span> Not recommended</h2>
+<ul>
+<li><b>High-frequency oscillatory ventilation:</b> OSCILLATE (early HFOV with high mean airway pressures and recruitment) did not reduce and probably increased in-hospital mortality (47% versus 35%); OSCAR showed no 30-day benefit.<sup class="cite"><a href="#ref-6">[6]</a></sup> Do not use routinely.</li>
+<li><b>Airway pressure release ventilation:</b> no mortality benefit in trials; not a standard rescue.</li>
+<li><b>Systemic vasodilators:</b> worsen V/Q mismatch.</li>
+<li><b>Prolonged high-pressure recruitment:</b> see ART above.</li>
+</ul>
+</section>
+
+<section id="adj">
+<h2><span class="num">10</span> Adjuncts</h2>
+<div class="grid g2">
+  <div class="card blue"><h4>Fluids</h4><p>Conservative strategy after initial resuscitation: FACTT showed more ventilator-free days without a mortality difference.</p></div>
+  <div class="card purple"><h4>Corticosteroids</h4><p>DEXA-ARDS (Spain, 17 ICUs): dexamethasone 20 mg daily on days 1 to 5, then 10 mg daily on days 6 to 10, in established moderate to severe ARDS. Ventilator-free days were 12.3 versus 7.5 and 60-day mortality 21% versus 36% in one summary of the trial; the trial was open label and stopped early for low enrolment (277 of 314 planned).<sup class="cite"><a href="#ref-7">[7]</a></sup></p></div>
+  <div class="card teal"><h4>Sedation and analgesia</h4><p>Adequate depth for synchrony while refractory; lighten as soon as safe to shorten ventilation.</p></div>
+  <div class="card orange"><h4>Nutrition</h4><p>Early enteral feeding is compatible with proning.</p></div>
+</div>
+</section>
+
+<section id="ladder">
+<h2><span class="num">11</span> Escalation ladder</h2>
+<div class="algo">
+  <div class="row"><div class="a"><b>1 · Troubleshoot</b>Equipment, tube, secretions, asynchrony, pneumothorax, embolus, cardiac cause, haemoglobin.</div><div class="arr">→</div><div class="b"><b>Then</b>Lung-protective settings with a PEEP chosen for recruitability.</div></div>
+  <div class="row"><div class="a"><b>2 · Prone</b>Severe ARDS (PaO₂/FiO₂ below 150, FiO₂ 0.6 or more, PEEP 5 or more), at least 16 hours a day, early.</div><div class="arr">→</div><div class="b"><b>Add if needed</b>Short, selective neuromuscular blockade.</div></div>
+  <div class="row"><div class="a"><b>3 · Bridge</b>Inhaled vasodilator while arranging prone or ECMO.</div><div class="arr">→</div><div class="b"><b>Consider</b>Dexamethasone in established moderate to severe ARDS.</div></div>
+  <div class="row"><div class="a"><b>4 · ECMO</b>EOLIA-type criteria despite optimal care; contact the ECMO centre early.</div><div class="arr">→</div><div class="b"><b>Never</b>HFOV as a rescue.</div></div>
+</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">12</span> Sources</h2>
+<p class="small">Trial reports and guideline summaries, retrieved 2026-12-08. Entry criteria and doses are trial protocols, not universal cut-offs. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/pmid/28973363" target="_blank" rel="noopener noreferrer">Effect of lung recruitment and titrated PEEP vs low PEEP on mortality in patients with ARDS: ART randomized clinical trial, JAMA 2017</a></li>
+<li id="ref-2"><a href="https://clincalc.com/blog/2013/05/proseva-trial-prone-positioning-in-severe-ards/" target="_blank" rel="noopener noreferrer">PROSEVA: prone positioning in severe ARDS (Guérin et al), NEJM 2013, trial summary</a></li>
+<li id="ref-3"><a href="https://confluence.cornell.edu/download/attachments/385617377/Early_Neuromuscular_Blockade_PETAL.pdf?api=v2" target="_blank" rel="noopener noreferrer">Early neuromuscular blockade in the acute respiratory distress syndrome (ROSE), NEJM 2019</a></li>
+<li id="ref-4"><a href="https://link.springer.com/doi/10.1007/s00134-023-07050-7" target="_blank" rel="noopener noreferrer">ESICM guidelines on acute respiratory distress syndrome: definition, phenotyping and respiratory support strategies, Intensive Care Med 2023</a></li>
+<li id="ref-5"><a href="https://pubmed.ncbi.nlm.nih.gov/29791822/" target="_blank" rel="noopener noreferrer">Extracorporeal membrane oxygenation for severe acute respiratory distress syndrome (EOLIA), NEJM 2018</a></li>
+<li id="ref-6"><a href="https://ccforum.biomedcentral.com/articles/10.1186/cc13919" target="_blank" rel="noopener noreferrer">High-frequency oscillatory ventilation in ARDS (OSCILLATE and OSCAR), journal club critique, Critical Care 2014</a></li>
+<li id="ref-7"><a href="https://pubmed.ncbi.nlm.nih.gov/32043986/" target="_blank" rel="noopener noreferrer">Dexamethasone treatment for the acute respiratory distress syndrome: a multicentre randomised controlled trial (DEXA-ARDS), Lancet Respir Med 2020</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">13</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Formula for oxygenation index?</summary><div class="a">Mean airway pressure × FiO₂ × 100 ÷ PaO₂.</div></details>
+<details class="fc"><summary>First step in refractory hypoxaemia?</summary><div class="a">Rule out reversible causes: equipment, tube position, mucus plug, asynchrony, pneumothorax, embolus, cardiac cause, anaemia.</div></details>
+<details class="fc"><summary>Which IV drugs worsen hypoxaemia in ARDS?</summary><div class="a">Systemic pulmonary vasodilators such as nitrates, nicardipine and milrinone (increase V/Q mismatch).</div></details>
+<details class="fc"><summary>Lung-protective tidal volume?</summary><div class="a">4 to 6 mL/kg predicted body weight.</div></details>
+<details class="fc"><summary>Plateau pressure limit?</summary><div class="a">30 cmH₂O or less.</div></details>
+<details class="fc"><summary>Driving pressure goal?</summary><div class="a">Below 15 cmH₂O where possible.</div></details>
+<details class="fc"><summary>ART trial result?</summary><div class="a">Recruitment plus PEEP titration increased 28-day mortality (55.3% versus 49.3%).</div></details>
+<details class="fc"><summary>ATS stance on prolonged recruitment manoeuvres?</summary><div class="a">Recommends against them in moderate to severe ARDS.</div></details>
+<details class="fc"><summary>PROSEVA entry criteria?</summary><div class="a">PaO₂/FiO₂ below 150, FiO₂ 0.6 or more, PEEP 5 or more, after stabilisation.</div></details>
+<details class="fc"><summary>PROSEVA session length?</summary><div class="a">At least 16 hours a day.</div></details>
+<details class="fc"><summary>PROSEVA 28-day mortality?</summary><div class="a">16.0% prone versus 32.8% supine (HR 0.39).</div></details>
+<details class="fc"><summary>PROSEVA 90-day mortality?</summary><div class="a">23.6% prone versus 41.0% supine.</div></details>
+<details class="fc"><summary>PROSEVA criterion to stop proning?</summary><div class="a">PaO₂/FiO₂ of 150 or more with PEEP 10 or less and FiO₂ 0.6 or less, 4 hours after supine.</div></details>
+<details class="fc"><summary>Main contraindications to proning?</summary><div class="a">Unstable spine, open chest, raised intracranial pressure, massive haemoptysis, severe instability.</div></details>
+<details class="fc"><summary>ACURASYS finding?</summary><div class="a">48 hours of cisatracurium improved adjusted 90-day survival (HR 0.68).</div></details>
+<details class="fc"><summary>ROSE finding?</summary><div class="a">No mortality benefit of early continuous neuromuscular blockade; stopped for futility.</div></details>
+<details class="fc"><summary>Effect of inhaled nitric oxide on mortality?</summary><div class="a">None; it improves oxygenation only and is a bridge.</div></details>
+<details class="fc"><summary>Risk when stopping inhaled nitric oxide abruptly?</summary><div class="a">Rebound pulmonary hypertension.</div></details>
+<details class="fc"><summary>EOLIA 60-day mortality?</summary><div class="a">35% with ECMO versus 46% control (RR 0.76, p = 0.09), not significant.</div></details>
+<details class="fc"><summary>EOLIA hypoxaemia criteria?</summary><div class="a">PaO₂/FiO₂ below 50 for more than 3 hours or below 80 for more than 6 hours, or pH below 7.25 with PaCO₂ 60 or more for more than 6 hours.</div></details>
+<details class="fc"><summary>What did CESAR test?</summary><div class="a">Referral to an ECMO centre; survival without severe disability at 6 months 63% versus 47%.</div></details>
+<details class="fc"><summary>OSCILLATE result?</summary><div class="a">Early HFOV increased in-hospital mortality (47% versus 35%).</div></details>
+<details class="fc"><summary>Role of HFOV in ARDS today?</summary><div class="a">Not recommended.</div></details>
+<details class="fc"><summary>DEXA-ARDS regimen?</summary><div class="a">Dexamethasone 20 mg daily on days 1 to 5, then 10 mg daily on days 6 to 10.</div></details>
+<details class="fc"><summary>FACTT lesson?</summary><div class="a">Conservative fluids after resuscitation gave more ventilator-free days without a mortality difference.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: randomised trials and guideline summaries. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcranial Doppler in the ICU — windows, indices, vasospasm, ICP and brain death</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🔊 Transcranial Doppler in the ICU</h1>
+  <p>Neurocritical care · windows, technique, indices, vasospasm, ICP trends, brain death and pitfalls</p>
+  <div class="chips"><span>Acoustic windows</span><span>MFV, PI, RI</span><span>SAH vasospasm</span><span>ICP clues</span><span>Pitfalls</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#basic">1 Basics</a><a href="#win">2 Windows</a><a href="#tech">3 Technique</a><a href="#idx">4 Indices</a><a href="#ind">5 Indications</a><a href="#lim">6 Limits</a><a href="#recall">7 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="basic">
+<h2><span class="num">1</span> Basics</h2>
+<p>Transcranial Doppler (TCD) is a non-invasive bedside ultrasound method that measures blood flow <b>velocity</b> in the large basal intracranial arteries. It uses the Doppler effect: the frequency shift of ultrasound reflected from moving red cells is proportional to velocity.</p>
+<div class="grid g2">
+  <div class="card green"><h4>Measures</h4><ul><li>Flow velocity (cm/s) in basal arteries</li><li>Waveform shape (pulsatility, resistance)</li><li>Derived indices: MFV, PI, RI</li></ul></div>
+  <div class="card red"><h4>Does not measure directly</h4><ul><li>CBF in mL/100 g/min</li><li>Absolute ICP</li><li>Focal parenchymal disease (needs CT or MRI)</li></ul></div>
+</div>
+<p><b>Advantages:</b> bedside, repeatable, real time, no radiation, useful when CT or MRI is not possible.</p>
+</section>
+
+<section id="win">
+<h2><span class="num">2</span> Acoustic windows</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Window</th><th>Location</th><th>Vessels</th><th>Notes</th></tr>
+<tr><td>Transtemporal</td><td>Above zygomatic arch, between eye and ear</td><td>MCA (main target), ACA, PCA, terminal ICA</td><td>Most important in ICU</td></tr>
+<tr><td>Transorbital</td><td>Through closed eyelid with gel, probe directed posteriorly</td><td>Ophthalmic artery, ICA siphon</td><td>Use low power to protect the eye</td></tr>
+<tr><td>Transforaminal (suboccipital)</td><td>Below occiput, behind foramen magnum</td><td>Vertebral and basilar arteries</td><td>Head neutral or slightly flexed</td></tr>
+<tr><td>Submandibular</td><td>Below angle of mandible</td><td>Distal extracranial ICA</td><td>Used for the Lindegaard ratio</td></tr>
+</table></div>
+</section>
+
+<section id="tech">
+<h2><span class="num">3</span> Technique</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Setup</h4><ul><li>Supine, head of bed 30–45° if tolerated.</li><li>1–5 MHz phased array or dedicated TCD probe.</li><li>Pulsed-wave Doppler for velocities; colour (TCCD) if available.</li><li>Colour Nyquist about 20 cm/s; sample gate 4–8 mm.</li></ul></div>
+  <div class="card blue"><h4>MCA (core skill)</h4><ul><li>Probe on temporal bone, marker toward the nose.</li><li>MCA flows toward the probe (red). Depth 35–65 mm; M1 about 50–60 mm.</li><li>Record 2–3 stable cardiac cycles; measure PSV, EDV, MFV.</li></ul></div>
+</div>
+<div class="tw"><table class="wrap">
+<tr><th>Vessel</th><th>Depth</th><th>Flow direction</th></tr>
+<tr><td>MCA</td><td>35–65 mm (M1 about 50–60)</td><td>Toward probe</td></tr>
+<tr><td>ACA</td><td>60–75 mm</td><td>Away from probe</td></tr>
+<tr><td>PCA</td><td>55–70 mm</td><td>Variable</td></tr>
+<tr><td>Ophthalmic artery</td><td>40–60 mm</td><td>Reversal suggests severe ICA disease</td></tr>
+<tr><td>Vertebral artery</td><td>60–80 mm</td><td>Away from probe</td></tr>
+<tr><td>Basilar artery</td><td>80–100+ mm</td><td>Away from probe</td></tr>
+</table></div>
+<p><b>Document</b> for each vessel: side, name, depth, direction, PSV, EDV, MFV, PI, RI and waveform description; save the highest velocity at each site.</p>
+</section>
+
+<section id="idx">
+<h2><span class="num">4</span> Waveform and indices</h2>
+<p>A normal MCA waveform is low resistance: rapid systolic upstroke and continuous forward diastolic flow.</p>
+<div class="formula">MFV = (PSV + 2 × EDV) / 3</div>
+<div class="formula">PI (Gosling) = (PSV − EDV) / MFV</div>
+<div class="formula">RI (Pourcelot) = (PSV − EDV) / PSV</div>
+<div class="formula">S/D = PSV / EDV</div>
+<div class="tw"><table class="wrap">
+<tr><th>Index</th><th>Meaning</th><th>Typical adult MCA</th></tr>
+<tr><td>MFV</td><td>Main index for vasospasm, stenosis, hyperemia</td><td>About 55–70 cm/s</td></tr>
+<tr><td>PI</td><td>Distal resistance and intracranial compliance</td><td>About 0.6–1.1</td></tr>
+<tr><td>RI</td><td>Distal resistance</td><td>About 0.5–0.7</td></tr>
+</table></div>
+<p class="small">Ranges depend on age, CO₂, hematocrit and machine.</p>
+</section>
+
+<section id="ind">
+<h2><span class="num">5</span> ICU indications</h2>
+<div class="grid g2">
+  <div class="card purple"><h4>SAH vasospasm</h4>
+    <div class="kv"><span>MCA MFV &gt;120 cm/s: vasospasm</span><span>&gt;200 cm/s: severe</span><span>Lindegaard &gt;3 likely; &gt;6 severe</span></div>
+    <ul><li>Typical window day 3–14, peak about day 7.</li><li>Daily or twice-daily TCD in high-risk aSAH.</li><li>Triggers CTA or DSA and escalation (BP augmentation, endovascular).</li><li>Lindegaard ratio = MCA MFV / extracranial ICA MFV; separates vasospasm from hyperemia.</li></ul></div>
+  <div class="card orange"><h4>ICP and compliance</h4>
+    <ul><li>Raised ICP lowers CPP, raises distal resistance, blunts diastolic flow, raises PI.</li><li>PI above about 1.2–1.4 often goes with raised ICP.</li><li>Severe: systolic spikes, oscillating flow, then no flow.</li><li>A sudden PI rise or loss of diastolic flow suggests an ICP crisis.</li><li>Use as a trend, not an absolute ICP.</li></ul></div>
+  <div class="card red"><h4>Brain death (ancillary)</h4>
+    <ul><li>Sequence: high PI with low EDV, then oscillating (to-and-fro) flow, then short systolic spikes, then no signal.</li><li>Examine bilateral MCA, ACA, VA and BA with good windows.</li><li>Needs stable hemodynamics; severe hypotension or heavy vasopressors can mimic arrest.</li><li>Follow local legal and clinical criteria.</li></ul></div>
+  <div class="card teal"><h4>Stroke and large-vessel disease</h4>
+    <ul><li>Stenosis: focal velocity rise (about &gt;120–140 cm/s by vessel) with turbulence.</li><li>Occlusion: absent or reduced flow; collaterals such as reversed ophthalmic flow.</li><li>Monitors recanalisation and re-occlusion after thrombolysis or thrombectomy.</li></ul></div>
+  <div class="card blue"><h4>TBI</h4><ul><li>Vasospasm, ICP trends via PI, hyperemia versus ischemia.</li><li>Informs CPP targets and hyperventilation decisions.</li></ul></div>
+  <div class="card green"><h4>Other</h4><ul><li><b>Sickle cell (mainly children):</b> MCA MFV &gt;200 cm/s means high stroke risk; guides transfusion.</li><li><b>Peri-operative and ECMO:</b> carotid surgery, CPB, flow changes; detect microemboli (HITS).</li><li><b>Right-to-left shunt:</b> IV agitated saline bubbles appear in the MCA as HITS.</li></ul></div>
+</div>
+<div class="call info"><b>Added:</b> in the STOP trials the sickle cell threshold is a time-averaged mean of maximum velocity of 200 cm/s or more (high risk), with 170–199 cm/s as conditional. A published regression links ICP to PI (about ICP ≈ 10.9 × PI − 1.3, Bellner 2004) but with wide error, so do not use it as a substitute for invasive monitoring.</div>
+<div class="call warn"><b>Verify:</b> the 2023 AAN/AAP/CNS/SCCM adult brain death guideline limits accepted ancillary tests, and TCD is not among them. Check your national and local criteria before using TCD for brain death.</div>
+</section>
+
+<section id="lim">
+<h2><span class="num">6</span> Limitations and pitfalls</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Problem</th><th>Detail</th></tr>
+<tr><td>Operator dependence</td><td>Needs anatomy knowledge and good angle; vessels may be misidentified.</td></tr>
+<tr><td>Window failure</td><td>About 10–20% of adults (older, female, some ethnicities) have poor or absent temporal windows.</td></tr>
+<tr><td>Indirect</td><td>Velocity, not flow or ICP; velocity changes with diameter and systemic factors.</td></tr>
+<tr><td>PaCO₂</td><td>Hypercapnia raises velocity; hypocapnia lowers it.</td></tr>
+<tr><td>Hematocrit and hemodynamics</td><td>Anemia raises velocity; MAP, cardiac output and arrhythmias matter.</td></tr>
+<tr><td>Resolution</td><td>Large basal arteries only; small distal vessels and AVMs are not assessable.</td></tr>
+<tr><td>Brain death</td><td>Severe hypotension or high-dose vasopressors can mimic circulatory arrest.</td></tr>
+</table></div>
+<div class="call pearl"><b>Pearl:</b> TCD supports CT, MRI and invasive ICP monitoring; it does not replace them.</div>
+</section>
+
+<section id="recall">
+<h2><span class="num">7</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What does TCD measure?</summary><div class="a">Flow velocity in the large basal intracranial arteries, plus waveform and derived indices.</div></details>
+<details class="fc"><summary>What does TCD not measure directly?</summary><div class="a">CBF in mL/100 g/min, absolute ICP, focal parenchymal disease.</div></details>
+<details class="fc"><summary>Most important TCD window in the ICU?</summary><div class="a">Transtemporal.</div></details>
+<details class="fc"><summary>Vessels seen via the transtemporal window?</summary><div class="a">MCA, ACA, PCA, terminal ICA.</div></details>
+<details class="fc"><summary>Vessels seen via the transorbital window?</summary><div class="a">Ophthalmic artery and ICA siphon; use low power.</div></details>
+<details class="fc"><summary>Vessels seen via the transforaminal window?</summary><div class="a">Vertebral and basilar arteries.</div></details>
+<details class="fc"><summary>Which window gives the extracranial ICA for the Lindegaard ratio?</summary><div class="a">Submandibular.</div></details>
+<details class="fc"><summary>MCA depth and flow direction?</summary><div class="a">35–65 mm (M1 about 50–60 mm); toward the probe.</div></details>
+<details class="fc"><summary>ACA depth and direction?</summary><div class="a">60–75 mm; away from the probe.</div></details>
+<details class="fc"><summary>Basilar artery depth?</summary><div class="a">80–100+ mm.</div></details>
+<details class="fc"><summary>Formula for MFV?</summary><div class="a">(PSV + 2 × EDV) / 3.</div></details>
+<details class="fc"><summary>Formula for pulsatility index?</summary><div class="a">(PSV − EDV) / MFV.</div></details>
+<details class="fc"><summary>Formula for resistive index?</summary><div class="a">(PSV − EDV) / PSV.</div></details>
+<details class="fc"><summary>What does a high PI indicate?</summary><div class="a">High distal resistance or low compliance, e.g. raised ICP.</div></details>
+<details class="fc"><summary>Typical adult MCA MFV?</summary><div class="a">About 55–70 cm/s.</div></details>
+<details class="fc"><summary>MCA MFV for vasospasm and severe vasospasm?</summary><div class="a">&gt;120 cm/s and &gt;200 cm/s.</div></details>
+<details class="fc"><summary>Lindegaard ratio definition?</summary><div class="a">MCA MFV divided by extracranial ICA MFV.</div></details>
+<details class="fc"><summary>Lindegaard thresholds?</summary><div class="a">&gt;3 vasospasm likely; &gt;6 severe.</div></details>
+<details class="fc"><summary>Why use the Lindegaard ratio?</summary><div class="a">Separates vasospasm from hyperemia (global high flow).</div></details>
+<details class="fc"><summary>Timing of vasospasm after SAH?</summary><div class="a">Days 3–14, peak about day 7.</div></details>
+<details class="fc"><summary>TCD pattern with raised ICP?</summary><div class="a">High PI, low EDV, blunted diastolic flow.</div></details>
+<details class="fc"><summary>TCD sequence in brain death?</summary><div class="a">High PI, oscillating flow, systolic spikes, then no signal.</div></details>
+<details class="fc"><summary>What can mimic circulatory arrest on TCD?</summary><div class="a">Severe hypotension or high-dose vasopressors.</div></details>
+<details class="fc"><summary>Sickle cell TCD risk threshold?</summary><div class="a">MCA MFV ≥200 cm/s means high stroke risk.</div></details>
+<details class="fc"><summary>Which signals mark microemboli?</summary><div class="a">High-intensity transient signals (HITS).</div></details>
+<details class="fc"><summary>TCD bubble study detects what?</summary><div class="a">Right-to-left shunt (e.g. PFO).</div></details>
+<details class="fc"><summary>What is the reversed ophthalmic flow sign?</summary><div class="a">Severe ICA stenosis or occlusion.</div></details>
+<details class="fc"><summary>How common is window failure in adults?</summary><div class="a">About 10–20%.</div></details>
+<details class="fc"><summary>Effect of PaCO₂ on velocity?</summary><div class="a">Hypercapnia raises it; hypocapnia lowers it.</div></details>
+<details class="fc"><summary>Effect of anemia on velocity?</summary><div class="a">Higher velocity for the same flow.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: repository theory note; STOP trials; Bellner 2004; AAN/AAP/CNS/SCCM brain death guideline 2023 · Educational summary, verify against current local protocols.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+</body>
+</html>
