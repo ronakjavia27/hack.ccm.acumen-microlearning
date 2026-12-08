@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTELLiVENT-ASV: Closed-Loop Ventilation</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🤖 INTELLiVENT-ASV: Closed-Loop Ventilation</h1>
+  <p>How the three controllers work, how to set targets, and what the trials do and do not show</p>
+  <div class="chips"><span>Closed-loop</span><span>Adaptive support ventilation</span><span>PetCO₂ and SpO₂ targets</span><span>Quick Wean</span><span>Lung protection</span><span>Evidence</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#ctrl">2 Controllers</a><a href="#setup">3 Set-up</a><a href="#feat">4 Features</a><a href="#targets">5 Targets</a><a href="#compare">6 Comparison</a><a href="#evid">7 Evidence</a><a href="#limits">8 Limitations</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> What it is</h2>
+<div class="call pearl"><b>In 30 seconds:</b> INTELLiVENT-ASV is a <b>fully closed-loop</b> mode built on adaptive support ventilation. You choose a patient type and <b>target ranges for end-tidal CO₂ and oxygen saturation</b>; the ventilator then adjusts <b>respiratory rate, tidal volume, PEEP and FiO₂</b> breath by breath, within safety limits, and moves between controlled and supported breathing as the patient's effort changes. It reduces manual adjustments and delivers safe ventilation, but <b>trials have not shown better patient outcomes</b> such as shorter ventilation or lower mortality.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<ul>
+<li>It is a Hamilton Medical feature; availability depends on the model and on regional regulatory approval.</li>
+<li>One mode can cover the course from intubation to weaning, without switching between pressure control and pressure support.</li>
+</ul>
+</section>
+
+<section id="ctrl">
+<h2><span class="num">2</span> The controllers</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Ventilation (CO₂) controller</h4><ul><li>Target: end-tidal CO₂.</li><li>Adjusts the minute ventilation target, then picks respiratory rate and tidal volume from the minimal-work-of-breathing principle and the measured respiratory time constant.</li><li>Applies lung-protective limits on tidal volume and pressure.</li></ul></div>
+<div class="card blue"><h4>Oxygenation controller</h4><ul><li>Target: pulse oximetry saturation.</li><li>Adjusts FiO₂ and PEEP together, guided by the saturation response.</li><li>Works to avoid both hypoxaemia and hyperoxaemia.</li></ul></div>
+<div class="card purple"><h4>Lung protection and mechanics</h4><ul><li>Monitors driving pressure and mechanical power.</li><li>Shows compliance and resistance on a graphic (Dynamic Lung) to help the clinician.</li></ul></div>
+<div class="card orange"><h4>Manual override</h4><ul><li>Any controller can be set to manual, for example if a sensor is unreliable.</li></ul></div>
+</div>
+</section>
+
+<section id="setup">
+<h2><span class="num">3</span> Setting it up</h2>
+<div class="steps">
+<div class="s"><b>Enter the patient</b> Sex and height give the ideal body weight; choose the lung condition (normal lung, ARDS, chronic hypercapnia, brain injury).</div>
+<div class="s"><b>Set target ranges</b> End-tidal CO₂ and oxygen saturation ranges appropriate to the condition.</div>
+<div class="s"><b>Start ventilation</b> The ventilator adjusts rate, tidal volume, FiO₂ and PEEP.</div>
+<div class="s"><b>Watch the targets against reality</b> Check that end-tidal CO₂ reflects arterial CO₂ with a blood gas, and that the pulse oximeter signal is reliable.</div>
+<div class="s"><b>Use the weaning function</b> The weaning protocol lowers support, screens readiness and can run spontaneous breathing trials.</div>
+</div>
+</section>
+
+<section id="feat">
+<h2><span class="num">4</span> Features that matter</h2>
+<ul>
+<li><b>Passive to active transition:</b> detects spontaneous breaths and shifts from controlled to supported breathing automatically.</li>
+<li><b>Quick Wean:</b> reduces pressure support, screens for readiness, and can run automated spontaneous breathing trials.</li>
+<li><b>Visual decision support:</b> a cockpit of targets versus actual values, trend graphs and the Dynamic Lung display.</li>
+<li><b>Lung protection:</b> limits on tidal volume, pressure and driving pressure; the clinician still sets the overall approach, for example in ARDS.</li>
+</ul>
+</section>
+
+<section id="targets">
+<h2><span class="num">5</span> Choosing targets</h2>
+<p>Targets follow the patient's physiology, not a fixed table. The examples below are typical teaching values that illustrate the logic; set the actual range with the team and local protocol.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Condition</th><th>CO₂ approach</th><th>Oxygenation approach</th></tr>
+<tr><td>Normal lungs or post-cardiac surgery</td><td>Normal end-tidal CO₂</td><td>Standard saturation range</td></tr>
+<tr><td>ARDS</td><td>Normal or permissive hypercapnia within limits</td><td>Lower accepted saturation, with attention to PEEP and driving pressure</td></tr>
+<tr><td>Chronic hypercapnia (COPD)</td><td>Accept a higher baseline CO₂</td><td>Lower saturation target</td></tr>
+<tr><td>Brain injury</td><td>Avoid hypercapnia; normocapnia</td><td>Avoid hypoxaemia</td></tr>
+</table></div>
+</section>
+
+<section id="compare">
+<h2><span class="num">6</span> Compared with other modes</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Feature</th><th>INTELLiVENT-ASV</th><th>ASV</th><th>Conventional pressure control or support</th></tr>
+<tr><td>Closed loop</td><td>Ventilation and oxygenation</td><td>Ventilation (minute ventilation)</td><td>None</td></tr>
+<tr><td>Parameters adjusted</td><td>Rate, tidal volume, inspiratory time, PEEP, FiO₂</td><td>Rate, tidal volume, inspiratory time</td><td>By the clinician</td></tr>
+<tr><td>Targets set</td><td>End-tidal CO₂ and saturation ranges</td><td>Percentage of minute ventilation</td><td>Pressures, volumes, rate</td></tr>
+<tr><td>Weaning</td><td>Automated option</td><td>Manual</td><td>Manual</td></tr>
+<tr><td>Mode changes needed</td><td>No</td><td>No</td><td>Yes, for assist and wean</td></tr>
+</table></div>
+</section>
+
+<section id="evid">
+<h2><span class="num">7</span> Evidence</h2>
+<div class="trial"><span class="tag neutral">Randomised trial</span><div class="t">Bialais et al.: IntelliVent-ASV versus conventional ventilation over 48 hours</div><div class="meta">Minerva Anestesiol 2016 · 80 patients analysed, expected ventilation more than 48 hours</div>
+<div class="row"><b>Result:</b> median ventilation parameters were similar except PEEP and end-tidal CO₂. IntelliVent-ASV needed fewer manual adjustments, delivered more variable PEEP and inspiratory pressure, and gave safe and effective ventilation in terms of tidal volume, rate, saturation and end-tidal CO₂. Peak pressure was more often outside the optimal range with the closed-loop mode.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> workload fell and the mode was safe; this was a short physiological study, not an outcome trial.</div></div>
+<div class="trial"><span class="tag neutral">Systematic review</span><div class="t">INTELLiVENT-ASV in ICU patients</div><div class="meta">Botta et al. · Expert Rev Respir Med 2021 · 10 randomised trials</div>
+<div class="row"><b>Result:</b> an effective automated mode for titrating tidal volume, airway pressure and oxygen, as safe as conventional modes. No superiority in duration of ventilation or other patient-centred outcomes had been shown.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="take"><b>Take-home:</b> use it for consistency and workload; do not expect shorter ventilation or better survival.</div></div>
+<p>A multicentre randomised trial in post-cardiac-surgery patients (POSITiVE II) is testing whether the mode improves the quality of ventilation.<sup class="cite"><a href="#ref-3">[3]</a></sup></p>
+</section>
+
+<section id="limits">
+<h2><span class="num">8</span> Limitations</h2>
+<ul>
+<li>Depends on reliable end-tidal CO₂ and pulse oximetry; a poor signal gives a poor controller.</li>
+<li>End-tidal CO₂ can differ from arterial CO₂, especially with high dead space; check blood gases.</li>
+<li>Staff need to understand closed-loop logic and the limits set for each patient type.</li>
+<li>No outcome advantage over conventional modes in the randomised trials so far.</li>
+<li>Availability and licensing vary by region and by ventilator model.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Study dates and descriptions.</b> The note dates the Bialais trial to 2014; it was published in 2016. The "2021 meta-analysis of 10 RCTs" is a systematic review of 10 randomised trials, not a pooled meta-analysis.</div>
+<div class="call warn"><b>"Only mode that closes both loops."</b> Other automated oxygen and ventilation systems exist; INTELLiVENT-ASV is one fully closed-loop option, and the claim is softened.</div>
+<div class="call warn"><b>Numeric limits.</b> The note's tidal volume range (4 to 8 mL/kg), driving pressure ceiling, specific target values per condition, the Otis equation form and the list of models and weight limits could not be matched to the manufacturer's documentation here. They are described qualitatively; confirm the exact limits in the device manual.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>You set targets (end-tidal CO₂, saturation), not tidal volume or rate.</li>
+<li>Three functions: CO₂ control, oxygen control (FiO₂ and PEEP), and lung protection.</li>
+<li>The controllers need good signals; confirm end-tidal CO₂ against arterial gases.</li>
+<li>Fewer manual changes and safe ventilation, but no proven outcome benefit.</li>
+<li>The weaning function can run automated spontaneous breathing trials.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Published trial and review abstracts via PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol and the device manual.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1080/17476348.2021.1933450" target="_blank" rel="noopener noreferrer">Botta M et al. Effectiveness, safety and efficacy of INTELLiVENT-ASV: a systematic review, Expert Rev Respir Med 2021</a></li>
+<li id="ref-2"><a href="https://pubmed.ncbi.nlm.nih.gov/26957117/" target="_blank" rel="noopener noreferrer">Bialais E et al. Closed-loop ventilation mode (IntelliVent-ASV) in intensive care unit: a randomized trial, Minerva Anestesiol 2016</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1186/s13063-024-08296-2" target="_blank" rel="noopener noreferrer">Bernardi MH et al. POSITiVE II study protocol, Trials 2024</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What is INTELLiVENT-ASV?</summary><div class="a">A fully closed-loop mode, based on adaptive support ventilation, that adjusts ventilation and oxygenation automatically.</div></details>
+<details class="fc"><summary>What does the clinician set?</summary><div class="a">Patient type and target ranges for end-tidal CO₂ and oxygen saturation.</div></details>
+<details class="fc"><summary>What does the ventilator adjust?</summary><div class="a">Rate, tidal volume, inspiratory time, PEEP and FiO₂.</div></details>
+<details class="fc"><summary>Which parameter does the CO₂ controller target?</summary><div class="a">End-tidal CO₂.</div></details>
+<details class="fc"><summary>What does the oxygenation controller adjust?</summary><div class="a">FiO₂ and PEEP, guided by saturation.</div></details>
+<details class="fc"><summary>Principle behind rate and tidal volume selection?</summary><div class="a">Minimal work of breathing, using the respiratory time constant.</div></details>
+<details class="fc"><summary>Patient information entered at the start?</summary><div class="a">Sex, height (for ideal body weight) and lung condition.</div></details>
+<details class="fc"><summary>Mode change needed between passive and active breathing?</summary><div class="a">No; the mode adapts automatically.</div></details>
+<details class="fc"><summary>What is Quick Wean?</summary><div class="a">An automated weaning function that reduces support, screens readiness and can run spontaneous breathing trials.</div></details>
+<details class="fc"><summary>Lung-protection parameters monitored?</summary><div class="a">Tidal volume, pressures, driving pressure and mechanical power.</div></details>
+<details class="fc"><summary>Dynamic Lung display shows?</summary><div class="a">Real-time compliance and resistance.</div></details>
+<details class="fc"><summary>ASV versus INTELLiVENT-ASV?</summary><div class="a">ASV closes the loop on ventilation only; INTELLiVENT also controls oxygenation and can run weaning.</div></details>
+<details class="fc"><summary>Target for chronic hypercapnia?</summary><div class="a">A higher end-tidal CO₂ and lower saturation range than normal.</div></details>
+<details class="fc"><summary>Target for brain injury?</summary><div class="a">Avoid hypercapnia and hypoxaemia.</div></details>
+<details class="fc"><summary>Main practical benefit shown in trials?</summary><div class="a">Fewer manual adjustments with safe ventilation.</div></details>
+<details class="fc"><summary>Bialais 2016 conclusion?</summary><div class="a">Less manual intervention, more variable PEEP and pressure, safe and effective ventilation.</div></details>
+<details class="fc"><summary>Systematic review 2021 conclusion?</summary><div class="a">As safe as conventional modes; no superiority for ventilation duration or other patient outcomes.</div></details>
+<details class="fc"><summary>Why check a blood gas with this mode?</summary><div class="a">End-tidal CO₂ may not match arterial CO₂, especially with high dead space.</div></details>
+<details class="fc"><summary>Signal dependence?</summary><div class="a">Needs reliable end-tidal CO₂ and pulse oximetry.</div></details>
+<details class="fc"><summary>Can controllers be switched off?</summary><div class="a">Yes; each can be set to manual.</div></details>
+<details class="fc"><summary>Is it proven to shorten ventilation?</summary><div class="a">No.</div></details>
+<details class="fc"><summary>What does POSITiVE II test?</summary><div class="a">Whether the mode improves quality of ventilation after cardiac surgery.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: published trial and review abstracts via PubMed, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

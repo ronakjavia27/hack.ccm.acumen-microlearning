@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultrasound in Critical Care: Diaphragm and Airway</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🔊 Ultrasound in Critical Care: Diaphragm and Airway</h1>
+  <p>Diaphragm excursion and thickening for weaning and atrophy, and airway ultrasound for intubation, tube confirmation, cricothyroid membrane and tracheostomy</p>
+  <div class="chips"><span>Excursion</span><span>Thickening fraction</span><span>Weaning</span><span>VIDD</span><span>Difficult airway</span><span>Tube confirmation</span><span>Cricothyroid membrane</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#dia">2 Diaphragm</a><a href="#diatech">3 Technique</a><a href="#diaev">4 Diaphragm evidence</a><a href="#air">5 Airway uses</a><a href="#airev">6 Airway evidence</a><a href="#frame">7 Practice</a><a href="#limits">8 Limits</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> bedside ultrasound is radiation-free and repeatable. <b>Diaphragm ultrasound</b> measures <b>excursion</b> (how far the dome moves) and <b>thickening fraction</b> (how much the muscle thickens in inspiration). Both predict weaning success with satisfactory but not perfect accuracy, and thickness tracks <b>ventilator-induced diaphragm atrophy</b>.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup> <b>Airway ultrasound</b> adds to the clinical examination for predicting difficult laryngoscopy, <b>confirms tracheal tube placement</b> with high accuracy, finds the <b>cricothyroid membrane</b> better than palpation and improves first-pass success of percutaneous tracheostomy.<sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+<ul>
+<li>Both applications are operator dependent and need training; neither replaces clinical judgement.</li>
+<li>Cut-offs differ between studies, so use them as supporting evidence, not as a stand-alone rule.</li>
+</ul>
+</section>
+
+<section id="dia">
+<h2><span class="num">2</span> Diaphragm: what is measured and why</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Diaphragmatic excursion (DE)</h4><ul><li>Distance the dome moves during breathing, in cm.</li><li>Reflects global diaphragm function: neural drive plus contractility.</li><li>Measured in M-mode, usually from the right subcostal window.</li></ul></div>
+<div class="card blue"><h4>Thickening fraction (DTF)</h4><ul><li>Change in muscle thickness from end-expiration to end-inspiration, as a percentage.</li><li>Formula: (thickness at end-inspiration − thickness at end-expiration) ÷ thickness at end-expiration × 100.</li><li>Measured at the zone of apposition, with a linear probe.</li></ul></div>
+</div>
+<div class="call info"><b>Why it matters.</b> Diaphragm weakness is common after prolonged ventilation and contributes to weaning failure. In a cohort of 211 ventilated adults, thickness fell by more than 10% in 41% of patients by about day 4, and each 10% fall was linked to a lower daily chance of liberation from ventilation (adjusted hazard ratio 0.69), longer ICU stay and more complications.<sup class="cite"><a href="#ref-2">[2]</a></sup> Too little and too much inspiratory effort both harmed: thickening fraction of 15% to 30%, similar to quiet breathing, in the first three days went with the shortest ventilation.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+</section>
+
+<section id="diatech">
+<h2><span class="num">3</span> Technique and interpretation</h2>
+<div class="steps">
+<div class="s"><b>Position</b> Semi-recumbent, breathing spontaneously, usually during a spontaneous breathing trial. Record the ventilator support level, because it changes the numbers.</div>
+<div class="s"><b>Excursion</b> Low-frequency curvilinear probe below the right costal margin, aimed towards the dome using the liver as the window. Place the M-mode line perpendicular to the diaphragm and measure the vertical movement.</div>
+<div class="s"><b>Thickening</b> High-frequency linear probe perpendicular to the chest wall at the zone of apposition (about the 8th to 10th intercostal space between the anterior and mid-axillary lines). The diaphragm appears as a hypoechoic muscle between two bright lines, pleura and peritoneum. Measure thickness at end-expiration and end-inspiration.</div>
+<div class="s"><b>Interpret</b> Low excursion or low thickening fraction raises the risk of weaning failure; paradoxical (upward) inspiratory motion indicates severe dysfunction. Combine with clinical assessment, the breathing pattern and the rapid shallow breathing index.</div>
+</div>
+<div class="tw"><table class="wrap">
+<thead><tr><th>Question</th><th>Excursion</th><th>Thickening fraction</th></tr></thead>
+<tbody>
+<tr><td>What it reflects</td><td>Global movement of the dome</td><td>Contraction of the muscle itself</td></tr>
+<tr><td>Probe</td><td>Curvilinear, low frequency</td><td>Linear, high frequency</td></tr>
+<tr><td>Window</td><td>Right subcostal, liver as window</td><td>Zone of apposition, lateral chest wall</td></tr>
+<tr><td>Affected by</td><td>Abdominal compliance (obesity, ascites), ventilator assistance, position</td><td>Image quality, ventilator assistance, measurement precision at small thickness</td></tr>
+<tr><td>Also gives</td><td>Visual of paradoxical motion</td><td>Atrophy over serial days; inspiratory effort estimate</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="diaev">
+<h2><span class="num">4</span> Diaphragm evidence</h2>
+<div class="trial"><span class="tag mixed">Systematic review</span><div class="t">Diaphragm ultrasound to predict weaning success</div><div class="meta">Parada-Gereda et al. · Crit Care 2023 · 26 studies, 19 in the meta-analysis (1,204 patients)</div>
+<div class="row"><b>Result:</b> excursion sensitivity 0.80 and specificity 0.80 (area under the curve 0.87). Thickening fraction sensitivity 0.85 and specificity 0.75 (area under the curve 0.87). Heterogeneity was significant; patient position at testing explained part of it, and pressure support versus T-piece did not differ.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="take"><b>Take-home:</b> both indices work about equally; neither is a stand-alone decision tool.</div></div>
+<div class="trial"><span class="tag neutral">Cohort</span><div class="t">Diaphragm atrophy during ventilation</div><div class="meta">Goligher et al. · Am J Respir Crit Care Med 2018 · 211 patients, daily ultrasound</div>
+<div class="row"><b>Result:</b> thickness fell by more than 10% in 41% (median day 4), rose in 24%; both were associated with prolonged ventilation. Falling thickness tracked abnormally low inspiratory effort; rising thickness tracked excessive effort.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> aim for inspiratory effort close to quiet breathing; serial thickness is a marker of the effort being delivered.</div></div>
+</section>
+
+<section id="air">
+<h2><span class="num">5</span> Airway ultrasound: applications</h2>
+<div class="tw"><table class="wrap">
+<thead><tr><th>Use</th><th>Question</th><th>Measure or sign</th></tr></thead>
+<tbody>
+<tr><td><b>Pre-intubation</b></td><td>Difficult laryngoscopy?</td><td>Skin-to-epiglottis distance, skin-to-vocal-cords distance, tongue thickness</td></tr>
+<tr><td><b>Tube confirmation</b></td><td>Trachea or oesophagus?</td><td>Tube seen entering the trachea, bilateral lung sliding, symmetric diaphragm movement</td></tr>
+<tr><td><b>Cricothyroid membrane</b></td><td>Where is the membrane for an emergency front-of-neck airway?</td><td>Thyroid cartilage, cricoid cartilage and the gap between them, marked on the skin</td></tr>
+<tr><td><b>Percutaneous tracheostomy</b></td><td>Safe site and path?</td><td>Tracheal rings, anterior neck vessels, real-time needle entry</td></tr>
+<tr><td><b>Post-extubation stridor</b></td><td>Laryngeal narrowing after cuff deflation?</td><td>Air column width at the vocal cords before and after cuff deflation</td></tr>
+<tr><td><b>Vocal cords</b></td><td>Paralysis?</td><td>Cord movement during breathing</td></tr>
+</tbody></table></div>
+<div class="grid g2">
+<div class="card orange"><h4>Technique points</h4><ul>
+<li>Linear high-frequency probe for the anterior neck; curvilinear for deeper structures in thick necks.</li>
+<li>Supine with the neck extended for the cricothyroid membrane and tracheal views.</li>
+<li>Tube confirmation: transverse probe above the suprasternal notch; the tube appears as a bright line with a reverberation artefact, and a second air-filled structure (the oesophagus) may be seen in oesophageal placement.</li>
+<li>Cricothyroid membrane: longitudinal midline view, find the thyroid cartilage, the cricoid ring and the membrane between them, then mark.</li>
+</ul></div>
+<div class="card purple"><h4>Real-time and dynamic</h4><ul>
+<li>Observe movement; a static image is not enough for tube confirmation or cord assessment.</li>
+<li>Lung sliding and diaphragm motion after intubation add confirmation; absent sliding can mean oesophageal or main-stem placement.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="airev">
+<h2><span class="num">6</span> Airway evidence</h2>
+<div class="trial"><span class="tag mixed">Meta-analysis</span><div class="t">Skin-to-epiglottis distance for difficult laryngoscopy</div><div class="meta">Carsetti et al. · Anesth Analg 2022 · 15 studies</div>
+<div class="row"><b>Result:</b> skin-to-epiglottis distance had sensitivity 0.82, specificity 0.79 and area under the curve 0.87. Difficult laryngoscopy had a mean distance 0.38 cm greater. The authors conclude definitive thresholds are not yet possible because of heterogeneity.<sup class="cite"><a href="#ref-5">[5]</a></sup></div>
+<div class="take"><b>Take-home:</b> useful adjunct; no universal cut-off.</div></div>
+<div class="trial"><span class="tag benefit">Meta-analysis</span><div class="t">Upper airway ultrasound in difficult airway management</div><div class="meta">Soni et al. · Anaesthesia 2025 · 60 studies, 10,580 patients</div>
+<div class="row"><b>Result:</b> for difficult intubation, skin-to-epiglottis distance had sensitivity 0.80 and specificity 0.86; for difficult laryngoscopy, skin-to-vocal-cords distance had area under the curve 0.87. Tongue thickness was associated with difficult face-mask ventilation. Ultrasound improved cricothyroid membrane identification over palpation (odds ratio 3.61) and first-pass success in percutaneous tracheostomy (odds ratio 3.9).<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<div class="take"><b>Take-home:</b> ultrasound improves membrane identification and tracheostomy, and adds to bedside prediction.</div></div>
+<div class="trial"><span class="tag benefit">Meta-analysis</span><div class="t">Ultrasound confirmation of tracheal tube position</div><div class="meta">Sahu et al. · J Emerg Med 2020 · 30 studies, 2,534 adults</div>
+<div class="row"><b>Result:</b> pooled sensitivity 0.982 and specificity 0.957, with no difference by sign, operator specialty, probe or technique. In cardiac arrest, sensitivity 0.99 and specificity 0.84.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+<div class="take"><b>Take-home:</b> a reliable adjunct to confirm intubation, including in cardiac arrest, alongside the usual confirmation methods.</div></div>
+</section>
+
+<section id="frame">
+<h2><span class="num">7</span> Using it in practice</h2>
+<div class="algo">
+<div class="row"><div class="a">Ready for a breathing trial</div><div class="arr">→</div><div class="b">Do the trial; measure excursion and thickening fraction during it</div></div>
+<div class="row"><div class="a">Values clearly low or paradoxical motion</div><div class="arr">→</div><div class="b">Higher risk of failure: consider delaying extubation, planned NIV support, and rest or training of respiratory muscles</div></div>
+<div class="row"><div class="a">Values acceptable</div><div class="arr">→</div><div class="b">Supports extubation together with the clinical picture; keep watching after extubation</div></div>
+<div class="row"><div class="a">Borderline values</div><div class="arr">→</div><div class="b">Integrate with breathing pattern, cough, secretions, comorbidity and the rapid shallow breathing index</div></div>
+</div>
+<ul>
+<li><b>Diaphragm scans:</b> baseline in high-risk patients early in ventilation, before breathing trials in prolonged ventilation or after a failed extubation, and serially to follow recovery or atrophy.</li>
+<li><b>Airway scans:</b> before intubation when the airway is predicted to be difficult, as confirmation at intubation, before front-of-neck access, and before percutaneous tracheostomy.</li>
+</ul>
+</section>
+
+<section id="limits">
+<h2><span class="num">8</span> Limitations</h2>
+<ul>
+<li>Operator variability: training and a consistent protocol matter.</li>
+<li>Excursion is affected by abdominal compliance (obesity, ascites, pregnancy); accessory and rib cage muscles can mask diaphragm weakness.</li>
+<li>Ventilator assistance changes both indices; measure under the same conditions each time.</li>
+<li>Heterogeneity in cut-offs and test conditions limits any single threshold.</li>
+<li>Airway ultrasound is limited by subcutaneous emphysema, dressings and distorted anatomy, and is not suitable when it delays a time-critical airway.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Pooled accuracy.</b> The note quotes pooled sensitivity and specificity of 70%/84% for thickening fraction and 71%/80% for excursion (area under the curve 0.82, n=816) and calls excursion the best stand-alone predictor. The most recent systematic review found 0.80/0.80 for excursion and 0.85/0.75 for thickening fraction, both with area under the curve 0.87, so neither is clearly better.</div>
+<div class="call warn"><b>Single-study numbers and the RSBI comparison.</b> Sensitivities of 93 to 97% for excursion above 1.2 cm, the Saravanan and Kim figures, and "AUROC 0.42 for RSBI" could not be matched to sources here and are not reproduced. Cut-offs vary between studies.</div>
+<div class="call warn"><b>Algorithm.</b> The note's rule "excursion above 1.2 cm and thickening fraction above 30% means proceed to extubation" is reframed as supporting evidence only. "Atrophy within hours" is restated as changes over days, as in the cohort data.</div>
+<div class="call warn"><b>Airway numbers.</b> Skin-to-epiglottis distance above 2.75 cm with 85%/90%, hyomental ratio below 1.2, tongue thickness above 5.5 cm and neck thickness above 2.5 cm were not confirmed. Pooled estimates (sensitivity about 0.80, specificity 0.79 to 0.86) replace them. "Better than Mallampati in obese patients" is dropped.</div>
+<div class="call warn"><b>Tube confirmation, membrane and tracheostomy.</b> The note's 98.9%/100% is replaced by the pooled 0.982/0.957. "Faster than capnography" and the palpation 50 to 70% against ultrasound 95 to 100%, "30 to 50% faster" and "50% to 98%" claims are replaced by the meta-analysis odds ratios. Capnography remains the standard confirmation method.</div>
+<div class="call warn"><b>Post-extubation stridor.</b> Air-column-width cut-offs (4.5 mm, 1.0 mm), the 85%/90% accuracy, the 5 to 15% incidence, "more sensitive than the cuff leak test", and the steroid regimen are not reproduced; the note's steroid line also contained an unresolved citation placeholder. Air column width is described as an emerging adjunct with no agreed cut-off; steroid and cuff-leak thresholds follow local protocol. The guideline claim attributed to the 2025 Difficult Airway Society was not confirmed.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Excursion and thickening fraction predict weaning success about equally, with satisfactory accuracy and wide heterogeneity.</li>
+<li>Measure under the same support conditions every time.</li>
+<li>Thickness falls over days of ventilation; both over- and under-assistance are linked to worse outcomes.</li>
+<li>Skin-to-epiglottis distance is the best-studied airway predictor, but a single cut-off is not agreed.</li>
+<li>Ultrasound confirms the tube in the trachea with high accuracy, including in cardiac arrest; keep capnography.</li>
+<li>Mark the cricothyroid membrane before a predicted difficult airway; ultrasound beats palpation.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Published meta-analysis, cohort and review abstracts via PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol and local training standards.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1186/s13054-023-04430-9" target="_blank" rel="noopener noreferrer">Parada-Gereda HM et al. Diaphragmatic ultrasound as a predictor of successful weaning: systematic review and meta-analysis, Crit Care 2023</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1164/rccm.201703-0536OC" target="_blank" rel="noopener noreferrer">Goligher EC et al. Mechanical ventilation-induced diaphragm atrophy strongly impacts clinical outcomes, Am J Respir Crit Care Med 2018</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1111/anae.16751" target="_blank" rel="noopener noreferrer">Soni VM et al. Point-of-care ultrasound of the upper airway in difficult airway management: systematic review and meta-analysis, Anaesthesia 2025</a></li>
+<li id="ref-4"><a href="https://doi.org/10.1016/j.jemermed.2020.04.040" target="_blank" rel="noopener noreferrer">Sahu AK et al. Endotracheal tube placement confirmation by ultrasonography: systematic review and meta-analysis, J Emerg Med 2020</a></li>
+<li id="ref-5"><a href="https://doi.org/10.1213/ANE.0000000000005839" target="_blank" rel="noopener noreferrer">Carsetti A et al. Airway ultrasound as predictor of difficult direct laryngoscopy: systematic review and meta-analysis, Anesth Analg 2022</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What does diaphragmatic excursion measure?</summary><div class="a">Distance the diaphragm dome moves during breathing, in cm, in M-mode from the right subcostal window.</div></details>
+<details class="fc"><summary>What does diaphragm thickening fraction measure?</summary><div class="a">Percentage change in diaphragm thickness from end-expiration to end-inspiration.</div></details>
+<details class="fc"><summary>Formula for thickening fraction?</summary><div class="a">(End-inspiratory thickness − end-expiratory thickness) ÷ end-expiratory thickness × 100.</div></details>
+<details class="fc"><summary>Which probe for excursion?</summary><div class="a">Low-frequency curvilinear, right subcostal, using the liver as the acoustic window.</div></details>
+<details class="fc"><summary>Which probe and where for thickening?</summary><div class="a">High-frequency linear probe at the zone of apposition, about the 8th to 10th intercostal space.</div></details>
+<details class="fc"><summary>Layers of the diaphragm on ultrasound?</summary><div class="a">Bright pleura, hypoechoic muscle, bright peritoneum.</div></details>
+<details class="fc"><summary>Pooled accuracy of excursion for weaning success?</summary><div class="a">Sensitivity 0.80, specificity 0.80, area under the curve 0.87 (19 studies, 1,204 patients).</div></details>
+<details class="fc"><summary>Pooled accuracy of thickening fraction for weaning success?</summary><div class="a">Sensitivity 0.85, specificity 0.75, area under the curve 0.87.</div></details>
+<details class="fc"><summary>Major limitation of the diaphragm weaning data?</summary><div class="a">Significant heterogeneity in cut-offs, patient position and test conditions; no single threshold.</div></details>
+<details class="fc"><summary>When is diaphragm ultrasound usually performed for weaning?</summary><div class="a">During the spontaneous breathing trial, with the support level recorded.</div></details>
+<details class="fc"><summary>What does paradoxical diaphragm motion indicate?</summary><div class="a">Severe diaphragm dysfunction; high risk of weaning failure.</div></details>
+<details class="fc"><summary>How common was diaphragm atrophy in Goligher's cohort?</summary><div class="a">Thickness fell more than 10% in 41% of 211 patients, by median day 4.</div></details>
+<details class="fc"><summary>Effect of a 10% fall in thickness on liberation from ventilation?</summary><div class="a">Lower daily probability of liberation (adjusted hazard ratio 0.69 per 10% decrease).</div></details>
+<details class="fc"><summary>Which thickening fraction range had the shortest ventilation in that cohort?</summary><div class="a">15% to 30%, similar to quiet breathing.</div></details>
+<details class="fc"><summary>Which condition raises the excursion measurement error?</summary><div class="a">Reduced abdominal compliance (obesity, ascites, pregnancy) and ventilator assistance.</div></details>
+<details class="fc"><summary>Best-studied airway ultrasound predictor of difficult laryngoscopy?</summary><div class="a">Skin-to-epiglottis distance.</div></details>
+<details class="fc"><summary>Pooled accuracy of skin-to-epiglottis distance in 2022 meta-analysis?</summary><div class="a">Sensitivity 0.82, specificity 0.79, area under the curve 0.87.</div></details>
+<details class="fc"><summary>Does airway ultrasound have a single agreed difficult-airway cut-off?</summary><div class="a">No; heterogeneity prevents a definitive threshold.</div></details>
+<details class="fc"><summary>Which tongue finding was linked to difficult face-mask ventilation?</summary><div class="a">Increased tongue thickness.</div></details>
+<details class="fc"><summary>Pooled accuracy of ultrasound for tube confirmation?</summary><div class="a">Sensitivity 0.982 and specificity 0.957 across 30 studies and 2,534 patients.</div></details>
+<details class="fc"><summary>Ultrasound tube confirmation in cardiac arrest?</summary><div class="a">Sensitivity 0.99, specificity 0.84; a useful adjunct.</div></details>
+<details class="fc"><summary>What do lung sliding and symmetric diaphragm movement add after intubation?</summary><div class="a">Support tracheal placement and bilateral ventilation; absent sliding suggests oesophageal or main-stem placement.</div></details>
+<details class="fc"><summary>How do you find the cricothyroid membrane on ultrasound?</summary><div class="a">Longitudinal midline view: thyroid cartilage above, cricoid ring below, and the gap between them is the membrane; mark the skin.</div></details>
+<details class="fc"><summary>Effect of ultrasound on cricothyroid membrane identification?</summary><div class="a">Better than palpation (odds ratio 3.61 in the 2025 meta-analysis).</div></details>
+<details class="fc"><summary>Effect of ultrasound on percutaneous tracheostomy?</summary><div class="a">Higher first-pass success (odds ratio 3.9).</div></details>
+<details class="fc"><summary>What is air column width used for?</summary><div class="a">Emerging adjunct to predict post-extubation stridor, measured at the vocal cords before and after cuff deflation; no agreed cut-off.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: published meta-analysis and cohort abstracts via PubMed, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
