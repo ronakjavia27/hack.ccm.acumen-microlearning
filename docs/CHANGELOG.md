@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the Hematology, Infection and Sedation batches (last areas)
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 18 trials checked against PubMed abstracts: 8 hematology/transfusion, 8 infection/antimicrobial and 2 sedation. Corrections: SuDDICU 90-day deaths (1175/4215 vs 1494/5065, OR 0.94); CLIP-II re-labelled harm (noninferiority not established, more bleeding and transfusion); PATCH-Trauma placebo count; COCA 30-day survival P; NONSEDA risk difference added. TRICC had no primary outcome row (30-day mortality 18.7% vs 23.3%, P=0.11, and in-hospital mortality added; DOI added). STOP-IT's DOI pointed to the accompanying editorial and was replaced by the trial DOI.
+- **Files:** `trials_curation/41_pubmed_last.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the Renal & Electrolytes batch
 - **Type:** data
 - **Features:** P-13, P-14, X-13

@@ -8,7 +8,7 @@
     "text": "Hébert PC, Wells G, Blajchman MA, et al. A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care. N Engl J Med 1999;340(6):409–417",
     "journal": "N Engl J Med",
     "first_author": "Paul C. Hébert, M.D., M.H.A.",
-    "doi": "",
+    "doi": "10.1056/NEJM199902113400601",
     "registration": "",
     "funding": "Medical Research Council of Canada."
   },
@@ -65,13 +65,13 @@
       "id": "a",
       "label": "Restrictive transfusion",
       "detail": "Restrictive red-cell transfusion strategy: transfuse when Hb <7.0 g/dL, target 7.0–9.0 g/dL",
-      "n": 418
+      "n": null
     },
     {
       "id": "b",
       "label": "Liberal transfusion",
       "detail": "Liberal strategy: transfuse when Hb <10.0 g/dL, target 10.0–12.0 g/dL",
-      "n": 420
+      "n": null
     }
   ],
   "verdict": {
@@ -92,6 +92,69 @@
     "authors_conclusion": "In critically ill patients without active bleeding, a restrictive strategy of red-cell transfusion is at least as effective as and possibly superior to a liberal transfusion strategy, with the exception of patients with acute myocardial infarction and unstable angina."
   },
   "outcomes": [
+    {
+      "name": "All-cause mortality at 30 days",
+      "role": "primary",
+      "a": {
+        "pct": 18.7,
+        "text": "18.7%"
+      },
+      "b": {
+        "pct": 23.3,
+        "text": "23.3%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.11",
+        "text": ""
+      },
+      "note": "Restrictive vs liberal strategy; counts are not in the PubMed abstract.",
+      "plot": null
+    },
+    {
+      "name": "All-cause mortality at 30 days",
+      "role": "primary",
+      "a": {
+        "pct": 18.7,
+        "text": "18.7%"
+      },
+      "b": {
+        "pct": 23.3,
+        "text": "23.3%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.11",
+        "text": ""
+      },
+      "note": "Restrictive vs liberal strategy; counts are not in the PubMed abstract.",
+      "plot": null
+    },
+    {
+      "name": "In-hospital mortality",
+      "role": "secondary",
+      "a": {
+        "pct": 22.3,
+        "text": "22.3%"
+      },
+      "b": {
+        "pct": 28.1,
+        "text": "28.1%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.05",
+        "text": ""
+      },
+      "note": "Restrictive vs liberal strategy.",
+      "plot": null
+    },
     {
       "name": "Mean haemoglobin during ICU stay (g/dL)",
       "role": "secondary",
@@ -148,42 +211,6 @@
       },
       "note": "",
       "plot": null
-    },
-    {
-      "name": "30-day all-cause mortality",
-      "role": "primary",
-      "a": {
-        "events": 78,
-        "total": 418,
-        "text": "78/418 (18.7%)",
-        "pct": 18.7
-      },
-      "b": {
-        "events": 98,
-        "total": 420,
-        "text": "98/420 (23.3%)",
-        "pct": 23.3
-      },
-      "effect": {
-        "measure": "RD",
-        "value": 4.7,
-        "ci": [
-          -0.84,
-          10.2
-        ],
-        "p": "0.11",
-        "text": "Risk difference 4.7% -0.84 to 10.2"
-      },
-      "note": "",
-      "plot": {
-        "measure": "RR",
-        "value": 0.8,
-        "ci": [
-          0.614,
-          1.042
-        ],
-        "source": "computed"
-      }
     },
     {
       "name": "60-day all-cause mortality",
@@ -597,8 +624,8 @@
       }
     ],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "9971864",
+    "note": "Added the primary outcome (30-day mortality 18.7% vs 23.3%, P=0.11) and in-hospital mortality (22.3% vs 28.1%, P=0.05) from the PubMed abstract; the source rows had no primary outcome."
   }
 }
