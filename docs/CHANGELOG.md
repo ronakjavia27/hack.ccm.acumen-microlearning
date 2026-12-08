@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the Nutrition & Metabolic batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 17 nutrition/metabolic trials checked against PubMed abstracts. Corrections: PRECISe and OMEGA re-labelled harm, MetaPlus mixed (higher 6-month mortality in the medical subgroup); VITdAL-ICU length-of-stay medians were on the wrong arms; RE-ENERGIZE DOI was truncated and the TARGET Protein DOI had a stray suffix (both fixed); VIOLET and NUTRIREA-1 primary effect sizes added.
+- **Files:** `trials_curation/36_pubmed_nutrition.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the Neurocritical Care batch
 - **Type:** data
 - **Features:** P-13, P-14, X-13
