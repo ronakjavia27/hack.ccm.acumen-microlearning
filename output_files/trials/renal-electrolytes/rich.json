@@ -116,7 +116,7 @@
     },
     {
       "name": "90-day all-cause mortality",
-      "role": "secondary",
+      "role": "primary",
       "a": {
         "events": 150,
         "total": 300,
@@ -140,14 +140,15 @@
         "text": "HR (adjusted) 0.79 0.63 to 1.004"
       },
       "note": "Unadjusted HR 0.91 (0.72-1.13), P=0.38; trial stopped early for futility on mortality.",
+      "prefer_reported": true,
       "plot": {
-        "measure": "RR",
-        "value": 0.949,
+        "measure": "HR",
+        "value": 0.79,
         "ci": [
-          0.811,
-          1.109
+          0.63,
+          1.004
         ],
-        "source": "computed"
+        "source": "reported"
       }
     },
     {
@@ -425,8 +426,8 @@
     ],
     "conflicts": [],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "33095849",
+    "note": "Numbers checked against the PubMed abstract; filter life span and 90-day mortality are the two primary outcomes, so the mortality row is now marked primary (adjusted HR 0.79, 95% CI 0.63-1.004, P=0.054)."
   }
 }

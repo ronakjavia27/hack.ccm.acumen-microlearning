@@ -1,0 +1,123 @@
+{
+ "_about": "PubMed verification, Renal & Electrolytes batch (11 verified; akiki2 citation corrected).",
+ "patch": {
+  "bicaricu-2": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "41159812",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+   }
+  },
+  "protection": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "38865168",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+   }
+  },
+  "starrt-aki": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "32668114",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+   }
+  },
+  "elain": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "27209269",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+   }
+  },
+  "renal": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "19846848",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+   }
+  },
+  "atn": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "18492867",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+   }
+  },
+  "hemodiafe": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "16876666",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+   }
+  },
+  "renal-dose-dopamine": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "11191541",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+   }
+  },
+  "rich": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "33095849",
+    "note": "Numbers checked against the PubMed abstract; filter life span and 90-day mortality are the two primary outcomes, so the mortality row is now marked primary (adjusted HR 0.79, 95% CI 0.63-1.004, P=0.054)."
+   },
+   "outcomes": {
+    "1": {
+     "role": "primary",
+     "prefer_reported": true
+    }
+   }
+  },
+  "akiki": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "27181456",
+    "note": "Numbers checked against the PubMed abstract; the early-arm denominator is 311 (Kaplan-Meier mortality 48.5% vs 49.7%), so counts were replaced by the reported estimates."
+   },
+   "outcomes": {
+    "0": {
+     "a": {
+      "events": null,
+      "total": null,
+      "pct": 48.5,
+      "text": "150 deaths in 311 (48.5%, Kaplan-Meier)"
+     },
+     "b": {
+      "events": null,
+      "total": null,
+      "pct": 49.7,
+      "text": "153 deaths in 308 (49.7%, Kaplan-Meier)"
+     }
+    }
+   }
+  },
+  "akiki2": {
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "33812488",
+    "note": "Numbers checked against the PubMed abstract. The source DOI (an AJRCCM record) does not resolve in PubMed; the data match the Lancet 2021 report of AKIKI 2, so the citation was corrected to it. The RRT-free-day medians were on the wrong arms (delayed 12, more-delayed 10), the population is KDIGO stage 3 (not 2-3), and the abstract reports higher 60-day mortality with the more-delayed strategy (multivariable HR 1.65, 95% CI 1.09-2.50), so the result is now harm."
+   },
+   "citation": {
+    "text": "Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2): a multicentre, open-label, randomised, controlled trial. Lancet. 2021;397(10281):1293-1300.",
+    "journal": "The Lancet",
+    "doi": "10.1016/S0140-6736(21)00350-0"
+   },
+   "verdict": {
+    "result": "harm",
+    "one_liner": "In critically ill patients with KDIGO stage 3 AKI and oliguria for more than 72 h or BUN above 112 mg/dL, a more-delayed RRT strategy did not increase RRT-free days to day 28 (10 vs 12 days, P=0.93) and was associated with higher 60-day mortality (multivariable HR 1.65, 95% CI 1.09-2.50)."
+   },
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "10 days (IQR 0–24)"
+     },
+     "b": {
+      "text": "12 days (IQR 0–25)"
+     }
+    }
+   }
+  }
+ }
+}

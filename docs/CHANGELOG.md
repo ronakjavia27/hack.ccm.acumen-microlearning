@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the Renal & Electrolytes batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 11 renal trials checked against PubMed abstracts. Corrections: AKIKI 2 had the wrong DOI (an AJRCCM record that does not resolve in PubMed; citation replaced by the Lancet 2021 report whose data match), RRT-free-day medians on the wrong arms, the wrong population (KDIGO stage 3), and is re-labelled harm (60-day mortality multivariable HR 1.65, 95% CI 1.09-2.50); RICH 90-day mortality is now a primary outcome and plots the reported adjusted HR; AKIKI mortality shown as Kaplan-Meier estimates (311 early-arm patients).
+- **Files:** `trials_curation/40_pubmed_renal.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the Trauma, Hemorrhage & VTE batch; `prefer_reported` plot opt-in
 - **Type:** data
 - **Features:** P-13, P-14, X-13

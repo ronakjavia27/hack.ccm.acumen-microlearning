@@ -5,10 +5,10 @@
   "title": "A More-Delayed versus Delayed Strategy for Initiating Renal Replacement Therapy for Severe Acute Kidney Injury: A Multicenter Randomized Clinical Trial",
   "year": 2021,
   "citation": {
-    "text": "Gaudry S, Hajage D, Martin-Lefevre L, et al. A More-Delayed versus Delayed Strategy for Initiating Renal Replacement Therapy for Severe Acute Kidney Injury: A Multicenter Randomized Clinical Trial. Am J Respir Crit Care Med. 2021;204(12):1393-1402. DOI: 10.1164/rccm.202101-0063OC",
-    "journal": "The American Journal of Respiratory and Critical Care Medicine",
+    "text": "Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2): a multicentre, open-label, randomised, controlled trial. Lancet. 2021;397(10281):1293-1300.",
+    "journal": "The Lancet",
     "first_author": "Stéphane Gaudry, M.D., Ph.D.",
-    "doi": "10.1164/rccm.202101-0063oc",
+    "doi": "10.1016/S0140-6736(21)00350-0",
     "registration": "",
     "funding": "French Ministry of Health"
   },
@@ -69,9 +69,9 @@
     }
   ],
   "verdict": {
-    "result": "neutral",
-    "label": "Neutral",
-    "one_liner": "Among critically ill patients with severe AKI (KDIGO stage 2 or 3) and a high risk of progression, a more-delayed strategy for initiating RRT did not result in a significant difference in the number of days alive and free of RRT by day 28, as compared with a delayed strategy.",
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In critically ill patients with KDIGO stage 3 AKI and oliguria for more than 72 h or BUN above 112 mg/dL, a more-delayed RRT strategy did not increase RRT-free days to day 28 (10 vs 12 days, P=0.93) and was associated with higher 60-day mortality (multivariable HR 1.65, 95% CI 1.09-2.50).",
     "bottom_line": "This trial helps to define the safe limits of the \"watchful waiting\" approach for initiating RRT. It suggests that while a delayed strategy is good, a \"more-delayed\" strategy offers no additional benefit and may not be necessary. - Specific Recommendations:",
     "applies_to": "For critically ill patients with severe AKI who do not have an immediate life-threatening indication for RRT.",
     "does_not_mean": [
@@ -88,10 +88,10 @@
       "name": "RRT-free days to day 28 (median)",
       "role": "primary",
       "a": {
-        "text": "12 days"
+        "text": "10 days (IQR 0–24)"
       },
       "b": {
-        "text": "10 days"
+        "text": "12 days (IQR 0–25)"
       },
       "effect": {
         "measure": "",
@@ -192,8 +192,8 @@
     ],
     "conflicts": [],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "33812488",
+    "note": "Numbers checked against the PubMed abstract. The source DOI (an AJRCCM record) does not resolve in PubMed; the data match the Lancet 2021 report of AKIKI 2, so the citation was corrected to it. The RRT-free-day medians were on the wrong arms (delayed 12, more-delayed 10), the population is KDIGO stage 3 (not 2-3), and the abstract reports higher 60-day mortality with the more-delayed strategy (multivariable HR 1.65, 95% CI 1.09-2.50), so the result is now harm."
   }
 }

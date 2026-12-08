@@ -67,13 +67,13 @@
       "id": "a",
       "label": "Early RRT",
       "detail": "Immediate initiation of RRT as soon as possible after randomisation (target ≤6 h), modality at clinician discretion",
-      "n": 309
+      "n": null
     },
     {
       "id": "b",
       "label": "Delayed RRT",
       "detail": "Delayed, trigger-based RRT: wait until any pre-specified criterion (potassium >6 mmol/L or >5.5 despite treatment, pH <7.15, urea >40 mmol/L, oliguria/anuria >72 h, severe pulmonary oedema with hypoxaemia); medical management of hyperkalaemia/acidosis and diuretics allowed",
-      "n": 308
+      "n": null
     }
   ],
   "verdict": {
@@ -98,15 +98,15 @@
       "name": "All-cause mortality at day 60",
       "role": "primary",
       "a": {
-        "events": 150,
-        "total": 309,
-        "text": "150/309 (48.5%)",
+        "events": null,
+        "total": null,
+        "text": "150 deaths in 311 (48.5%, Kaplan-Meier)",
         "pct": 48.5
       },
       "b": {
-        "events": 153,
-        "total": 308,
-        "text": "153/308 (49.7%)",
+        "events": null,
+        "total": null,
+        "text": "153 deaths in 308 (49.7%, Kaplan-Meier)",
         "pct": 49.7
       },
       "effect": {
@@ -122,13 +122,13 @@
       "note": "ITT analysis; denominators reflect available vital status (early 309/311, delayed 308/308) due to 1 withdrawal and few missing",
       "adjusted": true,
       "plot": {
-        "measure": "RR",
-        "value": 0.977,
+        "measure": "HR",
+        "value": 1.03,
         "ci": [
-          0.832,
-          1.148
+          0.82,
+          1.29
         ],
-        "source": "computed"
+        "source": "reported"
       }
     },
     {
@@ -533,8 +533,8 @@
       }
     ],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "27181456",
+    "note": "Numbers checked against the PubMed abstract; the early-arm denominator is 311 (Kaplan-Meier mortality 48.5% vs 49.7%), so counts were replaced by the reported estimates."
   }
 }
