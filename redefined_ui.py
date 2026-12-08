@@ -395,7 +395,6 @@ async def redefined_bootstrap(request: Request):
         "mcqs": mcqs,
         "colors": colors,
         "disclaimer": legacy.DISCLAIMER_TEXT,
-        "credits": legacy.CREDITS_TEXT,
         "links": {
             "feedback": legacy.FEEDBACK_FORM_URL,
             "subscribe": legacy.SUBSCRIBE_FORM_URL,
@@ -883,7 +882,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
     </a>
     <nav id="nav" aria-busy="true"><i class="skel" style="display:block;height:34px;margin:6px 4px;width:78%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:64%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:70%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:58%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:72%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:66%"></i></nav>
     <div class="rail-foot">
-      <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About &amp; credits</button>
+      <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About</button>
       <button class="nav-btn" data-act="feedback"><svg class="i"><use href="#i-msg"/></svg>Send feedback</button>
       <button class="nav-btn" data-act="logout" id="logoutBtn"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
     </div>
@@ -916,7 +915,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
   </div>
   <nav id="drawerNav" aria-label="Menu"></nav>
   <div class="rail-foot">
-    <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About &amp; credits</button>
+    <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About</button>
     <button class="nav-btn" data-act="feedback"><svg class="i"><use href="#i-msg"/></svg>Send feedback</button>
     <button class="nav-btn" data-act="theme" id="themeBtn2"></button>
     <button class="nav-btn" data-act="logout" id="logoutBtn2"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>

@@ -123,7 +123,7 @@ document.addEventListener('click',function(e){
   if((o=e.target.closest('[data-dg]'))){openDigest(o.dataset.dg);return}
 });
 var ACT={
-  about:function(){modal(md(D.disclaimer)+'<hr>'+md(D.credits),[['Close','']])},
+  about:function(){modal(md(D.disclaimer),[['Close','']])},
   feedback:function(){window.open(D.links.feedback,'_blank','noopener')},
   logout:function(){flush();try{idbSet('pearls',null)}catch(e){}fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(function(){location.href='/'})},
   palette:function(){openPalette()},

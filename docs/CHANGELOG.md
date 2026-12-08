@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Credits removed from the About dialog
+- **Type:** fix | content
+- **Features:** P-04 (bootstrap), account menu "About"
+- **Summary:** The editor/contributor credits block is removed: `CREDITS_TEXT` deleted from `portal/settings.py`, `credits` dropped from the `/api/redefined/bootstrap` payload, the About dialog shows only the disclaimer, and the menu label is "About" (was "About & credits").
+- **Files:** `portal/settings.py`, `redefined_ui.py`, `portal_static/redefined.js`
+- **Dependencies checked:** grep shows `CREDITS_TEXT`/`D.credits` used only by `redefined_ui.py` and `redefined.js`; `revamped_webapp` re-export needs no change. `backups/` still holds an old copy (untouched).
+- **Verification:** `node --check`, `py_compile`, bootstrap has no `credits` key (see session notes)
+- **Docs updated:** this entry; `AGENTS.md` settings row
+
+---
+
 ## 2026-12-08 — Trials revamp: unified trial store (hackccm.trial/v1) and new Trials view
 - **Type:** feature | data
 - **Features:** P-13, P-14, P-04, P-06, P-12 (bookmarks), new X-13 (trial converter)

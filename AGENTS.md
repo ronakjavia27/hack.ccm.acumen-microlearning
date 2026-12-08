@@ -33,7 +33,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 ### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
 | File | Purpose |
 |------|---------|
-| `settings.py` | Form links, disclaimer / credits / trial-disclaimer texts, colour maps, data paths (imported from `acumen_core/config.py`) |
+| `settings.py` | Form links, disclaimer / trial-disclaimer texts (credits removed 2026-12-08), colour maps, data paths (imported from `acumen_core/config.py`) |
 | `auth.py` | Password hashing, sessions, local-dev auto-login, `FEATURE_FLAGS` + feature checks, per-user KV data; routes `/api/signup`, `/api/login`, `/api/logout`, `/api/me`, `/api/debug`, `/api/admin/users*` |
 | `loaders.py` | `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_condensed_trial`, `load_unified_trial_index`, `find_unified_trial`, `find_unified_trial_by_condensed`, `unified_trial_visible`, `load_unified_trial`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` + `_cached_loader` |
 | `bookmarks.py` | `/api/bookmarks*` (items + folders, KV `user:{email}:bookmarks`) |
