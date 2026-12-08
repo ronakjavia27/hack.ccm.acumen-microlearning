@@ -32,8 +32,6 @@ By clicking "Proceed" below, you acknowledge that you understand this tool's edu
 
 # Data paths come from acumen_core/config.py (absolute, project-root based).
 from acumen_core.config import (  # noqa: E402,F401  (re-exported)
-    CONDENSED_TRIALS_DIR,
-    ESBICM_TRIALS_INDEX_FILE as ESBICM_INDEX_PATH,
     JSON_TRACKER_FILE,
     OUTPUT_DIR,
     PEARLS_JSON,

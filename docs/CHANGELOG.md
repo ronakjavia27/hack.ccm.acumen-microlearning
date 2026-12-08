@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials Phase 3: legacy trial routes and UI removed
+- **Type:** refactor
+- **Features:** P-13, P-14, P-04, P-16, X-13
+- **Summary:** The unified store (`hackccm.trial/v1`) is now the only trials path. Removed `GET /api/trials`, `/api/trials/stats`, `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}` (404 now) and the legacy ESBICM/condensed fallback in `/api/trial/{slug}` (now unified-only; old ESBICM slugs still resolve through the `esbicm` aliases). Bootstrap no longer sends `trials_schema` or `condensed`; `_trial_rows`/`_condensed_rows` are gone. `portal/loaders.py` lost `load_trial_index`, `load_condensed_trial_index`, `load_condensed_trial`, `find_unified_trial_by_condensed`; `ESBICM_TRIALS_INDEX_FILE` and the `portal.settings` re-exports of the raw paths were dropped (the raw sets are read only by `scripts/unify_trials.py`). In `redefined.js` the legacy views (`legacyTrialsView`, `legacyOpenTrial`, `openCond`, `data-cond` handler, `uTrials()` guards) were deleted; a `condensed:System:Name` bookmark opens the unified record that carries that `cond` ref, else shows "Not available". `/api/search` (R10) and the summary lookups now skip `output_files/trials/` so trial records are no longer returned as summaries.
+- **Files:** `portal/content.py`, `portal/loaders.py`, `portal/settings.py`, `acumen_core/config.py`, `redefined_ui.py`, `portal_static/redefined.js`, `revamped_webapp.py` (docstring)
+- **Dependencies checked:** P-04 bootstrap (`trials` rows), P-06 digest (`trial` key), P-16 bookmarks (`trial:`/`condensed:` refs), `/api/summary`, `/export/print`, `/api/search` (walk exclusion), `generator.py` `NON_SUMMARY_JSON_DIRS` (unchanged, still harmless)
+- **Verification:** `import webapp_redefined`; `node --check portal_static/redefined.js`; `--validate` (326 records, 0 errors); TestClient: removed routes 404, `/api/trial/{waterfall,prevent,3mg,sort,waterfall-2022}` 200 with expected ids, all 209 ESBICM aliases resolve; Playwright (`KV_LOCAL=1`): list 326, search, reader, saved `trial:`/`condensed:` refs, digest trial item, no page errors. Not tested: production KV, Vercel preview.
+- **Docs updated:** CHANGELOG, FEATURES (P-13/P-14), DEPENDENCY_MAP, ARCHITECTURE, AGENTS, PROJECT_STATUS (R10, R19), TRIALS_MERGE_PLAN
+- **Follow-ups:** Phase 4 (single flag + per-record `status`), Phase 5 (`.vercelignore` for `archive/`)
+
 ## 2026-12-08 — Trials Phase 2: canonical unified store, `--validate`, raw sets archived
 - **Type:** refactor
 - **Features:** X-13, P-13, P-14

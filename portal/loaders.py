@@ -7,7 +7,7 @@ import re
 from datetime import datetime
 from html.parser import HTMLParser
 
-from portal.settings import CONDENSED_TRIALS_DIR, ESBICM_INDEX_PATH, JSON_TRACKER_FILE, OUTPUT_DIR, PEARLS_JSON
+from portal.settings import JSON_TRACKER_FILE, OUTPUT_DIR, PEARLS_JSON
 
 
 # ---------------------------------------------------------------------------
@@ -127,20 +127,9 @@ def load_pearls():
     except (json.JSONDecodeError, Exception):
         return []
 
-@_cached_loader(files=lambda: [ESBICM_INDEX_PATH])
-def load_trial_index():
-    if not os.path.exists(ESBICM_INDEX_PATH):
-        return []
-    try:
-        with open(ESBICM_INDEX_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except (json.JSONDecodeError, Exception):
-        return []
-
 @_cached_loader(files=lambda: [_UNIFIED_TRIALS_INDEX])
 def load_unified_trial_index():
-    """Rows of the unified trial store (hackccm.trial/v1, built by scripts/unify_trials.py).
-    [] when the store has not been built, so callers can fall back to the ESBICM index."""
+    """Rows of the unified trial store (hackccm.trial/v1, built by scripts/unify_trials.py); [] if not built."""
     try:
         with open(_UNIFIED_TRIALS_INDEX, "r", encoding="utf-8") as f:
             rows = json.load(f)
@@ -163,12 +152,6 @@ def find_unified_trial(key):
     """Index row for a unified id or a legacy ESBICM slug/alias, else None."""
     rows = load_unified_trial_index()
     return _unified_lookup(rows).get(key) if rows and key else None
-
-
-def find_unified_trial_by_condensed(system, name):
-    """Index row whose legacy condensed refs include "System/Name", else None."""
-    ref = f"{system}/{name}"
-    return next((r for r in load_unified_trial_index() if ref in (r.get("cond") or [])), None)
 
 
 def unified_trial_visible(row, trials_on, condensed_on):
@@ -454,40 +437,3 @@ def load_related_links():
         "entity_count": data.get("entity_count", 0),
     }
 
-@_cached_loader(dirs=lambda: [CONDENSED_TRIALS_DIR])
-def load_condensed_trial_index():
-    if not os.path.exists(CONDENSED_TRIALS_DIR):
-        return []
-    index = []
-    for root, dirs, fnames in os.walk(CONDENSED_TRIALS_DIR):
-        for fname in fnames:
-            if not fname.endswith(".json"):
-                continue
-            rel = os.path.relpath(os.path.join(root, fname), CONDENSED_TRIALS_DIR)
-            parts = rel.split(os.sep)
-            system = parts[0] if len(parts) > 1 else "Other"
-            name = os.path.splitext(fname)[0]
-            entry = {"system": system, "name": name, "file_rel": rel}
-            try:
-                with open(os.path.join(root, fname), "r", encoding="utf-8") as f:
-                    payload = json.load(f)
-                entry["trial_name"] = payload.get("trial_name", "")
-                entry["one_liner"] = payload.get("one_liner", "")
-                entry["trial_type"] = payload.get("trial_type", "")
-                entry["result_category"] = payload.get("result_category", "")
-                entry["sample_size"] = payload.get("sample_size", "")
-                y = payload.get("year", "")
-                entry["year"] = int(y) if y and str(y).isdigit() else 0
-                keywords = payload.get("keywords", [])
-                entry["keywords_str"] = " ".join(keywords) if isinstance(keywords, list) else str(keywords)
-            except Exception:
-                pass
-            index.append(entry)
-    return sorted(index, key=lambda x: x["name"])
-
-def load_condensed_trial(system, name):
-    target = os.path.join(CONDENSED_TRIALS_DIR, system, f"{name}.json")
-    if not os.path.exists(target):
-        return None
-    with open(target, "r", encoding="utf-8") as f:
-        return json.load(f)

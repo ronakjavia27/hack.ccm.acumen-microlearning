@@ -195,13 +195,12 @@ MAX_TOKENS_QUESTION = 256
 # =====================================================================
 # TRIAL CONDENSATION
 # =====================================================================
-# Raw ESBICM + condensed trial sets (converter input, legacy routes). Archived outside output_files/ since
+# Raw ESBICM + condensed trial sets (converter input only). Archived outside output_files/ since
 # 2026-12-08: the unified store (UNIFIED_TRIALS_DIR) is canonical and is edited only through trials_curation/.
-# Index `file_path` values stay relative to this directory ("esbicm_trials/<Specialty>/<Subtopic>/<slug>.json").
+# Read only by scripts/unify_trials.py (the portal no longer serves them directly).
 TRIALS_RAW_DIR = os.path.join(PROJECT_DIR, "archive", "trials_raw")
 CONDENSED_TRIALS_DIR = os.path.join(TRIALS_RAW_DIR, "trials_database_condensed")
 ESBICM_TRIALS_DIR = os.path.join(TRIALS_RAW_DIR, "esbicm_trials")
-ESBICM_TRIALS_INDEX_FILE = os.path.join(ESBICM_TRIALS_DIR, "esbicm_trials_index.json")  # portal ESBICM trial index
 # Unified trial store (hackccm.trial/v1) built by scripts/unify_trials.py from the two sets above + curation.
 UNIFIED_TRIALS_DIR = os.path.join(OUTPUT_DIR, "trials")
 UNIFIED_TRIALS_INDEX_FILE = os.path.join(UNIFIED_TRIALS_DIR, "trials_index.json")

@@ -8,15 +8,24 @@ from fastapi import Request, Response, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from portal.auth import _get_session_user, _require_feature, _user_has_feature
-from portal.loaders import (find_unified_trial, load_condensed_trial, load_condensed_trial_index, load_pearls,
-                            load_trial_index, load_unified_trial, load_unified_trial_index, unified_trial_visible)
+from portal.loaders import find_unified_trial, load_pearls, load_unified_trial, unified_trial_visible
 from portal.render import extract_metadata, extract_search_text, format_new_schema_as_markdown, render_printable
-from portal.settings import ESBICM_INDEX_PATH, OUTPUT_DIR
+from portal.settings import OUTPUT_DIR
 
 
 from fastapi import APIRouter
 
 router = APIRouter()
+
+
+def _walk_output():
+    """os.walk over output_files/ without the unified trial store (output_files/trials): trial records
+    are not summaries, so they stay out of the summary lookups and /api/search (R10)."""
+    for root, dirs, files in os.walk(OUTPUT_DIR):
+        if root == OUTPUT_DIR:
+            dirs[:] = [d for d in dirs if d != "trials"]
+        yield root, dirs, files
+
 @router.get("/favicon.ico")
 async def favicon():
     return Response(status_code=204)
@@ -33,7 +42,7 @@ async def get_json_summary(request: Request, file_name: str, system: str = "Gene
     clean_type = "".join(x for x in str(type) if x.isalnum() or x in "._- ").strip()
     target = os.path.join(OUTPUT_DIR, clean_system, clean_type, f"{base_name}.json")
     if not os.path.exists(target):
-        for root, dirs, files in os.walk(OUTPUT_DIR):
+        for root, dirs, files in _walk_output():
             if f"{base_name}.json" in files:
                 target = os.path.join(root, f"{base_name}.json")
                 break
@@ -103,7 +112,7 @@ async def export_print(request: Request, kind: str = "paper", file_name: str = "
             clean_type = "".join(x for x in str(request.query_params.get("type", "Other")) if x.isalnum() or x in "._- ").strip()
             target = os.path.join(OUTPUT_DIR, clean_system, clean_type, f"{base_name}.json")
             if not os.path.exists(target):
-                for root, dirs, files in os.walk(OUTPUT_DIR):
+                for root, dirs, files in _walk_output():
                     if f"{base_name}.json" in files:
                         target = os.path.join(root, f"{base_name}.json")
                         break
@@ -143,7 +152,7 @@ async def search_summaries(request: Request, q: str = ""):
     query = q.strip().lower()
     results = []
     if os.path.exists(OUTPUT_DIR):
-        for root, dirs, files in os.walk(OUTPUT_DIR):
+        for root, dirs, files in _walk_output():
             for fname in files:
                 if not fname.endswith(".json"):
                     continue
@@ -182,118 +191,19 @@ async def get_pearls(request: Request, q: str = "", system: str = "", type: str 
     return {"pearls": filtered[start:end], "total": total, "page": page, "totalPages": (total + limit - 1) // limit if limit > 0 else 1}
 
 
-@router.get("/api/trials/stats")
-async def get_trials_stats(request: Request):
-    user = _get_session_user(request)
-    if not user:
-        raise HTTPException(status_code=401, detail="Login required")
-    _require_feature(user, "trials")
-    idx = load_trial_index()
-    counts = {}
-    for t in idx:
-        sp = t.get("specialty", "Other")
-        counts[sp] = counts.get(sp, 0) + 1
-    return {"stats": counts}
-
-
-@router.get("/api/trials")
-async def get_trials(
-    request: Request,
-    specialty: str = "",
-    result_category: str = "",
-    trial_type: str = "",
-    q: str = "",
-    page: int = 1,
-    limit: int = 50
-):
-    user = _get_session_user(request)
-    if not user:
-        raise HTTPException(status_code=401, detail="Login required")
-    _require_feature(user, "trials")
-    idx = load_trial_index()
-    filtered = []
-    for t in idx:
-        if specialty and t.get("specialty", "") != specialty:
-            continue
-        if result_category and t.get("result_category", "") != result_category:
-            continue
-        if trial_type and t.get("trial_type", "") != trial_type:
-            continue
-        if q and q.lower() not in t.get("trial_name", "").lower() and q.lower() not in t.get("one_liner", "").lower():
-            continue
-        filtered.append(t)
-    total = len(filtered)
-    start = (page - 1) * limit
-    end = start + limit
-    return {
-        "trials": filtered[start:end],
-        "total": total,
-        "page": page,
-        "totalPages": (total + limit - 1) // limit if limit > 0 else 1
-    }
-
-
 @router.get("/api/trial/{slug}")
 async def get_trial(request: Request, slug: str):
-    """Unified trial record (hackccm.trial/v1) by unified id or legacy ESBICM slug.
-    Falls back to the legacy ESBICM file only while the unified store is not built."""
+    """Unified trial record (hackccm.trial/v1) by unified id or legacy ESBICM slug/alias."""
     user = _get_session_user(request)
     if not user:
         raise HTTPException(status_code=401, detail="Login required")
-    if load_unified_trial_index():
-        row = find_unified_trial(slug)
-        if not row:
-            return JSONResponse(status_code=404, content={"error": f"Trial not found: {slug}"})
-        if not unified_trial_visible(row, _user_has_feature(user, "trials"), _user_has_feature(user, "condensed_trials")):
-            raise HTTPException(status_code=403, detail="Feature 'trials' is not enabled for this account")
-        rec = load_unified_trial(row)
-        if rec is None:
-            return JSONResponse(status_code=404, content={"error": f"Trial file not found: {row.get('path', '')}"})
-        return rec
-    _require_feature(user, "trials")
-    idx = load_trial_index()
-    match = None
-    for t in idx:
-        if t.get("slug", "") == slug:
-            match = t
-            break
-    if not match:
+    row = find_unified_trial(slug)
+    if not row:
         return JSONResponse(status_code=404, content={"error": f"Trial not found: {slug}"})
-    file_path = match.get("file_path", "")
-    # index file_path is relative to the raw-trials root (archive/trials_raw), the parent of the ESBICM dir
-    target = os.path.join(os.path.dirname(os.path.dirname(ESBICM_INDEX_PATH)), file_path)
-    if not os.path.exists(target):
-        return JSONResponse(status_code=404, content={"error": f"Trial file not found: {file_path}"})
-    try:
-        with open(target, "r", encoding="utf-8") as f:
-            payload = json.load(f)
-        return payload
-    except Exception as e:
-        return JSONResponse(status_code=500, content={"error": str(e)})
+    if not unified_trial_visible(row, _user_has_feature(user, "trials"), _user_has_feature(user, "condensed_trials")):
+        raise HTTPException(status_code=403, detail="Feature 'trials' is not enabled for this account")
+    rec = load_unified_trial(row)
+    if rec is None:
+        return JSONResponse(status_code=404, content={"error": f"Trial file not found: {row.get('path', '')}"})
+    return rec
 
-
-@router.get("/api/condensed-trials")
-async def get_condensed_trials(request: Request, system: str = ""):
-    user = _get_session_user(request)
-    if not user:
-        raise HTTPException(status_code=401, detail="Login required")
-    _require_feature(user, "condensed_trials")
-    idx = load_condensed_trial_index()
-    if system:
-        idx = [c for c in idx if c["system"] == system]
-    return {"trials": idx}
-
-
-@router.get("/api/condensed-trial/{system}/{name}")
-async def get_condensed_trial(request: Request, system: str, name: str):
-    user = _get_session_user(request)
-    if not user:
-        raise HTTPException(status_code=401, detail="Login required")
-    _require_feature(user, "condensed_trials")
-    from urllib.parse import unquote
-    system = unquote(system)
-    name = unquote(name)
-    payload = load_condensed_trial(system, name)
-    if payload is None:
-        return JSONResponse(status_code=404, content={"error": f"Condensed trial not found: {system}/{name}"})
-    return payload
