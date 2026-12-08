@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Changed in the 2025 AHA Resuscitation Guidelines</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>❤️ What Changed in the 2025 AHA Resuscitation Guidelines</h1>
+  <p>Adult advanced life support: the confirmed changes, and the claims in circulation that do not hold up</p>
+  <div class="chips"><span>2025 AHA guidelines</span><span>Chain of Survival</span><span>Cardioversion energy</span><span>Temperature control</span><span>Sotalol removed</span><span>Head-up CPR</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#chain">2 Chain of Survival</a><a href="#shock">3 Shocks</a><a href="#drugs">4 Drugs and access</a><a href="#brady">5 Peri-arrest rhythms</a><a href="#post">6 Post-arrest care</a><a href="#other">7 Other updates</a><a href="#table">8 Summary table</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> The big picture</h2>
+<div class="call pearl"><b>In 30 seconds:</b> The 2025 American Heart Association guidelines (published October 2025) are a refinement of 2020, not a rewrite. For adult advanced life support the changes worth knowing are: <b>a single Chain of Survival for all ages and settings with a recovery link, a first shock of 200 J or more for cardioversion of atrial fibrillation or flutter, sotalol removed from the stable wide-complex tachycardia options, endotracheal drug administration removed, temperature control after arrest redefined (32 to 37.5 °C for at least 36 hours), and advice against head-up CPR outside trials</b>. Several items that circulate in summaries (for example the atropine dose) are not new in 2025.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<ul>
+<li>Part 9 (Adult Advanced Life Support) covers ventricular fibrillation, pulseless ventricular tachycardia, asystole, pulseless electrical activity, and peri-arrest atrial fibrillation or flutter with rapid ventricular response.</li>
+<li>It gives recommendations on defibrillation, cardioversion, airway, drugs, vascular access, double sequential defibrillation, head-up CPR and point-of-care ultrasound, and refines termination-of-resuscitation rules by the scope of the emergency provider.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
+<li>The guideline also asks you to separate <b>causative</b> arrhythmias from <b>secondary</b> ones when deciding what to treat.</li>
+</ul>
+</section>
+
+<section id="chain">
+<h2><span class="num">2</span> One Chain of Survival</h2>
+<ul>
+<li>Earlier chains differed by age and by in-hospital or out-of-hospital setting. The 2025 guidelines use <b>one chain for all cardiac arrests</b>.</li>
+<li>Its links run from recognising the emergency and calling for help, through CPR with compressions and breaths, defibrillation, advanced resuscitation and post-arrest care, to <b>recovery</b> (rehabilitation and survivor support).</li>
+</ul>
+</section>
+
+<section id="shock">
+<h2><span class="num">3</span> Shocks and cardioversion</h2>
+<div class="grid g2">
+<div class="card red"><h4>Cardioversion energy</h4><ul><li>For atrial fibrillation or flutter, a first shock of <b>200 J or more</b> on a biphasic device is preferred over lower energies.</li><li>Use synchronised shocks for tachycardia with a pulse and instability.</li></ul></div>
+<div class="card blue"><h4>Refractory VF or pulseless VT</h4><ul><li>Biphasic defibrillation is preferred over monophasic.</li><li>The guideline does not establish double sequential defibrillation or vector change as routine; both remain a debated rescue approach.</li><li>High-dose epinephrine is not recommended.</li></ul></div>
+<div class="card orange"><h4>Polymorphic VT</h4><ul><li>Treat as unstable: defibrillate without delay.</li></ul></div>
+<div class="card purple"><h4>Mechanical CPR and head-up CPR</h4><ul><li>Routine mechanical CPR devices are not recommended for adults.</li><li>Head-up CPR is advised against outside rigorous trials.</li></ul></div>
+</div>
+</section>
+
+<section id="drugs">
+<h2><span class="num">4</span> Drugs and access</h2>
+<ul>
+<li><b>Route:</b> intravenous access first, intraosseous when intravenous access is delayed. The <b>endotracheal route has been removed</b> because absorption is unreliable and better routes exist.</li>
+<li><b>Epinephrine:</b> every 3 to 5 minutes during CPR; it is given early in non-shockable rhythms. Higher doses are not recommended.</li>
+<li><b>Antiarrhythmics in refractory VF or pulseless VT:</b> amiodarone or lidocaine are options.</li>
+<li><b>Sotalol</b> is no longer among the recommended infusions for stable wide-complex tachycardia: it had no benefit over procainamide or amiodarone and infuses slowly, so procainamide or amiodarone are preferred when expert advice is not immediately available.</li>
+</ul>
+</section>
+
+<section id="brady">
+<h2><span class="num">5</span> Bradycardia and tachycardia with a pulse</h2>
+<ul>
+<li><b>Atropine</b> for symptomatic bradycardia is 1 mg every 3 to 5 minutes (maximum 3 mg). This dose was set in 2020 and carries into 2025; it is not a new change.</li>
+<li>Prompt escalation to pacing or an infusion when atropine fails remains the pattern.</li>
+<li>Stable versus unstable judgement drives the tachycardia pathway; unstable patients get synchronised cardioversion.</li>
+</ul>
+</section>
+
+<section id="post">
+<h2><span class="num">6</span> Post-arrest care</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Temperature control</h4><ul><li>In adults who stay unresponsive to commands after return of circulation, choose a single target between 32 and 37.5 °C and hold it for at least 36 hours.</li><li>The guideline names three strategies: hypothermic, normothermic, and temperature control with fever prevention.</li></ul></div>
+<div class="card blue"><h4>Haemodynamics and oxygen</h4><ul><li>Avoid hypotension; a mean pressure of at least 65 mmHg is the usual goal.</li><li>Avoid both hypoxaemia and hyperoxaemia.</li></ul></div>
+<div class="card orange"><h4>Prognosis</h4><ul><li>Use multimodal neuroprognostication, and avoid early prognostication.</li></ul></div>
+<div class="card green"><h4>Recovery</h4><ul><li>Rehabilitation, mental health and social support start before discharge.</li></ul></div>
+</div>
+</section>
+
+<section id="other">
+<h2><span class="num">7</span> Other points</h2>
+<ul>
+<li><b>Termination of resuscitation:</b> rules are refined by the scope of the emergency provider. End-tidal CO₂ is one data point and should not be the sole reason to stop.</li>
+<li><b>Point-of-care ultrasound</b> may be used by trained providers during CPR provided it does not interrupt compressions.</li>
+<li><b>Opioid-associated arrest:</b> do not delay CPR while considering naloxone.</li>
+<li><b>Training:</b> CPR and defibrillation training is endorsed for children aged 12 years and older.</li>
+<li><b>Team performance:</b> closed-loop communication, real-time CPR feedback and debriefing are emphasised.</li>
+</ul>
+</section>
+
+<section id="table">
+<h2><span class="num">8</span> Summary of confirmed changes</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Domain</th><th>2020</th><th>2025</th></tr>
+<tr><td>Chain of Survival</td><td>Separate chains by age and setting</td><td>One chain for all, with a recovery link</td></tr>
+<tr><td>AF or flutter cardioversion</td><td>Manufacturer-recommended energy</td><td>First shock 200 J or more</td></tr>
+<tr><td>Stable wide-complex tachycardia drugs</td><td>Sotalol listed</td><td>Sotalol removed; procainamide or amiodarone preferred</td></tr>
+<tr><td>Endotracheal drug route</td><td>Mentioned as an alternative</td><td>Removed</td></tr>
+<tr><td>Post-arrest temperature</td><td>Targeted temperature management 32 to 36 °C</td><td>32 to 37.5 °C, at least 36 hours, including fever prevention</td></tr>
+<tr><td>Head-up CPR</td><td>Investigational</td><td>Not recommended outside rigorous trials</td></tr>
+<tr><td>Mechanical CPR devices</td><td>Not routine</td><td>Routine use not recommended</td></tr>
+<tr><td>Termination of resuscitation</td><td>Basic and advanced rules</td><td>Rules refined by provider scope</td></tr>
+</table></div>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Atropine 1 mg.</b> The note lists the doubling of atropine from 0.5 mg to 1 mg as a 2025 change and a high-yield item. This dose change was made in the 2020 update; in 2025 it carries over.</div>
+<div class="call warn"><b>Double sequential defibrillation.</b> The note says DOSE-VF showed "insufficient evidence for routine use". That trial found higher survival to discharge with double sequential defibrillation than with standard defibrillation, which is why commentary disputes the guideline position. The guideline text itself does not make routine use a recommendation.</div>
+<div class="call warn"><b>Items not confirmed.</b> The reversal of "compression-only" advice for lay rescuers, two-thumb-only newborn compressions, the exact universal termination-of-resuscitation rule names, the end-tidal CO₂ wording, tenecteplase being added to the stroke algorithm, pregnancy fetal-monitoring advice and the specific oxygen saturation range could not be matched to the guideline text here and are left out. Read the full Part 9 and Part 7 text for them.</div>
+<div class="call warn"><b>"Valid through 2030"</b> and several percentages and target details in the note's tables were not verified and are omitted.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Cardioversion for AF or flutter: start at 200 J or more.</li>
+<li>One Chain of Survival, with recovery as the last link.</li>
+<li>Sotalol and endotracheal drugs are out.</li>
+<li>After arrest: pick one temperature between 32 and 37.5 °C, and hold at least 36 hours.</li>
+<li>Atropine 1 mg is not new; do not teach it as a 2025 change.</li>
+<li>Use the guideline text itself for exact doses and class of recommendation.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">2025 AHA adult advanced life support guideline (Part 9) via PubMed, and AHA guideline summaries; the full text could not be opened here, so details come from the abstract and secondary summaries. User's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1161/CIR.0000000000001376" target="_blank" rel="noopener noreferrer">Wigginton JG et al. Part 9: Adult advanced life support, 2025 AHA Guidelines for CPR and ECC, Circulation 2025</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>When were the current AHA CPR and ECC guidelines published?</summary><div class="a">October 2025.</div></details>
+<details class="fc"><summary>Nature of the 2025 update?</summary><div class="a">A refinement of 2020, not a rewrite.</div></details>
+<details class="fc"><summary>Chain of Survival in 2025?</summary><div class="a">A single chain for all ages and settings, ending in recovery.</div></details>
+<details class="fc"><summary>First cardioversion energy for AF or flutter?</summary><div class="a">200 J or more (biphasic).</div></details>
+<details class="fc"><summary>Polymorphic VT management?</summary><div class="a">Unstable: defibrillate without delay.</div></details>
+<details class="fc"><summary>Preferred defibrillation waveform?</summary><div class="a">Biphasic over monophasic.</div></details>
+<details class="fc"><summary>High-dose epinephrine?</summary><div class="a">Not recommended.</div></details>
+<details class="fc"><summary>Antiarrhythmic options in refractory VF or pulseless VT?</summary><div class="a">Amiodarone or lidocaine.</div></details>
+<details class="fc"><summary>Which drug was removed from stable wide-complex tachycardia options?</summary><div class="a">Sotalol.</div></details>
+<details class="fc"><summary>Preferred drugs when expert advice is not available?</summary><div class="a">Procainamide or amiodarone.</div></details>
+<details class="fc"><summary>Endotracheal drug route?</summary><div class="a">Removed from the guideline.</div></details>
+<details class="fc"><summary>First-line access during arrest?</summary><div class="a">Intravenous; intraosseous if intravenous access is delayed.</div></details>
+<details class="fc"><summary>Atropine dose for bradycardia?</summary><div class="a">1 mg every 3 to 5 minutes, maximum 3 mg; set in 2020.</div></details>
+<details class="fc"><summary>Post-arrest temperature control 2025?</summary><div class="a">One target between 32 and 37.5 °C held for at least 36 hours.</div></details>
+<details class="fc"><summary>Three temperature strategies named?</summary><div class="a">Hypothermic, normothermic, and fever prevention.</div></details>
+<details class="fc"><summary>Post-arrest blood pressure goal?</summary><div class="a">Avoid hypotension; mean pressure at least 65 mmHg is typical.</div></details>
+<details class="fc"><summary>Head-up CPR?</summary><div class="a">Not recommended outside rigorous trials.</div></details>
+<details class="fc"><summary>Mechanical CPR devices?</summary><div class="a">Routine use not recommended for adults.</div></details>
+<details class="fc"><summary>Double sequential defibrillation?</summary><div class="a">Not established as routine; debated rescue strategy.</div></details>
+<details class="fc"><summary>Termination of resuscitation in 2025?</summary><div class="a">Rules refined by provider scope; end-tidal CO₂ not used alone.</div></details>
+<details class="fc"><summary>POCUS during CPR?</summary><div class="a">Only if it does not interrupt compressions.</div></details>
+<details class="fc"><summary>Opioid-associated arrest?</summary><div class="a">Do not delay CPR for naloxone.</div></details>
+<details class="fc"><summary>Neuroprognostication principle?</summary><div class="a">Multimodal, and not early.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: 2025 AHA Part 9 abstract and guideline summaries, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
