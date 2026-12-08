@@ -59,7 +59,7 @@ flowchart TD
 - `theory_pearls.py` lazily imports `generator` (1,238 lines, pulls OCR/LLM stack) only for `append_pearls_to_json` (`theory_pearls.py:86`).
 - `portal/loaders.py` imports `acumen_core.linking` → `flashcards` → `ocr` → `llm` (heavy chain) on the portal side, lazily inside `load_related_links` / `load_flashcard_decks`.
 - `ingest_watcher.py` calls the other pipelines as **subprocesses**, so their CLI flags (`--file`, `--root`, `--source`, `--llm`, `--force`) are a hidden API. Changing a flag breaks ingest without any import error.
-- `dashboard/modules/theory.py` also spawns `flashcards.py` and `mcq_generator.py` as subprocesses (same hidden API).
+- `dashboard/modules/theory.py` also spawns `flashcard_engine.py` (since 2026-12-08; was `flashcards.py theory`) and `mcq_generator.py` as subprocesses (same hidden API).
 
 ## 2. Data-contract dependencies (the real coupling)
 
@@ -138,7 +138,7 @@ Find the file you are changing → read which features/files you must re-check.
 | `acumen_core/llm.py` signatures | `generator`, `maintainer`, `flashcards.py`, `classify_theory`, `theory_pearls`, `mcq_generator`, `linking`, console regenerate |
 | MCQ schema or `mcq_quality` | `mcq_generator.validate`, `dashboard/modules/mcqs.EDITABLE`, `_mcq_index`, JS MCQ views, 201 seeded questions |
 | Taxonomy (`subtopics.json`, folder names) | notes, flashcard files, MCQ files, pearls `system/subtopic`, `decksFor`, console theory move, cascade, linker |
-| CLI flags of `flashcards.py` / `mcq_generator.py` / `theory_pearls.py` / `classify_theory.py` | `ingest_watcher.run` calls, `dashboard/modules/theory.py` job spawner |
+| CLI flags of `flashcard_engine.py` (`--file --force --llm --gemini --dry-run --audit`) / `flashcards.py` / `mcq_generator.py` / `theory_pearls.py` / `classify_theory.py` | `ingest_watcher.run` calls, `dashboard/modules/theory.py` job spawner |
 | `vercel.json` / import order in `webapp_redefined.py` | production routing, Google OAuth, every route copied into `redefined_ui.app` |
 | KV key names | portal auth/bookmarks/progress, console accounts/mcqs, `scripts/*`, any stored production data (needs migration) |
 | `scripts/unify_trials.py` record/row shape (incl. `status`) or `trials_curation/` ids | `portal/loaders` unified helpers, `/api/trial/{slug}`, `redefined_ui.UNIFIED_ROW_KEYS`, `redefined.js` (`trRow`, `renderTrial`, `visualAbstract`, `forest`, `appliesBlock`, `openRef`, digest), saved `trial:` bookmarks; rerun the converter and commit `output_files/trials/` |

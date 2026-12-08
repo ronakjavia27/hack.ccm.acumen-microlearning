@@ -62,7 +62,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | G-01 | Drop-folder ingest | `python ingest_watcher.py [once\|status]` | `DROP_FOLDER/*.md` and `*.html` (html: contract check + sidecar conversion first; contract error blocks the file) → theory + flashcards + pearls + MCQs + links → one git push | `ingest_ledger.json` (git-ignored) |
 | G-02 | Theory classification | `classify_theory.py --file` (skips `.html`; classifies the sidecar) | flat note → `{System}/{Subtopic}/` + `theory_notes_meta.json` | meta file |
 | G-03 | PDF summaries (Pass 1/1.5/2) | `python generator.py` | `input_pdfs/` → `output_files/{System}/{Type}/*.json`, `sent_summaries.json(.xlsx)`, `pearls.json`, `subtopic_mapping.json`; then auto-links | `sent_summaries.json`, quarantine |
-| G-04 | Flashcards | `python flashcards.py [watch\|theory\|tag\|fronts\|status]` | `flashcards_input/` or theory notes → `output_files/flashcards/` + index | `flashcards_ledger.json` |
+| G-04 | Flashcards (theory notes -> `flashcard_engine.py`: two tiers recall/concept, validated; `flashcards.py` for `flashcards_input/` decks) | `python flashcards.py [watch\|theory\|tag\|fronts\|status]` | `flashcards_input/` or theory notes → `output_files/flashcards/` + index | `flashcards_ledger.json` |
 | G-05 | Theory pearls | `python theory_pearls.py` | theory notes → `pearls.json` | `theory_pearls_ledger.json` |
 | G-06 | MCQ generator | `python mcq_generator.py [status]` | theory notes + guideline summaries → `output_files/mcqs/` | `mcq_ledger.json`; keeps `origin:"seed"` |
 | G-07 | Cross-linker | `python acumen_core/linker.py` | all entities → `related_links.json` | `links_ledger.json`, `linker.lock` |

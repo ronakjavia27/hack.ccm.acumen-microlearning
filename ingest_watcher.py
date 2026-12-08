@@ -10,7 +10,7 @@ is stable, then runs, one file at a time:
                sidecar (acumen_core.html_to_md), and both land together; every later
                step reads the .md, the portal shows the .html.
     2. classify  classify_theory.py  -> Theory MDs/{System}/{Subtopic}/
-    3. flashcards  flashcards.py theory --root "Theory MDs"   (tag + fronts)
+    3. flashcards  flashcard_engine.py --file <rel>   (two-tier cards, validated)
     4. pearls    theory_pearls.py                              -> pearls.json
     5. mcqs      mcq_generator.py                              (auto-published)
     6. link      acumen_core.linker (incremental)

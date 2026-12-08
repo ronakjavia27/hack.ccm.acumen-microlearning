@@ -321,7 +321,7 @@ output_files/Theory MDs/Multisystem/IV Fluids/
 
 flashcard_engine.py
   - Purpose: Flashcards for one theory note, separate from MCQs/pearls. Authored **Q:**/**A:** pairs become cards (no LLM);
-    LLM atomic cards only as fallback; validated before writing. python flashcard_engine.py --file <rel> [--force] | --audit
+    LLM two-tier (recall + concept) whole-note generation as fallback/supplement; validated (bare/thin/duplicate rejected) before writing; --dry-run. python flashcard_engine.py --file <rel> [--force] | --audit
 
 ingest_watcher.py
   - Purpose: Drop-folder pipeline. Watches DROP_FOLDER (.env) for .md theory

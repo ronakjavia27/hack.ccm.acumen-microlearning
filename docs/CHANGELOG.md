@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Flashcard engine: two-tier cards, thin-card gate, console unified
+- **Type:** feature
+- **Features:** G-04, C-05
+- **Summary:** `flashcard_engine.py` now asks the model for two tiers (recall = full-sentence single fact; concept = why/how/when with Mechanism / Key numbers / Action / Pitfall), sends the WHOLE note in sections (was the first 4 x 8k chars, 30 cards) with a target scaled to note length (15-60). The validator rejects bare fronts ("APP target?"), one-word/fragment answers, a question repeated in the answer, `---` dividers, pasted tables and near-duplicate fronts, and requires >= 25% concept cards. Authored `**Q:**/**A:**` pairs are still stored as written (stable ids) but a deck of one-liners also gets LLM concept cards. Cards carry `data.tier`. New `--dry-run` and `--gemini`; `--audit` also lists thin notes. The console Theory "Generate -> flashcards" job now runs `flashcard_engine.py` instead of `flashcards.py theory` (one generator, one set of rules).
+- **Files:** `flashcard_engine.py`, `dashboard/modules/theory.py`, `dashboard/static/js/views/theory.js` (comment), docs
+- **Dependencies checked:** `ingest_watcher.py` (calls `--file/--llm/--force`, unchanged), console `theory.py` job runner (`[X]` in log or non-zero exit = failed, preserved), store layout/`data` free-form (no consumer reads `data.tier`), `load_flashcard_decks`, linker deck entities.
+- **Verification:** validator unit cases; dry-run with a mocked LLM on a real note (authored pairs kept, concept supplement requested, nothing written); `--help`, `--audit`; `import dashboard.modules.theory`. Real LLM output and the end-to-end console job were NOT run (no key; needs approval).
+- **Docs updated:** CHANGELOG, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, AGENTS, FILE_INDEX, CLAUDE.md
+- **Follow-ups:** existing thin cards are untouched until regenerated with `--force` (new ids -> orphans saved cards/SM-2 for those cards). Most thin Dec cards were authored in the note sources (html topic flashcard section), so the topic template should ask for fuller answers.
+
 ## 2026-12-08 — Trials Phase 5: `archive/` kept out of the Vercel bundle
 - **Type:** infra
 - **Features:** X-13, P-13

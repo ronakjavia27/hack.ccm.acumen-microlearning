@@ -83,7 +83,7 @@ async function openNote(row, reload) {
   };
 }
 
-/** Generation panel for selected note ids — runs flashcards.py theory / mcq_generator.py as a background job. */
+/** Generation panel for selected note ids — runs flashcard_engine.py / mcq_generator.py as a background job. */
 function openGenerate(ids) {
   const sh = openSheet({
     title: `Generate from ${ids.length} note${ids.length > 1 ? 's' : ''}`,

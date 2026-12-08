@@ -34,7 +34,7 @@ flowchart LR
     DROP[DROP_FOLDER .md] --> IW[ingest_watcher.py]
     PDF[input_pdfs/] --> GEN[generator.py]
     IW --> CT[classify_theory.py]
-    IW --> FC[flashcards.py theory]
+    IW --> FC[flashcard_engine.py]
     IW --> TP[theory_pearls.py]
     IW --> MG[mcq_generator.py]
     IW --> LK[acumen_core/linker.py]
