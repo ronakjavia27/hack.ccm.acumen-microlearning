@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Interface polish pass (unslop, polish mode)
+- **Type:** refactor
+- **Features:** P-05, P-07, P-08, P-10, P-27 (presentation only)
+- **Summary:** Audit found the interface mostly clean (neutral ramp, one teal accent, no emoji, gradients or glows), so only the findings were fixed: (1) the closed reader panel's shadow bled a grey strip along the right edge of every light screen, shadow now only when open; (2) pills and tile meta ("10 decks 130 cards") were all mono, now sans labels with mono figures; (3) specialty dots reused red for Cardiology, Trauma, Hematology and Sepsis, now one distinct hue per specialty (`_DISTINCT_COLORS`); (4) Today had no single bright element, the activity trace now fills the hero row beside the title and shows as many days as fit; (5) on phones the trace box was narrower than the cards, now full width.
+- **Files:** `portal_static/redefined.css`, `portal_static/redefined.js` (`traceSpan`), `redefined_ui.py` (`_DISTINCT_COLORS`, bootstrap `colors`), `design-system/hack-ccm/MASTER.md`
+- **Dependencies checked:** `color(s)` consumers (tiles, pills, topic map, pearls); legacy `SPEC_COLORS` and the console untouched; no API shape, KV key or id changed; trace behaviour (scroll, day sheet) unchanged.
+- **Verification:** screenshots before and after at 1440 (light, dark) and 390; `ecgtest`, `overflow`, `clicktest`, `pearltest`, `sgtest`, `drawertest`, `savedtest`, `digesttest` pass (the `ecgtest` visible-days check was updated from about 7 to at least 7). Contrast of the new dot colours was judged by eye, not measured.
+- **Docs updated:** this file, FEATURES.md, DEPENDENCY_MAP.md, AGENTS.md, `design-system/hack-ccm/MASTER.md`
+- **Follow-ups:** none
+
 ## 2026-12-08 — Scrollable activity trace with per-day history, cold-start skeleton
 - **Type:** feature
 - **Features:** P-27, P-28 (new); P-05, P-20 (changed)

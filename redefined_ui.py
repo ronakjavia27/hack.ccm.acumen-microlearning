@@ -105,6 +105,46 @@ app.add_middleware(_RevalidateMiddleware)
 MCQ_DIR = os.getenv("MCQ_DIR", os.path.join(legacy.OUTPUT_DIR, "mcqs"))
 PROGRESS_KEY = "progress"
 PROGRESS_LIMITS = {"cards": 20000, "mcq": 20000, "notes": 3000}
+# One hue per specialty (OKLCH L .60, C .13, hues spread by the golden angle) so dots never repeat a colour;
+# the legacy maps reuse red for Cardiology, Trauma, Hematology and Sepsis. Console and legacy views keep their own maps.
+_DISTINCT_COLORS = {
+    "Cardiology": "#C15E50",
+    "Neurology": "#009870",
+    "Pulmonology": "#926ABE",
+    "Nephrology": "#A67700",
+    "Trauma": "#0091B5",
+    "Gastroenterology": "#BC5C80",
+    "Infectious Diseases": "#5C913C",
+    "Hematology": "#6679CD",
+    "Multisystem": "#BC662F",
+    "Hepatology": "#00988E",
+    "Endocrinology": "#A763AA",
+    "Sepsis": "#8F8200",
+    "Immunology": "#1A89C5",
+    "Nutrition": "#C15C63",
+    "Rheumatology": "#2C965D",
+    "Toxicology": "#836FC6",
+    "Oncology": "#B17000",
+    "Surgery": "#0094A8",
+    "Cardiothoracic": "#B55D92",
+    "Vascular": "#728C25",
+    "Obstetrics and Gynecology": "#517FCD",
+    "General": "#6B7280",
+    "Other": "#8B93A1",
+    "Cardiac Arrest & Post-Resuscitation Care": "#C15E50",
+    "Neurological Critical Care": "#009870",
+    "ARDS & Mechanical Ventilation": "#926ABE",
+    "Renal & Electrolytes (AKI, RRT)": "#A67700",
+    "Trauma, Hemorrhage, Coagulopathy & VTE": "#0091B5",
+    "Nutrition, GI & Glycemic Control": "#BC5C80",
+    "Infection & Antibiotic Stewardship": "#5C913C",
+    "Hematology & Transfusion": "#6679CD",
+    "Cardiovascular Critical Care": "#BC662F",
+    "Airway & Procedures": "#00988E",
+    "Sepsis & Septic Shock": "#A763AA",
+    "Sedation, Analgesia & Delirium": "#8F8200",
+    "General ICU & Miscellaneous": "#6B7280"
+}
 ACTIVITY_DAYS = 400
 # Per-day study history (what was done, not only how much). Separate KV key so the
 # progress record and its GET stay small; the SPA fetches one day on demand.
@@ -317,6 +357,7 @@ async def redefined_bootstrap(request: Request):
 
     colors = dict(legacy.SPEC_COLORS)
     colors.update(legacy.ESBICM_SPEC_COLORS)
+    colors.update(_DISTINCT_COLORS)
 
     return {
         "user": {

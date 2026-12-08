@@ -137,8 +137,8 @@ function render(){var v=VIEWS[S.view]?S.view:'today';$('#view').innerHTML=VIEWS[
 /* Study activity drawn as a monitor trace: one QRS-style spike per day, height = items done.
    The strip scrolls back through every stored day (7 visible); each day is a button that opens what was done that day. */
 var TR={sl:null,end:null},TRSTEP=36,DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],HIST_SINCE='2026-12-07';
-function traceSpan(){var first='';for(var k in PR.activity)if((PR.activity[k]||0)>0&&(!first||k<first))first=k;if(!first)return 14;
-  return Math.max(14,Math.min(400,Math.round((new Date(today()+'T00:00:00')-new Date(first+'T00:00:00'))/864e5)+8))}
+function traceSpan(){var first='';for(var k in PR.activity)if((PR.activity[k]||0)>0&&(!first||k<first))first=k;var fit=Math.ceil((($('#view')||{}).clientWidth||360)/TRSTEP)+1;if(!first)return fit;
+  return Math.max(fit,Math.min(400,Math.round((new Date(today()+'T00:00:00')-new Date(first+'T00:00:00'))/864e5)+8))}
 function weekTraceHTML(){var N=traceSpan(),STEP=TRSTEP,W=N*STEP,BASE=48,HALF=18,past='M0 '+BASE,now='',lab='',btn='';
   for(var i=N-1;i>=0;i--){var idx=N-1-i,cx=idx*STEP+HALF,dd=new Date();dd.setDate(dd.getDate()-i);var k=ymd(dd),n=PR.activity[k]||0,h=n?Math.round(8+Math.min(n,40)*0.8):0,seg;
     if(n)seg='L'+(cx-14)+' '+BASE+'Q'+(cx-10)+' '+(BASE-3)+' '+(cx-6)+' '+BASE+'L'+(cx-4)+' '+BASE+'L'+(cx-2)+' '+(BASE+3)+'L'+cx+' '+(BASE-h)+'L'+(cx+2)+' '+(BASE+5)+'L'+(cx+4)+' '+BASE+'Q'+(cx+10)+' '+(BASE-5)+' '+(cx+16)+' '+BASE;
