@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials Phase 5: `archive/` kept out of the Vercel bundle
+- **Type:** infra
+- **Features:** X-13, P-13
+- **Summary:** `.vercelignore` now lists `archive/`, so the raw ESBICM and condensed trial sets (`archive/trials_raw/`, 8.9 MB) are no longer uploaded with the portal. Nothing in the deployed code reads them: only `scripts/unify_trials.py` (itself ignored) uses the raw paths; `acumen_core/config.py` just defines the constants.
+- **Files:** `.vercelignore`
+- **Dependencies checked:** every reference to `TRIALS_RAW_DIR`, `ESBICM_TRIALS_DIR`, `CONDENSED_TRIALS_DIR` and `archive/` (config and converter only); no other directory named `archive` exists, so the pattern cannot hide anything else.
+- **Verification:** with `archive/` moved away: `import webapp_redefined`, bootstrap returns 326 trials, `/api/trial/{active,3mg,waterfall,prevent-2018}` 200, `/api/search` 200; folder restored afterwards. Not tested: an actual Vercel preview deploy (needs this commit pushed; never push `main`).
+- **Docs updated:** CHANGELOG, TRIALS_MERGE_PLAN, PROJECT_STATUS (R19), ARCHITECTURE
+- **Follow-ups:** confirm on a Vercel preview that Trials and the digest load; rollback is removing the `archive/` line.
+
 ## 2026-12-08 — Trials Phase 4: per-record `status`, one visibility rule, `condensed_trials` flag retired
 - **Type:** feature
 - **Features:** P-13, P-14, X-13, P-04, accounts (console)

@@ -41,7 +41,7 @@ One store (`output_files/trials/`), one flag (`trials`), one set of routes, and 
 - Replace the `src`-based rule (`trials` + ESBICM source, or `condensed_trials` + condensed source) with a record-level `status` (`verified` / `reviewed` / `draft`). Show `verified` and `reviewed` to everyone with `trials`; show `draft` only to admins.
 - Retire the `condensed_trials` flag. The flag logic exists in three places (`portal/auth.py`, `redefined_ui._has_feature`, `dashboard/modules/accounts.py`) and must change together; stored per-user values for the old flag become inert.
 
-**Phase 5: shrink the deployment**
+**Phase 5: shrink the deployment (done 2026-12-08 in code; preview deploy check pending)**
 - Add the archived raw directories to `.vercelignore`, drop `esbicm_trials/` and `trials_database_condensed/` from the deploy (about 9 MB), keep `_report.json` and `trials_curation/` out of the bundle as today.
 
 ## Gates and rollback

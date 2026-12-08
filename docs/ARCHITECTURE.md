@@ -95,8 +95,8 @@ Hard rules that exist because of how this is wired:
 | `pearls.json` | `generator.py` (Pass 2), `theory_pearls.py`, console, `maintainer.py` | `load_pearls` | Backfills `system` from `sent_summaries.json`. |
 | `sent_summaries.json` | `generator.py`, `maintainer.py`, console | `load_approved_ledger` → `_articles()` | Article `id` in the bootstrap = **array index**. |
 | `output_files/{System}/{Type}/*.json` | `generator.py` Pass 1 | `/api/summary`, `/api/search`, `/api/redefined/guideline` | `_find_summary_json` falls back to a full `os.walk`. |
-| `archive/trials_raw/esbicm_trials/esbicm_trials_index.json` + per-trial JSON (archived raw input; index `file_path` is relative to `archive/trials_raw/`) | external parser (**script not in repo**) | `scripts/unify_trials.py` only | |
-| `archive/trials_raw/trials_database_condensed/{System}/*.json` (archived raw input) | external condenser (**script not in repo**) | `scripts/unify_trials.py` only | |
+| `archive/trials_raw/esbicm_trials/esbicm_trials_index.json` + per-trial JSON (archived raw input; index `file_path` is relative to `archive/trials_raw/`; not deployed, `.vercelignore`) | external parser (**script not in repo**) | `scripts/unify_trials.py` only | |
+| `archive/trials_raw/trials_database_condensed/{System}/*.json` (archived raw input; not deployed, `.vercelignore`) | external condenser (**script not in repo**) | `scripts/unify_trials.py` only | |
 | `output_files/trials/trials_index.json` + `<area>/<id>.json` (`hackccm.trial/v1`), `_report.json` | `scripts/unify_trials.py` from the two sets above + `trials_curation/*.json` (deterministic, no LLM) | `load_unified_trial_index`, `find_unified_trial`, `load_unified_trial`, bootstrap `trials`, `/api/trial/{slug}` | `_report.json` not deployed |
 | `output_files/related_links.json` | `acumen_core/linker.py` | `load_related_links` (merged with `linking.entity_catalog()`) | Forward+reverse edges merged at load. |
 | `*_ledger.json` | pipelines | not read by the portal | sha256 idempotency state; in `.vercelignore`. |
