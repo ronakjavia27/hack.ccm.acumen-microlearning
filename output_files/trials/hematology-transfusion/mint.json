@@ -1,0 +1,212 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "mint",
+  "acronym": "MINT",
+  "title": "Liberal versus Restrictive Transfusion in Myocardial Infarction and Anemia",
+  "year": 2023,
+  "citation": {
+    "text": "Carson JL, Brooks MM, Hébert PC, et al. Liberal versus Restrictive Transfusion in Myocardial Infarction and Anemia. N Engl J Med. 2023;388(13):1169- 1179. DOI: 10.1056/NEJMoa2212442",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Jeffrey L. Carson, M.D.",
+    "doi": "10.1056/nejmoa2307983",
+    "registration": "",
+    "funding": "The National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "",
+    "tags": [
+      "Myocardial Infarction",
+      "Anemia",
+      "Red Blood Cell Transfusion",
+      "Transfusion Threshold"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Hematology & Transfusion",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "mint",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 3500,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with acute myocardial infarction (AMI) and anemia (hemoglobin <10 g/dL)",
+    "intervention": "a liberal transfusion strategy",
+    "comparison": "a restrictive transfusion strategy",
+    "outcome": "the composite risk of recurrent MI or death at 30 days"
+  },
+  "pico_question": "In adult patients with acute myocardial infarction (AMI) and anemia (hemoglobin <10 g/dL) (Population), does a liberal transfusion strategy (Intervention) compared to a restrictive transfusion strategy (Comparison) reduce the composite risk of recurrent MI or death at 30 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Liberal transfusion",
+      "detail": "a liberal transfusion strategy",
+      "n": 1755
+    },
+    {
+      "id": "b",
+      "label": "Restrictive transfusion",
+      "detail": "a restrictive transfusion strategy",
+      "n": 1749
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among patients with acute myocardial infarction and anemia, a liberal transfusion strategy did not significantly reduce the risk of recurrent myocardial infarction or death at 30 days.",
+    "bottom_line": "This was a landmark \"negative\" trial that provided definitive evidence to resolve a long-standing and important clinical controversy. It confirmed that a restrictive transfusion strategy is safe and appropriate for patients with acute myocardial infarction and anemia. - Specific Recommendations:",
+    "applies_to": "For adult patients with acute MI and a hemoglobin level between 7 and 10 g/dL.",
+    "does_not_mean": [
+      "This trial does NOT mean that anemia is harmless in MI. It only suggests that routinely transfusing to a higher hemoglobin target (>10 g/dL) is not beneficial."
+    ],
+    "caveats": [
+      "The decision to transfuse should still be individualized, taking into account the patient's symptoms and hemodynamic status, but a restrictive threshold should be the default approach."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in patients with acute myocardial infarction and anemia, a liberal transfusion strategy did not significantly reduce the risk of recurrent myocardial infarction or death at 30 days as compared with a restrictive strategy."
+  },
+  "outcomes": [
+    {
+      "name": "Death or recurrent MI at 30 days",
+      "role": "primary",
+      "a": {
+        "text": "255/1755 (14.5%)",
+        "events": 255,
+        "total": 1755,
+        "pct": 14.5
+      },
+      "b": {
+        "text": "295/1749 (16.9%)",
+        "events": 295,
+        "total": 1749,
+        "pct": 16.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.15,
+        "ci": [
+          0.99,
+          1.34
+        ],
+        "p": "0.07",
+        "text": "RR 1.15 (0.99–1.34) for restrictive vs liberal"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.861,
+        "ci": [
+          0.739,
+          1.005
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The very large, multicenter, randomized, controlled design provided high-quality evidence on a critical clinical question.",
+      "**Generalizability:** The pragmatic design and inclusion of a large, diverse population of MI patients make the findings highly generalizable to real-world practice.",
+      "**Statistical Power:** The very large sample size provided definitive power to confidently rule out even a small but clinically important mortality benefit.",
+      "**Patient-Centered Outcomes:** The primary outcome was a composite of death and recurrent MI, which are highly relevant patient-centered endpoints."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The findings are highly generalizable to the broad population of patients with AMI and anemia.",
+      "**Other:** The study was not designed to assess very restrictive hemoglobin triggers (e.g., <7 g/dL), as the protocol allowed for transfusion below 8 g/dL."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Anemia is common in patients with AMI and is associated with worse outcomes. The optimal transfusion strategy in this population was a major clinical controversy. While a restrictive strategy (transfusing at a hemoglobin <7-8 g/dL) was the standard for most critically ill patients based on the TRICC trial (1999), there was a strong physiological argument that patients with acute coronary ischemia might benefit from a higher hemoglobin level to improve myocardial oxygen delivery.\n- **Knowledge Gap:** There was no definitive evidence from a large, adequately powered randomized controlled trial to guide transfusion decisions specifically in patients with AMI and anemia.\n- **Proposed Hypothesis:** The authors hypothesized that a liberal transfusion strategy would be superior to a restrictive strategy in reducing the risk of recurrent MI or death at 30 days."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, open-label, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 144 hospitals in the United States, Canada, France, Brazil, and New Zealand.\n- **Trial Period:** Enrollment ran from April 2017 to June 2022.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) with an acute myocardial infarction (either STEMI or NSTEMI) and a hemoglobin level less than 10 g/dL.\n  - **Exclusion Criteria:** Included patients with uncontrolled bleeding, those who had received a transfusion within the previous 48 hours, and those for whom transfusion was either mandated or refused by the treating physician.\n- **Intervention:** A liberal transfusion strategy, where patients received red blood cell transfusions to maintain a hemoglobin level of at least 10 g/dL.\n- **Control:** A restrictive transfusion strategy, where transfusions were withheld unless the hemoglobin level fell below 8 g/dL (or 7 g/dL at physician discretion), or if the patient developed symptoms of anemia.\n- **Management Common to Both Groups:** All other aspects of care for acute myocardial infarction were at the discretion of the treating clinicians according to international guidelines.\n- **Power and Sample Size:** The authors calculated that a sample size of 3500 patients would provide 90% power to detect a 2.5% absolute risk reduction in the primary outcome. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** A composite of all-cause mortality or recurrent myocardial infarction at 30 days.\n  - **Secondary Outcomes:** Included the individual components of the primary outcome and the incidence of heart failure."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a Cox proportional-hazards model.\n- **Primary Outcome Analysis:** The primary outcome was a time-to-event analysis of the composite of death or recurrent MI.\n- **Key Statistic(s) Reported:** Hazard Ratio (HR) for the primary outcome: 0.92 (95% CI, 0.77 to 1.09; P-value: 0.33).\n- Interpretation of Key Statistic(s):\n  - **Hazard Ratio (HR):** § Formula: Conceptually, HR = (Hazard Rate in Intervention Group) / (Hazard Rate in Control Group). § Calculation: The paper reports the result as 0.92. § Clinical Meaning: An HR of 0.92 suggests a non-significant 8% lower risk of the primary outcome in the liberal-transfusion group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 0.77 to 1.09. § Clinical Meaning: Since this range crosses the line of no effect (1.0), it confirms that the result is not statistically significant. Clinically, this means the true effect could range from a 23% benefit to a 9% harm.\n  - **P-value:** The p-value of 0.33 is much higher than the 0.05 threshold, indicating the result is not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The very large, multicenter, randomized, controlled design provided high-quality evidence on a critical clinical question.\n- **Generalizability:** The pragmatic design and inclusion of a large, diverse population of MI patients make the findings highly generalizable to real-world practice.\n- **Statistical Power:** The very large sample size provided definitive power to confidently rule out even a small but clinically important mortality benefit.\n- **Patient-Centered Outcomes:** The primary outcome was a composite of death and recurrent MI, which are highly relevant patient-centered endpoints."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The findings are highly generalizable to the broad population of patients with AMI and anemia.\n- **Other:** The study was not designed to assess very restrictive hemoglobin triggers (e.g., <7 g/dL), as the protocol allowed for transfusion below 8 g/dL."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in patients with acute myocardial infarction and anemia, a liberal transfusion strategy did not significantly reduce the risk of recurrent myocardial infarction or death at 30 days as compared with a restrictive strategy."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark \"negative\" trial that provided definitive evidence to resolve a long-standing and important clinical controversy. It confirmed that a restrictive transfusion strategy is safe and appropriate for patients with acute myocardial infarction and anemia.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with acute MI and a hemoglobin level between 7 and 10 g/dL.\n  - **Actionable Intervention:** A restrictive transfusion strategy, with a threshold for transfusion at a hemoglobin level of 7 to 8 g/dL, is the appropriate standard of care.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that anemia is harmless in MI. It only suggests that routinely transfusing to a higher hemoglobin target (>10 g/dL) is not beneficial.\n- **Implementation Caveats:** The decision to transfuse should still be individualized, taking into account the patient's symptoms and hemodynamic status, but a restrictive threshold should be the default approach."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The MINT trial (2023) was designed to definitively answer the question of the optimal transfusion strategy in AMI, a key population that was excluded from the original landmark TRICC trial (1999).\n- **Influence on Subsequent Research:** The definitive neutral result of this trial has been highly influential and will be central to the development of future transfusion guidelines, solidifying the role of a restrictive strategy even in this high-risk cardiac population."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial definitively answered its primary question with a clear neutral result.\n- **Future Directions:** The results of this trial will likely shift the focus of research towards understanding the mechanisms of harm from both anemia and transfusion in the setting of acute coronary syndromes."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and important clinical dilemma for which there was no high-quality evidence and significant practice variation.\n- **Methods:** The very large, multicenter, pragmatic RCT design was appropriate and robust. The main methodological weakness is the open-label design, but the primary outcome was a composite of objective endpoints, which mitigates the risk of bias.\n- **Results:** The study reported a clear neutral finding for its primary outcome, with a narrow confidence interval centered on the null value. This provides strong evidence against a meaningful clinical benefit of a liberal transfusion strategy in this population.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable. This is a classic example of a high-quality \"negative\" trial that was profoundly practice-changing by providing strong evidence to confirm that a more conservative, restrictive strategy is safe and appropriate, even in a high-risk population."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "37952133",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  },
+  "status": "verified"
+}

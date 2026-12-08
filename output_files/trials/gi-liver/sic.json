@@ -1,0 +1,210 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "sic",
+  "acronym": "SIC",
+  "title": "A comparison of sucralfate and ranitidine for the prevention of upper gastrointestinal bleeding in patients requiring mechanical ventilation",
+  "year": 1998,
+  "citation": {
+    "text": "Cook D, Guyatt G, Marshall J, et al; for the Canadian Critical Care Trials Group. A comparison of sucralfate and ranitidine for the prevention of upper gastrointestinal bleeding in patients requiring mechanical ventilation. N Engl J Med. 1998;338(12):791-797. doi:10.1056/NEJM199803193381203.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Deborah Cook, M.D., M.Sc.",
+    "doi": "",
+    "registration": "",
+    "funding": "Medical Research Council of Canada."
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Gastroenterology",
+    "subtopic": "",
+    "tags": [
+      "Stress Ulcer Prophylaxis",
+      "Gastrointestinal Bleeding",
+      "Mechanical Ventilation",
+      "Sucralfate"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "General ICU & Miscellaneous",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "sic",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre"
+    ],
+    "n": 1200,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients requiring mechanical ventilation",
+    "intervention": "sucralfate",
+    "comparison": "as effective as the H2-receptor antagonist ranitidine",
+    "outcome": "in preventing clinically important upper gastrointestinal bleeding"
+  },
+  "pico_question": "In adult patients requiring mechanical ventilation (Population), is sucralfate (Intervention) as effective as the H2-receptor antagonist ranitidine (Comparison) in preventing clinically important upper gastrointestinal bleeding (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Ranitidine",
+      "detail": "sucralfate",
+      "n": 596
+    },
+    {
+      "id": "b",
+      "label": "Sucralfate",
+      "detail": "as effective as the H2-receptor antagonist ranitidine",
+      "n": 604
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In this large, randomized trial in a mixed population of critically ill patients, sucralfate was as effective as histamine-2-receptor antagonists for the prevention of clinically important gastrointestinal bleeding.",
+    "bottom_line": "This was a landmark trial in critical care. It demonstrated that sucralfate was a viable alternative to H2-blockers for stress ulcer prophylaxis and, importantly, it refuted the prevailing hypothesis that acid suppression increased the risk of VAP. This finding gave clinicians reassurance about the safety of acid-suppressive therapy, which paved the way for the later adoption of the more potent PPIs. - Specific Recommendations:",
+    "applies_to": "For mechanically ventilated ICU patients at risk for stress ulcer bleeding.",
+    "does_not_mean": [
+      "This trial does not mean that all ICU patients require stress ulcer prophylaxis. It studied a high-risk population (mechanically ventilated patients), and prophylaxis is generally reserved for such patients."
+    ],
+    "caveats": [
+      "Sucralfate administration via nasogastric tube can be cumbersome and may lead to tube occlusion."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"In critically ill patients who require mechanical ventilation, sucralfate and ranitidine are equally effective in preventing clinically important upper gastrointestinal bleeding. There is no evidence that sucralfate is associated with a lower incidence of ventilator-associated pneumonia.\""
+  },
+  "outcomes": [
+    {
+      "name": "Clinically important GI bleeding",
+      "role": "primary",
+      "a": {
+        "text": "10/596",
+        "events": 10,
+        "total": 596,
+        "pct": 1.7
+      },
+      "b": {
+        "text": "23/604",
+        "events": 23,
+        "total": 604,
+        "pct": 3.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.44,
+        "ci": [
+          0.21,
+          0.92
+        ],
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.441,
+        "ci": [
+          0.212,
+          0.918
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized, and blinded design provided high-quality evidence. The use of a clinically important, objective primary endpoint was a major strength.",
+      "**Generalizability:** The inclusion of a large number of diverse ICUs increases the external validity of the findings.",
+      "**Methodological Rigor:** The elaborate blinding procedure, involving both IV and NG placebos for each group, was a key strength that minimized bias."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** No major limitations to internal validity.",
+      "**External Validity (Generalizability):** The trial was conducted before the widespread use of proton-pump inhibitors (PPIs), which are now the most common agents for stress ulcer prophylaxis. Therefore, the results do not directly inform the choice between sucralfate and PPIs.",
+      "**Other:** The overall rate of bleeding was lower than anticipated, which can make it harder to detect a true difference between treatments."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Critically ill, mechanically ventilated patients are at risk for stress-related mucosal damage and gastrointestinal (GI) bleeding. Prophylaxis with agents that either neutralize gastric acid (antacids), block its production (H2-receptor antagonists), or provide a mucosal barrier (sucralfate) was common practice.\n- **Knowledge Gap:** While H2-receptor antagonists were effective at preventing bleeding, there was a concern that by raising gastric pH, they could promote bacterial overgrowth and increase the risk of ventilator-associated pneumonia (VAP). Sucralfate, which does not alter gastric pH, was a potential alternative that might be safer. A large, rigorous trial was needed to compare the two strategies.\n- **Proposed Hypothesis:** The authors hypothesized that sucralfate would be as effective as ranitidine in preventing clinically important GI bleeding but would be associated with a lower rate of VAP."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, randomized, blinded, controlled trial.\n- **Setting:** 29 intensive care units (ICUs) in Canada.\n- **Trial Period:** Enrollment from October 1990 to March 1996.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) who were expected to require mechanical ventilation for at least 48 hours.\n  - **Exclusion Criteria:** Active GI bleeding on admission, contraindications to either study drug, or receiving therapeutic anticoagulation.\n- **Intervention:** Sucralfate slurry, 1 g administered via nasogastric tube every 6 hours.\n- **Control:** Ranitidine, 50 mg intravenously every 8 hours.\n- **Management Common to Both Groups:** Blinding was maintained by preparing both the active drug and a placebo in identical syringes for both nasogastric and intravenous administration. All other aspects of ICU care were at the discretion of the treating team.\n- **Power and Sample Size:** The trial was powered to detect a 2.5 percentage point difference in the rate of clinically important bleeding, requiring approximately 1200 patients.\n- Outcomes:\n  - **Primary Outcome:** Clinically important GI bleeding (defined as overt bleeding with hemodynamic instability, a drop in hemoglobin, or the need for transfusion).\n  - **Secondary Outcomes:** Ventilator-associated pneumonia, ICU length of stay, and ICU mortality."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The proportion of patients with clinically important GI bleeding was compared between the two groups.\n- Key Statistic(s) Reported:\n  - **GI Bleeding:** Relative Risk (RR) 0.92 (95% CI, 0.42 to 2.03).\n  - **VAP:** RR 1.18 (95% CI, 0.92 to 1.51).\n- Interpretation of Key Statistic(s):\n  - **Confidence Interval (CI):** For both the primary outcome (bleeding) and the key secondary outcome (VAP), the 95% confidence interval widely crosses 1.0, indicating no statistically significant difference between sucralfate and ranitidine.\n- **Clinical Impact Measures:** Not applicable as no significant difference was shown between the two active treatments.\n- **Subgroup Analyses:** No significant interactions were found in pre-specified subgroup analyses."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized, and blinded design provided high-quality evidence. The use of a clinically important, objective primary endpoint was a major strength.\n- **Generalizability:** The inclusion of a large number of diverse ICUs increases the external validity of the findings.\n- **Methodological Rigor:** The elaborate blinding procedure, involving both IV and NG placebos for each group, was a key strength that minimized bias."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** No major limitations to internal validity.\n- **External Validity (Generalizability):** The trial was conducted before the widespread use of proton-pump inhibitors (PPIs), which are now the most common agents for stress ulcer prophylaxis. Therefore, the results do not directly inform the choice between sucralfate and PPIs.\n- **Other:** The overall rate of bleeding was lower than anticipated, which can make it harder to detect a true difference between treatments."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"In critically ill patients who require mechanical ventilation, sucralfate and ranitidine are equally effective in preventing clinically important upper gastrointestinal bleeding. There is no evidence that sucralfate is associated with a lower incidence of ventilator-associated pneumonia.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark trial in critical care. It demonstrated that sucralfate was a viable alternative to H2-blockers for stress ulcer prophylaxis and, importantly, it refuted the prevailing hypothesis that acid suppression increased the risk of VAP. This finding gave clinicians reassurance about the safety of acid-suppressive therapy, which paved the way for the later adoption of the more potent PPIs.\n- Specific Recommendations:\n  - **Patient Selection:** For mechanically ventilated ICU patients at risk for stress ulcer bleeding.\n  - **Actionable Intervention:** Both sucralfate and H2-receptor antagonists are effective options for preventing clinically important GI bleeding.\n  - **Expected Benefit:** Both agents effectively reduce the risk of bleeding.\n- **What This Trial Does NOT Mean:** This trial does not mean that all ICU patients require stress ulcer prophylaxis. It studied a high-risk population (mechanically ventilated patients), and prophylaxis is generally reserved for such patients.\n- **Implementation Caveats:** Sucralfate administration via nasogastric tube can be cumbersome and may lead to tube occlusion."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** This trial was designed to resolve the clinical uncertainty created by previous, smaller studies and meta-analyses that had suggested a link between acid suppression and VAP.\n- **Influence on Subsequent Research:** By demonstrating the safety of acid suppression with regard to VAP, this trial set the stage for subsequent studies comparing H2-blockers to the more potent PPIs. The PULP-V trial (2020) later compared PPIs to placebo and questioned the need for routine prophylaxis in a modern ICU setting."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The main unresolved question following this trial was whether the more potent acid suppression of PPIs offered a benefit over H2-blockers.\n- **Future Directions:** Research in this area has evolved to question which patients benefit from prophylaxis at all, given the low baseline rates of bleeding in modern ICU care, and to compare PPIs against H2-blockers or placebo."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was highly relevant, addressing a choice between two standard-of-care prophylactic strategies and testing a major safety hypothesis (the VAP link).\n- **Methods:** The study's design was exceptionally rigorous for its time, with a large sample size, multicenter recruitment, and robust blinding. The primary endpoint was clinically meaningful and well-defined.\n- **Results:** The trial showed a clear equivalence between sucralfate and ranitidine for preventing GI bleeding and, importantly, a null result for the VAP outcome, effectively refuting the hypothesis that acid suppression was harmful.\n- **Conclusions and Applicability:** The authors' conclusions are strongly supported by the data. The results were highly applicable at the time and fundamentally shifted the debate around stress ulcer prophylaxis, reassuring clinicians about the safety of acid suppression and influencing practice for decades."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+  },
+  "status": "reviewed"
+}

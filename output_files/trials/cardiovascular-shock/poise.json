@@ -1,0 +1,218 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "poise",
+  "acronym": "POISE",
+  "title": "Effects of extended-release metoprolol succinate in patients undergoing non-cardiac surgery (POISE trial): a randomised controlled trial",
+  "year": 2008,
+  "citation": {
+    "text": "POISE Study Group. Effects of extended-release metoprolol succinate in patients undergoing non-cardiac surgery (POISE trial): a randomised controlled trial. Lancet. 2008;371(9627):1839-1847. DOI: 10.1016/S0140-6736(08)60601-7",
+    "journal": "The Lancet",
+    "first_author": "The POISE Study Group",
+    "doi": "10.1016/s0140-6736(08)60601-7",
+    "registration": "",
+    "funding": "Canadian Institutes of Health Research; and others."
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Venous Thromboembolism (VTE)",
+    "tags": [
+      "Perioperative Care",
+      "Beta-Blockers",
+      "Metoprolol",
+      "Myocardial Infarction",
+      "Noncardiac"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Trauma, Hemorrhage, Coagulopathy & VTE",
+        "Venous Thromboembolism (VTE)"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "poise",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "placebo-controlled"
+    ],
+    "n": 8000,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients undergoing noncardiac surgery who are at risk for atherosclerotic disease",
+    "intervention": "a strategy of perioperative extended-release metoprolol",
+    "comparison": "placebo",
+    "outcome": "the composite risk of cardiovascular death, nonfatal myocardial infarction, and nonfatal cardiac arrest at 30 days"
+  },
+  "pico_question": "In adult patients undergoing noncardiac surgery who are at risk for atherosclerotic disease (Population), does a strategy of perioperative extended-release metoprolol (Intervention) compared to placebo (Comparison) reduce the composite risk of cardiovascular death, nonfatal myocardial infarction, and nonfatal cardiac arrest at 30 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Metoprolol",
+      "detail": "a strategy of perioperative extended-release metoprolol",
+      "n": 4174
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 4177
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "In patients undergoing non-cardiac surgery, metoprolol succinate extended-release was associated with a reduced risk of myocardial infarction but an increased risk of death and stroke.",
+    "bottom_line": "This was a profoundly practice-changing trial. It provided definitive evidence that the routine, protocolized use of high-dose, fixed-regimen beta-blockers in the perioperative period is harmful and should be avoided. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult patients at risk for cardiovascular complications undergoing noncardiac surgery.",
+    "does_not_mean": [
+      "This trial does NOT mean that beta-blockers have no role in the perioperative period. It only argues against a \"one-size-fits-all,\" fixed-dose initiation strategy. Continuing a patient's chronic beta-blocker therapy is still recommended."
+    ],
+    "caveats": [
+      "The key takeaway is the critical importance of avoiding hypotension and bradycardia in the perioperative period. If beta-blockers are to be initiated, they should be started well before surgery and carefully titrated to the patient's hemodynamic response."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in patients undergoing noncardiac surgery, a perioperative regimen of extended-release metoprolol reduced the risk of myocardial infarction but increased the risk of death and stroke."
+  },
+  "outcomes": [
+    {
+      "name": "CV death, MI or cardiac arrest at 30 days",
+      "role": "primary",
+      "a": {
+        "text": "244/4174",
+        "events": 244,
+        "total": 4174,
+        "pct": 5.8
+      },
+      "b": {
+        "text": "290/4177",
+        "events": 290,
+        "total": 4177,
+        "pct": 6.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.84,
+        "ci": [
+          0.7,
+          0.99
+        ],
+        "p": "0.04",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.842,
+        "ci": [
+          0.714,
+          0.993
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The very large, multicenter, randomized, double-blind, placebo-controlled design is the gold standard and provided a massive amount of high-quality data.",
+      "**Generalizability:** The pragmatic design and inclusion of a very large, global population of patients make the findings highly generalizable.",
+      "**Statistical Power:** The enormous sample size provided definitive power to detect even small but clinically important differences in outcomes.",
+      "**Patient-Centered Outcomes:** The study focused on the most important patient-centered outcomes: death, MI, and stroke."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a very low risk of bias.",
+      "**External Validity (Generalizability):** The findings are highly generalizable to the broad population of at-risk patients undergoing noncardiac surgery.",
+      "**Other:** The \"fixed-dose\" regimen, without titration to hemodynamic response, is a key point of discussion and may have contributed to the increased rates of hypotension and bradycardia."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Myocardial infarction is a leading cause of death after noncardiac surgery. The stress of surgery causes a catecholamine surge, leading to tachycardia and hypertension, which increase myocardial oxygen demand. Beta-blockers, by controlling heart rate and blood pressure, were thought to be a promising prophylactic strategy.\n- **Knowledge Gap:** Previous trials on perioperative beta-blockade were small, often single-center, and had produced conflicting results. A large, definitive, multicenter trial was needed to clarify the true risk-benefit balance of this common practice.\n- **Proposed Hypothesis:** The authors hypothesized that perioperative metoprolol would be superior to placebo in reducing the risk of major cardiovascular events."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A very large, international, multicenter, prospective, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 190 hospitals in 23 countries.\n- **Trial Period:** Enrollment ran from July 2000 to July 2007.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥45 years) undergoing noncardiac surgery who were at risk for cardiovascular complications (e.g., known coronary artery disease, peripheral vascular disease, history of stroke, or major surgery).\n  - **Exclusion Criteria:** Included patients already taking a beta-blocker, those with a heart rate <50 bpm, or systolic blood pressure <100 mm Hg.\n- **Intervention:** Patients received extended-release metoprolol succinate (100 mg) 2- 4 hours before surgery, another 100 mg within 6 hours after surgery, and then 200 mg daily for 30 days.\n- **Control:** Patients received a matching placebo on the same schedule.\n- **Management Common to Both Groups:** All other aspects of perioperative care were at the discretion of the treating clinicians.\n- **Power and Sample Size:** The authors calculated that a sample size of 8000 patients would provide 90% power to detect a 25% relative risk reduction in the primary outcome. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** A composite of cardiovascular death, nonfatal myocardial infarction, and nonfatal cardiac arrest at 30 days.\n  - **Secondary Outcomes:** Included all-cause mortality, stroke, and the incidence of clinically significant hypotension and bradycardia."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 8351 patients were randomized (4174 to metoprolol and 4177 to placebo). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** The primary composite outcome occurred in a significantly lower proportion of patients in the metoprolol group: 244 of 4174 patients (5.8%) in the metoprolol group met the primary endpoint, compared with 290 of 4177 patients (6.9%) in the placebo group (p=0.04).\n- **Secondary Outcomes:** The benefit was driven by a significant reduction in nonfatal myocardial infarction. However, all-cause mortality was significantly higher in the metoprolol group (3.1% vs. 2.3%; p=0.03). The risk of stroke was also significantly higher in the metoprolol group (1.0% vs. 0.5%; p=0.005).\n- **Adverse Events:** The incidence of clinically significant hypotension and bradycardia was significantly higher in the metoprolol group."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a Cox proportional-hazards model.\n- **Primary Outcome Analysis:** The primary outcome was a time-to-event analysis of the composite endpoint.\n- **Key Statistic(s) Reported:** Hazard Ratio (HR) for the primary outcome: 0.84 (95% CI, 0.70 to 0.99; P-value: 0.04).\n- Interpretation of Key Statistic(s):\n  - **Hazard Ratio (HR):** § Formula: Conceptually, HR = (Hazard Rate in Intervention Group) / (Hazard Rate in Control Group). § Calculation: The paper reports the result as 0.84. § Clinical Meaning: The HR of 0.84 means that patients in the metoprolol group had a 16% lower risk of the primary composite outcome at any given time point compared to the placebo group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 0.70 to 0.99. § Clinical Meaning: Since this entire range is below the line of no effect (1.0), it confirms that the result is statistically significant.\n  - **P-value:** The p-value of 0.04 is below the 0.05 threshold, indicating the result is statistically significant (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures (for mortality):\n  - **Absolute Risk Increase (ARI):** § Formula: ARI = (Risk in Intervention Group) - (Risk in Control Group) § Calculation: ARI = 3.1% - 2.3% = 0.8%. § Clinical Meaning: For every 1000 patients treated with this metoprolol regimen, about 8 additional deaths occurred.\n  - **Number Needed to Harm (NNH):** § Formula: NNH = 1 / ARI § Calculation: NNH = 1 / 0.008 = 125. § Clinical Meaning: You would need to treat 125 patients with this metoprolol regimen to cause one additional death.\n- **Subgroup Analyses:** The risks of death and stroke were consistent across subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The very large, multicenter, randomized, double-blind, placebo-controlled design is the gold standard and provided a massive amount of high-quality data.\n- **Generalizability:** The pragmatic design and inclusion of a very large, global population of patients make the findings highly generalizable.\n- **Statistical Power:** The enormous sample size provided definitive power to detect even small but clinically important differences in outcomes.\n- **Patient-Centered Outcomes:** The study focused on the most important patient-centered outcomes: death, MI, and stroke."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a very low risk of bias.\n- **External Validity (Generalizability):** The findings are highly generalizable to the broad population of at-risk patients undergoing noncardiac surgery.\n- **Other:** The \"fixed-dose\" regimen, without titration to hemodynamic response, is a key point of discussion and may have contributed to the increased rates of hypotension and bradycardia."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in patients undergoing noncardiac surgery, a perioperative regimen of extended-release metoprolol reduced the risk of myocardial infarction but increased the risk of death and stroke."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a profoundly practice-changing trial. It provided definitive evidence that the routine, protocolized use of high-dose, fixed-regimen beta-blockers in the perioperative period is harmful and should be avoided.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult patients at risk for cardiovascular complications undergoing noncardiac surgery.\n  - **Actionable Intervention:** Do not initiate a fixed, high-dose beta-blocker regimen immediately before surgery.\n  - **Expected Benefit:** Avoiding this therapy prevents one additional death for every 125 patients treated.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that beta-blockers have no role in the perioperative period. It only argues against a \"one-size-fits-all,\" fixed-dose initiation strategy. Continuing a patient's chronic beta-blocker therapy is still recommended.\n- **Implementation Caveats:** The key takeaway is the critical importance of avoiding hypotension and bradycardia in the perioperative period. If beta-blockers are to be initiated, they should be started well before surgery and carefully titrated to the patient's hemodynamic response."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The POISE trial (2008) was designed to provide a definitive answer to a question that had been explored in many smaller, conflicting studies.\n- **Influence on Subsequent Research:** The definitive finding of harm in this trial has been highly influential in shaping all subsequent international anesthesiology and cardiology guidelines, which now strongly recommend against the routine initiation of beta-blockers immediately before surgery."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The optimal strategy for initiating and titrating beta-blockers in the days or weeks before noncardiac surgery remains an area of investigation.\n- **Future Directions:** The results of this trial have shifted the focus of research towards other strategies for reducing perioperative cardiac risk, such as preoperative risk stratification and the management of other risk factors."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, testing a very common and physiologically plausible intervention to reduce a major cause of postoperative morbidity and mortality.\n- **Methods:** The very large, multicenter, double-blind RCT design was of the highest quality and was essential for providing a definitive answer. The pragmatic design ensured high external validity.\n- **Results:** The study reported a complex primary outcome, with a benefit in one component (MI) but a significant increase in harm for others (death and stroke). The finding of a significant increase in overall mortality (NNH of 125) is the most critical result.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The trial is a landmark in perioperative medicine and a classic example of how a therapy can have a beneficial effect on a surrogate or component endpoint (MI) but still cause an overall increase in patient-centered harm (death). Its findings are broadly applicable and have become a cornerstone of modern perioperative care."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

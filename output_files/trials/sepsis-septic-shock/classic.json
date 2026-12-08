@@ -1,0 +1,389 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "classic",
+  "acronym": "CLASSIC",
+  "title": "Restriction of Intravenous Fluid in ICU Patients with Septic Shock",
+  "year": 2022,
+  "citation": {
+    "text": "Meyhoff TS, Hjortrup PB, Wetterslev J, et al. Restriction of Intravenous Fluid in ICU Patients with Septic Shock. N Engl J Med. 2022;386(26):2459-2470.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Theis S. Meyhoff, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa2202707",
+    "registration": "NCT03452839",
+    "funding": "The Novo Nordisk Foundation and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Fluid Resuscitation & Management",
+    "tags": [
+      "septic shock",
+      "fluid resuscitation",
+      "restrictive fluid",
+      "intravenous fluids",
+      "ICU"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Resuscitation & Hemodynamic Targets"
+      ],
+      "condensed": [
+        "Circulatory",
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "classic",
+    "esbicm_aliases": [
+      "waterfall"
+    ],
+    "condensed": [
+      "Circulatory/CLASSIC",
+      "Sepsis/CLASSIC"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 1554,
+    "evidence_level": "High-quality RCT",
+    "setting": "31 ICUs (predominantly Scandinavia; also Switzerland, Italy, Czech Republic, United Kingdom, Belgium).",
+    "follow_up": "Primary follow-up to day 90; longer-term outcomes prespecified and reported separately."
+  },
+  "pico": {
+    "population": "Adult ICU patients with septic shock who had received ≥1 L IV fluid within 24 hours and shock onset within 12 hours",
+    "intervention": "Restrictive IV fluid strategy during ICU stay (fluids only if specific hypoperfusion criteria met: lactate ≥4 mmol/L, MAP <50 mmHg, mottling score >2, or urine output <0.1 mL/kg/h for ≥2 hours)",
+    "comparison": "Standard IV fluid therapy (no protocol upper limits, fluids given for any clinical indication)",
+    "outcome": "90-day all-cause mortality"
+  },
+  "pico_question": "In adult patients with septic shock in the ICU (Population), does a restrictive intravenous fluid strategy (Intervention) compared to a standard, more liberal fluid strategy (Comparison) reduce 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Restrictive fluids",
+      "detail": "Restrictive IV fluid strategy during ICU stay (fluids only if specific hypoperfusion criteria met: lactate ≥4 mmol/L, MAP <50 mmHg, mottling score >2, or urine output <0.1 mL/kg/h for ≥2 hours)",
+      "n": 764
+    },
+    {
+      "id": "b",
+      "label": "Standard fluids",
+      "detail": "Standard IV fluid therapy (no protocol upper limits, fluids given for any clinical indication)",
+      "n": 781
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In ICU patients with septic shock after initial resuscitation, a restrictive IV fluid strategy did not reduce 90-day mortality compared with standard fluid therapy (42.3% vs 42.1%; RR 1.00, 95% CI 0.89-1.13).",
+    "bottom_line": "This trial does not support a mortality benefit from restrictive IV fluid strategy in ICU septic shock after initial resuscitation, but it demonstrates safety of fluid restriction and supports fluid stewardship.",
+    "applies_to": "Adult ICU patients with septic shock who have received initial fluid resuscitation and are in a high-resource setting with close monitoring.",
+    "does_not_mean": [
+      "It does not mean that early aggressive fluid resuscitation in the ED is harmful or that all fluids should be withheld; it specifically addresses ongoing fluid management after initial resuscitation."
+    ],
+    "caveats": [
+      "Fluid restriction should be guided by explicit hypoperfusion criteria as used in the trial",
+      "Close monitoring for hypoperfusion is essential",
+      "The trial does not address the choice of crystalloid type",
+      "Protocol violations were common, indicating that strict adherence may be challenging in practice"
+    ],
+    "takeaway": "In ICU septic shock after initial resuscitation, a restrictive IV fluid strategy is safe but does not reduce mortality; fluid stewardship is supported.",
+    "authors_conclusion": "In established ICU septic shock after initial resuscitation, a restrictive IV fluid strategy (using explicit hypoperfusion triggers) achieved lower IV fluid volumes without increasing mortality or major safety events at 90 days, supporting safety of 'less fluid' approaches in appropriately monitored ICUs."
+  },
+  "outcomes": [
+    {
+      "name": "Death by day 90",
+      "role": "primary",
+      "a": {
+        "events": 323,
+        "total": 764,
+        "text": "323/764 (42.3%)",
+        "pct": 42.3
+      },
+      "b": {
+        "events": 329,
+        "total": 781,
+        "text": "329/781 (42.1%)",
+        "pct": 42.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.1,
+        "ci": [
+          -4.7,
+          4.9
+        ],
+        "p": "0.96",
+        "text": "Adjusted absolute difference 0.1 pp (−4.7 to 4.9)"
+      },
+      "note": "Adjusted absolute difference 0.1 percentage points; 95% CI −4.7 to 4.9.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.004,
+        "ci": [
+          0.893,
+          1.128
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events (composite, ICU)",
+      "role": "safety",
+      "a": {
+        "events": 221,
+        "total": 751,
+        "text": "221/751 (29.4%)",
+        "pct": 29.4
+      },
+      "b": {
+        "events": 238,
+        "total": 772,
+        "text": "238/772 (30.8%)",
+        "pct": 30.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.7,
+        "ci": [
+          -7.7,
+          4.3
+        ],
+        "p": "",
+        "text": "Adjusted absolute difference −1.7 pp (99% CI −7.7 to 4.3)"
+      },
+      "note": "Adjusted absolute difference −1.7 percentage points; 99% CI −7.7 to 4.3.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.955,
+        "ci": [
+          0.819,
+          1.112
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse reactions (after IV crystalloids)",
+      "role": "safety",
+      "a": {
+        "events": 31,
+        "total": 755,
+        "text": "31/755 (4.1%)",
+        "pct": 4.1
+      },
+      "b": {
+        "events": 32,
+        "total": 776,
+        "text": "32/776 (4.1%)",
+        "pct": 4.1
+      },
+      "effect": {
+        "measure": "adjusted RR",
+        "value": 0.99,
+        "ci": [
+          0.5,
+          1.93
+        ],
+        "p": "0.95",
+        "text": "adjusted RR 0.99 0.50 to 1.93"
+      },
+      "note": "Adjusted absolute difference −0.1 percentage points; 99% CI −2.8 to 2.6.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.996,
+        "ci": [
+          0.614,
+          1.615
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days alive without life support (to day 90)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 77 (IQR 1 to 87)"
+      },
+      "b": {
+        "text": "Median 77 (IQR 1 to 87)"
+      },
+      "effect": {
+        "measure": "adjusted difference",
+        "value": 0.0,
+        "ci": [
+          -11.0,
+          11.0
+        ],
+        "p": "0.84",
+        "text": "adjusted difference 0 days −11 to 11"
+      },
+      "note": "Analysed with van Elteren test (site-adjusted).",
+      "plot": null
+    },
+    {
+      "name": "Days alive and out of hospital (to day 90)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 21 (IQR 0 to 69)"
+      },
+      "b": {
+        "text": "Median 33 (IQR 0 to 70)"
+      },
+      "effect": {
+        "measure": "adjusted difference",
+        "value": -12.0,
+        "ci": [
+          -30.0,
+          6.0
+        ],
+        "p": "0.84",
+        "text": "adjusted difference −12 days −30 to 6"
+      },
+      "note": "Interpreted cautiously given skew and competing risks.",
+      "plot": null
+    },
+    {
+      "name": "Cumulative IV fluids in ICU (excluding fluids with medication/nutrition)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 1798 mL"
+      },
+      "b": {
+        "text": "Median 3811 mL"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2013.0,
+        "ci": null,
+        "p": "",
+        "text": "difference −2013 mL"
+      },
+      "note": "Protocol achieved separation in resuscitation-type IV fluids.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "CLASSIC is a well-conducted, large RCT with near-complete follow-up and robust statistical methods, but open-label design and protocol non-adherence may have biased results toward the null, limiting confidence in excluding moderate effects.",
+    "internal_validity": "Strong overall: robust randomisation/allocation procedures and near-complete follow-up support unbiased estimation, though open-label delivery and notable protocol violations/discontinuations plausibly attenuated separation and could bias effects towards the null.",
+    "external_validity": "Good for adult ICU septic shock in high-resource settings after initial resuscitation; limited for early sepsis management in the ED/prehospital phase and for settings where fluid restriction may be constrained by limited vasoactive support or monitoring.",
+    "strengths": [
+      "Large, international, pragmatic ICU trial",
+      "Objective primary endpoint with near-complete ascertainment",
+      "Prespecified protocol and statistical approach",
+      "Clinically meaningful separation in IV fluid exposure",
+      "Rigorous multiplicity handling for secondary outcomes"
+    ],
+    "limitations": [
+      "Open-label delivery with potential co-intervention and contamination",
+      "Protocol violations/discontinuations were common enough to dilute effects",
+      "Intervention tested 'late restrictive' ICU strategy rather than initial resuscitation",
+      "Net fluid balance separation was modest relative to total fluid exposure, potentially limiting biological effect size"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CLOVERS",
+        "relation": "Also found no mortality difference between early restrictive vs liberal fluid strategies in ED sepsis-induced hypotension, reinforcing that more fluid is not clearly beneficial across phases of sepsis care, though timing/setting differ from CLASSIC.",
+        "id": "clovers"
+      }
+    ],
+    "unresolved": [
+      "Optimal early ED fluid bolus volume and timing of vasopressors versus fluids remain unresolved.",
+      "Whether a more aggressive fluid restriction (or earlier initiation) could yield benefit is unknown.",
+      "The role of fluid restriction in lower-resource settings is uncertain.",
+      "The impact of fluid type (balanced crystalloids vs saline) in conjunction with restrictive strategy needs further study."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1554",
+      "90-day mortality: 42.3% vs 42.1% (RR 1.00, 95% CI 0.89-1.13)",
+      "ICU IV fluids (excluding meds/nutrition): 1798 mL vs 3811 mL (difference −2013 mL)",
+      "Protocol violations: 21.5% vs 13.0%"
+    ],
+    "takeaway": "In ICU septic shock after initial resuscitation, a restrictive IV fluid strategy is safe but does not reduce mortality; fluid stewardship is supported."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Intravenous crystalloids are foundational in septic shock resuscitation, but observational data associate higher cumulative fluid exposure with worse outcomes. International guidance promotes early fixed-volume resuscitation (e.g., 30 mL/kg) but acknowledges low-certainty evidence.\n\n**Gap.** High-quality randomised evidence testing a restrictive vs usual-care IV fluid strategy in established ICU septic shock (after initial resuscitation) was limited.\n\n**Hypothesis.** In adult ICU patients with septic shock who had already received initial resuscitation (≥1 L IV fluid), a protocolised restrictive IV fluid strategy would reduce 90-day all-cause mortality compared with standard IV fluid therapy."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, international, multicentre, randomised, parallel-group, open-label trial with concealed allocation and prespecified analyses.\n\n**Setting:** 31 ICUs (predominantly Scandinavia; also Switzerland, Italy, Czech Republic, United Kingdom, Belgium).\n\n**Inclusion**\n- Adults (≥18 years) with septic shock\n- Received ≥1 L IV fluid within 24 hours\n- Onset of shock within 12 hours before screening\n- Planned ICU admission or already in ICU\n\n**Exclusion**\n- Conditions mandating specific fluid strategies or expected large obligatory fluid loads (e.g., major haemorrhage, burns)\n- Other clinician-determined contraindications to trial strategy\n\n**Intervention:** Restrictive IV fluid therapy during ICU stay (max 90 days) aiming to avoid IV crystalloid unless clinically indicated. IV fluids permitted if ≥1 predefined criterion met: plasma lactate ≥4 mmol/L; MAP <50 mmHg; mottling score >2; urine output <0.1 mL/kg/h for ≥2 consecutive hours.\n\n**Comparison:** Standard IV fluid therapy (no protocol upper limits), reflecting usual care. IV fluids could be given for any clinical indication.\n\n**Blinding:** Open-label (clinicians and bedside staff not blinded); outcomes largely objective.\n\n**Sample size & power:** 1554 patients required to detect a 7-percentage-point absolute mortality reduction (from 45% to 38%) with 80% power at two-sided 5% significance level.\n\n**Primary outcome:** Death by day 90.\n\n**Secondary outcomes**\n- Serious adverse events (composite, ICU)\n- Serious adverse reactions (after IV crystalloids)\n- Days alive without life support (to day 90)\n- Days alive and out of hospital (to day 90)\n- Cumulative IV fluids in ICU (excluding fluids with medication/nutrition)\n\n**Follow-up:** Primary follow-up to day 90; longer-term outcomes prespecified and reported separately."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Mortality was identical: 42.3% vs 42.1% (adjusted RR 1.00, 95% CI 0.89-1.13, P=0.96).\n- Restrictive strategy reduced ICU IV fluids (excluding medication/nutrition) by a median of 2013 mL (1798 vs 3811 mL).\n- No significant differences in serious adverse events, serious adverse reactions, or days alive without life support.\n- Protocol violations were more common in the restrictive group (21.5% vs 13.0%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Respiratory support at baseline | Not reported | Not reported | Not reported | Not reported | Not reported | 0.03 | Did not meet prespecified threshold of P<0.01; hypothesis-generating. Detailed outcome data not provided. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events (composite) occurred in 29.4% vs 30.8% (adjusted RR 0.95, 99% CI 0.77-1.15).\n- Serious adverse reactions after IV crystalloids: 4.1% vs 4.1% (adjusted RR 0.99, 99% CI 0.50-1.93).\n- No significant differences in other safety endpoints."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central allocation with stratification by site and haematologic malignancy/metastatic cancer; allocation concealment reduces selection bias.\n- **Blinding / performance bias:** Open-label delivery risks co-intervention and clinician behaviour effects; however, primary outcome (mortality) and key secondary outcomes (life-support days) are relatively objective.\n- **Attrition / ITT vs per-protocol:** 90-day vital status obtained in 1545/1554 (99.4%); primary outcome missing in 6 restrictive and 3 standard patients; all secondary outcome data missing for 23 patients (15 restrictive; 8 standard).\n- **Protocol adherence / crossover:** Protocol discontinued in ICU for 80/770 (10.4%) restrictive vs 51/784 (6.5%) standard; protocol violations occurred in 162/755 (21.5%) vs 101/776 (13.0%).\n- **Baseline balance:** Groups were generally well balanced; age median 70 vs 70; SOFA median 10 vs 10; lactate median 3.8 vs 3.9 mmol/L; respiratory support within prior 24h 52.6% vs 48.6%; IV fluid in 24h pre-randomisation median 3200 mL vs 3000 mL.\n- **Timing of intervention:** Enrolment required shock onset within 12 hours and ≥1 L prior IV fluid; intervention therefore tests 'post-initial-resuscitation' ICU fluid strategy rather than very early ED resuscitation.\n- **Dose / separation of the variable of interest:** Median cumulative ICU IV fluids excluding medication/nutrition 1798 mL vs 3811 mL (difference −2013 mL); cumulative all fluids in ICU 10,433 mL vs 12,747 mL (difference −2314 mL); relative fluid balance 1645 mL vs 2368 mL (difference −723 mL).\n- **Heterogeneity and subgroup inference:** Prespecified subgroup analyses used stricter threshold (P<0.01); respiratory-support subgroup heterogeneity P=0.03 did not meet this criterion and should be considered hypothesis-generating.\n- **Outcome assessment and statistical rigour:** Prespecified ITT primary analysis adjusted for stratification; multiplicity handling for secondary outcomes (99% CIs; P<0.01) strengthens inferential discipline; no imputation because missingness <5% for all outcomes.\n\n**Verdict:** Strong overall: robust randomisation/allocation procedures and near-complete follow-up support unbiased estimation, though open-label delivery and notable protocol violations/discontinuations plausibly attenuated separation and could bias effects towards the null."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult ICU septic shock population with high severity (SOFA ~10) and high 90-day mortality (~42%) typical of contemporary European ICU septic shock cohorts; authors noted trial participants were broadly representative of participating ICUs, except fewer pulmonary infections.\n- **Applicability / setting:** High-resource ICUs with established vasopressor, ventilation, and renal replacement therapy capabilities; findings most applicable where close haemodynamic monitoring and early vasopressor escalation are feasible. Intervention implemented after initial fluid resuscitation and primarily within ICU; generalisability to earlier ED/prehospital fluid decisions is limited. Predominant use of crystalloids; results inform 'how much' IV fluid rather than 'which fluid'.\n\n**Verdict:** Good for adult ICU septic shock in high-resource settings after initial resuscitation; limited for early sepsis management in the ED/prehospital phase and for settings where fluid restriction may be constrained by limited vasoactive support or monitoring."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, international, pragmatic ICU trial\n- Objective primary endpoint with near-complete ascertainment\n- Prespecified protocol and statistical approach\n- Clinically meaningful separation in IV fluid exposure\n- Rigorous multiplicity handling for secondary outcomes\n\n**Limitations**\n- Open-label delivery with potential co-intervention and contamination\n- Protocol violations/discontinuations were common enough to dilute effects\n- Intervention tested 'late restrictive' ICU strategy rather than initial resuscitation\n- Net fluid balance separation was modest relative to total fluid exposure, potentially limiting biological effect size"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In established ICU septic shock after initial resuscitation, a restrictive IV fluid strategy (using explicit hypoperfusion triggers) achieved lower IV fluid volumes without increasing mortality or major safety events at 90 days, supporting safety of 'less fluid' approaches in appropriately monitored ICUs."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Adequacy of fluid separation:** The intervention reduced ICU IV fluids excluding medication/nutrition by a median of 2013 mL, but total fluid exposure remained substantial; debate persists whether this separation is sufficient to alter hard outcomes.\n- **Open-label design and protocol adherence:** Protocol violations (21.5% vs 13.0%) and discontinuations (10.4% vs 6.5%) may have biased results toward null by reducing separation and introducing cross-strategy behaviour.\n- **Power and effect size assumptions:** The trial was powered for a 7% absolute mortality reduction, which may be optimistic for a post-initial-resuscitation intervention; smaller but clinically meaningful effects could be missed.\n- **Subgroup heterogeneity:** Respiratory-support subgroup heterogeneity (P=0.03) did not meet prespecified threshold (P<0.01) and should not guide practice without corroboration.\n- **Published correspondence:** Correspondence and author reply published in NEJM reflect active debate on interpretation and generalisability.\n- **Longer-term outcomes:** Prespecified 1-year follow-up reported similar survival, health-related quality of life, and cognitive outcomes, but clinically important differences could not be fully excluded.\n- **Bayesian re-analyses:** Prespecified Bayesian analyses suggested substantial residual uncertainty for clinically important effects on mortality and some secondary endpoints, while making large effects on serious adverse reactions unlikely.\n- **Related randomised evidence:** CLOVERS (ED sepsis-induced hypotension) also found no mortality difference between early restrictive vs liberal fluid strategies, reinforcing that 'more fluid' is not clearly beneficial across phases of sepsis care.\n- **Synthesis and guidelines:** Meta-analytic work suggests the balance of benefit/harm of higher-volume fluid strategies may vary by setting/resources; recent ESICM guideline efforts have formalised evidence-graded recommendations for fluid choice and resuscitation volume."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal early ED fluid bolus volume and timing of vasopressors versus fluids remain unresolved.\n- Whether a more aggressive fluid restriction (or earlier initiation) could yield benefit is unknown.\n- The role of fluid restriction in lower-resource settings is uncertain.\n- The impact of fluid type (balanced crystalloids vs saline) in conjunction with restrictive strategy needs further study."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "35709019",
+    "note": "Counts and p-value checked against the PubMed abstract; effect now shown as the adjusted absolute difference the abstract reports."
+  },
+  "status": "verified"
+}

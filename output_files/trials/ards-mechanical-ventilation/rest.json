@@ -1,0 +1,444 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "rest",
+  "acronym": "REST",
+  "title": "Ultraprotective Ventilation with VV-ECCO2R vs Standard Care in Acute Hypoxemic Respiratory Failure",
+  "year": 2021,
+  "citation": {
+    "text": "McNamee JJ, Gillies MA, Barrett NA, et al; REST Investigators. Effect of Lower Tidal Volume Ventilation Facilitated by Extracorporeal Carbon Dioxide Removal vs Standard Care Ventilation on 90-Day Mortality in Patients With Acute Hypoxemic Respiratory Failure: The REST Randomized Clinical Trial. JAMA. 2021;326(11):1013-1023.",
+    "journal": "JAMA",
+    "first_author": "James J. McNamee, Ph.D., on behalf of the REST Investigators",
+    "doi": "10.1001/jama.2021.13374",
+    "registration": "",
+    "funding": "UK National Institute for Health Research."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Mechanical Ventilation",
+    "tags": [
+      "VV-ECCO2R",
+      "ultraprotective ventilation",
+      "acute hypoxemic respiratory failure",
+      "ARDS",
+      "tidal volume",
+      "extracorporeal carbon dioxide removal"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Prone Positioning"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "rest",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/REST"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 412,
+    "evidence_level": "High-quality RCT (stopped early)",
+    "setting": "51 adult ICUs in the United Kingdom.",
+    "follow_up": "Primary endpoint at 90 days; key secondary outcomes to day 28."
+  },
+  "pico": {
+    "population": "Adults with acute hypoxemic respiratory failure (PaO2/FiO2 ≤150 mmHg) on invasive mechanical ventilation",
+    "intervention": "VV-ECCO2R (Hemolung) plus protocolised ultraprotective ventilation (target tidal volume ~3 mL/kg PBW, plateau pressure ≤25 cmH2O)",
+    "comparison": "Standard lung-protective ventilation without VV-ECCO2R (target tidal volume ~6 mL/kg PBW)",
+    "outcome": "90-day all-cause mortality"
+  },
+  "pico_question": "In adult patients with acute hypoxemic respiratory failure (Population), does a strategy of ultra-protective ventilation (tidal volume 4 ml/kg) facilitated by extracorporeal carbon dioxide removal (ECCO₂R) (Intervention) compared to standard lung-protective ventilation (6 ml/kg) (Comparison) reduce 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "ECCO2R + ultraprotective",
+      "detail": "VV-ECCO2R (Hemolung) plus protocolised ultraprotective ventilation (target tidal volume ~3 mL/kg PBW, plateau pressure ≤25 cmH2O)",
+      "n": 200
+    },
+    {
+      "id": "b",
+      "label": "Standard ventilation",
+      "detail": "Standard lung-protective ventilation without VV-ECCO2R (target tidal volume ~6 mL/kg PBW)",
+      "n": 205
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In acute hypoxemic respiratory failure, VV-ECCO2R-facilitated ultraprotective ventilation did not reduce 90-day mortality compared to standard lung-protective ventilation and was associated with significantly more serious adverse events.",
+    "bottom_line": "This trial does not support the routine use of VV-ECCO2R to facilitate ultraprotective ventilation in acute hypoxemic respiratory failure. The intervention did not improve survival and caused significant harm.",
+    "applies_to": "Adults with moderate-to-severe acute hypoxemic respiratory failure (PaO2/FiO2 ≤150 mmHg) on invasive mechanical ventilation.",
+    "does_not_mean": [
+      "That all extracorporeal support strategies are harmful. This trial specifically tested low-flow VV-ECCO2R for ultraprotective ventilation, not full ECMO for refractory hypoxemia."
+    ],
+    "caveats": [
+      "The significant increase in serious adverse events, particularly intracranial haemorrhage, is a major deterrent to use.",
+      "The reduction in ventilator-free days may be a direct consequence of the deeper sedation required to deliver the intervention."
+    ],
+    "takeaway": "VV-ECCO2R for ultraprotective ventilation in AHRF does not improve survival and causes significant bleeding; do not use outside of trials.",
+    "authors_conclusion": "In a broad UK ICU population with acute hypoxaemic respiratory failure, VV-ECCO2R-facilitated ultraprotective ventilation did not reduce 90-day mortality and increased serious adverse events; routine use cannot be justified on these data."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality (day 90)",
+      "role": "primary",
+      "a": {
+        "events": 83,
+        "total": 200,
+        "text": "83/200 (41.5%)",
+        "pct": 41.5
+      },
+      "b": {
+        "events": 81,
+        "total": 205,
+        "text": "81/205 (39.5%)",
+        "pct": 39.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.05,
+        "ci": [
+          0.83,
+          1.33
+        ],
+        "p": "0.68",
+        "text": "RR 1.05 0.83 to 1.33"
+      },
+      "note": "Primary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.05,
+        "ci": [
+          0.829,
+          1.33
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days (day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 7.1 (SD 9.2)"
+      },
+      "b": {
+        "text": "Mean 9.2 (SD 9.2)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.1,
+        "ci": [
+          -3.8,
+          -0.3
+        ],
+        "p": "0.02",
+        "text": "Mean Difference −2.1 days −3.8 to −0.3"
+      },
+      "note": "Secondary outcome",
+      "plot": null
+    },
+    {
+      "name": "All-cause mortality (day 28)",
+      "role": "secondary",
+      "a": {
+        "events": 76,
+        "total": 200,
+        "text": "76/200 (38.0%)",
+        "pct": 38.0
+      },
+      "b": {
+        "events": 74,
+        "total": 207,
+        "text": "74/207 (35.7%)",
+        "pct": 35.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.06,
+        "ci": [
+          0.82,
+          1.37
+        ],
+        "p": "0.64",
+        "text": "RR 1.06 0.82 to 1.37"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.063,
+        "ci": [
+          0.824,
+          1.371
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Progression to ECMO by day 7",
+      "role": "secondary",
+      "a": {
+        "events": 12,
+        "total": 202,
+        "text": "12/202 (5.9%)",
+        "pct": 5.9
+      },
+      "b": {
+        "events": 6,
+        "total": 210,
+        "text": "6/210 (2.9%)",
+        "pct": 2.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.08,
+        "ci": [
+          0.8,
+          5.43
+        ],
+        "p": "0.13",
+        "text": "RR 2.08 0.80 to 5.43"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 2.079,
+        "ci": [
+          0.795,
+          5.434
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events (any)",
+      "role": "safety",
+      "a": {
+        "events": 62,
+        "total": 202,
+        "text": "62/202 (30.7%)",
+        "pct": 30.7
+      },
+      "b": {
+        "events": 18,
+        "total": 210,
+        "text": "18/210 (8.6%)",
+        "pct": 8.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Marked excess with VV-ECCO2R",
+      "plot": {
+        "measure": "RR",
+        "value": 3.581,
+        "ci": [
+          2.198,
+          5.833
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Intracranial haemorrhage (any adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 10,
+        "total": 202,
+        "text": "10/202 (5.0%)",
+        "pct": 5.0
+      },
+      "b": {
+        "events": 2,
+        "total": 210,
+        "text": "2/210 (1.0%)",
+        "pct": 1.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Safety signal",
+      "plot": {
+        "measure": "RR",
+        "value": 5.198,
+        "ci": [
+          1.153,
+          23.433
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Bleeding at other site (excluding intracranial haemorrhage; any adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 17,
+        "total": 202,
+        "text": "17/202 (8.4%)",
+        "pct": 8.4
+      },
+      "b": {
+        "events": 3,
+        "total": 210,
+        "text": "3/210 (1.4%)",
+        "pct": 1.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Safety signal",
+      "plot": {
+        "measure": "RR",
+        "value": 5.891,
+        "ci": [
+          1.753,
+          19.797
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-conducted but early-stopped trial showing no mortality benefit and significant harm from VV-ECCO2R-facilitated ultraprotective ventilation, with moderate internal and external validity.",
+    "internal_validity": "Moderate. Randomisation and baseline balance support a credible estimate for mortality, but early stopping and unblinded care with systematic differences in sedation/ventilation mode limit interpretability of weaning-related secondary outcomes.",
+    "external_validity": "Moderate. The clinical phenotype is common, but the intervention is highly specialised and the observed harm burden makes routine extrapolation beyond controlled settings and experienced centres difficult to justify.",
+    "strengths": [
+      "Pragmatic, multicentre design across 51 ICUs enhances real-world relevance.",
+      "Objective primary endpoint (90-day all-cause mortality) with low missingness reduces susceptibility to ascertainment bias.",
+      "Demonstrated physiologic separation in ventilation variables (lower tidal volume, plateau and driving pressure) verifies that the biological “lever” was at least partially pulled.",
+      "Detailed reporting of ventilation parameters and adverse events enables granular assessment of efficacy–harm trade-offs."
+    ],
+    "limitations": [
+      "Stopped early for futility/feasibility: substantial loss of statistical power for the prespecified mortality effect; mortality CI remains wide.",
+      "Open-label management and systematic differences in controlled ventilation/neuromuscular blockade likely confound ventilator-free days.",
+      "Ultraprotective “dose” may have been insufficient: delivered tidal volumes were ~4–4.5 mL/kg PBW rather than the ~3 mL/kg PBW target, and VV-ECCO2R duration averaged 4 days.",
+      "Safety signal: substantial bleeding and device-related harms materially constrain benefit–risk acceptability."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Xtravent",
+        "relation": "Earlier randomised work establishing feasibility of ECCO2R-facilitated ultraprotective ventilation but not patient-centred benefit."
+      }
+    ],
+    "unresolved": [
+      "Is there a specific subgroup (e.g., very high VILI risk, severe hypercapnia) that might benefit from VV-ECCO2R?",
+      "Can safer devices or anticoagulation strategies mitigate the bleeding risk to make the risk-benefit profile more favourable?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=412 (stopped early)",
+      "90-day mortality: 41.5% vs 39.5% (RR 1.05, 95% CI 0.83–1.33)",
+      "Serious adverse events: 30.7% vs 8.6%",
+      "Intracranial haemorrhage: 5.0% vs 1.0%"
+    ],
+    "takeaway": "VV-ECCO2R for ultraprotective ventilation in AHRF does not improve survival and causes significant bleeding; do not use outside of trials."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Lung-protective ventilation (lower tidal volumes) improves outcomes in acute respiratory failure, but lung injury may persist when mechanical stress (plateau/driving pressure, mechanical power) remains high.\n\n**Gap.** Pre-REST evidence for VV-ECCO2R in ARDS/AHRF was dominated by feasibility studies and small trials, with persistent uncertainty regarding net benefit vs harm at patient-centred outcomes.\n\n**Hypothesis.** Lowering tidal volume during invasive mechanical ventilation using VV-ECCO2R (to facilitate ultraprotective ventilation) reduces 90-day mortality compared with standard lung-protective ventilation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, open-label, randomised, parallel-group clinical trial; 51 adult ICUs (United Kingdom); 1:1 allocation; stratified by site.\n\n**Setting:** 51 adult ICUs in the United Kingdom.\n\n**Inclusion**\n- Age ≥16 years\n- Acute and potentially reversible cause of acute respiratory failure\n- Invasive ventilation with PEEP ≥5 cmH2O\n- Within 48 hours of onset of qualifying hypoxaemia defined by PaO2/FiO2 ≤20 kPa (≤150 mmHg) on 2 arterial blood gases separated by ≥6 hours\n- Randomisation occurred 8–24 hours after the second qualifying blood gas\n\n**Exclusion**\n- Invasive ventilation ≥7 days prior to randomisation\n- Ability to maintain tidal volume ≤3 mL/kg predicted body weight with pH ≥7.2 without VV-ECCO2R\n- Receipt of (or decision to commence) ECMO within 24 hours\n- Use of HFOV or APRV\n- Untreated pulmonary embolism/pleural effusion/pneumothorax as primary cause\n- Acute respiratory failure fully explained by left ventricular failure or fluid overload\n- Contraindication to limited systemic anticoagulation with heparin\n- Inability to obtain central venous access (IJ/femoral) or IVC filter (if femoral access)\n- Treatment withdrawal imminent within 24 hours\n- Not expected to survive 90 days due to premorbid illness\n- DNAR order in place\n- Severe chronic respiratory disease requiring domiciliary ventilation (except sleep-disordered breathing)\n- Severe chronic liver disease (Child-Pugh score >11)\n- Platelet count <40,000/mm3 prior to catheter insertion\n- Prior REST enrolment\n- Prisoners\n\n**Intervention:** VV-ECCO2R (Hemolung Respiratory Assist System) plus a protocolised ultraprotective ventilatory strategy. Ventilation targets: Tidal volume target ~3 mL/kg predicted body weight; plateau pressure target ≤25 cmH2O. Duration: maximum 7 days.\n\n**Comparison:** Standard-care ventilation without VV-ECCO2R (lung-protective ventilation; typical tidal volume target ~6 mL/kg predicted body weight, with standard plateau pressure constraints).\n\n**Blinding:** Unblinded (device-based intervention).\n\n**Sample size & power:** Planned sample size 1120 to detect a 9% absolute reduction in 90-day mortality (from 41% to 32%) with 90% power at the 5% significance level (two-sided). Trial stopped early after 412 participants randomised.\n\n**Primary outcome:** All-cause mortality at 90 days.\n\n**Secondary outcomes**\n- Ventilator-free days at day 28\n- All-cause mortality at day 28\n- Progression to ECMO by day 7\n- Serious adverse events\n\n**Follow-up:** Primary endpoint at 90 days; key secondary outcomes to day 28."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early for futility/feasibility after 412 patients randomised.\n- No significant difference in 90-day mortality: 41.5% vs 39.5% (RR 1.05, 95% CI 0.83–1.33).\n- VV-ECCO2R group had significantly fewer ventilator-free days (mean difference −2.1 days) and a marked excess of serious adverse events (30.7% vs 8.6%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Prespecified subgroups (e.g., ARDS status, baseline PaO2/FiO2, plateau pressure, driving pressure, APACHE II) |  |  |  |  |  | Not significant | Interaction tests were not significant and confidence intervals were wide. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events were more common in the VV-ECCO2R group (30.7% vs 8.6%).\n- Intracranial haemorrhage occurred in 5.0% of the VV-ECCO2R group vs 1.0% in the standard care group.\n- Non-intracranial bleeding occurred in 8.4% of the VV-ECCO2R group vs 1.4% in the standard care group."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with stratification by site. Baseline balance was good across key prognostic factors (e.g., median PaO2/FiO2 118.1 vs 115.5 mmHg; APACHE II 19 vs 20).\n- **Blinding / performance bias:** Unblinded delivery is unavoidable for VV-ECCO2R. Mortality is objective, but ventilator-free days and weaning-related endpoints are vulnerable to differences in sedation, ventilator mode, and clinician behaviour.\n- **Attrition / ITT vs per-protocol:** Primary analysis included 405/412 randomised (200 vs 205), indicating low missingness for the primary endpoint.\n- **Protocol adherence / crossover:** 186/202 (92.1%) allocated to VV-ECCO2R received it. 1 patient in the control group received non-protocol VV-ECCO2R for 2 days (minimal crossover).\n- **Baseline balance:** Good balance across key prognostic factors.\n\n**Verdict:** Moderate. Randomisation and baseline balance support a credible estimate for mortality, but early stopping and unblinded care with systematic differences in sedation/ventilation mode limit interpretability of weaning-related secondary outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with moderate-to-severe acute hypoxaemic respiratory failure treated in general UK ICUs; baseline severity (median PaO2/FiO2 ~116–118 mmHg; APACHE II ~19–20; SOFA ~10) is typical of patients considered for escalated ventilatory strategies.\n- **Applicability / setting:** VV-ECCO2R requires specialised equipment, cannulation skills, and anticoagulation management; transferability is limited to centres with established extracorporeal capability. In resource-limited settings, the risk–resource trade-off is likely even less favourable.\n\n**Verdict:** Moderate. The clinical phenotype is common, but the intervention is highly specialised and the observed harm burden makes routine extrapolation beyond controlled settings and experienced centres difficult to justify."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic, multicentre design across 51 ICUs enhances real-world relevance.\n- Objective primary endpoint (90-day all-cause mortality) with low missingness reduces susceptibility to ascertainment bias.\n- Demonstrated physiologic separation in ventilation variables (lower tidal volume, plateau and driving pressure) verifies that the biological “lever” was at least partially pulled.\n- Detailed reporting of ventilation parameters and adverse events enables granular assessment of efficacy–harm trade-offs.\n\n**Limitations**\n- Stopped early for futility/feasibility: substantial loss of statistical power for the prespecified mortality effect; mortality CI remains wide.\n- Open-label management and systematic differences in controlled ventilation/neuromuscular blockade likely confound ventilator-free days.\n- Ultraprotective “dose” may have been insufficient: delivered tidal volumes were ~4–4.5 mL/kg PBW rather than the ~3 mL/kg PBW target, and VV-ECCO2R duration averaged 4 days.\n- Safety signal: substantial bleeding and device-related harms materially constrain benefit–risk acceptability."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In a broad UK ICU population with acute hypoxaemic respiratory failure, VV-ECCO2R-facilitated ultraprotective ventilation did not reduce 90-day mortality and increased serious adverse events; routine use cannot be justified on these data."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Early stopping and imprecision:** The prespecified mortality effect size was ambitious; stopping at 412 randomised patients left wide uncertainty around clinically meaningful benefit or harm.\n- **Interpretation of ventilator-free days:** The VV-ECCO2R group received more controlled ventilation and neuromuscular blockade early, creating a credible pathway for delayed weaning/extubation that is not necessarily reflective of worse lung recovery.\n- **Safety as the dominant signal:** Serious adverse events were common in VV-ECCO2R (30.7% vs 8.6%), including intracranial haemorrhage (5.0% vs 1.0%), raising the bar for any future efficacy signal.\n- **Consistency with earlier evidence:** Earlier randomised work (e.g., Xtravent) established feasibility but not patient-centred benefit; REST provides the clearest signal that feasibility does not translate into mortality benefit and that harms are non-trivial."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is there a specific subgroup (e.g., very high VILI risk, severe hypercapnia) that might benefit from VV-ECCO2R?\n- Can safer devices or anticoagulation strategies mitigate the bleeding risk to make the risk-benefit profile more favourable?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "citation.doi",
+        "condensed": "10.1001/jama.2021.13374",
+        "esbicm": "10.1001/jama.2021.15312"
+      },
+      {
+        "field": "design.n",
+        "condensed": 412,
+        "esbicm": 1120
+      }
+    ],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

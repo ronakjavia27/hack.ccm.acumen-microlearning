@@ -1,0 +1,403 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "pamper",
+  "acronym": "PAMPer",
+  "title": "Prehospital Plasma during Air Medical Transport in Trauma Patients at Risk for Hemorrhagic Shock",
+  "year": 2018,
+  "citation": {
+    "text": "Sperry JL, Guyette FX, Brown JB, et al. Prehospital Plasma during Air Medical Transport in Trauma Patients at Risk for Hemorrhagic Shock. N Engl J Med. 2018;379(4):315-326.",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa1802345",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Massive Transfusion",
+    "tags": [
+      "prehospital plasma",
+      "trauma",
+      "hemorrhagic shock",
+      "air medical transport",
+      "coagulopathy",
+      "massive transfusion"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Haematology",
+        "Trauma"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/PAMPer",
+      "Trauma/PAMPer"
+    ]
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "RCT — multicenter, cluster-randomized, crossover, pragmatic",
+    "features": [
+      "multicentre",
+      "pragmatic",
+      "crossover"
+    ],
+    "n": 501,
+    "evidence_level": "High-quality RCT",
+    "setting": "Prehospital air medical transport (scene responses and interfacility transfers).",
+    "follow_up": "30 days for primary endpoint; in-hospital outcomes and early physiological/transfusion outcomes assessed during index admission (including first 24 hours)."
+  },
+  "pico": {
+    "population": "Adult trauma patients (18–90 years) at risk for hemorrhagic shock (SBP ≤70 mmHg or SBP 71–90 mmHg with HR ≥108 bpm) undergoing air medical transport.",
+    "intervention": "Prehospital transfusion of 2 units of plasma during air transport, in addition to standard resuscitation.",
+    "comparison": "Standard prehospital resuscitation without plasma (crystalloids, red cells, or both).",
+    "outcome": "30-day mortality."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Prehospital plasma",
+      "detail": "Prehospital transfusion of 2 units of plasma during air transport, in addition to standard resuscitation.",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "Standard prehospital resuscitation without plasma (crystalloids, red cells, or both).",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Prehospital plasma (2 units) during air medical transport reduced 30-day mortality in severely injured, hypotensive trauma patients (23.2% vs 33.0%; absolute difference -9.8 percentage points, 95% CI -18.6 to -1.0).",
+    "bottom_line": "Prehospital plasma may be considered in air medical systems for severely hypotensive trauma patients, particularly when transport times exceed 20 minutes, but its benefit is context-dependent and must be weighed against logistical complexity.",
+    "applies_to": "Adult trauma patients with SBP ≤70 mmHg or SBP 71-90 mmHg with HR ≥108 bpm, transported by air with transport times >20 minutes.",
+    "does_not_mean": [
+      "Prehospital plasma is universally beneficial for all trauma patients or in short ground transports."
+    ],
+    "caveats": [
+      "Requires robust blood bank logistics and cold-chain management",
+      "Benefit may be limited to longer transport times",
+      "Co-intervention with red cells and crystalloids may influence outcomes"
+    ],
+    "takeaway": "In air-transported severely hypotensive trauma patients, prehospital plasma reduced 30-day mortality by ~10 percentage points, but benefit is context-dependent and co-intervention differences complicate interpretation.",
+    "authors_conclusion": "In severely hypotensive trauma patients transported by air, initiating plasma during transport was associated with lower 30-day mortality and improved early coagulation metrics, supporting the concept that 'time-to-haemostatic resuscitation' matters in select high-risk patients."
+  },
+  "outcomes": [
+    {
+      "name": "30-day mortality",
+      "role": "primary",
+      "a": {
+        "events": null,
+        "total": null,
+        "text": "23.2%",
+        "pct": 23.2
+      },
+      "b": {
+        "events": null,
+        "total": null,
+        "text": "33.0%",
+        "pct": 33.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -9.8,
+        "ci": [
+          -18.6,
+          -1.0
+        ],
+        "p": "0.03",
+        "text": "Absolute difference -9.8 percentage points -18.6 to -1.0"
+      },
+      "note": "Primary outcome data available for 220 vs 261; 10 outcomes imputed in each group",
+      "plot": null
+    },
+    {
+      "name": "Time-to-death (overall survival)",
+      "role": "secondary",
+      "a": {
+        "text": "Not reported"
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.64,
+        "ci": [
+          0.45,
+          0.91
+        ],
+        "p": "0.01",
+        "text": "HR 0.64 0.45 to 0.91"
+      },
+      "note": "Survival curves separated early",
+      "plot": {
+        "measure": "HR",
+        "value": 0.64,
+        "ci": [
+          0.45,
+          0.91
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "24-hour mortality",
+      "role": "secondary",
+      "a": {
+        "events": 32,
+        "total": 230,
+        "text": "32/230 (13.9%)",
+        "pct": 13.9
+      },
+      "b": {
+        "events": 60,
+        "total": 271,
+        "text": "60/271 (22.1%)",
+        "pct": 22.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -8.2,
+        "ci": [
+          -14.9,
+          -1.6
+        ],
+        "p": "0.02",
+        "text": "Absolute difference -8.2 percentage points -14.9 to -1.6"
+      },
+      "note": "Adjusted P=0.55 (multiple comparisons)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.628,
+        "ci": [
+          0.425,
+          0.929
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 51,
+        "total": 230,
+        "text": "51/230 (22.2%)",
+        "pct": 22.2
+      },
+      "b": {
+        "events": 88,
+        "total": 271,
+        "text": "88/271 (32.5%)",
+        "pct": 32.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -10.3,
+        "ci": [
+          -18.0,
+          -2.6
+        ],
+        "p": "0.01",
+        "text": "Absolute difference -10.3 percentage points -18.0 to -2.6"
+      },
+      "note": "Adjusted P=0.33 (multiple comparisons)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.683,
+        "ci": [
+          0.507,
+          0.919
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total blood components transfused, first 24 hours (median, IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "3 (0 to 10) units"
+      },
+      "b": {
+        "text": "4 (2 to 16) units"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Adjusted P=0.41 (multiple comparisons)",
+      "plot": null
+    },
+    {
+      "name": "Initial prothrombin-time ratio (median, IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "1.2 (1.1 to 1.4)"
+      },
+      "b": {
+        "text": "1.3 (1.1 to 1.6)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Adjusted P<0.001 (multiple comparisons)",
+      "plot": null
+    },
+    {
+      "name": "Allergic or transfusion-related reaction",
+      "role": "secondary",
+      "a": {
+        "events": 5,
+        "total": 230,
+        "text": "5/230 (2.2%)",
+        "pct": 2.2
+      },
+      "b": {
+        "events": 1,
+        "total": 271,
+        "text": "1/271 (0.4%)",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 1.8,
+        "ci": [
+          -0.2,
+          3.8
+        ],
+        "p": "0.10",
+        "text": "Absolute difference 1.8 percentage points -0.2 to 3.8"
+      },
+      "note": "Adjusted P>0.99 (multiple comparisons)",
+      "plot": {
+        "measure": "RR",
+        "value": 5.891,
+        "ci": [
+          0.693,
+          50.066
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "PAMPer provides moderate-quality evidence that prehospital plasma reduces 30-day mortality in air-transported severely hypotensive trauma patients, but unblinded co-intervention differences and mixed secondary outcomes temper confidence.",
+    "internal_validity": "Overall, internal validity is moderate: the cluster crossover design strengthens causal inference for system-level implementation, but lack of blinding and evident separation in co-interventions (notably prehospital red-cell and crystalloid use) introduce plausible performance-related confounding around a biologically intertwined exposure.",
+    "external_validity": "Generalisability is best for air medical systems caring for severely hypotensive trauma patients with non-trivial prehospital times; translation to short-transport ground EMS or markedly different transfusion infrastructures is more limited.",
+    "strengths": [
+      "Pragmatic multicentre design; clinically meaningful primary endpoint (30-day mortality); cluster crossover reducing stable centre confounding; high intervention delivery (89.1% received 2 units); mechanistic signal consistent with haemostatic effect (lower prothrombin-time ratio on arrival)."
+    ],
+    "limitations": [
+      "Unblinded crews (performance and co-intervention bias); cluster design with post-screening exclusions and missing primary outcomes requiring imputation; measurable imbalance in co-interventions (prehospital red cells/crystalloids); mixed-significance secondary outcomes after multiple comparisons; applicability may be transport-time and system dependent."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "COMBAT",
+        "relation": "Contemporaneous ground-transport RCT showing no mortality benefit from prehospital plasma, raising concern that PAMPer’s signal may be transport-time or system dependent."
+      },
+      {
+        "name": "RePHILL",
+        "relation": "Evaluated prehospital packed red cells plus lyophilised plasma; results contribute to mixed evidence base.",
+        "id": "rephill"
+      }
+    ],
+    "unresolved": [
+      "Optimal transport time threshold for benefit",
+      "Role of co-interventions (red cells, crystalloids, TXA) in modulating effect",
+      "Generalizability to ground EMS and resource-limited settings",
+      "Long-term functional outcomes beyond mortality"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=501 (mITT)",
+      "30-day mortality: 23.0% vs 32.8% (absolute difference -9.8%)",
+      "HR for death 0.64 (95% CI 0.45-0.91)",
+      "Prothrombin-time ratio on arrival: 1.2 vs 1.3"
+    ],
+    "takeaway": "In air-transported severely hypotensive trauma patients, prehospital plasma reduced 30-day mortality by ~10 percentage points, but benefit is context-dependent and co-intervention differences complicate interpretation."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Early deaths after major trauma are commonly driven by haemorrhage and trauma-induced coagulopathy, with a narrow window for effective haemostatic resuscitation. In most civilian systems, plasma is initiated after hospital arrival; logistical delays can push 'first plasma' beyond the period when haemorrhage mortality is highest. Military and civilian observational data suggested potential benefit from earlier plasma, but confounding by indication and survivorship bias limited inference.\n\n**Gap.** Whether prehospital plasma during air transport improves survival in at-risk trauma patients was unknown.\n\n**Hypothesis.** Prehospital plasma would reduce 30-day mortality compared with standard care."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, cluster-randomised, crossover trial (air medical base-level assignment alternating in 1-month blocks), investigator-initiated; conducted across 27 air medical bases and 10 receiving trauma centres (9 Level I, 1 Level II) in the United States (May 2014 to October 2017).\n\n**Setting:** Prehospital air medical transport (scene responses and interfacility transfers).\n\n**Inclusion**\n- Adult trauma (18–90 years) meeting physiologic 'at-risk' criteria: systolic blood pressure ≤70 mmHg, or systolic blood pressure 71–90 mmHg with heart rate ≥108 beats/min.\n\n**Exclusion**\n- Age <18 or >90 years; known objection to blood products; pregnancy; prisoner; traumatic arrest with CPR >5 minutes; burn injury >5% total body surface area; drowning or hanging; isolated penetrating head injury; isolated ground-level fall.\n\n**Intervention:** Prehospital transfusion of 2 units of plasma, initiated during air medical transport (plasma stored onboard and administered as early as feasible during flight), in addition to other standard resuscitation as clinically indicated.\n\n**Comparison:** Standard prehospital resuscitation without plasma, consisting of crystalloids, red cells, or both according to local protocols and clinician judgement.\n\n**Blinding:** Unblinded (plasma delivery is operationally apparent in the prehospital environment); primary endpoint (mortality) is objective, but co-intervention and performance bias remain plausible.\n\n**Sample size & power:** Planned sample size 564, incorporating cluster-design multiplier of 1.75 and 12% anticipated missingness, to provide approximately 88% power to detect a 14-percentage-point absolute mortality reduction (from 22% to 8%) at two-sided alpha 0.05 (adjusted to 0.037 for two planned interim analyses).\n\n**Primary outcome:** 30-day mortality.\n\n**Secondary outcomes**\n- 24-hour mortality\n- in-hospital mortality\n- total blood components transfused in first 24 hours\n- initial prothrombin-time ratio\n- allergic or transfusion-related reaction\n- multiorgan failure\n- nosocomial infection\n\n**Follow-up:** 30 days for primary endpoint; in-hospital outcomes and early physiological/transfusion outcomes assessed during index admission (including first 24 hours)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary outcome: 30-day mortality 23.0% vs 32.8% (absolute difference -9.8 percentage points; 95% CI -18.6 to -1.0; P=0.03).\n- Early mortality and in-hospital mortality were directionally concordant but lost statistical support after multiple-comparison adjustment.\n- Arrival coagulation profile improved: prothrombin-time ratio 1.2 vs 1.3 (P<0.001).\n- Prehospital red-cell and crystalloid use differed between groups, introducing potential confounding."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Allergic or transfusion-related reaction: 2.2% vs 0.4% (P=0.10)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Cluster randomisation at air medical base with monthly crossover reduces stable centre-level confounding, but does not conceal allocation from crews and permits month-level behavioural drift.\n- **Blinding / performance bias:** Unblinded prehospital teams could influence co-interventions (fluids, red cells, vasopressors); primary endpoint is objective, but secondary endpoints and process measures are susceptible to performance bias.\n- **Attrition / ITT vs per-protocol:** 564 eligible; 523 enrolled; 230 (plasma base) and 271 (standard-care base) included in modified intention-to-treat; exclusions occurred after eligibility screening and intervention assignment, creating potential for selection bias if exclusions were differential. Primary outcome data missing for 10 in each group, imputed.\n- **Protocol adherence / crossover:** Among those assigned to plasma bases, 205/230 (89.1%) received 2 units, 21/230 (9.1%) received 1 unit, and 4/230 (1.7%) received none.\n- **Baseline balance:** Major injury severity was similar (median ISS 22 in both groups), but several prehospital care variables differed: prehospital red-cell transfusion 26.1% vs 42.1% (P<0.001); prehospital crystalloid volume median 700 mL (IQR 200–1100) vs 900 mL (IQR 400–1600) (P=0.03). Median air medical transport time was similar (40 minutes plasma vs 42 minutes standard care).\n\n**Verdict:** Overall, internal validity is moderate: the cluster crossover design strengthens causal inference for system-level implementation, but lack of blinding and evident separation in co-interventions (notably prehospital red-cell and crystalloid use) introduce plausible performance-related confounding around a biologically intertwined exposure."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult trauma patients with profound hypotension (or combined hypotension/tachycardia) requiring air medical transport; enriched for patients at risk of haemorrhagic shock (median ISS 22).\n- **Applicability / setting:** The intervention presumes a mature blood bank–air EMS interface (thawed plasma availability, cold-chain logistics, staff training, storage monitoring) and may be less feasible in smaller or resource-limited systems. Median transport times were ~40 minutes; generalisability to short urban ground transports is uncertain. Important subgroups (pregnancy, burns, drowning/hanging, isolated penetrating head injury, isolated ground-level falls) were excluded, limiting breadth of applicability across 'all-comer' trauma.\n\n**Verdict:** Generalisability is best for air medical systems caring for severely hypotensive trauma patients with non-trivial prehospital times; translation to short-transport ground EMS or markedly different transfusion infrastructures is more limited."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre design; clinically meaningful primary endpoint (30-day mortality); cluster crossover reducing stable centre confounding; high intervention delivery (89.1% received 2 units); mechanistic signal consistent with haemostatic effect (lower prothrombin-time ratio on arrival).\n\n**Limitations**\n- Unblinded crews (performance and co-intervention bias); cluster design with post-screening exclusions and missing primary outcomes requiring imputation; measurable imbalance in co-interventions (prehospital red cells/crystalloids); mixed-significance secondary outcomes after multiple comparisons; applicability may be transport-time and system dependent."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In severely hypotensive trauma patients transported by air, initiating plasma during transport was associated with lower 30-day mortality and improved early coagulation metrics, supporting the concept that 'time-to-haemostatic resuscitation' matters in select high-risk patients."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Discordance with COMBAT trial:** The contemporaneous ground-transport RCT (COMBAT) reported no mortality benefit from prehospital plasma, raising concern that PAMPer’s signal may be transport-time or system dependent.\n- **Editorial emphasis on logistics and phenotype:** The accompanying editorial framed PAMPer as an operationally important proof-of-concept for getting the blood bank to the field while stressing that 'who' and 'when' (including transport time) likely determine benefit.\n- **Correspondence on unmeasured adjuncts and mortality context:** Letters questioned the absence of detailed reporting/regulation of adjunct haemostatic therapies (e.g., tranexamic acid, cryoprecipitate) and the relatively high mortality in the standard-care arm; the author reply noted these therapies were not regulated/monitored within the pragmatic design and could vary by system.\n- **Pooled post hoc analysis suggesting transport time >20 minutes as effect modifier:** A post hoc analysis pooling PAMPer and COMBAT suggested the association between prehospital plasma and survival was concentrated when transport times exceeded 20 minutes, supporting transport time as an effect modifier hypothesis rather than a settled conclusion.\n- **RePHILL trial mixed results:** The RePHILL trial evaluated prehospital packed red cells plus lyophilised plasma; its results contribute to an overall evidence base in which benefit appears context- and implementation-dependent rather than uniform.\n- **Guideline uptake cautious and conditional:** European trauma bleeding guidelines discuss early balanced blood component resuscitation and recognise the potential role of prehospital blood products in appropriate systems, while reflecting persisting uncertainty and heterogeneity of trial results."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal transport time threshold for benefit\n- Role of co-interventions (red cells, crystalloids, TXA) in modulating effect\n- Generalizability to ground EMS and resource-limited settings\n- Long-term functional outcomes beyond mortality"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "30044935",
+    "note": "Numbers checked against the PubMed abstract; 30-day mortality is 23.2% vs 33.0% (the source's 23.0% vs 32.8% came from event counts)."
+  },
+  "status": "verified"
+}

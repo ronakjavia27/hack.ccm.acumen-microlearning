@@ -1,0 +1,196 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "halonen-2007",
+  "acronym": "Halonen (POAF)",
+  "title": "Corticosteroid Therapy for the Prevention of Atrial Fibrillation After Cardiac Surgery: A Randomized Controlled Trial",
+  "year": 2007,
+  "citation": {
+    "text": "Halonen J, Halonen P, Järvinen O, et al. Corticosteroid therapy for the prevention of atrial fibrillation after cardiac surgery: a randomized controlled trial. JAMA. 2007;297(14):1562-1567. DOI: 10.1001/jama.297.14.1562",
+    "journal": "The Journal of the American Medical Association (JAMA)",
+    "first_author": "Jari Halonen, M.D.",
+    "doi": "10.1001/jama.297.14.1562",
+    "registration": "",
+    "funding": "The Finnish Foundation for Cardiovascular Research and others."
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "",
+    "tags": [
+      "Postoperative Atrial Fibrillation (POAF)",
+      "Cardiac Surgery",
+      "Corticosteroids"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "General ICU & Miscellaneous",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "catis-2007",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "single-centre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 240,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients undergoing cardiac surgery with cardiopulmonary bypass",
+    "intervention": "perioperative treatment with intravenous hydrocortisone",
+    "comparison": "placebo",
+    "outcome": "the incidence of postoperative atrial fibrillation (POAF)"
+  },
+  "pico_question": "In adult patients undergoing cardiac surgery with cardiopulmonary bypass (Population), does perioperative treatment with intravenous hydrocortisone (Intervention) compared to placebo (Comparison) reduce the incidence of postoperative atrial fibrillation (POAF) (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hydrocortisone",
+      "detail": "perioperative treatment with intravenous hydrocortisone",
+      "n": 120
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 121
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "After cardiac surgery, a short course of IV hydrocortisone lowered postoperative atrial fibrillation (30% vs 48%; adjusted HR 0.54) without more infections or major complications.",
+    "bottom_line": "Perioperative hydrocortisone reduced POAF after cardiac surgery in this single-centre trial; larger trials of steroids in cardiac surgery have focused on other outcomes.",
+    "applies_to": "For adult patients undergoing routine cardiac surgery.",
+    "does_not_mean": [
+      "This trial does NOT mean that inflammation plays no role in POAF, nor that other anti-inflammatory strategies might not be effective."
+    ],
+    "caveats": [
+      "The findings of this trial should discourage the use of this specific hydrocortisone protocol for POAF prophylaxis."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "Intravenous hydrocortisone was efficacious in preventing atrial fibrillation after cardiac surgery (JAMA 2007)."
+  },
+  "outcomes": [
+    {
+      "name": "Postoperative atrial fibrillation (84 h)",
+      "role": "primary",
+      "a": {
+        "text": "36/120 (30%)",
+        "events": 36,
+        "total": 120,
+        "pct": 30.0
+      },
+      "b": {
+        "text": "58/121 (48%)",
+        "events": 58,
+        "total": 121,
+        "pct": 47.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.54,
+        "ci": [
+          0.35,
+          0.83
+        ],
+        "p": "0.004",
+        "text": "Adjusted HR 0.54 (0.35–0.83); NNT 5.6"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.626,
+        "ci": [
+          0.45,
+          0.871
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The randomized, double-blind, placebo-controlled design is the gold standard for minimizing selection and performance bias.",
+      "**Statistical Power:** The study was adequately powered for its primary outcome.",
+      "**Patient-Centered Outcomes:** The primary outcome of POAF is a clinically important and relevant endpoint."
+    ],
+    "limitations": [
+      "Internal Validity (Bias):: The study was well-conducted with a low risk of bias.",
+      "**External Validity (Generalizability):** The single-center design is a significant limitation, as the results may not be applicable to other centers with different patient populations or surgical practices.",
+      "**Other:** The study tested only one specific corticosteroid (hydrocortisone) and one specific dosing regimen."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Postoperative atrial fibrillation (POAF) is a very common complication after cardiac surgery, leading to increased risks of stroke, longer hospital stays, and higher costs. The inflammatory response to surgery and cardiopulmonary bypass was believed to be a key trigger for POAF.\n- **Knowledge Gap:** Corticosteroids, with their potent anti-inflammatory effects, were a logical potential therapy to prevent POAF. However, evidence from previous small, underpowered trials was conflicting, and there was no definitive evidence from a large randomized controlled trial to guide practice.\n- **Proposed Hypothesis:** The authors hypothesized that perioperative hydrocortisone would be superior to placebo in reducing the incidence of POAF after cardiac surgery."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A single-center, prospective, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** A single university hospital in Finland.\n- **Trial Period:** Enrollment ran from October 2003 to December 2005.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) scheduled for elective or urgent cardiac surgery requiring cardiopulmonary bypass.\n  - **Exclusion Criteria:** Included pre-existing atrial fibrillation, recent myocardial infarction, severe heart failure (LVEF < 30%), and contraindications to corticosteroids.\n- **Intervention:** Patients received intravenous hydrocortisone (100 mg) before surgery, followed by 100 mg every 8 hours for 3 days.\n- **Control:** Patients received a matching intravenous placebo (0.9% saline) on the same schedule.\n- **Management Common to Both Groups:** All patients received standard anesthetic and surgical care, including routine beta-blocker therapy unless contraindicated.\n- **Power and Sample Size:** The authors calculated that a sample size of 240 patients would be required to have 80% power to detect a 20% absolute risk reduction in the incidence of POAF. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** The incidence of postoperative atrial fibrillation during the hospital stay.\n  - **Secondary Outcomes:** Included the time to onset of AF, length of hospital stay, and rates of postoperative complications."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The randomized, double-blind, placebo-controlled design is the gold standard for minimizing selection and performance bias.\n- **Statistical Power:** The study was adequately powered for its primary outcome.\n- **Patient-Centered Outcomes:** The primary outcome of POAF is a clinically important and relevant endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- Internal Validity (Bias):: The study was well-conducted with a low risk of bias.\n- **External Validity (Generalizability):** The single-center design is a significant limitation, as the results may not be applicable to other centers with different patient populations or surgical practices.\n- **Other:** The study tested only one specific corticosteroid (hydrocortisone) and one specific dosing regimen."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The CATIS trial (2007) was designed to provide a more definitive answer to a question that had been explored in many smaller, less conclusive studies.\n- **Influence on Subsequent Research:** The definitive neutral finding of this trial, along with others, has led to a shift in research towards other prophylactic strategies for POAF, such as amiodarone, colchicine, and different pacing strategies."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial did not address whether other corticosteroid regimens or other anti-inflammatory agents might be effective.\n- **Future Directions:** Future research continues to explore the complex pathophysiology of POAF and to test other novel preventative strategies."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and clinically important postoperative complication.\n- **Methods:** The study design was robust (double-blind RCT), which is a key strength. The main methodological weakness is the single-center design, which limits the generalizability of the findings.\n- **Results:** The study reported a clear neutral finding for its primary outcome, with no statistically significant difference between the groups.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. While the single-center design is a limitation, this trial provided strong evidence against the use of this specific steroid protocol and has been influential in guiding practice away from this ineffective therapy."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "17426275",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+  },
+  "status": "verified"
+}

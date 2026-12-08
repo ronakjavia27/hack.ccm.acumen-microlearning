@@ -1,0 +1,443 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "macman",
+  "acronym": "MACMAN",
+  "title": "Video Laryngoscopy vs Direct Laryngoscopy on Successful First-Pass Orotracheal Intubation Among ICU Patients",
+  "year": 2017,
+  "citation": {
+    "text": "Lascarrou JB, Boisrame-Helms J, Bailly A, et al; Clinical Research in Intensive Care and Sepsis (CRICS) Group. Video laryngoscopy vs direct laryngoscopy on successful first-pass orotracheal intubation among ICU patients: a randomized clinical trial. JAMA. 2017;317(5):483-493.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2016.20603",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "videolaryngoscopy",
+      "direct laryngoscopy",
+      "first-pass success",
+      "ICU intubation",
+      "McGrath MAC",
+      "airway management"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/MACMAN"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, parallel-group, investigator-initiated, unblinded, superiority",
+    "features": [
+      "multicentre"
+    ],
+    "n": 371,
+    "evidence_level": "High-quality RCT",
+    "setting": "7 adult ICUs in France; enrolled May 2015 to January 2016.",
+    "follow_up": "Peri-intubation outcomes during the procedure and up to 1 hour post-intubation; ICU outcomes followed to day 28."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) requiring orotracheal intubation in the ICU for any indication.",
+    "intervention": "First-attempt McGrath MAC videolaryngoscope with indirect view on the screen, no stylet or bougie.",
+    "comparison": "First-attempt standard Macintosh direct laryngoscope, no stylet or bougie.",
+    "outcome": "Successful first-pass orotracheal intubation confirmed by waveform capnography."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "McGrath videolaryngoscope",
+      "detail": "First-attempt McGrath MAC videolaryngoscope with indirect view on the screen, no stylet or bougie.",
+      "n": 186
+    },
+    {
+      "id": "b",
+      "label": "Macintosh laryngoscope",
+      "detail": "First-attempt standard Macintosh direct laryngoscope, no stylet or bougie.",
+      "n": 185
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In ICU patients, first-attempt McGrath MAC videolaryngoscopy improved glottic view but did not increase first-pass intubation success compared with Macintosh direct laryngoscopy.",
+    "bottom_line": "This trial does not support routine first-line use of a Macintosh-blade videolaryngoscope with a constrained technique (no stylet/bougie) to improve first-pass success in ICU intubations. The decision to use videolaryngoscopy should be integrated with a physiology-first airway bundle and not based on laryngeal view alone.",
+    "applies_to": "Routine ICU intubations in resourced centres with mixed-experience operators, using a Macintosh-blade videolaryngoscope.",
+    "does_not_mean": [
+      "Videolaryngoscopy is harmful or has no role in ICU. The trial tested a specific device and technique; other devices, adjunct strategies, or patient populations may yield different results."
+    ],
+    "caveats": [
+      "Device and technique matter: a 'see more, struggle to pass' phenomenon was observed, suggesting adjuncts like stylets or bougies may be critical for tube delivery.",
+      "Focus on patient-centred endpoints (first-pass success, complications), not just laryngeal view.",
+      "Implement alongside physiologically optimised airway bundles, minimised attempts, and structured training/supervision."
+    ],
+    "takeaway": "A better view doesn't guarantee a better pass; don't rely on videolaryngoscopy alone to solve a difficult ICU intubation without a plan for tube delivery and physiological optimisation.",
+    "authors_conclusion": "Routine first-attempt McGrath MAC videolaryngoscopy (as delivered in this trial) did not improve first-pass success compared with Macintosh direct laryngoscopy. Improved visualisation alone is an insufficient surrogate for success in ICU intubation, where tube delivery, apnoea tolerance, and haemodynamic instability are dominant constraints."
+  },
+  "outcomes": [
+    {
+      "name": "Successful first-pass orotracheal intubation",
+      "role": "primary",
+      "a": {
+        "events": 126,
+        "total": 186,
+        "text": "126/186 (67.7%)",
+        "pct": 67.7
+      },
+      "b": {
+        "events": 130,
+        "total": 185,
+        "text": "130/185 (70.3%)",
+        "pct": 70.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.5,
+        "ci": [
+          -11.9,
+          6.9
+        ],
+        "p": "0.60",
+        "text": "Absolute difference -2.5% -11.9 to 6.9"
+      },
+      "note": "Success required waveform capnography for ≥4 breaths.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.964,
+        "ci": [
+          0.841,
+          1.105
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Successful first-pass orotracheal intubation (per-protocol)",
+      "role": "secondary",
+      "a": {
+        "events": 126,
+        "total": 183,
+        "text": "126/183 (68.9%)",
+        "pct": 68.9
+      },
+      "b": {
+        "events": 130,
+        "total": 182,
+        "text": "130/182 (71.4%)",
+        "pct": 71.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.5,
+        "ci": [
+          -12.3,
+          6.4
+        ],
+        "p": "0.54",
+        "text": "Absolute difference -2.5% -12.3 to 6.4"
+      },
+      "note": "Per-protocol population n=365.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.964,
+        "ci": [
+          0.843,
+          1.102
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Glottic view: Cormack–Lehane grade I",
+      "role": "secondary",
+      "a": {
+        "events": 133,
+        "total": 176,
+        "text": "133/176 (75.6%)",
+        "pct": 75.6
+      },
+      "b": {
+        "events": 93,
+        "total": 177,
+        "text": "93/177 (52.5%)",
+        "pct": 52.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 23.1,
+        "ci": [
+          13.3,
+          32.7
+        ],
+        "p": "<0.001",
+        "text": "Absolute difference 23.1% 13.3 to 32.7"
+      },
+      "note": "Better visualisation with videolaryngoscopy did not translate into higher first-pass success.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.438,
+        "ci": [
+          1.222,
+          1.693
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to successful intubation (min; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "3.9 (2.8 to 7.0)"
+      },
+      "b": {
+        "text": "3.8 (2.4 to 6.4)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.0,
+        "ci": [
+          -0.6,
+          0.4
+        ],
+        "p": "0.74",
+        "text": "Median difference 0.0 min -0.6 to 0.4"
+      },
+      "note": "Measured from start of anaesthetic induction to capnography confirmation.",
+      "plot": null
+    },
+    {
+      "name": "Any life-threatening complication (prespecified composite)",
+      "role": "safety",
+      "a": {
+        "events": 24,
+        "total": 180,
+        "text": "24/180 (13.3%)",
+        "pct": 13.3
+      },
+      "b": {
+        "events": 17,
+        "total": 179,
+        "text": "17/179 (9.5%)",
+        "pct": 9.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.8,
+        "ci": [
+          -2.7,
+          10.4
+        ],
+        "p": "0.25",
+        "text": "Absolute difference 3.8% -2.7 to 10.4"
+      },
+      "note": "Composite included severe hypoxaemia, severe cardiovascular collapse, cardiac arrest, and death.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.404,
+        "ci": [
+          0.781,
+          2.522
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe life-threatening complication (post hoc composite)",
+      "role": "safety",
+      "a": {
+        "events": 17,
+        "total": 179,
+        "text": "17/179 (9.5%)",
+        "pct": 9.5
+      },
+      "b": {
+        "events": 5,
+        "total": 179,
+        "text": "5/179 (2.8%)",
+        "pct": 2.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 6.7,
+        "ci": [
+          1.8,
+          11.6
+        ],
+        "p": "0.01",
+        "text": "Absolute difference 6.7% 1.8 to 11.6"
+      },
+      "note": "Post hoc severity categorisation; no multiplicity adjustment across secondary outcomes.",
+      "plot": {
+        "measure": "RR",
+        "value": 3.4,
+        "ci": [
+          1.282,
+          9.017
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Day-28 mortality",
+      "role": "secondary",
+      "a": {
+        "events": 66,
+        "total": 185,
+        "text": "66/185 (35.7%)",
+        "pct": 35.7
+      },
+      "b": {
+        "events": 67,
+        "total": 184,
+        "text": "67/184 (36.4%)",
+        "pct": 36.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.7,
+        "ci": [
+          -10.5,
+          9.1
+        ],
+        "p": "0.88",
+        "text": "Absolute difference -0.7% -10.5 to 9.1"
+      },
+      "note": "Follow-up outcome; trial not powered for mortality.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.98,
+        "ci": [
+          0.747,
+          1.286
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted, pragmatic RCT with an objective primary endpoint that found no benefit of a specific videolaryngoscopy technique on first-pass success, though confidence in secondary harm signals is limited by unblinding and lack of multiplicity adjustment.",
+    "internal_validity": "Internal validity is moderate-to-strong given robust randomisation, minimal attrition, and an objective primary endpoint; however, open-label delivery and extensive, unadjusted secondary comparisons (including a post hoc 'severe' composite) limit confidence in some secondary and harm inferences.",
+    "external_validity": "External validity is moderate: findings are most generalisable to routine ICU intubations in resourced centres using Macintosh-blade videolaryngoscopy with mixed-experience operators, but extrapolation to crash scenarios, other device designs, or different adjunct strategies is less secure.",
+    "strengths": [
+      "Multicentre, pragmatic ICU trial with broad indications and high illness severity.",
+      "Central randomisation with stratification by centre and operator status.",
+      "Objective, clinically relevant primary endpoint (capnography-confirmed first-pass success).",
+      "High protocol delivery for first attempt (~98% received allocated device) and minimal missingness for the primary endpoint."
+    ],
+    "limitations": [
+      "Unblinded design may influence operator behaviour and reporting of some complications.",
+      "Mandated technique (indirect view on first attempt; no stylet/bougie on first attempt) may not reflect optimised or contemporary videolaryngoscopy practice in all ICUs.",
+      "Control first-pass success was higher than expected (observed ~70% vs assumed 65%), reducing power to detect smaller benefits than the prespecified 15% absolute increase.",
+      "Secondary outcomes were not multiplicity-adjusted, and the 'severe life-threatening complications' signal was based on a post hoc composite definition."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "FELLOW",
+        "relation": "A single-centre ICU trial that also found no difference in first-pass success (68.9% vs 65.8%; unadjusted P=0.68), aligning with MACMAN’s neutral primary outcome despite improved view with videolaryngoscopy."
+      },
+      {
+        "name": "DEVICE",
+        "relation": "A larger multicentre trial of critically ill adults where videolaryngoscopy improved first-attempt success (85.1% vs 70.8%; absolute risk difference 14.3 points; 95% CI 9.9 to 18.7) with similar severe complications, implying that context, operator factors, and device/technique implementation materially influence clinical effect.",
+        "id": "device"
+      }
+    ],
+    "unresolved": [
+      "Does a different videolaryngoscope blade design (e.g., hyperangulated) or routine use of a stylet/bougie improve first-pass success in ICU?",
+      "Is there a subgroup of ICU patients (e.g., predicted difficult airway) who benefit from first-line videolaryngoscopy?",
+      "What is the true safety signal for severe complications with videolaryngoscopy in ICU, independent of post hoc analyses?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=371",
+      "First-pass success: 67.7% vs 70.3% (P=0.60)",
+      "Cormack–Lehane grade I: 75.6% vs 52.5% (P<0.001)",
+      "Post hoc severe complications: 9.5% vs 2.8% (P=0.01)"
+    ],
+    "takeaway": "A better view doesn't guarantee a better pass; don't rely on videolaryngoscopy alone to solve a difficult ICU intubation without a plan for tube delivery and physiological optimisation."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Tracheal intubation in the ICU is frequent and physiologically hazardous, with high rates of hypoxaemia, cardiovascular collapse, and cardiac arrest. First-pass success is a plausible, modifiable driver of safety because repeated attempts increase duration of apnoea and airway trauma and may compound haemodynamic instability. Videolaryngoscopy improves glottic visualisation in operating theatres.\n\n**Gap.** Effectiveness and safety of videolaryngoscopy in ICU intubations were uncertain given different case-mix (hypoxaemia, shock), operator mix, and urgency. Prior ICU data were dominated by observational studies and small trials, with inconsistent signals for first-pass success and limited harms reporting.\n\n**Hypothesis.** In adults requiring ICU orotracheal intubation, first-attempt use of a Macintosh-blade videolaryngoscope (McGrath MAC) would increase successful first-pass intubation from 65% to 80% (15% absolute improvement) compared with standard Macintosh direct laryngoscopy."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, parallel-group, investigator-initiated, unblinded randomised clinical trial.\n\n**Setting:** 7 adult ICUs in France; enrolled May 2015 to January 2016.\n\n**Inclusion**\n- Adults (≥18 years) requiring orotracheal intubation in ICU for any indication.\n\n**Exclusion**\n- Pregnancy\n- Contraindication to orotracheal intubation\n- Nasotracheal intubation planned\n- Fibreoptic intubation planned\n- No time for inclusion/randomisation\n- Previous study inclusion\n- Protected persons (guardianship/curatorship)\n- Persons deprived of liberty\n- No health insurance\n- Refusal\n\n**Intervention:** McGrath MAC videolaryngoscope (Covidien). First-pass technique: indirect view on the screen mandated for the first attempt. Adjuncts on first attempt: no endotracheal tube stylet and no gum elastic bougie. After first-attempt failure: repeat laryngoscopy or alternative airway technique at the operator’s discretion, consistent with local guidelines; subsequent laryngoscopy attempts could use videolaryngoscopy with indirect or direct view.\n\n**Comparison:** Standard Macintosh direct laryngoscope. Adjuncts on first attempt: no endotracheal tube stylet and no gum elastic bougie. After first-attempt failure: repeat laryngoscopy or alternative airway technique at the operator’s discretion, consistent with local guidelines.\n\n**Blinding:** Unblinded (operators and bedside staff); primary endpoint objective (capnography-confirmed), but open-label delivery could influence process measures and some complication reporting.\n\n**Sample size & power:** A total of 370 patients were required to detect a 15% absolute increase in first-pass success (from 65% to 80%) with 90% power at a 2-sided 5% significance level.\n\n**Primary outcome:** Successful first-pass orotracheal intubation (waveform capnography for ≥4 breaths).\n\n**Secondary outcomes**\n- Glottic view (Cormack–Lehane grade)\n- Time to successful intubation\n- Any life-threatening complication (prespecified composite: severe hypoxaemia, severe cardiovascular collapse, cardiac arrest, death)\n- Severe life-threatening complication (post hoc composite)\n- Day-28 mortality\n\n**Follow-up:** Peri-intubation outcomes during the procedure and up to 1 hour post-intubation; ICU outcomes followed to day 28."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Videolaryngoscopy improved glottic view (Cormack–Lehane grade I 75.6% vs 52.5%) but did not improve first-pass success (67.7% vs 70.3%).\n- A post hoc severe life-threatening complication composite was higher with videolaryngoscopy (9.5% vs 2.8%), but this requires cautious interpretation.\n- Day-28 mortality was similar between groups (35.7% vs 36.4%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| MACOCHA >4 (ITT sensitivity analysis) | N/A | N/A | aOR for first-pass failure | 1.10 | 0.69 to 1.75 | 0.69 | Adjusting for MACOCHA >4 showed no difference in first-pass failure. |\n| MACOCHA >4 (per-protocol) | 64.9% | 67.7% | Absolute difference | 2.9% | -19.6 to 25.4 | 0.55 | First-pass success remained similar in MACOCHA >4. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any life-threatening complication (prespecified composite): 13.3% vs 9.5% (P=0.25).\n- Severe life-threatening complication (post hoc composite): 9.5% vs 2.8% (P=0.01).\n- Day-28 mortality: 35.7% vs 36.4% (P=0.88)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised, computer-generated randomisation using permuted blocks of 4, stratified by centre and operator status (expert vs non-expert). Analytic approach matched the stratified design.\n- **Blinding / performance bias:** Unblinded intervention and bedside outcome recording introduce potential performance and detection bias. Primary outcome was objective and pre-specified (capnography-confirmed). Many complications used physiologic thresholds, limiting subjectivity.\n- **Attrition / ITT vs per-protocol:** 371 patients randomised. Primary endpoint missing in 5 participants; counted as first-pass failures per protocol. Per-protocol analysis included 365 participants.\n- **Protocol adherence / crossover:** Allocated device used for first attempt in 98.4% of both groups. Induction and preoxygenation were protocol-guided but clinician-selected; key elements were similar between groups. Mandated technique differences enhanced between-group separation.\n- **Baseline balance:** Overall severity was high and balanced (SAPS II mean 58.0 vs 57.7; SOFA median 7 vs 7; PaO2:FiO2 median 95 vs 91). Indications for intubation were similar.\n\n**Verdict:** Internal validity is moderate-to-strong given robust randomisation, minimal attrition, and an objective primary endpoint; however, open-label delivery and extensive, unadjusted secondary comparisons (including a post hoc 'severe' composite) limit confidence in some secondary and harm inferences."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** High-severity adult ICU population (SAPS II ~58; PaO2:FiO2 ~90–95), broadly reflective of many ICU intubations in high-income systems. Exclusions (e.g., 'no time for inclusion/randomisation', planned fibreoptic/nasotracheal intubation, pregnancy) reduce applicability to crash intubations and selected airway pathologies.\n- **Applicability / setting:** Device-specific (McGrath MAC) and technique-specific (indirect view mandated on first attempt; no stylet/bougie on first attempt), which may not map to current practice in some ICUs. Operator-mix (majority non-expert intubators) enhances relevance to training environments. Centres were in France with guideline-informed practice; transferability to systems with different drug availability, staffing, and airway pathways is uncertain.\n\n**Verdict:** External validity is moderate: findings are most generalisable to routine ICU intubations in resourced centres using Macintosh-blade videolaryngoscopy with mixed-experience operators, but extrapolation to crash scenarios, other device designs, or different adjunct strategies is less secure."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Multicentre, pragmatic ICU trial with broad indications and high illness severity.\n- Central randomisation with stratification by centre and operator status.\n- Objective, clinically relevant primary endpoint (capnography-confirmed first-pass success).\n- High protocol delivery for first attempt (~98% received allocated device) and minimal missingness for the primary endpoint.\n\n**Limitations**\n- Unblinded design may influence operator behaviour and reporting of some complications.\n- Mandated technique (indirect view on first attempt; no stylet/bougie on first attempt) may not reflect optimised or contemporary videolaryngoscopy practice in all ICUs.\n- Control first-pass success was higher than expected (observed ~70% vs assumed 65%), reducing power to detect smaller benefits than the prespecified 15% absolute increase.\n- Secondary outcomes were not multiplicity-adjusted, and the 'severe life-threatening complications' signal was based on a post hoc composite definition."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine first-attempt McGrath MAC videolaryngoscopy (as delivered in this trial) did not improve first-pass success compared with Macintosh direct laryngoscopy. Improved visualisation alone is an insufficient surrogate for success in ICU intubation, where tube delivery, apnoea tolerance, and haemodynamic instability are dominant constraints."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Post hoc severe-complication signal:** The higher rate of 'severe life-threatening complications' with videolaryngoscopy (9.5% vs 2.8%; P=0.01) was derived from a post hoc severity categorisation, within a framework of multiple unadjusted secondary outcomes, increasing the probability of a chance finding and limiting causal inference.\n- **Correspondence on definitions and technique:** Time-to-success was measured from start of anaesthetic induction rather than from laryngoscope insertion, potentially obscuring device-specific effects. Mandating indirect view and prohibiting a stylet/bougie on the first attempt was challenged as potentially suboptimal and not reflective of common videolaryngoscopy technique. The authors’ reply emphasised a pragmatic comparison with symmetrical adjunct restrictions."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does a different videolaryngoscope blade design (e.g., hyperangulated) or routine use of a stylet/bougie improve first-pass success in ICU?\n- Is there a subgroup of ICU patients (e.g., predicted difficult airway) who benefit from first-line videolaryngoscopy?\n- What is the true safety signal for severe complications with videolaryngoscopy in ICU, independent of post hoc analyses?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "28118659",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

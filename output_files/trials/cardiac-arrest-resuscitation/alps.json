@@ -1,0 +1,597 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "alps",
+  "acronym": "ALPS",
+  "title": "Amiodarone, Lidocaine, or Placebo in Out-of-Hospital Cardiac Arrest",
+  "year": 2016,
+  "citation": {
+    "text": "Kudenchuk PJ, Brown SP, Daya M, et al. Amiodarone, lidocaine, or placebo in out-of-hospital cardiac arrest. N Engl J Med. 2016;374(18):1711-1722.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa1514204",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Antiarrhythmic Therapy — Out-of-Hospital Cardiac Arrest",
+    "tags": [
+      "amiodarone",
+      "lidocaine",
+      "cardiac arrest",
+      "VF",
+      "pulseless VT",
+      "antiarrhythmic",
+      "OHCA",
+      "prehospital",
+      "RCT"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/ALPS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, prehospital, parallel-group",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 4667,
+    "evidence_level": "High-quality RCT",
+    "setting": "EMS-treated OHCA in ROC catchment (10 North American ROC centres; >200 EMS agencies; >250 receiving hospitals).",
+    "follow_up": "Through index hospital discharge."
+  },
+  "pico": {
+    "population": "Adults with out-of-hospital cardiac arrest and shock-refractory VF/pulseless VT after at least one shock, with IV/IO access",
+    "intervention": "Amiodarone 300 mg IV/IO (plus optional 150 mg) or lidocaine 120 mg IV/IO (plus optional 60 mg)",
+    "comparison": "Placebo (normal saline)",
+    "outcome": "Survival to hospital discharge (primary); functionally favourable survival (mRS ≤3) at discharge"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Amiodarone / lidocaine",
+      "detail": "Amiodarone 300 mg IV/IO (plus optional 150 mg) or lidocaine 120 mg IV/IO (plus optional 60 mg)",
+      "n": 970
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo (normal saline)",
+      "n": 1056
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In shock-refractory VF/pVT OHCA, amiodarone and lidocaine improve admission outcomes but do not clearly improve overall discharge survival; any survival signal is most apparent in witnessed arrests.",
+    "bottom_line": "Does not change routine practice; antiarrhythmics remain reasonable options for shock-refractory VF/pVT, but emphasis should remain on rapid defibrillation and high-quality CPR. Consider use particularly in witnessed arrests where benefit may be greater.",
+    "applies_to": "Adults with shock-refractory VF/pulseless VT in EMS systems with timely drug delivery.",
+    "does_not_mean": [
+      "That antiarrhythmics are ineffective; they improve early resuscitation success, but this does not consistently translate to discharge survival."
+    ],
+    "caveats": [
+      "Drug administration should not delay defibrillation or CPR.",
+      "Benefit likely time-dependent; greatest in witnessed arrests with short downtime.",
+      "Formulation and dosing may vary; this trial used specific formulations (PM101 amiodarone)."
+    ],
+    "takeaway": "In shock-refractory VF/pVT, amiodarone or lidocaine may improve early resuscitation success but do not clearly increase survival to discharge; consider use in witnessed arrests where benefit is plausible.",
+    "authors_conclusion": "Antiarrhythmic drugs improve intermediate outcomes (hospital admission) but do not clearly improve survival to discharge overall. A potential benefit exists in witnessed arrests, where absolute improvements of ~5% were observed, suggesting time-dependent efficacy."
+  },
+  "outcomes": [
+    {
+      "name": "Survival to hospital discharge",
+      "role": "primary",
+      "a": {
+        "events": 237,
+        "total": 970,
+        "text": "Amiodarone: 237/970 (24.4%)",
+        "pct": 24.4
+      },
+      "b": {
+        "events": 222,
+        "total": 1056,
+        "text": "Placebo: 222/1056 (21.0%)",
+        "pct": 21.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          -0.4,
+          7.0
+        ],
+        "p": "0.08",
+        "text": "Risk difference +3.2 percentage points -0.4 to 7.0"
+      },
+      "note": "Adjusted CI/P for sequential monitoring; per-protocol primary analysis.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.162,
+        "ci": [
+          0.989,
+          1.365
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital discharge",
+      "role": "primary",
+      "a": {
+        "events": 233,
+        "total": 985,
+        "text": "Lidocaine: 233/985 (23.7%)",
+        "pct": 23.7
+      },
+      "b": {
+        "events": 222,
+        "total": 1056,
+        "text": "Placebo: 222/1056 (21.0%)",
+        "pct": 21.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          -1.0,
+          6.3
+        ],
+        "p": "0.16",
+        "text": "Risk difference +2.6 percentage points -1.0 to 6.3"
+      },
+      "note": "No statistically significant difference vs placebo at prespecified boundary.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.125,
+        "ci": [
+          0.957,
+          1.323
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital discharge (head-to-head)",
+      "role": "secondary",
+      "a": {
+        "events": 237,
+        "total": 970,
+        "text": "Amiodarone: 237/970 (24.4%)",
+        "pct": 24.4
+      },
+      "b": {
+        "events": 233,
+        "total": 985,
+        "text": "Lidocaine: 233/985 (23.7%)",
+        "pct": 23.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          -3.2,
+          4.7
+        ],
+        "p": "0.70",
+        "text": "Risk difference +0.7 percentage points -3.2 to 4.7"
+      },
+      "note": "No evidence of superiority of amiodarone over lidocaine.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.033,
+        "ci": [
+          0.882,
+          1.209
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Functionally favourable survival at discharge (mRS ≤3)",
+      "role": "secondary",
+      "a": {
+        "events": 182,
+        "total": 969,
+        "text": "Amiodarone: 182/969 (18.8%)",
+        "pct": 18.8
+      },
+      "b": {
+        "events": 175,
+        "total": 1052,
+        "text": "Placebo: 175/1052 (16.6%)",
+        "pct": 16.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          -1.3,
+          5.5
+        ],
+        "p": "0.22",
+        "text": "Risk difference +2.1 percentage points -1.3 to 5.5"
+      },
+      "note": "mRS unavailable in a small number; denominators reflect available mRS.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.129,
+        "ci": [
+          0.935,
+          1.363
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Functionally favourable survival at discharge (mRS ≤3)",
+      "role": "secondary",
+      "a": {
+        "events": 173,
+        "total": 991,
+        "text": "Lidocaine: 173/991 (17.5%)",
+        "pct": 17.5
+      },
+      "b": {
+        "events": 175,
+        "total": 1052,
+        "text": "Placebo: 175/1052 (16.6%)",
+        "pct": 16.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          -2.5,
+          4.1
+        ],
+        "p": "0.61",
+        "text": "Risk difference +0.8 percentage points -2.5 to 4.1"
+      },
+      "note": "No significant difference vs placebo.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.049,
+        "ci": [
+          0.867,
+          1.271
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ROSC at emergency department arrival",
+      "role": "secondary",
+      "a": {
+        "events": 350,
+        "total": 974,
+        "text": "Amiodarone: 350/974 (35.9%)",
+        "pct": 35.9
+      },
+      "b": {
+        "events": 366,
+        "total": 1059,
+        "text": "Placebo: 366/1059 (34.6%)",
+        "pct": 34.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          -2.4,
+          5.1
+        ],
+        "p": "0.52",
+        "text": "Risk difference +1.4 percentage points -2.4 to 5.1"
+      },
+      "note": "Intermediate endpoint; not powered for mechanistic outcomes.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.04,
+        "ci": [
+          0.924,
+          1.17
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ROSC at emergency department arrival",
+      "role": "secondary",
+      "a": {
+        "events": 396,
+        "total": 992,
+        "text": "Lidocaine: 396/992 (39.9%)",
+        "pct": 39.9
+      },
+      "b": {
+        "events": 366,
+        "total": 1059,
+        "text": "Placebo: 366/1059 (34.6%)",
+        "pct": 34.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          1.7,
+          9.1
+        ],
+        "p": "0.01",
+        "text": "Risk difference +5.4 percentage points 1.7 to 9.1"
+      },
+      "note": "Signal for improved short-term physiology without clear translation to discharge survival.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.155,
+        "ci": [
+          1.032,
+          1.293
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Admitted to hospital",
+      "role": "secondary",
+      "a": {
+        "events": 445,
+        "total": 974,
+        "text": "Amiodarone: 445/974 (45.7%)",
+        "pct": 45.7
+      },
+      "b": {
+        "events": 420,
+        "total": 1059,
+        "text": "Placebo: 420/1059 (39.7%)",
+        "pct": 39.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          1.9,
+          9.7
+        ],
+        "p": "0.003",
+        "text": "Risk difference +5.8 percentage points 1.9 to 9.7"
+      },
+      "note": "Consistent with an effect on early resuscitation success.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.152,
+        "ci": [
+          1.041,
+          1.274
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Admitted to hospital",
+      "role": "secondary",
+      "a": {
+        "events": 467,
+        "total": 993,
+        "text": "Lidocaine: 467/993 (47.0%)",
+        "pct": 47.0
+      },
+      "b": {
+        "events": 420,
+        "total": 1059,
+        "text": "Placebo: 420/1059 (39.7%)",
+        "pct": 39.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          3.5,
+          11.3
+        ],
+        "p": "<0.001",
+        "text": "Risk difference +7.4 percentage points 3.5 to 11.3"
+      },
+      "note": "Largest observed difference among intermediate outcomes.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.186,
+        "ci": [
+          1.074,
+          1.31
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Clinical seizure activity within 24 hours (safety)",
+      "role": "safety",
+      "a": {
+        "events": 51,
+        "total": 993,
+        "text": "Lidocaine: 51/993 (5.1%)",
+        "pct": 5.1
+      },
+      "b": {
+        "events": 39,
+        "total": 1058,
+        "text": "Placebo: 39/1058 (3.7%)",
+        "pct": 3.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": null,
+        "p": "0.05",
+        "text": "Risk difference +1.4 percentage points"
+      },
+      "note": "Interpretation limited by ascertainment during post-arrest care.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.393,
+        "ci": [
+          0.927,
+          2.095
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Temporary cardiac pacing within 24 hours (safety)",
+      "role": "safety",
+      "a": {
+        "events": 48,
+        "total": 981,
+        "text": "Amiodarone: 48/981 (4.9%)",
+        "pct": 4.9
+      },
+      "b": {
+        "events": 29,
+        "total": 1075,
+        "text": "Placebo: 29/1075 (2.7%)",
+        "pct": 2.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": null,
+        "p": "0.006",
+        "text": "Risk difference +2.2 percentage points"
+      },
+      "note": "Consistent with bradyarrhythmic effects; other serious adverse events were uncommon.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.814,
+        "ci": [
+          1.153,
+          2.852
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "ALPS was a large, well-conducted RCT with strong internal validity for its per-protocol analysis, but the primary reliance on per-protocol population and late drug administration limit confidence in overall effect on discharge survival. The trial provides moderate-quality evidence that antiarrhythmics improve early resuscitation endpoints but not discharge survival overall, with a possible benefit in witnessed arrests.",
+    "internal_validity": "Moderate—randomisation, blinding, and baseline balance were strong, but reliance on a per-protocol primary analysis with substantial post-randomisation exclusions limits the robustness of causal inference for the trial’s primary estimand.",
+    "external_validity": "Good for shock-refractory VF/pVT OHCA in well-developed EMS systems; limited for non-shockable arrests and for systems without timely drug delivery or comparable post-arrest pathways.",
+    "strengths": [
+      "Large, multicentre, blinded, placebo-controlled design.",
+      "Pragmatic prehospital implementation within a mature research network.",
+      "Clinically important primary endpoint (survival to discharge) with functional outcome captured.",
+      "Prespecified subgroup hypothesis (witnessed arrest)."
+    ],
+    "limitations": [
+      "Primary reliance on a per-protocol (“efficacy”) population with extensive post-randomisation exclusions.",
+      "Drug administration occurred relatively late in the resuscitation timeline (mean ~19 minutes from 911 call), potentially diluting effect.",
+      "Hospital and post-arrest care not protocolised (pragmatic but introduces downstream variability).",
+      "Three-arm comparisons with multiple secondary endpoints increase interpretive complexity."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Post-ALPS systematic reviews and network meta-analyses",
+        "relation": "These analyses pooled ALPS with earlier trials, showing consistent improvement in ROSC and hospital admission with amiodarone/lidocaine, but inconsistent effects on survival to discharge and neurological outcomes."
+      }
+    ],
+    "unresolved": [
+      "Does earlier drug administration (e.g., after first shock) improve discharge survival?",
+      "Can post-arrest care protocols enhance translation of early ROSC benefit to long-term survival?",
+      "Is there a subgroup (e.g., shorter downtime) that derives clear mortality benefit?",
+      "What is the optimal antiarrhythmic agent and dosing in the current era of high-quality CPR?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=3026 (per-protocol primary analysis)",
+      "Primary outcome: survival to discharge 24.4% amiodarone vs 21.0% placebo (risk diff +3.2%, P=0.08)",
+      "Lidocaine vs placebo: 23.7% vs 21.0% (risk diff +2.6%, P=0.16)",
+      "Hospital admission: amiodarone +5.8%, lidocaine +7.4% vs placebo (both significant)",
+      "Witnessed arrest subgroup: ~5% absolute improvement in discharge survival (interaction P=0.05)"
+    ],
+    "takeaway": "In shock-refractory VF/pVT, amiodarone or lidocaine may improve early resuscitation success but do not clearly increase survival to discharge; consider use in witnessed arrests where benefit is plausible."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Antiarrhythmic drugs (notably amiodarone, and historically lidocaine) were incorporated into resuscitation algorithms for shock-refractory VF/pulseless VT largely on the basis of modest prehospital trials demonstrating improved short-term endpoints (e.g., survival to hospital admission), with persistent uncertainty about patient-centred outcomes (survival with good neurological function).\n\n**Gap.** Uncertainty about patient-centred outcomes (survival with good neurological function).\n\n**Hypothesis.** In adults with OHCA and shock-refractory VF/pulseless VT, treatment with amiodarone or lidocaine (vs placebo) improves survival to hospital discharge, and amiodarone is superior to lidocaine."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, double-blind, placebo-controlled, prehospital, parallel-group (1:1:1), Resuscitation Outcomes Consortium (ROC); conducted under exception from informed consent.\n\n**Setting:** EMS-treated OHCA in ROC catchment (10 North American ROC centres; >200 EMS agencies; >250 receiving hospitals).\n\n**Inclusion**\n- Adults with OHCA and persistent/recurrent VF or pulseless VT after at least one shock, with IV/IO access and an indication for antiarrhythmic therapy.\n\n**Exclusion**\n- Traumatic arrest; DNR/“opt out”; known pregnancy/prisoner; known allergy to study drugs; receipt of an antiarrhythmic before randomisation; non-shockable rhythms at the time of intended dosing (handled via post-randomisation exclusion from the per-protocol “efficacy” population).\n\n**Intervention:** Amiodarone (PM101 formulation): 150 mg per syringe; initial dose 300 mg (2 syringes) after shock-refractory VF/pVT, with an additional 150 mg (1 syringe) if VF/pVT persisted/recured (maximum 450 mg). Lidocaine: 60 mg per syringe; initial dose 120 mg (2 syringes), with an additional 60 mg (1 syringe) if VF/pVT persisted/recured (maximum 180 mg).\n\n**Comparison:** Placebo (normal saline), visually identical syringes and dosing schedule to maintain blinding.\n\n**Blinding:** Double-blind (EMS clinicians, in-hospital clinicians, investigators, and outcome assessors blinded); emergency unblinding permitted via prespecified process (infrequent).\n\n**Sample size & power:** A target of 3000 patients in the per-protocol (“efficacy”) population provided 90% power to detect an absolute increase in survival to discharge from 23.4% to 29.7%; group-sequential design with one-sided significance level 0.025 for each active drug vs placebo and two-sided 0.05 for amiodarone vs lidocaine.\n\n**Primary outcome:** Survival to hospital discharge.\n\n**Secondary outcomes**\n- Functionally favourable survival at discharge (Modified Rankin Scale ≤3)\n- ROSC at emergency department arrival\n- Admitted to hospital\n- Clinical seizure activity within 24 hours\n- Temporary cardiac pacing within 24 hours\n\n**Follow-up:** Through index hospital discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Neither amiodarone nor lidocaine significantly improved survival to hospital discharge vs placebo in the primary per-protocol analysis.\n- Both drugs significantly improved hospital admission rates (amiodarone +5.8%, lidocaine +7.4% vs placebo).\n- In witnessed arrests, both drugs showed ~5% absolute improvement in discharge survival (interaction P=0.05).\n- Intention-to-treat analyses showed smaller, non-significant differences in discharge survival."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Bystander-witnessed arrest | Amiodarone or Lidocaine (combined analysis not fully reported) | Placebo | Risk difference | ~5 percentage points (each drug vs placebo) | Not reported | 0.05 | Approximate absolute improvement; interaction P=0.05 for witnessed vs unwitnessed; exact subgroup counts not provided in main paper. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Lidocaine associated with higher clinical seizure activity within 24 hours (5.1% vs 3.7%, P=0.05).\n- Amiodarone associated with higher temporary cardiac pacing within 24 hours (4.9% vs 2.7%, P=0.006).\n- Other serious adverse events were uncommon and similar between groups."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Allocation occurred via opening a blinded trial-drug kit with central randomisation; concealment and blinding were strong by design (prehospital environment, identical syringes).\n- **Blinding / performance bias:** Double-blind design mitigated differential co-interventions; unblinding was rare (24/3026, 0.8%).\n- **Attrition / ITT vs per-protocol:** 4667 randomised; 4653 included in intention-to-treat; 3026 included in the per-protocol population; primary endpoint analysis used 970 (amiodarone), 985 (lidocaine), 1056 (placebo), after additional small exclusions for missing outcome data (4 in per-protocol). This large post-randomisation attrition from the primary analysis set is a major threat to strict ITT inference.\n- **Protocol adherence / crossover:** Time from 911 call to first dose was similar (amiodarone 19.3±7.4 min vs lidocaine 19.3±7.4 min vs placebo 19.3±7.2 min); shocks after first dose were also similar (3.6±4.8 vs 3.4±4.5 vs 3.5±4.6), supporting comparable exposure windows. Open-label antiarrhythmic use was low but numerically higher in placebo (amiodarone 1.4% and lidocaine 1.2% in placebo vs ≤1.3% in active arms), reducing risk of major “contamination”.\n- **Baseline balance:** Per-protocol groups were well balanced: mean age 63.5±13.6 vs 63.5±13.8 vs 63.3±13.6 years; men 77.9% vs 77.5% vs 78.9%; bystander witnessed 58.4% vs 57.6% vs 58.8%; bystander CPR 56.8% vs 57.9% vs 59.5%; time from call to EMS arrival 5.0±2.7 vs 5.1±2.9 vs 5.0±2.7 min.\n\n**Verdict:** Moderate—randomisation, blinding, and baseline balance were strong, but reliance on a per-protocol primary analysis with substantial post-randomisation exclusions limits the robustness of causal inference for the trial’s primary estimand."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Reflects adult OHCA with shock-refractory VF/pVT managed by advanced EMS systems capable of IV/IO access, defibrillation, and protocolised ALS; excludes non-shockable rhythms and trauma.\n- **Applicability / setting:** Applicability is highest in systems resembling ROC (high-quality CPR/defibrillation infrastructure, transport and post-arrest care capacity); generalisability is reduced where drug delivery is delayed, vascular access is not feasible, or post-arrest care differs substantially. Amiodarone formulation (PM101) and dose schedule were aligned with contemporary ALS practice, but formulation differences may matter in other settings.\n\n**Verdict:** Good for shock-refractory VF/pVT OHCA in well-developed EMS systems; limited for non-shockable arrests and for systems without timely drug delivery or comparable post-arrest pathways."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre, blinded, placebo-controlled design.\n- Pragmatic prehospital implementation within a mature research network.\n- Clinically important primary endpoint (survival to discharge) with functional outcome captured.\n- Prespecified subgroup hypothesis (witnessed arrest).\n\n**Limitations**\n- Primary reliance on a per-protocol (“efficacy”) population with extensive post-randomisation exclusions.\n- Drug administration occurred relatively late in the resuscitation timeline (mean ~19 minutes from 911 call), potentially diluting effect.\n- Hospital and post-arrest care not protocolised (pragmatic but introduces downstream variability).\n- Three-arm comparisons with multiple secondary endpoints increase interpretive complexity."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Antiarrhythmic drugs improve intermediate outcomes (hospital admission) but do not clearly improve survival to discharge overall. A potential benefit exists in witnessed arrests, where absolute improvements of ~5% were observed, suggesting time-dependent efficacy."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Per-protocol as primary analysis set:** The trial’s principal causal estimate was anchored to a post-randomisation “efficacy/per-protocol” population, which risks bias if exclusions relate to prognosis or are influenced by early resuscitation dynamics; this design choice drove post-publication critique.\n- **Upstream benefit, downstream attenuation:** Both active drugs improved admission to hospital, but the effect attenuated by discharge—raising questions about drug timing, post-arrest brain injury dominating prognosis, and downstream care variability.\n- **Subgroup credibility:** The witnessed-arrest interaction (P=0.05) is clinically coherent but near the conventional threshold; must be interpreted in context of multiple subgroup tests and modest absolute effect sizes.\n- **Meta-analytic synthesis:** Post-ALPS systematic reviews and network meta-analyses generally support improved ROSC/survival to hospital admission with amiodarone/lidocaine, with inconsistent or modest effects on survival to discharge and neurological outcomes, mirroring ALPS’ pattern of results.\n- **Guideline positioning:** Subsequent guideline statements continue to endorse either amiodarone or lidocaine as reasonable therapies for shock-refractory VF/pVT, while emphasising that the certainty for improvement in patient-centred outcomes remains limited."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does earlier drug administration (e.g., after first shock) improve discharge survival?\n- Can post-arrest care protocols enhance translation of early ROSC benefit to long-term survival?\n- Is there a subgroup (e.g., shorter downtime) that derives clear mortality benefit?\n- What is the optimal antiarrhythmic agent and dosing in the current era of high-quality CPR?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "27043165",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

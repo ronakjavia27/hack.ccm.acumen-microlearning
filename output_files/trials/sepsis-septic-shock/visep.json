@@ -1,0 +1,198 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "visep",
+  "acronym": "VISEP",
+  "title": "Efficacy of Volume Substitution and Insulin Therapy in Severe Sepsis",
+  "year": 2008,
+  "citation": {
+    "text": "Brunkhorst FM, Engel C, Bloos F, et al; for the German Competence Network Sepsis (SepNet). Efficacy of volume substitution and insulin therapy in severe sepsis. N Engl J Med. 2008;358(2):125-139. doi:10.1056/NEJMoa070716.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Frank M. Brunkhorst, M.D.",
+    "doi": "",
+    "registration": "",
+    "funding": "German Ministry of Education and Research and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Other Adjunctive Therapies",
+    "tags": [
+      "Severe Sepsis",
+      "Septic Shock",
+      "Fluid Resuscitation",
+      "Hydroxyethyl Starch (HES)",
+      "Crystalloids"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Other Adjunctive Therapies"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "visep",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "factorial",
+      "stopped early"
+    ],
+    "n": 537,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with severe sepsis or septic shock"
+  },
+  "pico_question": "In adult patients with severe sepsis or septic shock (Population), does fluid resuscitation with 10% hydroxyethyl starch (HES) compared to Ringer's lactate (Intervention 1 vs Comparison 1) or does intensive insulin therapy compared to conventional insulin therapy (Intervention 2 vs Comparison 2) reduce 90-day mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Intensive insulin / HES",
+      "detail": "",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Conventional insulin / Ringer's",
+      "detail": "",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In patients with severe sepsis, resuscitation with hydroxyethyl starch as compared with Ringer's lactate resulted in a higher rate of acute kidney injury and a greater need for renal- replacement therapy. Intensive insulin therapy did not reduce mortality and was associated with a higher rate of severe hypoglycemia.",
+    "bottom_line": "The VISEP trial was a landmark \"double-negative\" study that was profoundly practice-changing. It provided strong evidence that HES is not only ineffective but also harmful (nephrotoxic) in sepsis, contributing to the near-total abandonment of synthetic colloids for sepsis resuscitation. It was also a key multicenter trial that refuted the findings of the original Leuven study on IIT, demonstrating that tight glycemic control is dangerous and does not improve survival in sepsis. - Specific Recommendations:",
+    "applies_to": "For adult patients with severe sepsis or septic shock.",
+    "does_not_mean": [
+      "This trial does not mean that glycemic control is unimportant in the ICU, but rather that the target should be more conservative."
+    ],
+    "caveats": [
+      "The findings provide clear, strong recommendations against the use of two common interventions."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"Neither hydroxyethyl starch nor intensive insulin therapy improved the outcome in patients with severe sepsis and septic shock. Intensive insulin therapy was associated with a significantly increased risk of hypoglycemia, and resuscitation with HES was associated with a significantly increased rate of acute kidney injury and renal-replacement therapy.\""
+  },
+  "outcomes": [
+    {
+      "name": "Primary outcome",
+      "role": "primary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.13",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized design with a factorial approach was a methodologically strong and efficient way to test two important interventions.",
+      "**Generalizability:** The inclusion of both university and community hospitals increases the external validity of the findings.",
+      "**Important Safety Data:** The trial provided definitive evidence of harm for both interventions (renal failure with HES, hypoglycemia with IIT)."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded for the fluid intervention, which could introduce bias, though the primary outcome of mortality is objective.",
+      "**External Validity (Generalizability):** The type of HES used (pentastarch) may not be generalizable to other HES formulations, although subsequent trials have confirmed harm with other types as well.",
+      "**Other:** The early termination of the insulin arm limited the precision of that comparison, though the safety signal was clear."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The optimal fluid for resuscitation in sepsis was debated. Colloids like HES were thought to be more effective at volume expansion than crystalloids. Separately, a single-center trial (Leuven I) had suggested that intensive insulin therapy (IIT) to maintain tight glycemic control dramatically reduced mortality in surgical ICU patients.\n- **Knowledge Gap:** There were concerns about the safety of HES, particularly its effects on the kidneys. The benefit of IIT needed confirmation in a multicenter trial and in a medical ICU population. A large trial was needed to clarify both of these common ICU practices.\n- **Proposed Hypothesis:** The authors hypothesized that both HES and intensive insulin therapy would be superior to their respective comparators (Ringer's lactate and conventional insulin therapy) in reducing mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, randomized, 2x2 factorial design trial. The intensive insulin therapy comparison was stopped early for safety concerns.\n- **Setting:** 26 university and 26 community hospitals in Germany.\n- **Trial Period:** Enrollment from October 2003 to November 2007.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) with severe sepsis or septic shock diagnosed within the previous 24 hours.\n  - **Exclusion Criteria:** Pre-existing end-stage kidney disease, pregnancy, or known contraindications to any of the study interventions.\n- **Intervention:** Patients were randomized in a factorial design to: 1. Fluid Therapy: 10% pentastarch (HES 200/0.5) vs. modified Ringer's lactate. 2. Insulin Therapy: Intensive insulin therapy (target blood glucose 80-110 mg/dL) vs. conventional insulin therapy (target 180-200 mg/dL).\n- **Control:** Ringer's lactate and conventional insulin therapy.\n- **Management Common to Both Groups:** All other aspects of sepsis care were managed according to the discretion of the treating physicians, guided by international guidelines.\n- **Power and Sample Size:** The trial was powered to detect a 7.5% absolute reduction in 28-day mortality for each intervention, requiring 534 patients for the insulin comparison and 600 for the fluid comparison.\n- Outcomes:\n  - **Primary Outcome:** 90-day mortality for the fluid comparison; 28-day mortality for the insulin comparison.\n  - **Secondary Outcomes:** Incidence of acute kidney injury (AKI), need for renal replacement therapy (RRT), and incidence of severe hypoglycemia."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 537 patients were randomized to the insulin comparison, and 600 to the fluid comparison. The groups were well-matched.\n- **Trial Status:** The intensive insulin therapy arm was stopped early by the data and safety monitoring committee due to a high rate of hypoglycemia and lack of benefit. The fluid therapy comparison was completed.\n- Primary Outcome:\n  - **Fluid Therapy:** There was no significant difference in 90-day mortality between the HES and Ringer's lactate groups (31.0% vs 25.8%; P=0.13).\n  - **Insulin Therapy:** There was no significant difference in 28-day mortality between the intensive and conventional insulin groups (24.7% vs 26.0%; P=0.74).\n- Secondary Outcomes:\n  - **Fluid Therapy:** The incidence of AKI and the need for RRT were significantly higher in the HES group compared to the Ringer's lactate group.\n  - **Insulin Therapy:** The rate of severe hypoglycemia was significantly higher in the intensive insulin group (17.0% vs 4.1%; P<0.001).\n- **Adverse Events:** HES was associated with more renal failure. Intensive insulin therapy was associated with more severe hypoglycemia."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcomes were analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The proportion of deaths at the specified time point was compared between the groups for each intervention.\n- **Key Statistic(s) Reported (Fluid Therapy):** Relative Risk (RR) for death at 90 days with HES: 1.20 (95% CI, 0.96 to 1.51; P=0.13).\n- Interpretation of Key Statistic(s):\n  - **Relative Risk (RR):** § Formula: Conceptually, RR = (Risk in Intervention Group) / (Risk in Control Group). § Calculation: The paper reports the RR as 1.20. § Clinical Meaning: An RR of 1.20 means there was a 20% higher relative risk of death in the HES group compared to the Ringer's lactate group, but this difference was not statistically significant.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The reported 95% CI was 0.96 to 1.51. § Clinical Meaning: Since this confidence interval crosses the line of no effect (1.0), it indicates no statistically significant difference. The true effect is likely somewhere between a 4% benefit and a 51% harm.\n  - **P-value:** § Calculation: The reported p-value was 0.13. § Clinical Meaning: The p-value of 0.13 is above the conventional threshold of 0.05, confirming that the observed difference is likely due to chance. A result is conventionally considered statistically significant if the p-value is less than 0.05.\n- **Clinical Impact Measures:** Not applicable for the primary outcome as no benefit was shown.\n- **Subgroup Analyses:** No significant benefit was found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized design with a factorial approach was a methodologically strong and efficient way to test two important interventions.\n- **Generalizability:** The inclusion of both university and community hospitals increases the external validity of the findings.\n- **Important Safety Data:** The trial provided definitive evidence of harm for both interventions (renal failure with HES, hypoglycemia with IIT)."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded for the fluid intervention, which could introduce bias, though the primary outcome of mortality is objective.\n- **External Validity (Generalizability):** The type of HES used (pentastarch) may not be generalizable to other HES formulations, although subsequent trials have confirmed harm with other types as well.\n- **Other:** The early termination of the insulin arm limited the precision of that comparison, though the safety signal was clear."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"Neither hydroxyethyl starch nor intensive insulin therapy improved the outcome in patients with severe sepsis and septic shock. Intensive insulin therapy was associated with a significantly increased risk of hypoglycemia, and resuscitation with HES was associated with a significantly increased rate of acute kidney injury and renal-replacement therapy.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** The VISEP trial was a landmark \"double-negative\" study that was profoundly practice-changing. It provided strong evidence that HES is not only ineffective but also harmful (nephrotoxic) in sepsis, contributing to the near-total abandonment of synthetic colloids for sepsis resuscitation. It was also a key multicenter trial that refuted the findings of the original Leuven study on IIT, demonstrating that tight glycemic control is dangerous and does not improve survival in sepsis.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with severe sepsis or septic shock.\n  - **Actionable Intervention:** Do not use HES for fluid resuscitation; use crystalloids instead. Do not use intensive insulin therapy to target tight glycemic control (80-110 mg/dL); a more moderate target is safer.\n  - **Expected Benefit:** Avoiding HES reduces the risk of AKI. Avoiding IIT reduces the risk of severe hypoglycemia.\n- **What This Trial Does NOT Mean:** This trial does not mean that glycemic control is unimportant in the ICU, but rather that the target should be more conservative.\n- **Implementation Caveats:** The findings provide clear, strong recommendations against the use of two common interventions."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** VISEP was a key trial that challenged the findings of the Leuven I trial (2001) on IIT and added to the growing safety concerns about HES.\n- **Influence on Subsequent Research:** The findings on HES were confirmed and strengthened by subsequent large trials like 6S (2012) and CHEST (2012). The findings on IIT were confirmed by the definitive NICE-SUGAR trial (2009), which showed that tight glycemic control actually increased mortality."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** After this trial, the major questions were definitively answered.\n- **Future Directions:** Research in fluid resuscitation has focused on the type of crystalloid (e.g., SMART trial) and fluid stewardship. Research in glycemic control has focused on defining the optimal moderate glucose target."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The trial addressed two of the most critical and debated questions in sepsis management at the time.\n- **Methods:** The large, multicenter, randomized factorial design was methodologically excellent.\n- **Results:** The trial had clear and robustly negative results for both interventions. The safety findings of increased renal failure with HES and increased severe hypoglycemia with IIT were critically important.\n- **Conclusions and Applicability:** The authors' conclusion is strongly supported by the data. The results are highly applicable to the global ICU community and provided definitive, evidence-based directives to abandon two widely used therapies, thereby significantly improving patient safety."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

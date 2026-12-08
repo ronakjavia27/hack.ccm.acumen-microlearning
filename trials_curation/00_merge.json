@@ -1,0 +1,61 @@
+{
+  "_about": "Identity decisions for scripts/unify_trials.py. Keys: esbicm slug (merge/exclude/duplicate/id) or condensed group key (group_alias). Checked 2026-12-08 against the source files and PubMed.",
+  "merge": {
+    "box": "10.1056/nejmoa2208687",
+    "nutrirea-3": "none",
+    "protection": "none",
+    "precise": "none",
+    "waterfall": "none",
+    "revise-2024": "10.1056/nejmoa2404245",
+    "factt": "10.1056/nejmoa062200",
+    "basics": "10.1001/jama.2021.11684",
+    "ardsnet-arma": "10.1056/nejm200005043421801",
+    "65": "10.1001/jama.2020.0930",
+    "sort-1999": "none",
+    "catis-1-2014": "10.1001/jama.2013.282543",
+    "leuven-i": "10.1056/nejmoa011300",
+    "rest": "10.1001/jama.2021.13374"
+  },
+  "group_alias": {
+    "name:arma": "10.1056/nejm200005043421801"
+  },
+  "exclude": {
+    "revise-2023": "Not a real trial: REVISE is the 2024 stress-ulcer trial; no vasopressin-vs-norepinephrine RCT with this DOI (10.1056/NEJMoa2305739) or numbers exists in PubMed.",
+    "protection": "Cannot be verified: the ESBICM DOI 10.1001/jama.2023.7311 and an intermediate- vs standard-dose COVID-19 anticoagulation 'PROTECTION' RCT were not found in PubMed; the acronym parse is also broken ('19').",
+    "precise": "Cannot be verified: no ED 'PRECISe' personalised-resuscitation RCT (Lancet Respir Med 2023, DOI 10.1016/S2213-2600(23)00159-1) found in PubMed; PRECISe is the 2024 Lancet protein-feeding trial, kept from the condensed set.",
+    "storm": "Off-topic for ICU: STORM is adjuvant sorafenib after resection of hepatocellular carcinoma.",
+    "sort-2022": "Cannot be verified: no sildenafil-in-VV-ECMO RCT matching the source was not found in PubMed.",
+    "choice": "Cannot be verified: a 'CHOICE' dexamethasone vs hydrocortisone COVID-19 RCT was not found in PubMed.",
+    "telstar": "Cannot be verified: the source trial was not found in PubMed.",
+    "peerless": "Content does not match the real trial: PEERLESS compared large-bore thrombectomy with catheter-directed thrombolysis in pulmonary embolism, not Impella vs ECMO.",
+    "first-abc": "Content does not match the real trial: FIRST-ABC compared high-flow nasal cannula with CPAP in children, not remifentanil.",
+    "supernova": "Content does not match the real study: SUPERNOVA was a single-arm ECCO2R feasibility study.",
+    "catis-2-2022": "Content does not match the real trial: CATIS-2 compared early vs delayed antihypertensive treatment after ischaemic stroke; the source's numbers are not from it.",
+    "cryostat-1": "Content does not match the real trial: CRYOSTAT-1 was a cryoprecipitate feasibility pilot, not a prehospital fibrinogen RCT.",
+    "eurohyp-1": "Content does not match the real trial: EuroHYP-1 tested hypothermia in acute ischaemic stroke, not prehospital cooling after cardiac arrest.",
+    "nordistemi": "Content does not match the real trial: NORDISTEMI compared immediate transfer for PCI after thrombolysis, not prehospital cooling.",
+    "mash-2": "Content does not match the real trial: MASH-2 tested magnesium in subarachnoid haemorrhage, not methylprednisolone.",
+    "protrata": "Cannot be verified: a 'PROTRATA' prone-positioning RCT was not found in PubMed.",
+    "ethicus-2": "Content does not match the real study: ETHICUS-2 is an observational study of end-of-life practice, not an RCT of a palliative intervention.",
+    "wind-2022": "Cannot be verified: WIND is an observational weaning cohort; the source's SBT RCT duplicates Subirà 2019.",
+    "practice-2024": "Cannot be verified: a 2024 NEJM 'PRACTICE' procalcitonin RCT was not found in PubMed."
+  },
+  "duplicate": {
+    "prevent": "sup-icu",
+    "waterfall": "classic",
+    "sort-1999": "sort",
+    "ultra": "akiki",
+    "regard-vap": "nutrirea-1",
+    "bracken-i-nascis-i": "bracken-ii-nascis-ii"
+  },
+  "id": {
+    "nutrirea-3": "nutrirea-2",
+    "PReVENT": "prevent-2018",
+    "PreVent": "prevent-2019",
+    "PREVENT": "prevent-3",
+    "WATERFALL": "waterfall-2022"
+  },
+  "doi": {
+    "nutrirea-2": "10.1016/s0140-6736(17)32146-3"
+  }
+}

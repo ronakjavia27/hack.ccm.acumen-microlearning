@@ -1,0 +1,4182 @@
+{
+ "_about": "Per-trial patches for ESBICM-only trials (authored in review 2026-12-08). provenance.check: pubmed = numbers checked against the PubMed abstract (pmid given); reviewed = corrected in review; source = labels only, numbers as in the source.",
+ "id": {
+  "pettie-2019-suddicu": "suddicu-2022",
+  "delclaux-et-al-2000-niv": "delclaux-2000",
+  "bozzette-1995": "bozzette-1990",
+  "catis-2007": "halonen-2007",
+  "bouchard-20005": "picard-2009",
+  "subirà-2019": "subira-2019"
+ },
+ "patch": {
+  "3mg": {
+   "arm_labels": [
+    "Magnesium",
+    "Placebo"
+   ],
+   "arm_n": [
+    300,
+    301
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "60/300"
+     },
+     "b": {
+      "text": "64/301"
+     },
+     "effect": {
+      "p": "0.71"
+     }
+    }
+   },
+   "provenance": {
+    "check": "source"
+   }
+  },
+  "acorn": {
+   "arm_labels": [
+    "Cefepime",
+    "Piperacillin-tazobactam"
+   ],
+   "arm_n": [
+    1214,
+    1297
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Highest stage of AKI or death by day 14 (ordinal)",
+     "effect": {
+      "measure": "OR",
+      "value": 0.95,
+      "ci": [
+       0.8,
+       1.13
+      ],
+      "p": "0.56",
+      "text": "OR 0.95 (0.80–1.13)"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Infection & Antimicrobials"
+   },
+   "citation": {
+    "doi": "10.1001/jama.2023.20583"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "37837651",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "aid-icu": {
+   "arm_labels": [
+    "Haloperidol",
+    "Placebo"
+   ],
+   "arm_n": [
+    510,
+    490
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Days alive and out of hospital at 90 days",
+     "a": {
+      "text": "35.8 days"
+     },
+     "b": {
+      "text": "32.9 days"
+     },
+     "effect": {
+      "measure": "MD",
+      "value": 2.9,
+      "ci": [
+       -1.2,
+       7.0
+      ],
+      "p": "0.22",
+      "text": "Adjusted mean difference 2.9 days (−1.2 to 7.0)"
+     }
+    }
+   },
+   "year": 2022,
+   "citation": {
+    "doi": "10.1056/nejmoa2211868"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "36286254",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "akiki2": {
+   "arm_labels": [
+    "More-delayed RRT",
+    "Delayed RRT"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "RRT-free days to day 28 (median)",
+     "a": {
+      "text": "12 days"
+     },
+     "b": {
+      "text": "10 days"
+     },
+     "effect": {
+      "p": "0.93"
+     }
+    }
+   },
+   "provenance": {
+    "check": "source"
+   }
+  },
+  "amikinhal": {
+   "arm_labels": [
+    "Inhaled amikacin",
+    "Placebo"
+   ],
+   "arm_n": [
+    417,
+    430
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Ventilator-associated pneumonia by day 28",
+     "a": {
+      "text": "62/417 (15%)"
+     },
+     "b": {
+      "text": "95/430 (22%)"
+     },
+     "effect": {
+      "p": "0.004",
+      "text": "Difference in restricted mean survival time to VAP 1.5 days (0.6–2.5)"
+     }
+    }
+   },
+   "verdict": {
+    "one_liner": "In adults ventilated for more than 72 hours, three days of inhaled amikacin lowered the 28-day incidence of ventilator-associated pneumonia (15% vs 22%).",
+    "bottom_line": "Inhaled amikacin prophylaxis reduced VAP in this French multicentre trial; weigh it against resistance concerns and the absence of a mortality benefit.",
+    "takeaway": "",
+    "authors_conclusion": "Among patients undergoing mechanical ventilation for at least 72 hours, a 3-day course of inhaled amikacin reduced the burden of ventilator-associated pneumonia during 28 days of follow-up (NEJM 2023)."
+   },
+   "year": 2023,
+   "citation": {
+    "doi": "10.1056/nejmoa2310307"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "37888914",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results",
+    "summary",
+    "conclusion"
+   ]
+  },
+  "andriulli-et-al-2008": {
+   "arm_labels": [
+    "Early nasojejunal feeding",
+    "On-demand oral feeding"
+   ],
+   "arm_n": [
+    72,
+    73
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "18/72"
+     },
+     "b": {
+      "text": "17/73"
+     },
+     "effect": {
+      "p": "0.81"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "GI & Liver"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "andromeda-shock": {
+   "arm_labels": [
+    "CRT-targeted",
+    "Lactate-targeted"
+   ],
+   "arm_n": [
+    212,
+    212
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "74/212"
+     },
+     "b": {
+      "text": "92/212"
+     },
+     "effect": {
+      "measure": "HR",
+      "value": 0.75,
+      "ci": [
+       0.55,
+       1.02
+      ],
+      "p": "0.06"
+     }
+    }
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "anzics-bellomo": {
+   "arm_labels": [
+    "Low-dose dopamine",
+    "Placebo"
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "Peak creatinine 253 µmol/L"
+     },
+     "b": {
+      "text": "Peak creatinine 255 µmol/L"
+     },
+     "effect": {
+      "p": "0.90"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Renal & Electrolytes"
+   },
+   "acronym": "ANZICS dopamine",
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "athos-3": {
+   "arm_labels": [
+    "Angiotensin II",
+    "Placebo"
+   ],
+   "arm_n": [
+    163,
+    158
+   ],
+   "outcomes": {
+    "0": {
+     "name": "MAP response at hour 3",
+     "a": {
+      "text": "114/163"
+     },
+     "b": {
+      "text": "37/158"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 7.95,
+      "ci": [
+       4.76,
+       13.3
+      ],
+      "p": "<0.001"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "besson-et-al-1995": {
+   "arm_labels": [
+    "Esmolol",
+    "Standard care"
+   ],
+   "arm_n": [
+    16,
+    16
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Death",
+     "a": {
+      "text": "5/16"
+     },
+     "b": {
+      "text": "6/16"
+     }
+    }
+   },
+   "provenance": {
+    "check": "source"
+   }
+  },
+  "bracken-ii-nascis-ii": {
+   "arm_labels": [
+    "Methylprednisolone",
+    "Placebo"
+   ],
+   "verdict": {
+    "result": "mixed"
+   },
+   "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE"
+   },
+   "acronym": "NASCIS II",
+   "year": 1990,
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "carress-hf": {
+   "arm_labels": [
+    "Ultrafiltration",
+    "Stepped diuretic therapy"
+   ],
+   "verdict": {
+    "result": "harm"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "cast": {
+   "arm_labels": [
+    "Encainide / flecainide",
+    "Placebo"
+   ],
+   "arm_n": [
+    755,
+    743
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Arrhythmic death or cardiac arrest",
+     "a": {
+      "text": "33/755"
+     },
+     "b": {
+      "text": "9/743"
+     }
+    }
+   },
+   "verdict": {
+    "result": "harm"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "year": 1989,
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "censer": {
+   "arm_labels": [
+    "Early norepinephrine",
+    "Standard care"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Shock control by 6 h",
+     "a": {
+      "text": "76.1%"
+     },
+     "b": {
+      "text": "48.4%"
+     },
+     "effect": {
+      "p": "<0.001"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "chaster": {
+   "arm_labels": [
+    "Hydrocortisone",
+    "Placebo"
+   ],
+   "arm_n": [
+    200,
+    200
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "65/200"
+     },
+     "b": {
+      "text": "69/200"
+     },
+     "effect": {
+      "p": "0.69"
+     }
+    }
+   },
+   "provenance": {
+    "check": "source"
+   }
+  },
+  "citris-ali": {
+   "arm_labels": [
+    "Vitamin C",
+    "Placebo"
+   ],
+   "provenance": {
+    "check": "source"
+   }
+  },
+  "cristal": {
+   "arm_labels": [
+    "Colloids",
+    "Crystalloids"
+   ],
+   "arm_n": [
+    1414,
+    1443
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "359/1414"
+     },
+     "b": {
+      "text": "390/1443"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.96,
+      "ci": [
+       0.88,
+       1.04
+      ],
+      "p": "0.26"
+     }
+    }
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "culprit-shock": {
+   "arm_labels": [
+    "Culprit-lesion-only PCI",
+    "Immediate multivessel PCI"
+   ],
+   "arm_n": [
+    344,
+    341
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "158/344"
+     },
+     "b": {
+      "text": "189/341"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.83,
+      "ci": [
+       0.71,
+       0.96
+      ],
+      "p": "0.01"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "danami-2": {
+   "arm_labels": [
+    "Transfer for primary PCI",
+    "On-site fibrinolysis"
+   ],
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "dawn": {
+   "arm_labels": [
+    "Thrombectomy",
+    "Medical care"
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "Utility-weighted mRS 5.5"
+     },
+     "b": {
+      "text": "Utility-weighted mRS 3.4"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "de-gans-2002": {
+   "arm_labels": [
+    "Dexamethasone",
+    "Placebo"
+   ],
+   "arm_n": [
+    157,
+    144
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Unfavourable outcome at 8 weeks",
+     "a": {
+      "text": "23/157"
+     },
+     "b": {
+      "text": "36/144"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.59,
+      "ci": [
+       0.37,
+       0.94
+      ],
+      "p": "0.03"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "decra": {
+   "arm_labels": [
+    "Decompressive craniectomy",
+    "Standard care"
+   ],
+   "arm_n": [
+    73,
+    82
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Unfavourable outcome (extended GOS) at 6 months",
+     "a": {
+      "text": "51/73"
+     },
+     "b": {
+      "text": "42/82"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 2.21,
+      "ci": [
+       1.14,
+       4.26
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "result": "harm"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "defuse-3": {
+   "arm_labels": [
+    "Thrombectomy",
+    "Medical care"
+   ],
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "devlin-2010": {
+   "arm_labels": [
+    "Sedation protocol",
+    "Usual care"
+   ],
+   "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "dexa-ards": {
+   "arm_labels": [
+    "Dexamethasone",
+    "Usual care"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Ventilator-free days at day 28",
+     "a": {
+      "text": "12.3 days"
+     },
+     "b": {
+      "text": "7.5 days"
+     },
+     "effect": {
+      "measure": "MD",
+      "value": 4.8,
+      "ci": [
+       2.57,
+       7.03
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "diabolo": {
+   "arm_labels": [
+    "Anakinra",
+    "Placebo"
+   ],
+   "provenance": {
+    "check": "source"
+   }
+  },
+  "dose": {
+   "arm_labels": [
+    "Continuous furosemide",
+    "Bolus furosemide"
+   ],
+   "verdict": {
+    "result": "neutral"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "eclass-iii": {
+   "arm_labels": [
+    "Alteplase 3–4.5 h",
+    "Placebo"
+   ],
+   "arm_n": [
+    418,
+    403
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Favourable outcome (mRS 0–1) at 90 days",
+     "a": {
+      "text": "219/418"
+     },
+     "b": {
+      "text": "182/403"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 1.34,
+      "ci": [
+       1.02,
+       1.76
+      ],
+      "p": "0.04"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "acronym": "ECASS III",
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "eden-2012": {
+   "arm_labels": [
+    "Trophic feeding",
+    "Full feeding"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Ventilator-free days to day 28",
+     "a": {
+      "text": "14.9 days"
+     },
+     "b": {
+      "text": "15.0 days"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Nutrition & Metabolic"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "egdt-rivers": {
+   "arm_labels": [
+    "EGDT",
+    "Standard care"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "In-hospital mortality",
+     "a": {
+      "text": "30.5%"
+     },
+     "b": {
+      "text": "46.5%"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.58,
+      "ci": [
+       0.38,
+       0.87
+      ],
+      "p": "0.009"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "epo-tbi": {
+   "arm_labels": [
+    "Erythropoietin",
+    "Placebo"
+   ],
+   "arm_n": [
+    308,
+    298
+   ],
+   "outcomes": {
+    "0": {
+     "name": "GOS-E 1–4 (poor outcome) at 6 months",
+     "a": {
+      "text": "134/302 (44%)"
+     },
+     "b": {
+      "text": "132/294 (45%)"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.99,
+      "ci": [
+       0.83,
+       1.18
+      ],
+      "p": "0.90"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "year": 2015,
+   "citation": {
+    "doi": "10.1016/s0140-6736(15)00386-4",
+    "journal": "The Lancet"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "26452709",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "escape": {
+   "arm_labels": [
+    "Thrombectomy",
+    "Medical care"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "mRS shift at 90 days (common OR)",
+     "effect": {
+      "measure": "OR",
+      "value": 2.6,
+      "ci": [
+       1.7,
+       3.8
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "escorsell-2016": {
+   "arm_labels": [
+    "Terlipressin",
+    "Norepinephrine"
+   ],
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "esteban-et-al-2004": {
+   "arm_labels": [
+    "NIV",
+    "Standard therapy"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Reintubation",
+     "a": {
+      "text": "48%"
+     },
+     "b": {
+      "text": "48%"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.99,
+      "ci": [
+       0.76,
+       1.3
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "result": "neutral"
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "design": {
+    "n": 221
+   }
+  },
+  "express": {
+   "arm_labels": [
+    "Recruitment (high PEEP)",
+    "Minimal distension (low PEEP)"
+   ],
+   "arm_n": [
+    385,
+    382
+   ],
+   "outcomes": {
+    "0": {
+     "name": "28-day mortality",
+     "a": {
+      "text": "107/385"
+     },
+     "b": {
+      "text": "119/382"
+     },
+     "effect": {
+      "p": "0.31"
+     }
+    }
+   },
+   "verdict": {
+    "result": "neutral"
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "hamlet": {
+   "arm_labels": [
+    "Hemicraniectomy",
+    "Medical care"
+   ],
+   "verdict": {
+    "result": "neutral"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "hot-icu": {
+   "arm_labels": [
+    "Lower oxygen target",
+    "Higher oxygen target"
+   ],
+   "arm_n": [
+    1441,
+    1447
+   ],
+   "outcomes": {
+    "0": {
+     "name": "90-day mortality",
+     "a": {
+      "text": "618/1441"
+     },
+     "b": {
+      "text": "613/1447"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 1.02,
+      "ci": [
+       0.94,
+       1.11
+      ],
+      "p": "0.64"
+     }
+    }
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "icu-rox": {
+   "arm_labels": [
+    "Conservative oxygen",
+    "Usual oxygen"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Ventilator-free days to day 28",
+     "a": {
+      "text": "21.3 days"
+     },
+     "b": {
+      "text": "22.1 days"
+     },
+     "effect": {
+      "p": "0.47"
+     }
+    }
+   },
+   "year": 2020,
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "ideal-icu": {
+   "arm_labels": [
+    "Early RRT",
+    "Delayed RRT"
+   ],
+   "arm_n": [
+    246,
+    242
+   ],
+   "outcomes": {
+    "0": {
+     "name": "90-day mortality",
+     "a": {
+      "text": "138/239 (58%)"
+     },
+     "b": {
+      "text": "128/238 (54%)"
+     },
+     "effect": {
+      "p": "0.38"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Renal & Electrolytes"
+   },
+   "citation": {
+    "doi": "10.1056/nejmoa1803213"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "30304656",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "improve": {
+   "arm_labels": [
+    "Early parenteral nutrition",
+    "Standard care"
+   ],
+   "arm_n": [
+    686,
+    686
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Day-60 mortality",
+     "a": {
+      "text": "21.5%"
+     },
+     "b": {
+      "text": "22.8%"
+     },
+     "effect": {
+      "measure": "RD",
+      "value": -1.26,
+      "ci": [
+       -6.6,
+       4.1
+      ],
+      "p": "0.60",
+      "text": "Risk difference −1.26% (−6.6 to 4.1)"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Nutrition & Metabolic"
+   },
+   "acronym": "Early PN (Doig 2013)",
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "23689848",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "isis-2": {
+   "arm_labels": [
+    "Streptokinase and/or aspirin",
+    "Placebo"
+   ],
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "ist-3": {
+   "arm_labels": [
+    "Alteplase",
+    "Open control"
+   ],
+   "arm_n": [
+    1515,
+    1520
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Alive and independent (OHS 0–2) at 6 months",
+     "a": {
+      "text": "554/1515"
+     },
+     "b": {
+      "text": "534/1520"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 1.13,
+      "ci": [
+       0.95,
+       1.35
+      ],
+      "p": "0.181"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "ivoire": {
+   "arm_labels": [
+    "High-volume haemofiltration",
+    "Standard-volume haemofiltration"
+   ],
+   "arm_n": [
+    66,
+    71
+   ],
+   "outcomes": {
+    "0": {
+     "name": "28-day mortality",
+     "a": {
+      "text": "37.9%"
+     },
+     "b": {
+      "text": "40.8%"
+     },
+     "effect": {
+      "p": "0.94"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Renal & Electrolytes"
+   },
+   "citation": {
+    "doi": "10.1007/s00134-013-2967-z"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "23740278",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "fast": {
+   "arm_labels": [
+    "Focused echo protocol",
+    "Standard care"
+   ],
+   "provenance": {
+    "check": "source"
+   }
+  },
+  "jones-et-al-2017": {
+   "arm_labels": [
+    "Preemptive resuscitation",
+    "Standard care"
+   ],
+   "arm_n": [
+    100,
+    100
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "22/100"
+     },
+     "b": {
+      "text": "18/100"
+     },
+     "effect": {
+      "p": "0.48"
+     }
+    }
+   },
+   "provenance": {
+    "check": "source"
+   }
+  },
+  "kumar-et-al-2006": {
+   "arm_labels": [
+    "Each hour of antibiotic delay",
+    "Earlier antibiotics"
+   ],
+   "verdict": {
+    "result": "association"
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "design": {
+    "type": "Observational"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "lau": {
+   "arm_labels": [
+    "Laryngeal mask airway",
+    "Endotracheal intubation"
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "91%"
+     },
+     "b": {
+      "text": "51%"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Airway & Procedures"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "lauzier-et-al-2008": {
+   "arm_labels": [
+    "Anaemia",
+    "No anaemia"
+   ],
+   "verdict": {
+    "result": "association"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "design": {
+    "type": "Observational"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "lovs": {
+   "arm_labels": [
+    "Open-lung ventilation",
+    "ARDSNet low PEEP"
+   ],
+   "arm_n": [
+    475,
+    508
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Hospital mortality",
+     "a": {
+      "text": "173/475"
+     },
+     "b": {
+      "text": "205/508"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.9,
+      "ci": [
+       0.77,
+       1.05
+      ],
+      "p": "0.19"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "magpie-2002": {
+   "arm_labels": [
+    "Magnesium sulphate",
+    "Placebo"
+   ],
+   "arm_n": [
+    4999,
+    4993
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Eclampsia",
+     "a": {
+      "text": "40/4999"
+     },
+     "b": {
+      "text": "96/4993"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.42,
+      "ci": [
+       0.29,
+       0.6
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "mappet-3": {
+   "arm_labels": [
+    "Alteplase + heparin",
+    "Heparin + placebo"
+   ],
+   "arm_n": [
+    118,
+    138
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Death or treatment escalation",
+     "a": {
+      "text": "13/118"
+     },
+     "b": {
+      "text": "34/138"
+     },
+     "effect": {
+      "p": "0.006"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "marik-2017": {
+   "arm_labels": [
+    "Hydrocortisone, vitamin C, thiamine",
+    "Historical controls"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Hospital mortality",
+     "a": {
+      "text": "8.5%"
+     },
+     "b": {
+      "text": "40.4%"
+     }
+    }
+   },
+   "verdict": {
+    "result": "association"
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "design": {
+    "type": "Observational"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "meduri-2007": {
+   "arm_labels": [
+    "Methylprednisolone",
+    "Placebo"
+   ],
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "mends": {
+   "arm_labels": [
+    "Dexmedetomidine",
+    "Lorazepam"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Delirium/coma-free days",
+     "a": {
+      "text": "7.0 days"
+     },
+     "b": {
+      "text": "3.0 days"
+     },
+     "effect": {
+      "p": "0.01"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium"
+   },
+   "year": 2007,
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "mends2": {
+   "arm_labels": [
+    "Dexmedetomidine",
+    "Propofol"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Days alive without delirium or coma (14 d)",
+     "a": {
+      "text": "10.7 days"
+     },
+     "b": {
+      "text": "10.8 days"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.96,
+      "ci": [
+       0.74,
+       1.26
+      ]
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium"
+   },
+   "year": 2021,
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "mind-usa": {
+   "arm_labels": [
+    "Haloperidol / ziprasidone",
+    "Placebo"
+   ],
+   "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium"
+   },
+   "provenance": {
+    "check": "reviewed"
+   },
+   "design": {
+    "n": 566
+   }
+  },
+  "mint": {
+   "arm_labels": [
+    "Liberal transfusion",
+    "Restrictive transfusion"
+   ],
+   "arm_n": [
+    1755,
+    1749
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Death or recurrent MI at 30 days",
+     "a": {
+      "text": "255/1755 (14.5%)"
+     },
+     "b": {
+      "text": "295/1749 (16.9%)"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 1.15,
+      "ci": [
+       0.99,
+       1.34
+      ],
+      "p": "0.07",
+      "text": "RR 1.15 (0.99–1.34) for restrictive vs liberal"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Hematology & Transfusion"
+   },
+   "year": 2023,
+   "citation": {
+    "doi": "10.1056/nejmoa2307983"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "37952133",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "mopett": {
+   "arm_labels": [
+    "Low-dose alteplase",
+    "Anticoagulation alone"
+   ],
+   "arm_n": [
+    61,
+    60
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Pulmonary hypertension at 28 months",
+     "a": {
+      "text": "10/61"
+     },
+     "b": {
+      "text": "34/60"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "year": 2013,
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "morelli-et-al-2013": {
+   "arm_labels": [
+    "Esmolol",
+    "Standard care"
+   ],
+   "arm_n": [
+    77,
+    77
+   ],
+   "outcomes": {
+    "0": {
+     "name": "28-day mortality",
+     "a": {
+      "text": "38/77"
+     },
+     "b": {
+      "text": "62/77"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "nice-sugar": {
+   "arm_labels": [
+    "Intensive glucose control",
+    "Conventional glucose control"
+   ],
+   "arm_n": [
+    3010,
+    3012
+   ],
+   "outcomes": {
+    "0": {
+     "name": "90-day mortality",
+     "a": {
+      "text": "829/3010"
+     },
+     "b": {
+      "text": "751/3012"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 1.14,
+      "ci": [
+       1.02,
+       1.28
+      ],
+      "p": "0.02"
+     }
+    }
+   },
+   "verdict": {
+    "result": "harm"
+   },
+   "taxonomy": {
+    "area": "Nutrition & Metabolic"
+   },
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "nico-epvent2-2017": {
+   "arm_labels": [
+    "Pes-guided PEEP",
+    "Empirical high PEEP"
+   ],
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "acronym": "EPVent-2",
+   "year": 2019,
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "niewoehner-1999": {
+   "arm_labels": [
+    "Systemic glucocorticoids",
+    "Placebo"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Treatment failure at 30 days",
+     "a": {
+      "text": "23%"
+     },
+     "b": {
+      "text": "33%"
+     },
+     "effect": {
+      "p": "0.04"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "nonseda": {
+   "arm_labels": [
+    "No sedation",
+    "Daily interruption"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Days without ventilation (28 d)",
+     "a": {
+      "text": "13.8 days"
+     },
+     "b": {
+      "text": "9.6 days"
+     },
+     "effect": {
+      "p": "0.02"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium"
+   },
+   "acronym": "Strøm 2010 (no sedation)",
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "nutrirea-2": {
+   "arm_labels": [
+    "Enteral nutrition",
+    "Parenteral nutrition"
+   ],
+   "arm_n": [
+    1202,
+    1208
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Day-28 mortality",
+     "a": {
+      "text": "443/1202 (37%)"
+     },
+     "b": {
+      "text": "422/1208 (35%)"
+     },
+     "effect": {
+      "measure": "RD",
+      "value": 2.0,
+      "ci": [
+       -1.9,
+       5.8
+      ],
+      "p": "0.33",
+      "text": "Absolute difference 2.0% (−1.9 to 5.8)"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Nutrition & Metabolic"
+   },
+   "acronym": "NUTRIREA-2",
+   "year": 2018,
+   "citation": {
+    "journal": "The Lancet"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "29128300",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "optimise": {
+   "arm_labels": [
+    "Cardiac-output-guided algorithm",
+    "Usual care"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Complications or death at 30 days",
+     "a": {
+      "text": "36.6%"
+     },
+     "b": {
+      "text": "43.4%"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.84,
+      "ci": [
+       0.71,
+       1.01
+      ],
+      "p": "0.07"
+     }
+    }
+   },
+   "verdict": {
+    "result": "neutral"
+   },
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "patch": {
+   "arm_labels": [
+    "Platelet transfusion",
+    "Standard care"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Death or dependence at 3 months (mRS shift)",
+     "effect": {
+      "measure": "OR",
+      "value": 2.05,
+      "ci": [
+       1.18,
+       3.56
+      ],
+      "p": "0.0114"
+     }
+    }
+   },
+   "verdict": {
+    "result": "harm"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "acronym": "PATCH (ICH)",
+   "year": 2016,
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "peitho": {
+   "arm_labels": [
+    "Tenecteplase",
+    "Placebo"
+   ],
+   "arm_n": [
+    506,
+    499
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Death or haemodynamic decompensation at 7 days",
+     "a": {
+      "text": "13/506"
+     },
+     "b": {
+      "text": "28/499"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.44,
+      "ci": [
+       0.23,
+       0.87
+      ],
+      "p": "0.02"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "permit": {
+   "arm_labels": [
+    "Permissive underfeeding",
+    "Standard feeding"
+   ],
+   "arm_n": [
+    445,
+    440
+   ],
+   "outcomes": {
+    "0": {
+     "name": "90-day mortality",
+     "a": {
+      "text": "121/445"
+     },
+     "b": {
+      "text": "127/440"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.94,
+      "ci": [
+       0.76,
+       1.16
+      ],
+      "p": "0.58"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Nutrition & Metabolic"
+   },
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "plus": {
+   "arm_labels": [
+    "Plasma-Lyte 148",
+    "0.9% saline"
+   ],
+   "arm_n": [
+    2433,
+    2413
+   ],
+   "outcomes": {
+    "0": {
+     "name": "90-day mortality",
+     "a": {
+      "text": "530/2433"
+     },
+     "b": {
+      "text": "530/2413"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.99,
+      "ci": [
+       0.9,
+       1.1
+      ],
+      "p": "0.90"
+     }
+    }
+   },
+   "provenance": {
+    "check": "reviewed"
+   },
+   "design": {
+    "n": 5037
+   }
+  },
+  "poise": {
+   "arm_labels": [
+    "Metoprolol",
+    "Placebo"
+   ],
+   "arm_n": [
+    4174,
+    4177
+   ],
+   "outcomes": {
+    "0": {
+     "name": "CV death, MI or cardiac arrest at 30 days",
+     "a": {
+      "text": "244/4174"
+     },
+     "b": {
+      "text": "290/4177"
+     },
+     "effect": {
+      "measure": "HR",
+      "value": 0.84,
+      "ci": [
+       0.7,
+       0.99
+      ],
+      "p": "0.04"
+     }
+    }
+   },
+   "verdict": {
+    "result": "mixed"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "prodex": {
+   "arm_labels": [
+    "Dexmedetomidine",
+    "Propofol / midazolam"
+   ],
+   "verdict": {
+    "result": "neutral"
+   },
+   "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "prowess": {
+   "arm_labels": [
+    "Drotrecogin alfa",
+    "Placebo"
+   ],
+   "arm_n": [
+    850,
+    840
+   ],
+   "outcomes": {
+    "0": {
+     "name": "28-day mortality",
+     "a": {
+      "text": "210/850"
+     },
+     "b": {
+      "text": "259/840"
+     },
+     "effect": {
+      "p": "0.005"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "recovery": {
+   "arm_labels": [
+    "Dexamethasone",
+    "Usual care"
+   ],
+   "arm_n": [
+    2104,
+    4321
+   ],
+   "outcomes": {
+    "0": {
+     "name": "28-day mortality",
+     "a": {
+      "text": "482/2104"
+     },
+     "b": {
+      "text": "1110/4321"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.83,
+      "ci": [
+       0.75,
+       0.93
+      ],
+      "p": "<0.001"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Infection & Antimicrobials"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "remap-cap": {
+   "arm_labels": [
+    "IL-6 receptor antagonist",
+    "Usual care"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Organ support-free days (median)",
+     "a": {
+      "text": "10 days"
+     },
+     "b": {
+      "text": "0 days"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Infection & Antimicrobials"
+   },
+   "provenance": {
+    "check": "reviewed"
+   },
+   "design": {
+    "n": 803
+   }
+  },
+  "rematch": {
+   "arm_labels": [
+    "LVAD",
+    "Optimal medical therapy"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "All-cause death",
+     "effect": {
+      "measure": "RR",
+      "value": 0.52,
+      "ci": [
+       0.34,
+       0.78
+      ],
+      "p": "0.001"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "rephill": {
+   "arm_labels": [
+    "PRBC + lyophilised plasma",
+    "0.9% saline"
+   ],
+   "arm_n": [
+    209,
+    223
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "137/209"
+     },
+     "b": {
+      "text": "143/223"
+     },
+     "effect": {
+      "p": "0.76"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE"
+   },
+   "provenance": {
+    "check": "reviewed"
+   },
+   "design": {
+    "n": 432
+   }
+  },
+  "salt-ed": {
+   "arm_labels": [
+    "Balanced crystalloids",
+    "0.9% saline"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Hospital-free days",
+     "a": {
+      "text": "25 days"
+     },
+     "b": {
+      "text": "25 days"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.98,
+      "ci": [
+       0.92,
+       1.04
+      ],
+      "p": "0.41",
+      "text": "Adjusted OR 0.98 (0.92–1.04)"
+     }
+    }
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "sedcom": {
+   "arm_labels": [
+    "Dexmedetomidine",
+    "Midazolam"
+   ],
+   "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "setpoint2": {
+   "arm_labels": [
+    "Early tracheostomy",
+    "Standard tracheostomy"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Functional outcome (mRS 0–4) at 6 months",
+     "a": {
+      "text": "43.5%"
+     },
+     "b": {
+      "text": "47.1%"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.93,
+      "ci": [
+       0.6,
+       1.42
+      ],
+      "p": "0.73"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "shock": {
+   "arm_labels": [
+    "Early revascularisation",
+    "Medical stabilisation"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "30-day mortality",
+     "a": {
+      "text": "46.7%"
+     },
+     "b": {
+      "text": "56.0%"
+     },
+     "effect": {
+      "p": "0.11"
+     }
+    }
+   },
+   "verdict": {
+    "result": "mixed"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "sic": {
+   "arm_labels": [
+    "Ranitidine",
+    "Sucralfate"
+   ],
+   "arm_n": [
+    596,
+    604
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Clinically important GI bleeding",
+     "a": {
+      "text": "10/596"
+     },
+     "b": {
+      "text": "23/604"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.44,
+      "ci": [
+       0.21,
+       0.92
+      ],
+      "p": "0.02"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "GI & Liver"
+   },
+   "year": 1998,
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "sleap": {
+   "arm_labels": [
+    "Daily sedation interruption",
+    "Protocolised sedation"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Time to successful extubation",
+     "effect": {
+      "measure": "HR",
+      "value": 1.08,
+      "ci": [
+       0.86,
+       1.35
+      ],
+      "p": "0.52"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "split": {
+   "arm_labels": [
+    "Plasma-Lyte 148",
+    "0.9% saline"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "AKI within 90 days",
+     "a": {
+      "text": "9.6%"
+     },
+     "b": {
+      "text": "9.2%"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 1.04,
+      "ci": [
+       0.8,
+       1.36
+      ],
+      "p": "0.77"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Renal & Electrolytes"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "sprung-et-al-1984": {
+   "arm_labels": [
+    "High-dose corticosteroids",
+    "Placebo"
+   ],
+   "arm_n": [
+    29,
+    30
+   ],
+   "outcomes": {
+    "0": {
+     "a": {
+      "text": "11/29"
+     },
+     "b": {
+      "text": "9/30"
+     }
+    }
+   },
+   "verdict": {
+    "result": "neutral"
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "stash": {
+   "arm_labels": [
+    "Simvastatin",
+    "Placebo"
+   ],
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "year": 2014,
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "stich": {
+   "arm_labels": [
+    "CABG + medical therapy",
+    "Medical therapy"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "All-cause mortality",
+     "a": {
+      "text": "36%"
+     },
+     "b": {
+      "text": "41%"
+     },
+     "effect": {
+      "measure": "HR",
+      "value": 0.86,
+      "ci": [
+       0.72,
+       1.04
+      ],
+      "p": "0.12"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "acronym": "STICH (CABG)",
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "stich-ii": {
+   "arm_labels": [
+    "Early surgery",
+    "Initial conservative"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Unfavourable outcome at 6 months",
+     "a": {
+      "text": "59%"
+     },
+     "b": {
+      "text": "62%"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.86,
+      "ci": [
+       0.62,
+       1.2
+      ],
+      "p": "0.367"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "temkin-1990": {
+   "arm_labels": [
+    "Phenytoin",
+    "Placebo"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Early post-traumatic seizures (week 1)",
+     "a": {
+      "text": "3.6%"
+     },
+     "b": {
+      "text": "14.2%"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.27,
+      "ci": [
+       0.12,
+       0.62
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "ticacos": {
+   "arm_labels": [
+    "Calorimetry-guided feeding",
+    "Weight-based feeding"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Hospital mortality",
+     "a": {
+      "text": "32.3%"
+     },
+     "b": {
+      "text": "47.7%"
+     },
+     "effect": {
+      "p": "0.058"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Nutrition & Metabolic"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "tich-2": {
+   "arm_labels": [
+    "Tranexamic acid",
+    "Placebo"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Functional status (mRS shift) at day 90",
+     "effect": {
+      "measure": "OR",
+      "value": 0.88,
+      "ci": [
+       0.76,
+       1.03
+      ],
+      "p": "0.11",
+      "text": "Adjusted OR 0.88 (0.76–1.03)"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "trics-iii": {
+   "arm_labels": [
+    "Restrictive transfusion",
+    "Liberal transfusion"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Composite death, MI, stroke or dialysis",
+     "a": {
+      "text": "11.4%"
+     },
+     "b": {
+      "text": "12.5%"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.9,
+      "ci": [
+       0.76,
+       1.07
+      ]
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Hematology & Transfusion"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "triss": {
+   "arm_labels": [
+    "Transfusion at Hb ≤7",
+    "Transfusion at Hb ≤9"
+   ],
+   "arm_n": [
+    502,
+    496
+   ],
+   "outcomes": {
+    "0": {
+     "name": "90-day mortality",
+     "a": {
+      "text": "216/502"
+     },
+     "b": {
+      "text": "223/496"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.94,
+      "ci": [
+       0.78,
+       1.09
+      ],
+      "p": "0.44"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Hematology & Transfusion"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "troica": {
+   "arm_labels": [
+    "Tenecteplase",
+    "Placebo"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "30-day survival",
+     "a": {
+      "text": "14.7%"
+     },
+     "b": {
+      "text": "17.0%"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "ttm-48": {
+   "arm_labels": [
+    "TTM 48 h",
+    "TTM 24 h"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Favourable outcome (CPC 1–2) at 6 months",
+     "a": {
+      "text": "69%"
+     },
+     "b": {
+      "text": "64%"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 1.08,
+      "ci": [
+       0.93,
+       1.25
+      ],
+      "p": "0.33"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation"
+   },
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "uplift-gold-2007": {
+   "arm_labels": [
+    "Tiotropium",
+    "Placebo"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Annual decline in FEV1",
+     "a": {
+      "text": "40 mL/yr"
+     },
+     "b": {
+      "text": "40 mL/yr"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "vam-ihca": {
+   "arm_labels": [
+    "Vasopressin-steroid-epinephrine",
+    "Epinephrine + placebo"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Survival to discharge with good neurological outcome",
+     "a": {
+      "text": "13.9%"
+     },
+     "b": {
+      "text": "5.1%"
+     },
+     "effect": {
+      "p": "0.02"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation"
+   },
+   "acronym": "VSE (Mentzelopoulos 2013)",
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "vanish": {
+   "arm_labels": [
+    "Vasopressin",
+    "Norepinephrine"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Kidney failure-free days"
+    }
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "visep": {
+   "arm_labels": [
+    "Intensive insulin / HES",
+    "Conventional insulin / Ringer's"
+   ],
+   "verdict": {
+    "result": "harm"
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "woman": {
+   "arm_labels": [
+    "Tranexamic acid",
+    "Placebo"
+   ],
+   "arm_n": [
+    10036,
+    9985
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Death due to bleeding",
+     "a": {
+      "text": "155/10036"
+     },
+     "b": {
+      "text": "191/9985"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.81,
+      "ci": [
+       0.65,
+       1.0
+      ],
+      "p": "0.045"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "wunderink": {
+   "arm_labels": [
+    "Combination therapy",
+    "Monotherapy"
+   ],
+   "taxonomy": {
+    "area": "Infection & Antimicrobials"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "yang-1991": {
+   "arm_labels": [
+    "Rapid shallow breathing index",
+    "Other weaning indices"
+   ],
+   "verdict": {
+    "result": "association"
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "design": {
+    "type": "Observational"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "catis-1-2014": {
+   "arm_labels": [
+    "Antihypertensive treatment",
+    "No antihypertensives"
+   ],
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "leuven-i": {
+   "arm_labels": [
+    "Intensive insulin",
+    "Conventional insulin"
+   ],
+   "taxonomy": {
+    "area": "Nutrition & Metabolic"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "rest": {
+   "arm_labels": [
+    "ECCO2R + ultraprotective",
+    "Standard ventilation"
+   ],
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "commit": {
+   "arm_labels": [
+    "Metoprolol",
+    "Placebo"
+   ],
+   "arm_n": [
+    22929,
+    22923
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Death, reinfarction or cardiac arrest",
+     "a": {
+      "text": "2166/22929 (9.4%)"
+     },
+     "b": {
+      "text": "2261/22923 (9.9%)"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.96,
+      "ci": [
+       0.9,
+       1.01
+      ],
+      "p": "0.1",
+      "text": "OR 0.96 (0.90–1.01)"
+     }
+    },
+    "1": {
+     "name": "Death",
+     "role": "primary",
+     "a": {
+      "text": "1774/22929 (7.7%)"
+     },
+     "b": {
+      "text": "1797/22923 (7.8%)"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.99,
+      "ci": [
+       0.92,
+       1.05
+      ],
+      "p": "0.69",
+      "text": "OR 0.99 (0.92–1.05)"
+     },
+     "note": "Co-primary"
+    },
+    "2": {
+     "name": "Cardiogenic shock",
+     "role": "safety",
+     "a": {
+      "text": "1141/22929 (5.0%)"
+     },
+     "b": {
+      "text": "885/22923 (3.9%)"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 1.3,
+      "ci": [
+       1.19,
+       1.41
+      ],
+      "p": "<0.00001",
+      "text": "OR 1.30 (1.19–1.41)"
+     },
+     "note": ""
+    }
+   },
+   "verdict": {
+    "result": "mixed"
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "16271643",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ]
+  },
+  "destiny": {
+   "arm_labels": [
+    "Hemicraniectomy",
+    "Conservative care"
+   ],
+   "arm_n": [
+    17,
+    15
+   ],
+   "outcomes": {
+    "0": {
+     "name": "30-day survival",
+     "a": {
+      "text": "15/17 survived (88%)"
+     },
+     "b": {
+      "text": "7/15 survived (47%)"
+     },
+     "effect": {
+      "p": "0.02"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "17690310",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   }
+  },
+  "hypress": {
+   "arm_labels": [
+    "Hydrocortisone",
+    "Placebo"
+   ],
+   "arm_n": [
+    170,
+    170
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Septic shock within 14 days",
+     "a": {
+      "text": "36/170 (21.2%)"
+     },
+     "b": {
+      "text": "39/170 (22.9%)"
+     },
+     "effect": {
+      "measure": "RD",
+      "value": -1.8,
+      "ci": [
+       -10.7,
+       7.2
+      ],
+      "p": "0.70",
+      "text": "Difference −1.8% (−10.7 to 7.2)"
+     }
+    }
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "citation": {
+    "doi": "10.1001/jama.2016.14799"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "27695824",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ],
+   "design": {
+    "n": 353
+   }
+  },
+  "covidicus": {
+   "title": "High-dose dexamethasone and oxygen support strategies in ICU patients with severe COVID-19 (COVIDICUS)",
+   "acronym": "COVIDICUS",
+   "year": 2022,
+   "citation": {
+    "doi": "10.1001/jamainternmed.2022.2168",
+    "journal": "JAMA Internal Medicine",
+    "text": ""
+   },
+   "taxonomy": {
+    "area": "Infection & Antimicrobials"
+   },
+   "design": {
+    "type": "RCT",
+    "n": 546,
+    "features": []
+   },
+   "pico": {
+    "population": "ICU adults with severe COVID-19 acute hypoxaemic respiratory failure",
+    "intervention": "High-dose dexamethasone",
+    "comparison": "Standard-dose dexamethasone (6 mg, 37 patients received placebo early in the trial)",
+    "outcome": "60-day mortality"
+   },
+   "pico_question": "",
+   "arm_labels": [
+    "High-dose dexamethasone",
+    "Standard-dose dexamethasone"
+   ],
+   "arm_n": [
+    270,
+    276
+   ],
+   "arm_detail": [
+    "High-dose dexamethasone",
+    "Standard-dose dexamethasone (6 mg, 37 patients received placebo early in the trial)"
+   ],
+   "outcomes": [
+    {
+     "name": "60-day mortality",
+     "role": "primary",
+     "a": {
+      "text": ""
+     },
+     "b": {
+      "text": ""
+     },
+     "effect": {
+      "measure": "HR",
+      "value": 0.96,
+      "ci": [
+       0.69,
+       1.33
+      ],
+      "p": "0.79",
+      "text": "HR 0.96 (0.69–1.33)"
+     },
+     "note": ""
+    },
+    {
+     "name": "Need for invasive ventilation by day 28 (standard O2 vs CPAP)",
+     "role": "secondary",
+     "a": {
+      "text": ""
+     },
+     "b": {
+      "text": ""
+     },
+     "effect": {
+      "measure": "HR",
+      "value": 1.08,
+      "ci": [
+       0.71,
+       1.63
+      ],
+      "p": "",
+      "text": "HR 1.08 (0.71–1.63)"
+     },
+     "note": ""
+    },
+    {
+     "name": "Need for invasive ventilation by day 28 (standard O2 vs HFNO)",
+     "role": "secondary",
+     "a": {
+      "text": ""
+     },
+     "b": {
+      "text": ""
+     },
+     "effect": {
+      "measure": "HR",
+      "value": 1.04,
+      "ci": [
+       0.69,
+       1.55
+      ],
+      "p": "",
+      "text": "HR 1.04 (0.69–1.55)"
+     },
+     "note": ""
+    }
+   ],
+   "verdict": {
+    "result": "neutral",
+    "one_liner": "High-dose dexamethasone did not lower 60-day mortality in severe COVID-19 hypoxaemic failure, and neither CPAP nor high-flow oxygen beat standard oxygen.",
+    "bottom_line": "Use standard-dose dexamethasone; this trial gives no support for escalating the dose.",
+    "applies_to": "ICU adults with severe COVID-19 acute hypoxaemic respiratory failure (2020–2021, French ICUs).",
+    "does_not_mean": [
+     "It does not show that corticosteroids are ineffective in COVID-19: both arms received dexamethasone."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+   },
+   "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+   },
+   "recall": {
+    "numbers": [],
+    "takeaway": ""
+   },
+   "context": {
+    "related": [],
+    "unresolved": []
+   },
+   "sections": [
+    {
+     "key": "summary",
+     "heading": "Summary (verified against PubMed)",
+     "md": "- **Design:** 2×3 factorial open-label RCT; 546 patients randomised to standard (276) or high-dose dexamethasone (270); 333 also randomised among standard oxygen, CPAP and high-flow nasal oxygen.\n- **Primary result:** no difference in 60-day mortality between high-dose and standard dexamethasone (HR 0.96, 95% CI 0.69–1.33; p=0.79).\n- **Oxygen strategies:** no difference in the need for invasive ventilation by day 28 or 60-day mortality between standard oxygen, CPAP and high-flow oxygen.\n- **Source:** Bouadma et al., JAMA Intern Med 2022 (PubMed 35788622)."
+    }
+   ],
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "35788622",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+   }
+  },
+  "decimal": {
+   "title": "Early decompressive craniectomy in malignant middle cerebral artery infarction (DECIMAL)",
+   "acronym": "DECIMAL",
+   "year": 2007,
+   "citation": {
+    "doi": "10.1161/strokeaha.107.485235",
+    "journal": "Stroke",
+    "text": ""
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "design": {
+    "type": "RCT",
+    "n": 38,
+    "features": []
+   },
+   "pico": {
+    "population": "Adults 18–55 y with malignant MCA infarction",
+    "intervention": "Early decompressive craniectomy",
+    "comparison": "Medical therapy alone",
+    "outcome": "mRS ≤3 at 6 months"
+   },
+   "pico_question": "",
+   "arm_labels": [
+    "Decompressive craniectomy",
+    "Medical therapy"
+   ],
+   "arm_n": [
+    null,
+    null
+   ],
+   "arm_detail": [
+    "Early decompressive craniectomy",
+    "Medical therapy alone"
+   ],
+   "outcomes": [
+    {
+     "name": "mRS ≤3 at 6 months",
+     "role": "primary",
+     "a": {
+      "text": "25%"
+     },
+     "b": {
+      "text": "5.6%"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "0.18",
+      "text": ""
+     },
+     "note": ""
+    },
+    {
+     "name": "mRS ≤3 at 1 year",
+     "role": "secondary",
+     "a": {
+      "text": "50%"
+     },
+     "b": {
+      "text": "22.2%"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "0.10",
+      "text": ""
+     },
+     "note": ""
+    },
+    {
+     "name": "Death",
+     "role": "secondary",
+     "a": {
+      "text": ""
+     },
+     "b": {
+      "text": ""
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "<0.0001",
+      "text": "Absolute reduction 52.8% with craniectomy"
+     },
+     "note": ""
+    }
+   ],
+   "verdict": {
+    "result": "neutral",
+    "one_liner": "Stopped early after 38 patients; craniectomy cut deaths by 52.8 percentage points, but the functional primary outcome did not reach significance.",
+    "bottom_line": "Contributes to the pooled DECIMAL–DESTINY–HAMLET analysis that supports early hemicraniectomy in younger patients.",
+    "applies_to": "Patients aged 18–55 with malignant MCA infarction.",
+    "does_not_mean": [
+     "It does not show that craniectomy is ineffective: the trial was underpowered and mortality fell sharply."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+   },
+   "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+   },
+   "recall": {
+    "numbers": [],
+    "takeaway": ""
+   },
+   "context": {
+    "related": [],
+    "unresolved": []
+   },
+   "sections": [
+    {
+     "key": "summary",
+     "heading": "Summary (verified against PubMed)",
+     "md": "- **Design:** French multicentre sequential-design RCT, stopped after 38 patients because of slow recruitment, to allow a pooled analysis with DESTINY and HAMLET.\n- **Primary result:** mRS ≤3 at 6 months 25% with surgery vs 5.6% without (p=0.18); at 1 year 50% vs 22.2% (p=0.10).\n- **Mortality:** 52.8% absolute reduction in death after craniectomy (p<0.0001).\n- **Source:** Vahedi et al., Stroke 2007 (PubMed 17690311)."
+    }
+   ],
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "17690311",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+   }
+  },
+  "hybernatus": {
+   "title": "Hypothermia for neuroprotection in convulsive status epilepticus (HYBERNATUS)",
+   "acronym": "HYBERNATUS",
+   "year": 2016,
+   "citation": {
+    "doi": "10.1056/nejmoa1608193",
+    "journal": "The New England Journal of Medicine",
+    "text": ""
+   },
+   "taxonomy": {
+    "area": "Neurocritical Care"
+   },
+   "design": {
+    "type": "RCT",
+    "n": 268,
+    "features": []
+   },
+   "pico": {
+    "population": "Ventilated ICU patients with convulsive status epilepticus",
+    "intervention": "Induced hypothermia (32–34 °C for 24 h) plus standard care",
+    "comparison": "Standard care",
+    "outcome": "Good functional outcome (GOS 5) at 90 days"
+   },
+   "pico_question": "",
+   "arm_labels": [
+    "Hypothermia 32–34 °C",
+    "Standard care"
+   ],
+   "arm_n": [
+    138,
+    130
+   ],
+   "arm_detail": [
+    "Induced hypothermia (32–34 °C for 24 h) plus standard care",
+    "Standard care"
+   ],
+   "outcomes": [
+    {
+     "name": "GOS 5 at 90 days",
+     "role": "primary",
+     "a": {
+      "text": "67/138 (49%)"
+     },
+     "b": {
+      "text": "56/130 (43%)"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 1.22,
+      "ci": [
+       0.75,
+       1.99
+      ],
+      "p": "0.43",
+      "text": "Adjusted common OR 1.22 (0.75–1.99)"
+     },
+     "note": ""
+    },
+    {
+     "name": "Progression to EEG-confirmed status epilepticus on day 1",
+     "role": "secondary",
+     "a": {
+      "text": "11%"
+     },
+     "b": {
+      "text": "22%"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.4,
+      "ci": [
+       0.2,
+       0.79
+      ],
+      "p": "0.009",
+      "text": ""
+     },
+     "note": ""
+    }
+   ],
+   "verdict": {
+    "result": "neutral",
+    "one_liner": "Induced hypothermia did not improve 90-day functional outcome after convulsive status epilepticus, though it reduced early EEG progression.",
+    "bottom_line": "Do not use therapeutic hypothermia for neuroprotection after convulsive status epilepticus.",
+    "applies_to": "Ventilated ICU adults with convulsive status epilepticus.",
+    "does_not_mean": [
+     "It does not rule out an antiseizure effect: EEG-confirmed progression on day 1 was halved."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+   },
+   "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+   },
+   "recall": {
+    "numbers": [],
+    "takeaway": ""
+   },
+   "context": {
+    "related": [],
+    "unresolved": []
+   },
+   "sections": [
+    {
+     "key": "summary",
+     "heading": "Summary (verified against PubMed)",
+     "md": "- **Design:** multicentre open-label RCT in 270 ventilated patients (268 analysed).\n- **Primary result:** GOS 5 at 90 days in 49% with hypothermia vs 43% with standard care (adjusted common OR 1.22, 0.75–1.99; p=0.43).\n- **Secondary:** fewer progressions to EEG-confirmed status epilepticus on day 1 (11% vs 22%); more adverse events with hypothermia.\n- **Source:** Legriel et al., NEJM 2016 (PubMed 28002714)."
+    }
+   ],
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "28002714",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+   }
+  },
+  "coiitss": {
+   "title": "Corticosteroid treatment and intensive insulin therapy for septic shock (COIITSS)",
+   "acronym": "COIITSS",
+   "year": 2010,
+   "citation": {
+    "doi": "10.1001/jama.2010.2",
+    "journal": "JAMA",
+    "text": ""
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "design": {
+    "type": "RCT",
+    "n": 509,
+    "features": []
+   },
+   "pico": {
+    "population": "Adults with septic shock and multiorgan failure receiving hydrocortisone",
+    "intervention": "Intensive insulin therapy (2×2 factorial with oral fludrocortisone)",
+    "comparison": "Conventional insulin therapy",
+    "outcome": "In-hospital mortality"
+   },
+   "pico_question": "",
+   "arm_labels": [
+    "Intensive insulin",
+    "Conventional insulin"
+   ],
+   "arm_n": [
+    255,
+    254
+   ],
+   "arm_detail": [
+    "Intensive insulin therapy (2×2 factorial with oral fludrocortisone)",
+    "Conventional insulin therapy"
+   ],
+   "outcomes": [
+    {
+     "name": "In-hospital mortality (intensive vs conventional insulin)",
+     "role": "primary",
+     "a": {
+      "text": "117/255 (45.9%)"
+     },
+     "b": {
+      "text": "109/254 (42.9%)"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 1.07,
+      "ci": [
+       0.88,
+       1.3
+      ],
+      "p": "0.50",
+      "text": ""
+     },
+     "note": ""
+    },
+    {
+     "name": "In-hospital mortality (fludrocortisone vs none)",
+     "role": "secondary",
+     "a": {
+      "text": "105/245 (42.9%)"
+     },
+     "b": {
+      "text": "121/264 (45.8%)"
+     },
+     "effect": {
+      "measure": "RR",
+      "value": 0.94,
+      "ci": [
+       0.77,
+       1.14
+      ],
+      "p": "0.50",
+      "text": ""
+     },
+     "note": ""
+    },
+    {
+     "name": "Severe hypoglycaemia episodes per patient",
+     "role": "safety",
+     "a": {
+      "text": ""
+     },
+     "b": {
+      "text": ""
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "0.003",
+      "text": "Mean difference 0.15 (0.02–0.28) more with intensive insulin"
+     },
+     "note": ""
+    }
+   ],
+   "verdict": {
+    "result": "neutral",
+    "one_liner": "In hydrocortisone-treated septic shock, intensive insulin did not reduce in-hospital mortality and caused more severe hypoglycaemia; adding fludrocortisone did not help either.",
+    "bottom_line": "Avoid intensive insulin targets in septic shock; fludrocortisone added to hydrocortisone gave no significant benefit here.",
+    "applies_to": "Adults with septic shock and multiorgan dysfunction receiving hydrocortisone.",
+    "does_not_mean": [
+     "It does not test hydrocortisone against placebo: every patient received hydrocortisone."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+   },
+   "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+   },
+   "recall": {
+    "numbers": [],
+    "takeaway": ""
+   },
+   "context": {
+    "related": [],
+    "unresolved": []
+   },
+   "sections": [
+    {
+     "key": "summary",
+     "heading": "Summary (verified against PubMed)",
+     "md": "- **Design:** 2×2 factorial multicentre RCT in 509 adults with septic shock, all given hydrocortisone; randomised to intensive vs conventional insulin and to oral fludrocortisone vs none.\n- **Insulin:** in-hospital mortality 45.9% vs 42.9% (RR 1.07, 0.88–1.30; p=0.50); more severe hypoglycaemia with intensive insulin.\n- **Fludrocortisone:** 42.9% vs 45.8% (RR 0.94, 0.77–1.14; p=0.50).\n- **Source:** COIITSS Study Investigators, JAMA 2010 (PubMed 20103758)."
+    }
+   ],
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "20103758",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+   }
+  },
+  "corticus": {
+   "title": "Hydrocortisone therapy for patients with septic shock (CORTICUS)",
+   "acronym": "CORTICUS",
+   "year": 2008,
+   "citation": {
+    "doi": "10.1056/nejmoa071366",
+    "journal": "The New England Journal of Medicine",
+    "text": ""
+   },
+   "taxonomy": {
+    "area": "Sepsis & Septic Shock"
+   },
+   "design": {
+    "type": "RCT",
+    "n": 499,
+    "features": []
+   },
+   "pico": {
+    "population": "Adults with septic shock",
+    "intervention": "Hydrocortisone 50 mg IV every 6 h for 5 days, then tapered",
+    "comparison": "Placebo",
+    "outcome": "28-day mortality in corticotropin non-responders"
+   },
+   "pico_question": "",
+   "arm_labels": [
+    "Hydrocortisone",
+    "Placebo"
+   ],
+   "arm_n": [
+    251,
+    248
+   ],
+   "arm_detail": [
+    "Hydrocortisone 50 mg IV every 6 h for 5 days, then tapered",
+    "Placebo"
+   ],
+   "outcomes": [
+    {
+     "name": "28-day mortality, corticotropin non-responders",
+     "role": "primary",
+     "a": {
+      "text": "39.2% (n=125)"
+     },
+     "b": {
+      "text": "36.1% (n=108)"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "0.69",
+      "text": ""
+     },
+     "note": ""
+    },
+    {
+     "name": "28-day mortality, all patients",
+     "role": "secondary",
+     "a": {
+      "text": "86/251 (34.3%)"
+     },
+     "b": {
+      "text": "78/248 (31.5%)"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "0.51",
+      "text": ""
+     },
+     "note": ""
+    },
+    {
+     "name": "28-day mortality, corticotropin responders",
+     "role": "secondary",
+     "a": {
+      "text": "28.8%"
+     },
+     "b": {
+      "text": "28.7%"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "1.00",
+      "text": ""
+     },
+     "note": ""
+    }
+   ],
+   "verdict": {
+    "result": "neutral",
+    "one_liner": "Hydrocortisone did not reduce 28-day mortality in septic shock, whether or not patients responded to corticotropin; shock reversed faster but superinfection was more common.",
+    "bottom_line": "Corticotropin testing does not identify who benefits; hydrocortisone speeds shock reversal without a survival gain here.",
+    "applies_to": "Adults with septic shock, including less severe shock than in Annane 2002.",
+    "does_not_mean": [
+     "It does not show harm or lack of haemodynamic effect: shock reversed more quickly with hydrocortisone."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+   },
+   "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+   },
+   "recall": {
+    "numbers": [],
+    "takeaway": ""
+   },
+   "context": {
+    "related": [],
+    "unresolved": []
+   },
+   "sections": [
+    {
+     "key": "summary",
+     "heading": "Summary (verified against PubMed)",
+     "md": "- **Design:** multicentre double-blind RCT, 499 patients (251 hydrocortisone, 248 placebo); 233 were corticotropin non-responders.\n- **Primary result:** 28-day mortality in non-responders 39.2% vs 36.1% (p=0.69); in responders 28.8% vs 28.7%; overall 34.3% vs 31.5% (p=0.51).\n- **Other:** faster shock reversal with hydrocortisone, but more superinfection, including new sepsis and septic shock.\n- **Source:** Sprung et al., NEJM 2008 (PubMed 18184957)."
+    }
+   ],
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "18184957",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+   }
+  },
+  "suddicu-2022": {
+   "title": "Selective decontamination of the digestive tract in ventilated ICU patients (SuDDICU)",
+   "acronym": "SuDDICU (2022)",
+   "year": 2022,
+   "citation": {
+    "doi": "10.1001/jama.2022.17927",
+    "journal": "JAMA",
+    "text": ""
+   },
+   "taxonomy": {
+    "area": "Infection & Antimicrobials"
+   },
+   "design": {
+    "type": "Cluster RCT",
+    "n": 5982,
+    "features": [
+     "crossover"
+    ]
+   },
+   "pico": {
+    "population": "Mechanically ventilated adults in 19 ICUs",
+    "intervention": "Selective decontamination of the digestive tract",
+    "comparison": "Standard care",
+    "outcome": "In-hospital mortality"
+   },
+   "pico_question": "",
+   "arm_labels": [
+    "SDD",
+    "Standard care"
+   ],
+   "arm_n": [
+    2791,
+    3191
+   ],
+   "arm_detail": [
+    "Selective decontamination of the digestive tract",
+    "Standard care"
+   ],
+   "outcomes": [
+    {
+     "name": "In-hospital mortality",
+     "role": "primary",
+     "a": {
+      "text": "753/2791 (27.0%)"
+     },
+     "b": {
+      "text": "928/3191 (29.1%)"
+     },
+     "effect": {
+      "measure": "OR",
+      "value": 0.91,
+      "ci": [
+       0.82,
+       1.02
+      ],
+      "p": "0.12",
+      "text": "OR 0.91 (0.82–1.02); difference −1.7% (−4.8 to 1.3)"
+     },
+     "note": ""
+    },
+    {
+     "name": "New antimicrobial-resistant organism cultures",
+     "role": "secondary",
+     "a": {
+      "text": "23.1%"
+     },
+     "b": {
+      "text": "34.6%"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "",
+      "text": "Difference −11.0% (−14.7 to −7.3)"
+     },
+     "note": ""
+    }
+   ],
+   "verdict": {
+    "result": "neutral",
+    "one_liner": "SDD did not significantly reduce in-hospital mortality in ventilated ICU patients, though it reduced new resistant-organism and blood cultures.",
+    "bottom_line": "SDD did not significantly lower mortality; any decision to adopt it has to weigh the possible benefit against ecological uncertainty.",
+    "applies_to": "Mechanically ventilated adults in ANZ ICUs with low baseline resistance.",
+    "does_not_mean": [
+     "It does not exclude a modest mortality benefit: the confidence interval includes a 1.7% absolute reduction."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+   },
+   "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+   },
+   "recall": {
+    "numbers": [],
+    "takeaway": ""
+   },
+   "context": {
+    "related": [],
+    "unresolved": []
+   },
+   "sections": [
+    {
+     "key": "summary",
+     "heading": "Summary (verified against PubMed)",
+     "md": "- **Design:** cluster-randomised crossover trial in 19 ICUs; 5982 ventilated patients.\n- **Primary result:** in-hospital death 27.0% with SDD vs 29.1% (OR 0.91, 0.82–1.02; p=0.12).\n- **Secondary:** fewer new antimicrobial-resistant organism cultures (23.1% vs 34.6%) and positive blood cultures (5.6% vs 8.1%).\n- **Source:** SuDDICU Investigators, JAMA 2022 (PubMed 36286097)."
+    }
+   ],
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "36286097",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+   }
+  },
+  "delclaux-2000": {
+   "title": "CPAP by face mask for acute hypoxaemic, nonhypercapnic respiratory insufficiency",
+   "acronym": "Delclaux 2000 (CPAP)",
+   "year": 2000,
+   "citation": {
+    "doi": "10.1001/jama.284.18.2352",
+    "journal": "JAMA",
+    "text": ""
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "design": {
+    "type": "RCT",
+    "n": 123,
+    "features": []
+   },
+   "pico": {
+    "population": "ICU adults with PaO2/FiO2 ≤300 from bilateral pulmonary oedema (mostly acute lung injury)",
+    "intervention": "Oxygen plus CPAP by face mask",
+    "comparison": "Oxygen therapy alone",
+    "outcome": "Endotracheal intubation"
+   },
+   "pico_question": "",
+   "arm_labels": [
+    "CPAP + oxygen",
+    "Oxygen alone"
+   ],
+   "arm_n": [
+    62,
+    61
+   ],
+   "arm_detail": [
+    "Oxygen plus CPAP by face mask",
+    "Oxygen therapy alone"
+   ],
+   "outcomes": [
+    {
+     "name": "Endotracheal intubation",
+     "role": "primary",
+     "a": {
+      "text": "21/62 (34%)"
+     },
+     "b": {
+      "text": "24/61 (39%)"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "0.53",
+      "text": ""
+     },
+     "note": ""
+    },
+    {
+     "name": "Hospital mortality",
+     "role": "secondary",
+     "a": {
+      "text": "19/62 (31%)"
+     },
+     "b": {
+      "text": "18/61 (30%)"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "0.89",
+      "text": ""
+     },
+     "note": ""
+    },
+    {
+     "name": "Adverse events",
+     "role": "safety",
+     "a": {
+      "text": "18"
+     },
+     "b": {
+      "text": "6"
+     },
+     "effect": {
+      "measure": "",
+      "value": null,
+      "ci": null,
+      "p": "0.01",
+      "text": ""
+     },
+     "note": ""
+    }
+   ],
+   "verdict": {
+    "result": "neutral",
+    "one_liner": "Face-mask CPAP improved oxygenation at 1 hour but did not reduce intubation or mortality in acute hypoxaemic respiratory insufficiency, and caused more adverse events.",
+    "bottom_line": "Do not rely on CPAP to avoid intubation in hypoxaemic, nonhypercapnic respiratory failure from acute lung injury.",
+    "applies_to": "Adults with acute hypoxaemic, nonhypercapnic respiratory insufficiency, mostly acute lung injury.",
+    "does_not_mean": [
+     "It does not address CPAP for cardiogenic pulmonary oedema alone or NIV in hypercapnic COPD."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+   },
+   "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+   },
+   "recall": {
+    "numbers": [],
+    "takeaway": ""
+   },
+   "context": {
+    "related": [],
+    "unresolved": []
+   },
+   "sections": [
+    {
+     "key": "summary",
+     "heading": "Summary (verified against PubMed)",
+     "md": "- **Design:** randomised, concealed, unblinded trial in 6 ICUs; 123 patients (62 CPAP, 61 oxygen alone).\n- **Primary result:** intubation 34% vs 39% (p=0.53); hospital mortality 31% vs 30% (p=0.89).\n- **Physiology:** PaO2/FiO2 higher with CPAP at 1 hour (203 vs 151 mmHg), with no later difference; more adverse events with CPAP (18 vs 6).\n- **Source:** Delclaux et al., JAMA 2000 (PubMed 11066186)."
+    }
+   ],
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "11066186",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+   }
+  },
+  "bozzette-1990": {
+   "arm_labels": [
+    "Corticosteroids",
+    "Standard therapy"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Respiratory failure by day 31 (cumulative risk)",
+     "a": {
+      "text": "0.14"
+     },
+     "b": {
+      "text": "0.30"
+     },
+     "effect": {
+      "p": "0.004",
+      "text": "Respiratory failure 0.14 vs 0.30 (p=0.004); death by day 31 0.11 vs 0.23 (p=0.009)"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "Infection & Antimicrobials"
+   },
+   "acronym": "Bozzette (CCTG)",
+   "year": 1990,
+   "citation": {
+    "doi": "10.1056/nejm199011223232104"
+   },
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "2233917",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ],
+   "design": {
+    "n": 333
+   }
+  },
+  "halonen-2007": {
+   "arm_labels": [
+    "Hydrocortisone",
+    "Placebo"
+   ],
+   "arm_n": [
+    120,
+    121
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Postoperative atrial fibrillation (84 h)",
+     "a": {
+      "text": "36/120 (30%)"
+     },
+     "b": {
+      "text": "58/121 (48%)"
+     },
+     "effect": {
+      "measure": "HR",
+      "value": 0.54,
+      "ci": [
+       0.35,
+       0.83
+      ],
+      "p": "0.004",
+      "text": "Adjusted HR 0.54 (0.35–0.83); NNT 5.6"
+     }
+    }
+   },
+   "verdict": {
+    "one_liner": "After cardiac surgery, a short course of IV hydrocortisone lowered postoperative atrial fibrillation (30% vs 48%; adjusted HR 0.54) without more infections or major complications.",
+    "bottom_line": "Perioperative hydrocortisone reduced POAF after cardiac surgery in this single-centre trial; larger trials of steroids in cardiac surgery have focused on other outcomes.",
+    "takeaway": "",
+    "authors_conclusion": "Intravenous hydrocortisone was efficacious in preventing atrial fibrillation after cardiac surgery (JAMA 2007)."
+   },
+   "taxonomy": {
+    "area": "Cardiovascular & Shock"
+   },
+   "acronym": "Halonen (POAF)",
+   "provenance": {
+    "check": "pubmed",
+    "pmid": "17426275",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+   },
+   "drop_sections": [
+    "results",
+    "summary",
+    "conclusion",
+    "statistics"
+   ]
+  },
+  "picard-2009": {
+   "arm_labels": [
+    "Fluid overload",
+    "No fluid overload"
+   ],
+   "verdict": {
+    "result": "association"
+   },
+   "acronym": "PICARD (Bouchard 2009)",
+   "year": 2009,
+   "design": {
+    "type": "Observational"
+   },
+   "provenance": {
+    "check": "reviewed"
+   }
+  },
+  "subira-2019": {
+   "arm_labels": [
+    "30-min pressure-support SBT",
+    "2-h T-piece SBT"
+   ],
+   "outcomes": {
+    "0": {
+     "name": "Successful extubation",
+     "a": {
+      "text": "82.3%"
+     },
+     "b": {
+      "text": "74.0%"
+     },
+     "effect": {
+      "measure": "RD",
+      "value": 8.2,
+      "ci": [
+       3.4,
+       13.0
+      ],
+      "p": "<0.001",
+      "text": "Difference 8.2% (3.4–13.0)"
+     }
+    }
+   },
+   "verdict": {
+    "result": "positive"
+   },
+   "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation"
+   },
+   "provenance": {
+    "check": "reviewed",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+   },
+   "drop_sections": [
+    "results"
+   ],
+   "design": {
+    "n": 1153
+   }
+  }
+ }
+}

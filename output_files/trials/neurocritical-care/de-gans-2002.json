@@ -1,0 +1,218 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "de-gans-2002",
+  "acronym": "DE GANS 2002",
+  "title": "Dexamethasone in Adults with Acute Bacterial Meningitis",
+  "year": 2002,
+  "citation": {
+    "text": "de Gans J, van de Beek D; for the European Dexamethasone in Adulthood Bacterial Meningitis Study Investigators. Dexamethasone in adults with acute bacterial meningitis. N Engl J Med. 2002;347(20):1549-1556. doi:10.1056/NEJMoa021334.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Jan de Gans, M.D., Ph.D.",
+    "doi": "",
+    "registration": "",
+    "funding": "Dutch Meningitis Foundation and others."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Other Neuro Critical Care Topics",
+    "tags": [
+      "Bacterial Meningitis",
+      "Dexamethasone",
+      "Corticosteroids",
+      "Neurological Complications",
+      "Hearing"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Other Neuro Critical Care Topics"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "de-gans-2002",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 301,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with acute bacterial meningitis",
+    "intervention": "adjunctive therapy with dexamethasone",
+    "comparison": "placebo",
+    "outcome": "functional outcome at 8 weeks"
+  },
+  "pico_question": "In adult patients with acute bacterial meningitis (Population), does adjunctive therapy with dexamethasone (Intervention) compared to placebo (Comparison) improve functional outcome at 8 weeks (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Dexamethasone",
+      "detail": "adjunctive therapy with dexamethasone",
+      "n": 157
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 144
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Early treatment with dexamethasone is associated with a reduction in the risk of an unfavorable outcome and, in particular, a reduction in the risk of death.",
+    "bottom_line": "This was a landmark, practice-changing trial. It definitively established adjunctive dexamethasone as the standard of care for adults with suspected bacterial meningitis in high-income countries. It provided clear evidence that this simple, inexpensive intervention significantly reduces both morbidity and mortality. - Specific Recommendations:",
+    "applies_to": "For adult patients in high-income settings with suspected acute bacterial meningitis.",
+    "does_not_mean": [
+      "This trial does not mean that dexamethasone is beneficial in all settings or for all pathogens. The benefit in low-income countries and in patients with non-pneumococcal meningitis is less certain."
+    ],
+    "caveats": [
+      "The key to effectiveness is early administration, ideally before or with the very first dose of antibiotics, to dampen the inflammatory cascade triggered by bacterial lysis."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"Early treatment with dexamethasone improves the outcome in adults with acute bacterial meningitis and does not increase the risk of gastrointestinal bleeding.\""
+  },
+  "outcomes": [
+    {
+      "name": "Unfavourable outcome at 8 weeks",
+      "role": "primary",
+      "a": {
+        "text": "23/157",
+        "events": 23,
+        "total": 157,
+        "pct": 14.6
+      },
+      "b": {
+        "text": "36/144",
+        "events": 36,
+        "total": 144,
+        "pct": 25.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.59,
+        "ci": [
+          0.37,
+          0.94
+        ],
+        "p": "0.03",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.586,
+        "ci": [
+          0.366,
+          0.939
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** This was a large, multicenter, randomized, double-blind, placebo-controlled trial, representing the highest level of evidence.",
+      "**Generalizability:** The pragmatic inclusion of patients with suspected meningitis before the causative organism was known increases the real-world applicability of the findings.",
+      "**Patient-Centered Outcomes:** The primary outcome of functional status on the Glasgow Outcome Scale is a strong, patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** No major limitations to internal validity.",
+      "**External Validity (Generalizability):** The trial was conducted in a high-income country with a specific bacterial epidemiology and low rates of HIV. The findings may not be fully generalizable to low-income settings where the causes and comorbidities of meningitis differ.",
+      "**Other:** The benefit was not seen in patients with meningococcal disease, which is a key nuance."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The intense subarachnoid inflammatory response in bacterial meningitis is a major contributor to neuronal damage, leading to high rates of death and severe neurological disability, such as hearing loss. Corticosteroids were known to dampen this inflammatory response.\n- **Knowledge Gap:** While animal studies and pediatric trials (specifically for H. influenzae meningitis) had shown a benefit for adjunctive corticosteroids, their efficacy in adults with bacterial meningitis caused by other pathogens (like S. pneumoniae) was unproven. A large, definitive trial was needed.\n- **Proposed Hypothesis:** The authors hypothesized that early treatment with dexamethasone would reduce morbidity and mortality in adults with acute bacterial meningitis."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, randomized, double-blind, placebo-controlled trial.\n- **Setting:** 52 medical centers in the Netherlands.\n- **Trial Period:** Enrollment from June 1998 to December 2001.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥17 years) with suspected bacterial meningitis, based on clinical signs and abnormal cerebrospinal fluid (CSF) analysis.\n  - **Exclusion Criteria:** Recent head trauma or neurosurgery, known contraindications to steroids, or prior antibiotic treatment for more than 12 hours.\n- **Intervention:** Dexamethasone, 10 mg intravenously, administered 15-20 minutes before or with the first dose of antibiotics, and continued every 6 hours for 4 days.\n- **Control:** Matching placebo (saline) administered in the same manner.\n- **Management Common to Both Groups:** All patients received standard antibiotic therapy according to national guidelines.\n- **Power and Sample Size:** The trial was powered to detect a 15% absolute reduction in the rate of unfavorable outcomes, requiring 300 patients.\n- Outcomes:\n  - **Primary Outcome:** Score on the Glasgow Outcome Scale at 8 weeks, dichotomized as favorable (score of 5) or unfavorable (score of 1-4).\n  - **Secondary Outcomes:** Included mortality, focal neurological abnormalities, and hearing loss."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 301 patients were randomized (157 to dexamethasone, 144 to placebo). The groups were well-matched at baseline. Streptococcus pneumoniae was the most common pathogen.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** The rate of an unfavorable outcome was significantly lower in the dexamethasone group compared to the placebo group (15% vs 25%; P=0.03).\n- **Secondary Outcomes:** All-cause mortality was significantly lower in the dexamethasone group (7% vs 15%; P=0.04). The benefit was most pronounced in the large subgroup of patients with pneumococcal meningitis.\n- **Adverse Events:** The rates of adverse events, including gastrointestinal bleeding, were similar between the two groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The proportion of patients with an unfavorable outcome at 8 weeks was compared between the two groups.\n- **Key Statistic(s) Reported:** Unfavorable outcome: 15% (dexamethasone) vs 25% (placebo); RR 0.59 (95% CI, 0.37 to 0.94); P=0.03.\n- Interpretation of Key Statistic(s):\n  - **Relative Risk (RR):** § Formula: Conceptually, RR = (Risk of unfavorable outcome in Dexamethasone Group) / (Risk in Placebo Group). § Calculation: The paper reports the RR as 0.59. § Clinical Meaning: An RR of 0.59 means there was a 41% lower relative risk of having an unfavorable outcome in the dexamethasone group compared to the placebo group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The reported 95% CI was 0.37 to 0.94. § Clinical Meaning: Since the 95% CI ranges from a 63% benefit to a 6% benefit and does not cross 1.0, the result is statistically significant.\n  - **P-value:** § Calculation: The reported p-value was 0.03. § Clinical Meaning: The p-value of 0.03 is less than the conventional threshold of 0.05, indicating that the observed difference is unlikely to be due to chance.\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group). § Calculation: ARR = 25% - 15% = 10%. § Clinical Meaning: For every 100 adults with bacterial meningitis treated with dexamethasone, about 10 were prevented from having an unfavorable outcome.\n  - **Number Needed to Treat (NNT):** § Formula: NNT = 1 / ARR. § Calculation: NNT = 1 / 0.10 = 10. § Clinical Meaning: Approximately 10 patients with acute bacterial meningitis need to be treated with adjunctive dexamethasone to prevent one additional unfavorable outcome.\n- **Subgroup Analyses:** The benefit was clear and significant for patients with pneumococcal meningitis (unfavorable outcome 26% vs 52%), but not for those with meningococcal meningitis."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** This was a large, multicenter, randomized, double-blind, placebo-controlled trial, representing the highest level of evidence.\n- **Generalizability:** The pragmatic inclusion of patients with suspected meningitis before the causative organism was known increases the real-world applicability of the findings.\n- **Patient-Centered Outcomes:** The primary outcome of functional status on the Glasgow Outcome Scale is a strong, patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** No major limitations to internal validity.\n- **External Validity (Generalizability):** The trial was conducted in a high-income country with a specific bacterial epidemiology and low rates of HIV. The findings may not be fully generalizable to low-income settings where the causes and comorbidities of meningitis differ.\n- **Other:** The benefit was not seen in patients with meningococcal disease, which is a key nuance."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"Early treatment with dexamethasone improves the outcome in adults with acute bacterial meningitis and does not increase the risk of gastrointestinal bleeding.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark, practice-changing trial. It definitively established adjunctive dexamethasone as the standard of care for adults with suspected bacterial meningitis in high-income countries. It provided clear evidence that this simple, inexpensive intervention significantly reduces both morbidity and mortality.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients in high-income settings with suspected acute bacterial meningitis.\n  - **Actionable Intervention:** Administer 10 mg of dexamethasone intravenously just before or with the first dose of antibiotics, and continue for 4 days.\n  - **Expected Benefit:** A significant reduction in unfavorable outcomes (NNT ~10) and mortality, particularly for patients with pneumococcal meningitis.\n- **What This Trial Does NOT Mean:** This trial does not mean that dexamethasone is beneficial in all settings or for all pathogens. The benefit in low-income countries and in patients with non-pneumococcal meningitis is less certain.\n- **Implementation Caveats:** The key to effectiveness is early administration, ideally before or with the very first dose of antibiotics, to dampen the inflammatory cascade triggered by bacterial lysis."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** This trial was designed to provide a definitive answer for adults, building on the positive but specific findings from pediatric trials in the era of H. influenzae.\n- **Influence on Subsequent Research:** The findings of this trial have been a cornerstone of international meningitis guidelines for two decades. Subsequent research and meta-analyses have largely confirmed the benefit in high-income settings but have raised questions about its utility in low-income settings with high HIV prevalence, where the risks might outweigh the benefits."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** What is the true risk-benefit ratio of dexamethasone in low-income countries with different pathogen profiles and high rates of HIV and tuberculosis?\n- **Future Directions:** Research is focused on understanding the role of corticosteroids in different global settings and on developing other adjunctive therapies to target neuroinflammation."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was of fundamental importance, testing a simple, inexpensive intervention for a common and devastating neurological emergency.\n- **Methods:** The study's design (multicenter, randomized, double-blind, placebo-controlled) was of the highest quality.\n- **Results:** The trial had a clear and statistically significant positive result for its primary, patient-centered outcome, as well as for mortality. The NNT of 10 represents a highly effective intervention.\n- **Conclusions and Applicability:** The authors' conclusion is strongly supported by the data. The results are highly applicable to practice in high-income countries and have definitively established a new standard of care for adult bacterial meningitis."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

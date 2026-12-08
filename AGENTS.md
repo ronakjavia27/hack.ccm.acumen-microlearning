@@ -9,10 +9,10 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | File | Purpose |
 |------|---------|
 | `revamped_webapp.py` | Portal backend app shell (130 lines): builds the FastAPI `app` from the `portal/` package, holds `LANDING_HTML` (replaced by `webapp_google` at import) and the sign-in `/` route, and re-exports every `portal.*` name so `revamped_webapp.X` / `legacy.X` keep working. The study UI lives in `redefined_ui.py`. |
-| `redefined_ui.py` | **Theory-first portal (live UI)** — imports `revamped_webapp` read-only, reuses all its routes, serves the new SPA at `/`. Study: Today, Topics (theory hubs), Flashcards (SM-2), MCQs (tutor/exam), Pearls; Reference: Guidelines; Evidence: Papers, Trials. Adds `/api/redefined/*` (bootstrap, note, related, guideline, pearls, mcqs, progress). `GET /api/redefined/pearls` also takes `ids=a,b,c` (max 50, exact lookup, rows include `file_name`) for the Saved pearl reader. Pearls are cached in the browser: bootstrap carries `pearl_ver` (hash of the pearl rows); `GET /api/redefined/pearls/all` returns every pearl once (feature-gated) and the client keeps it in IndexedDB (`hc2` db, key `pearls`, cleared on sign-out), then filters, searches, shuffles and looks up ids locally. It falls back to the paged endpoint if IndexedDB is unavailable. Views: Today shows a Daily digest card (`?v=digest`: paper/trial/guideline picked client-side by date hash, 5 flashcards and 5 MCQs per user, ids and done flags in `localStorage` `hc2-digest-YYYY-MM-DD`); `?v=pending` lists cards due and MCQs answered wrong; the account button opens a menu (digest, Saved, Pending, theme). Saved rows carry an unsave button; bookmark titles cap at 600 chars (`portal/auth.py`). Admins get a **Users** page (`?v=users`, avatar menu): accounts, access defaults, per-user profile/admin/feature switches, delete, and a per-user progress panel (view, edit activity days, clear single MCQ/topic/deck entries, reset sections). Admin-only endpoints: `GET /api/redefined/admin/defaults` (defaults with "theory" on unless stored explicitly; the legacy `/api/admin/users/defaults` shows it off), `GET /api/redefined/admin/user?email=` (summary + progress), `POST /api/redefined/admin/user/progress` (`reset`, `remove`, `activity`); writes are logged to KV `admin:audit` (last 200). `portal/auth.py` rejects an admin deleting or demoting their own account. **Specialty-first landings:** Topics and Cards open on specialty tiles (`.sys`/`.sysgrid`); the specialty is URL-driven (`?v=topics&spec=X`, `?v=cards&spec=X`, read from `location` each render so Back/Forward work), Topics shows that specialty's topics in List/Outline/Tiles, Cards shows its subtopic decks; search on the Topics landing is global. **Serendipity** (Pearls toolbar, Cards banner): dialog (count 1-50, specialty with unread counts, Reset seen) picks random unseen items; pearls play in quick-fire (seen = moved past), cards play in browse mode with no SM-2 writes (seen = moved past). Seen ids live only in the browser, `localStorage` `hc2-sg-p-<hash(email)>` / `hc2-sg-c-<hash(email)>`. Pearls Recall mode was removed. `theory` is on by default for non-admins here unless an admin explicitly turns it off. |
+| `redefined_ui.py` | **Theory-first portal (live UI)** — imports `revamped_webapp` read-only, reuses all its routes, serves the new SPA at `/`. Study: Today, Topics (theory hubs), Flashcards (SM-2), MCQs (tutor/exam), Pearls; Reference: Guidelines; Evidence: Papers, Trials. Adds `/api/redefined/*` (bootstrap, note, related, guideline, pearls, mcqs, progress, history). **Activity trace:** Today's monitor scrolls back through all stored days; tapping a day opens what was done (`GET /api/redefined/history?day=YYYY-MM-DD`, KV `user:{email}:history`, written by `history_add` events on `PATCH /api/redefined/progress`; `activity_date` is the client's local date). Every `bump(n, ev)` call site passes an event (`k` note/cards/mcq/pearls/read). Days before 2026-12-07 have counts only. **Colours:** specialty dots come from `_DISTINCT_COLORS` in `redefined_ui.py` (one hue each, overrides the legacy maps in the bootstrap `colors`). **Cold start:** `PAGE_HTML` ships a skeleton in `#view`/`#nav` that `render()`/`renderNav()` replace; bootstrap failure shows a retry card. `GET /api/redefined/pearls` also takes `ids=a,b,c` (max 50, exact lookup, rows include `file_name`) for the Saved pearl reader. Pearls are cached in the browser: bootstrap carries `pearl_ver` (hash of the pearl rows); `GET /api/redefined/pearls/all` returns every pearl once (feature-gated) and the client keeps it in IndexedDB (`hc2` db, key `pearls`, cleared on sign-out), then filters, searches, shuffles and looks up ids locally. It falls back to the paged endpoint if IndexedDB is unavailable. Views: Today shows a Daily digest card (`?v=digest`: paper/trial/guideline picked client-side by date hash, 5 flashcards and 5 MCQs per user, ids and done flags in `localStorage` `hc2-digest-YYYY-MM-DD`); `?v=pending` lists cards due and MCQs answered wrong; the account button opens a menu (digest, Saved, Pending, theme). Saved rows carry an unsave button; bookmark titles cap at 600 chars (`portal/auth.py`). Admins get a **Users** page (`?v=users`, avatar menu): accounts, access defaults, per-user profile/admin/feature switches, delete, and a per-user progress panel (view, edit activity days, clear single MCQ/topic/deck entries, reset sections). Admin-only endpoints: `GET /api/redefined/admin/defaults` (defaults with "theory" on unless stored explicitly; the legacy `/api/admin/users/defaults` shows it off), `GET /api/redefined/admin/user?email=` (summary + progress), `POST /api/redefined/admin/user/progress` (`reset`, `remove`, `activity`); writes are logged to KV `admin:audit` (last 200). `portal/auth.py` rejects an admin deleting or demoting their own account. **Specialty-first landings:** Topics and Cards open on specialty tiles (`.sys`/`.sysgrid`); the specialty is URL-driven (`?v=topics&spec=X`, `?v=cards&spec=X`, read from `location` each render so Back/Forward work), Topics shows that specialty's topics in List/Outline/Tiles, Cards shows its subtopic decks; search on the Topics landing is global. **Serendipity** (Pearls toolbar, Cards banner): dialog (count 1-50, specialty with unread counts, Reset seen) picks random unseen items; pearls play in quick-fire (seen = moved past), cards play in browse mode with no SM-2 writes (seen = moved past). Seen ids live only in the browser, `localStorage` `hc2-sg-p-<hash(email)>` / `hc2-sg-c-<hash(email)>`. Pearls Recall mode was removed. `theory` is on by default for non-admins here unless an admin explicitly turns it off. |
 | `webapp_redefined.py` | **Vercel entrypoint** (see `vercel.json`) — imports `webapp_google` first (Google OAuth routes + landing), then `redefined_ui`; `app = redefined_ui.app` |
 | `webapp_google.py` | Wraps `revamped_webapp` and adds the Google OAuth landing page + `/api/auth/google*` routes (imported by `webapp_redefined.py`) |
-| `flashcard_engine.py` | **Flashcard engine** for one note (independent of MCQs/pearls): authored Q/A pairs → cards, LLM fallback, validation gate, `--audit` |
+| `flashcard_engine.py` | **Flashcard engine** for one note (independent of MCQs/pearls): authored Q/A pairs kept as written; whole-note LLM generation in two tiers (`recall` one-sentence fact, `concept` Mechanism/Key numbers/Action/Pitfall; `data.tier`); validator rejects bare fronts, one-word/thin answers, repeated question, tables, near-duplicates, <25% concept; thin authored decks get extra concept cards; `--force --llm --gemini --dry-run --audit` (audit lists broken and thin notes). Used by `ingest_watcher.py` and the console Theory Generate button |
 | `ingest_watcher.py` | **Drop-folder pipeline** (also accepts interactive `.html` topics: validated, converted to a `.md` sidecar, both stored together): watches `DROP_FOLDER` (.env) for `.md` theory notes → place+classify → flashcards → pearls → MCQs → linker → one batched git push (see section below) |
 | `theory_pearls.py` | Pearls from classified theory notes into `pearls.json` (type `Theory`, `file_name` = note rel path; replaces on content change) |
 | `mcq_generator.py` | Builds single-best-answer MCQs from theory notes + guidelines into `output_files/mcqs/` (validated, options shuffled, sha256 ledger) |
@@ -27,16 +27,17 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `build_trials_organsystem.py` | Build trials by organ system index |
 | `generate_preview.py` | Preview generation helper |
 | `scrape_foundational_trials.py` | Web-scrapes trial data |
+| `scripts/unify_trials.py` | **In repo.** Deterministic converter (no LLM): ESBICM + condensed trial JSON + `trials_curation/*.json` → unified `hackccm.trial/v1` store in `output_files/trials/` (served by the portal Trials view) |
 | `backfill_markdown.py` | Backfill markdown rendering for old summaries |
 
 ### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
 | File | Purpose |
 |------|---------|
-| `settings.py` | Form links, disclaimer / credits / trial-disclaimer texts, colour maps, data paths (imported from `acumen_core/config.py`) |
+| `settings.py` | Form links, disclaimer / trial-disclaimer texts (credits removed 2026-12-08), colour maps, data paths (imported from `acumen_core/config.py`) |
 | `auth.py` | Password hashing, sessions, local-dev auto-login, `FEATURE_FLAGS` + feature checks, per-user KV data; routes `/api/signup`, `/api/login`, `/api/logout`, `/api/me`, `/api/debug`, `/api/admin/users*` |
-| `loaders.py` | `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_condensed_trial`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` + `_cached_loader` |
+| `loaders.py` | `load_approved_ledger`, `load_pearls`, `load_unified_trial_index`, `find_unified_trial`, `unified_trial_visible`, `load_unified_trial`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` + `_cached_loader` |
 | `bookmarks.py` | `/api/bookmarks*` (items + folders, KV `user:{email}:bookmarks`) |
-| `content.py` | `/api/summary`, `/export/print`, `/api/search`, `/api/pearls`, `/api/trials*`, `/api/trial/{slug}`, `/api/condensed-trial*`, `/favicon.ico` |
+| `content.py` | `/api/summary`, `/export/print`, `/api/search`, `/api/pearls`, `/api/trial/{slug}` (unified record by id or legacy ESBICM slug/alias; visible if the user has `trials` and the record `status` is `verified`/`reviewed`, or the user is admin (`draft`); the legacy `/api/trials*` and `/api/condensed-trial*` routes were removed in Phase 3), `/favicon.ico` |
 | `render.py` | `format_new_schema_as_markdown`, `render_printable`, `extract_search_text`, `extract_metadata` |
 
 Routers are attached by appending `router.routes` to `app.router.routes` (not `include_router`), because `redefined_ui` copies routes one by one and filters on `route.path`. Module dependency order: `settings` → `auth`, `loaders`, `render` → `bookmarks`, `content`; never import `revamped_webapp` from inside `portal/`.
@@ -86,8 +87,7 @@ flashcards_input/
 
 output_files/
   {Specialty}/{Type}/{filename}.json        — Structured summaries
-  esbicm_trials/                            — ESBICM trial data
-  trials_database_condensed/                — Condensed trial JSON
+  trials/                                   — Canonical unified trial store (hackccm.trial/v1): trials_index.json, {area-slug}/{id}.json, _report.json (not deployed); built by scripts/unify_trials.py
   flashcards/{System}/{Subtopic}.json       — Unified flashcard store (system/subtopic files, UUID cards, explicit front/back)
   flashcards_index.json                     — Derived flashcard index (v2) powering portal/global-search/console
   mcqs/{System}/{Subtopic}.json             — MCQ store (from mcq_generator.py; questions with options/answer/explanation/source, status published|rejected (auto-published; legacy draft/approved still shown); override dir with MCQ_DIR)
@@ -276,7 +276,7 @@ Gemini-profile calls for flashcards/fronts/mcqs/classify go through Gemini's Ope
 python flashcards.py                # generate: process every new/changed file (default command)
 python flashcards.py watch          # keep watching flashcards_input/ for new/changed files
 python flashcards.py theory         # generate from theory notes (THEORY/processed, env THEORY_PROCESSED_DIR)
-python flashcards.py theory --root "output_files/Theory MDs" --file "Pulmonology/ARDS/x.md"   # classified portal notes (used by ingest_watcher.py)
+python flashcards.py theory --root "output_files/Theory MDs" --file "Pulmonology/ARDS/x.md"   # legacy generic-prompt path; theory-note flashcards now come from flashcard_engine.py (ingest_watcher + console)
 python flashcards.py tag            # LLM re-tag store cards missing subtopic tags
 python flashcards.py fronts         # generate missing front questions (QUESTION_LLM_* model)
 python flashcards.py status         # pending input + store summary
@@ -363,7 +363,7 @@ Reads classified notes (`output_files/Theory MDs/{System}/{Subtopic}/*.md`, `BOO
 --debug            Debug logging
 --max-trials N     Cap at N trials
 ```
-Parses the ESBICM "Recent and Landmark Trials" PDF using PyMuPDF, outputs to `output_files/esbicm_trials/`.
+Parses the ESBICM "Recent and Landmark Trials" PDF using PyMuPDF, outputs to `esbicm_trials/` (raw set, archived at `archive/trials_raw/esbicm_trials/` since 2026-12-08; `ESBICM_TRIALS_DIR`).
 
 ### `condense_trials.py` — Trial Condensation
 ```
@@ -371,7 +371,16 @@ Parses the ESBICM "Recent and Landmark Trials" PDF using PyMuPDF, outputs to `ou
 --single Path              Process one trial file
 --max N                    Cap at N trials
 ```
-Reads raw scraped trials from `trials_database/`, condenses via LLM, saves to `output_files/trials_database_condensed/`.
+Reads raw scraped trials from `trials_database/`, condenses via LLM, saves to `trials_database_condensed/` (raw set, archived at `archive/trials_raw/trials_database_condensed/` since 2026-12-08; `CONDENSED_TRIALS_DIR`).
+
+### `scripts/unify_trials.py` — Unified Trial Store (X-13)
+```
+python scripts/unify_trials.py                       # build/refresh output_files/trials/ (idempotent; rerun writes 0 files)
+--dry-run                                            # report only, write nothing
+--digest esbicm|arms|conflicts                       # print review digests used when writing curation
+--validate                                           # schema-check the committed store (required fields, result enum, unique ids, alias collisions, plot sanity); exit 1 on errors
+```
+Inputs: `ESBICM_TRIALS_DIR`, `CONDENSED_TRIALS_DIR` (both under `TRIALS_RAW_DIR` = `archive/trials_raw/`), `TRIALS_CURATION_DIR` (`trials_curation/`, applied in file-name order: `merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`). Output: `UNIFIED_TRIALS_DIR` / `UNIFIED_TRIALS_INDEX_FILE`. Each record carries `provenance.check` (`pubmed` | `reviewed` | `source`). To change content: edit `trials_curation/`, rerun, commit `output_files/trials/`. Changing a record id re-keys `trial:` bookmarks unless the old ESBICM slug stays in `esbicm`.
 
 ### `acumen_core/linker.py` — Cross-Linking (papers ↔ guidelines ↔ theory ↔ decks)
 ```
@@ -433,7 +442,7 @@ PDF in input_pdfs/
                 ▼ Portal (revamped_webapp.py → webapp_google.py → redefined_ui.py → webapp_redefined.py → Vercel)
                 ├─ Reads sent_summaries.json for articles
                 ├─ Reads pearls.json for pearls
-                └─ Reads esbicm_trials_index.json for trials
+                └─ Reads output_files/trials/trials_index.json for trials
 ```
 
 ## Key Conventions
@@ -457,7 +466,7 @@ PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4
 
 ## Vercel Deployment
 - Entrypoint: `webapp_redefined.py` (see `vercel.json`) — imports `webapp_google` (Google OAuth landing + routes on `revamped_webapp.app`), then `redefined_ui` (copies those routes, serves the theory-first UI at `/`). Import order matters: `redefined_ui` copies routes at import time.
-- Loader cache: `portal.loaders._cached_loader` (re-exported as `revamped_webapp._cached_loader`) keeps `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` (and `redefined_ui._load_mcq_store`) in memory. On Vercel (`VERCEL` set, read-only FS) results live for the instance; locally they reload when any read file's mtime/size changes. Returned objects are shared — never mutate them; `fn.uncached()` bypasses the cache.
+- Loader cache: `portal.loaders._cached_loader` (re-exported as `revamped_webapp._cached_loader`) keeps `load_approved_ledger`, `load_pearls`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` (and `redefined_ui._load_mcq_store`) in memory. On Vercel (`VERCEL` set, read-only FS) results live for the instance; locally they reload when any read file's mtime/size changes. Returned objects are shared — never mutate them; `fn.uncached()` bypasses the cache.
 - HTTP caching: `redefined_ui._RevalidateMiddleware` adds a weak `ETag` + `Cache-Control: private, no-cache` + `Vary: Cookie` to every 200 GET response (304 on matching `If-None-Match`). It skips responses that set cookies or already set `Cache-Control`. Never send `public`/`s-maxage` on authenticated responses — Vercel's edge would share them across users.
 - Page assets: the SPA's CSS/JS live in `portal_static/redefined.css` and `portal_static/redefined.js` (`PORTAL_STATIC_DIR` in `acumen_core/config.py`), loaded into memory at import and served by `redefined_ui` at `GET /assets/{name}?v=<sha256[:12]>`. With the matching `v` they are sent `public, max-age=31536000, s-maxage=31536000, immutable`; `PAGE_HTML` is the 11 KB shell with the hashes substituted. Edit the JS/CSS in those files, not in `redefined_ui.py`. The tiny theme script stays inline in `<head>` to avoid a flash of the wrong theme.
 - Rollback to the old UI: point `vercel.json` back at `webapp_google.py`

@@ -1,0 +1,483 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "haca",
+  "acronym": "HACA",
+  "title": "Mild Therapeutic Hypothermia After Cardiac Arrest",
+  "year": 2002,
+  "citation": {
+    "text": "Hypothermia after Cardiac Arrest Study Group. Mild therapeutic hypothermia to improve the neurologic outcome after cardiac arrest. N Engl J Med. 2002;346(8):549-556",
+    "journal": "N Engl J Med",
+    "first_author": "The Hypothermia after Cardiac Arrest (HACA) Study Group",
+    "doi": "10.1056/nejmoa012689",
+    "registration": "not reported",
+    "funding": "European Union, Austrian Ministry of Science and Transport, and the Austrian Science Foundation."
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Temperature Management",
+    "tags": [
+      "hypothermia",
+      "cardiac arrest",
+      "temperature management",
+      "post-resuscitation care",
+      "ventricular fibrillation",
+      "CPC"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Cardiac Arrest & Post-Resuscitation Care",
+        "General"
+      ],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "haca",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/HACA"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, blinded outcome assessment",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 275,
+    "evidence_level": "High-quality RCT",
+    "setting": "Multiple centres across Europe (exact number not stated in scraped summary); patients admitted to ICU after out-of-hospital cardiac arrest.",
+    "follow_up": "6 months for primary endpoint; in-hospital and 7-day complications recorded."
+  },
+  "pico": {
+    "population": "Adults (18–75 y) comatose after witnessed out-of-hospital ventricular fibrillation cardiac arrest, with specific time windows (bystander BLS 5–15 min, EMS attempt 15–60 min, ROSC ≤60 min, stable MAP/oxygenation)",
+    "intervention": "Induced mild hypothermia to 32–34°C (bladder temp) for 24 h using external cooling (TheraKool) ± ice packs and cold fluids (4°C Ringer’s lactate 30 mL/kg up to 2 L); sedation with midazolam/fentanyl + pancuronium paralysis",
+    "comparison": "Standard ICU care with normothermia; no protocolised temperature management in control group",
+    "outcome": "Favorable neurological outcome (Cerebral Performance Category 1–2) at 6 months"
+  },
+  "pico_question": "In comatose adult patients successfully resuscitated from out-of-hospital cardiac arrest due to ventricular fibrillation (Population), does therapeutic mild hypothermia (Intervention) compared to standard normothermia (Comparison) improve favorable neurologic outcome at 6 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hypothermia 32–34°C",
+      "detail": "Induced mild hypothermia to 32–34°C (bladder temp) for 24 h using external cooling (TheraKool) ± ice packs and cold fluids (4°C Ringer’s lactate 30 mL/kg up to 2 L); sedation with midazolam/fentanyl + pancuronium paralysis",
+      "n": 136
+    },
+    {
+      "id": "b",
+      "label": "Normothermia",
+      "detail": "Standard ICU care with normothermia; no protocolised temperature management in control group",
+      "n": 137
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Induced mild hypothermia (32–34°C) for 24 h improved favorable neurological outcome (55% vs 39%; RR 1.40, 95% CI 1.08–1.81) and reduced mortality (41% vs 55%) at 6 months in comatose survivors of witnessed shockable out-of-hospital cardiac arrest.",
+    "bottom_line": "In a restricted cohort (witnessed VF arrest, moderate downtime, early stability), mild hypothermia improves neurological recovery and survival; contemporary practice emphasizes active temperature control and fever prevention with a target temperature (e.g., 32–36°C) tailored to the patient.",
+    "applies_to": "Comatose adults after witnessed shockable out-of-hospital cardiac arrest with short to moderate downtimes and early post-ROSC hemodynamic/oxygenation stability.",
+    "does_not_mean": [
+      "That all post-cardiac arrest patients should be cooled to 32–34°C; later trials suggest no clear benefit of 33°C over 36°C when fever is avoided."
+    ],
+    "caveats": [
+      "Requires reliable temperature monitoring and shivering control (sedation/paralysis)",
+      "Delayed initiation (e.g., beyond ROSC+8 h) may reduce benefit",
+      "Complications like pneumonia, sepsis, and bleeding may be more frequent, warranting vigilant surveillance"
+    ],
+    "takeaway": "HACA proved that temperature control after cardiac arrest can save brains and lives, but later evidence refined the target: avoid fever (≤37.5°C) rather than targeting deep hypothermia in all patients.",
+    "authors_conclusion": "Induced mild hypothermia (32–34°C) for 24 h improved favorable neurological outcome at 6 months (55% vs 39%; RR 1.40, P=0.009) and reduced mortality (41% vs 55%; P=0.02) in comatose survivors of witnessed shockable out-of-hospital cardiac arrest."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite (CPC 1–2 at 6 months)",
+      "role": "primary",
+      "a": {
+        "events": 75,
+        "total": 136,
+        "text": "75/136 (55%)",
+        "pct": 55.1
+      },
+      "b": {
+        "events": 54,
+        "total": 137,
+        "text": "54/137 (39%)",
+        "pct": 39.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.4,
+        "ci": [
+          1.08,
+          1.81
+        ],
+        "p": "0.009",
+        "text": "RR 1.40 1.08–1.81"
+      },
+      "note": "NNT 6 (95% CI 3–25)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.399,
+        "ci": [
+          1.082,
+          1.809
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death by 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 56,
+        "total": 137,
+        "text": "56/137 (41%)",
+        "pct": 40.9
+      },
+      "b": {
+        "events": 76,
+        "total": 138,
+        "text": "76/138 (55%)",
+        "pct": 55.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.74,
+        "ci": [
+          0.58,
+          0.95
+        ],
+        "p": "0.02",
+        "text": "RR 0.74 0.58–0.95"
+      },
+      "note": "NNT 7 (95% CI 4–33)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.742,
+        "ci": [
+          0.577,
+          0.954
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital death",
+      "role": "secondary",
+      "a": {
+        "events": 50,
+        "total": 137,
+        "text": "50/137 (36%)",
+        "pct": 36.5
+      },
+      "b": {
+        "events": 69,
+        "total": 138,
+        "text": "69/138 (50%)",
+        "pct": 50.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": "not reported"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.73,
+        "ci": [
+          0.553,
+          0.963
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any complication within 7 days",
+      "role": "safety",
+      "a": {
+        "events": 98,
+        "total": 135,
+        "text": "98/135 (73%)",
+        "pct": 72.6
+      },
+      "b": {
+        "events": 93,
+        "total": 132,
+        "text": "93/132 (70%)",
+        "pct": 70.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.70",
+        "text": "not reported"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.886,
+          1.199
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Bleeding (any severity, 7 days)",
+      "role": "safety",
+      "a": {
+        "events": 35,
+        "total": 135,
+        "text": "35/135 (26%)",
+        "pct": 25.9
+      },
+      "b": {
+        "events": 26,
+        "total": 138,
+        "text": "26/138 (19%)",
+        "pct": 18.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "not reported",
+        "text": "not reported"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.376,
+        "ci": [
+          0.879,
+          2.155
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Pneumonia (7 days)",
+      "role": "secondary",
+      "a": {
+        "events": 50,
+        "total": 135,
+        "text": "50/135 (37%)",
+        "pct": 37.0
+      },
+      "b": {
+        "events": 40,
+        "total": 137,
+        "text": "40/137 (29%)",
+        "pct": 29.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "not reported",
+        "text": "not reported"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.269,
+        "ci": [
+          0.902,
+          1.784
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Sepsis (7 days)",
+      "role": "secondary",
+      "a": {
+        "events": 18,
+        "total": 135,
+        "text": "18/135 (13%)",
+        "pct": 13.3
+      },
+      "b": {
+        "events": 9,
+        "total": 138,
+        "text": "9/138 (7%)",
+        "pct": 6.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "not reported",
+        "text": "not reported"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 2.044,
+        "ci": [
+          0.952,
+          4.39
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Clinically significant arrhythmia (7 days)",
+      "role": "safety",
+      "a": {
+        "events": 48,
+        "total": 135,
+        "text": "48/135 (36%)",
+        "pct": 35.6
+      },
+      "b": {
+        "events": 44,
+        "total": 138,
+        "text": "44/138 (32%)",
+        "pct": 31.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "not reported",
+        "text": "not reported"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.115,
+        "ci": [
+          0.799,
+          1.556
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A landmark RCT that demonstrated a clinically important benefit of induced hypothermia in a narrow shockable out-of-hospital arrest cohort, but early stopping, open-label bias, and limited generalisability require cautious interpretation; subsequent trials have refined the role of temperature control.",
+    "internal_validity": "Moderate internal validity: randomisation and blinded outcome assessment support causal inference, but open-label delivery, incomplete target attainment, unreported power calculation, and early stopping increase imprecision and bias risk.",
+    "external_validity": "Limited generalisability to a narrow subset of comatose post-cardiac arrest patients; evidence needed for broader populations (nonshockable rhythms, older age, longer downtimes).",
+    "strengths": [
+      "Randomised controlled design with clinically meaningful functional endpoint (CPC at 6 months)",
+      "Blinded outcome assessment, reducing detection bias for primary outcome",
+      "Pragmatic ICU-feasible cooling protocol (external cooling + escalation)",
+      "Protocolised temperature target and duration (32–34°C for 24 h, rewarming over 8 h)"
+    ],
+    "limitations": [
+      "Stopped early at 275 patients due to funding/feasibility, risking imprecision and overestimation of effect size",
+      "Open-label care with potential for differential co-interventions and prognostication/withdrawal bias",
+      "Highly selected population limits generalisability",
+      "Late attainment of target temperature (median 8 h) and incomplete protocol adherence (19 never reached target)",
+      "Control group temperature not protocolised, leaving uncertainty about contribution of induced hypothermia vs. fever avoidance"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "TTM (Nielsen 2013)",
+        "relation": "Compared target temperature 33°C vs 36°C and found no significant difference in mortality or neurological outcome, challenging the HACA conclusion that 32–34°C is superior to normothermia.",
+        "id": "ttm"
+      },
+      {
+        "name": "TTM2 (Dankiewicz 2021)",
+        "relation": "Compared hypothermia (33°C) vs active normothermia with fever prevention and found no difference in mortality; more arrhythmias with hypothermia, reinforcing that fever prevention may be the key rather than induced hypothermia.",
+        "id": "ttm2"
+      },
+      {
+        "name": "HYPERION (Lascarrou 2019)",
+        "relation": "RCT in nonshockable rhythms that showed improved neurological outcome with hypothermia vs normothermia, extending the HACA signal to a broader population but underscoring rhythm-specific heterogeneity.",
+        "id": "hyperion"
+      }
+    ],
+    "unresolved": [
+      "What is the optimal target temperature (32–36°C) in different rhythms and risk groups?",
+      "Is the benefit of temperature control driven primarily by fever avoidance rather than active hypothermia?",
+      "What is the role of cooling in patients with initial nonshockable rhythms, longer downtimes, or older age?",
+      "How should temperature management be integrated with early coronary angiography and other post-resuscitation therapies?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=275 (all witnessed VF)",
+      "Favorable neurological outcome (CPC 1–2) at 6 months: 55% vs 39% (RR 1.40, NNT 6)",
+      "6-month mortality: 41% vs 55% (RR 0.74, NNT 7)",
+      "NNT for one additional favorable outcome: 6 (95% CI 3–25)"
+    ],
+    "takeaway": "HACA proved that temperature control after cardiac arrest can save brains and lives, but later evidence refined the target: avoid fever (≤37.5°C) rather than targeting deep hypothermia in all patients."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Comatose survivors of out-of-hospital cardiac arrest frequently died or had severe neurological disability due to global cerebral ischaemia–reperfusion injury. Experimental and early clinical data suggested that mild hypothermia could attenuate reperfusion injury.\n\n**Gap.** High-quality randomised evidence in adults was lacking; post-resuscitation fever was increasingly recognized as potentially harmful.\n\n**Hypothesis.** Induced mild hypothermia (32–34°C) would increase the proportion with CPC 1–2 at 6 months and reduce mortality, without materially increasing complications."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, controlled, open-label trial with blinded outcome assessment.\n\n**Setting:** Multiple centres across Europe (exact number not stated in scraped summary); patients admitted to ICU after out-of-hospital cardiac arrest.\n\n**Inclusion**\n- Age 18–75 years\n- Witnessed cardiac arrest\n- Initial rhythm ventricular fibrillation\n- Interval collapse to bystander BLS 5–15 min\n- Interval collapse to EMS attempt 15–60 min\n- ROSC within 60 min\n- Persistent coma (no verbal response) after ROSC\n\n**Exclusion**\n- Tympanic temp on admission <30°C\n- Coma before arrest due to CNS depressants\n- Pregnancy\n- Response to verbal commands before randomisation\n- MAP <60 mmHg for >30 min after ROSC\n- Oxygen saturation <85% for >15 min after ROSC\n- Terminal illness\n- Follow-up impractical\n- Enrolment in another study\n- Arrest after arrival of emergency personnel\n- Known pre-existing coagulopathy\n\n**Intervention:** External cooling with TheraKool device (forced cold air) escalated to ice packs and cold (4°C) Ringer’s lactate if needed. Target bladder temperature 32–34°C. Cooling started as soon as possible after ROSC, aiming for target within 4 h. Cold fluids: Ringer’s lactate 4°C, 30 mL/kg (max 2 L) over 30 min if target not reached. Sedation/shivering: midazolam 0.125 mg/kg/h + fentanyl 0.002 mg/kg/h (adjustable) + pancuronium 0.1 mg/kg every 2 h for 32 h. Maintain 32–34°C for 24 h from start of cooling, then passive rewarming over ~8 h.\n\n**Comparison:** Standard ICU care with normothermia; patients on conventional bed without active cooling. Other post-resuscitation treatments per local practice.\n\n**Blinding:** Treating clinicians unblinded for first 48 h; outcome assessors blinded to group allocation.\n\n**Sample size & power:** Not reported. Trial stopped early at 275 patients due to funding/slow enrolment.\n\n**Primary outcome:** Favorable neurological outcome (CPC 1–2) at 6 months.\n\n**Secondary outcomes**\n- All-cause mortality at 6 months\n- In-hospital mortality\n- Complications within 7 days (any, bleeding, pneumonia, sepsis, arrhythmia)\n\n**Follow-up:** 6 months for primary endpoint; in-hospital and 7-day complications recorded."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Hypothermia increased favorable neurological outcome at 6 months (55% vs 39%; RR 1.40, P=0.009; NNT 6).\n- Mortality at 6 months was lower with hypothermia (41% vs 55%; RR 0.74, P=0.02; NNT 7).\n- Median time to target temperature was 8 h after ROSC; 19 patients never reached target, 14 discontinued early.\n- Overall complications were similar (73% vs 70%), but pneumonia, sepsis, and bleeding were numerically more frequent with hypothermia."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any complication within 7 days: 73% vs 70% (P=0.70)\n- Bleeding any severity: 26% vs 19%\n- Pneumonia: 37% vs 29%\n- Sepsis: 13% vs 7%\n- Clinically significant arrhythmia: 36% vs 32%"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Block randomisation (blocks of 10) stratified by centre using sealed envelopes; concealment beyond envelope process not described.\n- **Blinding / performance bias:** Open-label for first 48 h; co-interventions and withdrawal decisions could introduce performance bias; outcome assessors were blinded.\n- **Attrition / ITT vs per-protocol:** Primary outcome missing for 1 patient in each arm (analysed as 75/136 vs 54/137); 14 patients discontinued cooling early (haemodynamic instability 8, bleeding 2, etc.).\n- **Protocol adherence / crossover:** 19 patients never reached target temperature; median time to target 8 h; 70% required ice packs; crossover not reported.\n- **Baseline balance:** Groups similar on age and sex; notable imbalances: diabetes 19% vs 8%, coronary heart disease 43% vs 32% (both more in normothermia).\n\n**Verdict:** Moderate internal validity: randomisation and blinded outcome assessment support causal inference, but open-label delivery, incomplete target attainment, unreported power calculation, and early stopping increase imprecision and bias risk."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Highly selected: only witnessed VF arrests with constrained time windows and post-ROSC stability; excludes nonshockable rhythms, unwitnessed arrests, prolonged downtimes, refractory shock, age >75, pregnancy.\n- **Applicability / setting:** Cooling strategy (external device + ice/cold fluids, sedation, paralysis) is feasible in many ICUs but requires training; results may differ with variations in prehospital times, coronary reperfusion, and prognostication practices.\n\n**Verdict:** Limited generalisability to a narrow subset of comatose post-cardiac arrest patients; evidence needed for broader populations (nonshockable rhythms, older age, longer downtimes)."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised controlled design with clinically meaningful functional endpoint (CPC at 6 months)\n- Blinded outcome assessment, reducing detection bias for primary outcome\n- Pragmatic ICU-feasible cooling protocol (external cooling + escalation)\n- Protocolised temperature target and duration (32–34°C for 24 h, rewarming over 8 h)\n\n**Limitations**\n- Stopped early at 275 patients due to funding/feasibility, risking imprecision and overestimation of effect size\n- Open-label care with potential for differential co-interventions and prognostication/withdrawal bias\n- Highly selected population limits generalisability\n- Late attainment of target temperature (median 8 h) and incomplete protocol adherence (19 never reached target)\n- Control group temperature not protocolised, leaving uncertainty about contribution of induced hypothermia vs. fever avoidance"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Induced mild hypothermia (32–34°C) for 24 h improved favorable neurological outcome at 6 months (55% vs 39%; RR 1.40, P=0.009) and reduced mortality (41% vs 55%; P=0.02) in comatose survivors of witnessed shockable out-of-hospital cardiac arrest."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Composite endpoint construction:** Not explicitly discussed for HACA, but subsequent trials debated optimal composite endpoints for post-arrest studies.\n- **Generalizability and selection:** Correspondence highlighted that the eligible cohort was a minority of screened patients; restrictive rhythm and timing criteria limit inference to broader arrest populations.\n- **Baseline neurological severity and prognostic balance:** Limited reporting of coma depth at enrolment raised concern about residual prognostic imbalance despite randomisation.\n- **Metabolic and fluid effects of cooling:** Hypothermia was associated with lower potassium levels (median 3.5 vs 3.7 mmol/L at 24 h; 4.0 vs 4.4 at 48 h), higher fluid volumes (10.7 vs 8.8 L), and more positive fluid balance (5.6 vs 4.2 L).\n- **Target temperature vs. fever avoidance:** Subsequent RCTs comparing 33°C vs 36°C (TTM) did not show superiority of 33°C, challenging a ‘lower is better’ interpretation.\n- **Extension beyond shockable rhythms:** A later RCT (HYPERION) in nonshockable rhythms reported improved neurological outcome with hypothermia, but overall evidence remains heterogeneous by rhythm and setting.\n- **Hypothermia vs active normothermia:** A large contemporary RCT (TTM2) comparing hypothermia to targeted normothermia with active fever prevention did not show improved outcomes with hypothermia and reported more arrhythmias causing haemodynamic compromise.\n- **Guideline evolution:** Modern guidance shifted from routine 32–34°C for all eligible patients to active temperature control with fever prevention, selecting a target temperature (e.g., ≤37.5°C or 32–36°C) tailored to context.\n- **Implementation framing:** Contemporary scientific statements emphasize temperature management as a bundle (continuous monitoring, controlled cooling/normothermia, fever avoidance) rather than a single ‘hypothermia-only’ intervention.\n- **Evidence synthesis:** Updated meta-analyses incorporating newer trials have reduced certainty that hypothermia confers mortality or neurological benefit versus active normothermia strategies."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal target temperature (32–36°C) in different rhythms and risk groups?\n- Is the benefit of temperature control driven primarily by fever avoidance rather than active hypothermia?\n- What is the role of cooling in patients with initial nonshockable rhythms, longer downtimes, or older age?\n- How should temperature management be integrated with early coronary angiography and other post-resuscitation therapies?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "11856793",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

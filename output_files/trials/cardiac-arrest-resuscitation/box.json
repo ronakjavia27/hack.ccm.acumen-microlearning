@@ -1,0 +1,533 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "box",
+  "acronym": "BOX - Blood Pressure",
+  "title": "Blood-Pressure and Oxygenation Targets in Comatose Survivors of Out-of-Hospital Cardiac Arrest",
+  "year": 2022,
+  "citation": {
+    "text": "Kjaergaard J, Møller JE, Schmidt H, et al. Blood-pressure targets in comatose survivors of cardiac arrest. N Engl J Med. 2022;387:1456-66.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Jesper Kjaergaard, M.D., D.M.Sc.",
+    "doi": "10.1056/nejmoa2208687",
+    "registration": "",
+    "funding": "The Novo Nordisk Foundation."
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Hemodynamic Monitoring",
+    "tags": [
+      "cardiac arrest",
+      "blood pressure",
+      "mean arterial pressure",
+      "vasopressors",
+      "post-cardiac arrest care",
+      "haemodynamic targets"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Cardiac Arrest & Post-Resuscitation Care",
+        "General"
+      ],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "box",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/BOX_-_Blood_Pressure"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, factorial",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "factorial"
+    ],
+    "n": 802,
+    "evidence_level": "High-quality RCT",
+    "setting": "Two specialised cardiac arrest centres in Denmark.",
+    "follow_up": "Primary outcome assessed to hospital discharge within 90 days; functional and cognitive outcomes assessed at 3 months (90 days)."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) with sustained ROSC after OHCA, unconscious (GCS 3-8), presumed cardiac cause, eligible for targeted temperature management, randomised within 4 hours of ROSC.",
+    "intervention": "Higher MAP target (actual 77 mmHg) via calibrated pressure module (displayed ~70 mmHg).",
+    "comparison": "Lower MAP target (actual 63 mmHg) via calibrated pressure module (displayed ~70 mmHg).",
+    "outcome": "Primary composite: death from any cause or CPC 3-4 at discharge within 90 days."
+  },
+  "pico_question": "In comatose adult survivors of out-of-hospital cardiac arrest (Population), does targeting a lower mean arterial pressure (MAP) and a restrictive oxygen target (Intervention) compared to a higher MAP and a liberal oxygen target (Comparison) affect the composite outcome of death or severe disability at 90 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "MAP target 77 mmHg",
+      "detail": "Higher MAP target (actual 77 mmHg) via calibrated pressure module (displayed ~70 mmHg).",
+      "n": 393
+    },
+    {
+      "id": "b",
+      "label": "MAP target 63 mmHg",
+      "detail": "Lower MAP target (actual 63 mmHg) via calibrated pressure module (displayed ~70 mmHg).",
+      "n": 396
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In comatose OHCA survivors, targeting a higher MAP (77 mmHg) did not reduce death or severe disability compared with a lower MAP (63 mmHg).",
+    "bottom_line": "Does not support routine higher MAP targeting; avoid hypotension is sufficient.",
+    "applies_to": "Comatose OHCA survivors of presumed cardiac cause with shockable rhythms, treated in high-resource centres.",
+    "does_not_mean": [
+      "Higher MAP is harmful; it simply did not show benefit. Individualised targets may still be considered in selected patients (e.g., chronic hypertension, autoregulation monitoring)."
+    ],
+    "caveats": [
+      "Increased vasopressor exposure with higher MAP target without outcome benefit",
+      "Findings may not apply to non-cardiac arrest, non-shockable rhythms, or in-hospital arrest",
+      "Attenuation of MAP separation over time may limit detection of modest effects"
+    ],
+    "takeaway": "In comatose OHCA survivors, targeting a higher MAP (77 mmHg) does not improve survival or neurological outcome compared with a lower MAP (63 mmHg); avoid hypotension, don't routinely chase higher pressures.",
+    "authors_conclusion": "Routine targeting of a higher MAP (around 77 mmHg) in unselected comatose OHCA survivors did not improve survival or functional outcome compared with a lower target (around 63 mmHg). Given the increased vasopressor exposure required to achieve higher MAP, a default strategy of “avoid hypotension” (rather than “induce hypertension”) is supported for most patients."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite: death from any cause or CPC 3–4 at discharge within 90 days",
+      "role": "primary",
+      "a": {
+        "events": 133,
+        "total": 393,
+        "text": "133/393 (34%)",
+        "pct": 33.8
+      },
+      "b": {
+        "events": 127,
+        "total": 396,
+        "text": "127/396 (32%)",
+        "pct": 32.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.08,
+        "ci": [
+          0.84,
+          1.37
+        ],
+        "p": "0.56",
+        "text": "HR 1.08 0.84 to 1.37"
+      },
+      "note": "Composite dominated by death; no interaction with oxygen assignment (P=0.89)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.055,
+        "ci": [
+          0.865,
+          1.288
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death from any cause within 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 122,
+        "total": 393,
+        "text": "122/393 (31%)",
+        "pct": 31.0
+      },
+      "b": {
+        "events": 114,
+        "total": 396,
+        "text": "114/396 (29%)",
+        "pct": 28.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.13,
+        "ci": [
+          0.88,
+          1.46
+        ],
+        "p": "",
+        "text": "HR 1.13 0.87 to 1.47"
+      },
+      "note": "Vital status obtained via registry and/or hospital records",
+      "plot": {
+        "measure": "RR",
+        "value": 1.078,
+        "ci": [
+          0.871,
+          1.335
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Poor neurological outcome at 3 months (CPC 3–4)",
+      "role": "secondary",
+      "a": {
+        "events": 31,
+        "total": 393,
+        "text": "31/393 (8%)",
+        "pct": 7.9
+      },
+      "b": {
+        "events": 32,
+        "total": 396,
+        "text": "32/396 (8%)",
+        "pct": 8.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.98,
+        "ci": [
+          0.62,
+          1.56
+        ],
+        "p": "",
+        "text": "RR 0.98 0.62 to 1.56"
+      },
+      "note": "Telephone interview where feasible; some chart-derived assessments",
+      "plot": {
+        "measure": "RR",
+        "value": 0.976,
+        "ci": [
+          0.608,
+          1.568
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe disability or death at 3 months (mRS 4–6)",
+      "role": "secondary",
+      "a": {
+        "events": 134,
+        "total": 393,
+        "text": "134/393 (34%)",
+        "pct": 34.1
+      },
+      "b": {
+        "events": 125,
+        "total": 396,
+        "text": "125/396 (32%)",
+        "pct": 31.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.09,
+        "ci": [
+          0.9,
+          1.31
+        ],
+        "p": "",
+        "text": "RR 1.09 0.90 to 1.31"
+      },
+      "note": "No difference in ordinal distributions of CPC or mRS reported",
+      "plot": {
+        "measure": "RR",
+        "value": 1.08,
+        "ci": [
+          0.885,
+          1.319
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Renal replacement therapy initiated during ICU stay",
+      "role": "secondary",
+      "a": {
+        "events": 41,
+        "total": 393,
+        "text": "41/393 (10%)",
+        "pct": 10.4
+      },
+      "b": {
+        "events": 40,
+        "total": 396,
+        "text": "40/396 (10%)",
+        "pct": 10.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.03,
+        "ci": [
+          0.67,
+          1.57
+        ],
+        "p": "",
+        "text": "HR 1.03 0.67 to 1.57"
+      },
+      "note": "Event rate similar between groups",
+      "plot": {
+        "measure": "RR",
+        "value": 1.033,
+        "ci": [
+          0.684,
+          1.56
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mean arterial pressure during ICU stay (median, IQR), mmHg",
+      "role": "secondary",
+      "a": {
+        "text": "76 (74–78)"
+      },
+      "b": {
+        "text": "72 (70–74)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "N/A",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Achieved separation was larger early: mean difference 10.5 mmHg from 2–48 h",
+      "plot": null
+    },
+    {
+      "name": "Norepinephrine total dose during ICU stay (median, IQR), mg",
+      "role": "secondary",
+      "a": {
+        "text": "10.7 (3.5–24.2)"
+      },
+      "b": {
+        "text": "6.8 (1.8–15.0)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "N/A",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Mean norepinephrine infusion difference (2–48 h): 0.038 µg/kg/min (95% CI 0.026 to 0.049)",
+      "plot": null
+    },
+    {
+      "name": "Serious adverse events: infection",
+      "role": "safety",
+      "a": {
+        "events": 102,
+        "total": 393,
+        "text": "102/393 (26%)",
+        "pct": 26.0
+      },
+      "b": {
+        "events": 110,
+        "total": 396,
+        "text": "110/396 (28%)",
+        "pct": 27.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.93,
+        "ci": [
+          0.75,
+          1.16
+        ],
+        "p": "0.45",
+        "text": "RR 0.93 0.75 to 1.16"
+      },
+      "note": "No signal of increased serious infection with higher MAP",
+      "plot": {
+        "measure": "RR",
+        "value": 0.934,
+        "ci": [
+          0.742,
+          1.177
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events: arrhythmia",
+      "role": "safety",
+      "a": {
+        "events": 59,
+        "total": 393,
+        "text": "59/393 (15%)",
+        "pct": 15.0
+      },
+      "b": {
+        "events": 50,
+        "total": 396,
+        "text": "50/396 (13%)",
+        "pct": 12.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.19,
+        "ci": [
+          0.85,
+          1.67
+        ],
+        "p": "0.27",
+        "text": "RR 1.19 0.85 to 1.67"
+      },
+      "note": "Despite greater vasoactive exposure in the high-target group, no statistically significant increase",
+      "plot": {
+        "measure": "RR",
+        "value": 1.189,
+        "ci": [
+          0.838,
+          1.687
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events: any bleeding",
+      "role": "safety",
+      "a": {
+        "events": 82,
+        "total": 393,
+        "text": "82/393 (21%)",
+        "pct": 20.9
+      },
+      "b": {
+        "events": 92,
+        "total": 396,
+        "text": "92/396 (23%)",
+        "pct": 23.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.89,
+        "ci": [
+          0.7,
+          1.13
+        ],
+        "p": "0.29",
+        "text": "RR 0.89 0.70 to 1.13"
+      },
+      "note": "Uncontrolled bleeding: 22 (6%) vs 16 (4%); RR 1.39 (95% CI 0.76 to 2.55)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.898,
+        "ci": [
+          0.69,
+          1.168
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "This well-blinded RCT found no benefit of higher MAP targeting on death or disability, with increased vasopressor exposure; internal validity is moderate-to-strong, external validity limited to selected OHCA populations.",
+    "internal_validity": "Overall, internal validity appears moderate-to-strong given robust randomisation, unusually effective blinding for a haemodynamic target, and clear early separation, tempered by post-randomisation consent withdrawals, attenuation of separation over the ICU stay, and missingness in cognitive outcomes.",
+    "external_validity": "Generalisability is moderate-to-limited: the findings best apply to comatose OHCA survivors of presumed cardiac cause treated in high-functioning cardiac arrest centres, and less directly to non-cardiac causes, non-shockable rhythms, in-hospital arrest, or resource-limited settings.",
+    "strengths": [
+      "Methodological innovation: effective double blinding of a MAP-target intervention using a calibrated monitoring module.",
+      "Patient-centred primary endpoint incorporating mortality and severe functional outcome.",
+      "Early randomisation (median 146 minutes after ROSC) and protocolised post-arrest care pathways.",
+      "Factorial platform enabled assessment of interaction with oxygenation targets, reducing the risk that a bundled co-intervention explained findings."
+    ],
+    "limitations": [
+      "Two-centre design with a selected, relatively favourable-prognosis OHCA population, limiting generalisability.",
+      "Achieved MAP separation was greatest early and smaller across the total ICU stay (median MAP 76 vs 72 mmHg), potentially limiting sensitivity to detect modest clinical effects.",
+      "Primary composite was largely driven by mortality; the disability component at discharge may be influenced by discharge practices even though assignment was masked.",
+      "Substantial missingness in cognitive and quality-of-life outcomes at 3 months, reducing interpretability for those endpoints."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "COMACARE",
+        "relation": "Prior pilot RCT comparing higher vs lower MAP targets, underpowered for clinical outcomes; BOX provides larger, blinded confirmation."
+      }
+    ],
+    "unresolved": [
+      "Do higher MAP targets benefit patients with chronic hypertension or impaired cerebral autoregulation?",
+      "Can individualised perfusion targets (e.g., based on autoregulation monitoring) improve outcomes?",
+      "What is the optimal MAP target in non-shockable rhythms or in-hospital cardiac arrest?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=802 (789 analysed)",
+      "Primary composite: 34% vs 32%, HR 1.08 (0.84-1.37), P=0.56",
+      "90-day mortality: 31% vs 29%, HR 1.13 (0.87-1.47)",
+      "Mean MAP difference early: 10.5 mmHg, more norepinephrine in high-target group"
+    ],
+    "takeaway": "In comatose OHCA survivors, targeting a higher MAP (77 mmHg) does not improve survival or neurological outcome compared with a lower MAP (63 mmHg); avoid hypotension, don't routinely chase higher pressures."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Post–cardiac arrest syndrome commonly features myocardial stunning and vasoplegia, with hypotension early after ROSC. Observational data suggested an association between early hypotension and worse neurological outcome, but causal inference is limited by confounding. Cerebral autoregulation may be impaired and/or right-shifted (especially in chronic hypertension), creating equipoise between permissive lower MAP and vasopressor-driven higher MAP. Before BOX, randomised evidence for specific MAP targets after OHCA was sparse, small, and used surrogate endpoints rather than patient-centred functional outcomes.\n\n**Gap.** Randomised evidence for specific MAP targets after OHCA was sparse, small, and used surrogate endpoints.\n\n**Hypothesis.** A higher MAP target (77 mmHg) would improve survival with favourable neurological outcome by improving end-organ (especially cerebral) perfusion compared with a lower MAP target (63 mmHg)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, investigator-initiated, two-centre, parallel-group blood-pressure trial embedded within a 2×2 factorial design; blood-pressure intervention double-blind; conducted in specialised cardiac arrest centres in Denmark. Median time from ROSC to randomisation 146 minutes.\n\n**Setting:** Two specialised cardiac arrest centres in Denmark.\n\n**Inclusion**\n- Adults (≥18 years) with sustained ROSC after OHCA\n- Unconscious (Glasgow Coma Scale 3–8)\n- Presumed cardiac cause\n- Eligible for targeted temperature management\n- Randomised within 4 hours after ROSC\n\n**Exclusion**\n- Unwitnessed asystole\n- Suspected intracranial haemorrhage/stroke/intoxication\n- Pregnancy\n- Severe COPD\n- Known limitation of care\n- MAP <50 mmHg\n- >4 hours from ROSC to randomisation\n\n**Intervention:** High blood-pressure target: actual MAP target 77 mmHg, achieved using a modified pressure module calibrated so displayed pressures were ~10% lower than measured (clinical teams targeted a displayed MAP of ~70 mmHg, yielding a higher actual MAP). Vasopressor, inotrope, and fluid therapy were titrated by the treating team to meet the displayed target; the intervention ran while invasive blood pressure monitoring was used during ICU care.\n\n**Comparison:** Low blood-pressure target: actual MAP target 63 mmHg, using the same modified module calibrated so displayed pressures were ~10% higher than measured (displayed ~70 mmHg corresponding to a lower actual MAP). Otherwise the same post-arrest ICU pathways and co-interventions were available (including temperature management, early coronary angiography/PCI where indicated, and standard organ support).\n\n**Blinding:** Double-blind for blood-pressure assignment (clinical staff, patients, investigators, and outcome assessors masked via calibrated module); oxygenation assignment within the factorial platform was not blinded.\n\n**Sample size & power:** Power calculation: 846 patients required to detect a 10% absolute reduction in mortality (from 38% to 28%) with 90% power at a two-sided 5% significance level; trial planned 800 participants.\n\n**Primary outcome:** Primary composite: death from any cause or CPC 3–4 at discharge within 90 days.\n\n**Secondary outcomes**\n- Death from any cause within 90 days\n- Poor neurological outcome at 3 months (CPC 3–4)\n- Severe disability or death at 3 months (mRS 4–6)\n- Renal replacement therapy during ICU stay\n- Serious adverse events (infection, arrhythmia, bleeding, seizures, metabolic/electrolyte disorders)\n\n**Follow-up:** Primary outcome assessed to hospital discharge within 90 days; functional and cognitive outcomes assessed at 3 months (90 days)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- In comatose survivors of presumed-cardiac OHCA, targeting MAP 77 mmHg did not reduce death or severe disability compared with targeting MAP 63 mmHg.\n- Early haemodynamic separation was achieved (mean MAP difference 10.5 mmHg from 2–48 h), but required greater vasopressor exposure.\n- Mortality at 90 days was similar between groups (31% vs 29%), and functional outcomes (CPC and mRS at 3 months) did not differ meaningfully.\n- Serious adverse events were broadly comparable between MAP targets."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Infection: 26% vs 28%, RR 0.93 (0.75-1.16), P=0.45\n- Arrhythmia: 15% vs 13%, RR 1.19 (0.85-1.67), P=0.27\n- Any bleeding: 21% vs 23%, RR 0.89 (0.70-1.13), P=0.29; uncontrolled bleeding 6% vs 4%, RR 1.39 (0.76-2.55)\n- Seizures, metabolic/electrolyte disorders: no significant differences reported"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated assignment in permuted blocks (varying size), stratified by centre and initial rhythm; allocation concealment maintained via central randomisation and device-based masking.\n- **Blinding / performance bias:** Blood-pressure intervention was double-blind using a calibrated module; this is unusually robust for haemodynamic target trials and limits co-intervention bias linked to knowledge of assignment.\n- **Attrition / ITT vs per-protocol:** 802 randomised; 789 included (12 withdrew consent for use of data; 1 randomised twice). Two patients were censored early (day 12 and day 13) due to incomplete follow-up data in non-residents.\n- **Protocol adherence / crossover:** Early haemodynamic separation (2–48 hours) was substantial (mean MAP difference 10.5 mmHg) with higher vasoactive exposure; over the ICU stay, median MAP was 76 vs 72 mmHg, suggesting attenuation of separation beyond the early phase.\n- **Baseline balance:** Groups were well balanced: age 63±13 vs 62±13 years; shockable rhythm 86% vs 84%; time to ROSC 21 (16–30) vs 21 (16–31) min; hypertension 38% vs 38%.\n- **Outcome assessment:** Primary outcome (death or CPC 3–4 at discharge) uses hard mortality plus a functional component; 3-month CPC/mRS were mainly via telephone interview, with some chart-based assessments when direct interview was not possible; MoCA and health-related quality of life had substantial missingness (COVID-era and other constraints).\n- **Statistical rigour:** Primary analysis used a stratified Cox model adjusted for factorial oxygenation assignment; intention-to-treat principle applied; interaction testing between BP and oxygenation targets prespecified and negative (P=0.89).\n\n**Verdict:** Overall, internal validity appears moderate-to-strong given robust randomisation, unusually effective blinding for a haemodynamic target, and clear early separation, tempered by post-randomisation consent withdrawals, attenuation of separation over the ICU stay, and missingness in cognitive outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Participants were OHCA survivors with presumed cardiac cause and a high proportion of favourable arrest features (e.g., shockable rhythms, high bystander CPR rates), managed in specialised Danish cardiac arrest centres.\n- **Important exclusions:** Unwitnessed asystole, suspected non-cardiac aetiologies (e.g., intracranial bleed/intoxication), very early profound hypotension (MAP <50 mmHg), and delayed enrolment (>4 hours after ROSC) limit applicability to non-shockable, non-cardiac, or late-presenting cohorts.\n- **Health-system context:** High uptake of coronary angiography/PCI and protocolised post-arrest care may not translate to lower-resource systems; vasoactive practices (including dopamine use) may differ internationally.\n- **Representativeness analysis:** In a registry comparison, trial participants differed from the broader OHCA-with-ROSC population at participating centres: shockable rhythm 85% vs 61%; ROSC at hospital arrival 77% vs 49%; 30-day mortality 30% vs 55%.\n\n**Verdict:** Generalisability is moderate-to-limited: the findings best apply to comatose OHCA survivors of presumed cardiac cause treated in high-functioning cardiac arrest centres, and less directly to non-cardiac causes, non-shockable rhythms, in-hospital arrest, or resource-limited settings."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Methodological innovation: effective double blinding of a MAP-target intervention using a calibrated monitoring module.\n- Patient-centred primary endpoint incorporating mortality and severe functional outcome.\n- Early randomisation (median 146 minutes after ROSC) and protocolised post-arrest care pathways.\n- Factorial platform enabled assessment of interaction with oxygenation targets, reducing the risk that a bundled co-intervention explained findings.\n\n**Limitations**\n- Two-centre design with a selected, relatively favourable-prognosis OHCA population, limiting generalisability.\n- Achieved MAP separation was greatest early and smaller across the total ICU stay (median MAP 76 vs 72 mmHg), potentially limiting sensitivity to detect modest clinical effects.\n- Primary composite was largely driven by mortality; the disability component at discharge may be influenced by discharge practices even though assignment was masked.\n- Substantial missingness in cognitive and quality-of-life outcomes at 3 months, reducing interpretability for those endpoints."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine targeting of a higher MAP (around 77 mmHg) in unselected comatose OHCA survivors did not improve survival or functional outcome compared with a lower target (around 63 mmHg). Given the increased vasopressor exposure required to achieve higher MAP, a default strategy of “avoid hypotension” (rather than “induce hypertension”) is supported for most patients."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Editorial commentary:** The accompanying editorial emphasised that although blinding and early separation were strengths, higher MAP targeting required substantially more vasoactive support and did not translate into improved patient-centred outcomes.\n- **Prior pilot evidence:** Prior randomised pilot work (e.g., COMACARE) was underpowered for clinical endpoints and often focused on biomarkers; BOX provided the first large-scale, blinded clinical-outcome test of higher vs lower MAP targets in this setting.\n- **Meta-analysis alignment:** An individual patient data meta-analysis pooling randomised trials comparing higher vs lower MAP targets after cardiac arrest reported no compelling evidence of benefit for higher targets on key clinical outcomes, aligning with BOX’s neutral results.\n- **Expert consensus:** Recent European expert consensus on intensive care after cardiac arrest highlights individualised haemodynamic management (avoid hypotension; consider patient phenotype and cerebral/organ perfusion monitoring where available) rather than uniform vasopressor-driven hypertension in all patients."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Do higher MAP targets benefit patients with chronic hypertension or impaired cerebral autoregulation?\n- Can individualised perfusion targets (e.g., based on autoregulation monitoring) improve outcomes?\n- What is the optimal MAP target in non-shockable rhythms or in-hospital cardiac arrest?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "citation.doi",
+        "condensed": "10.1056/nejmoa2208687",
+        "esbicm": "10.1056/nejmoa2208686"
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "36027564",
+    "note": "Primary outcome checked against the PubMed abstract; 90-day death CI corrected to 0.88–1.46."
+  },
+  "status": "verified"
+}

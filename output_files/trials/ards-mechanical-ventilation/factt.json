@@ -1,0 +1,366 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "factt",
+  "acronym": "FACTT",
+  "title": "Conservative vs Liberal Fluid Management in Acute Lung Injury",
+  "year": 2006,
+  "citation": {
+    "text": "National Heart, Lung, and Blood Institute Acute Respiratory Distress Syndrome (ARDS) Clinical Trials Network. Comparison of two fluid-management strategies in acute lung injury. N Engl J Med. 2006;354(24):2564-2575.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "The National Heart, Lung, and Blood Institute (NHLBI) ARDS Clinical Trials Network",
+    "doi": "10.1056/nejmoa062200",
+    "registration": "",
+    "funding": "The National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "ARDS",
+    "tags": [
+      "ARDS",
+      "ALI",
+      "fluid management",
+      "conservative fluid strategy",
+      "liberal fluid strategy",
+      "deresuscitation",
+      "diuresis",
+      "pulmonary edema"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Other ARDS Therapies"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "factt",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/FACTT_-_Fluid"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, factorial, open-label, protocolised",
+    "features": [
+      "multicentre",
+      "open-label",
+      "factorial"
+    ],
+    "n": 1000,
+    "evidence_level": "High-quality RCT",
+    "setting": "Mechanically ventilated ICU patients with ALI/ARDS managed within ARDSNet protocols. Enrolled June 2000 to October 2005.",
+    "follow_up": "Outcomes assessed through day 60 for mortality/discharge home status and dialysis; ventilator-free/ICU-free days assessed to day 28; protocol intervention applied for 7 days after randomisation."
+  },
+  "pico": {
+    "population": "Mechanically ventilated ICU patients with ALI/ARDS (PaO2:FiO2 ≤300, bilateral infiltrates, no left atrial hypertension) within 48 hours of meeting criteria.",
+    "intervention": "Conservative fluid-management strategy targeting lower filling pressures (CVP <4 mm Hg or PAOP <8 mm Hg) via a 7-day protocolised algorithm.",
+    "comparison": "Liberal fluid-management strategy targeting higher filling pressures (CVP 10–14 mm Hg or PAOP 14–18 mm Hg) via the same 7-day protocolised algorithm.",
+    "outcome": "Primary: death before discharge home by day 60. Key secondary: ventilator-free days and ICU-free days to day 28."
+  },
+  "pico_question": "In adult patients with acute lung injury (ALI) (Population), does a conservative fluid- management strategy (Intervention) compared to a liberal fluid-management strategy (Comparison) reduce 60-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Conservative fluids",
+      "detail": "Conservative fluid-management strategy targeting lower filling pressures (CVP <4 mm Hg or PAOP <8 mm Hg) via a 7-day protocolised algorithm.",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Liberal fluids",
+      "detail": "Liberal fluid-management strategy targeting higher filling pressures (CVP 10–14 mm Hg or PAOP 14–18 mm Hg) via the same 7-day protocolised algorithm.",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "In established ALI/ARDS, a conservative fluid strategy did not reduce 60-day mortality but improved ventilator-free and ICU-free days compared to a liberal strategy.",
+    "bottom_line": "In established ALI/ARDS, after initial haemodynamic stabilisation, a conservative fluid strategy should be used to increase ventilator-free days, though it does not reduce mortality.",
+    "applies_to": "Patients with established ALI/ARDS in protocol-capable ICUs, after the initial shock-resuscitation phase.",
+    "does_not_mean": [
+      "Fluid restriction should be applied during the active resuscitation phase of shock."
+    ],
+    "caveats": [
+      "Requires careful monitoring for electrolyte and acid-base disturbances.",
+      "Interpret serum creatinine changes in the context of haemoconcentration from diuresis.",
+      "The original protocol used CVP/PAOP targets; a simplified conservative protocol may be more feasible."
+    ],
+    "takeaway": "After initial shock resuscitation in ARDS, switch to a conservative fluid strategy to get patients off the ventilator faster, but don't expect a mortality benefit.",
+    "authors_conclusion": "A conservative strategy of fluid management in patients with acute lung injury improved lung function and shortened the duration of mechanical ventilation and intensive care without increasing nonpulmonary organ failures."
+  },
+  "outcomes": [
+    {
+      "name": "Death by day 60",
+      "role": "primary",
+      "a": {
+        "text": "25.5% (conservative)"
+      },
+      "b": {
+        "text": "28.4% (liberal)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.9,
+        "ci": [
+          -8.4,
+          2.6
+        ],
+        "p": "0.30",
+        "text": "Risk difference −2.9 pp (−8.4 to 2.6)"
+      },
+      "note": "Primary endpoint",
+      "plot": null
+    },
+    {
+      "name": "Ventilator-free days (days 1–28)",
+      "role": "secondary",
+      "a": {
+        "text": "14.6 ± 0.5 (conservative)"
+      },
+      "b": {
+        "text": "12.1 ± 0.5 (liberal)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 2.5,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference 2.5"
+      },
+      "note": "Mean ± SE",
+      "plot": null
+    },
+    {
+      "name": "ICU-free days (days 1–28)",
+      "role": "secondary",
+      "a": {
+        "text": "13.4 ± 0.4 (conservative)"
+      },
+      "b": {
+        "text": "11.2 ± 0.4 (liberal)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 2.2,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference 2.2"
+      },
+      "note": "Mean ± SE",
+      "plot": null
+    },
+    {
+      "name": "Cumulative fluid balance at day 7 (mL)",
+      "role": "secondary",
+      "a": {
+        "text": "−136 ± 491 (conservative)"
+      },
+      "b": {
+        "text": "6992 ± 502 (liberal)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -7128.0,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference −7128"
+      },
+      "note": "Mean ± SE",
+      "plot": null
+    },
+    {
+      "name": "Dialysis to day 60",
+      "role": "secondary",
+      "a": {
+        "text": "10% (conservative)"
+      },
+      "b": {
+        "text": "14% (liberal)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -4.0,
+        "ci": null,
+        "p": "0.06",
+        "text": "Absolute difference −4%"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Days with dialysis to day 60 (among dialysed)",
+      "role": "secondary",
+      "a": {
+        "text": "11.0 ± 1.7 (conservative)"
+      },
+      "b": {
+        "text": "10.9 ± 1.4 (liberal)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.1,
+        "ci": null,
+        "p": "0.96",
+        "text": "Mean difference 0.1"
+      },
+      "note": "Mean ± SE",
+      "plot": null
+    },
+    {
+      "name": "Electrolyte imbalance events",
+      "role": "secondary",
+      "a": {
+        "text": "42% (conservative)"
+      },
+      "b": {
+        "text": "19% (liberal)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 23.0,
+        "ci": null,
+        "p": "0.001",
+        "text": "Absolute difference 23%"
+      },
+      "note": "Defined as any of: potassium ≤3.0 mmol/L (26% vs 22%), sodium ≥150 mmol/L (25% vs 18%), bicarbonate >40 mmol/L (6% vs 2%)",
+      "plot": null
+    },
+    {
+      "name": "Serious adverse events",
+      "role": "safety",
+      "a": {
+        "text": "3% (conservative)"
+      },
+      "b": {
+        "text": "1% (liberal)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.0,
+        "ci": null,
+        "p": "0.21",
+        "text": "Absolute difference 2%"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted, large RCT with robust protocol separation showing that a conservative fluid strategy in established ALI/ARDS improves respiratory recovery without a mortality benefit, though open-label design and reliance on pressure-based targets limit generalisability to modern, less invasive monitoring settings.",
+    "internal_validity": "Strong overall: randomisation and follow-up were robust, protocol separation in fluid balance was large and sustained, and the primary outcome was objective, although open-label delivery could influence process-dependent secondary endpoints.",
+    "external_validity": "Moderately strong for protocol-capable ICUs managing established ALI/ARDS, but less directly transferable to settings without structured haemodynamic monitoring workflows or to the earliest resuscitation phase of shock.",
+    "strengths": [
+      "Large multicentre randomised trial",
+      "Protocolised and clearly differentiated fluid strategies",
+      "Clinically meaningful secondary outcomes (ventilator-free and ICU-free days)",
+      "High completeness of follow-up",
+      "Factorial design permitted assessment of catheter–strategy interaction"
+    ],
+    "limitations": [
+      "Open-label intervention",
+      "Reliance on filling-pressure targets (CVP/PAOP) and intensive protocol infrastructure",
+      "Prerandomisation fluid exposure substantial (positive balance at baseline)",
+      "Mortality endpoint potentially insensitive to smaller effect sizes",
+      "Interpretation of renal function complicated by haemoconcentration during conservative management"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "What is the optimal timing to transition from a liberal/resuscitative to a conservative/deresuscitative fluid strategy?",
+      "Can a simplified, non-catheter-based conservative fluid protocol achieve similar outcomes?",
+      "What is the true effect of conservative fluid management on renal function when using fluid-adjusted creatinine definitions?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1000",
+      "Day-7 fluid balance: −136 mL vs +6992 mL",
+      "Ventilator-free days: 14.6 vs 12.1 (P<0.001)",
+      "60-day mortality: 25.5% vs 28.4% (P=0.30)"
+    ],
+    "takeaway": "After initial shock resuscitation in ARDS, switch to a conservative fluid strategy to get patients off the ventilator faster, but don't expect a mortality benefit."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** ALI/ARDS is characterised by increased alveolar-capillary permeability; hydrostatic pressure and total fluid balance can modulate oedema burden and gas exchange. Clinical practice historically oscillated between haemodynamic support (liberal fluids) and lung protection (fluid restriction/diuresis).\n\n**Gap.** A large, protocolised randomised trial was lacking to determine if a conservative fluid strategy could improve outcomes without causing shock or renal injury.\n\n**Hypothesis.** In adults with ALI, a conservative fluid-management strategy reduces death before discharge home by day 60 and improves clinical recovery (ventilator-free days) compared with a liberal strategy."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre (20 North American centres), investigator-initiated NIH/ARDSNet trial; factorial design with simultaneous randomisation to haemodynamic catheter (pulmonary-artery vs central venous) and to fluid-management strategy; open-label protocolised intervention.\n\n**Setting:** Mechanically ventilated ICU patients with ALI/ARDS managed within ARDSNet protocols. Enrolled June 2000 to October 2005.\n\n**Inclusion**\n- Bilateral infiltrates consistent with pulmonary oedema\n- PaO2:FiO2 ≤300\n- No evidence of left atrial hypertension (or, if measured, pulmonary capillary wedge pressure ≤18 mm Hg)\n- Acute onset\n- Randomisation within 48 hours after ALI criteria first met\n- Catheter inserted within 4 hours of randomisation\n- First fluid-management protocol instruction within 2 hours after catheter placement\n\n**Exclusion**\n- Pre-existing pulmonary-artery catheter\n- Severe chronic lung disease\n- Severe chronic liver disease (Child–Pugh 10–15)\n- Chronic dialysis dependence\n- Severe chronic heart failure\n- Anticipated death within 6 months\n- Inability/unwillingness to pursue full aggressive care\n\n**Intervention:** Conservative fluid-management strategy (7-day protocol): target lower intravascular filling pressures (CVP <4 mm Hg if central venous catheter; PAOP <8 mm Hg if pulmonary-artery catheter). Protocol-directed 4-hourly reassessments using a decision support algorithm incorporating intravascular pressure, evidence of shock, and evidence of ineffective circulation. Typical actions when haemodynamically suitable: fluid restriction and diuresis (e.g., furosemide).\n\n**Comparison:** Liberal fluid-management strategy (7-day protocol): target higher intravascular filling pressures (CVP 10–14 mm Hg if central venous catheter; PAOP 14–18 mm Hg if pulmonary-artery catheter). Same structured 4-hourly reassessment framework, with protocol actions favouring fluid administration and reduced diuresis.\n\n**Blinding:** Unblinded. Primary endpoint (death before discharge home by day 60) is objective. Secondary endpoints (ventilator-/ICU-free days) are partially care-process dependent but were assessed within an ARDSNet protocol environment.\n\n**Sample size & power:** Planned 1000 patients to provide 90% power (two-sided α=0.05) to detect a 10 percentage-point absolute reduction in the primary endpoint (from 31% to 21%).\n\n**Primary outcome:** Death before discharge home by day 60.\n\n**Secondary outcomes**\n- Ventilator-free days (days 1–28)\n- ICU-free days (days 1–28)\n- Dialysis to day 60\n- Electrolyte imbalance events\n\n**Follow-up:** Outcomes assessed through day 60 for mortality/discharge home status and dialysis; ventilator-free/ICU-free days assessed to day 28; protocol intervention applied for 7 days after randomisation."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 60-day mortality was similar between groups (25.5% conservative vs 28.4% liberal; P=0.30).\n- Conservative strategy improved ventilator-free days (14.6 vs 12.1; P<0.001) and ICU-free days (13.4 vs 11.2; P<0.001).\n- A large separation in cumulative fluid balance was achieved at day 7 (−136 mL vs +6992 mL; P<0.001).\n- Dialysis use was not significantly increased (10% vs 14%; P=0.06), but electrolyte imbalances were more common (42% vs 19%; P=0.001)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Catheter intervention interaction |  |  |  |  |  | Not significant | No significant interaction between the catheter intervention and fluid strategy. |\n| Baseline shock status interaction |  |  |  |  |  | Not significant | No significant interaction between baseline shock status and fluid strategy with respect to primary/major secondary outcomes. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Electrolyte imbalance events were more frequent with conservative management (42% vs 19%; P=0.001).\n- Serious adverse events were uncommon in both groups (3% vs 1%; P=0.21)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised computer-generated randomisation with permuted blocks; factorial design; allocation concealment supported by automated assignment.\n- **Blinding / performance bias:** Open-label delivery; primary outcome objective; secondary outcomes (ventilator-/ICU-free days) potentially influenced by care processes, mitigated by protocolised ARDSNet management environment.\n- **Attrition / ITT vs per-protocol:** 1001 randomised; 1 patient in the liberal group withdrew consent before receiving the intervention and was excluded from analysis; analysed cohorts were 503 (conservative) and 497 (liberal); mortality follow-up to day 60 was otherwise complete.\n- **Protocol adherence / crossover:** Large between-group separation achieved in fluid balance: cumulative day-7 balance −136 ± 491 mL (conservative) vs 6992 ± 502 mL (liberal). Higher furosemide dosing in conservative group on each study day (e.g., day 1: 148.94 ± 8.52 mg/24h vs 74.27 ± 7.48 mg/24h).\n- **Baseline balance:** Groups were well balanced across major prognostic factors (e.g., APACHE III score 93.1 ± 1.4 vs 95.2 ± 1.4; shock criteria at baseline 33% vs 36%; PaO2:FiO2 179.8 ± 4.1 vs 176.7 ± 4.2). Prerandomisation fluid balance was already positive (e.g., 2655 ± 156 mL vs 2875 ± 166 mL).\n\n**Verdict:** Strong overall: randomisation and follow-up were robust, protocol separation in fluid balance was large and sustained, and the primary outcome was objective, although open-label delivery could influence process-dependent secondary endpoints."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with ALI in academic/tertiary ICUs within a North American clinical trials network; exclusion criteria removed patients with advanced chronic organ disease and those not committed to full support.\n- **Applicability / setting:** The intervention relied on frequent reassessment and haemodynamic targets (CVP or PAOP), which may not reflect contemporary practice where pulmonary-artery catheters are uncommon and dynamic assessments are favoured. Findings most directly apply after initial stabilisation/resuscitation in established ALI/ARDS, rather than the earliest shock-resuscitation phase. Protocolised strategies are feasible in well-resourced ICUs; implementation in resource-limited settings may be constrained.\n\n**Verdict:** Moderately strong for protocol-capable ICUs managing established ALI/ARDS, but less directly transferable to settings without structured haemodynamic monitoring workflows or to the earliest resuscitation phase of shock."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large multicentre randomised trial\n- Protocolised and clearly differentiated fluid strategies\n- Clinically meaningful secondary outcomes (ventilator-free and ICU-free days)\n- High completeness of follow-up\n- Factorial design permitted assessment of catheter–strategy interaction\n\n**Limitations**\n- Open-label intervention\n- Reliance on filling-pressure targets (CVP/PAOP) and intensive protocol infrastructure\n- Prerandomisation fluid exposure substantial (positive balance at baseline)\n- Mortality endpoint potentially insensitive to smaller effect sizes\n- Interpretation of renal function complicated by haemoconcentration during conservative management"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "A conservative strategy of fluid management in patients with acute lung injury improved lung function and shortened the duration of mechanical ventilation and intensive care without increasing nonpulmonary organ failures."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Phase-of-illness framing:** The trial tested a protocol applied after ALI was established (often following substantial prerandomisation fluids), and contemporaneous commentary emphasised the distinction between early resuscitation and later conservative/deresuscitative phases rather than a single 'always restrictive' rule.\n- **Renal signal and creatinine interpretation:** Conservative strategy produced haemoconcentration (higher creatinine/BUN over time), raising debate about whether 'renal safety' is best judged by dialysis alone versus creatinine-based AKI definitions that are sensitive to fluid balance; a later analysis demonstrated that adjusting creatinine for fluid accumulation materially alters AKI classification and its relationship with outcomes in ALI cohorts.\n- **Implementability outside trials:** The original FACTT algorithm required frequent reassessment and catheter-derived targets; a simplified conservative protocol has been evaluated to improve feasibility while maintaining a conservative approach in ARDS care pathways.\n- **Effect size and power:** FACTT was powered for a 10% absolute mortality reduction (31% to 21%); the observed mortality difference between strategies was smaller, so absence of statistical significance does not exclude more modest mortality effects.\n- **Modern synthesis and guidance:** Subsequent reviews and guidance documents commonly incorporate FACTT by supporting conservative fluid management after haemodynamic stabilisation in ARDS, while emphasising careful monitoring for electrolyte/acid–base derangements and renal effects (where definitions may be fluid-sensitive)."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal timing to transition from a liberal/resuscitative to a conservative/deresuscitative fluid strategy?\n- Can a simplified, non-catheter-based conservative fluid protocol achieve similar outcomes?\n- What is the true effect of conservative fluid management on renal function when using fluid-adjusted creatinine definitions?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "16714767",
+    "note": "Primary outcome checked against the PubMed abstract; the risk-difference sign was reversed (conservative minus liberal is −2.9 pp, CI −8.4 to 2.6)."
+  },
+  "status": "verified"
+}

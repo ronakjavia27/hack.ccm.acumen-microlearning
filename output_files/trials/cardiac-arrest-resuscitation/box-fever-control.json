@@ -1,0 +1,547 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "box-fever-control",
+  "acronym": "BOX - Fever Control",
+  "title": "BOX - Fever Control",
+  "year": 2023,
+  "citation": {
+    "text": "Hassager C, Schmidt H, Møller JE, Grand J, Mølstrøm S, Beske RP, et al. Duration of device-based fever prevention after cardiac arrest. N Engl J Med. 2023;388(10):888-897.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2212528",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Temperature Management",
+    "tags": [
+      "cardiac arrest",
+      "temperature management",
+      "fever prevention",
+      "targeted temperature management",
+      "post-cardiac arrest care",
+      "device-based temperature control",
+      "therapeutic hypothermia"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/BOX_-_Fever_Control"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 789,
+    "evidence_level": "High-quality RCT",
+    "setting": "ICUs at Rigshospitalet (Copenhagen University Hospital) and Odense University Hospital, Denmark; enrolled patients after ROSC and early stabilisation.",
+    "follow_up": "Primary outcome assessed at discharge within 90 days; neurological and cognitive follow-up at approximately 3 months where feasible."
+  },
+  "pico": {
+    "population": "Comatose adults after out-of-hospital cardiac arrest of presumed cardiac cause, treated with device-based temperature control at 36°C for 24 hours",
+    "intervention": "Device-based fever prevention (target 37°C) continued for 48 hours after rewarming (total 72 hours from initiation)",
+    "comparison": "Device-based fever prevention (target 37°C) continued for 12 hours after rewarming (total 36 hours from initiation)",
+    "outcome": "Composite of death or CPC 3–4 at discharge within 90 days"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Fever prevention 36 h",
+      "detail": "Device-based fever prevention (target 37°C) continued for 12 hours after rewarming (total 36 hours from initiation)",
+      "n": 393
+    },
+    {
+      "id": "b",
+      "label": "Fever prevention 72 h",
+      "detail": "Device-based fever prevention (target 37°C) continued for 48 hours after rewarming (total 72 hours from initiation)",
+      "n": 396
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In comatose OHCA survivors receiving 24h of 36°C device-based temperature control, extending device-based fever prevention to 72h (vs 36h) reduced fever but did not improve death or neurological outcome at discharge.",
+    "bottom_line": "Extending device-based fever prevention from 36 to 72 hours after OHCA does not improve survival or neurological outcomes and should not be routinely mandated; a 36-hour strategy with consistent post-device fever treatment appears reasonable.",
+    "applies_to": "Comatose survivors of presumed cardiac-cause OHCA treated with device-based temperature control at 36°C for 24 hours in high-resource ICUs with established post-arrest pathways.",
+    "does_not_mean": [
+      "That fever prevention is unimportant; both arms received active fever treatment after device discontinuation, and the trial does not address the value of fever prevention per se, only the duration of device-based prevention."
+    ],
+    "caveats": [
+      "Effects on sedation duration, ventilation time, and ICU length of stay were not reported and remain unknown.",
+      "Centres without device-based temperature management or different post-arrest protocols may not replicate these findings.",
+      "The trial does not support extending device use solely for fever prevention beyond 36 hours if adequate pharmacological/environmental fever treatment is available."
+    ],
+    "takeaway": "In comatose OHCA survivors receiving 24h of 36°C device-based temperature control, extending device-based fever prevention to 72h (vs 36h) reduced fever but did not improve survival or neurological outcomes, supporting a 36h strategy as reasonable.",
+    "authors_conclusion": "In patients already managed with device-based temperature control to 36°C for 24 hours and active fever treatment thereafter, extending device-based fever prevention from 36 to 72 hours did not improve the composite of death or poor neurological outcome, nor 90-day mortality."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite: death or CPC 3–4 at discharge (within 90 days)",
+      "role": "primary",
+      "a": {
+        "events": 127,
+        "total": 393,
+        "text": "127/393 (32.3%)",
+        "pct": 32.3
+      },
+      "b": {
+        "events": 133,
+        "total": 396,
+        "text": "133/396 (33.6%)",
+        "pct": 33.6
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.99,
+        "ci": [
+          0.77,
+          1.26
+        ],
+        "p": "0.70",
+        "text": "HR 0.99 0.77–1.26"
+      },
+      "note": "Group A = 36-hour; Group B = 72-hour. HR from Cox model.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.962,
+        "ci": [
+          0.788,
+          1.174
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death within 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 116,
+        "total": 393,
+        "text": "116/393 (29.5%)",
+        "pct": 29.5
+      },
+      "b": {
+        "events": 120,
+        "total": 396,
+        "text": "120/396 (30.3%)",
+        "pct": 30.3
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.97,
+        "ci": [
+          0.75,
+          1.26
+        ],
+        "p": "0.83",
+        "text": "HR 0.97 0.75–1.26"
+      },
+      "note": "All-cause mortality.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.974,
+        "ci": [
+          0.787,
+          1.206
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Modified Rankin scale at 3 months (median, IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "1 (0–2); n=255 assessed"
+      },
+      "b": {
+        "text": "1 (0–2); n=251 assessed"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Functional outcome among survivors assessed; no formal comparison reported.",
+      "plot": null
+    },
+    {
+      "name": "Montreal Cognitive Assessment at 3 months (median, IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "26 (22–28); n=256 assessed"
+      },
+      "b": {
+        "text": "27 (24–29); n=253 assessed"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Cognitive outcome among survivors assessed; no formal comparison reported.",
+      "plot": null
+    },
+    {
+      "name": "Temperature >37.7°C at ≥1 time point (24–72 hours)",
+      "role": "secondary",
+      "a": {
+        "events": 197,
+        "total": 393,
+        "text": "197/393 (50.1%)",
+        "pct": 50.1
+      },
+      "b": {
+        "events": 151,
+        "total": 396,
+        "text": "151/396 (38.1%)",
+        "pct": 38.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.28,
+        "ci": [
+          1.1,
+          1.49
+        ],
+        "p": "",
+        "text": "RR 1.28 1.10–1.49"
+      },
+      "note": "RR reflects higher fever exposure in the 36-hour group (Group A). P not reported.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.315,
+        "ci": [
+          1.121,
+          1.542
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Temperature >38.5°C at ≥1 time point (24–72 hours)",
+      "role": "secondary",
+      "a": {
+        "events": 46,
+        "total": 393,
+        "text": "46/393 (11.6%)",
+        "pct": 11.7
+      },
+      "b": {
+        "events": 24,
+        "total": 396,
+        "text": "24/396 (6.1%)",
+        "pct": 6.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.49,
+        "ci": [
+          1.06,
+          2.08
+        ],
+        "p": "",
+        "text": "RR 1.49 1.06–2.08"
+      },
+      "note": "RR reflects higher fever exposure in the 36-hour group (Group A). P not reported.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.931,
+        "ci": [
+          1.203,
+          3.101
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any serious adverse event",
+      "role": "safety",
+      "a": {
+        "events": 170,
+        "total": 393,
+        "text": "170/393 (43.3%)",
+        "pct": 43.3
+      },
+      "b": {
+        "events": 179,
+        "total": 396,
+        "text": "179/396 (45.2%)",
+        "pct": 45.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Composite SAE; no significant difference.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.957,
+        "ci": [
+          0.818,
+          1.119
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Infection (serious adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 152,
+        "total": 393,
+        "text": "152/393 (38.7%)",
+        "pct": 38.7
+      },
+      "b": {
+        "events": 162,
+        "total": 396,
+        "text": "162/396 (40.9%)",
+        "pct": 40.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.945,
+        "ci": [
+          0.796,
+          1.123
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrhythmia requiring treatment (serious adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 123,
+        "total": 393,
+        "text": "123/393 (31.3%)",
+        "pct": 31.3
+      },
+      "b": {
+        "events": 117,
+        "total": 396,
+        "text": "117/396 (29.5%)",
+        "pct": 29.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.059,
+        "ci": [
+          0.858,
+          1.308
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Bleeding requiring transfusion (serious adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 50,
+        "total": 393,
+        "text": "50/393 (12.7%)",
+        "pct": 12.7
+      },
+      "b": {
+        "events": 51,
+        "total": 396,
+        "text": "51/396 (12.9%)",
+        "pct": 12.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.988,
+        "ci": [
+          0.686,
+          1.422
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Seizure requiring treatment (serious adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 22,
+        "total": 393,
+        "text": "22/393 (5.6%)",
+        "pct": 5.6
+      },
+      "b": {
+        "events": 15,
+        "total": 396,
+        "text": "15/396 (3.8%)",
+        "pct": 3.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Event counts small; interpretation limited.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.478,
+        "ci": [
+          0.778,
+          2.806
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "This well-conducted, open-label RCT found that extending device-based fever prevention from 36 to 72 hours after OHCA reduced fever but did not improve death or neurological outcomes, with moderate-to-strong internal validity and good generalisability to similar high-resource settings.",
+    "internal_validity": "Overall, internal validity appears moderate-to-strong: randomisation and baseline balance are robust and temperature separation occurred, but open-label delivery and functional outcome ascertainment introduce meaningful risks of performance and detection bias, particularly for non-mortality outcomes. The trial was powered to detect a 27.5% relative difference, so smaller effects may be missed.",
+    "external_validity": "Generalisability is good for high-resource ICUs treating comatose OHCA of presumed cardiac cause with established post-arrest pathways, but is limited for non-cardiac, in-hospital, and predominantly non-shockable cohorts.",
+    "strengths": [
+      "Clinically direct question addressing a high-variation component of standard post-arrest care (duration of fever prevention).",
+      "Large sample (n=789) within a rigorously run platform framework, with excellent baseline balance and pragmatic delivery.",
+      "Demonstrated biological separation in fever exposure (higher temperature excursions in the shorter-duration group).",
+      "Patient-centred endpoints including mortality and functional/cognitive measures (mRS and MoCA at ~3 months) among those assessed."
+    ],
+    "limitations": [
+      "Open-label design; potential co-intervention differences (sedation duration, ventilation, mobilisation, and discharge timing) cannot be excluded.",
+      "Primary endpoint incorporates CPC at discharge (within 90 days), which may be influenced by local discharge practices and is an imprecise neurological scale.",
+      "Follow-up assessments (mRS, MoCA) were available only for a subset of the randomised cohort, limiting interpretability for survivorship outcomes.",
+      "Power assumptions were geared toward detecting a large effect (27.5% relative difference); smaller clinically meaningful effects may be missed.",
+      "Two-country, two-centre context may not reflect broader international variation in post-arrest care bundles and prognostication practices."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "BOX platform trial",
+        "relation": "This fever control substudy is embedded within the BOX platform trial, which randomised patients to different blood pressure and oxygenation targets as well; the platform design allowed efficient testing of multiple interventions in a shared cohort."
+      }
+    ],
+    "unresolved": [
+      "Does duration of device-based fever prevention affect sedation duration, ventilation time, or ICU length of stay?",
+      "Are there subgroups (e.g., non-shockable rhythms, longer time to ROSC) that might benefit from longer fever prevention?",
+      "What is the optimal fever threshold and treatment strategy after device discontinuation?",
+      "Would a larger sample or more sensitive neurological endpoints detect a smaller but clinically meaningful benefit?",
+      "How do these findings apply to centres without routine device-based temperature management or with different post-arrest care bundles?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=789",
+      "Primary composite (death/CPC 3-4): 32.3% vs 33.6%, HR 0.99 (95% CI 0.77–1.26), P=0.92",
+      "90-day mortality: 29.5% vs 30.3%, HR 0.97 (95% CI 0.75–1.26), P=0.83",
+      "Fever >37.7°C reduced: 50.1% vs 38.1%, RR 1.28 (95% CI 1.10–1.49)"
+    ],
+    "takeaway": "In comatose OHCA survivors receiving 24h of 36°C device-based temperature control, extending device-based fever prevention to 72h (vs 36h) reduced fever but did not improve survival or neurological outcomes, supporting a 36h strategy as reasonable."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Post-cardiac arrest brain injury evolves over hours to days; temperature is a modifiable variable linked to secondary injury. Practice shifted from routine deep hypothermia to active fever prevention, especially after rewarming. Guidelines recommend active fever prevention for up to 72 hours, but evidence for duration is indirect and observational. Device-based temperature control is resource-intensive and may prolong sedation, ventilation, and ICU workload.\n\n**Gap.** The optimal duration of device-based fever prevention after initial targeted temperature management is uncertain.\n\n**Hypothesis.** 72-hour device-based fever prevention would reduce the composite of death or poor neurological outcome compared with 36-hour management."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, randomised, controlled, open-label, multicentre (two Danish centres), second-stage randomisation within the BOX platform trial; web-based randomisation with variable block sizes, stratified by site.\n\n**Setting:** ICUs at Rigshospitalet (Copenhagen University Hospital) and Odense University Hospital, Denmark; enrolled patients after ROSC and early stabilisation.\n\n**Inclusion**\n- Adults ≥18 years\n- Out-of-hospital cardiac arrest\n- Sustained ROSC\n- Presumed cardiac cause\n- Unconscious after ROSC (GCS ≤8)\n- Eligible for targeted temperature management and BOX trial inclusion\n\n**Exclusion**\n- In-hospital cardiac arrest\n- Non-cardiac cause\n- Pregnancy\n- Unwitnessed asystole\n- Suspected intracranial bleeding or stroke\n- Additional protocol-specified exclusions (details not fully reported)\n\n**Intervention:** Common initial phase: device-based temperature management to 36°C for 24 hours, then rewarming to 37°C at ≤0.5°C/hour. 72-hour group: continue device-based fever prevention (target 37°C) for 48 hours after rewarming (total 72 hours from initiation), or until awakening. Post-device fever >38°C treated with paracetamol and physical measures.\n\n**Comparison:** Common initial phase identical. 36-hour group: continue device-based fever prevention (target 37°C) for 12 hours after rewarming (total 36 hours from initiation), or until awakening. Post-device fever treatment same.\n\n**Blinding:** Open-label (no blinding of clinicians or participants); primary and secondary outcomes derived from discharge status and follow-up assessments, with potential for detection bias in functional outcomes.\n\n**Sample size & power:** No dedicated prospective sample size calculation for this substudy; with 789 participants, protocol anticipated 80% power at two-sided alpha 0.05 to detect a 27.5% relative difference in the primary composite outcome given the observed BOX event rate.\n\n**Primary outcome:** Composite of death or CPC 3–4 at discharge within 90 days.\n\n**Secondary outcomes**\n- Death within 90 days\n- Modified Rankin scale at 3 months\n- Montreal Cognitive Assessment at 3 months\n- Temperature >37.7°C at ≥1 time point (24–72 hours)\n- Temperature >38.5°C at ≥1 time point (24–72 hours)\n- Serious adverse events (any, infection, arrhythmia, bleeding, seizure)\n\n**Follow-up:** Primary outcome assessed at discharge within 90 days; neurological and cognitive follow-up at approximately 3 months where feasible."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary composite outcome (death or CPC 3–4 at discharge) was neutral: 32.3% (36h) vs 33.6% (72h); HR 0.99 (95% CI 0.77–1.26), P=0.92.\n- 90-day mortality was similar: 29.5% vs 30.3%; HR 0.97 (95% CI 0.75–1.26), P=0.83.\n- Longer device use reduced fever exposure (e.g., temp >37.7°C: 50.1% vs 38.1%; RR 1.28, 95% CI 1.10–1.49) but without clinical benefit.\n- Serious adverse events were common but similar between groups (any SAE: 43.3% vs 45.2%)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any serious adverse event: 170/393 (43.3%) in 36-hour group vs 179/396 (45.2%) in 72-hour group.\n- Infection: 152/393 (38.7%) vs 162/396 (40.9%).\n- Cardiac arrhythmia requiring treatment: 123/393 (31.3%) vs 117/396 (29.5%).\n- Bleeding requiring transfusion: 50/393 (12.7%) vs 51/396 (12.9%).\n- Seizure requiring treatment: 22/393 (5.6%) vs 15/396 (3.8%).\n- No significant differences between groups for any SAE category."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Web-based randomisation with variable block sizes and stratification by site; allocation concealment likely for assignment generation, but treatment was unblinded after allocation.\n- **Blinding / performance bias:** Open-label design; knowledge of treatment duration may influence sedation, ventilation, mobilisation, and discharge decisions. Primary endpoint uses CPC at discharge, which is coarse and may be influenced by discharge timing and WLST decisions; functional outcomes susceptible to non-blinded assessment.\n- **Attrition / ITT vs per-protocol:** 7/393 (1.8%) in 36-hour group and 10/396 (2.5%) in 72-hour group did not receive assigned intervention; ITT analysis used. Trial powered to detect 27.5% relative difference; smaller effects may be missed.\n- **Protocol adherence / crossover:** Temperature separation achieved but incomplete: 50.1% vs 38.1% had temp >37.7°C (RR 1.28). After device discontinuation, fever >38°C treated in both groups with paracetamol and physical measures, potentially attenuating exposure differences. The tested 'dose' was duration of device-based fever prevention (36 vs 72 hours). Two-centre design; device choice differed by centre (surface vs intravascular), but stratified randomisation mitigates imbalance. Median time from arrest to randomisation 146 min (IQR 113–186 vs 112–189).\n- **Baseline balance:** Groups closely balanced: age 63±12 years, male ~81%, shockable rhythm ~83%, median time to ROSC 20 min (IQR 14–30 vs 14–31), emergency coronary angiography ~88%.\n\n**Verdict:** Overall, internal validity appears moderate-to-strong: randomisation and baseline balance are robust and temperature separation occurred, but open-label delivery and functional outcome ascertainment introduce meaningful risks of performance and detection bias, particularly for non-mortality outcomes. The trial was powered to detect a 27.5% relative difference, so smaller effects may be missed."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Predominantly witnessed OHCA with high bystander CPR and shockable rhythms; results best generalised to similar 'presumed cardiac cause' cohorts with organised post-arrest systems. Excluded non-cardiac causes, in-hospital arrests, and selected severe neurological presentations; findings should not be extrapolated to broader arrest aetiologies or in-hospital cardiac arrest populations.\n- **Applicability / setting:** Two Danish centres with structured post-resuscitation pathways and high access to coronary angiography (~88%); may not reflect resource-limited environments. Both arms used device-based temperature management and fever treatment protocols; applicability strongest for centres using similar devices and a 36°C/rewarm-to-37°C framework.\n\n**Verdict:** Generalisability is good for high-resource ICUs treating comatose OHCA of presumed cardiac cause with established post-arrest pathways, but is limited for non-cardiac, in-hospital, and predominantly non-shockable cohorts."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Clinically direct question addressing a high-variation component of standard post-arrest care (duration of fever prevention).\n- Large sample (n=789) within a rigorously run platform framework, with excellent baseline balance and pragmatic delivery.\n- Demonstrated biological separation in fever exposure (higher temperature excursions in the shorter-duration group).\n- Patient-centred endpoints including mortality and functional/cognitive measures (mRS and MoCA at ~3 months) among those assessed.\n\n**Limitations**\n- Open-label design; potential co-intervention differences (sedation duration, ventilation, mobilisation, and discharge timing) cannot be excluded.\n- Primary endpoint incorporates CPC at discharge (within 90 days), which may be influenced by local discharge practices and is an imprecise neurological scale.\n- Follow-up assessments (mRS, MoCA) were available only for a subset of the randomised cohort, limiting interpretability for survivorship outcomes.\n- Power assumptions were geared toward detecting a large effect (27.5% relative difference); smaller clinically meaningful effects may be missed.\n- Two-country, two-centre context may not reflect broader international variation in post-arrest care bundles and prognostication practices."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In patients already managed with device-based temperature control to 36°C for 24 hours and active fever treatment thereafter, extending device-based fever prevention from 36 to 72 hours did not improve the composite of death or poor neurological outcome, nor 90-day mortality."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Guideline-recommended duration vs direct evidence:** The trial directly tested a key 'duration' element of temperature management that had been operationalised in guidelines despite limited direct RCT evidence for a specific duration, particularly beyond early post-ROSC care.\n- **What 'fever prevention' actually means in practice:** Both groups received active fever treatment after device discontinuation (paracetamol and physical measures), so the causal contrast is 'device-based prevention duration' rather than 'fever treated vs not treated'; this may partly explain why substantial temperature separation did not yield clinical benefit.\n- **Endpoint construction and susceptibility to care-pathway effects:** CPC at discharge is clinically meaningful but coarse and can be influenced by discharge timing and withdrawal-of-life-sustaining-therapy practices; neutrality could reflect true absence of effect or modest effect masked by endpoint and pathway variability.\n- **Platform-trial context and bundle-of-care complexity:** The BOX programme tested multiple physiological targets; a key methodological implication is that modest incremental differences in a single physiological domain may yield small (or absent) net effects when embedded in high-quality post-arrest care, reinforcing the need for precise, adequately powered tests of each component.\n- **Subsequent evidence direction:** The neutral clinical results in the presence of improved fever suppression are consistent with a broader trend in post-arrest temperature research: meticulous avoidance of fever is prioritised, while incremental intensification (deeper targets or longer durations) has not consistently produced outcome gains in contemporary care bundles."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does duration of device-based fever prevention affect sedation duration, ventilation time, or ICU length of stay?\n- Are there subgroups (e.g., non-shockable rhythms, longer time to ROSC) that might benefit from longer fever prevention?\n- What is the optimal fever threshold and treatment strategy after device discontinuation?\n- Would a larger sample or more sensitive neurological endpoints detect a smaller but clinically meaningful benefit?\n- How do these findings apply to centres without routine device-based temperature management or with different post-arrest care bundles?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "36342119",
+    "note": "Primary outcome checked against the PubMed abstract; the listed numbers belong to the 36-hour group (127/393, 29.5% death), so the arm labels were reordered, and the p-value corrected to 0.70."
+  },
+  "status": "verified"
+}

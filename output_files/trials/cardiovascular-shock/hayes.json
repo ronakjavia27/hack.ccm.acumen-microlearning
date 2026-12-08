@@ -1,0 +1,555 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "hayes",
+  "acronym": "Hayes",
+  "title": "Supranormal Oxygen Delivery in Critical Illness",
+  "year": 1994,
+  "citation": {
+    "text": "Hayes MA, Timmins AC, Yau EHS, Palazzo M, Hinds CJ, Watson D. Elevation of systemic oxygen delivery in the treatment of critically ill patients. N Engl J Med. 1994;330(24):1717-1722.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejm199406163302404",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Hemodynamic Monitoring",
+    "tags": [
+      "supranormal oxygen delivery",
+      "dobutamine",
+      "hemodynamic optimization",
+      "critical care",
+      "pulmonary artery catheter",
+      "goal-directed therapy"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/PLUS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, two-centre",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 100,
+    "evidence_level": "Moderate",
+    "setting": "ICUs at two hospitals; consecutive high-risk admissions screened over two years.",
+    "follow_up": "Hospital discharge (or death)."
+  },
+  "pico": {
+    "population": "High-risk critically ill adults (sepsis, ARDS, major surgery) with failure to achieve supranormal targets (CI >4.5 L/min/m², DO2 >600 mL/min/m², VO2 >170 mL/min/m²) after fluid resuscitation.",
+    "intervention": "Supranormal-target dobutamine strategy: dobutamine 5–200 mcg/kg/min titrated to achieve CI >4.5, DO2 >600, VO2 >170 simultaneously, plus dopamine 2 mcg/kg/min, volume optimisation to plateau of LVSWI vs PAOP, norepinephrine to maintain MAP 80 mmHg.",
+    "comparison": "Standard care: dobutamine only if CI <2.8 L/min/m²; otherwise identical haemodynamic support (dopamine, fluids, norepinephrine).",
+    "outcome": "ICU mortality, in-hospital mortality."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Supranormal dobutamine",
+      "detail": "Supranormal-target dobutamine strategy: dobutamine 5–200 mcg/kg/min titrated to achieve CI >4.5, DO2 >600, VO2 >170 simultaneously, plus dopamine 2 mcg/kg/min, volume optimisation to plateau of LVSWI vs PAOP, norepinephrine to maintain MAP 80 mmHg.",
+      "n": 50
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "Standard care: dobutamine only if CI <2.8 L/min/m²; otherwise identical haemodynamic support (dopamine, fluids, norepinephrine).",
+      "n": 50
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In high-risk ICU patients, dobutamine-driven supranormal oxygen delivery targets increased CI and DO2 but not VO2, and was associated with higher mortality (ICU 50% vs 30%, P=0.04).",
+    "bottom_line": "Does not support routine use of supranormal DO2 targets in general ICU patients; inotrope use should be selective for cardiac dysfunction with hypoperfusion.",
+    "applies_to": "High-risk critically ill adults with established organ failure, not perioperative pre-emptive optimisation.",
+    "does_not_mean": [
+      "Does not necessarily implicate dobutamine in all settings; perioperative goal-directed therapy in selected surgical patients may have different risk-benefit."
+    ],
+    "caveats": [
+      "Avoid routine dobutamine escalation to fixed supranormal targets in ICU.",
+      "Catecholamine-related complications (tachycardia, ischaemia) may limit benefit.",
+      "Monitoring and goals may need to be individualised."
+    ],
+    "takeaway": "In established ICU critical illness, dobutamine-driven supranormal DO2 targets did not improve VO2 or lactate and were associated with increased mortality, challenging the routine pursuit of fixed systemic oxygen transport goals.",
+    "authors_conclusion": "In high-risk ICU patients, protocolised dobutamine to achieve supranormal oxygen transport targets increased DO2 without improving VO2 or lactate, and was associated with higher mortality; the findings challenge the routine use of fixed systemic DO2 goals in established critical illness."
+  },
+  "outcomes": [
+    {
+      "name": "ICU mortality",
+      "role": "primary",
+      "a": {
+        "events": 25,
+        "total": 50,
+        "text": "25/50 (50%)",
+        "pct": 50.0
+      },
+      "b": {
+        "events": 15,
+        "total": 50,
+        "text": "15/50 (30%)",
+        "pct": 30.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          1.2,
+          38.8
+        ],
+        "p": "0.04",
+        "text": "Risk difference +20% 1.2 to 38.8"
+      },
+      "note": "Excess deaths largely attributed to multiple organ failure",
+      "plot": {
+        "measure": "RR",
+        "value": 1.667,
+        "ci": [
+          1.005,
+          2.765
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 27,
+        "total": 50,
+        "text": "27/50 (54%)",
+        "pct": 54.0
+      },
+      "b": {
+        "events": 17,
+        "total": 50,
+        "text": "17/50 (34%)",
+        "pct": 34.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": [
+          0.9,
+          39.1
+        ],
+        "p": "0.04",
+        "text": "Risk difference +20% 0.9 to 39.1"
+      },
+      "note": "Median predicted risk of death (APACHE II-based): 34% in both groups",
+      "plot": {
+        "measure": "RR",
+        "value": 1.588,
+        "ci": [
+          0.999,
+          2.524
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days in ICU, median (range)",
+      "role": "secondary",
+      "a": {
+        "text": "10 (1–48)"
+      },
+      "b": {
+        "text": "10 (1–64)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Mechanical ventilation days, median (range)",
+      "role": "secondary",
+      "a": {
+        "text": "8 (0–41)"
+      },
+      "b": {
+        "text": "8 (0–54)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "46 vs 44 patients ventilated",
+      "plot": null
+    },
+    {
+      "name": "Days in hospital, median (range)",
+      "role": "secondary",
+      "a": {
+        "text": "19 (1–187)"
+      },
+      "b": {
+        "text": "23.5 (1–244)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Death from multiple organ failure",
+      "role": "secondary",
+      "a": {
+        "events": 17,
+        "total": 50,
+        "text": "17/50",
+        "pct": 34.0
+      },
+      "b": {
+        "events": 9,
+        "total": 50,
+        "text": "9/50",
+        "pct": 18.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Other causes: intractable hypotension 4 vs 4; cardiac event 4 vs 2",
+      "plot": {
+        "measure": "RR",
+        "value": 1.889,
+        "ci": [
+          0.932,
+          3.829
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Norepinephrine maximal dose, median (range), mcg/kg/min",
+      "role": "secondary",
+      "a": {
+        "text": "1.2 (0.02–16.6)"
+      },
+      "b": {
+        "text": "0.23 (0.05–10)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.029",
+        "text": ""
+      },
+      "note": "31/50 vs 34/50 received norepinephrine",
+      "plot": null
+    },
+    {
+      "name": "Dobutamine maximal dose, median (range), mcg/kg/min",
+      "role": "secondary",
+      "a": {
+        "text": "25 (2.5–200)"
+      },
+      "b": {
+        "text": "10 (2.5–200)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "50/50 vs 21/50 received dobutamine; 17/50 treatment patients received ≥50 mcg/kg/min",
+      "plot": null
+    },
+    {
+      "name": "Lactate (mmol/L) at 48h, median (25th–75th)",
+      "role": "secondary",
+      "a": {
+        "text": "1.7 (1.23–2.5)"
+      },
+      "b": {
+        "text": "1.5 (1.1–2.1)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.2",
+        "text": ""
+      },
+      "note": "Baseline lactate similar (2.2 vs 2.1, P=0.69); both groups decreased over 48h",
+      "plot": null
+    },
+    {
+      "name": "Cardiac index (CI) incremental AUC over 48h",
+      "role": "secondary",
+      "a": {
+        "text": "Higher"
+      },
+      "b": {
+        "text": "Lower"
+      },
+      "effect": {
+        "measure": "P value",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": "P value <0.001"
+      },
+      "note": "Treatment group CI AUC significantly higher",
+      "plot": null
+    },
+    {
+      "name": "Oxygen delivery (DO2) incremental AUC",
+      "role": "secondary",
+      "a": {
+        "text": "Higher"
+      },
+      "b": {
+        "text": "Lower"
+      },
+      "effect": {
+        "measure": "P value",
+        "value": 0.0012,
+        "ci": null,
+        "p": "",
+        "text": "P value 0.0012"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Oxygen consumption (VO2) incremental AUC",
+      "role": "secondary",
+      "a": {
+        "text": "Similar"
+      },
+      "b": {
+        "text": "Similar"
+      },
+      "effect": {
+        "measure": "P value",
+        "value": 0.12,
+        "ci": null,
+        "p": "",
+        "text": "P value 0.12"
+      },
+      "note": "No significant difference",
+      "plot": null
+    },
+    {
+      "name": "Oxygen extraction ratio AUC",
+      "role": "secondary",
+      "a": {
+        "text": "Lower"
+      },
+      "b": {
+        "text": "Higher"
+      },
+      "effect": {
+        "measure": "P value",
+        "value": 0.045,
+        "ci": null,
+        "p": "",
+        "text": "P value 0.045"
+      },
+      "note": "Treatment group had lower O2 extraction",
+      "plot": null
+    },
+    {
+      "name": "MAP AUC",
+      "role": "secondary",
+      "a": {
+        "text": "Not different"
+      },
+      "b": {
+        "text": "Not different"
+      },
+      "effect": {
+        "measure": "P value",
+        "value": 0.42,
+        "ci": null,
+        "p": "",
+        "text": "P value 0.42"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Lactate AUC",
+      "role": "secondary",
+      "a": {
+        "text": "Not different"
+      },
+      "b": {
+        "text": "Not different"
+      },
+      "effect": {
+        "measure": "P value",
+        "value": 0.34,
+        "ci": null,
+        "p": "",
+        "text": "P value 0.34"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Dose-limiting complications",
+      "role": "safety",
+      "a": {
+        "events": 24,
+        "total": 50,
+        "text": "24/50",
+        "pct": 48.0
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Tachycardia >130 bpm (12), ECG ischaemia (8), hypertension (5), tachyarrhythmias (2)",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "While this trial raised important safety concerns about supranormal DO2 targets, its early termination, small sample, and open-label design limit confidence in the magnitude of harm; however, the physiological disconnect (improved DO2 without improved VO2) and higher mortality provide a strong cautionary signal.",
+    "internal_validity": "Moderate: randomisation and complete follow-up for hard endpoints support internal validity, but open-label delivery, feasibility limits (failure to reach targets in 35/50), and early stopping reduce confidence in the stability of the effect estimate.",
+    "external_validity": "Generalisability is context-limited (two-centre, PA catheter–based era), but the central message—systemic DO2 augmentation may not translate into improved tissue utilisation and may cause harm in established critical illness—remains conceptually relevant.",
+    "strengths": [
+      "Prospective randomised controlled design in a heterogeneous ICU population directly testing a prevalent physiological strategy.",
+      "Explicit haemodynamic targets and dosing ranges (dobutamine 5–200 mcg/kg/min; norepinephrine 0.05–20 mcg/kg/min) with prespecified safety limits.",
+      "Objective primary outcomes (ICU and hospital mortality) with complete reporting for all randomised patients.",
+      "Dense physiological sampling and prespecified 48-hour incremental AUC summaries to quantify exposure and separation."
+    ],
+    "limitations": [
+      "Stopped early with only 50 patients per arm (vs planned 130 per arm), limiting precision and increasing susceptibility to random high-magnitude effects.",
+      "Unblinded intervention delivery; co-interventions and bedside decision-making could be influenced by allocation.",
+      "Feasibility constraints: 35/50 treatment patients could not achieve all three targets simultaneously; dose-limiting tachycardia/ischaemia common.",
+      "Era- and technology-specific care (routine pulmonary artery catheterisation, fixed dopamine infusion, haemoglobin target >10 g/dL) may not map cleanly to contemporary practice."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Gattinoni et al. 1995 (NEJM)",
+        "relation": "Multicentre RCT of goal-oriented hemodynamic therapy in critically ill patients, also failed to show benefit, supporting the Hayes findings."
+      },
+      {
+        "name": "Shoemaker et al. (perioperative supranormal trials)",
+        "relation": "Earlier perioperative studies that inspired the concept; showed benefit in high-risk surgical patients, but results not replicated in heterogeneous ICU populations."
+      }
+    ],
+    "unresolved": [
+      "Can supranormal DO2 targets benefit specific subgroups (e.g., trauma, perioperative) with different timing?",
+      "What is the role of microcirculatory/perfusion endpoints as opposed to systemic DO2?",
+      "Is there a safe and effective protocol for inotrope escalation in ICU patients with persistent hypoperfusion?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=100 (50 per arm)",
+      "ICU mortality 50% vs 30% (P=0.04)",
+      "Hospital mortality 54% vs 34% (P=0.04)",
+      "35/50 treatment patients failed to achieve all three targets simultaneously"
+    ],
+    "takeaway": "In established ICU critical illness, dobutamine-driven supranormal DO2 targets did not improve VO2 or lactate and were associated with increased mortality, challenging the routine pursuit of fixed systemic oxygen transport goals."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** The ‘supranormal oxygen delivery’ concept arose from observational and interventional perioperative work suggesting that survivors of major stress states achieve higher CI and DO2 than non-survivors, and that protocolised targeting of these values (often using pulmonary artery catheters and inotropes) could reduce complications and mortality in selected high‑risk surgical cohorts.\n\n**Gap.** Whether this strategy applies to heterogeneous high-risk ICU patients with established organ failure.\n\n**Hypothesis.** In a heterogeneous, high‑risk ICU population (including sepsis syndrome/shock, ARDS, and high‑risk surgical/medical admissions) who fail to reach predefined supranormal targets with volume expansion alone, does dobutamine‑driven augmentation of CI/DO2/VO2 improve clinical outcomes versus standard haemodynamic support?"
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, randomised, controlled, two-centre ICU trial (open-label).\n\n**Setting:** ICUs at two hospitals; consecutive high-risk admissions screened over two years.\n\n**Inclusion**\n- High-risk surgical patients (criteria from Shoemaker et al.)\n- Non-surgical patients with life-threatening cardiorespiratory illness (acute respiratory failure or septic shock)\n- After initial fluid resuscitation, failure to reach all three targets (CI >4.5 L/min/m², DO2 >600 mL/min/m², VO2 >170 mL/min/m²)\n\n**Exclusion**\n- Age <16 years\n- Pregnancy\n- Neurosurgery\n- Pre-existing cardiac disease\n- Haematologic cancer\n\n**Intervention:** Supranormal-target dobutamine strategy: dobutamine 5–200 mcg/kg/min titrated to achieve CI >4.5 L/min/m², DO2 >600 mL/min/m², and VO2 >170 mL/min/m² simultaneously. All patients received dopamine 2 mcg/kg/min, volume optimisation to plateau of left ventricular stroke-work index vs PAOP, and norepinephrine (0.05–20 mcg/kg/min) if needed to maintain MAP 80 mmHg. Safety limits: hold for sinus tachycardia >130 bpm, tachyarrhythmia, or ECG ischaemia.\n\n**Comparison:** Standard support: dobutamine only if CI <2.8 L/min/m². Otherwise identical platform (dopamine, fluids, norepinephrine).\n\n**Blinding:** Unblinded (open-label).\n\n**Sample size & power:** Planned 130 per group (80% power to detect 15% absolute mortality reduction from 33% to 18%); trial stopped early after 100 patients randomised (50 per group) due to interim analysis showing harm.\n\n**Primary outcome:** ICU mortality and in-hospital mortality.\n\n**Secondary outcomes**\n- Days in ICU\n- Mechanical ventilation days\n- Hospital days\n- Cause of death\n- Norepinephrine dose\n- Dobutamine dose\n- Lactate concentration\n- Physiological variables (CI, DO2, VO2, O2 extraction ratio, MAP) incremental AUC\n- Dose-limiting complications\n\n**Follow-up:** Hospital discharge (or death)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Stopped early after interim analysis; ICU mortality 50% vs 30% (P=0.04), hospital mortality 54% vs 34% (P=0.04).\n- Dobutamine increased CI (P<0.001) and DO2 (P=0.0012) but not VO2 (P=0.12) or lactate (P=0.2 at 48h).\n- 35/50 treatment patients failed to achieve all three targets simultaneously; 24/50 had dose-limiting complications (tachycardia, ischaemia, hypertension, arrhythmias).\n- Nine patients who achieved targets with volume alone (not randomised) all survived."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Tachycardia >130 bpm: 12 patients in treatment group\n- ECG evidence of myocardial ischaemia: 8 patients\n- Hypertension: 5 patients\n- Tachyarrhythmias: 2 patients\n- No other adverse events reported; control group complications not detailed.\n- Higher norepinephrine maximal dose in treatment group (median 1.2 vs 0.23 mcg/kg/min, P=0.029)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Randomisation used a table of random numbers after fluid resuscitation; allocation concealment not described.\n- **Blinding / performance bias:** Open-label administration of inotropes/vasopressors; primary outcomes (mortality) are objective, but attribution of cause of death is interpretive.\n- **Attrition / ITT vs per-protocol:** All 100 randomised patients included in outcome reporting; no post-randomisation exclusions.\n- **Protocol adherence / crossover:** In treatment group, 35/50 did not achieve all three targets simultaneously despite dobutamine; dose increments limited by complications in 24/50. Control group: 21/50 received dobutamine (up to 200 mcg/kg/min) if CI <2.8, potentially diluting between-group differences.\n- **Baseline balance:** Groups similar for age (median 63.5 vs 62), APACHE II (median 18 vs 18), APACHE III (median 58 vs 63), and organ-failure score (median 1 vs 1).\n\n**Verdict:** Moderate: randomisation and complete follow-up for hard endpoints support internal validity, but open-label delivery, feasibility limits (failure to reach targets in 35/50), and early stopping reduce confidence in the stability of the effect estimate."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** High-risk, heterogeneous ICU cohort (sepsis, ARDS, major surgery); exclusion of patients with pre-existing cardiac disease and haematologic cancer may limit applicability to contemporary ICUs with higher cardiac comorbidity.\n- **Applicability / setting:** Management relied on pulmonary artery catheterisation, fixed dopamine infusion, haemoglobin target >10 g/dL, and explicit CI/DO2/VO2 targets—elements that differ from many modern protocols.\n\n**Verdict:** Generalisability is context-limited (two-centre, PA catheter–based era), but the central message—systemic DO2 augmentation may not translate into improved tissue utilisation and may cause harm in established critical illness—remains conceptually relevant."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Prospective randomised controlled design in a heterogeneous ICU population directly testing a prevalent physiological strategy.\n- Explicit haemodynamic targets and dosing ranges (dobutamine 5–200 mcg/kg/min; norepinephrine 0.05–20 mcg/kg/min) with prespecified safety limits.\n- Objective primary outcomes (ICU and hospital mortality) with complete reporting for all randomised patients.\n- Dense physiological sampling and prespecified 48-hour incremental AUC summaries to quantify exposure and separation.\n\n**Limitations**\n- Stopped early with only 50 patients per arm (vs planned 130 per arm), limiting precision and increasing susceptibility to random high-magnitude effects.\n- Unblinded intervention delivery; co-interventions and bedside decision-making could be influenced by allocation.\n- Feasibility constraints: 35/50 treatment patients could not achieve all three targets simultaneously; dose-limiting tachycardia/ischaemia common.\n- Era- and technology-specific care (routine pulmonary artery catheterisation, fixed dopamine infusion, haemoglobin target >10 g/dL) may not map cleanly to contemporary practice."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In high-risk ICU patients, protocolised dobutamine to achieve supranormal oxygen transport targets increased DO2 without improving VO2 or lactate, and was associated with higher mortality; the findings challenge the routine use of fixed systemic DO2 goals in established critical illness."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Discordant perioperative vs ICU results:** Single-centre perioperative goal-directed haemodynamic trials often showed reduced complications/mortality, whereas multicentre ICU cohorts showed no benefit or harm, raising questions about timing (pre-emptive vs established organ failure) and protocol fidelity.\n- **Subsequent NEJM trial (Gattinoni 1995):** A multicentre RCT of goal-oriented haemodynamic therapy in critically ill patients similarly failed to show outcome benefit, reinforcing the concern that late systemic DO2 augmentation may not improve clinical outcomes.\n- **Meta-analyses and heterogeneity:** A broad meta-analysis of haemodynamic optimisation trials found an overall mortality reduction when combining studies, driven primarily by perioperative/trauma contexts; effects were not uniform across sepsis/organ-failure populations.\n- **Modern guideline shift:** Current sepsis/shock guidelines emphasise individualised haemodynamic targets, dynamic fluid responsiveness, serial perfusion assessment, and selective inotrope use—rather than fixed supranormal systemic oxygen transport goals.\n- **Perioperative consensus caution:** Contemporary perioperative consensus has become more cautious about routine goal-directed haemodynamic therapy and fixed inotrope infusions, narrowing indications to selected settings."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Can supranormal DO2 targets benefit specific subgroups (e.g., trauma, perioperative) with different timing?\n- What is the role of microcirculatory/perfusion endpoints as opposed to systemic DO2?\n- Is there a safe and effective protocol for inotrope escalation in ICU patients with persistent hypoperfusion?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "7993413",
+    "note": "Numbers checked against the PubMed abstract; re-labelled harm (in-hospital mortality 54% with supranormal targets vs 34%)."
+  },
+  "status": "verified"
+}

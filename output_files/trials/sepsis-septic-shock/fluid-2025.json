@@ -1,0 +1,357 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "fluid-2025",
+  "acronym": "FLUID",
+  "title": "Hospital-Wide Lactated Ringer’s vs Normal Saline",
+  "year": 2025,
+  "citation": {
+    "text": "McIntyre L, Fergusson D, McArdle T, et al. A crossover trial of hospital-wide lactated Ringer’s solution versus normal saline. N Engl J Med. 2025;393:660-670.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Michael Billia, M.D.",
+    "doi": "10.1056/nejmoa2416761",
+    "registration": "",
+    "funding": "Canadian Institutes of Health Research and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Fluid Resuscitation",
+    "tags": [
+      "lactated Ringer's",
+      "normal saline",
+      "crystalloid",
+      "fluid resuscitation",
+      "cluster crossover",
+      "pragmatic trial"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Fluid Choice"
+      ],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "fluid-2025",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/FLUID"
+    ]
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "Pragmatic, cluster-randomised, hospital-level crossover trial; open-label; administrative-data outcomes",
+    "features": [
+      "open-label",
+      "pragmatic",
+      "crossover"
+    ],
+    "n": 43626,
+    "evidence_level": "High-quality RCT",
+    "setting": "Whole-hospital (ED, wards, perioperative areas, and ICUs) within participating hospitals.",
+    "follow_up": "90 days from the index admission for the primary composite and most secondary outcomes."
+  },
+  "pico": {
+    "population": "All hospital admissions (index admissions) across seven Ontario hospitals, excluding those with prior admission within 90 days, age <1 month, non-Ontario residents, and admissions during run-in/washout periods.",
+    "intervention": "Hospital-wide default use of lactated Ringer’s solution for intravenous crystalloid therapy, with clinician override allowed; target ≥80% of crystalloid inventory as assigned fluid.",
+    "comparison": "Hospital-wide default use of 0.9% normal saline, same operational approach.",
+    "outcome": "Death or hospital readmission within 90 days (primary composite)."
+  },
+  "pico_question": "In a general population of hospitalized adult patients (Population), does a hospital-wide policy of using Lactated Ringer's solution (Intervention) compared to a policy of using normal saline (Comparison) affect the composite outcome of death or hospital readmission within 90 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Lactated Ringer's",
+      "detail": "Hospital-wide default use of lactated Ringer’s solution for intravenous crystalloid therapy, with clinician override allowed; target ≥80% of crystalloid inventory as assigned fluid.",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "0.9% saline",
+      "detail": "Hospital-wide default use of 0.9% normal saline, same operational approach.",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In a hospital-wide cluster-crossover trial, default lactated Ringer’s vs normal saline did not significantly reduce 90-day death or readmission (adjusted relative difference 0.97, 95% CI 0.90–1.05).",
+    "bottom_line": "Does not change practice; hospital-wide substitution of lactated Ringer’s for saline is unlikely to produce large population-level reductions in death/readmission.",
+    "applies_to": "Unselected inpatient populations in high-income hospital systems with established procurement and administrative data infrastructure.",
+    "does_not_mean": [
+      "That balanced crystalloids are harmful or that saline is superior; the trial was neutral and underpowered to detect small effects."
+    ],
+    "caveats": [
+      "Exposure separation was incomplete (78.2% vs 93.6%), so a stronger policy lever might yield different results.",
+      "Results may not apply to other balanced solutions like Plasma-Lyte.",
+      "Early stopping reduced cluster count, widening confidence intervals."
+    ],
+    "takeaway": "Hospital-wide default lactated Ringer’s did not reduce 90-day death/readmission compared with saline, but incomplete exposure separation and early stopping limit certainty.",
+    "authors_conclusion": "In an unselected inpatient population, a hospital-wide lactated Ringer’s default policy did not materially change 90-day death/readmission compared with saline, suggesting that large outcome shifts from formulary substitution alone are unlikely."
+  },
+  "outcomes": [
+    {
+      "name": "Death or hospital readmission within 90 days",
+      "role": "primary",
+      "a": {
+        "text": "20.3% (SD 3.5)"
+      },
+      "b": {
+        "text": "21.4% (SD 3.3)"
+      },
+      "effect": {
+        "measure": "Adjusted relative differ",
+        "value": 0.97,
+        "ci": [
+          0.9,
+          1.05
+        ],
+        "p": "0.35",
+        "text": "Adjusted relative difference 0.97 0.90 to 1.05"
+      },
+      "note": "Adjusted mean difference −0.53 percentage points (95% CI −1.85 to 0.79)",
+      "plot": null
+    },
+    {
+      "name": "Death within 90 days",
+      "role": "secondary",
+      "a": {
+        "text": "6.9% (SD 1.2)"
+      },
+      "b": {
+        "text": "7.6% (SD 1.7)"
+      },
+      "effect": {
+        "measure": "Adjusted relative differ",
+        "value": 0.95,
+        "ci": [
+          0.9,
+          1.01
+        ],
+        "p": "Not reported",
+        "text": "Adjusted relative difference 0.95 0.90 to 1.01"
+      },
+      "note": "Adjusted mean difference −0.35 percentage points (95% CI −0.73 to 0.03)",
+      "plot": null
+    },
+    {
+      "name": "Hospital readmission within 90 days",
+      "role": "secondary",
+      "a": {
+        "text": "15.1% (SD 2.9)"
+      },
+      "b": {
+        "text": "15.4% (SD 2.1)"
+      },
+      "effect": {
+        "measure": "Adjusted relative differ",
+        "value": 0.97,
+        "ci": [
+          0.86,
+          1.09
+        ],
+        "p": "Not reported",
+        "text": "Adjusted relative difference 0.97 0.86 to 1.09"
+      },
+      "note": "Adjusted mean difference −0.30 percentage points (95% CI −1.58 to 0.97)",
+      "plot": null
+    },
+    {
+      "name": "Emergency department visit within 90 days",
+      "role": "secondary",
+      "a": {
+        "text": "21.2% (SD 3.1)"
+      },
+      "b": {
+        "text": "21.0% (SD 2.3)"
+      },
+      "effect": {
+        "measure": "Adjusted relative differ",
+        "value": 1.0,
+        "ci": [
+          0.95,
+          1.06
+        ],
+        "p": "Not reported",
+        "text": "Adjusted relative difference 1.00 0.95 to 1.06"
+      },
+      "note": "Adjusted mean difference 0.04 percentage points (95% CI −1.34 to 1.41)",
+      "plot": null
+    },
+    {
+      "name": "New dialysis within 90 days",
+      "role": "secondary",
+      "a": {
+        "text": "0.5% (SD 0.3)"
+      },
+      "b": {
+        "text": "0.6% (SD 0.5)"
+      },
+      "effect": {
+        "measure": "Adjusted relative differ",
+        "value": 0.91,
+        "ci": [
+          0.5,
+          1.68
+        ],
+        "p": "Not reported",
+        "text": "Adjusted relative difference 0.91 0.50 to 1.68"
+      },
+      "note": "Adjusted mean difference −0.05 percentage points (95% CI −0.27 to 0.17)",
+      "plot": null
+    },
+    {
+      "name": "Hospital length of stay (hours)",
+      "role": "secondary",
+      "a": {
+        "text": "164.7 (SD 34.7)"
+      },
+      "b": {
+        "text": "172.3 (SD 34.2)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.002,
+        "ci": [
+          -0.006,
+          0.002
+        ],
+        "p": "Not reported",
+        "text": "Adjusted mean difference −0.002 −0.006 to 0.002"
+      },
+      "note": "Effect reported as published from adjusted regression on cluster-level summary data; adjusted relative difference not reported.",
+      "plot": null
+    },
+    {
+      "name": "Discharge to a facility other than home",
+      "role": "secondary",
+      "a": {
+        "text": "15.4% (SD 4.8)"
+      },
+      "b": {
+        "text": "16.2% (SD 4.6)"
+      },
+      "effect": {
+        "measure": "Adjusted relative differ",
+        "value": 0.98,
+        "ci": [
+          0.87,
+          1.11
+        ],
+        "p": "Not reported",
+        "text": "Adjusted relative difference 0.98 0.87 to 1.11"
+      },
+      "note": "Adjusted mean difference −0.25 percentage points (95% CI −2.17 to 1.68)",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "FLUID provides moderate-quality evidence that a hospital-wide default lactated Ringer’s policy does not significantly reduce 90-day death/readmission compared with saline, but early termination and incomplete exposure separation limit precision and generalisability of the null finding.",
+    "internal_validity": "Moderate. The pragmatic cluster-crossover design and objective outcome capture support credible estimation of a policy-level effect, but early stopping (fewer clusters) and imperfect separation of crystalloid exposure materially limit precision and attenuate detectable effects.",
+    "external_validity": "Generally good for similar high-income hospital systems considering a default crystalloid policy, with reduced transferability to settings where supply, ordering infrastructure, or case-mix (e.g., neonates) substantially differ.",
+    "strengths": [
+      "Pragmatic policy intervention aligned to real-world formulary decisions",
+      "Large number of admissions across whole-hospital care pathways",
+      "Cluster crossover to mitigate between-hospital confounding",
+      "Objective, administrative-data outcomes with minimal loss to follow-up",
+      "Prespecified subgroup analyses and covariate adjustment"
+    ],
+    "limitations": [
+      "Stopped early with only seven clusters completing both periods, reducing power and precision",
+      "Open-label delivery with potential co-intervention changes",
+      "Incomplete exposure separation (78.2% vs 93.6% assigned fluid use)",
+      "Policy-level design cannot attribute effects to individual patient fluid receipt or volume",
+      "Results may not extrapolate to other balanced solutions (e.g., Plasma-Lyte) or to settings with different procurement and prescribing systems"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Whether stronger exposure separation (e.g., >90% assigned fluid use) would yield different results.",
+      "Whether specific high-risk subgroups (e.g., sepsis, AKI) benefit from balanced crystalloids.",
+      "Whether other balanced solutions (e.g., Plasma-Lyte) have different effects."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=43,626 index admissions",
+      "Primary outcome: 20.3% vs 21.4%, adjusted relative difference 0.97 (95% CI 0.90–1.05)",
+      "90-day mortality: 6.9% vs 7.6%, adjusted relative difference 0.95 (95% CI 0.90–1.01)",
+      "Assigned fluid use: 78.2% vs 93.6%"
+    ],
+    "takeaway": "Hospital-wide default lactated Ringer’s did not reduce 90-day death/readmission compared with saline, but incomplete exposure separation and early stopping limit certainty."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** 0.9% saline remains a common default crystalloid across emergency, perioperative and critical care pathways. Saline’s supraphysiological chloride load is biologically plausible as a driver of hyperchloraemic metabolic acidosis and renal vasoconstriction, and has been associated with adverse renal outcomes in non-randomised work. Prior pragmatic and individually randomised trials comparing balanced crystalloids with saline suggested (at most) small absolute effects, leaving uncertainty about whether a whole-hospital policy change would translate into meaningful patient-centred benefits at scale. Most prior definitive trials were ICU- or ED-centred; the “denominator” of general ward admissions and surgical/maternity/paediatric pathways remained comparatively under-tested in a policy-relevant way.\n\n**Gap.** Uncertainty about whether a whole-hospital policy change to balanced crystalloids would improve patient-centred outcomes across all admission types.\n\n**Hypothesis.** Implementing lactated Ringer’s as the default, hospital-wide intravenous crystalloid (versus normal saline) reduces the 90-day composite of death or hospital readmission among all hospital admissions."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, cluster-randomised, hospital-level crossover trial; open-label; administrative-data outcomes; seven hospitals in Ontario, Canada; two 12-week intervention periods per hospital.\n\n**Setting:** Whole-hospital (ED, wards, perioperative areas, and ICUs) within participating hospitals.\n\n**Inclusion**\n- All hospital admissions during active trial periods (analysed as “index” admissions).\n\n**Exclusion**\n- Prior hospital admission within the previous 90 days (to define index admissions)\n- age <1 month or missing birth date\n- not resident in Ontario\n- admissions during run-in/washout periods\n- data-quality exclusions (small numbers)\n\n**Intervention:** Hospital-wide default use of lactated Ringer’s solution for intravenous crystalloid therapy during assigned periods. Implementation via logistics and prescribing supports (e.g., stocking the assigned fluid to achieve an inventory target, and enabling default ordering), while allowing clinician override when clinically indicated. Target operational separation included maintaining ≥80% of available crystalloid inventory as the assigned trial fluid.\n\n**Comparison:** Hospital-wide default use of 0.9% normal saline for intravenous crystalloid therapy during assigned periods, with the same operational approach and allowance for clinician override.\n\n**Blinding:** Unblinded at clinician and site level (policy intervention); outcomes derived from routinely collected administrative data, reducing susceptibility of outcome ascertainment to performance/detection bias for objective endpoints.\n\n**Sample size & power:** Planned sample size of 12 hospitals to detect a 1.0 percentage point absolute reduction in the primary outcome (assumed 16% to 15%) with 80% power at a two-sided 5% significance level (cluster design assumptions included an intracluster correlation coefficient of 0.006 and cluster autocorrelation of 0.95); primary analysis by intention-to-treat using hospital-level aggregated outcomes and regression adjusted for calendar time, hospital size, and intervention period. Trial stopped early with 7 hospitals completing both periods.\n\n**Primary outcome:** Death or hospital readmission within 90 days.\n\n**Secondary outcomes**\n- Death within 90 days\n- Hospital readmission within 90 days\n- Emergency department visit within 90 days\n- New dialysis within 90 days\n- Hospital length of stay (hours)\n- Discharge to a facility other than home\n\n**Follow-up:** 90 days from the index admission for the primary composite and most secondary outcomes."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary outcome (death/readmission at 90 days) was similar: 20.3% (SD 3.5) lactated Ringer’s vs 21.4% (SD 3.3) saline; adjusted relative difference 0.97 (95% CI 0.90–1.05), P=0.35.\n- All secondary outcomes (mortality, readmission, ED visits, new dialysis, length of stay, discharge destination) were also similar; no serious adverse events reported.\n- Pre-specified subgroup: age >80 years showed a risk difference of −3.41 percentage points (95% CI −6.25 to −0.56) for the primary outcome; other subgroups were consistent with the overall neutral result."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Age >80 years | Not reported | Not reported | Risk difference | −3.41 percentage points | −6.25 to −0.56 | Not reported |\n| ICU admission during index admission | Not reported | Not reported | Risk difference | −0.91 percentage points | −3.81 to 1.99 | Not reported |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No serious adverse events were reported by participating hospitals."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Hospital-level randomisation used permuted blocks (block size 2); allocation was held centrally and disclosed to sites approximately 1 month before initiating the first period.\n- **Blinding / performance bias:** Open-label delivery could influence co-interventions; however, outcomes were objectively captured via provincial administrative datasets, reducing subjectivity in ascertainment of death/readmission/dialysis.\n- **Attrition / ITT vs per-protocol:** Primary analysis included 43,626 index admissions (22,017 lactated Ringer’s; 21,609 saline); exclusions primarily reflected design definitions and data-linkage constraints rather than loss to follow-up. Post-randomisation exclusions: admissions excluded for being non-index (prior admission within 90 days; 1,211–1,934 per period), age <1 month or missing birth date (204–258 per period), non-Ontario residency (40–82 per period), and data-quality concerns (<6 per period).\n- **Protocol adherence / crossover:** Separation was incomplete but material: assigned trial fluid comprised 78.2% of administered intravenous crystalloids during lactated Ringer’s periods vs 93.6% during saline periods.\n- **Baseline balance:** Groups were well matched at scale (e.g., age 62.7±22.0 vs 62.2±22.0 years; ICU admission on day 1: 7.0% vs 7.1%; mechanical ventilation on day 1: 3.3% vs 3.4%).\n\n**Verdict:** Moderate. The pragmatic cluster-crossover design and objective outcome capture support credible estimation of a policy-level effect, but early stopping (fewer clusters) and imperfect separation of crystalloid exposure materially limit precision and attenuate detectable effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad, whole-hospital admissions (medical, surgical, maternity, paediatric, mental health) were included, making results relevant to formulary-level decisions beyond ICU-only populations.\n- **Applicability / setting:** Conducted in Ontario hospitals with established procurement systems and administrative datasets; implementation may be harder where supply chains are constrained or where lactated Ringer’s availability is intermittent. Findings apply to a “default crystalloid” policy with clinician override, not to mandated patient-level administration of a fixed fluid volume. Exclusion of non-Ontario residents and infants <1 month may limit applicability to jurisdictions without comparable administrative linkage or neonatal populations.\n\n**Verdict:** Generally good for similar high-income hospital systems considering a default crystalloid policy, with reduced transferability to settings where supply, ordering infrastructure, or case-mix (e.g., neonates) substantially differ."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic policy intervention aligned to real-world formulary decisions\n- Large number of admissions across whole-hospital care pathways\n- Cluster crossover to mitigate between-hospital confounding\n- Objective, administrative-data outcomes with minimal loss to follow-up\n- Prespecified subgroup analyses and covariate adjustment\n\n**Limitations**\n- Stopped early with only seven clusters completing both periods, reducing power and precision\n- Open-label delivery with potential co-intervention changes\n- Incomplete exposure separation (78.2% vs 93.6% assigned fluid use)\n- Policy-level design cannot attribute effects to individual patient fluid receipt or volume\n- Results may not extrapolate to other balanced solutions (e.g., Plasma-Lyte) or to settings with different procurement and prescribing systems"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In an unselected inpatient population, a hospital-wide lactated Ringer’s default policy did not materially change 90-day death/readmission compared with saline, suggesting that large outcome shifts from formulary substitution alone are unlikely."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Extension of prior balanced-crystalloid evidence:** FLUID extends prior balanced-crystalloid research to a whole-hospital policy setting; it complements ICU/ED pragmatic crossover trials and later large ICU trials that generally show small (or null) average effects, reinforcing that any benefit is likely modest and context-dependent.\n- **Magnitude of plausible benefit:** Contemporary evidence syntheses (including systematic review/meta-analysis and individual patient data meta-analysis) support, at most, small absolute effects of balanced crystalloids over saline in broad critically ill populations; FLUID’s early termination means its confidence intervals remain compatible with similarly small benefit or harm in an unselected inpatient cohort.\n- **Methodological contribution (policy trial design):** FLUID’s published protocol and analysis plan, and the earlier pilot protocol, formalise a reproducible approach to hospital-wide crystalloid substitution trials (inventory targets, crossover structure, and administrative endpoint ascertainment).\n- **Guideline context:** Major critical care guidelines generally favour balanced crystalloids over saline for resuscitation in many contexts; these recommendations were largely developed before FLUID’s publication and therefore FLUID primarily strengthens whole-hospital generalisability rather than changing direction of guidance."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Whether stronger exposure separation (e.g., >90% assigned fluid use) would yield different results.\n- Whether specific high-risk subgroups (e.g., sepsis, AKI) benefit from balanced crystalloids.\n- Whether other balanced solutions (e.g., Plasma-Lyte) have different effects."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "40503714",
+    "note": "Event rates and p-value match the PubMed abstract; the adjusted relative difference (0.97, 0.90–1.05) comes from the source summary (the abstract reports an adjusted absolute difference of −0.53 percentage points, −1.85 to 0.79)."
+  },
+  "status": "verified"
+}

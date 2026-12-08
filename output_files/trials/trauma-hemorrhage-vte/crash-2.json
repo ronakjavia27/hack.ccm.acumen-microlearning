@@ -1,0 +1,547 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "crash-2",
+  "acronym": "CRASH-2",
+  "title": "Tranexamic Acid vs Placebo in Adult Trauma with Significant Hemorrhage",
+  "year": 2010,
+  "citation": {
+    "text": "CRASH-2 trial collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial. Lancet. 2010;376(9734):23-32.",
+    "journal": "Lancet",
+    "first_author": "The CRASH-2 trial collaborators",
+    "doi": "10.1016/s0140-6736(10)60835-5",
+    "registration": "ISRCTN86750102; ClinicalTrials.gov NCT00375258",
+    "funding": "UK National Institute for Health Research Health Technology Assessment programme; and others."
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Haemorrhagic Shock & Resuscitation",
+    "tags": [
+      "tranexamic acid",
+      "antifibrinolytic",
+      "trauma",
+      "haemorrhage",
+      "mortality"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Trauma, Hemorrhage, Coagulopathy & VTE",
+        "Hemorrhage Control & Resuscitation"
+      ],
+      "condensed": [
+        "Haematology",
+        "Trauma"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "crash-2",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/CRASH-2",
+      "Trauma/CRASH-2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Randomised, placebo-controlled, double-blind, pragmatic, international multicentre RCT",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "pragmatic",
+      "placebo-controlled"
+    ],
+    "n": 20211,
+    "evidence_level": "High-quality RCT",
+    "setting": "274 hospitals in 40 countries; enrolment within 8 hours of injury.",
+    "follow_up": "In-hospital until death, discharge, or 28 days."
+  },
+  "pico": {
+    "population": "Adult trauma patients with significant haemorrhage (SBP<90 mm Hg or HR>110 beats/min) or considered at risk, within 8 hours of injury.",
+    "intervention": "Tranexamic acid 1 g IV loading dose over 10 minutes, followed by 1 g IV maintenance infusion over 8 hours.",
+    "comparison": "Matched placebo (identical schedule) plus usual trauma care.",
+    "outcome": "All-cause mortality within 4 weeks (in-hospital to death, discharge, or 28 days)."
+  },
+  "pico_question": "In adult trauma patients with or at risk of significant hemorrhage (Population), does early administration of tranexamic acid (TXA) (Intervention) compared to placebo (Comparison) reduce all-cause mortality at 28 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Tranexamic acid",
+      "detail": "Tranexamic acid 1 g IV loading dose over 10 minutes, followed by 1 g IV maintenance infusion over 8 hours.",
+      "n": 10060
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matched placebo (identical schedule) plus usual trauma care.",
+      "n": 10067
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Early tranexamic acid (1g bolus + 1g infusion) reduces all-cause mortality in adult trauma patients with suspected significant haemorrhage.",
+    "bottom_line": "Early TXA (within 3 hours) should be given to adult trauma patients with suspected significant haemorrhage; it reduces mortality.",
+    "applies_to": "Adult blunt or penetrating trauma patients with haemorrhage or risk of haemorrhage, treated within 3 hours of injury.",
+    "does_not_mean": [
+      "TXA does not replace surgical haemostasis or balanced resuscitation; it is an adjunct."
+    ],
+    "caveats": [
+      "Administer as early as possible and preferably within 3 hours; late administration (>3 h) may be harmful.",
+      "Benefit is independent of a reduction in measured transfusion or surgery.",
+      "Optimal patient selection in advanced trauma systems remains uncertain."
+    ],
+    "takeaway": "Give TXA early (within 3 hours) to bleeding adult trauma patients—it reduces mortality by about one-sixth.",
+    "authors_conclusion": "TXA reduced all-cause mortality and death due to bleeding without a clear signal of excess vascular occlusive events, supporting early TXA use in adult trauma with suspected haemorrhage."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality",
+      "role": "primary",
+      "a": {
+        "events": 1463,
+        "total": 10060,
+        "text": "1463/10,060 (14.5%)",
+        "pct": 14.5
+      },
+      "b": {
+        "events": 1613,
+        "total": 10067,
+        "text": "1613/10,067 (16.0%)",
+        "pct": 16.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.91,
+        "ci": [
+          0.85,
+          0.97
+        ],
+        "p": "0.0035",
+        "text": "RR 0.91 0.85 to 0.97"
+      },
+      "note": "In-hospital follow-up to 28 days.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.908,
+        "ci": [
+          0.85,
+          0.969
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death due to bleeding",
+      "role": "safety",
+      "a": {
+        "events": 489,
+        "total": 10060,
+        "text": "489/10,060 (4.9%)",
+        "pct": 4.9
+      },
+      "b": {
+        "events": 574,
+        "total": 10067,
+        "text": "574/10,067 (5.7%)",
+        "pct": 5.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.85,
+        "ci": [
+          0.76,
+          0.96
+        ],
+        "p": "0.0077",
+        "text": "RR 0.85 0.76 to 0.96"
+      },
+      "note": "Cause-specific death classification.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.853,
+        "ci": [
+          0.758,
+          0.959
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death due to vascular occlusion (MI, stroke, PE)",
+      "role": "secondary",
+      "a": {
+        "events": 33,
+        "total": 10060,
+        "text": "33/10,060 (0.3%)",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 48,
+        "total": 10067,
+        "text": "48/10,067 (0.5%)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.69,
+        "ci": [
+          0.44,
+          1.07
+        ],
+        "p": "0.096",
+        "text": "RR 0.69 0.44 to 1.07"
+      },
+      "note": "Fatal occlusive events rare.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.688,
+        "ci": [
+          0.442,
+          1.071
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any vascular occlusive event (fatal or non-fatal)",
+      "role": "secondary",
+      "a": {
+        "events": 168,
+        "total": 10060,
+        "text": "168/10,060 (1.7%)",
+        "pct": 1.7
+      },
+      "b": {
+        "events": 201,
+        "total": 10067,
+        "text": "201/10,067 (2.0%)",
+        "pct": 2.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.84,
+        "ci": [
+          0.68,
+          1.02
+        ],
+        "p": "0.084",
+        "text": "RR 0.84 0.68 to 1.02"
+      },
+      "note": "MI, stroke, PE, DVT.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.836,
+        "ci": [
+          0.683,
+          1.025
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Myocardial infarction (fatal or non-fatal)",
+      "role": "secondary",
+      "a": {
+        "events": 35,
+        "total": 10060,
+        "text": "35/10,060 (0.3%)",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 55,
+        "total": 10067,
+        "text": "55/10,067 (0.5%)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.64,
+        "ci": [
+          0.42,
+          0.97
+        ],
+        "p": "0.035",
+        "text": "RR 0.64 0.42 to 0.97"
+      },
+      "note": "Rare events; multiple comparisons.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.637,
+        "ci": [
+          0.417,
+          0.972
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Blood product transfusion (any)",
+      "role": "secondary",
+      "a": {
+        "events": 5067,
+        "total": 10060,
+        "text": "5067/10,060 (50.4%)",
+        "pct": 50.4
+      },
+      "b": {
+        "events": 5160,
+        "total": 10067,
+        "text": "5160/10,067 (51.3%)",
+        "pct": 51.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.98,
+        "ci": [
+          0.96,
+          1.01
+        ],
+        "p": "0.21",
+        "text": "RR 0.98 0.96 to 1.01"
+      },
+      "note": "Mean units among transfused: 6.06 (SD 9.98) vs 6.29 (SD 10.31).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.983,
+        "ci": [
+          0.956,
+          1.01
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Surgical intervention",
+      "role": "secondary",
+      "a": {
+        "events": 4814,
+        "total": 10060,
+        "text": "4814/10,060 (47.9%)",
+        "pct": 47.9
+      },
+      "b": {
+        "events": 4836,
+        "total": 10067,
+        "text": "4836/10,067 (48.0%)",
+        "pct": 48.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.97,
+          1.03
+        ],
+        "p": "0.79",
+        "text": "RR 1.00 0.97 to 1.03"
+      },
+      "note": "Neurosurgery, chest, abdominal, or pelvic surgery.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.996,
+        "ci": [
+          0.968,
+          1.025
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Dead or dependent at discharge/day 28",
+      "role": "secondary",
+      "a": {
+        "events": 3453,
+        "total": 10060,
+        "text": "3453/10,060 (34.3%)",
+        "pct": 34.3
+      },
+      "b": {
+        "events": 3562,
+        "total": 10067,
+        "text": "3562/10,067 (35.4%)",
+        "pct": 35.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.97,
+        "ci": [
+          0.93,
+          1.0
+        ],
+        "p": "0.12",
+        "text": "RR 0.97 0.93 to 1.00"
+      },
+      "note": "Functional status assessed at discharge or day 28.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.97,
+        "ci": [
+          0.934,
+          1.007
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "No symptoms at discharge/day 28",
+      "role": "secondary",
+      "a": {
+        "events": 1483,
+        "total": 10060,
+        "text": "1483/10,060 (14.7%)",
+        "pct": 14.7
+      },
+      "b": {
+        "events": 1334,
+        "total": 10067,
+        "text": "1334/10,067 (13.3%)",
+        "pct": 13.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.11,
+        "ci": [
+          1.04,
+          1.19
+        ],
+        "p": "0.0023",
+        "text": "RR 1.11 1.04 to 1.19"
+      },
+      "note": "Interpret with caution: multiple functional categories.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.112,
+        "ci": [
+          1.039,
+          1.191
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A very large, well-conducted RCT with strong internal validity for the primary mortality endpoint, establishing TXA as a mortality-reducing therapy; secondary safety and subgroup analyses are limited by pragmatic event ascertainment.",
+    "internal_validity": "Strong overall for the primary endpoint; main residual uncertainty in secondary safety and cause-specific outcomes due to variable diagnostic practices.",
+    "external_validity": "High generalisability for early TXA use in adult trauma with suspected haemorrhage, with caution in late administration and across systems with disparate diagnostic capabilities.",
+    "strengths": [
+      "Extremely large sample size (20,211).",
+      "International multicentre pragmatism.",
+      "Concealed randomisation and robust double-blinding.",
+      "Objective primary endpoint (all-cause mortality).",
+      "Clinically meaningful mortality reduction.",
+      "Low-cost, scalable intervention with clear dosing regimen."
+    ],
+    "limitations": [
+      "Secondary safety outcomes dependent on variable ascertainment.",
+      "Cause-of-death classification vulnerable to misclassification.",
+      "Incomplete clarity on infusion completion/adherence.",
+      "Transfusion and procedural outcomes are crude proxies for bleeding control.",
+      "Enrolment window up to 8 hours raises concerns about late administration."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "STAAMP",
+        "relation": "Prehospital TXA vs placebo in trauma; assessed 30-day mortality, providing complementary evidence on timing of delivery."
+      },
+      {
+        "name": "PATCH",
+        "relation": "Prehospital TXA bolus + in-hospital infusion vs placebo; evaluated early administration and longer-term functional outcomes.",
+        "id": "patch"
+      }
+    ],
+    "unresolved": [
+      "Optimal patient selection in advanced trauma systems (e.g., viscoelastic-guided TXA).",
+      "Dosing strategy (bolus-only vs infusion, repeated dosing).",
+      "Long-term functional outcomes beyond 28 days.",
+      "Generalizability to paediatric trauma and non-haemorrhagic trauma."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=20,211",
+      "All-cause mortality: 14.5% vs 16.0%, RR 0.91 (0.85–0.97)",
+      "Death due to bleeding: 4.9% vs 5.7%, RR 0.85 (0.76–0.96)",
+      "Vascular events: 1.7% vs 2.0%, RR 0.84 (0.68–1.02)"
+    ],
+    "takeaway": "Give TXA early (within 3 hours) to bleeding adult trauma patients—it reduces mortality by about one-sixth."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Haemorrhage is a leading preventable cause of early death in trauma patients reaching hospital alive.\n\n**Gap.** Effective, simple therapies that reduce fatal bleeding could have large population impact.\n\n**Hypothesis.** Early administration of a short course of tranexamic acid reduces death (overall and from bleeding) without increasing vascular occlusive events."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, placebo-controlled, double-blind, pragmatic, international multicentre trial.\n\n**Setting:** 274 hospitals in 40 countries; enrolment within 8 hours of injury.\n\n**Inclusion**\n- Adult trauma patients with significant haemorrhage (SBP <90 mm Hg or HR >110 beats/min) or considered at risk of significant haemorrhage.\n- Within 8 hours of injury.\n\n**Exclusion**\n- Age <16 years.\n- Non-traumatic haemorrhage.\n- Consent withdrawal after randomisation (4 patients).\n\n**Intervention:** Tranexamic acid 1 g IV loading dose over 10 minutes, then 1 g IV maintenance infusion over 8 hours.\n\n**Comparison:** Matched placebo (identical administration schedule) plus usual trauma care.\n\n**Blinding:** Double-blind (patients, clinicians, trial personnel).\n\n**Sample size & power:** Planned sample size 20,000 to detect a relative risk of 0.90 for all-cause mortality (assumed baseline mortality 20%), with 85% chance of P<0.01 and 95% chance of P<0.05.\n\n**Primary outcome:** All-cause mortality within 4 weeks (in-hospital follow-up to death, discharge, or 28 days).\n\n**Secondary outcomes**\n- Death due to bleeding\n- Vascular occlusive events (MI, stroke, PE, DVT; fatal or non-fatal)\n- Blood product transfusion (any and mean units)\n- Surgical intervention (neurosurgery, chest, abdominal, or pelvic)\n- Dead or dependent at discharge or day 28\n- No symptoms at discharge or day 28\n\n**Follow-up:** In-hospital until death, discharge, or 28 days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- TXA reduced all-cause mortality: 14.5% vs 16.0% (RR 0.91, 95% CI 0.85-0.97, P=0.0035).\n- Death due to bleeding reduced: 4.9% vs 5.7% (RR 0.85, 95% CI 0.76-0.96, P=0.0077).\n- No significant increase in vascular occlusive events: 1.7% vs 2.0% (RR 0.84, 95% CI 0.68-1.02, P=0.084).\n- Transfusion and surgery rates similar; benefit likely mediated through clot stabilisation rather than reduced blood product use."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Systolic blood pressure (≤75, 76–89, ≥90 mm Hg) |  |  |  |  |  | 0.51 |  |\n| Glasgow Coma Score (categories) |  |  |  |  |  | 0.50 |  |\n| Type of injury (blunt vs penetrating) |  |  |  |  |  | 0.37 |  |\n| Time from injury to randomisation (≤1 h, 1–3 h, >3 h) |  |  |  |  |  | 0.11 | Threshold for significant interaction P<0.001. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any vascular occlusive event: 1.7% vs 2.0%, RR 0.84 (0.68–1.02).\n- Fatal vascular occlusive event: 0.3% vs 0.5%, RR 0.69 (0.44–1.07).\n- Myocardial infarction (fatal or non-fatal): 0.3% vs 0.5%, RR 0.64 (0.42–0.97)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Central generation, sequentially numbered treatment packs; small telephone component. No foreknowledge of assignment.\n- **Blinding / performance bias:** Double-blind with matched placebo infusions; no emergency unblinding required.\n- **Attrition / ITT vs per-protocol:** 4 patients removed after randomisation due to consent withdrawal; otherwise ITT analysis. Near-complete follow-up.\n- **Baseline balance:** Key prognostic factors closely matched (age, sex, injury mechanism, time since injury).\n- **Protocol adherence / crossover:** Fixed regimen, but detailed metrics on infusion completion not reported.\n- **Outcome assessment:** Primary endpoint objective (all-cause mortality). Cause-specific and vascular outcomes susceptible to misclassification across heterogeneous settings.\n\n**Verdict:** Strong overall for the primary endpoint; main residual uncertainty in secondary safety and cause-specific outcomes due to variable diagnostic practices."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Very broad international trauma population (274 hospitals, 40 countries), pragmatic inclusion criteria. Predominantly young (mean ~35 years), mostly blunt trauma.\n- **Applicability / setting:** Generalisability strongest where TXA can be delivered early (prehospital or early ED). Caution in systems with different diagnostic/resuscitation infrastructure, and in late presenters.\n\n**Verdict:** High generalisability for early TXA use in adult trauma with suspected haemorrhage, with caution in late administration and across systems with disparate diagnostic capabilities."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Extremely large sample size (20,211).\n- International multicentre pragmatism.\n- Concealed randomisation and robust double-blinding.\n- Objective primary endpoint (all-cause mortality).\n- Clinically meaningful mortality reduction.\n- Low-cost, scalable intervention with clear dosing regimen.\n\n**Limitations**\n- Secondary safety outcomes dependent on variable ascertainment.\n- Cause-of-death classification vulnerable to misclassification.\n- Incomplete clarity on infusion completion/adherence.\n- Transfusion and procedural outcomes are crude proxies for bleeding control.\n- Enrolment window up to 8 hours raises concerns about late administration."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "TXA reduced all-cause mortality and death due to bleeding without a clear signal of excess vascular occlusive events, supporting early TXA use in adult trauma with suspected haemorrhage."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Transfusion paradox:** Mortality benefit occurred with little difference in transfusion or surgery, challenging simplistic mechanism and measurement.\n- **Time-to-treatment dependence:** Subsequent analysis showed greatest benefit ≤1 hour (RR 0.68) and possible harm >3 hours (RR 1.44), driving current 'as early as possible, within 3 hours' guidance.\n- **Thromboembolism ascertainment:** Low event rates and reliance on clinical diagnosis raised concerns about under-detection of non-fatal VTE; subsequent syntheses generally support no excess of vascular occlusion, but diagnostic heterogeneity remains.\n- **Patient selection and fibrinolysis phenotypes:** Trauma-associated fibrinolysis is heterogeneous; observational work reported potential harm in patients with 'physiologic' fibrinolysis, prompting interest in viscoelastic-guided TXA use.\n- **Prehospital RCTs in advanced systems:** STAAMP and PATCH tested earlier delivery and different endpoints, contributing to ongoing debate about best candidates, dosing, and what constitutes clinically meaningful benefit.\n- **Guideline incorporation:** Major trauma guidelines support early TXA (<1 h, no later than 3 h) as part of haemorrhage management, while acknowledging ongoing uncertainty about prehospital selection and dosing."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal patient selection in advanced trauma systems (e.g., viscoelastic-guided TXA).\n- Dosing strategy (bolus-only vs infusion, repeated dosing).\n- Long-term functional outcomes beyond 28 days.\n- Generalizability to paediatric trauma and non-haemorrhagic trauma."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "verdict.result",
+        "condensed": "Positive",
+        "esbicm": "Neutral"
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "20554319",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

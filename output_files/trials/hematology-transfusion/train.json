@@ -1,0 +1,660 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "train",
+  "acronym": "TRAIN",
+  "title": "Restrictive vs Liberal Transfusion Strategy in Patients With Acute Brain Injury",
+  "year": 2024,
+  "citation": {
+    "text": "Taccone FS, Rynkowski Bittencourt C, Møller K, et al; TRAIN Study Group. Restrictive vs Liberal Transfusion Strategy in Patients With Acute Brain Injury: The TRAIN Randomized Clinical Trial. JAMA. 2024;332(19):1623-1633",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2024.20424",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "Blood Product Transfusion",
+    "tags": [
+      "transfusion",
+      "red blood cell",
+      "acute brain injury",
+      "traumatic brain injury",
+      "subarachnoid haemorrhage",
+      "intracerebral haemorrhage",
+      "haemoglobin threshold",
+      "neurocritical care"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Haematology"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/TRAIN"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 850,
+    "evidence_level": "High-quality RCT",
+    "setting": "72 ICUs across 22 countries; academic 57/72 (79.2%), non-academic 15/72 (20.8%); participants from high-income and low-/middle-income countries (low-/middle-income 229/827 [27.7%]).",
+    "follow_up": "180 days for primary outcome; key secondary outcomes and adverse events assessed to day 28 (or ICU/hospital discharge)."
+  },
+  "pico": {
+    "population": "Adults (18-80 years) with acute brain injury (TBI, SAH, ICH), GCS ≤13, Hb ≤9 g/dL, within 10 days of injury, expected ICU stay ≥72h and survival ≥24h",
+    "intervention": "Liberal transfusion strategy: transfuse RBCs if Hb <9 g/dL, target Hb ≥9 g/dL for up to 28 days or ICU discharge/death",
+    "comparison": "Restrictive transfusion strategy: transfuse RBCs if Hb <7 g/dL, target Hb ≥7 g/dL",
+    "outcome": "Unfavourable neurological outcome at 180 days (GOS-E 1-5)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Liberal transfusion",
+      "detail": "Liberal transfusion strategy: transfuse RBCs if Hb <9 g/dL, target Hb ≥9 g/dL for up to 28 days or ICU discharge/death",
+      "n": 393
+    },
+    {
+      "id": "b",
+      "label": "Restrictive transfusion",
+      "detail": "Restrictive transfusion strategy: transfuse RBCs if Hb <7 g/dL, target Hb ≥7 g/dL",
+      "n": 413
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In anaemic ICU patients with acute brain injury, a liberal transfusion threshold (Hb <9 g/dL) reduced unfavourable 180-day neurological outcome compared with a restrictive threshold (Hb <7 g/dL) (62.6% vs 72.6%; aRR 0.86; P=0.002).",
+    "bottom_line": "A liberal transfusion threshold (Hb <9 g/dL) should be considered for anaemic ICU patients with acute brain injury to improve long-term neurological outcomes, challenging routine restrictive thresholds in neurocritical care.",
+    "applies_to": "Adult ICU patients with moderate-to-severe acute brain injury (TBI, SAH, ICH) and Hb ≤9 g/dL, without active bleeding or imminent surgery requiring transfusion.",
+    "does_not_mean": [
+      "Does not mean all neuro-ICU patients should receive liberal transfusions; benefit was shown in anaemic patients, and open-label design may have influenced outcomes. Also does not imply liberal transfusion reduces mortality."
+    ],
+    "caveats": [
+      "Increased blood product utilisation (86.9% vs 40.2% transfused) requires assessment of local blood availability and stewardship.",
+      "Open-label nature means co-interventions may have contributed; consider integrating with other neuro-specific RCTs like HEMOTION.",
+      "Benefit was in neurological outcome, not mortality; shared decision-making with families about goals of care is important."
+    ],
+    "takeaway": "In anaemic acute brain injury patients, a liberal transfusion strategy (Hb <9 g/dL) improves 180-day neurological outcome compared with restrictive (Hb <7 g/dL), challenging routine restrictive thresholds in neurocritical care.",
+    "authors_conclusion": "In anaemic ICU patients with acute brain injury, a liberal transfusion strategy (Hb <9 g/dL) improved 180-day neurological outcome compared with a restrictive strategy (Hb <7 g/dL), with a lower rate of cerebral ischaemia and no clear increase in major transfusion-related complications."
+  },
+  "outcomes": [
+    {
+      "name": "Unfavourable neurological outcome at 180 days (GOS-E 1-5)",
+      "role": "primary",
+      "a": {
+        "events": 246,
+        "total": 393,
+        "text": "246/393 (62.6%)",
+        "pct": 62.6
+      },
+      "b": {
+        "events": 300,
+        "total": 413,
+        "text": "300/413 (72.6%)",
+        "pct": 72.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.86,
+        "ci": [
+          0.79,
+          0.94
+        ],
+        "p": "0.002",
+        "text": "aRR 0.86 0.79 to 0.94"
+      },
+      "note": "Primary outcome; modified intention-to-treat; adjusted analysis",
+      "plot": {
+        "measure": "RR",
+        "value": 0.862,
+        "ci": [
+          0.782,
+          0.949
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "GOS-E ordinal shift analysis at 180 days",
+      "role": "secondary",
+      "a": {
+        "text": "n=393"
+      },
+      "b": {
+        "text": "n=413"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.37,
+        "ci": [
+          1.07,
+          1.75
+        ],
+        "p": "0.01",
+        "text": "aOR 1.37 1.07 to 1.75"
+      },
+      "note": "Higher odds of better functional outcome with liberal strategy",
+      "plot": {
+        "measure": "OR",
+        "value": 1.37,
+        "ci": [
+          1.07,
+          1.75
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "All-cause mortality at 28 days",
+      "role": "secondary",
+      "a": {
+        "events": 82,
+        "total": 397,
+        "text": "82/397 (20.7%)",
+        "pct": 20.7
+      },
+      "b": {
+        "events": 94,
+        "total": 418,
+        "text": "94/418 (22.5%)",
+        "pct": 22.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.95,
+        "ci": [
+          0.74,
+          1.22
+        ],
+        "p": "",
+        "text": "RR 0.95 0.74 to 1.22"
+      },
+      "note": "No clear mortality difference",
+      "plot": {
+        "measure": "RR",
+        "value": 0.918,
+        "ci": [
+          0.707,
+          1.194
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Composite death or any organ failure at 28 days",
+      "role": "secondary",
+      "a": {
+        "events": 318,
+        "total": 397,
+        "text": "318/397 (80.1%)",
+        "pct": 80.1
+      },
+      "b": {
+        "events": 328,
+        "total": 419,
+        "text": "328/419 (78.3%)",
+        "pct": 78.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.97,
+          1.1
+        ],
+        "p": "",
+        "text": "RR 1.03 0.97 to 1.10"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.023,
+        "ci": [
+          0.954,
+          1.098
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any organ failure at 28 days",
+      "role": "secondary",
+      "a": {
+        "events": 236,
+        "total": 397,
+        "text": "236/397 (59.4%)",
+        "pct": 59.4
+      },
+      "b": {
+        "events": 241,
+        "total": 423,
+        "text": "241/423 (57.0%)",
+        "pct": 57.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.96,
+          1.1
+        ],
+        "p": "",
+        "text": "RR 1.03 0.96 to 1.10"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.043,
+        "ci": [
+          0.929,
+          1.172
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 14.9"
+      },
+      "b": {
+        "text": "Mean 16.1"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.19,
+        "ci": [
+          -3.34,
+          0.97
+        ],
+        "p": "",
+        "text": "Mean difference -1.19 -3.34 to 0.97"
+      },
+      "note": "Direction favours liberal strategy; CI crosses 0",
+      "plot": null
+    },
+    {
+      "name": "Hospital length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 26.4"
+      },
+      "b": {
+        "text": "Mean 29.9"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -3.5,
+        "ci": [
+          -8.62,
+          1.62
+        ],
+        "p": "",
+        "text": "Mean difference -3.50 -8.62 to 1.62"
+      },
+      "note": "Direction favours liberal strategy; CI crosses 0",
+      "plot": null
+    },
+    {
+      "name": "Any RBC transfusion after randomisation",
+      "role": "secondary",
+      "a": {
+        "events": 345,
+        "total": 397,
+        "text": "345/397 (86.9%)",
+        "pct": 86.9
+      },
+      "b": {
+        "events": 170,
+        "total": 423,
+        "text": "170/423 (40.2%)",
+        "pct": 40.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": "N/A"
+      },
+      "note": "Large separation in exposure; total transfusion episodes 910 vs 373",
+      "plot": {
+        "measure": "RR",
+        "value": 2.162,
+        "ci": [
+          1.913,
+          2.444
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "RBC units per participant (post-randomisation)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 2 (IQR 1-3)"
+      },
+      "b": {
+        "text": "Median 0 (IQR 0-1)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 1.0,
+        "ci": [
+          0.87,
+          1.12
+        ],
+        "p": "",
+        "text": "Mean difference 1.0 0.87 to 1.12"
+      },
+      "note": "Protocol successfully increased transfusion intensity",
+      "plot": null
+    },
+    {
+      "name": "Cerebral ischaemia (serious adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 35,
+        "total": 397,
+        "text": "35/397 (8.8%)",
+        "pct": 8.8
+      },
+      "b": {
+        "events": 57,
+        "total": 423,
+        "text": "57/423 (13.5%)",
+        "pct": 13.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.65,
+        "ci": [
+          0.44,
+          0.97
+        ],
+        "p": "",
+        "text": "RR 0.65 0.44 to 0.97"
+      },
+      "note": "Lower frequency with liberal strategy",
+      "plot": {
+        "measure": "RR",
+        "value": 0.654,
+        "ci": [
+          0.439,
+          0.974
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Venous thromboembolism (serious adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 19,
+        "total": 397,
+        "text": "19/397 (4.8%)",
+        "pct": 4.8
+      },
+      "b": {
+        "events": 17,
+        "total": 423,
+        "text": "17/423 (4.0%)",
+        "pct": 4.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.19,
+        "ci": [
+          0.63,
+          2.25
+        ],
+        "p": "",
+        "text": "RR 1.19 0.63 to 2.25"
+      },
+      "note": "No clear increase with liberal strategy",
+      "plot": {
+        "measure": "RR",
+        "value": 1.191,
+        "ci": [
+          0.628,
+          2.258
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Acute respiratory distress syndrome (serious adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 29,
+        "total": 397,
+        "text": "29/397 (7.3%)",
+        "pct": 7.3
+      },
+      "b": {
+        "events": 36,
+        "total": 423,
+        "text": "36/423 (8.5%)",
+        "pct": 8.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.86,
+        "ci": [
+          0.54,
+          1.36
+        ],
+        "p": "",
+        "text": "RR 0.86 0.54 to 1.36"
+      },
+      "note": "No clear increase with liberal strategy",
+      "plot": {
+        "measure": "RR",
+        "value": 0.858,
+        "ci": [
+          0.537,
+          1.373
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Transfusion-related acute lung injury",
+      "role": "secondary",
+      "a": {
+        "events": 0,
+        "total": 397,
+        "text": "0/397 (0.0%)",
+        "pct": 0.0
+      },
+      "b": {
+        "events": 2,
+        "total": 423,
+        "text": "2/423 (0.5%)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.21,
+        "ci": [
+          0.01,
+          4.31
+        ],
+        "p": "",
+        "text": "RR 0.21 0.01 to 4.31"
+      },
+      "note": "Rare events; imprecise estimate",
+      "plot": {
+        "measure": "RR",
+        "value": 0.21,
+        "ci": [
+          0.01,
+          4.31
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Transfusion-associated circulatory overload",
+      "role": "secondary",
+      "a": {
+        "events": 2,
+        "total": 397,
+        "text": "2/397 (0.5%)",
+        "pct": 0.5
+      },
+      "b": {
+        "events": 2,
+        "total": 423,
+        "text": "2/423 (0.5%)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.02,
+        "ci": [
+          0.15,
+          7.53
+        ],
+        "p": "",
+        "text": "RR 1.02 0.15 to 7.53"
+      },
+      "note": "Rare events; no clear difference",
+      "plot": {
+        "measure": "RR",
+        "value": 1.065,
+        "ci": [
+          0.151,
+          7.528
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "TRAIN is a large, well-conducted RCT with strong protocol separation and blinded primary outcome assessment, demonstrating improved neurological outcomes with liberal transfusion in anaemic acute brain injury patients. Open-label design and post-randomisation exclusions introduce some risk of bias, but overall confidence in the primary result is moderate-to-high.",
+    "internal_validity": "Overall, internal validity is moderate-to-strong given central randomisation, strong protocol separation, and blinded primary outcome assessment; main threats are open-label care (performance/ascertainment bias) and exclusion of post-randomisation consent withdrawals.",
+    "external_validity": "External validity is good for adult ICU patients with moderate-to-severe acute brain injury and Hb ≤9 g/dL, but limited outside this anaemic neuro-ICU population and in settings where increased blood utilisation is not feasible.",
+    "strengths": [
+      "Large, international, pragmatic neuro-ICU RCT addressing high-impact decision with equipoise.",
+      "Substantial protocol separation in transfusion exposure (86.9% vs 40.2% transfused; median 2 vs 0 units).",
+      "Patient-centred primary endpoint at 180 days with blinded assessment.",
+      "Consistent direction of effect across ordinal shift and sensitivity analyses."
+    ],
+    "limitations": [
+      "Open-label design permits co-intervention bias and differential ascertainment of adverse events.",
+      "Modified ITT excluded 30 post-randomisation consent withdrawals; potential for bias if differential.",
+      "Heterogeneous brain injury syndromes limit syndrome-specific inference.",
+      "Eligibility restricted to anaemic patients with anticipated ICU stay ≥72h, limiting generalisability to less severe patients."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "HEMOTION",
+        "relation": "Large TBI-specific RCT comparing liberal (Hb <10 g/dL) vs restrictive (Hb <7 g/dL); did not show significant reduction in unfavourable 6-month outcome, contrasting with TRAIN's positive result and suggesting potential heterogeneity or threshold-dependent effects.",
+        "id": "hemotion"
+      }
+    ],
+    "unresolved": [
+      "Optimal Hb threshold for different brain injury subtypes (TBI vs SAH vs ICH) remains uncertain.",
+      "Whether a threshold of 9 g/dL is superior to 10 g/dL or 8 g/dL is unknown.",
+      "Role of liberal transfusion in non-anaemic or less severe brain injury patients is unclear.",
+      "Long-term functional outcomes beyond 180 days and cost-effectiveness need further study.",
+      "Interaction with other neuroprotective strategies and co-interventions requires exploration."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=850",
+      "Primary outcome: 62.6% vs 72.6% (aRR 0.86, 95% CI 0.79-0.94, P=0.002)",
+      "28-day mortality: 20.7% vs 22.5% (RR 0.95, 95% CI 0.74-1.22)",
+      "Cerebral ischaemia: 8.8% vs 13.5% (RR 0.65, 95% CI 0.44-0.97)"
+    ],
+    "takeaway": "In anaemic acute brain injury patients, a liberal transfusion strategy (Hb <9 g/dL) improves 180-day neurological outcome compared with restrictive (Hb <7 g/dL), challenging routine restrictive thresholds in neurocritical care."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Anaemia is common in neuro-ICU; general ICU evidence supports restrictive triggers (~7-8 g/dL), but neurocritical care patients were under-represented in foundational trials, and clinicians worry about secondary cerebral ischaemia.\n\n**Gap.** Optimal transfusion thresholds for acute brain injury patients were uncertain due to lack of high-quality neuro-specific RCTs.\n\n**Hypothesis.** A liberal transfusion threshold (Hb <9 g/dL) would improve 180-day neurological outcome compared with a restrictive threshold (Hb <7 g/dL)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, international, multicentre, randomised, open-label, parallel-group superiority trial with blinded assessment of 180-day functional outcome; 1:1 allocation; stratified by centre, acute brain injury type, and GCS (3-5, 6-9, 10-13) with variable block sizes (4,6,8). Primary analysis used modified intention-to-treat (excluding post-randomisation consent withdrawals) with adjusted risk ratios.\n\n**Setting:** 72 ICUs across 22 countries; academic 57/72 (79.2%), non-academic 15/72 (20.8%); participants from high-income and low-/middle-income countries (low-/middle-income 229/827 [27.7%]).\n\n**Inclusion**\n- Age 18-80 years\n- Acute brain injury (TBI, SAH, ICH)\n- GCS ≤13\n- Hb ≤9 g/dL\n- Randomisation within 10 days of injury\n- ICU physician anticipated ICU stay ≥72 hours and survival ≥24 hours\n\n**Exclusion**\n- Other acute neurological diagnoses (post-anoxic coma, ischaemic stroke, status epilepticus without underlying brain injury, CNS infections)\n- Major pre-existing neurological disability\n- ICH from AVM or tumour\n- Inability/refusal to receive blood products\n- Active/uncontrolled bleeding or imminent surgery requiring transfusion\n- GCS 3 with bilaterally fixed dilated pupils\n- Brain death/imminent death\n- Pregnancy\n- Clinical requirement to correct anaemia with target Hb >9 g/dL\n- Limitation of life-sustaining treatment at enrolment\n- History of alloimmunisation limiting RBC availability\n\n**Intervention:** Liberal transfusion strategy: transfuse RBCs whenever Hb <9 g/dL, aiming to maintain Hb ≥9 g/dL. Strategy applied for up to 28 days after randomisation, or until ICU discharge/death. RBC product type and transfusion delivery followed local standards; co-interventions at clinician discretion.\n\n**Comparison:** Restrictive transfusion strategy: transfuse RBCs whenever Hb <7 g/dL, aiming to maintain Hb ≥7 g/dL. Same exposure window. Permitted transfusion outside thresholds for clear clinical indications (e.g., uncontrolled bleeding) at clinician discretion.\n\n**Blinding:** Treating teams not blinded; 180-day neurological outcome assessment performed by trained assessors blinded to group assignment.\n\n**Sample size & power:** 794 patients required to detect 11% absolute reduction in unfavourable neurological outcome (from 50% to 39%) with 85% power at two-sided 5% significance level; ultimately randomised 850 patients. A single interim analysis after 300 patients did not lead to early stopping.\n\n**Primary outcome:** Unfavourable neurological outcome at 180 days (GOS-E 1-5)\n\n**Secondary outcomes**\n- GOS-E ordinal shift analysis at 180 days\n- All-cause mortality at 28 days\n- Composite death or any organ failure at 28 days\n- Any organ failure at 28 days\n- ICU length of stay\n- Hospital length of stay\n- Any RBC transfusion after randomisation\n- RBC units per participant\n- Cerebral ischaemia (serious adverse event)\n- Venous thromboembolism (serious adverse event)\n- Acute respiratory distress syndrome (serious adverse event)\n- Transfusion-related acute lung injury\n- Transfusion-associated circulatory overload\n\n**Follow-up:** 180 days for primary outcome; key secondary outcomes and adverse events assessed to day 28 (or ICU/hospital discharge)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Liberal strategy reduced unfavourable 180-day neurological outcome (62.6% vs 72.6%; aRR 0.86, 95% CI 0.79-0.94, P=0.002).\n- Substantial protocol separation: 86.9% vs 40.2% transfused; median 2 vs 0 RBC units.\n- Cerebral ischaemia less frequent with liberal strategy (8.8% vs 13.5%; RR 0.65, 95% CI 0.44-0.97).\n- No significant subgroup interactions; consistent benefit across TBI, SAH, ICH."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Traumatic brain injury | Not reported | Not reported | RR | 0.87 | 0.76 to 1.00 | 0.98 |\n| Subarachnoid haemorrhage | Not reported | Not reported | RR | 0.87 | 0.72 to 1.04 | 0.98 |\n| Intracerebral haemorrhage | Not reported | Not reported | RR | 0.85 | 0.71 to 1.01 | 0.98 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Cerebral ischaemia (SAE): 8.8% vs 13.5% (RR 0.65, 95% CI 0.44-0.97)\n- Venous thromboembolism (SAE): 4.8% vs 4.0% (RR 1.19, 95% CI 0.63-2.25)\n- Acute respiratory distress syndrome (SAE): 7.3% vs 8.5% (RR 0.86, 95% CI 0.54-1.36)\n- Transfusion-related acute lung injury: 0% vs 0.5% (RR 0.21, 95% CI 0.01-4.31)\n- Transfusion-associated circulatory overload: 0.5% vs 0.5% (RR 1.02, 95% CI 0.15-7.53)\n- No clear increase in major transfusion-related complications with liberal strategy."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised computer randomisation with stratification (centre, diagnosis, GCS) and variable block sizes; allocation concealment supported.\n- **Blinding / performance bias:** Open-label transfusion strategy; treating teams unblinded, permitting co-intervention bias; primary outcome assessment blinded, reducing detection bias for primary endpoint but not for clinician-diagnosed adverse events like cerebral ischaemia.\n- **Attrition / ITT vs per-protocol:** 850 randomised; 30 withdrew consent post-randomisation (11 liberal, 19 restrictive) and excluded from modified ITT; primary outcome available for 806/820 (393/397 liberal, 413/423 restrictive); 14 missing primary outcomes.\n- **Protocol adherence / crossover:** Protocol violations low and similar (~5% in each arm); substantial separation in transfusion exposure (86.9% vs 40.2% transfused).\n- **Baseline balance:** Groups broadly similar: median Hb 8.5 g/dL in both, median GCS 6 in both; TBI 58-61%, SAH 22-25%, ICH 17-18%.\n\n**Verdict:** Overall, internal validity is moderate-to-strong given central randomisation, strong protocol separation, and blinded primary outcome assessment; main threats are open-label care (performance/ascertainment bias) and exclusion of post-randomisation consent withdrawals."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad international enrolment (72 sites, 22 countries) supports generalisability; however, eligibility required Hb ≤9 g/dL and anticipated ICU stay ≥72h, selecting anaemic, sicker subset. Excluded other neurological diagnoses (post-anoxic coma, ischaemic stroke), active bleeding, limitations of life-sustaining treatment.\n- **Applicability / setting:** Findings apply to TBI, SAH, ICH in ICU; extrapolation to other neuro-ICU diagnoses uncertain. Implementation feasible where blood bank support exists, but increased transfusion utilisation may challenge resource-limited settings.\n\n**Verdict:** External validity is good for adult ICU patients with moderate-to-severe acute brain injury and Hb ≤9 g/dL, but limited outside this anaemic neuro-ICU population and in settings where increased blood utilisation is not feasible."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, international, pragmatic neuro-ICU RCT addressing high-impact decision with equipoise.\n- Substantial protocol separation in transfusion exposure (86.9% vs 40.2% transfused; median 2 vs 0 units).\n- Patient-centred primary endpoint at 180 days with blinded assessment.\n- Consistent direction of effect across ordinal shift and sensitivity analyses.\n\n**Limitations**\n- Open-label design permits co-intervention bias and differential ascertainment of adverse events.\n- Modified ITT excluded 30 post-randomisation consent withdrawals; potential for bias if differential.\n- Heterogeneous brain injury syndromes limit syndrome-specific inference.\n- Eligibility restricted to anaemic patients with anticipated ICU stay ≥72h, limiting generalisability to less severe patients."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In anaemic ICU patients with acute brain injury, a liberal transfusion strategy (Hb <9 g/dL) improved 180-day neurological outcome compared with a restrictive strategy (Hb <7 g/dL), with a lower rate of cerebral ischaemia and no clear increase in major transfusion-related complications."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Protocol evolution and power assumptions:** The trial protocol was amended during the trial, with revised sample size assumptions; while prespecified safeguards were in place, optimistic effect-size assumptions in the final power calculation raise concerns about potential overestimation of benefit.\n- **Open-label bias:** Unblinded transfusion strategy could influence clinician behaviour (neuro-monitoring, imaging, treatment limitation decisions), potentially contributing to between-group differences beyond the transfusion itself; blinded 180-day outcome assessment reduces but does not eliminate this threat.\n- **Outcome dichotomisation:** Dichotomising GOS-E at 1-5 vs 6-8 may discard information; however, ordinal shift analysis and sensitivity analysis using GOS-E 1-4 remained supportive, strengthening robustness.\n- **Comparison with HEMOTION:** In the HEMOTION trial (TBI-specific), a more liberal threshold (Hb <10 g/dL) did not significantly reduce unfavourable 6-month outcome vs restrictive (Hb <7 g/dL), highlighting residual uncertainty about effect magnitude and potential heterogeneity across injury types and thresholds.\n- **Meta-analytic context:** Prior systematic reviews emphasised low certainty and heterogeneity in brain-injury transfusion literature; TRAIN provides high-quality evidence that will update meta-analyses and guidelines, but integration with other large RCTs is needed to assess net benefit and subgroup effects."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal Hb threshold for different brain injury subtypes (TBI vs SAH vs ICH) remains uncertain.\n- Whether a threshold of 9 g/dL is superior to 10 g/dL or 8 g/dL is unknown.\n- Role of liberal transfusion in non-anaemic or less severe brain injury patients is unclear.\n- Long-term functional outcomes beyond 180 days and cost-effectiveness need further study.\n- Interaction with other neuroprotective strategies and co-interventions requires exploration."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "39382241",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

@@ -1,0 +1,514 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "halt-it",
+  "acronym": "HALT-IT",
+  "title": "Tranexamic acid in acute gastrointestinal bleeding",
+  "year": 2020,
+  "citation": {
+    "text": "Roberts I, Shakur-Still H, Afolabi A, et al; HALT-IT Trial Collaborators. Effects of a high-dose 24-h infusion of tranexamic acid on death and thromboembolic events in patients with acute gastrointestinal bleeding (HALT-IT): an international randomised, double-blind, placebo-controlled trial. Lancet. 2020;395(10241):1927-1936.",
+    "journal": "Lancet",
+    "first_author": "The HALT-IT Trial Collaborators",
+    "doi": "10.1016/s0140-6736(20)30848-5",
+    "registration": "",
+    "funding": "UK National Institute for Health Research Health Technology Assessment programme."
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Gastrointestinal Bleeding",
+    "tags": [
+      "tranexamic acid",
+      "gastrointestinal bleeding",
+      "variceal bleeding",
+      "fibrinolysis",
+      "thromboembolism",
+      "seizure"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Trauma, Hemorrhage, Coagulopathy & VTE",
+        "Hemorrhage Control & Resuscitation"
+      ],
+      "condensed": [
+        "Gastrointestinal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "halt-it",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Gastrointestinal/HALT-IT"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, pragmatic, superiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "pragmatic",
+      "placebo-controlled"
+    ],
+    "n": 12009,
+    "evidence_level": "High-quality RCT",
+    "setting": "164 hospitals across 15 countries (UK, Pakistan, Nigeria, Egypt, Malaysia, Georgia, Romania, Nepal, Sudan, Saudi Arabia, Spain, Ireland, Albania, Papua New Guinea, Australia), including emergency and inpatient settings.",
+    "follow_up": "Until death, discharge from randomising hospital, or 28 days after randomisation (whichever occurred first)."
+  },
+  "pico": {
+    "population": "Adults (≥16–18 years) with clinically significant acute upper or lower gastrointestinal bleeding where the treating clinician was substantially uncertain about the need for tranexamic acid.",
+    "intervention": "IV tranexamic acid: 1 g loading dose over 10 minutes, then 3 g continuous infusion over 24 hours (total 4 g).",
+    "comparison": "Matching placebo (IV saline) via identical loading and maintenance infusion protocol.",
+    "outcome": "Death due to bleeding within 5 days (modified intention-to-treat)"
+  },
+  "pico_question": "In adult patients with significant acute gastrointestinal (GI) bleeding (Population), does treatment with tranexamic acid (TXA) (Intervention) compared to placebo (Comparison) reduce death due to bleeding within 5 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Tranexamic acid",
+      "detail": "IV tranexamic acid: 1 g loading dose over 10 minutes, then 3 g continuous infusion over 24 hours (total 4 g).",
+      "n": 5956
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebo (IV saline) via identical loading and maintenance infusion protocol.",
+      "n": 5981
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In acute gastrointestinal bleeding, high-dose tranexamic acid did not reduce death due to bleeding or overall mortality and increased venous thromboembolism and seizures.",
+    "bottom_line": "Routine use of high‑dose 24‑hour tranexamic acid for acute gastrointestinal bleeding is not recommended; no benefit and clear harms.",
+    "applies_to": "Adults with clinically significant acute upper or lower GI bleeding, including suspected variceal bleeding, presenting in diverse healthcare settings.",
+    "does_not_mean": [
+      "This does not preclude tranexamic acid for other proven indications (trauma, postpartum haemorrhage); it does not test lower‑dose or shorter‑duration regimens."
+    ],
+    "caveats": [
+      "High‑dose regimen contributed to thromboembolic and seizure harms; alternative strategies not evaluated.",
+      "Most patients were treated late (>3 h); early benefit cannot be excluded but was not supported by the ≤3 h subgroup.",
+      "Not applicable to non‑GI bleeding syndromes."
+    ],
+    "takeaway": "In acute GI bleeding, do not use high‑dose 24‑hour tranexamic acid — no mortality benefit and increased thromboembolic and seizure risks.",
+    "authors_conclusion": "Tranexamic acid (4 g over 24 h) did not reduce death due to bleeding or all-cause mortality in acute gastrointestinal bleeding and increased venous thromboembolism and seizures; routine use for this indication is not supported."
+  },
+  "outcomes": [
+    {
+      "name": "Death due to bleeding within 5 days",
+      "role": "primary",
+      "a": {
+        "events": 222,
+        "total": 5956,
+        "text": "222/5956 (3.7%)",
+        "pct": 3.7
+      },
+      "b": {
+        "events": 226,
+        "total": 5981,
+        "text": "226/5981 (3.8%)",
+        "pct": 3.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.99,
+        "ci": [
+          0.82,
+          1.18
+        ],
+        "p": "not reported",
+        "text": "RR 0.99 0.82–1.18"
+      },
+      "note": "Modified ITT population; no signal for benefit",
+      "plot": {
+        "measure": "RR",
+        "value": 0.986,
+        "ci": [
+          0.823,
+          1.183
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death due to bleeding within 24 h",
+      "role": "safety",
+      "a": {
+        "events": 124,
+        "total": 5956,
+        "text": "124/5956 (2.1%)",
+        "pct": 2.1
+      },
+      "b": {
+        "events": 120,
+        "total": 5981,
+        "text": "120/5981 (2.0%)",
+        "pct": 2.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.04,
+        "ci": [
+          0.81,
+          1.33
+        ],
+        "p": "not reported",
+        "text": "RR 1.04 0.81–1.33"
+      },
+      "note": "Early benefit not demonstrated",
+      "plot": {
+        "measure": "RR",
+        "value": 1.038,
+        "ci": [
+          0.809,
+          1.33
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause death within 28 days (in-hospital)",
+      "role": "secondary",
+      "a": {
+        "events": 564,
+        "total": 5956,
+        "text": "564/5956 (9.5%)",
+        "pct": 9.5
+      },
+      "b": {
+        "events": 548,
+        "total": 5981,
+        "text": "548/5981 (9.2%)",
+        "pct": 9.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.92,
+          1.16
+        ],
+        "p": "not reported",
+        "text": "RR 1.03 0.92–1.16"
+      },
+      "note": "No mortality benefit; point estimate favours placebo",
+      "plot": {
+        "measure": "RR",
+        "value": 1.034,
+        "ci": [
+          0.924,
+          1.156
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Rebleeding within 5 days (in-hospital)",
+      "role": "safety",
+      "a": {
+        "events": 287,
+        "total": 5956,
+        "text": "287/5956 (4.8%)",
+        "pct": 4.8
+      },
+      "b": {
+        "events": 315,
+        "total": 5981,
+        "text": "315/5981 (5.3%)",
+        "pct": 5.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.91,
+        "ci": [
+          0.78,
+          1.07
+        ],
+        "p": "not reported",
+        "text": "RR 0.91 0.78–1.07"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.915,
+        "ci": [
+          0.783,
+          1.069
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Rebleeding within 28 days (in-hospital)",
+      "role": "safety",
+      "a": {
+        "events": 410,
+        "total": 5956,
+        "text": "410/5956 (6.8%)",
+        "pct": 6.9
+      },
+      "b": {
+        "events": 448,
+        "total": 5981,
+        "text": "448/5981 (7.5%)",
+        "pct": 7.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.92,
+        "ci": [
+          0.81,
+          1.05
+        ],
+        "p": "not reported",
+        "text": "RR 0.92 0.81–1.05"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.919,
+        "ci": [
+          0.808,
+          1.046
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Therapeutic endoscopy",
+      "role": "secondary",
+      "a": {
+        "events": 2542,
+        "total": 5952,
+        "text": "2542/5952 (42.7%)",
+        "pct": 42.7
+      },
+      "b": {
+        "events": 2658,
+        "total": 5978,
+        "text": "2658/5978 (44.5%)",
+        "pct": 44.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.96,
+        "ci": [
+          0.92,
+          1.0
+        ],
+        "p": "not reported",
+        "text": "RR 0.96 0.92–1.00"
+      },
+      "note": "No meaningful reduction in need for haemostatic intervention",
+      "plot": {
+        "measure": "RR",
+        "value": 0.961,
+        "ci": [
+          0.922,
+          1.001
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Venous thromboembolic event (DVT or PE)",
+      "role": "secondary",
+      "a": {
+        "events": 48,
+        "total": 5952,
+        "text": "48/5952 (0.8%)",
+        "pct": 0.8
+      },
+      "b": {
+        "events": 26,
+        "total": 5977,
+        "text": "26/5977 (0.4%)",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.85,
+        "ci": [
+          1.15,
+          2.98
+        ],
+        "p": "not reported",
+        "text": "RR 1.85 1.15–2.98"
+      },
+      "note": "Safety signal favouring placebo",
+      "plot": {
+        "measure": "RR",
+        "value": 1.854,
+        "ci": [
+          1.152,
+          2.984
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Seizure",
+      "role": "secondary",
+      "a": {
+        "events": 38,
+        "total": 5952,
+        "text": "38/5952 (0.6%)",
+        "pct": 0.6
+      },
+      "b": {
+        "events": 22,
+        "total": 5977,
+        "text": "22/5977 (0.4%)",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.73,
+        "ci": [
+          1.03,
+          2.93
+        ],
+        "p": "not reported",
+        "text": "RR 1.73 1.03–2.93"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.735,
+        "ci": [
+          1.027,
+          2.929
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days in ICU (mean, SD)",
+      "role": "secondary",
+      "a": {
+        "text": "0.4 (1.8)"
+      },
+      "b": {
+        "text": "0.4 (2.0)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.06,
+        "ci": [
+          -0.13,
+          0.01
+        ],
+        "p": "not reported",
+        "text": "Mean difference -0.06 -0.13 to 0.01"
+      },
+      "note": "No signal for ICU resource reduction",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "HALT-IT is a high-quality RCT that definitively shows high-dose 24‑h tranexamic acid confers no mortality benefit in acute gastrointestinal bleeding and increases thromboembolic and seizure risk, with results highly consistent across prespecified subgroups.",
+    "internal_validity": "Overall internal validity appears strong with robust concealment, masking, near-complete follow-up, high adherence, and prespecified analysis; main vulnerabilities are potential misclassification of cause-specific death and uncertainty around bleeding onset/aetiology at enrolment.",
+    "external_validity": "Generalisability is high for typical in-hospital management of significant GI bleeding across diverse systems, but limited for very early presenters and for alternative TXA dosing strategies not tested.",
+    "strengths": [
+      "Very large sample size (12,009 randomised) with near-complete mortality ascertainment.",
+      "International, multicentre pragmatic design across 164 hospitals in 15 countries enhances external validity.",
+      "Double-blind, placebo-controlled methods with robust operational masking and limited unmasking.",
+      "Clinically meaningful safety endpoints (venous thromboembolism and seizures) systematically captured.",
+      "Statistical analysis plan published prior to unblinding, including rationale for amended primary outcome."
+    ],
+    "limitations": [
+      "Treatment frequently given late (only 16% within 3 h of reported onset), limiting assessment of early time-sensitive benefit.",
+      "Primary outcome was cause-specific mortality (death due to bleeding), which may be misclassified despite masking and narrative review, though all-cause mortality also showed no benefit.",
+      "Pragmatic enrolment before definitive endoscopic diagnosis introduces uncertainty in aetiology and site for subgroup analyses.",
+      "Modified intention-to-treat excluded a small number of patients (no-dose/outcome missing), slightly deviating from pure ITT.",
+      "High-dose prolonged infusion may not reflect all local practices and may have contributed to seizure risk."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Does early (<3 h) TXA provide any benefit in GI bleeding with a different risk profile?",
+      "Would lower‑dose or shorter‑duration TXA have a more favourable risk–benefit ratio?",
+      "Does TXA have a differential effect in variceal vs non‑variceal bleeding, given the exploratory VTE excess signal in liver disease?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n = 12,009",
+      "Primary outcome (death from bleeding ≤5 days): 3.7% TXA vs 3.8% placebo (RR 0.99; 95% CI 0.82–1.18)",
+      "VTE: 0.8% vs 0.4% (RR 1.85; 95% CI 1.15–2.98)",
+      "Seizures: 0.6% vs 0.4% (RR 1.73; 95% CI 1.03–2.93)"
+    ],
+    "takeaway": "In acute GI bleeding, do not use high‑dose 24‑hour tranexamic acid — no mortality benefit and increased thromboembolic and seizure risks."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Acute severe gastrointestinal bleeding is common, requires urgent resuscitation, and has substantial mortality. Tranexamic acid reduces bleeding death in trauma and postpartum haemorrhage and decreases surgical bleeding, but prior evidence in GI bleeding came from small, biased trials with inadequate assessment of thromboembolic harms.\n\n**Gap.** No large, bias-resistant RCT had evaluated the benefit–harm balance of tranexamic acid for GI bleeding, especially in patients with cirrhosis or varices where altered haemostasis might increase thrombotic risk.\n\n**Hypothesis.** In addition to usual care, tranexamic acid reduces death due to bleeding from acute gastrointestinal haemorrhage without causing an excess of thromboembolic events or seizures."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** International, multicentre, randomised, double-blind, placebo-controlled, pragmatic superiority trial\n\n**Setting:** 164 hospitals across 15 countries (UK, Pakistan, Nigeria, Egypt, Malaysia, Georgia, Romania, Nepal, Sudan, Saudi Arabia, Spain, Ireland, Albania, Papua New Guinea, Australia), including emergency and inpatient settings.\n\n**Inclusion**\n- Age ≥ the country-specific adult minimum (≥16 or ≥18 years)\n- Clinically significant acute upper or lower GI bleeding defined by hypotension, tachycardia, signs of shock, or likely need for transfusion/urgent endoscopy/surgery\n- Clinician substantial uncertainty about the need for tranexamic acid\n\n**Exclusion**\n- Tranexamic acid administered prior to randomisation (protocol violation)\n- Age below country-specific minimum\n- Other unspecified exclusions\n\n**Intervention:** IV tranexamic acid: 1 g loading dose in 100 mL 0.9% saline over 10 minutes, followed by 3 g in 1 L isotonic solution at 125 mg/h for 24 hours (total 4 g).\n\n**Comparison:** Matching IV 0.9% saline placebo using identical loading and maintenance infusion procedures and masking.\n\n**Blinding:** Double-blind with identical treatment packs and labelling; clinicians, patients, and outcome assessors masked. Unmasking occurred in 28 patients (13 tranexamic acid, 15 placebo), mainly for clinical reasons.\n\n**Sample size & power:** Planned 12,000 patients provided ~85% power (two-sided α=0.05) to detect a 25% relative reduction in death due to bleeding within 5 days from 4% to 3%. Final enrolment: 12,009 randomised.\n\n**Primary outcome:** Death due to bleeding within 5 days (analysed in the modified intention-to-treat population: patients who received at least one dose and had death outcome data).\n\n**Secondary outcomes**\n- Death due to bleeding within 24 hours\n- All-cause death within 28 days (in-hospital)\n- Rebleeding within 5 days (in-hospital)\n- Rebleeding within 28 days (in-hospital)\n- Need for therapeutic endoscopy\n- Venous thromboembolic events (deep vein thrombosis or pulmonary embolism)\n- Seizures\n- Days in ICU\n\n**Follow-up:** Until death, discharge from randomising hospital, or 28 days after randomisation (whichever occurred first)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No reduction in death due to bleeding within 5 days (RR 0.99; 95% CI 0.82–1.18) despite adequate power.\n- All-cause mortality at 28 days similar: 9.5% TXA vs 9.2% placebo (RR 1.03; 95% CI 0.92–1.16).\n- Significantly more venous thromboembolic events (0.8% vs 0.4%; RR 1.85; 95% CI 1.15–2.98) and seizures (0.6% vs 0.4%; RR 1.73; 95% CI 1.03–2.93).\n- No meaningful reductions in rebleeding or need for therapeutic endoscopy."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Time to treatment ≤3 h | not reported | not reported | RR | 1.10 | 0.75–1.61 | 0.53 |\n| Bleeding site: lower GI | not reported | not reported | RR | 1.61 | 0.59–4.40 | 0.34 |\n| Suspected variceal/liver disease | not reported | not reported | RR | 1.01 | 0.81–1.24 | 0.94 |\n| Pre-endoscopy Rockall score | not reported | not reported | RR |  |  | 0.32 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Venous thromboembolic events: 0.8% TXA vs 0.4% placebo; RR 1.85 (95% CI 1.15–2.98).\n- Seizures: 0.6% TXA vs 0.4% placebo; RR 1.73 (95% CI 1.03–2.93).\n- No other notable safety differences were reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Independent randomisation (Sealed Envelope) with sequentially numbered, identical treatment packs; allocation concealment robust with 'lowest numbered pack' selection, minimising selection bias.\n- **Blinding / performance bias:** Double-blind design with identical packs and labelling. Unmasking uncommon (28 patients; 13 TXA, 15 placebo) and generally for clinical reasons. Blinding reduces differential co-intervention and ascertainment bias.\n- **Attrition / ITT vs per-protocol:** Primary analysis modified intention-to-treat: excluded 52 patients who received neither dose and 3 without death outcome data. Near-complete ascertainment of mortality; missing outcome minimal (3 in TXA group).\n- **Protocol adherence / crossover:** High adherence: 99.5% received loading dose; 91.5% maintenance dose. Open-label antifibrinolytic use in 105 TXA vs 118 placebo, potentially diluting effect; sensitivity analysis consistent. 14 protocol violations reported.\n- **Baseline balance:** Well balanced: mean age 58 years, 36% female, suspected variceal bleeding 45–46%, time from onset ~21–22 h, haemodynamic parameters similar.\n- **Timing:** Only 16% treated ≤3 h from bleeding onset; late treatment may attenuate any time-sensitive efficacy, though subgroup analysis did not show benefit even in ≤3 h group.\n\n**Verdict:** Overall internal validity appears strong with robust concealment, masking, near-complete follow-up, high adherence, and prespecified analysis; main vulnerabilities are potential misclassification of cause-specific death and uncertainty around bleeding onset/aetiology at enrolment."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Large international cohort across high- and low/middle-income settings; 45% suspected variceal bleeding reflects mixed real-world cause. Clinician-uncertainty entry criterion may have excluded some patient groups.\n- **Applicability / setting:** Results apply directly to the tested high-dose 24-h regimen. Only 16% treated ≤3 h; generalisability to very early presenters is limited. Early subgroup lacked benefit with limited precision.\n- **Resource-limited applicability:** Pragmatic delivery feasible in diverse settings, but thromboembolic adjudication may be less complete where imaging is limited.\n\n**Verdict:** Generalisability is high for typical in-hospital management of significant GI bleeding across diverse systems, but limited for very early presenters and for alternative TXA dosing strategies not tested."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Very large sample size (12,009 randomised) with near-complete mortality ascertainment.\n- International, multicentre pragmatic design across 164 hospitals in 15 countries enhances external validity.\n- Double-blind, placebo-controlled methods with robust operational masking and limited unmasking.\n- Clinically meaningful safety endpoints (venous thromboembolism and seizures) systematically captured.\n- Statistical analysis plan published prior to unblinding, including rationale for amended primary outcome.\n\n**Limitations**\n- Treatment frequently given late (only 16% within 3 h of reported onset), limiting assessment of early time-sensitive benefit.\n- Primary outcome was cause-specific mortality (death due to bleeding), which may be misclassified despite masking and narrative review, though all-cause mortality also showed no benefit.\n- Pragmatic enrolment before definitive endoscopic diagnosis introduces uncertainty in aetiology and site for subgroup analyses.\n- Modified intention-to-treat excluded a small number of patients (no-dose/outcome missing), slightly deviating from pure ITT.\n- High-dose prolonged infusion may not reflect all local practices and may have contributed to seizure risk."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Tranexamic acid (4 g over 24 h) did not reduce death due to bleeding or all-cause mortality in acute gastrointestinal bleeding and increased venous thromboembolism and seizures; routine use for this indication is not supported."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Primary outcome change during the trial:** The trial amended its primary outcome from all‑cause mortality to death due to bleeding within 5 days, with sample size increase. Rationale (predominance of non‑bleeding deaths and TXA’s short half‑life) was pre‑specified in the analysis plan. The accompanying editorial considered this methodologically defensible but emphasised that all‑cause mortality remains the most patient‑relevant endpoint.\n- **Timing of TXA relative to bleeding onset:** Bleeding onset is hard to time in GI haemorrhage; 84% were randomised >3 h after onset, so HALT‑IT primarily tested late TXA. The ≤3 h subgroup did not show benefit, but precision was limited.\n- **Dose and harm profile:** The high‑dose 24‑h infusion produced an unfavourable safety signal (VTE and seizures), strengthening the inference that net clinical benefit is unlikely for this regimen in unselected GI bleeding.\n- **Guideline incorporation:** Subsequent major endoscopy guidance recommends against TXA for nonvariceal upper GI haemorrhage in routine care, reflecting evidence including HALT‑IT.\n- **Position relative to pre‑HALT‑IT evidence:** HALT‑IT effectively rules out the large mortality benefit suggested by earlier small‑trial meta‑analyses and shifts the evidentiary balance towards harm in broad GI bleeding populations."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does early (<3 h) TXA provide any benefit in GI bleeding with a different risk profile?\n- Would lower‑dose or shorter‑duration TXA have a more favourable risk–benefit ratio?\n- Does TXA have a differential effect in variceal vs non‑variceal bleeding, given the exploratory VTE excess signal in liver disease?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "32563378",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

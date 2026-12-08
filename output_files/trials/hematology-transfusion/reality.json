@@ -1,0 +1,532 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "reality",
+  "acronym": "REALITY",
+  "title": "Restrictive vs Liberal Transfusion Strategy in AMI and Anemia",
+  "year": 2021,
+  "citation": {
+    "text": "Ducrocq G, Gonzalez-Juanatey JR, Puymirat E, Lemesle G, Cachanado M, Durand-Zaleski I, et al; REALITY Investigators. Effect of a Restrictive vs Liberal Blood Transfusion Strategy on Major Cardiovascular Events Among Patients With Acute Myocardial Infarction and Anemia: The REALITY Randomized Clinical Trial. JAMA. 2021;325(6):552-560.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2021.0135",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "Blood Product Transfusion",
+    "tags": [
+      "transfusion",
+      "myocardial infarction",
+      "anaemia",
+      "restrictive",
+      "liberal",
+      "RBC transfusion"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Haematology"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/REALITY"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Multicentre, open-label, randomised, non-inferiority trial",
+    "features": [
+      "multicentre",
+      "open-label",
+      "non-inferiority"
+    ],
+    "n": 668,
+    "evidence_level": "High-quality RCT",
+    "setting": "35 hospitals (France and Spain); acute cardiac care/ward; ICU admission occurred in a minority (secondary outcome). Enrolment June 2016–? (dates not fully specified); follow‑up completed by 2020.",
+    "follow_up": "30 days for primary endpoint; longer‑term follow‑up (1‑year MACE) reported separately."
+  },
+  "pico": {
+    "population": "Adults admitted with acute myocardial infarction (STEMI or NSTEMI) and haemoglobin between 7 and 10 g/dL, excluding cardiogenic shock.",
+    "intervention": "Restrictive red‑cell transfusion strategy: transfuse 1 unit packed red cells when haemoglobin ≤8 g/dL; target haemoglobin 8–10 g/dL. Leucoreduced product, single unit at a time with reassessment.",
+    "comparison": "Liberal strategy: transfuse 1 unit packed red cells when haemoglobin ≤10 g/dL; target haemoglobin ≥11 g/dL. Leucoreduced product, single unit at a time with reassessment.",
+    "outcome": "Primary outcome: 30‑day major adverse cardiovascular events (MACE – all‑cause death, recurrent MI, stroke, emergency revascularisation)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Restrictive transfusion",
+      "detail": "Restrictive red‑cell transfusion strategy: transfuse 1 unit packed red cells when haemoglobin ≤8 g/dL; target haemoglobin 8–10 g/dL. Leucoreduced product, single unit at a time with reassessment.",
+      "n": 342
+    },
+    {
+      "id": "b",
+      "label": "Liberal transfusion",
+      "detail": "Liberal strategy: transfuse 1 unit packed red cells when haemoglobin ≤10 g/dL; target haemoglobin ≥11 g/dL. Leucoreduced product, single unit at a time with reassessment.",
+      "n": 324
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In stable AMI patients with anaemia, a restrictive transfusion strategy (trigger ≤8 g/dL) was non-inferior to a liberal strategy (trigger ≤10 g/dL) for 30‑day MACE, while markedly reducing transfusion use.",
+    "bottom_line": "In stable AMI patients with anaemia, a restrictive transfusion strategy reduces transfusion without significantly increasing 30‑day MACE in a non‑inferiority framework, but uncertainty about longer‑term outcomes and high‑risk subgroups persists. Individualise for ongoing ischaemia or heart failure.",
+    "applies_to": "Haemodynamically stable AMI patients (STEMI/NSTEMI) with Hb 7–10 g/dL, without cardiogenic shock or major bleeding.",
+    "does_not_mean": [
+      "This trial does not prove restrictive transfusion is superior or equally safe in all AMI patients; it only shows non‑inferiority within a pre‑specified margin, and later trials (MINT) suggest potential harm."
+    ],
+    "caveats": [
+      "Consider individual risk factors (ongoing ischaemia, heart failure, haemodynamic instability) when choosing threshold",
+      "Be aware that REALITY’s 1‑year follow‑up and MINT trial suggest possible late harm with restrictive strategy",
+      "Current AABB guidelines (conditional, low certainty) recommend a liberal approach in AMI, so practice may not change uniformly"
+    ],
+    "takeaway": "In stable AMI with anaemia, restrictive transfusion saves blood and is non‑inferior for 30‑day MACE, but uncertainty remains from larger trials and guidelines.",
+    "authors_conclusion": "In stable AMI patients with haemoglobin 7–10 g/dL, a restrictive transfusion strategy (trigger ≤8 g/dL) was non‑inferior to a liberal strategy (trigger ≤10 g/dL) for 30‑day MACE, while substantially reducing transfusion exposure."
+  },
+  "outcomes": [
+    {
+      "name": "Primary MACE (as‑randomised, 30 days)",
+      "role": "primary",
+      "a": {
+        "events": 38,
+        "total": 342,
+        "text": "38/342 (11.1%)",
+        "pct": 11.1
+      },
+      "b": {
+        "events": 46,
+        "total": 324,
+        "text": "46/324 (14.2%)",
+        "pct": 14.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.78,
+        "ci": [
+          0.0,
+          1.17
+        ],
+        "p": "0.21 (log‑rank, non‑inferiority)",
+        "text": "RR 0.78 1‑sided 97.5% CI 0.00 to 1.17"
+      },
+      "note": "Risk difference –3.1% (95% CI –8.4 to 2.3); Non‑inferiority margin RR 1.25",
+      "plot": {
+        "measure": "RR",
+        "value": 0.783,
+        "ci": [
+          0.524,
+          1.17
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Primary MACE (as‑treated, 30 days)",
+      "role": "primary",
+      "a": {
+        "events": 36,
+        "total": 327,
+        "text": "36/327 (11.0%)",
+        "pct": 11.0
+      },
+      "b": {
+        "events": 45,
+        "total": 322,
+        "text": "45/322 (14.0%)",
+        "pct": 14.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.79,
+        "ci": [
+          0.0,
+          1.19
+        ],
+        "p": "0.24 (log‑rank)",
+        "text": "RR 0.79 1‑sided 97.5% CI 0.00 to 1.19"
+      },
+      "note": "Risk difference –3.0% (95% CI –8.4 to 2.4)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.788,
+        "ci": [
+          0.523,
+          1.187
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All‑cause death (30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 19,
+        "total": 342,
+        "text": "19/342 (5.6%)",
+        "pct": 5.6
+      },
+      "b": {
+        "events": 25,
+        "total": 324,
+        "text": "25/324 (7.7%)",
+        "pct": 7.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None"
+      },
+      "note": "No formal statistical testing for components",
+      "plot": {
+        "measure": "RR",
+        "value": 0.72,
+        "ci": [
+          0.404,
+          1.282
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Recurrent MI (30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 7,
+        "total": 342,
+        "text": "7/342 (2.1%)",
+        "pct": 2.0
+      },
+      "b": {
+        "events": 10,
+        "total": 324,
+        "text": "10/324 (3.1%)",
+        "pct": 3.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None"
+      },
+      "note": "No formal statistical testing",
+      "plot": {
+        "measure": "RR",
+        "value": 0.663,
+        "ci": [
+          0.255,
+          1.721
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Stroke (30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 2,
+        "total": 342,
+        "text": "2/342 (0.6%)",
+        "pct": 0.6
+      },
+      "b": {
+        "events": 2,
+        "total": 324,
+        "text": "2/324 (0.6%)",
+        "pct": 0.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None"
+      },
+      "note": "No formal statistical testing",
+      "plot": {
+        "measure": "RR",
+        "value": 0.947,
+        "ci": [
+          0.134,
+          6.686
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Emergency revascularisation (30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 5,
+        "total": 342,
+        "text": "5/342 (1.5%)",
+        "pct": 1.5
+      },
+      "b": {
+        "events": 6,
+        "total": 324,
+        "text": "6/324 (1.9%)",
+        "pct": 1.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None"
+      },
+      "note": "No formal statistical testing",
+      "plot": {
+        "measure": "RR",
+        "value": 0.789,
+        "ci": [
+          0.243,
+          2.562
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any red‑cell transfusion during hospitalisation",
+      "role": "secondary",
+      "a": {
+        "events": 122,
+        "total": 342,
+        "text": "122/342 (35.7%)",
+        "pct": 35.7
+      },
+      "b": {
+        "events": 323,
+        "total": 324,
+        "text": "323/324 (99.7%)",
+        "pct": 99.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Total units transfused: 342 vs 758",
+      "plot": {
+        "measure": "RR",
+        "value": 0.358,
+        "ci": [
+          0.31,
+          0.413
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Haemoglobin at discharge (g/dL)",
+      "role": "secondary",
+      "a": {
+        "text": "9.7 ± 1.0"
+      },
+      "b": {
+        "text": "11.1 ± 1.4"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.4,
+        "ci": [
+          -1.6,
+          -1.2
+        ],
+        "p": "None",
+        "text": "Mean difference –1.4 95% CI –1.6 to –1.2"
+      },
+      "note": "None",
+      "plot": null
+    },
+    {
+      "name": "Acute lung injury/ARDS (30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 1,
+        "total": 342,
+        "text": "1/342 (0.3%)",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 7,
+        "total": 324,
+        "text": "7/324 (2.2%)",
+        "pct": 2.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Descriptive safety; not adjusted for multiplicity",
+      "plot": {
+        "measure": "RR",
+        "value": 0.135,
+        "ci": [
+          0.017,
+          1.094
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Acute kidney failure (30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 33,
+        "total": 342,
+        "text": "33/342 (9.7%)",
+        "pct": 9.6
+      },
+      "b": {
+        "events": 23,
+        "total": 324,
+        "text": "23/324 (7.1%)",
+        "pct": 7.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Descriptive safety; not adjusted for multiplicity",
+      "plot": {
+        "measure": "RR",
+        "value": 1.359,
+        "ci": [
+          0.816,
+          2.264
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "REALITY is a well‑conducted non‑inferiority trial with clear biological separation; the restrictive strategy appears safe within the trial’s framework, but open‑label design and the non‑inferiority margin warrant caution, especially in light of longer‑term follow‑up and larger subsequent trial data (MINT).",
+    "internal_validity": "Moderate to strong internal validity: robust randomisation and follow‑up, clear biological separation, but open‑label delivery and a per‑protocol co‑primary framework introduce potential bias typical of transfusion‑threshold trials.",
+    "external_validity": "Moderate generalisability to haemodynamically stable AMI patients with Hb 7–10 g/dL in high‑income settings; limited for shock, massive bleeding, or resource‑limited contexts.",
+    "strengths": [
+      "Pragmatic inclusion of STEMI/NSTEMI with clinically relevant anaemia",
+      "Multicentre randomised design",
+      "Near‑complete follow‑up (666/668 analysed)",
+      "Clear protocol separation (transfusion exposure and achieved haemoglobin)",
+      "Blinded adjudication of primary end point components"
+    ],
+    "limitations": [
+      "Open‑label design",
+      "Non‑inferiority margin choice (RR 1.25) and one‑sided CI framework",
+      "Variable timing of enrolment during hospitalisation",
+      "Limited power for rare harms and for superiority",
+      "No screening log reported – selection processes cannot be fully evaluated",
+      "Geographically limited to two European countries"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "MINT",
+        "relation": "Larger RCT (n=3504) in AMI comparing restrictive vs liberal transfusion; showed a trend toward increased death/MI at 30 days with restrictive (RR 1.15, 95% CI 0.99–1.34; P=0.07). Its findings challenge REALITY’s non‑inferiority conclusion and suggest potential harm not detected in the smaller trial.",
+        "id": "mint"
+      }
+    ],
+    "unresolved": [
+      "Is a restrictive transfusion strategy safe in AMI patients with ongoing ischaemia or heart failure?",
+      "What is the optimal haemoglobin trigger when considering longer‑term outcomes?",
+      "How to reconcile REALITY’s 30‑day non‑inferiority with MINT’s trend toward harm and current guideline recommendations?",
+      "Do different transfusion triggers modify risk in patients with active bleeding or renal impairment?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=668 (666 analysed)",
+      "30‑day MACE: 11.1% restrictive vs 14.2% liberal (RR 0.78, non‑inferior)",
+      "Transfusion rate: 35.7% vs 99.7%",
+      "Discharge Hb: 9.7 vs 11.1 g/dL"
+    ],
+    "takeaway": "In stable AMI with anaemia, restrictive transfusion saves blood and is non‑inferior for 30‑day MACE, but uncertainty remains from larger trials and guidelines."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Anaemia is common in AMI and associated with higher short‑ and long‑term adverse outcomes. Transfusion could improve oxygen delivery during ischaemia, but has plausible harms (volume overload, inflammatory and prothrombotic effects, transfusion‑related lung injury) and confounding by indication limits inference from observational data.\n\n**Gap.** Prior randomised evidence in AMI/active coronary disease was limited to small trials with imprecise estimates and uncertainty about the optimal haemoglobin trigger.\n\n**Hypothesis.** In patients with AMI and anaemia (haemoglobin 7–10 g/dL), a restrictive red‑cell transfusion strategy is non‑inferior to a liberal strategy for 30‑day MACE."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, open‑label, randomised, non‑inferiority trial at 35 hospitals in France and Spain; central web‑based randomisation, stratified by centre, variable block sizes (2–6).\n\n**Setting:** 35 hospitals (France and Spain); acute cardiac care/ward; ICU admission occurred in a minority (secondary outcome). Enrolment June 2016–? (dates not fully specified); follow‑up completed by 2020.\n\n**Inclusion**\n- Adults admitted with AMI (STEMI or NSTEMI) and haemoglobin between 7 and 10 g/dL at any time during hospitalisation.\n\n**Exclusion**\n- Cardiogenic shock (systolic blood pressure <90 mm Hg with signs of low cardiac output or requiring inotropes)\n- MI related to PCI or CABG\n- Transfusion within 30 days\n- Known haematological disease\n- Major or life‑threatening bleeding at randomisation\n\n**Intervention:** Restrictive strategy: 1 unit packed red cells when Hb ≤8 g/dL; target after transfusion: stop when Hb ≥8 g/dL and ≤10 g/dL. Leucoreduced packed red cells, 1 unit at a time, haemoglobin reassessed after each unit.\n\n**Comparison:** Liberal strategy: 1 unit packed red cells when Hb ≤10 g/dL; target after transfusion: stop when Hb ≥11 g/dL. Same product unit‑by‑unit protocol.\n\n**Blinding:** Open‑label to clinicians and patients; all components of primary end point and acute heart failure adjudicated by a blinded critical events committee.\n\n**Sample size & power:** 300 per group required for non‑inferiority (1‑sided 97.5% CI, margin RR 1.25, 80% power); increased to 630 to allow 5% major protocol violations; 668 randomised.\n\n**Primary outcome:** 30‑day MACE (all‑cause death, recurrent MI, stroke, emergency revascularisation).\n\n**Secondary outcomes**\n- All‑cause death at 30 days\n- Recurrent MI at 30 days\n- Stroke at 30 days\n- Emergency revascularisation at 30 days\n- Acute heart failure at 30 days\n- ICU admission at 30 days\n- Acute lung injury/ARDS at 30 days\n- Acute kidney failure at 30 days\n- Any red‑cell transfusion during hospitalisation\n- Total units transfused\n\n**Follow-up:** 30 days for primary endpoint; longer‑term follow‑up (1‑year MACE) reported separately."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Restrictive transfusion substantially reduced exposure (35.7% vs 99.7%) and total RBC units (342 vs 758), while meeting non‑inferiority for 30‑day MACE.\n- Primary MACE (as‑randomised): 11.1% restrictive vs 14.2% liberal (RR 0.78, 1‑sided 97.5% CI 0.00 to 1.17, non‑inferiority margin RR 1.25).\n- Discharge haemoglobin: 9.7 ± 1.0 vs 11.1 ± 1.4 g/dL (difference –1.4; 95% CI –1.6 to –1.2).\n- Safety outcomes were generally similar, but acute lung injury/ARDS was more frequent in the liberal group (0.3% vs 2.2%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Baseline heart failure | Not reported (restrictive) | Not reported (liberal) | All‑cause mortality (30 days) | More deaths due to heart failure in liberal group (4 vs 11) | None | 0.009 (P for interaction) |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Acute lung injury/ARDS: restrictive 1/342 (0.3%) vs liberal 7/324 (2.2%)\n- Acute kidney failure: restrictive 33/342 (9.7%) vs liberal 23/324 (7.1%)\n- Other adverse events not systematically tested for difference; these are descriptive only."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised web‑based randomisation; stratified by centre; variable block sizes (2–6). Allocation concealment likely adequate at enrolment.\n- **Blinding / performance bias:** Open‑label design introduces potential for performance bias; primary end point components and acute heart failure adjudicated by a blinded critical events committee, reducing detection bias.\n- **Attrition / ITT vs per‑protocol:** 668 randomised; 2 excluded (lost consent, withdrawal); 666 analysed as‑randomised with complete 30‑day follow‑up for primary endpoint. As‑treated analysis also performed and required for non‑inferiority.\n- **Protocol adherence / crossover:** High adherence: restrictive 35.7% transfused vs liberal 99.7%. Some protocol deviations: 13/342 restrictive transfused when Hb >8 g/dL; 1/324 liberal did not receive transfusion.\n- **Baseline balance:** Groups broadly comparable; minor imbalance in active bleeding at admission (10.5% vs 15.1%).\n- **Statistical rigour:** Non‑inferiority required concordant as‑randomised and as‑treated analyses; prespecified superiority testing if non‑inferiority met but not supported by data (log‑rank P=0.21). Prespecified random‑effects sensitivity analysis yielded same point estimate.\n\n**Verdict:** Moderate to strong internal validity: robust randomisation and follow‑up, clear biological separation, but open‑label delivery and a per‑protocol co‑primary framework introduce potential bias typical of transfusion‑threshold trials."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Older AMI population (median age 77), predominantly NSTEMI, ~65% with creatinine clearance <60 mL/min; excludes cardiogenic shock, major bleeding, post‑procedural MI, recent transfusion, known haematological disease.\n- **Applicability / setting:** Pragmatic triggers (8 vs 10 g/dL) in high‑income European centres; leucoreduced RBCs; liberal arm highly protocolised (99.7% transfused) may differ from contemporary practice.\n\n**Verdict:** Moderate generalisability to haemodynamically stable AMI patients with Hb 7–10 g/dL in high‑income settings; limited for shock, massive bleeding, or resource‑limited contexts."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic inclusion of STEMI/NSTEMI with clinically relevant anaemia\n- Multicentre randomised design\n- Near‑complete follow‑up (666/668 analysed)\n- Clear protocol separation (transfusion exposure and achieved haemoglobin)\n- Blinded adjudication of primary end point components\n\n**Limitations**\n- Open‑label design\n- Non‑inferiority margin choice (RR 1.25) and one‑sided CI framework\n- Variable timing of enrolment during hospitalisation\n- Limited power for rare harms and for superiority\n- No screening log reported – selection processes cannot be fully evaluated\n- Geographically limited to two European countries"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In stable AMI patients with haemoglobin 7–10 g/dL, a restrictive transfusion strategy (trigger ≤8 g/dL) was non‑inferior to a liberal strategy (trigger ≤10 g/dL) for 30‑day MACE, while substantially reducing transfusion exposure."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Non‑inferiority margin:** The selected margin (RR 1.25) permits a potentially clinically important increase in events even if non‑inferiority is declared; this generated editorial discussion.\n- **Durability beyond 30 days:** REALITY’s prespecified longer‑term report found numerically more 1‑year MACE with restrictive strategy (111 vs 92; HR 1.16, 95% CI 0.88–1.53), raising concern about late hazards.\n- **Comparison with MINT:** The larger MINT trial (n=3504) found a non‑significant trend toward increased death/MI with restrictive transfusion (RR 1.15, 95% CI 0.99–1.34; P=0.07), directly contrasting with REALITY’s non‑inferiority and suggesting possible harm not detected in the smaller trial.\n- **Heart failure as effect modifier:** A prespecified subgroup analysis suggested higher all‑cause mortality with the liberal strategy in patients with baseline heart failure (Pinteraction=0.009), driven by more heart‑failure deaths (4 vs 11), but numbers are small and the finding is hypothesis‑generating.\n- **Guideline discordance:** AABB international guidelines (2023) recommend a liberal strategy (maintain Hb ~10 g/dL) in AMI (conditional, low certainty), contrasting with REALITY’s non‑inferiority result and contributing to ongoing equipoise.\n- **Meta‑analysis:** A patient‑level meta‑analysis of transfusion‑strategy trials in MI has been published, highlighting the need for synthesis across heterogeneous trial designs."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is a restrictive transfusion strategy safe in AMI patients with ongoing ischaemia or heart failure?\n- What is the optimal haemoglobin trigger when considering longer‑term outcomes?\n- How to reconcile REALITY’s 30‑day non‑inferiority with MINT’s trend toward harm and current guideline recommendations?\n- Do different transfusion triggers modify risk in patients with active bleeding or renal impairment?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "33560322",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

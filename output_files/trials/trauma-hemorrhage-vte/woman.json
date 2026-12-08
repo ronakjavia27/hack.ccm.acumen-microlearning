@@ -1,0 +1,216 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "woman",
+  "acronym": "WOMAN",
+  "title": "Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post-partum haemorrhage (WOMAN): an international, randomised, double-blind, placebo-controlled trial",
+  "year": 2017,
+  "citation": {
+    "text": "WOMAN Trial Collaborators. Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post- partum haemorrhage (WOMAN): an international, randomised, double-blind, placebo-controlled trial. Lancet. 2017;389(10084):2105-2116. doi:10.1016/S0140- 6736(17)30638-4.",
+    "journal": "The Lancet",
+    "first_author": "The WOMAN Trial Collaborators.",
+    "doi": "",
+    "registration": "",
+    "funding": "UK Department of Health; Wellcome Trust; Bill & Melinda Gates Foundation."
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Hemorrhage Control & Resuscitation",
+    "tags": [
+      "Postpartum Hemorrhage (PPH)",
+      "Tranexamic Acid",
+      "Antifibrinolytic",
+      "Maternal Mortality"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Trauma, Hemorrhage, Coagulopathy & VTE",
+        "Hemorrhage Control & Resuscitation"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "woman",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 20060,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult women with a clinical diagnosis of postpartum hemorrhage (PPH)",
+    "intervention": "the early administration of tranexamic acid",
+    "comparison": "placebo",
+    "outcome": "death due to bleeding"
+  },
+  "pico_question": "In adult women with a clinical diagnosis of postpartum hemorrhage (PPH) (Population), does the early administration of tranexamic acid (Intervention) compared to placebo (Comparison) reduce death due to bleeding (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Tranexamic acid",
+      "detail": "the early administration of tranexamic acid",
+      "n": 10036
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 9985
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Tranexamic acid reduces death due to bleeding in women with post-partum haemorrhage with no evidence of adverse effects. Tranexamic acid should be used in all women with post- partum haemorrhage.",
+    "bottom_line": "The WOMAN trial was a landmark, practice-changing study. It provided definitive evidence that a simple, inexpensive, and safe drug can significantly reduce maternal mortality from PPH. It has led to the inclusion of tranexamic acid in international guidelines and its addition to the WHO Model List of Essential Medicines for this indication. - Specific Recommendations:",
+    "applies_to": "For all adult women with a clinical diagnosis of postpartum hemorrhage.",
+    "does_not_mean": [
+      "This trial does not mean that TXA replaces other essential PPH interventions like uterotonics, uterine massage, and surgical management. It is an adjunctive therapy."
+    ],
+    "caveats": [
+      "The key to effectiveness is early administration. Efforts should be made to ensure TXA is readily available in all delivery settings."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"Tranexamic acid reduces death due to bleeding in women with post-partum haemorrhage with no increase in adverse events. When used as a treatment for post-partum haemorrhage, tranexamic acid should be given as soon as possible after bleeding onset.\""
+  },
+  "outcomes": [
+    {
+      "name": "Death due to bleeding",
+      "role": "primary",
+      "a": {
+        "text": "155/10036",
+        "events": 155,
+        "total": 10036,
+        "pct": 1.5
+      },
+      "b": {
+        "text": "191/9985",
+        "events": 191,
+        "total": 9985,
+        "pct": 1.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.81,
+        "ci": [
+          0.65,
+          1.0
+        ],
+        "p": "0.045",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.807,
+        "ci": [
+          0.654,
+          0.996
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** This was a very large, international, multicenter, randomized, double-blind, placebo-controlled trial, representing the highest level of evidence.",
+      "**Generalizability:** The pragmatic design and inclusion of a large number of hospitals in diverse, low-resource settings make the findings highly generalizable to where the burden of PPH is greatest.",
+      "**Patient-Centered Outcomes:** The primary outcome of death due to bleeding is a crucial, patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** No major limitations to internal validity.",
+      "**External Validity (Generalizability):** The findings are most applicable to settings with a similar baseline mortality from PPH.",
+      "**Other:** The primary composite outcome (death or hysterectomy) was not met, but the pre-specified analysis of the most important component (death due to bleeding) was positive."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Postpartum hemorrhage (PPH) is a leading cause of maternal death worldwide, particularly in low-and middle-income countries. Tranexamic acid (TXA), an antifibrinolytic agent, had been shown to safely reduce bleeding and mortality in trauma patients (CRASH-2 trial).\n- **Knowledge Gap:** PPH involves physiological processes of uterine contraction and placental separation, but excessive fibrinolysis can contribute to ongoing bleeding. It was unknown if TXA would be a safe and effective treatment to reduce mortality from PPH.\n- **Proposed Hypothesis:** The authors hypothesized that the early administration of tranexamic acid would reduce the risk of death due to bleeding in women with PPH."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, international, randomized, double-blind, placebo-controlled trial.\n- **Setting:** 193 hospitals in 21 countries, predominantly in low-and middle-income settings.\n- **Trial Period:** Enrollment from March 2010 to April 2016.\n- Population:\n  - **Inclusion Criteria:** Adult women (≥16 years) with a clinical diagnosis of primary PPH after vaginal birth or caesarean section.\n  - **Exclusion Criteria:** Clinician was certain that tranexamic acid would either definitely be beneficial or definitely not be indicated.\n- **Intervention:** A fixed dose of 1 g of tranexamic acid intravenously. A second dose could be given if bleeding continued after 30 minutes or restarted within 24 hours.\n- **Control:** Matching placebo (saline) administered in the same manner.\n- **Management Common to Both Groups:** All other aspects of PPH management, including uterotonics, fluid resuscitation, and surgical interventions, were at the discretion of the local clinical team.\n- **Power and Sample Size:** The trial was powered to detect a 25% relative reduction in death due to bleeding, requiring 20,000 patients.\n- Outcomes:\n  - **Primary Outcome:** A composite of death from all causes or hysterectomy within 42 days. The main component analyzed was death due to bleeding.\n  - **Secondary Outcomes:** Included death due to bleeding, hysterectomy, thromboembolic events, and other morbidities."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 20,060 women were randomized (10,051 to tranexamic acid, 10,009 to placebo). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** The risk of death due to bleeding was significantly reduced in the tranexamic acid group compared to the placebo group (1.5% vs 1.9%; P=0.045). There was no significant difference in the composite of death or hysterectomy.\n- **Secondary Outcomes:** The benefit of tranexamic acid on death due to bleeding was greatest when given early (within 3 hours of birth). There was no increase in the risk of thromboembolic events with tranexamic acid.\n- **Adverse Events:** The rates of adverse events, including thromboembolic events, were similar between the two groups, confirming the safety of TXA."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcome was analyzed using a log-rank test.\n- **Primary Outcome Analysis:** The proportion of deaths due to bleeding was compared between the two groups.\n- **Key Statistic(s) Reported:** Relative Risk (RR) for death due to bleeding with tranexamic acid: 0.81 (95% CI, 0.65 to 1.00; P=0.045).\n- Interpretation of Key Statistic(s):\n  - **Relative Risk (RR):** § Formula: Conceptually, RR = (Risk in Intervention Group) / (Risk in Control Group). § Calculation: The paper reports the RR as 0.81. § Clinical Meaning: An RR of 0.81 means there was a 19% lower relative risk of death due to bleeding in the tranexamic acid group compared to the placebo group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The reported 95% CI was 0.65 to 1.00. § Clinical Meaning: The confidence interval suggests the true effect could be anywhere from a 35% benefit to no effect. Because the upper bound just touches the line of no effect (1.0), the result is statistically significant at the p<0.05 level.\n  - **P-value:** § Calculation: The reported p-value was 0.045. § Clinical Meaning: The p-value of 0.045 is less than the conventional threshold of 0.05, indicating that the observed difference is unlikely to be due to chance.\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group). § Calculation: ARR = 1.9% - 1.5% = 0.4%. § Clinical Meaning: For every 1000 women with PPH treated with tranexamic acid, about 4 fewer died from bleeding.\n  - **Number Needed to Treat (NNT):** § Formula: NNT = 1 / ARR. § Calculation: NNT = 1 / 0.004 = 250. § Clinical Meaning: Approximately 250 women with PPH need to be treated with tranexamic acid to prevent one additional death from bleeding.\n- **Subgroup Analyses:** A key analysis showed that the benefit was time-dependent, with a significant reduction in death due to bleeding when TXA was given within 3 hours of birth, but no benefit (and a trend toward harm) when given after 3 hours."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** This was a very large, international, multicenter, randomized, double-blind, placebo-controlled trial, representing the highest level of evidence.\n- **Generalizability:** The pragmatic design and inclusion of a large number of hospitals in diverse, low-resource settings make the findings highly generalizable to where the burden of PPH is greatest.\n- **Patient-Centered Outcomes:** The primary outcome of death due to bleeding is a crucial, patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** No major limitations to internal validity.\n- **External Validity (Generalizability):** The findings are most applicable to settings with a similar baseline mortality from PPH.\n- **Other:** The primary composite outcome (death or hysterectomy) was not met, but the pre-specified analysis of the most important component (death due to bleeding) was positive."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"Tranexamic acid reduces death due to bleeding in women with post-partum haemorrhage with no increase in adverse events. When used as a treatment for post-partum haemorrhage, tranexamic acid should be given as soon as possible after bleeding onset.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** The WOMAN trial was a landmark, practice-changing study. It provided definitive evidence that a simple, inexpensive, and safe drug can significantly reduce maternal mortality from PPH. It has led to the inclusion of tranexamic acid in international guidelines and its addition to the WHO Model List of Essential Medicines for this indication.\n- Specific Recommendations:\n  - **Patient Selection:** For all adult women with a clinical diagnosis of postpartum hemorrhage.\n  - **Actionable Intervention:** Administer 1 g of tranexamic acid intravenously as soon as possible after the onset of PPH (ideally within 3 hours).\n  - **Expected Benefit:** A significant reduction in death due to bleeding, with an NNT of approximately 250.\n- **What This Trial Does NOT Mean:** This trial does not mean that TXA replaces other essential PPH interventions like uterotonics, uterine massage, and surgical management. It is an adjunctive therapy.\n- **Implementation Caveats:** The key to effectiveness is early administration. Efforts should be made to ensure TXA is readily available in all delivery settings."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** This trial was a direct successor to the CRASH-2 trial (2010), which established the life-saving benefit of TXA in trauma patients. The WOMAN trial successfully extended this finding to the analogous condition of obstetric hemorrhage.\n- **Influence on Subsequent Research:** The WOMAN trial has largely settled the question of TXA for the treatment of PPH. Subsequent research has focused on its role in the prevention of PPH in high-risk women."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** What is the optimal dose and route of administration? What is the role of TXA in preventing PPH in high-risk women?\n- **Future Directions:** Research is ongoing to evaluate the prophylactic use of TXA and to optimize its integration into PPH care bundles in various healthcare settings."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was of immense global health importance, testing a simple, affordable intervention for a leading cause of maternal death.\n- **Methods:** The study's design was of the highest quality: a massive, international, multicenter, double-blind, placebo-controlled RCT.\n- **Results:** The trial had a clear and statistically significant positive result for its most important clinical outcome, death due to bleeding. The safety profile was excellent.\n- **Conclusions and Applicability:** The authors' conclusion is strongly supported by the data. The results are highly applicable globally, especially in low-and middle-income countries where the burden of PPH is highest, and have provided a definitive, evidence-based mandate to incorporate early TXA administration into the standard of care."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

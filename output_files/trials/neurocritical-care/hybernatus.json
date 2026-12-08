@@ -1,0 +1,183 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "hybernatus",
+  "acronym": "HYBERNATUS",
+  "title": "Hypothermia for neuroprotection in convulsive status epilepticus (HYBERNATUS)",
+  "year": 2016,
+  "citation": {
+    "text": "",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Djillali Annane, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa1608193",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Other Adjunctive Therapies",
+    "tags": [
+      "Sepsis",
+      "Septic Shock",
+      "Therapeutic Hypothermia",
+      "Targeted Temperature Management"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Other Adjunctive Therapies"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "hybernatus",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [],
+    "n": 268,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "Ventilated ICU patients with convulsive status epilepticus",
+    "intervention": "Induced hypothermia (32–34 °C for 24 h) plus standard care",
+    "comparison": "Standard care",
+    "outcome": "Good functional outcome (GOS 5) at 90 days"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hypothermia 32–34 °C",
+      "detail": "Induced hypothermia (32–34 °C for 24 h) plus standard care",
+      "n": 138
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "Standard care",
+      "n": 130
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Induced hypothermia did not improve 90-day functional outcome after convulsive status epilepticus, though it reduced early EEG progression.",
+    "bottom_line": "Do not use therapeutic hypothermia for neuroprotection after convulsive status epilepticus.",
+    "applies_to": "Ventilated ICU adults with convulsive status epilepticus.",
+    "does_not_mean": [
+      "It does not rule out an antiseizure effect: EEG-confirmed progression on day 1 was halved."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+  },
+  "outcomes": [
+    {
+      "name": "GOS 5 at 90 days",
+      "role": "primary",
+      "a": {
+        "text": "67/138 (49%)",
+        "events": 67,
+        "total": 138,
+        "pct": 48.6
+      },
+      "b": {
+        "text": "56/130 (43%)",
+        "events": 56,
+        "total": 130,
+        "pct": 43.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.22,
+        "ci": [
+          0.75,
+          1.99
+        ],
+        "p": "0.43",
+        "text": "Adjusted common OR 1.22 (0.75–1.99)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.127,
+        "ci": [
+          0.867,
+          1.464
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Progression to EEG-confirmed status epilepticus on day 1",
+      "role": "secondary",
+      "a": {
+        "text": "11%"
+      },
+      "b": {
+        "text": "22%"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.4,
+        "ci": [
+          0.2,
+          0.79
+        ],
+        "p": "0.009",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "OR",
+        "value": 0.4,
+        "ci": [
+          0.2,
+          0.79
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "summary",
+      "heading": "Summary (verified against PubMed)",
+      "md": "- **Design:** multicentre open-label RCT in 270 ventilated patients (268 analysed).\n- **Primary result:** GOS 5 at 90 days in 49% with hypothermia vs 43% with standard care (adjusted common OR 1.22, 0.75–1.99; p=0.43).\n- **Secondary:** fewer progressions to EEG-confirmed status epilepticus on day 1 (11% vs 22%); more adverse events with hypothermia.\n- **Source:** Legriel et al., NEJM 2016 (PubMed 28002714)."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "28002714",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+  },
+  "status": "verified"
+}

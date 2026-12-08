@@ -34,7 +34,7 @@ flowchart LR
     DROP[DROP_FOLDER .md] --> IW[ingest_watcher.py]
     PDF[input_pdfs/] --> GEN[generator.py]
     IW --> CT[classify_theory.py]
-    IW --> FC[flashcards.py theory]
+    IW --> FC[flashcard_engine.py]
     IW --> TP[theory_pearls.py]
     IW --> MG[mcq_generator.py]
     IW --> LK[acumen_core/linker.py]
@@ -89,13 +89,15 @@ Hard rules that exist because of how this is wired:
 | Path | Producer | Portal reader | Notes |
 |---|---|---|---|
 | `output_files/Theory MDs/{System}/{Subtopic}/*.md` + `theory_notes_meta.json` | `ingest_watcher` (place) → `classify_theory.py`; console Theory tab | `portal.loaders.load_theory_notes` | Note `id` = **file name only**; `rel` = path. `BOOKS/` skipped. |
+| `output_files/Theory MDs/{System}/{Subtopic}/Name.html` beside generated `Name.md` (interactive topic) | `ingest_watcher` (contract check `html_topic_check`, sidecar `html_to_md`); author skill `hackccm-html-topic` | `load_theory_notes` pairs them (`fmt:"html"`, `html_rel`); `/api/redefined/note` returns the HTML; SPA shows it in a sandboxed iframe | The `.md` sidecar is generated and never hand-edited; it feeds classify, flashcards, pearls, MCQs, linker, search and print. Table Expand viewer is portal-only (no server part). |
 | `output_files/flashcards/{System}/{Subtopic}.json` + `flashcards_index.json` | `flashcards.py`, `acumen_core.flashcards`, console | `load_flashcard_decks` (via `fc.load_flashcards_index`/`load_subtopic_file`) | Deck id = `System/Subtopic`; cards have UUID ids. |
 | `output_files/mcqs/{System}/{Subtopic}.json` | `mcq_generator.py`, console MCQ editor, hand-seeded | `redefined_ui._load_mcq_store` | `status: rejected` hidden; `origin: seed` preserved by generator. |
 | `pearls.json` | `generator.py` (Pass 2), `theory_pearls.py`, console, `maintainer.py` | `load_pearls` | Backfills `system` from `sent_summaries.json`. |
 | `sent_summaries.json` | `generator.py`, `maintainer.py`, console | `load_approved_ledger` → `_articles()` | Article `id` in the bootstrap = **array index**. |
 | `output_files/{System}/{Type}/*.json` | `generator.py` Pass 1 | `/api/summary`, `/api/search`, `/api/redefined/guideline` | `_find_summary_json` falls back to a full `os.walk`. |
-| `output_files/esbicm_trials/esbicm_trials_index.json` + per-trial JSON | external parser (**script not in repo**) | `load_trial_index`, `/api/trial/{slug}` | |
-| `output_files/trials_database_condensed/{System}/*.json` | external condenser (**script not in repo**) | `load_condensed_trial_index` | |
+| `archive/trials_raw/esbicm_trials/esbicm_trials_index.json` + per-trial JSON (archived raw input; index `file_path` is relative to `archive/trials_raw/`; not deployed, `.vercelignore`) | external parser (**script not in repo**) | `scripts/unify_trials.py` only | |
+| `archive/trials_raw/trials_database_condensed/{System}/*.json` (archived raw input; not deployed, `.vercelignore`) | external condenser (**script not in repo**) | `scripts/unify_trials.py` only | |
+| `output_files/trials/trials_index.json` + `<area>/<id>.json` (`hackccm.trial/v1`), `_report.json` | `scripts/unify_trials.py` from the two sets above + `trials_curation/*.json` (deterministic, no LLM) | `load_unified_trial_index`, `find_unified_trial`, `load_unified_trial`, bootstrap `trials`, `/api/trial/{slug}` | `_report.json` not deployed |
 | `output_files/related_links.json` | `acumen_core/linker.py` | `load_related_links` (merged with `linking.entity_catalog()`) | Forward+reverse edges merged at load. |
 | `*_ledger.json` | pipelines | not read by the portal | sha256 idempotency state; in `.vercelignore`. |
 
@@ -108,6 +110,7 @@ Hard rules that exist because of how this is wired:
 | `auth:access_defaults` | portal + console + `redefined_ui` | feature defaults |
 | `auth:oauth:state:{state}` | `webapp_google` | redirect target, TTL 600 s |
 | `user:{email}:progress` | `PATCH /api/redefined/progress`, admin reset | `{cards, mcq, notes, activity, last}` |
+| `user:{email}:history` | `PATCH /api/redefined/progress` (`history_add`), admin reset/edit of activity | `{date: {entryKey: {k,t,n,c?,at}}}`: what was done each day; read per day by `GET /api/redefined/history?day=`; separate from progress so `GET progress` stays small |
 | `user:{email}:bookmarks` | `portal/bookmarks.py` | `{items, folders}` (≤500 items, ≤10 folders) |
 | `mcqreport:{qid}:{userhash}` | `POST /api/redefined/mcqs/report` | one open report per user per question |
 | `admin:audit` | `redefined_ui._admin_audit` | last 200 admin edits |
@@ -118,10 +121,11 @@ Hard rules that exist because of how this is wired:
 
 1. `GET /` → `redefined_ui.redefined_home`: no session → `LANDING_HTML` (Google landing); session → `PAGE_HTML` shell that loads `/assets/redefined.{css,js}?v=<sha256[:12]>` (immutable cache).
 2. SPA calls `GET /api/redefined/bootstrap` once. It returns the **whole catalog**: articles, pearl topics, trials, decks **including all card text**, note index (no markdown bodies), MCQ index (no answers), colours, feature flags. Per-feature gating happens here (`_has_feature`).
-3. Heavy bodies are lazy: `/api/redefined/note`, `/guideline`, `/mcqs?ids=` (returns full questions **with answers**), `/pearls/all` (cached in IndexedDB keyed by `pearl_ver`), legacy `/api/trial/{slug}`, `/api/condensed-trial/{system}/{name}`.
-4. All progress is computed **client-side** and synced with a debounced `PATCH /api/redefined/progress` (1.2 s, `keepalive` on `pagehide`). The server stores whatever fits the size caps; it does not recompute scores.
+3. Heavy bodies are lazy: `/api/redefined/note`, `/guideline`, `/mcqs?ids=` (returns full questions **with answers**), `/pearls/all` (cached in IndexedDB keyed by `pearl_ver`), `/api/trial/{slug}` (unified `hackccm.trial/v1` record; accepts legacy ESBICM slugs).
+4. All progress is computed **client-side** and synced with a debounced `PATCH /api/redefined/progress` (1.2 s, `keepalive` on `pagehide`). The same PATCH carries `activity_date` (client local date for the day count) and `history_add` events; `flush()` returns its promise so the day sheet can flush before reading. The server stores whatever fits the size caps; it does not recompute scores.
 5. Every 200 GET passes `_RevalidateMiddleware` (weak ETag, `private, no-cache`, `Vary: Cookie`; 304 on match).
-6. Loader results are cached per process by `_cached_loader`; on Vercel they never refresh until redeploy, locally they refresh on mtime/size change. Cached objects are shared — never mutate them.
+6. HTML topics: the SPA fetches the note (`html` field), builds `srcdoc` with an injected bridge and renders it in `<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox">` (no `allow-same-origin`); the frame posts height, headings and anchor clicks to the portal with a per-mount token, and the portal posts the theme back. The Expand viewer (`#tblView`, `<iframe sandbox="">`) re-parses the stored HTML with `DOMParser`. Cards and Topics are URL-driven by `spec`; Serendipity seen sets live in `localStorage` only (per user, per device).
+7. Loader results are cached per process by `_cached_loader`; on Vercel they never refresh until redeploy, locally they refresh on mtime/size change. Cached objects are shared — never mutate them.
 
 ## 7. Calculation / business-logic engines
 

@@ -1,0 +1,496 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "telescope",
+  "acronym": "TELESCOPE",
+  "title": "Effect of Tele-ICU on Clinical Outcomes of Critically Ill Patients",
+  "year": 2024,
+  "citation": {
+    "text": "Pereira AJ, Noritomi DT, dos Santos MC, et al; TELESCOPE Trial Investigators. Effect of Tele-ICU on Clinical Outcomes of Critically Ill Patients: The TELESCOPE Randomized Clinical Trial. JAMA. 2024;332(21):1798-1807",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2024.20651",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "General ICU",
+    "system": "Multisystem",
+    "subtopic": "Digital Health",
+    "tags": [
+      "tele-ICU",
+      "cluster-randomized trial",
+      "ICU length of stay",
+      "mortality",
+      "implementation fidelity",
+      "Brazil",
+      "public hospitals",
+      "telemedicine"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Miscellaneous"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Miscellaneous/TELESCOPE"
+    ]
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "RCT — multicenter, cluster-randomized, pragmatic, parallel-group",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 15230,
+    "evidence_level": "High-quality cluster RCT",
+    "setting": "30 adult general (mixed medical–surgical) ICUs in public hospitals across all Brazilian regions; on-site physicians and nurses; ≥8 ICU beds.",
+    "follow_up": "From ICU admission until ICU discharge or death; truncated at 90 days in hospital from ICU admission."
+  },
+  "pico": {
+    "population": "Adult general ICUs in Brazilian public hospitals without structured daily intensivist-led multidisciplinary rounds or regular audit/feedback; patients ≥18 years",
+    "intervention": "Daily (Mon–Fri) tele-ICU multidisciplinary rounds with remote intensivist, ICU nurse, RT; monthly audit/feedback meetings; dissemination of 19 clinical protocols and e-learning",
+    "comparison": "Usual bedside care without tele-ICU rounds, audit/feedback, or protocol package",
+    "outcome": "Primary: ICU length of stay (first ICU admission). Secondary: hospital mortality, CLABSI, VAE, ventilator-free days, feeding, sedation, oxygenation, ICU-level SMR/SRU"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Tele-ICU rounds",
+      "detail": "Daily (Mon–Fri) tele-ICU multidisciplinary rounds with remote intensivist, ICU nurse, RT; monthly audit/feedback meetings; dissemination of 19 clinical protocols and e-learning",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "Usual bedside care without tele-ICU rounds, audit/feedback, or protocol package",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "A pragmatic cluster-randomized trial of weekday tele-ICU rounds in Brazilian public ICUs did not reduce ICU length of stay or hospital mortality.",
+    "bottom_line": "This trial does not support routine implementation of weekday tele-ICU rounds with audit/feedback for improving patient outcomes in similar public ICUs.",
+    "applies_to": "Public general ICUs lacking structured intensivist-led rounds, especially in resource-limited settings.",
+    "does_not_mean": [
+      "That tele-ICU is uniformly ineffective; this specific advisory model with moderate fidelity failed to improve outcomes."
+    ],
+    "caveats": [
+      "Tele-ICU effectiveness likely depends on model (advisory vs. continuous monitoring), fidelity, and local system constraints.",
+      "Higher-intensity models (e.g., continuous monitoring with decision authority) may yield different results."
+    ],
+    "takeaway": "Weekday tele-ICU rounds in Brazilian public ICUs did not shorten ICU stay or reduce mortality, highlighting that tele-ICU benefit is not guaranteed without high fidelity and consideration of local system constraints.",
+    "authors_conclusion": "In this pragmatic public-ICU setting, a weekday tele-rounds-based tele-ICU programme did not shorten ICU length of stay or reduce hospital mortality, arguing against assuming that tele-rounds alone, even with frequent recommendations, necessarily improve outcomes."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: ICU length of stay (days), first ICU admission",
+      "role": "primary",
+      "a": {
+        "text": "Mean 8.1 (SD 10.0), median 4.6 (IQR 2.0–10.1)"
+      },
+      "b": {
+        "text": "Mean 7.1 (SD 9.0), median 3.8 (IQR 1.8–8.7)"
+      },
+      "effect": {
+        "measure": "adjusted % change",
+        "value": 8.2,
+        "ci": null,
+        "p": "0.24",
+        "text": "adjusted % change 8.2% −5.4% to 23.8%"
+      },
+      "note": "Adjusted median difference 0 days (95% CI −2 to 3)",
+      "plot": null
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 3106,
+        "total": 7471,
+        "text": "3106/7471 (41.6%)",
+        "pct": 41.6
+      },
+      "b": {
+        "events": 3119,
+        "total": 7759,
+        "text": "3119/7759 (40.2%)",
+        "pct": 40.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.93,
+        "ci": [
+          0.78,
+          1.12
+        ],
+        "p": "not reported",
+        "text": "OR 0.93 0.78 to 1.12"
+      },
+      "note": "Adjusted absolute difference −1.2% (95% CI −4.2% to 1.9%)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.034,
+        "ci": [
+          0.995,
+          1.074
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Incidence of CLABSI per 1,000 CVC-days",
+      "role": "secondary",
+      "a": {
+        "events": 59,
+        "total": 50527,
+        "text": "59/50,527 (1.2)",
+        "pct": 0.1
+      },
+      "b": {
+        "events": 29,
+        "total": 44562,
+        "text": "29/44,562 (0.7)",
+        "pct": 0.1
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 1.15,
+        "ci": [
+          0.43,
+          3.07
+        ],
+        "p": "not reported",
+        "text": "IRR 1.15 0.43 to 3.07"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.794,
+        "ci": [
+          1.151,
+          2.798
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Incidence of ventilator-associated events per 1,000 ventilator-days",
+      "role": "secondary",
+      "a": {
+        "events": 656,
+        "total": 40231,
+        "text": "656/40,231 (16.3)",
+        "pct": 1.6
+      },
+      "b": {
+        "events": 596,
+        "total": 34856,
+        "text": "596/34,856 (17.1)",
+        "pct": 1.7
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 1.02,
+        "ci": [
+          0.82,
+          1.27
+        ],
+        "p": "not reported",
+        "text": "IRR 1.02 0.82 to 1.27"
+      },
+      "note": "Adjusted absolute difference 2.5 (95% CI −28.2 to 33.3)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.954,
+        "ci": [
+          0.854,
+          1.064
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day ventilator-free days",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 8.2 (SD 11.0)"
+      },
+      "b": {
+        "text": "Mean 9.2 (SD 11.0)"
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 1.0,
+        "ci": [
+          0.95,
+          1.05
+        ],
+        "p": "not reported",
+        "text": "IRR 1.00 0.95 to 1.05"
+      },
+      "note": "Adjusted absolute difference 0.0 (95% CI −0.4 to 0.4)",
+      "plot": null
+    },
+    {
+      "name": "Enteral/parenteral feeding (per 100 patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 59757,
+        "total": 67367,
+        "text": "59,757/67,367 (88.7%)",
+        "pct": 88.7
+      },
+      "b": {
+        "events": 55317,
+        "total": 62386,
+        "text": "55,317/62,386 (88.7%)",
+        "pct": 88.7
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 0.99,
+        "ci": [
+          0.92,
+          1.06
+        ],
+        "p": "not reported",
+        "text": "IRR 0.99 0.92 to 1.06"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.997,
+          1.004
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Light sedation/alert/calm (per 100 ventilator-days)",
+      "role": "secondary",
+      "a": {
+        "events": 14531,
+        "total": 40231,
+        "text": "14,531/40,231 (36.1%)",
+        "pct": 36.1
+      },
+      "b": {
+        "events": 12114,
+        "total": 34856,
+        "text": "12,114/34,856 (34.8%)",
+        "pct": 34.8
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 1.1,
+        "ci": [
+          0.92,
+          1.32
+        ],
+        "p": "not reported",
+        "text": "IRR 1.10 0.92 to 1.32"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.039,
+        "ci": [
+          1.019,
+          1.06
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Normoxaemia (SpO2 92–96%) per 100 patient-days",
+      "role": "secondary",
+      "a": {
+        "events": 35587,
+        "total": 67367,
+        "text": "35,587/67,367 (52.8%)",
+        "pct": 52.8
+      },
+      "b": {
+        "events": 23168,
+        "total": 62386,
+        "text": "23,168/62,386 (37.1%)",
+        "pct": 37.1
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 1.1,
+        "ci": [
+          0.75,
+          1.61
+        ],
+        "p": "not reported",
+        "text": "IRR 1.10 0.75 to 1.61"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.422,
+        "ci": [
+          1.405,
+          1.44
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU-level standardised mortality ratio (SMR)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 1.06 (SD 0.3)"
+      },
+      "b": {
+        "text": "Mean 1.07 (SD 0.2)"
+      },
+      "effect": {
+        "measure": "adjusted difference",
+        "value": -0.03,
+        "ci": [
+          -0.15,
+          0.08
+        ],
+        "p": "not reported",
+        "text": "adjusted difference −0.03 −0.15 to 0.08"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "ICU-level standardised resource use (SRU)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 2.04 (SD 1.1)"
+      },
+      "b": {
+        "text": "Mean 1.78 (SD 0.9)"
+      },
+      "effect": {
+        "measure": "adjusted difference",
+        "value": -0.03,
+        "ci": [
+          -0.38,
+          0.31
+        ],
+        "p": "not reported",
+        "text": "adjusted difference −0.03 −0.38 to 0.31"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-designed cluster RCT with objective endpoints, but negative results may partly reflect modest implementation fidelity and pandemic-era contamination, limiting confidence in concluding that tele-ICU rounds have no benefit.",
+    "internal_validity": "Moderate: strong pragmatic design, large sample, objective outcomes, and pre-published protocol support causal inference. Unblinded delivery, variable fidelity, and pandemic-era co-interventions plausibly limited detectable effects.",
+    "external_validity": "Good generalisability to under-resourced public ICUs considering advisory rounds-based tele-ICU; limited for high-intensity ICUs or continuous monitoring models.",
+    "strengths": [
+      "Large, pragmatic cluster-randomised evaluation at scale (30 ICUs; 15,230 patients).",
+      "Clinically and policy-relevant setting (public Brazilian ICUs).",
+      "Objective primary and key secondary outcomes.",
+      "Detailed implementation metrics (tele-round coverage, recommendation volume/acceptance).",
+      "Published protocol and statistical analysis plan supporting transparency."
+    ],
+    "limitations": [
+      "Unblinded service-delivery intervention introduces risk of performance bias and co-intervention.",
+      "Heterogeneous context across ICUs and substantial COVID-19 pandemic overlap (73.5% of patients enrolled post-pandemic onset), with shared protocols potentially diluting between-group differences.",
+      "Moderate intervention intensity: tele-visits on only 68% of eligible patient-days; monthly meetings completed 62%.",
+      "Primary outcome (ICU LOS) is system-sensitive and may be less responsive to clinical decision support in strained public systems.",
+      "Some secondary outcomes reported without p-values; interpretation relies on confidence intervals."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Would a more intensive tele-ICU model (continuous monitoring, decision authority) improve patient-centred outcomes?",
+      "What is the optimal implementation strategy to achieve higher fidelity in similar settings?",
+      "How did the COVID-19 pandemic context influence these results, and would effects differ in a non-pandemic era?",
+      "Would outcomes improve with a more robust discharge facilitation component or with higher-acuity ICUs?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=15,230 patients from 30 ICUs",
+      "ICU LOS: 8.1 vs 7.1 days, adjusted % change +8.2% (95% CI −5.4% to 23.8%), p=0.24",
+      "Hospital mortality: 41.6% vs 40.2%, OR 0.93 (95% CI 0.78–1.12)",
+      "Tele-visits on 68% of eligible patient-days; 151,723 recommendations with 74% acceptance"
+    ],
+    "takeaway": "Weekday tele-ICU rounds in Brazilian public ICUs did not shorten ICU stay or reduce mortality, highlighting that tele-ICU benefit is not guaranteed without high fidelity and consideration of local system constraints."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Tele-ICU is promoted to extend intensivist expertise to ICUs with limited on-site specialists, but prior evidence is mostly observational and heterogeneous, with models ranging from continuous monitoring to advisory rounds.\n\n**Gap.** The causal effect of a tele-ICU program based on daily multidisciplinary rounds, audit/feedback, and protocol dissemination on patient outcomes in resource-constrained public ICUs is unknown.\n\n**Hypothesis.** The intervention would reduce ICU length of stay by improving care processes and facilitating earlier ICU discharge."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicenter, parallel-group, cluster-randomised clinical trial (ICU as unit of randomisation) with 30 ICUs, batched randomisation (5 blocks), 2-month baseline, 1-month transition, 13-month intervention period.\n\n**Setting:** 30 adult general (mixed medical–surgical) ICUs in public hospitals across all Brazilian regions; on-site physicians and nurses; ≥8 ICU beds.\n\n**Inclusion**\n- Adults ≥18 years admitted to participating ICUs during the trial periods.\n\n**Exclusion**\n- <18 years\n- legal custody\n- admissions during the waiting/transition period between randomisation and evaluation start.\n\n**Intervention:** Daily (Mon–Fri) tele-ICU multidisciplinary rounds led by remote board-certified intensivist with ICU nurse and RT, using a structured daily care plan, conducted with the local ICU team via a mobile rack with PC, microphone, and 4K 360° camera. Monthly virtual meetings to discuss ICU performance indicators with local leadership. Dissemination of 19 evidence-based clinical protocols and e-learning materials (text/video).\n\n**Comparison:** Usual bedside ICU care without tele-rounds, audit/feedback, or protocol e-learning package. COVID-19 protocols and training videos shared with both groups after pandemic onset to mitigate bias.\n\n**Blinding:** Unblinded (cluster-level service delivery); objective outcomes reduce detection bias risk.\n\n**Sample size & power:** 15,000 patients to detect a 1.5-day absolute reduction in ICU LOS (baseline mean 8 days, SD 10) with 80% power, 2-sided α 0.05, ICC 0.018, variable cluster sizes.\n\n**Primary outcome:** ICU length of stay (days) for first ICU admission.\n\n**Secondary outcomes**\n- Hospital mortality\n- Incidence of central line-associated bloodstream infection (CLABSI) per 1,000 CVC-days\n- Incidence of ventilator-associated events (VAE) per 1,000 ventilator-days\n- 28-day ventilator-free days\n- Receiving enteral or parenteral feeding per 100 patient-days\n- Light sedation or alert/calm per 100 ventilator-days\n- Normoxaemia (SpO2 92–96%) per 100 patient-days\n- ICU-level standardised mortality ratio (SMR)\n- ICU-level standardised resource use (SRU)\n\n**Follow-up:** From ICU admission until ICU discharge or death; truncated at 90 days in hospital from ICU admission."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary outcome (ICU LOS) not reduced: 8.1 vs 7.1 days, adjusted % change +8.2% (95% CI −5.4% to 23.8%; p=0.24).\n- Hospital mortality similar: 41.6% vs 40.2% (OR 0.93; 95% CI 0.78–1.12).\n- Moderate implementation fidelity: tele-visits on 68% of eligible patient-days, 74% recommendation acceptance, 62% monthly meetings completed."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- CLABSI: 1.2 vs 0.7 per 1000 CVC-days (IRR 1.15; 95% CI 0.43–3.07).\n- Ventilator-associated events: 16.3 vs 17.1 per 1000 vent-days (IRR 1.02; 95% CI 0.82–1.27)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Cluster randomisation with batched blocks, restricted algorithm to minimise baseline imbalance. Allocation concealment not feasible at cluster level.\n- **Blinding / performance bias:** Unblinded service-delivery intervention. Objective outcomes (LOS, mortality) reduce detection bias, but co-intervention risk remains.\n- **Attrition / ITT vs per-protocol:** No cluster dropouts. Primary analysis ITT on first ICU admission; readmissions excluded. Patients during waiting/transition period excluded by design.\n- **Protocol adherence / crossover:** Tele-visits on 68% of eligible patient-days (median 72%), 151,723 recommendations with 74% acceptance, monthly meetings completed 62%. COVID-19 protocols shared with both arms, reducing separation.\n- **Baseline balance:** Groups broadly comparable in age, SAPS3, SOFA; some difference in mechanical ventilation at admission (48.7% vs 42.2%). Analyses adjusted for prognostic covariates.\n\n**Verdict:** Moderate: strong pragmatic design, large sample, objective outcomes, and pre-published protocol support causal inference. Unblinded delivery, variable fidelity, and pandemic-era co-interventions plausibly limited detectable effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult general ICUs in Brazilian public hospitals without structured intensivist-led rounds; matches resource-constrained, public-sector ICUs but not high-intensity academic ICUs.\n- **Applicability / setting:** Evaluated an advisory rounds-based tele-ICU model with weekday coverage. Findings apply to similar programmes, not to continuous monitoring or direct-authority tele-ICU models. Sensitivity to discharge pathways and bed availability may limit generalisability.\n\n**Verdict:** Good generalisability to under-resourced public ICUs considering advisory rounds-based tele-ICU; limited for high-intensity ICUs or continuous monitoring models."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic cluster-randomised evaluation at scale (30 ICUs; 15,230 patients).\n- Clinically and policy-relevant setting (public Brazilian ICUs).\n- Objective primary and key secondary outcomes.\n- Detailed implementation metrics (tele-round coverage, recommendation volume/acceptance).\n- Published protocol and statistical analysis plan supporting transparency.\n\n**Limitations**\n- Unblinded service-delivery intervention introduces risk of performance bias and co-intervention.\n- Heterogeneous context across ICUs and substantial COVID-19 pandemic overlap (73.5% of patients enrolled post-pandemic onset), with shared protocols potentially diluting between-group differences.\n- Moderate intervention intensity: tele-visits on only 68% of eligible patient-days; monthly meetings completed 62%.\n- Primary outcome (ICU LOS) is system-sensitive and may be less responsive to clinical decision support in strained public systems.\n- Some secondary outcomes reported without p-values; interpretation relies on confidence intervals."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In this pragmatic public-ICU setting, a weekday tele-rounds-based tele-ICU programme did not shorten ICU length of stay or reduce hospital mortality, arguing against assuming that tele-rounds alone, even with frequent recommendations, necessarily improve outcomes."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Tele-ICU model heterogeneity:** Tele-ICU encompasses diverse models (advisory rounds, continuous monitoring, decision authority); prior evidence is inconsistent. The negative TELESCOPE result may not apply to other models.\n- **Outcome selection (ICU LOS) insensitivity:** ICU LOS is objective but shaped by organisational factors (step-down capacity, bed strain); improved clinical processes may not translate into shorter LOS, potentially biasing toward null.\n- **Implementation fidelity:** Moderate tele-round coverage (68% of eligible days) and incomplete monthly meetings (62%) raise the possibility that the tested 'real-world dose' was insufficient to move outcomes, despite 151,723 recommendations (74% accepted).\n- **Need for rigorous evaluation of complex technology:** Editorial commentary emphasised that tele-ICU requires careful attention to context and implementation; TELESCOPE exemplifies a rigorous yet negative pragmatic trial.\n- **Evidence base limitations:** Meta-analyses suggesting tele-ICU benefit are limited by heterogeneity and predominantly non-randomised studies; TELESCOPE adds large randomised evidence of no clear benefit for advisory rounds-based models."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would a more intensive tele-ICU model (continuous monitoring, decision authority) improve patient-centred outcomes?\n- What is the optimal implementation strategy to achieve higher fidelity in similar settings?\n- How did the COVID-19 pandemic context influence these results, and would effects differ in a non-pandemic era?\n- Would outcomes improve with a more robust discharge facilitation component or with higher-acuity ICUs?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "39382244",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

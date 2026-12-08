@@ -18,6 +18,233 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Flashcard engine: two-tier cards, thin-card gate, console unified
+- **Type:** feature
+- **Features:** G-04, C-05
+- **Summary:** `flashcard_engine.py` now asks the model for two tiers (recall = full-sentence single fact; concept = why/how/when with Mechanism / Key numbers / Action / Pitfall), sends the WHOLE note in sections (was the first 4 x 8k chars, 30 cards) with a target scaled to note length (15-60). The validator rejects bare fronts ("APP target?"), one-word/fragment answers, a question repeated in the answer, `---` dividers, pasted tables and near-duplicate fronts, and requires >= 25% concept cards. Authored `**Q:**/**A:**` pairs are still stored as written (stable ids) but a deck of one-liners also gets LLM concept cards. Cards carry `data.tier`. New `--dry-run` and `--gemini`; `--audit` also lists thin notes. The console Theory "Generate -> flashcards" job now runs `flashcard_engine.py` instead of `flashcards.py theory` (one generator, one set of rules).
+- **Files:** `flashcard_engine.py`, `dashboard/modules/theory.py`, `dashboard/static/js/views/theory.js` (comment), docs
+- **Dependencies checked:** `ingest_watcher.py` (calls `--file/--llm/--force`, unchanged), console `theory.py` job runner (`[X]` in log or non-zero exit = failed, preserved), store layout/`data` free-form (no consumer reads `data.tier`), `load_flashcard_decks`, linker deck entities.
+- **Verification:** validator unit cases; dry-run with a mocked LLM on a real note (authored pairs kept, concept supplement requested, nothing written); `--help`, `--audit`; `import dashboard.modules.theory`. Real LLM output and the end-to-end console job were NOT run (no key; needs approval).
+- **Docs updated:** CHANGELOG, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, AGENTS, FILE_INDEX, CLAUDE.md
+- **Follow-ups:** existing thin cards are untouched until regenerated with `--force` (new ids -> orphans saved cards/SM-2 for those cards). Most thin Dec cards were authored in the note sources (html topic flashcard section), so the topic template should ask for fuller answers.
+
+## 2026-12-08 — Trials Phase 5: `archive/` kept out of the Vercel bundle
+- **Type:** infra
+- **Features:** X-13, P-13
+- **Summary:** `.vercelignore` now lists `archive/`, so the raw ESBICM and condensed trial sets (`archive/trials_raw/`, 8.9 MB) are no longer uploaded with the portal. Nothing in the deployed code reads them: only `scripts/unify_trials.py` (itself ignored) uses the raw paths; `acumen_core/config.py` just defines the constants.
+- **Files:** `.vercelignore`
+- **Dependencies checked:** every reference to `TRIALS_RAW_DIR`, `ESBICM_TRIALS_DIR`, `CONDENSED_TRIALS_DIR` and `archive/` (config and converter only); no other directory named `archive` exists, so the pattern cannot hide anything else.
+- **Verification:** with `archive/` moved away: `import webapp_redefined`, bootstrap returns 326 trials, `/api/trial/{active,3mg,waterfall,prevent-2018}` 200, `/api/search` 200; folder restored afterwards. Not tested: an actual Vercel preview deploy (needs this commit pushed; never push `main`).
+- **Docs updated:** CHANGELOG, TRIALS_MERGE_PLAN, PROJECT_STATUS (R19), ARCHITECTURE
+- **Follow-ups:** confirm on a Vercel preview that Trials and the digest load; rollback is removing the `archive/` line.
+
+## 2026-12-08 — Trials Phase 4: per-record `status`, one visibility rule, `condensed_trials` flag retired
+- **Type:** feature
+- **Features:** P-13, P-14, X-13, P-04, accounts (console)
+- **Summary:** Every unified record now carries `status`, derived in the converter from `provenance.check` (`pubmed` → `verified`, `reviewed` → `reviewed`, `source` → `draft`) and mirrored in the index row. Visibility is one rule (`portal.loaders.unified_trial_visible(row, trials_on, is_admin)`): anyone with the `trials` flag sees `verified` and `reviewed` records (316); `draft` records (10, not matched in PubMed) are admin-only, in the bootstrap and on `/api/trial/{id}` (403 otherwise). The `condensed_trials` flag is removed from `portal/auth.py` (`FEATURE_FLAGS`, defaults) and `dashboard/modules/accounts.py`; the bootstrap no longer reads it (`redefined_ui`). Per-user `condensed_trials` values already stored in KV are now inert (nothing reads them). This makes the 123 condensed-only trials (120 PubMed-checked) visible to every user with `trials`; admins see a "Draft" tag on draft records in the list and reader. `--validate` now checks `status` against `provenance.check` and index sync.
+- **Files:** `scripts/unify_trials.py`, `portal/loaders.py`, `portal/content.py`, `portal/auth.py`, `dashboard/modules/accounts.py`, `redefined_ui.py`, `portal_static/redefined.js`, `output_files/trials/` (326 records + index regenerated: only the `status` field added)
+- **Dependencies checked:** feature-flag logic in its 3 places (`portal/auth.py`, `redefined_ui._has_feature` [generic, no per-flag code], `dashboard/modules/accounts.py`); P-04 bootstrap `trials` rows and `features` keys; `/api/trial/{slug}`; bookmarks/digest (unchanged, keyed by id)
+- **Verification:** `import webapp_redefined`; `node --check`; `--validate` (326 records, 0 errors, 0 warnings); TestClient with admin / `trials`-only / `trials`+stale `condensed_trials:false` / no-flag users: admin 326 (227 verified, 89 reviewed, 10 draft), `trials` users 316 (no drafts; `/api/trial/3mg` 403, `/api/trial/active` 200), no-flag user 0 (all 403); bootstrap `features` has no `condensed_trials`; Playwright as local admin: "Draft" tag on 3MG in the reader, no page errors. Spot-check of the 123 condensed-only records: all have two or more arms, a one-liner, a primary outcome and a verdict; 65 visible primary outcomes (about 8 condensed-only) have no effect text (pre-existing gap). Not tested: production KV, the console accounts page in a browser.
+- **Docs updated:** CHANGELOG, FEATURES (P-13/P-14), DEPENDENCY_MAP, AGENTS, PROJECT_STATUS (R19), TRIALS_MERGE_PLAN
+- **Follow-ups:** Phase 5 (`.vercelignore` for `archive/`); fill missing primary effect text; the 10 draft records need a manual source check
+
+## 2026-12-08 — Trials Phase 3: legacy trial routes and UI removed
+- **Type:** refactor
+- **Features:** P-13, P-14, P-04, P-16, X-13
+- **Summary:** The unified store (`hackccm.trial/v1`) is now the only trials path. Removed `GET /api/trials`, `/api/trials/stats`, `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}` (404 now) and the legacy ESBICM/condensed fallback in `/api/trial/{slug}` (now unified-only; old ESBICM slugs still resolve through the `esbicm` aliases). Bootstrap no longer sends `trials_schema` or `condensed`; `_trial_rows`/`_condensed_rows` are gone. `portal/loaders.py` lost `load_trial_index`, `load_condensed_trial_index`, `load_condensed_trial`, `find_unified_trial_by_condensed`; `ESBICM_TRIALS_INDEX_FILE` and the `portal.settings` re-exports of the raw paths were dropped (the raw sets are read only by `scripts/unify_trials.py`). In `redefined.js` the legacy views (`legacyTrialsView`, `legacyOpenTrial`, `openCond`, `data-cond` handler, `uTrials()` guards) were deleted; a `condensed:System:Name` bookmark opens the unified record that carries that `cond` ref, else shows "Not available". `/api/search` (R10) and the summary lookups now skip `output_files/trials/` so trial records are no longer returned as summaries.
+- **Files:** `portal/content.py`, `portal/loaders.py`, `portal/settings.py`, `acumen_core/config.py`, `redefined_ui.py`, `portal_static/redefined.js`, `revamped_webapp.py` (docstring)
+- **Dependencies checked:** P-04 bootstrap (`trials` rows), P-06 digest (`trial` key), P-16 bookmarks (`trial:`/`condensed:` refs), `/api/summary`, `/export/print`, `/api/search` (walk exclusion), `generator.py` `NON_SUMMARY_JSON_DIRS` (unchanged, still harmless)
+- **Verification:** `import webapp_redefined`; `node --check portal_static/redefined.js`; `--validate` (326 records, 0 errors); TestClient: removed routes 404, `/api/trial/{waterfall,prevent,3mg,sort,waterfall-2022}` 200 with expected ids, all 209 ESBICM aliases resolve; Playwright (`KV_LOCAL=1`): list 326, search, reader, saved `trial:`/`condensed:` refs, digest trial item, no page errors. Not tested: production KV, Vercel preview.
+- **Docs updated:** CHANGELOG, FEATURES (P-13/P-14), DEPENDENCY_MAP, ARCHITECTURE, AGENTS, PROJECT_STATUS (R10, R19), TRIALS_MERGE_PLAN
+- **Follow-ups:** Phase 4 (single flag + per-record `status`), Phase 5 (`.vercelignore` for `archive/`)
+
+## 2026-12-08 — Trials Phase 2: canonical unified store, `--validate`, raw sets archived
+- **Type:** refactor
+- **Features:** X-13, P-13, P-14
+- **Summary:** (1) `python scripts/unify_trials.py --validate` schema-checks the committed store (required fields, `verdict.result` enum and label, unique ids, alias collisions, `provenance.check`/PMID, arm pct vs counts, plot value inside its CI, orphan files, index in sync); exits 1 on errors. (2) The raw ESBICM and condensed directories moved from `output_files/` to `archive/trials_raw/` (`git mv`; `TRIALS_RAW_DIR`, `ESBICM_TRIALS_DIR`, `CONDENSED_TRIALS_DIR`, `ESBICM_TRIALS_INDEX_FILE` repointed; the legacy `/api/trial` fallback now resolves index `file_path` against the new root). `output_files/trials/` is canonical and is edited only through `trials_curation/` patches. (3) The validator found two legacy-slug clashes: ESBICM `waterfall` (CLASSIC) and `prevent` (SUP-ICU) were also ids of unrelated unified records, so old bookmarks resolved to the wrong trial. The unrelated records are now `waterfall-2022` and `prevent-2018` (the unified store is not on `main`, so no production bookmark uses the new ids); the sibling `prevent-2019` / `prevent-3` ids were pinned so they do not shift.
+- **Files:** `scripts/unify_trials.py`, `acumen_core/config.py`, `portal/content.py`, `archive/trials_raw/` (moved), `trials_curation/00_merge.json`, `10_arms.json`, `31_pubmed_ards.json`, `37_pubmed_gi.json`, `output_files/trials/`
+- **Dependencies checked:** `portal/loaders.py` (`load_trial_index`, `load_condensed_trial*`, alias lookup), `portal/settings.py` re-exports, `generator.py` `NON_SUMMARY_JSON_DIRS` (now moot for the two names, left in place), `/api/search` and the summary-file walk over `output_files/` (no longer see the raw trial JSON, which also removes file-name collisions with summaries), Dockerfile/`.vercelignore` (`archive/` still ships; Phase 5 excludes it).
+- **Verification:** `--validate` 326 records, 0 errors, 0 warnings; converter rebuild from `archive/` writes 0 files on second run; TestClient: bootstrap (326 rows), `/api/trial/{waterfall,prevent}` resolve to `classic` and `sup-icu`, new ids resolve, `/api/trials`, `/api/trials/stats`, `/api/condensed-trials`, `/api/condensed-trial/*` 200; `node --check` passes. Not tested: the `/api/trial` fallback branch end to end (path resolution checked directly), production KV bookmarks, Vercel bundle size.
+- **Docs updated:** AGENTS.md, FILE_INDEX.txt, HOW_TO_RUN.txt, docs/ARCHITECTURE.md, docs/FEATURES.md, docs/DEPENDENCY_MAP.md, docs/TRIALS_MERGE_PLAN.md, PROJECT_STATUS.md (R19).
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the Hematology, Infection and Sedation batches (last areas)
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 18 trials checked against PubMed abstracts: 8 hematology/transfusion, 8 infection/antimicrobial and 2 sedation. Corrections: SuDDICU 90-day deaths (1175/4215 vs 1494/5065, OR 0.94); CLIP-II re-labelled harm (noninferiority not established, more bleeding and transfusion); PATCH-Trauma placebo count; COCA 30-day survival P; NONSEDA risk difference added. TRICC had no primary outcome row (30-day mortality 18.7% vs 23.3%, P=0.11, and in-hospital mortality added; DOI added). STOP-IT's DOI pointed to the accompanying editorial and was replaced by the trial DOI.
+- **Files:** `trials_curation/41_pubmed_last.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the Renal & Electrolytes batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 11 renal trials checked against PubMed abstracts. Corrections: AKIKI 2 had the wrong DOI (an AJRCCM record that does not resolve in PubMed; citation replaced by the Lancet 2021 report whose data match), RRT-free-day medians on the wrong arms, the wrong population (KDIGO stage 3), and is re-labelled harm (60-day mortality multivariable HR 1.65, 95% CI 1.09-2.50); RICH 90-day mortality is now a primary outcome and plots the reported adjusted HR; AKIKI mortality shown as Kaplan-Meier estimates (311 early-arm patients).
+- **Files:** `trials_curation/40_pubmed_renal.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the Trauma, Hemorrhage & VTE batch; `prefer_reported` plot opt-in
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 12 trauma/haemorrhage/VTE trials checked against PubMed abstracts. Corrections: PROCOAG IQRs; ROX TXA primary row showed one-sided confidence limits as a CI (removed, percentages kept because the source denominators were not the analysed population); PAMPer 30-day mortality 23.2% vs 33.0%; HYPOLYTE ventilator-free-day difference added. Converter: an outcome may now carry `prefer_reported: true` (curation patch) so the plotted effect is the reported adjusted/time-to-event ratio instead of the crude computed RR; used on HYPOLYTE, where the crude RR CI crossed 1 but the reported HR (0.51, 0.30-0.83) did not. Default behaviour is unchanged.
+- **Files:** `scripts/unify_trials.py`, `trials_curation/39_pubmed_trauma.json`, `output_files/trials/`
+- **Dependencies checked:** `finish()` only; plot shape and the index `pip` are unchanged, and a second converter run writes 0 files.
+- **Verification:** converter run, spot check of patched records.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the General ICU batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 11 general-ICU trials checked against PubMed abstracts; numbers matched the source for all of them. EMERGE and AIRWAYS-2 had no DOI and were matched by author search (DOIs added); BOX-Oxygenation `design.n` set to the 789 randomised. FAST has no DOI and was not matched, so it stays at `source`.
+- **Files:** `trials_curation/38_pubmed_general.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the GI & Liver batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 12 GI/liver trials checked against PubMed abstracts. Corrections: SORT event counts for renal impairment, mortality and infection resolution were on the wrong arms (ORs inverted to the albumin arm); CONFIRM HRS-reversal count 78/199; AntibioCor primary row now carries the abstract percentages (event counts not in the abstract); RELIEF adjusted OR added. ELAD has no PubMed abstract and Keays has no DOI, so both stay at `source`.
+- **Files:** `trials_curation/37_pubmed_gi.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the Nutrition & Metabolic batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 17 nutrition/metabolic trials checked against PubMed abstracts. Corrections: PRECISe and OMEGA re-labelled harm, MetaPlus mixed (higher 6-month mortality in the medical subgroup); VITdAL-ICU length-of-stay medians were on the wrong arms; RE-ENERGIZE DOI was truncated and the TARGET Protein DOI had a stray suffix (both fixed); VIOLET and NUTRIREA-1 primary effect sizes added.
+- **Files:** `trials_curation/36_pubmed_nutrition.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the Neurocritical Care batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 15 neurocritical-care trials checked against PubMed abstracts. Corrections: CRASH re-labelled harm (2-week death 21.1% vs 17.9%, RR 1.18, P=0.0001); ISAT absolute-risk-reduction row retyped from RR to an absolute difference (6.9%, CI 2.5-11.3). IST and NASCIS III (bracken-iii) did not resolve in PubMed by DOI and stay at `source`.
+- **Files:** `trials_curation/35_pubmed_neuro.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files. Index now 146 pubmed / 89 reviewed / 91 source.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the Cardiovascular & Shock and Cardiac Arrest batches
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 15 cardiovascular/shock and 17 cardiac-arrest trials checked against PubMed abstracts. Corrections: Bickell survival counts on the wrong arms, BOX Fever Control arm order and p-value, INCEPTION control denominator, BOX 90-day CI, LINC CI, Hayes re-labelled harm, ARREST (2020) DOI/PMID added. 3MG and CHASTER: the source DOI resolves to an unrelated PubMed record, so it was removed (numbers unverified). DIABOLO not found in PubMed under its DOI.
+- **Files:** `trials_curation/33_pubmed_cv.json`, `trials_curation/34_pubmed_ca.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only (arm_labels / arm_detail shorthands, citation, outcomes); no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the Airway & Procedures batch; converter minus-sign fix
+- **Type:** data | fix
+- **Features:** P-13, P-14, X-13
+- **Summary:** 19 airway trials checked against PubMed abstracts. Corrections: RSI primary-outcome counts (330/1173 vs 345/1186), PreVent 2 (laryngeal injury, SF-36, cognitive, possible VAP, IVAC counts and CIs), IRIS event counts attached to the wrong arms plus risk difference, DEVICE and BEAM effect sizes. Converter fix: `num()` / `ci_pair()` in `scripts/unify_trials.py` now read an en/em dash before a digit as a minus sign (source text such as "–0.03 to 0.20" had lost its sign, giving wrong CIs on 4 records: PreVent 2, TARGET-protein, ARREST, REALITY). BREATHE tracheostomy and antibiotic-use CIs corrected.
+- **Files:** `scripts/unify_trials.py`, `trials_curation/31_pubmed_ards.json`, `trials_curation/32_pubmed_airway.json`, `output_files/trials/`
+- **Dependencies checked:** only the converter's numeric parsing changed; a repo-wide audit found no remaining record whose point estimate lies outside its CI.
+- **Verification:** converter run, audit script, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the ARDS & Mechanical Ventilation batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 27 trials checked against PubMed abstracts (`check: pubmed`, PMID stored). Corrections: ACTiVE ventilator-free-day IQRs, PILOT intermediate-arm n and higher-target median, FACTT and ALVEOLI risk-difference sign/CI, OSCAR unverifiable ICU-mortality CI removed, ART and OSCILLATE re-labelled harm (mortality increased), PROMIZING p-value added.
+- **Files:** `trials_curation/31_pubmed_ards.json`, `output_files/trials/`
+- **Dependencies checked:** same as the sepsis batch (converter patch semantics only; no code change).
+- **Verification:** converter run, spot check of patched outcomes, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
+## 2026-12-08 — Trials: PubMed check of the sepsis batch; consolidation plan
+- **Type:** data | docs
+- **Features:** P-13, P-14, X-13
+- **Summary:** 31 sepsis trials checked against PubMed abstracts (`check: pubmed`, PMID stored; total now 52 pubmed, 89 reviewed, 185 source). Corrections: ANDROMEDA-SHOCK-2 usual-care wins, CLOVERS percentage, CLASSIC effect shown as the abstract's adjusted absolute difference, LOVIT control denominators (434) and result changed to harm, VICTAS ICU-mortality CI (signs reversed), CITRIS-ALI numbers and n=167 filled in, BICAR-ICU p-value, SSSP-2 / 6S / FEAST result changed to harm. JONES 2017 and BESSON 1995 could not be matched in PubMed and stay at `source`. New `docs/TRIALS_MERGE_PLAN.md` proposes how to retire the ESBICM and condensed stores (awaiting approval).
+- **Files:** `trials_curation/30_pubmed_sepsis.json`, `output_files/trials/` (31 records, index, report), `docs/TRIALS_MERGE_PLAN.md`
+- **Dependencies checked:** converter patch semantics (`provenance`, `verdict`, `outcomes`, `design`); result-label and plot derivation reran from the new values; no change to routes, flags or UI code.
+- **Verification:** converter run (31 files written), spot check of patched outcomes, plot values recomputed, index counts.
+- **Docs updated:** this entry; `docs/TRIALS_MERGE_PLAN.md`
+- **Follow-ups:** PubMed-check the remaining 185; decisions listed in the plan.
+
+---
+
+## 2026-12-08 — Credits removed from the About dialog
+- **Type:** fix | content
+- **Features:** P-04 (bootstrap), account menu "About"
+- **Summary:** The editor/contributor credits block is removed: `CREDITS_TEXT` deleted from `portal/settings.py`, `credits` dropped from the `/api/redefined/bootstrap` payload, the About dialog shows only the disclaimer, and the menu label is "About" (was "About & credits").
+- **Files:** `portal/settings.py`, `redefined_ui.py`, `portal_static/redefined.js`
+- **Dependencies checked:** grep shows `CREDITS_TEXT`/`D.credits` used only by `redefined_ui.py` and `redefined.js`; `revamped_webapp` re-export needs no change. `backups/` still holds an old copy (untouched).
+- **Verification:** `node --check`, `py_compile`, bootstrap has no `credits` key (see session notes)
+- **Docs updated:** this entry; `AGENTS.md` settings row
+
+---
+
+## 2026-12-08 — Trials revamp: unified trial store (hackccm.trial/v1) and new Trials view
+- **Type:** feature | data
+- **Features:** P-13, P-14, P-04, P-06, P-12 (bookmarks), new X-13 (trial converter)
+- **Summary:** The ESBICM set (228 indexed) and the condensed set (242 files) are merged into one store of 326 trials, `output_files/trials/<area>/<id>.json` + `trials_index.json`, in one schema (`hackccm.trial/v1`: citation, 14 ICU areas, design, PICO, two arms, verdict with applies-to / does-not-mean, outcome rows with arm events and a plotted ratio, appraisal, sections, provenance). `scripts/unify_trials.py` builds it deterministically from the two sources plus Claude-authored curation in `trials_curation/` (identity merges, exclusions, duplicates, arm labels, per-trial corrections). No pipeline LLM was called; enrichment was done in-session and numbers for 21 trials were checked against PubMed abstracts (`provenance.check`). The Trials view is now one list (layout A: arms, result tag and a primary-outcome pip on a log scale) and one reader (B visual abstract, C outcome forest plot, G applies-to / does-not-mean, then sections and a source note). The ESBICM/Condensed toggle is gone.
+- **Data decisions:** 19 ESBICM entries excluded (not real trials, content not matching the named trial, or off-topic; reasons in `trials_curation/00_merge.json`), 6 folded into another record as legacy aliases, 88 trials matched across both sources (9 by forced merge), 7 rewritten from PubMed abstracts (COVIDICUS, DECIMAL, HYBERNATUS, COIITSS, CORTICUS, Delclaux 2000, SuDDICU 2022) and Halonen 2007 corrected (the source had the result inverted). Condensed files whose content is a different trial are identified by content DOI, not filename.
+- **Files:** `scripts/unify_trials.py`, `trials_curation/*.json`, `output_files/trials/`, `acumen_core/config.py` (`UNIFIED_TRIALS_DIR`, `UNIFIED_TRIALS_INDEX_FILE`, `TRIALS_CURATION_DIR`, `ESBICM_TRIALS_DIR`), `portal/loaders.py` (`load_unified_trial_index`, `find_unified_trial`, `find_unified_trial_by_condensed`, `unified_trial_visible`, `load_unified_trial`), `portal/content.py` (`/api/trial/{slug}`), `redefined_ui.py` (`UNIFIED_ROW_KEYS`, bootstrap `trials`/`trials_schema`), `portal_static/redefined.js`, `portal_static/redefined.css`, `generator.py` (`NON_SUMMARY_JSON_DIRS`), `.vercelignore`
+- **Contracts:** `/api/trial/{slug}` now returns a `hackccm.trial/v1` record and accepts the unified id or any legacy ESBICM slug/alias (excluded slugs 404); it falls back to the ESBICM file only when `trials_index.json` is absent. Bootstrap `trials` rows are unified rows (`id`, `acronym`, `area`, `result`, `pip`, `esbicm`, `cond`, `src`, …) and `condensed` is `[]`; `trials_schema` tells the client which. `/api/trials`, `/api/trials/stats`, `/api/condensed-trials`, `/api/condensed-trial/...` are unchanged. Flags are combined, not changed: a record is visible when `trials` is on and it has an ESBICM source, or `condensed_trials` is on and it has a condensed source.
+- **Compatibility:** bookmarks `trial:<esbicm slug>` resolve to the unified record (e.g. `trial:nutrirea-3` → NUTRIREA-2); `condensed:<System>:<Name>` opens the unified record that holds that ref (fallback: legacy reader). New saves use `trial:<id>`. Digest picks by `id`, so today's trial of the day changes once.
+- **Dependencies checked:** DEPENDENCY_MAP P-13/P-14 rows; all `os.walk(OUTPUT_DIR)` callers (generator skip list updated; maintainer only edits top-level `specialty`/`doi`, which unified records do not have; `/api/search` is unused by the SPA); linker has no trial entities; feature-flag logic untouched in its three homes.
+- **Verification:** `node --check portal_static/redefined.js`; `py_compile`; converter `--dry-run` and real run (second run writes 0 files); `KV_LOCAL=1` TestClient: bootstrap, `/api/trial/` for unified ids, legacy slugs, aliases, excluded slugs (404), non-admin flag combinations (203/211/326/0 visible; condensed-only record 403 with `trials` only), legacy condensed route, legacy list; Playwright at 1366 light/dark and 390: list, reader (ADRENAL, COVIDICUS, Halonen, PICARD), palette search, digest open, save, legacy `trial:` and `condensed:` bookmarks, legacy fallback list; no page errors. Not tested: production KV, Google OAuth sessions, markdown rendering (marked.js CDN blocked in the sandbox).
+- **Docs updated:** this file, FEATURES.md, DEPENDENCY_MAP.md, ARCHITECTURE.md, PROJECT_STATUS.md, AGENTS.md, FILE_INDEX.txt, HOW_TO_RUN.txt
+- **Follow-ups:** R12 (trial lineage now has an in-repo converter, but the original ESBICM/condensed producers are still absent); 216 records are `check: source` (numbers as in the source collections, not PubMed-verified); condensed-only trials (123) stay hidden for accounts without `condensed_trials` (default off); consider removing `output_files/esbicm_trials` and `trials_database_condensed` from the deploy once the legacy routes are retired.
+
+## 2026-12-08 — Interface polish pass (unslop, polish mode)
+- **Type:** refactor
+- **Features:** P-05, P-07, P-08, P-10, P-27 (presentation only)
+- **Summary:** Audit found the interface mostly clean (neutral ramp, one teal accent, no emoji, gradients or glows), so only the findings were fixed: (1) the closed reader panel's shadow bled a grey strip along the right edge of every light screen, shadow now only when open; (2) pills and tile meta ("10 decks 130 cards") were all mono, now sans labels with mono figures; (3) specialty dots reused red for Cardiology, Trauma, Hematology and Sepsis, now one distinct hue per specialty (`_DISTINCT_COLORS`); (4) Today had no single bright element, the activity trace now fills the hero row beside the title and shows as many days as fit; (5) on phones the trace box was narrower than the cards, now full width.
+- **Files:** `portal_static/redefined.css`, `portal_static/redefined.js` (`traceSpan`), `redefined_ui.py` (`_DISTINCT_COLORS`, bootstrap `colors`), `design-system/hack-ccm/MASTER.md`
+- **Dependencies checked:** `color(s)` consumers (tiles, pills, topic map, pearls); legacy `SPEC_COLORS` and the console untouched; no API shape, KV key or id changed; trace behaviour (scroll, day sheet) unchanged.
+- **Verification:** screenshots before and after at 1440 (light, dark) and 390; `ecgtest`, `overflow`, `clicktest`, `pearltest`, `sgtest`, `drawertest`, `savedtest`, `digesttest` pass (the `ecgtest` visible-days check was updated from about 7 to at least 7). Contrast of the new dot colours was judged by eye, not measured.
+- **Docs updated:** this file, FEATURES.md, DEPENDENCY_MAP.md, AGENTS.md, `design-system/hack-ccm/MASTER.md`
+- **Follow-ups:** none
+
+## 2026-12-08 — Scrollable activity trace with per-day history, cold-start skeleton
+- **Type:** feature
+- **Features:** P-27, P-28 (new); P-05, P-20 (changed)
+- **Summary:** (1) Today's monitor now scrolls back through every stored day (7 visible; drag, swipe, arrows, Today chip, arrow keys) and each day opens a sheet of what was done: topics read, cards by deck, MCQs by system (correct of total), pearls by specialty, digest reads. This needs a record of what was done, so the browser sends `history_add` events with the PATCH and the server keeps them in a new KV key `user:{email}:history` (`GET /api/redefined/history?day=`); earlier days keep only the count. The PATCH also takes `activity_date` (client local date) so the day count, streak and history agree with the user's day (the server used to count by UTC day). Admin Users shows the last 14 days of history; resetting activity or zeroing a day clears it. (2) Cold start: shimmer skeleton in the content area and nav until bootstrap returns, a "Waking the server" note after 6 s, and a retry card if bootstrap fails (it used to leave a blank page).
+- **Files:** `redefined_ui.py`, `portal_static/redefined.js`, `portal_static/redefined.css`
+- **Dependencies checked:** all `bump` call sites (topic read, card rating, card browse, MCQ record, pearl quick-fire incl. Serendipity, digest read); P-21 admin reset/edit; progress GET payload unchanged in size (history is a separate key read per day); streak logic unchanged. If the Vercel function itself is cold, the HTML is delayed and the skeleton cannot show; a static shell would be needed (not done).
+- **Verification:** `KV_LOCAL=1` TestClient: PATCH with history events, per-day GET, bad dates/kinds ignored, counts add up, admin reset clears history. Playwright (desktop 1280, mobile 390, dark, reduced motion): delayed and failed bootstrap, strip scroll/drag/arrows/Today chip, keyboard roving focus, day sheet content and topic link, real pearl events appear in today's sheet, no page overflow. Regression: `clicktest`, `digesttest`, `savedtest`, `pearltest`, `overflow`, `drawertest`, `sgtest`, `admintest` (the sandboxed-frame localStorage messages come from the test's init script). **Not tested:** real Vercel cold start, production KV size behaviour.
+- **Docs updated:** this file, FEATURES.md, DEPENDENCY_MAP.md, ARCHITECTURE.md, PROJECT_STATUS.md, AGENTS.md
+- **Follow-ups:** R18 in `PROJECT_STATUS.md`; optional static shell for true cold-start paint
+
+## 2026-12-07 — Interactive HTML topics, table Expand viewer, Serendipity, specialty-first Cards and Topics
+- **Type:** feature
+- **Features:** P-24, P-25, P-26 (new); P-07, P-08, P-10 (changed); G-01, G-02, C-05 (html support); X-10, X-11, X-12 (new)
+- **Summary:** (1) A topic can be one self-contained `Name.html`: the portal shows it in a sandboxed iframe (no `allow-same-origin`) with an injected bridge (auto height, portal "On this page" rail, anchors, theme sync); a generated `Name.md` sidecar (`html_to_md`, bs4, deterministic) feeds classify/flashcards/pearls/MCQs/linker/search/print; the watcher validates the contract (`html_topic_check`) before placing; the console moves/deletes both files and refuses to edit the generated sidecar; skill `hackccm-html-topic` authors them; IV Fluids is the first topic. (2) Tables with 4+ columns or overflow get an Expand button that opens a full-screen viewer, landscape on phones (orientation lock, else rotated 90 degrees), closed by x, Esc or Back. (3) Pearls: Serendipity button (N = 1-50, per specialty or all, unread/total shown, Reset seen), Recall mode and the quick-fire key-hint line removed, new tagline. Cards get the same Serendipity (browse mode, no SM-2 writes). Seen sets live in `localStorage` per user per device. (4) Cards and Topics now land on specialty tiles; `?v=cards|topics&spec=X` shows that specialty's decks / topics (Topics in List, Outline or Tiles); landing search in Topics stays global.
+- **Files:** `acumen_core/html_to_md.py`, `acumen_core/html_topic_check.py`, `scripts/validate_topic_html.py`, `portal/loaders.py`, `redefined_ui.py`, `portal_static/redefined.{js,css}`, `ingest_watcher.py`, `classify_theory.py`, `acumen_core/linking.py`, `dashboard/modules/theory.py`, `.claude/skills/hackccm-html-topic/*`, `output_files/Theory MDs/Multisystem/IV Fluids/IV_Fluids_DrNB_CCM.{html,md}`, `theory_notes_meta.json`
+- **Dependencies checked:** P-07 note ids unchanged (html note id = `Name.md`, progress and bookmarks keep working); sidecar consumers G-04/05/06/07 read `.md` only and skip `.html`; C-05 move/delete; Today topic map and topic crumbs use `go('topics',{spec})`; Pending/digest/Today links into cards unaffected; no KV key, API route or progress field added (one extra `html` field on `/api/redefined/note` for html notes and `fmt` in the note index). `bs4` is pipeline-only (`requirements-pipeline.txt`); portal runtime does not import it.
+- **Verification:** Playwright at 320/390/768/1440, light and dark: `htmltest`, `tbltest`, `sgtest` (Serendipity rounds with no repeats, reload persistence, two-step reset, mid-round leave marks only passed items, tile landings, spec URL/back/forward/reload, global landing search), plus `clicktest`, `tviews`, `pearltest`, `overflow`, `drawertest`, `digesttest`, `savedtest` passed; watcher and console paths exercised locally. Deployed (`3047d21`, `bc73c98`, both READY). **Not tested:** real iOS/Android orientation lock and fullscreen behaviour (the CSS-rotate fallback is the tested path), live LLM runs of the watcher on an HTML drop.
+- **Docs updated:** this file, FEATURES.md, DEPENDENCY_MAP.md, ARCHITECTURE.md, PROJECT_STATUS.md, AGENTS.md, FILE_INDEX.txt, HOW_TO_RUN.txt, `design-system/hack-ccm/MASTER.md`, `.claude/skills/hackccm-html-topic/contract.md`
+- **Follow-ups:** R15, R16, R17 in `PROJECT_STATUS.md`
+
 ## 2026-12-07 — Watcher progress output, LINKING message, delete published drops
 - **Type:** feature
 - **Features:** G-01

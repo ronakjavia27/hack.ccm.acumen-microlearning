@@ -15,23 +15,28 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | P-04 | Bootstrap catalog | `GET /api/redefined/bootstrap` | all flags | ledger, pearls, trials, decks, notes, MCQ index | – | `redefined_ui.redefined_bootstrap` |
 | P-05 | Today dashboard (suggested note, streak, activity monitor, due counts, pearl of the day) | `?v=today` | – | bootstrap, progress | – | `redefined.js` `weekTraceHTML`, `suggestNote`, `streak` |
 | P-06 | Daily digest (1 paper, 1 trial, 1 guideline, 5 cards, 5 MCQs) | `?v=digest` | by item type | bootstrap + progress | `localStorage hc2-digest-YYYY-MM-DD`; activity bump | `digestState`, `pickDay`, `seededShuffle` |
-| P-07 | Theory Topics (hubs, reader, TOC, reading progress, mark-read, font size) | `?v=topics`, `?v=topic`; `GET /api/redefined/note` | `theory` | notes, decks, MCQ index | progress.notes | `tlist`, `saveReading`, `ACT.markRead` |
-| P-08 | Flashcards (SM-2, decks, flip/single face, saved-only) | `?v=cards` | `theory` | decks | progress.cards, bookmarks (`flashcard:`) | `sm2`, `startCards`, `cardStudy` |
+| P-07 | Theory Topics: specialty tiles landing (`?v=topics`, then `&spec=X` shows every topic of that specialty in List / Outline / Tiles; landing search is global), reader, TOC, reading progress, mark-read, font size | `?v=topics[&spec=]`, `?v=topic`; `GET /api/redefined/note` | `theory` | notes, decks, MCQ index | progress.notes | `tlist`, `sysTile`, `saveReading`, `ACT.markRead` |
+| P-08 | Flashcards (SM-2, decks, flip/single face, saved-only); lands on specialty tiles, `&spec=X` shows that specialty's decks, Review-due scoped to it | `?v=cards[&spec=]` | `theory` | decks | progress.cards, bookmarks (`flashcard:`) | `sm2`, `startCards`, `cardStudy`, `cardsSpec`, `specDeckStats` |
 | P-09 | MCQs (tutor/exam, timer, flag, review, report) | `?v=mcq`; `GET /api/redefined/mcqs`; `POST …/mcqs/report` | `theory` | MCQ store | progress.mcq, KV `mcqreport:*` | `startMcq`, `record`, `finishMcq` |
-| P-10 | Pearls (search, filters, shuffle, quick-fire, IndexedDB cache) | `?v=pearls`; `/api/redefined/pearls`, `/pearls/all` | `pearls` | `pearls.json` | bookmarks (`pearl:`) | `pearlsReady`, `_pearl_pack` |
+| P-10 | Pearls (search, filters, shuffle, quick-fire, Browse, IndexedDB cache, Serendipity button; Recall mode and the quick-fire key-hint line were removed 2026-12-07) | `?v=pearls`; `/api/redefined/pearls`, `/pearls/all` | `pearls` | `pearls.json` | bookmarks (`pearl:`) | `pearlsReady`, `_pearl_pack` |
 | P-11 | Guidelines list + reader | `?v=guidelines`; `GET /api/redefined/guideline` | `guidelines` | `sent_summaries.json`, summary JSON | bookmarks (`guideline:`) | `gList`, `openGuideline` |
 | P-12 | Papers library + reader | `?v=papers`; `GET /api/summary` | `papers` | ledger, summary JSON | bookmarks (`paper:`) | `lList`, `openArticle`, `portal/content.py` |
-| P-13 | Trials (ESBICM index) + reader | `?v=trials`; `/api/trials*`, `/api/trial/{slug}` | `trials`, `trials_detail` | `esbicm_trials_index.json` | bookmarks (`trial:`) | `trList`, `openTrial` |
-| P-14 | Condensed trials | `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}` | `condensed_trials` (default **off**) | `trials_database_condensed/` | bookmarks (`condensed:`) | `openCond` |
+| P-13 | Trials: one list (layout A: arms, result tag, primary-outcome pip) + reader (B visual abstract, C outcome forest plot, G applies-to / does-not-mean, sections, source note) over the unified store | `?v=trials`; `/api/trial/{slug}` (unified id or legacy ESBICM slug/alias; unified-only since Phase 3; `/api/trials*` removed) | `trials` (verified and reviewed records for everyone, draft records admin-only); `trials_detail` unused | `output_files/trials/trials_index.json` + `<area>/<id>.json` (`hackccm.trial/v1`) | bookmarks (`trial:<id>`; old `trial:<slug>` resolve) | `trList`, `trRow`, `pip`, `openTrial`, `renderTrial`, `visualAbstract`, `forest`, `appliesBlock` (legacy views removed in Phase 3) |
+| P-14 | Condensed trials (content served through P-13; legacy routes removed in Phase 3) | none (`/api/condensed-trial*` removed) | none (flag `condensed_trials` retired in Phase 4; visibility is the per-record `status` under `trials`) | `archive/trials_raw/trials_database_condensed/` (converter input only) | bookmarks (`condensed:` → opens the unified record holding that ref, else "Not available" toast) | `openRef` |
 | P-15 | Related-links modal | `GET /api/redefined/related?ref=` | – (auth only) | `related_links.json` | – | `load_related_links`, `openRef` |
 | P-16 | Saved (bookmarks + folders, tags) | `?v=saved`; `/api/bookmarks*` | `bookmarks` | KV bookmarks | KV bookmarks | `portal/bookmarks.py`, `savedRow` |
 | P-17 | Pending repetition (due cards + wrongly answered MCQs) | `?v=pending` | `theory` | progress | – | `pendingCount`, `wrongMcqIds` |
 | P-18 | Global search palette (Ctrl/Cmd-K) | client-side over bootstrap; legacy `GET /api/search` | `search` | bootstrap | – | `palSearch`, `score` |
 | P-19 | Print/export of a summary | `GET /export/print` | `papers`/`guidelines` | summary JSON | – | `portal/content.py`, `portal/render.py` |
-| P-20 | Progress sync | `GET/PATCH /api/redefined/progress` | auth | KV progress | KV progress | `redefined_progress_patch`, `flush` |
+| P-20 | Progress sync (PATCH also takes `activity_date` = client local date for `activity_inc`, and `history_add` events) | `GET/PATCH /api/redefined/progress` | auth | KV progress | KV progress, KV history | `redefined_progress_patch`, `_history_merge`, `flush`, `hist`, `bump` |
 | P-21 | Admin: Users page (accounts, defaults, per-user progress view/edit/reset) | `?v=users`; `/api/admin/users*`, `/api/redefined/admin/*` | admin | KV | KV users, progress, bookmarks, `admin:audit` | `redefined.js` `renderUser`; `redefined_ui` admin block |
 | P-22 | Theme, font size, accessibility, keyboard flows | client | – | – | `localStorage hc2-theme`, `hc2-fs` | `toggleTheme` |
 | P-23 | HTTP caching (ETag, immutable assets) | middleware + `GET /assets/{name}` | – | – | – | `_RevalidateMiddleware` |
+| P-24 | Interactive HTML topics: `Name.html` shown in a sandboxed iframe (`allow-scripts allow-popups`, no `allow-same-origin`) with a portal-injected bridge (auto height, TOC, in-page anchors, theme sync); notes carry `fmt:"html"` | `?v=topic&id=Name.md`; `GET /api/redefined/note` returns `html` | `theory` | `Name.html` + generated `Name.md` sidecar | progress.notes (same as P-07) | `mountHtmlTopic`, `hcBridge`, `HF`, `postFrameTheme`, `buildFrameToc`, `portal/loaders.load_theory_notes` |
+| P-25 | Table Expand viewer: bridge adds an Expand button under tables with 4+ columns or overflow (`data-noexpand` opts out); opens the table full screen in a portal overlay, landscape on phones (orientation lock, else CSS rotate 90 degrees), x / Esc / Back to close | HTML topic view | `theory` | topic HTML (re-parsed with DOMParser) | – | `openTableView`, `closeTableView`, `tvLayout`, `TV` |
+| P-27 | Activity trace v2: Today's monitor fills the hero row and scrolls back through every stored day (as many days as fit, minimum the box width; drag/swipe, arrows, Today chip, keyboard roving focus); each day is a button that opens a sheet of what was done (topics read, cards by deck, MCQs by system with correct of total, pearls by specialty, digest reads) | `?v=today`; `GET /api/redefined/history?day=` | – | KV `user:{email}:history` (from 2026-12-07; older days keep only the count) | KV history via `history_add` | `weekTraceHTML`, `traceInit`, `ACT.traceDay`, `daySheet`, `hist`, `_history_merge` |
+| P-28 | Cold-start skeleton: shimmer placeholders in `#view` and `#nav` until bootstrap returns, "Waking the server" note after 6 s, retry card if bootstrap fails | page shell | – | – | – | `PAGE_HTML` `#skel`, `bootFail`, `.skel*` CSS |
+| P-26 | Serendipity: pick N (1-50) pearls or cards from one specialty or all, unread first; seen set kept per user on this device, with Reset seen (scope = chosen specialty or all). Pearls play in quick-fire, cards in browse mode (no SM-2 writes) | pearls and cards views | `pearls` / `theory` | pearls (IndexedDB cache), card decks | `localStorage hc2-sg-p-<hash(email)>`, `hc2-sg-c-<hash(email)>` | `openSerendipity`, `sgSeen`, `sgAdd`, `sgReset`, `sgPool`, `sgStartPearls`, `sgStartCards` |
 
 ## B. Admin console (`dashboard_app.py`, `dashboard/`)
 
@@ -41,7 +46,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | C-02 | Summaries CRUD (+ cascade preview/apply to pearls) | `/summaries*`, `/summaries/{id}/cascade-preview` | `modules/summaries.py`, `cascade.py` |
 | C-03 | Pearls CRUD (+ bulk update) | `/pearls*`, `/update-pearls-bulk` | `modules/pearls.py` |
 | C-04 | Flashcards CRUD, LLM regenerate card, reclassify deck | `/flashcards*` | `modules/flashcards.py`, `acumen_core/flashcards.py` |
-| C-05 | Theory notes: edit/preview/move/delete, coverage filters, bulk Generate (spawns `flashcards.py` / `mcq_generator.py` as background job) | `/theory*`, `/theory/generate[/{job}]` | `modules/theory.py`, `js/views/theory.js` |
+| C-05 | Theory notes (md and html topics; md edit is refused for an html-generated sidecar, move/delete carry the `.html`): edit/preview/move/delete, coverage filters, bulk Generate (spawns `flashcards.py` / `mcq_generator.py` as background job) | `/theory*`, `/theory/generate[/{job}]` | `modules/theory.py`, `js/views/theory.js` |
 | C-06 | MCQ triage (reported first, edit/reject/restore/dismiss) | `/mcqs*` | `modules/mcqs.py`, `js/views/mcqs.js` |
 | C-07 | Accounts & access defaults | `/accounts*` | `modules/accounts.py` |
 | C-08 | Git push (async single-flight), push-all | `/push`, `/push/{job}`, `/push-all` | `storage.PushWorker` |
@@ -54,10 +59,10 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 
 | ID | Pipeline | Command | Inputs → outputs | Idempotency |
 |---|---|---|---|---|
-| G-01 | Drop-folder ingest | `python ingest_watcher.py [once\|status]` | `DROP_FOLDER/*.md` → theory + flashcards + pearls + MCQs + links → one git push | `ingest_ledger.json` (git-ignored) |
-| G-02 | Theory classification | `classify_theory.py --file` | flat note → `{System}/{Subtopic}/` + `theory_notes_meta.json` | meta file |
+| G-01 | Drop-folder ingest | `python ingest_watcher.py [once\|status]` | `DROP_FOLDER/*.md` and `*.html` (html: contract check + sidecar conversion first; contract error blocks the file) → theory + flashcards + pearls + MCQs + links → one git push | `ingest_ledger.json` (git-ignored) |
+| G-02 | Theory classification | `classify_theory.py --file` (skips `.html`; classifies the sidecar) | flat note → `{System}/{Subtopic}/` + `theory_notes_meta.json` | meta file |
 | G-03 | PDF summaries (Pass 1/1.5/2) | `python generator.py` | `input_pdfs/` → `output_files/{System}/{Type}/*.json`, `sent_summaries.json(.xlsx)`, `pearls.json`, `subtopic_mapping.json`; then auto-links | `sent_summaries.json`, quarantine |
-| G-04 | Flashcards | `python flashcards.py [watch\|theory\|tag\|fronts\|status]` | `flashcards_input/` or theory notes → `output_files/flashcards/` + index | `flashcards_ledger.json` |
+| G-04 | Flashcards (theory notes -> `flashcard_engine.py`: two tiers recall/concept, validated; `flashcards.py` for `flashcards_input/` decks) | `python flashcards.py [watch\|theory\|tag\|fronts\|status]` | `flashcards_input/` or theory notes → `output_files/flashcards/` + index | `flashcards_ledger.json` |
 | G-05 | Theory pearls | `python theory_pearls.py` | theory notes → `pearls.json` | `theory_pearls_ledger.json` |
 | G-06 | MCQ generator | `python mcq_generator.py [status]` | theory notes + guideline summaries → `output_files/mcqs/` | `mcq_ledger.json`; keeps `origin:"seed"` |
 | G-07 | Cross-linker | `python acumen_core/linker.py` | all entities → `related_links.json` | `links_ledger.json`, `linker.lock` |
@@ -78,9 +83,13 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | X-07 | Loader cache | `portal/loaders._cached_loader` |
 | X-08 | MCQ option-length gate | `acumen_core/mcq_quality.py` |
 | X-09 | Taxonomy (System → Subtopic) shared by notes, decks, MCQs, pearls | folder names + `subtopics.json` + `SYSTEM_TO_SPECIALTY` / `THEORY_SPEC_TO_CANONICAL` |
+| X-10 | HTML to Markdown sidecar converter (deterministic, bs4; CLI `--file/--out/--all`) | `acumen_core/html_to_md.py` |
+| X-11 | HTML topic contract validator (max 400 KB, no external resources/iframes/forms/fetch, needs `<title>`, `<h2>`, `[data-theme="dark"]`) | `acumen_core/html_topic_check.py`, `scripts/validate_topic_html.py` |
+| X-12 | Skill to author HTML topics | `.claude/skills/hackccm-html-topic/` (`SKILL.md`, `contract.md`, `template.html`) |
+| X-13 | Unified trial converter: ESBICM + condensed + curation → `hackccm.trial/v1` store (`--dry-run`, `--validate`, `--digest esbicm|arms|conflicts`; raw inputs live in `archive/trials_raw/`; idempotent, deterministic, no LLM) | `scripts/unify_trials.py`, `trials_curation/*.json` (`merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`) |
 
 ## E. Documented but **not present** in the repo
 
-`AGENTS.md`/`FILE_INDEX.txt` still describe these; the files do not exist (verified with `ls`). Trial data therefore has no in-repo producer.
+`AGENTS.md`/`FILE_INDEX.txt` still describe these; the files do not exist (verified with `ls`). The two source trial sets therefore have no in-repo producer; since 2026-12-08 `scripts/unify_trials.py` (X-13) derives the portal's unified trial store from them.
 
 `esbicm_parser.py`, `condense_trials.py`, `build_trials_organsystem.py`, `generate_preview.py`, `scrape_foundational_trials.py`, `master_app.py` (referenced by `Dockerfile`), `trial_condensation_prompt.md` (referenced by `config.py`), `specialties.txt`, plus the legacy files listed in `FILE_INDEX.txt` (`main_app.py`, `web_app.py`, …).

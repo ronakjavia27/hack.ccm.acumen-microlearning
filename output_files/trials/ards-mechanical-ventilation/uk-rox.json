@@ -1,0 +1,474 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "uk-rox",
+  "acronym": "UK-ROX",
+  "title": "Conservative vs Usual Oxygen Therapy in Mechanically Ventilated ICU Adults",
+  "year": 2025,
+  "citation": {
+    "text": "Martin DS, Gould DW, Shahid T, et al; UK-ROX Investigators. Conservative Oxygen Therapy With Mechanical Ventilation in Critically Ill Adult Patients: the UK-ROX Randomized Clinical Trial. JAMA. 2025;334(5):398-408.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2025.9663",
+    "registration": "Not specified in source",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Mechanical Ventilation",
+    "tags": [
+      "oxygen therapy",
+      "conservative oxygen",
+      "mechanical ventilation",
+      "hyperoxia",
+      "SpO2 targets",
+      "pragmatic trial"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/UK-ROX"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, registry-embedded, parallel-group, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 16500,
+    "evidence_level": "High-quality RCT",
+    "setting": "Adult general ICUs in England, Wales, and Northern Ireland (via ICNARC Case Mix Programme infrastructure).",
+    "follow_up": "Primary endpoint at 90 days; additional in-hospital timepoints (ICU and hospital discharge mortality); secondary outcomes included 30-day organ support composite, 60-day mortality, and (for those consenting to linkage) 12-month mortality and health resource outcomes."
+  },
+  "pico": {
+    "population": "Critically ill adults receiving unplanned invasive mechanical ventilation and supplemental oxygen in UK ICUs",
+    "intervention": "Conservative oxygen therapy titrated to SpO2 90% (range 88-92%) with mandatory bedside monitor alarms",
+    "comparison": "Usual oxygen therapy according to clinician judgement and local practice, with no trial-mandated SpO2 target or alarm limits",
+    "outcome": "90-day all-cause mortality"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Conservative oxygen",
+      "detail": "Conservative oxygen therapy titrated to SpO2 90% (range 88-92%) with mandatory bedside monitor alarms",
+      "n": 8211
+    },
+    {
+      "id": "b",
+      "label": "Usual oxygen",
+      "detail": "Usual oxygen therapy according to clinician judgement and local practice, with no trial-mandated SpO2 target or alarm limits",
+      "n": 8183
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In 16,500 invasively ventilated ICU adults, a conservative oxygen strategy (SpO2 88-92%) reduced oxygen exposure but did not reduce 90-day mortality compared to usual care (35.4% vs 34.9%).",
+    "bottom_line": "This trial does not support a universal strategy of conservative oxygen therapy (SpO2 88-92%) to reduce mortality in mechanically ventilated ICU patients. It suggests that in settings with moderate usual care oxygenation, further restriction provides no average survival benefit.",
+    "applies_to": "Unselected, invasively ventilated adult ICU patients in settings with 'usual care' oxygen practices similar to the UK (baseline SpO2 ~96%).",
+    "does_not_mean": [
+      "Oxygen targets do not matter. It means that pushing saturations down into a conservative range from an already relatively moderate usual practice does not deliver an average mortality benefit at a population level."
+    ],
+    "caveats": [
+      "The safety signal of numerically higher ischaemic events with conservative therapy warrants vigilance against unintended hypoxaemia.",
+      "Patients with specific indications for higher or lower oxygen targets (e.g., certain neurological or cardiac conditions) were often excluded, so results may not apply to them.",
+      "The benefit of conservative oxygen therapy may be greater in settings where 'usual care' is more liberal, leading to a larger separation between groups."
+    ],
+    "takeaway": "For most ventilated ICU patients, a protocolised conservative oxygen target (SpO2 88-92%) reduces oxygen exposure but does not improve survival compared to usual care, shifting the focus to identifying which specific patients might benefit or be harmed.",
+    "authors_conclusion": "For invasively ventilated adults receiving supplemental oxygen in UK ICUs, targeting SpO2 88%–92% (via alarms and protocolised titration) should not be expected to reduce 90-day mortality compared with contemporary usual care."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: Death by 90 days",
+      "role": "primary",
+      "a": {
+        "events": 2908,
+        "total": 8211,
+        "text": "2908/8211 (35.4%)",
+        "pct": 35.4
+      },
+      "b": {
+        "events": 2858,
+        "total": 8183,
+        "text": "2858/8183 (34.9%)",
+        "pct": 34.9
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.7,
+        "ci": [
+          -0.7,
+          2.0
+        ],
+        "p": "0.28",
+        "text": "Adjusted risk difference 0.7% -0.7 to 2.0"
+      },
+      "note": "Primary analysis used linked 90-day mortality; missingness was low (data unavailable for 40 participants; 66 requested all data removed).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.014,
+        "ci": [
+          0.973,
+          1.057
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at ICU discharge",
+      "role": "secondary",
+      "a": {
+        "events": 2388,
+        "total": 8258,
+        "text": "2388/8258 (28.9%)",
+        "pct": 28.9
+      },
+      "b": {
+        "events": 2388,
+        "total": 8242,
+        "text": "2388/8242 (29.0%)",
+        "pct": 29.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.1,
+        "ci": [
+          -1.3,
+          1.1
+        ],
+        "p": "0.94",
+        "text": "Adjusted risk difference -0.1% -1.3 to 1.1"
+      },
+      "note": "No signal of early in-ICU mortality benefit or harm.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.998,
+        "ci": [
+          0.951,
+          1.047
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at hospital discharge",
+      "role": "secondary",
+      "a": {
+        "events": 2846,
+        "total": 8258,
+        "text": "2846/8258 (34.5%)",
+        "pct": 34.5
+      },
+      "b": {
+        "events": 2805,
+        "total": 8242,
+        "text": "2805/8242 (34.0%)",
+        "pct": 34.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.5,
+        "ci": [
+          -0.8,
+          1.9
+        ],
+        "p": "0.46",
+        "text": "Adjusted risk difference 0.5% -0.8 to 1.9"
+      },
+      "note": "Consistent with the 90-day mortality finding.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.013,
+        "ci": [
+          0.971,
+          1.056
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days alive and free of organ support at 30 days (ordinal composite)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 12.9 (SD 12.2)"
+      },
+      "b": {
+        "text": "Mean 12.8 (SD 12.1)"
+      },
+      "effect": {
+        "measure": "Proportional OR",
+        "value": 1.01,
+        "ci": [
+          0.96,
+          1.07
+        ],
+        "p": "0.64",
+        "text": "Proportional OR 1.01 0.96 to 1.07"
+      },
+      "note": "Mean difference 0.1 days; 95% CI -0.1 to 0.4; P=.30 (reported).",
+      "plot": null
+    },
+    {
+      "name": "Time to death (to 12 months)",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.01,
+        "ci": [
+          0.96,
+          1.05
+        ],
+        "p": "0.82",
+        "text": "HR 1.01 0.96 to 1.05"
+      },
+      "note": "Secondary analysis in those with longer-term follow-up available.",
+      "plot": {
+        "measure": "HR",
+        "value": 1.01,
+        "ci": [
+          0.96,
+          1.05
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Oxygen exposure (enhanced data subset): cumulative 100% oxygen-equivalent hours over first 10 days",
+      "role": "secondary",
+      "a": {
+        "text": "20.3 h"
+      },
+      "b": {
+        "text": "28.7 h"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -8.4,
+        "ci": [
+          -10.8,
+          -6.0
+        ],
+        "p": "Not reported",
+        "text": "Difference -8.4 h -10.8 to -6.0"
+      },
+      "note": "Estimated 29% lower supplemental oxygen exposure in the conservative group (reported).",
+      "plot": null
+    },
+    {
+      "name": "Achieved oxygenation (enhanced data subset): mean SpO2 while receiving supplemental oxygen",
+      "role": "secondary",
+      "a": {
+        "text": "93.3%"
+      },
+      "b": {
+        "text": "95.2%"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.0,
+        "ci": [
+          -2.2,
+          -1.8
+        ],
+        "p": "Not reported",
+        "text": "Difference -2.0% -2.2 to -1.8"
+      },
+      "note": "Mean FiO2 0.31 vs 0.35 (difference -0.04; 95% CI -0.04 to -0.03); mean PaO2 71.5 vs 79.5 mm Hg (difference -8.0; 95% CI -9.3 to -6.7).",
+      "plot": null
+    },
+    {
+      "name": "Serious adverse events (any)",
+      "role": "safety",
+      "a": {
+        "events": 58,
+        "total": 8230,
+        "text": "58/8230 (0.7%)",
+        "pct": 0.7
+      },
+      "b": {
+        "events": 29,
+        "total": 8204,
+        "text": "29/8204 (0.4%)",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Specified SAEs included supraventricular tachycardia 12 vs 8; atrial fibrillation 14 vs 13; myocardial ischaemia/infarction 19 vs 11; mesenteric ischaemia 7 vs 0 (events/patients as reported).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.994,
+        "ci": [
+          1.278,
+          3.11
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "UK-ROX is a landmark, high-quality, pragmatic trial demonstrating that a conservative oxygen strategy does not improve 90-day mortality in a broad UK ICU population, though the modest achieved separation in oxygen exposure and open-label design are key limitations.",
+    "internal_validity": "Overall, internal validity for the primary endpoint appears strong given concealed randomisation, minimal withdrawal/unlinked outcomes, and objective registry-linked mortality ascertainment; however, open-label care, protocol non-adherence, and modest oxygen separation likely limited the trial’s ability to detect small treatment effects attributable purely to oxygen dose.",
+    "external_validity": "Generalisability is high for unplanned invasively ventilated adults in UK-type ICUs and health systems with similar 'usual care' oxygen practices, but may be moderate in jurisdictions where usual care is more liberal.",
+    "strengths": [
+      "Very large sample size (n=16,500) enabling detection of modest absolute effects.",
+      "Pragmatic registry-embedded delivery enhancing scalability and representativeness.",
+      "Early randomisation (median 5 hours) targeting early oxygen exposure.",
+      "Objective primary outcome via national linkage.",
+      "Prespecified interim monitoring and diagnostic strata."
+    ],
+    "limitations": [
+      "Open-label intervention with potential performance bias and unmeasured co-intervention imbalance.",
+      "Modest achieved oxygen separation (particularly given high baseline SpO2), which can dilute treatment effects.",
+      "Notable eligible-but-not-randomised proportion (missed/late identification).",
+      "Secondary outcomes requiring consent for linkage (reduced denominators at 12 months).",
+      "Protocol non-adherence common by trigger criteria.",
+      "Rare but numerically higher serious adverse events in the conservative group warrant cautious interpretation."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "ICU-ROX",
+        "relation": "A prior adult ICU RCT that was neutral for mortality when comparing conservative vs usual oxygen therapy.",
+        "id": "icu-rox"
+      },
+      {
+        "name": "HOT-ICU",
+        "relation": "A prior adult ICU RCT that was neutral for mortality when comparing a lower vs higher oxygenation target.",
+        "id": "hot-icu"
+      },
+      {
+        "name": "PILOT",
+        "relation": "A prior adult ICU RCT that was neutral for mortality when comparing different oxygenation targets.",
+        "id": "pilot"
+      },
+      {
+        "name": "ICONIC",
+        "relation": "A prior adult ICU RCT that was neutral for mortality when comparing conservative vs liberal oxygen therapy."
+      },
+      {
+        "name": "HOT-COVID",
+        "relation": "A trial in COVID-19 ICU patients where lower vs higher oxygenation targets increased days alive without life support, suggesting a potential benefit in a specific phenotype."
+      },
+      {
+        "name": "Oxy-PICU",
+        "relation": "A paediatric ICU trial where conservative targets improved a 30-day organ support/death composite, suggesting a potential benefit in a different population."
+      },
+      {
+        "name": "Oxygen-ICU",
+        "relation": "An earlier, smaller single-center trial that reported a mortality benefit with conservative oxygen therapy, considered hypothesis-generating."
+      },
+      {
+        "name": "Mega-ROX",
+        "relation": "A future programme designed to address residual uncertainty from UK-ROX, potentially using a protocolised liberal oxygen therapy comparator to ensure clearer oxygen separation."
+      }
+    ],
+    "unresolved": [
+      "Would a strategy that achieves a larger separation in oxygen exposure (e.g., by protocolising liberal therapy) show a different effect on mortality?",
+      "Are there specific subgroups of ICU patients (e.g., post-cardiac arrest, traumatic brain injury) who derive benefit or harm from conservative oxygen targets?",
+      "What is the optimal SpO2 target for invasively ventilated ICU patients, balancing the risks of hypoxaemia and hyperoxaemia?",
+      "Is the signal of increased ischaemic events with conservative oxygen therapy a true effect, and if so, what is the mechanism?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=16,500",
+      "90-day mortality: 35.4% vs 34.9% (adjusted risk difference 0.7%, 95% CI -0.7 to 2.0, P=.28)",
+      "Oxygen exposure reduced by 29% (mean SpO2 93.3% vs 95.2%)",
+      "Serious adverse events: 0.7% vs 0.4% (mesenteric ischaemia 7 vs 0)"
+    ],
+    "takeaway": "For most ventilated ICU patients, a protocolised conservative oxygen target (SpO2 88-92%) reduces oxygen exposure but does not improve survival compared to usual care, shifting the focus to identifying which specific patients might benefit or be harmed."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Oxygen is among the most frequently administered ICU therapies, historically delivered liberally to avoid cellular hypoxia. Pathophysiological data support biological plausibility for oxygen toxicity (oxidative stress, vasoconstriction, absorption atelectasis) and associations between hyperoxaemia and worse outcomes in mechanically ventilated ICU cohorts.\n\n**Gap.** Prior adult ICU RCTs comparing conservative vs liberal oxygenation targets were generally neutral for mortality, raising the possibility of true absence of benefit, inadequate between-group oxygen separation, effect heterogeneity across illness phenotypes, or outcome selection insensitivity.\n\n**Hypothesis.** Reducing exposure to supplemental oxygen using a protocolised conservative strategy (target SpO2 88%–92%) would reduce 90-day mortality compared with usual oxygen therapy in invasively ventilated critically ill adults."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, registry-embedded, parallel-group RCT across 97 UK ICUs; open-label delivery; centralised outcomes via data linkage; investigator-initiated and publicly funded.\n\n**Setting:** Adult general ICUs in England, Wales, and Northern Ireland (via ICNARC Case Mix Programme infrastructure).\n\n**Inclusion**\n- Critically ill adults receiving unplanned invasive mechanical ventilation and supplemental oxygen\n- Randomised within 12 hours of meeting eligibility criteria\n\n**Exclusion**\n- Clinician judged one strategy indicated/contraindicated\n- Previous UK-ROX enrolment within 90 days\n- Receiving extracorporeal membrane oxygenation\n- Anticipated imminent extubation/discharge/transfer/death/treatment withdrawal\n\n**Intervention:** Conservative oxygen therapy: oxygen titrated to achieve SpO2 90% (acceptable range 88%–92%). Mandatory bedside monitor alarms: lower SpO2 alarm 88%; upper alarm 92% (upper alarm could be deactivated if FiO2 = 0.21). Delivered from randomisation until ICU discharge, death, or day 90; if readmitted within 90 days, protocol reinstated.\n\n**Comparison:** Usual oxygen therapy: oxygen administered according to clinician judgement and local practice; no trial-mandated SpO2 target or alarm limits. Co-interventions (ventilation mode, PEEP strategy, sedation, haemodynamic management) were not protocolised and followed local practice.\n\n**Blinding:** Unblinded (non-pharmacologic, bedside titration intervention); primary endpoint (registry-linked mortality) objective; potential for performance bias in co-interventions and event ascertainment for less objective secondary outcomes.\n\n**Sample size & power:** A total sample size of 16,500 was planned to detect a 2.5% absolute reduction in 90-day mortality (from 37.0% to 34.5%) with 90% power at a two-sided 5% significance level, allowing for ~6% losses; 2 interim analyses were planned after 4,500 and 10,000 participants using a Haybittle–Peto stopping rule (P<.001) for benefit or harm.\n\n**Primary outcome:** Death by 90 days\n\n**Secondary outcomes**\n- Death at ICU discharge\n- Death at hospital discharge\n- Days alive and free of organ support at 30 days (ordinal composite)\n- Time to death (to 12 months)\n- Oxygen exposure (cumulative 100% oxygen-equivalent hours over first 10 days)\n- Achieved oxygenation (mean SpO2, FiO2, PaO2 while receiving supplemental oxygen)\n- Serious adverse events\n\n**Follow-up:** Primary endpoint at 90 days; additional in-hospital timepoints (ICU and hospital discharge mortality); secondary outcomes included 30-day organ support composite, 60-day mortality, and (for those consenting to linkage) 12-month mortality and health resource outcomes."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in 90-day mortality: 35.4% conservative vs 34.9% usual care (adjusted risk difference 0.7%; 95% CI -0.7 to 2.0; P=.28).\n- Conservative therapy reduced oxygen exposure by 29% (mean SpO2 on oxygen 93.3% vs 95.2%), but the absolute separation in achieved oxygenation was modest (~2% SpO2 and ~8 mm Hg PaO2).\n- All secondary mortality and organ-support outcomes were neutral.\n- Serious adverse events were uncommon but numerically higher in the conservative group (0.7% vs 0.4%), including rare ischaemic events (mesenteric ischaemia 7 vs 0)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Hypoxic-ischaemic encephalopathy (HIE) | 58.0% | 58.6% | Adjusted risk difference | -1.3% | -6.2 to 3.6 | Not reported | OR 0.94 (0.76 to 1.17). |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events (any): 0.7% conservative vs 0.4% usual care.\n- Supraventricular tachycardia: 12 vs 8 events.\n- Atrial fibrillation: 14 vs 13 events.\n- Myocardial ischaemia/infarction: 19 vs 11 events.\n- Mesenteric ischaemia: 7 vs 0 events."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with stratification by site and prespecified diagnostic subgroup; allocation concealed until assignment; all 16,500 randomised participants received their allocated strategy as recorded.\n- **Blinding / performance bias:** Open-label delivery could influence oxygen titration intensity, alarm responsiveness, and co-interventions; however, the primary endpoint (mortality) is objective and registry-linked, limiting detection bias for the primary outcome.\n- **Attrition / ITT vs per-protocol:** Requested complete data removal: 28/8258 (0.34%) in conservative vs 38/8242 (0.46%) in usual; primary outcome linkage unavailable for 40 participants (e.g., not an NHS patient); primary analysis included 16,434 participants with analysable 90-day outcomes.\n- **Protocol adherence / crossover:** In the enhanced subset, non-adherence in the conservative group was frequent by prespecified flags (526/1252 [42.1%] with any non-adherence), though the duration of non-adherence was limited (10.6% of time receiving supplemental oxygen).\n- **Baseline balance:** Randomised groups were well balanced (median age 60 years; female 38.2%); baseline median SpO2 before randomisation was high (97% vs 96%), implying many patients started from a relatively 'non-hypoxaemic' baseline oxygenation state.\n\n**Verdict:** Overall, internal validity for the primary endpoint appears strong given concealed randomisation, minimal withdrawal/unlinked outcomes, and objective registry-linked mortality ascertainment; however, open-label care, protocol non-adherence, and modest oxygen separation likely limited the trial’s ability to detect small treatment effects attributable purely to oxygen dose."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Large, pragmatic enrolment across 97 UK ICUs with broad unplanned invasive mechanical ventilation eligibility; randomised cohorts were representative of the wider eligible ICU population on key demographic factors (e.g., median age 60 years; female ~38%). Of 49,233 eligible patients, 16,500 were randomised; 14,865 eligible patients were missed/identified too late; 6,589 did not undergo randomisation due to clinical decision (often imminent extubation/discharge/transfer/death/withdrawal); and 10,582 were excluded because one strategy was indicated or contraindicated by the treating clinician.\n- **Applicability / setting:** Findings are most directly applicable to ICUs with contemporary oxygen practices similar to the UK (baseline SpO2 before randomisation ~96%–97%); settings with systematically higher baseline oxygenation may achieve different separation and potentially different effects. Patients with clear clinical indications for distinct oxygenation targets were preferentially excluded by design, limiting inference in those high-stakes phenotypes.\n\n**Verdict:** Generalisability is high for unplanned invasively ventilated adults in UK-type ICUs and health systems with similar 'usual care' oxygen practices, but may be moderate in jurisdictions where usual care is more liberal."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Very large sample size (n=16,500) enabling detection of modest absolute effects.\n- Pragmatic registry-embedded delivery enhancing scalability and representativeness.\n- Early randomisation (median 5 hours) targeting early oxygen exposure.\n- Objective primary outcome via national linkage.\n- Prespecified interim monitoring and diagnostic strata.\n\n**Limitations**\n- Open-label intervention with potential performance bias and unmeasured co-intervention imbalance.\n- Modest achieved oxygen separation (particularly given high baseline SpO2), which can dilute treatment effects.\n- Notable eligible-but-not-randomised proportion (missed/late identification).\n- Secondary outcomes requiring consent for linkage (reduced denominators at 12 months).\n- Protocol non-adherence common by trigger criteria.\n- Rare but numerically higher serious adverse events in the conservative group warrant cautious interpretation."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "For invasively ventilated adults receiving supplemental oxygen in UK ICUs, targeting SpO2 88%–92% (via alarms and protocolised titration) should not be expected to reduce 90-day mortality compared with contemporary usual care."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **'Usual care' as a moving comparator and oxygen-separation dilution:** The accompanying editorial highlighted the methodological challenge that 'usual care' in non-pharmacologic trials can drift and reduce between-group contrast, diluting effects.\n- **Positioning within the adult ICU RCT landscape:** UK-ROX aligns with several adult ICU trials that did not show mortality benefit from conservative oxygenation targets, including ICU-ROX, HOT-ICU, PILOT, and ICONIC.\n- **Context-dependent benefits in specific phenotypes:** In COVID-19 ICU patients (HOT-COVID), lower vs higher oxygenation targets increased days alive without life support; and in paediatric ICU (Oxy-PICU), conservative targets improved a 30-day organ support/death composite—highlighting that effects may differ by disease biology.\n- **Interpretation of earlier 'positive' oxygen trials:** The Oxygen-ICU trial reported mortality benefit with conservative oxygen therapy but differed in size, setting, and design, and has been considered hypothesis-generating rather than definitive.\n- **UK baseline oxygen practice and separation feasibility:** Pre-UK-ROX observational work in UK ICUs questioned whether oxygenation practice was already relatively 'usual' (i.e., not markedly hyperoxaemic), consistent with high baseline SpO2 at enrolment and potentially limiting incremental benefit from further reduction.\n- **Evidence synthesis post–neutral trials:** Contemporary meta-analyses of ICU RCTs have generally reported no significant mortality difference between conservative and liberal oxygen strategies, supporting UK-ROX’s neutral mortality finding.\n- **'Heterogeneity of treatment effect' and individualisation:** A focused critique argues that averaging across broad ICU populations may obscure meaningful subgroup-specific benefit or harm and advocates for approaches that identify patients most likely to benefit from particular oxygen targets.\n- **Trial-to-practice translation and next steps:** The Mega-ROX programme is designed to address residual uncertainty at scale, including comparator strategies that may ensure clearer oxygen separation (e.g., protocolised liberal oxygen therapy with a minimum acceptable FiO2 of 0.3).\n- **Secondary analyses suggesting differential effects:** Individualised treatment effect modelling across ICU oxygen-target trials suggests patient-level factors may modify outcome effects of oxygen targets, reinforcing the need for stratified/precision approaches."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would a strategy that achieves a larger separation in oxygen exposure (e.g., by protocolising liberal therapy) show a different effect on mortality?\n- Are there specific subgroups of ICU patients (e.g., post-cardiac arrest, traumatic brain injury) who derive benefit or harm from conservative oxygen targets?\n- What is the optimal SpO2 target for invasively ventilated ICU patients, balancing the risks of hypoxaemia and hyperoxaemia?\n- Is the signal of increased ischaemic events with conservative oxygen therapy a true effect, and if so, what is the mechanism?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "40501321",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

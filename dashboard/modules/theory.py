@@ -6,7 +6,7 @@ theory_notes_meta.json can override title/system/subtopic; BOOKS/ is skipped.
 
 The console can edit a note's markdown/title, move it to another system/subtopic,
 delete it, see which notes have flashcards / MCQs generated from them, and kick
-off generation (flashcards.py theory / mcq_generator.py) for selected notes.
+off generation (flashcard_engine.py / mcq_generator.py) for selected notes.
 """
 from __future__ import annotations
 
@@ -294,7 +294,7 @@ def start_generate(ids: List[str], what: List[str], per_source: int = 8,
         for i in ids:
             for w in what:
                 if w == "flashcards":
-                    cmd = [sys.executable, "flashcards.py", "theory", "--root", str(THEORY_DIR), "--file", i]
+                    cmd = [sys.executable, "flashcard_engine.py", "--file", i]
                 else:
                     cmd = [sys.executable, "mcq_generator.py", "--source", "theory", "--file", i,
                            "--per-source", str(int(per_source))]

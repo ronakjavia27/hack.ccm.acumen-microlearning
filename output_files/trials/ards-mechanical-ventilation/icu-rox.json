@@ -1,0 +1,201 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "icu-rox",
+  "acronym": "ICU-ROX",
+  "title": "Conservative versus Liberal Oxygenation Targets for Critically Ill Adults",
+  "year": 2020,
+  "citation": {
+    "text": "The ICU-ROX Investigators and the ANZICS Clinical Trials Group. Conservative versus Liberal Oxygenation Targets for Critically Ill Adults. N Engl J Med. 2019;382(11):991-1001. DOI: 10.1056/NEJMoa1903297",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "The ICU-ROX Investigators",
+    "doi": "10.1056/nejmoa1903297",
+    "registration": "",
+    "funding": "Health Research Council of New Zealand; and others."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Oxygenation & Weaning",
+    "tags": [
+      "Critical Care",
+      "Mechanical Ventilation",
+      "Oxygen Therapy",
+      "Hyperoxia",
+      "Hypoxia"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Oxygenation & Weaning"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "icu-rox",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 1000,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients in the ICU who are expected to require mechanical ventilation beyond the day of recruitment",
+    "intervention": "a conservative oxygen therapy strategy",
+    "comparison": "a liberal (usual care) oxygen therapy strategy",
+    "outcome": "the number of ventilator-free days at day 28"
+  },
+  "pico_question": "In adult patients in the ICU who are expected to require mechanical ventilation beyond the day of recruitment (Population), does a conservative oxygen therapy strategy (Intervention) compared to a liberal (usual care) oxygen therapy strategy (Comparison) increase the number of ventilator-free days at day 28 (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Conservative oxygen",
+      "detail": "a conservative oxygen therapy strategy",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Usual oxygen",
+      "detail": "a liberal (usual care) oxygen therapy strategy",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among adults undergoing mechanical ventilation in the ICU, conservative oxygen therapy, as compared with usual oxygen therapy, did not significantly affect the number of ventilator- free days.",
+    "bottom_line": "This large, high-quality trial provided strong evidence that a routine, protocolized conservative oxygen strategy is not superior to usual care in a general population of mechanically ventilated ICU patients. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult ICU patients requiring mechanical ventilation.",
+    "does_not_mean": [
+      "This trial does NOT mean that hyperoxia is safe. It only suggests that in this population, a conservative strategy was not superior to a usual care strategy that already avoided extreme hyperoxia."
+    ],
+    "caveats": [
+      "The key takeaway is the importance of avoiding both hypoxemia and significant hyperoxemia. The signal of harm in patients with HIE suggests that a conservative oxygen strategy should be avoided in this specific population."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that among adult patients undergoing mechanical ventilation in the ICU, a conservative oxygen therapy strategy did not significantly affect the number of ventilator-free days as compared with a liberal oxygen therapy strategy."
+  },
+  "outcomes": [
+    {
+      "name": "Ventilator-free days to day 28",
+      "role": "primary",
+      "a": {
+        "text": "21.3 days"
+      },
+      "b": {
+        "text": "22.1 days"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.47",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized controlled design provided high-quality evidence on a fundamental aspect of ICU care.",
+      "**Generalizability:** The pragmatic design and inclusion of a broad population of ICU patients make the findings highly generalizable to real-world practice in similar healthcare systems.",
+      "**Statistical Power:** The study was large and adequately powered to detect a clinically meaningful difference if one existed.",
+      "**Patient-Centered Outcomes:** The primary outcome of ventilator-free days is a robust and patient-centered composite outcome."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The study was conducted in Australia and New Zealand, where the \"usual care\" for oxygen therapy was already quite conservative, which may have reduced the separation between the groups and diluted the potential effect of the intervention.",
+      "**Other:** The signal of harm in the HIE subgroup is a major finding but must be interpreted with caution as it is a subgroup analysis."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Both hypoxemia and hyperoxemia are associated with harm in critically ill patients. While supplemental oxygen is life-saving, excessive oxygen (hyperoxia) can cause lung injury and oxidative stress. Previous smaller trials had suggested that a more conservative approach to oxygen therapy might be beneficial, but the evidence was not definitive.\n- **Knowledge Gap:** A large, pragmatic randomized trial was needed to determine if a conservative oxygen strategy was superior to usual care in a broad population of mechanically ventilated ICU patients.\n- **Proposed Hypothesis:** The authors hypothesized that a conservative oxygen therapy strategy would be superior to a liberal oxygen strategy in increasing the number of ventilator-free days."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, pragmatic, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 21 intensive care units (ICUs) in Australia and New Zealand.\n- **Trial Period:** Enrollment ran from September 2015 to May 2018.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) admitted to the ICU who were receiving mechanical ventilation and were expected to continue for at least the next calendar day.\n  - **Exclusion Criteria:** Included patients with carbon monoxide poisoning, those who were moribund, and those already enrolled in a conflicting trial.\n- **Intervention:** A conservative oxygen therapy strategy, where the FiO2 was titrated down to 0.21 as long as the arterial oxygen saturation (SpO2) was maintained at 90- 96%. The primary goal was to accept the lowest possible SpO2 within this range.\n- **Control:** A liberal (usual care) oxygen therapy strategy, where there were no specific limits on oxygen administration. Clinicians were free to target any SpO2 ≥90%.\n- **Management Common to Both Groups:** All other aspects of ICU care, including ventilation strategies and sedation, were at the discretion of the treating clinicians.\n- **Power and Sample Size:** The authors calculated that a sample size of 1000 patients would provide 90% power to detect a 2.5-day difference in ventilator-free days. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** The number of ventilator-free days at day 28.\n  - **Secondary Outcomes:** Included 90-day and 180-day mortality, and the incidence of new organ dysfunction."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 1000 patients were randomized (501 to the conservative group and 499 to the liberal group). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** There was no significant difference in the primary outcome. The median number of ventilator-free days was 21.3 in the conservative-oxygen group and 22.1 in the liberal-oxygen group (p=0.47).\n- **Secondary Outcomes:** There were no significant differences between the groups in 90-day or 180-day mortality.\n- **Adverse Events:** The incidence of mesenteric ischemia was slightly higher in the conservative-oxygen group, but the overall incidence of serious adverse events was similar in both groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a Wilcoxon rank-sum test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the median number of ventilator-free days between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the median values for the primary outcome and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.47 for the primary outcome is much higher than the 0.05 threshold, indicating that the result was not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** In a pre-specified subgroup analysis of patients with suspected hypoxic-ischemic encephalopathy (HIE), conservative oxygen therapy was associated with a significant increase in mortality."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized controlled design provided high-quality evidence on a fundamental aspect of ICU care.\n- **Generalizability:** The pragmatic design and inclusion of a broad population of ICU patients make the findings highly generalizable to real-world practice in similar healthcare systems.\n- **Statistical Power:** The study was large and adequately powered to detect a clinically meaningful difference if one existed.\n- **Patient-Centered Outcomes:** The primary outcome of ventilator-free days is a robust and patient-centered composite outcome."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The study was conducted in Australia and New Zealand, where the \"usual care\" for oxygen therapy was already quite conservative, which may have reduced the separation between the groups and diluted the potential effect of the intervention.\n- **Other:** The signal of harm in the HIE subgroup is a major finding but must be interpreted with caution as it is a subgroup analysis."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that among adult patients undergoing mechanical ventilation in the ICU, a conservative oxygen therapy strategy did not significantly affect the number of ventilator-free days as compared with a liberal oxygen therapy strategy."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This large, high-quality trial provided strong evidence that a routine, protocolized conservative oxygen strategy is not superior to usual care in a general population of mechanically ventilated ICU patients.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult ICU patients requiring mechanical ventilation.\n  - **Actionable Intervention:** The results suggest that either a conservative or a liberal (but not hyperoxemic) oxygen strategy is an acceptable approach.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that hyperoxia is safe. It only suggests that in this population, a conservative strategy was not superior to a usual care strategy that already avoided extreme hyperoxia.\n- **Implementation Caveats:** The key takeaway is the importance of avoiding both hypoxemia and significant hyperoxemia. The signal of harm in patients with HIE suggests that a conservative oxygen strategy should be avoided in this specific population."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The ICU-ROX trial (2019) was one of the first large, multicenter RCTs to address the question of optimal oxygen targets in a general ICU population.\n- **Influence on Subsequent Research:** The neutral findings of this trial, along with the subsequent, larger HOT-ICU (2021) and UK-ROX (2023) trials, have been highly influential. Together, this \"trilogy\" of large oxygen trials has provided a consistent message that a one-size-fits-all conservative oxygen strategy is not beneficial for most ICU patients."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The key unresolved question is whether there are specific subgroups of patients (beyond HIE) who might be harmed or helped by a more conservative oxygen strategy.\n- **Future Directions:** Future research is focused on identifying the optimal oxygen targets for specific disease states, such as ARDS, sepsis, and cardiac arrest."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and fundamental aspect of ICU care.\n- **Methods:** The large, multicenter, pragmatic RCT design was appropriate and robust. The main methodological weakness is the open-label design. A key point for interpretation is that the \"usual care\" arm was already quite conservative, which may have made it difficult to show a benefit for the intervention.\n- **Results:** The study reported a clear neutral finding for its primary outcome, with a narrow confidence interval centered on the null value. The finding of potential harm in the HIE subgroup is a critical safety signal.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable. This trial, along with its successors, provides strong evidence that a one-size-fits-all approach to conservative oxygenation is not beneficial and that the focus should be on avoiding the extremes of both hypoxia and hyperoxia."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

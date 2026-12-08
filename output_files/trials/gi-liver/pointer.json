@@ -1,0 +1,603 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "pointer",
+  "acronym": "POINTER",
+  "title": "Immediate vs Postponed Intervention for Infected Necrotizing Pancreatitis",
+  "year": 2021,
+  "citation": {
+    "text": "Boxhoorn L, van Dijk SM, van Grinsven J, et al. Immediate versus postponed intervention for infected necrotizing pancreatitis. N Engl J Med. 2021;385(15):1372-1381",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2100826",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Gastroenterology",
+    "subtopic": "Acute Pancreatitis",
+    "tags": [
+      "necrotizing pancreatitis",
+      "catheter drainage",
+      "step-up approach",
+      "timing",
+      "infection"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Gastrointestinal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Gastrointestinal/POINTER"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 104,
+    "evidence_level": "High-quality RCT",
+    "setting": "22 hospitals in the Netherlands; enrolled patients with infected necrotizing pancreatitis.",
+    "follow_up": "6 months"
+  },
+  "pico": {
+    "population": "Adults with necrotizing pancreatitis and suspected or confirmed infected necrosis within 35 days after onset, with collections amenable to catheter drainage",
+    "intervention": "Immediate catheter drainage <24h after randomisation, with antibiotics, and a step-up escalation protocol",
+    "comparison": "Postponed catheter drainage: antibiotics and supportive care, intent to postpone drainage until walled-off necrosis, with step-up escalation if needed",
+    "outcome": "6-month Comprehensive Complication Index (CCI) — a severity-weighted morbidity score"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Immediate drainage",
+      "detail": "Immediate catheter drainage <24h after randomisation, with antibiotics, and a step-up escalation protocol",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Postponed drainage",
+      "detail": "Postponed catheter drainage: antibiotics and supportive care, intent to postpone drainage until walled-off necrosis, with step-up escalation if needed",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In infected necrotizing pancreatitis, immediate catheter drainage does not reduce the 6-month complication burden compared with a postponed antibiotics-first strategy, and avoids any intervention in 39% of patients.",
+    "bottom_line": "For clinically stable patients with early infected necrotizing pancreatitis, an antibiotics-first watchful waiting strategy with postponed drainage is safe and can avoid invasive procedures in ~40% of patients, without increasing overall morbidity or mortality.",
+    "applies_to": "Adults with suspected/confirmed infected necrosis within 35 days of onset, without immediate surgical indications, managed in centres with step-up drainage/necrosectomy expertise.",
+    "does_not_mean": [
+      "That all patients can avoid drainage; many will still require intervention. It does not endorse indefinite delay if clinical deterioration occurs."
+    ],
+    "caveats": [
+      "Requires close monitoring for signs of deterioration.",
+      "Centres need access to percutaneous and endoscopic drainage modalities and timely multidisciplinary decision-making.",
+      "Suspected infection criteria may include sterile necrosis; in confirmed infection, the need for drainage may be higher but still can be safely deferred."
+    ],
+    "takeaway": "In early infected necrotizing pancreatitis, starting with antibiotics and postponing catheter drainage is safe and spares about 40% from any invasive procedure, without worsening outcomes.",
+    "authors_conclusion": "In patients with infected necrotizing pancreatitis, a postponed drainage strategy did not result in a lower complication burden than immediate drainage, but it safely avoided any intervention in a substantial proportion of patients."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: 6-month Comprehensive Complication Index (mean)",
+      "role": "primary",
+      "a": {
+        "text": "57 (50–64)"
+      },
+      "b": {
+        "text": "58 (50–67)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.0,
+        "ci": [
+          -12.0,
+          10.0
+        ],
+        "p": "0.90",
+        "text": "Mean difference −1 −12 to 10"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Death within 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 7,
+        "total": 55,
+        "text": "7/55 (13%)",
+        "pct": 12.7
+      },
+      "b": {
+        "events": 5,
+        "total": 49,
+        "text": "5/49 (10%)",
+        "pct": 10.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.25,
+        "ci": [
+          0.42,
+          3.68
+        ],
+        "p": "not reported",
+        "text": "RR 1.25 0.42 to 3.68"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.247,
+        "ci": [
+          0.423,
+          3.677
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "New-onset organ failure",
+      "role": "secondary",
+      "a": {
+        "events": 18,
+        "total": 55,
+        "text": "18/55 (33%)",
+        "pct": 32.7
+      },
+      "b": {
+        "events": 17,
+        "total": 49,
+        "text": "17/49 (35%)",
+        "pct": 34.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.94,
+        "ci": [
+          0.55,
+          1.63
+        ],
+        "p": "not reported",
+        "text": "RR 0.94 0.55 to 1.63"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.943,
+        "ci": [
+          0.55,
+          1.618
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Bleeding",
+      "role": "safety",
+      "a": {
+        "text": "5 (9%)"
+      },
+      "b": {
+        "text": "4 (8%)"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.11,
+        "ci": [
+          0.32,
+          3.91
+        ],
+        "p": "not reported",
+        "text": "RR 1.11 0.32 to 3.91"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.11,
+        "ci": [
+          0.32,
+          3.91
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Perforation of visceral organ and/or enterocutaneous fistula",
+      "role": "secondary",
+      "a": {
+        "text": "5 (9%)"
+      },
+      "b": {
+        "text": "4 (8%)"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.11,
+        "ci": [
+          0.32,
+          3.91
+        ],
+        "p": "not reported",
+        "text": "RR 1.11 0.32 to 3.91"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.11,
+        "ci": [
+          0.32,
+          3.91
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Pancreaticocutaneous fistula",
+      "role": "secondary",
+      "a": {
+        "text": "6 (11%)"
+      },
+      "b": {
+        "text": "4 (8%)"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.34,
+        "ci": [
+          0.4,
+          4.46
+        ],
+        "p": "not reported",
+        "text": "RR 1.34 0.40 to 4.46"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.34,
+        "ci": [
+          0.4,
+          4.46
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Clavien–Dindo grade III or higher",
+      "role": "secondary",
+      "a": {
+        "events": 42,
+        "total": 55,
+        "text": "42/55 (76%)",
+        "pct": 76.4
+      },
+      "b": {
+        "events": 40,
+        "total": 49,
+        "text": "40/49 (82%)",
+        "pct": 81.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.94,
+        "ci": [
+          0.77,
+          1.14
+        ],
+        "p": "not reported",
+        "text": "RR 0.94 0.77 to 1.14"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.935,
+        "ci": [
+          0.767,
+          1.14
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Exocrine insufficiency (faecal elastase <200 μg/g) — survivors",
+      "role": "secondary",
+      "a": {
+        "events": 25,
+        "total": 52,
+        "text": "25/52 (48%)",
+        "pct": 48.1
+      },
+      "b": {
+        "events": 14,
+        "total": 44,
+        "text": "14/44 (32%)",
+        "pct": 31.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.51,
+        "ci": [
+          0.9,
+          2.53
+        ],
+        "p": "not reported",
+        "text": "RR 1.51 0.90 to 2.53"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.511,
+        "ci": [
+          0.901,
+          2.533
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Catheter drainage performed (any)",
+      "role": "secondary",
+      "a": {
+        "events": 55,
+        "total": 55,
+        "text": "55/55 (100%)",
+        "pct": 100.0
+      },
+      "b": {
+        "events": 30,
+        "total": 49,
+        "text": "30/49 (61%)",
+        "pct": 61.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.63,
+        "ci": [
+          1.24,
+          2.14
+        ],
+        "p": "not reported",
+        "text": "RR 1.63 1.24 to 2.14"
+      },
+      "note": "Strategy adherence",
+      "plot": {
+        "measure": "RR",
+        "value": 1.633,
+        "ci": [
+          1.307,
+          2.041
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Necrosectomy performed (any)",
+      "role": "secondary",
+      "a": {
+        "events": 28,
+        "total": 55,
+        "text": "28/55 (51%)",
+        "pct": 50.9
+      },
+      "b": {
+        "events": 11,
+        "total": 49,
+        "text": "11/49 (22%)",
+        "pct": 22.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.27,
+        "ci": [
+          1.27,
+          4.06
+        ],
+        "p": "not reported",
+        "text": "RR 2.27 1.27 to 4.06"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 2.268,
+        "ci": [
+          1.268,
+          4.057
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total number of interventions (mean)",
+      "role": "secondary",
+      "a": {
+        "text": "4.4 (3.6–5.3)"
+      },
+      "b": {
+        "text": "2.6 (1.8–3.6)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 1.8,
+        "ci": [
+          0.6,
+          3.0
+        ],
+        "p": "not reported",
+        "text": "Mean difference 1.8 0.6 to 3.0"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Length of hospital stay (mean, days)",
+      "role": "secondary",
+      "a": {
+        "text": "59 (50–70)"
+      },
+      "b": {
+        "text": "51 (40–65)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 8.0,
+        "ci": [
+          -9.0,
+          23.0
+        ],
+        "p": "not reported",
+        "text": "Mean difference 8 −9 to 23"
+      },
+      "note": "ICU stay 12 vs 12 days, mean diff 0 (−11 to 11)",
+      "plot": null
+    },
+    {
+      "name": "Total inpatient hospital costs (mean, €)",
+      "role": "secondary",
+      "a": {
+        "text": "€52,914 (43,783–67,860)"
+      },
+      "b": {
+        "text": "€46,747 (35,194–64,642)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": [
+          -12.0,
+          968.0
+        ],
+        "p": "not reported",
+        "text": "Mean difference €6,166 −12,968 to 23,361"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "POINTER is a well-conducted, pragmatic RCT that provides moderate internal/external validity evidence that a postponed antibiotics-first strategy does not worsen the 6-month complication burden and can avoid invasive procedures in 39% of patients with early infected necrotizing pancreatitis.",
+    "internal_validity": "Moderate internal validity: robust randomisation and follow-up with clear strategy separation, but open-label care and a morbidity-weighted composite introduce potential performance-related influences, and small sample size yields imprecise estimates for key outcomes.",
+    "external_validity": "Moderate external validity: findings are highly relevant to specialist centres with step-up pathways but may not apply to patients requiring emergent surgery or settings without access to advanced minimally invasive techniques.",
+    "strengths": [
+      "Pragmatic randomised comparison of two clinically realistic strategies.",
+      "Central concealed randomisation with stratification.",
+      "High protocol adherence and clear separation of treatment arms.",
+      "Blinded outcome adjudication.",
+      "Clinically meaningful resource-use outcomes."
+    ],
+    "limitations": [
+      "Open-label design with potential performance bias.",
+      "Modest sample size with wide confidence intervals for mortality.",
+      "Heterogeneity in drainage modality and escalation decisions (pragmatic).",
+      "Suspected infection criteria may misclassify sterile necrosis, potentially diluting benefit of immediate drainage.",
+      "The strategy comparison includes avoidance of drainage, not just delay, complicating attribution to timing alone."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "PANTER (step-up vs open necrosectomy)",
+        "relation": "Established that minimally invasive step-up reduces major complications versus open necrosectomy; POINTER builds on this paradigm by addressing the timing of the first drainage step within that step-up.",
+        "id": "panter"
+      },
+      {
+        "name": "TENSION (endoscopic vs surgical step-up)",
+        "relation": "Compared endoscopic transluminal step-up to surgical step-up, informing the optimal method of necrosectomy; POINTER complements these findings by addressing drainage timing."
+      }
+    ],
+    "unresolved": [
+      "Optimal timing of drainage in true microbiologically confirmed infection.",
+      "Whether early drainage could benefit a subgroup with more severe systemic illness.",
+      "Role of procalcitonin or other biomarkers to guide timing.",
+      "Long-term outcomes (beyond 6 months) and quality-of-life impact."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=104",
+      "Primary CCI 57 vs 58 (mean difference −1, 95% CI −12 to 10)",
+      "39% avoided any drainage (postponed group)",
+      "Necrosectomy 51% vs 22% (RR 2.27)",
+      "Mortality 13% vs 10% (RR 1.25, 95% CI 0.42–3.68)"
+    ],
+    "takeaway": "In early infected necrotizing pancreatitis, starting with antibiotics and postponing catheter drainage is safe and spares about 40% from any invasive procedure, without worsening outcomes."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Infected necrotizing pancreatitis requires invasive intervention for sepsis control, but procedural trauma itself can precipitate complications. Minimally invasive step-up management (catheter drainage first, then necrosectomy if needed) reduced major complications compared with open necrosectomy.\n\n**Gap.** Optimal timing of the first drainage step when infection is suspected remains contested: early drainage for source control vs antibiotics-first to allow maturation and potentially avoid intervention.\n\n**Hypothesis.** Immediate catheter drainage (<24h) would reduce the total complication burden at 6 months compared with postponed drainage."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, open-label, parallel-group superiority trial in 22 centres in the Netherlands, with central computer randomisation (concealed variable block sizes) stratified by organ failure at randomisation, disease duration (day 0–20 vs 21–35), and centre volume.\n\n**Setting:** 22 hospitals in the Netherlands; enrolled patients with infected necrotizing pancreatitis.\n\n**Inclusion**\n- Age ≥18 years\n- Necrotizing pancreatitis with suspected/confirmed infected necrosis within 35 days after onset\n- Catheter drainage technically feasible\n- Confirmed infection: gas in (peri)pancreatic collections on CT, or positive Gram stain/culture from fine-needle aspiration or drainage\n- Suspected infection (day 15–35): clinical signs of infection for ≥3 consecutive days without another focus, plus either new-onset organ failure or ≥2/3 rising inflammatory parameters (temperature >38.5°C or <35.5°C; CRP ≥150 mg/L or rising; leukocytes ≥15×10^9/L or rising)\n\n**Exclusion**\n- Indication for emergency laparotomy\n- Retroperitoneal intervention already performed\n- Disease duration >35 days\n- Chronic pancreatitis\n\n**Intervention:** Immediate catheter drainage: initiate antibiotics and perform drainage within 24 hours after randomisation; drainage approach (percutaneous image-guided or endoscopic transluminal) at treating team's discretion; additional catheters/upsizing and cross-modality rescue permitted; step-up escalation if no clinical improvement within 72 hours (new organ failure or increasing markers) to repeated/additional drainage, then minimally invasive necrosectomy (endoscopic transluminal or video-assisted retroperitoneal debridement) once collections walled-off, with open necrosectomy as last resort.\n\n**Comparison:** Postponed catheter drainage: antibiotics and supportive care, intent to postpone drainage until walled-off necrosis (largely/fully encapsulated), but earlier drainage allowed if clinical deterioration/lack of improvement mandates intervention; same step-up escalation after any drainage.\n\n**Blinding:** Open-label for patients and clinicians; outcomes adjudicated by independent committee blinded to allocation.\n\n**Sample size & power:** 102 patients required to detect 15-point reduction in mean CCI (from 40 to 25, SD 27) with 80% power, two-sided α=5%; target 104 allowing 2% dropout.\n\n**Primary outcome:** Comprehensive Complication Index (CCI) at 6 months (severity-weighted morbidity score).\n\n**Secondary outcomes**\n- Mortality, organ failure, bleeding, perforation/fistula, pancreaticocutaneous fistula, Clavien-Dindo grade ≥III complications, exocrine insufficiency, number of interventions, hospital/ICU stay, costs.\n\n**Follow-up:** 6 months"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary endpoint neutral: mean CCI 57 vs 58 (mean difference −1; 95% CI −12 to 10; P=0.90).\n- 19/49 (39%) in the postponed group avoided any invasive drainage; 17/19 survived without intervention.\n- Immediate drainage increased procedural intensity: necrosectomy 51% vs 22% (RR 2.27; 95% CI 1.27–4.06), mean total interventions 4.4 vs 2.6 (difference 1.8; 95% CI 0.6–3.0).\n- Mortality 13% vs 10% (RR 1.25; 95% CI 0.42–3.68)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Organ failure at randomisation | 81 | 87 | Mean difference | −6 | −26 to 17 | not reported |\n| Disease duration ≤20 days | 67 | 62 | Mean difference | 5 | −12 to 20 | not reported |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Bleeding: 9% (immediate) vs 8% (postponed)\n- Perforation/enterocutaneous fistula: 9% vs 8%\n- Pancreaticocutaneous fistula: 11% vs 8%\n- No significant differences in organ failure, mortality, or major complications."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central computer-based, concealed variable blocks, stratified by key prognostic factors.\n- **Baseline comparability:** Groups broadly similar: mean age 58 vs 60, male 69% vs 63%, median APACHE II 11 vs 12, organ failure 24% vs 16%, CT severity median 7 vs 7, necrosis >30% 35% vs 33%.\n- **Blinding / performance bias:** Open-label for patients/clinicians, but outcomes adjudicated by independent committee blinded to allocation. Objective endpoints less susceptible.\n- **Protocol adherence / crossover:** Immediate group: 93% received drainage within 24h; postponed group: 2% had early drainage. Time from randomisation to first drainage 1±1 vs 13±15 days (clear separation).\n- **Intervention intensity and strategy separation:** Drainage 100% vs 61%, necrosectomy 51% vs 22%, total interventions 4.4 vs 2.6 — substantial difference in procedural burden, reflecting earlier intervention before full encapsulation.\n- **Outcome assessment:** CCI is a severity-weighted composite, sensitive to total morbidity but may incorporate management-dependent events. Wide confidence intervals for mortality limit precision.\n\n**Verdict:** Moderate internal validity: robust randomisation and follow-up with clear strategy separation, but open-label care and a morbidity-weighted composite introduce potential performance-related influences, and small sample size yields imprecise estimates for key outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with early infected necrosis, no immediate surgical indication; excluded those needing emergency laparotomy, chronic pancreatitis, or prior intervention. Baseline organ failure present in ~20%.\n- **Applicability / setting:** Conducted in high-resource Dutch network with multidisciplinary expertise in percutaneous and endoscopic drainage and minimally invasive necrosectomy. Transferability may be reduced where such expertise is limited.\n\n**Verdict:** Moderate external validity: findings are highly relevant to specialist centres with step-up pathways but may not apply to patients requiring emergent surgery or settings without access to advanced minimally invasive techniques."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic randomised comparison of two clinically realistic strategies.\n- Central concealed randomisation with stratification.\n- High protocol adherence and clear separation of treatment arms.\n- Blinded outcome adjudication.\n- Clinically meaningful resource-use outcomes.\n\n**Limitations**\n- Open-label design with potential performance bias.\n- Modest sample size with wide confidence intervals for mortality.\n- Heterogeneity in drainage modality and escalation decisions (pragmatic).\n- Suspected infection criteria may misclassify sterile necrosis, potentially diluting benefit of immediate drainage.\n- The strategy comparison includes avoidance of drainage, not just delay, complicating attribution to timing alone."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In patients with infected necrotizing pancreatitis, a postponed drainage strategy did not result in a lower complication burden than immediate drainage, but it safely avoided any intervention in a substantial proportion of patients."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Composite endpoint and open-label influence:** The CCI may be affected by management-dependent events, and open-label care could influence thresholds for escalation and complication grading.\n- **Strategy vs timing:** The postponed strategy allowed 39% to avoid drainage altogether, so the comparison is between immediate drainage and a 'postpone-and-select' approach, not a pure timing delay among patients who would ultimately be drained.\n- **Infection ascertainment:** Many patients enrolled on clinical suspicion (rather than proven infection), which may include sterile necrosis. This could bias the trial toward null, potentially masking a benefit of early source control in true infection.\n- **Mortality imprecision:** Mortality estimates are imprecise (RR 1.25; 95% CI 0.42–3.68); the trial cannot rule out a moderate survival difference.\n- **Relation to technique trials:** Prior/similar trials (PANTER, TENSION, etc.) inform the 'how' of minimally invasive step-up, while POINTER informs the 'when' to initiate drainage within that framework."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal timing of drainage in true microbiologically confirmed infection.\n- Whether early drainage could benefit a subgroup with more severe systemic illness.\n- Role of procalcitonin or other biomarkers to guide timing.\n- Long-term outcomes (beyond 6 months) and quality-of-life impact."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "34614330",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

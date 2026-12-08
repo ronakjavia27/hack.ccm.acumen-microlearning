@@ -523,7 +523,7 @@ def move_to_quarantine(file_path, category, error=False):
 # SCAN: Files with summaries but no pearls
 # =====================================================================
 # Directories under output_files/ that hold non-summary JSONs (never pearl candidates)
-NON_SUMMARY_JSON_DIRS = ("esbicm_trials", "trials_database_condensed", "flashcards", "Theory MDs")
+NON_SUMMARY_JSON_DIRS = ("esbicm_trials", "trials_database_condensed", "trials", "flashcards", "Theory MDs")
 
 
 def find_files_missing_pearls(verbose=False):

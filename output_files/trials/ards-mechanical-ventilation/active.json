@@ -1,0 +1,511 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "active",
+  "acronym": "ACTiVE",
+  "title": "Automated Closed-Loop Ventilation vs Protocolized Conventional Ventilation",
+  "year": 2025,
+  "citation": {
+    "text": "Sinnige JS, Buiteman-Kruizinga LA, Horn J, Paulus F, Schultz MJ, Serpa Neto A, et al; ACTiVE Investigators and the Protective Ventilation Network. Effect of Automated Closed-Loop Ventilation vs Protocolized Conventional Ventilation on Ventilator-Free Days in Critically Ill Adults: A Randomized Clinical Trial. JAMA. Published online December 8, 2025.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2025.24384",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Mechanical Ventilation",
+    "tags": [
+      "closed-loop ventilation",
+      "INTELLiVENT-ASV",
+      "mechanical ventilation",
+      "ventilator-free days",
+      "lung-protective ventilation",
+      "automation"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/ACTiVE"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, international, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 1201,
+    "evidence_level": "High-quality RCT",
+    "setting": "7 ICUs in the Netherlands and Switzerland",
+    "follow_up": "90 days (primary endpoint at day 28)"
+  },
+  "pico": {
+    "population": "Critically ill adults receiving invasive ventilation, expected to remain ventilated for ≥24 hours",
+    "intervention": "Automated closed-loop ventilation (INTELLiVENT-ASV) with automated titration of ventilation and oxygenation targets using end-tidal CO2 and SpO2",
+    "comparison": "Protocolized conventional ventilation using standard modes with predefined lung-protective and oxygenation/ventilation targets",
+    "outcome": "Ventilator-free days at day 28"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Closed-loop ventilation",
+      "detail": "Automated closed-loop ventilation (INTELLiVENT-ASV) with automated titration of ventilation and oxygenation targets using end-tidal CO2 and SpO2",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Conventional ventilation",
+      "detail": "Protocolized conventional ventilation using standard modes with predefined lung-protective and oxygenation/ventilation targets",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In protocolized ICUs, automated closed-loop ventilation improved early physiologic quality metrics but did not increase ventilator-free days or reduce mortality compared to protocolized conventional ventilation.",
+    "bottom_line": "In high-performing ICUs with protocolised conventional ventilation, automation may improve process metrics without translating into more ventilator-free days. Implementation decisions should consider device availability, staffing/workload, and whether local usual care leaves meaningful room for improvement.",
+    "applies_to": "High-resource, protocol-driven ICUs using a similar ventilator platform and lung-protective ventilation culture.",
+    "does_not_mean": [
+      "Closed-loop ventilation is harmful or should be abandoned; it is a process optimiser whose patient-centred benefit is context-dependent."
+    ],
+    "caveats": [
+      "Benefit may be greater in settings with less protocolised care or staffing constraints.",
+      "Findings are specific to the INTELLiVENT-ASV system and may not apply to other closed-loop algorithms.",
+      "The low ARDS rate limits conclusions for populations with more severe gas exchange impairment."
+    ],
+    "takeaway": "Automated closed-loop ventilation improves physiologic metrics but does not increase ventilator-free days or survival in protocolized ICUs, making its benefit context-dependent rather than universal.",
+    "authors_conclusion": "Automated closed-loop ventilation did not improve VFDs at day 28 and did not reduce mortality. Closed-loop ventilation improved early ventilation quality in a subset, supporting that the algorithm meaningfully altered delivered ventilation."
+  },
+  "outcomes": [
+    {
+      "name": "Ventilator-free days at day 28",
+      "role": "primary",
+      "a": {
+        "text": "16.7 (0.0–26.1)"
+      },
+      "b": {
+        "text": "16.3 (0.0–26.5)"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.91,
+        "ci": [
+          0.77,
+          1.06
+        ],
+        "p": "0.23",
+        "text": "OR 0.91 0.77 to 1.06"
+      },
+      "note": "Ordinal model; OR >1 would favour more VFDs (benefit).",
+      "plot": {
+        "measure": "OR",
+        "value": 0.91,
+        "ci": [
+          0.77,
+          1.06
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "28-day mortality (No./total, %)",
+      "role": "secondary",
+      "a": {
+        "events": 224,
+        "total": 602,
+        "text": "224/602 (37.2)",
+        "pct": 37.2
+      },
+      "b": {
+        "events": 218,
+        "total": 597,
+        "text": "218/597 (36.5)",
+        "pct": 36.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.04,
+        "ci": [
+          0.86,
+          1.25
+        ],
+        "p": "0.69",
+        "text": "HR 1.04 0.86 to 1.25"
+      },
+      "note": "Holm–Bonferroni corrected P=1.000.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.019,
+        "ci": [
+          0.879,
+          1.182
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "90-day mortality (No./total, %)",
+      "role": "secondary",
+      "a": {
+        "events": 246,
+        "total": 600,
+        "text": "246/600 (41.0)",
+        "pct": 41.0
+      },
+      "b": {
+        "events": 237,
+        "total": 592,
+        "text": "237/592 (40.0)",
+        "pct": 40.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.04,
+        "ci": [
+          0.87,
+          1.24
+        ],
+        "p": "0.66",
+        "text": "HR 1.04 0.87 to 1.24"
+      },
+      "note": "Holm–Bonferroni corrected P=1.000.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.024,
+        "ci": [
+          0.892,
+          1.175
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Duration of invasive ventilation among survivors (median [IQR], days)",
+      "role": "secondary",
+      "a": {
+        "text": "3.3 (1.0–9.4)"
+      },
+      "b": {
+        "text": "2.6 (1.0–8.7)"
+      },
+      "effect": {
+        "measure": "MdD",
+        "value": 0.7,
+        "ci": [
+          -0.0,
+          1.4
+        ],
+        "p": "0.05",
+        "text": "MdD 0.7 d −0.0 to 1.4"
+      },
+      "note": "Holm–Bonferroni corrected P=0.810.",
+      "plot": null
+    },
+    {
+      "name": "Ventilation quality (ordered zones; first 6 h; subset)",
+      "role": "secondary",
+      "a": {
+        "text": "Not reported"
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.5,
+        "ci": [
+          1.43,
+          1.57
+        ],
+        "p": "<0.001",
+        "text": "OR 1.50 1.43 to 1.57"
+      },
+      "note": "Higher odds of being in a better ventilation zone; Holm–Bonferroni corrected P<0.001.",
+      "plot": {
+        "measure": "OR",
+        "value": 1.5,
+        "ci": [
+          1.43,
+          1.57
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Time in critical ventilation zone (first 6 h; subset; mean [SD], %)",
+      "role": "secondary",
+      "a": {
+        "text": "11.6 (26.9)"
+      },
+      "b": {
+        "text": "35.8 (45.0)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -24.6,
+        "ci": [
+          -36.6,
+          -12.6
+        ],
+        "p": "<0.001",
+        "text": "MD −24.6% −36.6 to −12.6"
+      },
+      "note": "Subset n=78 vs 64 from 3 centres; multiplicity not applied to zone-level CIs.",
+      "plot": null
+    },
+    {
+      "name": "Severe hypoxaemia: PaO2<55 mm Hg (No./total, %)",
+      "role": "secondary",
+      "a": {
+        "events": 96,
+        "total": 599,
+        "text": "96/599 (16.0)",
+        "pct": 16.0
+      },
+      "b": {
+        "events": 126,
+        "total": 596,
+        "text": "126/596 (21.1)",
+        "pct": 21.1
+      },
+      "effect": {
+        "measure": "AD",
+        "value": -5.1,
+        "ci": [
+          -9.4,
+          -0.7
+        ],
+        "p": "0.02",
+        "text": "AD −5.1% −9.4 to −0.7"
+      },
+      "note": "Holm–Bonferroni corrected P=0.352.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.758,
+        "ci": [
+          0.596,
+          0.964
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Need for rescue strategies (composite) (No./total, %)",
+      "role": "secondary",
+      "a": {
+        "events": 86,
+        "total": 599,
+        "text": "86/599 (14.4)",
+        "pct": 14.4
+      },
+      "b": {
+        "events": 121,
+        "total": 596,
+        "text": "121/596 (20.3)",
+        "pct": 20.3
+      },
+      "effect": {
+        "measure": "AD",
+        "value": -6.0,
+        "ci": [
+          -10.2,
+          -1.7
+        ],
+        "p": "0.006",
+        "text": "AD −6.0% −10.2 to −1.7"
+      },
+      "note": "Holm–Bonferroni corrected P=0.108; components included recruitment manoeuvres, prone positioning, bronchoscopy for atelectasis.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.707,
+        "ci": [
+          0.55,
+          0.91
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-associated pneumonia (No./total, %)",
+      "role": "secondary",
+      "a": {
+        "events": 13,
+        "total": 599,
+        "text": "13/599 (2.2)",
+        "pct": 2.2
+      },
+      "b": {
+        "events": 21,
+        "total": 596,
+        "text": "21/596 (3.5)",
+        "pct": 3.5
+      },
+      "effect": {
+        "measure": "AD",
+        "value": -1.4,
+        "ci": [
+          -3.3,
+          0.4
+        ],
+        "p": "0.13",
+        "text": "AD −1.4% −3.3 to 0.4"
+      },
+      "note": "Holm–Bonferroni corrected P=1.000.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.616,
+        "ci": [
+          0.311,
+          1.219
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Pneumothorax (No./total, %)",
+      "role": "secondary",
+      "a": {
+        "events": 6,
+        "total": 599,
+        "text": "6/599 (1.0)",
+        "pct": 1.0
+      },
+      "b": {
+        "events": 2,
+        "total": 596,
+        "text": "2/596 (0.3)",
+        "pct": 0.3
+      },
+      "effect": {
+        "measure": "AD",
+        "value": 0.7,
+        "ci": [
+          -0.3,
+          1.6
+        ],
+        "p": "0.16",
+        "text": "AD 0.7% −0.3 to 1.6"
+      },
+      "note": "Holm–Bonferroni corrected P=1.000.",
+      "plot": {
+        "measure": "RR",
+        "value": 2.985,
+        "ci": [
+          0.605,
+          14.73
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-conducted, large RCT with strong intervention separation, but the open-label design and modified ITT analysis introduce bias risks that temper confidence in the neutral patient-centred findings, despite a clear mechanistic signal for improved ventilation quality.",
+    "internal_validity": "Moderate: robust randomisation and strong intervention–control separation support causal inference, but the open-label design and substantial post-randomisation exclusions (modified ITT) introduce plausible risks of bias and reduce interpretability for patient-centred outcomes.",
+    "external_validity": "Moderate and context-dependent: generalisable to high-resource ICUs using similar ventilator platforms and protocolised care, but uncertain transfer to low-resource settings, different devices, or ARDS-dominant populations.",
+    "strengths": [
+      "Large, multicentre, international RCT with early initiation of the assigned ventilation strategy.",
+      "Clear separation of the intervention exposure with minimal cross-use in the control group.",
+      "Prespecified statistical approach for a bounded, skewed primary endpoint and multiplicity control for secondary outcomes.",
+      "High follow-up completion through 90 days as reported in the manuscript."
+    ],
+    "limitations": [
+      "Open-label design with clinician-mediated components (rescue therapies; extubation decisions) that could influence composites such as VFDs.",
+      "Substantial post-randomisation exclusions due to consent withdrawal/non-obtainment, resulting in a modified ITT analysis set.",
+      "Ventilation quality analysis was conducted in a subset from 3 centres, potentially limiting generalisability of mechanistic findings.",
+      "Control arm used protocolised conventional ventilation (not 'usual care'), potentially reducing detectable effect size in a high-performing system."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Would closed-loop ventilation show patient-centred benefit in settings with lower baseline adherence to lung-protective ventilation?",
+      "Are there specific subphenotypes (e.g., ARDS) that derive greater benefit from automated titration?",
+      "How do different closed-loop algorithms compare in their effects on both process and patient-centred outcomes?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1201 (modified ITT)",
+      "Primary VFDs: OR 0.91 (95% CI 0.77–1.06), P=0.23",
+      "28-day mortality: 37.2% vs 36.5% (HR 1.04, P=0.69)",
+      "Critical-zone time: 11.6% vs 35.8% (P<0.001, subset)"
+    ],
+    "takeaway": "Automated closed-loop ventilation improves physiologic metrics but does not increase ventilator-free days or survival in protocolized ICUs, making its benefit context-dependent rather than universal."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Invasive mechanical ventilation requires continuous titration of tidal volume, pressure, and oxygenation targets to prevent ventilator-associated lung injury. Prior studies of closed-loop systems focused on process measures (time in target ranges, number of manual setting changes) and were not definitive for patient-centred outcomes in heterogeneous ICU populations.\n\n**Gap.** Whether automated closed-loop ventilation improves patient-centred outcomes compared to protocolized conventional ventilation in a broad ICU population was unknown.\n\n**Hypothesis.** Early, automated, closed-loop ventilation (INTELLiVENT-ASV) increases ventilator-free days at day 28 compared with protocolized conventional ventilation, and improves ventilation quality (time within predefined physiologic zones)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, international, investigator-initiated, randomised, open-label, superiority trial\n\n**Setting:** 7 ICUs in the Netherlands and Switzerland\n\n**Inclusion**\n- Critically ill adults receiving invasive ventilation\n- Expected to remain invasively ventilated for at least 24 hours\n\n**Exclusion**\n- Situations where the study mode could not be applied safely or reliably (e.g., practical/device constraints, inability to obtain/maintain consent)\n\n**Intervention:** Automated closed-loop ventilation using INTELLiVENT-ASV on a single ventilator platform, with automated titration of ventilation and oxygenation targets using end-tidal CO2 and SpO2. Implemented immediately after randomisation and used throughout invasive ventilation during the ICU course.\n\n**Comparison:** Protocolised conventional ventilation using standard ventilator modes with predefined targets for lung-protective ventilation and oxygenation/ventilation goals. Co-interventions (sedation/analgesia and weaning approach) were protocolised and intended to be similar between groups.\n\n**Blinding:** Open-label (no participant/clinician blinding)\n\n**Sample size & power:** 1200 patients required to detect an increase in mean ventilator-free days at day 28 of 1.5 days (from 20.0 to 21.5) assuming SD 9.0, with 80% power at 5% significance level.\n\n**Primary outcome:** Ventilator-free days at day 28\n\n**Secondary outcomes**\n- 28-day mortality\n- 90-day mortality\n- Duration of invasive ventilation among survivors\n- Ventilation quality (ordered zones; first 6 h; subset)\n- Time in critical ventilation zone (first 6 h; subset)\n- Severe hypoxaemia (PaO2<55 mm Hg)\n- Need for rescue strategies (composite)\n- Ventilator-associated pneumonia\n- Pneumothorax\n\n**Follow-up:** 90 days (primary endpoint at day 28)"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No improvement in ventilator-free days at day 28 with closed-loop ventilation (OR 0.91; 95% CI 0.77 to 1.06; P=0.23).\n- Mortality was similar at 28 days (37.2% vs 36.5%; HR 1.04; P=0.69) and 90 days (41.0% vs 40.0%; HR 1.04; P=0.66).\n- Closed-loop ventilation improved early ventilation quality in a subset (critical-zone time 11.6% vs 35.8%; P<0.001), but this did not translate into better patient-centred outcomes.\n- Signals for reduced rescue strategies and severe hypoxaemia were attenuated after multiplicity correction."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Ventilator-associated pneumonia: 2.2% vs 3.5% (AD −1.4%; 95% CI −3.3 to 0.4; P=0.13)\n- Pneumothorax: 1.0% vs 0.3% (AD 0.7%; 95% CI −0.3 to 1.6; P=0.16)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with centre as a stratification factor; centre included as a random effect in analyses.\n- **Blinding / performance bias:** Open-label design creates potential for clinician-influenced co-interventions (e.g., rescue strategies, extubation timing), although major outcomes were objective and co-interventions were protocolised.\n- **Attrition / ITT vs per-protocol:** Randomised: 1514 participants. Included in modified intention-to-treat analysis: 1201 (602 closed-loop; 599 conventional); 313 excluded post-randomisation due to withdrawal/non-obtained consent (150 vs 163). Primary outcome denominators were slightly lower due to missing data (e.g., VFDs: n=601 vs 595).\n- **Protocol adherence / crossover:** Clear separation in exposure: patient-level percentage of ventilated days on INTELLiVENT-ASV was 100.0% (IQR 80.0–100.0) in the closed-loop group vs 0.0% (0.0–0.0) in conventional ventilation. Cross-use at 1 hour: INTELLiVENT-ASV was used in 23/594 (3.9%) of patients in the conventional group.\n- **Baseline balance:** Baseline physiology and illness severity were broadly similar between groups (e.g., height median 175 cm in both; weight median 80 kg in both; APACHE IV median 85 vs 82).\n\n**Verdict:** Moderate: robust randomisation and strong intervention–control separation support causal inference, but the open-label design and substantial post-randomisation exclusions (modified ITT) introduce plausible risks of bias and reduce interpretability for patient-centred outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** High-income, protocol-driven ICUs in 2 European countries; findings most applicable to similar settings with established lung-protective ventilation culture. Heterogeneous ICU case-mix with relatively low ARDS frequency (2.5% vs 2.0% developing ARDS after 48 hours); applicability to ARDS-enriched cohorts remains uncertain.\n- **Applicability / setting:** Intervention is platform-specific (INTELLiVENT-ASV on a single ventilator family), limiting direct generalisability to other devices/algorithms. Potentially greater impact in settings with less protocolised ventilation or where staffing/workload constrains frequent manual titration.\n\n**Verdict:** Moderate and context-dependent: generalisable to high-resource ICUs using similar ventilator platforms and protocolised care, but uncertain transfer to low-resource settings, different devices, or ARDS-dominant populations."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre, international RCT with early initiation of the assigned ventilation strategy.\n- Clear separation of the intervention exposure with minimal cross-use in the control group.\n- Prespecified statistical approach for a bounded, skewed primary endpoint and multiplicity control for secondary outcomes.\n- High follow-up completion through 90 days as reported in the manuscript.\n\n**Limitations**\n- Open-label design with clinician-mediated components (rescue therapies; extubation decisions) that could influence composites such as VFDs.\n- Substantial post-randomisation exclusions due to consent withdrawal/non-obtainment, resulting in a modified ITT analysis set.\n- Ventilation quality analysis was conducted in a subset from 3 centres, potentially limiting generalisability of mechanistic findings.\n- Control arm used protocolised conventional ventilation (not 'usual care'), potentially reducing detectable effect size in a high-performing system."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Automated closed-loop ventilation did not improve VFDs at day 28 and did not reduce mortality. Closed-loop ventilation improved early ventilation quality in a subset, supporting that the algorithm meaningfully altered delivered ventilation."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Post-randomisation exclusions:** Post-randomisation exclusions due to deferred/withdrawn consent (313/1514 randomised) shift interpretation away from a strict intention-to-treat framework and increase vulnerability to bias if exclusions are not exchangeable between groups.\n- **Composite endpoint construction:** Ventilator-free days are a composite with structural zeros (death) and a bounded, often skewed distribution; ACTiVE’s ordinal modelling approach aligns with modern methodological recommendations, but component outcomes (mortality and duration among survivors) remain essential for clinical interpretation.\n- **Generalizability of mechanistic signal:** A key 'success' signal (improved ventilation quality) was derived from a centre-limited subset, raising questions about representativeness and the extent to which early process improvements translate into patient-centred outcomes at scale."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would closed-loop ventilation show patient-centred benefit in settings with lower baseline adherence to lung-protective ventilation?\n- Are there specific subphenotypes (e.g., ARDS) that derive greater benefit from automated titration?\n- How do different closed-loop algorithms compare in their effects on both process and patient-centred outcomes?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "41361939",
+    "note": "Primary outcome checked against the PubMed abstract; ventilator-free-day IQRs corrected to 0.0–26.1 and 0.0–26.5."
+  },
+  "status": "verified"
+}

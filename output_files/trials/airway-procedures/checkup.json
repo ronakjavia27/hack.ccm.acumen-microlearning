@@ -1,0 +1,482 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "checkup",
+  "acronym": "CHECKUP",
+  "title": "Ramped vs Sniffing Position During ICU Intubation",
+  "year": 2017,
+  "citation": {
+    "text": "Semler MW, Janz DR, Russell DW, Casey JD, Lentz RJ, Zouk AN, et al. A Multicenter, Randomized Trial of Ramped Position vs Sniffing Position During Endotracheal Intubation of Critically Ill Adults. Chest. 2017;152(4):712-722.",
+    "journal": "CHEST",
+    "first_author": "",
+    "doi": "10.1016/j.chest.2017.03.061",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "ramped position",
+      "sniffing position",
+      "endotracheal intubation",
+      "peri-intubation hypoxaemia",
+      "airway management",
+      "ICU"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/CHECKUP"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, 2x2 factorial",
+    "features": [
+      "multicentre",
+      "pragmatic",
+      "factorial"
+    ],
+    "n": 260,
+    "evidence_level": "High-quality RCT",
+    "setting": "ICU intubations performed by pulmonary and critical care medicine fellows (July 2015 to July 2016).",
+    "follow_up": "Primary outcome measured from induction through 2 minutes post-intubation; clinical outcomes followed through ICU stay and hospital discharge."
+  },
+  "pico": {
+    "population": "Critically ill adults requiring endotracheal intubation in ICU with planned sedative and neuromuscular blockade",
+    "intervention": "Ramped position (25° head-of-bed elevation, occiput at upper bed edge, face parallel to ceiling)",
+    "comparison": "Sniffing position (bed horizontal, neck flexion/head extension with folded blankets)",
+    "outcome": "Lowest oxygen saturation between induction and 2 minutes post-intubation"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Ramped position",
+      "detail": "Ramped position (25° head-of-bed elevation, occiput at upper bed edge, face parallel to ceiling)",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Sniffing position",
+      "detail": "Sniffing position (bed horizontal, neck flexion/head extension with folded blankets)",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In ICU intubations by trainees, ramped positioning (25° head-of-bed elevation) did not improve peri-intubation oxygenation compared to sniffing position and was associated with worse laryngoscopic view and lower first-pass success.",
+    "bottom_line": "For routine ICU intubations using the study’s technique (25° head-of-bed elevation), ramped positioning did not improve peri-intubation oxygenation and was associated with worse procedural outcomes; sniffing position appears a reasonable default when no other indication mandates head-up positioning.",
+    "applies_to": "Non-emergent ICU intubations performed by trainees in academic settings.",
+    "does_not_mean": [
+      "The findings do not exclude benefit from alternative ramping techniques (e.g., true 'ramp' alignment in severe obesity) or in subgroups under-represented by enrolment constraints."
+    ],
+    "caveats": [
+      "Operator familiarity with the chosen position is crucial.",
+      "The specific ramping technique (25° bed elevation) may differ from other methods.",
+      "Positioning choice should be part of a comprehensive airway strategy, not a standalone intervention."
+    ],
+    "takeaway": "In trainee-performed ICU intubations, a pragmatic ramped position (25° head-up) does not improve oxygenation and worsens laryngoscopic view and first-pass success compared to the sniffing position.",
+    "authors_conclusion": "Among critically ill adults undergoing tracheal intubation, ramped position did not improve oxygenation, and was associated with worse laryngoscopic view and lower first-pass success compared with sniffing position."
+  },
+  "outcomes": [
+    {
+      "name": "Lowest oxygen saturation between induction and 2 min after intubation, % (median [IQR])",
+      "role": "primary",
+      "a": {
+        "text": "93 (84–99)"
+      },
+      "b": {
+        "text": "92 (79–98)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.27",
+        "text": ""
+      },
+      "note": "n=127 per group; data missing for 3/130 in each arm",
+      "plot": null
+    },
+    {
+      "name": "Lowest oxygen saturation <90%, n/N (%)",
+      "role": "secondary",
+      "a": {
+        "events": 50,
+        "total": 127,
+        "text": "50/127 (39.4)",
+        "pct": 39.4
+      },
+      "b": {
+        "events": 53,
+        "total": 127,
+        "text": "53/127 (41.7)",
+        "pct": 41.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.70",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.943,
+        "ci": [
+          0.7,
+          1.271
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Lowest oxygen saturation <80%, n/N (%)",
+      "role": "secondary",
+      "a": {
+        "events": 26,
+        "total": 127,
+        "text": "26/127 (20.5)",
+        "pct": 20.5
+      },
+      "b": {
+        "events": 36,
+        "total": 127,
+        "text": "36/127 (28.3)",
+        "pct": 28.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.14",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.722,
+        "ci": [
+          0.465,
+          1.122
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Decrease in oxygen saturation from induction, % (median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "3.0 (0–13)"
+      },
+      "b": {
+        "text": "4.0 (0–15)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.37",
+        "text": ""
+      },
+      "note": "n=127 per group",
+      "plot": null
+    },
+    {
+      "name": "Decrease in oxygen saturation >3% from induction, n (%)",
+      "role": "secondary",
+      "a": {
+        "text": "62 (48.8)"
+      },
+      "b": {
+        "text": "65 (51.6)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.66",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Cormack–Lehane grade III or IV view, %",
+      "role": "secondary",
+      "a": {
+        "text": "25.4"
+      },
+      "b": {
+        "text": "11.5"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.01",
+        "text": ""
+      },
+      "note": "Operator-reported; denominator 130 per group",
+      "plot": null
+    },
+    {
+      "name": "Difficult intubation, %",
+      "role": "secondary",
+      "a": {
+        "text": "12.3"
+      },
+      "b": {
+        "text": "4.6"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.04",
+        "text": ""
+      },
+      "note": "Operator-reported; denominator 130 per group",
+      "plot": null
+    },
+    {
+      "name": "Successful intubation on first attempt, %",
+      "role": "secondary",
+      "a": {
+        "text": "76.2"
+      },
+      "b": {
+        "text": "85.4"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Denominator 130 per group",
+      "plot": null
+    },
+    {
+      "name": "Endotracheal tube introducer used, n (%)",
+      "role": "secondary",
+      "a": {
+        "text": "25 (19.2)"
+      },
+      "b": {
+        "text": "8 (6.2)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.002",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Second laryngoscope type required, n (%)",
+      "role": "secondary",
+      "a": {
+        "text": "21 (16.2)"
+      },
+      "b": {
+        "text": "8 (6.2)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.01",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Time from induction to secured airway, seconds (median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "119 (81–214)"
+      },
+      "b": {
+        "text": "110 (75–157)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.09",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "New or increased vasopressor dose after induction, n (%)",
+      "role": "secondary",
+      "a": {
+        "text": "24 (18.5)"
+      },
+      "b": {
+        "text": "24 (18.5)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": ">0.99",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Died before hospital discharge, n (%)",
+      "role": "secondary",
+      "a": {
+        "text": "53 (40.8)"
+      },
+      "b": {
+        "text": "64 (49.2)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.17",
+        "text": ""
+      },
+      "note": "Exploratory endpoint; trial not powered for mortality",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-conducted pragmatic RCT with an objective primary outcome that provides moderate-to-strong internal validity, though unblinding and operator-reported procedural endpoints introduce potential bias; external validity is limited to non-emergent intubations by trainees in academic ICUs.",
+    "internal_validity": "Overall, internal validity appears moderate-to-strong given concealed randomisation, minimal crossover, and an objective primary outcome; key limitations are lack of blinding, operator-reported procedural endpoints, and potential performance effects related to differential operator familiarity with the assigned positions.",
+    "external_validity": "Generalisability is moderate for routine ICU intubations in similar academic contexts, but is limited for highly emergent airways, non-ICU settings, and different 'ramped' implementations or operator skill-mix.",
+    "strengths": [
+      "Randomised, multicentre ICU trial addressing a common practice extrapolated from theatre to critical care.",
+      "Objective, clinically relevant primary endpoint with prespecified power calculation and intention-to-treat analysis.",
+      "Clear, protocolised definitions for the two positioning strategies and low crossover.",
+      "Independent observers collected physiologic data during the procedure."
+    ],
+    "limitations": [
+      "Unblinded intervention; important procedural outcomes were operator-reported.",
+      "Restricted to fellow-performed intubations; differential familiarity with sniffing vs ramped may have influenced procedural success (median prior intubations 37 vs 10).",
+      "Many urgent intubations were not enrolled, potentially limiting applicability to the highest-risk scenarios.",
+      "Single 'dose' of ramping (25° head-of-bed elevation) may not reproduce theatre-style ramping geometry in obesity; the degree of head/neck alignment achieved was not routinely measured.",
+      "Trial not powered for downstream clinical outcomes (e.g., mortality), so neutral findings there are imprecise."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Check-UP checklist component",
+        "relation": "The factorial checklist component of the same trial platform was subsequently published separately; the written pre-intubation checklist did not improve oxygenation or key safety outcomes in critically ill adults."
+      },
+      {
+        "name": "Subsequent meta-analysis",
+        "relation": "A systematic review and meta-analysis evaluating ramped vs sniffing positioning across studies reported no consistent advantage of ramped positioning for key intubation outcomes, broadly aligning with the direction of effect observed in this ICU trial."
+      }
+    ],
+    "unresolved": [
+      "Optimal ramping technique and geometry, especially at BMI extremes.",
+      "Benefit of ramped positioning in settings with different operator skill-mix (e.g., anaesthesia-led teams).",
+      "Role of ramped positioning in the most time-critical, emergent airways excluded from this trial."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=260",
+      "Lowest SpO2: 93% vs 92% (P=0.27)",
+      "Grade III/IV view: 25.4% vs 11.5% (P=0.01)",
+      "First-pass success: 76.2% vs 85.4% (P=0.02)"
+    ],
+    "takeaway": "In trainee-performed ICU intubations, a pragmatic ramped position (25° head-up) does not improve oxygenation and worsens laryngoscopic view and first-pass success compared to the sniffing position."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Peri-intubation hypoxaemia is the most frequent complication of tracheal intubation in critically ill adults, with plausible links to peri-arrest haemodynamic collapse and death. 'Ramped' positioning improves preoxygenation and/or laryngoscopic view in elective operating theatre studies, especially in obesity.\n\n**Gap.** ICU intubation differs materially from elective anaesthesia (physiological instability, urgency, variable preoxygenation, trainee operators), so translation from theatre practice was uncertain.\n\n**Hypothesis.** Ramped positioning would increase the lowest oxygen saturation measured during and immediately after intubation compared with sniffing position."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, randomised trial conducted in four ICUs; part of a 2x2 factorial design (positioning and a pre-intubation checklist).\n\n**Setting:** ICU intubations performed by pulmonary and critical care medicine fellows (July 2015 to July 2016).\n\n**Inclusion**\n- Adults (≥18 years) requiring endotracheal intubation where the intubating clinician planned induction with sedative medication and neuromuscular blockade.\n\n**Exclusion**\n- Intubations deemed too urgent to permit enrolment procedures.\n- Clinician requirement for a specific position.\n- Awake intubation.\n- Age <18 years.\n\n**Intervention:** Ramped position: bed adjusted to elevate the head-of-bed to 25° while maintaining the lower half of the bed parallel to the floor. Occiput positioned at the upper edge of the bed so that the patient’s face was parallel to the ceiling.\n\n**Comparison:** Sniffing position: bed kept horizontal (no torso elevation permitted). Neck flexion/head extension achieved using folded blankets under the head and neck.\n\n**Blinding:** Unblinded (operators and bedside staff aware of assigned position); primary outcome was objective (pulse oximetry) but procedural outcomes were operator-reported.\n\n**Sample size & power:** 260 patients required to detect a 5% absolute increase in lowest oxygen saturation (assumed SD 14%) with 80% power at the 5% significance level.\n\n**Primary outcome:** Lowest oxygen saturation between induction and 2 minutes after intubation.\n\n**Secondary outcomes**\n- Lowest oxygen saturation <90%\n- Lowest oxygen saturation <80%\n- Decrease in oxygen saturation from induction\n- Cormack–Lehane grade III or IV view\n- Difficult intubation (operator-reported)\n- Successful intubation on first attempt\n- Endotracheal tube introducer (bougie) use\n- Second laryngoscope type required\n- Time from induction to secured airway\n- New or increased vasopressor dose after induction\n- Hospital mortality\n\n**Follow-up:** Primary outcome measured from induction through 2 minutes post-intubation; clinical outcomes followed through ICU stay and hospital discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Ramped positioning did not improve oxygenation: median lowest SpO2 93% vs 92% (P=0.27).\n- Ramped positioning was associated with worse laryngoscopy-related outcomes (grade III/IV view 25.4% vs 11.5%; first-pass success 76.2% vs 85.4%).\n- Greater use of rescue adjuncts in the ramped group (bougie 19.2% vs 6.2%).\n- No significant differences in haemodynamic endpoints or hospital mortality, though the trial was not powered for these outcomes."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| BMI ≥30 kg/m² |  |  |  |  |  |  | Prespecified analyses did not show benefit of ramped positioning by BMI category. Obese subgroup comprised 37.1% of participants. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No statistically significant differences were observed in haemodynamic endpoints (new or increased vasopressor dose: 18.5% in both groups, P>0.99).\n- Hospital mortality was not significantly different (40.8% vs 49.2%, P=0.17), though the trial was not powered for this outcome."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated permuted blocks with stratification by ICU; concealed allocation via sequentially numbered opaque envelopes opened after the decision to intubate.\n- **Blinding / performance bias:** Unblinded intervention; primary outcome (SpO2) objective, but procedural outcomes (e.g., Cormack–Lehane grade, 'difficulty') were operator-reported and susceptible to expectation/measurement bias.\n- **Attrition / ITT vs per-protocol:** No post-randomisation exclusions reported; primary outcome missing for 3/130 in each arm (analysed n=127 per group). Crossovers were rare (1 assigned sniffing received ramped; 2 assigned ramped received sniffing).\n- **Protocol adherence / crossover:** In a measured convenience sample (n=35), head-of-bed angle was 25° (IQR 23–25) in the ramped group vs 0° (IQR 0–0) in the sniffing group (P<0.001), confirming good separation.\n- **Baseline balance:** Groups were well matched (e.g., age median 56 years in both; APACHE II median 22 vs 21; baseline SpO2 at induction 99% [93–100] vs 99% [95–100]).\n\n**Verdict:** Overall, internal validity appears moderate-to-strong given concealed randomisation, minimal crossover, and an objective primary outcome; key limitations are lack of blinding, operator-reported procedural endpoints, and potential performance effects related to differential operator familiarity with the assigned positions."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical ICU adult cohort (high illness severity; common indications included hypoxaemic respiratory failure), but restricted to intubations performed by pulmonary/critical care fellows with planned sedative + neuromuscular blockade. Most urgent intubations were frequently excluded (too urgent to enrol).\n- **Applicability / setting:** Findings are most applicable to academic ICUs with trainee intubators. Transferability to anaesthesia-led teams, emergency departments, prehospital care, and resource-limited settings is uncertain. 'Ramped' positioning was delivered via ICU bed head-of-bed elevation to 25°; results may not translate to other ramping techniques (e.g., blanket 'ramp' to align external auditory meatus with sternal notch).\n\n**Verdict:** Generalisability is moderate for routine ICU intubations in similar academic contexts, but is limited for highly emergent airways, non-ICU settings, and different 'ramped' implementations or operator skill-mix."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised, multicentre ICU trial addressing a common practice extrapolated from theatre to critical care.\n- Objective, clinically relevant primary endpoint with prespecified power calculation and intention-to-treat analysis.\n- Clear, protocolised definitions for the two positioning strategies and low crossover.\n- Independent observers collected physiologic data during the procedure.\n\n**Limitations**\n- Unblinded intervention; important procedural outcomes were operator-reported.\n- Restricted to fellow-performed intubations; differential familiarity with sniffing vs ramped may have influenced procedural success (median prior intubations 37 vs 10).\n- Many urgent intubations were not enrolled, potentially limiting applicability to the highest-risk scenarios.\n- Single 'dose' of ramping (25° head-of-bed elevation) may not reproduce theatre-style ramping geometry in obesity; the degree of head/neck alignment achieved was not routinely measured.\n- Trial not powered for downstream clinical outcomes (e.g., mortality), so neutral findings there are imprecise."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among critically ill adults undergoing tracheal intubation, ramped position did not improve oxygenation, and was associated with worse laryngoscopic view and lower first-pass success compared with sniffing position."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Why oxygenation benefit was not observed (mechanistic debate):** The accompanying editorial highlighted that preoxygenation and peri-procedural management were not standardised, and that ICU 'ramping' via bed elevation may differ from theatre ramping geometry, potentially blunting physiological benefit while introducing procedural difficulty.\n- **Position definitions and the obesity question:** Investigators emphasised that the trial included a substantial obese subgroup (BMI ≥30 kg/m² in 37.1%) and that prespecified analyses did not show benefit of ramped positioning by BMI category; they also noted ongoing uncertainty about the optimal technique at BMI extremes and the practical challenge of achieving ideal head/neck alignment in the ICU environment."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal ramping technique and geometry, especially at BMI extremes.\n- Benefit of ramped positioning in settings with different operator skill-mix (e.g., anaesthesia-led teams).\n- Role of ramped positioning in the most time-critical, emergent airways excluded from this trial."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "28487139",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

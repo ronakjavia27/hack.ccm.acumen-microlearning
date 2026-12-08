@@ -1,0 +1,216 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "mappet-3",
+  "acronym": "MAPPET-3",
+  "title": "Management Strategies and Prognosis of Pulmonary Embolism-3 Trial (MAPPET-3)",
+  "year": 2002,
+  "citation": {
+    "text": "Konstantinides S, Geibel A, Heusel G, Heinrich F, Kasper W. Heparin plus alteplase compared with heparin alone in patients with submassive pulmonary embolism. N Engl J Med. 2002;347(15):1143-1150. DOI: 10.1056/NEJMoa021274",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Stavros Konstantinides, M.D.",
+    "doi": "10.1056/nejmoa021274",
+    "registration": "",
+    "funding": "Boehringer Mannheim."
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Venous Thromboembolism (VTE)",
+    "tags": [
+      "Pulmonary Embolism",
+      "Submassive Pulmonary Embolism",
+      "Thrombolysis",
+      "Alteplase",
+      "t-"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Trauma, Hemorrhage, Coagulopathy & VTE",
+        "Venous Thromboembolism (VTE)"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "mappet-3",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 256,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "normotensive adult patients with acute, intermediate-risk (\"submassive\") pulmonary embolism",
+    "intervention": "treatment with heparin plus alteplase",
+    "comparison": "heparin plus placebo",
+    "outcome": "the composite risk of death or clinical deterioration requiring treatment escalation"
+  },
+  "pico_question": "In normotensive adult patients with acute, intermediate-risk (\"submassive\") pulmonary embolism (Population), does treatment with heparin plus alteplase (Intervention) compared to heparin plus placebo (Comparison) reduce the composite risk of death or clinical deterioration requiring treatment escalation (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Alteplase + heparin",
+      "detail": "treatment with heparin plus alteplase",
+      "n": 118
+    },
+    {
+      "id": "b",
+      "label": "Heparin + placebo",
+      "detail": "heparin plus placebo",
+      "n": 138
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In patients with acute pulmonary embolism without arterial hypotension and shock, thrombolysis can prevent the escalation of treatment and is associated with a good outcome.",
+    "bottom_line": "This was a landmark trial that provided the first strong, randomized evidence to support the use of thrombolysis in the controversial \"submassive\" PE population. It was highly influential in shaping guidelines and practice for this condition. - Specific Recommendations:",
+    "applies_to": "For adult patients with acute pulmonary embolism who are hemodynamically stable but have evidence of right ventricular strain.",
+    "does_not_mean": [
+      "This trial does NOT mean that all patients with submassive PE should receive thrombolysis. The decision remains a complex one that requires balancing the potential benefit against the significant risk of major bleeding."
+    ],
+    "caveats": [
+      "The key is careful patient selection. This therapy should be reserved for patients with clear evidence of RV strain and a low bleeding risk."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in normotensive patients with acute submassive pulmonary embolism, thrombolytic therapy with alteplase can prevent the need for treatment escalation and is associated with a good outcome."
+  },
+  "outcomes": [
+    {
+      "name": "Death or treatment escalation",
+      "role": "primary",
+      "a": {
+        "text": "13/118",
+        "events": 13,
+        "total": 118,
+        "pct": 11.0
+      },
+      "b": {
+        "text": "34/138",
+        "events": 34,
+        "total": 138,
+        "pct": 24.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.006",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.447,
+        "ci": [
+          0.248,
+          0.807
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.",
+      "**Generalizability:** The inclusion of multiple centers increases the applicability of the findings.",
+      "**Statistical Power:** The study was adequately powered for its primary outcome and found a significant effect.",
+      "**Patient-Centered Outcomes:** The primary outcome was a composite of death and major clinical deterioration, which are highly relevant endpoints."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a low risk of bias.",
+      "**External Validity (Generalizability):** The study was conducted in a relatively young population (mean age ~60), and the results may not be fully generalizable to older patients who are at higher risk of bleeding.",
+      "**Other:** The trial was not powered to detect a difference in mortality, which is the most important patient-centered outcome. The lack of any fatal bleeding events in the trial was unusual and may not reflect real-world practice."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Thrombolysis was the standard of care for patients with high-risk (\"massive\") pulmonary embolism who presented with shock. However, the management of patients who were hemodynamically stable but had evidence of right ventricular (RV) strain (so-called \"submassive\" or intermediate-risk PE) was a major clinical controversy.\n- **Knowledge Gap:** It was unknown if the benefits of thrombolysis in dissolving the clot and improving RV function in these intermediate-risk patients outweighed the significant risks of major bleeding, particularly intracranial hemorrhage.\n- **Proposed Hypothesis:** The authors hypothesized that thrombolysis with alteplase plus heparin would be superior to heparin alone in preventing death or clinical deterioration in patients with submassive pulmonary embolism."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** Multiple medical centers in Germany.\n- **Trial Period:** Enrollment ran from March 1997 to March 2001.\n- Population:\n  - **Inclusion Criteria:** Adult patients with confirmed acute pulmonary embolism who were hemodynamically stable (systolic BP > 90 mm Hg) but had evidence of right ventricular dysfunction (on echocardiography) or pulmonary hypertension (on pulmonary artery catheter).\n  - **Exclusion Criteria:** Included patients with active bleeding or other contraindications to thrombolysis.\n- **Intervention:** Patients received intravenous alteplase (100 mg over 2 hours) in addition to standard heparin therapy.\n- **Control:** Patients received a matching intravenous placebo in addition to standard heparin therapy.\n- **Management Common to Both Groups:** All patients received a standard intravenous heparin infusion.\n- **Power and Sample Size:** The authors calculated that a sample size of 256 patients would be required to have 80% power to detect a 15% absolute risk reduction in the primary outcome. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** A composite of in-hospital death or clinical deterioration requiring treatment escalation (defined as catecholamine infusion for shock, secondary thrombolysis, or mechanical ventilation).\n  - **Secondary Outcomes:** Included the individual components of the primary outcome and the incidence of major bleeding."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 256 patients were randomized (118 to alteplase and 138 to placebo). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** The primary composite outcome occurred in a significantly lower proportion of patients in the alteplase group: 13 of 118 patients (11.0%) in the alteplase group met the primary endpoint, compared with 34 of 138 patients (24.6%) in the placebo group (p=0.006).\n- **Secondary Outcomes:** The difference was driven primarily by a reduction in the need for treatment escalation. There was no significant difference in in-hospital mortality between the groups (3.4% in the alteplase group vs. 2.2% in the placebo group).\n- **Adverse Events:** There was no significant difference in the rates of major or minor bleeding between the two groups. No fatal bleeding or intracranial hemorrhage occurred in either group."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of patients who met the composite endpoint between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute rates of the primary outcome and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.006 for the primary outcome is well below the 0.05 threshold, indicating that the observed difference is highly statistically significant and very unlikely to be due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = 24.6% - 11.0% = 13.6%. § Clinical Meaning: For every 100 patients with submassive PE treated with alteplase, about 14 were saved from death or clinical deterioration.\n  - **Number Needed to Treat (NNT):** § Formula: NNT = 1 / ARR § Calculation: NNT = 1 / 0.136 = 7.4, which is rounded down to 7. § Clinical Meaning: You would need to treat only 7 patients with submassive PE with alteplase to prevent one additional case of death or clinical deterioration.\n- **Subgroup Analyses:** Not a major feature of this publication."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.\n- **Generalizability:** The inclusion of multiple centers increases the applicability of the findings.\n- **Statistical Power:** The study was adequately powered for its primary outcome and found a significant effect.\n- **Patient-Centered Outcomes:** The primary outcome was a composite of death and major clinical deterioration, which are highly relevant endpoints."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a low risk of bias.\n- **External Validity (Generalizability):** The study was conducted in a relatively young population (mean age ~60), and the results may not be fully generalizable to older patients who are at higher risk of bleeding.\n- **Other:** The trial was not powered to detect a difference in mortality, which is the most important patient-centered outcome. The lack of any fatal bleeding events in the trial was unusual and may not reflect real-world practice."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in normotensive patients with acute submassive pulmonary embolism, thrombolytic therapy with alteplase can prevent the need for treatment escalation and is associated with a good outcome."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark trial that provided the first strong, randomized evidence to support the use of thrombolysis in the controversial \"submassive\" PE population. It was highly influential in shaping guidelines and practice for this condition.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with acute pulmonary embolism who are hemodynamically stable but have evidence of right ventricular strain.\n  - **Actionable Intervention:** Consider treatment with thrombolysis (alteplase).\n  - **Expected Benefit:** This intervention can be expected to prevent one case of death or clinical deterioration for every 7 patients treated.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that all patients with submassive PE should receive thrombolysis. The decision remains a complex one that requires balancing the potential benefit against the significant risk of major bleeding.\n- **Implementation Caveats:** The key is careful patient selection. This therapy should be reserved for patients with clear evidence of RV strain and a low bleeding risk."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The MAPPET-3 trial (2002) was designed to provide a definitive answer to the question of thrombolysis in submassive PE, which was a major area of clinical uncertainty.\n- **Influence on Subsequent Research:** The positive findings of this trial, particularly the lack of a clear mortality benefit, led directly to the design of the much larger PEITHO trial (2014). PEITHO confirmed the benefit of thrombolysis on preventing hemodynamic collapse but also showed a significantly higher risk of major bleeding and stroke, further highlighting the difficult risk-benefit trade-off of this therapy."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial did not definitively answer whether thrombolysis improves survival in this population. It also did not address the role of lower, \"safer\" doses of thrombolytics.\n- **Future Directions:** The results of this trial and the subsequent PEITHO trial have spurred a great deal of research into safer reperfusion strategies for submassive PE, including half-dose thrombolysis and catheter-directed therapies."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and high-stakes clinical dilemma.\n- **Methods:** The multicenter, double-blind RCT design was of high quality. The primary composite outcome was appropriate.\n- **Results:** The study reported a statistically significant and clinically meaningful benefit for its primary outcome (NNT of 7). However, this was driven by a reduction in clinical deterioration, not mortality. The surprisingly low rate of bleeding complications is a key point for critical discussion.\n- **Conclusions and Applicability:** The authors' conclusion is a fair reflection of their data. The trial provided strong, hypothesis-generating evidence for the use of thrombolysis in this population. However, its findings must be interpreted in the context of the later, larger PEITHO trial, which provided a more complete picture of both the benefits and the significant risks of this therapy."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

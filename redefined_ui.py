@@ -28,6 +28,7 @@ New API routes (all read-only views over existing data, except progress):
   GET   /api/redefined/mcqs?ids=|system=&subtopic=   MCQ questions
   GET   /api/redefined/progress         per-user study progress
   PATCH /api/redefined/progress         merge progress (cards/mcq/notes/activity)
+  GET   /api/redefined/history?day=     what the user did on one day (history_add on PATCH progress writes it)
 
 MCQs are produced by `mcq_generator.py` into output_files/mcqs/ (override with
 the MCQ_DIR environment variable).
@@ -104,7 +105,54 @@ app.add_middleware(_RevalidateMiddleware)
 MCQ_DIR = os.getenv("MCQ_DIR", os.path.join(legacy.OUTPUT_DIR, "mcqs"))
 PROGRESS_KEY = "progress"
 PROGRESS_LIMITS = {"cards": 20000, "mcq": 20000, "notes": 3000}
+# One hue per specialty (OKLCH L .60, C .13, hues spread by the golden angle) so dots never repeat a colour;
+# the legacy maps reuse red for Cardiology, Trauma, Hematology and Sepsis. Console and legacy views keep their own maps.
+_DISTINCT_COLORS = {
+    "Cardiology": "#C15E50",
+    "Neurology": "#009870",
+    "Pulmonology": "#926ABE",
+    "Nephrology": "#A67700",
+    "Trauma": "#0091B5",
+    "Gastroenterology": "#BC5C80",
+    "Infectious Diseases": "#5C913C",
+    "Hematology": "#6679CD",
+    "Multisystem": "#BC662F",
+    "Hepatology": "#00988E",
+    "Endocrinology": "#A763AA",
+    "Sepsis": "#8F8200",
+    "Immunology": "#1A89C5",
+    "Nutrition": "#C15C63",
+    "Rheumatology": "#2C965D",
+    "Toxicology": "#836FC6",
+    "Oncology": "#B17000",
+    "Surgery": "#0094A8",
+    "Cardiothoracic": "#B55D92",
+    "Vascular": "#728C25",
+    "Obstetrics and Gynecology": "#517FCD",
+    "General": "#6B7280",
+    "Other": "#8B93A1",
+    "Cardiac Arrest & Post-Resuscitation Care": "#C15E50",
+    "Neurological Critical Care": "#009870",
+    "ARDS & Mechanical Ventilation": "#926ABE",
+    "Renal & Electrolytes (AKI, RRT)": "#A67700",
+    "Trauma, Hemorrhage, Coagulopathy & VTE": "#0091B5",
+    "Nutrition, GI & Glycemic Control": "#BC5C80",
+    "Infection & Antibiotic Stewardship": "#5C913C",
+    "Hematology & Transfusion": "#6679CD",
+    "Cardiovascular Critical Care": "#BC662F",
+    "Airway & Procedures": "#00988E",
+    "Sepsis & Septic Shock": "#A763AA",
+    "Sedation, Analgesia & Delirium": "#8F8200",
+    "General ICU & Miscellaneous": "#6B7280"
+}
 ACTIVITY_DAYS = 400
+# Per-day study history (what was done, not only how much). Separate KV key so the
+# progress record and its GET stay small; the SPA fetches one day on demand.
+HISTORY_KEY = "history"
+HISTORY_KINDS = ("note", "cards", "mcq", "pearls", "read")
+HISTORY_DAY_CAP = 40       # distinct entries per day
+HISTORY_EVENTS_PER_PATCH = 60
+_HM_RE = re.compile(r"^\d{2}:\d{2}$")
 
 
 # ---------------------------------------------------------------------------
@@ -269,19 +317,16 @@ def _note_index(theory_notes):
     return notes
 
 
-# Trial list rows carry only what the list, filters and search read; the reader
-# fetches the full trial from /api/trial/{slug} or /api/condensed-trial/... .
-TRIAL_ROW_KEYS = ("trial_name", "slug", "specialty", "result_category", "year", "sample_size", "one_liner")
-CONDENSED_ROW_KEYS = ("system", "name", "trial_name", "one_liner", "result_category", "sample_size", "year",
-                      "keywords_str")
+# Trial list rows carry only what the list, filters and search read; the reader fetches the full
+# record from /api/trial/{id-or-legacy-slug}.
+# Unified trial rows (hackccm.trial/v1 index): `id` is the bookmark/digest key; `esbicm`/`cond`
+# carry legacy slugs and "System/Name" refs so old bookmarks and links resolve to the same trial.
+UNIFIED_ROW_KEYS = ("id", "acronym", "title", "year", "area", "system", "subtopic", "result", "n", "type",
+                    "one_liner", "kw", "arms", "pip", "esbicm", "cond", "check", "src", "status")
 
 
-def _trial_rows(index):
-    return [{k: t.get(k) for k in TRIAL_ROW_KEYS} for t in index]
-
-
-def _condensed_rows(index):
-    return [{k: t.get(k) for k in CONDENSED_ROW_KEYS} for t in index]
+def _unified_rows(index):
+    return [{k: t.get(k) for k in UNIFIED_ROW_KEYS} for t in index]
 
 
 @app.get("/api/redefined/bootstrap")
@@ -299,9 +344,10 @@ async def redefined_bootstrap(request: Request):
         p = pearls[datetime.utcnow().toordinal() % len(pearls)]
         pearl_of_day = {k: p.get(k) for k in ("id", "pearl", "system", "subtopic", "source_paper", "type")}
 
-    trials = _derived("trials", legacy.load_trial_index(), _trial_rows) if features["trials"] else []
-    condensed = (_derived("condensed", legacy.load_condensed_trial_index(), _condensed_rows)
-                 if features["condensed_trials"] else [])
+    unified = legacy.load_unified_trial_index() if features["trials"] else []
+    is_admin = bool(user.get("is_admin"))
+    trials = [r for r in _derived("unified_trials", unified, _unified_rows)
+              if legacy.unified_trial_visible(r, features["trials"], is_admin)] if unified else []
     theory_on = features["theory"]
     decks = legacy.load_flashcard_decks() if theory_on else []
     notes = _derived("notes", legacy.load_theory_notes(), _note_index) if theory_on else []
@@ -309,6 +355,7 @@ async def redefined_bootstrap(request: Request):
 
     colors = dict(legacy.SPEC_COLORS)
     colors.update(legacy.ESBICM_SPEC_COLORS)
+    colors.update(_DISTINCT_COLORS)
 
     return {
         "user": {
@@ -323,13 +370,11 @@ async def redefined_bootstrap(request: Request):
         "pearl_topics": pearl_topics,
         "pearl_of_day": pearl_of_day,
         "trials": trials,
-        "condensed": condensed,
         "decks": decks,
         "notes": notes,
         "mcqs": mcqs,
         "colors": colors,
         "disclaimer": legacy.DISCLAIMER_TEXT,
-        "credits": legacy.CREDITS_TEXT,
         "links": {
             "feedback": legacy.FEEDBACK_FORM_URL,
             "subscribe": legacy.SUBSCRIBE_FORM_URL,
@@ -474,6 +519,50 @@ async def redefined_mcq_report(request: Request, body: dict):
     return {"ok": True}
 
 
+def _date_near_utc(s):
+    """Client-local date string if it is a valid YYYY-MM-DD within one day of UTC today, else None."""
+    if not isinstance(s, str) or not _DATE_RE.match(s):
+        return None
+    try:
+        d = datetime.strptime(s, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    return s if abs((d - datetime.utcnow().date()).days) <= 1 else None
+
+
+def _history_merge(hist, events):
+    """Add events [{d,k,key,t,n,c,at}] into hist {date:{key:{k,t,n,c?,at}}}; counts add up."""
+    for ev in (events or [])[:HISTORY_EVENTS_PER_PATCH]:
+        if not isinstance(ev, dict):
+            continue
+        d = _date_near_utc(ev.get("d"))
+        k = ev.get("k")
+        key = str(ev.get("key") or "")[:120]
+        if not d or k not in HISTORY_KINDS or not key:
+            continue
+        try:
+            n = max(1, min(int(ev.get("n", 1)), 200))
+            c = max(0, min(int(ev.get("c", 0) or 0), n))
+        except (TypeError, ValueError):
+            continue
+        day = hist.setdefault(d, {})
+        ent = day.get(key)
+        if ent is None:
+            if len(day) >= HISTORY_DAY_CAP:
+                continue
+            ent = day[key] = {"k": k, "t": str(ev.get("t") or "")[:80], "n": 0}
+        ent["n"] = min(int(ent.get("n", 0)) + n, 10000)
+        if k == "mcq":
+            ent["c"] = min(int(ent.get("c", 0)) + c, ent["n"])
+        at = ev.get("at")
+        if isinstance(at, str) and _HM_RE.match(at):
+            ent["at"] = at
+    cutoff = (datetime.utcnow() - timedelta(days=ACTIVITY_DAYS)).strftime("%Y-%m-%d")
+    for d in [d for d in hist if d < cutoff]:
+        hist.pop(d, None)
+    return hist
+
+
 def _clean_progress(d):
     d = d if isinstance(d, dict) else {}
     for k in ("cards", "mcq", "notes", "activity"):
@@ -513,7 +602,8 @@ async def redefined_progress_patch(request: Request, body: dict):
                 bucket.pop(k, None)
     inc = body.get("activity_inc")
     if isinstance(inc, int) and 0 < inc <= 500:
-        today = datetime.utcnow().strftime("%Y-%m-%d")
+        # the browser sends its local date so the trace and streak agree with what the user saw
+        today = _date_near_utc(body.get("activity_date")) or datetime.utcnow().strftime("%Y-%m-%d")
         act = data["activity"]
         act[today] = int(act.get(today, 0)) + inc
         cutoff = (datetime.utcnow() - timedelta(days=ACTIVITY_DAYS)).strftime("%Y-%m-%d")
@@ -523,7 +613,23 @@ async def redefined_progress_patch(request: Request, body: dict):
         last = {k: str(v)[:300] for k, v in body["last"].items() if k in ("note", "deck", "at")}
         data["last"].update(last)
     legacy._save_user_data(user["email"], PROGRESS_KEY, data)
+    evs = body.get("history_add")
+    if isinstance(evs, list) and evs:
+        hist = legacy._user_data(user["email"], HISTORY_KEY)
+        legacy._save_user_data(user["email"], HISTORY_KEY, _history_merge(hist, evs))
     return {"ok": True, "activity": data["activity"]}
+
+
+@app.get("/api/redefined/history")
+async def redefined_history(request: Request, day: str):
+    """What the signed-in user did on one day: {day, items:[{k,t,n,c?,at?}]}, newest first."""
+    user = _user_or_401(request)
+    if not _DATE_RE.match(day or ""):
+        raise HTTPException(status_code=400, detail="day must be YYYY-MM-DD")
+    ents = (legacy._user_data(user["email"], HISTORY_KEY).get(day) or {})
+    items = [dict(v, key=k) for k, v in ents.items() if isinstance(v, dict)]
+    items.sort(key=lambda x: x.get("at", ""), reverse=True)
+    return {"day": day, "items": items}
 
 
 # ---------------------------------------------------------------------------
@@ -579,6 +685,7 @@ async def redefined_admin_user(request: Request, email: str):
     email, target = _admin_target(email)
     p = _clean_progress(legacy._user_data(email, PROGRESS_KEY))
     cards, mcq, notes, act = p["cards"], p["mcq"], p["notes"], p["activity"]
+    hist = legacy._user_data(email, HISTORY_KEY)
     today = datetime.utcnow().date()
     ymd = lambda d: d.strftime("%Y-%m-%d")
 
@@ -618,6 +725,8 @@ async def redefined_admin_user(request: Request, email: str):
         "notes": {k: {"p": v.get("p", 0), "r": v.get("r", 0)}
                   for k, v in list(notes.items())[:1000] if isinstance(v, dict)},
         "activity": days14,
+        "history": {d["d"]: [dict(v) for v in (hist.get(d["d"]) or {}).values()]
+                    for d in days14 if hist.get(d["d"])},
         "last": p["last"],
     }
 
@@ -643,6 +752,8 @@ async def redefined_admin_user_progress(request: Request, body: dict):
             legacy._save_user_data(email, "bookmarks", {"items": {}, "folders": {}})
         else:
             data[sec] = {}
+            if sec == "activity":
+                legacy._save_user_data(email, HISTORY_KEY, {})
         did.append(f"reset {sec}")
 
     remove = body.get("remove")
@@ -661,6 +772,9 @@ async def redefined_admin_user_progress(request: Request, body: dict):
                 continue
             if n is None or int(n or 0) <= 0:
                 data["activity"].pop(str(d), None)
+                hist = legacy._user_data(email, HISTORY_KEY)
+                if hist.pop(str(d), None) is not None:
+                    legacy._save_user_data(email, HISTORY_KEY, hist)
             else:
                 data["activity"][str(d)] = min(int(n), 10000)
             did.append(f"activity {d}={n}")
@@ -746,9 +860,9 @@ PAGE_HTML = r"""<!DOCTYPE html>
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2-4 3 9 3-13 2.5 8H22"/></svg></span>
       <span class="brand-name">hack.CCM <span>study</span></span>
     </a>
-    <nav id="nav"></nav>
+    <nav id="nav" aria-busy="true"><i class="skel" style="display:block;height:34px;margin:6px 4px;width:78%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:64%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:70%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:58%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:72%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:66%"></i></nav>
     <div class="rail-foot">
-      <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About &amp; credits</button>
+      <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About</button>
       <button class="nav-btn" data-act="feedback"><svg class="i"><use href="#i-msg"/></svg>Send feedback</button>
       <button class="nav-btn" data-act="logout" id="logoutBtn"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
     </div>
@@ -763,7 +877,12 @@ PAGE_HTML = r"""<!DOCTYPE html>
         <button class="avatar" id="avatar" aria-label="Account" aria-haspopup="menu" aria-expanded="false">?</button>
       </div>
     </header>
-    <main class="content" id="view" tabindex="-1"></main>
+    <main class="content" id="view" tabindex="-1" aria-busy="true"><div class="skelv" id="skel" role="status" aria-label="Loading">
+      <div class="sh"><div style="display:flex;flex-direction:column;gap:12px;flex:1;min-width:200px"><i class="skel" style="width:140px;height:12px"></i><i class="skel" style="width:min(260px,70%);height:34px"></i><i class="skel" style="width:180px;height:14px"></i></div><i class="skel" style="width:268px;max-width:100%;height:112px;border-radius:12px"></i></div>
+      <p class="skelnote" id="skelNote" aria-live="polite"></p>
+      <div class="sg"><div class="card sc"><i class="skel" style="width:90px;height:12px"></i><i class="skel" style="width:75%;height:26px"></i><i class="skel" style="width:60%;height:10px"></i></div><div class="card sc"><i class="skel" style="width:80px;height:12px"></i><i class="skel" style="width:56px;height:44px"></i><i class="skel" style="width:70%;height:10px"></i></div><div class="card sc"><i class="skel" style="width:80px;height:12px"></i><i class="skel" style="width:56px;height:44px"></i><i class="skel" style="width:70%;height:10px"></i></div></div>
+      <div class="card sr"><i class="skel" style="width:100%;height:16px"></i><i class="skel" style="width:92%;height:16px"></i><i class="skel" style="width:84%;height:16px"></i></div>
+    </div></main>
   </div>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
@@ -776,7 +895,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
   </div>
   <nav id="drawerNav" aria-label="Menu"></nav>
   <div class="rail-foot">
-    <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About &amp; credits</button>
+    <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About</button>
     <button class="nav-btn" data-act="feedback"><svg class="i"><use href="#i-msg"/></svg>Send feedback</button>
     <button class="nav-btn" data-act="theme" id="themeBtn2"></button>
     <button class="nav-btn" data-act="logout" id="logoutBtn2"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>

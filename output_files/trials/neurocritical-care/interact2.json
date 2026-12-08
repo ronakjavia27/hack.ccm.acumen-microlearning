@@ -1,0 +1,455 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "interact2",
+  "acronym": "INTERACT2",
+  "title": "Rapid Blood-Pressure Lowering in Acute Intracerebral Hemorrhage",
+  "year": 2013,
+  "citation": {
+    "text": "Anderson CS, Heeley E, Huang Y, Wang J, Stapf C, Delcourt C, et al; INTERACT2 Investigators. Rapid blood-pressure lowering in patients with acute intracerebral hemorrhage. N Engl J Med. 2013;368(25):2355-65.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa1214609",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Intracerebral Hemorrhage",
+    "tags": [
+      "intracerebral haemorrhage",
+      "blood pressure lowering",
+      "acute stroke",
+      "hypertension",
+      "INTERACT2"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/INTERACT2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, prospective, open-label with blinded endpoint assessment (PROBE), superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 2839,
+    "evidence_level": "High-quality RCT",
+    "setting": "144 hospitals in 21 countries, acute stroke/critical care-capable settings; enrolled May 2008 – Aug 2012",
+    "follow_up": "90 days for primary and key secondary outcomes; BP monitoring from randomisation to day 7; repeat CT at 24 hours in a prespecified subgroup."
+  },
+  "pico": {
+    "population": "Adults with spontaneous intracerebral haemorrhage confirmed by CT/MRI, systolic BP 150–220 mm Hg, randomisation feasible within 6 hours of symptom onset",
+    "intervention": "Early intensive BP lowering targeting systolic BP <140 mm Hg within 1 hour of randomisation, maintained for 7 days using protocolised IV antihypertensive agents (site-specific escalation), transition to oral when feasible",
+    "comparison": "Guideline-recommended BP management targeting systolic BP <180 mm Hg using locally available agents and usual care",
+    "outcome": "Composite of death or major disability (mRS 3–6) at 90 days"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Intensive BP lowering",
+      "detail": "Early intensive BP lowering targeting systolic BP <140 mm Hg within 1 hour of randomisation, maintained for 7 days using protocolised IV antihypertensive agents (site-specific escalation), transition to oral when feasible",
+      "n": 1382
+    },
+    {
+      "id": "b",
+      "label": "Guideline BP lowering",
+      "detail": "Guideline-recommended BP management targeting systolic BP <180 mm Hg using locally available agents and usual care",
+      "n": 1412
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "Early intensive BP lowering to <140 mmHg in hyperacute ICH did not significantly reduce death/major disability (OR 0.87, p=0.06) but showed a favorable functional shift (ordinal OR 0.87, p=0.04) and was safe.",
+    "bottom_line": "Early, controlled systolic BP lowering to ~140 mm Hg in acute spontaneous ICH is safe and may provide a modest functional benefit; it is a reasonable strategy in appropriate patients, but avoid extremely low targets (e.g., <120 mm Hg) based on later safety data from ATACH-2.",
+    "applies_to": "Adults with spontaneous ICH presenting within 6 hours, SBP 150–220 mm Hg, without deep coma, massive haematoma, or early surgery, managed in units capable of titrated IV BP control.",
+    "does_not_mean": [
+      "BP should be lowered as quickly and as low as possible; excessive lowering may increase renal adverse events (ATACH-2) and potentially worsen cerebral perfusion."
+    ],
+    "caveats": [
+      "Aim for smooth, sustained control around 140 mm Hg, avoiding marked fluctuations.",
+      "Local agent choice acceptable; focus on the strategy rather than a single drug.",
+      "Patients with chronic hypertension or elevated ICP may require individualised haemodynamic targets."
+    ],
+    "takeaway": "Early, smooth systolic BP reduction to ~140 mm Hg in acute ICH is safe and may yield modest functional benefit; avoid excessively low targets (<120 mm Hg) because subsequent trials show renal harm without added neurological gain.",
+    "authors_conclusion": "In hyperacute spontaneous ICH with systolic BP 150–220 mm Hg, a strategy targeting systolic BP <140 mm Hg was safe and associated with a favourable shift in 90-day functional outcomes (ordinal OR 0.87; 95% CI 0.77–1.00; p=0.04), despite a non-significant primary dichotomous endpoint (OR 0.87; 95% CI 0.75–1.01; p=0.06)."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: death or major disability (mRS 3–6) at 90 days",
+      "role": "primary",
+      "a": {
+        "events": 719,
+        "total": 1382,
+        "text": "719/1382 (52.0%)",
+        "pct": 52.0
+      },
+      "b": {
+        "events": 785,
+        "total": 1412,
+        "text": "785/1412 (55.6%)",
+        "pct": 55.6
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.87,
+        "ci": [
+          0.75,
+          1.01
+        ],
+        "p": "0.06",
+        "text": "OR 0.87 0.75 to 1.01"
+      },
+      "note": "Major disability defined as mRS 3–6",
+      "plot": {
+        "measure": "RR",
+        "value": 0.936,
+        "ci": [
+          0.874,
+          1.002
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Key secondary: ordinal shift in mRS at 90 days",
+      "role": "secondary",
+      "a": {
+        "text": "mRS distribution (0–6)"
+      },
+      "b": {
+        "text": "mRS distribution (0–6)"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.87,
+        "ci": [
+          0.77,
+          1.0
+        ],
+        "p": "0.04",
+        "text": "Common OR 0.87 0.77 to 1.00"
+      },
+      "note": "Pooled OR for shift to higher (worse) mRS score",
+      "plot": {
+        "measure": "OR",
+        "value": 0.87,
+        "ci": [
+          0.77,
+          1.0
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Death by 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 166,
+        "total": 1394,
+        "text": "166/1394 (11.9%)",
+        "pct": 11.9
+      },
+      "b": {
+        "events": 170,
+        "total": 1421,
+        "text": "170/1421 (12.0%)",
+        "pct": 12.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.99,
+        "ci": [
+          0.79,
+          1.25
+        ],
+        "p": "0.96",
+        "text": "OR 0.99 0.79 to 1.25"
+      },
+      "note": "All-cause mortality",
+      "plot": {
+        "measure": "RR",
+        "value": 0.995,
+        "ci": [
+          0.814,
+          1.217
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Health-related quality of life: EQ-5D utility score (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "0.60 ± 0.39"
+      },
+      "b": {
+        "text": "0.55 ± 0.40"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.002",
+        "text": "None None"
+      },
+      "note": "None",
+      "plot": null
+    },
+    {
+      "name": "Neurologic deterioration in first 24 hours",
+      "role": "secondary",
+      "a": {
+        "events": 198,
+        "total": 1369,
+        "text": "198/1369 (14.5%)",
+        "pct": 14.5
+      },
+      "b": {
+        "events": 211,
+        "total": 1395,
+        "text": "211/1395 (15.1%)",
+        "pct": 15.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.95,
+        "ci": [
+          0.77,
+          1.17
+        ],
+        "p": "0.62",
+        "text": "OR 0.95 0.77 to 1.17"
+      },
+      "note": "NIHSS increase ≥4 points or GCS decrease ≥2 points",
+      "plot": {
+        "measure": "RR",
+        "value": 0.956,
+        "ci": [
+          0.799,
+          1.144
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Nonfatal serious adverse events (any)",
+      "role": "safety",
+      "a": {
+        "events": 326,
+        "total": 1399,
+        "text": "326/1399 (23.3%)",
+        "pct": 23.3
+      },
+      "b": {
+        "events": 338,
+        "total": 1430,
+        "text": "338/1430 (23.6%)",
+        "pct": 23.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.92",
+        "text": "None None"
+      },
+      "note": "Composite SAE to 90 days",
+      "plot": {
+        "measure": "RR",
+        "value": 0.986,
+        "ci": [
+          0.863,
+          1.126
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe hypotension with clinical consequences",
+      "role": "secondary",
+      "a": {
+        "events": 7,
+        "total": 1399,
+        "text": "7/1399 (0.5%)",
+        "pct": 0.5
+      },
+      "b": {
+        "events": 8,
+        "total": 1430,
+        "text": "8/1430 (0.6%)",
+        "pct": 0.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": "None None"
+      },
+      "note": "Hypotension requiring corrective therapy (IV fluids/vasopressors/haemodialysis)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.894,
+        "ci": [
+          0.325,
+          2.46
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Haematoma growth to 24 hours (repeat CT subgroup)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 3.1 mL (95% CI 2.1 to 4.1)"
+      },
+      "b": {
+        "text": "Mean 4.9 mL (95% CI 3.1 to 6.6)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 1.4,
+        "ci": [
+          -0.6,
+          3.4
+        ],
+        "p": "0.18",
+        "text": "Adjusted mean difference (guideline minus intensive) 1.4 mL −0.6 to 3.4"
+      },
+      "note": "Subgroup: 491 intensive vs 473 guideline participants",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "Early intensive BP lowering to <140 mm Hg in acute ICH appears safe and may yield modest functional benefits, though the primary dichotomous endpoint narrowly missed significance. Subsequent evidence reinforces that smooth, early control is beneficial while overly aggressive lowering (e.g., <120 mm Hg) adds renal harm without neurological gain.",
+    "internal_validity": "Moderate internal validity: robust allocation and blinded outcome assessment, but open-label care, limited early BP target attainment, and borderline significance for the primary endpoint introduce uncertainty.",
+    "external_validity": "Moderate to strong external validity for the targeted moderate-severity ICH population in settings that can deliver monitored IV BP control; limited for extremes of severity or resource-limited environments.",
+    "strengths": [
+      "Large, international, pragmatic RCT with high follow-up completeness.",
+      "Patient-centred primary endpoint (death/major disability) at 90 days with masked assessment.",
+      "Prespecified ordinal (shift) analysis captured distributional functional effects beyond a simple dichotomised endpoint.",
+      "Demonstrated feasibility and safety of targeted systolic BP <140 mm Hg across diverse settings."
+    ],
+    "limitations": [
+      "Open-label design allows performance bias and differential decisions (including withdrawal of active care).",
+      "Incomplete achievement of the intended BP target early (only 33.4% at <140 mm Hg at 1 hour) may have diluted the treatment effect.",
+      "Radiological mechanistic outcomes (haematoma growth) assessed in a subgroup, limiting mechanistic inference and risking selection bias.",
+      "Effect estimates modest and near statistical significance; results sensitive to analytic choices (dichotomous vs ordinal) and multiplicity."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "ATACH‑2",
+        "relation": "Compared intensive (110–139 mm Hg) vs standard (140–179 mm Hg) SBP targets using nicardipine; stopped for futility with no functional benefit and increased renal adverse events, defining the lower safety boundary."
+      },
+      {
+        "name": "INTERACT3",
+        "relation": "Tested a bundled physiological approach including SBP <140 mm Hg; positive, suggesting BP control may be most effective as part of a broader care bundle."
+      },
+      {
+        "name": "BASC meta‑analysis",
+        "relation": "IPD meta-analysis combining INTERACT2, ATACH‑2, and others; overall no functional benefit despite reduced haematoma growth, with heterogeneity by strategy and agent."
+      },
+      {
+        "name": "INTERACT1",
+        "relation": "Pilot trial that demonstrated feasibility and safety of the intensive target and informed the design of INTERACT2."
+      }
+    ],
+    "unresolved": [
+      "What is the optimal speed and depth of BP reduction for different ICH subgroups?",
+      "Do different antihypertensive agents have specific cerebrovascular effects that modify outcome?",
+      "How does BP lowering interact with intracranial pressure and cerebral perfusion in real time?",
+      "Is the benefit of BP lowering mediated by haematoma expansion, peri‑haematomal oedema, or other pathways?",
+      "Can smoother BP control (minimising variability) translate into clearer functional gains?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=2839",
+      "Primary composite (death/major disability): 52.0% vs 55.6% (OR 0.87, p=0.06)",
+      "Ordinal mRS shift: common OR 0.87 (95% CI 0.77–1.00, p=0.04)",
+      "90‑day mortality identical: 11.9% vs 12.0%",
+      "Severe hypotension: 0.5% vs 0.6%"
+    ],
+    "takeaway": "Early, smooth systolic BP reduction to ~140 mm Hg in acute ICH is safe and may yield modest functional benefit; avoid excessively low targets (<120 mm Hg) because subsequent trials show renal harm without added neurological gain."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Spontaneous ICH has high early mortality and long-term disability with few proven acute therapies. Haematoma expansion occurs early and is strongly associated with worse outcomes. Markedly elevated BP is common post-ICH and linked to haematoma expansion and poor prognosis, yet aggressive BP lowering raised concerns about cerebral hypoperfusion, especially in chronic hypertension or raised ICP. Pilot INTERACT1 suggested feasibility and safety of targeting <140 mm Hg with a signal of reduced haematoma growth.\n\n**Gap.** Whether a strategy of rapid, intensive systolic BP lowering to <140 mm Hg improves clinical outcomes compared with conservative <180 mm Hg targets in acute spontaneous ICH.\n\n**Hypothesis.** Early intensive systolic BP lowering to <140 mm Hg within 1 hour (maintained for 7 days) would reduce death or major disability at 90 days."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** International, multicentre, prospective, randomised, open-treatment with blinded endpoint assessment (PROBE)\n\n**Setting:** 144 hospitals in 21 countries, acute stroke/critical care-capable settings; enrolled May 2008 – Aug 2012\n\n**Inclusion**\n- Adults with spontaneous intracerebral haemorrhage confirmed by CT/MRI\n- Systolic BP 150–220 mm Hg\n- Randomisation and commencement of BP-lowering management feasible within 6 hours of symptom onset\n\n**Exclusion**\n- Structural cause for ICH\n- Deep coma (GCS 3–5)\n- Massive haematoma with very poor prognosis\n- Planned early surgical evacuation\n- Definite indication for, or contraindication to, protocolised BP lowering\n\n**Intervention:** Early intensive BP lowering targeting systolic BP <140 mm Hg within 1 hour, maintained for 7 days. Locally available IV antihypertensive agents via prespecified dose-escalation protocols; transition to oral agents when feasible.\n\n**Comparison:** Guideline-recommended BP management with target systolic BP <180 mm Hg using locally available agents and usual care.\n\n**Blinding:** Open-label treatment delivery; blinded endpoint assessment at 90 days (masked outcome assessors).\n\n**Sample size & power:** Planned 2800 participants to detect a 14% relative reduction in primary event rate (from 50% to 43%) with 90% power, α=0.05, allowing ~10% non-adherence and ~3% loss to follow-up. Two interim analyses with Haybittle–Peto stopping boundary (nominal p<0.048 for final analyses).\n\n**Primary outcome:** Death or major disability (mRS 3–6) at 90 days\n\n**Secondary outcomes**\n- Ordinal shift of mRS at 90 days\n- All-cause mortality at 90 days\n- Health-related quality of life (EQ-5D utility score)\n- Neurologic deterioration within 24 hours (NIHSS ≥4-point increase or GCS decrease ≥2)\n- Nonfatal serious adverse events\n- Severe hypotension with clinical consequences\n- Haematoma growth on repeat CT at 24 hours (subgroup)\n\n**Follow-up:** 90 days for primary and key secondary outcomes; BP monitoring from randomisation to day 7; repeat CT at 24 hours in a prespecified subgroup."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary composite endpoint (death/major disability) was 52.0% vs 55.6% (OR 0.87, 95% CI 0.75–1.01, p=0.06), narrowly missing conventional significance.\n- Prespecified ordinal mRS analysis showed a favourable shift with intensive treatment (common OR 0.87, 95% CI 0.77–1.00, p=0.04).\n- BP separation was achieved but modest: mean SBP at 1 hour was 150 vs 164 mm Hg (difference 14 mm Hg); only 33.4% reached <140 mm Hg at 1 hour.\n- Severe hypotension was rare (0.5% vs 0.6%) and nonfatal serious adverse events similar (23.3% vs 23.6%).\n- Haematoma growth in the repeat-CT subgroup showed no significant difference (adjusted mean difference 1.4 mL, 95% CI −0.6 to 3.4, p=0.18)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Severe hypotension with clinical consequences: 0.5% vs 0.6% (similar).\n- Nonfatal serious adverse events: 23.3% vs 23.6% (p=0.92).\n- Withdrawal of active treatment more frequent in intensive group: 75/1399 (5.4%) vs 46/1430 (3.3%).\n- No excess renal adverse events reported in trial, but note ATACH-2 later showed increased early renal events with very intensive targets.\n- Neurologic deterioration within 24 hours: 14.5% vs 15.1% (p=0.62)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Central secure web-based randomisation with minimisation (country, hospital, time from onset ≤4/>4 h); allocation concealed, groups well balanced at baseline.\n- **Blinding / performance bias:** Open-label delivery creates risk of differential co-interventions; endpoints assessed by masked assessors, reducing detection bias. However, withdrawal of active treatment more common in intensive arm (5.4% vs 3.3%) may reflect performance bias.\n- **Attrition / ITT vs per-protocol:** Primary outcome determined for 98.5% (intensive) and 98.3% (guideline); ITT preserved. Loss mostly due to withdrawal/lost follow-up.\n- **Protocol adherence / crossover:** Intensive target poorly achieved early: only 33.4% reached <140 mm Hg at 1 hour; mean SBP difference 14 mm Hg at 1 hour. Modest separation may have diluted efficacy.\n- **Baseline balance:** Baseline characteristics well balanced; exclusions removed very severe patients (GCS≤5, massive haematoma) so inferences limited to moderate-severity cohort.\n\n**Verdict:** Moderate internal validity: robust allocation and blinded outcome assessment, but open-label care, limited early BP target attainment, and borderline significance for the primary endpoint introduce uncertainty."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Large, pragmatic enrolment across 21 countries (strong regional weighting to China). Excluded very severe (deep coma, massive haematoma) and surgical cases. Relevant to typical hyperacute, non-surgical ICH managed in monitored units.\n- **Applicability / setting:** Requires capacity for rapid, titrated IV BP control. Use of locally available antihypertensives improves generalisability but represents a strategy, not a specific drug. Less applicable to extreme hypertension (>220 mm Hg) or if emergent surgery required.\n\n**Verdict:** Moderate to strong external validity for the targeted moderate-severity ICH population in settings that can deliver monitored IV BP control; limited for extremes of severity or resource-limited environments."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, international, pragmatic RCT with high follow-up completeness.\n- Patient-centred primary endpoint (death/major disability) at 90 days with masked assessment.\n- Prespecified ordinal (shift) analysis captured distributional functional effects beyond a simple dichotomised endpoint.\n- Demonstrated feasibility and safety of targeted systolic BP <140 mm Hg across diverse settings.\n\n**Limitations**\n- Open-label design allows performance bias and differential decisions (including withdrawal of active care).\n- Incomplete achievement of the intended BP target early (only 33.4% at <140 mm Hg at 1 hour) may have diluted the treatment effect.\n- Radiological mechanistic outcomes (haematoma growth) assessed in a subgroup, limiting mechanistic inference and risking selection bias.\n- Effect estimates modest and near statistical significance; results sensitive to analytic choices (dichotomous vs ordinal) and multiplicity."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In hyperacute spontaneous ICH with systolic BP 150–220 mm Hg, a strategy targeting systolic BP <140 mm Hg was safe and associated with a favourable shift in 90-day functional outcomes (ordinal OR 0.87; 95% CI 0.77–1.00; p=0.04), despite a non-significant primary dichotomous endpoint (OR 0.87; 95% CI 0.75–1.01; p=0.06)."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Primary dichotomous outcome vs ordinal shift:** The trial’s conclusion depends on analytic framing: dichotomised death/major disability narrowly missed significance (p=0.06), whereas prespecified ordinal analysis reached nominal significance (p=0.04), raising interpretive sensitivity.\n- **Safety and ‘how low to go’:** Cerebral perfusion risk is biologically plausible; cautious, monitored lowering is essential. Editorial commentary emphasised that trial-level strategy may not fit all patients, especially those with chronic hypertension or elevated ICP.\n- **Agent heterogeneity and physiological effects:** Multiple BP-lowering drug classes permitted; unclear whether benefits/harms are strategy-, agent-, or implementation-dependent.\n- **J-shaped association concern:** Subsequent correspondence referenced a potential J-shaped relationship between achieved systolic BP and outcome, cautioning against very low targets in unselected patients.\n- **ATACH-2 contrast:** ATACH-2 compared more intensive targets (110–139 mm Hg) with standard (140–179 mm Hg) using nicardipine; stopped early for futility (death/disability 38.7% vs 37.7%) and showed increased early renal adverse events (9.0% vs 4.0%, p=0.002), reinforcing that ‘lower is not necessarily better’.\n- **BASC individual patient data meta-analysis:** Found no overall functional benefit of BP-lowering post-ICH (adjusted common OR 0.97, 95% CI 0.88–1.06, p=0.50) despite reductions in substantial haematoma growth (absolute >6 mL OR 0.75, 95% CI 0.60–0.92). Heterogeneity by strategy and agent.\n- **BP variability and quality of control:** Post-hoc INTERACT2 analyses showed greater systolic BP variability associated with poorer outcomes, suggesting smooth, sustained control matters more than single time-point targets.\n- **Systems-level implementation (INTERACT3):** Stepped-wedge cluster trial of a goal-directed acute care bundle (including SBP <140 mm Hg) improved 6‑month functional outcome (common OR 0.86, 95% CI 0.76–0.97, p=0.015) and reduced serious adverse events (16.0% vs 20.1%, p=0.0098), indicating BP control best embedded within broader physiological optimisation.\n- **Guideline synthesis:** Major guidelines (AHA/ASA 2022, ESO 2021) support early systolic BP lowering towards ~140 mm Hg in eligible patients while avoiding very low targets, reflecting INTERACT2’s safety/functional signal and ATACH-2’s renal safety concerns."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal speed and depth of BP reduction for different ICH subgroups?\n- Do different antihypertensive agents have specific cerebrovascular effects that modify outcome?\n- How does BP lowering interact with intracranial pressure and cerebral perfusion in real time?\n- Is the benefit of BP lowering mediated by haematoma expansion, peri‑haematomal oedema, or other pathways?\n- Can smoother BP control (minimising variability) translate into clearer functional gains?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "23713578",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

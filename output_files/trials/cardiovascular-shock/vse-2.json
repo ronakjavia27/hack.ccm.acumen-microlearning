@@ -1,0 +1,454 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "vse-2",
+  "acronym": "VSE-2",
+  "title": "Vasopressin, Steroids, and Epinephrine in In-Hospital Cardiac Arrest",
+  "year": 2013,
+  "citation": {
+    "text": "Mentzelopoulos SD, Malachias S, Chamos C, Konstantopoulos D, Ntaidou T, Papastylianou A, et al. Vasopressin, Steroids, and Epinephrine and Neurologically Favorable Survival After In-Hospital Cardiac Arrest: A Randomized Clinical Trial. JAMA. 2013;310(3):270-279.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2013.7832",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Hemodynamic Monitoring",
+    "tags": [
+      "in-hospital cardiac arrest",
+      "vasopressin",
+      "epinephrine",
+      "corticosteroids",
+      "methylprednisolone",
+      "hydrocortisone",
+      "postresuscitation shock",
+      "cerebral performance category"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/VSE-2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicentre, randomised, double-blind, placebo-controlled, parallel-group",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 268,
+    "evidence_level": "High-quality RCT",
+    "setting": "3 hospitals (ICU/CCU, ED, wards, operating theatre); enrolled 2008-2010.",
+    "follow_up": "Daily assessment through days 1-10; clinical outcomes to day 60; CPC at hospital discharge; post hoc 1-year follow-up."
+  },
+  "pico": {
+    "population": "Adults (>=18 years) with vasopressor-requiring in-hospital cardiac arrest.",
+    "intervention": "Vasopressin (20 IU/cycle) + epinephrine (1 mg/cycle) for 5 CPR cycles, methylprednisolone (40 mg IV x1) during CPR, plus hydrocortisone (300 mg/day IV for up to 7 days) for postresuscitation shock.",
+    "comparison": "Epinephrine (1 mg/cycle) + saline placebos during CPR and post-ROSC shock saline placebo infusion.",
+    "outcome": "Co-primary: ROSC >=20 minutes and survival to hospital discharge with CPC 1-2."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Vasopressin-steroid-epinephrine",
+      "detail": "Vasopressin (20 IU/cycle) + epinephrine (1 mg/cycle) for 5 CPR cycles, methylprednisolone (40 mg IV x1) during CPR, plus hydrocortisone (300 mg/day IV for up to 7 days) for postresuscitation shock.",
+      "n": 130
+    },
+    {
+      "id": "b",
+      "label": "Epinephrine + placebo",
+      "detail": "Epinephrine (1 mg/cycle) + saline placebos during CPR and post-ROSC shock saline placebo infusion.",
+      "n": 138
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "A combined vasopressin-steroids-epinephrine bundle during CPR and post-ROSC hydrocortisone improved ROSC and survival to discharge with favorable neurological outcome in vasopressor-requiring IHCA.",
+    "bottom_line": "Consider implementing the VSE bundle for vasopressor-requiring IHCA, particularly in patients who develop postresuscitation shock.",
+    "applies_to": "Adult patients with vasopressor-requiring in-hospital cardiac arrest and post-ROSC vasoplegic shock.",
+    "does_not_mean": [
+      "Does not replace rapid defibrillation, apply to promptly reversed shockable IHCA, or prove efficacy of any single bundle drug in isolation."
+    ],
+    "caveats": [
+      "Requires immediate availability of vasopressin and methylprednisolone in code carts",
+      "Requires protocolised post-ROSC hydrocortisone administration (300 mg/day continuous) and taper",
+      "Requires close blood glucose monitoring due to increased insulin requirements from corticosteroid administration"
+    ],
+    "takeaway": "VSE improves ROSC and discharge neurological survival in vasopressor-requiring IHCA with post-arrest shock, but wider adoption is tempered by unconfirmed long-term durability in subsequent trials.",
+    "authors_conclusion": "Vasopressin-steroids-epinephrine during CPR and stress-dose hydrocortisone during postresuscitation shock improved ROSC and survival to discharge with CPC 1-2 in vasopressor-requiring IHCA."
+  },
+  "outcomes": [
+    {
+      "name": "ROSC >=20 minutes (co-primary)",
+      "role": "primary",
+      "a": {
+        "events": 109,
+        "total": 130,
+        "text": "109/130 (83.9%)",
+        "pct": 83.8
+      },
+      "b": {
+        "events": 91,
+        "total": 138,
+        "text": "91/138 (65.9%)",
+        "pct": 65.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 2.98,
+        "ci": [
+          1.39,
+          6.4
+        ],
+        "p": "0.005",
+        "text": "OR 2.98 1.39-6.40"
+      },
+      "note": "Logistic regression",
+      "plot": {
+        "measure": "RR",
+        "value": 1.272,
+        "ci": [
+          1.104,
+          1.465
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to discharge with CPC 1-2 (co-primary)",
+      "role": "primary",
+      "a": {
+        "events": 18,
+        "total": 130,
+        "text": "18/130 (13.9%)",
+        "pct": 13.8
+      },
+      "b": {
+        "events": 7,
+        "total": 138,
+        "text": "7/138 (5.1%)",
+        "pct": 5.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 3.28,
+        "ci": [
+          1.17,
+          9.2
+        ],
+        "p": "0.02",
+        "text": "OR 3.28 1.17-9.20"
+      },
+      "note": "CPC assessed at hospital discharge",
+      "plot": {
+        "measure": "RR",
+        "value": 2.73,
+        "ci": [
+          1.179,
+          6.32
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Poor outcome during follow-up to day 60 (death or CPC 3-5)",
+      "role": "secondary",
+      "a": {
+        "text": "Not reported"
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.7,
+        "ci": [
+          0.54,
+          0.92
+        ],
+        "p": "0.009",
+        "text": "HR 0.70 0.54-0.92"
+      },
+      "note": "Time-to-event analysis",
+      "plot": {
+        "measure": "HR",
+        "value": 0.7,
+        "ci": [
+          0.54,
+          0.92
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Duration of advanced life support",
+      "role": "secondary",
+      "a": {
+        "text": "13 min (6 to 20)"
+      },
+      "b": {
+        "text": "19 min (9 to 30)"
+      },
+      "effect": {
+        "measure": "Median (IQR)",
+        "value": 13.0,
+        "ci": null,
+        "p": "0.01",
+        "text": "Median (IQR) 13 vs 19 N/A"
+      },
+      "note": "Minutes",
+      "plot": null
+    },
+    {
+      "name": "Epinephrine dose during advanced life support",
+      "role": "secondary",
+      "a": {
+        "text": "4 mg (2 to 5)"
+      },
+      "b": {
+        "text": "5 mg (3 to 9)"
+      },
+      "effect": {
+        "measure": "Median (IQR)",
+        "value": 4.0,
+        "ci": null,
+        "p": "0.002",
+        "text": "Median (IQR) 4 vs 5 N/A"
+      },
+      "note": "Milligrams",
+      "plot": null
+    },
+    {
+      "name": "Mean arterial pressure during CPR (arterial line subgroup)",
+      "role": "secondary",
+      "a": {
+        "text": "75.6 mm Hg (26.9)"
+      },
+      "b": {
+        "text": "52.2 mm Hg (16.9)"
+      },
+      "effect": {
+        "measure": "Mean (SD)",
+        "value": 75.6,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean (SD) 75.6 vs 52.2 N/A"
+      },
+      "note": "mm Hg",
+      "plot": null
+    },
+    {
+      "name": "Mean arterial pressure ~20 min after ROSC (arterial line subgroup)",
+      "role": "secondary",
+      "a": {
+        "text": "93.7 mm Hg (31.3)"
+      },
+      "b": {
+        "text": "69.1 mm Hg (20.4)"
+      },
+      "effect": {
+        "measure": "Mean (SD)",
+        "value": 93.7,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean (SD) 93.7 vs 69.1 N/A"
+      },
+      "note": "mm Hg",
+      "plot": null
+    },
+    {
+      "name": "Patient-days requiring insulin (target glucose <=180 mg/dL)",
+      "role": "secondary",
+      "a": {
+        "events": 249,
+        "total": 494,
+        "text": "249/494 (50.4%)",
+        "pct": 50.4
+      },
+      "b": {
+        "events": 130,
+        "total": 361,
+        "text": "130/361 (36.0%)",
+        "pct": 36.0
+      },
+      "effect": {
+        "measure": "Proportion",
+        "value": 50.4,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Proportion 50.4% vs 36.0% N/A"
+      },
+      "note": "Higher insulin exposure in steroid arm",
+      "plot": {
+        "measure": "RR",
+        "value": 1.4,
+        "ci": [
+          1.189,
+          1.647
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Post hoc: 1-year survival with CPC 1-2",
+      "role": "secondary",
+      "a": {
+        "events": 11,
+        "total": 130,
+        "text": "11/130 (8.5%)",
+        "pct": 8.5
+      },
+      "b": {
+        "events": 5,
+        "total": 138,
+        "text": "5/138 (3.6%)",
+        "pct": 3.6
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 2.46,
+        "ci": [
+          0.76,
+          7.99
+        ],
+        "p": "0.13",
+        "text": "OR 2.46 0.76-7.99"
+      },
+      "note": "Post hoc follow-up",
+      "plot": {
+        "measure": "RR",
+        "value": 2.335,
+        "ci": [
+          0.834,
+          6.539
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "VSE-2 demonstrates that an arrest-to-ICU drug bundle increases ROSC and discharge CPC 1-2 survival in vasopressor-requiring IHCA, though confidence is constrained by modified ITT exclusions, crossover, and small event totals.",
+    "internal_validity": "Internal validity is moderate due to robust double-blinding offset by post-randomisation exclusions, post-arrest steroid crossovers, and small absolute numbers of favorable neurological survivors.",
+    "external_validity": "External validity is limited-to-moderate, applying primarily to adult high-severity vasopressor-requiring IHCA with postresuscitation shock.",
+    "strengths": [
+      "Multicentre, double-blind, placebo-controlled design",
+      "Patient-centred primary outcome of favorable discharge neurological survival (CPC 1-2)",
+      "Strong physiological separation demonstrated in blood pressure and organ failure-free days",
+      "Pre-specified subgroup evaluation in postresuscitation shock patients"
+    ],
+    "limitations": [
+      "Multicomponent bundle prevents isolating individual effect of vasopressin vs corticosteroids",
+      "Modified ITT set excluded 32 patients with early ROSC before drug delivery",
+      "Post-arrest hydrocortisone protocol deviations and open-label crossover in control arm",
+      "Small absolute number of favorable neurological survivors (18 vs 7)",
+      "Conducted across 3 Greek hospitals under older resuscitation algorithm guidelines"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "VAM-IHCA",
+        "relation": "Larger multicentre RCT testing intra-arrest vasopressin plus methylprednisolone (without post-ROSC hydrocortisone); replicated ROSC improvement but failed to confirm significant long-term functional survival benefit.",
+        "id": "vam-ihca"
+      }
+    ],
+    "unresolved": [
+      "Is the neurological survival benefit dependent on the post-ROSC hydrocortisone phase?",
+      "Does VSE improve long-term survival beyond hospital discharge (1-year functional survival was not statistically significant)?",
+      "How does VSE perform within contemporary CPR algorithms and updated targeted temperature management protocols?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=268 primary analysis",
+      "ROSC >=20 min: 83.9% vs 65.9% (OR 2.98)",
+      "CPC 1-2 discharge survival: 13.9% vs 5.1% (OR 3.28)",
+      "Post-arrest shock CPC 1-2 survival: 21.1% vs 8.2% (OR 3.74)",
+      "MAP during CPR: 75.6 vs 52.2 mm Hg (P<0.001)"
+    ],
+    "takeaway": "VSE improves ROSC and discharge neurological survival in vasopressor-requiring IHCA with post-arrest shock, but wider adoption is tempered by unconfirmed long-term durability in subsequent trials."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Survival with good neurological function after in-hospital cardiac arrest (IHCA) remains poor. Epinephrine improves CPR hemodynamics and ROSC but has contested long-term effects, while vasopressin and corticosteroids may synergistically augment perfusion and attenuate post-arrest systemic inflammation.\n\n**Gap.** Whether combining vasopressin, methylprednisolone, and epinephrine during CPR with post-ROSC hydrocortisone improves patient-centered neurological survival.\n\n**Hypothesis.** In adults with vasopressor-requiring IHCA, VSE during CPR plus stress-dose hydrocortisone for postresuscitation shock improves ROSC and survival to discharge with CPC 1-2 versus epinephrine-based standard care."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre (3-hospital), randomised, double-blind, placebo-controlled, parallel-group trial in Greece.\n\n**Setting:** 3 hospitals (ICU/CCU, ED, wards, operating theatre); enrolled 2008-2010.\n\n**Inclusion**\n- Adults (>=18 years) with IHCA requiring vasopressor administration during CPR.\n\n**Exclusion**\n- Terminal illness with life expectancy <6 weeks or DNR order\n- Exsanguination\n- Arrest before hospital admission\n- Intravenous corticosteroids prior to arrest\n- Previous enrolment in trial\n- ROSC achieved before study-drug administration (16 per group excluded post-randomisation)\n\n**Intervention:** First 5 CPR cycles (~3 min/cycle): vasopressin 20 IU/cycle + epinephrine 1 mg/cycle; first CPR cycle: methylprednisolone 40 mg IV once. Postresuscitation shock (>4h): hydrocortisone 300 mg/day continuous IV for up to 7 days, then tapered (200 mg day 8, 100 mg day 9, then stop); hydrocortisone capped at <=3 days if acute MI present.\n\n**Comparison:** First 5 CPR cycles: epinephrine 1 mg/cycle + saline placebo; first CPR cycle: saline placebo. Postresuscitation shock: saline placebo infusion (open-label hydrocortisone permitted clinically, cancelling study infusion).\n\n**Blinding:** Double-blind for intra-arrest and post-arrest study infusions; syringes prepared by dedicated unblinded pharmacist.\n\n**Sample size & power:** Assumed CPC 1-2 survival of 4% control vs 15% VSE; alpha 0.05; power 80%; 244 patients required (300 planned to account for exclusions). Modified ITT analysis.\n\n**Primary outcome:** Co-primary: ROSC >=20 minutes and survival to hospital discharge with CPC 1-2.\n\n**Secondary outcomes**\n- Poor outcome during follow-up to day 60 (death or CPC 3-5)\n- Duration of advanced life support\n- Epinephrine dose during advanced life support\n- Mean arterial pressure during CPR and ~20 min after ROSC\n- Neurologic failure-free days (days 1-60)\n- Renal failure-free days (days 1-60)\n- Patient-days requiring insulin\n\n**Follow-up:** Daily assessment through days 1-10; clinical outcomes to day 60; CPC at hospital discharge; post hoc 1-year follow-up."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- VSE significantly increased ROSC >=20 minutes (83.9% vs 65.9%, OR 2.98).\n- VSE significantly improved survival to discharge with favorable neurological outcome (CPC 1-2: 13.9% vs 5.1%, OR 3.28).\n- The treatment effect was most pronounced in patients with postresuscitation shock (CPC 1-2: 21.1% vs 8.2%, OR 3.74).\n- VSE produced higher intra-arrest and post-ROSC blood pressure with lower total epinephrine requirement."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Postresuscitation shock: CPC 1-2 survival to discharge | 16/76 (21.1%) | 6/73 (8.2%) | OR | 3.74 | 1.20-11.62 | 0.02 |\n| Postresuscitation shock: poor outcome to day 60 | Not reported | Not reported | HR | 0.61 | 0.43-0.89 | 0.009 |\n| Postresuscitation shock: neurologic failure-free days (days 1-60) | 0 (0 to 18); max 58 | 0 (0 to 0); max 58 | Median (IQR) | 0 vs 0 |  | 0.005 |\n| Postresuscitation shock: renal failure-free days (days 1-60) | 2 (0 to 40); max 60 | 0 (0 to 2); max 60 | Median (IQR) | 2 vs 0 |  | 0.009 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Patient-days requiring insulin were significantly higher in the VSE group (50.4% vs 36.0%, p<0.001; target glucose <=180 mg/dL), reflecting steroid-induced hyperglycemia."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated sequence (Research Randomizer v4) with pharmacy-prepared identical syringes; allocation concealed from bedside clinicians and investigators.\n- **Blinding / performance bias:** Double-blind setup for intra-arrest and post-arrest study drugs; CPR drug delivery was managed separately from core code team.\n- **Attrition / ITT vs per-protocol:** Modified ITT analysis; 32 of 300 randomised patients (16 per arm) were excluded after achieving ROSC prior to study drug delivery.\n- **Protocol adherence / crossover:** Post-arrest steroid separation was imperfect: 58/76 VSE shock survivors received study hydrocortisone, while 15/73 control shock survivors received open-label hydrocortisone.\n- **Baseline balance:** Well-balanced baseline features (mean age 65.5 vs 68.2); high prevalence of non-shockable rhythms (asystole most common). Inter-center statistical heterogeneity was low (ROSC I2=0.16; CPC 1-2 I2=0).\n\n**Verdict:** Internal validity is moderate due to robust double-blinding offset by post-randomisation exclusions, post-arrest steroid crossovers, and small absolute numbers of favorable neurological survivors."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled high-severity IHCA requiring vasopressors across typical hospital units (ICU, CCU, ED, wards, OR); excluded arrests rapidly reversed without vasopressors.\n- **Applicability / setting:** Requires rapid availability of vasopressin and steroids during resuscitation, as well as protocolised post-ROSC shock care pathways under older CPR algorithm context.\n\n**Verdict:** External validity is limited-to-moderate, applying primarily to adult high-severity vasopressor-requiring IHCA with postresuscitation shock."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Multicentre, double-blind, placebo-controlled design\n- Patient-centred primary outcome of favorable discharge neurological survival (CPC 1-2)\n- Strong physiological separation demonstrated in blood pressure and organ failure-free days\n- Pre-specified subgroup evaluation in postresuscitation shock patients\n\n**Limitations**\n- Multicomponent bundle prevents isolating individual effect of vasopressin vs corticosteroids\n- Modified ITT set excluded 32 patients with early ROSC before drug delivery\n- Post-arrest hydrocortisone protocol deviations and open-label crossover in control arm\n- Small absolute number of favorable neurological survivors (18 vs 7)\n- Conducted across 3 Greek hospitals under older resuscitation algorithm guidelines"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Vasopressin-steroids-epinephrine during CPR and stress-dose hydrocortisone during postresuscitation shock improved ROSC and survival to discharge with CPC 1-2 in vasopressor-requiring IHCA."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Bundle attribution:** Multicomponent intervention combining vasopressin, methylprednisolone, hydrocortisone, and lower epinephrine exposure prevents isolating the effective component.\n- **Reproducibility in VAM-IHCA:** The subsequent larger VAM-IHCA trial confirmed higher ROSC with vasopressin and methylprednisolone but failed to show statistically significant improvements in longer-term CPC 1-2 survival.\n- **Modified ITT set:** Exclusion of 32 patients achieving ROSC prior to drug administration creates potential selection bias."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is the neurological survival benefit dependent on the post-ROSC hydrocortisone phase?\n- Does VSE improve long-term survival beyond hospital discharge (1-year functional survival was not statistically significant)?\n- How does VSE perform within contemporary CPR algorithms and updated targeted temperature management protocols?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "23860985",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

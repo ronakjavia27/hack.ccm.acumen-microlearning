@@ -1,0 +1,216 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "peitho",
+  "acronym": "PEITHO",
+  "title": "Thrombolysis with Tenecteplase in Patients with Acute, Intermediate-Risk Pulmonary Embolism",
+  "year": 2014,
+  "citation": {
+    "text": "Meyer G, Vicaut E, Danays T, et al. Fibrinolysis for patients with intermediate-risk pulmonary embolism. N Engl J Med. 2014;370(15):1402-1411. DOI: 10.1056/NEJMoa1302097",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Guy Meyer, M.D.",
+    "doi": "10.1056/nejmoa1302097",
+    "registration": "",
+    "funding": "The French Ministry of Health; Boehringer Ingelheim."
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Venous Thromboembolism (VTE)",
+    "tags": [
+      "Pulmonary Embolism",
+      "Submassive Pulmonary Embolism",
+      "Thrombolysis"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Trauma, Hemorrhage, Coagulopathy & VTE",
+        "Venous Thromboembolism (VTE)"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "peitho",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 1000,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with acute, intermediate-risk (\"submassive\") pulmonary embolism",
+    "intervention": "treatment with the fibrinolytic agent tenecteplase",
+    "comparison": "placebo",
+    "outcome": "the composite risk of death or hemodynamic decompensation within 7 days"
+  },
+  "pico_question": "In adult patients with acute, intermediate-risk (\"submassive\") pulmonary embolism (Population), does treatment with the fibrinolytic agent tenecteplase (Intervention) compared to placebo (Comparison) reduce the composite risk of death or hemodynamic decompensation within 7 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Tenecteplase",
+      "detail": "treatment with the fibrinolytic agent tenecteplase",
+      "n": 506
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 499
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In patients with intermediate-risk pulmonary embolism, fibrinolytic therapy prevented hemodynamic decompensation but increased the risk of major hemorrhage and stroke.",
+    "bottom_line": "This was a landmark trial that provided a clear and sobering picture of the risk-benefit trade-off of thrombolysis in submassive PE. It demonstrated that while the therapy is effective at preventing collapse, this benefit comes at the cost of a significant risk of life-threatening bleeding. - Specific Recommendations:",
+    "applies_to": "For adult patients with acute pulmonary embolism who are hemodynamically stable but have evidence of both RV strain and myocardial injury.",
+    "does_not_mean": [
+      "This trial does NOT mean that thrombolysis should never be used in submassive PE. It only clarifies the magnitude of the risks involved."
+    ],
+    "caveats": [
+      "The key takeaway is the critical importance of shared decision-making with patients and families, explicitly discussing the trade-off between preventing shock and causing a major bleed or stroke."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in patients with intermediate-risk pulmonary embolism, thrombolytic therapy with tenecteplase prevented hemodynamic decompensation but increased the risk of major hemorrhage and stroke."
+  },
+  "outcomes": [
+    {
+      "name": "Death or haemodynamic decompensation at 7 days",
+      "role": "primary",
+      "a": {
+        "text": "13/506",
+        "events": 13,
+        "total": 506,
+        "pct": 2.6
+      },
+      "b": {
+        "text": "28/499",
+        "events": 28,
+        "total": 499,
+        "pct": 5.6
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.44,
+        "ci": [
+          0.23,
+          0.87
+        ],
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.458,
+        "ci": [
+          0.24,
+          0.874
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.",
+      "**Generalizability:** The inclusion of 76 diverse sites in 13 countries increases the applicability of the findings.",
+      "**Statistical Power:** The study was large and adequately powered for its primary outcome.",
+      "**Patient-Centered Outcomes:** The primary outcome was a composite of death and major clinical deterioration, which are highly relevant endpoints."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a low risk of bias.",
+      "**External Validity (Generalizability):** The study population was relatively young (mean age ~60), and the risk-benefit balance may be different in older patients.",
+      "**Other:** The trial did not show a mortality benefit. The benefit in preventing hemodynamic collapse came at the cost of a significant increase in major bleeding and stroke."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The management of patients with intermediate-risk pulmonary embolism (i.e., those who are hemodynamically stable but have evidence of right ventricular [RV] strain) was a major clinical controversy. The MAPPET-3 trial (2002) had shown that full-dose thrombolysis could prevent clinical deterioration, but it was underpowered for mortality and raised concerns about bleeding.\n- **Knowledge Gap:** A larger, more definitive randomized controlled trial was needed to clarify the true risk-benefit balance of thrombolysis in this population, particularly with respect to the risk of major bleeding and intracranial hemorrhage.\n- **Proposed Hypothesis:** The authors hypothesized that thrombolysis with tenecteplase plus heparin would be superior to heparin alone in preventing death or hemodynamic decompensation in patients with intermediate-risk pulmonary embolism."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, international, prospective, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 76 sites in 13 countries.\n- **Trial Period:** Enrollment ran from November 2007 to July 2012.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) with confirmed acute pulmonary embolism who were hemodynamically stable but had evidence of both right ventricular dysfunction (on echocardiography or CT) and myocardial injury (positive troponin test).\n  - **Exclusion Criteria:** Included patients with a high risk of bleeding, recent surgery, or uncontrolled hypertension.\n- **Intervention:** Patients received a single intravenous bolus of tenecteplase (a fibrinolytic agent) in addition to standard heparin therapy.\n- **Control:** Patients received a matching intravenous placebo in addition to standard heparin therapy.\n- **Management Common to Both Groups:** All patients received a standard intravenous heparin infusion.\n- **Power and Sample Size:** The authors calculated that a sample size of 1000 patients would provide 80% power to detect a 4.5% absolute risk reduction in the primary outcome. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** A composite of all-cause mortality or hemodynamic decompensation within 7 days of randomization.\n  - **Secondary Outcomes:** Included all-cause mortality at 30 days, recurrent PE, and the incidence of major bleeding, including intracranial hemorrhage."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 1006 patients were randomized (506 to tenecteplase and 500 to placebo). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** The primary composite outcome occurred in a significantly lower proportion of patients in the tenecteplase group: 13 of 506 patients (2.6%) in the tenecteplase group met the primary endpoint, compared with 28 of 499 patients (5.6%) in the placebo group (p=0.02).\n- **Secondary Outcomes:** The difference was driven entirely by a reduction in hemodynamic decompensation. There was no significant difference in 30-day mortality between the groups (1.2% in the tenecteplase group vs. 1.8% in the placebo group).\n- **Adverse Events:** The incidence of major bleeding was significantly higher in the tenecteplase group (6.3% vs. 1.2%; p<0.001). Most critically, the rate of hemorrhagic stroke was also significantly higher in the tenecteplase group (2.0% vs. 0.2%; p=0.003)."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of patients who met the composite endpoint between the two groups.\n- **Key Statistic(s) Reported:** Odds Ratio (OR) for the primary outcome: 0.44 (95% CI, 0.23 to 0.87; P-value: 0.02).\n- Interpretation of Key Statistic(s):\n  - **Odds Ratio (OR):** § Formula: Conceptually, OR = (Odds of Primary Outcome in Intervention Group) / (Odds of Primary Outcome in Control Group). § Calculation: The paper reports the result as 0.44. § Clinical Meaning: The OR of 0.44 means that the odds of dying or having a hemodynamic collapse were 56% lower in the tenecteplase group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 0.23 to 0.87. § Clinical Meaning: Since this entire range is below the line of no effect (1.0), it confirms that the result is statistically significant.\n  - **P-value:** The p-value of 0.02 is below the 0.05 threshold, indicating the result is statistically significant (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR) (for the primary outcome):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = 5.6% - 2.6% = 3.0%. § Clinical Meaning: For every 100 patients treated with tenecteplase, about 3 were saved from death or hemodynamic collapse.\n  - **Number Needed to Treat (NNT):** § Formula: NNT = 1 / ARR § Calculation: NNT = 1 / 0.03 = 33. § Clinical Meaning: You would need to treat 33 patients with tenecteplase to prevent one additional case of death or hemodynamic collapse.\n- **Subgroup Analyses:** The benefit was consistent across subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.\n- **Generalizability:** The inclusion of 76 diverse sites in 13 countries increases the applicability of the findings.\n- **Statistical Power:** The study was large and adequately powered for its primary outcome.\n- **Patient-Centered Outcomes:** The primary outcome was a composite of death and major clinical deterioration, which are highly relevant endpoints."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a low risk of bias.\n- **External Validity (Generalizability):** The study population was relatively young (mean age ~60), and the risk-benefit balance may be different in older patients.\n- **Other:** The trial did not show a mortality benefit. The benefit in preventing hemodynamic collapse came at the cost of a significant increase in major bleeding and stroke."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in patients with intermediate-risk pulmonary embolism, thrombolytic therapy with tenecteplase prevented hemodynamic decompensation but increased the risk of major hemorrhage and stroke."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark trial that provided a clear and sobering picture of the risk-benefit trade-off of thrombolysis in submassive PE. It demonstrated that while the therapy is effective at preventing collapse, this benefit comes at the cost of a significant risk of life-threatening bleeding.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with acute pulmonary embolism who are hemodynamically stable but have evidence of both RV strain and myocardial injury.\n  - **Actionable Intervention:** The decision to use thrombolysis must be highly individualized. It should be considered primarily for patients at high risk of decompensation and a very low risk of bleeding.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that thrombolysis should never be used in submassive PE. It only clarifies the magnitude of the risks involved.\n- **Implementation Caveats:** The key takeaway is the critical importance of shared decision-making with patients and families, explicitly discussing the trade-off between preventing shock and causing a major bleed or stroke."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The PEITHO trial (2014) was the large, definitive successor to the earlier, smaller MAPPET-3 trial (2002).\n- **Influence on Subsequent Research:** The significant bleeding risk demonstrated in this trial has been a major driver for research into safer reperfusion strategies for submassive PE, including half-dose thrombolysis and catheter-directed therapies."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The key unresolved question is how to identify the specific patients for whom the benefit of preventing hemodynamic collapse outweighs the risk of major bleeding.\n- **Future Directions:** Future research is focused on safer reperfusion strategies, such as lower-dose thrombolytics and catheter-based interventions, to try and achieve the benefits of clot dissolution with a lower risk of hemorrhage."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and high-stakes clinical dilemma.\n- **Methods:** The large, multicenter, double-blind RCT design was of high quality. The primary composite outcome was appropriate.\n- **Results:** The study reported a statistically significant benefit for its primary outcome (NNT of 33). However, this was counterbalanced by a statistically significant and clinically profound increase in harm from major bleeding and stroke. The lack of a mortality benefit is a critical finding.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The trial is a classic example of a study that clarifies a major risk-benefit trade-off. Its findings are highly applicable and have been instrumental in shaping a more cautious and selective approach to the use of thrombolysis in intermediate-risk PE."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

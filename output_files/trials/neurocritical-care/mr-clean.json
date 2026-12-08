@@ -1,0 +1,602 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "mr-clean",
+  "acronym": "MR CLEAN",
+  "title": "A Randomized Trial of Intraarterial Treatment for Acute Ischemic Stroke",
+  "year": 2015,
+  "citation": {
+    "text": "Berkhemer OA, Fransen PSS, Beumer D, et al; MR CLEAN Investigators. A randomized trial of intraarterial treatment for acute ischemic stroke. N Engl J Med. 2015;372:11-20.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa1411587",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Acute Ischemic Stroke",
+    "tags": [
+      "endovascular thrombectomy",
+      "intraarterial treatment",
+      "acute ischemic stroke",
+      "large vessel occlusion",
+      "modified Rankin Scale",
+      "proximal anterior circulation"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/MR_CLEAN"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, PROBE, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 500,
+    "evidence_level": "High-quality RCT",
+    "setting": "Acute stroke care in the Netherlands; enrolment required vessel imaging confirmation of proximal anterior-circulation occlusion.",
+    "follow_up": "90 days for primary disability outcome."
+  },
+  "pico": {
+    "population": "Adults with acute ischemic stroke due to proximal anterior-circulation occlusion (ICA, M1, M2, A1–A2) confirmed by CTA/MRA/angiography, within 6 hours of symptom onset",
+    "intervention": "Intraarterial treatment (arterial catheterisation with mechanical thrombectomy, intra-arterial thrombolytic therapy, or both) added to usual care",
+    "comparison": "Usual care alone (including IV alteplase when eligible)",
+    "outcome": "90-day modified Rankin Scale (mRS) ordinal shift analysis"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Intra-arterial treatment",
+      "detail": "Intraarterial treatment (arterial catheterisation with mechanical thrombectomy, intra-arterial thrombolytic therapy, or both) added to usual care",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "Usual care alone (including IV alteplase when eligible)",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Intraarterial treatment (predominantly mechanical thrombectomy) within 6 hours of anterior-circulation LVO stroke improved 90-day disability outcomes and functional independence compared with usual care alone.",
+    "bottom_line": "Intraarterial treatment (mechanical thrombectomy) should be offered to eligible patients with acute anterior-circulation LVO within 6 hours of symptom onset, as it improves functional outcomes.",
+    "applies_to": "Adults with proximal anterior-circulation occlusion (ICA, M1, M2, A1–A2) confirmed by vascular imaging, within 6 hours, and with no contraindications.",
+    "does_not_mean": [
+      "It does not mean that all patients benefit equally; the benefit is substantial but requires rapid systems of care and expertise. It does not eliminate the need for IV alteplase in eligible patients."
+    ],
+    "caveats": [
+      "Rapid imaging and transfer systems are essential",
+      "Centres must have 24/7 neurointerventional capability",
+      "Procedural expertise is needed to minimise new-territory strokes"
+    ],
+    "takeaway": "For early-window anterior-circulation LVO, intraarterial thrombectomy improves 90-day functional outcomes and should be standard of care.",
+    "authors_conclusion": "MR CLEAN establishes intraarterial treatment (predominantly mechanical thrombectomy) as an effective strategy to improve disability outcomes in early-window anterior-circulation LVO when added to best medical therapy."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: mRS at 90 days (shift analysis)",
+      "role": "primary",
+      "a": {
+        "text": "Median 4"
+      },
+      "b": {
+        "text": "Median 5"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.67,
+        "ci": [
+          1.21,
+          2.3
+        ],
+        "p": "",
+        "text": "Common OR 1.67 1.21–2.30"
+      },
+      "note": "Ordinal logistic regression; common OR >1 favours intervention",
+      "plot": {
+        "measure": "OR",
+        "value": 1.67,
+        "ci": [
+          1.21,
+          2.3
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Functional independence (mRS 0–2) at 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 76,
+        "total": 233,
+        "text": "76/233 (32.6%)",
+        "pct": 32.6
+      },
+      "b": {
+        "events": 51,
+        "total": 267,
+        "text": "51/267 (19.1%)",
+        "pct": 19.1
+      },
+      "effect": {
+        "measure": "Adjusted OR",
+        "value": 2.16,
+        "ci": [
+          1.39,
+          3.38
+        ],
+        "p": "",
+        "text": "Adjusted OR 2.16 1.39–3.38"
+      },
+      "note": "Absolute difference 13.5 percentage points (95% CI 5.9 to 21.2)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.708,
+        "ci": [
+          1.255,
+          2.324
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "mRS 0–3 at 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 119,
+        "total": 233,
+        "text": "119/233 (51.1%)",
+        "pct": 51.1
+      },
+      "b": {
+        "events": 95,
+        "total": 267,
+        "text": "95/267 (35.6%)",
+        "pct": 35.6
+      },
+      "effect": {
+        "measure": "Adjusted OR",
+        "value": 2.03,
+        "ci": [
+          1.36,
+          3.03
+        ],
+        "p": "",
+        "text": "Adjusted OR 2.03 1.36–3.03"
+      },
+      "note": "Absolute difference 15.5 percentage points (95% CI 5.9 to 25.1)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.435,
+        "ci": [
+          1.17,
+          1.761
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Barthel Index 19–20 at 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 99,
+        "total": 215,
+        "text": "99/215 (46.0%)",
+        "pct": 46.0
+      },
+      "b": {
+        "events": 73,
+        "total": 245,
+        "text": "73/245 (29.8%)",
+        "pct": 29.8
+      },
+      "effect": {
+        "measure": "Adjusted OR",
+        "value": 2.11,
+        "ci": [
+          1.42,
+          3.14
+        ],
+        "p": "",
+        "text": "Adjusted OR 2.11 1.42–3.14"
+      },
+      "note": "Non-complete data for this endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 1.545,
+        "ci": [
+          1.215,
+          1.966
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "NIHSS at 24 hours",
+      "role": "secondary",
+      "a": {
+        "text": "Median 13"
+      },
+      "b": {
+        "text": "Median 16"
+      },
+      "effect": {
+        "measure": "Adjusted β",
+        "value": 2.3,
+        "ci": [
+          1.0,
+          3.5
+        ],
+        "p": "",
+        "text": "Adjusted β 2.3 1.0–3.5"
+      },
+      "note": "β represents lower NIHSS (better) in the intervention group",
+      "plot": null
+    },
+    {
+      "name": "NIHSS at 5–7 days or discharge",
+      "role": "secondary",
+      "a": {
+        "text": "Median 8"
+      },
+      "b": {
+        "text": "Median 14"
+      },
+      "effect": {
+        "measure": "Adjusted β",
+        "value": 2.9,
+        "ci": [
+          1.5,
+          4.3
+        ],
+        "p": "",
+        "text": "Adjusted β 2.9 1.5–4.3"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "No intracranial occlusion on follow-up CTA",
+      "role": "secondary",
+      "a": {
+        "events": 141,
+        "total": 187,
+        "text": "141/187 (75.4%)",
+        "pct": 75.4
+      },
+      "b": {
+        "events": 68,
+        "total": 207,
+        "text": "68/207 (32.9%)",
+        "pct": 32.9
+      },
+      "effect": {
+        "measure": "Adjusted OR",
+        "value": 6.88,
+        "ci": [
+          4.44,
+          10.66
+        ],
+        "p": "",
+        "text": "Adjusted OR 6.88 4.44–10.66"
+      },
+      "note": "Imaging endpoint with incomplete ascertainment",
+      "plot": {
+        "measure": "RR",
+        "value": 2.295,
+        "ci": [
+          1.858,
+          2.835
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Infarct volume at 5–7 days (mL)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 49"
+      },
+      "b": {
+        "text": "Median 79"
+      },
+      "effect": {
+        "measure": "Adjusted β",
+        "value": 19.0,
+        "ci": [
+          3.0,
+          34.0
+        ],
+        "p": "",
+        "text": "Adjusted β 19 3–34"
+      },
+      "note": "Smaller infarct volume in intervention group; incomplete data",
+      "plot": null
+    },
+    {
+      "name": "Symptomatic intracranial haemorrhage",
+      "role": "safety",
+      "a": {
+        "events": 18,
+        "total": 233,
+        "text": "18/233 (7.7%)",
+        "pct": 7.7
+      },
+      "b": {
+        "events": 17,
+        "total": 267,
+        "text": "17/267 (6.4%)",
+        "pct": 6.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.21,
+        "ci": [
+          0.6,
+          2.43
+        ],
+        "p": "0.58",
+        "text": "RR 1.21 0.60–2.43"
+      },
+      "note": "No statistically significant excess",
+      "plot": {
+        "measure": "RR",
+        "value": 1.213,
+        "ci": [
+          0.64,
+          2.299
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any intracranial haemorrhage",
+      "role": "safety",
+      "a": {
+        "events": 68,
+        "total": 233,
+        "text": "68/233 (29.2%)",
+        "pct": 29.2
+      },
+      "b": {
+        "events": 49,
+        "total": 267,
+        "text": "49/267 (18.4%)",
+        "pct": 18.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.59,
+        "ci": [
+          1.08,
+          2.35
+        ],
+        "p": "0.02",
+        "text": "RR 1.59 1.08–2.35"
+      },
+      "note": "Imaging-based; clinical relevance varies by type/location",
+      "plot": {
+        "measure": "RR",
+        "value": 1.59,
+        "ci": [
+          1.152,
+          2.196
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "New ischaemic stroke in different vascular territory",
+      "role": "secondary",
+      "a": {
+        "events": 13,
+        "total": 233,
+        "text": "13/233 (5.6%)",
+        "pct": 5.6
+      },
+      "b": {
+        "events": 1,
+        "total": 267,
+        "text": "1/267 (0.4%)",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 14.91,
+        "ci": [
+          1.97,
+          112.68
+        ],
+        "p": "<0.001",
+        "text": "RR 14.91 1.97–112.68"
+      },
+      "note": "Important procedural harm signal; imprecise CI",
+      "plot": {
+        "measure": "RR",
+        "value": 14.897,
+        "ci": [
+          1.964,
+          113.018
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death within 30 days",
+      "role": "secondary",
+      "a": {
+        "events": 44,
+        "total": 233,
+        "text": "44/233 (18.9%)",
+        "pct": 18.9
+      },
+      "b": {
+        "events": 49,
+        "total": 267,
+        "text": "49/267 (18.4%)",
+        "pct": 18.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.71,
+          1.49
+        ],
+        "p": "0.88",
+        "text": "RR 1.03 0.71–1.49"
+      },
+      "note": "No significant mortality difference at 7, 30, or 90 days",
+      "plot": {
+        "measure": "RR",
+        "value": 1.029,
+        "ci": [
+          0.713,
+          1.486
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-designed, pragmatic trial with clear, consistent benefit across multiple outcomes, despite some limitations in blinding and incomplete treatment delivery. External validity is high for early-window LVO in similar settings.",
+    "internal_validity": "Overall, internal validity is strong to moderate: randomisation and blinded endpoint assessment support causal inference, and objective mechanistic endpoints demonstrate separation; key limitations are open-label care, incomplete delivery of intraarterial therapy in 15.9% of the intervention arm, and incomplete imaging ascertainment for some secondary outcomes.",
+    "external_validity": "Generalisability is good for early-window anterior LVO in well-resourced stroke systems, but limited in settings lacking rapid vascular imaging/endovascular access or in patient groups outside the trial’s anatomic and temporal eligibility.",
+    "strengths": [
+      "First large pragmatic multicentre RCT demonstrating clear functional benefit of an intraarterial strategy for confirmed proximal anterior-circulation occlusion.",
+      "Clinically meaningful primary endpoint (mRS shift) with blinded assessment; high follow-up completeness for primary outcome.",
+      "Mechanistic coherence: marked improvement in vessel patency on follow-up CTA and reduced infarct volume.",
+      "High background rate of alteplase use supports “add-on” interpretation (thrombectomy on top of modern medical therapy)."
+    ],
+    "limitations": [
+      "Open-label treatment introduces potential performance bias in supportive care and rehabilitation intensity (mitigated by blinded mRS assessment).",
+      "Incomplete protocol delivery: 15.9% of the intervention arm did not receive intraarterial therapy; reperfusion rate (mTICI 2b/3) was 58.7%—lower than in later-generation practice.",
+      "Device/technique and anaesthesia heterogeneity complicate attribution to any single procedural approach and may increase between-centre variability.",
+      "Important procedural harm signal: more new-territory infarcts (5.6% vs 0.4%) and higher “any intracranial haemorrhage” (29.2% vs 18.4%)."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "ESCAPE",
+        "relation": "Another 2015 trial that confirmed functional benefit of thrombectomy for anterior-circulation LVO, reinforcing MR CLEAN's findings.",
+        "id": "escape"
+      },
+      {
+        "name": "DAWN",
+        "relation": "Later trial expanding thrombectomy benefit into later time windows (6–24 hours) using advanced imaging selection.",
+        "id": "dawn"
+      },
+      {
+        "name": "DEFUSE 3",
+        "relation": "Trial showing benefit of thrombectomy in 6–16 hour window with perfusion imaging selection.",
+        "id": "defuse-3"
+      },
+      {
+        "name": "HERMES",
+        "relation": "Patient-level meta-analysis of multiple thrombectomy trials (including MR CLEAN) confirming consistent benefit across a broad range of ages and severity."
+      }
+    ],
+    "unresolved": [
+      "Optimal anaesthetic strategy during thrombectomy (general anaesthesia vs conscious sedation)",
+      "Effect of faster door-to-reperfusion times on outcomes",
+      "Benefit in posterior circulation or distal occlusions",
+      "Long-term functional and quality-of-life outcomes beyond 90 days"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=500",
+      "Primary mRS shift adjusted common OR 1.67 (95% CI 1.21–2.30)",
+      "Functional independence (mRS 0–2) 32.6% vs 19.1% (adj OR 2.16)",
+      "CTA recanalization 75.4% vs 32.9% (adj OR 6.88)"
+    ],
+    "takeaway": "For early-window anterior-circulation LVO, intraarterial thrombectomy improves 90-day functional outcomes and should be standard of care."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Proximal anterior-circulation large-vessel occlusion (LVO) causes a large proportion of disabling strokes and has poor natural history without early reperfusion. Intravenous alteplase achieves low early recanalisation rates in proximal LVO. Earlier endovascular strategies and several pre-2015 RCTs were limited by delayed workflows, variable imaging confirmation of occlusion, and limited use of modern stent-retrievers. By the early 2010s, stent-retrievers and better imaging/workflow created biological plausibility for benefit.\n\n**Gap.** Definitive pragmatic RCT evidence for intraarterial treatment in routine care settings was lacking.\n\n**Hypothesis.** In adults with acute ischaemic stroke due to proximal anterior-circulation occlusion treatable within 6 hours, intraarterial treatment added to usual care would shift the full modified Rankin Scale (mRS) distribution towards less disability at 90 days."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre (16 centres), investigator-initiated, pragmatic superiority trial; open-label treatment with blinded endpoint assessment (PROBE design).\n\n**Setting:** Acute stroke care in the Netherlands; enrolment required vessel imaging confirmation of proximal anterior-circulation occlusion.\n\n**Inclusion**\n- Age ≥18\n- NIHSS ≥2\n- Non-contrast CT excluding intracranial haemorrhage\n- Proximal anterior-circulation occlusion (ICA terminus/M1/M2/A1–A2) on CTA/MRA/angiography\n- Eligibility for intraarterial treatment within 6 hours of symptom onset\n\n**Exclusion**\n- Standard contraindications to IV thrombolysis (when considered), including persistent blood pressure >185/110 mmHg despite treatment\n- Blood glucose <2.7 or >22.2 mmol/L\n- Other protocol-defined exclusions (e.g., clinical/imaging features precluding endovascular therapy)\n\n**Intervention:** Intraarterial treatment (arterial catheterisation with mechanical thrombectomy, intra-arterial thrombolytic therapy, or both) in addition to usual care. Initiation within 6 hours of symptom onset. Among those receiving intervention, retrievable stents used in 81.5%, additional intra-arterial thrombolytics in 10.3%, acute carotid artery stenting in 12.9%, general anaesthesia in 37.8%.\n\n**Comparison:** Usual care alone, including IV alteplase when eligible and other standard acute stroke management; no protocolised endovascular rescue outside trial allocation.\n\n**Blinding:** Open-label delivery of endovascular therapy; functional outcomes (including primary outcome mRS at 90 days) assessed by personnel blinded to treatment assignment.\n\n**Sample size & power:** 500 patients to provide 82% power (β=0.18) at α=0.05 to detect a 10% absolute increase in the cumulative proportion of patients with mRS 0–3 at 90 days, assuming 10% cross-over.\n\n**Primary outcome:** Modified Rankin Scale (mRS) at 90 days, analysed by ordinal logistic regression (shift analysis).\n\n**Secondary outcomes**\n- NIHSS at 24 hours\n- NIHSS at 5–7 days or discharge\n- Follow-up CTA occlusion status\n- Infarct volume at 5–7 days\n- Symptomatic intracranial haemorrhage\n- Any intracranial haemorrhage\n- New ischaemic stroke in different vascular territory\n- Death within 30 days\n\n**Follow-up:** 90 days for primary disability outcome."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Disability improved across the full mRS distribution (adjusted common OR 1.67, 95% CI 1.21–2.30).\n- Functional independence (mRS 0–2) increased from 19.1% to 32.6% (adjusted OR 2.16, 95% CI 1.39–3.38).\n- Mechanistic endpoints showed strong recanalization (75.4% vs 32.9% no occlusion on follow-up CTA) and smaller infarct volumes.\n- Procedural harms included higher rates of any intracranial haemorrhage (29.2% vs 18.4%) and new-territory strokes (5.6% vs 0.4%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Age ≥80 |  |  | Common OR | 3.24 | 1.22–8.62 | not reported | Compared with age <80 (OR 1.60, 1.13–2.28) |\n| Age <80 |  |  | Common OR | 1.60 | 1.13–2.28 | not reported |  |\n| NIHSS ≥20 |  |  | Common OR | 1.85 | 1.06–3.21 | not reported | Point estimate suggests retained benefit in severe stroke |\n| ICA terminus occlusion present |  |  | Common OR | 2.43 | 1.24–4.77 | not reported | Compared with absent (OR 1.61, 1.11–2.33) |\n| ICA terminus occlusion absent |  |  | Common OR | 1.61 | 1.11–2.33 | not reported |  |\n| Onset-to-randomisation ≥120 minutes |  |  | Common OR | 1.69 | 1.21–2.38 | not reported | Early <120 minutes underpowered (OR 1.57, 0.51–4.85) |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Symptomatic intracranial haemorrhage: 7.7% vs 6.4% (RR 1.21, P=0.58)\n- Any intracranial haemorrhage: 29.2% vs 18.4% (RR 1.59, P=0.02)\n- New ischaemic stroke in different vascular territory: 5.6% vs 0.4% (RR 14.91, P<0.001)\n- Death within 30 days: 18.9% vs 18.4% (RR 1.03, P=0.88); no significant difference at 7, 30, or 90 days"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central web-based randomisation; stratified for centre, baseline NIHSS, planned IV alteplase use, and planned endovascular modality. Group sizes imbalanced (233 vs 267) but baseline characteristics broadly similar; key imbalances favoured control group.\n- **Blinding / performance bias:** Open-label treatment; co-interventions and post-procedure care could differ. Primary outcome assessment blinded, reducing detection bias for mRS; many secondary outcomes were objective but had incomplete ascertainment.\n- **Attrition / ITT vs per-protocol:** 502 randomised, 2 withdrew consent immediately excluded, 500 analysed. Minor deviation from strict ITT, numerically trivial. Primary endpoint ascertainment at 90 days effectively complete.\n- **Protocol adherence / crossover:** Intraarterial treatment initiated in 84.1% of intervention arm; 15.9% did not receive it (no occlusion at angiography, clinical improvement, access failure, etc.). Crossover low (3.6%). Device/technique heterogeneity (81.5% retrievable stents, 10.3% IA thrombolytics, 12.9% carotid stenting).\n- **Baseline balance:** Age, NIHSS, onset-to-randomisation comparable. High alteplase exposure in both arms (87.1% vs 90.6%). Occlusion distribution typical of proximal LVO. Some imbalances (left-hemisphere strokes, alteplase use) favoured control.\n\n**Verdict:** Overall, internal validity is strong to moderate: randomisation and blinded endpoint assessment support causal inference, and objective mechanistic endpoints demonstrate separation; key limitations are open-label care, incomplete delivery of intraarterial therapy in 15.9% of the intervention arm, and incomplete imaging ascertainment for some secondary outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad pragmatic enrolment (age 23–96, median NIHSS 17–18) and high alteplase uptake reflect routine early-window LVO care in a mature stroke system with vascular imaging for triage.\n- **Applicability / setting:** Most generalisable to anterior-circulation proximal LVO within 6 hours in well-resourced systems with rapid imaging, transfer, and 24/7 endovascular capability. Less applicable to posterior circulation, distal occlusions, very late/unknown onset, and settings without such access. Technique and workflow have evolved since MR CLEAN, so absolute outcomes may differ.\n\n**Verdict:** Generalisability is good for early-window anterior LVO in well-resourced stroke systems, but limited in settings lacking rapid vascular imaging/endovascular access or in patient groups outside the trial’s anatomic and temporal eligibility."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- First large pragmatic multicentre RCT demonstrating clear functional benefit of an intraarterial strategy for confirmed proximal anterior-circulation occlusion.\n- Clinically meaningful primary endpoint (mRS shift) with blinded assessment; high follow-up completeness for primary outcome.\n- Mechanistic coherence: marked improvement in vessel patency on follow-up CTA and reduced infarct volume.\n- High background rate of alteplase use supports “add-on” interpretation (thrombectomy on top of modern medical therapy).\n\n**Limitations**\n- Open-label treatment introduces potential performance bias in supportive care and rehabilitation intensity (mitigated by blinded mRS assessment).\n- Incomplete protocol delivery: 15.9% of the intervention arm did not receive intraarterial therapy; reperfusion rate (mTICI 2b/3) was 58.7%—lower than in later-generation practice.\n- Device/technique and anaesthesia heterogeneity complicate attribution to any single procedural approach and may increase between-centre variability.\n- Important procedural harm signal: more new-territory infarcts (5.6% vs 0.4%) and higher “any intracranial haemorrhage” (29.2% vs 18.4%)."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "MR CLEAN establishes intraarterial treatment (predominantly mechanical thrombectomy) as an effective strategy to improve disability outcomes in early-window anterior-circulation LVO when added to best medical therapy."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Why MR CLEAN succeeded when earlier endovascular RCTs were neutral:** Key differentiator: mandatory vessel imaging confirmation of proximal occlusion before randomisation, aligning the intervention with the biological target population. Contemporary devices and techniques were used frequently (retrievable stents 81.5%), despite overall reperfusion rates being modest compared with later trials.\n- **Editorial perspective:** The accompanying editorial emphasised that benefit depends on rapid workflow and experienced centres, and framed MR CLEAN as the beginning of a new era requiring disciplined systems of care.\n- **Procedural risk trade-offs:** New-territory infarction occurred more often with intraarterial treatment (5.6% vs 0.4%; RR 14.91), underscoring that net benefit requires procedural expertise and attention to embolic protection/technique. Symptomatic intracranial haemorrhage was similar (7.7% vs 6.4%), supporting acceptable haemorrhagic risk in an alteplase-rich population.\n- **Rapid confirmatory RCTs and end of equipoise:** Multiple 2015 trials in similar populations (e.g., ESCAPE) corroborated improved functional outcomes with thrombectomy, accelerating guideline adoption. Patient-level meta-analysis (HERMES) confirmed consistent benefit across a broad range of ages and severity.\n- **Extension beyond the 6-hour window:** Later trials using advanced imaging selection expanded thrombectomy benefit into later time windows (DAWN, DEFUSE 3), reshaping triage and transfer paradigms for late-presenting LVO.\n- **Guideline incorporation:** Major stroke guidelines incorporated thrombectomy for eligible anterior-circulation LVO and emphasised speed and imaging-based selection (AHA/ASA 2018 guideline and 2019 update)."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal anaesthetic strategy during thrombectomy (general anaesthesia vs conscious sedation)\n- Effect of faster door-to-reperfusion times on outcomes\n- Benefit in posterior circulation or distal occlusions\n- Long-term functional and quality-of-life outcomes beyond 90 days"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "25517348",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

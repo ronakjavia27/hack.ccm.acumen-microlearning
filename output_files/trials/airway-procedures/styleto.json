@@ -1,0 +1,533 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "styleto",
+  "acronym": "STYLETO",
+  "title": "Stylet vs. No Stylet for First-Attempt Intubation in ICU",
+  "year": 2021,
+  "citation": {
+    "text": "Jaber S, Rollé A, Godet T, Terzi N, Riu B, Asfar P, et al. Effect of the use of an endotracheal tube and stylet versus an endotracheal tube alone on first-attempt intubation success: a multicentre, randomised clinical trial in 999 patients. Intensive Care Med. 2021;47:653-664.",
+    "journal": "Intensive Care Medicine",
+    "first_author": "",
+    "doi": "10.1007/s00134-021-06417-y",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "stylet",
+      "intubation",
+      "first-pass success",
+      "direct laryngoscopy",
+      "airway management",
+      "ICU"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/STYLETO"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, parallel-group, pragmatic, investigator-initiated",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 999,
+    "evidence_level": "High-quality RCT",
+    "setting": "32 ICUs in France; emergency and non-emergency intubations for invasive ventilation.",
+    "follow_up": "Procedural outcomes immediately and within 1 hour; exploratory physiological outcomes up to 24 hours; clinical outcomes and mortality to 90 days."
+  },
+  "pico": {
+    "population": "Adults requiring orotracheal intubation for invasive mechanical ventilation in 32 French ICUs",
+    "intervention": "First attempt with a standard endotracheal tube preloaded with a straight-to-cuff stylet (distal bend ~25–35°) during direct laryngoscopy",
+    "comparison": "First attempt with an endotracheal tube alone (no stylet) during direct laryngoscopy",
+    "outcome": "First-attempt intubation success (primary); composite of intubation-related complications within 1 hour (main secondary)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Stylet",
+      "detail": "First attempt with a standard endotracheal tube preloaded with a straight-to-cuff stylet (distal bend ~25–35°) during direct laryngoscopy",
+      "n": 501
+    },
+    {
+      "id": "b",
+      "label": "No stylet",
+      "detail": "First attempt with an endotracheal tube alone (no stylet) during direct laryngoscopy",
+      "n": 498
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "Routine stylet use during direct laryngoscopy in the ICU improved first-pass success by 6.7% but did not reduce intubation-related complications or mortality.",
+    "bottom_line": "In ICUs where direct laryngoscopy remains common, a stylet-first approach is a reasonable default for increasing FPS, but it should not be expected to reduce complications or mortality on its own.",
+    "applies_to": "Adult ICU patients requiring urgent intubation with direct laryngoscopy in settings with established intubation bundles and RSI practice.",
+    "does_not_mean": [
+      "Improved first-pass success with a stylet will automatically lead to fewer complications or better survival."
+    ],
+    "caveats": [
+      "Maintain vigilance for complications and retain a structured rescue plan.",
+      "The benefit is specific to direct laryngoscopy; the role of a stylet with video laryngoscopy is less clear.",
+      "Physiological optimisation (haemodynamics, preoxygenation) and team/process factors remain dominant determinants of outcome."
+    ],
+    "takeaway": "A stylet improves first-pass success with direct laryngoscopy but does not reduce complications or mortality, so it's a reasonable technical default, not a solution for peri-intubation risk.",
+    "authors_conclusion": "Routine first-attempt stylet use improved FPS but did not reduce the composite of early intubation-related complications or mortality."
+  },
+  "outcomes": [
+    {
+      "name": "First-attempt intubation success",
+      "role": "primary",
+      "a": {
+        "events": 392,
+        "total": 501,
+        "text": "392/501 (78.2%)",
+        "pct": 78.2
+      },
+      "b": {
+        "events": 356,
+        "total": 498,
+        "text": "356/498 (71.5%)",
+        "pct": 71.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.1,
+        "ci": [
+          1.02,
+          1.18
+        ],
+        "p": "0.01",
+        "text": "RR 1.10 1.02 to 1.18"
+      },
+      "note": "Absolute difference 6.7% (95% CI 1.4 to 12.1); NNT 14.8 (95% CI 8.3 to 71.7)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.095,
+        "ci": [
+          1.018,
+          1.176
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Complications related to intubation within 1 hour",
+      "role": "safety",
+      "a": {
+        "events": 194,
+        "total": 501,
+        "text": "194/501 (38.7%)",
+        "pct": 38.7
+      },
+      "b": {
+        "events": 200,
+        "total": 498,
+        "text": "200/498 (40.2%)",
+        "pct": 40.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.96,
+        "ci": [
+          0.83,
+          1.12
+        ],
+        "p": "0.64",
+        "text": "RR 0.96 0.83 to 1.12"
+      },
+      "note": "Absolute difference −1.5% (95% CI −7.5 to 4.6)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.964,
+        "ci": [
+          0.827,
+          1.124
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe complications within 1 hour",
+      "role": "safety",
+      "a": {
+        "events": 128,
+        "total": 501,
+        "text": "128/501 (25.6%)",
+        "pct": 25.5
+      },
+      "b": {
+        "events": 128,
+        "total": 498,
+        "text": "128/498 (25.7%)",
+        "pct": 25.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.99,
+        "ci": [
+          0.81,
+          1.23
+        ],
+        "p": "1.00",
+        "text": "RR 0.99 0.81 to 1.23"
+      },
+      "note": "Includes severe hypoxaemia and severe haemodynamic collapse components",
+      "plot": {
+        "measure": "RR",
+        "value": 0.994,
+        "ci": [
+          0.805,
+          1.228
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Operator-assessed difficult intubation",
+      "role": "secondary",
+      "a": {
+        "events": 86,
+        "total": 501,
+        "text": "86/501 (17.2%)",
+        "pct": 17.2
+      },
+      "b": {
+        "events": 116,
+        "total": 498,
+        "text": "116/498 (23.3%)",
+        "pct": 23.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.74,
+        "ci": [
+          0.57,
+          0.95
+        ],
+        "p": "0.15",
+        "text": "RR 0.74 0.57 to 0.95"
+      },
+      "note": "Exploratory; P adjusted (false discovery rate)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.737,
+        "ci": [
+          0.574,
+          0.946
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Oesophageal intubation",
+      "role": "secondary",
+      "a": {
+        "events": 10,
+        "total": 501,
+        "text": "10/501 (2.0%)",
+        "pct": 2.0
+      },
+      "b": {
+        "events": 12,
+        "total": 498,
+        "text": "12/498 (2.4%)",
+        "pct": 2.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.83,
+        "ci": [
+          0.36,
+          1.9
+        ],
+        "p": "0.97",
+        "text": "RR 0.83 0.36 to 1.90"
+      },
+      "note": "Component of moderate complications",
+      "plot": {
+        "measure": "RR",
+        "value": 0.828,
+        "ci": [
+          0.361,
+          1.9
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Operator-reported aspiration",
+      "role": "secondary",
+      "a": {
+        "events": 13,
+        "total": 501,
+        "text": "13/501 (2.6%)",
+        "pct": 2.6
+      },
+      "b": {
+        "events": 5,
+        "total": 498,
+        "text": "5/498 (1.0%)",
+        "pct": 1.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.58,
+        "ci": [
+          0.93,
+          7.19
+        ],
+        "p": "0.33",
+        "text": "RR 2.58 0.93 to 7.19"
+      },
+      "note": "Exploratory; wide CI; P adjusted (false discovery rate)",
+      "plot": {
+        "measure": "RR",
+        "value": 2.584,
+        "ci": [
+          0.928,
+          7.195
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Traumatic injuries (serious adverse events)",
+      "role": "safety",
+      "a": {
+        "events": 20,
+        "total": 501,
+        "text": "20/501 (4.0%)",
+        "pct": 4.0
+      },
+      "b": {
+        "events": 18,
+        "total": 498,
+        "text": "18/498 (3.6%)",
+        "pct": 3.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.1,
+        "ci": [
+          0.59,
+          2.06
+        ],
+        "p": "0.76",
+        "text": "RR 1.10 0.59 to 2.06"
+      },
+      "note": "Includes mucosal bleeding; laryngeal, tracheal, mediastinal, and oesophageal injuries were rare",
+      "plot": {
+        "measure": "RR",
+        "value": 1.104,
+        "ci": [
+          0.591,
+          2.063
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day mortality",
+      "role": "secondary",
+      "a": {
+        "events": 158,
+        "total": 501,
+        "text": "158/501 (31.5%)",
+        "pct": 31.5
+      },
+      "b": {
+        "events": 150,
+        "total": 498,
+        "text": "150/498 (30.1%)",
+        "pct": 30.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.05,
+        "ci": [
+          0.87,
+          1.26
+        ],
+        "p": "0.99",
+        "text": "RR 1.05 0.87 to 1.26"
+      },
+      "note": "Exploratory clinical outcome; P adjusted (false discovery rate)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.047,
+        "ci": [
+          0.869,
+          1.261
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "90-day mortality",
+      "role": "secondary",
+      "a": {
+        "events": 180,
+        "total": 501,
+        "text": "180/501 (35.9%)",
+        "pct": 35.9
+      },
+      "b": {
+        "events": 188,
+        "total": 498,
+        "text": "188/498 (37.8%)",
+        "pct": 37.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.95,
+        "ci": [
+          0.81,
+          1.12
+        ],
+        "p": "1.00",
+        "text": "RR 0.95 0.81 to 1.12"
+      },
+      "note": "Exploratory clinical outcome; P adjusted (false discovery rate)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.952,
+        "ci": [
+          0.809,
+          1.12
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted, pragmatic RCT demonstrating that a simple technical adjunct improves first-pass success but fails to translate this into a reduction in patient-centred complications, highlighting that physiological and process factors are the dominant determinants of peri-intubation risk.",
+    "internal_validity": "Overall, internal validity appears moderate-to-strong, supported by concealed randomisation, balanced attrition, objective primary endpoint, and high protocol adherence; limitations chiefly relate to unavoidable operator unblinding and the mixed objectivity of complication outcomes.",
+    "external_validity": "Generalisability is good to ICUs using direct laryngoscopy with RSI-based practice and similar staffing, but more limited where video laryngoscopy is standard, in peri-arrest intubations, or in systems without comparable team/bundle support.",
+    "strengths": [
+      "Large, multicentre ICU RCT (32 ICUs) with a clinically relevant procedural primary endpoint.",
+      "Pragmatic conduct aligned with ICU “bundle” practice, enhancing real-world relevance.",
+      "Clear intervention standardisation (stylet configuration) and objective primary outcome.",
+      "Pre-specified protocol and statistical framework published prior to completion."
+    ],
+    "limitations": [
+      "Unavoidable operator unblinding with potential bias for subjective outcomes (e.g., aspiration; perceived difficulty).",
+      "Primary endpoint is a surrogate for patient-centred outcomes; clinical benefit depends on whether improved FPS reduces harms.",
+      "Complication outcomes are common but heterogeneous; some components may be influenced by co-interventions and local practice.",
+      "Direct laryngoscopy-only context may be less aligned with contemporary increases in video laryngoscopy uptake.",
+      "Rare harms (major airway injury) remain imprecisely estimated despite large sample size."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Bougie vs. stylet in ICU/ED",
+        "relation": "A subsequent RCT comparing bougie-first vs tube+stylet-first in critically ill adults found no difference in FPS."
+      },
+      {
+        "name": "Bougie vs. stylet in ED difficult airways",
+        "relation": "An ED RCT in difficult airways found bougie improved FPS vs tube+stylet, contrasting with the ICU/ED trial."
+      },
+      {
+        "name": "Video laryngoscopy trials in ICU",
+        "relation": "Subsequent large pragmatic evidence and meta-analyses suggest video laryngoscopy increases FPS and reduces oesophageal intubations compared to direct laryngoscopy in critically ill adults."
+      },
+      {
+        "name": "Preoxygenation strategy trials (e.g., NIV)",
+        "relation": "Contemporary trials and syntheses emphasise preoxygenation strategy as a key modifiable factor for peri-intubation hypoxaemia, potentially exerting larger effects on complications than small technical adjunct effects alone."
+      }
+    ],
+    "unresolved": [
+      "What is the role of a stylet as an adjunct to video laryngoscopy in the ICU?",
+      "Does a composite outcome of 'first-pass success without adverse events' better capture net clinical benefit?",
+      "How does a stylet-first strategy compare directly to a bougie-first or video laryngoscopy-first strategy in a general ICU population?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=999",
+      "FPS: 78.2% vs 71.5% (ARR 6.7%, NNT 14.8)",
+      "Complications within 1h: 38.7% vs 40.2% (no difference)",
+      "90-day mortality: 35.9% vs 37.8% (no difference)"
+    ],
+    "takeaway": "A stylet improves first-pass success with direct laryngoscopy but does not reduce complications or mortality, so it's a reasonable technical default, not a solution for peri-intubation risk."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Tracheal intubation in the ICU is frequently performed under physiological instability, where multiple attempts are associated with hypoxaemia, haemodynamic collapse, and peri-intubation cardiac arrest. Routine stylet use is common in theatre practice, but ICU evidence had largely been extrapolated from non-ICU settings and non-randomised data.\n\n**Gap.** The net benefit of routine stylet use in the ICU (efficacy, complications, and trauma) was uncertain.\n\n**Hypothesis.** Routine first-attempt use of a straight-to-cuff stylet with direct laryngoscopy increases first-pass success (FPS) compared with an endotracheal tube alone, without increasing intubation-related complications or airway trauma."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, parallel-group, randomised clinical trial in 32 French ICUs; pragmatic delivery alongside an ICU intubation bundle; operator unblinded with efforts to blind research staff/outcome recording.\n\n**Setting:** 32 ICUs in France; emergency and non-emergency intubations for invasive ventilation.\n\n**Inclusion**\n- Adults requiring orotracheal intubation for invasive mechanical ventilation\n\n**Exclusion**\n- Cardiac arrest at the time of intubation\n- Prior trial inclusion\n- Protected persons\n- Refusal/withdrawal of consent\n\n**Intervention:** First attempt performed with a standard endotracheal tube preloaded with a straight-to-cuff stylet (distal bend approximately 25–35°) during direct laryngoscopy. Subsequent attempts/rescue devices permitted according to local practice after first-attempt failure.\n\n**Comparison:** First attempt performed with an endotracheal tube alone (no stylet) during direct laryngoscopy. Stylet and other adjuncts allowed for subsequent attempts/rescue after first-attempt failure.\n\n**Blinding:** Operators were necessarily unblinded; allocations were concealed until assignment, and peri-intubation data collection was designed to be performed by research staff not performing the intubation.\n\n**Sample size & power:** 1040 planned to detect a 10% absolute increase in FPS (70% to 80%) with 95% power at the 5% two-sided significance level (allowing <10% missing).\n\n**Primary outcome:** First-attempt intubation success\n\n**Secondary outcomes**\n- Complications related to intubation within 1 hour\n- Severe complications within 1 hour\n- Operator-assessed difficult intubation\n- Oesophageal intubation\n- Operator-reported aspiration\n- Traumatic injuries (serious adverse events)\n- 28-day mortality\n- 90-day mortality\n- ICU-free days\n- Ventilator-free days\n\n**Follow-up:** Procedural outcomes immediately and within 1 hour; exploratory physiological outcomes up to 24 hours; clinical outcomes and mortality to 90 days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Routine stylet use increased FPS by 6.7% (78.2% vs 71.5%), NNT 14.8.\n- No reduction in the composite of intubation-related complications within 1 hour (38.7% vs 40.2%).\n- Severe complications were common (~26%) and unaffected by stylet use.\n- No differences in 28-day or 90-day mortality."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Severe complications were common (~26%) and were not reduced by the intervention.\n- Traumatic injuries were uncommon (~4%) and similar between groups.\n- Operator-reported aspiration was numerically higher in the stylet group (2.6% vs 1.0%), but the difference was not statistically significant (RR 2.58, 95% CI 0.93 to 7.19, P=0.33)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with allocation concealment until assignment; multicentre implementation reduced centre-specific selection bias risk.\n- **Blinding / performance bias:** Operators unblinded; peri-intubation data collection was structured to be performed by non-operator research staff, but subjective components (e.g., operator-reported aspiration; perceived difficulty) remain at risk of bias.\n- **Attrition / ITT vs per-protocol:** 1040 randomised; modified ITT analysed 999 (stylet 501; control 498); exclusions after randomisation were balanced (21 vs 20).\n- **Protocol adherence / crossover:** High uptake of the accompanying ICU intubation bundle elements. Post-failure use of a stylet occurred more often in the stylet group (60.6%) than control (6.3%), limiting contamination of the first-attempt comparison.\n- **Baseline balance:** Groups were clinically similar (age 63 ± 15 vs 62 ± 15 years; SAPS II 46 ± 18 vs 47 ± 20; SOFA 6.0 ± 3.6 vs 5.9 ± 3.7; expert operator 23.0% vs 23.5%).\n\n**Verdict:** Overall, internal validity appears moderate-to-strong, supported by concealed randomisation, balanced attrition, objective primary endpoint, and high protocol adherence; limitations chiefly relate to unavoidable operator unblinding and the mixed objectivity of complication outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult ICU patients requiring urgent intubation for invasive ventilation; common ICU indications (acute respiratory failure ~49% vs ~47%; coma ~25%; shock ~5%). Excluded cardiac arrest at the time of intubation.\n- **Applicability / setting:** The tested strategy is specific to direct laryngoscopy with a standard stylet configuration; applicability to routine video laryngoscopy practice is uncertain. Conducted in 32 French ICUs with an established intubation bundle culture and high RSI uptake.\n\n**Verdict:** Generalisability is good to ICUs using direct laryngoscopy with RSI-based practice and similar staffing, but more limited where video laryngoscopy is standard, in peri-arrest intubations, or in systems without comparable team/bundle support."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre ICU RCT (32 ICUs) with a clinically relevant procedural primary endpoint.\n- Pragmatic conduct aligned with ICU “bundle” practice, enhancing real-world relevance.\n- Clear intervention standardisation (stylet configuration) and objective primary outcome.\n- Pre-specified protocol and statistical framework published prior to completion.\n\n**Limitations**\n- Unavoidable operator unblinding with potential bias for subjective outcomes (e.g., aspiration; perceived difficulty).\n- Primary endpoint is a surrogate for patient-centred outcomes; clinical benefit depends on whether improved FPS reduces harms.\n- Complication outcomes are common but heterogeneous; some components may be influenced by co-interventions and local practice.\n- Direct laryngoscopy-only context may be less aligned with contemporary increases in video laryngoscopy uptake.\n- Rare harms (major airway injury) remain imprecisely estimated despite large sample size."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine first-attempt stylet use improved FPS but did not reduce the composite of early intubation-related complications or mortality."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Surrogate endpoint versus patient-centred benefit:** The trial demonstrated improved FPS but no reduction in early complications; commentary highlighted that “first-pass success without adverse events” may better reflect net clinical benefit than FPS alone.\n- **Adjunct choice (stylet vs bougie) remains context-dependent:** In critically ill adults, a subsequent ICU/ED RCT comparing bougie-first vs tube+stylet-first found no difference in FPS, contrasting with an ED RCT in difficult airways where bougie improved FPS vs tube+stylet.\n- **Shifting device landscape:** Subsequent large pragmatic evidence suggests video laryngoscopy increases FPS in critically ill adults versus direct laryngoscopy, and updated meta-analyses support improved first-pass success and fewer oesophageal intubations with video laryngoscopy; how routine stylet use interacts with video laryngoscopy in ICU remains less directly tested.\n- **Process optimisation may dominate complication risk:** Contemporary trials and syntheses emphasise preoxygenation strategy (e.g., non-invasive ventilation) as a key modifiable factor for peri-intubation hypoxaemia, potentially exerting larger effects on complications than small technical adjunct effects alone."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the role of a stylet as an adjunct to video laryngoscopy in the ICU?\n- Does a composite outcome of 'first-pass success without adverse events' better capture net clinical benefit?\n- How does a stylet-first strategy compare directly to a bougie-first or video laryngoscopy-first strategy in a general ICU population?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "34032882",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

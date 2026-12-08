@@ -1,0 +1,189 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "corticus",
+  "acronym": "CORTICUS",
+  "title": "Hydrocortisone therapy for patients with septic shock (CORTICUS)",
+  "year": 2008,
+  "citation": {
+    "text": "",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Charles L. Sprung, M.D.",
+    "doi": "10.1056/nejmoa071366",
+    "registration": "",
+    "funding": "European Society of Intensive Care Medicine; and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Corticosteroids",
+    "tags": [
+      "Sepsis",
+      "Septic Shock",
+      "Corticosteroids",
+      "Hydrocortisone",
+      "Adrenal Insufficiency"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Corticosteroids"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "corticus",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [],
+    "n": 499,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "Adults with septic shock",
+    "intervention": "Hydrocortisone 50 mg IV every 6 h for 5 days, then tapered",
+    "comparison": "Placebo",
+    "outcome": "28-day mortality in corticotropin non-responders"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hydrocortisone",
+      "detail": "Hydrocortisone 50 mg IV every 6 h for 5 days, then tapered",
+      "n": 251
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo",
+      "n": 248
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Hydrocortisone did not reduce 28-day mortality in septic shock, whether or not patients responded to corticotropin; shock reversed faster but superinfection was more common.",
+    "bottom_line": "Corticotropin testing does not identify who benefits; hydrocortisone speeds shock reversal without a survival gain here.",
+    "applies_to": "Adults with septic shock, including less severe shock than in Annane 2002.",
+    "does_not_mean": [
+      "It does not show harm or lack of haemodynamic effect: shock reversed more quickly with hydrocortisone."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+  },
+  "outcomes": [
+    {
+      "name": "28-day mortality, corticotropin non-responders",
+      "role": "primary",
+      "a": {
+        "text": "39.2% (n=125)"
+      },
+      "b": {
+        "text": "36.1% (n=108)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.69",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "28-day mortality, all patients",
+      "role": "secondary",
+      "a": {
+        "text": "86/251 (34.3%)",
+        "events": 86,
+        "total": 251,
+        "pct": 34.3
+      },
+      "b": {
+        "text": "78/248 (31.5%)",
+        "events": 78,
+        "total": 248,
+        "pct": 31.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.51",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.089,
+        "ci": [
+          0.847,
+          1.401
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day mortality, corticotropin responders",
+      "role": "secondary",
+      "a": {
+        "text": "28.8%"
+      },
+      "b": {
+        "text": "28.7%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "1.00",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "summary",
+      "heading": "Summary (verified against PubMed)",
+      "md": "- **Design:** multicentre double-blind RCT, 499 patients (251 hydrocortisone, 248 placebo); 233 were corticotropin non-responders.\n- **Primary result:** 28-day mortality in non-responders 39.2% vs 36.1% (p=0.69); in responders 28.8% vs 28.7%; overall 34.3% vs 31.5% (p=0.51).\n- **Other:** faster shock reversal with hydrocortisone, but more superinfection, including new sepsis and septic shock.\n- **Source:** Sprung et al., NEJM 2008 (PubMed 18184957)."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "18184957",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+  },
+  "status": "verified"
+}

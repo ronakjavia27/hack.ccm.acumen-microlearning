@@ -1,0 +1,214 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "nutrirea-2",
+  "acronym": "NUTRIREA-2",
+  "title": "Early Enteral Nutrition versus Early Parenteral Nutrition in Critically Ill Patients with Shock: A Multicenter, Randomized Controlled Trial",
+  "year": 2018,
+  "citation": {
+    "text": "Reignier J, Le Gouge A, Lascarrou JB, et al. Early Enteral Nutrition versus Early Parenteral Nutrition in Critically Ill Patients with Shock: A Multicenter, Randomized Controlled Trial. N Engl J Med. 2023;388(13):1169-1179. DOI: 10.1056/NEJMoa2212663",
+    "journal": "The Lancet",
+    "first_author": "Jean Reignier, M.D., Ph.D.",
+    "doi": "10.1016/s0140-6736(17)32146-3",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Nutrition & GI Prophylaxis",
+    "tags": [
+      "Shock",
+      "Sepsis",
+      "Critical Care",
+      "Nutrition",
+      "Enteral Nutrition",
+      "Parenteral Nutrition"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Nutrition, GI & Glycemic Control",
+        "Nutrition & GI Prophylaxis"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "nutrirea-3",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 2400,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult ICU patients with circulatory shock requiring high-dose vasopressor support",
+    "intervention": "a strategy of early enteral nutrition (EN)",
+    "comparison": "a strategy of early parenteral nutrition (PN)",
+    "outcome": "90-day all-cause mortality"
+  },
+  "pico_question": "In adult ICU patients with circulatory shock requiring high-dose vasopressor support (Population), does a strategy of early enteral nutrition (EN) (Intervention) compared to a strategy of early parenteral nutrition (PN) (Comparison) reduce 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Enteral nutrition",
+      "detail": "a strategy of early enteral nutrition (EN)",
+      "n": 1202
+    },
+    {
+      "id": "b",
+      "label": "Parenteral nutrition",
+      "detail": "a strategy of early parenteral nutrition (PN)",
+      "n": 1208
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among critically ill adults with circulatory shock, early enteral nutrition did not result in a lower 90-day mortality than early parenteral nutrition.",
+    "bottom_line": "This was a landmark trial that provided strong evidence to challenge the dogma of \"enteral is always better,\" particularly in the sickest patients with established shock. - Specific Recommendations:",
+    "applies_to": "For adult patients in the ICU with circulatory shock requiring high-dose vasopressor support.",
+    "does_not_mean": [
+      "This trial does NOT mean that parenteral nutrition is superior to enteral nutrition for all ICU patients. Its findings are specific to the very early phase of resuscitation in patients with severe shock."
+    ],
+    "caveats": [
+      "The key takeaway is that in patients with severe shock, it is not necessary to \"push\" enteral feeds at the risk of causing gastrointestinal complications. A strategy of initial parenteral nutrition until the shock is resolving is a safe alternative."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that among critically ill adults with circulatory shock, early enteral nutrition did not result in a lower 90-day mortality than early parenteral nutrition."
+  },
+  "outcomes": [
+    {
+      "name": "Day-28 mortality",
+      "role": "primary",
+      "a": {
+        "text": "443/1202 (37%)",
+        "events": 443,
+        "total": 1202,
+        "pct": 36.9
+      },
+      "b": {
+        "text": "422/1208 (35%)",
+        "events": 422,
+        "total": 1208,
+        "pct": 34.9
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.0,
+        "ci": [
+          -1.9,
+          5.8
+        ],
+        "p": "0.33",
+        "text": "Absolute difference 2.0% (−1.9 to 5.8)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.055,
+        "ci": [
+          0.948,
+          1.174
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized controlled design provided high-quality evidence on a critical clinical question.",
+      "**Generalizability:** The pragmatic design and inclusion of 44 diverse ICUs make the findings highly generalizable to real-world practice.",
+      "**Statistical Power:** The study was large and adequately powered to confidently rule out a modest but clinically important mortality difference.",
+      "**Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The study population was a very specific and high-risk group of patients on high-dose vasopressors.",
+      "**Other:** The study found a clear signal of harm (increased digestive complications) with early enteral nutrition, without any evidence of benefit."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Early enteral nutrition is the recommended standard of care for most critically ill patients. However, in patients with severe shock, there are major concerns that feeding the gut could worsen intestinal ischemia and lead to bowel necrosis. Parenteral nutrition avoids this risk but is associated with its own complications, such as infections.\n- **Knowledge Gap:** The safety and efficacy of early enteral nutrition in the sickest patients—those with circulatory shock requiring high doses of vasopressors—was a major area of clinical uncertainty. A large, definitive randomized trial was needed to guide practice in this high-risk population.\n- **Proposed Hypothesis:** The authors hypothesized that early parenteral nutrition would be superior to early enteral nutrition in reducing 90-day mortality in patients with circulatory shock."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, open-label, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 44 intensive care units (ICUs) in France.\n- **Trial Period:** Enrollment ran from March 2018 to October 2021.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) who had been in the ICU for less than 24 hours with circulatory shock (defined by the need for norepinephrine at a dose of ≥0.25 µg/kg/min).\n  - **Exclusion Criteria:** Included pregnancy, contraindications to either route of feeding, and a decision to withhold life-sustaining treatment.\n- **Intervention:** An early enteral nutrition strategy, initiated within 24 hours of randomization.\n- **Control:** An early parenteral nutrition strategy, initiated within 24 hours of randomization.\n- **Management Common to Both Groups:** In both groups, the goal was to reach a caloric target of 20-25 kcal/kg/day by day 3.\n- **Power and Sample Size:** The authors calculated that a sample size of 2400 patients would provide 90% power to detect a 5% absolute risk reduction in 90-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 90 days.\n  - **Secondary Outcomes:** Included ventilator-free days, organ-support-free days, and the incidence of digestive complications (e.g., bowel ischemia, vomiting) and infections."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute mortality rates and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.33 for the primary outcome is much higher than the 0.05 threshold, indicating that the result was not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral for its primary outcome, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized controlled design provided high-quality evidence on a critical clinical question.\n- **Generalizability:** The pragmatic design and inclusion of 44 diverse ICUs make the findings highly generalizable to real-world practice.\n- **Statistical Power:** The study was large and adequately powered to confidently rule out a modest but clinically important mortality difference.\n- **Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The study population was a very specific and high-risk group of patients on high-dose vasopressors.\n- **Other:** The study found a clear signal of harm (increased digestive complications) with early enteral nutrition, without any evidence of benefit."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that among critically ill adults with circulatory shock, early enteral nutrition did not result in a lower 90-day mortality than early parenteral nutrition."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark trial that provided strong evidence to challenge the dogma of \"enteral is always better,\" particularly in the sickest patients with established shock.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients in the ICU with circulatory shock requiring high-dose vasopressor support.\n  - **Actionable Intervention:** The results suggest that early parenteral nutrition is a safe and reasonable alternative to early enteral nutrition in this high-risk population.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that parenteral nutrition is superior to enteral nutrition for all ICU patients. Its findings are specific to the very early phase of resuscitation in patients with severe shock.\n- **Implementation Caveats:** The key takeaway is that in patients with severe shock, it is not necessary to \"push\" enteral feeds at the risk of causing gastrointestinal complications. A strategy of initial parenteral nutrition until the shock is resolving is a safe alternative."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The NUTRIREA-3 trial (2023) was designed to provide a definitive answer to the long-standing clinical dilemma of \"to feed or not to feed\" the gut in the presence of severe shock.\n- **Influence on Subsequent Research:** The definitive neutral-to-harmful result of this trial will be highly influential in shaping future ICU nutrition guidelines, likely leading to a more cautious and nuanced approach to early enteral feeding in patients on high-dose vasopressors."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The optimal time to transition from parenteral to enteral nutrition as shock resolves remains an area of investigation.\n- **Future Directions:** Future research may focus on using markers of gut perfusion to help guide the initiation of enteral nutrition in a more personalized way."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and important clinical dilemma in the ICU for which there was no high-quality evidence.\n- **Methods:** The large, multicenter, pragmatic RCT design was appropriate and robust. The main methodological weakness is the open-label design.\n- **Results:** The study reported a clear neutral finding for its primary outcome of mortality. The finding of a significant increase in harm (digestive complications) with early enteral nutrition was a critical safety signal.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable. This is a classic example of a high-quality \"negative\" trial that is practice-changing by providing strong evidence that the standard of care (early EN) may be harmful in a specific, high-risk population."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "29128300",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  },
+  "status": "verified"
+}

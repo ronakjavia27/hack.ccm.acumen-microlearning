@@ -1,0 +1,515 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "65",
+  "acronym": "65 Trial",
+  "title": "Permissive Hypotension vs Usual Care in Older ICU Patients",
+  "year": 2020,
+  "citation": {
+    "text": "Lamontagne F, Richards-Belle A, Thomas K, Harrison DA, Sadique MZ, Grieve RD, et al; 65 Trial Investigators. Effect of reduced exposure to vasopressors on 90-day mortality in older critically ill patients with vasodilatory hypotension: a randomized clinical trial. JAMA. 2020;323(10):938-949.",
+    "journal": "JAMA",
+    "first_author": "François Lamontagne, M.D., M.Sc.",
+    "doi": "10.1001/jama.2020.0930",
+    "registration": "",
+    "funding": "Canadian Institutes of Health Research; National Institute for Health and Care Research (UK); and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Hemodynamic Monitoring",
+    "tags": [
+      "vasopressors",
+      "permissive hypotension",
+      "MAP target",
+      "vasodilatory shock",
+      "sepsis",
+      "elderly",
+      "hemodynamic management"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Vasopressors"
+      ],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "65",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/65"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, parallel-group, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic",
+      "non-inferiority"
+    ],
+    "n": 2600,
+    "evidence_level": "High-quality RCT",
+    "setting": "65 UK adult general ICUs.",
+    "follow_up": "Primary endpoint at 90 days; additional survival follow-up via routine data; patient-reported outcomes at 90 days and (in a subset) at 1 year."
+  },
+  "pico": {
+    "population": "Adults ≥65 years in UK ICUs receiving vasopressors for vasodilatory hypotension, randomized within 6 hours of initiation.",
+    "intervention": "Permissive hypotension strategy: target MAP 60–65 mm Hg while receiving vasopressors, with active down-titration.",
+    "comparison": "Usual care: MAP management and vasopressor titration at clinician discretion.",
+    "outcome": "All-cause mortality at 90 days."
+  },
+  "pico_question": "In older adult patients (≥65 years) with septic shock (Population), does a resuscitation strategy targeting a lower mean arterial pressure (MAP) of 60-65 mm Hg (Intervention) compared to usual care (Comparison) affect 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Permissive hypotension (MAP 60–65)",
+      "detail": "Permissive hypotension strategy: target MAP 60–65 mm Hg while receiving vasopressors, with active down-titration.",
+      "n": 1221
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "Usual care: MAP management and vasopressor titration at clinician discretion.",
+      "n": 1242
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In older ICU patients with vasodilatory hypotension, a permissive hypotension strategy (MAP 60-65 mmHg) reduced vasopressor exposure but did not significantly reduce 90-day mortality compared to usual care.",
+    "bottom_line": "This trial does not mandate a universal change to lower MAP targets for all older patients but supports a strategy of avoiding MAP overshoot and reducing unnecessary vasopressor exposure when clinically appropriate.",
+    "applies_to": "Older (≥65 years) ICU patients with vasodilatory hypotension, particularly in settings where active down-titration of vasopressors is feasible.",
+    "does_not_mean": [
+      "That targeting a MAP of 60-65 mmHg is proven to save lives. The primary mortality outcome was neutral."
+    ],
+    "caveats": [
+      "Requires a cultural shift towards active down-titration of vasopressors.",
+      "The benefit may be greater in patients with chronic hypertension, but this is not definitive.",
+      "Clinicians must still assess individual perfusion adequacy beyond MAP alone."
+    ],
+    "takeaway": "For older ICU patients on vasopressors, actively targeting a lower MAP (60-65) reduces drug exposure but doesn't significantly improve survival, though it may benefit those with chronic hypertension.",
+    "authors_conclusion": "A permissive hypotension strategy reduced vasopressor exposure but did not result in a statistically significant reduction in 90-day mortality in the primary analysis."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality at 90 days",
+      "role": "primary",
+      "a": {
+        "events": 500,
+        "total": 1221,
+        "text": "500/1221 (41.0%)",
+        "pct": 41.0
+      },
+      "b": {
+        "events": 544,
+        "total": 1242,
+        "text": "544/1242 (43.8%)",
+        "pct": 43.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.85,
+        "ci": [
+          -6.75,
+          1.05
+        ],
+        "p": "0.15",
+        "text": "Absolute risk difference -2.85% -6.75 to 1.05"
+      },
+      "note": "Unadjusted RR 0.93 (0.85–1.03); Adjusted OR 0.82 (0.68–0.98)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.935,
+        "ci": [
+          0.853,
+          1.025
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at discharge from ICU",
+      "role": "secondary",
+      "a": {
+        "events": 362,
+        "total": 1212,
+        "text": "362/1212 (29.9%)",
+        "pct": 29.9
+      },
+      "b": {
+        "events": 380,
+        "total": 1237,
+        "text": "380/1237 (30.7%)",
+        "pct": 30.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.85,
+        "ci": [
+          -4.49,
+          2.79
+        ],
+        "p": "0.66",
+        "text": "Absolute difference -0.85% -4.49 to 2.79"
+      },
+      "note": "Adjusted OR 0.90 (0.73–1.10)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.972,
+        "ci": [
+          0.862,
+          1.096
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at discharge from acute hospital",
+      "role": "secondary",
+      "a": {
+        "events": 484,
+        "total": 1232,
+        "text": "484/1232 (39.3%)",
+        "pct": 39.3
+      },
+      "b": {
+        "events": 519,
+        "total": 1250,
+        "text": "519/1250 (41.5%)",
+        "pct": 41.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.23,
+        "ci": [
+          -6.09,
+          1.63
+        ],
+        "p": "0.27",
+        "text": "Absolute difference -2.23% -6.09 to 1.63"
+      },
+      "note": "Adjusted OR 0.86 (0.71–1.03)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.946,
+        "ci": [
+          0.86,
+          1.041
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Duration of survival to longest available follow-up",
+      "role": "secondary",
+      "a": {
+        "text": "Median follow-up 14.3 months"
+      },
+      "b": {
+        "text": "Median follow-up 14.2 months"
+      },
+      "effect": {
+        "measure": "Adjusted HR",
+        "value": 0.94,
+        "ci": [
+          0.84,
+          1.05
+        ],
+        "p": "",
+        "text": "Adjusted HR 0.94 0.84 to 1.05"
+      },
+      "note": "Unadjusted HR 0.96 (0.86–1.07)",
+      "plot": null
+    },
+    {
+      "name": "MAP while receiving vasopressors (first episode, median)",
+      "role": "secondary",
+      "a": {
+        "text": "66.7 (64.5–69.8) mm Hg"
+      },
+      "b": {
+        "text": "72.6 (69.4–76.5) mm Hg"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -5.9,
+        "ci": [
+          -6.4,
+          -5.5
+        ],
+        "p": "",
+        "text": "Median difference -5.9 mm Hg -6.4 to -5.5"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Total duration of vasopressor infusion after randomization",
+      "role": "secondary",
+      "a": {
+        "text": "33.0 (19.0–55.0) hours"
+      },
+      "b": {
+        "text": "38.0 (22.0–63.0) hours"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -5.0,
+        "ci": [
+          -7.8,
+          -2.2
+        ],
+        "p": "",
+        "text": "Median difference -5.0 hours -7.8 to -2.2"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Total norepinephrine-equivalent dose after randomization",
+      "role": "secondary",
+      "a": {
+        "text": "17.7 (6.0–47.6) mg"
+      },
+      "b": {
+        "text": "26.4 (8.6–71.8) mg"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -8.7,
+        "ci": [
+          -12.8,
+          -4.6
+        ],
+        "p": "",
+        "text": "Median difference -8.7 mg -12.8 to -4.6"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Receipt of advanced respiratory support",
+      "role": "secondary",
+      "a": {
+        "events": 708,
+        "total": 1218,
+        "text": "708/1218 (58.1%)",
+        "pct": 58.1
+      },
+      "b": {
+        "events": 691,
+        "total": 1239,
+        "text": "691/1239 (55.8%)",
+        "pct": 55.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.3,
+        "ci": [
+          -1.6,
+          6.2
+        ],
+        "p": "0.26",
+        "text": "Absolute difference 2.3% -1.6 to 6.2"
+      },
+      "note": "Adjusted difference 3.2% (-0.5 to 6.9)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.042,
+        "ci": [
+          0.973,
+          1.116
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Receipt of renal support",
+      "role": "secondary",
+      "a": {
+        "events": 303,
+        "total": 1222,
+        "text": "303/1222 (24.8%)",
+        "pct": 24.8
+      },
+      "b": {
+        "events": 306,
+        "total": 1241,
+        "text": "306/1241 (24.7%)",
+        "pct": 24.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.1,
+        "ci": [
+          -3.3,
+          3.6
+        ],
+        "p": "0.94",
+        "text": "Absolute difference 0.1% -3.3 to 3.6"
+      },
+      "note": "Adjusted difference 0.3% (-2.8 to 3.5)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.006,
+        "ci": [
+          0.876,
+          1.154
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any serious adverse event (to ICU discharge)",
+      "role": "safety",
+      "a": {
+        "events": 79,
+        "total": 1283,
+        "text": "79/1283 (6.2%)",
+        "pct": 6.2
+      },
+      "b": {
+        "events": 75,
+        "total": 1300,
+        "text": "75/1300 (5.8%)",
+        "pct": 5.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.4,
+        "ci": [
+          -1.6,
+          2.4
+        ],
+        "p": "0.69",
+        "text": "Absolute difference 0.4% -1.6 to 2.4"
+      },
+      "note": "Most common SAE: severe acute renal failure 41 (3.2%) vs 33 (2.5%)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.067,
+        "ci": [
+          0.786,
+          1.45
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-conducted pragmatic trial with a neutral primary outcome, where the main effect was a reduction in vasopressor exposure without a clear mortality benefit, though adjusted and subgroup analyses suggest potential benefit in specific populations.",
+    "internal_validity": "Moderate: strong randomisation and objective mortality follow-up, but open-label delivery, consent-related exclusions, modest separation from an active comparator, and a clinically relevant baseline imbalance increase uncertainty.",
+    "external_validity": "Good for older vasodilatory shock patients in comparable ICU systems; caution is warranted when extrapolating to patients with explicit higher-perfusion-pressure requirements or resource-limited environments.",
+    "strengths": [
+      "Large, pragmatic, multicentre RCT in a high-risk group.",
+      "Early randomisation after vasopressor initiation.",
+      "Clear, actionable intervention.",
+      "Near-complete mortality follow-up.",
+      "Clinically meaningful separation in vasopressor exposure metrics."
+    ],
+    "limitations": [
+      "Open-label design.",
+      "Modified intention-to-treat analysis set due to post-randomisation data permission.",
+      "Modest absolute MAP separation vs usual care.",
+      "Higher nonadherence in the intervention arm.",
+      "Risk of overinterpretation of adjusted and subgroup findings given a non-significant unadjusted primary analysis."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Is there a true mortality benefit in the subgroup of patients with chronic hypertension?",
+      "What is the optimal MAP target for younger patients with vasodilatory shock?",
+      "How should clinicians individualize MAP targets beyond age and hypertension history (e.g., using perfusion markers)?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=2600",
+      "90-day mortality: 41.0% vs 43.8% (P=0.15)",
+      "Median vasopressor duration reduced by 5 hours",
+      "Chronic hypertension subgroup: adjusted OR 0.67"
+    ],
+    "takeaway": "For older ICU patients on vasopressors, actively targeting a lower MAP (60-65) reduces drug exposure but doesn't significantly improve survival, though it may benefit those with chronic hypertension."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Vasopressors are standard for vasodilatory hypotension to prevent organ injury, but carry risks from excess vasoconstriction and metabolic effects. Guidelines recommend an initial MAP target of 65 mm Hg in septic shock, but practice often results in higher achieved MAPs.\n\n**Gap.** It was unknown if a strategy of actively reducing vasopressor exposure by targeting a lower MAP range (60-65 mmHg) could improve outcomes in older patients, who have high baseline mortality and vasopressor exposure.\n\n**Hypothesis.** A permissive hypotension strategy (target MAP 60–65 mm Hg) would reduce 90-day all-cause mortality compared with usual care."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicenter, parallel-group, open-label, randomized clinical trial.\n\n**Setting:** 65 UK adult general ICUs.\n\n**Inclusion**\n- Age ≥65 years\n- Receiving a vasopressor infusion for vasodilatory hypotension\n- Randomized within 6 hours of starting vasopressors\n- Clinician intent that vasopressors would be required for at least a further 6 hours\n- Adequate fluid resuscitation completed or ongoing\n- Not previously enrolled\n\n**Exclusion**\n- Vasopressors used solely for hemorrhage, acute ventricular failure, or post-cardiopulmonary bypass vasoplegia\n- Ongoing treatment for brain injury or spinal cord injury\n- Death deemed imminent\n- Prior enrolment in the trial\n\n**Intervention:** Permissive hypotension strategy: while receiving vasopressors, target MAP 60–65 mm Hg. Vasopressor infusions were reduced when MAP exceeded the upper range and increased if MAP fell below the lower range. The operational focus was to reduce exposure to vasopressors (dose and/or duration).\n\n**Comparison:** Usual care: MAP management and vasopressor titration at clinician discretion, with no mandated MAP target or titration algorithm.\n\n**Blinding:** Unblinded (open-label). Mortality outcomes were objective and derived from routine data linkage.\n\n**Sample size & power:** Final planned sample size 2600 participants; powered to detect a 6% absolute reduction in 90-day mortality (from 35% to 29%) with 90% power at a 5% 2-sided significance level. One interim analysis was planned.\n\n**Primary outcome:** All-cause mortality at 90 days.\n\n**Secondary outcomes**\n- Mortality at ICU discharge\n- Mortality at hospital discharge\n- Duration of survival to longest available follow-up\n- MAP while receiving vasopressors\n- Total duration of vasopressor infusion\n- Total norepinephrine-equivalent dose\n- Receipt of advanced respiratory support\n- Receipt of renal support\n- Serious adverse events\n- Patient-reported outcomes (EQ-5D-5L, IQCODE) at 90 days and 1 year\n\n**Follow-up:** Primary endpoint at 90 days; additional survival follow-up via routine data; patient-reported outcomes at 90 days and (in a subset) at 1 year."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 90-day mortality was 41.0% vs 43.8% (absolute difference -2.85%, P=0.15), not statistically significant in the primary unadjusted analysis.\n- The intervention significantly reduced vasopressor exposure: median duration was 5 hours shorter and median norepinephrine-equivalent dose was 8.7 mg lower.\n- A prespecified subgroup of patients with chronic hypertension showed a larger apparent benefit (adjusted OR 0.67, interaction P=0.047)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Chronic hypertension | 214/560 (38.2%) | 253/571 (44.3%) | Adjusted OR | 0.67 | 0.51–0.88 | 0.047 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No significant difference in any serious adverse event (6.2% vs 5.8%, P=0.69).\n- Severe acute renal failure occurred in 3.2% vs 2.5%.\n- Supraventricular arrhythmia occurred in 0.9% vs 1.0%."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with allocation concealment; large sample size and multicentre design reduce selection bias.\n- **Blinding / performance bias:** Open-label design. Potential for clinician behaviour changes, though mortality is an objective endpoint.\n- **Attrition / ITT vs per-protocol:** Modified ITT analysis: 15 of 2600 refused data use, 1 lost to follow-up. Primary outcome analysed in 2463 patients. Nonadherence was higher in the intervention arm (11.3% vs 4.4%).\n- **Protocol adherence / crossover:** No formal crossover. Nonadherence was the main source of contamination, likely biasing results toward the null.\n- **Baseline balance:** Groups broadly matched, but a prognostically relevant imbalance in pre-admission dependency was noted (34.4% vs 30.9%).\n\n**Verdict:** Moderate: strong randomisation and objective mortality follow-up, but open-label delivery, consent-related exclusions, modest separation from an active comparator, and a clinically relevant baseline imbalance increase uncertainty."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Older (≥65) critically ill adults in general UK ICUs with a high prevalence of sepsis. Excluded patients with brain/spinal cord injury or specific cardiogenic/haemorrhagic shock.\n- **Applicability / setting:** Most applicable to high-resource ICUs with invasive BP monitoring. Generalisability may be limited in settings with fewer staff or less frequent BP measurement.\n\n**Verdict:** Good for older vasodilatory shock patients in comparable ICU systems; caution is warranted when extrapolating to patients with explicit higher-perfusion-pressure requirements or resource-limited environments."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, multicentre RCT in a high-risk group.\n- Early randomisation after vasopressor initiation.\n- Clear, actionable intervention.\n- Near-complete mortality follow-up.\n- Clinically meaningful separation in vasopressor exposure metrics.\n\n**Limitations**\n- Open-label design.\n- Modified intention-to-treat analysis set due to post-randomisation data permission.\n- Modest absolute MAP separation vs usual care.\n- Higher nonadherence in the intervention arm.\n- Risk of overinterpretation of adjusted and subgroup findings given a non-significant unadjusted primary analysis."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "A permissive hypotension strategy reduced vasopressor exposure but did not result in a statistically significant reduction in 90-day mortality in the primary analysis."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Primary (unadjusted) vs adjusted inference:** The prespecified unadjusted primary analysis was non-significant (P=0.15), while adjusted modelling was significant (OR 0.82, 95% CI 0.68–0.98), prompting debate on which result should guide practice.\n- **Usual care as an active comparator:** Editorial commentary highlighted that 'usual care' often leads to MAP overshoot. The trial's strategy can be seen as a countermeasure to this behavioural asymmetry rather than simply allowing low MAP.\n- **Subgroup multiplicity:** The chronic hypertension interaction (P=0.047) is clinically provocative but risks false-positive inference given the neutral primary outcome and multiple subgroup tests."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is there a true mortality benefit in the subgroup of patients with chronic hypertension?\n- What is the optimal MAP target for younger patients with vasodilatory shock?\n- How should clinicians individualize MAP targets beyond age and hypertension history (e.g., using perfusion markers)?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "citation.doi",
+        "condensed": "10.1001/jama.2020.0930",
+        "esbicm": "10.1001/jama.2023.14925"
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "32049269",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

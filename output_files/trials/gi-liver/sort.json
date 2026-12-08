@@ -1,0 +1,361 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "sort",
+  "acronym": "SORT",
+  "title": "Albumin in Spontaneous Bacterial Peritonitis",
+  "year": 1999,
+  "citation": {
+    "text": "Sort P, Navasa M, Arroyo V, et al. Effect of intravenous albumin on renal impairment and mortality in patients with cirrhosis and spontaneous bacterial peritonitis. N Engl J Med. 1999;341(6):403-9.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejm199908053410603",
+    "registration": "N/A",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Hepatology",
+    "subtopic": "Cirrhosis",
+    "tags": [
+      "spontaneous bacterial peritonitis",
+      "albumin",
+      "cirrhosis",
+      "renal impairment",
+      "cefotaxime",
+      "plasma expansion",
+      "effective arterial blood volume"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Liver"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [
+      "sort-1999"
+    ],
+    "condensed": [
+      "Liver/Sort"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 126,
+    "evidence_level": "High-quality RCT",
+    "setting": "7 university hospitals in Spain, hospitalised patients with cirrhosis and ascites diagnosed with SBP.",
+    "follow_up": "In‑hospital follow‑up; post‑discharge weekly for 1 month then monthly to 90 days from enrolment."
+  },
+  "pico": {
+    "population": "Hospitalised adults with cirrhosis and ascites diagnosed with SBP (ascitic PMN >250/mm³), age 18-80, excluding shock, GI bleeding, severe encephalopathy, creatinine >3 mg/dL, CVP <4 mm Hg if dehydration suspected.",
+    "intervention": "Intravenous cefotaxime (dose-adjusted to creatinine) plus albumin 20%: 1.5 g/kg within 6 h, then 1 g/kg on day 3 (day‑3 labs before albumin).",
+    "comparison": "Intravenous cefotaxime alone (same dose adjustment).",
+    "outcome": "Primary: renal impairment during hospitalisation (nonreversible >50% rise in BUN/creatinine with thresholds BUN >30 mg/dL or creatinine >1.5 mg/dL if no baseline renal failure). Secondary: in‑hospital mortality, 3‑month mortality, resolution of infection, hospital stay."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Cefotaxime + albumin",
+      "detail": "Intravenous cefotaxime (dose-adjusted to creatinine) plus albumin 20%: 1.5 g/kg within 6 h, then 1 g/kg on day 3 (day‑3 labs before albumin).",
+      "n": 63
+    },
+    {
+      "id": "b",
+      "label": "Cefotaxime alone",
+      "detail": "Intravenous cefotaxime alone (same dose adjustment).",
+      "n": 63
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In patients with cirrhosis and SBP, adding albumin to antibiotics reduced renal impairment (33% to 10%) and in-hospital mortality (29% to 10%) without affecting infection resolution.",
+    "bottom_line": "This trial changed practice: albumin 1.5 g/kg day 1 and 1 g/kg day 3 should be given to patients with cirrhosis and SBP, especially those at high risk of renal impairment.",
+    "applies_to": "Hospitalised adults with cirrhosis and SBP, without shock, GI bleeding, severe encephalopathy, or creatinine >3 mg/dL.",
+    "does_not_mean": [
+      "Albumin does not replace antibiotics; it does not improve infection resolution but prevents renal failure and death."
+    ],
+    "caveats": [
+      "Cost and resource availability may limit use in low‑resource settings.",
+      "Identify high‑risk patients using baseline bilirubin and creatinine to target therapy.",
+      "Do not delay antibiotics; albumin is adjunctive."
+    ],
+    "takeaway": "In patients with cirrhosis and SBP, albumin 1.5 g/kg then 1 g/kg reduces renal impairment and death by >60% and should be standard care.",
+    "authors_conclusion": "Albumin plus antibiotics significantly reduces renal impairment and mortality in patients with cirrhosis and SBP. The benefit is mediated by prevention of circulatory dysfunction and renal failure, independent of infection resolution. Albumin should be considered a standard adjunct to antibiotics in SBP."
+  },
+  "outcomes": [
+    {
+      "name": "Renal impairment during hospitalisation",
+      "role": "primary",
+      "a": {
+        "events": 6,
+        "total": 63,
+        "text": "6/63 (9.5%)",
+        "pct": 9.5
+      },
+      "b": {
+        "events": 21,
+        "total": 63,
+        "text": "21/63 (33.3%)",
+        "pct": 33.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.22,
+        "ci": [
+          0.06,
+          0.77
+        ],
+        "p": "0.02 (multivariable); univariate P=0.002",
+        "text": "OR 0.22 (albumin vs cefotaxime alone; inverse of the reported 4.6)"
+      },
+      "note": "Nonreversible >50% rise in BUN/creatinine meeting thresholds.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.286,
+        "ci": [
+          0.124,
+          0.66
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In‑hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 6,
+        "total": 63,
+        "text": "6/63 (9.5%)",
+        "pct": 9.5
+      },
+      "b": {
+        "events": 18,
+        "total": 63,
+        "text": "18/63 (28.6%)",
+        "pct": 28.6
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.22,
+        "ci": [
+          0.05,
+          1.0
+        ],
+        "p": "0.05 (multivariable); univariate P=0.01",
+        "text": "OR 0.22 (albumin vs cefotaxime alone; inverse of the reported 4.5)"
+      },
+      "note": "Commonest cause: combined liver + renal failure (13 control vs 5 albumin).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.333,
+        "ci": [
+          0.142,
+          0.784
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "3‑month mortality",
+      "role": "secondary",
+      "a": {
+        "events": 14,
+        "total": 63,
+        "text": "14/63 (22.2%)",
+        "pct": 22.2
+      },
+      "b": {
+        "events": 26,
+        "total": 63,
+        "text": "26/63 (41.3%)",
+        "pct": 41.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": ""
+      },
+      "note": "7 patients lost to follow‑up (4 control, 3 albumin); denominator‑based calculation assumes non‑informative missingness.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.538,
+        "ci": [
+          0.311,
+          0.931
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Resolution of infection",
+      "role": "safety",
+      "a": {
+        "events": 62,
+        "total": 63,
+        "text": "62/63 (98.4%)",
+        "pct": 98.4
+      },
+      "b": {
+        "events": 59,
+        "total": 63,
+        "text": "59/63 (93.7%)",
+        "pct": 93.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.36",
+        "text": ""
+      },
+      "note": "Initial cefotaxime success 84% vs 90%; remaining resolved after antibiotic modification.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.051,
+        "ci": [
+          0.978,
+          1.129
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "13 ± 1"
+      },
+      "b": {
+        "text": "14 ± 1"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.48",
+        "text": ""
+      },
+      "note": "Mean ± SE.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "This trial demonstrates a large, clinically meaningful reduction in renal impairment and mortality with adjunctive albumin in SBP, likely by preventing circulatory dysfunction and renal vasoconstriction. The effect is consistent and supported by objective endpoints and mechanistic data, but the open‑label design and small sample introduce some uncertainty.",
+    "internal_validity": "Moderate‑to‑strong internal validity: randomisation and objective endpoints support causal inference; clear physiological separation; limitations from open‑label design, modest sample size, pre‑randomisation exclusions, and era‑specific renal outcome definition.",
+    "external_validity": "Good generalisability for classical inpatient SBP without shock or advanced renal disease; extrapolation to modern nosocomial SBP with multidrug resistance and severely unstable presentations requires clinical judgement.",
+    "strengths": [
+      "Clinically decisive endpoints (renal impairment and mortality).",
+      "Pragmatic, weight‑based dosing regimen.",
+      "Multicentre recruitment.",
+      "Intention‑to‑treat analysis.",
+      "Mechanistic alignment (renin activity and renal outcomes).",
+      "Clear between‑group separation in renal physiology and outcomes."
+    ],
+    "limitations": [
+      "Unblinded design.",
+      "Moderate sample size with wide confidence intervals for adjusted effects.",
+      "Restrictive exclusions selecting a haemodynamically stable phenotype.",
+      "Era‑specific renal impairment definition (not aligned with modern AKI staging).",
+      "Incomplete 90‑day mortality ascertainment for 7 patients with denominator‑based calculation."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Optimal albumin dosing in low‑risk SBP.",
+      "Cost‑effectiveness in resource‑limited settings.",
+      "Generalizability to nosocomial SBP with multidrug‑resistant organisms.",
+      "Long‑term outcomes beyond 90 days."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=126",
+      "Renal impairment: 33% vs 10% (OR 4.6, 95% CI 1.3–16.1)",
+      "In‑hospital mortality: 29% vs 10% (OR 4.5, 95% CI 1.0–20.9)",
+      "3‑month mortality: 41% vs 22% (P=0.03)",
+      "Infection resolution: 94% vs 98% (P=0.36)"
+    ],
+    "takeaway": "In patients with cirrhosis and SBP, albumin 1.5 g/kg then 1 g/kg reduces renal impairment and death by >60% and should be standard care."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** SBP is a frequent, high‑mortality complication of decompensated cirrhosis with ascites. Even with effective antibiotics, ~1/3 develop renal impairment — the strongest short‑term prognostic marker. Albumin was known to be effective as a plasma expander in other cirrhosis contexts (e.g., post‑paracentesis circulatory dysfunction).\n\n**Gap.** The role of adjunctive albumin to prevent renal impairment and improve survival in SBP was uncertain.\n\n**Hypothesis.** In adults with cirrhosis and SBP, early intravenous albumin added to standard antibiotic therapy would reduce renal impairment and mortality compared to antibiotics alone."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, parallel‑group, open‑label controlled trial; 7 university hospitals in Spain; enrolment Nov 1995–Sep 1997; central review committee verified analyses.\n\n**Setting:** 7 university hospitals in Spain, hospitalised patients with cirrhosis and ascites diagnosed with SBP.\n\n**Inclusion**\n- Ascitic‑fluid polymorphonuclear count >250/mm³ (bedside inoculation into blood‑culture bottles)\n- Age 18–80 years\n\n**Exclusion**\n- Antibiotics within 1 week pre‑diagnosis (except prophylactic norfloxacin)\n- Evidence of secondary peritonitis\n- Other infections\n- Shock\n- Gastrointestinal bleeding\n- Ileus\n- Grade 3–4 encephalopathy\n- Cardiac failure\n- Findings suggestive of organic nephropathy (proteinuria/haematuria/abnormal renal ultrasound)\n- HIV\n- Advanced neoplasia affecting short‑term prognosis\n- Serum creatinine >3 mg/dL\n- If dehydration suspected, central venous pressure <4 mm Hg\n\n**Intervention:** Intravenous cefotaxime (dose‑adjusted to creatinine) plus albumin 20%: 1.5 g/kg within 6 h after enrolment, then 1 g/kg on day 3 (day‑3 labs drawn before albumin). SBP resolution defined as disappearance of infection signs and ascitic PMN ≤250/mm³.\n\n**Comparison:** Intravenous cefotaxime alone (same dose adjustment). Antibiotic modification permitted in non‑responders. Diuretics and therapeutic paracentesis prohibited until infection resolution; partial paracentesis (3 L) occurred pre‑resolution in 7 patients (3 control, 4 albumin). After infection resolution, prophylactic norfloxacin 400 mg/day continued; tense ascites treated with total paracentesis plus albumin (6–8 g/L removed) irrespective of original allocation.\n\n**Blinding:** Unblinded (open‑label). Randomisation performed using sealed envelopes; investigators unaware of assignment at the point of randomisation.\n\n**Sample size & power:** Power calculation: assuming renal impairment in ~30% with cefotaxime, 50 patients/group required to detect a 25% between‑group difference in renal impairment during hospitalisation with two‑sided α=0.05, β=0.20 (80% power). Final analysis intention‑to‑treat.\n\n**Primary outcome:** Renal impairment during hospitalisation: nonreversible deterioration with >50% rise in BUN/creatinine, meeting thresholds (BUN >30 mg/dL or creatinine >1.5 mg/dL if no baseline renal failure; >50% rise if baseline renal failure).\n\n**Secondary outcomes**\n- In‑hospital mortality\n- 3‑month mortality\n- Resolution of SBP infection (disappearance of infection signs and ascitic PMN ≤250/mm³)\n- Hospital stay\n- Adverse effects\n\n**Follow-up:** In‑hospital follow‑up; post‑discharge weekly for 1 month then monthly to 90 days from enrolment."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Albumin reduced renal impairment from 33% to 10% (ARR 23%, NNT ≈4) and in‑hospital mortality from 29% to 10% (ARR 19%, NNT ≈5).\n- Infection resolution was similar (94% vs 98%, P=0.36).\n- Renal impairment was tightly linked to death: 78% in‑hospital mortality with renal impairment vs 3% without (P<0.001).\n- Between‑group separation in BUN and creatinine was evident from day 3, without differences in MAP."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Baseline bilirubin ≥4 mg/dL | 14/29 (48%) | 3/25 (12%) | Not reported | Not reported | Not reported | Not reported | High‑risk subgroup; absolute risk reduction 36%. |\n| Bilirubin <4 mg/dL and creatinine ≥1 mg/dL | 6/19 (32%) | 3/21 (14%) | Not reported | Not reported | Not reported | Not reported | Intermediate risk. |\n| Bilirubin <4 mg/dL and creatinine <1 mg/dL | 7% | 0% | Not reported | Not reported | Not reported | Not reported | Low risk; absolute numbers not provided — percentages only. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No adverse effects attributed to albumin infusion were reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Randomisation list generated by SAS, sealed envelopes at each hospital; investigators unaware of assignments at the point of randomisation; open‑label thereafter (risk of performance bias).\n- **Blinding / performance bias:** Unblinded design could influence co‑interventions (e.g., timing of paracentesis, escalation of supportive care), but key endpoints were objective (renal biochemistry and mortality).\n- **Attrition / ITT vs per‑protocol:** ITT stated; 2 patients in albumin arm did not meet inclusion criteria and were withdrawn from protocolised albumin but included in final analysis (n=126). 7 patients lost to 90‑day follow‑up (4 vs 3); 90‑day mortality calculated as known deaths / total randomised, assuming non‑informative missingness.\n- **Protocol adherence / crossover:** After infection resolution, both groups could receive albumin with total paracentesis (6–8 g/L removed) — a pre‑specified post‑SBP pathway that would tend to reduce between‑group separation rather than inflate it.\n- **Baseline balance:** No significant differences; renal failure at enrolment 44% (control) vs 40% (albumin); Child–Pugh 10±0.2 both groups.\n- **Outcome definition:** Renal impairment required nonreversible deterioration with >50% rise in BUN/creatinine meeting thresholds; differs from contemporary AKI staging systems.\n- **Separation of variables:** BUN significantly lower in albumin group days 3–9 (e.g., day 6: 36±3 vs 22±3 mg/dL, P=0.003); creatinine lower days 6–9; sodium higher (e.g., day 3: 130±1 vs 134±1 mmol/L, P=0.001); MAP not different.\n- **Statistical rigor:** Multivariable logistic regression used to identify independent predictors; adjusted ORs reported for renal impairment and in‑hospital mortality.\n\n**Verdict:** Moderate‑to‑strong internal validity: randomisation and objective endpoints support causal inference; clear physiological separation; limitations from open‑label design, modest sample size, pre‑randomisation exclusions, and era‑specific renal outcome definition."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Hospitalised cirrhosis with SBP in Spanish university centres; high baseline severity (Child–Pugh ~10, renal failure ~40%); excluded shock, GI bleeding, severe encephalopathy, creatinine >3 mg/dL, and hypovolaemia (CVP <4 mm Hg).\n- **Applicability / setting:** Cefotaxime‑based therapy was standard at the time; modern antimicrobial choices may differ. Albumin dosing is feasible, but cost and availability may limit adoption in low‑resource settings. Findings most directly apply to haemodynamically stable SBP without major acute competing insults; less generalisable to ICU‑level septic shock SBP or multifactorial AKI.\n\n**Verdict:** Good generalisability for classical inpatient SBP without shock or advanced renal disease; extrapolation to modern nosocomial SBP with multidrug resistance and severely unstable presentations requires clinical judgement."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Clinically decisive endpoints (renal impairment and mortality).\n- Pragmatic, weight‑based dosing regimen.\n- Multicentre recruitment.\n- Intention‑to‑treat analysis.\n- Mechanistic alignment (renin activity and renal outcomes).\n- Clear between‑group separation in renal physiology and outcomes.\n\n**Limitations**\n- Unblinded design.\n- Moderate sample size with wide confidence intervals for adjusted effects.\n- Restrictive exclusions selecting a haemodynamically stable phenotype.\n- Era‑specific renal impairment definition (not aligned with modern AKI staging).\n- Incomplete 90‑day mortality ascertainment for 7 patients with denominator‑based calculation."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Albumin plus antibiotics significantly reduces renal impairment and mortality in patients with cirrhosis and SBP. The benefit is mediated by prevention of circulatory dysfunction and renal failure, independent of infection resolution. Albumin should be considered a standard adjunct to antibiotics in SBP."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Risk targeting vs universal use:** Editorial highlighted that the most plausible strategy is to prioritise albumin for higher‑risk SBP presentations given the clear risk stratification by baseline biochemistry and the cost/dose burden.\n- **Cost‑effectiveness and low‑risk overtreatment:** Correspondence argued low‑risk subsets (low bilirubin, preserved renal function) have very low renal impairment rates, raising the possibility of overtreatment if albumin is applied indiscriminately.\n- **Open‑label design:** The lack of blinding was an inherent vulnerability; however, the magnitude of effect on objective endpoints and mechanistic consistency reduce pure performance‑bias explanations.\n- **Subsequent evidence landscape:** Later syntheses and practice guidelines in hepatology broadly incorporated the concept that albumin plus antibiotics reduces SBP‑associated renal dysfunction and mortality, and commonly recommend the same weight‑based dosing schedule."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal albumin dosing in low‑risk SBP.\n- Cost‑effectiveness in resource‑limited settings.\n- Generalizability to nosocomial SBP with multidrug‑resistant organisms.\n- Long‑term outcomes beyond 90 days."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "10432325",
+    "note": "Numbers checked against the PubMed abstract; the event counts for renal impairment, in-hospital and 3-month mortality and infection resolution were on the wrong arms (renal impairment 33% with cefotaxime alone vs 10% with albumin). Reported ORs (for cefotaxime alone) were inverted to the albumin arm."
+  },
+  "status": "verified"
+}

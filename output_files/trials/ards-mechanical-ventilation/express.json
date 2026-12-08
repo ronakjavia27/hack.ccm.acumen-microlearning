@@ -1,0 +1,210 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "express",
+  "acronym": "ExPress",
+  "title": "Positive End-Expiratory Pressure Setting in Adults With Acute Lung Injury and Acute Respiratory Distress Syndrome: A Randomized Controlled Trial",
+  "year": 2008,
+  "citation": {
+    "text": "Mercat A, Richard JC, Vielle B, et al. Positive end-expiratory pressure setting in adults with acute lung injury and acute respiratory distress syndrome: a randomized controlled trial. JAMA. 2008;299(6):646-655. DOI: 10.1001/jama.299.6.646",
+    "journal": "The Journal of the American Medical Association (JAMA)",
+    "first_author": "Alain Mercat, M.D., Ph.D.",
+    "doi": "10.1001/jama.299.6.646",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "PEEP, Recruitment & Driving Pressure",
+    "tags": [
+      "ARDS",
+      "Acute Lung Injury",
+      "Mechanical Ventilation",
+      "PEEP",
+      "Lung Protective"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "PEEP, Recruitment & Driving Pressure"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "express",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 750,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with acute lung injury (ALI) or ARDS",
+    "intervention": "a PEEP strategy based on respiratory mechanics to minimize lung stress",
+    "comparison": "a conventional low-PEEP strategy",
+    "outcome": "the number of ventilator-free days at day 28"
+  },
+  "pico_question": "In adult patients with acute lung injury (ALI) or ARDS (Population), does a PEEP strategy based on respiratory mechanics to minimize lung stress (Intervention) compared to a conventional low-PEEP strategy (Comparison) increase the number of ventilator-free days at day 28 (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Recruitment (high PEEP)",
+      "detail": "a PEEP strategy based on respiratory mechanics to minimize lung stress",
+      "n": 385
+    },
+    {
+      "id": "b",
+      "label": "Minimal distension (low PEEP)",
+      "detail": "a conventional low-PEEP strategy",
+      "n": 382
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In patients with ARDS, a multifaceted strategy aimed at maximizing alveolar recruitment and minimizing overdistention resulted in improved oxygenation and respiratory system compliance and a trend toward lower mortality, but it did not significantly reduce ventilator- free days.",
+    "bottom_line": "This was an important trial that, like ALVEOLI before it, failed to show a benefit for a routine high-PEEP strategy in a broad ARDS population. It provided further evidence that a \"one-size-fits-all\" approach to PEEP is not effective. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult patients with ARDS.",
+    "does_not_mean": [
+      "This trial does NOT mean that individualized PEEP setting is not important. It only suggests that this specific, complex method was not superior to a simpler approach in a heterogeneous population."
+    ],
+    "caveats": [
+      "The findings reinforce that while higher PEEP can improve physiological parameters like oxygenation, this does not automatically translate to improved patient-centered outcomes."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that a strategy of setting PEEP based on respiratory mechanics, as compared with a conventional low-PEEP strategy, did not significantly improve the number of ventilator-free days in patients with ALI or ARDS."
+  },
+  "outcomes": [
+    {
+      "name": "28-day mortality",
+      "role": "primary",
+      "a": {
+        "text": "107/385",
+        "events": 107,
+        "total": 385,
+        "pct": 27.8
+      },
+      "b": {
+        "text": "119/382",
+        "events": 119,
+        "total": 382,
+        "pct": 31.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.31",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.892,
+        "ci": [
+          0.716,
+          1.111
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, controlled design provided high-quality evidence. The use of a physiology-based intervention was a novel and important strength.",
+      "**Generalizability:** The inclusion of 37 diverse ICUs increases the applicability of the findings.",
+      "**Statistical Power:** The study was large and adequately powered for its primary outcome.",
+      "**Patient-Centered Outcomes:** The primary outcome of ventilator-free days is a robust and patient-centered composite outcome."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The measurement of a static pressure-volume curve is a complex procedure that is not available or routinely performed in all ICUs, which limits the generalizability of the intervention.",
+      "**Other:** The mortality rate in the control group was relatively high, and the separation in PEEP between the two groups was modest in the later days of the trial."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The ARDSNet ARMA trial (2000) had established low tidal volume ventilation as the standard of care. However, the optimal way to set positive end-expiratory pressure (PEEP) remained highly controversial. The ALVEOLI trial (2004) had shown no benefit of a protocolized high-PEEP over a low-PEEP strategy.\n- **Knowledge Gap:** It was unknown if a more individualized, physiology-based strategy for setting PEEP—specifically, one guided by measuring respiratory mechanics to estimate and limit lung stress—would be superior to the simple PEEP/FiO2 tables used in previous trials.\n- **Proposed Hypothesis:** The authors hypothesized that a PEEP strategy guided by respiratory mechanics would be superior to a conventional low-PEEP strategy in increasing the number of ventilator-free days."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, open-label, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 37 intensive care units (ICUs) in France.\n- **Trial Period:** Enrollment ran from October 2004 to August 2006.\n- Population:\n  - **Inclusion Criteria:** Adult patients intubated and ventilated for <48 hours with ALI or ARDS (PaO2:FiO2 ratio ≤ 300).\n  - **Exclusion Criteria:** Included contraindications to high airway pressures (e.g., high intracranial pressure) and severe chronic respiratory disease.\n- **Intervention:** An \"experimental\" strategy. PEEP was set based on a full static pressure-volume curve of the respiratory system, with the goal of setting PEEP just above the lower inflection point to keep the lung open while keeping the plateau pressure below 30 cm H2O.\n- **Control:** A \"minimal PEEP\" or \"control\" strategy, where clinicians used the ARDSNet low PEEP/FiO2 table to set PEEP.\n- **Management Common to Both Groups:** All patients were managed with a low tidal volume ventilation strategy (6 ml/kg PBW).\n- **Power and Sample Size:** The authors calculated that a sample size of 750 patients would provide 80% power to detect a 2.5-day difference in ventilator-free days. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** The number of ventilator-free days at day 28.\n  - **Secondary Outcomes:** Included 28-day and 90-day mortality, organ-failure-free days, and the incidence of barotrauma."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a Wilcoxon rank-sum test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the median number of ventilator-free days between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the median values for the primary outcome and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.19 for the primary outcome is higher than the 0.05 threshold, indicating that the result was not statistically significant and likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** In a post-hoc analysis of the subgroup of patients with the most severe ARDS (PaO2:FiO2 < 150), the experimental strategy was associated with a significant reduction in mortality. This finding is hypothesis-generating only."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, controlled design provided high-quality evidence. The use of a physiology-based intervention was a novel and important strength.\n- **Generalizability:** The inclusion of 37 diverse ICUs increases the applicability of the findings.\n- **Statistical Power:** The study was large and adequately powered for its primary outcome.\n- **Patient-Centered Outcomes:** The primary outcome of ventilator-free days is a robust and patient-centered composite outcome."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The measurement of a static pressure-volume curve is a complex procedure that is not available or routinely performed in all ICUs, which limits the generalizability of the intervention.\n- **Other:** The mortality rate in the control group was relatively high, and the separation in PEEP between the two groups was modest in the later days of the trial."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that a strategy of setting PEEP based on respiratory mechanics, as compared with a conventional low-PEEP strategy, did not significantly improve the number of ventilator-free days in patients with ALI or ARDS."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was an important trial that, like ALVEOLI before it, failed to show a benefit for a routine high-PEEP strategy in a broad ARDS population. It provided further evidence that a \"one-size-fits-all\" approach to PEEP is not effective.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult patients with ARDS.\n  - **Actionable Intervention:** The results do not support the routine use of this complex, physiology-based PEEP titration strategy for all patients with ARDS.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that individualized PEEP setting is not important. It only suggests that this specific, complex method was not superior to a simpler approach in a heterogeneous population.\n- **Implementation Caveats:** The findings reinforce that while higher PEEP can improve physiological parameters like oxygenation, this does not automatically translate to improved patient-centered outcomes."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The ExPress trial (2008) was a direct follow-up to the neutral ALVEOLI trial (2004), testing a more sophisticated, individualized method for setting higher PEEP.\n- **Influence on Subsequent Research:** The neutral findings of this trial, along with ALVEOLI, were a major factor in the design of the subsequent ART trial (2017), which tested an even more aggressive recruitment and PEEP titration strategy and ultimately found harm. These trials collectively shifted the focus of research towards other parameters, like driving pressure, to guide ventilation."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The key unresolved question is how to best individualize PEEP for each patient to maximize benefit and minimize harm.\n- **Future Directions:** Subsequent research has focused on more advanced physiological parameters, such as driving pressure and lung recruitability, to guide PEEP titration in ARDS."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, attempting to refine a fundamental aspect of ARDS management.\n- **Methods:** The multicenter RCT design was appropriate. The main methodological weakness is the open-label design. The intervention, while physiologically sound, was complex and may have been difficult to perform consistently across all centers.\n- **Results:** The study reported a clear neutral finding for its primary outcome. The improvement in physiological variables without a corresponding improvement in patient-centered outcomes is a key finding. The post-hoc subgroup finding of a mortality benefit in severe ARDS is interesting but must be interpreted with extreme caution.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The trial provides strong evidence that this complex PEEP-setting strategy is not superior to a simpler approach for the general ARDS population."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+  },
+  "status": "reviewed"
+}

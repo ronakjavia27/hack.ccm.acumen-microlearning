@@ -1,0 +1,485 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "reverse",
+  "acronym": "REVERSE",
+  "title": "Terlipressin Plus Albumin for Hepatorenal Syndrome Type 1",
+  "year": 2016,
+  "citation": {
+    "text": "Boyer TD, Sanyal AJ, Wong F, Frederick RT, Lake JR, O'Leary JG, et al. Terlipressin plus albumin is more effective than albumin alone in improving renal function in patients with cirrhosis and hepatorenal syndrome type 1. Gastroenterology. 2016;150(7):1579-1589",
+    "journal": "Gastroenterology",
+    "first_author": "",
+    "doi": "10.1053/j.gastro.2016.02.026",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Hepatology",
+    "subtopic": "Cirrhosis",
+    "tags": [
+      "terlipressin",
+      "hepatorenal syndrome",
+      "HRS-1",
+      "cirrhosis",
+      "vasoconstrictor",
+      "albumin",
+      "renal function"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Liver"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Liver/REVERSE"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, phase 3",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 196,
+    "evidence_level": "High-quality RCT",
+    "setting": "52 sites in North America.",
+    "follow_up": "Up to 90 days post-randomisation (including 30-, 60-, and 90-day follow-up)."
+  },
+  "pico": {
+    "population": "Adults with cirrhosis, ascites, and HRS-1 (SCr ≥2.5 mg/dL) not improving after diuretic withdrawal and albumin",
+    "intervention": "Terlipressin IV bolus 1 mg q6h (escalated to 2 mg q6h if SCr decrease <30% by day 4) plus albumin 20-40 g/day",
+    "comparison": "Placebo IV bolus q6h plus albumin 20-40 g/day",
+    "outcome": "Confirmed HRS reversal (two SCr ≤1.5 mg/dL ≥40 hours apart on treatment, no RRT/transplant)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Terlipressin",
+      "detail": "Terlipressin IV bolus 1 mg q6h (escalated to 2 mg q6h if SCr decrease <30% by day 4) plus albumin 20-40 g/day",
+      "n": 97
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo IV bolus q6h plus albumin 20-40 g/day",
+      "n": 99
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Terlipressin improved renal physiology but did not significantly increase confirmed HRS reversal or survival, and increased treatment-related harms.",
+    "bottom_line": "Terlipressin improves renal physiology in HRS-1 but does not significantly increase confirmed HRS reversal or survival, and increases treatment-related harms; its use requires careful patient selection and ICU-level monitoring.",
+    "applies_to": "Stable patients with advanced HRS-1 (SCr ≥2.5 mg/dL) in transplant-centre settings, without shock, sepsis, or recent vasoactive use.",
+    "does_not_mean": [
+      "Terlipressin is ineffective; it has clear physiological effects but the trial was underpowered for the stringent primary endpoint and may have been biased by albumin imbalance."
+    ],
+    "caveats": [
+      "Requires ICU monitoring for ischaemic complications",
+      "Albumin co-administration should be standardised",
+      "Not studied in earlier HRS-AKI or continuous infusion regimens",
+      "Avoid in patients with MAP <70 mmHg, sepsis, or untreated infection"
+    ],
+    "takeaway": "Terlipressin improves renal physiology in HRS-1 but does not significantly increase confirmed reversal or survival, and requires careful patient selection due to increased ischaemic risks.",
+    "authors_conclusion": "REVERSE provides high-quality evidence that terlipressin produces consistent haemodynamic and renal function improvements (MAP +5.3 vs −0.5 mmHg; SCr change −1.1 vs −0.6 mg/dL), but did not demonstrate a statistically significant increase in confirmed HRS reversal or any survival advantage. The safety signal (higher treatment-related serious adverse events and discontinuations) reinforces that terlipressin should be delivered with ICU-level monitoring and careful selection, rather than as a “low-risk” ward intervention."
+  },
+  "outcomes": [
+    {
+      "name": "Confirmed HRS reversal (CHRSR)",
+      "role": "primary",
+      "a": {
+        "events": 19,
+        "total": 97,
+        "text": "19/97 (19.6%)",
+        "pct": 19.6
+      },
+      "b": {
+        "events": 13,
+        "total": 99,
+        "text": "13/99 (13.1%)",
+        "pct": 13.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.22",
+        "text": ""
+      },
+      "note": "Primary endpoint; required 2 SCr ≤1.5 mg/dL ≥40 hours apart on treatment, no RRT/transplant.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.492,
+        "ci": [
+          0.781,
+          2.85
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "HRS reversal (≥1 SCr ≤1.5 mg/dL)",
+      "role": "secondary",
+      "a": {
+        "events": 23,
+        "total": 97,
+        "text": "23/97 (23.7%)",
+        "pct": 23.7
+      },
+      "b": {
+        "events": 15,
+        "total": 99,
+        "text": "15/99 (15.2%)",
+        "pct": 15.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.13",
+        "text": ""
+      },
+      "note": "Less stringent than CHRSR.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.565,
+        "ci": [
+          0.87,
+          2.815
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Change in SCr from baseline to end of treatment",
+      "role": "secondary",
+      "a": {
+        "text": "-1.1 mg/dL"
+      },
+      "b": {
+        "text": "-0.6 mg/dL"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Renal function improved more with terlipressin.",
+      "plot": null
+    },
+    {
+      "name": "Estimated creatinine clearance at end of treatment (Cockcroft-Gault)",
+      "role": "secondary",
+      "a": {
+        "text": "LS mean (SEM) 23.0 (1.49) mL/min"
+      },
+      "b": {
+        "text": "LS mean (SEM) 14.4 (1.36) mL/min"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.0001",
+        "text": ""
+      },
+      "note": "Supports physiological effect on renal perfusion/function.",
+      "plot": null
+    },
+    {
+      "name": "Change in MAP from baseline to end of treatment",
+      "role": "secondary",
+      "a": {
+        "text": "+5.3 mmHg"
+      },
+      "b": {
+        "text": "-0.5 mmHg"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.01",
+        "text": ""
+      },
+      "note": "Haemodynamic response aligned with vasoconstrictor mechanism.",
+      "plot": null
+    },
+    {
+      "name": "90-day survival (Kaplan-Meier probability)",
+      "role": "secondary",
+      "a": {
+        "text": "0.577"
+      },
+      "b": {
+        "text": "0.537"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.61 (log-rank)",
+        "text": ""
+      },
+      "note": "No evidence of survival benefit.",
+      "plot": null
+    },
+    {
+      "name": "90-day transplant-free survival (Kaplan-Meier probability)",
+      "role": "secondary",
+      "a": {
+        "text": "0.308"
+      },
+      "b": {
+        "text": "0.248"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.56 (log-rank)",
+        "text": ""
+      },
+      "note": "Median transplant-free survival: 23.8 vs 20.7 days.",
+      "plot": null
+    },
+    {
+      "name": "Treatment withdrawal owing to adverse events (safety population)",
+      "role": "safety",
+      "a": {
+        "events": 19,
+        "total": 93,
+        "text": "19/93 (20.4%)",
+        "pct": 20.4
+      },
+      "b": {
+        "events": 6,
+        "total": 95,
+        "text": "6/95 (6.3%)",
+        "pct": 6.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Higher discontinuation burden with terlipressin.",
+      "plot": {
+        "measure": "RR",
+        "value": 3.235,
+        "ci": [
+          1.352,
+          7.738
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Treatment-related serious adverse events (safety population)",
+      "role": "safety",
+      "a": {
+        "events": 14,
+        "total": 93,
+        "text": "14/93 (15.1%)",
+        "pct": 15.1
+      },
+      "b": {
+        "events": 2,
+        "total": 95,
+        "text": "2/95 (2.1%)",
+        "pct": 2.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Safety signal relevant to ICU monitoring/selection.",
+      "plot": {
+        "measure": "RR",
+        "value": 7.151,
+        "ci": [
+          1.671,
+          30.599
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ischaemic adverse events leading to discontinuation (safety population)",
+      "role": "safety",
+      "a": {
+        "events": 7,
+        "total": 93,
+        "text": "7/93 (7.5%)",
+        "pct": 7.5
+      },
+      "b": {
+        "events": 1,
+        "total": 95,
+        "text": "1/95 (1.1%)",
+        "pct": 1.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "None were fatal; all resolved after discontinuation per trial report.",
+      "plot": {
+        "measure": "RR",
+        "value": 7.151,
+        "ci": [
+          0.897,
+          56.992
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Treatment-related adverse events (any)",
+      "role": "safety",
+      "a": {
+        "text": "66.7%"
+      },
+      "b": {
+        "text": "40.0%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "From summary; not in primary table.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "REVERSE provides high-quality evidence that terlipressin produces consistent haemodynamic and renal function improvements but did not demonstrate a statistically significant increase in confirmed HRS reversal or any survival advantage, with a notable safety signal.",
+    "internal_validity": "Moderate to strong internal validity for measuring the physiological effect of terlipressin (blinding, objective endpoints, good follow-up), but the trial’s ability to detect a clinically meaningful effect on confirmed reversal was limited by much lower-than-expected event rates and non-standardised albumin exposure.",
+    "external_validity": "Generalisability is moderate for stable, carefully selected patients with advanced HRS managed in transplant-centre systems, but limited for broader ICU populations (sepsis, shock, mixed AKI) and for earlier-stage HRS-AKI.",
+    "strengths": [
+      "Randomised, double-blind, placebo-controlled design across 52 North American sites.",
+      "Stringent, objective primary endpoint intended to reflect durable renal recovery (confirmed reversal).",
+      "Excellent follow-up completion through 90 days with minimal loss to follow-up.",
+      "Protocolised dose escalation and discontinuation criteria reduced clinician-driven treatment variation."
+    ],
+    "limitations": [
+      "Primary endpoint not met; observed event rates were far lower than assumed in the power calculation, increasing risk of type II error.",
+      "Albumin use was recommended but not standardised; total albumin exposure was numerically higher in the placebo group (246.2 g vs 185.9 g), potentially diluting treatment separation.",
+      "Old HRS-1 definition (SCr ≥2.5 mg/dL) preferentially enrolled late-stage disease, where reversibility may be less likely.",
+      "Terlipressin increased treatment-related adverse events and discontinuations, including ischaemic events (7.5% vs 1.1% leading to discontinuation)."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CONFIRM",
+        "relation": "CONFIRM was a subsequent phase 3 trial evaluating terlipressin plus albumin for HRS-1, which demonstrated a significant increase in HRS reversal but also higher respiratory failure; it is central to modern evidence synthesis.",
+        "id": "confirm"
+      }
+    ],
+    "unresolved": [
+      "Optimal terlipressin dosing (bolus vs continuous infusion) and timing (early HRS-AKI vs late HRS-1) remain uncertain.",
+      "The role of standardised albumin co-administration to maximise benefit and minimise harm needs further study.",
+      "Long-term outcomes beyond 90 days, including transplant-free survival and need for RRT, require evaluation in larger trials."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=196",
+      "Confirmed HRS reversal: 19.6% vs 13.1% (P=0.22)",
+      "SCr change: -1.1 vs -0.6 mg/dL (P<0.001)",
+      "90-day survival: 57.7% vs 53.7% (P=0.61)",
+      "Ischaemic AEs leading to discontinuation: 7.5% vs 1.1%"
+    ],
+    "takeaway": "Terlipressin improves renal physiology in HRS-1 but does not significantly increase confirmed reversal or survival, and requires careful patient selection due to increased ischaemic risks."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** HRS-1 represents rapidly progressive functional renal failure in advanced cirrhosis and ascites, with very high short-term mortality and frequent need for transplantation. Pathophysiology: splanchnic vasodilatation, effective arterial hypovolaemia, renal vasoconstriction. Terlipressin was widely used outside North America; prior RCTs and meta-analyses suggested improved renal function and HRS reversal, but evidence base heterogeneous.\n\n**Gap.** Regulatory approval in US/Canada lacking; need for large, rigorously blinded trial using stringent confirmed reversal endpoint.\n\n**Hypothesis.** Terlipressin would increase confirmed HRS reversal beyond albumin alone without unacceptable harms."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre (50 US, 2 Canadian centres), double-blind, placebo-controlled, phase 3 trial; October 2010 to February 2013.\n\n**Setting:** 52 sites in North America.\n\n**Inclusion**\n- Adults (≥18 years) with cirrhosis and ascites\n- HRS-1 by 2007 ICA criteria: doubling of SCr to ≥2.5 mg/dL within 2 weeks, no sustained improvement (<20% decrease in SCr) despite diuretic withdrawal and albumin\n\n**Exclusion**\n- SCr >7 mg/dL\n- MAP <70 mmHg with hypoperfusion\n- Sepsis\n- Untreated infection\n- Recent (<48 h) use of vasoactive agents (octreotide, midodrine, vasopressin, dopamine, other vasoconstrictors)\n- Intrinsic renal disease/structural kidney injury\n\n**Intervention:** Terlipressin 1 mg IV bolus over 2 min q6h (4 mg/day); escalated to 2 mg IV q6h if SCr decreased by <30% by day 4. Albumin co-therapy recommended 20-40 g/day. Continued until confirmed reversal, treatment failure, liver transplantation, RRT, or up to 14 days.\n\n**Comparison:** Placebo matching IV bolus q6h; albumin co-therapy same recommendation. RRT and transplantation permitted.\n\n**Blinding:** Double-blind (participants, clinicians, assessors); matching placebo dosing schedule; objective creatinine-based primary endpoint.\n\n**Sample size & power:** Power calculation: absolute increase in confirmed HRS reversal from 34% (placebo) to 48% (terlipressin) with 80% power at two-sided α=0.05, requiring 180 patients; enrolment continued until ≥30 confirmed reversal events accrued, resulting in 196 randomised.\n\n**Primary outcome:** Confirmed HRS reversal (CHRSR): two SCr values ≤1.5 mg/dL ≥40 hours apart while on treatment (within 24 hours of last dose) and no intervening RRT or liver transplant.\n\n**Secondary outcomes**\n- HRS reversal (≥1 SCr ≤1.5 mg/dL)\n- Change in SCr from baseline to end of treatment\n- Estimated creatinine clearance at end of treatment (Cockcroft-Gault)\n- Change in MAP from baseline to end of treatment\n- 90-day survival\n- 90-day transplant-free survival\n- Treatment withdrawal owing to adverse events\n- Treatment-related serious adverse events\n- Ischaemic adverse events leading to discontinuation\n\n**Follow-up:** Up to 90 days post-randomisation (including 30-, 60-, and 90-day follow-up)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary endpoint (confirmed HRS reversal) not met: 19.6% vs 13.1% (P=0.22).\n- Terlipressin improved renal physiology: SCr change -1.1 vs -0.6 mg/dL (P<0.001), creatinine clearance 23.0 vs 14.4 mL/min (P<0.0001), MAP +5.3 vs -0.5 mmHg (P<0.01).\n- No survival benefit: 90-day survival 57.7% vs 53.7% (P=0.61).\n- Higher treatment-related harms: serious AEs 15.1% vs 2.1%, discontinuation due to AEs 20.4% vs 6.3%, ischaemic events leading to discontinuation 7.5% vs 1.1%."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Recent large-volume paracentesis | 32.4% | 8.3% |  |  |  | 0.04 | Hypothesis-generating; not adjusted for multiplicity. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Treatment-related AEs: 66.7% vs 40.0%\n- Treatment withdrawal owing to AEs: 20.4% vs 6.3%\n- Treatment-related serious AEs: 15.1% vs 2.1%\n- Ischaemic AEs leading to discontinuation: 7.5% vs 1.1%"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation and allocation:** Central randomisation with stratification (qualifying SCr <3.6 vs ≥3.6 mg/dL; alcoholic hepatitis yes/no); concealment supported by identical placebo dosing schedule.\n- **Drop out/exclusions:** 196 randomised; 4/97 (terlipressin) and 4/99 (placebo) did not receive study drug; loss to follow-up at 90 days was minimal (0 vs 1), with withdrawal of consent 1 vs 1.\n- **Performance/detection bias:** Double-blind design; primary endpoint based on objective laboratory values; however, clinician-driven outcomes (RRT initiation, timing of transplant) can still introduce variability.\n- **Protocol adherence:** Mean duration of study drug 5.6 ± 3.9 days (terlipressin) vs 6.2 ± 4.1 days (placebo); dose escalation to 2 mg q6h occurred in 23/93 (24.7%) vs 23/95 (24.2%); dose interruptions 17.2% vs 21.1%.\n- **Baseline characteristics:** Broadly balanced for illness severity (MELD 33.5 ± 5.8 vs 32.6 ± 5.4; baseline SCr 3.6 ± 0.9 vs 3.7 ± 1.0 mg/dL; CLIF-SOFA 11.3 ± 2.2 vs 11.3 ± 2.0; MAP 76.2 ± 11.5 vs 75.3 ± 11.4 mmHg); notable imbalance in sex (female 46.4% vs 32.3%; P=0.04).\n- **Heterogeneity:** Multicentre design across 52 sites with mixed cirrhosis aetiologies increases clinical heterogeneity; stratification addressed two key prognostic variables but cannot fully mitigate site-level differences in supportive care and thresholds for RRT.\n- **Timing:** Eligibility required failure to improve after diuretic withdrawal/albumin and meeting HRS-1 criteria (SCr ≥2.5 mg/dL), which likely selected for later-stage renal dysfunction where reversibility is reduced.\n- **Dose:** Bolus terlipressin regimen (4–8 mg/day) aligns with common clinical use at the time; continuous infusion strategies (used in later practice) were not evaluated.\n- **Separation of the variable of interest:** Haemodynamic separation was evident (MAP change +5.3 vs −0.5 mmHg; P<0.01); albumin exposure was not fully standardised and differed numerically (concomitant albumin use 87.6% vs 86.9%; mean total albumin 185.9 g vs 246.2 g; mean duration 3.9 vs 5.1 days).\n- **Outcome assessment:** CHRSR was stringent (two qualifying creatinine values ≥40 hours apart) and clinically defensible, but reduced the observed event rate versus assumptions used in the power calculation.\n- **Statistical rigour:** Primary analysis was intention-to-treat; the observed CHRSR rate was substantially lower than assumed, increasing the risk of a false-negative result for the primary endpoint despite achieving the pre-specified minimum event count.\n\n**Verdict:** Moderate to strong internal validity for measuring the physiological effect of terlipressin (blinding, objective endpoints, good follow-up), but the trial’s ability to detect a clinically meaningful effect on confirmed reversal was limited by much lower-than-expected event rates and non-standardised albumin exposure."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** The enrolled cohort reflects very advanced cirrhosis with severe renal dysfunction (baseline SCr ~3.6–3.7 mg/dL; MELD ~33), managed at largely transplant-capable North American centres.\n- **Important exclusions:** Patients with MAP <70 mmHg with hypoperfusion, sepsis/untreated infection, recent vasoactive exposure, or suspected intrinsic renal disease were excluded, limiting applicability to common ICU phenotypes (shock, sepsis-associated AKI, mixed aetiology renal injury).\n- **Generalisability to contemporary HRS definitions:** HRS-1 criteria used a high creatinine threshold (≥2.5 mg/dL); contemporary practice increasingly targets earlier HRS-AKI, where responsiveness and harm profile may differ.\n- **Co-interventions:** Albumin dosing was recommended rather than tightly protocolised; real-world systems with different albumin availability or prescribing culture may observe different net effects.\n\n**Verdict:** Generalisability is moderate for stable, carefully selected patients with advanced HRS managed in transplant-centre systems, but limited for broader ICU populations (sepsis, shock, mixed AKI) and for earlier-stage HRS-AKI."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised, double-blind, placebo-controlled design across 52 North American sites.\n- Stringent, objective primary endpoint intended to reflect durable renal recovery (confirmed reversal).\n- Excellent follow-up completion through 90 days with minimal loss to follow-up.\n- Protocolised dose escalation and discontinuation criteria reduced clinician-driven treatment variation.\n\n**Limitations**\n- Primary endpoint not met; observed event rates were far lower than assumed in the power calculation, increasing risk of type II error.\n- Albumin use was recommended but not standardised; total albumin exposure was numerically higher in the placebo group (246.2 g vs 185.9 g), potentially diluting treatment separation.\n- Old HRS-1 definition (SCr ≥2.5 mg/dL) preferentially enrolled late-stage disease, where reversibility may be less likely.\n- Terlipressin increased treatment-related adverse events and discontinuations, including ischaemic events (7.5% vs 1.1% leading to discontinuation)."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "REVERSE provides high-quality evidence that terlipressin produces consistent haemodynamic and renal function improvements (MAP +5.3 vs −0.5 mmHg; SCr change −1.1 vs −0.6 mg/dL), but did not demonstrate a statistically significant increase in confirmed HRS reversal or any survival advantage. The safety signal (higher treatment-related serious adverse events and discontinuations) reinforces that terlipressin should be delivered with ICU-level monitoring and careful selection, rather than as a “low-risk” ward intervention."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Endpoint choice and power assumptions:** The stringent “confirmed reversal” endpoint reduced transient-response misclassification but substantially lowered observed event rates versus design assumptions, raising the likelihood of a false-negative primary result.\n- **Co-intervention imbalance:** Total albumin exposure and duration were higher in the placebo group (246.2 g over 5.1 days vs 185.9 g over 3.9 days), complicating interpretation of an add-on vasoconstrictor effect and potentially biasing towards the null.\n- **Safety–efficacy trade-off:** Treatment-related adverse events (66.7% vs 40.0%) and treatment withdrawal owing to adverse events (20.4% vs 6.3%) were higher with terlipressin; ischaemic events leading to discontinuation occurred in 7.5% vs 1.1%.\n- **Effect modification signals (hypothesis-generating):** CHRSR appeared higher with terlipressin among those with recent large-volume paracentesis (32.4% vs 8.3%; P=0.04), while subgroup estimates were otherwise imprecise; these findings were not adjusted for multiplicity and should not be over-interpreted.\n- **Subsequent RCT evidence:** The later CONFIRM trial evaluated terlipressin plus albumin in a similar disease space and is central to modern evidence synthesis and guideline recommendations.\n- **Guideline evolution:** Post-REVERSE guidance and consensus statements incorporate terlipressin within broader AKI/HRS frameworks (including earlier recognition and structured escalation), with increasing emphasis on patient selection and monitoring for complications."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal terlipressin dosing (bolus vs continuous infusion) and timing (early HRS-AKI vs late HRS-1) remain uncertain.\n- The role of standardised albumin co-administration to maximise benefit and minimise harm needs further study.\n- Long-term outcomes beyond 90 days, including transplant-free survival and need for RRT, require evaluation in larger trials."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "26896734",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

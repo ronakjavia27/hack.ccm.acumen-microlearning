@@ -1,0 +1,218 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "andromeda-shock",
+  "acronym": "ANDROMEDA-SHOCK",
+  "title": "Effect of a Resuscitation Strategy Targeting Peripheral Perfusion Status vs Serum Lactate Levels on 28-Day Mortality Among Patients With Septic Shock: The ANDROMEDA-SHOCK Randomized Clinical Trial",
+  "year": 2019,
+  "citation": {
+    "text": "Hernández G, Ospina-Tascón GA, Damiani LP, et al. Effect of a Resuscitation Strategy Targeting Peripheral Perfusion Status vs Serum Lactate Levels on 28-Day Mortality Among Patients With Septic Shock: The ANDROMEDA- SHOCK Randomized Clinical Trial. JAMA. 2019;321(7):654–664. DOI: 10.1001/jama.2019.0071",
+    "journal": "The Journal of the American Medical Association (JAMA)",
+    "first_author": "Glenn Hernández, M.D., Ph.D.",
+    "doi": "10.1001/jama.2019.0071",
+    "registration": "",
+    "funding": "Unrestricted grants from the Pontificia Universidad Católica de Chile and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Resuscitation & Hemodynamic Targets",
+    "tags": [
+      "Septic Shock",
+      "Resuscitation",
+      "Capillary Refill Time",
+      "Lactate",
+      "Perfusion",
+      "Randomized"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Resuscitation & Hemodynamic Targets"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "andromeda-shock",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre"
+    ],
+    "n": 422,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with early septic shock",
+    "intervention": "a resuscitation strategy targeting normalization of capillary refill time (CRT)",
+    "comparison": "a strategy targeting normalization of serum lactate levels",
+    "outcome": "28-day all-cause mortality"
+  },
+  "pico_question": "In adult patients with early septic shock (Population), does a resuscitation strategy targeting normalization of capillary refill time (CRT) (Intervention) compared to a strategy targeting normalization of serum lactate levels (Comparison) reduce 28-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "CRT-targeted",
+      "detail": "a resuscitation strategy targeting normalization of capillary refill time (CRT)",
+      "n": 212
+    },
+    {
+      "id": "b",
+      "label": "Lactate-targeted",
+      "detail": "a strategy targeting normalization of serum lactate levels",
+      "n": 212
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among patients with septic shock, a resuscitation strategy targeting normalization of capillary refill time, compared with a strategy targeting normalization of serum lactate levels, did not reduce 28-day mortality.",
+    "bottom_line": "This trial provided strong evidence that a resuscitation strategy guided by a simple, non-invasive clinical sign (CRT) is a safe and reasonable alternative to a lactate-guided strategy, and may be associated with less fluid administration and faster organ function recovery. - Specific Recommendations:",
+    "applies_to": "For adult patients in the early hours of septic shock resuscitation.",
+    "does_not_mean": [
+      "This trial does NOT mean that lactate should be ignored. It remains an essential marker for diagnosis and prognostication in sepsis."
+    ],
+    "caveats": [
+      "A CRT-guided strategy requires a standardized measurement technique and a structured algorithm for interventions, as was used in the trial."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "Among patients with septic shock, a resuscitation strategy targeting normalization of capillary refill time did not significantly reduce 28-day mortality as compared with a strategy targeting normalization of serum lactate levels."
+  },
+  "outcomes": [
+    {
+      "name": "28-day all-cause mortality",
+      "role": "primary",
+      "a": {
+        "text": "74/212",
+        "events": 74,
+        "total": 212,
+        "pct": 34.9
+      },
+      "b": {
+        "text": "92/212",
+        "events": 92,
+        "total": 212,
+        "pct": 43.4
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.75,
+        "ci": [
+          0.55,
+          1.02
+        ],
+        "p": "0.06",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.804,
+        "ci": [
+          0.633,
+          1.022
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, controlled design provided high-quality evidence on a novel resuscitation strategy.",
+      "**Generalizability:** The pragmatic design across 28 diverse ICUs increases the applicability of the findings.",
+      "**Statistical Power:** The study was adequately powered for its primary outcome.",
+      "**Patient-Centered Outcomes:** The primary outcome of 28-day mortality is a robust and patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The study was conducted in South America, and the results may not be fully generalizable to other healthcare systems. The resuscitation algorithm was complex and may be difficult to replicate without specific training.",
+      "**Other:** The trial was arguably underpowered to detect a smaller, but still clinically important, difference in mortality. The p-value of 0.06 is a major point of discussion."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The Surviving Sepsis Campaign guidelines recommended guiding resuscitation to normalize lactate in patients with elevated levels. However, lactate can be influenced by factors other than tissue hypoperfusion (e.g., liver dysfunction, epinephrine effect), and its clearance can be slow, potentially leading to unnecessary fluid administration. Capillary refill time (CRT) is a simple, readily available clinical sign of peripheral perfusion.\n- **Knowledge Gap:** It was unknown if a resuscitation strategy guided by a simple clinical sign of peripheral perfusion (CRT) could be a safe and effective alternative to a lactate-guided strategy, potentially leading to a more personalized and less aggressive resuscitation.\n- **Proposed Hypothesis:** The authors hypothesized that a resuscitation strategy targeting normalization of CRT would be superior to a lactate-guided strategy in reducing 28-day mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 28 intensive care units (ICUs) in 5 countries in South America.\n- **Trial Period:** Enrollment ran from March 2017 to March 2018.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) with septic shock diagnosed within 4 hours, who had an elevated lactate level (≥2 mmol/L) and required vasopressors after a fluid bolus.\n  - **Exclusion Criteria:** Included active bleeding and contraindications to any of the potential resuscitation interventions.\n- **Intervention:** A peripheral perfusion-targeted strategy. Every 30 minutes for 8 hours, clinicians assessed CRT. If abnormal (>3 seconds), they performed a fluid challenge, a vasopressor test, or an inotrope test according to a structured protocol.\n- **Control:** A lactate-targeted strategy. Every 2 hours for 8 hours, serum lactate was measured. If elevated, the goal was to decrease it by 20% every 2 hours, guided by the same structured interventions as the CRT group.\n- **Management Common to Both Groups:** Both groups were managed with an identical, protocolized algorithm of interventions (fluids, vasopressors, inotropes) to reach their respective targets.\n- **Power and Sample Size:** The authors calculated that a sample size of 422 patients would provide 80% power to detect a 15% absolute risk reduction in 28-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 28 days.\n  - **Secondary Outcomes:** Included 90-day mortality, organ dysfunction (SOFA score) at 72 hours, and total fluid and vasopressor doses during the 8-hour intervention period."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 424 patients were randomized (212 to the CRT group and 212 to the lactate group). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** There was no statistically significant difference in 28-day mortality. 74 of 212 patients (34.9%) in the CRT group died, compared with 92 of 212 patients (43.4%) in the lactate group (p=0.06).\n- **Secondary Outcomes:** Patients in the CRT-targeted group had a greater improvement in their SOFA scores at 72 hours and received less intravenous fluid during the 8-hour intervention period.\n- **Adverse Events:** There were no significant differences in adverse events between the groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** Hazard Ratio (HR) for death at 28 days: 0.75 (95% CI, 0.55 to 1.02; P-value: 0.06).\n- Interpretation of Key Statistic(s):\n  - **Hazard Ratio (HR):** § Formula: Conceptually, HR = (Hazard Rate in Intervention Group) / (Hazard Rate in Control Group). § Calculation: The paper reports the result as 0.75. § Clinical Meaning: The HR of 0.75 suggests a 25% lower risk of death at any given time point in the CRT group, but this result was not statistically significant.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 0.55 to 1.02. § Clinical Meaning: Since this range crosses the line of no effect (1.0), it confirms that the result is not statistically significant. The true effect could range from a 45% benefit to a 2% harm.\n  - **P-value:** The p-value of 0.06 is just above the 0.05 threshold, meaning the result did not meet the conventional criteria for statistical significance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = 43.4% - 34.9% = 8.5%. § Clinical Meaning: For every 100 patients treated with a CRT-guided strategy, there was a non-significant trend towards about 9 fewer deaths.\n- **Subgroup Analyses:** No significant differences were found in the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, controlled design provided high-quality evidence on a novel resuscitation strategy.\n- **Generalizability:** The pragmatic design across 28 diverse ICUs increases the applicability of the findings.\n- **Statistical Power:** The study was adequately powered for its primary outcome.\n- **Patient-Centered Outcomes:** The primary outcome of 28-day mortality is a robust and patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The study was conducted in South America, and the results may not be fully generalizable to other healthcare systems. The resuscitation algorithm was complex and may be difficult to replicate without specific training.\n- **Other:** The trial was arguably underpowered to detect a smaller, but still clinically important, difference in mortality. The p-value of 0.06 is a major point of discussion."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- Among patients with septic shock, a resuscitation strategy targeting normalization of capillary refill time did not significantly reduce 28-day mortality as compared with a strategy targeting normalization of serum lactate levels."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This trial provided strong evidence that a resuscitation strategy guided by a simple, non-invasive clinical sign (CRT) is a safe and reasonable alternative to a lactate-guided strategy, and may be associated with less fluid administration and faster organ function recovery.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients in the early hours of septic shock resuscitation.\n  - **Actionable Intervention:** A resuscitation strategy targeting normalization of CRT (<3 seconds) is a valid alternative to a lactate-clearance strategy.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that lactate should be ignored. It remains an essential marker for diagnosis and prognostication in sepsis.\n- **Implementation Caveats:** A CRT-guided strategy requires a standardized measurement technique and a structured algorithm for interventions, as was used in the trial."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The ANDROMEDA-SHOCK trial (2019) was the first large RCT to directly compare a clinical perfusion target to a biochemical target for resuscitation in septic shock.\n- **Influence on Subsequent Research:** The intriguing, near-significant result of this trial has spurred significant interest in peripheral perfusion-guided resuscitation and has led to the design of the ongoing ANDROMEDA-2 trial, which is larger and powered to detect a smaller difference in mortality."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The key unresolved question is whether the 8.5% absolute risk reduction in mortality seen in this trial was a real, albeit statistically non-significant, effect, or simply due to chance.\n- **Future Directions:** The ongoing ANDROMEDA-2 trial aims to provide a more definitive answer. Future research is also exploring the role of other peripheral perfusion markers."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant and innovative, testing a novel, non-invasive resuscitation strategy against the established standard of care.\n- **Methods:** The multicenter RCT design was appropriate. The main methodological weakness is the open-label design, which introduces a risk of performance bias. The use of a highly structured intervention algorithm in both arms is a strength.\n- **Results:** The study reported a non-significant difference in its primary outcome, but with a strong trend towards benefit in the CRT group (p=0.06). The secondary outcomes of faster organ function recovery and less fluid administration in the CRT group provide supportive evidence for a real physiological effect.\n- **Conclusions and Applicability:** The authors' conclusion is a fair and accurate reflection of the primary outcome data. The trial provides strong evidence that a CRT-guided strategy is at least as good as a lactate-guided strategy, and may be superior. The findings are highly applicable to most ICU settings, as CRT is a universally available assessment."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

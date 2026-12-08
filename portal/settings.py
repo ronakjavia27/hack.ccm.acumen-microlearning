@@ -32,59 +32,10 @@ By clicking "Proceed" below, you acknowledge that you understand this tool's edu
 
 # Data paths come from acumen_core/config.py (absolute, project-root based).
 from acumen_core.config import (  # noqa: E402,F401  (re-exported)
-    CONDENSED_TRIALS_DIR,
-    ESBICM_TRIALS_INDEX_FILE as ESBICM_INDEX_PATH,
     JSON_TRACKER_FILE,
     OUTPUT_DIR,
     PEARLS_JSON,
 )
-
-CREDITS_TEXT = """**Editor(s)**
-
-**Dr. Ankur Gupta**, MBBS, EDIC, FCCCM, AFIC, PGDID, FICM, PGDMLE
-Consultant Intensivist, Apollo Hospitals, Indore, INDIA
-Founder President, Educational Society of Bedside Intensive Care Medicine (ESBICM)
-
-**Dr. Pranay Bajpai**, MD (Medicine), FCCS, IDCC, MBA (HA)
-Assistant Professor, Department of Medicine
-MGM Medical College & M.Y. Group of Hospitals, Indore, INDIA
-Consultant, Critical Care & Respiratory Medicine, Apollo Hospitals, Indore
-
-**Co-Editor**
-
-**Dr. Sonal Kaushika**, MBBS, FCCCM, AFIC
-Associate Consultant, Critical Care
-Shalby Hospital, Ahmedabad, Gujarat, INDIA
-
-**A project by:**
-Academic Committee of ESBICM (ACE)
-
-**Contributors**
-
-**Dr. Nikhilesh Jain**, DNB (Med), MRCPI, IDCCM, FCCCM, PGDHM, FIECMO
-Director and Operational Head, Department of Critical Care Services
-Care CHL Hospital, Indore
-
-**Dr. Vivek Joshi**, DA, IDCCM, FCCCM, MBA (HA)
-Medical Superintendent and Head, Critical Care
-Shalby Hospital, Indore
-
-**Dr. Vivek Baxi**, MD, FCCCM, AFIC, PGCDM
-Head, Department of Critical Care Medicine
-Consultant Intensivist and Physician
-Shalby Hospitals (Naroda), Ahmedabad, Gujarat
-
-**Dr. Prerna Bedi Lakhotia**, MBBS, DNB (Anesthesia), IDCCM, FGID
-Consultant Intensivist
-Apollo Hospitals, Indore
-
-**Dr. Benjamin Baby Johnson**, MBBS, AFIC, PGDMLE
-Consultant, Critical Care & ICU In-charge
-Sankeshwar Mission Hospital
-
-**Dr. Abhi Paliwal**, MBBS, DNB (Family Medicine), AFIC
-Associate Consultant, Critical Care
-Apollo Hospitals, Indore"""
 
 TRIAL_DISCLAIMER_TEXT = """**Legal Disclaimer**
 

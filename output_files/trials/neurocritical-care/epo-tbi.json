@@ -1,0 +1,213 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "epo-tbi",
+  "acronym": "EPO-TBI",
+  "title": "Erythropoietin in Traumatic Brain Injury: A Double-Blind, Placebo-Controlled, Randomized Clinical Trial",
+  "year": 2015,
+  "citation": {
+    "text": "Robertson CS, Hannay HJ, Yamal JM, et al. Erythropoietin in Traumatic Brain Injury: A Double-Blind, Placebo-Controlled, Randomized Clinical Trial. Lancet. 2017;390(10095):645-654. DOI: 10.1016/S0140-6736(17)31441-3",
+    "journal": "The Lancet",
+    "first_author": "Claudia S. Robertson, M.D.",
+    "doi": "10.1016/s0140-6736(15)00386-4",
+    "registration": "",
+    "funding": "United States National Institute of Neurological Disorders and Stroke."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Traumatic Brain Injury (TBI)",
+    "tags": [
+      "Traumatic Brain Injury (TBI)",
+      "Erythropoietin (EPO)",
+      "Neuroprotection",
+      "Critical Care"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Traumatic Brain Injury (TBI)"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "epo-tbi",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 600,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with moderate or severe traumatic brain injury (TBI)",
+    "intervention": "early treatment with erythropoietin (EPO)",
+    "comparison": "placebo",
+    "outcome": "favorable neurologic outcome at 6 months"
+  },
+  "pico_question": "In adult patients with moderate or severe traumatic brain injury (TBI) (Population), does early treatment with erythropoietin (EPO) (Intervention) compared to placebo (Comparison) improve favorable neurologic outcome at 6 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Erythropoietin",
+      "detail": "early treatment with erythropoietin (EPO)",
+      "n": 308
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 298
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Treatment with erythropoietin for 7 days did not result in an improvement in neurological outcome at 6 months in patients with moderate or severe traumatic brain injury.",
+    "bottom_line": "This was a landmark \"negative\" trial that provided strong evidence to refute the promising hypothesis that EPO is a useful neuroprotective agent in TBI. It effectively ended the routine use of EPO for this indication. - Specific Recommendations:",
+    "applies_to": "For adult patients with moderate to severe traumatic brain injury.",
+    "does_not_mean": [
+      "This trial does NOT mean that EPO has no biological effect in the brain, only that this specific regimen did not translate to a clinical benefit in this population."
+    ],
+    "caveats": [
+      "The finding of increased DVT risk is a significant safety concern and reinforces the principle of \"first, do no harm.\""
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in patients with moderate or severe traumatic brain injury, treatment with erythropoietin did not improve neurologic outcomes at 6 months."
+  },
+  "outcomes": [
+    {
+      "name": "GOS-E 1–4 (poor outcome) at 6 months",
+      "role": "primary",
+      "a": {
+        "text": "134/302 (44%)",
+        "events": 134,
+        "total": 302,
+        "pct": 44.4
+      },
+      "b": {
+        "text": "132/294 (45%)",
+        "events": 132,
+        "total": 294,
+        "pct": 44.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.99,
+        "ci": [
+          0.83,
+          1.18
+        ],
+        "p": "0.90",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.988,
+        "ci": [
+          0.826,
+          1.182
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias and provided high-quality evidence.",
+      "**Generalizability:** The inclusion of patients from 7 different trauma centers increases the applicability of the findings.",
+      "**Statistical Power:** The study was adequately powered for its primary outcome.",
+      "**Patient-Centered Outcomes:** The primary outcome of 6-month functional status is a robust and highly relevant patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a low risk of bias.",
+      "**External Validity (Generalizability):** The findings are specific to the dose and duration of EPO used in this trial and may not apply to other regimens.",
+      "**Other:** The study found a significant signal of harm (increased DVT) in the intervention group without any evidence of benefit."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Traumatic brain injury is a leading cause of death and long-term disability. Erythropoietin (EPO), a hormone primarily known for stimulating red blood cell production, had shown neuroprotective properties in animal models of brain injury, suggesting it could reduce secondary brain injury after trauma.\n- **Knowledge Gap:** Despite the promising pre-clinical data, there was no high-quality evidence from a large randomized controlled trial to determine if EPO was an effective and safe neuroprotective agent in human TBI.\n- **Proposed Hypothesis:** The authors hypothesized that early administration of erythropoietin would be superior to placebo in improving neurologic outcomes at 6 months after moderate or severe TBI."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 7 university-affiliated trauma centers in the United States.\n- **Trial Period:** Enrollment ran from May 2006 to August 2011.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥16 years) with moderate or severe closed head injury (Glasgow Coma Scale score of 3 to 12) who could be treated within 6 hours of injury.\n  - **Exclusion Criteria:** Included penetrating head injury, pregnancy, and a high risk of thromboembolic events.\n- **Intervention:** Patients received intravenous erythropoietin once daily for up to 3 days.\n- **Control:** Patients received a matching intravenous placebo (0.9% saline).\n- **Management Common to Both Groups:** All patients were managed according to Brain Trauma Foundation guidelines for severe TBI.\n- **Power and Sample Size:** The authors calculated that a sample size of 600 patients would provide 80% power to detect a 12% absolute difference in the rate of favorable outcomes. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** Favorable neurologic outcome at 6 months, defined as a score of 5 to 8 on the Extended Glasgow Outcome Scale (GOSE), indicating lower moderate disability to good recovery.\n  - **Secondary Outcomes:** Included 6-month mortality and the incidence of deep vein thrombosis (DVT)."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of patients with a favorable outcome between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute rates of the primary outcome and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.98 for the primary outcome is much higher than the 0.05 threshold, indicating that the result was not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral for its primary outcome, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias and provided high-quality evidence.\n- **Generalizability:** The inclusion of patients from 7 different trauma centers increases the applicability of the findings.\n- **Statistical Power:** The study was adequately powered for its primary outcome.\n- **Patient-Centered Outcomes:** The primary outcome of 6-month functional status is a robust and highly relevant patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a low risk of bias.\n- **External Validity (Generalizability):** The findings are specific to the dose and duration of EPO used in this trial and may not apply to other regimens.\n- **Other:** The study found a significant signal of harm (increased DVT) in the intervention group without any evidence of benefit."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in patients with moderate or severe traumatic brain injury, treatment with erythropoietin did not improve neurologic outcomes at 6 months."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark \"negative\" trial that provided strong evidence to refute the promising hypothesis that EPO is a useful neuroprotective agent in TBI. It effectively ended the routine use of EPO for this indication.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with moderate to severe traumatic brain injury.\n  - **Actionable Intervention:** Do not administer erythropoietin with the expectation of improving neurologic outcomes.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that EPO has no biological effect in the brain, only that this specific regimen did not translate to a clinical benefit in this population.\n- **Implementation Caveats:** The finding of increased DVT risk is a significant safety concern and reinforces the principle of \"first, do no harm.\""
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The EPO-TBI trial (2017) was designed to definitively test a hypothesis that was generated from promising pre-clinical and smaller clinical studies.\n- **Influence on Subsequent Research:** The definitive neutral-to-harmful result of this trial was a major setback for the field of neuroprotection in TBI and has led to a more cautious approach in translating pre-clinical findings to large-scale human trials."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial definitively answered its primary question with a clear neutral result.\n- **Future Directions:** The failure of yet another promising neuroprotective agent has shifted the focus of TBI research towards other areas, such as advanced neuromonitoring, personalized physiological targets, and rehabilitation strategies."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a devastating condition with no effective neuroprotective treatments.\n- **Methods:** The multicenter, double-blind RCT design was of high quality and appropriate for minimizing bias. The patient population was well-defined, and the primary outcome was patient-centered.\n- **Results:** The study reported a clear neutral finding for its primary outcome, with virtually identical outcomes in both groups. The finding of increased harm (DVT) in the intervention group was a critical safety signal.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this trial means its findings are broadly applicable. This is a classic example of a high-quality \"negative\" trial that was profoundly practice-changing by providing strong evidence to stop the off-label use of a therapy and prevent potential harm."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "26452709",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  },
+  "status": "verified"
+}

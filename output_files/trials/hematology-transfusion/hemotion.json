@@ -1,0 +1,522 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "hemotion",
+  "acronym": "HEMOTION",
+  "title": "Liberal vs Restrictive Transfusion Strategy in Traumatic Brain Injury",
+  "year": 2024,
+  "citation": {
+    "text": "Turgeon AF, Lauzier F, Simard JF, et al. Transfusion Strategies in Traumatic Brain Injury. N Engl J Med. 2024;391:723-735",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2404360",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "Blood Product Transfusion",
+    "tags": [
+      "traumatic brain injury",
+      "transfusion threshold",
+      "anaemia",
+      "restrictive transfusion",
+      "liberal transfusion",
+      "GOSE",
+      "neurocritical care"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Haematology",
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/HEMOTION",
+      "Neuro/HEMOTION"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, pragmatic, parallel-group",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 742,
+    "evidence_level": "High-quality RCT",
+    "setting": "34 ICUs in 34 hospitals (Canada, United Kingdom, France, Brazil); enrolment period not reported.",
+    "follow_up": "6 months for the primary neurological outcome; in‑hospital and ICU outcomes captured during index admission."
+  },
+  "pico": {
+    "population": "Adults with moderate or severe blunt TBI admitted to ICU with anaemia (haemoglobin ≤10 g/dL).",
+    "intervention": "Restrictive transfusion strategy: transfuse red cells if haemoglobin ≤7 g/dL.",
+    "comparison": "Liberal transfusion strategy: transfuse if haemoglobin ≤10 g/dL.",
+    "outcome": "Unfavourable neurological outcome at 6 months (GOSE defined by sliding dichotomy)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Restrictive transfusion",
+      "detail": "Restrictive transfusion strategy: transfuse red cells if haemoglobin ≤7 g/dL.",
+      "n": 358
+    },
+    {
+      "id": "b",
+      "label": "Liberal transfusion",
+      "detail": "Liberal transfusion strategy: transfuse if haemoglobin ≤10 g/dL.",
+      "n": 364
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In 742 adults with moderate-severe TBI and anaemia, a restrictive transfusion trigger (7 g/dL) did not improve 6-month neurological outcome compared with a liberal trigger (10 g/dL), and the point estimate was compatible with harm.",
+    "bottom_line": "In adults with moderate–severe blunt TBI and anaemia, a restrictive transfusion trigger (7 g/dL) should not be routinely adopted to improve neurological recovery; the liberal trigger (10 g/dL) remains a reasonable default pending further evidence, while acknowledging increased blood exposure.",
+    "applies_to": "Stable ICU patients with moderate–severe blunt TBI and anaemia (Hb ≤10 g/dL) in high‑resource settings.",
+    "does_not_mean": [
+      "That liberal transfusion is proven superior; the primary outcome CI includes no difference, and liberal transfusion may increase ARDS and resource use."
+    ],
+    "caveats": [
+      "Consider individual patient factors (e.g., brain tissue oxygenation if monitored, ongoing bleeding).",
+      "In blood‑limited settings, a restrictive approach may be necessary but with recognition of potential harm."
+    ],
+    "takeaway": "In moderate–severe TBI with anaemia, a restrictive transfusion trigger (7 g/dL) did not improve neurological recovery and may be harmful; the liberal approach (10 g/dL) remains standard but with more transfusions.",
+    "authors_conclusion": "A restrictive transfusion trigger (7 g/dL) should not be assumed to be beneficial in ICU patients with moderate–severe TBI and anaemia; in this trial it did not improve 6‑month neurological outcome and the point estimate is compatible with harm. Liberal transfusion increased blood exposure substantially and may increase some complications such as ARDS, so the decision remains a balance of uncertain neurological benefit versus resource use and transfusion‑related harms."
+  },
+  "outcomes": [
+    {
+      "name": "Unfavourable neurological outcome at 6 months (GOSE sliding dichotomy)",
+      "role": "primary",
+      "a": {
+        "events": 263,
+        "total": 358,
+        "text": "263/358 (73.5%)",
+        "pct": 73.5
+      },
+      "b": {
+        "events": 249,
+        "total": 364,
+        "text": "249/364 (68.4%)",
+        "pct": 68.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 5.4,
+        "ci": [
+          -2.9,
+          13.7
+        ],
+        "p": "None",
+        "text": "Adjusted absolute difference (restrictive − liberal), percentage points 5.4 −2.9 to 13.7"
+      },
+      "note": "Primary endpoint. Denominators reflect available 6‑month GOSE.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.074,
+        "ci": [
+          0.978,
+          1.179
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Median haemoglobin during ICU stay",
+      "role": "secondary",
+      "a": {
+        "text": "8.8 g/dL"
+      },
+      "b": {
+        "text": "10.8 g/dL"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Achieved biological separation ~2.0 g/dL.",
+      "plot": null
+    },
+    {
+      "name": "Any red‑cell transfusion",
+      "role": "secondary",
+      "a": {
+        "events": 141,
+        "total": 367,
+        "text": "141/367 (38.4%)",
+        "pct": 38.4
+      },
+      "b": {
+        "events": 365,
+        "total": 369,
+        "text": "365/369 (98.9%)",
+        "pct": 98.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Protocolised triggers drove large exposure separation.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.388,
+        "ci": [
+          0.341,
+          0.442
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Red‑cell units transfused (total; median per patient)",
+      "role": "secondary",
+      "a": {
+        "text": "307; 0 (0–1)"
+      },
+      "b": {
+        "text": "1516; 3 (2–5)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Total units across group; median (Q1–Q3).",
+      "plot": null
+    },
+    {
+      "name": "Mortality in ICU",
+      "role": "secondary",
+      "a": {
+        "events": 56,
+        "total": 367,
+        "text": "56/367 (15.3%)",
+        "pct": 15.3
+      },
+      "b": {
+        "events": 63,
+        "total": 369,
+        "text": "63/369 (17.1%)",
+        "pct": 17.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.13,
+        "ci": [
+          0.82,
+          1.68
+        ],
+        "p": "None",
+        "text": "HR 1.13 0.82 to 1.68"
+      },
+      "note": "None",
+      "plot": {
+        "measure": "RR",
+        "value": 0.894,
+        "ci": [
+          0.643,
+          1.243
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 96,
+        "total": 367,
+        "text": "96/367 (26.3%)",
+        "pct": 26.2
+      },
+      "b": {
+        "events": 99,
+        "total": 369,
+        "text": "99/369 (26.8%)",
+        "pct": 26.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.01,
+        "ci": [
+          0.76,
+          1.35
+        ],
+        "p": "None",
+        "text": "HR 1.01 0.76 to 1.35"
+      },
+      "note": "None",
+      "plot": {
+        "measure": "RR",
+        "value": 0.975,
+        "ci": [
+          0.766,
+          1.24
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Functional Independence Measure (total) at 6 months",
+      "role": "secondary",
+      "a": {
+        "text": "115 (76–124)"
+      },
+      "b": {
+        "text": "119 (95–125)"
+      },
+      "effect": {
+        "measure": "Adjusted difference in m",
+        "value": 4.34,
+        "ci": [
+          -8.45,
+          22.8
+        ],
+        "p": "None",
+        "text": "Adjusted difference in medians (liberal − restrictive) 4.34 −8.45 to 22.80"
+      },
+      "note": "Median (Q1–Q3); higher scores indicate better function.",
+      "plot": null
+    },
+    {
+      "name": "EQ‑5D‑5L utility index at 6 months",
+      "role": "secondary",
+      "a": {
+        "text": "0.64 (0.16–0.81)"
+      },
+      "b": {
+        "text": "0.74 (0.43–0.85)"
+      },
+      "effect": {
+        "measure": "Adjusted difference in m",
+        "value": 0.06,
+        "ci": [
+          0.01,
+          0.1
+        ],
+        "p": "None",
+        "text": "Adjusted difference in medians (liberal − restrictive) 0.06 0.01 to 0.10"
+      },
+      "note": "Patient‑centred secondary outcome; multiplicity not corrected.",
+      "plot": null
+    },
+    {
+      "name": "Moderate‑to‑severe depressive symptoms at 6 months (PHQ‑9 ≥10)",
+      "role": "secondary",
+      "a": {
+        "events": 95,
+        "total": 222,
+        "text": "95/222 (42.8%)",
+        "pct": 42.8
+      },
+      "b": {
+        "events": 82,
+        "total": 227,
+        "text": "82/227 (36.1%)",
+        "pct": 36.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.85,
+        "ci": [
+          0.63,
+          1.17
+        ],
+        "p": "None",
+        "text": "RR 0.85 0.63 to 1.17"
+      },
+      "note": "Subset with available PHQ‑9.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.185,
+        "ci": [
+          0.941,
+          1.491
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Acute respiratory distress syndrome",
+      "role": "secondary",
+      "a": {
+        "events": 3,
+        "total": 367,
+        "text": "3/367 (0.8%)",
+        "pct": 0.8
+      },
+      "b": {
+        "events": 12,
+        "total": 369,
+        "text": "12/369 (3.3%)",
+        "pct": 3.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Numerically higher with liberal strategy.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.251,
+        "ci": [
+          0.072,
+          0.883
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Transfusion reactions (among transfused patients)",
+      "role": "secondary",
+      "a": {
+        "events": 1,
+        "total": 141,
+        "text": "1/141 (0.7%)",
+        "pct": 0.7
+      },
+      "b": {
+        "events": 6,
+        "total": 365,
+        "text": "6/365 (1.6%)",
+        "pct": 1.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Reported among patients receiving at least one transfusion.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.431,
+        "ci": [
+          0.052,
+          3.552
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "HEMOTION is a well‑conducted, large pragmatic trial with strong internal validity that provides credible evidence that a restrictive transfusion strategy (7 g/dL) does not improve neurological outcome and may be harmful in anaemic TBI patients, though the open‑label design and imprecision around secondary outcomes limit definitive conclusions.",
+    "internal_validity": "Internal validity is strong: concealed randomisation, high follow‑up, large exposure separation, and low patient‑level protocol violations, although open‑label delivery is a limitation.",
+    "external_validity": "Moderate‑to‑high generalisability for stable ICU adults with moderate–severe blunt TBI and anaemia; limited in active haemorrhage or blood‑restricted environments.",
+    "strengths": [
+      "Large pragmatic multicentre RCT",
+      "Clinically meaningful long‑term neurological endpoint (6‑month GOSE)",
+      "Major achieved biological/exposure separation (2 g/dL Hb difference, large transfusion exposure difference)",
+      "High completeness of primary outcome",
+      "Prespecified efficient ordinal sliding‑dichotomy analysis"
+    ],
+    "limitations": [
+      "Open‑label delivery (unblinded clinicians)",
+      "Event‑level protocol deviations occurred, though modest",
+      "Secondary patient‑centred outcomes raise multiplicity concerns",
+      "Results apply primarily to blunt moderate–severe TBI with anaemia; may not extend to penetrating TBI, other neurocritical populations, or bleeding trauma",
+      "No pre‑specified subgroup analyses reported to explore effect modification"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Does a liberal transfusion strategy truly improve neurological outcomes in TBI, and if so, what subpopulations benefit most?",
+      "What is the role of brain tissue oxygenation monitoring in guiding transfusion?",
+      "Are there long‑term cognitive and quality‑of‑life benefits beyond 6 months?",
+      "What is the optimal transfusion threshold for penetrating TBI, non‑blunt TBI, or mixed mechanisms?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=742",
+      "Primary outcome (unfavourable GOSE at 6 months): 73.5% restrictive vs 68.4% liberal; adjusted absolute difference +5.4% (95% CI −2.9 to +13.7)",
+      "Mortality at 6 months: 26.3% vs 26.8%; HR 1.01 (95% CI 0.76–1.35)",
+      "Transfusion: 38% vs 99% received any transfusion; median Hb 8.8 vs 10.8 g/dL"
+    ],
+    "takeaway": "In moderate–severe TBI with anaemia, a restrictive transfusion trigger (7 g/dL) did not improve neurological recovery and may be harmful; the liberal approach (10 g/dL) remains standard but with more transfusions."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Anaemia is common after moderate–severe TBI and may worsen secondary injury via reduced oxygen delivery. Transfusion can increase oxygen-carrying capacity but carries immunomodulation and other risks. Clinicians use widely varying thresholds; prior evidence consisted mainly of observational studies and small, heterogeneous trials, leaving optimal haemoglobin trigger uncertain.\n\n**Gap.** No large RCT had tested a restrictive vs liberal transfusion strategy specifically in TBI using long-term neurological outcome as the primary endpoint.\n\n**Hypothesis.** A restrictive transfusion strategy (trigger 7 g/dL) would improve 6‑month neurological outcome compared with a liberal strategy (10 g/dL)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicentre, randomised, controlled, open-label, parallel-group trial with blinded outcome assessment.\n\n**Setting:** 34 ICUs in 34 hospitals (Canada, United Kingdom, France, Brazil); enrolment period not reported.\n\n**Inclusion**\n- Adults (likely ≥18 years) with moderate or severe blunt TBI\n- Admitted to ICU\n- Anaemia (haemoglobin ≤10 g/dL) at a defined early post-injury time window\n\n**Exclusion**\n- Ongoing life-threatening bleeding\n- Transfusion refusal\n- Other conditions where protocolised thresholds were inappropriate or infeasible (per protocol)\n\n**Intervention:** Restrictive strategy: transfuse red cells if haemoglobin ≤7 g/dL; reassess haemoglobin before additional units. Applied while in ICU.\n\n**Comparison:** Liberal strategy: transfuse red cells if haemoglobin ≤10 g/dL; reassess haemoglobin before additional units. Co-interventions otherwise per usual care; rescue transfusion for active bleeding/clinical necessity permitted.\n\n**Blinding:** Treating teams unblinded (transfusion triggers). 6-month outcome assessment intended blinded; objective mortality outcomes reduce detection bias.\n\n**Sample size & power:** Planned sample size: assumed ~40% unfavourable outcome, sought 10% absolute reduction with 80% power at two‑sided α=0.05, using a sliding‑dichotomy ordinal analysis. Final randomised: 742.\n\n**Primary outcome:** Unfavourable neurological outcome at 6 months assessed by the Extended Glasgow Outcome Scale (GOSE) using a prespecified sliding‑dichotomy approach.\n\n**Secondary outcomes**\n- Mortality in ICU\n- Mortality at 6 months\n- Functional Independence Measure (FIM) total at 6 months\n- EQ‑5D‑5L utility index at 6 months\n- Moderate‑to‑severe depressive symptoms at 6 months (PHQ‑9 ≥10)\n- Acute respiratory distress syndrome (ARDS)\n- Transfusion reactions\n- Hospital and ICU length of stay (not reported in detail)\n- Other patient‑centred outcomes\n\n**Follow-up:** 6 months for the primary neurological outcome; in‑hospital and ICU outcomes captured during index admission."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Restrictive (7 g/dL) was associated with a higher proportion of unfavourable neurological outcome (73.5% vs 68.4%); adjusted absolute difference +5.4 percentage points (95% CI −2.9 to 13.7).\n- Large separation in haemoglobin and transfusion: median Hb 8.8 vs 10.8 g/dL; any transfusion in 38.4% vs 98.9%; median 0 vs 3 red‑cell units per patient.\n- Mortality was similar: 6‑month HR 1.01 (95% CI 0.76–1.35).\n- Some secondary patient‑centred outcomes (e.g., EQ‑5D‑5L utility) favoured liberal transfusion; ARDS was numerically higher with liberal."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Acute respiratory distress syndrome: 3/367 (0.8%) restrictive vs 12/369 (3.3%) liberal; no formal comparison.\n- Transfusion reactions: 1/141 (0.7%) vs 6/365 (1.6%) among those who received at least one transfusion.\n- No significant difference in ICU or 6‑month mortality."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Central randomisation with allocation concealment; large pragmatic multicentre design reduces centre‑level idiosyncrasy.\n- **Blinding / performance bias:** Treating clinicians unblinded (inevitable for transfusion triggers); 6‑month outcome assessment intended blinded; objective mortality outcomes reduce detection bias.\n- **Attrition / missing data:** Primary outcome GOSE obtained in 358/367 restrictive vs 364/369 liberal (missing 9 vs 5); modest missingness.\n- **Protocol adherence / crossover:** Patient‑level protocol violation low: 14/369 (3.8%) liberal vs 7/367 (1.9%) restrictive. Event‑level deviations: transfusion above threshold in 42/369 (11.4%) liberal vs 10/367 (2.7%) restrictive; withholding transfusion ≤7 g/dL in 11/369 (3.0%) liberal vs 21/367 (5.7%) restrictive.\n- **Baseline balance:** Groups broadly comparable; large sample size supports balance.\n- **Separation of variable of interest:** Large achieved separation: median Hb 8.8 vs 10.8 g/dL; any transfusion 38.4% vs 98.9%; median RBC units 0 vs 3.\n- **Outcome assessment:** Primary 6‑month GOSE is clinically meaningful; sliding‑dichotomy analysis increases power but is less intuitive than a fixed cut‑point.\n- **Statistical rigour:** Intention‑to‑treat analysis with adjusted effect reporting; prespecified interim analysis; modest missing data.\n\n**Verdict:** Internal validity is strong: concealed randomisation, high follow‑up, large exposure separation, and low patient‑level protocol violations, although open‑label delivery is a limitation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** 6184 ICU TBI patients screened, 742 randomised; enrolled subset of adults with moderate–severe blunt TBI and anaemia; excluded those with ongoing bleeding, transfusion constraints, and other protocol‑specified factors.\n- **Applicability / setting:** Multi‑country (Canada, UK, France, Brazil) supports broad applicability in high‑resource ICUs; intervention requires routine monitoring and blood availability; liberal threshold may be resource‑intensive in blood‑limited settings.\n\n**Verdict:** Moderate‑to‑high generalisability for stable ICU adults with moderate–severe blunt TBI and anaemia; limited in active haemorrhage or blood‑restricted environments."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic multicentre RCT\n- Clinically meaningful long‑term neurological endpoint (6‑month GOSE)\n- Major achieved biological/exposure separation (2 g/dL Hb difference, large transfusion exposure difference)\n- High completeness of primary outcome\n- Prespecified efficient ordinal sliding‑dichotomy analysis\n\n**Limitations**\n- Open‑label delivery (unblinded clinicians)\n- Event‑level protocol deviations occurred, though modest\n- Secondary patient‑centred outcomes raise multiplicity concerns\n- Results apply primarily to blunt moderate–severe TBI with anaemia; may not extend to penetrating TBI, other neurocritical populations, or bleeding trauma\n- No pre‑specified subgroup analyses reported to explore effect modification"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "A restrictive transfusion trigger (7 g/dL) should not be assumed to be beneficial in ICU patients with moderate–severe TBI and anaemia; in this trial it did not improve 6‑month neurological outcome and the point estimate is compatible with harm. Liberal transfusion increased blood exposure substantially and may increase some complications such as ARDS, so the decision remains a balance of uncertain neurological benefit versus resource use and transfusion‑related harms."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Interpretation of primary effect estimate:** The 95% CI (−2.9 to +13.7 percentage points for unfavourable outcome, restrictive − liberal) is compatible with both no difference and clinically important harm.\n- **Multiplicity and secondary outcomes:** Some secondary quality‑of‑life outcomes favoured liberal, but these are hypothesis‑generating due to multiplicity.\n- **Sliding‑dichotomy analytic choice:** More efficient but less intuitive than fixed GOSE cut‑point; the published protocol clarifies assumptions.\n- **Generalizability to broader acute brain injury:** Earlier TBI transfusion trials and meta‑analyses remain heterogeneous; post‑HEMOTION reviews have not found consistent neurological benefit for restrictive strategies, but TBI‑specific certainty is limited."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does a liberal transfusion strategy truly improve neurological outcomes in TBI, and if so, what subpopulations benefit most?\n- What is the role of brain tissue oxygenation monitoring in guiding transfusion?\n- Are there long‑term cognitive and quality‑of‑life benefits beyond 6 months?\n- What is the optimal transfusion threshold for penetrating TBI, non‑blunt TBI, or mixed mechanisms?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "38869931",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

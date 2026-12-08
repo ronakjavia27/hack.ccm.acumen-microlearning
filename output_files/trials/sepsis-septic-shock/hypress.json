@@ -1,0 +1,214 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "hypress",
+  "acronym": "HYPRESS",
+  "title": "Effect of Hydrocortisone on Development of Shock Among Patients With Severe Sepsis: The HYPRESS Randomized Clinical Trial",
+  "year": 2016,
+  "citation": {
+    "text": "Keh D, Trips E, Marx G, et al. Effect of Hydrocortisone on Development of Shock Among Patients With Severe Sepsis: The HYPRESS Randomized Clinical Trial. JAMA. 2016;316(17):1775-1785. DOI: 10.1001/jama.2016.16946",
+    "journal": "The Journal of the American Medical Association (JAMA)",
+    "first_author": "Didier Keh, M.D.",
+    "doi": "10.1001/jama.2016.14799",
+    "registration": "",
+    "funding": "German Federal Ministry of Education and Research."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Corticosteroids",
+    "tags": [
+      "Sepsis",
+      "Septic Shock",
+      "Prevention",
+      "Corticosteroids",
+      "Hydrocortisone",
+      "Randomized"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Corticosteroids"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "hypress",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 353,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult ICU patients with severe sepsis who are not yet in shock",
+    "intervention": "a continuous infusion of hydrocortisone",
+    "comparison": "placebo",
+    "outcome": "the incidence of septic shock within 14 days"
+  },
+  "pico_question": "In adult ICU patients with severe sepsis who are not yet in shock (Population), does a continuous infusion of hydrocortisone (Intervention) compared to placebo (Comparison) reduce the incidence of septic shock within 14 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hydrocortisone",
+      "detail": "a continuous infusion of hydrocortisone",
+      "n": 170
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 170
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among adults with severe sepsis who were not in shock, a continuous infusion of hydrocortisone did not reduce the risk of septic shock at 14 days.",
+    "bottom_line": "This was an important \"negative\" trial that provided strong evidence against the strategy of preemptive corticosteroid use in severe sepsis. - Specific Recommendations:",
+    "applies_to": "For adult patients with severe sepsis who have not yet developed shock.",
+    "does_not_mean": [
+      "This trial does NOT mean that corticosteroids have no role in established septic shock. Its findings are specific to the prophylactic use of steroids in the pre-shock phase."
+    ],
+    "caveats": [
+      "The findings of this trial support the de-adoption of an ineffective therapy and reinforce the principle of avoiding unnecessary corticosteroid use and its associated side effects (like hyperglycemia)."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that among adults with severe sepsis who were not in shock, a continuous infusion of hydrocortisone did not reduce the risk of septic shock at 14 days."
+  },
+  "outcomes": [
+    {
+      "name": "Septic shock within 14 days",
+      "role": "primary",
+      "a": {
+        "text": "36/170 (21.2%)",
+        "events": 36,
+        "total": 170,
+        "pct": 21.2
+      },
+      "b": {
+        "text": "39/170 (22.9%)",
+        "events": 39,
+        "total": 170,
+        "pct": 22.9
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.8,
+        "ci": [
+          -10.7,
+          7.2
+        ],
+        "p": "0.70",
+        "text": "Difference −1.8% (−10.7 to 7.2)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.923,
+        "ci": [
+          0.619,
+          1.377
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.",
+      "**Generalizability:** The inclusion of 34 diverse ICUs increases the applicability of the findings.",
+      "**Patient-Centered Outcomes:** The study included the important patient-centered outcome of mortality, in addition to its primary outcome."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a low risk of bias.",
+      "**External Validity (Generalizability):** The study used the older Sepsis-2 definition of severe sepsis, which may limit its direct applicability to populations defined by the current Sepsis-3 criteria.",
+      "**Other:** The trial was stopped early for futility and was therefore underpowered to definitively rule out a smaller, but still potentially important, treatment effect."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Corticosteroids were a controversial therapy for established septic shock, with trials showing conflicting results. It was hypothesized that the inflammatory cascade in sepsis was a key driver of progression from sepsis to the more life-threatening state of septic shock.\n- **Knowledge Gap:** It was unknown if administering corticosteroids earlier in the course of severe sepsis, before the onset of shock, could prevent this progression and improve outcomes. This was a novel \"preemptive\" or prophylactic strategy that had not been tested in a large randomized trial.\n- **Proposed Hypothesis:** The authors hypothesized that a continuous infusion of hydrocortisone would be superior to placebo in preventing the development of septic shock in patients with severe sepsis."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 34 intensive care units (ICUs) in Germany.\n- **Trial Period:** Enrollment ran from March 2009 to June 2013.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) with severe sepsis (Sepsis-2 criteria) for less than 48 hours, who did not have septic shock (i.e., did not require vasopressors).\n  - **Exclusion Criteria:** Included an expected survival of less than 24 hours, pregnancy, and contraindications to corticosteroids.\n- **Intervention:** Patients received a continuous intravenous infusion of hydrocortisone (200 mg per day) for 5 days, followed by a taper.\n- **Control:** Patients received a matching intravenous placebo (0.9% saline).\n- **Management Common to Both Groups:** All patients received standard care for severe sepsis according to international guidelines.\n- **Power and Sample Size:** The authors calculated that a sample size of 1200 patients would be required to have 80% power to detect a 6% absolute risk reduction in the primary outcome. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** The incidence of septic shock within 14 days.\n  - **Secondary Outcomes:** Included time to onset of septic shock, mortality at 28 and 180 days, and the incidence of adverse events like secondary infections."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of patients who developed septic shock between the two groups.\n- **Key Statistic(s) Reported:** Relative Risk (RR) for developing septic shock: 0.79 (95% CI, 0.53 to 1.18; P-value: 0.25).\n- Interpretation of Key Statistic(s):\n  - **Relative Risk (RR):** § Formula: Conceptually, RR = (Risk in Intervention Group) / (Risk in Control Group). § Calculation: The paper reports the result as 0.79. § Clinical Meaning: An RR of 0.79 suggests a non-significant 21% lower relative risk of developing septic shock in the hydrocortisone group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 0.53 to 1.18. § Clinical Meaning: Since this range crosses the line of no effect (1.0), it confirms that the result is not statistically significant. Clinically, this means the true effect could range from a 47% benefit to an 18% harm.\n  - **P-value:** The p-value of 0.25 is much higher than the 0.05 threshold, indicating the result is not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.\n- **Generalizability:** The inclusion of 34 diverse ICUs increases the applicability of the findings.\n- **Patient-Centered Outcomes:** The study included the important patient-centered outcome of mortality, in addition to its primary outcome."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a low risk of bias.\n- **External Validity (Generalizability):** The study used the older Sepsis-2 definition of severe sepsis, which may limit its direct applicability to populations defined by the current Sepsis-3 criteria.\n- **Other:** The trial was stopped early for futility and was therefore underpowered to definitively rule out a smaller, but still potentially important, treatment effect."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that among adults with severe sepsis who were not in shock, a continuous infusion of hydrocortisone did not reduce the risk of septic shock at 14 days."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was an important \"negative\" trial that provided strong evidence against the strategy of preemptive corticosteroid use in severe sepsis.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with severe sepsis who have not yet developed shock.\n  - **Actionable Intervention:** Do not administer hydrocortisone with the expectation of preventing the progression to septic shock.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that corticosteroids have no role in established septic shock. Its findings are specific to the prophylactic use of steroids in the pre-shock phase.\n- **Implementation Caveats:** The findings of this trial support the de-adoption of an ineffective therapy and reinforce the principle of avoiding unnecessary corticosteroid use and its associated side effects (like hyperglycemia)."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The HYPRESS trial (2016) was designed to test a novel, preemptive strategy for corticosteroid use, moving the intervention earlier in the disease course than in previous trials like CORTICUS (2008).\n- **Influence on Subsequent Research:** The definitive neutral result of this trial has been influential in shaping sepsis guidelines, which do not recommend the use of corticosteroids in patients with sepsis in the absence of shock."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial definitively answered its primary question with a clear neutral result.\n- **Future Directions:** The failure of this and other broad, untargeted therapies in sepsis has shifted the focus of research towards more personalized approaches, aiming to identify specific inflammatory phenotypes that might respond to targeted immunomodulatory therapies."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant and innovative, testing a novel prophylactic strategy for a deadly condition.\n- **Methods:** The multicenter, double-blind RCT design was of high quality. The main methodological limitation is the early termination for futility, which underpowered the study to rule out a smaller effect.\n- **Results:** The study reported a clear neutral finding for its primary outcome and all major secondary outcomes.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable. This is a classic example of a high-quality \"negative\" trial that was practice-changing by providing strong evidence to not adopt a new, plausible-sounding therapy."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "27695824",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  },
+  "status": "verified"
+}

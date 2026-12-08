@@ -1,0 +1,477 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "stop-it",
+  "acronym": "STOP-IT",
+  "title": "Short-Course Antimicrobial Therapy for Intraabdominal Infection",
+  "year": 2015,
+  "citation": {
+    "text": "Sawyer RG, Claridge JA, Nathens AB, et al. Trial of Short-Course Antimicrobial Therapy for Intraabdominal Infection. N Engl J Med. 2015;372(21):1996-2005",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/NEJMoa1411162",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Infection & Antimicrobials",
+    "system": "Infectious Diseases",
+    "subtopic": "Gastrointestinal Infections",
+    "tags": [
+      "intra-abdominal infection",
+      "antimicrobial stewardship",
+      "source control",
+      "short-course antibiotics",
+      "STOP-IT"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Gastrointestinal",
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Gastrointestinal/STOP-IT",
+      "Sepsis/STOP-IT"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, pragmatic, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 518,
+    "evidence_level": "High-quality RCT",
+    "setting": "Hospital-based surgical/percutaneous source-control pathways (multiple centres).",
+    "follow_up": "30 days after the index source-control procedure."
+  },
+  "pico": {
+    "population": "Adults with complicated intra-abdominal infection requiring hospitalisation and managed with open, laparoscopic, or percutaneous intervention, with adequate source control",
+    "intervention": "Fixed short-course antimicrobial therapy: stop antibiotics within 24 hours after assignment to the 4-day strategy (total 3–4 days)",
+    "comparison": "Physiological-resolution arm: continue antimicrobials until 2 ± 1 days after resolution of leukocytosis (WBC ≤11,000/mm3), fever (<38°C), and gastrointestinal dysfunction adequate for enteral nutrition (maximum 10 days)",
+    "outcome": "Composite of surgical-site infection, recurrent intra-abdominal infection, or death by 30 days"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Fixed short course",
+      "detail": "Fixed short-course antimicrobial therapy: stop antibiotics within 24 hours after assignment to the 4-day strategy (total 3–4 days)",
+      "n": 257
+    },
+    {
+      "id": "b",
+      "label": "Until physiological resolution",
+      "detail": "Physiological-resolution arm: continue antimicrobials until 2 ± 1 days after resolution of leukocytosis (WBC ≤11,000/mm3), fever (<38°C), and gastrointestinal dysfunction adequate for enteral nutrition (maximum 10 days)",
+      "n": 260
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "After adequate source control for complicated intra-abdominal infection, a fixed 4-day antibiotic course yields similar 30-day outcomes to longer, physiology-guided therapy, reducing antibiotic exposure by a median of 4 days.",
+    "bottom_line": "STOP-IT supports a source-control-first, stewardship-aligned approach: after adequate source control, stop antibiotics at ~4 days rather than continuing until physiological resolution. This reduces antibiotic exposure without worsening outcomes.",
+    "applies_to": "Adults with complicated intra-abdominal infection who have undergone adequate source control (surgical or percutaneous) and are not in the excluded high-risk groups (open abdomen, planned relaparotomy, necrotising pancreatitis).",
+    "does_not_mean": [
+      "It does not mean that all patients with cIAI can stop antibiotics at 4 days regardless of source control adequacy; ongoing contamination or undrained collections require intervention, not prolonged antibiotics."
+    ],
+    "caveats": [
+      "Requires confident assessment of source control adequacy",
+      "Close clinical reassessment for recurrent infection is essential",
+      "May not apply to immunocompromised patients or those with ongoing leaks",
+      "Open-label design may influence detection of complications"
+    ],
+    "takeaway": "After adequate source control for cIAI, stop antibiotics at 4 days—it's as effective as longer courses and halves antibiotic exposure.",
+    "authors_conclusion": "After adequate source control for cIAI, stopping antimicrobials at ~4 days produced similar 30-day infection/death outcomes to continuing until clinical resolution (21.8% vs 22.3%), while reducing antibiotic exposure by a median of 4 days (4 vs 8) and increasing antimicrobial-free days (25 vs 21)."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite (SSI, recurrent intra-abdominal infection, or death by 30 days)",
+      "role": "primary",
+      "a": {
+        "events": 56,
+        "total": 257,
+        "text": "56/257 (21.8%)",
+        "pct": 21.8
+      },
+      "b": {
+        "events": 58,
+        "total": 260,
+        "text": "58/260 (22.3%)",
+        "pct": 22.3
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": -0.5,
+        "ci": [
+          -7.0,
+          8.0
+        ],
+        "p": "0.92",
+        "text": "Δ -0.5 -7.0 to 8.0"
+      },
+      "note": "Absolute difference −0.5 percentage points",
+      "plot": {
+        "measure": "RR",
+        "value": 0.977,
+        "ci": [
+          0.706,
+          1.351
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Surgical-site infection",
+      "role": "safety",
+      "a": {
+        "events": 19,
+        "total": 257,
+        "text": "19/257 (7.4%)",
+        "pct": 7.4
+      },
+      "b": {
+        "events": 17,
+        "total": 260,
+        "text": "17/260 (6.5%)",
+        "pct": 6.5
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": 0.9,
+        "ci": [
+          -3.8,
+          5.6
+        ],
+        "p": "0.74",
+        "text": "Δ 0.9 -3.8 to 5.6"
+      },
+      "note": "Time to diagnosis: 8.8 ± 0.4 vs 15.1 ± 0.6 days; P<0.001",
+      "plot": {
+        "measure": "RR",
+        "value": 1.131,
+        "ci": [
+          0.601,
+          2.126
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Recurrent intra-abdominal infection",
+      "role": "safety",
+      "a": {
+        "events": 40,
+        "total": 257,
+        "text": "40/257 (15.6%)",
+        "pct": 15.6
+      },
+      "b": {
+        "events": 45,
+        "total": 260,
+        "text": "45/260 (17.3%)",
+        "pct": 17.3
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": -1.7,
+        "ci": [
+          -8.4,
+          5.0
+        ],
+        "p": "0.60",
+        "text": "Δ -1.7 -8.4 to 5.0"
+      },
+      "note": "Time to diagnosis: 10.8 ± 0.4 vs 15.1 ± 0.5 days; P<0.001",
+      "plot": {
+        "measure": "RR",
+        "value": 0.899,
+        "ci": [
+          0.609,
+          1.327
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death by 30 days",
+      "role": "secondary",
+      "a": {
+        "events": 1,
+        "total": 257,
+        "text": "1/257 (0.4%)",
+        "pct": 0.4
+      },
+      "b": {
+        "events": 2,
+        "total": 260,
+        "text": "2/260 (0.8%)",
+        "pct": 0.8
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": -0.4,
+        "ci": [
+          -3.1,
+          2.2
+        ],
+        "p": "0.56",
+        "text": "Δ -0.4 -3.1 to 2.2"
+      },
+      "note": "Very low mortality",
+      "plot": {
+        "measure": "RR",
+        "value": 0.506,
+        "ci": [
+          0.046,
+          5.544
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total duration of antimicrobial therapy",
+      "role": "secondary",
+      "a": {
+        "text": "Median 4.0 days (IQR 4.0–5.0)"
+      },
+      "b": {
+        "text": "Median 8.0 days (IQR 5.0–10.0)"
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": -4.0,
+        "ci": [
+          -4.7,
+          -3.3
+        ],
+        "p": "<0.001",
+        "text": "Δ -4.0 -4.7 to -3.3"
+      },
+      "note": "Clear separation of exposure",
+      "plot": null
+    },
+    {
+      "name": "Antimicrobial-free days at 30 days",
+      "role": "secondary",
+      "a": {
+        "text": "Median 25 (IQR 21–26)"
+      },
+      "b": {
+        "text": "Median 21 (IQR 18–25)"
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": 4.0,
+        "ci": [
+          2.9,
+          4.7
+        ],
+        "p": "<0.001",
+        "text": "Δ 4 2.9 to 4.7"
+      },
+      "note": "Stewardship-relevant benefit",
+      "plot": null
+    },
+    {
+      "name": "Extra-abdominal infection (any)",
+      "role": "safety",
+      "a": {
+        "events": 23,
+        "total": 257,
+        "text": "23/257 (8.9%)",
+        "pct": 8.9
+      },
+      "b": {
+        "events": 13,
+        "total": 260,
+        "text": "13/260 (5.0%)",
+        "pct": 5.0
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": 3.9,
+        "ci": [
+          -0.8,
+          8.5
+        ],
+        "p": "0.11",
+        "text": "Δ 3.9 -0.8 to 8.5"
+      },
+      "note": "Numerically higher in fixed-duration arm; not significant",
+      "plot": {
+        "measure": "RR",
+        "value": 1.79,
+        "ci": [
+          0.927,
+          3.456
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Clostridioides difficile infection",
+      "role": "safety",
+      "a": {
+        "events": 5,
+        "total": 257,
+        "text": "5/257 (1.9%)",
+        "pct": 1.9
+      },
+      "b": {
+        "events": 3,
+        "total": 260,
+        "text": "3/260 (1.2%)",
+        "pct": 1.2
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": 0.7,
+        "ci": [
+          -1.5,
+          2.9
+        ],
+        "p": "0.71",
+        "text": "Δ 0.7 -1.5 to 2.9"
+      },
+      "note": "Low event rate",
+      "plot": {
+        "measure": "RR",
+        "value": 1.686,
+        "ci": [
+          0.407,
+          6.982
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital-free days at 30 days",
+      "role": "secondary",
+      "a": {
+        "text": "Median 22 (IQR 16–26)"
+      },
+      "b": {
+        "text": "Median 23 (IQR 18–26)"
+      },
+      "effect": {
+        "measure": "Δ",
+        "value": -1.0,
+        "ci": [
+          -2.0,
+          0.0
+        ],
+        "p": "0.22",
+        "text": "Δ -1 -2.0 to 0.0"
+      },
+      "note": "No signal that longer therapy shortened hospitalisation",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "STOP-IT provides moderate-quality evidence that a fixed 4-day antibiotic course is non-inferior to longer, physiology-guided therapy after adequate source control for cIAI, with reduced antibiotic exposure. Internal validity is limited by open-label design and incomplete protocol adherence, but randomisation and follow-up were robust. External validity is good for typical cIAI patients with source control, but excluded high-risk groups.",
+    "internal_validity": "Overall, internal validity appears moderate: randomisation and near-complete follow-up were strong, exposure separation was large, but open-label delivery and incomplete protocol adherence, plus a smaller-than-planned sample for an equivalence question, limit inferential strength for small differences.",
+    "external_validity": "Overall generalisability is good for adults with cIAI who receive adequate source control and are managed in similar multidisciplinary hospital pathways, but limited for patients with ongoing contamination, planned re-operations, or pancreatitis-related necrosis.",
+    "strengths": [
+      "Pragmatic multicentre randomised design",
+      "Clinically meaningful stewardship question at the real decision point (stop vs continue beyond day 4)",
+      "Excellent follow-up completeness (~99.8%)",
+      "Substantial treatment separation (median 4 vs 8 days) with robust, patient-centred outcomes at 30 days"
+    ],
+    "limitations": [
+      "Open-label delivery",
+      "Protocol-adherence was imperfect (81.8% vs 72.7%)",
+      "Enrolment below protocol sample-size target (518 vs planned 1,120) for an equivalence framing",
+      "“Adequate source control” was investigator-judged and excludes key high-risk phenotypes (open abdomen/planned relaparotomy), potentially underestimating risks in those groups"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Whether the findings apply to patients with inadequate source control or high-risk phenotypes (open abdomen, necrotising pancreatitis)",
+      "Optimal duration in immunocompromised hosts",
+      "Role of biomarkers to guide stopping antibiotics",
+      "Long-term outcomes beyond 30 days"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=518",
+      "Primary composite: 21.8% vs 22.3% (Δ -0.5%, 95% CI -7.0 to 8.0)",
+      "Median antibiotic duration: 4 vs 8 days (Δ -4 days)",
+      "Antimicrobial-free days: 25 vs 21"
+    ],
+    "takeaway": "After adequate source control for cIAI, stop antibiotics at 4 days—it's as effective as longer courses and halves antibiotic exposure."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Complicated intra-abdominal infection (cIAI) is common and morbid. Historically, antimicrobials were continued until physiological recovery (resolution of fever, leukocytosis, and return of gut function), despite limited trial evidence. Guidelines before STOP-IT suggested that after adequate source control, shorter courses (4–7 days) are usually sufficient, but practice variation and prolonged exposure persisted.\n\n**Gap.** Limited randomised evidence comparing a fixed short course versus physiology-guided prolonged therapy after adequate source control.\n\n**Hypothesis.** A fixed short course of antimicrobials (4 days) would yield similar 30-day clinical outcomes to a longer course guided by resolution of physiological abnormalities."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, investigator-initiated, pragmatic, open-label trial. Allocation stratified by enrolling site and appendiceal vs non-appendiceal source. Source control achieved by open, laparoscopic, or percutaneous intervention.\n\n**Setting:** Hospital-based surgical/percutaneous source-control pathways (multiple centres).\n\n**Inclusion**\n- Age ≥16 years\n- Ability to consent\n- Intra-abdominal infection requiring hospitalisation and managed with open/laparoscopic/percutaneous intervention\n- Within 24 hours of initial intervention had WBC >11,000/mm3, temperature ≥38.0°C, or gastrointestinal dysfunction preventing normal diet intake\n- Adequate source control per local investigator and principal investigator\n\n**Exclusion**\n- Inability to obtain consent\n- Inadequate source control\n- High likelihood of death within 72 hours\n- Planned relaparotomy\n- Perforated gastric/duodenal ulcer treated within 24 hours of symptom onset\n- Traumatic (including iatrogenic/intra-operative) bowel injury treated within 12 hours\n- Non-perforated/non-gangrenous appendicitis or cholecystitis\n- Gangrenous appendicitis or peritonitis without confirmatory cultures or with negative cultures\n- Ischaemic/necrotic intestine without perforation and without positive cultures\n- Intra-abdominal infection with active necrotising pancreatitis (discrete pancreatic abscess/infected pseudocyst permissible)\n- Primary spontaneous bacterial peritonitis\n- Continuous ambulatory peritoneal dialysis catheter-related infection\n- Primary skin closure of an open incision in diffuse peritonitis (open abdomen scenarios)\n- Pregnancy\n- Concurrent infection requiring >4 days of therapy\n- Enrolment in another therapeutic trial\n\n**Intervention:** Antimicrobials stopped within 24 hours after assignment to the 4-day strategy (total of 3–4 full days considered protocol-adherent); antimicrobial choice per treating team.\n\n**Comparison:** Antimicrobials continued until 2 ± 1 days after resolution of leukocytosis (WBC ≤11,000/mm3), fever (temperature <38°C), and gastrointestinal dysfunction adequate to allow enteral nutrition (maximum total duration 10 days).\n\n**Blinding:** Unblinded (open-label).\n\n**Sample size & power:** Protocol planned 1,120 patients to detect a 10% absolute difference in the primary composite outcome with 80% power at a two-sided 5% significance level. Actual enrolment was 518. Primary analyses were intention-to-treat.\n\n**Primary outcome:** Composite of surgical-site infection, recurrent intra-abdominal infection, or death by 30 days.\n\n**Secondary outcomes**\n- Surgical-site infection\n- Recurrent intra-abdominal infection\n- Death by 30 days\n- Total duration of antimicrobial therapy\n- Antimicrobial-free days at 30 days\n- Extra-abdominal infection\n- Clostridioides difficile infection\n- Hospital-free days at 30 days\n- Time to diagnosis of surgical-site infection\n- Time to diagnosis of recurrent intra-abdominal infection\n\n**Follow-up:** 30 days after the index source-control procedure."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary composite outcome: 21.8% (fixed 4-day) vs 22.3% (physiology-guided); Δ −0.5 percentage points (95% CI −7.0 to 8.0; P=0.92)\n- Median antimicrobial duration: 4.0 days (IQR 4–5) vs 8.0 days (IQR 5–10); Δ −4.0 days (95% CI −4.7 to −3.3; P<0.001)\n- Diagnosis of recurrent intra-abdominal infection occurred later in the longer-duration group (10.8 ± 0.4 vs 15.1 ± 0.5 days; P<0.001), suggesting suppression rather than prevention of failure."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Surgical-site infection: 7.4% vs 6.5% (P=0.74)\n- Recurrent intra-abdominal infection: 15.6% vs 17.3% (P=0.60)\n- Extra-abdominal infection: 8.9% vs 5.0% (P=0.11)\n- Clostridioides difficile infection: 1.9% vs 1.2% (P=0.71)\n- Death: 0.4% vs 0.8% (P=0.56)\n- No other safety signals reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised randomisation with stratification by site and appendiceal vs non-appendiceal source supports allocation concealment and balance.\n- **Blinding / performance bias:** Open-label design introduces potential for differential re-imaging/sampling thresholds and clinician behaviour, particularly for softer secondary outcomes (e.g., extra-abdominal infections), though the primary composite components are relatively objective.\n- **Attrition / ITT vs per-protocol:** 518 randomised; 517 included in the 30-day analysis (~99.8% follow-up), with minimal post-randomisation loss, limiting attrition bias.\n- **Protocol adherence / crossover:** Protocol-adherent antimicrobial duration was achieved in 81.8% of the fixed-duration group and 72.7% of the physiological-resolution group, indicating meaningful but incomplete fidelity; nonadherence plausibly biases toward null differences. Protocol operationalisation delayed group assignment until day 4 after the index intervention (with prior “common” early therapy), meaning the randomised contrast chiefly tested “stop at ~day 4” vs “continue beyond day 4”; this is appropriate for the clinical decision point but selects for early survivors with adequate source control.\n- **Baseline balance:** Groups were well balanced (e.g., APACHE II 9.9 ± 3.9 vs 10.3 ± 4.0; healthcare-associated infection 36.8% vs 36.2%; percutaneous drainage 32.6% vs 33.1%).\n\n**Verdict:** Overall, internal validity appears moderate: randomisation and near-complete follow-up were strong, exposure separation was large, but open-label delivery and incomplete protocol adherence, plus a smaller-than-planned sample for an equivalence question, limit inferential strength for small differences."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with a wide range of cIAI sources treated via laparotomy, laparoscopy, or percutaneous drainage; moderate illness severity (APACHE II ~10) and low mortality. Key exclusions: patients without adequate source control, anticipated death within 72 hours, planned relaparotomy/open abdomen, primary spontaneous bacterial peritonitis, active necrotising pancreatitis.\n- **Applicability / setting:** Findings translate best to systems able to deliver timely, effective source control and close clinical reassessment; settings with delayed/imperfect source control, high resistance burden, or limited follow-up infrastructure may see different risk–benefit balances. Evidence is strongest for typical postoperative/percutaneous-drainage cIAI with adequate source control; less informative for profoundly immunocompromised hosts, ongoing leaks, or open abdomen strategies (excluded by protocol design).\n\n**Verdict:** Overall generalisability is good for adults with cIAI who receive adequate source control and are managed in similar multidisciplinary hospital pathways, but limited for patients with ongoing contamination, planned re-operations, or pancreatitis-related necrosis."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre randomised design\n- Clinically meaningful stewardship question at the real decision point (stop vs continue beyond day 4)\n- Excellent follow-up completeness (~99.8%)\n- Substantial treatment separation (median 4 vs 8 days) with robust, patient-centred outcomes at 30 days\n\n**Limitations**\n- Open-label delivery\n- Protocol-adherence was imperfect (81.8% vs 72.7%)\n- Enrolment below protocol sample-size target (518 vs planned 1,120) for an equivalence framing\n- “Adequate source control” was investigator-judged and excludes key high-risk phenotypes (open abdomen/planned relaparotomy), potentially underestimating risks in those groups"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "After adequate source control for cIAI, stopping antimicrobials at ~4 days produced similar 30-day infection/death outcomes to continuing until clinical resolution (21.8% vs 22.3%), while reducing antibiotic exposure by a median of 4 days (4 vs 8) and increasing antimicrobial-free days (25 vs 21)."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Equivalence vs “no difference”:** The protocol was framed to detect a 10% absolute difference with 1,120 patients, but the published sample was 518; therefore, the trial is best interpreted as showing closely similar point estimates with confidence intervals that do not exclude modest differences, rather than establishing formal equivalence/non-inferiority.\n- **Source control as the real intervention:** The accompanying editorial emphasised that cIAI outcomes are dominated by adequacy of source control and that prolonged antibiotics can distract from timely recognition of ongoing sepsis drivers (e.g., undrained collections or leaks).\n- **Outcome ascertainment in an open-label trial:** Clinician thresholds for re-imaging and culture acquisition can influence diagnosis timing; the observed later diagnosis of SSI/recurrent infection in the longer-duration group may reflect delayed detection due to ongoing antibiotic exposure.\n- **Background guideline alignment:** Pre-STOP-IT guidance already suggested that short courses (often 4–7 days) are sufficient after adequate source control, and STOP-IT provided randomised evidence supporting a fixed short-course strategy in appropriately selected patients.\n- **Observational context:** Large international observational data demonstrate substantial morbidity in cIAI and highlight practice variation that makes stewardship-relevant duration trials clinically consequential."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Whether the findings apply to patients with inadequate source control or high-risk phenotypes (open abdomen, necrotising pancreatitis)\n- Optimal duration in immunocompromised hosts\n- Role of biomarkers to guide stopping antibiotics\n- Long-term outcomes beyond 30 days"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "25992746",
+    "note": "Numbers checked against the PubMed abstract. The source DOI pointed to the accompanying NEJM editorial, not the trial; it was replaced by the trial DOI."
+  },
+  "status": "verified"
+}

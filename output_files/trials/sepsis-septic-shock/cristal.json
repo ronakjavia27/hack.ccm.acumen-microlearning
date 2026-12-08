@@ -1,0 +1,219 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "cristal",
+  "acronym": "CRISTAL",
+  "title": "Colloids versus Crystalloids for Fluid Resuscitation in Critically Ill Patients",
+  "year": 2013,
+  "citation": {
+    "text": "Annane D, Siami S, Jaber S, et al. Effects of fluid resuscitation with colloids vs crystalloids on mortality in critically ill patients presenting with hypovolemic shock: the CRISTAL randomized trial. JAMA. 2013;310(17):1809- 1817. DOI: 10.1001/jama.2013.280502",
+    "journal": "The Journal of the American Medical Association (JAMA)",
+    "first_author": "Djillali Annane, M.D., Ph.D.",
+    "doi": "10.1001/jama.2013.280502",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Fluid Choice",
+    "tags": [
+      "Fluid Resuscitation",
+      "Hypovolemic Shock",
+      "Sepsis",
+      "Colloids",
+      "Crystalloids",
+      "Albumin"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Fluid Choice"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "cristal",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 2800,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "critically ill adult patients with hypovolemic shock",
+    "intervention": "fluid resuscitation with colloids",
+    "comparison": "crystalloids",
+    "outcome": "28-day all-cause mortality"
+  },
+  "pico_question": "In critically ill adult patients with hypovolemic shock (Population), does fluid resuscitation with colloids (Intervention) compared to crystalloids (Comparison) reduce 28-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Colloids",
+      "detail": "fluid resuscitation with colloids",
+      "n": 1414
+    },
+    {
+      "id": "b",
+      "label": "Crystalloids",
+      "detail": "crystalloids",
+      "n": 1443
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among ICU patients with hypovolemia, the use of colloids vs crystalloids did not result in a significant difference in 28-day mortality. Although 90-day mortality was lower among patients receiving colloids, this finding should be considered exploratory.",
+    "bottom_line": "This large trial added to the body of evidence suggesting no clear survival benefit of a routine colloid-based strategy over a crystalloid-based strategy in a general ICU population with shock. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult ICU patients with hypovolemic shock.",
+    "does_not_mean": [
+      "This trial does NOT mean that colloids (particularly albumin) have no role in resuscitation. It only suggests that a strategy of using them routinely for all patients is not superior to using crystalloids."
+    ],
+    "caveats": [
+      "Given the higher cost of colloids and the lack of a definitive benefit for the primary outcome, crystalloids remain the standard first-line resuscitation fluid."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that there was no significant difference in 28-day mortality between patients resuscitated with colloids versus crystalloids. They noted that 90-day mortality was lower in the colloid group, but that this finding requires further study."
+  },
+  "outcomes": [
+    {
+      "name": "28-day all-cause mortality",
+      "role": "primary",
+      "a": {
+        "text": "359/1414",
+        "events": 359,
+        "total": 1414,
+        "pct": 25.4
+      },
+      "b": {
+        "text": "390/1443",
+        "events": 390,
+        "total": 1443,
+        "pct": 27.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.96,
+        "ci": [
+          0.88,
+          1.04
+        ],
+        "p": "0.26",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.939,
+        "ci": [
+          0.831,
+          1.063
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized controlled design provided high-quality evidence.",
+      "**Generalizability:** The pragmatic design, allowing clinicians to choose specific fluids within each class, makes the findings highly generalizable to real-world practice.",
+      "**Statistical Power:** The study was large and adequately powered for its primary outcome.",
+      "**Patient-Centered Outcomes:** The study focused on mortality, a robust and patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The colloid group was very heterogeneous, including synthetic colloids (like HES) and albumin. The findings cannot be attributed to any single type of colloid.",
+      "**Other:** The primary outcome was negative. The positive finding for the secondary outcome of 90-day mortality should be interpreted with caution and is generally considered hypothesis-generating rather than definitive."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The debate over the optimal type of fluid for resuscitation (colloids vs. crystalloids) was one of the longest-standing controversies in critical care. Colloids were thought to be better plasma volume expanders, but were more expensive and had potential side effects. The large SAFE trial (2004) had shown no overall difference between albumin and saline, but questions remained about other types of colloids and different patient populations.\n- **Knowledge Gap:** A large, pragmatic trial was needed to compare a strategy of using any type of colloid versus any type of crystalloid in a broad population of ICU patients with hypovolemic shock.\n- **Proposed Hypothesis:** The authors hypothesized that a resuscitation strategy using colloids would be superior to a strategy using crystalloids in reducing 28-day mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, open-label, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 57 intensive care units (ICUs) in France, Belgium, North Africa, and Canada.\n- **Trial Period:** Enrollment ran from February 2003 to August 2012.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) admitted to the ICU with hypovolemic shock, defined by hypotension and signs of hypoperfusion.\n  - **Exclusion Criteria:** Included traumatic brain injury, burns, and end-stage renal disease.\n- **Intervention:** Patients were randomized to receive fluid resuscitation with colloids (gelatins, dextrans, hydroxyethyl starches, or albumin).\n- **Control:** Patients were randomized to receive fluid resuscitation with crystalloids (isotonic or hypertonic saline or Ringer's lactate solution).\n- **Management Common to Both Groups:** The choice of the specific fluid within the assigned class was at the discretion of the treating clinician. All other aspects of care were managed according to local guidelines.\n- **Power and Sample Size:** The authors calculated that a sample size of 2800 patients would provide 80% power to detect a 5% absolute risk reduction in 28-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 28 days.\n  - **Secondary Outcomes:** Included 90-day mortality, need for renal-replacement therapy (RRT), and ventilator-free days."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 2857 patients were randomized (1414 to colloids and 1443 to crystalloids). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** There was no significant difference in 28-day mortality. 359 of 1414 patients (25.4%) in the colloid group died, compared with 390 of 1443 patients (27.0%) in the crystalloid group (p=0.26).\n- **Secondary Outcomes:** 90-day mortality was significantly lower in the colloid group (30.7% vs. 34.2%; p=0.03). Patients in the colloid group also had more days alive without vasopressors. There was no difference in the need for RRT.\n- **Adverse Events:** The incidence of adverse events was similar in both groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute mortality rates and the associated P-values.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.26 for the primary outcome of 28-day mortality is much higher than the 0.05 threshold, indicating the result was not statistically significant (a result is conventionally considered statistically significant if the p-value is less than 0.05). The p-value of 0.03 for the secondary outcome of 90-day mortality was statistically significant.\n- Clinical Impact Measures (for the secondary outcome of 90-day mortality):\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = 34.2% - 30.7% = 3.5%. § Clinical Meaning: For every 100 patients treated with a colloid-based strategy, about 3-4 additional deaths were prevented at 90 days.\n  - **Number Needed to Treat (NNT):** § Formula: NNT = 1 / ARR § Calculation: NNT = 1 / 0.035 = 28.6, which is rounded up to 29. § Clinical Meaning: You would need to treat 29 patients with a colloid-based strategy to prevent one additional death at 90 days.\n- **Subgroup Analyses:** No significant differences were found in the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized controlled design provided high-quality evidence.\n- **Generalizability:** The pragmatic design, allowing clinicians to choose specific fluids within each class, makes the findings highly generalizable to real-world practice.\n- **Statistical Power:** The study was large and adequately powered for its primary outcome.\n- **Patient-Centered Outcomes:** The study focused on mortality, a robust and patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The colloid group was very heterogeneous, including synthetic colloids (like HES) and albumin. The findings cannot be attributed to any single type of colloid.\n- **Other:** The primary outcome was negative. The positive finding for the secondary outcome of 90-day mortality should be interpreted with caution and is generally considered hypothesis-generating rather than definitive."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that there was no significant difference in 28-day mortality between patients resuscitated with colloids versus crystalloids. They noted that 90-day mortality was lower in the colloid group, but that this finding requires further study."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This large trial added to the body of evidence suggesting no clear survival benefit of a routine colloid-based strategy over a crystalloid-based strategy in a general ICU population with shock.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult ICU patients with hypovolemic shock.\n  - **Actionable Intervention:** The results support the use of crystalloids as the first-line fluid for resuscitation.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that colloids (particularly albumin) have no role in resuscitation. It only suggests that a strategy of using them routinely for all patients is not superior to using crystalloids.\n- **Implementation Caveats:** Given the higher cost of colloids and the lack of a definitive benefit for the primary outcome, crystalloids remain the standard first-line resuscitation fluid."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The CRISTAL trial (2013) was designed to provide a more pragmatic and generalizable answer to the question addressed by the SAFE trial (2004), which had specifically compared albumin to saline.\n- **Influence on Subsequent Research:** The neutral finding of this trial, along with the concurrent findings of harm with HES in the 6S (2012) and CHEST (2012) trials, further solidified the role of crystalloids as first-line therapy and shifted the focus of the fluid debate to the question of balanced crystalloids versus saline."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The key unresolved question from this trial is whether the signal of benefit for 90-day mortality was real, and if so, which specific type of colloid (e.g., albumin) was driving this effect.\n- **Future Directions:** Subsequent research has focused more on the role of albumin in specific subgroups (e.g., the ALBIOS trial (2014) in sepsis) and on comparing different types of crystalloids."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a fundamental and long-standing controversy in critical care.\n- **Methods:** The large, multicenter, pragmatic RCT design was a major strength. The main methodological weaknesses are the open-label design and the significant heterogeneity of the fluids used in the colloid arm, which makes it difficult to draw conclusions about any specific agent.\n- **Results:** The study reported a clear neutral finding for its primary outcome. The positive finding for the secondary outcome of 90-day mortality is intriguing but must be interpreted with caution, as secondary outcomes are not powered for definitive conclusions and are at higher risk of being false-positive findings.\n- **Conclusions and Applicability:** The authors' cautious conclusion is a fair reflection of the data. The trial provides strong evidence that a routine strategy of using any type of colloid is not superior to using crystalloids for 28-day mortality. The applicability of the 90-day mortality finding remains a subject of debate."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

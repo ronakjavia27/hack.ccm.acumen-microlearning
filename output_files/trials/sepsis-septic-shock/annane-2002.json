@@ -1,0 +1,527 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "annane-2002",
+  "acronym": "Annane",
+  "title": "Hydrocortisone and Fludrocortisone in Septic Shock",
+  "year": 2002,
+  "citation": {
+    "text": "Annane D, Sébille V, Charpentier C, Bollaert P-E, François B, Korach J-M, et al. Effect of treatment with low doses of hydrocortisone and fludrocortisone on mortality in patients with septic shock. JAMA. 2002;288(7):862-871.",
+    "journal": "JAMA",
+    "first_author": "Djillali Annane, M.D., Ph.D.",
+    "doi": "10.1001/jama.288.7.862",
+    "registration": "Not applicable",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Adjunctive Therapies",
+    "tags": [
+      "hydrocortisone",
+      "fludrocortisone",
+      "septic shock",
+      "corticosteroids",
+      "relative adrenal insufficiency",
+      "corticotropin test"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Corticosteroids"
+      ],
+      "condensed": [
+        "Endocrine",
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "annane-2002",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Sepsis/Annane",
+      "Endocrine/Annane"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, randomized, placebo-controlled, parallel-group",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 299,
+    "evidence_level": "High-quality RCT",
+    "setting": "19 adult ICUs in France; enrolment from April 1995 to March 1999.",
+    "follow_up": "28 days (primary), ICU discharge, hospital discharge, and 1 year."
+  },
+  "pico": {
+    "population": "Adult ICU patients with early catecholamine-dependent septic shock requiring mechanical ventilation.",
+    "intervention": "Hydrocortisone 50 mg IV every 6 hours (200 mg/day) plus enteral fludrocortisone 50 µg once daily for 7 days.",
+    "comparison": "Matched IV placebo every 6 hours plus matched enteral placebo once daily for 7 days.",
+    "outcome": "28-day survival distribution in corticotropin nonresponders."
+  },
+  "pico_question": "In adult patients with septic shock (Population), does treatment with low-dose hydrocortisone and fludrocortisone (Intervention) compared to placebo (Comparison) reduce 28-day mortality, particularly in those who are non-responders to a corticotropin stimulation test (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hydrocortisone + fludrocortisone",
+      "detail": "Hydrocortisone 50 mg IV every 6 hours (200 mg/day) plus enteral fludrocortisone 50 µg once daily for 7 days.",
+      "n": 114
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matched IV placebo every 6 hours plus matched enteral placebo once daily for 7 days.",
+      "n": 115
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "7-day low-dose hydrocortisone plus fludrocortisone significantly reduced 28-day mortality and accelerated vasopressor withdrawal in corticotropin nonresponders with severe septic shock.",
+    "bottom_line": "Hydrocortisone plus fludrocortisone accelerates shock reversal and reduces 28-day mortality in severe, persistent vasopressor-dependent septic shock.",
+    "applies_to": "Adult ICU patients with early, severe, catecholamine-dependent septic shock requiring mechanical ventilation.",
+    "does_not_mean": [
+      "Corticotropin stimulation testing must be performed before starting stress-dose steroids."
+    ],
+    "caveats": [
+      "Modern practice uses hydrocortisone without routine ACTH stimulation testing",
+      "The incremental necessity of enteral fludrocortisone over hydrocortisone alone remains variable in clinical practice"
+    ],
+    "takeaway": "Stress-dose hydrocortisone plus fludrocortisone speeds shock reversal and reduces 28-day mortality in severe vasopressor-dependent septic shock.",
+    "authors_conclusion": "A 7-day treatment with low doses of hydrocortisone and fludrocortisone significantly reduces mortality and speeds shock reversal in patients with septic shock and relative adrenal insufficiency."
+  },
+  "outcomes": [
+    {
+      "name": "28-day survival distribution (corticotropin nonresponders)",
+      "role": "primary",
+      "a": {
+        "events": 60,
+        "total": 114,
+        "text": "60/114 (53%)",
+        "pct": 52.6
+      },
+      "b": {
+        "events": 73,
+        "total": 115,
+        "text": "73/115 (63%)",
+        "pct": 63.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.67,
+        "ci": [
+          0.47,
+          0.95
+        ],
+        "p": "0.02",
+        "text": "HR 0.67 0.47–0.95"
+      },
+      "note": "Median time to death 24 days vs 12 days",
+      "plot": {
+        "measure": "RR",
+        "value": 0.829,
+        "ci": [
+          0.664,
+          1.036
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day mortality (corticotropin nonresponders)",
+      "role": "secondary",
+      "a": {
+        "events": 60,
+        "total": 114,
+        "text": "60/114 (53%)",
+        "pct": 52.6
+      },
+      "b": {
+        "events": 73,
+        "total": 115,
+        "text": "73/115 (63%)",
+        "pct": 63.5
+      },
+      "effect": {
+        "measure": "Adjusted OR",
+        "value": 0.54,
+        "ci": [
+          0.31,
+          0.97
+        ],
+        "p": "0.04",
+        "text": "Adjusted OR 0.54 0.31–0.97"
+      },
+      "note": "RR 0.83 (95% CI 0.66–1.04; P=0.09)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.829,
+        "ci": [
+          0.664,
+          1.036
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU mortality (corticotropin nonresponders)",
+      "role": "secondary",
+      "a": {
+        "events": 66,
+        "total": 114,
+        "text": "66/114 (58%)",
+        "pct": 57.9
+      },
+      "b": {
+        "events": 81,
+        "total": 115,
+        "text": "81/115 (70%)",
+        "pct": 70.4
+      },
+      "effect": {
+        "measure": "Adjusted OR",
+        "value": 0.5,
+        "ci": [
+          0.28,
+          0.89
+        ],
+        "p": "0.02",
+        "text": "Adjusted OR 0.50 0.28–0.89"
+      },
+      "note": "RR 0.82 (95% CI 0.67–0.99; P=0.04)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.822,
+        "ci": [
+          0.675,
+          1.0
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day survival distribution (all patients)",
+      "role": "secondary",
+      "a": {
+        "events": 82,
+        "total": 150,
+        "text": "82/150 (55%)",
+        "pct": 54.7
+      },
+      "b": {
+        "events": 91,
+        "total": 149,
+        "text": "91/149 (61%)",
+        "pct": 61.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.71,
+        "ci": [
+          0.53,
+          0.97
+        ],
+        "p": "0.03",
+        "text": "HR 0.71 0.53–0.97"
+      },
+      "note": "Median time to death 19.5 days vs 13 days",
+      "plot": {
+        "measure": "RR",
+        "value": 0.895,
+        "ci": [
+          0.737,
+          1.087
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day mortality (all patients)",
+      "role": "secondary",
+      "a": {
+        "events": 82,
+        "total": 150,
+        "text": "82/150 (55%)",
+        "pct": 54.7
+      },
+      "b": {
+        "events": 91,
+        "total": 149,
+        "text": "91/149 (61%)",
+        "pct": 61.1
+      },
+      "effect": {
+        "measure": "Adjusted OR",
+        "value": 0.65,
+        "ci": [
+          0.39,
+          1.07
+        ],
+        "p": "0.09",
+        "text": "Adjusted OR 0.65 0.39–1.07"
+      },
+      "note": "RR 0.90 (95% CI 0.74–1.10; P=0.31)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.895,
+        "ci": [
+          0.737,
+          1.087
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to vasopressor withdrawal (corticotropin nonresponders)",
+      "role": "secondary",
+      "a": {
+        "events": 65,
+        "total": 114,
+        "text": "65/114 (57%)",
+        "pct": 57.0
+      },
+      "b": {
+        "events": 46,
+        "total": 115,
+        "text": "46/115 (40%)",
+        "pct": 40.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.91,
+        "ci": [
+          1.29,
+          2.84
+        ],
+        "p": "0.001",
+        "text": "HR 1.91 1.29–2.84"
+      },
+      "note": "Median 7 days vs 10 days; counts reflect withdrawn by day 28",
+      "plot": {
+        "measure": "RR",
+        "value": 1.425,
+        "ci": [
+          1.083,
+          1.876
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to vasopressor withdrawal (all patients)",
+      "role": "secondary",
+      "a": {
+        "events": 83,
+        "total": 150,
+        "text": "83/150 (55%)",
+        "pct": 55.3
+      },
+      "b": {
+        "events": 64,
+        "total": 149,
+        "text": "64/149 (43%)",
+        "pct": 43.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.54,
+        "ci": [
+          1.1,
+          2.16
+        ],
+        "p": "0.01",
+        "text": "HR 1.54 1.10–2.16"
+      },
+      "note": "Median 7 days vs 9 days; counts reflect withdrawn by day 28",
+      "plot": {
+        "measure": "RR",
+        "value": 1.288,
+        "ci": [
+          1.019,
+          1.628
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Steroid-attributable adverse events (composite)",
+      "role": "safety",
+      "a": {
+        "events": 32,
+        "total": 150,
+        "text": "32/150 (21%)",
+        "pct": 21.3
+      },
+      "b": {
+        "events": 33,
+        "total": 149,
+        "text": "33/149 (22%)",
+        "pct": 22.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.89",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Predefined composite event rate",
+      "plot": {
+        "measure": "RR",
+        "value": 0.963,
+        "ci": [
+          0.626,
+          1.481
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Wound infection",
+      "role": "safety",
+      "a": {
+        "events": 0,
+        "total": 150,
+        "text": "0/150 (0%)",
+        "pct": 0.0
+      },
+      "b": {
+        "events": 7,
+        "total": 149,
+        "text": "7/149 (5%)",
+        "pct": 4.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.007",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Direction favoured steroids; mechanistic significance uncertain",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "High-quality landmark RCT proving survival and hemodynamic benefits of replacement-dose corticosteroids in severe septic shock nonresponders to corticotropin.",
+    "internal_validity": "Internal validity is moderate-to-strong given concealed allocation, double blinding, objective endpoints, and balanced baselines, though limited by unmeasured co-interventions.",
+    "external_validity": "External validity is moderate: applicable to high-acuity vasopressor-dependent septic shock, but translation is limited by changes in standard sepsis care since 1999.",
+    "strengths": [
+      "Rigorous double-blind randomised design with concealed allocation",
+      "Early intervention in severe catecholamine-dependent shock",
+      "Pre-specified biologically defined primary subgroup",
+      "Objective time-to-event endpoints and near-complete 1-year follow-up"
+    ],
+    "limitations": [
+      "Primary benefit isolated to corticotropin nonresponders, with a higher nonresponder rate (76-77%) than anticipated",
+      "One-sided power calculation based on high mortality assumptions",
+      "Small responder subgroup (n=70) limiting statistical power",
+      "Lack of reporting on co-interventions and open-label steroid crossovers"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CORTICUS",
+        "relation": "Evaluated hydrocortisone alone; showed faster shock reversal but no overall survival benefit and found ACTH response did not modify treatment effect.",
+        "id": "corticus"
+      },
+      {
+        "name": "ADRENAL",
+        "relation": "Evaluated hydrocortisone continuous infusion in septic shock; demonstrated faster shock reversal and less ICU time but no 90-day mortality reduction.",
+        "id": "adrenal"
+      },
+      {
+        "name": "APROCCHSS",
+        "relation": "Evaluated hydrocortisone plus fludrocortisone; demonstrated reduced 90-day mortality and increased vasopressor-free days, supporting combination therapy.",
+        "id": "aprocchss"
+      }
+    ],
+    "unresolved": [
+      "Is enteral fludrocortisone required when hydrocortisone is administered at stress doses?",
+      "Can genomic or inflammatory biomarkers replace corticotropin stimulation testing to guide steroid therapy?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=299",
+      "28-day mortality in nonresponders: 53% vs 63% (Adjusted OR 0.54)",
+      "Vasopressor withdrawal time: median 7 vs 10 days (HR 1.91)",
+      "Adverse event rate: 21% vs 22% (P=0.89)"
+    ],
+    "takeaway": "Stress-dose hydrocortisone plus fludrocortisone speeds shock reversal and reduces 28-day mortality in severe vasopressor-dependent septic shock."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Earlier high-dose corticosteroid strategies failed to improve survival and raised safety concerns, but septic shock was conceptualised as a state of relative adrenal insufficiency causing vasoplegia.\n\n**Gap.** Whether stress-dose steroids and mineralocorticoids improve survival and shock reversal, and whether corticotropin testing can target therapy.\n\n**Hypothesis.** In early catecholamine-dependent septic shock, 7-day replacement therapy with hydrocortisone plus fludrocortisone improves 28-day survival distribution in corticotropin nonresponders."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double-blind, placebo-controlled, parallel-group trial stratified by centre (block size 4).\n\n**Setting:** 19 adult ICUs in France; enrolment from April 1995 to March 1999.\n\n**Inclusion**\n- Adult ICU patients requiring mechanical ventilation\n- Suspected or proven infection\n- Temperature >38.3 °C or <35.6 °C\n- Heart rate >90/min\n- Systolic arterial pressure <90 mm Hg despite fluid resuscitation\n- Need for vasopressors >=1 hour (dopamine >=15 µg/kg/min or epinephrine/norepinephrine >0.2 µg/kg/min)\n- Arterial lactate >2 mmol/L (added after protocol amendment)\n- Enrolled within 3 hours of shock onset (later amended to 8 hours)\n\n**Exclusion**\n- Corticosteroids within prior 6 months\n- Etomidate within 6 hours prior to inclusion\n- Recent ketoconazole, rifampin, phenytoin, or phenobarbital use\n\n**Intervention:** Hydrocortisone 50 mg IV every 6 hours (200 mg/day) plus enteral fludrocortisone 50 µg once daily for 7 days.\n\n**Comparison:** Matched IV placebo every 6 hours plus matched enteral placebo once daily for 7 days.\n\n**Blinding:** Double-blind (patients, clinicians, investigators, outcome assessors) using indistinguishable study drugs in sequentially numbered boxes.\n\n**Sample size & power:** Planned 270 patients to detect a 20% absolute difference in 28-day mortality in corticotropin nonresponders with 90% power (one-sided 5% significance; assumed 95% placebo nonresponder mortality and 40% nonresponder frequency). 300 randomized, 299 analyzed after 1 post-randomisation consent withdrawal.\n\n**Primary outcome:** 28-day survival distribution in corticotropin nonresponders (nonresponse defined as serum cortisol increase <=9 µg/dL after 250 µg tetracosactrin test).\n\n**Secondary outcomes**\n- 28-day mortality\n- ICU mortality\n- Time to vasopressor withdrawal\n- Adverse events\n- Survival distribution in all patients and corticotropin responders\n\n**Follow-up:** 28 days (primary), ICU discharge, hospital discharge, and 1 year."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary endpoint (28-day survival distribution in corticotropin nonresponders) was significantly improved with steroids (HR 0.67; P=0.02).\n- Vasopressor withdrawal was significantly faster in nonresponders receiving steroids (median 7 vs 10 days; HR 1.91; P=0.001).\n- No survival benefit was observed among corticotropin responders (Adjusted OR 0.97; P=0.96).\n- Predefined steroid-related adverse events were similar between groups (21% vs 22%; P=0.89)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Corticotropin Responders (28-day mortality) | 22/36 (61%) | 18/34 (53%) | Adjusted OR | 0.97 | 0.32–2.99 | N/A | Log-rank P=0.81 for survival distribution; log-rank P=0.49 for vasopressor withdrawal (median 3 vs 3.5 days) |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Composite steroid-attributable adverse events: 21% (32/150) in steroid group vs 22% (33/149) in placebo group (P=0.89)\n- Superinfection: 12% in steroid group vs 13% in placebo group\n- Gastrointestinal bleeding: 7% in steroid group vs 5% in placebo group\n- Psychiatric disorders: 2% in steroid group vs 5% in placebo group\n- Wound infection: 0% (0/150) in steroid group vs 5% (7/149) in placebo group (P=0.007)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation list with blocks of 4, stratified by centre; allocation concealed via sequentially numbered drug boxes.\n- **Blinding / performance bias:** Double-blind design using matched IV and enteral placebos.\n- **Attrition / ITT vs per-protocol:** 300 randomised, 1 excluded for post-randomisation consent withdrawal; 299 analyzed on ITT basis. 1 patient died before receiving drug but was analyzed.\n- **Protocol adherence / crossover:** High adherence: 150/150 steroid arm and 148/149 placebo arm received study drug. Open-label steroid crossover was not reported.\n- **Baseline balance:** Well balanced: SAPS II 57±18 vs 60±18, LOD 7.8±3.1 vs 7.9±2.7, lactate 4.3±3.4 vs 4.6±3.0 mmol/L, time from shock to vasopressors 3.5±2.2 vs 3.7±2.2 hours, vasopressor duration before drug 4.1±3.0 vs 4.1±2.4 hours, appropriate antibiotics 91% vs 95%, time to appropriate antibiotics 7.1±10.4 vs 6.0±7.3 hours.\n\n**Verdict:** Internal validity is moderate-to-strong given concealed allocation, double blinding, objective endpoints, and balanced baselines, though limited by unmeasured co-interventions."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled highly acute, mechanically ventilated patients in severe catecholamine-dependent shock (76-77% corticotropin nonresponder rate).\n- **Applicability / setting:** Conducted 1995-1999 prior to modern sepsis care bundles; excluded recent steroid and etomidate use.\n\n**Verdict:** External validity is moderate: applicable to high-acuity vasopressor-dependent septic shock, but translation is limited by changes in standard sepsis care since 1999."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Rigorous double-blind randomised design with concealed allocation\n- Early intervention in severe catecholamine-dependent shock\n- Pre-specified biologically defined primary subgroup\n- Objective time-to-event endpoints and near-complete 1-year follow-up\n\n**Limitations**\n- Primary benefit isolated to corticotropin nonresponders, with a higher nonresponder rate (76-77%) than anticipated\n- One-sided power calculation based on high mortality assumptions\n- Small responder subgroup (n=70) limiting statistical power\n- Lack of reporting on co-interventions and open-label steroid crossovers"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "A 7-day treatment with low doses of hydrocortisone and fludrocortisone significantly reduces mortality and speeds shock reversal in patients with septic shock and relative adrenal insufficiency."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Utility of Corticotropin Stimulation Testing:** Annane established corticotropin nonresponse as a criteria for steroid benefit, but subsequent trials (CORTICUS) found ACTH testing did not predict treatment responsiveness.\n- **Necessity of Mineralocorticoid Co-administration:** Whether fludrocortisone is required alongside hydrocortisone remains debated; APROCCHSS supported dual therapy while ADRENAL showed benefit with hydrocortisone alone."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is enteral fludrocortisone required when hydrocortisone is administered at stress doses?\n- Can genomic or inflammatory biomarkers replace corticotropin stimulation testing to guide steroid therapy?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "12186604",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

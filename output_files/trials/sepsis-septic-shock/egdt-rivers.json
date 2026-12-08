@@ -1,0 +1,210 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "egdt-rivers",
+  "acronym": "EGDT (RIVERS)",
+  "title": "Early Goal-Directed Therapy in the Treatment of Severe Sepsis and Septic Shock",
+  "year": 2001,
+  "citation": {
+    "text": "Rivers E, Nguyen B, Havstad S, et al. Early goal-directed therapy in the treatment of severe sepsis and septic shock. N Engl J Med. 2001;345(19):1368-1377. DOI: 10.1056/NEJMoa010307",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Emanuel Rivers, M.D., M.P.H.",
+    "doi": "10.1056/nejmoa010307",
+    "registration": "",
+    "funding": "The William Beaumont Hospital Research Institute; Edwards Lifesciences."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Resuscitation & Hemodynamic Targets",
+    "tags": [
+      "Sepsis",
+      "Septic Shock",
+      "Early Goal-Directed Therapy (EGDT)",
+      "Resuscitation",
+      "Central"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Resuscitation & Hemodynamic Targets"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "egdt-rivers",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "single-centre"
+    ],
+    "n": 260,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients presenting to the emergency department with severe sepsis or septic shock",
+    "intervention": "a 6-hour protocol of early goal-directed therapy (EGDT)",
+    "comparison": "standard resuscitation",
+    "outcome": "in-hospital mortality"
+  },
+  "pico_question": "In adult patients presenting to the emergency department with severe sepsis or septic shock (Population), does a 6-hour protocol of early goal-directed therapy (EGDT) (Intervention) compared to standard resuscitation (Comparison) reduce in-hospital mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "EGDT",
+      "detail": "a 6-hour protocol of early goal-directed therapy (EGDT)",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "standard resuscitation",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "We conclude that early goal-directed therapy provides significant benefits with respect to outcome in patients with severe sepsis and septic shock.",
+    "bottom_line": "This was one of the most influential critical care trials ever published. It single-handedly changed the culture of sepsis care worldwide, shifting the focus to aggressive, protocol-based resuscitation in the first hours of illness. The EGDT protocol was incorporated into the international Surviving Sepsis Campaign guidelines for over a decade. - Specific Recommendations:",
+    "applies_to": "For adult patients presenting to the emergency department with severe sepsis or septic shock.",
+    "does_not_mean": [
+      "As later trials showed, this trial did NOT mean that all the complex and invasive components of EGDT (like mandatory central lines for ScvO2 monitoring) were necessary to achieve good outcomes."
+    ],
+    "caveats": [
+      "The EGDT protocol is resource-intensive and requires significant training and coordination."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that early goal-directed therapy provides significant benefits with respect to outcome in patients with severe sepsis and septic shock and should be the standard of care."
+  },
+  "outcomes": [
+    {
+      "name": "In-hospital mortality",
+      "role": "primary",
+      "a": {
+        "text": "30.5%"
+      },
+      "b": {
+        "text": "46.5%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.58,
+        "ci": [
+          0.38,
+          0.87
+        ],
+        "p": "0.009",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.58,
+        "ci": [
+          0.38,
+          0.87
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The randomized, controlled design was a major strength and provided a high level of evidence for a novel, complex intervention.",
+      "**Patient-Centered Outcomes:** The primary outcome of in-hospital mortality is a robust and patient-centered endpoint.",
+      "**Novelty:** The trial introduced a groundbreaking, physiology-driven, protocolized approach to a previously chaotic phase of care."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias. The fact that the study was conducted at a single center with a highly motivated research team is a major limitation.",
+      "**External Validity (Generalizability):** The very high mortality rate in the standard-care group (46.5%) was much higher than in many other centers at the time, which may have exaggerated the benefit of the intervention. The resource-intensive nature of the protocol (requiring continuous ScvO2 monitoring) made it difficult to implement in all settings.",
+      "**Other:** As a \"bundled\" intervention, it is impossible to know which specific component of EGDT was responsible for the benefit."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Severe sepsis and septic shock were known to have extremely high mortality rates. It was understood that early and aggressive resuscitation was important, but there was no standardized, evidence-based protocol to guide this resuscitation in the crucial first hours of care.\n- **Knowledge Gap:** It was unknown if a complex, physiology-based protocol that targeted specific hemodynamic goals, including a measure of oxygen delivery (central venous oxygen saturation, ScvO2), would be superior to standard, non-protocolized care.\n- **Proposed Hypothesis:** The authors hypothesized that a 6-hour protocol of early goal-directed therapy would be superior to standard care in reducing mortality in patients with severe sepsis and septic shock."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A single-center, prospective, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** The emergency department of a single, large tertiary care hospital in the United States (Henry Ford Hospital).\n- **Trial Period:** Enrollment ran from March 1997 to March 2000.\n- Population:\n  - **Inclusion Criteria:** Adult patients presenting to the emergency department with severe sepsis or septic shock, defined by suspected infection plus signs of hypoperfusion (e.g., systolic BP < 90 mm Hg after a fluid challenge, or lactate > 4 mmol/L).\n  - **Exclusion Criteria:** Included age <18 years, pregnancy, and an absolute contraindication to central venous catheterization.\n- **Intervention:** A 6-hour EGDT protocol. This involved placing a central venous catheter to continuously monitor central venous pressure (CVP) and ScvO2. The protocol guided the use of fluids (to a CVP target of 8-12 mm Hg), vasopressors (to a MAP target of 65-90 mm Hg), and, if the ScvO2 remained <70%, red-cell transfusions (to a hematocrit ≥30%) and dobutamine infusions.\n- **Control:** Standard therapy. Patients received a central line, but ScvO2 was not measured. All treatment decisions regarding fluids, vasopressors, and other therapies were at the discretion of the treating clinicians.\n- **Management Common to Both Groups:** All patients were admitted to the ICU from the emergency department.\n- **Power and Sample Size:** The authors calculated that a sample size of 260 patients would be required to have 80% power to detect a 15% absolute risk reduction in in-hospital mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** In-hospital mortality.\n  - **Secondary Outcomes:** Included 28-day and 60-day mortality, and organ dysfunction scores."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 263 patients were randomized (130 to EGDT and 133 to standard therapy). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** In-hospital mortality was dramatically lower in the EGDT group: 40 of 130 patients (30.5%) in the EGDT group died, compared with 60 of 133 patients (46.5%) in the standard-therapy group (p=0.009).\n- **Secondary Outcomes:** 28-day and 60-day mortality were also significantly lower in the EGDT group. During the first 6 hours, patients in the EGDT group received significantly more intravenous fluids and more dobutamine infusions.\n- **Adverse Events:** The incidence of major complications was similar between the two groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute mortality rates and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.009 for the primary outcome is well below the 0.05 threshold, indicating that the observed difference in mortality is highly statistically significant and very unlikely to be due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = 46.5% - 30.5% = 16.0%. § Clinical Meaning: For every 100 patients treated with the EGDT protocol, 16 additional deaths were prevented.\n  - **Number Needed to Treat (NNT):** § Formula: NNT = 1 / ARR § Calculation: NNT = 1 / 0.16 = 6.25, which is rounded down to 6. § Clinical Meaning: You would only need to treat 6 patients with the EGDT protocol to prevent one additional death.\n- **Subgroup Analyses:** Not a major feature of this publication."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The randomized, controlled design was a major strength and provided a high level of evidence for a novel, complex intervention.\n- **Patient-Centered Outcomes:** The primary outcome of in-hospital mortality is a robust and patient-centered endpoint.\n- **Novelty:** The trial introduced a groundbreaking, physiology-driven, protocolized approach to a previously chaotic phase of care."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias. The fact that the study was conducted at a single center with a highly motivated research team is a major limitation.\n- **External Validity (Generalizability):** The very high mortality rate in the standard-care group (46.5%) was much higher than in many other centers at the time, which may have exaggerated the benefit of the intervention. The resource-intensive nature of the protocol (requiring continuous ScvO2 monitoring) made it difficult to implement in all settings.\n- **Other:** As a \"bundled\" intervention, it is impossible to know which specific component of EGDT was responsible for the benefit."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that early goal-directed therapy provides significant benefits with respect to outcome in patients with severe sepsis and septic shock and should be the standard of care."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was one of the most influential critical care trials ever published. It single-handedly changed the culture of sepsis care worldwide, shifting the focus to aggressive, protocol-based resuscitation in the first hours of illness. The EGDT protocol was incorporated into the international Surviving Sepsis Campaign guidelines for over a decade.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients presenting to the emergency department with severe sepsis or septic shock.\n  - **Actionable Intervention:** At the time, the trial supported the implementation of the full 6-hour EGDT protocol.\n  - **Expected Benefit:** This intervention was shown to prevent approximately one death for every 6 patients treated.\n- **What This Trial Does NOT Mean:** As later trials showed, this trial did NOT mean that all the complex and invasive components of EGDT (like mandatory central lines for ScvO2 monitoring) were necessary to achieve good outcomes.\n- **Implementation Caveats:** The EGDT protocol is resource-intensive and requires significant training and coordination."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The Rivers et al. trial (2001) was a landmark study that provided the first high-quality evidence for a specific, protocolized approach to sepsis resuscitation.\n- **Influence on Subsequent Research:** The dramatic and controversial findings of this single-center trial led directly to the design of three very large, multicenter trials— ProCESS (2014), ARISE (2014), and ProMISe (2015)—to attempt to replicate its findings. These later trials failed to show a benefit of the full EGDT protocol over modern, high-quality usual care, leading to a simplification of sepsis guidelines."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial left the key question of whether its remarkable findings were replicable in other, multicenter settings.\n- **Future Directions:** The entire subsequent decade of sepsis resuscitation research, culminating in the \"big three\" trials (ProCESS, ARISE, ProMISe), can be seen as the future direction that followed from this pivotal but ultimately controversial study."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and deadly condition with a novel, structured intervention.\n- **Methods:** The randomized controlled design was a strength. However, the single-center, unblinded design and the unusually high mortality in the control group are major methodological limitations that raise significant concerns about the internal and external validity of the findings.\n- **Results:** The study reported a very large and statistically significant mortality benefit (NNT of 6). This dramatic effect size is a key reason why the trial was so influential, but also a reason for skepticism, as such large effects are rare in critical care and are often smaller in subsequent, larger trials.\n- **Conclusions and Applicability:** While the authors' conclusion was a fair reflection of their data, the profound limitations of the study design meant that the findings required external validation before being accepted as dogma. The trial is a classic example of a seminal, hypothesis-generating study that rightfully changed the culture of care but whose specific protocol was later shown to be unnecessary when its core principles were incorporated into usual care."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

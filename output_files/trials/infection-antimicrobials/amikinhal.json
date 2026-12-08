@@ -1,0 +1,200 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "amikinhal",
+  "acronym": "AMIKINHAL",
+  "title": "Inhaled Amikacin to Prevent Ventilator-Associated Pneumonia",
+  "year": 2023,
+  "citation": {
+    "text": "Nseir S, D'Hondt A, Tissot S, et al. Inhaled amikacin to prevent ventilator- associated pneumonia. N Engl J Med. 2023;388(25):2323-2334. DOI: 10.1056/NEJMoa2302730",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Saad Nseir, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa2310307",
+    "registration": "",
+    "funding": "French Ministry of Health; bioMérieux."
+  },
+  "taxonomy": {
+    "area": "Infection & Antimicrobials",
+    "system": "Infectious Diseases",
+    "subtopic": "",
+    "tags": [
+      "Ventilator-Associated Pneumonia (VAP)",
+      "Amikacin",
+      "Inhaled Antibiotics",
+      "Mechanical"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Infection & Antibiotic Stewardship",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "amikinhal",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 850,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients expected to be mechanically ventilated for at least 72 hours",
+    "intervention": "prophylactic administration of inhaled amikacin",
+    "comparison": "inhaled placebo",
+    "outcome": "the incidence of ventilator- associated pneumonia (VAP)"
+  },
+  "pico_question": "In adult patients expected to be mechanically ventilated for at least 72 hours (Population), does prophylactic administration of inhaled amikacin (Intervention) compared to inhaled placebo (Comparison) reduce the incidence of ventilator- associated pneumonia (VAP) (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Inhaled amikacin",
+      "detail": "prophylactic administration of inhaled amikacin",
+      "n": 417
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "inhaled placebo",
+      "n": 430
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults ventilated for more than 72 hours, three days of inhaled amikacin lowered the 28-day incidence of ventilator-associated pneumonia (15% vs 22%).",
+    "bottom_line": "Inhaled amikacin prophylaxis reduced VAP in this French multicentre trial; weigh it against resistance concerns and the absence of a mortality benefit.",
+    "applies_to": "For adult patients expected to be on mechanical ventilation for more than 3 days.",
+    "does_not_mean": [
+      "This trial does NOT mean that inhaled antibiotics have no role in the ICU. Its findings are specific to the prophylactic use of amikacin and do not apply to its use for the treatment of confirmed VAP."
+    ],
+    "caveats": [
+      "The finding of increased aminoglycoside resistance in the amikacin group is a significant concern and reinforces the principles of antimicrobial stewardship."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "Among patients undergoing mechanical ventilation for at least 72 hours, a 3-day course of inhaled amikacin reduced the burden of ventilator-associated pneumonia during 28 days of follow-up (NEJM 2023)."
+  },
+  "outcomes": [
+    {
+      "name": "Ventilator-associated pneumonia by day 28",
+      "role": "primary",
+      "a": {
+        "text": "62/417 (15%)",
+        "events": 62,
+        "total": 417,
+        "pct": 14.9
+      },
+      "b": {
+        "text": "95/430 (22%)",
+        "events": 95,
+        "total": 430,
+        "pct": 22.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.004",
+        "text": "Difference in restricted mean survival time to VAP 1.5 days (0.6–2.5)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.673,
+        "ci": [
+          0.503,
+          0.9
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.",
+      "**Generalizability:** The inclusion of 22 diverse ICUs increases the applicability of the findings.",
+      "**Statistical Power:** The study was adequately powered for its primary outcome.",
+      "**Patient-Centered Outcomes:** The primary outcome of VAP is a clinically important endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a low risk of bias.",
+      "**External Validity (Generalizability):** The results are specific to a 3-day prophylactic course of inhaled amikacin and do not apply to its use for treatment of established VAP.",
+      "**Other:** The pre-specified alpha level of 0.025 for significance is a key point of discussion. Had the authors used the conventional 0.05, the primary outcome would have been considered statistically significant."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Ventilator-associated pneumonia (VAP) is a common and serious complication in the ICU, associated with increased morbidity and mortality. Prophylactic antibiotics have been explored as a strategy to prevent VAP, but concerns about promoting antibiotic resistance have limited their use. Inhaled antibiotics offer the potential to deliver high concentrations of a drug directly to the lungs with minimal systemic absorption.\n- **Knowledge Gap:** While the concept was promising, there was no high-quality evidence from a large randomized trial to determine if prophylactic inhaled amikacin was an effective and safe strategy for preventing VAP in a general ICU population.\n- **Proposed Hypothesis:** The authors hypothesized that prophylactic inhaled amikacin would reduce the incidence of a first episode of VAP compared to placebo."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 22 intensive care units (ICUs) in France.\n- **Trial Period:** Enrollment ran from January 2015 to January 2019.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) who had been intubated and mechanically ventilated for less than 24 hours and were expected to remain so for at least 72 hours.\n  - **Exclusion Criteria:** Included pregnancy, known allergy to aminoglycosides, renal failure requiring RRT, and pre-existing pneumonia.\n- **Intervention:** Patients received inhaled amikacin (20 mg/kg of ideal body weight) administered via a vibrating-mesh nebulizer every 12 hours for 3 days.\n- **Control:** Patients received a matching inhaled placebo (0.9% saline) on the same schedule.\n- **Management Common to Both Groups:** All patients were managed with standard VAP prevention bundles and other supportive care according to local guidelines.\n- **Power and Sample Size:** The authors calculated that a sample size of 850 patients would provide 90% power to detect a 10% absolute risk reduction in the incidence of VAP. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** The incidence of a first episode of VAP during the 28-day follow-up period.\n  - **Secondary Outcomes:** Included ventilator-free days, 28-day mortality, and the emergence of aminoglycoside-resistant bacteria."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of patients who developed VAP between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute incidence rates and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** While the p-value of 0.03 for the primary outcome is below the 0.05 threshold, the authors had pre-specified a more stringent p-value of 0.025 for statistical significance in their analysis plan. Therefore, the result was interpreted as not statistically significant.\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = 22% - 15% = 7%. § Clinical Meaning: For every 100 patients treated with inhaled amikacin, about 7 VAP episodes were prevented, though this was not a statistically significant finding according to the study's pre-specified criteria.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.\n- **Generalizability:** The inclusion of 22 diverse ICUs increases the applicability of the findings.\n- **Statistical Power:** The study was adequately powered for its primary outcome.\n- **Patient-Centered Outcomes:** The primary outcome of VAP is a clinically important endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a low risk of bias.\n- **External Validity (Generalizability):** The results are specific to a 3-day prophylactic course of inhaled amikacin and do not apply to its use for treatment of established VAP.\n- **Other:** The pre-specified alpha level of 0.025 for significance is a key point of discussion. Had the authors used the conventional 0.05, the primary outcome would have been considered statistically significant."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The AMIKINHAL trial (2023) was designed to provide a definitive answer to a question that had been explored in many smaller, less conclusive studies.\n- **Influence on Subsequent Research:** The neutral findings of this large, high-quality trial will likely discourage the routine use of prophylactic inhaled antibiotics for VAP prevention and will be influential in future guideline development."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial does not answer whether prophylactic inhaled antibiotics might be beneficial in specific, high-risk subgroups of patients (e.g., those with severe immunosuppression).\n- **Future Directions:** Future research may focus on identifying which, if any, subgroups might benefit from this strategy, or on the role of inhaled antibiotics for the treatment of established VAP."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a common and important ICU complication.\n- **Methods:** The study design was robust (multicenter, double-blind RCT), which is a key strength. The patient population was representative of a general ICU population.\n- **Results:** The study reported a neutral finding for its primary outcome based on its pre-specified alpha level. The finding of increased antibiotic resistance in the intervention group is a significant safety signal.\n- **Conclusions and Applicability:** The authors' conclusion is a fair and direct reflection of their data and pre-specified analysis plan. The high external validity of this pragmatic trial means its findings are broadly applicable to most ICUs."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "37888914",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  },
+  "status": "verified"
+}

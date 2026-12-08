@@ -1,0 +1,213 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "besson-et-al-1995",
+  "acronym": "Besson et al. (1995)",
+  "title": "Prospective evaluation of the efficacy of esmolol in severe sepsis",
+  "year": 1995,
+  "citation": {
+    "text": "Besson R, Lory C, Larrue Y, et al. Prospective evaluation of the efficacy of esmolol in severe sepsis. Ann Fr Anesth Reanim. 1995;14(1):15-20.",
+    "journal": "Annales Françaises d'Anesthésie et de Réanimation",
+    "first_author": "R. Besson",
+    "doi": "",
+    "registration": "",
+    "funding": "Not explicitly stated in the abstract."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Other Adjunctive Therapies",
+    "tags": [
+      "Sepsis",
+      "Septic Shock",
+      "Esmolol",
+      "Beta-Blockers",
+      "Tachycardia",
+      "Randomized Controlled"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Other Adjunctive Therapies"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "besson-et-al-1995",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "single-centre"
+    ],
+    "n": 32,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with severe sepsis and persistent tachycardia",
+    "intervention": "an infusion of esmolol",
+    "comparison": "standard care",
+    "outcome": "hemodynamics and mortality"
+  },
+  "pico_question": "In adult patients with severe sepsis and persistent tachycardia (Population), does an infusion of esmolol (Intervention) compared to standard care (Comparison) affect hemodynamics and mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Esmolol",
+      "detail": "an infusion of esmolol",
+      "n": 16
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "standard care",
+      "n": 16
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In patients with severe sepsis, esmolol infusion effectively controlled heart rate but did not demonstrate a significant improvement in overall survival.",
+    "bottom_line": "This was a pioneering, hypothesis-generating trial. While it did not change practice on its own, it was a crucial early step that demonstrated the potential safety of beta-blockade in sepsis and paved the way for future, larger trials. - Specific Recommendations:",
+    "applies_to": "For adult patients with severe sepsis and persistent tachycardia.",
+    "does_not_mean": [
+      "This trial does NOT mean that beta-blockers are ineffective in sepsis. It only means that this small study was unable to show a benefit."
+    ],
+    "caveats": [
+      "The use of esmolol in septic shock requires careful hemodynamic monitoring."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that esmolol was effective at controlling heart rate in patients with severe sepsis and did not appear to cause significant hemodynamic instability. However, the study was too small to draw any conclusions about its effect on mortality."
+  },
+  "outcomes": [
+    {
+      "name": "Death",
+      "role": "primary",
+      "a": {
+        "text": "5/16",
+        "events": 5,
+        "total": 16,
+        "pct": 31.2
+      },
+      "b": {
+        "text": "6/16",
+        "events": 6,
+        "total": 16,
+        "pct": 37.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.833,
+        "ci": [
+          0.318,
+          2.184
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** For its time, the randomized, controlled design was a major strength, as it was one of the first trials to formally test this controversial hypothesis.",
+      "**Physiological Rationale:** The study was based on a strong physiological hypothesis about the harms of persistent tachycardia in sepsis."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The single-center design and very small sample size are major limitations. The results cannot be reliably generalized.",
+      "**Other:** The study was severely underpowered to detect a true difference in mortality. A much larger trial would be needed to definitively answer this question."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Persistent tachycardia in sepsis is associated with a poor prognosis. It was thought to be a maladaptive response that increased myocardial oxygen demand and could lead to cardiac dysfunction. Beta-blockers, by controlling heart rate, were hypothesized to be beneficial.\n- **Knowledge Gap:** The use of beta-blockers in septic shock was highly controversial. The conventional wisdom was that blocking the compensatory tachycardia could be dangerous and worsen shock. There was no high-quality randomized trial evidence to guide this practice.\n- **Proposed Hypothesis:** The authors hypothesized that controlling tachycardia with esmolol in patients with severe sepsis would be safe and might improve outcomes."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A single-center, prospective, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** A single intensive care unit (ICU) in France.\n- **Trial Period:** Enrollment period not explicitly stated in the publication.\n- Population:\n  - **Inclusion Criteria:** Adult patients with severe sepsis and persistent tachycardia (>110 bpm) despite initial fluid resuscitation.\n  - **Exclusion Criteria:** Included cardiogenic shock, severe heart failure, and contraindications to beta-blockers.\n- **Intervention:** Patients received a continuous intravenous infusion of esmolol, titrated to achieve a target heart rate of 90-110 bpm.\n- **Control:** Patients received standard care without esmolol.\n- **Management Common to Both Groups:** All patients received standard supportive care for severe sepsis, including fluids, antibiotics, and vasopressors as needed.\n- **Power and Sample Size:** A formal power calculation was not reported in the publication, which was common for trials of that era.\n- Outcomes:\n  - **Primary Outcome:** The primary outcomes were changes in hemodynamic parameters and overall mortality.\n  - **Secondary Outcomes:** Included duration of vasopressor support and organ dysfunction."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 32 patients were randomized (16 to esmolol and 16 to control). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** Esmolol effectively reduced heart rate in the intervention group. However, there was no statistically significant difference in mortality between the groups: 5 of 16 patients (31%) in the esmolol group died, compared with 6 of 16 patients (38%) in the control group.\n- **Secondary Outcomes:** There were no significant differences in the duration of vasopressor support or in the evolution of organ dysfunction scores between the two groups.\n- **Adverse Events:** The study monitored for adverse hemodynamic effects. Esmolol was generally well-tolerated, with no significant increase in hypotension requiring an increase in vasopressor dose."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed according to the treatment received.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test for mortality and t-tests for hemodynamic variables.\n- **Primary Outcome Analysis:** The mortality outcome was a comparison of proportions of death between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute mortality rates.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value for the difference in mortality was not statistically significant.\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = 38% - 31% = 7%. § Clinical Meaning: For every 100 patients treated with esmolol, there was a non-significant trend towards 7 fewer deaths.\n- **Subgroup Analyses:** Due to the small sample size, no subgroup analyses were performed."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** For its time, the randomized, controlled design was a major strength, as it was one of the first trials to formally test this controversial hypothesis.\n- **Physiological Rationale:** The study was based on a strong physiological hypothesis about the harms of persistent tachycardia in sepsis."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The single-center design and very small sample size are major limitations. The results cannot be reliably generalized.\n- **Other:** The study was severely underpowered to detect a true difference in mortality. A much larger trial would be needed to definitively answer this question."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that esmolol was effective at controlling heart rate in patients with severe sepsis and did not appear to cause significant hemodynamic instability. However, the study was too small to draw any conclusions about its effect on mortality."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a pioneering, hypothesis-generating trial. While it did not change practice on its own, it was a crucial early step that demonstrated the potential safety of beta-blockade in sepsis and paved the way for future, larger trials.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with severe sepsis and persistent tachycardia.\n  - **Actionable Intervention:** The results do not support the routine use of esmolol to improve survival. However, they suggest it can be used safely to control heart rate in select patients.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that beta-blockers are ineffective in sepsis. It only means that this small study was unable to show a benefit.\n- **Implementation Caveats:** The use of esmolol in septic shock requires careful hemodynamic monitoring."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The Besson et al. trial (1995) was one of the first RCTs to challenge the dogma that beta-blockers were absolutely contraindicated in septic shock.\n- **Influence on Subsequent Research:** The promising safety signal from this small trial was a critical foundation for the much larger and more definitive Morelli et al. trial (2013), which did find a significant mortality benefit with esmolol in a similar patient population."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial left the key question of whether beta-blockers improve survival in septic shock unanswered due to its small size.\n- **Future Directions:** The entire subsequent field of research into heart rate control in sepsis, culminating in the Morelli et al. (2013) trial and others, can be seen as the future direction that followed from this early, pioneering study."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant and challenged a long-standing clinical dogma.\n- **Methods:** The randomized controlled design was appropriate. However, the single-center design and, most importantly, the very small sample size are major methodological limitations that make the study's conclusions very weak.\n- **Results:** The study was severely underpowered, and therefore the neutral finding for mortality is inconclusive. The finding of effective heart rate control without significant adverse effects was the most important result, as it provided a safety signal for future research.\n- **Conclusions and Applicability:** The authors' conclusion is a fair and appropriately cautious interpretation of their data. The trial's main contribution was not to provide a definitive answer, but to demonstrate that this was a question worth asking in a larger, more definitive trial."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "draft"
+}

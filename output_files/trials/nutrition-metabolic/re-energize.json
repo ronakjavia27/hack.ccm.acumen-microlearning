@@ -1,0 +1,477 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "re-energize",
+  "acronym": "RE-ENERGIZE",
+  "title": "Enteral Glutamine for Severe Burns",
+  "year": 2022,
+  "citation": {
+    "text": "Heyland DK, Wibbenmeyer L, Pollack JA, et al. A randomized trial of enteral glutamine for treatment of burn injuries. N Engl J Med. 2022;387(11):1001-10.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/NEJMoa2203364",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Specialized Nutrition",
+    "tags": [
+      "glutamine",
+      "burns",
+      "enteral nutrition",
+      "immunonutrition",
+      "infection",
+      "mortality"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Nutrition"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Nutrition/RE-ENERGIZE"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, superiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 1200,
+    "evidence_level": "High-quality RCT",
+    "setting": "54 burn centres in 14 countries; enrolled March 2011 to June 2020. Specialised burn acute care units (including ICU-level care) with established enteral feeding pathways.",
+    "follow_up": "Primary endpoint: up to 90 days. Mortality and patient-centred outcomes assessed to 6 months after randomisation."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) with deep second-degree and/or third-degree burns requiring grafting, enrolled within 72 hours of admission.",
+    "intervention": "Enteral L-glutamine powder 0.5 g/kg/day (obesity-adjusted weight if BMI ≥35), started early and continued until 7 days after last grafting, discharge, or 3 months.",
+    "comparison": "Matching placebo (maltodextrin) administered enterally on the same schedule.",
+    "outcome": "Time to discharge alive from hospital (up to 90 days), with death as a competing risk."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Glutamine",
+      "detail": "Enteral L-glutamine powder 0.5 g/kg/day (obesity-adjusted weight if BMI ≥35), started early and continued until 7 days after last grafting, discharge, or 3 months.",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebo (maltodextrin) administered enterally on the same schedule.",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults with severe burns, enteral glutamine (0.5 g/kg/day) did not reduce time to discharge alive, mortality, or Gram-negative bacteraemia compared to placebo.",
+    "bottom_line": "Routine enteral glutamine supplementation should not be used in unselected adults with severe burns, as it does not improve time to discharge alive, mortality, or infection.",
+    "applies_to": "Adult patients with severe thermal burns managed in specialised burn centres with early enteral feeding capability.",
+    "does_not_mean": [
+      "Glutamine is harmful in burns; the trial showed no significant safety signal aside from higher urea levels, but it simply provides no clinical benefit."
+    ],
+    "caveats": [
+      "Nutrition priorities should remain early enteral feeding, adequate protein/energy delivery, and multidisciplinary burn rehabilitation.",
+      "Findings do not apply to patients with baseline renal dysfunction, paediatric burns, or parenteral glutamine strategies."
+    ],
+    "takeaway": "In severe burns, don't use routine enteral glutamine; it doesn't improve survival, infection, or time to discharge, so focus on early enteral feeding and adequate protein/energy delivery instead.",
+    "authors_conclusion": "Routine enteral glutamine supplementation (0.5 g/kg/day) in adult severe burns did not improve time to discharge alive, survival, or key infection outcomes, and should not be adopted as standard care on efficacy grounds."
+  },
+  "outcomes": [
+    {
+      "name": "Time to discharge alive from hospital (up to 90 days; competing risk of death)",
+      "role": "primary",
+      "a": {
+        "text": "40 days (IQR 24–87)"
+      },
+      "b": {
+        "text": "38 days (IQR 22–75)"
+      },
+      "effect": {
+        "measure": "Subdistribution HR",
+        "value": 0.91,
+        "ci": [
+          0.8,
+          1.04
+        ],
+        "p": "0.17",
+        "text": "Subdistribution HR 0.91 0.80 to 1.04"
+      },
+      "note": "Primary outcome; values <1 favour placebo (slower discharge with glutamine)",
+      "plot": null
+    },
+    {
+      "name": "Mortality at 6 months",
+      "role": "secondary",
+      "a": {
+        "text": "17.2%"
+      },
+      "b": {
+        "text": "16.2%"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.06,
+        "ci": [
+          0.8,
+          1.41
+        ],
+        "p": "Not reported",
+        "text": "HR 1.06 0.80 to 1.41"
+      },
+      "note": "Time-to-event analysis over 6 months",
+      "plot": {
+        "measure": "HR",
+        "value": 1.06,
+        "ci": [
+          0.8,
+          1.41
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "In-hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 91,
+        "total": 596,
+        "text": "91/596 (15.3%)",
+        "pct": 15.3
+      },
+      "b": {
+        "events": 84,
+        "total": 604,
+        "text": "84/604 (13.9%)",
+        "pct": 13.9
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 0.96,
+        "ci": [
+          0.79,
+          1.16
+        ],
+        "p": "Not reported",
+        "text": "Adjusted RR 0.96 0.79 to 1.16"
+      },
+      "note": "Adjusted model per trial report",
+      "plot": {
+        "measure": "RR",
+        "value": 1.098,
+        "ci": [
+          0.835,
+          1.444
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Acquired Gram-negative bacteraemia (within 90 days)",
+      "role": "secondary",
+      "a": {
+        "events": 113,
+        "total": 596,
+        "text": "113/596 (19.0%)",
+        "pct": 19.0
+      },
+      "b": {
+        "events": 109,
+        "total": 604,
+        "text": "109/604 (18.0%)",
+        "pct": 18.0
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 0.97,
+        "ci": [
+          0.8,
+          1.16
+        ],
+        "p": "Not reported",
+        "text": "Adjusted RR 0.97 0.80 to 1.16"
+      },
+      "note": "Pre-specified tertiary endpoint linked to gut-barrier hypothesis",
+      "plot": {
+        "measure": "RR",
+        "value": 1.051,
+        "ci": [
+          0.828,
+          1.332
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days in hospital (excluding withdrawals; truncated at 90 days)",
+      "role": "secondary",
+      "a": {
+        "text": "32 (IQR 20–53)"
+      },
+      "b": {
+        "text": "30 (IQR 18–53)"
+      },
+      "effect": {
+        "measure": "Adjusted mean diff",
+        "value": 0.92,
+        "ci": [
+          -1.57,
+          3.41
+        ],
+        "p": "Not reported",
+        "text": "Adjusted mean diff 0.92 days −1.57 to 3.41"
+      },
+      "note": "Length-of-stay summary reported with unadjusted and adjusted mean differences",
+      "plot": null
+    },
+    {
+      "name": "Time to live discharge from acute care unit (up to 90 days)",
+      "role": "secondary",
+      "a": {
+        "text": "36 days (IQR 21–81.5)"
+      },
+      "b": {
+        "text": "35 days (IQR 19–67)"
+      },
+      "effect": {
+        "measure": "Adjusted HR",
+        "value": 0.91,
+        "ci": [
+          0.79,
+          1.03
+        ],
+        "p": "Not reported",
+        "text": "Adjusted HR 0.91 0.79 to 1.03"
+      },
+      "note": "Values <1 favour placebo",
+      "plot": null
+    },
+    {
+      "name": "Time to live extubation (baseline mechanically ventilated subgroup)",
+      "role": "secondary",
+      "a": {
+        "text": "17 days (IQR 7–29)"
+      },
+      "b": {
+        "text": "15 days (IQR 6–28)"
+      },
+      "effect": {
+        "measure": "Adjusted HR",
+        "value": 0.91,
+        "ci": [
+          0.77,
+          1.08
+        ],
+        "p": "Not reported",
+        "text": "Adjusted HR 0.91 0.77 to 1.08"
+      },
+      "note": "Analysed among those ventilated at baseline; values <1 favour placebo",
+      "plot": null
+    },
+    {
+      "name": "SF-36 Physical Component Scale at 6 months (survivors assessed)",
+      "role": "secondary",
+      "a": {
+        "text": "42.3 ± 11.2 (n=274)"
+      },
+      "b": {
+        "text": "42.4 ± 11.9 (n=290)"
+      },
+      "effect": {
+        "measure": "Mean diff",
+        "value": 0.1,
+        "ci": [
+          -1.71,
+          1.91
+        ],
+        "p": "Not reported",
+        "text": "Mean diff 0.10 −1.71 to 1.91"
+      },
+      "note": "No clinically important between-group difference",
+      "plot": null
+    },
+    {
+      "name": "Activities of daily living (Katz) at 6 months (survivors assessed)",
+      "role": "secondary",
+      "a": {
+        "text": "5.3 ± 1.5 (n=293)"
+      },
+      "b": {
+        "text": "5.3 ± 1.5 (n=301)"
+      },
+      "effect": {
+        "measure": "Mean diff",
+        "value": -0.01,
+        "ci": [
+          -0.24,
+          0.23
+        ],
+        "p": "Not reported",
+        "text": "Mean diff −0.01 −0.24 to 0.23"
+      },
+      "note": "Scores range 0–6; higher scores indicate greater independence",
+      "plot": null
+    },
+    {
+      "name": "Patients with any serious adverse event (SAE)",
+      "role": "safety",
+      "a": {
+        "events": 26,
+        "total": 596,
+        "text": "26/596 (4.4%)",
+        "pct": 4.4
+      },
+      "b": {
+        "events": 37,
+        "total": 604,
+        "text": "37/604 (6.1%)",
+        "pct": 6.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.20",
+        "text": ""
+      },
+      "note": "Fisher’s exact test; SAEs largely deemed not/unlikely related; one acute kidney injury possibly related in glutamine arm",
+      "plot": {
+        "measure": "RR",
+        "value": 0.712,
+        "ci": [
+          0.437,
+          1.161
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Average urea levels (mmol/L; median [Q1–Q3])",
+      "role": "secondary",
+      "a": {
+        "text": "8.7 [5.9–15.6]"
+      },
+      "b": {
+        "text": "6.8 [4.8–12.2]"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Higher urea consistent with increased nitrogen load",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A large, well-conducted, international RCT with high internal validity that definitively rules out a large clinical benefit of routine enteral glutamine in unselected adults with severe burns, though incomplete long-term follow-up and exclusion of renal dysfunction patients are minor limitations.",
+    "internal_validity": "Overall, internal validity appears strong, supported by robust blinding, central randomisation, high adherence, near-complete ascertainment of the primary endpoint, and appropriate competing-risk modelling; the main internal threat is incomplete follow-up for 6-month patient-reported outcomes.",
+    "external_validity": "External validity is moderate-to-strong for adult severe thermal burns managed in specialised burn centres with early enteral feeding, but is limited for patients excluded by design (notably baseline renal dysfunction) and for settings without reliable enteral nutrition delivery.",
+    "strengths": [
+      "Largest double-blind, placebo-controlled RCT evaluating glutamine supplementation in adult burn patients (n=1,200).",
+      "International, multicentre design (54 sites; 14 countries) improves generalisability and reduces single-centre bias.",
+      "Pragmatic administration strategy with early initiation, long duration, and high adherence (~91% of prescribed doses received).",
+      "Patient-centred primary endpoint incorporating survival and hospital recovery trajectory, analysed with appropriate competing-risk methods.",
+      "Extended follow-up to 6 months with health-related quality of life and functional measures among survivors."
+    ],
+    "limitations": [
+      "Incomplete 6-month follow-up for patient-reported and functional outcomes (SF-36 available in ~46–48% of dosed participants), which may bias long-term comparisons.",
+      "Primary endpoint depends on discharge processes that vary by system and centre; competing-risk methods address death as a competing event but cannot eliminate practice-variation effects.",
+      "Baseline glutamine status (e.g., plasma glutamine concentration) was not used to select/enrich participants, so targeted benefit in a deficient subgroup could not be directly evaluated.",
+      "Exclusion of baseline renal dysfunction improves safety but reduces applicability to an important high-risk subgroup."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Could a subgroup with documented glutamine deficiency at baseline derive benefit?",
+      "Is there a role for glutamine in burn patients with baseline renal dysfunction, who were excluded from this trial?",
+      "Does the route of administration (enteral vs. parenteral) matter for any potential benefit?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1,200",
+      "Primary outcome (time to discharge alive): subdistribution HR 0.91 (95% CI 0.80–1.04), P=0.17",
+      "6-month mortality: 17.2% vs 16.2% (HR 1.06, 95% CI 0.80–1.41)"
+    ],
+    "takeaway": "In severe burns, don't use routine enteral glutamine; it doesn't improve survival, infection, or time to discharge, so focus on early enteral feeding and adequate protein/energy delivery instead."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Major thermal injury causes profound inflammation, hypermetabolism, and catabolism with high risks of infection, organ dysfunction, and death. Glutamine is a key nitrogen carrier and precursor for nucleotides and glutathione, biologically plausible as a 'conditionally essential' amino acid during severe stress for gut barrier, immune cell function, and redox balance. Early, small burn trials suggested glutamine could reduce infectious morbidity and possibly mortality.\n\n**Gap.** Subsequent large trials in broader critically ill populations raised concern for harm, creating genuine uncertainty about benefit–risk in burns. Practice variation persisted internationally, requiring a definitive, adequately powered, blinded trial in contemporary burn care.\n\n**Hypothesis.** Early enteral L-glutamine (0.5 g/kg/day) compared with placebo reduces time to live hospital discharge (up to 90 days) in adults with severe burn injury, with secondary hypotheses of improved survival and reduced acquired Gram-negative bacteraemia."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, parallel-group, placebo-controlled, double-blind, investigator-initiated international trial.\n\n**Setting:** 54 burn centres in 14 countries; enrolled March 2011 to June 2020. Specialised burn acute care units (including ICU-level care) with established enteral feeding pathways.\n\n**Inclusion**\n- Adults (≥18 years) with deep second-degree and/or third-degree burns expected to require grafting, enrolled within 72 hours after hospital admission.\n- TBSA thresholds by age: 18–39 years (TBSA ≥20% or TBSA ≥15% with inhalation injury); 40–59 years (TBSA ≥15%); ≥60 years (TBSA ≥10%).\n\n**Exclusion**\n- Baseline renal dysfunction (pre-specified creatinine/urine-output thresholds).\n- Injuries from high-voltage electrical contact.\n- Moribund patients not expected to survive 72 hours.\n- Liver cirrhosis.\n- Contraindication to enteral nutrition.\n- Pregnancy/lactation.\n- Extreme BMI.\n- Prior glutamine exposure before randomisation.\n\n**Intervention:** L-glutamine powder administered enterally at 0.5 g/kg/day (obesity-adjusted body weight when BMI ≥35). Delivered via nasogastric/enteral tube (or orally if appropriate), started soon after randomisation and continued until 7 days after the last skin grafting procedure, discharge from the acute care unit, or 3 months after hospital admission (whichever occurred first).\n\n**Comparison:** Matching placebo (maltodextrin) administered enterally on the same schedule and in the same manner.\n\n**Blinding:** Double-blind (participants, clinicians, investigators, and outcome assessors), with pharmacy-controlled allocation and indistinguishable study products.\n\n**Sample size & power:** A sample size of 1,200 patients was planned to provide 80% power (two-sided α=0.05) to detect a clinically important difference in time to discharge alive, based on simulation assumptions including a 20% relative reduction in 90-day mortality and a 20% relative increase in the daily discharge rate among 90-day survivors.\n\n**Primary outcome:** Time to discharge alive from hospital (up to 90 days), with death as a competing risk.\n\n**Secondary outcomes**\n- Mortality at 6 months.\n- In-hospital mortality.\n- Acquired Gram-negative bacteraemia (within 90 days).\n- Days in hospital (excluding withdrawals; truncated at 90 days).\n- Time to live discharge from acute care unit (up to 90 days).\n- Time to live extubation (baseline mechanically ventilated subgroup).\n- SF-36 Physical Component Scale at 6 months.\n- Activities of daily living (Katz) at 6 months.\n\n**Follow-up:** Primary endpoint: up to 90 days. Mortality and patient-centred outcomes assessed to 6 months after randomisation."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Enteral glutamine did not shorten time to discharge alive (median 40 vs 38 days; subdistribution HR 0.91; 95% CI 0.80 to 1.04; P=0.17).\n- Mortality and the hypothesised infection endpoint (acquired Gram-negative bacteraemia) were not improved, with effect estimates close to null.\n- Serious adverse events were not increased (26 vs 37 patients with any SAE; P=0.20), although biochemical safety monitoring showed higher urea in the glutamine arm."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events were not increased (26 vs 37 patients with any SAE; P=0.20).\n- SAEs largely deemed not/unlikely related to study product.\n- One acute kidney injury possibly related in the glutamine arm.\n- Average urea levels were higher in the glutamine arm (median 8.7 vs 6.8 mmol/L), consistent with increased nitrogen load."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with allocation concealment; study product preparation by pharmacy enabled robust blinding. Balance achieved across key baseline variables (e.g., age 49.2 ± 17.1 vs 48.7 ± 17.6 years; TBSA 33.1 ± 17.2% vs 31.9 ± 17.1%; mechanical ventilation 40.6% vs 39.6%).\n- **Blinding / performance bias:** Double blinding limited differential co-interventions and differential outcome assessment. Primary outcome (time to live discharge) is operational and routinely recorded, reducing subjective measurement bias.\n- **Attrition / ITT vs per-protocol:** 1,209 patients consented and randomised; 9 withdrew consent early and did not receive study product; 1,200 received study product and were included in the modified intention-to-treat analyses (596 vs 604). Primary endpoint ascertainment was high: known discharge time or death in 587/596 (98.5%) vs 597/604 (98.8%). Six-month patient-centred follow-up was incomplete (e.g., SF-36 available in 274 vs 290; ADL/IADL assessed in 293 vs 301), introducing potential attrition bias for long-term functional outcomes.\n- **Protocol adherence / crossover:** Early initiation: time from randomisation to first dose 5.9 ± 19.6 hours (glutamine) vs 5.1 ± 9.5 hours (placebo). Exposure intensity: proportion of prescribed doses received 91.3 ± 13.6% vs 91.0 ± 13.5%. Duration: 27.0 ± 22.4 days vs 25.6 ± 22.7 days.\n- **Baseline balance:** Groups were clinically comparable at baseline (sex ~73% male; APACHE II 14.0 ± 7.0 vs 13.8 ± 6.8; inhalation injury 33.4% vs 34.3%). Severity profile suggests a cohort at meaningful risk of complications and death (mean TBSA ~32–33%; ~40% ventilated at baseline).\n\n**Verdict:** Overall, internal validity appears strong, supported by robust blinding, central randomisation, high adherence, near-complete ascertainment of the primary endpoint, and appropriate competing-risk modelling; the main internal threat is incomplete follow-up for 6-month patient-reported outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with substantial burn severity (mean TBSA ~32–33%) treated in specialised burn centres, including a high proportion requiring mechanical ventilation (~40%). Large, international recruitment (14 countries) supports broad representativeness for high-resource and mixed-resource burn systems. Important exclusions (e.g., baseline renal dysfunction, high-voltage electrical injuries, moribund patients, liver cirrhosis, extremes of BMI) limit applicability to these subgroups.\n- **Applicability / setting:** Findings apply to adult burn patients in centres where early enteral nutrition is feasible and where glutamine would be delivered enterally at 0.5 g/kg/day. Generalisation to paediatric burns, to patients with established renal failure/dialysis at baseline, or to parenteral glutamine strategies is limited. Long recruitment period (2011–2020) spans evolving burn practices, but multicentre participation enhances applicability to contemporary real-world care variation.\n\n**Verdict:** External validity is moderate-to-strong for adult severe thermal burns managed in specialised burn centres with early enteral feeding, but is limited for patients excluded by design (notably baseline renal dysfunction) and for settings without reliable enteral nutrition delivery."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Largest double-blind, placebo-controlled RCT evaluating glutamine supplementation in adult burn patients (n=1,200).\n- International, multicentre design (54 sites; 14 countries) improves generalisability and reduces single-centre bias.\n- Pragmatic administration strategy with early initiation, long duration, and high adherence (~91% of prescribed doses received).\n- Patient-centred primary endpoint incorporating survival and hospital recovery trajectory, analysed with appropriate competing-risk methods.\n- Extended follow-up to 6 months with health-related quality of life and functional measures among survivors.\n\n**Limitations**\n- Incomplete 6-month follow-up for patient-reported and functional outcomes (SF-36 available in ~46–48% of dosed participants), which may bias long-term comparisons.\n- Primary endpoint depends on discharge processes that vary by system and centre; competing-risk methods address death as a competing event but cannot eliminate practice-variation effects.\n- Baseline glutamine status (e.g., plasma glutamine concentration) was not used to select/enrich participants, so targeted benefit in a deficient subgroup could not be directly evaluated.\n- Exclusion of baseline renal dysfunction improves safety but reduces applicability to an important high-risk subgroup."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine enteral glutamine supplementation (0.5 g/kg/day) in adult severe burns did not improve time to discharge alive, survival, or key infection outcomes, and should not be adopted as standard care on efficacy grounds."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Contradiction with earlier, smaller burn trials:** Earlier burn RCT evidence suggested clinically important reductions in infection and mortality with enteral glutamine; RE-ENERGIZE, as the largest and most rigorous burn trial, substantially down-weights the plausibility of large benefit in unselected patients.\n- **Safety concerns from general ICU trials:** Safety concerns about glutamine in heterogeneous ICU populations (particularly at high doses and in patients with baseline renal dysfunction) informed burn-trial safety design and interpretation, including renal-dysfunction exclusions and biochemical monitoring.\n- **Impact on meta-analyses and guidelines:** Updated burn-specific systematic reviews/meta-analyses incorporating RE-ENERGIZE report diminished or uncertain mortality benefit and highlight persistent heterogeneity and small-study effects in the pre-RE-ENERGIZE literature. Guideline trajectory shifted away from routine glutamine supplementation in critical illness; pre-trial burn recommendations that considered glutamine now sit in tension with post-trial evidence."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Could a subgroup with documented glutamine deficiency at baseline derive benefit?\n- Is there a role for glutamine in burn patients with baseline renal dysfunction, who were excluded from this trial?\n- Does the route of administration (enteral vs. parenteral) matter for any potential benefit?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "36082909",
+    "note": "Numbers checked against the PubMed abstract; the DOI in the source was truncated and was corrected."
+  },
+  "status": "verified"
+}

@@ -1,0 +1,556 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "revise-2024",
+  "acronym": "REVISE",
+  "title": "Stress Ulcer Prophylaxis during Invasive Mechanical Ventilation",
+  "year": 2024,
+  "citation": {
+    "text": "Cook D, Deane A, Lauzier F, Zytaruk N, Guyatt G, Saunders L, et al; REVISE Investigators. Stress ulcer prophylaxis during invasive mechanical ventilation. N Engl J Med. 2024 Jul 4;391(1):9-20.",
+    "journal": "N Engl J Med",
+    "first_author": "Mette Krag, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa2404245",
+    "registration": "",
+    "funding": "Canadian Institutes of Health Research and others."
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Gastrointestinal Bleeding",
+    "tags": [
+      "stress ulcer prophylaxis",
+      "pantoprazole",
+      "PPI",
+      "mechanical ventilation",
+      "gastrointestinal bleeding",
+      "ICU"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Nutrition, GI & Glycemic Control",
+        "Nutrition & GI Prophylaxis"
+      ],
+      "condensed": [
+        "Gastrointestinal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "revise-2024",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Gastrointestinal/REVISE"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, parallel-group, pragmatic",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "pragmatic",
+      "placebo-controlled"
+    ],
+    "n": 4821,
+    "evidence_level": "High-quality RCT",
+    "setting": "68 ICUs, 8 countries; enrollment dates not reported.",
+    "follow_up": "90 days for mortality; in-ICU for bleeding and several secondary endpoints."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) receiving invasive mechanical ventilation in ICU, expected to remain ventilated beyond the calendar day after randomisation, without strong indication for acid suppression or high bleeding risk antithrombotic regimens.",
+    "intervention": "Pantoprazole 40 mg IV once daily while invasively ventilated.",
+    "comparison": "Matching placebo IV once daily.",
+    "outcome": "Primary efficacy: clinically important upper GI bleeding; primary safety: 90-day all-cause mortality."
+  },
+  "pico_question": "In adult critically ill patients receiving invasive mechanical ventilation (Population), does prophylactic pantoprazole (Intervention) compared to placebo (Comparison) reduce 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Pantoprazole",
+      "detail": "Pantoprazole 40 mg IV once daily while invasively ventilated.",
+      "n": 2385
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebo IV once daily.",
+      "n": 2377
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Pantoprazole reduced clinically important upper GI bleeding (1.0% vs 3.5%, HR 0.30) without increasing 90-day mortality (29.1% vs 30.9%, HR 0.94) in ventilated ICU adults.",
+    "bottom_line": "Pantoprazole should be used for stress ulcer prophylaxis in ventilated ICU adults without contraindications, as it reduces clinically important bleeding without increasing mortality; however, the absolute benefit is modest and risk of rare harms remains uncertain, so prophylaxis should be stopped when ventilation ceases and bleeding risk resolves.",
+    "applies_to": "Adult ICU patients receiving invasive mechanical ventilation, without strong indication for acid suppression or high bleeding risk antithrombotic regimens.",
+    "does_not_mean": [
+      "Pantoprazole does not reduce mortality or duration of ventilation; it is not a substitute for early enteral nutrition or other bleeding prevention measures."
+    ],
+    "caveats": [
+      "Initiate early after intubation.",
+      "Discontinue when extubated and bleeding risk factors resolve.",
+      "Avoid in patients with dual antiplatelet therapy or combined antiplatelet plus therapeutic anticoagulation (excluded from trial).",
+      "Monitor for C. difficile, though absolute risk increase is small and uncertain."
+    ],
+    "takeaway": "In ventilated ICU adults, pantoprazole reduces clinically important GI bleeding without increasing mortality, supporting targeted prophylaxis with prompt discontinuation when risk resolves.",
+    "authors_conclusion": "Among invasively mechanically ventilated ICU adults, pantoprazole reduced clinically important upper gastrointestinal bleeding compared with placebo, with no significant difference in 90-day mortality."
+  },
+  "outcomes": [
+    {
+      "name": "Clinically important upper GI bleeding",
+      "role": "primary",
+      "a": {
+        "events": 25,
+        "total": 2385,
+        "text": "25/2385 (1.0%)",
+        "pct": 1.0
+      },
+      "b": {
+        "events": 84,
+        "total": 2377,
+        "text": "84/2377 (3.5%)",
+        "pct": 3.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.3,
+        "ci": [
+          0.19,
+          0.47
+        ],
+        "p": "<0.001",
+        "text": "HR 0.30 0.19 to 0.47"
+      },
+      "note": "Absolute difference 2.5 percentage points (95% CI 1.6 to 3.3)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.297,
+        "ci": [
+          0.19,
+          0.462
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "90-day all-cause mortality",
+      "role": "primary",
+      "a": {
+        "events": 696,
+        "total": 2390,
+        "text": "696/2390 (29.1%)",
+        "pct": 29.1
+      },
+      "b": {
+        "events": 734,
+        "total": 2379,
+        "text": "734/2379 (30.9%)",
+        "pct": 30.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.94,
+        "ci": [
+          0.85,
+          1.04
+        ],
+        "p": "0.25",
+        "text": "HR 0.94 0.85 to 1.04"
+      },
+      "note": "Adjusted for baseline APACHE II score",
+      "plot": {
+        "measure": "RR",
+        "value": 0.944,
+        "ci": [
+          0.865,
+          1.029
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Patient-important upper GI bleeding (secondary)",
+      "role": "safety",
+      "a": {
+        "events": 36,
+        "total": 2385,
+        "text": "36/2385 (1.5%)",
+        "pct": 1.5
+      },
+      "b": {
+        "events": 100,
+        "total": 2377,
+        "text": "100/2377 (4.2%)",
+        "pct": 4.2
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.36,
+        "ci": [
+          0.25,
+          0.53
+        ],
+        "p": "<0.001",
+        "text": "HR 0.36 0.25 to 0.53"
+      },
+      "note": "Multiplicity-adjusted p value",
+      "plot": {
+        "measure": "RR",
+        "value": 0.359,
+        "ci": [
+          0.246,
+          0.523
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-associated pneumonia in ICU (secondary)",
+      "role": "secondary",
+      "a": {
+        "events": 556,
+        "total": 2385,
+        "text": "556/2385 (23.3%)",
+        "pct": 23.3
+      },
+      "b": {
+        "events": 567,
+        "total": 2377,
+        "text": "567/2377 (23.8%)",
+        "pct": 23.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.0,
+        "ci": [
+          0.89,
+          1.12
+        ],
+        "p": "0.93",
+        "text": "HR 1.00 0.89 to 1.12"
+      },
+      "note": "Defined by CPIS ≥6",
+      "plot": {
+        "measure": "RR",
+        "value": 0.977,
+        "ci": [
+          0.882,
+          1.083
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "C. difficile infection in hospital (secondary)",
+      "role": "safety",
+      "a": {
+        "events": 28,
+        "total": 2385,
+        "text": "28/2385 (1.2%)",
+        "pct": 1.2
+      },
+      "b": {
+        "events": 16,
+        "total": 2377,
+        "text": "16/2377 (0.7%)",
+        "pct": 0.7
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.78,
+        "ci": [
+          0.96,
+          3.29
+        ],
+        "p": "0.50",
+        "text": "HR 1.78 0.96 to 3.29"
+      },
+      "note": "Multiplicity-adjusted p value; low event counts",
+      "plot": {
+        "measure": "RR",
+        "value": 1.744,
+        "ci": [
+          0.946,
+          3.215
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Initiation of RRT in ICU (secondary)",
+      "role": "secondary",
+      "a": {
+        "events": 146,
+        "total": 2385,
+        "text": "146/2385 (6.1%)",
+        "pct": 6.1
+      },
+      "b": {
+        "events": 142,
+        "total": 2377,
+        "text": "142/2377 (6.0%)",
+        "pct": 6.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.04,
+        "ci": [
+          0.83,
+          1.31
+        ],
+        "p": "0.98",
+        "text": "HR 1.04 0.83 to 1.31"
+      },
+      "note": "Multiplicity-adjusted p value",
+      "plot": {
+        "measure": "RR",
+        "value": 1.025,
+        "ci": [
+          0.819,
+          1.282
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total RBC units transfused in ICU (tertiary)",
+      "role": "secondary",
+      "a": {
+        "events": 3,
+        "total": 100,
+        "text": "4850 total (2.3/100 patient-days)",
+        "pct": 3.0
+      },
+      "b": {
+        "events": 6,
+        "total": 100,
+        "text": "5521 total (2.6/100 patient-days)",
+        "pct": 6.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.87,
+        "ci": [
+          0.74,
+          1.02
+        ],
+        "p": "0.51",
+        "text": "RR 0.87 0.74 to 1.02"
+      },
+      "note": "Negative binomial model; multiplicity-adjusted p value",
+      "plot": {
+        "measure": "RR",
+        "value": 0.5,
+        "ci": [
+          0.129,
+          1.944
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Peak serum creatinine in ICU, mg/dL (tertiary)",
+      "role": "secondary",
+      "a": {
+        "text": "1.8 (IQR 1.0–3.4)"
+      },
+      "b": {
+        "text": "1.8 (IQR 1.0–3.4)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.03,
+        "ci": [
+          -0.08,
+          0.15
+        ],
+        "p": "0.91",
+        "text": "Difference 0.03 −0.08 to 0.15"
+      },
+      "note": "Multiplicity-adjusted p value",
+      "plot": null
+    },
+    {
+      "name": "Duration of invasive mechanical ventilation, days (tertiary)",
+      "role": "secondary",
+      "a": {
+        "text": "6.0 (IQR 3.0–11.0)"
+      },
+      "b": {
+        "text": "6.0 (IQR 3.0–11.0)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.0,
+        "ci": [
+          -0.5,
+          0.6
+        ],
+        "p": "0.73",
+        "text": "Difference 0.0 −0.5 to 0.6"
+      },
+      "note": "Multiplicity-adjusted p value",
+      "plot": null
+    },
+    {
+      "name": "Duration of ICU stay, days (tertiary)",
+      "role": "secondary",
+      "a": {
+        "text": "10.0 (IQR 6.0–17.0)"
+      },
+      "b": {
+        "text": "10.0 (IQR 6.0–17.0)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.1,
+        "ci": [
+          -0.3,
+          0.5
+        ],
+        "p": "0.48",
+        "text": "Difference 0.1 −0.3 to 0.5"
+      },
+      "note": "Multiplicity-adjusted p value",
+      "plot": null
+    },
+    {
+      "name": "Duration of hospital stay, days (tertiary)",
+      "role": "secondary",
+      "a": {
+        "text": "20.0 (IQR 12.0–36.0)"
+      },
+      "b": {
+        "text": "20.0 (IQR 12.0–37.0)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.2,
+        "ci": [
+          -0.2,
+          0.7
+        ],
+        "p": "0.47",
+        "text": "Difference 0.2 −0.2 to 0.7"
+      },
+      "note": "Multiplicity-adjusted p value",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "REVISE provides high-certainty evidence that pantoprazole reduces clinically important GI bleeding without increasing mortality in ventilated ICU adults, with strong internal validity; uncertainty remains for rare infectious harms.",
+    "internal_validity": "Strong internal validity: robust randomisation, blinding, adherence, and follow-up; minor post-randomisation exclusions and limited precision for rare harms.",
+    "external_validity": "High generalisability for contemporary ventilated ICU practice in similar health systems; limited for populations with mandated acid suppression or markedly different bleeding risk.",
+    "strengths": [
+      "Large, international, double-blind, placebo-controlled design with pragmatic delivery.",
+      "Dual primary endpoints addressing efficacy and safety.",
+      "Clinically and patient-centred bleeding outcomes with concordant benefit.",
+      "High follow-up and prespecified multiplicity handling."
+    ],
+    "limitations": [
+      "Post-randomisation exclusions led to modified ITT analysis.",
+      "Rare harms (C. difficile) had low event counts and wide confidence intervals.",
+      "VAP definition used CPIS score, less objective than microbiology-confirmed.",
+      "Findings less applicable to patients with strong acid-suppression indications or higher bleeding-risk antithrombotic regimens."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "SUP-ICU",
+        "relation": "Earlier placebo-controlled trial of pantoprazole in ICU patients, showed reduced GI bleeding but uncertain mortality effect; REVISE confirms and extends with larger sample and dual primary endpoints.",
+        "id": "sup-icu"
+      },
+      {
+        "name": "PEPTIC",
+        "relation": "Large cluster crossover trial comparing PPIs vs H2RAs in ICU, found no mortality difference; REVISE provides placebo-controlled evidence for PPI efficacy.",
+        "id": "peptic"
+      }
+    ],
+    "unresolved": [
+      "Optimal duration of prophylaxis and criteria for discontinuation.",
+      "Net benefit in patients with very low baseline bleeding risk.",
+      "Comparative effectiveness of PPIs vs H2RAs for mortality and rare harms.",
+      "Long-term outcomes beyond 90 days.",
+      "Effect in patients with dual antiplatelet or combined antithrombotic therapy."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=4,821",
+      "Clinically important GI bleeding: 1.0% vs 3.5% (HR 0.30)",
+      "90-day mortality: 29.1% vs 30.9% (HR 0.94)",
+      "Patient-important bleeding: 1.5% vs 4.2% (HR 0.36)"
+    ],
+    "takeaway": "In ventilated ICU adults, pantoprazole reduces clinically important GI bleeding without increasing mortality, supporting targeted prophylaxis with prompt discontinuation when risk resolves."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Stress-related mucosal disease can cause upper GI bleeding in critical illness; incidence has fallen with modern ICU practices. Acid suppression reduces bleeding but may increase infections. Prior RCTs showed pantoprazole reduced bleeding but mortality and infectious harms uncertain.\n\n**Gap.** Whether pantoprazole reduces clinically important bleeding and affects mortality in contemporary ventilated ICU patients.\n\n**Hypothesis.** Pantoprazole would reduce clinically important upper GI bleeding without increasing 90-day mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** International, multicentre, randomised, double-blind, placebo-controlled, parallel-group pragmatic trial in 68 ICUs across 8 countries.\n\n**Setting:** 68 ICUs, 8 countries; enrollment dates not reported.\n\n**Inclusion**\n- Adults ≥18 years receiving invasive mechanical ventilation, expected to remain ventilated beyond the calendar day after randomisation.\n\n**Exclusion**\n- Invasive mechanical ventilation >72 hours during admission\n- Active GI bleeding or high-risk bleeding indication requiring acid suppression\n- Receipt in ICU of >1 daily dose equivalent of PPI or H2RA\n- Dual antiplatelet therapy\n- Combined antiplatelet plus therapeutic anticoagulation\n- Contraindication to pantoprazole\n- Palliative care/anticipated withdrawal of life-sustaining therapy\n- Pregnancy\n- Prior enrolment/prohibited co-enrolment\n- Patient/proxy/physician refusal\n\n**Intervention:** Pantoprazole 40 mg IV once daily, started soon after randomisation, continued while invasively ventilated in ICU.\n\n**Comparison:** Matching placebo IV once daily, same administration and stopping rules.\n\n**Blinding:** Double-blind (participants, clinicians, research staff, adjudicators, analysts).\n\n**Sample size & power:** Planned 4,800 to detect 1.5 percentage point absolute reduction in clinically important bleeding (3.0% to 1.5%) with 85% power at two-sided 5% significance.\n\n**Primary outcome:** Primary efficacy: clinically important upper GI bleeding; primary safety: 90-day all-cause mortality.\n\n**Secondary outcomes**\n- Patient-important upper GI bleeding\n- Ventilator-associated pneumonia in ICU\n- Clostridioides difficile infection in hospital\n- Initiation of renal replacement therapy in ICU\n- Total units of red blood cells transfused in ICU\n- Peak serum creatinine in ICU\n- Duration of invasive mechanical ventilation\n- Duration of ICU stay\n- Duration of hospital stay\n\n**Follow-up:** 90 days for mortality; in-ICU for bleeding and several secondary endpoints."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Pantoprazole reduced clinically important upper GI bleeding from 3.5% to 1.0% (HR 0.30, 95% CI 0.19–0.47, P<0.001).\n- 90-day mortality was similar: 29.1% vs 30.9% (HR 0.94, 95% CI 0.85–1.04, P=0.25).\n- Patient-important bleeding also reduced (1.5% vs 4.2%, HR 0.36).\n- No significant differences in ventilator-associated pneumonia, RRT initiation, or other secondary outcomes; C. difficile numerically higher but inconclusive."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| APACHE II <25 |  |  | HR | 0.85 | 0.74 to 0.98 | 0.27 |\n| APACHE II ≥25 |  |  | HR | 1.04 | 0.89 to 1.20 | 0.27 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Ventilator-associated pneumonia: 23.3% vs 23.8% (HR 1.00, 95% CI 0.89–1.12).\n- C. difficile infection: 1.2% vs 0.7% (HR 1.78, 95% CI 0.96–3.29).\n- Initiation of RRT: 6.1% vs 6.0% (HR 1.04, 95% CI 0.83–1.31).\n- No significant differences in other safety outcomes; open-label acid suppression use was low (4.4% vs 5.4% PPI, 0.8% vs 1.3% H2RA)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central web-based 1:1 randomisation with allocation concealment, stratified by centre and pre-hospital acid suppression; variable block sizes.\n- **Blinding / performance bias:** Double-blind, masking extended to all parties; no unblinding requests.\n- **Attrition / ITT vs per-protocol:** 79 (1.6%) excluded post-randomisation (consent withdrawal/ineligible); 98.9% vital status at 90 days.\n- **Protocol adherence / crossover:** Study drug started within 24h in >92%; median 86.7% vs 84.6% of ventilator days; open-label PPI use 4.4% vs 5.4%.\n- **Baseline balance:** Well balanced: mean age ~58, APACHE II 21.7, similar pre-hospital acid suppression, anticoagulation, enteral nutrition.\n\n**Verdict:** Strong internal validity: robust randomisation, blinding, adherence, and follow-up; minor post-randomisation exclusions and limited precision for rare harms."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad adult ventilated ICU population across 8 countries, moderate-to-high acuity (mean APACHE II ~22), common diagnoses.\n- **Applicability / setting:** Applies to ventilated ICU adults without strong acid suppression indication or dual antiplatelet/therapeutic anticoagulation; less applicable where IV PPI supply or infection diagnostics limited; absolute benefit varies with baseline bleeding risk.\n\n**Verdict:** High generalisability for contemporary ventilated ICU practice in similar health systems; limited for populations with mandated acid suppression or markedly different bleeding risk."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, international, double-blind, placebo-controlled design with pragmatic delivery.\n- Dual primary endpoints addressing efficacy and safety.\n- Clinically and patient-centred bleeding outcomes with concordant benefit.\n- High follow-up and prespecified multiplicity handling.\n\n**Limitations**\n- Post-randomisation exclusions led to modified ITT analysis.\n- Rare harms (C. difficile) had low event counts and wide confidence intervals.\n- VAP definition used CPIS score, less objective than microbiology-confirmed.\n- Findings less applicable to patients with strong acid-suppression indications or higher bleeding-risk antithrombotic regimens."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among invasively mechanically ventilated ICU adults, pantoprazole reduced clinically important upper gastrointestinal bleeding compared with placebo, with no significant difference in 90-day mortality."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Composite endpoint and dual primary design:** REVISE used dual primary endpoints (efficacy and safety) to address both benefit and harm, strengthening interpretability.\n- **Risk stratification vs universal prophylaxis:** Guidelines and editorial emphasize targeting prophylaxis to higher-risk patients and stopping when risk abates, rather than routine universal use.\n- **Uncertainty about rare harms:** C. difficile and other infections remain imprecisely estimated; net benefit may be smaller in low-risk populations.\n- **Comparison with H2RAs:** Prior PEPTIC trial did not show clear mortality difference between PPIs and H2RAs; REVISE does not directly compare classes but supports PPI efficacy vs placebo."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal duration of prophylaxis and criteria for discontinuation.\n- Net benefit in patients with very low baseline bleeding risk.\n- Comparative effectiveness of PPIs vs H2RAs for mortality and rare harms.\n- Long-term outcomes beyond 90 days.\n- Effect in patients with dual antiplatelet or combined antithrombotic therapy."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "38875111",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

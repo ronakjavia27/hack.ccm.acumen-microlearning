@@ -1,0 +1,394 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "team",
+  "acronym": "TEAM",
+  "title": "Early Active Mobilization during Mechanical Ventilation in the ICU",
+  "year": 2022,
+  "citation": {
+    "text": "TEAM Study Investigators and ANZICS Clinical Trials Group. Early active mobilization during mechanical ventilation in the ICU. N Engl J Med. 2022;387(19):1747-1758.",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2209083",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "General ICU",
+    "system": "Multisystem",
+    "subtopic": "Quality & Safety",
+    "tags": [
+      "early mobilisation",
+      "mechanical ventilation",
+      "intensive care",
+      "rehabilitation",
+      "functional outcomes",
+      "ICU-acquired weakness"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Miscellaneous"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Miscellaneous/TEAM"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, pragmatic, parallel-group",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 750,
+    "evidence_level": "High-quality RCT",
+    "setting": "49 ICUs across 6 countries (Australia, New Zealand, UK, Germany, Ireland, Brazil); enrolled patients with stability criteria.",
+    "follow_up": "180 days after randomisation; key in-hospital secondary outcomes assessed at day 28."
+  },
+  "pico": {
+    "population": "Adults invasively ventilated in ICU, stable enough for mobilisation (FiO2≤0.6, PEEP≤16 cmH2O, no prone ventilation/neuromuscular blockers/ECMO).",
+    "intervention": "Physiotherapist-directed early active mobilisation (active exercises and mobilisation) delivered daily during mechanical ventilation, aiming for highest feasible ICU Mobility Scale level, up to day 28.",
+    "comparison": "Usual care rehabilitation/mobilisation at the intensity and timing normally provided in each participating ICU.",
+    "outcome": "Days alive and out of hospital to day 180 (primary); death, ventilator-free days, ICU-free days, functional outcomes, adverse events (secondary)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early active mobilisation",
+      "detail": "Physiotherapist-directed early active mobilisation (active exercises and mobilisation) delivered daily during mechanical ventilation, aiming for highest feasible ICU Mobility Scale level, up to day 28.",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "Usual care rehabilitation/mobilisation at the intensity and timing normally provided in each participating ICU.",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In 750 ventilated ICU adults, enhanced early active mobilisation during ventilation did not improve days alive and out of hospital at 180 days (median difference -2.0 days, P=0.62) and increased adverse events (OR 2.55).",
+    "bottom_line": "Early active mobilisation during mechanical ventilation, when added to already high-quality usual care, does not improve 180-day outcomes and may increase adverse events.",
+    "applies_to": "Stable ventilated ICU patients in well-resourced settings, excluding those with severe ARDS or major premorbid disability.",
+    "does_not_mean": [
+      "That early mobilisation as a whole is harmful; rather, that incremental increase in dose beyond usual care offers no additional benefit and may increase risk."
+    ],
+    "caveats": [
+      "Safety screening and physiological monitoring essential during mobilisation.",
+      "Avoid routine use in patients with haemodynamic or respiratory instability.",
+      "Consider avoiding additional mobilisation in patients already achieving standing/mobilisation goals."
+    ],
+    "takeaway": "Enhanced early mobilisation during ventilation did not improve 180-day recovery and increased adverse events, likely because usual care already achieved high mobility levels.",
+    "authors_conclusion": "In ICUs where usual care already includes frequent early mobilisation (including standing/walking while ventilated), augmenting the dose by an additional ~12 minutes/day did not translate into better 180-day recovery or reduced mortality. This supports a pragmatic expectation: 'more mobilisation during ventilation' is not, by itself, a reliable lever for improving long-term outcomes."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: Days alive and out of hospital to day 180 (median, IQR)",
+      "role": "primary",
+      "a": {
+        "text": "143 (21–161)"
+      },
+      "b": {
+        "text": "145 (51–164)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -2.0,
+        "ci": [
+          -10.0,
+          6.0
+        ],
+        "p": "0.62",
+        "text": "Median difference −2.0 −10 to 6"
+      },
+      "note": "Higher is better; death counts as 0 days; analysed with median regression",
+      "plot": null
+    },
+    {
+      "name": "Death by day 180",
+      "role": "secondary",
+      "a": {
+        "events": 83,
+        "total": 369,
+        "text": "83/369 (22.5%)",
+        "pct": 22.5
+      },
+      "b": {
+        "events": 71,
+        "total": 364,
+        "text": "71/364 (19.5%)",
+        "pct": 19.5
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.15,
+        "ci": [
+          0.81,
+          1.65
+        ],
+        "p": "not reported",
+        "text": "OR 1.15 0.81 to 1.65"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.153,
+        "ci": [
+          0.87,
+          1.529
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days to day 28 (median, IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "21 (8–25)"
+      },
+      "b": {
+        "text": "21 (11–25)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.0,
+        "ci": [
+          -1.4,
+          1.4
+        ],
+        "p": "not reported",
+        "text": "Median difference 0.0 −1.4 to 1.4"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "ICU-free days to day 28 (median, IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "16 (0–21)"
+      },
+      "b": {
+        "text": "17 (3–22)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -1.0,
+        "ci": [
+          -3.1,
+          1.1
+        ],
+        "p": "not reported",
+        "text": "Median difference −1.0 −3.1 to 1.1"
+      },
+      "note": "Directionally fewer ICU-free days; CI crosses 0",
+      "plot": null
+    },
+    {
+      "name": "EQ-5D-5L utility score in survivors at day 180 (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "0.7 ± 0.3"
+      },
+      "b": {
+        "text": "0.7 ± 0.3"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.0,
+        "ci": [
+          -0.0,
+          0.1
+        ],
+        "p": "not reported",
+        "text": "Mean difference 0.0 −0.0 to 0.1"
+      },
+      "note": "No detectable health-related quality-of-life benefit",
+      "plot": null
+    },
+    {
+      "name": "WHODAS 2.0 score in survivors at day 180 (median, IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "12.5 (2.1–33.3)"
+      },
+      "b": {
+        "text": "14.6 (4.2–38.9)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -1.8,
+        "ci": [
+          -6.9,
+          3.4
+        ],
+        "p": "not reported",
+        "text": "Median difference −1.8 −6.9 to 3.4"
+      },
+      "note": "Lower is better; no clear functional disability improvement",
+      "plot": null
+    },
+    {
+      "name": "≥1 adverse event potentially due to mobilisation",
+      "role": "safety",
+      "a": {
+        "events": 34,
+        "total": 369,
+        "text": "34/369 (9.2%)",
+        "pct": 9.2
+      },
+      "b": {
+        "events": 15,
+        "total": 364,
+        "text": "15/364 (4.1%)",
+        "pct": 4.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 2.55,
+        "ci": [
+          1.33,
+          4.89
+        ],
+        "p": "0.005",
+        "text": "OR 2.55 1.33 to 4.89"
+      },
+      "note": "Common categories: arrhythmia, oxygen desaturation",
+      "plot": {
+        "measure": "RR",
+        "value": 2.236,
+        "ci": [
+          1.239,
+          4.034
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events during mobilisation",
+      "role": "safety",
+      "a": {
+        "text": "7 events"
+      },
+      "b": {
+        "text": "1 event"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Mostly arrhythmias; no falls, cardiac arrest, unplanned extubation, urgent line replacement",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "TEAM is a large, well-conducted pragmatic trial that found no benefit of enhanced early active mobilisation during ventilation on 180-day recovery, and noted increased adverse events, likely because usual care already included high mobilisation and the trial excluded the sickest patients.",
+    "internal_validity": "Moderate-to-strong internal validity: robust randomisation and follow-up, objective primary outcome, but open-label design and high mobilisation in control arm diluted treatment separation.",
+    "external_validity": "Generalisable to well-resourced ICUs with stable mechanically ventilated adults, but limited for patients with severe ARDS, major premorbid disability, or in resource-constrained settings.",
+    "strengths": [
+      "Large, pragmatic, multinational RCT with patient-centred 180-day outcome.",
+      "Achieved measurable increase in mobilisation dose and earlier mobility milestones.",
+      "Transparent safety reporting with quantification of mobilisation-attributable adverse events.",
+      "Objective primary outcome, blinded outcome assessment for patient-reported outcomes, and blinded statistical analysis."
+    ],
+    "limitations": [
+      "Open-label design with potential for performance bias and co-intervention differences.",
+      "High mobilisation in control arm (standing in ~77% both groups, identical peak mobility), limiting separation and increasing risk of ceiling effects.",
+      "Eligibility required cardio-respiratory stability and excluded patients requiring prone ventilation/neuromuscular blockers/ECMO, limiting applicability to the sickest ventilated patients.",
+      "Primary endpoint influenced by health-system discharge practices and post-acute care pathways.",
+      "Secondary outcomes not adjusted for multiplicity; interpretation should focus on effect sizes and confidence intervals."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Which patients benefit most from early mobilisation (phenotypic or physiological selection)?",
+      "What is the optimal intensity, timing, and type of activity during ventilation?",
+      "Does early mobilisation benefit patients with severe ARDS or those requiring ECMO?",
+      "What are the long-term (>1 year) functional outcomes and cost-effectiveness?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=750",
+      "Primary outcome: days alive out of hospital median 143 vs 145 (difference −2.0, 95% CI −10 to 6, P=0.62)",
+      "Adverse events: 9.2% vs 4.1% (OR 2.55, P=0.005)"
+    ],
+    "takeaway": "Enhanced early mobilisation during ventilation did not improve 180-day recovery and increased adverse events, likely because usual care already achieved high mobility levels."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Critical illness and prolonged ventilation cause rapid muscle wasting, ICU-acquired weakness, and long-term disability. Early mobilisation had been widely promoted but evidence from RCTs was limited and heterogeneous, often conducted against evolving standards (lighter sedation, earlier weaning).\n\n**Gap.** Whether a structured, enhanced early mobilisation programme during mechanical ventilation improves long-term recovery when usual care already includes early mobilisation was uncertain.\n\n**Hypothesis.** Enhanced early active mobilisation during ventilation would increase days alive and out of hospital at 180 days compared with usual care."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** International, pragmatic, multicentre, randomised, parallel-group, open-label trial\n\n**Setting:** 49 ICUs across 6 countries (Australia, New Zealand, UK, Germany, Ireland, Brazil); enrolled patients with stability criteria.\n\n**Inclusion**\n- Age ≥18 years\n- Invasively ventilated and expected to remain on ventilation >48 hours\n- Cardiovascular stability: ventricular rate ≤150/min, lactate ≤4.0 mmol/L, noradrenaline/adrenaline within protocol limits\n- Respiratory stability: FiO2≤0.6, PEEP≤16 cmH2O, no prone ventilation, neuromuscular blockers, venovenous ECMO, nitric oxide, prostacyclin, or high-frequency oscillation\n\n**Exclusion**\n- Dependent for activities of daily living in the month before ICU admission\n- Documented cognitive impairment\n- Proven/suspected acute primary brain injury, spinal cord injury, or neuromuscular disease likely to cause prolonged weakness\n- Rest-in-bed/non-weight bearing orders\n- Limited life expectancy (<180 days) from chronic disease or death deemed inevitable\n- Inability to communicate in official local language\n- Not first ICU admission during index hospitalisation\n- >72 hours since eligibility criteria first fulfilled\n\n**Intervention:** Physiotherapist-directed functional rehabilitation (active exercises and mobilisation) delivered as early as possible while invasively ventilated, aiming for the highest feasible ICU Mobility Scale level each day; delivered daily (in one or more sessions) for the ICU stay up to day 28. Achieved mean daily active mobilisation time: 20.8±14.6 min vs. 8.8±9.0 min in usual care (mean difference 12.0 min/day, 95% CI 10.4–13.6).\n\n**Comparison:** Usual care: rehabilitation/mobilisation at the intensity and timing normally provided in each participating ICU; physiotherapy not protocolised.\n\n**Blinding:** Open-label; patient-reported outcomes at 180 days collected by trained staff unaware of allocation; statistical analyses blinded to allocation.\n\n**Sample size & power:** Planned 750 patients to detect a 7-day difference in days alive and out of hospital at day 180 with 90% power at a two-sided 5% significance level, with inflation for non-normality and loss to follow-up.\n\n**Primary outcome:** Days alive and out of hospital to day 180 (death counts as 0 days).\n\n**Secondary outcomes**\n- Death by day 180\n- Ventilator-free days to day 28\n- ICU-free days to day 28\n- EQ-5D-5L utility score at day 180\n- WHODAS 2.0 score at day 180\n- Adverse events potentially attributable to mobilisation\n- Mobility milestones (ICU Mobility Scale)\n\n**Follow-up:** 180 days after randomisation; key in-hospital secondary outcomes assessed at day 28."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial not stopped early; planned interim analysis after 400 patients showed no signal for early termination.\n- Primary outcome neutral: median days alive and out of hospital 143 vs. 145 (difference −2.0 days, 95% CI −10 to 6, P=0.62).\n- No benefit in mortality, ventilator-free days, ICU-free days, or functional outcomes at 180 days.\n- Adverse events from mobilisation more frequent with intervention (9.2% vs. 4.1%, OR 2.55, P=0.005)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Adverse events potentially attributable to mobilisation: 34/369 (9.2%) vs 15/364 (4.1%); OR 2.55 (95% CI 1.33–4.89); P=0.005. Common categories: arrhythmia, oxygen desaturation.\n- Serious adverse events: 7 events (intervention) vs 1 event (usual care); mostly arrhythmias; no falls, cardiac arrest, unplanned extubation, or urgent line replacement during mobilisation."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised, web-based, stratified by site with permuted blocks of varying size; concealed until randomisation; open-label thereafter.\n- **Blinding / performance bias:** Open-label, but primary outcome objective; patient-reported outcomes collected by trained staff unaware of allocation; statistical analyses blinded.\n- **Attrition / ITT vs per-protocol:** Primary outcome available for 733/750 (3 lost in intervention, 14 in usual care, mostly withdrawal/loss to follow-up). Multiple imputation used for missing data.\n- **Protocol adherence / crossover:** Mean active mobilisation time differed: 20.8 vs 8.8 min/day (mean difference 12.0 min/day). Standing achieved in 77.4% vs 77.3%; peak ICU Mobility Scale identical (median 6, IQR 4–8 both groups). Substantial mobilisation in control arm.\n- **Baseline balance:** Well balanced: mean age 60.5 vs 59.5 years; mean APACHE II 18.2 vs 18.6; sepsis 66.3% vs 66.2%; vasopressor use 61.5% vs 62.4%.\n\n**Verdict:** Moderate-to-strong internal validity: robust randomisation and follow-up, objective primary outcome, but open-label design and high mobilisation in control arm diluted treatment separation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical medical-surgical ventilated ICU patients (mean APACHE II ~18, ~66% sepsis). Excluded patients with baseline dependency, cognitive impairment, acute neurological injury, and those requiring prone ventilation, neuromuscular blockers, or ECMO.\n- **Applicability / setting:** 49 ICUs in 6 countries, predominantly Australia/New Zealand, in systems with well-resourced physiotherapy programmes. Not directly generalisable to low-resource ICUs or settings without routine physiotherapy coverage.\n\n**Verdict:** Generalisable to well-resourced ICUs with stable mechanically ventilated adults, but limited for patients with severe ARDS, major premorbid disability, or in resource-constrained settings."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, multinational RCT with patient-centred 180-day outcome.\n- Achieved measurable increase in mobilisation dose and earlier mobility milestones.\n- Transparent safety reporting with quantification of mobilisation-attributable adverse events.\n- Objective primary outcome, blinded outcome assessment for patient-reported outcomes, and blinded statistical analysis.\n\n**Limitations**\n- Open-label design with potential for performance bias and co-intervention differences.\n- High mobilisation in control arm (standing in ~77% both groups, identical peak mobility), limiting separation and increasing risk of ceiling effects.\n- Eligibility required cardio-respiratory stability and excluded patients requiring prone ventilation/neuromuscular blockers/ECMO, limiting applicability to the sickest ventilated patients.\n- Primary endpoint influenced by health-system discharge practices and post-acute care pathways.\n- Secondary outcomes not adjusted for multiplicity; interpretation should focus on effect sizes and confidence intervals."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In ICUs where usual care already includes frequent early mobilisation (including standing/walking while ventilated), augmenting the dose by an additional ~12 minutes/day did not translate into better 180-day recovery or reduced mortality. This supports a pragmatic expectation: 'more mobilisation during ventilation' is not, by itself, a reliable lever for improving long-term outcomes."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Interpretation of a neutral trial against high-quality usual care:** Editorial emphasised that TEAM likely tested an incremental increase in mobilisation against an already proactive culture, not 'mobilisation vs no mobilisation', and that patient selection and intervention components may need refinement.\n- **Safety signal and clinical relevance:** Correspondence questioned the clinical interpretation of increased adverse events without patient-centred benefit; authors highlighted protocolised screening and event adjudication.\n- **Conceptual reframing: rehabilitation effects depend on modifiable barriers and individualised goals:** A subsequent commentary argued that the binary 'mobilise vs not' may be wrong, and that effects depend on barriers (sedation, delirium, catheters) and individualised goals across the ICU-to-ward continuum.\n- **Guidelines continue to recommend structured mobilisation but acknowledge inconsistent evidence:** International guidelines and SCCM focused update (PADIS domain) still recommend early mobilisation as part of comprehensive ICU care, but recognise uncertainty about hard clinical endpoints and emphasise safety-led implementation.\n- **Observational signal vs causal effect:** A recent prospective observational analysis linked mobilisation characteristics to adverse events and outcomes, supporting safety monitoring but underscoring confounding risks in non-randomised comparisons.\n- **Health economics:** A cost-effectiveness evaluation based on TEAM examined costs and quality-adjusted life years to inform implementation decisions in resource-constrained settings."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Which patients benefit most from early mobilisation (phenotypic or physiological selection)?\n- What is the optimal intensity, timing, and type of activity during ventilation?\n- Does early mobilisation benefit patients with severe ARDS or those requiring ECMO?\n- What are the long-term (>1 year) functional outcomes and cost-effectiveness?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "36286256",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

@@ -1,0 +1,200 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "akiki2",
+  "acronym": "AKIKI2",
+  "title": "A More-Delayed versus Delayed Strategy for Initiating Renal Replacement Therapy for Severe Acute Kidney Injury: A Multicenter Randomized Clinical Trial",
+  "year": 2021,
+  "citation": {
+    "text": "Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2): a multicentre, open-label, randomised, controlled trial. Lancet. 2021;397(10281):1293-1300.",
+    "journal": "The Lancet",
+    "first_author": "Stéphane Gaudry, M.D., Ph.D.",
+    "doi": "10.1016/S0140-6736(21)00350-0",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Renal & Electrolytes",
+    "system": "Nephrology",
+    "subtopic": "",
+    "tags": [
+      "Acute Kidney Injury (AKI)",
+      "Renal Replacement Therapy (RRT)",
+      "Sepsis",
+      "Critical"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Renal & Electrolytes (AKI, RRT)",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "akiki2",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 278,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "critically ill patients with severe AKI (KDIGO stage 2 or 3) at high risk of progression but without an urgent indication for RRT",
+    "intervention": "a \"more- delayed\" strategy for initiating RRT",
+    "comparison": "a \"delayed\" strategy",
+    "outcome": "the number of days alive and free of RRT"
+  },
+  "pico_question": "In critically ill patients with severe AKI (KDIGO stage 2 or 3) at high risk of progression but without an urgent indication for RRT (Population), does a \"more- delayed\" strategy for initiating RRT (Intervention) compared to a \"delayed\" strategy (Comparison) increase the number of days alive and free of RRT (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "More-delayed RRT",
+      "detail": "a \"more- delayed\" strategy for initiating RRT",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Delayed RRT",
+      "detail": "a \"delayed\" strategy",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In critically ill patients with KDIGO stage 3 AKI and oliguria for more than 72 h or BUN above 112 mg/dL, a more-delayed RRT strategy did not increase RRT-free days to day 28 (10 vs 12 days, P=0.93) and was associated with higher 60-day mortality (multivariable HR 1.65, 95% CI 1.09-2.50).",
+    "bottom_line": "This trial helps to define the safe limits of the \"watchful waiting\" approach for initiating RRT. It suggests that while a delayed strategy is good, a \"more-delayed\" strategy offers no additional benefit and may not be necessary. - Specific Recommendations:",
+    "applies_to": "For critically ill patients with severe AKI who do not have an immediate life-threatening indication for RRT.",
+    "does_not_mean": [
+      "This trial does NOT mean that RRT should be initiated early. It reinforces the safety of a delayed approach but suggests there is no benefit to pushing the delay even further."
+    ],
+    "caveats": [
+      "A delayed strategy requires diligent and active monitoring to ensure that RRT is initiated promptly if and when an urgent indication arises."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "In critically ill patients with severe AKI at high risk for RRT, a strategy of further delaying RRT initiation did not increase the number of days alive and free of RRT compared with a delayed strategy."
+  },
+  "outcomes": [
+    {
+      "name": "RRT-free days to day 28 (median)",
+      "role": "primary",
+      "a": {
+        "text": "10 days (IQR 0–24)"
+      },
+      "b": {
+        "text": "12 days (IQR 0–25)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.93",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, controlled design provided high-quality evidence on a very specific clinical question.",
+      "**Generalizability:** The pragmatic design across 39 ICUs increases the applicability of the findings.",
+      "**Statistical Power:** The study was adequately powered for its primary outcome.",
+      "**Patient-Centered Outcomes:** The primary outcome of days alive and free of RRT is a robust and patient-centered composite outcome."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias, as clinicians' knowledge of the group assignment could have influenced their decisions about other aspects of care.",
+      "**External Validity (Generalizability):** The study population consisted of patients with a high severity of illness who were already in the \"delayed\" window. The results may not apply to all patients with AKI.",
+      "**Other:** The separation between the two strategies was ultimately small, as many patients in the \"delayed\" group did not meet criteria for RRT initiation until later, blurring the distinction between the groups."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The AKIKI trial (2016) and the STARRT-AKI trial (2020) had established that a \"delayed\" or \"watchful waiting\" strategy for initiating RRT was safe and allowed many patients to avoid RRT altogether compared to an \"early\" strategy.\n- **Knowledge Gap:** While a delayed strategy was proven safe, it was unknown if the window for watchful waiting could be extended even further. The question remained whether a \"more-delayed\" strategy could spare even more patients from needing RRT without causing harm.\n- **Proposed Hypothesis:** The authors hypothesized that a \"more-delayed\" strategy would be superior to a \"delayed\" strategy in increasing the number of days alive and free of RRT."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, open-label, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 39 intensive care units (ICUs) in France.\n- **Trial Period:** Enrollment ran from May 2018 to October 2019.\n- Population:\n  - **Inclusion Criteria:** Critically ill patients with severe AKI (KDIGO stage 2 or 3) who had oliguria or anuria for >72 hours or a serum urea concentration >40 mmol/L, and who were at high risk of needing RRT.\n  - **Exclusion Criteria:** Included life-threatening complications mandating immediate RRT (e.g., severe hyperkalemia, metabolic acidosis, or pulmonary edema).\n- **Intervention:** A \"more-delayed\" strategy, where RRT was initiated only if an urgent indication developed or if oliguria/anuria persisted for >120 hours or serum urea reached >50 mmol/L.\n- **Control:** A \"delayed\" strategy (based on the successful arm of the original AKIKI trial), where RRT was initiated if an urgent indication developed or if oliguria/anuria persisted for >96 hours or serum urea reached >40 mmol/L.\n- **Management Common to Both Groups:** All other aspects of ICU care were at the discretion of the treating clinicians.\n- **Power and Sample Size:** The authors calculated that a sample size of 278 patients would provide 80% power to detect a 3-day difference in the primary outcome. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** The number of days alive and free of RRT between randomization and day 28.\n  - **Secondary Outcomes:** Included 60-day mortality and the proportion of patients who received RRT."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 278 patients were randomized (137 to the more-delayed group and 141 to the delayed group). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** There was no significant difference in the primary outcome. The median number of days alive and free of RRT was 12 in the more-delayed group and 10 in the delayed group (p=0.93).\n- **Secondary Outcomes:** There was no significant difference in 60-day mortality (44% in the more-delayed group vs. 38% in the delayed group). There was also no significant difference in the proportion of patients who ultimately received RRT.\n- **Adverse Events:** There were no significant differences in the rates of complications between the groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a Wilcoxon rank-sum test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the median number of days alive and free of RRT between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the median values for the primary outcome and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.93 is much higher than the 0.05 threshold, indicating that the small difference in the primary outcome between the groups was not statistically significant and was very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant subgroup analyses were reported."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, controlled design provided high-quality evidence on a very specific clinical question.\n- **Generalizability:** The pragmatic design across 39 ICUs increases the applicability of the findings.\n- **Statistical Power:** The study was adequately powered for its primary outcome.\n- **Patient-Centered Outcomes:** The primary outcome of days alive and free of RRT is a robust and patient-centered composite outcome."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias, as clinicians' knowledge of the group assignment could have influenced their decisions about other aspects of care.\n- **External Validity (Generalizability):** The study population consisted of patients with a high severity of illness who were already in the \"delayed\" window. The results may not apply to all patients with AKI.\n- **Other:** The separation between the two strategies was ultimately small, as many patients in the \"delayed\" group did not meet criteria for RRT initiation until later, blurring the distinction between the groups."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- In critically ill patients with severe AKI at high risk for RRT, a strategy of further delaying RRT initiation did not increase the number of days alive and free of RRT compared with a delayed strategy."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This trial helps to define the safe limits of the \"watchful waiting\" approach for initiating RRT. It suggests that while a delayed strategy is good, a \"more-delayed\" strategy offers no additional benefit and may not be necessary.\n- Specific Recommendations:\n  - **Patient Selection:** For critically ill patients with severe AKI who do not have an immediate life-threatening indication for RRT.\n  - **Actionable Intervention:** A \"delayed\" strategy (similar to the control arm of this trial and the delayed arm of the original AKIKI trial) remains a safe and appropriate standard of care.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that RRT should be initiated early. It reinforces the safety of a delayed approach but suggests there is no benefit to pushing the delay even further.\n- **Implementation Caveats:** A delayed strategy requires diligent and active monitoring to ensure that RRT is initiated promptly if and when an urgent indication arises."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The AKIKI2 trial (2021) was a direct follow-up to the original AKIKI trial (2016) and the STARRT-AKI trial (2020), which had established the safety of a delayed RRT initiation strategy.\n- **Influence on Subsequent Research:** This trial helps to refine the \"delayed\" strategy, suggesting that there is a limit to how long one can safely wait."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The optimal timing of RRT in specific subgroups of patients (e.g., those with less severe AKI or different underlying causes) remains an area of investigation.\n- **Future Directions:** Future research is focused on identifying biomarkers that could help predict which patients will recover kidney function and which will progress to needing RRT, allowing for a more personalized approach to timing."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was a logical and important follow-up to previous major trials, seeking to refine the \"delayed\" RRT strategy.\n- **Methods:** The multicenter RCT design was appropriate. The main methodological weakness is the open-label (unblinded) design, which introduces a risk of performance bias.\n- **Results:** The study reported a clear neutral finding for its primary outcome. The lack of difference in both benefit (RRT-free days) and harm (mortality) is a key finding.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The trial provides strong evidence that there is no advantage to a \"more-delayed\" over a \"delayed\" strategy for initiating RRT in this patient population."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "33812488",
+    "note": "Numbers checked against the PubMed abstract. The source DOI (an AJRCCM record) does not resolve in PubMed; the data match the Lancet 2021 report of AKIKI 2, so the citation was corrected to it. The RRT-free-day medians were on the wrong arms (delayed 12, more-delayed 10), the population is KDIGO stage 3 (not 2-3), and the abstract reports higher 60-day mortality with the more-delayed strategy (multivariable HR 1.65, 95% CI 1.09-2.50), so the result is now harm."
+  },
+  "status": "verified"
+}

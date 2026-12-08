@@ -1,0 +1,623 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "doremi",
+  "acronym": "DOREMI",
+  "title": "Milrinone vs Dobutamine in Cardiogenic Shock",
+  "year": 2021,
+  "citation": {
+    "text": "Mathew R, Di Santo P, Jung RG, Marbach JA, Hutson J, Simard T, et al. Milrinone as compared with dobutamine in the treatment of cardiogenic shock. N Engl J Med. 2021;385(6):516-525.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2026845",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Cardiogenic Shock",
+    "tags": [
+      "milrinone",
+      "dobutamine",
+      "inotrope",
+      "cardiogenic shock",
+      "SCAI shock stages"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/DOREMI"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — single-center, double-blind, superiority",
+    "features": [
+      "single-centre",
+      "double-blind"
+    ],
+    "n": 192,
+    "evidence_level": "High-quality RCT",
+    "setting": "Single cardiac intensive care unit (CICU), Ottawa, Canada.",
+    "follow_up": "In-hospital (index admission); selected physiologic measures collected up to 120 hours."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) with cardiogenic shock (SCAI stages B-E) requiring IV inotropic support in a CICU.",
+    "intervention": "Blinded milrinone infusion, titrated via a five-stage scale (0.125 to >0.5 mcg/kg/min).",
+    "comparison": "Blinded dobutamine infusion, titrated via a matching five-stage scale (2.5 to >10 mcg/kg/min).",
+    "outcome": "In-hospital composite of all-cause death, resuscitated cardiac arrest, initiation of MCS, nonfatal MI, TIA/stroke, or initiation of RRT."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Milrinone",
+      "detail": "Blinded milrinone infusion, titrated via a five-stage scale (0.125 to >0.5 mcg/kg/min).",
+      "n": 96
+    },
+    {
+      "id": "b",
+      "label": "Dobutamine",
+      "detail": "Blinded dobutamine infusion, titrated via a matching five-stage scale (2.5 to >10 mcg/kg/min).",
+      "n": 96
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults with cardiogenic shock, milrinone did not significantly reduce a composite of in-hospital death and major complications compared with dobutamine (49% vs 54%, RR 0.90, 95% CI 0.69-1.19), supporting ongoing equipoise.",
+    "bottom_line": "DOREMI does not change practice to favour one inotrope over the other. It supports individualised agent selection based on patient physiology (e.g., tachyarrhythmia risk, RV dysfunction, chronic beta-blocker use, renal function).",
+    "applies_to": "Adult patients with primarily SCAI stage C/D cardiogenic shock from a predominant ischaemic aetiology in a cardiac ICU setting.",
+    "does_not_mean": [
+      "Milrinone is inferior or unsafe. It does not mean a switch to dobutamine is required for all patients. The trial was not powered to detect small but clinically relevant differences."
+    ],
+    "caveats": [
+      "Does not inform management of post-cardiac-arrest shock or patients already on an inotrope before arrival.",
+      "Findings are from a single centre with local MCS/RRT practice patterns; clinician-triggered endpoint thresholds may differ elsewhere."
+    ],
+    "takeaway": "Milrinone is not superior to dobutamine for death or major complications in cardiogenic shock, so inotrope choice should be individualised to a patient's physiology rather than based on a default agent preference.",
+    "authors_conclusion": "In this single-centre trial, milrinone was not superior to dobutamine for a composite of death and major in-hospital complications in patients with cardiogenic shock. Inotrope choice remains individualised based on patient factors."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite outcome (in-hospital)",
+      "role": "primary",
+      "a": {
+        "events": 47,
+        "total": 96,
+        "text": "47/96 (49%)",
+        "pct": 49.0
+      },
+      "b": {
+        "events": 52,
+        "total": 96,
+        "text": "52/96 (54%)",
+        "pct": 54.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.9,
+        "ci": [
+          0.69,
+          1.19
+        ],
+        "p": "0.47",
+        "text": "RR 0.90 0.69 to 1.19"
+      },
+      "note": "Time-to-event analysis: HR 0.91, 95% CI 0.61-1.34. Composite components: death, cardiac arrest, MCS, MI, TIA/stroke, RRT initiation.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.904,
+        "ci": [
+          0.687,
+          1.19
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital death (any cause)",
+      "role": "secondary",
+      "a": {
+        "events": 35,
+        "total": 96,
+        "text": "35/96 (37%)",
+        "pct": 36.5
+      },
+      "b": {
+        "events": 41,
+        "total": 96,
+        "text": "41/96 (43%)",
+        "pct": 42.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.85,
+        "ci": [
+          0.6,
+          1.21
+        ],
+        "p": "None",
+        "text": "RR 0.85 0.60 to 1.21"
+      },
+      "note": "Direction favoured milrinone but CI wide.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.854,
+        "ci": [
+          0.601,
+          1.213
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Resuscitated cardiac arrest",
+      "role": "secondary",
+      "a": {
+        "events": 7,
+        "total": 96,
+        "text": "7/96 (7%)",
+        "pct": 7.3
+      },
+      "b": {
+        "events": 9,
+        "total": 96,
+        "text": "9/96 (9%)",
+        "pct": 9.4
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.78,
+        "ci": [
+          0.29,
+          2.07
+        ],
+        "p": "None",
+        "text": "HR 0.78 0.29 to 2.07"
+      },
+      "note": "Fine–Gray competing-risk approach.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.778,
+        "ci": [
+          0.302,
+          2.004
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac transplant or MCS",
+      "role": "secondary",
+      "a": {
+        "events": 11,
+        "total": 96,
+        "text": "11/96 (11%)",
+        "pct": 11.5
+      },
+      "b": {
+        "events": 14,
+        "total": 96,
+        "text": "14/96 (15%)",
+        "pct": 14.6
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.78,
+        "ci": [
+          0.36,
+          1.71
+        ],
+        "p": "None",
+        "text": "HR 0.78 0.36 to 1.71"
+      },
+      "note": "No participant underwent cardiac transplantation in the trial.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.786,
+        "ci": [
+          0.376,
+          1.642
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Nonfatal myocardial infarction",
+      "role": "secondary",
+      "a": {
+        "events": 1,
+        "total": 96,
+        "text": "1/96 (1%)",
+        "pct": 1.0
+      },
+      "b": {
+        "events": 0,
+        "total": 96,
+        "text": "0/96 (0%)",
+        "pct": 0.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Single event. Not estimable.",
+      "plot": null
+    },
+    {
+      "name": "Transient ischaemic attack or stroke",
+      "role": "secondary",
+      "a": {
+        "events": 1,
+        "total": 96,
+        "text": "1/96 (1%)",
+        "pct": 1.0
+      },
+      "b": {
+        "events": 2,
+        "total": 96,
+        "text": "2/96 (2%)",
+        "pct": 2.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.5,
+        "ci": [
+          0.05,
+          5.5
+        ],
+        "p": "None",
+        "text": "HR 0.50 0.05 to 5.50"
+      },
+      "note": "Neurologist-diagnosed events.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.5,
+        "ci": [
+          0.046,
+          5.423
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Initiation of renal replacement therapy",
+      "role": "secondary",
+      "a": {
+        "events": 21,
+        "total": 96,
+        "text": "21/96 (22%)",
+        "pct": 21.9
+      },
+      "b": {
+        "events": 16,
+        "total": 96,
+        "text": "16/96 (17%)",
+        "pct": 16.7
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.39,
+        "ci": [
+          0.73,
+          2.67
+        ],
+        "p": "None",
+        "text": "HR 1.39 0.73 to 2.67"
+      },
+      "note": "Excluding participants receiving RRT at baseline.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.312,
+        "ci": [
+          0.731,
+          2.357
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "CICU length of stay, median (IQR), days",
+      "role": "secondary",
+      "a": {
+        "text": "4.5 (2.0–7.0)"
+      },
+      "b": {
+        "text": "5.5 (3.0–10.0)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Skewed distribution typical in shock cohorts.",
+      "plot": null
+    },
+    {
+      "name": "CICU length of stay ≥7 days",
+      "role": "secondary",
+      "a": {
+        "events": 31,
+        "total": 96,
+        "text": "31/96 (32%)",
+        "pct": 32.3
+      },
+      "b": {
+        "events": 42,
+        "total": 96,
+        "text": "42/96 (44%)",
+        "pct": 43.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.74,
+        "ci": [
+          0.51,
+          1.07
+        ],
+        "p": "None",
+        "text": "RR 0.74 0.51 to 1.07"
+      },
+      "note": "Secondary endpoint; not adjusted for multiple comparisons.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.738,
+        "ci": [
+          0.511,
+          1.066
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total time receiving inotropes, median (IQR), hours",
+      "role": "secondary",
+      "a": {
+        "text": "36 (18–79)"
+      },
+      "b": {
+        "text": "39 (19–64)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Similar exposure durations suggest limited separation between groups.",
+      "plot": null
+    },
+    {
+      "name": "Acute kidney injury",
+      "role": "secondary",
+      "a": {
+        "events": 86,
+        "total": 96,
+        "text": "86/96 (92%)",
+        "pct": 89.6
+      },
+      "b": {
+        "events": 85,
+        "total": 96,
+        "text": "85/96 (90%)",
+        "pct": 88.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.02,
+        "ci": [
+          0.94,
+          1.12
+        ],
+        "p": "None",
+        "text": "RR 1.02 0.94 to 1.12"
+      },
+      "note": "High incidence reflects shock severity and broad definitions.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.012,
+        "ci": [
+          0.916,
+          1.117
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Normalisation of lactate level up to 120h (excl. normal at baseline)",
+      "role": "secondary",
+      "a": {
+        "events": 33,
+        "total": 71,
+        "text": "33/71 (46%)",
+        "pct": 46.5
+      },
+      "b": {
+        "events": 36,
+        "total": 64,
+        "text": "36/64 (56%)",
+        "pct": 56.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.8,
+        "ci": [
+          0.56,
+          1.15
+        ],
+        "p": "None",
+        "text": "RR 0.80 0.56 to 1.15"
+      },
+      "note": "A post-hoc secondary analysis explored this further.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.826,
+        "ci": [
+          0.594,
+          1.15
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Arrhythmia leading to medical team intervention",
+      "role": "safety",
+      "a": {
+        "events": 48,
+        "total": 96,
+        "text": "48/96 (50%)",
+        "pct": 50.0
+      },
+      "b": {
+        "events": 44,
+        "total": 96,
+        "text": "44/96 (46%)",
+        "pct": 45.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.19,
+        "ci": [
+          0.85,
+          1.57
+        ],
+        "p": "None",
+        "text": "RR 1.19 0.85 to 1.57"
+      },
+      "note": "Supplementary safety data showed a similar event rate (RR 1.09, 0.81-1.47).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.091,
+        "ci": [
+          0.812,
+          1.466
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "DOREMI is a well-conducted, blinded pilot/phase II RCT providing the first robust head-to-head data in cardiogenic shock, but it was underpowered for small-to-moderate effect sizes; while it showed no statistically significant difference for a composite outcome, wide confidence intervals fail to exclude either benefit or harm, supporting ongoing equipoise rather than inferiority.",
+    "internal_validity": "Moderate-to-strong, supported by randomisation, blinding, complete in-hospital outcome ascertainment, and ITT analysis; main threats are imprecision from a small sample size and reliance on clinician-triggered components within the composite endpoint.",
+    "external_validity": "Generalisability is moderate; the cohort is recognisable for tertiary CICU shock, but the single-centre design and key exclusions limit broader transferability.",
+    "strengths": [
+      "Blinded, randomised head-to-head comparison of the two most common inotropes in cardiogenic shock.",
+      "Clinically meaningful, patient-centred primary composite outcome focused on in-hospital events.",
+      "Pragmatic titration framework mirrors real-world clinician behaviour.",
+      "High event rate enhances the efficiency of event capture for the achieved sample size."
+    ],
+    "limitations": [
+      "Single-centre design with a modest sample size; confidence intervals remain compatible with both clinically relevant benefit and harm from milrinone.",
+      "Composite endpoint includes clinician-triggered interventions (MCS, RRT) that may be influenced by local practice thresholds.",
+      "Limited invasive haemodynamic monitoring (pulmonary artery catheter present in only 23 participants at randomisation), constraining mechanistic inference.",
+      "Some baseline imbalances (e.g., prior MI and PCI) could contribute to residual confounding.",
+      "Mean time from CICU admission to randomisation varied (23.4 vs 17.9 hours), suggesting late enrolment for some."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Updated systematic reviews and meta-analyses",
+        "relation": "Meta-analyses incorporating DOREMI reported no clear mortality advantage of milrinone over dobutamine, with low/very low certainty of evidence driven by the small number of randomised comparisons and imprecision."
+      }
+    ],
+    "unresolved": [
+      "Is one inotrope superior in specific, mechanism-informed subgroups like isolated right ventricular shock (n=16 in this trial) or in patients with chronic beta-blocker exposure?",
+      "Would a larger, multicentre trial powered for smaller effect sizes (e.g., 5-10% absolute risk reduction) show a clinically relevant difference in mortality or organ support-free days?",
+      "What is the impact of inotrope selection in patients with post-cardiac-arrest shock, a group excluded from this trial?",
+      "Does adding a bolus to the milrinone regimen impact efficacy or safety outcomes?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=192",
+      "Primary composite: 49% (milrinone) vs 54% (dobutamine), RR 0.90 (95% CI 0.69-1.19), P=0.47",
+      "In-hospital death: 37% vs 43%, RR 0.85 (95% CI 0.60-1.21)"
+    ],
+    "takeaway": "Milrinone is not superior to dobutamine for death or major complications in cardiogenic shock, so inotrope choice should be individualised to a patient's physiology rather than based on a default agent preference."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Cardiogenic shock carries high short-term mortality and frequent multiorgan failure despite contemporary reperfusion and MCS. IV inotropes augment cardiac output but risk tachyarrhythmias and hypotension. Before DOREMI, evidence comparing milrinone and dobutamine in cardiogenic shock was limited to small studies and extrapolation from non-shock states.\n\n**Gap.** Substantial practice variation and equipoise existed regarding inotrope choice due to a lack of direct comparative evidence in cardiogenic shock.\n\n**Hypothesis.** Milrinone’s pharmacological profile (beta-independent inotropy and vasodilation) could translate into improved patient-centred outcomes versus dobutamine."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, double-blind, single-centre, investigator-initiated trial in a cardiac intensive care unit (CICU) in Ottawa, Canada.\n\n**Setting:** Single cardiac intensive care unit (CICU), Ottawa, Canada.\n\n**Inclusion**\n- Adults (≥18 years) with cardiogenic shock requiring intravenous inotropic support (SCAI stages B–E).\n- Operational triggers included: SBP <90 mmHg with end-organ dysfunction; congestion despite vasodilators/diuretics; ACS with shock and cardiac index <1.8 L/min/m2 and LVEDP >18 mmHg; need to augment CO despite vasopressors; developing shock requiring inotrope therapy.\n\n**Exclusion**\n- Out-of-hospital cardiac arrest\n- Pregnancy\n- Milrinone or dobutamine initiated prior to randomisation\n- Concurrent participation in another interventional trial\n- Inability to obtain written informed consent\n- Treating clinician determined patient was not eligible\n\n**Intervention:** Blinded milrinone infusion, titrated using a five-stage dosing scale (stage 1: 0.125 mcg/kg/min; 2: 0.250; 3: 0.375; 4: 0.500; 5: >0.500). No bolus dosing.\n\n**Comparison:** Blinded dobutamine infusion, titrated using a matching five-stage dosing scale (stage 1: 2.5 mcg/kg/min; 2: 5; 3: 7.5; 4: 10; 5: >10).\n\n**Blinding:** Double-blind for participants, clinicians, investigators, and research staff. The bedside nurse preparing the infusion was unblinded, with pump concealment strategies used.\n\n**Sample size & power:** 192 patients (96 per group) planned to detect a 20% absolute reduction in the primary composite outcome (from 55% to 35%) with 80% power at a two-sided 5% significance level.\n\n**Primary outcome:** In-hospital composite of all-cause death, resuscitated cardiac arrest, initiation of mechanical circulatory support (MCS), nonfatal myocardial infarction, transient ischaemic attack or stroke, or initiation of renal replacement therapy (RRT).\n\n**Secondary outcomes**\n- Individual components of the primary composite outcome\n- CICU length of stay\n- Total time receiving inotropes\n- Acute kidney injury\n- Normalisation of lactate level\n- Arrhythmia leading to medical team intervention\n\n**Follow-up:** In-hospital (index admission); selected physiologic measures collected up to 120 hours."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary composite outcome occurred in 49% (milrinone) vs 54% (dobutamine); RR 0.90 (95% CI 0.69-1.19), P=0.47.\n- In-hospital mortality was 37% vs 43%, respectively; RR 0.85 (95% CI 0.60-1.21), a non-significant difference.\n- Safety outcomes like RRT initiation (22% vs 17%) and arrhythmia (50% vs 46%) were not statistically different but had wide confidence intervals."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | notes |\n|---|---|---|---|---|---|---|---|\n| Severe LV dysfunction | None | None | RR | 1.07 | 0.74 to 1.55 | None | Ref: mild/moderate LV dysfunction RR 0.70 (0.46-1.08). |\n| Concomitant vasopressor use at initiation | None | None | RR for primary outcome | 0.98 | 0.74 to 1.30 | not reported | Ref: no vasopressor use RR 1.06 (0.61-1.83). Overall, no evidence of heterogeneity was found. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- AKI occurred in 92% (milrinone) vs 90% (dobutamine), reflecting severe illness burden in this shock population.\n- Arrhythmia requiring intervention was similar between groups (50% vs 46%).\n- Initiation of RRT was numerically higher with milrinone (22% vs 17%), but the difference was not statistically significant (HR 1.39, 95% CI 0.73-2.67).\n- Broadly similar safety profiles and no statistically significant differences in major adverse events were observed."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Effective 1:1 randomisation with stratification (affected ventricle). Allocation concealment was robust via blinded infusion preparation, though the preparing nurse was unblinded.\n- **Blinding / performance bias:** Double-blinding was feasible for most bedside decisions, reducing differential co-interventions. However, the clinician-triggered components of the primary outcome (MCS, RRT) are vulnerable to influence by local practice thresholds, even under blinding.\n- **Attrition / ITT vs per-protocol:** No major issue reported for in-hospital outcomes; outcomes were measured on all patients during the index admission. ITT analysis was used. Pre-randomisation screening attrition was notable: 319 screened, 192 randomised.\n- **Protocol adherence / crossover:** Inotrope exposure duration was similar between groups (36 vs 39 hours, median). Physiologic trajectories at 24 hours (e.g., MAP, lactate, VIS) were broadly comparable.\n- **Baseline balance:** Broadly comparable, though some imbalances were noted directionally: prior MI was higher in the milrinone group (41% vs 30%), while baseline vasopressor use was lower (39% vs 50%). This could cause residual confounding in a small trial.\n\n**Verdict:** Moderate-to-strong, supported by randomisation, blinding, complete in-hospital outcome ascertainment, and ITT analysis; main threats are imprecision from a small sample size and reliance on clinician-triggered components within the composite endpoint."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Reflected a tertiary CICU cohort with predominately reduced LVEF (median 25%) and ischaemic aetiology (65-69%). SCAI shock stages C/D predominated; stage E was uncommon.\n- **Applicability / setting:** Most applicable to well-resourced cardiac ICUs. Exclusion of out-of-hospital cardiac arrest and patients already receiving inotropes before transfer limits applicability to post-arrest and refractory/transferred shock populations. A single-centre design may not be generalisable to mixed medical ICUs or other systems.\n\n**Verdict:** Generalisability is moderate; the cohort is recognisable for tertiary CICU shock, but the single-centre design and key exclusions limit broader transferability."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Blinded, randomised head-to-head comparison of the two most common inotropes in cardiogenic shock.\n- Clinically meaningful, patient-centred primary composite outcome focused on in-hospital events.\n- Pragmatic titration framework mirrors real-world clinician behaviour.\n- High event rate enhances the efficiency of event capture for the achieved sample size.\n\n**Limitations**\n- Single-centre design with a modest sample size; confidence intervals remain compatible with both clinically relevant benefit and harm from milrinone.\n- Composite endpoint includes clinician-triggered interventions (MCS, RRT) that may be influenced by local practice thresholds.\n- Limited invasive haemodynamic monitoring (pulmonary artery catheter present in only 23 participants at randomisation), constraining mechanistic inference.\n- Some baseline imbalances (e.g., prior MI and PCI) could contribute to residual confounding.\n- Mean time from CICU admission to randomisation varied (23.4 vs 17.9 hours), suggesting late enrolment for some."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In this single-centre trial, milrinone was not superior to dobutamine for a composite of death and major in-hospital complications in patients with cardiogenic shock. Inotrope choice remains individualised based on patient factors."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Dosing strategy and generalisability:** Concerns were raised post-publication about the pharmacokinetics of milrinone in renal dysfunction and the lack of bolus dosing, which may not reflect all practice patterns. The heterogeneous shock population also prompted discussion about applicability.\n- **Interpretation of imprecise results:** An accompanying editorial emphasised the wide confidence intervals for the primary outcome, highlighting the challenge of detecting a modest inotrope-class effect against dominant shock mortality drivers."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is one inotrope superior in specific, mechanism-informed subgroups like isolated right ventricular shock (n=16 in this trial) or in patients with chronic beta-blocker exposure?\n- Would a larger, multicentre trial powered for smaller effect sizes (e.g., 5-10% absolute risk reduction) show a clinically relevant difference in mortality or organ support-free days?\n- What is the impact of inotrope selection in patients with post-cardiac-arrest shock, a group excluded from this trial?\n- Does adding a bolus to the milrinone regimen impact efficacy or safety outcomes?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "34347952",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

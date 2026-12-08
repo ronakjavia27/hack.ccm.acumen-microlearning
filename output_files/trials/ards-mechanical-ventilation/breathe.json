@@ -1,0 +1,559 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "breathe",
+  "acronym": "BREATHE",
+  "title": "Early Extubation to NIV vs Invasive Weaning in Weaning Failure",
+  "year": 2018,
+  "citation": {
+    "text": "Perkins GD, Mistry D, Gates S, Gao F, Snelson C, Hart N, et al; for the Breathe Collaborators. Effect of Protocolized Weaning With Early Extubation to Noninvasive Ventilation vs Invasive Weaning on Time to Liberation From Mechanical Ventilation Among Patients With Respiratory Failure: The Breathe Randomized Clinical Trial. JAMA. 2018;320(18):1881-1888",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2018.13763",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Weaning & Liberation from Ventilation",
+    "tags": [
+      "noninvasive ventilation",
+      "weaning",
+      "mechanical ventilation",
+      "protocolized weaning",
+      "extubation",
+      "ICU"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/BREATHE"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, pragmatic",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 364,
+    "evidence_level": "High-quality RCT",
+    "setting": "41 UK National Health Service ICUs; enrolled March 2013–October 2016; follow-up to April 2017",
+    "follow_up": "In-hospital plus 6 months (survival at 30, 90, 180 days; HRQoL at 3 and 6 months)."
+  },
+  "pico": {
+    "population": "Adults (>16 years) invasively ventilated via endotracheal tube for >48 hours who failed a spontaneous breathing trial (SBT)",
+    "intervention": "Protocolised early extubation to noninvasive ventilation (NIV) with stepwise weaning, after failed SBT",
+    "comparison": "Protocolised continued invasive ventilation with daily SBTs and pressure support reduction",
+    "outcome": "Primary: time from randomisation to liberation from all mechanical ventilation (survivors)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Extubation to NIV",
+      "detail": "Protocolised early extubation to noninvasive ventilation (NIV) with stepwise weaning, after failed SBT",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Invasive weaning",
+      "detail": "Protocolised continued invasive ventilation with daily SBTs and pressure support reduction",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults ventilated >48h who failed an SBT, early extubation to NIV did not shorten time to liberation from all mechanical ventilation among survivors, but reduced invasive ventilation days and sedation exposure.",
+    "bottom_line": "Early extubation to NIV does not accelerate complete liberation from ventilation but effectively reduces invasive ventilation burden and sedation days, making it a reasonable strategy when the goal is to minimize endotracheal-tube exposure, provided adequate NIV infrastructure.",
+    "applies_to": "Adults in high-resource ICUs with protocolized weaning who fail an SBT after >48 hours of ventilation, excluding those with tracheostomy or chronic home NIV/O2.",
+    "does_not_mean": [
+      "It does not mean NIV weaning improves survival or shortens total ventilator days; the primary endpoint was unchanged."
+    ],
+    "caveats": [
+      "Requires experienced staff and appropriate interfaces",
+      "Reintubation rates numerically higher (37% vs 29%), though not statistically significant",
+      "Careful patient selection to avoid harm in those at high risk of extubation failure"
+    ],
+    "takeaway": "In difficult weaning, early extubation to NIV reduces invasive ventilator days and sedation but does not shorten time to complete liberation from ventilation—use it to minimize ETT burden, not to accelerate weaning.",
+    "authors_conclusion": "Among adults invasively ventilated for >48 hours who failed an SBT, early extubation to a protocolised NIV weaning strategy did not shorten the time to liberation from all mechanical ventilation compared with a protocolised invasive weaning strategy. The NIV strategy reduced invasive ventilation duration and sedation exposure, with no significant differences in survival, tracheostomy, or reintubation."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: time to liberation from all ventilation (survivors)",
+      "role": "primary",
+      "a": {
+        "text": "median 4.3 days (95% CI 2.63–5.58)"
+      },
+      "b": {
+        "text": "median 4.5 days (95% CI 3.46–7.25)"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.1,
+        "ci": [
+          0.89,
+          1.4
+        ],
+        "p": "0.35 (log-rank)",
+        "text": "HR 1.10 0.89 to 1.40"
+      },
+      "note": "MCID pre-specified as 1 day",
+      "plot": {
+        "measure": "HR",
+        "value": 1.1,
+        "ci": [
+          0.89,
+          1.4
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Competing risk analysis for primary (death as competing event)",
+      "role": "primary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.1,
+        "ci": [
+          0.86,
+          1.34
+        ],
+        "p": "not reported",
+        "text": "HR 1.10 0.86 to 1.34"
+      },
+      "note": "Similar to primary analysis",
+      "plot": {
+        "measure": "HR",
+        "value": 1.1,
+        "ci": [
+          0.86,
+          1.34
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Duration of invasive ventilation",
+      "role": "secondary",
+      "a": {
+        "text": "median 1 day"
+      },
+      "b": {
+        "text": "median 4 days"
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 0.6,
+        "ci": [
+          0.47,
+          0.87
+        ],
+        "p": "0.004",
+        "text": "IRR 0.60 0.47 to 0.87"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Total ventilator days (invasive + noninvasive)",
+      "role": "secondary",
+      "a": {
+        "text": "median 3 days"
+      },
+      "b": {
+        "text": "median 4 days"
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 0.8,
+        "ci": [
+          0.62,
+          1.0
+        ],
+        "p": "0.04",
+        "text": "IRR 0.80 0.62 to 1.00"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Time from randomisation to extubation",
+      "role": "secondary",
+      "a": {
+        "text": "median 0.5 days (IQR 0.5–1.0)"
+      },
+      "b": {
+        "text": "median 3.0 days (IQR 2.0–6.0)"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 2.5,
+        "ci": [
+          2.01,
+          3.15
+        ],
+        "p": "<0.001",
+        "text": "HR 2.50 2.01 to 3.15"
+      },
+      "note": "Strong separation in ETT removal timing",
+      "plot": {
+        "measure": "HR",
+        "value": 2.5,
+        "ci": [
+          2.01,
+          3.15
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Reintubation",
+      "role": "secondary",
+      "a": {
+        "events": 67,
+        "total": 181,
+        "text": "67/181 (37.0%)",
+        "pct": 37.0
+      },
+      "b": {
+        "events": 41,
+        "total": 143,
+        "text": "41/143 (28.7%)",
+        "pct": 28.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 8.3,
+        "ci": [
+          -1.9,
+          18.6
+        ],
+        "p": "not reported",
+        "text": "absolute difference 8.3% -1.9 to 18.6"
+      },
+      "note": "Denominators: patients at risk post-extubation",
+      "plot": {
+        "measure": "RR",
+        "value": 1.291,
+        "ci": [
+          0.937,
+          1.779
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Tracheostomy",
+      "role": "secondary",
+      "a": {
+        "events": 43,
+        "total": 182,
+        "text": "43/182 (23.6%)",
+        "pct": 23.6
+      },
+      "b": {
+        "events": 55,
+        "total": 182,
+        "text": "55/182 (30.2%)",
+        "pct": 30.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -6.6,
+        "ci": [
+          -15.7,
+          2.5
+        ],
+        "p": "not reported",
+        "text": "absolute difference -6.6% -2.5 to 15.7"
+      },
+      "note": "Direction favours NIV; not statistically significant",
+      "plot": {
+        "measure": "RR",
+        "value": 0.782,
+        "ci": [
+          0.555,
+          1.101
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Sedation exposure",
+      "role": "secondary",
+      "a": {
+        "text": "mean 4.1 (SD 5.0) days"
+      },
+      "b": {
+        "text": "mean 5.5 (SD 5.1) days"
+      },
+      "effect": {
+        "measure": "IRR",
+        "value": 0.7,
+        "ci": [
+          0.61,
+          0.91
+        ],
+        "p": "0.005",
+        "text": "IRR 0.70 0.61 to 0.91"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Time in critical care",
+      "role": "secondary",
+      "a": {
+        "text": "mean 10.8 (SD 8.8) days"
+      },
+      "b": {
+        "text": "mean 12.2 (SD 8.4) days"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "No CI reported",
+      "plot": null
+    },
+    {
+      "name": "Antibiotics for presumed respiratory infection",
+      "role": "safety",
+      "a": {
+        "events": 110,
+        "total": 182,
+        "text": "110/182 (60.4%)",
+        "pct": 60.4
+      },
+      "b": {
+        "events": 128,
+        "total": 182,
+        "text": "128/182 (70.3%)",
+        "pct": 70.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -9.9,
+        "ci": [
+          -19.6,
+          -0.2
+        ],
+        "p": "not reported",
+        "text": "absolute difference -9.9% 0.2 to 19.6"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.859,
+        "ci": [
+          0.739,
+          0.999
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause survival at 30 days",
+      "role": "secondary",
+      "a": {
+        "events": 158,
+        "total": 182,
+        "text": "158/182 (86.8%)",
+        "pct": 86.8
+      },
+      "b": {
+        "events": 157,
+        "total": 182,
+        "text": "157/182 (86.3%)",
+        "pct": 86.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.1,
+        "ci": [
+          0.58,
+          1.96
+        ],
+        "p": "not reported",
+        "text": "OR 1.10 0.58 to 1.96"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.006,
+        "ci": [
+          0.928,
+          1.091
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause survival at 180 days",
+      "role": "secondary",
+      "a": {
+        "events": 142,
+        "total": 182,
+        "text": "142/182 (78.0%)",
+        "pct": 78.0
+      },
+      "b": {
+        "events": 133,
+        "total": 182,
+        "text": "133/182 (73.1%)",
+        "pct": 73.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.4,
+        "ci": [
+          0.85,
+          2.27
+        ],
+        "p": "not reported",
+        "text": "OR 1.40 0.85 to 2.27"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.068,
+        "ci": [
+          0.95,
+          1.2
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "Well-conducted multicentre pragmatic RCT with moderate overall risk of bias due to open-label design and the survivor-conditioned primary endpoint; the trial demonstrates that early extubation to NIV does not shorten time to full liberation but clearly reduces invasive ventilation and sedation burden.",
+    "internal_validity": "Internal validity moderate-to-strong: allocation concealment and protocol adherence were excellent, but the open-label design, survivor-conditioned primary endpoint, and reduced power after sample-size revision temper confidence.",
+    "external_validity": "Generalisability moderate to similar adult, high-resource ICUs using protocolised weaning; applicability limited in chronic hypercapnic COPD/home-NIV populations and units without established NIV infrastructure.",
+    "strengths": [
+      "Large pragmatic multicentre randomised trial",
+      "Allocation concealment",
+      "High protocol adherence",
+      "Robust separation in invasive ventilation exposure",
+      "Clinically relevant decision point (failed SBT)",
+      "Comprehensive secondary outcomes including sedation, adverse events, survival, and HRQoL"
+    ],
+    "limitations": [
+      "Open-label design (risk of performance/detection bias for clinician-driven outcomes)",
+      "Primary outcome conditioned on survival and counts NIV as 'ventilation' (potentially obscuring benefit of earlier extubation)",
+      "Revised sample size and recruitment concentrated in a few sites",
+      "Heterogeneity of underlying causes of weaning failure",
+      "Substantial missing HRQoL data at follow-up time points"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Cochrane Review (Burns et al.)",
+        "relation": "Framed NIV-facilitated weaning as potentially beneficial in selected groups (notably hypercapnic COPD) while emphasising limits of generalisability and role of protocolised co-interventions; BREATHE adds a large pragmatic dataset with a neutral primary endpoint in a mixed ICU population."
+      },
+      {
+        "name": "Bayesian synthesis of NIV-facilitated weaning trials",
+        "relation": "Supports variation in treatment effect across populations and weaning protocols, reinforcing the need for careful patient selection; BREATHE data informs this heterogeneity."
+      }
+    ],
+    "unresolved": [
+      "Optimal patient selection criteria (physiological phenotypes) for NIV weaning",
+      "Ideal endpoint for future trials: all ventilation vs invasive days vs patient-centred outcomes",
+      "Impact of NIV weaning in chronic hypercapnic COPD/home‑NIV populations underrepresented in BREATHE"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=364",
+      "Primary: time to liberation from any ventilation HR 1.10 (95% CI 0.89–1.40); not significant",
+      "Invasive ventilation days: median 1 vs 4 (IRR 0.60, P=0.004)",
+      "Reintubation: 37% vs 29% (absolute difference 8.3%, 95% CI -1.9 to 18.6)"
+    ],
+    "takeaway": "In difficult weaning, early extubation to NIV reduces invasive ventilator days and sedation but does not shorten time to complete liberation from ventilation—use it to minimize ETT burden, not to accelerate weaning."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Prolonged invasive ventilation increases morbidity/mortality. Evidence-based weaning uses daily readiness assessment, SBTs, sedation minimisation. One-third of patients need >1 SBT ('difficult weaning'), incurring high resource use and complications. NIV avoids the endotracheal tube and may reduce sedation and tube-related harms.\n\n**Gap.** Prior NIV-facilitated weaning trials were small, focused on selected (often COPD/hypercapnic) populations, used varied weaning criteria, and had risk of bias, limiting generalisability to contemporary UK ICUs.\n\n**Hypothesis.** Protocolised early extubation to NIV (vs protocolised invasive weaning) would reduce time to successful liberation from all mechanical ventilation among survivors."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, open-label, pragmatic parallel-group trial\n\n**Setting:** 41 UK National Health Service ICUs; enrolled March 2013–October 2016; follow-up to April 2017\n\n**Inclusion**\n- Adults (>16 years) invasively ventilated via endotracheal tube for >48 hours\n- Screened daily, judged ready to wean, then failed an SBT (T-piece, CPAP, or pressure support 5–7 cm H2O; planned duration ≥30 min, up to 120 min in higher-risk patients)\n\n**Exclusion**\n- Tracheostomy present\n- Unplanned extubation\n- Immediate extubation needed (e.g., intubated only for airway protection)\n- Post–upper airway surgery\n- Receiving long-term home oxygen or home NIV\n- Other protocol-defined exclusions\n\n**Intervention:** Early extubation (soon after failed SBT) to NIV delivered via mask; initial settings matched pre-extubation support; protocolised stepwise reduction (inspiratory support and/or breaks) over ≥12 hours; standardised criteria for reintubation and tracheostomy.\n\n**Comparison:** Continued invasive ventilation with sequential pressure support reduction and once-daily SBTs; extubation after successful SBT; same standardised criteria for reintubation and tracheostomy.\n\n**Blinding:** Open-label (clinicians and participants not blinded); outcome assessors not blinded; primary outcome objective but secondary outcomes susceptible to performance/detection bias.\n\n**Sample size & power:** 364 randomised; powered to detect 1-day reduction in time to liberation with 90% power at 5% significance level, assuming Weibull shape parameter 0.737 and allowing for losses.\n\n**Primary outcome:** Time from randomisation to liberation from all mechanical ventilation (invasive and noninvasive) among survivors (ITT analysis using time-to-event methods).\n\n**Secondary outcomes**\n- Duration of invasive ventilation\n- Total ventilator days\n- Time to extubation\n- Reintubation within 48 hours\n- Tracheostomy\n- Sedation exposure\n- Time in critical care\n- Antibiotic use for presumed respiratory infection\n- All-cause survival at 30, 90, 180 days\n- Health-related quality of life (EQ-5D) at 3 and 6 months\n- Adverse events (nasal/skin/mouth sores)\n\n**Follow-up:** In-hospital plus 6 months (survival at 30, 90, 180 days; HRQoL at 3 and 6 months)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary outcome (time to liberation from any ventilation among survivors) not significantly different: median 4.3 vs 4.5 days (adjusted HR 1.10, 95% CI 0.89–1.40, P=0.35).\n- Early extubation to NIV reduced invasive ventilation (median 1 vs 4 days) and sedation days (mean 4.1 vs 5.5).\n- Reintubation numerically higher (37% vs 29%) but not statistically significant; no significant differences in tracheostomy, survival, or total ventilator days."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Nasal/skin/mouth sores or irritation: 19/182 (10.4%) in NIV arm vs 14/182 (7.7%) in invasive arm; absolute difference 2.7% (95% CI -3.2 to 8.6)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with allocation concealment. Baseline characteristics broadly balanced (APACHE II mean 18.9 vs 18.8; age mean 64.3 vs 61.8 years; prior ventilation median 5.3 vs 4.7 days).\n- **Blinding / performance bias:** Open-label; could influence co-interventions and clinician-driven outcomes (e.g., antibiotic prescribing). Primary outcome largely objective but secondary endpoints susceptible to ascertainment bias.\n- **Attrition / ITT vs per-protocol:** 364 randomised; 319 evaluable for primary outcome (41 died before liberation, 2 withdrew, 2 discharged on ventilation). Sensitivity analyses (competing risk, per-protocol, multiple imputation) gave similar results.\n- **Protocol adherence / crossover:** High adherence: 175/182 (96.1%) in NIV arm and 176/182 (96.7%) in invasive arm received allocated intervention.\n- **Baseline balance:** Broadly balanced, with some difference in diagnosis distribution (pneumonia/respiratory infection 31.3% vs 40.1%). Sensitivity analyses did not suggest materially different results across high-recruiting vs other sites.\n\n**Verdict:** Internal validity moderate-to-strong: allocation concealment and protocol adherence were excellent, but the open-label design, survivor-conditioned primary endpoint, and reduced power after sample-size revision temper confidence."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Pragmatic enrolment from 41 UK NHS ICUs in adults ventilated >48h with failed SBT reflects a common 'difficult weaning' subgroup in high-resource settings. Excluded those with tracheostomy at baseline, long-term home oxygen/NIV, limiting applicability to chronic hypercapnic COPD populations.\n- **Applicability / setting:** Requires staff skilled in NIV initiation, titration, and interface management; control arm used protocolised best-practice invasive weaning. Translation may be less in ICUs with less protocolised care or lower NIV experience.\n\n**Verdict:** Generalisability moderate to similar adult, high-resource ICUs using protocolised weaning; applicability limited in chronic hypercapnic COPD/home-NIV populations and units without established NIV infrastructure."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic multicentre randomised trial\n- Allocation concealment\n- High protocol adherence\n- Robust separation in invasive ventilation exposure\n- Clinically relevant decision point (failed SBT)\n- Comprehensive secondary outcomes including sedation, adverse events, survival, and HRQoL\n\n**Limitations**\n- Open-label design (risk of performance/detection bias for clinician-driven outcomes)\n- Primary outcome conditioned on survival and counts NIV as 'ventilation' (potentially obscuring benefit of earlier extubation)\n- Revised sample size and recruitment concentrated in a few sites\n- Heterogeneity of underlying causes of weaning failure\n- Substantial missing HRQoL data at follow-up time points"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among adults invasively ventilated for >48 hours who failed an SBT, early extubation to a protocolised NIV weaning strategy did not shorten the time to liberation from all mechanical ventilation compared with a protocolised invasive weaning strategy. The NIV strategy reduced invasive ventilation duration and sedation exposure, with no significant differences in survival, tracheostomy, or reintubation."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Comparison with best-practice control arm:** The accompanying editorial highlighted that the control arm approximated best-practice invasive weaning, meaning incremental benefit of NIV may be smaller in well-protocolised ICUs than in settings with more variable usual care.\n- **Composite endpoint definition:** Counting NIV time as “mechanical ventilation” can attenuate apparent benefit of earlier extubation if the key patient-relevant advantage is reduced endotracheal-tube exposure rather than faster cessation of all ventilatory support.\n- **Heterogeneity and patient selection:** Systematic reviews/meta-analyses and Bayesian syntheses note variable treatment effects by underlying physiology and trial design, reinforcing need for careful patient selection and protocol details. Cochrane reviews suggest potential benefit in selected hypercapnic COPD populations, while BREATHE adds a large pragmatic dataset where the primary endpoint remained neutral.\n- **Guideline alignment:** Guidelines prioritise protocolised SBT/sedation minimisation and recognise NIV post-extubation in selected contexts. BREATHE supports avoiding a blanket assumption that NIV-facilitated weaning will shorten complete liberation in unselected difficult-to-wean patients."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal patient selection criteria (physiological phenotypes) for NIV weaning\n- Ideal endpoint for future trials: all ventilation vs invasive days vs patient-centred outcomes\n- Impact of NIV weaning in chronic hypercapnic COPD/home‑NIV populations underrepresented in BREATHE"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "30347090",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract. Tracheostomy and antibiotic-use CIs had lost their signs in the source and were corrected."
+  },
+  "status": "verified"
+}

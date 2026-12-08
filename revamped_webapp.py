@@ -11,7 +11,7 @@ and the console use `revamped_webapp.<name>` / `legacy.<name>`):
     portal/loaders.py    data loaders + in-memory loader cache
     portal/bookmarks.py  /api/bookmarks*
     portal/content.py    /api/summary, /export/print, /api/search, /api/pearls,
-                         /api/trials*, /api/condensed-trial*, /favicon.ico
+                         /api/trial/{id-or-legacy-slug}, /favicon.ico
     portal/render.py     markdown / print / search-text helpers
 
 LANDING_HTML (sign-in page) stays here: webapp_google replaces it at import

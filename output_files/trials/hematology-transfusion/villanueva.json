@@ -1,0 +1,490 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "villanueva",
+  "acronym": "Villanueva et al. 2013",
+  "title": "Transfusion Strategies for Acute Upper Gastrointestinal Bleeding",
+  "year": 2013,
+  "citation": {
+    "text": "Villanueva C, Colomo A, Bosch A, Concepción M, Hernandez-Gea V, Aracil C, Graupera I, Poca M, Alvarez-Urturi C, Gordillo J, Guarner-Argente C, Santaló M, Muñiz E, Guarner C. Transfusion strategies for acute upper gastrointestinal bleeding. N Engl J Med. 2013;368(1):11-21",
+    "journal": "N Engl J Med",
+    "first_author": "Càndid Villanueva, M.D.",
+    "doi": "10.1056/nejmoa1211801",
+    "registration": "",
+    "funding": "Spanish Ministry of Science and Innovation and others."
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "Blood Product Transfusion",
+    "tags": [
+      "upper gastrointestinal bleeding",
+      "transfusion",
+      "restrictive strategy",
+      "liberal strategy",
+      "mortality",
+      "rebleeding",
+      "cirrhosis",
+      "portal hypertension"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Hematology & Transfusion",
+        "General"
+      ],
+      "condensed": [
+        "Gastrointestinal",
+        "Haematology"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "villanueva",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/Villanueva",
+      "Gastrointestinal/Villanueva"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — single-centre, open-label, pragmatic",
+    "features": [
+      "single-centre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 889,
+    "evidence_level": "High-quality RCT",
+    "setting": "Hospital de la Santa Creu i Sant Pau, Barcelona; enrolled June 2003–December 2009.",
+    "follow_up": "45 days (primary endpoint); survival presented to 6 weeks."
+  },
+  "pico": {
+    "population": "Adults with severe acute upper gastrointestinal bleeding (haematemesis, melena, or both) requiring hospitalisation and urgent endoscopy.",
+    "intervention": "Restrictive red-cell transfusion strategy: transfuse when Hb <7 g/dL, target 7–9 g/dL.",
+    "comparison": "Liberal strategy: transfuse when Hb <9 g/dL, target 9–11 g/dL.",
+    "outcome": "Primary: all-cause mortality within 45 days. Key secondary: further bleeding, adverse events, transfusion reactions, length of stay."
+  },
+  "pico_question": "In adult patients with acute upper gastrointestinal bleeding (Population), does a restrictive red blood cell transfusion strategy (hemoglobin trigger of 7 g/dL) (Intervention) compared to a liberal transfusion strategy (hemoglobin trigger of 9 g/dL) (Comparison) reduce 45-day all- cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Restrictive transfusion",
+      "detail": "Restrictive red-cell transfusion strategy: transfuse when Hb <7 g/dL, target 7–9 g/dL.",
+      "n": 444
+    },
+    {
+      "id": "b",
+      "label": "Liberal transfusion",
+      "detail": "Liberal strategy: transfuse when Hb <9 g/dL, target 9–11 g/dL.",
+      "n": 445
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In severe acute UGIB, a restrictive transfusion strategy (Hb <7 g/dL) reduced 45-day mortality (5% vs 9%) and further bleeding (10% vs 16%) compared to a liberal strategy (Hb <9 g/dL).",
+    "bottom_line": "Restrictive transfusion (Hb <7 g/dL) should be standard for hospitalised UGIB without exsanguinating haemorrhage or recent major cardiovascular events.",
+    "applies_to": "Patients with severe UGIB (haematemesis, melena) managed with urgent endoscopy and haemostatic therapies.",
+    "does_not_mean": [
+      "Not applicable to exsanguinating haemorrhage or patients with very recent ACS/stroke."
+    ],
+    "caveats": [
+      "Requires rapid endoscopy and haemostatic control",
+      "Consider higher threshold (e.g., 8 g/dL) in patients with cardiovascular disease per guidelines"
+    ],
+    "takeaway": "In severe UGIB, transfuse only when Hb <7 g/dL (target 7-9) to reduce mortality, rebleeding, and transfusion complications.",
+    "authors_conclusion": "Restrictive transfusion strategy (Hb <7 g/dL) improved survival and reduced rebleeding and transfusion-related harms in severe UGIB, supporting its use as standard of care."
+  },
+  "outcomes": [
+    {
+      "name": "Death from any cause within 45 days",
+      "role": "primary",
+      "a": {
+        "events": 23,
+        "total": 444,
+        "text": "23/444 (5%)",
+        "pct": 5.2
+      },
+      "b": {
+        "events": 41,
+        "total": 445,
+        "text": "41/445 (9%)",
+        "pct": 9.2
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.55,
+        "ci": [
+          0.33,
+          0.92
+        ],
+        "p": "0.02",
+        "text": "HR 0.55 0.33–0.92"
+      },
+      "note": "Primary outcome; time-to-event analysis",
+      "plot": {
+        "measure": "RR",
+        "value": 0.562,
+        "ci": [
+          0.343,
+          0.921
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Further bleeding (overall)",
+      "role": "safety",
+      "a": {
+        "events": 45,
+        "total": 444,
+        "text": "45/444 (10%)",
+        "pct": 10.1
+      },
+      "b": {
+        "events": 71,
+        "total": 445,
+        "text": "71/445 (16%)",
+        "pct": 16.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.62,
+        "ci": [
+          0.43,
+          0.91
+        ],
+        "p": "0.01",
+        "text": "HR 0.62 0.43–0.91"
+      },
+      "note": "Definition: haemodynamic instability or Hb drop ≥2 g/dL within 6 hours",
+      "plot": {
+        "measure": "RR",
+        "value": 0.635,
+        "ci": [
+          0.448,
+          0.901
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Adverse events (any)",
+      "role": "safety",
+      "a": {
+        "events": 179,
+        "total": 444,
+        "text": "179/444 (40%)",
+        "pct": 40.3
+      },
+      "b": {
+        "events": 214,
+        "total": 445,
+        "text": "214/445 (48%)",
+        "pct": 48.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.73,
+        "ci": [
+          0.56,
+          0.95
+        ],
+        "p": "0.02",
+        "text": "HR 0.73 0.56–0.95"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.838,
+        "ci": [
+          0.722,
+          0.973
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Transfusion reactions",
+      "role": "secondary",
+      "a": {
+        "events": 14,
+        "total": 444,
+        "text": "14/444 (3%)",
+        "pct": 3.2
+      },
+      "b": {
+        "events": 38,
+        "total": 445,
+        "text": "38/445 (9%)",
+        "pct": 8.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.35,
+        "ci": [
+          0.19,
+          0.65
+        ],
+        "p": "0.001",
+        "text": "HR 0.35 0.19–0.65"
+      },
+      "note": "Included TACO and allergic reactions",
+      "plot": {
+        "measure": "RR",
+        "value": 0.369,
+        "ci": [
+          0.203,
+          0.672
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Transfusion-associated circulatory overload (TACO)",
+      "role": "secondary",
+      "a": {
+        "events": 2,
+        "total": 444,
+        "text": "2/444 (<1%)",
+        "pct": 0.5
+      },
+      "b": {
+        "events": 16,
+        "total": 445,
+        "text": "16/445 (4%)",
+        "pct": 3.6
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.06,
+        "ci": [
+          0.01,
+          0.45
+        ],
+        "p": "0.001",
+        "text": "HR 0.06 0.01–0.45"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.125,
+        "ci": [
+          0.029,
+          0.542
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac complications (ACS, pulmonary oedema, arrhythmias)",
+      "role": "safety",
+      "a": {
+        "events": 49,
+        "total": 444,
+        "text": "49/444 (11%)",
+        "pct": 11.0
+      },
+      "b": {
+        "events": 70,
+        "total": 445,
+        "text": "70/445 (16%)",
+        "pct": 15.7
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.64,
+        "ci": [
+          0.43,
+          0.97
+        ],
+        "p": "0.04",
+        "text": "HR 0.64 0.43–0.97"
+      },
+      "note": "Myocardial infarction: 0 vs 8 (2%) (supplement)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.702,
+        "ci": [
+          0.499,
+          0.986
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Length of hospital stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "9.6 ± 8.7"
+      },
+      "b": {
+        "text": "11.5 ± 12.8"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.9,
+        "ci": null,
+        "p": "0.01",
+        "text": "Mean difference -1.9"
+      },
+      "note": "Mean ± SD",
+      "plot": null
+    },
+    {
+      "name": "Blood utilisation (RBC units per patient)",
+      "role": "secondary",
+      "a": {
+        "text": "1.5 ± 2.3"
+      },
+      "b": {
+        "text": "3.7 ± 3.8"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.2,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference -2.2"
+      },
+      "note": "No transfusion: 225/444 (51%) vs 61/445 (14%)",
+      "plot": null
+    },
+    {
+      "name": "Discharge Hb (g/dL)",
+      "role": "secondary",
+      "a": {
+        "text": "9.2 ± 1.2"
+      },
+      "b": {
+        "text": "10.1 ± 1.0"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.9,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference -0.9"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "Well-conducted RCT with concealed allocation and objective primary outcome, demonstrating mortality benefit with restrictive transfusion; open-label design and single-centre setting are limitations, but results are consistent with mechanistic data and subsequent meta-analyses.",
+    "internal_validity": "Moderate-to-strong: allocation concealment and objective primary endpoint support causal inference, with the main limitation being open-label delivery and higher (though <10%) protocol deviations in the restrictive arm.",
+    "external_validity": "Highly generalisable to hospitalised, non-exsanguinating UGIB managed with modern haemostatic pathways; limited for massive haemorrhage and patients with very recent major ischaemic events.",
+    "strengths": [
+      "Large randomised dataset for UGIB",
+      "Concealed allocation with stratification for cirrhosis",
+      "Clinically meaningful separation in haemoglobin and transfusion exposure",
+      "Objective primary endpoint (all-cause mortality)",
+      "Prespecified subgroup analyses",
+      "Mechanistic portal-pressure substudy consistent with clinical outcomes"
+    ],
+    "limitations": [
+      "Single-centre and open-label design",
+      "Post-randomisation withdrawals (32) and more protocol violations in restrictive arm (9% vs 3%)",
+      "Exclusions limit applicability to exsanguinating bleeding and very recent high-risk cardiovascular events",
+      "Some secondary outcomes could be influenced by care decisions in an unblinded trial"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "TRIGGER",
+        "relation": "Cluster-randomised feasibility trial demonstrating that implementing hospital-level restrictive transfusion policies in UGIB is feasible but highlighted practice variability and the need for adequately powered effectiveness trials."
+      }
+    ],
+    "unresolved": [
+      "Optimal transfusion threshold in patients with cardiovascular disease",
+      "Benefit in Child-Pugh C cirrhosis unclear",
+      "Need for larger multicentre trials to confirm effectiveness across diverse settings"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=889",
+      "45-day mortality: 5% vs 9% (HR 0.55, 95% CI 0.33–0.92)",
+      "Further bleeding: 10% vs 16% (HR 0.62, 95% CI 0.43–0.91)",
+      "51% received no transfusion in restrictive arm"
+    ],
+    "takeaway": "In severe UGIB, transfuse only when Hb <7 g/dL (target 7-9) to reduce mortality, rebleeding, and transfusion complications."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Red-cell transfusion is common in acute UGIB, but optimal haemoglobin thresholds were uncertain; extrapolation from critical care restrictive trials was limited because acute GI bleeding populations were excluded, and there were mechanistic concerns that transfusion might worsen portal pressure and rebleeding in portal-hypertensive haemorrhage.\n\n**Gap.** Whether a restrictive transfusion strategy improves outcomes compared with a liberal strategy in severe acute UGIB.\n\n**Hypothesis.** Restrictive transfusion (Hb <7 g/dL) would reduce mortality and rebleeding compared to liberal (Hb <9 g/dL)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, single-centre, pragmatic, open-label trial with concealed allocation, stratified by cirrhosis, intention-to-treat analysis.\n\n**Setting:** Hospital de la Santa Creu i Sant Pau, Barcelona; enrolled June 2003–December 2009.\n\n**Inclusion**\n- Adults (>18 years) with haematemesis (or bloody nasogastric aspirate), melaena, or both, confirmed by staff\n- Urgent gastroscopy within 6 hours\n\n**Exclusion**\n- Exsanguinating haemorrhage requiring immediate transfusion\n- Recent acute coronary syndrome/stroke/TIA/peripheral ischaemia\n- Recent transfusion\n- Recent trauma/surgery\n- Lower GI bleeding\n- Low-risk presentation (clinical Rockall score 0 with Hb ≥12 g/dL)\n\n**Intervention:** Restrictive transfusion strategy: transfuse packed red cells when Hb <7 g/dL; post-transfusion target 7–9 g/dL; 1 unit at a time with reassessment.\n\n**Comparison:** Liberal transfusion strategy: transfuse when Hb <9 g/dL; post-transfusion target 9–11 g/dL; 1 unit at a time with reassessment; both arms permitted off-protocol transfusion for anaemia symptoms/signs, massive bleeding, or surgery.\n\n**Blinding:** Open-label (strategy-based transfusion; blinding not feasible); primary endpoint objective (all-cause mortality).\n\n**Sample size & power:** 430 patients/group (860 total) required to detect ≥5% absolute mortality difference (assumed 10% mortality in liberal arm) with two-sided α=0.05 and β=0.20 (80% power).\n\n**Primary outcome:** All-cause mortality within 45 days.\n\n**Secondary outcomes**\n- Further bleeding (haemodynamic instability or Hb drop ≥2 g/dL within 6 hours)\n- Adverse events\n- Transfusion reactions\n- Transfusion-associated circulatory overload (TACO)\n- Cardiac complications\n- Length of hospital stay\n- Blood utilisation (RBC units per patient)\n\n**Follow-up:** 45 days (primary endpoint); survival presented to 6 weeks."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Restrictive strategy reduced 45-day mortality: 5% vs 9% (HR 0.55, 95% CI 0.33–0.92, P=0.02)\n- Further bleeding lower with restrictive: 10% vs 16% (HR 0.62, 95% CI 0.43–0.91, P=0.01)\n- Marked reduction in blood exposure: mean 1.5 vs 3.7 units; 51% vs 14% received no transfusion\n- Fewer adverse events and transfusion reactions in restrictive arm\n- In variceal bleeding, liberal transfusion increased portal pressure gradient (P=0.03), while restrictive did not"
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | p value | note |\n|---|---|---|---|---|---|---|---|---|\n| Cirrhosis Child-Pugh A/B (45-day mortality) | 5/113 (4%) | 13/109 (12%) | HR | 0.30 | 0.11–0.85 |  | 0.02 | Subgroup effect P=0.02 |\n| Cirrhosis Child-Pugh C (45-day mortality) | 10/26 (38%) | 12/29 (41%) | HR | 1.04 | 0.45–2.37 |  | 0.91 | Subgroup effect P=0.91 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any adverse event: 40% vs 48% (HR 0.73, P=0.02)\n- Transfusion reactions: 3% vs 9% (HR 0.35, P=0.001)\n- TACO: <1% vs 4% (HR 0.06, P=0.001)\n- Cardiac complications: 11% vs 16% (HR 0.64, P=0.04); myocardial infarction: 0 vs 8 (2%)\n- Restrictive strategy had fewer overall complications and transfusion-related harms."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated random numbers; sealed, consecutively numbered, opaque envelopes; stratified by cirrhosis; blocks of four. Allocation concealed.\n- **Blinding / performance bias:** Open-label; could influence co-interventions and thresholds for declaring further bleeding or complications; mitigated by standardised definitions and objective primary endpoint (all-cause mortality).\n- **Attrition / ITT vs per-protocol:** 921 randomised; 32 withdrawn after randomisation; ITT analysis included 444 restrictive and 445 liberal. Major protocol violation more common in restrictive arm (9% vs 3%, P<0.001) but <10%.\n- **Protocol adherence / crossover:** Protocol violations higher in restrictive arm but still low; analyses were ITT.\n- **Baseline balance:** Groups similar at baseline (mean complete Rockall 5.3 vs 5.4; shock at admission 28% vs 31%).\n- **Timing:** Rapid enrolment and endoscopy: randomisation ~19 vs 18 min from admission; gastroscopy ~5 vs 5 hours.\n- **Dose/separation of variable:** Clear Hb exposure difference: lowest Hb 7.3 vs 8.0 g/dL; discharge Hb 9.2 vs 10.1; RBC units 1.5 vs 3.7 (all P<0.001).\n- **Adjunctive therapies:** Protocolised acute management: emergency endoscopy within 6 hours; high-dose IV omeprazole for peptic ulcer; vasoactive therapy and antibiotics for portal hypertension; rescue pathways specified.\n- **Outcome assessment/statistical rigour:** Time-to-event methods with prespecified Cox adjustment factors (mortality model adjusted for age, in-hospital bleeding, cirrhosis, Rockall score; further bleeding model included shock and baseline Hb).\n\n**Verdict:** Moderate-to-strong: allocation concealment and objective primary endpoint support causal inference, with the main limitation being open-label delivery and higher (though <10%) protocol deviations in the restrictive arm."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with severe UGIB (median-to-high Rockall; 31% cirrhosis; 49% peptic ulcer; 21% oesophageal varices) managed in a specialist bleeding unit with rapid access to endoscopy and portal pressure measurements in a subset.\n- **Applicability / setting:** Benefits likely depend on timely endoscopic and pharmacological haemostasis and availability of rescue interventions; applicability may be attenuated where such pathways are delayed or unavailable. Excluded exsanguinating bleeding, recent ACS/stroke/TIA, low-risk presentations, and prior recent transfusion.\n\n**Verdict:** Highly generalisable to hospitalised, non-exsanguinating UGIB managed with modern haemostatic pathways; limited for massive haemorrhage and patients with very recent major ischaemic events."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large randomised dataset for UGIB\n- Concealed allocation with stratification for cirrhosis\n- Clinically meaningful separation in haemoglobin and transfusion exposure\n- Objective primary endpoint (all-cause mortality)\n- Prespecified subgroup analyses\n- Mechanistic portal-pressure substudy consistent with clinical outcomes\n\n**Limitations**\n- Single-centre and open-label design\n- Post-randomisation withdrawals (32) and more protocol violations in restrictive arm (9% vs 3%)\n- Exclusions limit applicability to exsanguinating bleeding and very recent high-risk cardiovascular events\n- Some secondary outcomes could be influenced by care decisions in an unblinded trial"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Restrictive transfusion strategy (Hb <7 g/dL) improved survival and reduced rebleeding and transfusion-related harms in severe UGIB, supporting its use as standard of care."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Unblinded design vs objective endpoint:** Concerns that open-label management could influence rebleeding/rescue decisions and complication ascertainment were raised in published correspondence, although mortality (primary outcome) is less susceptible to bias.\n- **Cardiovascular disease uncertainty:** Exclusion of very recent acute coronary syndrome/stroke/TIA and limited data in high-risk ischaemic subgroups meant the one-size-fits-all Hb <7 threshold remained debated, driving guideline nuance (e.g., higher thresholds in known cardiovascular disease).\n- **Subgroup interpretation (cirrhosis severity):** Benefit was clear in Child–Pugh A/B cirrhosis but not in Child–Pugh C (HR 1.04; wide CI), raising questions about competing risks and whether transfusion strategy meaningfully alters outcomes in advanced liver failure.\n- **Subsequent trial evidence (TRIGGER):** The TRIGGER cluster-randomised feasibility trial demonstrated that implementing hospital-level transfusion policies in UGIB is feasible but highlighted practice variability and the need for adequately powered effectiveness trials.\n- **Meta-analytic synthesis:** A large systematic review/meta-analysis of RCTs (including re-analysed cluster data) found restrictive strategies reduced mortality and rebleeding overall, with no clear increase in ischaemic events.\n- **Guideline uptake:** Contemporary UGIB guidance widely endorses restrictive RBC transfusion around Hb ≤7 g/dL in patients without cardiovascular disease, with more liberal thresholds (~8 g/dL) when cardiovascular disease is present."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal transfusion threshold in patients with cardiovascular disease\n- Benefit in Child-Pugh C cirrhosis unclear\n- Need for larger multicentre trials to confirm effectiveness across diverse settings"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "verdict.result",
+        "condensed": "Positive",
+        "esbicm": "Neutral"
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "23281973",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

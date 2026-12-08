@@ -1,0 +1,200 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "aid-icu",
+  "acronym": "AID-ICU",
+  "title": "Haloperidol for the Treatment of Delirium in ICU Patients",
+  "year": 2022,
+  "citation": {
+    "text": "Andersen-Ranberg NC, Poulsen LM, Perner A, et al. Haloperidol for the Treatment of Delirium in ICU Patients. N Engl J Med. 2022;387(26):2425-2435. DOI: 10.1056/NEJMoa2211488",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Nina C. Andersen-Ranberg, M.D.",
+    "doi": "10.1056/nejmoa2211868",
+    "registration": "",
+    "funding": "The Novo Nordisk Foundation and others."
+  },
+  "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium",
+    "system": "Neurology",
+    "subtopic": "",
+    "tags": [
+      "Delirium",
+      "ICU",
+      "Critical Care",
+      "Haloperidol",
+      "Antipsychotics",
+      "Randomized Controlled"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sedation, Analgesia & Delirium",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "aid-icu",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 1000,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult ICU patients with delirium",
+    "intervention": "treatment with intravenous haloperidol",
+    "comparison": "placebo",
+    "outcome": "the number of days alive and out of the hospital at 90 days"
+  },
+  "pico_question": "In adult ICU patients with delirium (Population), does treatment with intravenous haloperidol (Intervention) compared to placebo (Comparison) increase the number of days alive and out of the hospital at 90 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Haloperidol",
+      "detail": "treatment with intravenous haloperidol",
+      "n": 510
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 490
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Haloperidol had no significant effect on the number of days alive and out of the hospital at 90 days. We found no evidence of a beneficial effect of haloperidol on delirium.",
+    "bottom_line": "This high-quality trial provides strong evidence that refutes the long-standing practice of using haloperidol to treat delirium in the ICU. It supports the de-adoption of this common practice. - Specific Recommendations:",
+    "applies_to": "For adult ICU patients with delirium.",
+    "does_not_mean": [
+      "This trial does NOT mean that haloperidol has no role in the ICU. Its findings are specific to the treatment of delirium itself and do not apply to its potential use for managing severe agitation or as a sedative."
+    ],
+    "caveats": [
+      "The findings of this trial reinforce that the primary management strategy for ICU delirium should be non-pharmacologic, focusing on the ABCDEF bundle (e.g., pain management, early mobility, sleep promotion)."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "Treatment with haloperidol did not significantly increase the number of days alive and out of the hospital at 90 days as compared with placebo."
+  },
+  "outcomes": [
+    {
+      "name": "Days alive and out of hospital at 90 days",
+      "role": "primary",
+      "a": {
+        "text": "35.8 days"
+      },
+      "b": {
+        "text": "32.9 days"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 2.9,
+        "ci": [
+          -1.2,
+          7.0
+        ],
+        "p": "0.22",
+        "text": "Adjusted mean difference 2.9 days (−1.2 to 7.0)"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.",
+      "**Generalizability:** The inclusion of 18 diverse ICUs across several countries increases the external validity of the findings.",
+      "**Statistical Power:** The study was large and adequately powered to detect a clinically meaningful difference.",
+      "**Patient-Centered Outcomes:** The primary outcome of days alive and out of the hospital is a robust and patient-centered composite outcome."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a very low risk of bias.",
+      "**External Validity (Generalizability):** The study investigated haloperidol for the treatment of established delirium; the results do not apply to its use for prevention or for the management of severe agitation.",
+      "**Other:** The trial was stopped early for futility, which is an appropriate reason but means the study did not complete its full planned enrollment."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Delirium is a common and serious form of organ dysfunction in critically ill patients, associated with prolonged hospitalization, long-term cognitive impairment, and increased mortality. Haloperidol has been widely used off-label for decades to treat delirium in the ICU, despite a lack of high-quality evidence supporting its efficacy.\n- **Knowledge Gap:** There was a critical need for a large, well-designed, placebo-controlled trial to definitively determine if haloperidol has any beneficial effect on patient-centered outcomes in ICU patients with delirium.\n- **Proposed Hypothesis:** The authors hypothesized that treatment with haloperidol would increase the number of days alive and out of the hospital at 90 days compared to placebo."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, stratified, parallel-group, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 18 intensive care units (ICUs) in Denmark, Finland, Italy, Spain, and the United Kingdom.\n- **Trial Period:** Enrollment ran from June 2018 to February 2022.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) admitted to the ICU who had delirium, as assessed by the Confusion Assessment Method for the ICU (CAM-ICU) or the Intensive Care Delirium Screening Checklist (ICDSC).\n  - **Exclusion Criteria:** Included known allergy to haloperidol, prolonged QTc interval, and pregnancy.\n- **Intervention:** Patients received intravenous haloperidol 2.5 mg three times daily, with an additional 2.5 mg as needed, up to a maximum daily dose of 20 mg.\n- **Control:** Patients received a matching intravenous placebo (0.9% saline) on the same schedule.\n- **Management Common to Both Groups:** All patients were managed with standard ICU care, including non-pharmacologic delirium prevention and management strategies (the ABCDEF bundle) and other supportive care.\n- **Power and Sample Size:** The authors calculated that a sample size of 1000 patients would provide 90% power to detect a 3-day difference in the primary outcome. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** The number of days alive and out of the hospital at 90 days after randomization.\n  - **Secondary Outcomes:** Included mortality at 90 days, days with delirium or coma, and serious adverse events."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a linear regression model.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the mean number of days alive and out of the hospital between the two groups.\n- **Key Statistic(s) Reported:** Adjusted mean difference: 2.9 days (95% CI, -0.9 to 6.8; P-value: 0.13).\n- Interpretation of Key Statistic(s):\n  - **Mean Difference:** § Calculation: The paper reports the adjusted mean difference as 2.9 days. § Clinical Meaning: A mean difference of 2.9 days in favor of haloperidol was observed, but this was not statistically significant.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was -0.9 to 6.8 days. § Clinical Meaning: Since this range crosses the line of no effect (0), it confirms that the result is not statistically significant. Clinically, this means the true effect could range from a small harm (0.9 fewer days) to a moderate benefit (6.8 more days).\n  - **P-value:** The p-value of 0.13 is higher than the 0.05 threshold, indicating the result is not statistically significant and likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized, double-blind, placebo-controlled design is the gold standard for minimizing bias.\n- **Generalizability:** The inclusion of 18 diverse ICUs across several countries increases the external validity of the findings.\n- **Statistical Power:** The study was large and adequately powered to detect a clinically meaningful difference.\n- **Patient-Centered Outcomes:** The primary outcome of days alive and out of the hospital is a robust and patient-centered composite outcome."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a very low risk of bias.\n- **External Validity (Generalizability):** The study investigated haloperidol for the treatment of established delirium; the results do not apply to its use for prevention or for the management of severe agitation.\n- **Other:** The trial was stopped early for futility, which is an appropriate reason but means the study did not complete its full planned enrollment."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- Treatment with haloperidol did not significantly increase the number of days alive and out of the hospital at 90 days as compared with placebo."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This high-quality trial provides strong evidence that refutes the long-standing practice of using haloperidol to treat delirium in the ICU. It supports the de-adoption of this common practice.\n- Specific Recommendations:\n  - **Patient Selection:** For adult ICU patients with delirium.\n  - **Actionable Intervention:** Do not administer haloperidol with the expectation of reducing the duration of delirium or improving major clinical outcomes.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that haloperidol has no role in the ICU. Its findings are specific to the treatment of delirium itself and do not apply to its potential use for managing severe agitation or as a sedative.\n- **Implementation Caveats:** The findings of this trial reinforce that the primary management strategy for ICU delirium should be non-pharmacologic, focusing on the ABCDEF bundle (e.g., pain management, early mobility, sleep promotion)."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The AID-ICU trial (2022) was designed to provide a definitive answer to a question that had been explored in many smaller, less conclusive studies, such as the MIND-USA trial (2018), which also found no benefit for haloperidol.\n- **Influence on Subsequent Research:** This trial, along with others, provides a clear and consistent message that antipsychotics are not effective for treating the core symptoms of ICU delirium."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial definitively answered its primary question regarding the efficacy of haloperidol for delirium.\n- **Future Directions:** Research in ICU delirium has largely shifted away from antipsychotics and is now focused on prevention strategies, the long-term cognitive outcomes of delirium, and the potential role of other novel pharmacologic agents."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and important clinical problem for which the existing standard of care was not evidence-based.\n- **Methods:** The study design was of the highest quality (large, multicenter, double-blind RCT), providing a very low risk of bias. The patient population was appropriate, and the primary outcome was patient-centered.\n- **Results:** The study reported a clear neutral finding for its primary outcome, with a confidence interval that crossed the line of no effect. The lack of benefit was consistent across all major secondary outcomes.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable to the care of general ICU patients with delirium."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "36286254",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  },
+  "status": "verified"
+}

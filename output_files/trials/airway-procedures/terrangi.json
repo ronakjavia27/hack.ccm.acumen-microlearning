@@ -1,0 +1,518 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "terrangi",
+  "acronym": "Terrangi",
+  "title": "Early vs Late Tracheotomy for Prevention of Pneumonia in Mechanically Ventilated Adult ICU Patients",
+  "year": 2010,
+  "citation": {
+    "text": "Terragni PP, Antonelli M, Fumagalli R, Faggiano C, Berardino M, Pallavicini FB, et al. Early vs late tracheotomy for prevention of pneumonia in mechanically ventilated adult ICU patients: a randomized controlled trial. JAMA. 2010;303(15):1483-1489.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2010.447",
+    "registration": "NCT00262431",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "tracheotomy",
+      "tracheostomy",
+      "ventilator-associated pneumonia",
+      "VAP",
+      "mechanical ventilation",
+      "weaning",
+      "timing"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/Terrangi"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 419,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "12 adult ICUs in Italy.",
+    "follow_up": "28 days after randomisation for primary/secondary endpoints; hospital outcomes during index admission; one-year survival and long-term care needs reported among hospital survivors with follow-up data available."
+  },
+  "pico": {
+    "population": "Adult ICU patients mechanically ventilated for acute respiratory failure, with persistent severe respiratory dysfunction at 48 hours and no pneumonia",
+    "intervention": "Early tracheotomy planned for day 6-8 of translaryngeal intubation",
+    "comparison": "Late tracheotomy planned for day 13-15 of translaryngeal intubation",
+    "outcome": "28-day cumulative incidence of ventilator-associated pneumonia (VAP)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early tracheotomy",
+      "detail": "Early tracheotomy planned for day 6-8 of translaryngeal intubation",
+      "n": 209
+    },
+    {
+      "id": "b",
+      "label": "Late tracheotomy",
+      "detail": "Late tracheotomy planned for day 13-15 of translaryngeal intubation",
+      "n": 210
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In mechanically ventilated ICU patients with persistent severe respiratory dysfunction, early tracheotomy (day 6-8) did not significantly reduce VAP compared to late tracheotomy (day 13-15), but improved ventilator liberation and ICU discharge metrics.",
+    "bottom_line": "This trial does not support routine early tracheotomy as a universal VAP-prevention strategy. It may be a reasonable option for individualised care when goals prioritise sedation minimisation, comfort, and a plausible trajectory towards weaning.",
+    "applies_to": "Higher-severity, persistently hypoxaemic ICU patients without COPD or neck pathology, in settings with established VAP prevention and weaning protocols.",
+    "does_not_mean": [
+      "Early tracheotomy improves survival or should be performed on all patients anticipated to have prolonged ventilation."
+    ],
+    "caveats": [
+      "Imperfect prediction of prolonged ventilation can lead to unnecessary procedures if an early strategy is adopted broadly.",
+      "The benefit on weaning and ICU discharge may be partly behavioural (influenced by open-label care) rather than purely mechanistic."
+    ],
+    "takeaway": "Early tracheotomy does not reduce VAP or mortality but may speed up weaning and ICU discharge in selected patients; it should not be a routine protocol for all.",
+    "authors_conclusion": "Early tracheotomy did not demonstrate a statistically significant reduction in 28-day VAP but improved process outcomes like ventilator-free days and weaning, with no mortality benefit and similar adverse event rates."
+  },
+  "outcomes": [
+    {
+      "name": "Ventilator-associated pneumonia by day 28",
+      "role": "primary",
+      "a": {
+        "events": 30,
+        "total": 209,
+        "text": "30/209 (14%)",
+        "pct": 14.4
+      },
+      "b": {
+        "events": 44,
+        "total": 210,
+        "text": "44/210 (21%)",
+        "pct": 21.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.66,
+        "ci": [
+          0.42,
+          1.04
+        ],
+        "p": "0.07",
+        "text": "HR 0.66 0.42 to 1.04"
+      },
+      "note": "28-day cumulative incidence; competing risk analysis",
+      "plot": {
+        "measure": "RR",
+        "value": 0.685,
+        "ci": [
+          0.449,
+          1.046
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days at day 28",
+      "role": "secondary",
+      "a": {
+        "text": "Median 11 (IQR 0–21)"
+      },
+      "b": {
+        "text": "Median 6 (IQR 0–17)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Higher values indicate more days alive and free of mechanical ventilation",
+      "plot": null
+    },
+    {
+      "name": "ICU-free days at day 28",
+      "role": "secondary",
+      "a": {
+        "text": "Median 0 (IQR 0–13)"
+      },
+      "b": {
+        "text": "Median 0 (IQR 0–8)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Higher values indicate more days alive and out of ICU",
+      "plot": null
+    },
+    {
+      "name": "Successful weaning by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 161,
+        "total": 209,
+        "text": "161/209 (77%)",
+        "pct": 77.0
+      },
+      "b": {
+        "events": 142,
+        "total": 210,
+        "text": "142/210 (68%)",
+        "pct": 67.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.002",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Defined as disconnection from ventilator for >48 hours",
+      "plot": {
+        "measure": "RR",
+        "value": 1.139,
+        "ci": [
+          1.011,
+          1.284
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Discharge from ICU by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 101,
+        "total": 209,
+        "text": "101/209 (48%)",
+        "pct": 48.3
+      },
+      "b": {
+        "events": 82,
+        "total": 210,
+        "text": "82/210 (39%)",
+        "pct": 39.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Time-to-event signal also favoured early strategy",
+      "plot": {
+        "measure": "RR",
+        "value": 1.238,
+        "ci": [
+          0.994,
+          1.541
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival at day 28",
+      "role": "secondary",
+      "a": {
+        "events": 154,
+        "total": 209,
+        "text": "154/209 (74%)",
+        "pct": 73.7
+      },
+      "b": {
+        "events": 144,
+        "total": 210,
+        "text": "144/210 (68%)",
+        "pct": 68.6
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.8,
+        "ci": [
+          0.56,
+          1.15
+        ],
+        "p": "0.25",
+        "text": "HR 0.80 0.56 to 1.15"
+      },
+      "note": "Hazard ratio refers to death within 28 days",
+      "plot": {
+        "measure": "RR",
+        "value": 1.075,
+        "ci": [
+          0.951,
+          1.214
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to ventilator disconnection within 28 days",
+      "role": "secondary",
+      "a": {
+        "text": "N/A"
+      },
+      "b": {
+        "text": "N/A"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.7,
+        "ci": [
+          0.56,
+          0.87
+        ],
+        "p": "N/A",
+        "text": "HR 0.70 0.56 to 0.87"
+      },
+      "note": "Hazard ratio for remaining connected to ventilator (lower = earlier liberation)",
+      "plot": {
+        "measure": "HR",
+        "value": 0.7,
+        "ci": [
+          0.56,
+          0.87
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Time to ICU discharge within 28 days",
+      "role": "secondary",
+      "a": {
+        "text": "N/A"
+      },
+      "b": {
+        "text": "N/A"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.73,
+        "ci": [
+          0.55,
+          0.97
+        ],
+        "p": "N/A",
+        "text": "HR 0.73 0.55 to 0.97"
+      },
+      "note": "Hazard ratio for remaining in ICU (lower = earlier discharge)",
+      "plot": {
+        "measure": "HR",
+        "value": 0.73,
+        "ci": [
+          0.55,
+          0.97
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Any tracheotomy-related adverse event (among those receiving tracheotomy)",
+      "role": "safety",
+      "a": {
+        "events": 57,
+        "total": 145,
+        "text": "57/145 (39%)",
+        "pct": 39.3
+      },
+      "b": {
+        "events": 46,
+        "total": 119,
+        "text": "46/119 (39%)",
+        "pct": 38.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "N/A",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Most events were minor; individual event comparisons not statistically significant",
+      "plot": {
+        "measure": "RR",
+        "value": 1.017,
+        "ci": [
+          0.751,
+          1.378
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital length of stay",
+      "role": "secondary",
+      "a": {
+        "text": "Median 31 days (IQR 17–49)"
+      },
+      "b": {
+        "text": "Median 32 days (IQR 18–59)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "N/A",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Reported as “no difference” without a p value",
+      "plot": null
+    },
+    {
+      "name": "One-year survival (among patients discharged alive with follow-up)",
+      "role": "secondary",
+      "a": {
+        "events": 72,
+        "total": 144,
+        "text": "72/144 (50%)",
+        "pct": 50.0
+      },
+      "b": {
+        "events": 63,
+        "total": 148,
+        "text": "63/148 (43%)",
+        "pct": 42.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.25",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Follow-up data available in 292 hospital survivors",
+      "plot": {
+        "measure": "RR",
+        "value": 1.175,
+        "ci": [
+          0.916,
+          1.506
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A moderate-quality RCT with a borderline primary outcome, where process-of-care benefits are confounded by an open-label design and substantial non-adherence to the assigned procedure.",
+    "internal_validity": "Overall, internal validity appears moderate: allocation concealment and intention-to-treat analysis support causal inference, but open-label care, substantial non-receipt of tracheotomy, and reliance on a partly subjective VAP construct likely attenuated detectable between-group differences.",
+    "external_validity": "Generalisability is moderate: results are most relevant to higher-severity, persistently hypoxaemic ICU patients in systems with established VAP prevention and weaning protocols, but less applicable to COPD-heavy case-mix or settings with different procedural thresholds/resources.",
+    "strengths": [
+      "Multicentre randomised design with concealed allocation and intention-to-treat analysis.",
+      "Clinically coherent enrichment approach (48-hour reassessment) focusing on patients plausibly at risk for prolonged ventilation and VAP.",
+      "Use of competing risk methods for VAP, acknowledging the methodological challenge that death/extubation preclude pneumonia diagnosis.",
+      "Meaningful patient-centred and system outcomes reported (ventilator-free days, ICU discharge, adverse events; longer-term outcomes among hospital survivors)."
+    ],
+    "limitations": [
+      "Open-label care with potential for performance bias in sedation, weaning, and diagnostic intensity for VAP.",
+      "Primary endpoint (VAP) depends on clinical criteria and scoring (composite pulmonary infection score), which may misclassify pneumonia and is susceptible to ascertainment bias despite partial blinding.",
+      "Substantial non-receipt of tracheotomy in both groups (31% early; 43% late) dilutes the effect of the procedure and shifts inference towards a “timing strategy” rather than a “tracheotomy vs no tracheotomy” effect.",
+      "Observed control VAP incidence (21%) was lower than assumed (30%), weakening statistical power; the primary endpoint narrowly missed significance (P=0.07)."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "TracMan",
+        "relation": "A large UK trial that also found no survival benefit from early versus late tracheostomy in mechanically ventilated ICU patients, reinforcing the view that routine early timing does not improve hard outcomes.",
+        "id": "tracman"
+      }
+    ],
+    "unresolved": [
+      "Can better predictive models identify patients who will truly require prolonged ventilation, minimising unnecessary early tracheotomies?",
+      "What is the effect of early tracheotomy on patient-centred outcomes like long-term quality of life, speech, and swallowing, which were not assessed?",
+      "Does the benefit on weaning and ICU discharge persist in a blinded or more tightly protocolised trial design?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=419 randomised",
+      "Primary VAP outcome: 14% vs 21% (HR 0.66, 95% CI 0.42-1.04, P=0.07)",
+      "Ventilator-free days: median 11 vs 6 (P=0.02)",
+      "28-day survival: 74% vs 68% (P=0.25)"
+    ],
+    "takeaway": "Early tracheotomy does not reduce VAP or mortality but may speed up weaning and ICU discharge in selected patients; it should not be a routine protocol for all."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Tracheotomy is frequently used to replace translaryngeal intubation when prolonged mechanical ventilation is anticipated, aiming to improve comfort, reduce sedative exposure, facilitate weaning, and optimise secretion clearance. Ventilator-associated pneumonia (VAP) is a clinically important complication of prolonged ventilation; tracheotomy timing was biologically plausible as a modifier of VAP risk (e.g., airway colonisation, microaspiration, secretion management).\n\n**Gap.** Before this trial, evidence for “early” tracheotomy was limited by heterogeneity in definitions (timing thresholds), patient selection, and outcome ascertainment, with inconsistent signals for VAP and mortality. Because tracheotomy carries procedural risks, a credible demonstration of benefit (particularly for infection prevention or hard outcomes) was needed to justify routinely accelerating the procedure.\n\n**Hypothesis.** In mechanically ventilated adult ICU patients with persistent severe respiratory dysfunction after 48 hours and without pneumonia, early tracheotomy (day 6–8 after intubation) reduces the 28-day cumulative incidence of VAP compared with late tracheotomy (day 13–15). Secondary hypothesis: earlier tracheotomy would improve process outcomes (earlier ventilator liberation and ICU discharge) without increasing harms."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, investigator-initiated, open-label, parallel-group randomised controlled trial in 12 ICUs in Italy (June 2004 to June 2008).\n\n**Setting:** 12 adult ICUs in Italy.\n\n**Inclusion**\n- Mechanical ventilation ≥24 hours\n- No active lung infection (composite pulmonary infection score <6)\n- SAPS II 35–65\n- SOFA score ≥5\n- At 48 hours after enrolment: worsening respiratory condition (PaO2≤60 mm Hg on FiO2 0.5 and PEEP 8 cm H2O, or PaO2≤100 mm Hg on FiO2 0.9 and PEEP 12 cm H2O)\n- At 48 hours after enrolment: unchanged or worsening SOFA score\n- At 48 hours after enrolment: no pneumonia\n\n**Exclusion**\n- Chronic obstructive pulmonary disease\n- Neck anatomical deformity (including thyromegaly) or cervical tumours\n- History of oesophageal/tracheal/pulmonary cancer\n- Previous tracheotomy\n- Soft tissue infection of the neck\n- Haematological malignancy\n- Pregnancy\n- Pre-specified conditions to defer tracheotomy: severe haemodynamic instability; severe arrhythmias; acute myocardial infarction; acute peritonitis; platelet count <50 ×10³/µL; bleeding time >2× normal (within 24 hours)\n\n**Intervention:** Early tracheotomy planned for day 6–8 of translaryngeal intubation. Technique/setting not standardised (performed in ICU or operating theatre; percutaneous or surgical at clinician discretion). Co-interventions: semirecumbent positioning protocol; weaning, sedative, and analgesic strategies restricted according to protocol.\n\n**Comparison:** Late tracheotomy planned for day 13–15 of translaryngeal intubation. Otherwise identical supportive care and prevention bundle elements (including semirecumbency; protocolised approach to sedation/weaning).\n\n**Blinding:** Unblinded trial. For VAP ascertainment, nonobjective composite pulmonary infection score components (radiography and secretion quality) were assessed by independent clinicians blinded to randomisation group.\n\n**Sample size & power:** 320 patients required to detect a 35% relative reduction in VAP (from 30% to 20%) with 80% power at the 5% significance level.\n\n**Primary outcome:** 28-day cumulative incidence of ventilator-associated pneumonia (VAP).\n\n**Secondary outcomes**\n- Ventilator-free days at day 28\n- ICU-free days at day 28\n- Successful weaning by day 28\n- Discharge from ICU by day 28\n- Survival at day 28\n- Time to ventilator disconnection within 28 days\n- Time to ICU discharge within 28 days\n- Any tracheotomy-related adverse event\n- Hospital length of stay\n- One-year survival\n\n**Follow-up:** 28 days after randomisation for primary/secondary endpoints; hospital outcomes during index admission; one-year survival and long-term care needs reported among hospital survivors with follow-up data available."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- VAP incidence was numerically lower with the early strategy (14% vs 21%) but did not meet conventional statistical significance (HR 0.66; 95% CI 0.42 to 1.04; P=0.07).\n- Process outcomes favoured early tracheotomy (ventilator-free days median 11 vs 6; ICU-free days median 0 vs 0 with wider IQR; successful weaning 77% vs 68%).\n- No detectable mortality benefit at 28 days (74% vs 68% survival; P=0.25); tracheotomy-related adverse event rates were 39% in both groups among patients who underwent tracheotomy."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any tracheotomy-related adverse event (among those receiving tracheotomy): 57/145 (39%) in early group vs 46/119 (39%) in late group.\n- Most events were minor; individual event comparisons not statistically significant."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central computer-generated randomisation with concealed allocation was reported. Randomisation occurred after a 48-hour “enrichment” period, which improves clinical plausibility for prolonged ventilation but introduces a pre-randomisation selection step (600 enrolled; 419 randomised).\n- **Blinding / performance bias:** Open-label design creates risk that clinician behaviour (sedation/weaning decisions, diagnostic work-up for pneumonia) could be influenced by knowledge of group assignment. VAP outcome ascertainment attempted partial blinding: nonobjective composite pulmonary infection score components were assessed by blinded clinicians; nevertheless, VAP diagnosis remains a complex, partly subjective construct.\n- **Attrition / ITT vs per-protocol:** Pre-randomisation exclusions were substantial (181/600), mainly due to improved respiratory status (n=82), moribund/death (n=30), pulmonary infection (n=24), and other reasons (n=45). Post-randomisation “non-receipt” of the assigned procedure was common: 64/209 (31%) in early and 91/210 (43%) in late did not undergo tracheotomy (mostly improvement/extubation or death), diluting any causal effect of the procedure itself. Long-term follow-up outcomes were reported only for hospital survivors with data available (292 patients), which is vulnerable to incomplete capture beyond discharge.\n- **Protocol adherence / crossover:** Timing separation among those who received tracheotomy was clear: mean 7 (SD 1) days vs 14 (SD 1) days of translaryngeal intubation before tracheotomy. Strategy adherence was incomplete: tracheotomy performed in 145/209 (69%) early vs 119/210 (57%) late. Key co-interventions (semirecumbent positioning; protocol restrictions on sedation/weaning) were specified, aiming to reduce between-group contamination; tracheotomy technique and location were not standardised.\n- **Baseline balance:** Baseline characteristics were well balanced at enrolment: age 61±16 vs 61±15 years; SAPS II 49.8±9.2 vs 49.8±9.5; SOFA 7.8±2.1 vs 7.7±2.0. At randomisation, respiratory severity was similar: PaO2 76±21 vs 73±21 mm Hg; FiO2 0.57±0.16 vs 0.57±0.16; PEEP 10.1±2.2 vs 10.0±2.0 cm H2O. Diagnosis categories were closely matched (e.g., neurological 28% vs 30%; respiratory 22% vs 22%; sepsis 7% vs 7%).\n\n**Verdict:** Overall, internal validity appears moderate: allocation concealment and intention-to-treat analysis support causal inference, but open-label care, substantial non-receipt of tracheotomy, and reliance on a partly subjective VAP construct likely attenuated detectable between-group differences."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Patients were selected for moderate–high severity early in mechanical ventilation (SAPS II 35–65; SOFA ≥5) and then enriched at 48 hours for persistent/worsening respiratory dysfunction without pneumonia. Key exclusions (notably COPD and significant neck pathology) remove clinically common phenotypes and limit applicability to mixed ICUs with high COPD prevalence.\n- **Applicability / setting:** Conducted in 12 Italian ICUs with protocol elements (semirecumbency; constrained sedation/weaning) that may not be implemented with equal fidelity in all health systems. Because tracheotomy technique and location were not standardised, the “strategy” likely reflects real-world practice variability, improving pragmatic relevance for similar resource settings. Findings are most applicable to patients who remain severely impaired at 48 hours and in whom a prolonged course is anticipated; extrapolation to lower-acuity cohorts is uncertain.\n\n**Verdict:** Generalisability is moderate: results are most relevant to higher-severity, persistently hypoxaemic ICU patients in systems with established VAP prevention and weaning protocols, but less applicable to COPD-heavy case-mix or settings with different procedural thresholds/resources."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Multicentre randomised design with concealed allocation and intention-to-treat analysis.\n- Clinically coherent enrichment approach (48-hour reassessment) focusing on patients plausibly at risk for prolonged ventilation and VAP.\n- Use of competing risk methods for VAP, acknowledging the methodological challenge that death/extubation preclude pneumonia diagnosis.\n- Meaningful patient-centred and system outcomes reported (ventilator-free days, ICU discharge, adverse events; longer-term outcomes among hospital survivors).\n\n**Limitations**\n- Open-label care with potential for performance bias in sedation, weaning, and diagnostic intensity for VAP.\n- Primary endpoint (VAP) depends on clinical criteria and scoring (composite pulmonary infection score), which may misclassify pneumonia and is susceptible to ascertainment bias despite partial blinding.\n- Substantial non-receipt of tracheotomy in both groups (31% early; 43% late) dilutes the effect of the procedure and shifts inference towards a “timing strategy” rather than a “tracheotomy vs no tracheotomy” effect.\n- Observed control VAP incidence (21%) was lower than assumed (30%), weakening statistical power; the primary endpoint narrowly missed significance (P=0.07)."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Early tracheotomy did not demonstrate a statistically significant reduction in 28-day VAP but improved process outcomes like ventilator-free days and weaning, with no mortality benefit and similar adverse event rates."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Predicting “prolonged ventilation” and the risk of unnecessary procedures:** The trial’s design highlights prognostic uncertainty: 181/600 enrolled patients were not randomised, and after randomisation 64/209 (31%) early and 91/210 (43%) late never received tracheotomy due to extubation or death before the target window. The accompanying editorial emphasised that imperfect prediction can lead to avoidable tracheotomy exposure when an “early” strategy is adopted broadly.\n- **Endpoint selection and interpretability:** VAP was chosen as the primary outcome, but its diagnosis is inherently challenging; even with partial blinding of some components, misclassification and ascertainment variation can bias towards null. The study’s observed VAP rate in the control strategy (21%) was lower than the 30% assumed for powering, plausibly contributing to the borderline primary result (P=0.07) and wide confidence interval crossing unity."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Can better predictive models identify patients who will truly require prolonged ventilation, minimising unnecessary early tracheotomies?\n- What is the effect of early tracheotomy on patient-centred outcomes like long-term quality of life, speech, and swallowing, which were not assessed?\n- Does the benefit on weaning and ICU discharge persist in a blinded or more tightly protocolised trial design?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "20407057",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

@@ -1,0 +1,449 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "redoxs",
+  "acronym": "REDOXS",
+  "title": "A Randomized Trial of Glutamine and Antioxidants in Critically Ill Patients",
+  "year": 2013,
+  "citation": {
+    "text": "Heyland DK, Muscedere J, Wischmeyer PE, Cook D, Jones G, Albert M, et al. A randomized trial of glutamine and antioxidants in critically ill patients. N Engl J Med. 2013;368(16):1489-1497",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Daren Heyland, M.D., on behalf of the REDOXS Study Investigators",
+    "doi": "10.1056/nejmoa1212722",
+    "registration": "",
+    "funding": "The Canadian Institutes of Health Research."
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Specialized Nutrition",
+    "tags": [
+      "glutamine",
+      "antioxidants",
+      "selenium",
+      "pharmaconutrition",
+      "critical illness",
+      "multi-organ failure",
+      "REDOXS"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Nutrition, GI & Glycemic Control",
+        "Nutrition & GI Prophylaxis"
+      ],
+      "condensed": [
+        "Nutrition"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "redoxs",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Nutrition/REDOXS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, double-dummy, superiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "factorial",
+      "placebo-controlled"
+    ],
+    "n": 1223,
+    "evidence_level": "High-quality RCT",
+    "setting": "40 ICUs in Canada, the United States, and Europe; enrolment dates not specified in source.",
+    "follow_up": "28 days (primary), hospital discharge, 6 months."
+  },
+  "pico": {
+    "population": "Adults admitted to ICU, mechanically ventilated, with ≥2 acute organ failures (respiratory, hypoperfusion, renal, thrombocytopenia); ICU stay <24 hours.",
+    "intervention": "Factorial allocation: glutamine (parenteral 0.35 g/kg/day, max 40 g/day + enteral 30 g/day) and/or antioxidants (parenteral selenium 500 µg/day, max 700 µg/day + enteral antioxidant cocktail including selenium 300 µg/day, max 400 µg/day).",
+    "comparison": "Matching placebos (parenteral saline, enteral placebo); usual ICU care and standard nutrition provided to all.",
+    "outcome": "Primary: 28-day all-cause mortality. Secondary: in-hospital mortality, 6-month mortality, organ dysfunction, safety."
+  },
+  "pico_question": "In critically ill adult patients with multiple organ dysfunction (Population), does supplementation with glutamine, antioxidants, or both (Intervention) compared to placebo (Comparison) reduce 28-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Glutamine / antioxidants",
+      "detail": "Factorial allocation: glutamine (parenteral 0.35 g/kg/day, max 40 g/day + enteral 30 g/day) and/or antioxidants (parenteral selenium 500 µg/day, max 700 µg/day + enteral antioxidant cocktail including selenium 300 µg/day, max 400 µg/day).",
+      "n": 611
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebos (parenteral saline, enteral placebo); usual ICU care and standard nutrition provided to all.",
+      "n": 607
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "Early high-dose combined-route glutamine in ventilated adults with multi-organ failure increased longer-term mortality; antioxidant supplementation did not reduce mortality.",
+    "bottom_line": "Do not use early high‑dose combined‑route glutamine in severe multi‑organ failure; antioxidants are not mortality‑modifying in this context.",
+    "applies_to": "Mechanically ventilated adults with ≥2 acute organ failures within 24 hours of ICU admission, excluding burns >40% TBSA, severe TBI, liver failure, or dialysis‑dependent renal failure.",
+    "does_not_mean": [
+      "Does not imply that lower‑dose parenteral glutamine or antioxidant therapy in chronic conditions is harmful; also does not negate potential benefit of targeted antioxidant strategies in specific populations."
+    ],
+    "caveats": [
+      "Avoid routine glutamine supplementation in severe multi‑organ failure.",
+      "Monitor for urea elevation if glutamine is used.",
+      "Do not use high‑dose antioxidant cocktails for the purpose of mortality reduction."
+    ],
+    "takeaway": "Avoid early high‑dose glutamine in severe multi‑organ failure; antioxidants do not reduce mortality.",
+    "authors_conclusion": "Early high‑dose glutamine (enteral + parenteral) should be avoided in mechanically ventilated patients with acute multi‑organ failure; the antioxidant strategy did not reduce mortality."
+  },
+  "outcomes": [
+    {
+      "name": "28‑day mortality (glutamine)",
+      "role": "primary",
+      "a": {
+        "events": 198,
+        "total": 611,
+        "text": "198/611 (32.4%)",
+        "pct": 32.4
+      },
+      "b": {
+        "events": 166,
+        "total": 607,
+        "text": "166/607 (27.3%)",
+        "pct": 27.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.28,
+        "ci": [
+          1.0,
+          1.64
+        ],
+        "p": "0.05",
+        "text": "OR (adjusted) 1.28 1.00–1.64"
+      },
+      "note": "Not significant at prespecified final alpha (P<0.044)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.185,
+        "ci": [
+          0.997,
+          1.409
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28‑day mortality (antioxidants)",
+      "role": "secondary",
+      "a": {
+        "events": 197,
+        "total": 617,
+        "text": "197/617 (31.9%)",
+        "pct": 31.9
+      },
+      "b": {
+        "events": 167,
+        "total": 601,
+        "text": "167/601 (27.8%)",
+        "pct": 27.8
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.09,
+        "ci": [
+          0.86,
+          1.4
+        ],
+        "p": "0.48",
+        "text": "OR (adjusted) 1.09 0.86–1.40"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.149,
+        "ci": [
+          0.967,
+          1.366
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In‑hospital mortality (glutamine)",
+      "role": "secondary",
+      "a": {
+        "events": 227,
+        "total": 611,
+        "text": "227/611 (37.2%)",
+        "pct": 37.2
+      },
+      "b": {
+        "events": 188,
+        "total": 607,
+        "text": "188/607 (31.0%)",
+        "pct": 31.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.46,
+        "ci": [
+          1.07,
+          2.0
+        ],
+        "p": "0.02",
+        "text": "OR (adjusted) 1.46 1.07–2.00"
+      },
+      "note": "Harm signal beyond day 28",
+      "plot": {
+        "measure": "RR",
+        "value": 1.2,
+        "ci": [
+          1.025,
+          1.404
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In‑hospital mortality (antioxidants)",
+      "role": "secondary",
+      "a": {
+        "events": 217,
+        "total": 617,
+        "text": "217/617 (35.2%)",
+        "pct": 35.2
+      },
+      "b": {
+        "events": 198,
+        "total": 601,
+        "text": "198/601 (32.9%)",
+        "pct": 32.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.15,
+        "ci": [
+          0.92,
+          1.44
+        ],
+        "p": "0.24",
+        "text": "OR (adjusted) 1.15 0.92–1.44"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.068,
+        "ci": [
+          0.913,
+          1.248
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "6‑month mortality (glutamine)",
+      "role": "secondary",
+      "a": {
+        "events": 267,
+        "total": 611,
+        "text": "267/611 (43.7%)",
+        "pct": 43.7
+      },
+      "b": {
+        "events": 226,
+        "total": 607,
+        "text": "226/607 (37.2%)",
+        "pct": 37.2
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.18,
+        "ci": [
+          1.02,
+          1.36
+        ],
+        "p": "0.02",
+        "text": "HR (adjusted) 1.18 1.02–1.36"
+      },
+      "note": "Sustained harm",
+      "plot": {
+        "measure": "RR",
+        "value": 1.174,
+        "ci": [
+          1.023,
+          1.346
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "6‑month mortality (antioxidants)",
+      "role": "secondary",
+      "a": {
+        "events": 250,
+        "total": 617,
+        "text": "250/617 (40.5%)",
+        "pct": 40.5
+      },
+      "b": {
+        "events": 243,
+        "total": 601,
+        "text": "243/601 (40.4%)",
+        "pct": 40.4
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.01,
+        "ci": [
+          0.87,
+          1.16
+        ],
+        "p": "0.81",
+        "text": "HR (adjusted) 1.01 0.87–1.16"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.002,
+        "ci": [
+          0.875,
+          1.148
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "High urea (>50 mmol/L) (glutamine)",
+      "role": "secondary",
+      "a": {
+        "text": "13.4%"
+      },
+      "b": {
+        "text": "4.0%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Safety signal",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "REDOXS is a well‑conducted pivotal trial that shifted practice by demonstrating harm from early high‑dose glutamine and lack of mortality benefit from antioxidants in severe multi‑organ failure.",
+    "internal_validity": "Strong internal validity for the tested strategy; robust concealment/blinding and objective endpoints, clear dose‑response separation. Interpretive complexity limited to factorial structure and clinical meaning of ‘early high‑dose’ supplementation.",
+    "external_validity": "Moderate external validity: generalises best to early, severe, ventilated multi‑organ failure in well‑resourced ICUs; less applicable to stable patients, different dosing strategies, or low‑resource settings.",
+    "strengths": [
+      "Large, multicentre, international double‑blind RCT.",
+      "Factorial design provides efficient evidence on two common pharmaconutrition strategies.",
+      "Patient‑centred endpoints including 6‑month mortality.",
+      "Robust allocation concealment and blinding; strong exposure separation (nitrogen delivery)."
+    ],
+    "limitations": [
+      "Tested a specific high‑dose combined‑route strategy; results may not extrapolate to other glutamine/antioxidant regimens.",
+      "Five patients (0.4%) missing 28‑day vital status – small but non‑zero.",
+      "Factorial interpretation assumes no interaction; trial not powered for interaction, but none detected.",
+      "Post hoc analyses (e.g., renal dysfunction) are hypothesis‑generating only."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "MetaPlus",
+        "relation": "Immune‑modulating enteral formula including glutamine; also showed increased 6‑month mortality, reinforcing harm signal.",
+        "id": "metaplus"
+      },
+      {
+        "name": "SIGNET",
+        "relation": "Factorial trial of glutamine and selenium; no mortality benefit, consistent with antioxidant neutral result."
+      },
+      {
+        "name": "Selenium trial (sodium selenite)",
+        "relation": "Large RCT of selenium in severe sepsis/septic shock; no mortality benefit attributable to selenium, adding to evidence against routine selenium."
+      }
+    ],
+    "unresolved": [
+      "Is lower‑dose parenteral glutamine (e.g., as part of PN) beneficial or neutral in less severely ill patients?",
+      "Can glutamine be safely administered after the acute phase of critical illness?",
+      "Does antioxidant supplementation benefit specific subtypes (e.g., selenium‑deficient patients)?",
+      "What mechanism underlies the mortality harm from high‑dose glutamine — direct toxicity, urea load, or interference with metabolic adaptation?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n = 1,223 randomised",
+      "Glutamine 28‑day mortality: 32.4% vs 27.3% (OR 1.28, P=0.05, not meeting P<0.044)",
+      "Glutamine 6‑month mortality: 43.7% vs 37.2% (HR 1.18, P=0.02)",
+      "Antioxidants: no mortality reduction (all P>0.2)",
+      "Glutamine high urea: 13.4% vs 4.0% (P<0.001)"
+    ],
+    "takeaway": "Avoid early high‑dose glutamine in severe multi‑organ failure; antioxidants do not reduce mortality."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Glutamine and antioxidant 'pharmaconutrition' were widely used in ICU practice based on mechanistic plausibility and small-trial signals. Existing evidence was heterogeneous, with uncertain net benefit versus harm in contemporary ICU cohorts.\n\n**Gap.** Uncertainty persisted in early, severe multi-organ failure, where metabolism and organ-specific toxicity might differ from elective surgical or stable ICU populations.\n\n**Hypothesis.** Each intervention (glutamine; antioxidants) would independently reduce 28-day mortality, with no clinically important interaction."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, international, double-blind, placebo-controlled 2×2 factorial trial.\n\n**Setting:** 40 ICUs in Canada, the United States, and Europe; enrolment dates not specified in source.\n\n**Inclusion**\n- Age ≥18 years\n- Mechanically ventilated\n- ICU length of stay <24 hours\n- ≥2 acute organ failures related to current illness: respiratory (PaO₂/FiO₂ ≤300), hypoperfusion (vasopressor support, MAP <60 mmHg, or lactate ≥2.5 mmol/L after adequate fluid), renal dysfunction (serum creatinine ≥171 µmol/L or urine output <500 mL/24 h), thrombocytopenia (platelets ≤50×10⁹/L)\n\n**Exclusion**\n- ICU stay ≥24 hours before screening\n- Burns >40% TBSA\n- Severe traumatic brain injury\n- Grand mal seizures or status epilepticus requiring anticonvulsants\n- Organ transplantation\n- Child–Pugh class C liver disease\n- Metastatic cancer\n- DNR/comfort measures only\n- Current haemodialysis\n- Creatinine clearance <10 mL/min without haemodialysis\n- Pregnancy\n- Body weight <50 kg or >200 kg\n\n**Intervention:** Glutamine strategy: parenteral glutamine 0.35 g/kg/day (max 40 g/day) infused continuously over 20–24 hours, plus enteral glutamine 30 g/day. Antioxidant strategy: parenteral selenium 500 µg/day (max 700 µg/day) infused over 20–24 hours, plus enteral antioxidant cocktail containing selenium 300 µg/day (max 400 µg/day) and additional antioxidant micronutrients.\n\n**Comparison:** Matching blinded placebos for parenteral (saline) and enteral components. All groups received usual ICU care including standard nutrition; study supplements were additional, not a replacement.\n\n**Blinding:** Double‑blind; matched placebo preparations for both enteral and parenteral study agents.\n\n**Sample size & power:** 1,200 patients required to detect a 25% relative reduction in 28‑day mortality (30.0% to 22.5%) with 80% power at a two‑sided 5% significance level for each main effect (factorial).\n\n**Primary outcome:** 28‑day all‑cause mortality.\n\n**Secondary outcomes**\n- In‑hospital mortality\n- 6‑month all‑cause mortality\n- ICU and hospital length of stay\n- Organ dysfunction parameters\n- Safety (high urea, etc.)\n\n**Follow-up:** 28 days (primary), hospital discharge, 6 months."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Glutamine: 28‑day mortality 32.4% vs 27.3% (adjusted OR 1.28, 95% CI 1.00–1.64, P=0.05; not significant at prespecified final alpha P<0.044).\n- Glutamine: in‑hospital mortality 37.2% vs 31.0% (OR 1.46, 95% CI 1.07–2.00, P=0.02) and 6‑month mortality 43.7% vs 37.2% (HR 1.18, 95% CI 1.02–1.36, P=0.02), indicating harm.\n- Antioxidants: no significant effect on mortality at any time point (28‑day OR 1.09, in‑hospital OR 1.15, 6‑month HR 1.01; all P>0.2).\n- Glutamine prolonged time to alive discontinuation of mechanical ventilation (11.0 vs 8.7 days, P=0.03), ICU stay (17.1 vs 13.1 days, P=0.03) and hospital stay (51.0 vs 40.1 days, P=0.04).\n- Biochemical toxicity with glutamine: high urea (>50 mmol/L) in 13.4% vs 4.0% (P<0.001)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Glutamine: high urea (>50 mmol/L) occurred in 13.4% vs 4.0% (P<0.001).\n- Glutamine: prolonged time to alive discontinuation of mechanical ventilation (11.0 vs 8.7 days, P=0.03).\n- Glutamine: prolonged ICU stay (17.1 vs 13.1 days, P=0.03).\n- Glutamine: prolonged hospital stay (51.0 vs 40.1 days, P=0.04)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central, concealed randomisation; stratified by centre; double‑blind matched placebo design limits selection bias.\n- **Blinding / performance bias:** Double‑blind for both interventions; mortality outcomes objective; blinding reduces differential co‑intervention and assessment bias.\n- **Attrition / ITT vs per-protocol:** 1,223 randomised, 5 excluded from primary analysis because 28‑day vital status could not be ascertained (0.4% missing); ITT analysis.\n- **Protocol adherence / crossover:** Enteral study nutrients delivered at ~69.1–72.4% of prescribed across groups; parenteral at ~88.3–89.8%. Glutamine assignment markedly increased nitrogen delivery (20.4 vs 6.9 g; P<0.001), confirming strong exposure separation.\n- **Baseline balance:** Groups broadly balanced; mean APACHE II ~26.5; high prevalence of hypoperfusion and respiratory failure by inclusion; enrolled cohort sufficiently severe to plausibly show harm.\n- **Outcome assessment:** Prespecified primary (28‑day) and secondary (in‑hospital, 6‑month) mortality endpoints; interim monitoring with final alpha adjusted to P<0.044; ITT analysis.\n\n**Verdict:** Strong internal validity for the tested strategy; robust concealment/blinding and objective endpoints, clear dose‑response separation. Interpretive complexity limited to factorial structure and clinical meaning of ‘early high‑dose’ supplementation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled high‑acuity ventilated patients with acute multi‑organ failure within ~18 h of ICU admission — representative of severe ICU patients. Not generalisable to lower‑risk or stable ICU cohorts.\n- **Important exclusions:** Excluded burns >40% TBSA, severe TBI, Child‑Pugh C liver disease, chronic haemodialysis, metastatic cancer, etc. Cannot be directly applied to those populations.\n- **Intervention dose/route:** Tested combined enteral+parenteral high‑dose strategy; applicability to lower‑dose parenteral‑only glutamine or alternative antioxidant regimens is uncertain.\n- **Setting:** Multinational high‑resource ICUs; less directly transferable to settings with different nutrition delivery infrastructure or resource constraints.\n\n**Verdict:** Moderate external validity: generalises best to early, severe, ventilated multi‑organ failure in well‑resourced ICUs; less applicable to stable patients, different dosing strategies, or low‑resource settings."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre, international double‑blind RCT.\n- Factorial design provides efficient evidence on two common pharmaconutrition strategies.\n- Patient‑centred endpoints including 6‑month mortality.\n- Robust allocation concealment and blinding; strong exposure separation (nitrogen delivery).\n\n**Limitations**\n- Tested a specific high‑dose combined‑route strategy; results may not extrapolate to other glutamine/antioxidant regimens.\n- Five patients (0.4%) missing 28‑day vital status – small but non‑zero.\n- Factorial interpretation assumes no interaction; trial not powered for interaction, but none detected.\n- Post hoc analyses (e.g., renal dysfunction) are hypothesis‑generating only."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Early high‑dose glutamine (enteral + parenteral) should be avoided in mechanically ventilated patients with acute multi‑organ failure; the antioxidant strategy did not reduce mortality."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Subgroup analysis by renal dysfunction:** Post hoc analysis found greatest harm in patients with baseline renal dysfunction; no subgroup showed mortality reduction with glutamine.\n- **Prior signal from small trials:** Earlier meta‑analyses and small trials had suggested benefit; REDOXS and MetaPlus reversed this narrative, emphasising that mechanistic plausibility is insufficient.\n- **Glutamine dose and route:** The combined enteral+parenteral high dose may be the key determinant of harm, challenging extrapolation from lower‑dose parenteral‑only studies."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is lower‑dose parenteral glutamine (e.g., as part of PN) beneficial or neutral in less severely ill patients?\n- Can glutamine be safely administered after the acute phase of critical illness?\n- Does antioxidant supplementation benefit specific subtypes (e.g., selenium‑deficient patients)?\n- What mechanism underlies the mortality harm from high‑dose glutamine — direct toxicity, urea load, or interference with metabolic adaptation?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "23594003",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

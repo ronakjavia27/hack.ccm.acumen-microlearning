@@ -1,0 +1,481 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "clip-ii",
+  "acronym": "CLIP-II",
+  "title": "Cryopreserved vs Liquid-Stored Platelets for Surgical Bleeding",
+  "year": 2025,
+  "citation": {
+    "text": "Reade MC, Marks DC, Howe BD, Bailey MJ, Bannon PG, Eastwood GM, et al; CLIP-II Investigators. Cryopreserved vs liquid-stored platelets for the treatment of surgical bleeding: the CLIP-II randomized noninferiority clinical trial. JAMA. Published online December 8, 2025.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2025.23355",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "Blood Product Transfusion",
+    "tags": [
+      "cryopreserved platelets",
+      "liquid-stored platelets",
+      "platelet transfusion",
+      "cardiac surgery",
+      "bleeding",
+      "blood product",
+      "transfusion medicine"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Haematology"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/CLIP-II"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, parallel-group, noninferiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "non-inferiority"
+    ],
+    "n": 202,
+    "evidence_level": "High-quality RCT",
+    "setting": "11 Australian tertiary hospitals; postoperative ICU care.",
+    "follow_up": "90 days for mortality and selected complications; hospital outcomes assessed."
+  },
+  "pico": {
+    "population": "Adult high-risk cardiac surgery patients (ACSePT score ≥1 or clinician judgement) who required platelet transfusion intraoperatively or within 24 hours of ICU admission.",
+    "intervention": "DMSO cryopreserved group O apheresis platelets (up to 3 units) with open-label rescue platelets allowed.",
+    "comparison": "Standard liquid-stored platelets (buffy coat–derived pooled or apheresis, ABO-matched, up to 3 units) with rescue allowed.",
+    "outcome": "24-hour ICU chest drain bleeding (noninferiority margin 20% increase)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Cryopreserved platelets",
+      "detail": "DMSO cryopreserved group O apheresis platelets (up to 3 units) with open-label rescue platelets allowed.",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Liquid-stored platelets",
+      "detail": "Standard liquid-stored platelets (buffy coat–derived pooled or apheresis, ABO-matched, up to 3 units) with rescue allowed.",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In high-risk cardiac surgery patients requiring platelet transfusion, cryopreserved platelets did not meet noninferiority for 24-hour bleeding and were associated with increased bleeding and transfusion exposure.",
+    "bottom_line": "Cryopreserved platelets should not replace standard liquid-stored platelets for routine use in cardiac surgery; they may serve as a contingency product during supply shortages.",
+    "applies_to": "High-risk adult cardiac surgery patients in tertiary centers.",
+    "does_not_mean": [
+      "That cryopreserved platelets are completely ineffective; they may still be better than nothing when liquid platelets are unavailable."
+    ],
+    "caveats": [
+      "If used as a contingency, anticipate higher bleeding and greater transfusion needs; ensure availability of rescue products and careful monitoring."
+    ],
+    "takeaway": "Cryopreserved platelets did not meet noninferiority for haemostasis in cardiac surgery and were associated with more bleeding and transfusion; they should not replace standard liquid platelets for routine use.",
+    "authors_conclusion": "In high-risk cardiac surgery patients requiring platelet transfusion, cryopreserved platelets did not meet noninferiority for haemostatic effectiveness and were associated with higher bleeding and increased transfusion exposure. Routine replacement of liquid-stored platelets with cryopreserved platelets is not supported."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: 24-hour ICU chest drain bleeding (mL)",
+      "role": "primary",
+      "a": {
+        "text": "605 (532–688)"
+      },
+      "b": {
+        "text": "535 (480–596)"
+      },
+      "effect": {
+        "measure": "Ratio of geometric means",
+        "value": 1.13,
+        "ci": [
+          0.96,
+          1.34
+        ],
+        "p": "0.07 (one-sided)",
+        "text": "Ratio of geometric means 1.13 0.96–1.34"
+      },
+      "note": "Noninferiority margin 1.20; upper CI 1.34 exceeds margin.",
+      "plot": null
+    },
+    {
+      "name": "Total postsurgical chest drain bleeding (mL)",
+      "role": "safety",
+      "a": {
+        "text": "1273 (1096–1479)"
+      },
+      "b": {
+        "text": "972 (848–1114)"
+      },
+      "effect": {
+        "measure": "Adjusted ratio",
+        "value": 1.29,
+        "ci": [
+          1.06,
+          1.56
+        ],
+        "p": "",
+        "text": "Adjusted ratio 1.29 1.06–1.56"
+      },
+      "note": "Cryopreserved group had significantly greater bleeding.",
+      "plot": null
+    },
+    {
+      "name": "BARC type 4 bleeding composite",
+      "role": "safety",
+      "a": {
+        "events": 33,
+        "total": 104,
+        "text": "33/104 (31.7%)",
+        "pct": 31.7
+      },
+      "b": {
+        "events": 19,
+        "total": 98,
+        "text": "19/98 (19.4%)",
+        "pct": 19.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 9.8,
+        "ci": null,
+        "p": "",
+        "text": "Adjusted risk difference 9.8% -0.6% to 20.3%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.637,
+        "ci": [
+          1.0,
+          2.678
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Received RBC transfusion in first 24h in ICU",
+      "role": "secondary",
+      "a": {
+        "events": 55,
+        "total": 104,
+        "text": "55/104 (52.9%)",
+        "pct": 52.9
+      },
+      "b": {
+        "events": 38,
+        "total": 98,
+        "text": "38/98 (38.8%)",
+        "pct": 38.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 13.2,
+        "ci": null,
+        "p": "",
+        "text": "Adjusted risk difference 13.2% 3.8% to 22.5%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.364,
+        "ci": [
+          1.002,
+          1.856
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Received FFP transfusion at any time",
+      "role": "secondary",
+      "a": {
+        "events": 78,
+        "total": 104,
+        "text": "78/104 (75.0%)",
+        "pct": 75.0
+      },
+      "b": {
+        "events": 49,
+        "total": 98,
+        "text": "49/98 (50.0%)",
+        "pct": 50.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 25.0,
+        "ci": null,
+        "p": "",
+        "text": "Risk difference 25.0% 12.1% to 37.9%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.5,
+        "ci": [
+          1.195,
+          1.882
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Received cryoprecipitate transfusion at any time",
+      "role": "secondary",
+      "a": {
+        "events": 74,
+        "total": 104,
+        "text": "74/104 (71.2%)",
+        "pct": 71.2
+      },
+      "b": {
+        "events": 53,
+        "total": 98,
+        "text": "53/98 (54.1%)",
+        "pct": 54.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 17.1,
+        "ci": null,
+        "p": "",
+        "text": "Risk difference 17.1% 3.9% to 30.2%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.316,
+        "ci": [
+          1.056,
+          1.639
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Received open-label (nonstudy) liquid platelets at any time",
+      "role": "secondary",
+      "a": {
+        "events": 44,
+        "total": 104,
+        "text": "44/104 (42.3%)",
+        "pct": 42.3
+      },
+      "b": {
+        "events": 12,
+        "total": 98,
+        "text": "12/98 (12.2%)",
+        "pct": 12.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 30.1,
+        "ci": null,
+        "p": "",
+        "text": "Risk difference 30.1% 18.6% to 41.6%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 3.455,
+        "ci": [
+          1.943,
+          6.144
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Lowest platelet count in first 24h in ICU (×10^9/L)",
+      "role": "secondary",
+      "a": {
+        "text": "103 (81–129)"
+      },
+      "b": {
+        "text": "140 (110–177)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -36.0,
+        "ci": [
+          -50.0,
+          -22.0
+        ],
+        "p": "",
+        "text": "Difference in medians -36 -50 to -22"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Mortality at day 90",
+      "role": "secondary",
+      "a": {
+        "events": 13,
+        "total": 104,
+        "text": "13/104 (12.5%)",
+        "pct": 12.5
+      },
+      "b": {
+        "events": 5,
+        "total": 98,
+        "text": "5/98 (5.1%)",
+        "pct": 5.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Trial not powered for mortality; interpret cautiously.",
+      "plot": {
+        "measure": "RR",
+        "value": 2.45,
+        "ci": [
+          0.907,
+          6.619
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "3.8 (2.0–6.0)"
+      },
+      "b": {
+        "text": "3.0 (1.9–4.9)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Medians reported.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "CLIP-II was a well-designed noninferiority trial with objective endpoints, but the modified ITT analysis, differential rescue platelet use, and potential unblinding reduce confidence that the observed inferiority of cryopreserved platelets is solely attributable to product efficacy.",
+    "internal_validity": "Overall, internal validity is moderate: randomisation and objective outcome measurement were strong, but the modified ITT analysis, substantial differential rescue platelet use, and likely partial unblinding reduce confidence that observed differences purely reflect platelet product efficacy.",
+    "external_validity": "External validity is moderate for high-risk cardiac surgery in high-income settings using similar cryopreserved platelet manufacture and transfusion workflows, but limited for other haemorrhage contexts and the remote settings most motivated by platelet shelf-life constraints.",
+    "strengths": [
+      "Double-blind, randomised multicentre design with stratification by hospital",
+      "Objective primary endpoint (24-hour ICU chest drain bleeding) with prespecified noninferiority margin",
+      "Pragmatic embedding into real-world perioperative bleeding management",
+      "Directly addresses a translational question: can a logistics-optimised platelet product replace standard platelets in major surgical bleeding?"
+    ],
+    "limitations": [
+      "Primary analysis included only transfused participants (202/388), weakening classic ITT protection against selection bias",
+      "Differential rescue/open-label platelet use (42.3% vs 12.2%) likely reduced blinding integrity and complicated causal attribution",
+      "Trial not powered to robustly assess uncommon safety outcomes or mortality; numerical imbalances cannot be definitively resolved",
+      "Cryopreserved platelets were group O and reconstituted in plasma; results may not generalise to other products, ABO strategies, or storage technologies"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CLIP-I",
+        "relation": "Pilot RCT in perioperative bleeding that supported feasibility but was underpowered for definitive clinical outcomes."
+      }
+    ],
+    "unresolved": [
+      "Are cryopreserved platelets effective in other bleeding contexts (trauma, obstetrics)?",
+      "What is the optimal cryopreservation method, dosage, and ABO strategy to improve haemostasis?",
+      "Can improved products reduce bleeding and rescue transfusion needs?",
+      "What is the role of cryopreserved platelets in low-resource or remote settings where liquid platelets are unavailable?",
+      "What is the cost-effectiveness in contingency scenarios?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=202 transfused",
+      "Primary endpoint ratio 1.13 (95% CI 0.96–1.34) – noninferiority not met",
+      "Rescue open-label platelets 42.3% vs 12.2%",
+      "Mortality 12.5% vs 5.1% (not powered)"
+    ],
+    "takeaway": "Cryopreserved platelets did not meet noninferiority for haemostasis in cardiac surgery and were associated with more bleeding and transfusion; they should not replace standard liquid platelets for routine use."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Liquid-stored platelets require room-temperature storage and have short shelf-life (5–7 days), causing supply fragility, wastage, and 'platelet deserts'. DMSO cryopreservation at –80°C extends storage to years, but alters platelet phenotype (activation/procoagulant changes) and may affect haemostatic efficacy and thrombosis risk.\n\n**Gap.** Modern, blinded comparative effectiveness data for cryopreserved platelets in major bleeding and cardiac surgery were lacking.\n\n**Hypothesis.** Cryopreserved platelets are noninferior to liquid-stored platelets for haemostatic effectiveness in high-risk cardiac surgery."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double-blind, parallel-group, noninferiority trial at 11 Australian tertiary hospitals (August 2021 to April 2024).\n\n**Setting:** 11 Australian tertiary hospitals; postoperative ICU care.\n\n**Inclusion**\n- Adults at high risk of platelet transfusion (ACSePT score ≥1 or clinician judgement) undergoing cardiac surgery, not previously transfused platelets in current admission.\n\n**Exclusion**\n- Females aged 18–55 years with RhD-negative or unknown status; history of DVT or PE; coagulopathic conditions; other protocol-defined exclusions.\n\n**Intervention:** DMSO cryopreserved group O apheresis platelets (up to 3 units), initiated intraoperatively or within 24h after ICU admission when platelet transfusion indicated.\n\n**Comparison:** Standard liquid-stored platelets (buffy coat–derived pooled or apheresis, ABO-matched, up to 3 units).\n\n**Blinding:** Double-blind (patients and clinicians). Allocation concealed; blood bank and designated unblinded staff knew allocation.\n\n**Sample size & power:** 202 transfused patients (101/group) for 90% power with a one-sided 95% CI, noninferiority margin 20% increase (188 mL).\n\n**Primary outcome:** 24-hour ICU chest drain blood loss (geometric mean, ratio of geometric means).\n\n**Secondary outcomes**\n- Total postsurgical chest drain bleeding\n- BARC type 4 bleeding composite\n- RBC transfusion in first 24h\n- FFP transfusion at any time\n- Cryoprecipitate transfusion at any time\n- Open-label platelet use\n- Lowest platelet count in first 24h\n- Mortality at day 90\n- ICU length of stay\n\n**Follow-up:** 90 days for mortality and selected complications; hospital outcomes assessed."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Noninferiority not met: bleeding ratio 1.13 (95% CI 0.96–1.34), upper CI 1.34 exceeds margin 1.20.\n- Cryopreserved platelets associated with higher total bleeding (1273 vs 972 mL) and greater transfusion exposure (RBC 52.9% vs 38.8%, FFP 75.0% vs 50.0%).\n- Rescue open-label platelet use substantially higher (42.3% vs 12.2%), suggesting reduced haemostatic adequacy."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Safety outcomes not formally compared; numerically higher mortality (12.5% vs 5.1%) and possibly other adverse events in cryopreserved group, but trial not powered for safety."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central, computer-generated randomisation with permuted blocks, stratified by hospital; allocation concealed from treating clinicians and patients.\n- **Blinding / performance bias:** Double-blind design, but differential open-label platelet use (42.3% vs 12.2%) likely increased risk of unblinding and could influence subsequent transfusion decisions.\n- **Attrition / ITT vs per-protocol:** Primary analysis included only transfused participants (202/388), creating a modified ITT cohort vulnerable to selection bias. 92 and 94 participants per group were randomised but did not require transfusion and were excluded.\n- **Protocol adherence / crossover:** Incomplete protocol separation due to rescue; open-label platelet exposure significantly different, and early open-label use before completion of study platelets (25.0% vs 3.1%) further complicates analysis.\n- **Baseline balance:** Baseline characteristics among transfused participants were broadly similar (age 66.9 vs 67.2 years; EuroSCORE II 4.5 vs 4.5; CPB time 137 vs 141 minutes).\n- **Dose and physiological separation:** Cryopreserved group received more study platelets (median 2 vs 1 units) and more total platelets; lowest platelet count in 24h significantly lower (103 vs 140 ×10^9/L), indicating reduced effective platelet replacement.\n- **Adjunctive therapy:** Greater exposure to FFP (75.0% vs 50.0%) and cryoprecipitate (71.2% vs 54.1%) in cryopreserved group, suggesting compensatory care and complicating attribution of bleeding outcomes.\n\n**Verdict:** Overall, internal validity is moderate: randomisation and objective outcome measurement were strong, but the modified ITT analysis, substantial differential rescue platelet use, and likely partial unblinding reduce confidence that observed differences purely reflect platelet product efficacy."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** High-risk adult cardiac surgery patients at Australian tertiary centres; findings most directly apply to similar cardiothoracic surgical populations.\n- **Applicability / setting:** Well-resourced tertiary centres; generalisability to low-resource hospitals, rural 'platelet deserts', and prehospital/military settings uncertain, despite these being key target use-cases.\n- **Intervention specificity:** Cryopreserved platelets were group O apheresis units reconstituted in plasma; performance may differ with other cryopreservation methods, storage durations, or ABO strategies.\n- **Bleeding context:** This was cardiac surgery bleeding; extrapolation to trauma, obstetric haemorrhage, and medical thrombocytopenia cannot be assumed.\n\n**Verdict:** External validity is moderate for high-risk cardiac surgery in high-income settings using similar cryopreserved platelet manufacture and transfusion workflows, but limited for other haemorrhage contexts and the remote settings most motivated by platelet shelf-life constraints."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Double-blind, randomised multicentre design with stratification by hospital\n- Objective primary endpoint (24-hour ICU chest drain bleeding) with prespecified noninferiority margin\n- Pragmatic embedding into real-world perioperative bleeding management\n- Directly addresses a translational question: can a logistics-optimised platelet product replace standard platelets in major surgical bleeding?\n\n**Limitations**\n- Primary analysis included only transfused participants (202/388), weakening classic ITT protection against selection bias\n- Differential rescue/open-label platelet use (42.3% vs 12.2%) likely reduced blinding integrity and complicated causal attribution\n- Trial not powered to robustly assess uncommon safety outcomes or mortality; numerical imbalances cannot be definitively resolved\n- Cryopreserved platelets were group O and reconstituted in plasma; results may not generalise to other products, ABO strategies, or storage technologies"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In high-risk cardiac surgery patients requiring platelet transfusion, cryopreserved platelets did not meet noninferiority for haemostatic effectiveness and were associated with higher bleeding and increased transfusion exposure. Routine replacement of liquid-stored platelets with cryopreserved platelets is not supported."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Noninferiority design choices:** The trial used a 20% noninferiority margin (188 mL) and a transfused-only primary analysis cohort (modified ITT), aligning with the pragmatic clinical question but reducing the protective features of a full ITT framework.\n- **Potential unblinding via rescue:** The large between-group difference in open-label platelet use (42.3% vs 12.2%) plausibly compromised blinding and may have contributed to downstream transfusion differences; accompanying editorial emphasised this as a key interpretive challenge.\n- **Consistency with prior trials:** A pilot RCT (CLIP-I) supported feasibility but was underpowered; an older bypass-era trial suggested potential differences in haemostatic performance, underscoring the need for contemporary, adequately powered trials (which CLIP-II provides).\n- **Biology vs effectiveness:** Cryopreservation-associated platelet activation and functional change is well described; CLIP-II’s lower postoperative platelet counts and greater haemostatic product needs are consistent with reduced effective platelet replacement.\n- **Economic implications:** A subsequent economic evaluation based on CLIP-II data reported that cryopreserved platelets were not cost-effective relative to liquid-stored platelets under base-case assumptions.\n- **Broader evidence base and guidance:** Recent systematic reviews and transfusion guidelines provide evolving evidence, but direct evidence to support routine substitution of cryopreserved for liquid-stored platelets in major surgical bleeding remains limited."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Are cryopreserved platelets effective in other bleeding contexts (trauma, obstetrics)?\n- What is the optimal cryopreservation method, dosage, and ABO strategy to improve haemostasis?\n- Can improved products reduce bleeding and rescue transfusion needs?\n- What is the role of cryopreserved platelets in low-resource or remote settings where liquid platelets are unavailable?\n- What is the cost-effectiveness in contingency scenarios?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "41360717",
+    "note": "Numbers checked against the PubMed abstract; re-labelled harm (noninferiority not established, more intraoperative and total perioperative blood loss and more red cell, plasma and cryoprecipitate transfusion with cryopreserved platelets)."
+  },
+  "status": "verified"
+}

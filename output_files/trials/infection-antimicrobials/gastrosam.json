@@ -1,0 +1,582 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "gastrosam",
+  "acronym": "GASTROSAM",
+  "title": "Intravenous Rehydration for Severe Acute Malnutrition with Gastroenteritis",
+  "year": 2025,
+  "citation": {
+    "text": "Maitland K, Ouattara SM, Sainna H, et al. Intravenous Rehydration for Severe Acute Malnutrition with Gastroenteritis. N Engl J Med. 2025;393(13):1257-1268",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2505752",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Infection & Antimicrobials",
+    "system": "Infectious Diseases",
+    "subtopic": "Gastrointestinal Infections",
+    "tags": [
+      "intravenous rehydration",
+      "oral rehydration",
+      "severe acute malnutrition",
+      "Ringers lactate",
+      "gastroenteritis",
+      "paediatric",
+      "fluid management"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Gastrointestinal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Gastrointestinal/GASTROSAM"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Multicentre, open-label, randomised, factorial, superiority trial",
+    "features": [
+      "multicentre",
+      "open-label",
+      "factorial"
+    ],
+    "n": 272,
+    "evidence_level": "High-quality RCT",
+    "setting": "6 hospitals in Kenya, Uganda, Niger, Nigeria.",
+    "follow_up": "Intensive clinical monitoring for first 8 hours; biochemical sampling at randomisation, 8 hours, and 24 hours; mortality assessed at 96 hours and 28 days, plus day-7 follow-up."
+  },
+  "pico": {
+    "population": "Children aged 6 months to 12 years with severe acute malnutrition, acute gastroenteritis, and WHO-defined severe dehydration in sub-Saharan African hospitals.",
+    "intervention": "Intravenous rehydration with Ringer's lactate 100 ml/kg (rapid or slow); factorial assignment to ReSoMal vs standard WHO ORS.",
+    "comparison": "Cautious oral/nasogastric rehydration strategy (5 ml/kg every 30 min for 2h, then 5-10 ml/kg hourly alternating with F-75).",
+    "outcome": "Death by 96 hours (primary); secondary included 28-day mortality, fluid overload events, and electrolyte abnormalities."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "IV rehydration",
+      "detail": "Intravenous rehydration with Ringer's lactate 100 ml/kg (rapid or slow); factorial assignment to ReSoMal vs standard WHO ORS.",
+      "n": 134
+    },
+    {
+      "id": "b",
+      "label": "Oral/NG rehydration",
+      "detail": "Cautious oral/nasogastric rehydration strategy (5 ml/kg every 30 min for 2h, then 5-10 ml/kg hourly alternating with F-75).",
+      "n": 138
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In children with severe acute malnutrition and severe dehydration, IV rehydration with Ringer's lactate did not reduce mortality compared to cautious oral/nasogastric strategy, did not cause fluid overload, but increased hypokalaemia, requiring careful monitoring.",
+    "bottom_line": "IV rehydration can be considered as an option in SAM with severe dehydration when oral/nasogastric strategy is not feasible or insufficient, provided electrolyte monitoring and supplementation are in place.",
+    "applies_to": "Hospitalized children aged 6 months to 12 years with SAM, acute gastroenteritis, and WHO severe dehydration, in settings with capacity for laboratory monitoring and potassium replacement.",
+    "does_not_mean": [
+      "That IV rehydration is superior or mandatory; oral/nasogastric rehydration remains a safe and effective strategy, and the choice depends on local context and resources."
+    ],
+    "caveats": [
+      "Close monitoring of potassium is essential; routine potassium supplementation should be considered when using Ringer's lactate.",
+      "Protocols for electrolyte monitoring and correction must be in place before adopting routine IV rehydration in this population.",
+      "Cautious oral/nasogastric rehydration remains appropriate where monitoring is limited."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "In children with SAM and WHO-defined severe dehydration, IV rehydration with Ringer's lactate did not reduce mortality, was not associated with fluid overload, but increased early severe hypokalaemia; therefore, careful potassium management is essential."
+  },
+  "outcomes": [
+    {
+      "name": "Death by 96 hours",
+      "role": "primary",
+      "a": {
+        "events": 9,
+        "total": 134,
+        "text": "9/134 (7%)",
+        "pct": 6.7
+      },
+      "b": {
+        "events": 11,
+        "total": 138,
+        "text": "11/138 (8%)",
+        "pct": 8.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.02,
+        "ci": [
+          0.41,
+          2.52
+        ],
+        "p": "0.69",
+        "text": "RR 1.02 0.41 to 2.52"
+      },
+      "note": "Rapid: 5/67 (7%); Slow: 4/67 (6%); site-adjusted Mantel-Haenszel RR.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.843,
+        "ci": [
+          0.361,
+          1.968
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death by 28 days",
+      "role": "secondary",
+      "a": {
+        "events": 14,
+        "total": 134,
+        "text": "14/134 (10%)",
+        "pct": 10.4
+      },
+      "b": {
+        "events": 17,
+        "total": 138,
+        "text": "17/138 (12%)",
+        "pct": 12.3
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.85,
+        "ci": [
+          0.41,
+          1.78
+        ],
+        "p": "Not reported",
+        "text": "HR 0.85 0.41 to 1.78"
+      },
+      "note": "Rapid: 8/67 (12%); Slow: 6/67 (9%).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.848,
+        "ci": [
+          0.436,
+          1.651
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Suspected pulmonary oedema",
+      "role": "secondary",
+      "a": {
+        "events": 0,
+        "total": 134,
+        "text": "0/134 (0%)",
+        "pct": 0.0
+      },
+      "b": {
+        "events": 0,
+        "total": 138,
+        "text": "0/138 (0%)",
+        "pct": 0.0
+      },
+      "effect": {
+        "measure": "Not estimable",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": "Not estimable"
+      },
+      "note": "Prespecified safety outcome.",
+      "plot": null
+    },
+    {
+      "name": "Signs consistent with heart failure",
+      "role": "secondary",
+      "a": {
+        "events": 0,
+        "total": 134,
+        "text": "0/134 (0%)",
+        "pct": 0.0
+      },
+      "b": {
+        "events": 0,
+        "total": 138,
+        "text": "0/138 (0%)",
+        "pct": 0.0
+      },
+      "effect": {
+        "measure": "Not estimable",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": "Not estimable"
+      },
+      "note": "Prespecified safety outcome.",
+      "plot": null
+    },
+    {
+      "name": "Serious adverse event",
+      "role": "safety",
+      "a": {
+        "events": 24,
+        "total": 134,
+        "text": "24/134 (18%)",
+        "pct": 17.9
+      },
+      "b": {
+        "events": 32,
+        "total": 138,
+        "text": "32/138 (23%)",
+        "pct": 23.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.73,
+        "ci": [
+          0.4,
+          1.32
+        ],
+        "p": "Not reported",
+        "text": "OR 0.73 0.40 to 1.32"
+      },
+      "note": "Rapid: 14/67 (21%); Slow: 10/67 (15%).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.772,
+        "ci": [
+          0.481,
+          1.239
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Deterioration in consciousness or seizures (suspected cerebral oedema)",
+      "role": "secondary",
+      "a": {
+        "events": 6,
+        "total": 134,
+        "text": "6/134 (4%)",
+        "pct": 4.5
+      },
+      "b": {
+        "events": 10,
+        "total": 138,
+        "text": "10/138 (7%)",
+        "pct": 7.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.54,
+        "ci": [
+          0.24,
+          1.23
+        ],
+        "p": "Not reported",
+        "text": "OR 0.54 0.24 to 1.23"
+      },
+      "note": "Clinically suspected; no neuroimaging confirmation.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.618,
+        "ci": [
+          0.231,
+          1.653
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe hyponatraemia at 8 hours",
+      "role": "secondary",
+      "a": {
+        "events": 20,
+        "total": 128,
+        "text": "20/128 (16%)",
+        "pct": 15.6
+      },
+      "b": {
+        "events": 58,
+        "total": 129,
+        "text": "58/129 (45%)",
+        "pct": 45.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.23,
+        "ci": [
+          0.13,
+          0.41
+        ],
+        "p": "Not reported",
+        "text": "OR 0.23 0.13 to 0.41"
+      },
+      "note": "Baseline severe hyponatraemia was common.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.348,
+        "ci": [
+          0.223,
+          0.543
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe hypokalaemia at 8 hours",
+      "role": "secondary",
+      "a": {
+        "events": 57,
+        "total": 127,
+        "text": "57/127 (45%)",
+        "pct": 44.9
+      },
+      "b": {
+        "events": 40,
+        "total": 128,
+        "text": "40/128 (31%)",
+        "pct": 31.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.79,
+        "ci": [
+          1.07,
+          3.01
+        ],
+        "p": "Not reported",
+        "text": "OR 1.79 1.07 to 3.01"
+      },
+      "note": "Higher risk with IV rehydration.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.436,
+        "ci": [
+          1.042,
+          1.98
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe hyponatraemia at 24 hours",
+      "role": "secondary",
+      "a": {
+        "events": 21,
+        "total": 127,
+        "text": "21/127 (17%)",
+        "pct": 16.5
+      },
+      "b": {
+        "events": 35,
+        "total": 129,
+        "text": "35/129 (27%)",
+        "pct": 27.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.53,
+        "ci": [
+          0.29,
+          0.98
+        ],
+        "p": "Not reported",
+        "text": "OR 0.53 0.29 to 0.98"
+      },
+      "note": "Sodium correction faster in IV arms.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.609,
+        "ci": [
+          0.376,
+          0.987
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe hypokalaemia at 24 hours",
+      "role": "secondary",
+      "a": {
+        "events": 36,
+        "total": 125,
+        "text": "36/125 (29%)",
+        "pct": 28.8
+      },
+      "b": {
+        "events": 26,
+        "total": 128,
+        "text": "26/128 (20%)",
+        "pct": 20.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.59,
+        "ci": [
+          0.89,
+          2.83
+        ],
+        "p": "Not reported",
+        "text": "OR 1.59 0.89 to 2.83"
+      },
+      "note": "Persistent potassium vulnerability in IV arms.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.418,
+        "ci": [
+          0.913,
+          2.202
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Change in serum sodium from baseline to 8 hours (mmol/L)",
+      "role": "secondary",
+      "a": {
+        "text": "7.5 ± 5.0"
+      },
+      "b": {
+        "text": "1.9 ± 6.0"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 5.7,
+        "ci": [
+          4.5,
+          7.0
+        ],
+        "p": "Not reported",
+        "text": "Mean difference 5.7 4.5 to 7.0"
+      },
+      "note": "Rapid: 7.6 ± 4.9; Slow: 7.5 ± 5.2.",
+      "plot": null
+    },
+    {
+      "name": "Change in serum potassium from baseline to 8 hours (mmol/L)",
+      "role": "secondary",
+      "a": {
+        "text": "-0.1 ± 0.9"
+      },
+      "b": {
+        "text": "0.2 ± 0.8"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.3,
+        "ci": [
+          -0.5,
+          -0.2
+        ],
+        "p": "Not reported",
+        "text": "Mean difference -0.3 -0.5 to -0.2"
+      },
+      "note": "Rapid: -0.2 ± 0.9; Slow: -0.1 ± 0.8.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "GASTROSAM provides moderate-quality evidence that IV rehydration with Ringer's lactate does not reduce short-term mortality in SAM with severe dehydration but is safe with respect to fluid overload; the trade-off is a higher risk of hypokalaemia, highlighting the need for bundled electrolyte monitoring and supplementation.",
+    "internal_validity": "Moderate: strong randomisation, minimal attrition, and objective primary outcome, but open-label and rescue IV use dilute efficacy contrasts.",
+    "external_validity": "Findings likely applicable to similar low-resource inpatient settings with capacity for electrolyte monitoring and management; implementation in less-equipped settings requires explicit potassium protocols.",
+    "strengths": [
+      "Directly addresses a long-standing, practice-defining safety concern with a pragmatic RCT in high-burden settings.",
+      "Clinically meaningful primary endpoint (96-hour mortality) with very low loss to follow-up.",
+      "Frequent monitoring and blinded lab endpoints enabled detailed safety phenotyping (fluid overload and electrolyte trajectories).",
+      "Included two IV delivery rates (rapid vs slow) supporting internal comparison of infusion speed."
+    ],
+    "limitations": [
+      "Open-label design and protocol-driven rescue IV use in the oral arm reduce treatment separation and may dilute between-group efficacy differences.",
+      "Safety outcomes relied on clinical recognition; subtle pulmonary or cardiac overload could be under-recognised.",
+      "Reliance on laboratory monitoring and potassium supplementation infrastructure that is not universally available in all low-resource settings.",
+      "Multicentre variation in supportive care may influence outcomes."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "FEAST",
+        "relation": "A landmark African paediatric fluid trial that showed harm from fluid boluses in children with shock without severe malnutrition; relevant mechanistically but differs in population (no SAM) and intervention (bolus vs rehydration).",
+        "id": "feast"
+      },
+      {
+        "name": "Phase II rehydration trial (non-SAM)",
+        "relation": "Informed feasibility and safety monitoring frameworks for fluid delivery rate and physiologic response, but did not resolve SAM-specific safety concerns."
+      }
+    ],
+    "unresolved": [
+      "Optimal fluid type and potassium supplementation strategy for IV rehydration in SAM.",
+      "Effectiveness and safety of IV rehydration in settings without laboratory monitoring.",
+      "Long-term neurodevelopmental and growth outcomes.",
+      "Results of the ReSoMal vs standard ORS factorial component (not yet reported).",
+      "Impact of IV rehydration speed (rapid vs slow) on clinical outcomes beyond electrolyte effects."
+    ]
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Children with SAM and acute gastroenteritis often have severe dehydration and electrolyte derangements; international guidance favoured cautious oral/nasogastric strategies due to fear of fluid overload.\n\n**Gap.** No RCT had directly compared standard-volume IV rehydration to cautious oral/nasogastric strategy for severe dehydration in SAM; undertreatment of hypovolaemia might contribute to high mortality.\n\n**Hypothesis.** IV rehydration with Ringer's lactate 100 ml/kg would reduce 96-hour mortality without increasing fluid overload."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, open-label, randomised, factorial, superiority trial (2:1:1 allocation: oral strategy vs rapid IV vs slow IV).\n\n**Setting:** 6 hospitals in Kenya, Uganda, Niger, Nigeria.\n\n**Inclusion**\n- Age 6 months to 12 years\n- Severe acute malnutrition (weight-for-height z-score < -3, MUAC < 11.5 cm, and/or bilateral pedal oedema)\n- Acute gastroenteritis (≥3 loose stools per day)\n- Severe dehydration per WHO criteria (≥2 signs: lethargy/unconsciousness, sunken eyes, inability to drink/drinking poorly, skin pinch returning very slowly)\n\n**Exclusion**\n- Known congenital or rheumatic heart disease\n- Diarrhoea duration >14 days\n\n**Intervention:** IV rehydration with Ringer's lactate 100 ml/kg, either rapid (over 3h if <12 months, 6h if ≥12 months) or slow (over 8h); factorial assignment to ReSoMal vs standard WHO ORS. Shock management: rapid arm permitted bolus 20 ml/kg; slow arm no bolus.\n\n**Comparison:** Cautious oral/nasogastric rehydration: ORS 5 ml/kg every 30 min for 2h, then 5-10 ml/kg hourly for 4-10h, alternating with F-75; shock allowed bolus 15 ml/kg; factorial to ReSoMal vs standard ORS.\n\n**Blinding:** Open-label for clinicians; laboratory analyses performed with blinding to treatment assignment.\n\n**Sample size & power:** 272 children required to detect 30% relative reduction in 96-hour mortality (assumed 58% vs 41%) with 80% power at 5% significance.\n\n**Primary outcome:** Death by 96 hours\n\n**Secondary outcomes**\n- Death by 28 days\n- Suspected pulmonary oedema\n- Signs consistent with heart failure\n- Serious adverse events\n- Deterioration in level of consciousness or seizures (suspected cerebral oedema)\n- Severe hyponatraemia at 8 and 24 hours\n- Severe hypokalaemia at 8 and 24 hours\n- Change in serum sodium and potassium from baseline\n\n**Follow-up:** Intensive clinical monitoring for first 8 hours; biochemical sampling at randomisation, 8 hours, and 24 hours; mortality assessed at 96 hours and 28 days, plus day-7 follow-up."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 96-hour mortality was similar between IV 7% and oral 8% (RR 1.02; 95% CI 0.41-2.52; P=0.69).\n- No cases of pulmonary oedema or heart failure occurred in any group (0/272), challenging the main safety concern.\n- IV rehydration corrected hyponatraemia faster but increased early severe hypokalaemia (45% vs 31% at 8h), demanding potassium management."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No pulmonary oedema or heart failure reported in any of the 272 participants.\n- Serious adverse events numerically lower in IV arms (18% vs 23%; OR 0.73, 95% CI 0.40-1.32).\n- Suspected cerebral oedema or seizures: 4% IV vs 7% oral (OR 0.54, 95% CI 0.24-1.23).\n- Severe hyponatraemia at 8h reduced with IV (16% vs 45%; OR 0.23, 95% CI 0.13-0.41).\n- Severe hypokalaemia at 8h increased with IV (45% vs 31%; OR 1.79, 95% CI 1.07-3.01).\n- At 24h, severe hyponatraemia remained lower with IV (17% vs 27%; OR 0.53, 95% CI 0.29-0.98); severe hypokalaemia remained higher (29% vs 20%; OR 1.59, 95% CI 0.89-2.83)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation and allocation:** Sealed opaque envelopes with block sequences and site stratification (2:1:1); good allocation concealment.\n- **Blinding / performance bias:** Open-label for clinicians; primary outcome (mortality) is objective; lab analyses were blinded, reducing detection bias for biochemical endpoints.\n- **Attrition / ITT vs per-protocol:** Minimal loss to follow-up: 271/272 at 96h, 270/272 at 28 days; intention-to-treat analysis performed.\n- **Protocol adherence / crossover:** IV fluid receipt within 24h: oral arm 22% vs IV arms 99%; this rescue IV use likely attenuates between-group contrast for efficacy.\n- **Baseline balance:** Groups comparable (median age ~13-14 mo, weight ~6.0 kg, kwashiorkor ~48-51%). High prevalence of baseline severe hyponatraemia (45-53%) and hypokalaemia (40-49%).\n- **Heterogeneity:** Multicentre (4 countries, 6 sites); analyses adjusted for site, but site-level variation in care may still exist.\n- **Timing and dose:** IV dosing prespecified at 100 ml/kg; bolus policies differed by arm (oral 15 ml/kg for shock, rapid IV 20 ml/kg, slow IV no bolus), potentially affecting early rescue in the sickest.\n- **Outcome assessment:** Mortality is objective; adverse events relied on clinical judgement without routine imaging, susceptible to ascertainment bias.\n- **Statistical rigor:** ITT with site-adjusted models; wide confidence intervals for mortality reflect limited precision.\n\n**Verdict:** Moderate: strong randomisation, minimal attrition, and objective primary outcome, but open-label and rescue IV use dilute efficacy contrasts."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical of complicated SAM admissions in sub-Saharan Africa; excluded congenital heart disease and diarrhoea >14 days, limiting generalisability to those subgroups.\n- **Applicability / setting:** Trial conducted in research-capable hospitals with close monitoring and biochemistry; generalisability to facilities without reliable lab monitoring and potassium supplementation may be limited.\n\n**Verdict:** Findings likely applicable to similar low-resource inpatient settings with capacity for electrolyte monitoring and management; implementation in less-equipped settings requires explicit potassium protocols."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Directly addresses a long-standing, practice-defining safety concern with a pragmatic RCT in high-burden settings.\n- Clinically meaningful primary endpoint (96-hour mortality) with very low loss to follow-up.\n- Frequent monitoring and blinded lab endpoints enabled detailed safety phenotyping (fluid overload and electrolyte trajectories).\n- Included two IV delivery rates (rapid vs slow) supporting internal comparison of infusion speed.\n\n**Limitations**\n- Open-label design and protocol-driven rescue IV use in the oral arm reduce treatment separation and may dilute between-group efficacy differences.\n- Safety outcomes relied on clinical recognition; subtle pulmonary or cardiac overload could be under-recognised.\n- Reliance on laboratory monitoring and potassium supplementation infrastructure that is not universally available in all low-resource settings.\n- Multicentre variation in supportive care may influence outcomes."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In children with SAM and WHO-defined severe dehydration, IV rehydration with Ringer's lactate did not reduce mortality, was not associated with fluid overload, but increased early severe hypokalaemia; therefore, careful potassium management is essential."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Data versus dogma:** Editorial highlighted that GASTROSAM provides direct evidence against the assumption that IV rehydration inevitably precipitates fluid overload, while emphasising the need for system readiness (monitoring and electrolyte management).\n- **Electrolyte safety debate (potassium risk with balanced crystalloids):** Correspondence raised concern that potassium-free balanced solutions (Ringer's lactate) may worsen hypokalaemia in a population with profound baseline deficits, arguing that fluid selection and/or potassium supplementation strategy should be explicit.\n- **Generalisability and 'trial care' versus routine ward care:** Correspondence emphasised that improved outcomes and safety may depend on broader care-system strengthening (staffing, monitoring, access to electrolytes) and queried whether results can be replicated where these elements are inconsistent.\n- **Preexisting equipoise:** Pre-trial systematic review evidence was limited, creating uncertainty about efficacy and safety, which justified randomisation.\n- **Positioning relative to earlier African paediatric fluid trials:** FEAST and earlier phase II rehydration trials informed safety monitoring but did not address SAM-specific safety concerns; GASTROSAM provides SAM-specific data.\n- **Unreported factorial component:** The primary report described factorial assignment to ReSoMal vs standard WHO ORS, but comparative outcomes for this component were not reported."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal fluid type and potassium supplementation strategy for IV rehydration in SAM.\n- Effectiveness and safety of IV rehydration in settings without laboratory monitoring.\n- Long-term neurodevelopmental and growth outcomes.\n- Results of the ReSoMal vs standard ORS factorial component (not yet reported).\n- Impact of IV rehydration speed (rapid vs slow) on clinical outcomes beyond electrolyte effects."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "40513026",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

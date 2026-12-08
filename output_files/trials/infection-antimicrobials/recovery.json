@@ -1,0 +1,219 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "recovery",
+  "acronym": "RECOVERY",
+  "title": "Dexamethasone in Hospitalized Patients with Covid-19",
+  "year": 2020,
+  "citation": {
+    "text": "RECOVERY Collaborative Group. Dexamethasone in Hospitalized Patients with Covid-19. N Engl J Med. 2021;384(8):693-704. DOI: 10.1056/NEJMoa2021436",
+    "journal": "The New England Journal of Medicine (preliminary report released June 2020)",
+    "first_author": "The RECOVERY Collaborative Group",
+    "doi": "10.1056/nejmoa2021436",
+    "registration": "",
+    "funding": "UK Medical Research Council; National Institute for Health Research (UK); and others."
+  },
+  "taxonomy": {
+    "area": "Infection & Antimicrobials",
+    "system": "Infectious Diseases",
+    "subtopic": "",
+    "tags": [
+      "COVID-19",
+      "Dexamethasone",
+      "Corticosteroids",
+      "Respiratory Failure",
+      "Mechanical"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Infection & Antibiotic Stewardship",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "recovery",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "pragmatic",
+      "adaptive"
+    ],
+    "n": 6425,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients hospitalized with suspected or confirmed COVID-19",
+    "intervention": "treatment with dexamethasone",
+    "comparison": "usual care alone",
+    "outcome": "28-day all-cause mortality"
+  },
+  "pico_question": "In adult patients hospitalized with suspected or confirmed COVID-19 (Population), does treatment with dexamethasone (Intervention) compared to usual care alone (Comparison) reduce 28-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Dexamethasone",
+      "detail": "treatment with dexamethasone",
+      "n": 2104
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "usual care alone",
+      "n": 4321
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In patients hospitalized with Covid-19, the use of dexamethasone resulted in lower 28-day mortality among those who were receiving either invasive mechanical ventilation or oxygen alone at randomization but not among those receiving no respiratory support.",
+    "bottom_line": "This was a profoundly practice-changing trial. It was the first study to show a clear, life-saving benefit for any therapy in COVID-19 and immediately established dexamethasone as the global standard of care for hospitalized patients requiring respiratory support. - Specific Recommendations:",
+    "applies_to": "For adult patients hospitalized with COVID-19 who require supplemental oxygen or mechanical ventilation.",
+    "does_not_mean": [
+      "This trial does NOT mean that all patients with COVID-19 should receive steroids. The clear signal of harm in patients not requiring oxygen is a critical finding."
+    ],
+    "caveats": [
+      "The key is to treat the right patients (those with hypoxemia) and avoid treating the wrong ones (those without hypoxemia)."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in patients hospitalized with Covid-19, the use of dexamethasone resulted in lower 28-day mortality among those who were receiving either invasive mechanical ventilation or oxygen alone, but not among those receiving no respiratory support."
+  },
+  "outcomes": [
+    {
+      "name": "28-day mortality",
+      "role": "primary",
+      "a": {
+        "text": "482/2104",
+        "events": 482,
+        "total": 2104,
+        "pct": 22.9
+      },
+      "b": {
+        "text": "1110/4321",
+        "events": 1110,
+        "total": 4321,
+        "pct": 25.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.83,
+        "ci": [
+          0.75,
+          0.93
+        ],
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.892,
+        "ci": [
+          0.812,
+          0.979
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The very large, multicenter, pragmatic, randomized design was a major strength, allowing a definitive answer to be generated with unprecedented speed during a pandemic.",
+      "**Generalizability:** The pragmatic design with very broad inclusion criteria makes the findings highly generalizable to the real-world population of patients hospitalized with COVID-19.",
+      "**Statistical Power:** The enormous sample size provided definitive power to detect a clear mortality benefit and to reliably assess effects in important subgroups.",
+      "**Patient-Centered Outcomes:** The primary outcome of 28-day mortality is a robust, objective, and highly relevant endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The findings are highly generalizable.",
+      "**Other:** The pragmatic design meant that detailed data on adverse events like secondary infections were not collected."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Early in the COVID-19 pandemic, it became clear that many patients developed a severe hyper-inflammatory state leading to ARDS and death. Corticosteroids, with their potent anti-inflammatory effects, were a logical potential therapy. However, their use in other viral pneumonias was controversial due to concerns about delayed viral clearance.\n- **Knowledge Gap:** There was an urgent and critical need for high-quality evidence from a large, pragmatic randomized trial to determine if corticosteroids were beneficial or harmful in patients hospitalized with COVID-19.\n- **Proposed Hypothesis:** The authors hypothesized that dexamethasone would be superior to usual care in reducing 28-day mortality in patients hospitalized with COVID-19."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A very large, multicenter, pragmatic, adaptive platform, randomized, open-label, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 176 National Health Service (NHS) hospitals in the United Kingdom.\n- **Trial Period:** Enrollment for this arm of the trial ran from March to June 2020.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) hospitalized with clinically suspected or laboratory-confirmed COVID-19.\n  - **Exclusion Criteria:** Included patients for whom the treating clinician felt dexamethasone was either definitely indicated or definitely contraindicated.\n- **Intervention:** Patients received dexamethasone (6 mg once daily, either orally or intravenously) for up to 10 days.\n- **Control:** Patients received usual care alone.\n- **Management Common to Both Groups:** All other aspects of care for COVID-19 were at the discretion of the treating clinicians.\n- **Power and Sample Size:** The trial was designed to be large enough to detect a clinically meaningful difference in mortality with a high degree of statistical certainty.\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 28 days.\n  - **Secondary Outcomes:** Included the time to discharge from the hospital and, in patients not on mechanical ventilation at randomization, the composite of invasive mechanical ventilation or death."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 6425 patients were randomized (2104 to dexamethasone and 4321 to usual care). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned, and this arm was stopped after a clear mortality benefit was demonstrated.\n- **Primary Outcome:** In the overall population, 28-day mortality was significantly lower in the dexamethasone group: 482 of 2104 patients (22.9%) died, compared with 1110 of 4321 patients (25.7%) in the usual-care group (p<0.001).\n- **Secondary Outcomes:** The benefit was greatest in the sickest patients.\n  - **Invasive Mechanical Ventilation:** Mortality was 29.3% in the dexamethasone group vs. 41.4% in the usual-care group.\n  - **Oxygen Only:** Mortality was 23.0% vs. 26.2%.\n  - **No Respiratory Support:** There was no benefit; in fact, there was a trend toward harm (mortality 17.8% vs. 14.0%).\n- **Adverse Events:** The incidence of serious adverse events was not systematically collected in this pragmatic trial."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a time-to-event analysis with a log-rank test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** Rate Ratio for death at 28 days: 0.83 (95% CI, 0.75 to 0.93; P-value: <0.001).\n- Interpretation of Key Statistic(s):\n  - **Rate Ratio (RR):** § Calculation: The paper reports the age-adjusted result as 0.83. § Clinical Meaning: The RR of 0.83 means that patients in the dexamethasone group had a 17% lower relative risk of dying at 28 days compared to the usual-care group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 0.75 to 0.93. § Clinical Meaning: Since this entire range is well below the line of no effect (1.0), it confirms that the result is highly statistically significant.\n  - **P-value:** The p-value of <0.001 is extremely low, indicating the result is highly statistically significant (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR) (in ventilated patients):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = 41.4% - 29.3% = 12.1%. § Clinical Meaning: For every 100 ventilated patients with COVID-19 treated with dexamethasone, about 12 additional deaths were prevented.\n  - **Number Needed to Treat (NNT) (in ventilated patients):** § Formula: NNT = 1 / ARR § Calculation: NNT = 1 / 0.121 = 8.3, which is rounded down to 8. § Clinical Meaning: You would need to treat only 8 ventilated patients with COVID-19 with dexamethasone to prevent one additional death.\n- **Subgroup Analyses:** The pre-specified subgroup analysis based on the level of respiratory support at randomization was the most critical finding of the trial, showing clear benefit in patients requiring oxygen and harm in those who did not."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The very large, multicenter, pragmatic, randomized design was a major strength, allowing a definitive answer to be generated with unprecedented speed during a pandemic.\n- **Generalizability:** The pragmatic design with very broad inclusion criteria makes the findings highly generalizable to the real-world population of patients hospitalized with COVID-19.\n- **Statistical Power:** The enormous sample size provided definitive power to detect a clear mortality benefit and to reliably assess effects in important subgroups.\n- **Patient-Centered Outcomes:** The primary outcome of 28-day mortality is a robust, objective, and highly relevant endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The findings are highly generalizable.\n- **Other:** The pragmatic design meant that detailed data on adverse events like secondary infections were not collected."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in patients hospitalized with Covid-19, the use of dexamethasone resulted in lower 28-day mortality among those who were receiving either invasive mechanical ventilation or oxygen alone, but not among those receiving no respiratory support."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a profoundly practice-changing trial. It was the first study to show a clear, life-saving benefit for any therapy in COVID-19 and immediately established dexamethasone as the global standard of care for hospitalized patients requiring respiratory support.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients hospitalized with COVID-19 who require supplemental oxygen or mechanical ventilation.\n  - **Actionable Intervention:** Administer dexamethasone (6 mg daily for up to 10 days).\n  - **Expected Benefit:** This intervention can be expected to prevent approximately one death for every 8 ventilated patients treated, and one death for every 25 patients treated with oxygen alone.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that all patients with COVID-19 should receive steroids. The clear signal of harm in patients not requiring oxygen is a critical finding.\n- **Implementation Caveats:** The key is to treat the right patients (those with hypoxemia) and avoid treating the wrong ones (those without hypoxemia)."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The RECOVERY trial (2020) was designed to rapidly test multiple potential therapies for COVID-19. Its dexamethasone arm was likely influenced by the positive results of the earlier DEXA-ARDS trial (2020) in non-COVID ARDS.\n- **Influence on Subsequent Research:** The definitive positive result of this trial was a major turning point in the pandemic. It has been the cornerstone of all subsequent COVID-19 treatment guidelines and has spurred a great deal of research into the role of other immunomodulatory therapies."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The optimal dose and duration of corticosteroid therapy in different phenotypes of COVID-19 remain areas of investigation.\n- **Future Directions:** The success of dexamethasone has shifted the focus of research towards identifying which patients might benefit from additional or different types of immunomodulatory therapy."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was of the highest possible relevance, addressing a novel and devastating global pandemic with an inexpensive, widely available therapy.\n- **Methods:** The very large, multicenter, pragmatic RCT design was a triumph of clinical research, enabling a definitive answer to be generated with unprecedented speed. The main methodological weakness is the open-label design, but the primary outcome of mortality is objective and unlikely to be biased.\n- **Results:** The study reported a statistically significant and clinically profound mortality benefit in the target population. The subgroup analysis showing a clear difference in effect based on respiratory support was a critical and robust finding that allowed for a nuanced and safe application of the therapy.\n- **Conclusions and Applicability:** The authors' conclusion is strongly supported by the data. The trial is a landmark in the history of medicine and public health, and its findings are directly responsible for saving hundreds of thousands of lives worldwide."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,414 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "atn",
+  "acronym": "ATN",
+  "title": "Intensity of Renal Support in Critically Ill Patients with Acute Kidney Injury",
+  "year": 2008,
+  "citation": {
+    "text": "Palevsky PM, Zhang JH, O'Connor TZ, et al; VA/NIH Acute Renal Failure Trial Network. Intensity of renal support in critically ill patients with acute kidney injury. N Engl J Med. 2008;359(1):7-20.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "The VA/NIH Acute Renal Failure Trial Network",
+    "doi": "10.1056/nejmoa0802639",
+    "registration": "",
+    "funding": "National Institutes of Health (NIH) and the Department of Veterans Affairs (VA)."
+  },
+  "taxonomy": {
+    "area": "Renal & Electrolytes",
+    "system": "Nephrology",
+    "subtopic": "Renal Replacement Therapy",
+    "tags": [
+      "acute kidney injury",
+      "renal replacement therapy",
+      "continuous venovenous hemodiafiltration",
+      "intermittent hemodialysis",
+      "dialysis dose",
+      "intensive",
+      "critical care"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Renal & Electrolytes (AKI, RRT)",
+        "General"
+      ],
+      "condensed": [
+        "Renal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "atn",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Renal/ATN"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, parallel-group, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 1124,
+    "evidence_level": "High-quality RCT",
+    "setting": "27 VA and university-affiliated ICUs in the United States. Enrolled November 2003–July 2007.",
+    "follow_up": "Mortality to day 60; kidney recovery to day 28; organ failure-free days to day 14; RRT exposure to day 28; discharge status to day 60."
+  },
+  "pico": {
+    "population": "Critically ill adults in ICU with AKI requiring RRT and at least one non-renal organ failure (or sepsis).",
+    "intervention": "Intensive renal replacement strategy: modality chosen by cardiovascular SOFA; intermittent HD/SLED 6 sessions/week with target Kt/V similar to control but lower predialysis BUN; CVVHDF prescribed effluent 35 ml/kg/hour.",
+    "comparison": "Less-intensive strategy: same modality rule; intermittent HD/SLED 3 sessions/week; CVVHDF prescribed effluent 20 ml/kg/hour.",
+    "outcome": "60-day all-cause mortality (primary)."
+  },
+  "pico_question": "In critically ill adult patients with acute kidney injury (AKI) requiring renal- replacement therapy (RRT) (Population), does an intensive RRT strategy (Intervention) compared to a less-intensive strategy (Comparison) reduce 60-day all- cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Intensive RRT",
+      "detail": "Intensive renal replacement strategy: modality chosen by cardiovascular SOFA; intermittent HD/SLED 6 sessions/week with target Kt/V similar to control but lower predialysis BUN; CVVHDF prescribed effluent 35 ml/kg/hour.",
+      "n": 563
+    },
+    {
+      "id": "b",
+      "label": "Less-intensive RRT",
+      "detail": "Less-intensive strategy: same modality rule; intermittent HD/SLED 3 sessions/week; CVVHDF prescribed effluent 20 ml/kg/hour.",
+      "n": 561
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In ICU patients with AKI requiring RRT, an intensive renal support strategy did not reduce 60-day mortality compared with a less-intensive strategy (53.6% vs 51.5%; OR 1.09; 95% CI 0.86-1.40; P=0.47) and was associated with more electrolyte disorders and intradialytic hypotension.",
+    "bottom_line": "This trial does not support routine escalation of RRT dose intensity in ICU patients with AKI requiring RRT; a less-intensive strategy (CVVHDF 20 ml/kg/hour or intermittent HD 3/week) is adequate and safer.",
+    "applies_to": "Critically ill adults with AKI and at least one non-renal organ failure (or sepsis) requiring RRT in well-resourced settings.",
+    "does_not_mean": [
+      "That lower-than-adequate dialysis (e.g., <20 ml/kg/hr effluent, prolonged intervals) is safe, nor does it address timing of initiation."
+    ],
+    "caveats": [
+      "Ensure delivered dose meets the less-intensive targets; avoid undetected downtime in CRRT.",
+      "Monitor for electrolyte disorders and hypotension, especially if higher intensity is chosen for other reasons.",
+      "Not applicable to patients with advanced chronic kidney disease, transplant recipients, or those requiring dialysis for non-renal indications."
+    ],
+    "takeaway": "In ICU patients with AKI requiring RRT, increasing dialysis intensity beyond a standard adequate dose does not improve survival or kidney recovery and increases harmful electrolyte and hemodynamic complications.",
+    "authors_conclusion": "In severe ICU AKI requiring RRT, an intensive renal support strategy did not reduce 60-day mortality or improve renal recovery and was associated with more electrolyte disorders and intradialytic hypotension. The findings do not support routine dose escalation beyond an adequate baseline level."
+  },
+  "outcomes": [
+    {
+      "name": "Death from any cause by day 60",
+      "role": "primary",
+      "a": {
+        "events": 302,
+        "total": 563,
+        "text": "302/563 (53.6%)",
+        "pct": 53.6
+      },
+      "b": {
+        "events": 289,
+        "total": 561,
+        "text": "289/561 (51.5%)",
+        "pct": 51.5
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.09,
+        "ci": [
+          0.86,
+          1.4
+        ],
+        "p": "0.47",
+        "text": "OR 1.09 0.86–1.40"
+      },
+      "note": "ITT analysis stratified by site and CV SOFA group.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.041,
+        "ci": [
+          0.932,
+          1.164
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital death",
+      "role": "secondary",
+      "a": {
+        "events": 277,
+        "total": 563,
+        "text": "277/563 (49.2%)",
+        "pct": 49.2
+      },
+      "b": {
+        "events": 265,
+        "total": 561,
+        "text": "265/561 (47.2%)",
+        "pct": 47.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.08,
+        "ci": [
+          0.84,
+          1.38
+        ],
+        "p": "0.60",
+        "text": "OR 1.08 0.84–1.38"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.042,
+        "ci": [
+          0.923,
+          1.176
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Complete recovery of kidney function by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 85,
+        "total": 553,
+        "text": "85/553 (15.4%)",
+        "pct": 15.4
+      },
+      "b": {
+        "events": 102,
+        "total": 555,
+        "text": "102/555 (18.4%)",
+        "pct": 18.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.81,
+        "ci": [
+          0.59,
+          1.13
+        ],
+        "p": "0.24",
+        "text": "OR 0.81 0.59–1.13"
+      },
+      "note": "Denominators exclude missing baseline creatinine. Recovery defined as creatinine ≤0.5 mg/dL above baseline.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.836,
+        "ci": [
+          0.643,
+          1.088
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "RRT-free days through day 28 (mean ± SE)",
+      "role": "secondary",
+      "a": {
+        "text": "6.0 ± 0.4"
+      },
+      "b": {
+        "text": "7.0 ± 0.4"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.9,
+        "ci": [
+          -1.9,
+          0.1
+        ],
+        "p": "0.07",
+        "text": "Mean difference −0.9 −1.9 to 0.1"
+      },
+      "note": "Deaths counted as 0 days.",
+      "plot": null
+    },
+    {
+      "name": "Hospital-free days through day 60 (mean ± SE)",
+      "role": "secondary",
+      "a": {
+        "text": "11.0 ± 0.7"
+      },
+      "b": {
+        "text": "13.0 ± 0.7"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.9,
+        "ci": [
+          -3.9,
+          0.0
+        ],
+        "p": "0.053",
+        "text": "Mean difference −1.9 −3.9 to 0.0"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "ICU-free days through day 60 (mean ± SE)",
+      "role": "secondary",
+      "a": {
+        "text": "18.7 ± 0.9"
+      },
+      "b": {
+        "text": "20.1 ± 0.9"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.5,
+        "ci": [
+          -4.0,
+          1.0
+        ],
+        "p": "0.25",
+        "text": "Mean difference −1.5 −4.0 to 1.0"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Discharged to home and off dialysis by day 60",
+      "role": "secondary",
+      "a": {
+        "events": 35,
+        "total": 563,
+        "text": "35/563 (6.2%)",
+        "pct": 6.2
+      },
+      "b": {
+        "events": 46,
+        "total": 561,
+        "text": "46/561 (8.2%)",
+        "pct": 8.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.74,
+        "ci": [
+          0.46,
+          1.17
+        ],
+        "p": "0.19",
+        "text": "OR 0.74 0.46–1.17"
+      },
+      "note": "Low absolute rates in this very sick cohort.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.758,
+        "ci": [
+          0.496,
+          1.158
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "ATN is a well-conducted, large RCT that convincingly demonstrates no additive benefit of escalating RRT intensity beyond a conventional adequate dose in critically ill patients with established AKI requiring RRT. Harms increased with intensity. The open-label design and prior RRT exposure are minor concerns, but the objective primary outcome and clear dose separation strengthen confidence.",
+    "internal_validity": "Internal validity appears strong for the primary endpoint, supported by central randomisation, objective mortality assessment, high protocol adherence, and clear dose separation; key threats are open-label delivery and prior RRT exposure which may attenuate an early intensity effect.",
+    "external_validity": "Findings are highly applicable to severely ill ICU patients with established RRT indications in well-resourced systems, but less generalisable to earlier-stage AKI, patients with advanced chronic kidney disease, and resource-limited environments.",
+    "strengths": [
+      "Large, multicentre randomised trial in a population at high risk of death and dialysis dependence.",
+      "Protocolised, haemodynamic rule-based modality allocation with the same algorithm in both arms.",
+      "Clear achieved separation in biochemical and delivered-dose metrics (BUN, effluent rate, treatment frequency).",
+      "Objective primary endpoint; systematic capture of clinically relevant complications."
+    ],
+    "limitations": [
+      "Open-label design; potential for co-intervention and withdrawal biases, particularly for non-mortality outcomes.",
+      "Many patients received RRT before randomisation (64.5%), so the trial does not directly address early high-intensity initiation.",
+      "Enrolment below planned sample size (1124 vs 1164) reduces power for small treatment effects.",
+      "Integrated strategy across modalities answers a pragmatic clinical question but complicates mechanistic inference about modality-specific dosing effects."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Does earlier initiation of RRT (before development of severe organ failures) alter the benefit of higher intensity?",
+      "Would a very low delivered dose (<15 ml/kg/h CRRT, or prolonged IHD intervals) show harm compared to standard 20 ml/kg/h?",
+      "Are there subgroups (e.g., highly catabolic patients, septic shock) that may benefit from higher solute clearance?",
+      "What is the optimal method to monitor and minimise CRRT downtime to ensure adequate delivered dose?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "N = 1124",
+      "60-day mortality: 53.6% vs 51.5% (OR 1.09, 95% CI 0.86–1.40)",
+      "CVVHDF dose targets: intensive 35 ml/kg/h, less-intensive 20 ml/kg/h",
+      "Intermittent HD frequency: 6 vs 3 sessions/week",
+      "Hypophosphataemia 17.6% vs 10.9%, hypokalaemia 24.1% vs 17.8%"
+    ],
+    "takeaway": "In ICU patients with AKI requiring RRT, increasing dialysis intensity beyond a standard adequate dose does not improve survival or kidney recovery and increases harmful electrolyte and hemodynamic complications."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** RRT for ICU AKI had major practice variation in dose, despite high mortality and resource use. Single-centre trials had reported improved outcomes with higher-intensity strategies, but these were small, heterogeneous, and potentially biased.\n\n**Gap.** Uncertainty whether increasing solute and fluid removal intensity modifies survival or kidney recovery versus simply increases treatment-related complications.\n\n**Hypothesis.** In critically ill adults with AKI requiring RRT and ≥1 non-renal organ failure (or sepsis), an intensive renal support strategy reduces 60-day all-cause mortality versus a less-intensive strategy. Secondary hypotheses addressed kidney recovery, RRT exposure, and non-renal organ failure."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, parallel-group, randomised, open-label superiority trial.\n\n**Setting:** 27 VA and university-affiliated ICUs in the United States. Enrolled November 2003–July 2007.\n\n**Inclusion**\n- Adult ICU patient\n- AKI with need for RRT\n- At least one non-renal organ failure: cardiovascular failure (SOFA CV 2–4), respiratory failure (mechanical ventilation), or sepsis\n- A RRT indication: refractory fluid overload with pulmonary oedema, hyperkalaemia >6.5 mmol/L (or >6.0 with ECG changes), severe acidaemia (pH <7.2), and/or severe azotaemia (BUN >100 mg/dL)\n\n**Exclusion**\n- Chronic kidney disease (baseline creatinine >2.0 mg/dL)\n- Kidney transplant\n- Obstructive uropathy\n- Rapidly progressive glomerulonephritis\n- Advanced heart failure (NYHA IV)\n- Advanced liver disease\n- Moribund/expected survival <28 days\n- DNR status\n- Active participation in another intervention trial\n\n**Intervention:** Intensive strategy: Modality selected by haemodynamic status using cardiovascular SOFA score. Intermittent HD/SLED when CV SOFA 0–2, delivered 6 sessions/week, target urea clearance per session similar to control (Kt/V ~1.2–1.3), aiming for lower predialysis BUN. CVVHDF when CV SOFA 3–4, prescribed effluent 35 ml/kg/hour (dialysate + replacement, excluding net ultrafiltration).\n\n**Comparison:** Less-intensive strategy: Same modality rule. Intermittent HD/SLED 3 sessions/week. CVVHDF prescribed effluent 20 ml/kg/hour.\n\n**Blinding:** Unblinded (open-label) pragmatic delivery; primary outcome (all-cause mortality) is objective.\n\n**Sample size & power:** Planned sample size 1164 to detect a 10% absolute reduction in 60-day mortality (from 55% to 45%) with 90% power at α=0.05, allowing for 10% loss. Enrolled 1124 participants; power slightly reduced for small effect sizes.\n\n**Primary outcome:** Death from any cause by day 60.\n\n**Secondary outcomes**\n- In-hospital death\n- Complete recovery of kidney function by day 28\n- RRT-free days through day 28\n- Hospital-free days through day 60\n- ICU-free days through day 60\n- Discharged to home and off dialysis by day 60\n- Adverse events: hypophosphataemia, hypokalaemia, hypotension requiring intervention during intermittent dialysis\n\n**Follow-up:** Mortality to day 60; kidney recovery to day 28; organ failure-free days to day 14; RRT exposure to day 28; discharge status to day 60."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- At 60 days, all-cause mortality was similar: 53.6% in the intensive strategy vs 51.5% in the less-intensive strategy (OR 1.09; 95% CI 0.86–1.40; P=0.47).\n- No significant differences were observed in secondary outcomes including kidney recovery, RRT-free days, ICU-free days, or hospital-free days; point estimates often numerically favoured the less-intensive arm.\n- Intensive strategy was associated with more hypophosphataemia (17.6% vs 10.9%), hypokalaemia (24.1% vs 17.8%), and intradialytic hypotension requiring intervention (37.7% vs 30.0%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Cardiovascular SOFA 0–2 |  |  | OR | 1.33 | 0.93–1.91 | 0.15 | Interaction P for CV SOFA = 0.15 |\n| Cardiovascular SOFA 3–4 |  |  | OR | 0.93 | 0.66–1.29 |  |  |\n| Oliguria present |  |  | OR | 1.04 | 0.79–1.37 | 0.45 | Interaction P for oliguria = 0.45 |\n| Oliguria absent |  |  | OR | 1.31 | 0.77–2.21 |  |  |"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central interactive randomisation; stratified by site and cardiovascular SOFA category (0–2 vs 3–4), and by oliguria within intermittent-modality strata. Allocation concealment robust.\n- **Blinding / performance bias:** Open-label delivery; potential for co-intervention and withdrawal biases. Mortality is objective reducing detection bias.\n- **Attrition / ITT vs per-protocol:** Vital status not ascertained for 5 participants (2 intensive; 3 less-intensive), analysed as alive. Study therapy withdrawn in 3.2% intensive vs 2.0% less-intensive. Kidney recovery analyses had missing baseline creatinine in a minority.\n- **Protocol adherence / crossover:** Intermittent therapies: missed treatments 1.9% vs 1.1%; extra treatments 0.5% vs 1.5%. Delivered dose: intermittent Kt/V per session ~1.2–1.3; frequency separation 5.4 vs 3.0 treatments/week; continuous effluent delivery 89% vs 95% of prescribed. High adherence.\n- **Baseline balance:** Groups well balanced. Mean APACHE II 26.4, SOFA 14.5; 80.6% ventilated, 63% sepsis, 78% oliguric. ~64.5% received up to 24h of RRT pre-randomisation.\n\n**Verdict:** Internal validity appears strong for the primary endpoint, supported by central randomisation, objective mortality assessment, high protocol adherence, and clear dose separation; key threats are open-label delivery and prior RRT exposure which may attenuate an early intensity effect."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Represents a very high-acuity ICU AKI population (VA/university centres) with high organ failure burden. Excluded patients with baseline creatinine >2.0 mg/dL, transplant recipients, and select primary renal diagnoses; results may not apply to these groups.\n- **Applicability / setting:** Modality-switching by haemodynamics is pragmatic and widely adopted. Translation to settings with limited resources or frequent downtime may be limited if delivered dose falls substantially below protocol targets (CVVHDF 20 ml/kg/h, IHD 3/week).\n\n**Verdict:** Findings are highly applicable to severely ill ICU patients with established RRT indications in well-resourced systems, but less generalisable to earlier-stage AKI, patients with advanced chronic kidney disease, and resource-limited environments."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre randomised trial in a population at high risk of death and dialysis dependence.\n- Protocolised, haemodynamic rule-based modality allocation with the same algorithm in both arms.\n- Clear achieved separation in biochemical and delivered-dose metrics (BUN, effluent rate, treatment frequency).\n- Objective primary endpoint; systematic capture of clinically relevant complications.\n\n**Limitations**\n- Open-label design; potential for co-intervention and withdrawal biases, particularly for non-mortality outcomes.\n- Many patients received RRT before randomisation (64.5%), so the trial does not directly address early high-intensity initiation.\n- Enrolment below planned sample size (1124 vs 1164) reduces power for small treatment effects.\n- Integrated strategy across modalities answers a pragmatic clinical question but complicates mechanistic inference about modality-specific dosing effects."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In severe ICU AKI requiring RRT, an intensive renal support strategy did not reduce 60-day mortality or improve renal recovery and was associated with more electrolyte disorders and intradialytic hypotension. The findings do not support routine dose escalation beyond an adequate baseline level."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Interpretation of ‘negative’ dosing trials:** Critics note that once an adequate dose is delivered, increasing intensity may not overcome mortality from multi-organ failure. Others caution against therapeutic nihilism, stressing the importance of ensuring adequate delivered dose and differentiating dose from timing questions.\n- **Was the control arm already ‘high’?:** The less-intensive strategy used CVVHDF 20 ml/kg/hour and intermittent Kt/V ~1.2–1.3, consistent with modern adequate dosing. A floor effect may exist where only very low doses would show benefit, which ATN does not test.\n- **Modality-mixing and pragmatic switching:** ATN’s haemodynamic algorithm makes the causal contrast a ‘strategy’ rather than a pure dose-per-modality experiment, limiting mechanistic inference about the independent effect of CRRT dose.\n- **Subsequent CRRT evidence:** Large multicentre trials of high-intensity CRRT similarly found no mortality benefit, reinforcing ATN’s conclusion that routine dose escalation does not improve patient-centred outcomes."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does earlier initiation of RRT (before development of severe organ failures) alter the benefit of higher intensity?\n- Would a very low delivered dose (<15 ml/kg/h CRRT, or prolonged IHD intervals) show harm compared to standard 20 ml/kg/h?\n- Are there subgroups (e.g., highly catabolic patients, septic shock) that may benefit from higher solute clearance?\n- What is the optimal method to monitor and minimise CRRT downtime to ensure adequate delivered dose?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "18492867",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

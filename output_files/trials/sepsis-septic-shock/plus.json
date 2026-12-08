@@ -1,0 +1,225 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "plus",
+  "acronym": "PLUS",
+  "title": "Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults",
+  "year": 2022,
+  "citation": {
+    "text": "Finfer S, Micallef S, Hammond N, et al. Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults. N Engl J Med. 2022;386(9):817-828. DOI: 10.1056/NEJMoa2114464",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Simon Finfer, M.D., on behalf of the PLUS Investigators",
+    "doi": "10.1056/nejmoa2114464",
+    "registration": "",
+    "funding": "The National Health and Medical Research Council of Australia; and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Resuscitation & Hemodynamic Targets",
+    "tags": [
+      "Critical Care",
+      "Fluid Resuscitation",
+      "Balanced Crystalloids",
+      "Saline",
+      "Acute Kidney Injury"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Resuscitation & Hemodynamic Targets"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "plus",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Observational",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "pragmatic"
+    ],
+    "n": 5037,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "a broad population of critically ill adult patients requiring fluid therapy in the ICU",
+    "intervention": "the use of a balanced crystalloid solution (Plasma-Lyte 148)",
+    "comparison": "0.9% saline",
+    "outcome": "90-day all-cause mortality"
+  },
+  "pico_question": "In a broad population of critically ill adult patients requiring fluid therapy in the ICU (Population), does the use of a balanced crystalloid solution (Plasma-Lyte 148) (Intervention) compared to 0.9% saline (Comparison) reduce 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Plasma-Lyte 148",
+      "detail": "the use of a balanced crystalloid solution (Plasma-Lyte 148)",
+      "n": 2433
+    },
+    {
+      "id": "b",
+      "label": "0.9% saline",
+      "detail": "0.9% saline",
+      "n": 2413
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among critically ill adults, the use of a balanced multielectrolyte solution (Plasma-Lyte 148), as compared with saline, did not lead to a lower risk of death at 90 days.",
+    "bottom_line": "This large, high-quality trial provided strong evidence that in a general ICU population, there is no significant survival difference between using a balanced crystalloid and 0.9% saline. - Specific Recommendations:",
+    "applies_to": "For a broad population of adult ICU patients requiring fluid therapy.",
+    "does_not_mean": [
+      "This trial does NOT mean that saline is harmless. The potential for hyperchloremic acidosis and kidney injury with large volumes of saline is still a valid concern, even if it did not translate to a mortality difference in this trial."
+    ],
+    "caveats": [
+      "While the choice of fluid may not affect mortality in a general population, a balanced solution may still be preferred in patients at high risk for acidosis or kidney injury, or those expected to receive very large volumes of fluid."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that among critically ill adults, the use of a balanced multielectrolyte solution did not lead to a lower risk of death at 90 days than the use of saline."
+  },
+  "outcomes": [
+    {
+      "name": "90-day mortality",
+      "role": "primary",
+      "a": {
+        "text": "530/2433",
+        "events": 530,
+        "total": 2433,
+        "pct": 21.8
+      },
+      "b": {
+        "text": "530/2413",
+        "events": 530,
+        "total": 2413,
+        "pct": 22.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.99,
+        "ci": [
+          0.9,
+          1.1
+        ],
+        "p": "0.90",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.992,
+        "ci": [
+          0.892,
+          1.103
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The very large, multicenter, randomized, double-blind, controlled design is the gold standard and provided a massive amount of high-quality data.",
+      "**Generalizability:** The pragmatic design and inclusion of a very large, heterogeneous population of ICU patients make the findings highly generalizable to real-world practice in similar healthcare systems.",
+      "**Statistical Power:** Although stopped early, the study was very large and adequately powered to confidently rule out a modest but clinically important mortality difference.",
+      "**Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a very low risk of bias.",
+      "**External Validity (Generalizability):** The study was conducted in Australia and New Zealand, and the results may not be fully generalizable to all healthcare systems.",
+      "**Other:** The median volume of fluid administered was relatively low (around 3L over the ICU stay), which may have been insufficient to show a difference between the fluid types."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The choice between balanced crystalloids and 0.9% saline for fluid resuscitation was a major clinical debate. Saline's high chloride content was known to cause hyperchloremic metabolic acidosis and was associated with an increased risk of acute kidney injury (AKI) in observational studies. The SMART trial (2018) had suggested a benefit for balanced solutions in reducing major adverse kidney events, but the BaSICS trial (2021) found no difference in mortality.\n- **Knowledge Gap:** A large, definitive, multicenter trial was needed to provide a clear answer on whether the choice of crystalloid fluid had a significant impact on survival in a general ICU population.\n- **Proposed Hypothesis:** The authors hypothesized that the use of a balanced solution would be superior to saline in reducing 90-day mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, pragmatic, randomized, double-blind, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 53 intensive care units (ICUs) in Australia and New Zealand.\n- **Trial Period:** Enrollment ran from September 2017 to December 2020.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) admitted to the ICU who required intravenous crystalloid fluid therapy.\n  - **Exclusion Criteria:** Included patients at imminent risk of death, those with a contraindication to either fluid, or those with established end-stage kidney disease on dialysis.\n- **Intervention:** Fluid therapy with a balanced multielectrolyte solution (Plasma-Lyte 148).\n- **Control:** Fluid therapy with 0.9% saline.\n- **Management Common to Both Groups:** The assigned study fluid was used for all subsequent fluid needs (resuscitation, maintenance, and dilution). All other aspects of ICU care were at the discretion of the treating clinicians.\n- **Power and Sample Size:** The authors calculated that a sample size of 8800 patients would be required to have 90% power to detect a 2.9% absolute risk reduction in 90-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 90 days.\n  - **Secondary Outcomes:** Included the incidence of new renal-replacement therapy (RRT), maximal SOFA score, and ventilator-free days."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 5037 patients were randomized (2515 to the balanced-solution group and 2522 to the saline group). The groups were well-matched at baseline.\n- **Trial Status:** The trial was stopped early by the data and safety monitoring board for futility after a pre-planned interim analysis, as it was highly unlikely that a significant difference would be found.\n- **Primary Outcome:** There was no significant difference in 90-day mortality. 530 of 2433 patients (21.8%) in the balanced-solution group died, compared with 530 of 2413 patients (22.0%) in the saline group (p=0.90).\n- **Secondary Outcomes:** There were no significant differences between the groups in the need for new RRT, maximal SOFA scores, or ventilator-free days.\n- **Adverse Events:** The incidence of serious adverse events was similar in both groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a logistic regression model.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** Odds Ratio (OR) for death at 90 days: 0.99 (95% CI, 0.86 to 1.14; P-value: 0.90).\n- Interpretation of Key Statistic(s):\n  - **Odds Ratio (OR):** § Formula: Conceptually, OR = (Odds of Death in Intervention Group) / (Odds of Death in Control Group). § Calculation: The paper reports the result as 0.99. § Clinical Meaning: An OR of 0.99 indicates virtually no difference in the odds of death between the two groups.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 0.86 to 1.14. § Clinical Meaning: Since this range crosses the line of no effect (1.0), it confirms that the result is not statistically significant. Clinically, this means the true effect could range from a 14% benefit to a 14% harm.\n  - **P-value:** The p-value of 0.90 is much higher than the 0.05 threshold, indicating the result is not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The very large, multicenter, randomized, double-blind, controlled design is the gold standard and provided a massive amount of high-quality data.\n- **Generalizability:** The pragmatic design and inclusion of a very large, heterogeneous population of ICU patients make the findings highly generalizable to real-world practice in similar healthcare systems.\n- **Statistical Power:** Although stopped early, the study was very large and adequately powered to confidently rule out a modest but clinically important mortality difference.\n- **Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a very low risk of bias.\n- **External Validity (Generalizability):** The study was conducted in Australia and New Zealand, and the results may not be fully generalizable to all healthcare systems.\n- **Other:** The median volume of fluid administered was relatively low (around 3L over the ICU stay), which may have been insufficient to show a difference between the fluid types."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that among critically ill adults, the use of a balanced multielectrolyte solution did not lead to a lower risk of death at 90 days than the use of saline."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This large, high-quality trial provided strong evidence that in a general ICU population, there is no significant survival difference between using a balanced crystalloid and 0.9% saline.\n- Specific Recommendations:\n  - **Patient Selection:** For a broad population of adult ICU patients requiring fluid therapy.\n  - **Actionable Intervention:** The results suggest that either balanced crystalloids or saline are acceptable choices for fluid therapy.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that saline is harmless. The potential for hyperchloremic acidosis and kidney injury with large volumes of saline is still a valid concern, even if it did not translate to a mortality difference in this trial.\n- **Implementation Caveats:** While the choice of fluid may not affect mortality in a general population, a balanced solution may still be preferred in patients at high risk for acidosis or kidney injury, or those expected to receive very large volumes of fluid."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The PLUS trial (2022) was designed to provide a more definitive answer to the question raised by the SMART trial (2018), which had suggested a benefit for balanced solutions.\n- **Influence on Subsequent Research:** The neutral findings of PLUS, along with the concurrent BaSICS trial (2021) which also found no difference, have largely settled the \"crystalloid wars.\" They suggest that while there may be small physiological differences, the choice between balanced solutions and saline does not appear to have a major impact on survival for most ICU patients."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The key unresolved question is whether there are specific subgroups of patients (e.g., those with severe sepsis or traumatic brain injury) who might still benefit from one type of crystalloid over another.\n- **Future Directions:** Future research is focused on more nuanced questions, such as the optimal volume and timing of fluid administration, rather than just the type of fluid."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and fundamental aspect of ICU care.\n- **Methods:** The very large, multicenter, double-blind RCT design was of the highest quality. The pragmatic design ensured high external validity.\n- **Results:** The study reported a clear neutral finding for its primary outcome, with a narrow confidence interval centered on the null value. This provides strong evidence against a meaningful clinical benefit of balanced solutions in this population.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable. This trial, along with BaSICS, provides strong evidence that for the majority of ICU patients, the choice between balanced crystalloids and saline is unlikely to have a major impact on patient-centered outcomes."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

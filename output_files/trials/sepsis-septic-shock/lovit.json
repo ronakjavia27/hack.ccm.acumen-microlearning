@@ -1,0 +1,528 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "lovit",
+  "acronym": "LOVIT",
+  "title": "Intravenous Vitamin C in Adults with Sepsis in the Intensive Care Unit",
+  "year": 2022,
+  "citation": {
+    "text": "Lamontagne F, Masse MH, Menard J, Sprague S, Pinto R, Heyland DK, et al. Intravenous Vitamin C in Adults with Sepsis in the Intensive Care Unit. N Engl J Med. 2022;386(25):2387-2398.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "François Lamontagne, M.D., M.Sc.",
+    "doi": "10.1056/nejmoa2200644",
+    "registration": "",
+    "funding": "The Lotte and John Hecht Memorial Foundation; Canadian Institutes of Health Research; and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Adjunctive Therapies",
+    "tags": [
+      "vitamin C",
+      "ascorbic acid",
+      "sepsis",
+      "septic shock",
+      "adjunctive therapy",
+      "organ dysfunction"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Other Adjunctive Therapies"
+      ],
+      "condensed": [
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "lovit",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Sepsis/LOVIT"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicentre, international, double-blind, placebo-controlled",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 863,
+    "evidence_level": "High-quality RCT",
+    "setting": "35 ICUs in Canada, France, and New Zealand; enrolled November 2018 to July 2021.",
+    "follow_up": "Primary endpoint at day 28; survival and quality of life assessed to 6 months."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) admitted to ICU for ≤24 hours with suspected or confirmed infection receiving vasopressors.",
+    "intervention": "Intravenous vitamin C (ascorbic acid) 50 mg/kg every 6 hours for up to 96 hours (maximum 16 doses).",
+    "comparison": "Matching placebo intravenous infusion every 6 hours for up to 96 hours alongside usual care.",
+    "outcome": "Composite of death or persistent organ dysfunction at day 28."
+  },
+  "pico_question": "In adult patients with sepsis who are receiving vasopressor therapy in the ICU (Population), does a high-dose intravenous infusion of vitamin C (Intervention) compared to placebo (Comparison) reduce the composite risk of death or persistent organ dysfunction at 28 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Vitamin C",
+      "detail": "Intravenous vitamin C (ascorbic acid) 50 mg/kg every 6 hours for up to 96 hours (maximum 16 doses).",
+      "n": 429
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebo intravenous infusion every 6 hours for up to 96 hours alongside usual care.",
+      "n": 434
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "High-dose intravenous vitamin C in ICU adults with sepsis receiving vasopressors increased the 28-day composite risk of death or persistent organ dysfunction.",
+    "bottom_line": "High-dose IV vitamin C should not be routinely administered to adult ICU patients with sepsis requiring vasopressors.",
+    "applies_to": "Adult ICU patients with sepsis or septic shock requiring vasopressor support.",
+    "does_not_mean": [
+      "Does not mean nutritional replacement or lower-dose physiologic supplementation in proven deficiency is harmful."
+    ],
+    "caveats": [
+      "High-dose IV vitamin C can cause point-of-care blood glucose meter interference, risking iatrogenic hypoglycemia or inappropriate insulin delivery",
+      "Cessation of routine off-label use should be reinforced in clinical guidelines"
+    ],
+    "takeaway": "Do not give high-dose IV vitamin C in septic shock; LOVIT showed increased 28-day death or persistent organ dysfunction without organ support benefit.",
+    "authors_conclusion": "In adults with sepsis receiving vasopressors in the ICU, those who received intravenous vitamin C had a higher risk of death or persistent organ dysfunction at 28 days than those who received placebo."
+  },
+  "outcomes": [
+    {
+      "name": "Death or persistent organ dysfunction at day 28",
+      "role": "primary",
+      "a": {
+        "events": 191,
+        "total": 429,
+        "text": "191/429 (44.5%)",
+        "pct": 44.5
+      },
+      "b": {
+        "events": 167,
+        "total": 434,
+        "text": "167/434 (38.5%)",
+        "pct": 38.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.21,
+        "ci": [
+          1.04,
+          1.4
+        ],
+        "p": "0.01",
+        "text": "RR 1.21 1.04–1.40"
+      },
+      "note": "Persistent organ dysfunction defined as vasopressor use, invasive mechanical ventilation, or new RRT",
+      "plot": {
+        "measure": "RR",
+        "value": 1.157,
+        "ci": [
+          0.987,
+          1.357
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at day 28",
+      "role": "secondary",
+      "a": {
+        "events": 152,
+        "total": 429,
+        "text": "152/429 (35.4%)",
+        "pct": 35.4
+      },
+      "b": {
+        "events": 137,
+        "total": 434,
+        "text": "137/434 (31.6%)",
+        "pct": 31.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.17,
+        "ci": [
+          0.98,
+          1.4
+        ],
+        "p": "Not reported",
+        "text": "RR 1.17 0.98–1.40"
+      },
+      "note": "All-cause mortality component",
+      "plot": {
+        "measure": "RR",
+        "value": 1.122,
+        "ci": [
+          0.93,
+          1.355
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Persistent organ dysfunction at day 28",
+      "role": "secondary",
+      "a": {
+        "events": 39,
+        "total": 429,
+        "text": "39/429 (9.1%)",
+        "pct": 9.1
+      },
+      "b": {
+        "events": 30,
+        "total": 434,
+        "text": "30/434 (6.9%)",
+        "pct": 6.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.3,
+        "ci": [
+          0.83,
+          2.05
+        ],
+        "p": "Not reported",
+        "text": "RR 1.30 0.83–2.05"
+      },
+      "note": "Composite component reported separately",
+      "plot": {
+        "measure": "RR",
+        "value": 1.315,
+        "ci": [
+          0.833,
+          2.077
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU death",
+      "role": "secondary",
+      "a": {
+        "events": 110,
+        "total": 429,
+        "text": "110/429 (25.6%)",
+        "pct": 25.6
+      },
+      "b": {
+        "events": 97,
+        "total": 434,
+        "text": "97/434 (22.4%)",
+        "pct": 22.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.15,
+        "ci": [
+          0.92,
+          1.44
+        ],
+        "p": "Not reported",
+        "text": "RR 1.15 0.92–1.44"
+      },
+      "note": "All-cause ICU mortality",
+      "plot": {
+        "measure": "RR",
+        "value": 1.147,
+        "ci": [
+          0.904,
+          1.456
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital death",
+      "role": "secondary",
+      "a": {
+        "events": 132,
+        "total": 429,
+        "text": "132/429 (30.8%)",
+        "pct": 30.8
+      },
+      "b": {
+        "events": 122,
+        "total": 433,
+        "text": "122/433 (28.2%)",
+        "pct": 28.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.09,
+        "ci": [
+          0.9,
+          1.31
+        ],
+        "p": "Not reported",
+        "text": "RR 1.09 0.90–1.31"
+      },
+      "note": "All-cause in-hospital mortality",
+      "plot": {
+        "measure": "RR",
+        "value": 1.092,
+        "ci": [
+          0.888,
+          1.343
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death by 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 191,
+        "total": 417,
+        "text": "191/417 (45.8%)",
+        "pct": 45.8
+      },
+      "b": {
+        "events": 185,
+        "total": 426,
+        "text": "185/426 (43.4%)",
+        "pct": 43.4
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.14,
+        "ci": [
+          0.93,
+          1.39
+        ],
+        "p": "Not reported",
+        "text": "HR 1.14 0.93–1.39"
+      },
+      "note": "Time-to-event analysis",
+      "plot": {
+        "measure": "RR",
+        "value": 1.055,
+        "ci": [
+          0.907,
+          1.226
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days without organ dysfunction in ICU (to day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "17.0 (-1 to 25.0)"
+      },
+      "b": {
+        "text": "19.5 (-1 to 25.0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -2.43,
+        "ci": [
+          -7.23,
+          2.37
+        ],
+        "p": "Not reported",
+        "text": "Median diff -2.43 -7.23 to 2.37"
+      },
+      "note": "Higher values indicate more days alive and free of organ dysfunction",
+      "plot": null
+    },
+    {
+      "name": "Vasopressor-free days (to day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "22.0 (15.0 to 25.0)"
+      },
+      "b": {
+        "text": "23.0 (14.0 to 25.0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -0.55,
+        "ci": [
+          -2.44,
+          1.35
+        ],
+        "p": "Not reported",
+        "text": "Median diff -0.55 -2.44 to 1.35"
+      },
+      "note": "Median (IQR) reported",
+      "plot": null
+    },
+    {
+      "name": "Ventilator-free days (to day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "26.0 (7.0 to 28.0)"
+      },
+      "b": {
+        "text": "28.0 (9.0 to 28.0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -0.96,
+        "ci": [
+          -3.56,
+          1.64
+        ],
+        "p": "Not reported",
+        "text": "Median diff -0.96 -3.56 to 1.64"
+      },
+      "note": "Median (IQR) reported",
+      "plot": null
+    },
+    {
+      "name": "Stage 3 acute kidney injury",
+      "role": "secondary",
+      "a": {
+        "events": 162,
+        "total": 429,
+        "text": "162/429 (37.8%)",
+        "pct": 37.8
+      },
+      "b": {
+        "events": 164,
+        "total": 433,
+        "text": "164/433 (37.9%)",
+        "pct": 37.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.85,
+          1.19
+        ],
+        "p": "Not reported",
+        "text": "RR 1.00 0.85–1.19"
+      },
+      "note": "No difference in severe AKI rates",
+      "plot": {
+        "measure": "RR",
+        "value": 0.997,
+        "ci": [
+          0.84,
+          1.183
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "LOVIT is a rigorous, high-quality RCT providing definitive evidence that high-dose IV vitamin C does not improve outcomes in vasopressor-dependent ICU sepsis and carries potential harm.",
+    "internal_validity": "Internal validity is moderate-to-strong given double blinding, central randomisation, high protocol adherence, and balanced co-interventions.",
+    "external_validity": "External validity is good for adult ICU patients with vasopressor-dependent sepsis in similar health systems, but limited for non-ICU populations.",
+    "strengths": [
+      "Large, international, multicentre, double-blind placebo-controlled design",
+      "High protocol adherence and minimal open-label vitamin C contamination",
+      "Patient-centred primary outcome with follow-up extending to 6 months",
+      "Balanced baseline characteristics and co-intervention delivery"
+    ],
+    "limitations": [
+      "Post-randomisation exclusions of 8 ineligible patients",
+      "Composite primary outcome driven by mortality while secondary components showed smaller non-significant differences",
+      "Prespecified adjusted analysis attenuated the effect estimate (RR 1.15; 95% CI 0.90 to 1.47)",
+      "Baseline vitamin C levels measured in a subset only (324 vs 322; mean 20.6±70.6 vs 19.1±39.7 µmol/L) with no post-treatment levels reported"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "C-EASIE",
+        "relation": "Multicentre follow-up trial of early vitamin C in sepsis/septic shock that similarly showed no clinically important benefit."
+      }
+    ],
+    "unresolved": [
+      "Whether lower physiological dosing or prolonged tapered regimens avoid abrupt withdrawal effects without toxicity",
+      "Whether targeted therapy based on baseline plasma vitamin C levels would yield different outcomes"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=863 analyzed",
+      "Primary composite: 44.5% vs 38.5% (RR 1.21, p=0.01)",
+      "28-day mortality: 35.4% vs 31.6% (RR 1.17)",
+      "6-month mortality: 45.8% vs 43.4% (HR 1.14)"
+    ],
+    "takeaway": "Do not give high-dose IV vitamin C in septic shock; LOVIT showed increased 28-day death or persistent organ dysfunction without organ support benefit."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Critically ill patients with sepsis frequently have low circulating vitamin C levels due to increased consumption, reduced intake/absorption, and altered distribution. Vitamin C has antioxidant, endothelial-stabilising, and cofactor roles in catecholamine synthesis and immune function.\n\n**Gap.** Early small trials of vitamin C monotherapy or metabolic resuscitation produced heterogeneous signals for shock resolution and mortality, but were underpowered or relied on surrogate endpoints while off-label use grew.\n\n**Hypothesis.** A 96-hour course of high-dose IV vitamin C reduces death or persistent organ dysfunction at day 28 compared with placebo in ICU adults with sepsis requiring vasopressors."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, international, investigator-initiated, double-blind, placebo-controlled RCT.\n\n**Setting:** 35 ICUs in Canada, France, and New Zealand; enrolled November 2018 to July 2021.\n\n**Inclusion**\n- Adults (≥18 years) admitted to ICU for ≤24 hours\n- Suspected or confirmed infection as primary reason for ICU admission\n- Receiving vasopressor infusion at screening/randomisation\n\n**Exclusion**\n- Known allergy to vitamin C\n- Known G6PD deficiency\n- Pregnancy or breastfeeding\n- History of kidney stones within previous year\n- Limitations of life-sustaining treatment or expected death within 48 hours\n- Receipt of IV vitamin C during current hospitalisation (excluding parenteral nutrition)\n- Inability to obtain consent within local frameworks\n\n**Intervention:** Intravenous vitamin C (ascorbic acid) 50 mg/kg every 6 hours for up to 96 hours (maximum 16 doses), initiated as soon as feasible.\n\n**Comparison:** Matching placebo IV infusion every 6 hours for up to 96 hours plus usual sepsis care.\n\n**Blinding:** Double-blind (participants, clinicians, investigators, and outcome assessors); pharmacy-dispensed identical study preparations.\n\n**Sample size & power:** 770 patients needed to detect a 10% absolute reduction in primary outcome (50% to 40%) with 80% power at 2-sided alpha 0.05; planned 800; 872 randomised; primary ITT analysis.\n\n**Primary outcome:** Composite of death or persistent organ dysfunction at day 28 (defined as vasopressor requirement, invasive mechanical ventilation, or new renal-replacement therapy).\n\n**Secondary outcomes**\n- 28-day all-cause mortality\n- Persistent organ dysfunction at day 28\n- ICU mortality\n- In-hospital mortality\n- 6-month mortality\n- Days without organ dysfunction in ICU to day 28\n- Vasopressor-free days to day 28\n- Ventilator-free days to day 28\n- Stage 3 acute kidney injury\n- Adverse events and hypoglycemia\n\n**Follow-up:** Primary endpoint at day 28; survival and quality of life assessed to 6 months."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary composite outcome of death or persistent organ dysfunction at day 28 was significantly higher in the vitamin C group (44.5% vs 38.5%; RR 1.21; P=0.01).\n- The primary endpoint signal was driven predominantly by increased 28-day mortality (35.4% vs 31.6%; RR 1.17).\n- No improvements were observed in organ support-free days, ventilator-free days, vasopressor-free days, or 6-month survival."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Sex — Female | 72/151 | 62/173 | RR | 1.39 | 1.10–1.76 | Not reported |\n| Sex — Male | 119/278 | 104/260 | RR | 1.11 | 0.92–1.34 | Not reported |\n| Predicted risk — Quartile 1 (lowest risk) | 22/95 | 12/98 | RR | 2.05 | 1.08–3.90 | Not reported |\n| Predicted risk — Quartile 2 | 55/117 | 39/118 | RR | 1.49 | 1.09–2.03 | Not reported |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Hypoglycaemia: 26/429 (6.1%) in vitamin C vs 22/433 (5.1%) in placebo (RR 1.25; 95% CI 0.73 to 2.14), influenced by glucose meter point-of-care interference artefact.\n- Adjudicated serious adverse events: 1/429 (0.2%) in vitamin C vs 0/433 (0%) in placebo, due to one life-threatening anaphylaxis event in the vitamin C group.\n- Stage 3 acute kidney injury occurred in 162/429 (37.8%) vs 164/433 (37.9%) (RR 1.00; 95% CI 0.85 to 1.19)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with allocation concealment, stratified by trial site.\n- **Blinding / performance bias:** Double-blind using identical study preparations dispensed by pharmacy; low risk of co-intervention bias.\n- **Attrition / ITT vs per-protocol:** 872 randomised; 8 ineligible excluded post-randomisation; 1 deferred-consent participant retained for primary outcome only; 1 missing day 28 status.\n- **Protocol adherence / crossover:** 99.1% vs 98.6% received ≥1 infusion; median 16 doses (IQR 14-16) both groups; open-label exposure 0.2% in both arms.\n- **Baseline balance:** Well balanced: age 65±14 vs 67±14; APACHE II 24±7 vs 24±7; SOFA 12±3 vs 12±3; invasive vent 48.7% vs 49.2%; corticosteroids 65.5% vs 60.7%; thiamine 26.1% vs 24.5%.\n\n**Verdict:** Internal validity is moderate-to-strong given double blinding, central randomisation, high protocol adherence, and balanced co-interventions."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical ICU septic shock population (older, high APACHE II/SOFA, ~50% ventilated); mostly enrolled in Canadian ICUs with contributions from France and New Zealand.\n- **Applicability / setting:** Directly applies to adult ICU patients with vasopressor-dependent sepsis in high-income settings; does not inform non-ICU sepsis, pediatrics, or alternative dosing schedules.\n\n**Verdict:** External validity is good for adult ICU patients with vasopressor-dependent sepsis in similar health systems, but limited for non-ICU populations."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, international, multicentre, double-blind placebo-controlled design\n- High protocol adherence and minimal open-label vitamin C contamination\n- Patient-centred primary outcome with follow-up extending to 6 months\n- Balanced baseline characteristics and co-intervention delivery\n\n**Limitations**\n- Post-randomisation exclusions of 8 ineligible patients\n- Composite primary outcome driven by mortality while secondary components showed smaller non-significant differences\n- Prespecified adjusted analysis attenuated the effect estimate (RR 1.15; 95% CI 0.90 to 1.47)\n- Baseline vitamin C levels measured in a subset only (324 vs 322; mean 20.6±70.6 vs 19.1±39.7 µmol/L) with no post-treatment levels reported"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In adults with sepsis receiving vasopressors in the ICU, those who received intravenous vitamin C had a higher risk of death or persistent organ dysfunction at 28 days than those who received placebo."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Biological mechanism of harm vs pro-oxidant risk:** Critiques highlighted that high-dose vitamin C acts pharmacologically rather than nutritionally, with potential pro-oxidant chemistry in specific microenvironments.\n- **Discontinuation and rebound hypothesis:** A secondary analysis hypothesized that abrupt cessation after 96 hours might cause rebound withdrawal harm, though this remains unverified by PK data.\n- **Frequentist vs Bayesian interpretations:** Bayesian reanalyses showed sensitivity to prior beliefs, but editorial consensus maintained that Bayesian models should not override robust frequentist harm signals.\n- **Guideline updates:** LOVIT catalyzed rapid recommendation guidelines and Japanese guideline updates to advise against routine IV vitamin C in sepsis."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Whether lower physiological dosing or prolonged tapered regimens avoid abrupt withdrawal effects without toxicity\n- Whether targeted therapy based on baseline plasma vitamin C levels would yield different outcomes"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.n",
+        "condensed": 863,
+        "esbicm": 800
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "35704292",
+    "note": "Numbers checked against the PubMed abstract; control-arm denominators corrected to 434 and the result re-labelled harm (primary composite RR 1.21, 1.04–1.40, P=0.01)."
+  },
+  "status": "verified"
+}

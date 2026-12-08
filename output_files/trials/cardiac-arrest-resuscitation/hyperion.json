@@ -1,0 +1,495 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "hyperion",
+  "acronym": "HYPERION",
+  "title": "Targeted Temperature Management for Cardiac Arrest with Nonshockable Rhythm",
+  "year": 2019,
+  "citation": {
+    "text": "Lascarrou JB, Merdji H, Le Gouge A, et al. Targeted Temperature Management for Cardiac Arrest with Nonshockable Rhythm. N Engl J Med. 2019;381(24):2327-2337",
+    "journal": "N Engl J Med",
+    "first_author": "Jean-Baptiste Lascarrou, M.D.",
+    "doi": "10.1056/nejmoa1906661",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Targeted Temperature Management",
+    "tags": [
+      "hypothermia",
+      "targeted temperature management",
+      "cardiac arrest",
+      "non-shockable rhythm",
+      "CPC",
+      "neurological outcome"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Cardiac Arrest & Post-Resuscitation Care",
+        "General"
+      ],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "hyperion",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/HYPERION"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, blinded outcome assessment, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 584,
+    "evidence_level": "High-quality RCT",
+    "setting": "25 ICUs in France, enrolling both in-hospital and out-of-hospital cardiac arrests",
+    "follow_up": "90 days"
+  },
+  "pico": {
+    "population": "Comatose adults (GCS ≤8) resuscitated from in-hospital or out-of-hospital cardiac arrest with a non-shockable rhythm (asystole/PEA), no-flow ≤10 min, low-flow ≤60 min, time to screening ≤300 min, excluding severe haemodynamic instability (norepinephrine >1 µg/kg/min or epinephrine >1 µg/kg/min)",
+    "intervention": "Targeted hypothermia: core temperature 33°C (range 32.5–33.5°C) for 24 hours, followed by controlled rewarming and active normothermia (36.5–37.5°C) up to 48 hours; cooling devices (surface or intravascular) with continuous core monitoring; anti-shivering allowed, sedation recommended first 12 hours",
+    "comparison": "Active targeted normothermia at 37°C (range 36.5–37.5°C) for 48 hours with fever prevention",
+    "outcome": "Favourable neurological outcome (Cerebral Performance Category 1–2) at 90 days"
+  },
+  "pico_question": "In comatose adult patients after cardiac arrest with a nonshockable initial rhythm (Population), does moderate therapeutic hypothermia (33°C) (Intervention) compared to targeted normothermia (37°C) (Comparison) improve functional outcome at 90 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hypothermia 33°C",
+      "detail": "Targeted hypothermia: core temperature 33°C (range 32.5–33.5°C) for 24 hours, followed by controlled rewarming and active normothermia (36.5–37.5°C) up to 48 hours; cooling devices (surface or intravascular) with continuous core monitoring; anti-shivering allowed, sedation recommended first 12 hours",
+      "n": 284
+    },
+    {
+      "id": "b",
+      "label": "Normothermia",
+      "detail": "Active targeted normothermia at 37°C (range 36.5–37.5°C) for 48 hours with fever prevention",
+      "n": 297
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "In comatose adults after non-shockable cardiac arrest, targeted hypothermia at 33°C for 24 hours improved favourable neurological outcome at 90 days compared to targeted normothermia (37°C), but did not reduce mortality.",
+    "bottom_line": "For selected comatose survivors of non‑shockable cardiac arrest, 33°C hypothermia may improve neurological outcomes over active normothermia, but overall mortality remains extremely high, and the practice is not universally recommended; meticulous fever prevention is a more broadly accepted standard.",
+    "applies_to": "Comatose adults after resuscitation from non‑shockable rhythm (both in‑hospital and out‑of‑hospital) with short no‑flow (<10 min) and low‑flow (<60 min) times, treated in ICUs with temperature management capability.",
+    "does_not_mean": [
+      "HYPERION does not support routine deep hypothermia for all cardiac arrest patients, nor does it demonstrate that cooling reduces mortality."
+    ],
+    "caveats": [
+      "Requires rigorous temperature control and monitoring",
+      "Risk of increased infection and early discontinuation",
+      "Need for structured neuroprognostication to avoid self‑fulfilling withdrawal patterns",
+      "Benefit appears limited to neurological outcome; no survival advantage"
+    ],
+    "takeaway": "33°C hypothermia for 24 hours after non‑shockable cardiac arrest improved neurological outcome without reducing mortality; current standard is fever prevention, not routine deep hypothermia.",
+    "authors_conclusion": "Moderate hypothermia at 33°C improved neurological outcome in non‑shockable cardiac arrest, but the benefit was small and mortality unchanged; in the context of later trials, emphasis has shifted to fever prevention and structured post‑arrest care over routine deep hypothermia."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: Favourable neurological outcome (CPC 1–2) at day 90",
+      "role": "primary",
+      "a": {
+        "events": 29,
+        "total": 284,
+        "text": "29/284 (10.2%)",
+        "pct": 10.2
+      },
+      "b": {
+        "events": 17,
+        "total": 297,
+        "text": "17/297 (5.7%)",
+        "pct": 5.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.5,
+        "ci": [
+          0.1,
+          8.9
+        ],
+        "p": "0.04",
+        "text": "ARD 4.5% 0.1 to 8.9"
+      },
+      "note": "Blinded assessment; missing day‑90 status imputed as dead per prespecified plan",
+      "plot": {
+        "measure": "RR",
+        "value": 1.784,
+        "ci": [
+          1.003,
+          3.174
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death by day 90",
+      "role": "secondary",
+      "a": {
+        "events": 231,
+        "total": 284,
+        "text": "231/284 (81.3%)",
+        "pct": 81.3
+      },
+      "b": {
+        "events": 247,
+        "total": 297,
+        "text": "247/297 (83.2%)",
+        "pct": 83.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.9,
+        "ci": [
+          -8.0,
+          4.4
+        ],
+        "p": "not reported",
+        "text": "ARD −1.9% −8.0 to 4.4"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.978,
+        "ci": [
+          0.907,
+          1.055
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death in ICU (time‑to‑event)",
+      "role": "secondary",
+      "a": {
+        "events": 228,
+        "total": 284,
+        "text": "228/284 (80.3%)",
+        "pct": 80.3
+      },
+      "b": {
+        "events": 239,
+        "total": 297,
+        "text": "239/297 (80.5%)",
+        "pct": 80.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.93,
+        "ci": [
+          0.78,
+          1.1
+        ],
+        "p": "not reported",
+        "text": "HR 0.93 0.78 to 1.10"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.998,
+        "ci": [
+          0.921,
+          1.081
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital discharge (time‑to‑event)",
+      "role": "secondary",
+      "a": {
+        "events": 56,
+        "total": 284,
+        "text": "56/284 (19.7%)",
+        "pct": 19.7
+      },
+      "b": {
+        "events": 50,
+        "total": 297,
+        "text": "50/297 (16.8%)",
+        "pct": 16.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.19,
+        "ci": [
+          0.81,
+          1.74
+        ],
+        "p": "not reported",
+        "text": "HR 1.19 0.81 to 1.74"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.171,
+        "ci": [
+          0.83,
+          1.654
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Vasopressor requirement (days 0–7)",
+      "role": "secondary",
+      "a": {
+        "events": 233,
+        "total": 284,
+        "text": "233/284 (82.0%)",
+        "pct": 82.0
+      },
+      "b": {
+        "events": 241,
+        "total": 297,
+        "text": "241/297 (81.1%)",
+        "pct": 81.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.01,
+        "ci": [
+          0.92,
+          1.11
+        ],
+        "p": "0.81",
+        "text": "HR 1.01 0.92 to 1.11"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.011,
+        "ci": [
+          0.936,
+          1.092
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe cardiac arrhythmia (days 0–7)",
+      "role": "safety",
+      "a": {
+        "events": 35,
+        "total": 284,
+        "text": "35/284 (12.3%)",
+        "pct": 12.3
+      },
+      "b": {
+        "events": 31,
+        "total": 297,
+        "text": "31/297 (10.4%)",
+        "pct": 10.4
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.19,
+        "ci": [
+          0.74,
+          1.91
+        ],
+        "p": "0.48",
+        "text": "HR 1.19 0.74 to 1.91"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.181,
+        "ci": [
+          0.749,
+          1.861
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator‑associated pneumonia (days 0–28)",
+      "role": "secondary",
+      "a": {
+        "events": 44,
+        "total": 284,
+        "text": "44/284 (15.5%)",
+        "pct": 15.5
+      },
+      "b": {
+        "events": 35,
+        "total": 297,
+        "text": "35/297 (11.8%)",
+        "pct": 11.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.34,
+        "ci": [
+          0.86,
+          2.01
+        ],
+        "p": "0.19",
+        "text": "HR 1.34 0.86 to 2.01"
+      },
+      "note": "Numerically higher with hypothermia; not statistically significant",
+      "plot": {
+        "measure": "RR",
+        "value": 1.315,
+        "ci": [
+          0.87,
+          1.987
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mechanical ventilation duration, median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "4.5 (2.0–7.0) days"
+      },
+      "b": {
+        "text": "4.0 (2.0–7.0) days"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "not reported",
+        "text": "none none none"
+      },
+      "note": "Descriptive; no between‑group effect reported",
+      "plot": null
+    },
+    {
+      "name": "ICU length of stay, median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "4.0 (2.0–9.0) days"
+      },
+      "b": {
+        "text": "4.0 (2.0–10.0) days"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "not reported",
+        "text": "none none none"
+      },
+      "note": "Descriptive; limited by high early mortality",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well‑designed RCT that demonstrates a small, statistically borderline improvement in favourable neurological outcome with 33°C hypothermia vs active normothermia, but no mortality benefit; open‑label care, high WLST rates, and wide confidence intervals reduce confidence in the effect size.",
+    "internal_validity": "Overall internal validity is moderate: randomisation and blinded outcome assessment strengthen causal inference, but open‑label care, high WLST prevalence, late randomisation, and a fragile primary effect limit confidence in the magnitude and reproducibility of benefit.",
+    "external_validity": "Generalisability is moderate: the enrolled cohort reflects many real‑world non‑shockable arrests, but strict inclusion criteria and system‑of‑care dependencies limit transfer to settings with longer downtimes or fewer temperature‑management resources.",
+    "strengths": [
+      "Pragmatic multicentre design in a historically under‑tested population",
+      "Explicit focus on non‑shockable rhythm (asystole/PEA)",
+      "Robust temperature separation achieved (core temperature curves well separated)",
+      "Blinded day‑90 neurological outcome assessment by a psychologist",
+      "Prespecified interim monitoring and alpha adjustment"
+    ],
+    "limitations": [
+      "Open‑label delivery with potential for co‑intervention and prognostication bias",
+      "Borderline primary effect with small number of favourable outcomes (29 vs 17) and CI close to null",
+      "Late randomisation relative to arrest (median ~226 min), potentially missing early reperfusion injury",
+      "High prevalence of withdrawal of life‑sustaining therapy (93% of deaths) with slightly earlier WLST in normothermia",
+      "Mortality unchanged and absolute benefit small; pneumonia numerically higher under hypothermia"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "TTM2",
+        "relation": "TTM2, a large trial of hypothermia vs normothermia after out‑of‑hospital cardiac arrest (predominantly shockable rhythms), found no benefit of hypothermia and higher arrhythmia risk, influencing the interpretation of HYPERION’s findings and shifting guidelines away from routine deep cooling.",
+        "id": "ttm2"
+      }
+    ],
+    "unresolved": [
+      "Does the neurological benefit of 33°C hypothermia persist in an era of active fever prevention and improved post‑arrest care?",
+      "Is there a subset of patients with non‑shockable rhythms (e.g., asphyxial arrest, early randomisation) who could derive clinically meaningful benefit?",
+      "How do WLST practices interact with temperature management to influence reported neurological outcomes?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=584 randomised",
+      "CPC 1–2 at 90 days: 10.2% vs 5.7% (ARD 4.5%, 95% CI 0.1–8.9, p=0.04)",
+      "Mortality at 90 days: ~82% both groups",
+      "Temperature separation achieved: mean 12–24h 33.5°C vs 37.0°C"
+    ],
+    "takeaway": "33°C hypothermia for 24 hours after non‑shockable cardiac arrest improved neurological outcome without reducing mortality; current standard is fever prevention, not routine deep hypothermia."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Non-shockable rhythms (asystole, PEA) constitute a large proportion of cardiac arrests and are associated with very poor neurological outcomes despite ROSC. Earlier hypothermia evidence was largely derived from shockable out-of-hospital cardiac arrest cohorts; evidence in non-shockable rhythms, non-cardiac aetiologies, and in-hospital arrest was limited and conflicting.\n\n**Gap.** Unclear whether moderate therapeutic hypothermia (33°C) improves outcomes beyond active normothermia/fever prevention in this high-mortality subgroup.\n\n**Hypothesis.** In comatose adults after non-shockable cardiac arrest, targeted hypothermia at 33°C for 24 hours would improve favourable neurological outcome at 90 days compared with targeted normothermia at 37°C."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, pragmatic, multicentre, open-label, randomised, controlled superiority trial with blinded outcome assessment\n\n**Setting:** 25 ICUs in France, enrolling both in-hospital and out-of-hospital cardiac arrests\n\n**Inclusion**\n- Adults ≥18 years\n- Coma (GCS ≤8) after return of spontaneous circulation\n- Non-shockable rhythm (asystole, PEA, or unknown/not shocked)\n- No-flow time ≤10 minutes\n- Low-flow time ≤60 minutes\n- Time from cardiac arrest to screening ≤300 minutes\n\n**Exclusion**\n- Moribund condition\n- Child–Pugh class C cirrhosis\n- Pregnancy/breast-feeding\n- High risk of bleeding\n- Lack of health insurance/guardianship constraints\n- Severe haemodynamic instability (norepinephrine >1 µg/kg/min or epinephrine >1 µg/kg/min)\n- Prior inclusion in another cardiac-arrest RCT\n- Logistical constraints\n\n**Intervention:** Targeted hypothermia: core temperature 33°C (range 32.5–33.5°C) for 24 hours after randomisation, then controlled rewarming and active normothermia (36.5–37.5°C) through 48 hours; cooling via surface or intravascular devices with continuous core monitoring; anti-shivering allowed, sedation recommended for first 12 hours.\n\n**Comparison:** Targeted normothermia: core temperature 37°C (range 36.5–37.5°C) actively maintained for 48 hours with fever prevention.\n\n**Blinding:** Open-label to treating clinicians; day‑90 neurological outcome assessed by a blinded psychologist.\n\n**Sample size & power:** 584 patients required to detect a 9% absolute increase in favourable neurological outcome (from 14% to 23%) with 80% power, two‑sided alpha 0.05; interim analyses used Peto–Haybittle boundary (P<0.001) and final alpha adjusted to 0.049.\n\n**Primary outcome:** Favourable neurological outcome (CPC 1–2) at 90 days\n\n**Secondary outcomes**\n- Death by day 90\n- Death in ICU (time‑to‑event)\n- Survival to hospital discharge (time‑to‑event)\n- Vasopressor requirement (days 0–7)\n- Severe cardiac arrhythmia (days 0–7)\n- Ventilator‑associated pneumonia (days 0–28)\n- Mechanical ventilation duration\n- ICU length of stay\n\n**Follow-up:** 90 days"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 33°C hypothermia increased favourable neurological outcome at 90 days: 10.2% vs 5.7% (absolute difference 4.5%, 95% CI 0.1–8.9, P=0.04).\n- Mortality was extremely high and similar between groups (81.3% vs 83.2% by day 90).\n- Temperature separation was achieved (mean 12–24h core temperature 33.5 ± 1.1°C vs 37.0 ± 0.7°C).\n- No significant differences in safety outcomes; ventilator‑associated pneumonia numerically higher with hypothermia (15.5% vs 11.8%, HR 1.34, 95% CI 0.86–2.01)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Ventilator‑associated pneumonia (days 0–28): 15.5% hypothermia vs 11.8% normothermia, HR 1.34 (95% CI 0.86–2.01, P=0.19); not statistically significant.\n- Severe cardiac arrhythmia (days 0–7): 12.3% vs 10.4%, HR 1.19 (95% CI 0.74–1.91, P=0.48).\n- Vasopressor requirement (days 0–7): 82.0% vs 81.1%, HR 1.01 (95% CI 0.92–1.11, P=0.81).\n- Early discontinuation of temperature management: 12.7% hypothermia vs 3.0% normothermia; reasons included haemodynamic instability and other adverse events.\n- No statistically significant differences in other serious adverse events reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised, web‑based randomisation with concealment; stratified by centre and location of arrest (in‑ vs out‑of‑hospital); baseline characteristics well balanced (median age 67 years; male 65.1% vs 63.3%; circulatory shock 56.0% vs 60.6%).\n- **Blinding / performance bias:** Open‑label intervention; treating teams unblinded. Primary outcome assessed by a blinded psychologist, reducing detection bias but not eliminating potential for confounding from differential co‑interventions.\n- **Attrition / ITT vs per‑protocol:** Modified ITT: 3 post‑randomisation withdrawals excluded (581/584 analysed). Only 1 patient lost to follow‑up in hypothermia and 2 in normothermia; missing day‑90 status imputed as death per prespecified plan.\n- **Protocol adherence / crossover:** All patients received assigned intervention. Early discontinuation of temperature management more common in hypothermia (12.7%) vs normothermia (3.0%). Temperature separation was adequate (mean 12–24h core temperature 33.5 ± 1.1°C vs 37.0 ± 0.7°C).\n- **Baseline balance:** Balanced across key prognostic factors (age, sex, shock, arrest location). Late randomisation relative to arrest (median ~226 min) and high prevalence of asphyxial aetiology (~55%).\n- **Statistical fragility:** Primary outcome statistically significant but with small number of events (29 vs 17); confidence interval close to null (0.1–8.9); high WLST prevalence (93% of deaths) and slightly earlier WLST in normothermia (median 5 vs 4 days) introduce potential for self‑fulfilling prognostication bias.\n\n**Verdict:** Overall internal validity is moderate: randomisation and blinded outcome assessment strengthen causal inference, but open‑label care, high WLST prevalence, late randomisation, and a fragile primary effect limit confidence in the magnitude and reproducibility of benefit."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Includes both in‑hospital and out‑of‑hospital non‑shockable arrests; high proportion of non‑cardiac/asphyxial causes (~55%), more representative than earlier hypothermia trials. Stringent no‑flow/low‑flow limits and exclusion of severe haemodynamic instability exclude the sickest patients.\n- **Applicability / setting:** Requires ICU‑based temperature management capability and structured post‑cardiac arrest care. Results generalise best to systems with high bystander CPR rates and protocolised neuroprognostication; applicability limited in resource‑limited settings or prolonged low‑flow contexts.\n\n**Verdict:** Generalisability is moderate: the enrolled cohort reflects many real‑world non‑shockable arrests, but strict inclusion criteria and system‑of‑care dependencies limit transfer to settings with longer downtimes or fewer temperature‑management resources."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre design in a historically under‑tested population\n- Explicit focus on non‑shockable rhythm (asystole/PEA)\n- Robust temperature separation achieved (core temperature curves well separated)\n- Blinded day‑90 neurological outcome assessment by a psychologist\n- Prespecified interim monitoring and alpha adjustment\n\n**Limitations**\n- Open‑label delivery with potential for co‑intervention and prognostication bias\n- Borderline primary effect with small number of favourable outcomes (29 vs 17) and CI close to null\n- Late randomisation relative to arrest (median ~226 min), potentially missing early reperfusion injury\n- High prevalence of withdrawal of life‑sustaining therapy (93% of deaths) with slightly earlier WLST in normothermia\n- Mortality unchanged and absolute benefit small; pneumonia numerically higher under hypothermia"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Moderate hypothermia at 33°C improved neurological outcome in non‑shockable cardiac arrest, but the benefit was small and mortality unchanged; in the context of later trials, emphasis has shifted to fever prevention and structured post‑arrest care over routine deep hypothermia."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Borderline statistical signal with low event counts:** Absolute risk difference for CPC 1–2 was 4.5% (95% CI 0.1–8.9, P=0.04); small number of favourable outcomes increases fragility and susceptibility to minor biases or misclassification.\n- **Open‑label care and WLST interplay:** Unblinded temperature assignment may influence prognostication and WLST decisions, potentially biasing neurological outcomes despite blinded assessment.\n- **Reconciliation with later normothermia‑era evidence:** TTM2 (predominantly shockable OHCA) found no benefit of hypothermia vs normothermia with fever prevention and higher arrhythmia risk, shifting the evidentiary centre of gravity away from routine 33°C cooling.\n- **Meta‑analytic synthesis:** Individual patient data meta‑analyses of modern temperature‑control trials support fever prevention and question routine hypothermia across arrest subtypes, with no consistent improvement in patient‑centred outcomes.\n- **Guideline evolution:** Post‑cardiac arrest guidelines now emphasise active fever prevention and careful temperature control rather than mandatory deep hypothermia for all patients."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does the neurological benefit of 33°C hypothermia persist in an era of active fever prevention and improved post‑arrest care?\n- Is there a subset of patients with non‑shockable rhythms (e.g., asphyxial arrest, early randomisation) who could derive clinically meaningful benefit?\n- How do WLST practices interact with temperature management to influence reported neurological outcomes?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "31577396",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

@@ -1,0 +1,521 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "vasst",
+  "acronym": "VASST",
+  "title": "Vasopressin versus Norepinephrine Infusion in Patients with Septic Shock",
+  "year": 2008,
+  "citation": {
+    "text": "Russell JA, Walley KR, Singer J, Gordon AC, Hebert PC, Cooper DJ, et al.; VASST Investigators. Vasopressin versus norepinephrine infusion in patients with septic shock. N Engl J Med. 2008;358(9):877-887.",
+    "journal": "N Engl J Med",
+    "first_author": "James A. Russell, M.D.",
+    "doi": "10.1056/nejmoa067373",
+    "registration": "",
+    "funding": "Canadian Institutes of Health Research."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Vasopressors — Vasopressin & Norepinephrine",
+    "tags": [
+      "vasopressin",
+      "norepinephrine",
+      "septic shock",
+      "vasopressors",
+      "mortality"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Vasopressors"
+      ],
+      "condensed": [
+        "Circulatory",
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "vasst",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/VAAST",
+      "Sepsis/VASST"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, double-dummy, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "double-blind"
+    ],
+    "n": 778,
+    "evidence_level": "High-quality RCT",
+    "setting": "27 ICUs across 3 countries; enrolment from 2001–2006.",
+    "follow_up": "28 days (primary), 90 days (secondary)"
+  },
+  "pico": {
+    "population": "Adult ICU patients with septic shock requiring ongoing norepinephrine ≥5 µg/min (or equivalent) for at least 6 hours",
+    "intervention": "Blinded vasopressin infusion 0.01–0.03 U/min",
+    "comparison": "Blinded norepinephrine infusion 5–15 µg/min",
+    "outcome": "All-cause mortality at 28 days"
+  },
+  "pico_question": "In adult patients with septic shock requiring norepinephrine (Population), does the addition of low-dose vasopressin (Intervention) compared to continuing norepinephrine titration (Comparison) reduce 28-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Vasopressin",
+      "detail": "Blinded vasopressin infusion 0.01–0.03 U/min",
+      "n": 396
+    },
+    {
+      "id": "b",
+      "label": "Norepinephrine",
+      "detail": "Blinded norepinephrine infusion 5–15 µg/min",
+      "n": 382
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Low-dose vasopressin did not significantly reduce 28-day mortality vs norepinephrine in septic shock overall, but suggested benefit in less severe shock strata.",
+    "bottom_line": "Norepinephrine remains the first‑line vasopressor; vasopressin can be considered as an adjunct (particularly in less severe shock) to reduce norepinephrine dose, with close monitoring for ischaemic complications.",
+    "applies_to": "Adult ICU patients with septic shock already on norepinephrine ≥5 µg/min, without contraindications (ACS, severe heart failure, mesenteric ischaemia).",
+    "does_not_mean": [
+      "Vasopressin is not superior to norepinephrine for improving mortality; the positive signal in less severe shock is not confirmatory."
+    ],
+    "caveats": [
+      "Dose capped at 0.03 U/min; higher doses untested for mortality benefit.",
+      "Absolute risk of digital ischaemia remains low but increased (2.0% vs 0.5%).",
+      "Interaction with corticosteroids suggests synergy; further study needed."
+    ],
+    "takeaway": "Vasopressin is not superior to norepinephrine for survival in septic shock overall, but may benefit less severely ill patients as a norepinephrine‑sparing adjunct.",
+    "authors_conclusion": "Low‑dose vasopressin did not significantly reduce 28‑day mortality compared with norepinephrine in the overall septic shock cohort, but the trial provides important safety data and hypothesis‑generating signals in less severe shock."
+  },
+  "outcomes": [
+    {
+      "name": "28‑day mortality (randomised‑and‑infused)",
+      "role": "primary",
+      "a": {
+        "events": 140,
+        "total": 396,
+        "text": "140/396 (35.4%)",
+        "pct": 35.4
+      },
+      "b": {
+        "events": 150,
+        "total": 382,
+        "text": "150/382 (39.3%)",
+        "pct": 39.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.9,
+        "ci": [
+          0.75,
+          1.08
+        ],
+        "p": "0.26",
+        "text": "RR 0.90 0.75–1.08"
+      },
+      "note": "ARR 3.9% (95% CI −2.9 to 10.7); Adjusted OR 0.88 (0.62–1.26; P=0.48)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.9,
+        "ci": [
+          0.75,
+          1.081
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "90‑day mortality (randomised‑and‑infused)",
+      "role": "secondary",
+      "a": {
+        "events": 172,
+        "total": 392,
+        "text": "172/392 (43.9%)",
+        "pct": 43.9
+      },
+      "b": {
+        "events": 188,
+        "total": 379,
+        "text": "188/379 (49.6%)",
+        "pct": 49.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.88,
+        "ci": [
+          0.76,
+          1.03
+        ],
+        "p": "0.11",
+        "text": "RR 0.88 0.76–1.03"
+      },
+      "note": "ARR 5.7% (95% CI −1.3 to 12.8); Adjusted OR 0.81 (0.57–1.16; P=0.26)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.885,
+        "ci": [
+          0.761,
+          1.029
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28‑day mortality (all randomised)",
+      "role": "secondary",
+      "a": {
+        "events": 144,
+        "total": 405,
+        "text": "144/405 (35.6%)",
+        "pct": 35.6
+      },
+      "b": {
+        "events": 154,
+        "total": 395,
+        "text": "154/395 (39.0%)",
+        "pct": 39.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.91,
+        "ci": [
+          0.76,
+          1.09
+        ],
+        "p": "0.33",
+        "text": "RR 0.91 0.76–1.09"
+      },
+      "note": "ARR 3.4% (95% CI −3.4 to 10.2); adjusted analysis not reported",
+      "plot": {
+        "measure": "RR",
+        "value": 0.912,
+        "ci": [
+          0.762,
+          1.092
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "90‑day mortality (all randomised)",
+      "role": "secondary",
+      "a": {
+        "events": 179,
+        "total": 405,
+        "text": "179/405 (44.2%)",
+        "pct": 44.2
+      },
+      "b": {
+        "events": 195,
+        "total": 394,
+        "text": "195/394 (49.5%)",
+        "pct": 49.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.89,
+        "ci": [
+          0.77,
+          1.04
+        ],
+        "p": "0.15",
+        "text": "RR 0.89 0.77–1.04"
+      },
+      "note": "ARR 5.4% (95% CI −2.0 to 12.7); adjusted analysis not reported",
+      "plot": {
+        "measure": "RR",
+        "value": 0.893,
+        "ci": [
+          0.77,
+          1.036
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28‑day mortality (less severe shock stratum)",
+      "role": "secondary",
+      "a": {
+        "events": 52,
+        "total": 196,
+        "text": "52/196 (26.5%)",
+        "pct": 26.5
+      },
+      "b": {
+        "events": 65,
+        "total": 182,
+        "text": "65/182 (35.7%)",
+        "pct": 35.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.74,
+        "ci": [
+          0.55,
+          1.01
+        ],
+        "p": "0.05",
+        "text": "RR 0.74 0.55–1.01"
+      },
+      "note": "ARR 9.2% (95% CI −0.1 to 18.5)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.743,
+        "ci": [
+          0.548,
+          1.007
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "90‑day mortality (less severe shock stratum)",
+      "role": "secondary",
+      "a": {
+        "events": 69,
+        "total": 193,
+        "text": "69/193 (35.8%)",
+        "pct": 35.8
+      },
+      "b": {
+        "events": 83,
+        "total": 180,
+        "text": "83/180 (46.1%)",
+        "pct": 46.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.78,
+        "ci": [
+          0.61,
+          0.99
+        ],
+        "p": "0.04",
+        "text": "RR 0.78 0.61–0.99"
+      },
+      "note": "ARR 10.4% (95% CI 0.4 to 20.4)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.775,
+        "ci": [
+          0.606,
+          0.992
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events (≥1)",
+      "role": "safety",
+      "a": {
+        "events": 41,
+        "total": 396,
+        "text": "41/396 (10.3%)",
+        "pct": 10.4
+      },
+      "b": {
+        "events": 40,
+        "total": 382,
+        "text": "40/382 (10.5%)",
+        "pct": 10.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "1.00",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.989,
+        "ci": [
+          0.655,
+          1.493
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Digital ischaemia (serious)",
+      "role": "safety",
+      "a": {
+        "events": 8,
+        "total": 396,
+        "text": "8/396 (2.0%)",
+        "pct": 2.0
+      },
+      "b": {
+        "events": 2,
+        "total": 382,
+        "text": "2/382 (0.5%)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.11",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 3.859,
+        "ci": [
+          0.825,
+          18.055
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hyponatraemia (serious)",
+      "role": "safety",
+      "a": {
+        "events": 5,
+        "total": 396,
+        "text": "5/396 (1.3%)",
+        "pct": 1.3
+      },
+      "b": {
+        "events": 0,
+        "total": 382,
+        "text": "0/382 (0.0%)",
+        "pct": 0.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.06",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well‑conducted trial with strong internal validity; the overall neutral primary outcome and the analytic reliance on the infusible cohort limit definitive conclusions, though signals in less severe shock and corticosteroid interaction are hypothesis‑generating.",
+    "internal_validity": "Strong internal validity due to robust allocation concealment, double blinding, and objective primary outcome; the primary analysis excluding non‑infused patients is a minor limitation.",
+    "external_validity": "Good external validity for adult ICU septic shock requiring vasopressors, but limited in populations with contraindications to vasopressin and in low‑resource environments.",
+    "strengths": [
+      "Large, multicentre, double‑blind RCT.",
+      "Prespecified, clinically relevant primary outcome.",
+      "Stratified randomisation by centre and shock severity.",
+      "Detailed reporting of organ dysfunction‑free days and serious adverse events."
+    ],
+    "limitations": [
+      "Primary analysis based on randomised‑and‑infused cohort, not full ITT.",
+      "Significant screening‑to‑enrolment attrition (details not provided).",
+      "Vasopressin dose limited to 0.03 U/min, not testing higher rescue doses.",
+      "Conducted in 2001–2006; background sepsis care may have evolved."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "VANISH",
+        "relation": "Factorial RCT (early vasopressin vs norepinephrine; hydrocortisone vs placebo) that found no reduction in kidney failure‑free days, reinforcing VASST’s conclusion that vasopressin does not provide universal mortality benefit.",
+        "id": "vanish"
+      },
+      {
+        "name": "Vasopressin/terlipressin meta‑analysis",
+        "relation": "Individual patient data synthesis that contextualises VASST, showing catecholamine‑sparing effects without an overall survival advantage."
+      }
+    ],
+    "unresolved": [
+      "Would earlier initiation of vasopressin (<6 h) improve outcomes?",
+      "What is the optimal vasopressin dose (>0.03 U/min) for mortality benefit?",
+      "Which patient phenotypes (based on shock severity, corticosteroid use, organ dysfunction patterns) derive the most benefit?",
+      "Does vasopressin reduce need for renal replacement therapy? (Not demonstrated in VASST, but explored in other trials.)",
+      "What are the long‑term functional outcomes beyond 90 days?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=778 (primary analysis; 802 randomised)",
+      "28‑day mortality: 35.4% vs 39.3%, RR 0.90 (95% CI 0.75–1.08, P=0.26)",
+      "90‑day mortality in less severe shock: 35.8% vs 46.1%, RR 0.78 (95% CI 0.61–0.99, P=0.04)",
+      "Serious adverse events: 10.3% vs 10.5%"
+    ],
+    "takeaway": "Vasopressin is not superior to norepinephrine for survival in septic shock overall, but may benefit less severely ill patients as a norepinephrine‑sparing adjunct."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Septic shock is characterised by vasoplegia and impaired vascular responsiveness, commonly treated with catecholamine vasopressors (particularly norepinephrine).\n\n**Gap.** Whether low-dose vasopressin (a non-catecholamine vasopressor) would reduce all-cause mortality compared with norepinephrine when used as a blinded study vasopressor in established septic shock.\n\n**Hypothesis.** Low-dose vasopressin would reduce all-cause mortality compared with norepinephrine in septic shock."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double-blind, parallel-group controlled trial (27 centres across Canada, Australia, USA).\n\n**Setting:** 27 ICUs across 3 countries; enrolment from 2001–2006.\n\n**Inclusion**\n- Adults with septic shock requiring ongoing norepinephrine ≥5 µg/min (or equivalent) for at least 6 hours, with a fast‑track option for higher‑dose requirements.\n- Enrolled within 24 hours of meeting eligibility criteria.\n\n**Exclusion**\n- Acute coronary syndromes (including STEMI)\n- NYHA class III/IV heart failure\n- Mesenteric ischaemia\n- Raynaud's phenomenon\n- Pregnancy\n- Previous vasopressin infusion during current admission\n- >24 hours elapsed since meeting eligibility criteria\n\n**Intervention:** Blinded vasopressin infusion 0.01–0.03 U/min, delivered at a constant rate of 15 mL/h. Open‑label vasopressors (excluding vasopressin) titrated to MAP 65–75 mmHg. Weaning: open‑label vasopressors reduced first.\n\n**Comparison:** Blinded norepinephrine infusion 5–15 µg/min, delivered at identical constant 15 mL/h. Open‑label vasopressors titrated similarly; open‑label vasopressin prohibited.\n\n**Blinding:** Double‑blind; pharmacists prepared indistinguishable study infusions.\n\n**Sample size & power:** Planned 776 patients to detect 10% absolute mortality difference (from expected 60%) with 80% power, 5% significance; sample size increased to account for primary analysis restricted to randomised‑and‑infused cohort; prespecified interim O'Brien–Fleming analyses.\n\n**Primary outcome:** All-cause mortality at 28 days\n\n**Secondary outcomes**\n- All-cause mortality at 90 days\n- Organ dysfunction‑free days\n- Serious adverse events\n\n**Follow-up:** 28 days (primary), 90 days (secondary)"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Overall 28‑day mortality: 35.4% vasopressin vs 39.3% norepinephrine (RR 0.90; 95% CI 0.75–1.08; P=0.26) in the randomised‑and‑infused cohort.\n- In the prespecified less severe shock stratum (5–14 µg/min norepinephrine), 90‑day mortality: 35.8% vs 46.1% (RR 0.78; 95% CI 0.61–0.99; P=0.04).\n- Serious adverse events similar: 10.3% vs 10.5%; digital ischaemia 2.0% vs 0.5% (P=0.11).\n- Vasopressin group required lower open‑label norepinephrine during the first 4 days (P<0.001)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Severity of shock (less vs more severe) – 28‑day mortality | 26.5% vs 35.4% | 35.7% vs 39.3% | Interaction P value |  |  | 0.10 | Prespecified stratum; 28‑day mortality interaction not reported directly; interaction P value from correspondence |\n| Concomitant corticosteroid use – 28‑day mortality | 35.9% (on steroids) / 33.7% (no steroids) | 44.7% (on steroids) / 21.3% (no steroids) | Interaction P value |  |  | 0.008 | Lower mortality with vasopressin in steroid users (P=0.03); higher non‑significant mortality in non‑users (P=0.06). Denominators not reported. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events occurred in 10.3% (vasopressin) vs 10.5% (norepinephrine) (P=1.00).\n- Digital ischaemia (serious): 2.0% vs 0.5% (P=0.11).\n- Hyponatraemia (serious): 1.3% vs 0.0% (P=0.06).\n- Organ dysfunction‑free days were reported but did not differ significantly between groups."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central telephone randomisation, computer‑generated sequence, variable block sizes, stratified by centre and severity; allocation concealment assured.\n- **Blinding / performance bias:** Double‑blind with indistinguishable infusions; primary outcome (mortality) is objective and resistant to ascertainment bias.\n- **Attrition / ITT vs per-protocol:** 802 randomised; 21 did not receive infusion; 2 withdrew consent; 1 lost to follow‑up. Primary analysis restricted to randomised‑and‑infused (n=778), deviating from pure ITT. Low overall attrition.\n- **Protocol adherence / crossover:** Mean study‑drug infusion rates similar; open‑label norepinephrine significantly lower in vasopressin group during days 1–4 (P<0.001). No crossover reported.\n- **Baseline balance:** Broadly comparable, but small imbalances: age (61.8 vs 59.3), new coagulation dysfunction (22.0% vs 29.7%).\n\n**Verdict:** Strong internal validity due to robust allocation concealment, double blinding, and objective primary outcome; the primary analysis excluding non‑infused patients is a minor limitation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult ICU patients with established septic shock requiring norepinephrine; excluded acute coronary syndromes, severe heart failure, mesenteric ischaemia, pregnancy. Generalisable to typical ICU septic shock but limited for those with major cardiovascular/ischemic contraindications to vasopressin.\n- **Applicability / setting:** Highly applicable to well‑resourced ICUs where norepinephrine is standard first‑line; less applicable to non‑ICU settings, paediatric populations, or settings where vasopressin contraindications are common.\n\n**Verdict:** Good external validity for adult ICU septic shock requiring vasopressors, but limited in populations with contraindications to vasopressin and in low‑resource environments."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre, double‑blind RCT.\n- Prespecified, clinically relevant primary outcome.\n- Stratified randomisation by centre and shock severity.\n- Detailed reporting of organ dysfunction‑free days and serious adverse events.\n\n**Limitations**\n- Primary analysis based on randomised‑and‑infused cohort, not full ITT.\n- Significant screening‑to‑enrolment attrition (details not provided).\n- Vasopressin dose limited to 0.03 U/min, not testing higher rescue doses.\n- Conducted in 2001–2006; background sepsis care may have evolved."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Low‑dose vasopressin did not significantly reduce 28‑day mortality compared with norepinephrine in the overall septic shock cohort, but the trial provides important safety data and hypothesis‑generating signals in less severe shock."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Interpretation of subgroup findings by shock severity:** The less severe shock stratum showed lower 90‑day mortality (P=0.04), but treatment‑by‑stratum interaction P=0.10, raising concerns of overinterpretation.\n- **Editorial caution:** Accompanying editorial emphasised cautious interpretation of the overall neutral result and the need for timely haemodynamic support.\n- **Correspondence debate:** Published letters highlighted clinical importance of the less severe shock signal, with an author reply in the same thread.\n- **Vasopressin–corticosteroid interaction hypothesis:** Subsequent analysis reported significant interaction (P=0.008): lower 28‑day mortality with vasopressin in corticosteroid users (35.9% vs 44.7%, P=0.03), higher non‑significant mortality in non‑users (33.7% vs 21.3%, P=0.06).\n- **Later evidence (VANISH trial):** The factorial VANISH trial found no clear reduction in kidney failure‑free days with early vasopressin, supporting the view that vasopressin is not a universal first‑line replacement.\n- **Evidence synthesis and meta‑analysis:** Individual patient data meta‑analysis of vasopressin/terlipressin trials generally supports catecholamine‑sparing without consistent survival benefit, encouraging phenotype‑ and timing‑aware interpretation.\n- **Guideline translation:** Modern guidelines continue to recommend norepinephrine first‑line and vasopressin as adjunct, reflecting VASST’s largely neutral mortality signal."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would earlier initiation of vasopressin (<6 h) improve outcomes?\n- What is the optimal vasopressin dose (>0.03 U/min) for mortality benefit?\n- Which patient phenotypes (based on shock severity, corticosteroid use, organ dysfunction patterns) derive the most benefit?\n- Does vasopressin reduce need for renal replacement therapy? (Not demonstrated in VASST, but explored in other trials.)\n- What are the long‑term functional outcomes beyond 90 days?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "18305265",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

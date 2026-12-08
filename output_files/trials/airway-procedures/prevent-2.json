@@ -1,0 +1,550 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "prevent-2",
+  "acronym": "PreVent 2",
+  "title": "Subglottic Suction & Polyurethane Cuff vs Standard ETT in Emergency Intubation",
+  "year": 2025,
+  "citation": {
+    "text": "Treggiari MM, Sharp ES, Ohnuma T, et al. Hospital and long-term outcomes for subglottic suction and polyurethane cuff versus standard endotracheal tubes in emergency intubation (PreVent 2): a randomised controlled phase 2 trial. Lancet Respir Med. 2025; published online Nov 27.",
+    "journal": "The Lancet Respiratory Medicine",
+    "first_author": "",
+    "doi": "10.1016/s2213-2600(25)00294-2",
+    "registration": "NCT03705286",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "subglottic secretion drainage",
+      "polyurethane cuff",
+      "ventilator-associated pneumonia",
+      "ventilator-associated events",
+      "emergency intubation",
+      "endotracheal tube"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/PreVent_2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, phase 2, pragmatic, open-label",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 1068,
+    "evidence_level": "High-quality RCT",
+    "setting": "Two US academic hospitals (Yale New Haven Hospital; Oregon Health & Science University). Emergency department and in-hospital emergency intubations with subsequent ICU admission.",
+    "follow_up": "Index admission outcomes through ICU/hospital discharge. 6-month follow-up for laryngeal injury, quality of life, and cognition."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) requiring emergency endotracheal intubation for acute respiratory distress/failure in the ED or hospital, with ICU admission and mechanical ventilation",
+    "intervention": "PU-EVAC ETT (polyurethane cuff with subglottic secretion drainage port); continuous suction at –20 mm Hg with manual air bolus (5–10 mL) every 4 hours",
+    "comparison": "Standard PVC-cuff ETT without SSD port",
+    "outcome": "Primary: laryngeal injury at 6 months. Secondary: VAC, IVAC, possible VAP, hospital/ICU length of stay, mortality, SF-36 scores, cognitive impairment at 6 months."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Subglottic drainage tube",
+      "detail": "PU-EVAC ETT (polyurethane cuff with subglottic secretion drainage port); continuous suction at –20 mm Hg with manual air bolus (5–10 mL) every 4 hours",
+      "n": 86
+    },
+    {
+      "id": "b",
+      "label": "Standard tube",
+      "detail": "Standard PVC-cuff ETT without SSD port",
+      "n": 70
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In emergency intubation ICU patients, a polyurethane-cuff ETT with subglottic secretion drainage did not reduce ventilator-associated events or improve 6-month outcomes and was associated with a longer hospital stay.",
+    "bottom_line": "This trial does not support the routine use of PU-EVAC tubes for emergency intubation in the ICU. The intervention showed no benefit on VAE or long-term outcomes and was associated with a longer hospital stay.",
+    "applies_to": "Adults requiring emergency intubation in the ED or hospital who are admitted to the ICU, in settings with established VAP prevention bundles.",
+    "does_not_mean": [
+      "This does not mean SSD tubes are harmful, but that any potential benefit is not large enough to be detected in a contemporary VAE framework, and the signal for increased length of stay warrants caution."
+    ],
+    "caveats": [
+      "The primary outcome (laryngeal injury) and other 6-month outcomes are uninterpretable due to very high loss to follow-up.",
+      "The suction protocol (–20 mm Hg continuous) is specific and may not apply to other SSD systems.",
+      "The trial was conducted in two US academic centres, which may limit generalisability."
+    ],
+    "takeaway": "PU-EVAC tubes do not reduce VAE or improve long-term outcomes after emergency intubation and may prolong hospital stay; routine use is not supported.",
+    "authors_conclusion": "In emergency intubation ICU patients, PU-EVAC did not reduce VAC/IVAC/possible VAP and was associated with longer hospital length of stay, arguing against routine 'device-first' adoption in this context without clearer benefit."
+  },
+  "outcomes": [
+    {
+      "name": "Laryngeal injury at 6 months",
+      "role": "primary",
+      "a": {
+        "events": 71,
+        "total": 86,
+        "text": "71/86 (83%)",
+        "pct": 82.6
+      },
+      "b": {
+        "events": 49,
+        "total": 70,
+        "text": "49/70 (70%)",
+        "pct": 70.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.11,
+        "ci": [
+          -0.03,
+          0.2
+        ],
+        "p": "0.098",
+        "text": "RD 0.11 –0.03 to 0.20"
+      },
+      "note": "Assessed only in participants completing 6-month follow-up (n=157).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.179,
+        "ci": [
+          0.984,
+          1.414
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "SF-36 Physical Component Score at 6 months",
+      "role": "secondary",
+      "a": {
+        "text": "39.97 (SD 10.97)"
+      },
+      "b": {
+        "text": "40.49 (SD 12.17)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.52,
+        "ci": [
+          -4.21,
+          3.17
+        ],
+        "p": "0.78",
+        "text": "MD –0.52 –4.24 to 3.20"
+      },
+      "note": "Assessed only in participants completing 6-month follow-up (n=157).",
+      "plot": null
+    },
+    {
+      "name": "SF-36 Mental Component Score at 6 months",
+      "role": "secondary",
+      "a": {
+        "text": "45.91 (SD 13.10)"
+      },
+      "b": {
+        "text": "48.89 (SD 12.22)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.98,
+        "ci": [
+          -7.03,
+          1.07
+        ],
+        "p": "0.15",
+        "text": "MD –2.98 –6.93 to 0.97"
+      },
+      "note": "Assessed only in participants completing 6-month follow-up (n=157).",
+      "plot": null
+    },
+    {
+      "name": "Overall cognitive impairment at 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 70,
+        "total": 82,
+        "text": "70/82 (85%)",
+        "pct": 85.4
+      },
+      "b": {
+        "events": 54,
+        "total": 67,
+        "text": "54/67 (81%)",
+        "pct": 80.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.05,
+        "ci": [
+          -0.07,
+          0.17
+        ],
+        "p": "0.44",
+        "text": "RD 0.05 –0.07 to 0.17"
+      },
+      "note": "Assessed only in participants completing 6-month follow-up (n=157).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.059,
+        "ci": [
+          0.914,
+          1.228
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Possible VAP (PVAP) during index admission",
+      "role": "secondary",
+      "a": {
+        "events": 30,
+        "total": 535,
+        "text": "30/535 (6%)",
+        "pct": 5.6
+      },
+      "b": {
+        "events": 24,
+        "total": 533,
+        "text": "24/533 (5%)",
+        "pct": 4.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.01,
+        "ci": [
+          -0.02,
+          0.04
+        ],
+        "p": "0.56",
+        "text": "RD 0.01 –0.02 to 0.04"
+      },
+      "note": "CDC/NHSN possible VAP definition.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.245,
+        "ci": [
+          0.738,
+          2.101
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Infection-related ventilator-associated complication (IVAC)",
+      "role": "safety",
+      "a": {
+        "events": 43,
+        "total": 535,
+        "text": "43/535 (8%)",
+        "pct": 8.0
+      },
+      "b": {
+        "events": 33,
+        "total": 533,
+        "text": "33/533 (6%)",
+        "pct": 6.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.02,
+        "ci": [
+          -0.01,
+          0.05
+        ],
+        "p": "0.32",
+        "text": "RD 0.02 –0.01 to 0.05"
+      },
+      "note": "CDC/NHSN IVAC definition.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.298,
+        "ci": [
+          0.838,
+          2.011
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-associated condition (VAC)",
+      "role": "secondary",
+      "a": {
+        "events": 43,
+        "total": 535,
+        "text": "43/535 (8%)",
+        "pct": 8.0
+      },
+      "b": {
+        "events": 39,
+        "total": 533,
+        "text": "39/533 (7%)",
+        "pct": 7.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.02,
+        "ci": [
+          -0.01,
+          0.05
+        ],
+        "p": "0.17",
+        "text": "RD 0.02 –0.01 to 0.05"
+      },
+      "note": "CDC/NHSN VAC definition.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.098,
+        "ci": [
+          0.724,
+          1.666
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital length of stay",
+      "role": "secondary",
+      "a": {
+        "text": "26.0 (SD 28.1) days"
+      },
+      "b": {
+        "text": "22.0 (SD 22.0) days"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 4.0,
+        "ci": [
+          0.1,
+          7.9
+        ],
+        "p": "0.046",
+        "text": "MD 4.0 days 0.1 to 7.9"
+      },
+      "note": "Only statistically significant between-group difference among major in-hospital endpoints.",
+      "plot": null
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 172,
+        "total": 535,
+        "text": "172/535 (32%)",
+        "pct": 32.1
+      },
+      "b": {
+        "events": 184,
+        "total": 533,
+        "text": "184/533 (35%)",
+        "pct": 34.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.02,
+        "ci": [
+          -0.08,
+          0.04
+        ],
+        "p": "0.53",
+        "text": "RD –0.02 –0.08 to 0.04"
+      },
+      "note": "Index admission.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.931,
+        "ci": [
+          0.786,
+          1.104
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 219,
+        "total": 535,
+        "text": "219/535 (41%)",
+        "pct": 40.9
+      },
+      "b": {
+        "events": 240,
+        "total": 533,
+        "text": "240/533 (45%)",
+        "pct": 45.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.04,
+        "ci": [
+          -0.1,
+          0.03
+        ],
+        "p": "0.24",
+        "text": "RD –0.04 –0.10 to 0.03"
+      },
+      "note": "Index admission.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.909,
+        "ci": [
+          0.792,
+          1.044
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 274,
+        "total": 535,
+        "text": "274/535 (51%)",
+        "pct": 51.2
+      },
+      "b": {
+        "events": 284,
+        "total": 533,
+        "text": "284/533 (53%)",
+        "pct": 53.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Reported as counts/percentages; effect estimate not provided.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.961,
+        "ci": [
+          0.857,
+          1.078
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-designed pragmatic trial with moderate internal and external validity, showing no benefit of a PU-EVAC tube on VAE or long-term outcomes, but the primary and key secondary long-term endpoints are severely underpowered due to high attrition.",
+    "internal_validity": "Internal validity is moderate: allocation concealment and pragmatic enrolment support credibility for in-hospital endpoints, but the very low completion of 6-month assessments materially limits inference for long-term outcomes and airway safety signals.",
+    "external_validity": "External validity is moderate: the emergency intubation ICU population is clinically relevant, but the two-centre US academic setting and device/size constraints restrict broader generalisability.",
+    "strengths": [
+      "Large pragmatic randomised trial (n=1068 analysed) in an emergency intubation pathway where randomisation is logistically challenging.",
+      "Use of standardised CDC/NHSN VAE framework (VAC/IVAC/possible VAP), aligning outcomes with contemporary surveillance constructs.",
+      "Prespecified 6-month patient-centred outcomes (laryngeal injury, quality of life, cognition) beyond traditional VAP endpoints.",
+      "Allocation concealment at point of intubation with stratification by site and ETT size."
+    ],
+    "limitations": [
+      "Open-label post-intubation design with potential for performance bias.",
+      "Very low completion of 6-month follow-up (157/1068), limiting power and increasing risk of selection bias for long-term outcomes.",
+      "Reintubation with re-randomisation introduces analytic complexity and potential contamination across exposure groups.",
+      "Device 'dose' (–20 mm Hg suction with scheduled air bolus) may not be generalisable to other SSD systems or suction settings."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "PreVent 1",
+        "relation": "A prior trial by the same group evaluating a similar intervention, likely informing the design and hypothesis of PreVent 2."
+      },
+      {
+        "name": "BLING III",
+        "relation": "Another large trial evaluating a different intervention (continuous vs intermittent beta-lactam infusion) in sepsis, mentioned in the context of shifting from surrogate to patient-centred outcomes in critical care trials.",
+        "id": "bling-iii"
+      }
+    ],
+    "unresolved": [
+      "A formal updated meta-analysis incorporating PreVent 2 (and stratifying by setting, suction 'dose', and outcome framework: VAP vs VAE/IVAC) is needed to reconcile older VAP-focused evidence with contemporary emergency-intubation data."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1068",
+      "Hospital LOS: 26.0 vs 22.0 days (MD 4.0, P=0.046)",
+      "6-month follow-up completed in only 157 patients"
+    ],
+    "takeaway": "PU-EVAC tubes do not reduce VAE or improve long-term outcomes after emergency intubation and may prolong hospital stay; routine use is not supported."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** VAP and VAE are frequent complications of invasive mechanical ventilation. Microaspiration around the ETT cuff is a plausible mechanism. ETTs with SSD and polyurethane cuffs aim to reduce aspiration, but prior evidence focused on VAP incidence, not patient-centred outcomes.\n\n**Gap.** Effects of SSD on mortality, long-term function, and airway injury in emergency intubation populations are uncertain. Older VAP-centric evidence may not generalize to current VAE/IVAC surveillance frameworks.\n\n**Hypothesis.** A polyurethane-cuff ETT with continuous SSD (PU-EVAC) would improve hospital and 6-month outcomes compared with a standard PVC-cuff ETT in adults undergoing emergency intubation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, controlled, phase 2 trial. Pragmatic enrolment under exception from informed consent (EFIC). Stratified randomisation by hospital and ETT size.\n\n**Setting:** Two US academic hospitals (Yale New Haven Hospital; Oregon Health & Science University). Emergency department and in-hospital emergency intubations with subsequent ICU admission.\n\n**Inclusion**\n- Adults (≥18 years) requiring emergency endotracheal intubation for acute respiratory distress/failure in the ED or hospital\n- Intubation using study kits\n- ICU admission and mechanical ventilation\n- ETT sizes 7.0–8.0\n\n**Exclusion**\n- Elective operating theatre intubation\n- Intubation not using study kit\n- Pre-existing/permanent tracheostomy\n- Protected populations (children, pregnancy, prisoners)\n- Inability/unwillingness to participate at deferred consent stage\n\n**Intervention:** PU-EVAC ETT (polyurethane cuff with subglottic secretion drainage port). Continuous subglottic suction applied at –20 mm Hg, with manual air bolus (5–10 mL) every 4 hours during intubation period.\n\n**Comparison:** Standard PVC-cuff ETT without SSD port.\n\n**Blinding:** Allocation concealment at enrolment via sealed, opaque envelopes and pre-prepared intubation kits. Clinical teams were not blinded post-intubation. Long-term outcome assessor blinding was not reported.\n\n**Sample size & power:** 1074 participants required to detect a 10% absolute difference in laryngeal injury incidence (assumed 40% in the PVC group) with 80% power at a two-sided 5% significance level. Planned group sequential design with one interim analysis.\n\n**Primary outcome:** Laryngeal injury at 6 months\n\n**Secondary outcomes**\n- Ventilator-associated condition (VAC)\n- Infection-related ventilator-associated complication (IVAC)\n- Possible VAP (PVAP)\n- Hospital and ICU length of stay\n- ICU, in-hospital, and 6-month mortality\n- SF-36 Physical and Mental Component Scores at 6 months\n- Overall cognitive impairment at 6 months\n\n**Follow-up:** Index admission outcomes through ICU/hospital discharge. 6-month follow-up for laryngeal injury, quality of life, and cognition."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in the primary outcome of laryngeal injury at 6 months (83% vs 70%, P=0.098), but analysis was limited to only 157 participants.\n- No reduction in VAC, IVAC, or possible VAP with the intervention.\n- Hospital length of stay was significantly longer in the PU-EVAC group (26.0 vs 22.0 days, P=0.046).\n- Mortality was similar between groups at all time points."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Laryngeal injury was numerically higher with PU-EVAC (83% vs 70%) among the small subset completing 6-month evaluation."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated randomisation with stratification by hospital and ETT size; allocation concealment via sealed, opaque envelopes and prepared intubation kits. EFIC enrolment enabled randomisation at the point of emergency intubation.\n- **Blinding / performance bias:** Open-label post-intubation design with potential for performance bias, although major infection outcomes were algorithmic (CDC/NHSN VAE).\n- **Attrition / ITT vs per-protocol:** Of 1074 enrolled, 1068 were included in ITT analyses. For 6-month outcomes, attrition was substantial: 558 deaths, 167 non-consents, and 186 lost to follow-up; only 157 completed follow-up, limiting power and introducing potential selection bias.\n- **Protocol adherence / crossover:** 43 crossovers occurred; a per-protocol analysis showed similar findings. Reintubation was managed by re-randomisation, adding analytic complexity.\n- **Baseline balance:** Groups were broadly comparable, but there was an imbalance in intubation location: ED intubation 64% (PU-EVAC) vs 54% (PVC).\n\n**Verdict:** Internal validity is moderate: allocation concealment and pragmatic enrolment support credibility for in-hospital endpoints, but the very low completion of 6-month assessments materially limits inference for long-term outcomes and airway safety signals."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Emergency intubation ICU patients represent a common real-world pathway. Exclusions (elective OR intubations, pre-existing tracheostomy, tube sizes outside 7.0–8.0) limit applicability to other populations.\n- **Applicability / setting:** Findings are most applicable to resource-adequate systems able to deploy continuous subglottic suction protocols and prevention bundles similar to those in US academic ICUs.\n\n**Verdict:** External validity is moderate: the emergency intubation ICU population is clinically relevant, but the two-centre US academic setting and device/size constraints restrict broader generalisability."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic randomised trial (n=1068 analysed) in an emergency intubation pathway where randomisation is logistically challenging.\n- Use of standardised CDC/NHSN VAE framework (VAC/IVAC/possible VAP), aligning outcomes with contemporary surveillance constructs.\n- Prespecified 6-month patient-centred outcomes (laryngeal injury, quality of life, cognition) beyond traditional VAP endpoints.\n- Allocation concealment at point of intubation with stratification by site and ETT size.\n\n**Limitations**\n- Open-label post-intubation design with potential for performance bias.\n- Very low completion of 6-month follow-up (157/1068), limiting power and increasing risk of selection bias for long-term outcomes.\n- Reintubation with re-randomisation introduces analytic complexity and potential contamination across exposure groups.\n- Device 'dose' (–20 mm Hg suction with scheduled air bolus) may not be generalisable to other SSD systems or suction settings."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In emergency intubation ICU patients, PU-EVAC did not reduce VAC/IVAC/possible VAP and was associated with longer hospital length of stay, arguing against routine 'device-first' adoption in this context without clearer benefit."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Reassessment of SSD as a default prevention strategy:** The accompanying editorial argued that the null findings on VAE/VAP outcomes and lack of demonstrable long-term benefit should prompt reconsideration of SSD tubes as routine practice in emergency intubation pathways.\n- **Guideline uncertainty and evolving recommendations:** The 2022 SHEA/IDSA-aligned guidance framed SSD as an 'unresolved issue' (downgraded from earlier recommendations), reflecting heterogeneity and uncertainty in older VAP-focused evidence; PreVent 2 adds a large pragmatic emergency intubation trial to this evidentiary tension.\n- **Meta-analytic signals versus trial-level outcomes:** Updated syntheses have reported reductions in VAP incidence with SSD, but device heterogeneity, varying suction protocols, and outcome ascertainment differences complicate translation to patient-centred endpoints. PreVent 2 suggests that any VAP signal may not map cleanly to VAC/IVAC or long-term outcomes in contemporary care."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- A formal updated meta-analysis incorporating PreVent 2 (and stratifying by setting, suction 'dose', and outcome framework: VAP vs VAE/IVAC) is needed to reconcile older VAP-focused evidence with contemporary emergency-intubation data."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "41319662",
+    "note": "Numbers checked against the PubMed abstract: laryngeal injury, quality-of-life, cognitive, possible VAP and IVAC counts and CIs corrected. The abstract leads with IVAC and possible VAP as the trial's main outcomes."
+  },
+  "status": "verified"
+}

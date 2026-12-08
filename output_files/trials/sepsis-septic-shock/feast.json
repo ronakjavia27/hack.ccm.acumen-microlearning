@@ -1,0 +1,424 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "feast",
+  "acronym": "FEAST",
+  "title": "Fluid Expansion as Supportive Therapy in African Children with Severe Infection",
+  "year": 2011,
+  "citation": {
+    "text": "Maitland K, Kiguli S, Opoka RO, et al. Mortality after Fluid Bolus in African Children with Severe Infection. N Engl J Med. 2011;364(26):2483–2495.",
+    "journal": "N Engl J Med",
+    "first_author": "Kathryn Maitland, F.R.C.P.C.H., Ph.D.",
+    "doi": "10.1056/nejmoa1101549",
+    "registration": "",
+    "funding": "The UK Medical Research Council."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Fluid Resuscitation in Sepsis",
+    "tags": [
+      "fluid bolus",
+      "pediatric sepsis",
+      "albumin",
+      "saline",
+      "Africa",
+      "shock",
+      "impaired perfusion"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Fluid Choice"
+      ],
+      "condensed": [
+        "Circulatory",
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "feast",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/FEAST",
+      "Sepsis/FEAST"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicentre, open-label, controlled",
+    "features": [
+      "multicentre",
+      "open-label",
+      "factorial"
+    ],
+    "n": 3141,
+    "evidence_level": "High-quality RCT",
+    "setting": "6 hospitals in Kenya, Tanzania, and Uganda (East Africa).",
+    "follow_up": "4 weeks"
+  },
+  "pico": {
+    "population": "Children >60 days to <12 years with severe febrile illness and impaired perfusion (excluding gastroenteritis and severe acute malnutrition)",
+    "intervention": "20–40 mL/kg bolus of 5% albumin or 0.9% saline over 1 hour, with repeat boluses guided by perfusion reassessment",
+    "comparison": "No bolus (maintenance fluids only), with rescue 40 mL/kg saline if hypotensive shock developed",
+    "outcome": "48‑hour all‑cause mortality"
+  },
+  "pico_question": "In critically ill children in Africa with severe febrile illness and impaired perfusion (Population), does rapid fluid resuscitation with an albumin or saline bolus (Intervention) compared to no bolus (maintenance fluids only) (Comparison) reduce 48-hour mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Fluid bolus",
+      "detail": "20–40 mL/kg bolus of 5% albumin or 0.9% saline over 1 hour, with repeat boluses guided by perfusion reassessment",
+      "n": 1047
+    },
+    {
+      "id": "b",
+      "label": "No bolus",
+      "detail": "No bolus (maintenance fluids only), with rescue 40 mL/kg saline if hypotensive shock developed",
+      "n": 1044
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In African children with severe febrile illness and impaired perfusion, fluid bolus therapy (albumin or saline) increased 48‑hour mortality compared with no bolus, with no benefit of albumin over saline.",
+    "bottom_line": "Fluid bolus therapy should not be used in African children with severe febrile illness and impaired perfusion; maintenance fluids alone are safer.",
+    "applies_to": "Children >60 days to <12 years with severe febrile illness and impaired perfusion in low‑resource settings, excluding those with gastroenteritis or severe acute malnutrition.",
+    "does_not_mean": [
+      "This does not mean that IV fluids are harmful in all pediatric shock or dehydration; FEAST specifically excluded gastroenteritis and SAM, and subsequent trials in dehydration (GASTRO, GASTROSAM) show no mortality harm with IV rehydration."
+    ],
+    "caveats": [
+      "Avoid bolus fluids in similar settings unless hypotensive shock develops, then consider cautious use.",
+      "Do not extrapolate to high‑resource PICU settings with vasoactive support and monitoring.",
+      "Ensure adequate maintenance fluids and treat underlying infection."
+    ],
+    "takeaway": "In African children with severe infection and impaired perfusion, fluid boluses increase mortality; avoid boluses and use maintenance fluids only.",
+    "authors_conclusion": "In this setting and population, bolus fluids (whether albumin or saline) increased early and 4‑week mortality compared with no bolus, overturning a long‑held assumption that boluses are uniformly beneficial in paediatric shock."
+  },
+  "outcomes": [
+    {
+      "name": "48‑hour mortality (saline bolus vs no bolus)",
+      "role": "primary",
+      "a": {
+        "events": 110,
+        "total": 1047,
+        "text": "110/1047 (10.5%)",
+        "pct": 10.5
+      },
+      "b": {
+        "events": 76,
+        "total": 1044,
+        "text": "76/1044 (7.3%)",
+        "pct": 7.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.44,
+        "ci": [
+          1.09,
+          1.9
+        ],
+        "p": "0.01",
+        "text": "RR 1.44 1.09–1.90"
+      },
+      "note": "Prespecified primary comparison",
+      "plot": {
+        "measure": "RR",
+        "value": 1.443,
+        "ci": [
+          1.091,
+          1.909
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "48‑hour mortality (albumin bolus vs saline bolus)",
+      "role": "secondary",
+      "a": {
+        "events": 111,
+        "total": 1050,
+        "text": "111/1050 (10.6%)",
+        "pct": 10.6
+      },
+      "b": {
+        "events": 110,
+        "total": 1047,
+        "text": "110/1047 (10.5%)",
+        "pct": 10.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.01,
+        "ci": [
+          0.78,
+          1.29
+        ],
+        "p": "0.96",
+        "text": "RR 1.01 0.78–1.29"
+      },
+      "note": "Prespecified primary comparison",
+      "plot": {
+        "measure": "RR",
+        "value": 1.006,
+        "ci": [
+          0.784,
+          1.291
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "48‑hour mortality (any bolus vs no bolus)",
+      "role": "secondary",
+      "a": {
+        "events": 221,
+        "total": 2097,
+        "text": "221/2097 (10.5%)",
+        "pct": 10.5
+      },
+      "b": {
+        "events": 76,
+        "total": 1044,
+        "text": "76/1044 (7.3%)",
+        "pct": 7.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.45,
+        "ci": [
+          1.13,
+          1.86
+        ],
+        "p": "0.003",
+        "text": "RR 1.45 1.13–1.86"
+      },
+      "note": "Prespecified secondary comparison",
+      "plot": {
+        "measure": "RR",
+        "value": 1.448,
+        "ci": [
+          1.128,
+          1.859
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "4‑week mortality (any bolus vs no bolus)",
+      "role": "secondary",
+      "a": {
+        "events": 255,
+        "total": 2097,
+        "text": "255/2097 (12.2%)",
+        "pct": 12.2
+      },
+      "b": {
+        "events": 91,
+        "total": 1044,
+        "text": "91/1044 (8.7%)",
+        "pct": 8.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": null,
+        "ci": null,
+        "p": "0.004",
+        "text": "RR"
+      },
+      "note": "Absolute difference 3.5%",
+      "plot": {
+        "measure": "RR",
+        "value": 1.395,
+        "ci": [
+          1.111,
+          1.752
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Pulmonary oedema or raised intracranial pressure (any bolus vs no bolus)",
+      "role": "secondary",
+      "a": {
+        "events": 50,
+        "total": 2097,
+        "text": "50/2097 (2.4%)",
+        "pct": 2.4
+      },
+      "b": {
+        "events": 18,
+        "total": 1044,
+        "text": "18/1044 (1.7%)",
+        "pct": 1.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.12",
+        "text": ""
+      },
+      "note": "Rare events; not the dominant harm signal",
+      "plot": {
+        "measure": "RR",
+        "value": 1.383,
+        "ci": [
+          0.811,
+          2.358
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "New neurological sequelae at discharge (any bolus vs no bolus)",
+      "role": "secondary",
+      "a": {
+        "events": 44,
+        "total": 2097,
+        "text": "44/2097 (2.1%)",
+        "pct": 2.1
+      },
+      "b": {
+        "events": 21,
+        "total": 1044,
+        "text": "21/1044 (2.0%)",
+        "pct": 2.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.92",
+        "text": ""
+      },
+      "note": "No difference",
+      "plot": {
+        "measure": "RR",
+        "value": 1.043,
+        "ci": [
+          0.624,
+          1.745
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "FEAST is a high‑quality RCT that convincingly demonstrated harm from fluid boluses in this population; open‑label design and early stopping may inflate effect size, but the direction of effect is robust. External validity is limited to similar low‑resource settings and does not apply to dehydration or SAM.",
+    "internal_validity": "High for the primary outcome signal (mortality) given randomisation and objective endpoint; mechanistic interpretation relies on post hoc analyses but is supported by multiple independent evaluations.",
+    "external_validity": "Generalisability is strongest to similar low‑resource settings and to shock phenotypes dominated by severe infection/malaria physiology; extrapolation to dehydration‑driven hypovolaemia (especially in SAM) requires separate evidence (GASTRO, GASTROSAM).",
+    "strengths": [
+      "Large pragmatic RCT",
+      "Clinically meaningful primary endpoint",
+      "Contemporaneous comparison of two commonly used bolus fluids",
+      "Robust follow‑up to 4 weeks",
+      "Clear and practice‑changing signal"
+    ],
+    "limitations": [
+      "Open‑label design",
+      "Early stopping for harm (may inflate effect estimate)",
+      "Context‑specific resource constraints (limited access to ventilation, vasopressors)",
+      "Shock physiology (often without severe hypotension) differs from classic PICU septic shock",
+      "Excluded key subgroups (gastroenteritis, severe acute malnutrition)"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "GASTRO",
+        "relation": "RCT in non‑malnourished children with severe dehydration; found no mortality harm with IV rehydration, supporting that FEAST’s harm signal is specific to infection/impaired perfusion, not dehydration."
+      },
+      {
+        "name": "GASTROSAM",
+        "relation": "RCT in children with severe acute malnutrition and dehydrating gastroenteritis; found no increased mortality with IV rehydration strategies, further delineating FEAST’s applicability.",
+        "id": "gastrosam"
+      }
+    ],
+    "unresolved": [
+      "Optimal fluid strategy for pediatric septic shock in high‑resource settings remains debated.",
+      "Mechanisms of harm (cardiovascular collapse) need further elucidation.",
+      "Role of vasoactive agents vs fluids in low‑resource settings."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=3141",
+      "Any bolus vs no bolus: 48‑h mortality 10.5% vs 7.3% (RR 1.45, 95% CI 1.13–1.86)",
+      "Albumin vs saline: no difference (RR 1.01, p=0.96)",
+      "4‑week mortality: 12.2% vs 8.7% (p=0.004)"
+    ],
+    "takeaway": "In African children with severe infection and impaired perfusion, fluid boluses increase mortality; avoid boluses and use maintenance fluids only."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Rapid fluid bolus therapy was standard in paediatric shock algorithms, largely based on physiology and high‑resource critical care practice.\n\n**Gap.** In African district hospitals with high malaria and anaemia burden, it was unknown whether boluses improved outcomes or caused harm.\n\n**Hypothesis.** Fluid bolus therapy (albumin or saline) would reduce mortality compared with no bolus in children with severe febrile illness and impaired perfusion."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, controlled, open‑label trial.\n\n**Setting:** 6 hospitals in Kenya, Tanzania, and Uganda (East Africa).\n\n**Inclusion**\n- Age >60 days and <12 years\n- History of fever or abnormal temperature (≥37.5°C or <36°C)\n- Severe illness (≥1 of: prostration/coma, respiratory distress)\n- Impaired perfusion (≥1 of: capillary refill >2 s, lower limb temperature gradient, weak radial pulse, severe tachycardia)\n\n**Exclusion**\n- Severe acute malnutrition (visible severe wasting or kwashiorkor)\n- Gastroenteritis (>3 watery stools in 24 h)\n- Contraindications to volume expansion (chronic renal failure, pulmonary oedema with SpO₂ <90% and bilateral crepitations)\n- Non‑infectious causes (trauma, burns, intoxication)\n- Prior isotonic volume expansion during current illness\n\n**Intervention:** FEAST A (impaired perfusion without severe hypotension): initial 20 mL/kg of 5% albumin or 0.9% saline over 1 h; at 1 h, if impaired perfusion persisted, additional 20 mL/kg; if hypotensive shock developed, 40 mL/kg. FEAST B (hypotensive shock): initial 40 mL/kg; at 1 h, if impaired perfusion persisted, additional 20 mL/kg; if hypotensive shock persisted, additional 40 mL/kg. Maximum 80 mL/kg per 24 h.\n\n**Comparison:** No bolus control (maintenance fluids only); rescue 40 mL/kg saline if hypotensive shock developed.\n\n**Blinding:** Open‑label; primary outcome (mortality) is objective.\n\n**Primary outcome:** 48‑hour all‑cause mortality\n\n**Secondary outcomes**\n- 4‑week all‑cause mortality\n- Pulmonary oedema or raised intracranial pressure\n- New neurological sequelae at discharge\n\n**Follow-up:** 4 weeks"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Fluid bolus therapy increased 48‑hour mortality (any bolus vs no bolus: RR 1.45, 95% CI 1.13–1.86, p=0.003).\n- Albumin bolus vs saline bolus showed no difference in mortality (RR 1.01, p=0.96).\n- Excess mortality was not explained by pulmonary oedema; cardiovascular collapse is the likely mechanism."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Pulmonary oedema or raised intracranial pressure: 2.4% (bolus) vs 1.7% (no bolus), p=0.12.\n- New neurological sequelae at discharge: 2.1% vs 2.0%, p=0.92.\n- Classic fluid overload syndromes were uncommon and did not explain the mortality signal."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Large multicentre randomised design with protocolised approaches and prospective outcome ascertainment.\n- **Blinding / performance bias:** Open‑label, but primary outcome (mortality) is objective.\n- **Attrition / ITT vs per‑protocol:** Not explicitly reported; mortality endpoint minimises attrition bias.\n- **Protocol adherence / crossover:** Not detailed; rescue therapy allowed in control arm if hypotensive shock developed.\n- **Baseline balance:** Not reported in source.\n\n**Verdict:** High for the primary outcome signal (mortality) given randomisation and objective endpoint; mechanistic interpretation relies on post hoc analyses but is supported by multiple independent evaluations."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Highly representative of severely ill children presenting to African hospitals with febrile illness and impaired perfusion (high malaria and anaemia burden).\n- **Applicability / setting:** Controversial for high‑resource PICU practice; excluded gastroenteritis and severe acute malnutrition, so findings should not be extrapolated to dehydration or SAM.\n\n**Verdict:** Generalisability is strongest to similar low‑resource settings and to shock phenotypes dominated by severe infection/malaria physiology; extrapolation to dehydration‑driven hypovolaemia (especially in SAM) requires separate evidence (GASTRO, GASTROSAM)."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic RCT\n- Clinically meaningful primary endpoint\n- Contemporaneous comparison of two commonly used bolus fluids\n- Robust follow‑up to 4 weeks\n- Clear and practice‑changing signal\n\n**Limitations**\n- Open‑label design\n- Early stopping for harm (may inflate effect estimate)\n- Context‑specific resource constraints (limited access to ventilation, vasopressors)\n- Shock physiology (often without severe hypotension) differs from classic PICU septic shock\n- Excluded key subgroups (gastroenteritis, severe acute malnutrition)"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In this setting and population, bolus fluids (whether albumin or saline) increased early and 4‑week mortality compared with no bolus, overturning a long‑held assumption that boluses are uniformly beneficial in paediatric shock."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Generalising to high‑resource care:** International guidelines in higher‑resource contexts continue to recommend fluid boluses for paediatric septic shock, typically with close monitoring and escalation to vasoactive support when needed.\n- **Guidelines after FEAST:** Post‑FEAST guidance has been heterogeneous and sometimes slow to incorporate the trial’s implications in low‑resource settings, prompting ongoing debate about context‑specific algorithms and the need for phenotyping shock.\n- **Re‑analysis and timing of harm:** Secondary evaluations (including time‑to‑death analyses) have reinforced that harm emerged early after bolus administration and aligns more with circulatory collapse than classic fluid overload syndromes.\n- **Evidence synthesis:** Systematic reviews and later meta‑analyses highlight that FEAST dominates the randomised evidence base in similar settings and that conclusions should be interpreted in light of population/setting differences and evolving supportive care.\n- **What GASTROSAM adds (for FEAST interpretation):** GASTROSAM directly addresses a major FEAST gap: children with SAM and dehydrating diarrhoea. The absence of a mortality harm signal with IV rehydration strategies in that phenotype supports keeping FEAST’s conclusions tightly anchored to its enrolled population and shock physiology."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal fluid strategy for pediatric septic shock in high‑resource settings remains debated.\n- Mechanisms of harm (cardiovascular collapse) need further elucidation.\n- Role of vasoactive agents vs fluids in low‑resource settings."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.n",
+        "condensed": 3141,
+        "esbicm": 3600
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "21615299",
+    "note": "Primary outcome checked against the PubMed abstract; re-labelled harm (48-hour mortality 10.5% vs 7.3% with saline bolus, RR 1.44, P=0.01)."
+  },
+  "status": "verified"
+}

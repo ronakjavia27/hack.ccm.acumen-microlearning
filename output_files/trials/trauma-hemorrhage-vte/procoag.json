@@ -1,0 +1,439 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "procoag",
+  "acronym": "PROCOAG",
+  "title": "Early 4-Factor Prothrombin Complex Concentrate in Trauma at Risk of Massive Transfusion",
+  "year": 2023,
+  "citation": {
+    "text": "Bouzat P, Charbit J, Abback P-S, Huet-Garrigue D, Delhaye N, Leone M, et al; PROCOAG Study Group. Efficacy and safety of early administration of 4-factor prothrombin complex concentrate in patients with trauma at risk of massive transfusion: the PROCOAG randomized clinical trial. JAMA. 2023;329(16):1367-1375",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2023.4080",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Massive Transfusion",
+    "tags": [
+      "4F-PCC",
+      "prothrombin complex concentrate",
+      "trauma",
+      "massive transfusion",
+      "haemorrhage",
+      "coagulopathy"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Haematology",
+        "Trauma"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/PROCOAG",
+      "Trauma/PROCOAG"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, superiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 324,
+    "evidence_level": "High-quality RCT",
+    "setting": "12 French designated level I trauma centres, Dec 2017 to Aug 2021.",
+    "follow_up": "Primary endpoint to 24 hours; clinical and safety outcomes to 28 days."
+  },
+  "pico": {
+    "population": "Adults with severe trauma requiring early RBC transfusion and at risk of massive transfusion (ABC score ≥2 or clinician judgement)",
+    "intervention": "4F-PCC 1 mL/kg (25 IU factor IX/kg) IV as soon as possible after randomisation (median 35 min)",
+    "comparison": "Placebo (0.9% saline) 1 mL/kg IV",
+    "outcome": "Total allogeneic blood product units (RBC+FFP+platelets) within 24 hours"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "4F-PCC",
+      "detail": "4F-PCC 1 mL/kg (25 IU factor IX/kg) IV as soon as possible after randomisation (median 35 min)",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo (0.9% saline) 1 mL/kg IV",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In trauma patients at risk of massive transfusion, early 4F-PCC did not reduce 24-hour blood product use and increased thromboembolic events.",
+    "bottom_line": "Does not support routine empirical 4F-PCC in unselected trauma patients at risk of massive transfusion; may cause harm (thromboembolism).",
+    "applies_to": "Adult major trauma patients in high-resource level I centres receiving rapid component therapy and tranexamic acid.",
+    "does_not_mean": [
+      "That 4F-PCC has no role in trauma; targeted use guided by viscoelastic testing or known factor deficiency may still be considered."
+    ],
+    "caveats": [
+      "Avoid empirical use without coagulation monitoring.",
+      "If used, ensure explicit thromboembolic surveillance.",
+      "Benefit may be limited when component therapy is rapidly available."
+    ],
+    "takeaway": "Empirical 4F-PCC in trauma does not reduce transfusion needs and increases clots; use only if guided by coagulation testing.",
+    "authors_conclusion": "Routine empirical early 4F-PCC for trauma patients at risk of massive transfusion is not supported; transfusion requirements were unchanged, while thromboembolic events increased. Where PCC is considered, risk–benefit favours phenotype-guided administration."
+  },
+  "outcomes": [
+    {
+      "name": "Total allogeneic blood products within 24 h (units)",
+      "role": "primary",
+      "a": {
+        "text": "12 (5–19)"
+      },
+      "b": {
+        "text": "11 (6–19)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.2,
+        "ci": [
+          -2.99,
+          3.33
+        ],
+        "p": "0.72",
+        "text": "Absolute difference 0.2 U -2.99 to 3.33"
+      },
+      "note": "Median (IQR); n=164 vs 160",
+      "plot": null
+    },
+    {
+      "name": "RBC within 24 h (units)",
+      "role": "secondary",
+      "a": {
+        "text": "6 (3–9)"
+      },
+      "b": {
+        "text": "6 (4–9)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.3,
+        "ci": [
+          -1.8,
+          1.3
+        ],
+        "p": "0.93",
+        "text": "Absolute difference -0.3 U -1.8 to 1.3"
+      },
+      "note": "Median (IQR)",
+      "plot": null
+    },
+    {
+      "name": "Fresh frozen plasma within 24 h (units)",
+      "role": "secondary",
+      "a": {
+        "text": "4 (1–7)"
+      },
+      "b": {
+        "text": "4 (2–7)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.1,
+        "ci": [
+          -1.3,
+          1.5
+        ],
+        "p": "0.56",
+        "text": "Absolute difference 0.1 U -1.3 to 1.5"
+      },
+      "note": "Median (IQR)",
+      "plot": null
+    },
+    {
+      "name": "Platelets within 24 h (units)",
+      "role": "secondary",
+      "a": {
+        "text": "1 (0–2)"
+      },
+      "b": {
+        "text": "1 (0–2)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.0,
+        "ci": [
+          -0.3,
+          0.3
+        ],
+        "p": "0.83",
+        "text": "Absolute difference 0.0 U -0.3 to 0.3"
+      },
+      "note": "Median (IQR)",
+      "plot": null
+    },
+    {
+      "name": "Time to PTr <1.5 among severe coagulopathy (min)",
+      "role": "secondary",
+      "a": {
+        "text": "0 (0–0)"
+      },
+      "b": {
+        "text": "0 (0–0)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -8.5,
+        "ci": [
+          -48.9,
+          32.0
+        ],
+        "p": "0.86",
+        "text": "Absolute difference -8.5 min -48.9 to 32.0"
+      },
+      "note": "Median (IQR); competing-risk approach",
+      "plot": null
+    },
+    {
+      "name": "Time to haemostasis (min)",
+      "role": "secondary",
+      "a": {
+        "text": "300 (155–635)"
+      },
+      "b": {
+        "text": "288 (148–534)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 22.0,
+        "ci": [
+          -73.3,
+          73.8
+        ],
+        "p": "0.96",
+        "text": "Absolute difference 22 min -73.3 to 73.8"
+      },
+      "note": "Median (IQR); clinically determined",
+      "plot": null
+    },
+    {
+      "name": "Mortality at 24 h",
+      "role": "secondary",
+      "a": {
+        "events": 18,
+        "total": 164,
+        "text": "18/164 (11%)",
+        "pct": 11.0
+      },
+      "b": {
+        "events": 21,
+        "total": 160,
+        "text": "21/160 (13%)",
+        "pct": 13.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.0,
+        "ci": [
+          -9.0,
+          5.0
+        ],
+        "p": "0.67",
+        "text": "Absolute difference -2% -9 to 5"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.836,
+        "ci": [
+          0.463,
+          1.51
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at 28 days",
+      "role": "secondary",
+      "a": {
+        "events": 27,
+        "total": 164,
+        "text": "27/164 (17%)",
+        "pct": 16.5
+      },
+      "b": {
+        "events": 33,
+        "total": 160,
+        "text": "33/160 (21%)",
+        "pct": 20.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -3.0,
+        "ci": [
+          -12.0,
+          5.0
+        ],
+        "p": "0.48",
+        "text": "Absolute difference -3% -12 to 5"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.798,
+        "ci": [
+          0.504,
+          1.264
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "≥1 thromboembolic event by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 56,
+        "total": 161,
+        "text": "56/161 (35%)",
+        "pct": 34.8
+      },
+      "b": {
+        "events": 37,
+        "total": 157,
+        "text": "37/157 (24%)",
+        "pct": 23.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.48,
+        "ci": [
+          1.04,
+          2.1
+        ],
+        "p": "0.03",
+        "text": "RR 1.48 1.04 to 2.10"
+      },
+      "note": "Passive surveillance; denominator reflects evaluable follow-up",
+      "plot": {
+        "measure": "RR",
+        "value": 1.476,
+        "ci": [
+          1.038,
+          2.099
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "PROCOAG is a well-conducted multicentre RCT that found no reduction in transfusion requirements with empirical 4F-PCC and a concerning increase in thromboembolic events, shifting practice away from routine empirical use.",
+    "internal_validity": "Moderate-to-strong for primary transfusion endpoint given multicentre randomisation, masking, and high protocol adherence; interpretation of thromboembolic safety is more vulnerable to outcome detection variability and competing co-interventions within pragmatic trauma care.",
+    "external_validity": "Moderate; highly informative for major trauma centres with mature transfusion infrastructure, but extrapolation to different resuscitation paradigms (prehospital plasma-first, factor concentrate–first, or low-resource systems) requires caution.",
+    "strengths": [
+      "Double-blind, randomised, placebo-controlled design in an emergency resuscitation context.",
+      "Early treatment window with rapid drug delivery, maximising biological plausibility for haemostatic effect.",
+      "Multicentre pragmatic execution across 12 level I trauma centres, enhancing relevance to real-world trauma resuscitation.",
+      "Objective primary outcome (blood product units), prespecified statistical analysis, and high protocol adherence (95% per-protocol)."
+    ],
+    "limitations": [
+      "Empirical enrolment based on transfusion requirement and massive transfusion risk rather than confirmed factor deficiency or viscoelastic phenotype; dilution of treatment effect is plausible if many patients are not PCC-responsive.",
+      "Primary outcome is a resource/behaviour-dependent surrogate (component use), not a direct patient-centred outcome; mortality was not powered for modest differences.",
+      "Co-intervention imbalances (e.g., tranexamic acid and fibrinogen use) and pragmatic transfusion decision-making may attenuate or obscure incremental effect.",
+      "Thromboembolic safety relied on passive surveillance, which may be influenced by centre-level imaging thresholds and competing risks."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "FiiRST-2",
+        "relation": "FiiRST-2 (2025) found early fibrinogen concentrate plus PCC not superior to frozen plasma for 24-hour blood product use, reinforcing uncertainty about routine early factor-concentrate strategies."
+      }
+    ],
+    "unresolved": [
+      "Does phenotype-guided PCC (viscoelastic-based) improve outcomes without excess thrombosis?",
+      "What is the optimal dose and timing of PCC in trauma?",
+      "Can standardised thromboembolic surveillance improve safety assessment in future trials?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=324",
+      "Primary outcome: 12 vs 11 units (P=0.72)",
+      "Thromboembolic events: 35% vs 24% (RR 1.48, P=0.03)",
+      "28-day mortality: 17% vs 21% (P=0.48)"
+    ],
+    "takeaway": "Empirical 4F-PCC in trauma does not reduce transfusion needs and increases clots; use only if guided by coagulation testing."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Traumatic haemorrhage is a leading cause of early preventable death; trauma-induced coagulopathy is common and increases transfusion needs and mortality. Component-based damage control resuscitation (RBC, plasma, platelets) is effective but logistically constrained. 4F-PCC is a small-volume concentrate of vitamin K–dependent factors (II, VII, IX, X) that can normalise prothrombin time; trauma use is off-label and supported mainly by observational studies.\n\n**Gap.** Whether empirical early 4F-PCC adds clinically meaningful haemostatic benefit on top of contemporary transfusion protocols, and whether any benefit is offset by thromboembolic harm.\n\n**Hypothesis.** Early 4F-PCC reduces total allogeneic blood product use within 24 hours compared with placebo, without excess thromboembolic complications."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, double-blind, randomised, placebo-controlled superiority trial, stratified by centre.\n\n**Setting:** 12 French designated level I trauma centres, Dec 2017 to Aug 2021.\n\n**Inclusion**\n- Adults ≥18 years with severe trauma (grade A trauma team activation)\n- Required RBC transfusion prehospital or within first hour of admission\n- Randomised within 1 hour of admission\n- At risk of massive transfusion (Assessment of Blood Consumption score ≥2 or clinician judgement)\n\n**Exclusion**\n- Traumatic cardiac arrest with CPR ongoing at admission\n- Pregnancy\n- Major burns\n- Known congenital coagulopathy/bleeding disorder\n- Previous enrolment in PROCOAG\n\n**Intervention:** 4F-PCC 1 mL/kg (25 IU factor IX/kg) IV via syringe pump at 120 mL/h as soon as possible after randomisation (median treatment start 35 min). Delivered alongside protocolised trauma haemorrhage management (including tranexamic acid and component therapy as clinically indicated).\n\n**Comparison:** Placebo (0.9% saline) 1 mL/kg IV, identical appearance and delivery. Same background trauma haemorrhage management protocol.\n\n**Blinding:** Double-blind (patients, treating clinicians, investigators, outcome assessors, statisticians); unblinded nurse and hospital pharmacy prepared study drug.\n\n**Sample size & power:** 324 patients required to detect a 3-unit reduction in 24-hour allogeneic blood product consumption (from mean 12 to 9 units; 25% relative reduction) with 80% power at 5% two-sided significance level.\n\n**Primary outcome:** Total allogeneic blood product units (RBC+FFP+platelets) within 24 hours\n\n**Secondary outcomes**\n- Component-specific transfusion (RBC, FFP, platelets) within 24 hours\n- Time to prothrombin time ratio <1.5 among those with severe coagulopathy\n- Time to haemostasis\n- Mortality at 24 hours and 28 days\n- Thromboembolic events by day 28\n\n**Follow-up:** Primary endpoint to 24 hours; clinical and safety outcomes to 28 days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Early 4F-PCC did not reduce 24-hour total allogeneic blood product use (median 12 vs 11 units; P=0.72).\n- No benefit for component-specific transfusion, haemostasis timing, or mortality.\n- Thromboembolic events increased with 4F-PCC (35% vs 24%; RR 1.48; P=0.03)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Thromboembolic events by day 28: 35% vs 24% (RR 1.48, 95% CI 1.04–2.10, P=0.03). No other safety signals reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated randomisation with variable block sizes (2/4/6), stratified by centre. Sequential sealed-envelope system with pharmacy preparation supports allocation concealment.\n- **Blinding / performance bias:** Double-blinding limits performance bias for transfusion decisions; primary outcome (blood product units) is objective but can be influenced by clinician behaviour within protocol boundaries. Thromboembolic outcomes captured by passive surveillance, vulnerable to variable detection and imaging thresholds across centres.\n- **Attrition / ITT vs per-protocol:** 327 randomised; 3 withdrew consent (1 in 4F-PCC, 2 in placebo). Primary analysis modified ITT (n=324). Per-protocol population: 308/324 (95%) received study product within first hour.\n- **Protocol adherence / crossover:** High adherence: 95% received study drug within 1 hour. Time from admission to treatment start: 35 (25–53) min with 4F-PCC vs 30 (21–47) min with placebo.\n- **Baseline balance:** Overall injury severity and admission physiology broadly similar (median ISS 36 vs 36; admission SBP 89 vs 90 mmHg). Prehospital SBP higher in 4F-PCC arm (101 [80–120] vs 90 [70–116] mmHg); admission lactate similar (5.4 vs 5.6 mmol/L). Coagulopathy burden high but comparable: PTr >1.2 in 65% vs 68%.\n- **Heterogeneity:** 12 trauma centres with stratified randomisation improves balance, but transfusion intensity and imaging practices can vary materially in pragmatic haemorrhage trials.\n- **Timing:** Randomisation within 1 hour of admission and rapid study drug initiation align with the biological window when early factor depletion might influence haemostasis.\n- **Dose:** Fixed 25 IU factor IX/kg (1 mL/kg) provides moderate factor repletion; higher doses used in anticoagulant reversal were avoided, balancing haemostatic ambition against thrombotic risk.\n- **Separation of the variable of interest:** Study drug exposure clearly separated under masking. Co-interventions common in both arms with measurable imbalances: tranexamic acid 76% (124/164) vs 86% (138/160); fibrinogen concentrate 3 (3–7.5) g vs 3 (3–6) g; time to first FFP 73 (48–105) vs 91 (60–133) min.\n- **Outcome assessment:** Primary outcome (blood product units) is objective and generally complete. Time to haemostasis is clinically determined and can be influenced by procedural/operational factors beyond haemostasis biology.\n- **Statistical rigour:** Power calculation and target sample size achieved for prespecified effect size; primary and secondary analyses reported confidence intervals that include clinically meaningful benefit and harm for some outcomes. Modified ITT (consent withdrawals excluded) common in emergency consent models but can introduce small post-randomisation exclusions.\n\n**Verdict:** Moderate-to-strong for primary transfusion endpoint given multicentre randomisation, masking, and high protocol adherence; interpretation of thromboembolic safety is more vulnerable to outcome detection variability and competing co-interventions within pragmatic trauma care."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Represents adult major trauma in high-resource, designated level I centres with established trauma team activation, early RBC transfusion, and access to plasma/platelets/adjuncts. Exclusions (pregnancy, major burns, traumatic arrest with CPR ongoing) limit inference to these distinct populations.\n- **Applicability / setting:** Most applicable to systems already delivering rapid component therapy and tranexamic acid; incremental benefit of empirical PCC may differ where plasma delivery is delayed or where factor concentrates are used as first-line haemostatic therapy. Generalisability limited in resource-constrained settings where PCC availability, imaging capacity, and transfusion protocols differ substantially.\n\n**Verdict:** Moderate; highly informative for major trauma centres with mature transfusion infrastructure, but extrapolation to different resuscitation paradigms (prehospital plasma-first, factor concentrate–first, or low-resource systems) requires caution."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Double-blind, randomised, placebo-controlled design in an emergency resuscitation context.\n- Early treatment window with rapid drug delivery, maximising biological plausibility for haemostatic effect.\n- Multicentre pragmatic execution across 12 level I trauma centres, enhancing relevance to real-world trauma resuscitation.\n- Objective primary outcome (blood product units), prespecified statistical analysis, and high protocol adherence (95% per-protocol).\n\n**Limitations**\n- Empirical enrolment based on transfusion requirement and massive transfusion risk rather than confirmed factor deficiency or viscoelastic phenotype; dilution of treatment effect is plausible if many patients are not PCC-responsive.\n- Primary outcome is a resource/behaviour-dependent surrogate (component use), not a direct patient-centred outcome; mortality was not powered for modest differences.\n- Co-intervention imbalances (e.g., tranexamic acid and fibrinogen use) and pragmatic transfusion decision-making may attenuate or obscure incremental effect.\n- Thromboembolic safety relied on passive surveillance, which may be influenced by centre-level imaging thresholds and competing risks."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine empirical early 4F-PCC for trauma patients at risk of massive transfusion is not supported; transfusion requirements were unchanged, while thromboembolic events increased. Where PCC is considered, risk–benefit favours phenotype-guided administration."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Pragmatic enrolment vs biological targeting:** Published correspondence in JAMA questioned whether empirical PCC in a heterogeneous 'risk of massive transfusion' population risks treating patients without PCC-responsive haemostatic deficits, potentially diluting benefit and exposing low-risk patients to thrombosis. Authors' reply emphasised pragmatic intent and cautioned against routine empirical PCC given the thromboembolic signal.\n- **PT correction vs haemostatic efficacy:** Commentary in Intensive Care Medicine underscored that PCC may improve conventional coagulation metrics but does not substitute for fibrinogen/platelets and may have limited incremental value when modern component-based protocols are already in place. Further critique argued that the observed thromboembolic signal materially constrains empirical PCC use and strengthens the case for more selective indications and monitoring.\n- **Mechanistic follow-up:** An ancillary PROCOAG analysis using thrombin generation methodology reported procoagulant shifts after 4F-PCC administration, providing a plausible mechanistic link to the higher thromboembolic event rate observed in the parent trial.\n- **Evidence synthesis constrained by heterogeneity:** A 2023 systematic review and meta-analysis of PCC in trauma-induced coagulopathy emphasised that the evidence base is dominated by observational studies with heterogeneous dosing/indications and inconsistent thromboembolic ascertainment, limiting causal inference. A published critique of pooled analyses highlighted methodological fragility and the risk of over-interpreting low-certainty pooled estimates.\n- **Guideline alignment:** The European trauma bleeding guideline advises against empirical haemostatic factor therapy when monitoring is available and emphasises targeted therapy guided by clinical and laboratory/viscoelastic assessment.\n- **Subsequent trial evidence:** In the FiiRST-2 RCT (2025), early fibrinogen concentrate plus PCC was not superior to frozen plasma for 24-hour allogeneic blood product use, reinforcing uncertainty about routine early factor-concentrate strategies and maintaining focus on patient selection and safety."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does phenotype-guided PCC (viscoelastic-based) improve outcomes without excess thrombosis?\n- What is the optimal dose and timing of PCC in trauma?\n- Can standardised thromboembolic surveillance improve safety assessment in future trials?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "36942533",
+    "note": "Numbers checked against the PubMed abstract; the IQRs of the primary row were corrected to 12 (5-19) vs 11 (6-19) units."
+  },
+  "status": "verified"
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "suddicu-2022",
+  "acronym": "SuDDICU (2022)",
+  "title": "Selective decontamination of the digestive tract in ventilated ICU patients (SuDDICU)",
+  "year": 2022,
+  "citation": {
+    "text": "",
+    "journal": "JAMA",
+    "first_author": "Ville Pettilä, M.D., Ph.D.",
+    "doi": "10.1001/jama.2022.17927",
+    "registration": "",
+    "funding": "The Finnish Society of Intensive Care and others."
+  },
+  "taxonomy": {
+    "area": "Infection & Antimicrobials",
+    "system": "Infectious Diseases",
+    "subtopic": "",
+    "tags": [
+      "Selective Decontamination of the Digestive Tract (SDD)",
+      "Sepsis",
+      "Ventilator-Associated"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Infection & Antibiotic Stewardship",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "pettie-2019-suddicu",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "RCT",
+    "features": [
+      "crossover"
+    ],
+    "n": 5982,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "Mechanically ventilated adults in 19 ICUs",
+    "intervention": "Selective decontamination of the digestive tract",
+    "comparison": "Standard care",
+    "outcome": "In-hospital mortality"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "SDD",
+      "detail": "Selective decontamination of the digestive tract",
+      "n": 2791
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "Standard care",
+      "n": 3191
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "SDD did not significantly reduce in-hospital mortality in ventilated ICU patients, though it reduced new resistant-organism and blood cultures.",
+    "bottom_line": "SDD did not significantly lower mortality; any decision to adopt it has to weigh the possible benefit against ecological uncertainty.",
+    "applies_to": "Mechanically ventilated adults in ANZ ICUs with low baseline resistance.",
+    "does_not_mean": [
+      "It does not exclude a modest mortality benefit: the confidence interval includes a 1.7% absolute reduction."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+  },
+  "outcomes": [
+    {
+      "name": "In-hospital mortality",
+      "role": "primary",
+      "a": {
+        "text": "753/2791 (27.0%)",
+        "events": 753,
+        "total": 2791,
+        "pct": 27.0
+      },
+      "b": {
+        "text": "928/3191 (29.1%)",
+        "events": 928,
+        "total": 3191,
+        "pct": 29.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.91,
+        "ci": [
+          0.82,
+          1.02
+        ],
+        "p": "0.12",
+        "text": "OR 0.91 (0.82–1.02); difference −1.7% (−4.8 to 1.3)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.928,
+        "ci": [
+          0.855,
+          1.007
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "New antimicrobial-resistant organism cultures",
+      "role": "secondary",
+      "a": {
+        "text": "23.1%"
+      },
+      "b": {
+        "text": "34.6%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": "Difference −11.0% (−14.7 to −7.3)"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "summary",
+      "heading": "Summary (verified against PubMed)",
+      "md": "- **Design:** cluster-randomised crossover trial in 19 ICUs; 5982 ventilated patients.\n- **Primary result:** in-hospital death 27.0% with SDD vs 29.1% (OR 0.91, 0.82–1.02; p=0.12).\n- **Secondary:** fewer new antimicrobial-resistant organism cultures (23.1% vs 34.6%) and positive blood cultures (5.6% vs 8.1%).\n- **Source:** SuDDICU Investigators, JAMA 2022 (PubMed 36286097)."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "36286097",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+  },
+  "status": "verified"
+}

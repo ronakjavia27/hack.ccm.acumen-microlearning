@@ -1,0 +1,453 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "basics-rate",
+  "acronym": "BaSICS",
+  "title": "Infusion Rate: Effect of Slower vs Faster Intravenous Fluid Bolus Rates on Mortality in Critically Ill Patients",
+  "year": 2021,
+  "citation": {
+    "text": "Zampieri FG, Machado FR, Biondi RS, Freitas FGR, Veiga VC, Figueiredo RC, et al. Effect of slower vs faster intravenous fluid bolus rates on mortality in critically ill patients: the BaSICS randomized clinical trial. JAMA. 2021;326(9):830-838",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2021.11444",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Hemodynamic Monitoring",
+    "tags": [
+      "fluid bolus",
+      "infusion rate",
+      "critical care",
+      "resuscitation",
+      "pump rate",
+      "BaSICS"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/BASICS_-_Infusion_Rate"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, factorial, open-label for rate, double-blind for fluid type",
+    "features": [
+      "multicentre",
+      "open-label",
+      "double-blind",
+      "pragmatic",
+      "factorial"
+    ],
+    "n": 10520,
+    "evidence_level": "High-quality RCT",
+    "setting": "75 ICUs in Brazil; enrolment May 2017–March 2020; follow-up completed October 2020.",
+    "follow_up": "90 days for primary outcome; organ outcomes assessed at days 3 and 7, and up to 28 days for ventilation-free days."
+  },
+  "pico": {
+    "population": "Critically ill ICU patients requiring crystalloid fluid challenges and having ≥1 risk factor for worse outcomes",
+    "intervention": "Slower bolus rate: 333 mL/h (500 mL over ~90 minutes) via infusion pump",
+    "comparison": "Faster bolus rate: 999 mL/h (500 mL over ~30 minutes) via infusion pump",
+    "outcome": "90-day mortality; kidney replacement therapy within 90 days; organ dysfunction (SOFA score)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Slower bolus (333 mL/h)",
+      "detail": "Slower bolus rate: 333 mL/h (500 mL over ~90 minutes) via infusion pump",
+      "n": 5276
+    },
+    {
+      "id": "b",
+      "label": "Faster bolus (999 mL/h)",
+      "detail": "Faster bolus rate: 999 mL/h (500 mL over ~30 minutes) via infusion pump",
+      "n": 5244
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In ICU patients, slowing fluid boluses from 999 mL/h to 333 mL/h did not reduce 90-day mortality (HR 1.03, 95% CI 0.96–1.11, P=0.46) and provided no kidney benefit.",
+    "bottom_line": "Routine slowing of fluid boluses to 333 mL/h does not change mortality or need for renal support. Emphasise bolus indication, reassessment, and avoiding unnecessary fluids over manipulating pump rate within the 30–90 minute window.",
+    "applies_to": "ICU patients receiving pump-delivered crystalloid fluid challenges of 500 mL; general medical, surgical, and sepsis patients.",
+    "does_not_mean": [
+      "Does not imply that any rate is equally safe; very rapid boluses (>999 mL/h) or very slow infusions were not tested, nor was early pre-ICU resuscitation."
+    ],
+    "caveats": [
+      "May not apply when bolus given by pressure bag or manual push.",
+      "Intervention began in ICU, not in the emergency department.",
+      "Emergency deviations allowed; clinicians should continue to use clinical judgement."
+    ],
+    "takeaway": "In ICU patients, slowing fluid boluses from 999 to 333 mL/h didn’t change 90-day mortality or kidney outcomes; focus on whether to give a bolus, not how fast the pump runs.",
+    "authors_conclusion": "Slowing fluid bolus infusion rate from 999 mL/h to 333 mL/h did not reduce 90-day mortality or improve kidney outcomes in ICU patients; bolus rate within this pump-driven range is not a major outcome modifier."
+  },
+  "outcomes": [
+    {
+      "name": "90-day mortality",
+      "role": "primary",
+      "a": {
+        "events": 1406,
+        "total": 5276,
+        "text": "1406/5276 (26.6%)",
+        "pct": 26.6
+      },
+      "b": {
+        "events": 1414,
+        "total": 5244,
+        "text": "1414/5244 (27.0%)",
+        "pct": 27.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.03,
+        "ci": [
+          0.96,
+          1.11
+        ],
+        "p": "0.46",
+        "text": "HR 1.03 0.96–1.11"
+      },
+      "note": "Primary end point; mixed-effects Cox model adjusted for age, baseline SOFA, admission type, site as random effect; mITT after excluding post-randomisation consent withdrawals and duplicates.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.988,
+        "ci": [
+          0.928,
+          1.053
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "KRT within 90 days (rate per 1000 patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 414,
+        "total": 474,
+        "text": "414/474.84 (0.87)",
+        "pct": 87.3
+      },
+      "b": {
+        "events": 445,
+        "total": 471,
+        "text": "445/471.96 (0.94)",
+        "pct": 94.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.95,
+        "ci": [
+          0.83,
+          1.09
+        ],
+        "p": "",
+        "text": "RR 0.95 0.83–1.09"
+      },
+      "note": "Rate ratio; denominator is follow-up time (thousands of patient-days)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.924,
+        "ci": [
+          0.888,
+          0.963
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital KRT",
+      "role": "secondary",
+      "a": {
+        "events": 397,
+        "total": 5267,
+        "text": "397/5267 (7.5%)",
+        "pct": 7.5
+      },
+      "b": {
+        "events": 423,
+        "total": 5238,
+        "text": "423/5238 (8.1%)",
+        "pct": 8.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.92,
+        "ci": [
+          0.8,
+          1.06
+        ],
+        "p": "",
+        "text": "OR 0.92 0.80–1.06"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.933,
+        "ci": [
+          0.818,
+          1.065
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Day 3 SOFA total score",
+      "role": "secondary",
+      "a": {
+        "text": "Median 4 (IQR 2–6)"
+      },
+      "b": {
+        "text": "Median 4 (IQR 2–7)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.1,
+        "ci": [
+          -0.21,
+          -0.01
+        ],
+        "p": "",
+        "text": "Absolute difference −0.10 −0.21 to −0.01"
+      },
+      "note": "Model-based effect",
+      "plot": null
+    },
+    {
+      "name": "Day 3 cardiovascular SOFA >2",
+      "role": "secondary",
+      "a": {
+        "events": 1252,
+        "total": 3847,
+        "text": "1252/3847 (32.5%)",
+        "pct": 32.5
+      },
+      "b": {
+        "events": 1338,
+        "total": 3788,
+        "text": "1338/3788 (35.3%)",
+        "pct": 35.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.89,
+        "ci": [
+          0.8,
+          0.98
+        ],
+        "p": "",
+        "text": "OR 0.89 0.80–0.98"
+      },
+      "note": "Favours slower rate",
+      "plot": {
+        "measure": "RR",
+        "value": 0.921,
+        "ci": [
+          0.865,
+          0.981
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Day 3 coagulation SOFA >2",
+      "role": "secondary",
+      "a": {
+        "events": 180,
+        "total": 3847,
+        "text": "180/3847 (4.7%)",
+        "pct": 4.7
+      },
+      "b": {
+        "events": 146,
+        "total": 3788,
+        "text": "146/3788 (3.9%)",
+        "pct": 3.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.31,
+        "ci": [
+          1.05,
+          1.64
+        ],
+        "p": "",
+        "text": "OR 1.31 1.05–1.64"
+      },
+      "note": "Favours faster rate",
+      "plot": {
+        "measure": "RR",
+        "value": 1.214,
+        "ci": [
+          0.98,
+          1.503
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days within 28 days",
+      "role": "secondary",
+      "a": {
+        "text": "Median 27 (IQR 18–28)"
+      },
+      "b": {
+        "text": "Median 27 (IQR 17–28)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.17,
+        "ci": [
+          -0.07,
+          0.32
+        ],
+        "p": "",
+        "text": "Difference in means 0.17 −0.07 to 0.32"
+      },
+      "note": "Tertiary end point",
+      "plot": null
+    },
+    {
+      "name": "ICU length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 3 (IQR 2–7)"
+      },
+      "b": {
+        "text": "Median 3 (IQR 2–7)"
+      },
+      "effect": {
+        "measure": "Mean ratio",
+        "value": 0.98,
+        "ci": [
+          0.93,
+          1.03
+        ],
+        "p": "",
+        "text": "Mean ratio 0.98 0.93–1.03"
+      },
+      "note": "Tertiary end point",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "BaSICS-rate is a large, well-conducted pragmatic RCT demonstrating that slowing fluid boluses from 999 to 333 mL/h does not alter mortality or kidney outcomes in a general ICU population; the open-label design and modest exposure separation weaken inference for clinician-mediated endpoints.",
+    "internal_validity": "Internal validity is moderate-to-strong for the mortality comparison due to robust randomisation, low missingness, and objective primary outcome; weaker for clinician-mediated secondary outcomes because of open-label rate allocation and modest exposure separation.",
+    "external_validity": "Findings are highly generalisable to ICU fluid challenges delivered by pump over ~30–90 minutes, but less so for early resuscitation contexts or bolus speeds outside the tested range.",
+    "strengths": [
+      "Very large sample (10,520 patients included)",
+      "Multicentre pragmatic ICU design",
+      "Clinically meaningful objective primary outcome",
+      "Rigorous mixed-effects modelling accounting for centre clustering",
+      "Factorial design allowed assessment of interaction with fluid type (P=0.98)"
+    ],
+    "limitations": [
+      "Open-label infusion-rate allocation",
+      "Post-randomisation exclusions for lack of consent and duplicate enrolment (532 of 11,052)",
+      "Modest separation in day-1 cumulative fluid volume (90 mL difference)",
+      "Emergency deviations from assigned rate permitted but frequency not reported",
+      "‘Faster’ arm limited to pump rate (999 mL/h) and may not represent common pressure-bag bolus practice",
+      "Intervention starts in ICU, not early ED resuscitation"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "FENICE",
+        "relation": "Documented wide practice variation in fluid challenge infusion rates, providing rationale for BaSICS-rate."
+      },
+      {
+        "name": "BaSICS (fluid type factorial companion)",
+        "relation": "The other factorial intervention in the same study; found no overall mortality difference between balanced crystalloids and saline, with a potential harm signal in traumatic brain injury.",
+        "id": "basics"
+      },
+      {
+        "name": "ANDROMEDA-SHOCK",
+        "relation": "Illustrates that subsequent resuscitation research has prioritised perfusion targets and fluid/vasopressor balance over bolus rate, with similarly neutral mortality findings.",
+        "id": "andromeda-shock"
+      }
+    ],
+    "unresolved": [
+      "Does infusion rate matter during the earliest hours of septic shock outside ICU or when boluses are given by pressure bag (≥999 mL/h)?",
+      "Would further slowing (<333 mL/h) or faster rates (>999 mL/h) affect outcomes?",
+      "Is rate modification more impactful in subgroups with higher illness severity or specific phenotypes (e.g., right ventricular dysfunction)?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=10,520",
+      "90-day mortality: 26.6% vs 27.0% (HR 1.03, 95% CI 0.96–1.11)",
+      "KRT within 90 days: RR 0.95 (0.83–1.09)",
+      "Day-1 fluid volume difference: 90 mL"
+    ],
+    "takeaway": "In ICU patients, slowing fluid boluses from 999 to 333 mL/h didn’t change 90-day mortality or kidney outcomes; focus on whether to give a bolus, not how fast the pump runs."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Fluid challenges are a foundational ICU intervention; previous evidence focused on type and volume of fluid, not rate. The FENICE cohort documented wide practice variation: 25th percentile infusion rate ~500 mL/h.\n\n**Gap.** No large pragmatic ICU RCT had assessed whether infusion rate influences patient-centred outcomes.\n\n**Hypothesis.** Slower bolus infusion rates would reduce 90-day mortality and organ dysfunction/AKI (target HR ~0.90)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, investigator-initiated, pragmatic 2×2 factorial trial comparing infusion rate (open-label) and fluid type (double-blind).\n\n**Setting:** 75 ICUs in Brazil; enrolment May 2017–March 2020; follow-up completed October 2020.\n\n**Inclusion**\n- Clinician decision to administer a crystalloid fluid challenge for volume expansion\n- ≥1 risk factor for worse outcomes (not fully enumerated)\n\n**Exclusion**\n- Serum sodium <120 or >160 mmol/L\n- Chloride <85 or >115 mmol/L\n- Potassium <2.0 or >6.0 mmol/L\n- Anticipated death within 24 hours\n- Concurrent enrolment in another clinical trial\n\n**Intervention:** Slower bolus rate: 333 mL/h (typically 500 mL over ~90 minutes) via infusion pump; 500 mL of assigned crystalloid per challenge; safety allowance for faster delivery in emergencies.\n\n**Comparison:** Faster bolus rate: 999 mL/h (typically 500 mL over ~30 minutes) via infusion pump; same volume and emergency discretion.\n\n**Blinding:** Infusion rate unblinded (pragmatic pump setting); fluid type double-blind (identical masked study fluids). Primary outcome (mortality) objective.\n\n**Sample size & power:** Planned 11,000 patients to detect HR 0.90 for 90-day mortality (assumed 35% mortality) with 89% power at two-sided α 0.05; interim analyses at 25%, 50%, 75% recruitment and early 1,000-patient safety review.\n\n**Primary outcome:** 90-day mortality\n\n**Secondary outcomes**\n- Acute kidney failure requiring renal replacement therapy within 90 days\n- In-hospital kidney replacement therapy\n- Day 3 SOFA total score and organ-specific components\n- Mechanical ventilation–free days within 28 days\n- ICU length of stay\n\n**Follow-up:** 90 days for primary outcome; organ outcomes assessed at days 3 and 7, and up to 28 days for ventilation-free days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in 90-day mortality: 26.6% (slower) vs 27.0% (faster); HR 1.03 (95% CI 0.96–1.11; P=0.46).\n- Renal replacement therapy within 90 days similar: RR 0.95 (95% CI 0.83–1.09); in-hospital KRT OR 0.92 (0.80–1.06).\n- Day 3 SOFA total score showed minimal difference (−0.10; 95% CI −0.21 to −0.01), with mixed organ component effects (cardiovascular and respiratory favoured slower rate; coagulation favoured faster rate).\n- Modest separation in day-1 fluid volume: 1162 mL (slower) vs 1252 mL (faster); absolute difference 90 mL.\n- No interaction between infusion rate and fluid type for mortality (P=0.98)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Central web-based randomisation; random permuted blocks of 12; stratified by centre and factorial assignment; robust concealment.\n- **Blinding / performance bias:** Rate allocation open-label; primary outcome (mortality) objective but secondary outcomes (e.g., KRT initiation) potentially biased by group awareness.\n- **Attrition / ITT vs per-protocol:** Modified ITT after excluding 532 patients (lack of consent n=486, duplicate enrolment n=46) from 11,052 randomised; primary outcome missing in 25 patients, 15 imputed; overall low missingness.\n- **Protocol adherence / crossover:** Exposure contrast defined by pump rates; emergency deviations permitted but frequency not reported. Day-1 fluid volume difference modest (90 mL), suggesting limited separation in cumulative early fluid exposure.\n- **Baseline balance:** Groups well matched: median age 61, APACHE II 17, baseline SOFA 4, sepsis ~26%, invasive ventilation ~38%, vasopressors ~13%.\n\n**Verdict:** Internal validity is moderate-to-strong for the mortality comparison due to robust randomisation, low missingness, and objective primary outcome; weaker for clinician-mediated secondary outcomes because of open-label rate allocation and modest exposure separation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Large pragmatic cohort (Brazil) with mixed admission types (planned surgery 44%, unplanned non-sepsis 29%, sepsis 26%), moderate severity (APACHE II 17), applicable to many general ICUs.\n- **Applicability / setting:** Relevant where fluid challenges are pump-delivered; less applicable when boluses are given by pressure bag/manual push (>999 mL/h) or during early ED/pre-hospital resuscitation. Not tested in the earliest hours of septic shock outside ICU.\n\n**Verdict:** Findings are highly generalisable to ICU fluid challenges delivered by pump over ~30–90 minutes, but less so for early resuscitation contexts or bolus speeds outside the tested range."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Very large sample (10,520 patients included)\n- Multicentre pragmatic ICU design\n- Clinically meaningful objective primary outcome\n- Rigorous mixed-effects modelling accounting for centre clustering\n- Factorial design allowed assessment of interaction with fluid type (P=0.98)\n\n**Limitations**\n- Open-label infusion-rate allocation\n- Post-randomisation exclusions for lack of consent and duplicate enrolment (532 of 11,052)\n- Modest separation in day-1 cumulative fluid volume (90 mL difference)\n- Emergency deviations from assigned rate permitted but frequency not reported\n- ‘Faster’ arm limited to pump rate (999 mL/h) and may not represent common pressure-bag bolus practice\n- Intervention starts in ICU, not early ED resuscitation"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Slowing fluid bolus infusion rate from 999 mL/h to 333 mL/h did not reduce 90-day mortality or improve kidney outcomes in ICU patients; bolus rate within this pump-driven range is not a major outcome modifier."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Editorial conclusion on rate and composition:** Editorial concluded neither crystalloid composition nor infusion rate meaningfully affected 90-day mortality in BaSICS, and that small day-3 SOFA signal has uncertain clinical relevance given mixed component directions.\n- **Biologic under-separation:** The tested contrast (333 vs 999 mL/h) reflects infusion-pump constraints and may not address the real-world scenario of pressure-bag ‘rapid bolus’, raising concern about under-separation for truly rapid infusion.\n- **Rate entangled with reassessment:** Observed practice variation in FENICE highlights that ‘rate’ is entangled with clinician reassessment and subsequent fluid decisions, complicating interpretation of causal pathways.\n- **Context dependence from companion fluid type trial:** BaSICS fluid-type report found no overall mortality difference but a signal of harm in traumatic brain injury, reinforcing that fluid strategy effects may be context-dependent and rate findings should not be extrapolated to all phenotypes.\n- **Continued emphasis on other resuscitation targets:** Subsequent major trials (e.g., ANDROMEDA-SHOCK) focused on perfusion targets and fluid/vasopressor balance rather than bolus rate, showing no mortality benefit from peripheral perfusion–targeted resuscitation.\n- **Guideline silence on rate:** Surviving Sepsis Campaign 2016 emphasises early fluids and reassessment but provides limited specific infusion rate direction, consistent with BaSICS-rate demonstrating equipoise within common pump-based rates."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does infusion rate matter during the earliest hours of septic shock outside ICU or when boluses are given by pressure bag (≥999 mL/h)?\n- Would further slowing (<333 mL/h) or faster rates (>999 mL/h) affect outcomes?\n- Is rate modification more impactful in subgroups with higher illness severity or specific phenotypes (e.g., right ventricular dysfunction)?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "34547081",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

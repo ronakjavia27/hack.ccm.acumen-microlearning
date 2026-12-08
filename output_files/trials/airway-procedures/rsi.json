@@ -1,0 +1,599 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "rsi",
+  "acronym": "RSI",
+  "title": "Ketamine vs Etomidate for Tracheal Intubation of Critically Ill Adults",
+  "year": 2025,
+  "citation": {
+    "text": "Casey JD, Seitz KP, Driver BE, et al. Ketamine or etomidate for tracheal intubation of critically ill adults. N Engl J Med. 2025;epublished December 9th",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2511420",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "ketamine",
+      "etomidate",
+      "emergency tracheal intubation",
+      "rapid sequence intubation",
+      "peri-intubation hypotension",
+      "cardiovascular collapse",
+      "induction agent"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/RSI"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, parallel-group, unblinded, superiority",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 2365,
+    "evidence_level": "High-quality RCT",
+    "setting": "14 US sites (6 emergency departments; 8 intensive care units); enrolment April 2022 to August 2025.",
+    "follow_up": "Primary endpoint through day 28 while in hospital (censored at discharge); peri-intubation endpoints from induction through 2 minutes after intubation; additional safety/organ support outcomes through 24 hours and to discharge."
+  },
+  "pico": {
+    "population": "Critically ill adults undergoing emergency tracheal intubation in EDs and ICUs",
+    "intervention": "Ketamine for induction (1–2 mg/kg IV)",
+    "comparison": "Etomidate for induction (0.15–0.30 mg/kg IV)",
+    "outcome": "Death by day 28 while in hospital"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Ketamine",
+      "detail": "Ketamine for induction (1–2 mg/kg IV)",
+      "n": 1173
+    },
+    {
+      "id": "b",
+      "label": "Etomidate",
+      "detail": "Etomidate for induction (0.15–0.30 mg/kg IV)",
+      "n": 1186
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In critically ill adults undergoing emergency intubation, ketamine did not reduce 28-day in-hospital mortality compared with etomidate but increased peri-intubation cardiovascular collapse.",
+    "bottom_line": "Etomidate is favoured over ketamine for haemodynamic stability in many critically ill intubations, as ketamine offers no mortality benefit and increases peri-intubation cardiovascular collapse.",
+    "applies_to": "Adult non-trauma emergency intubations in ED/ICU settings where both agents are reasonable options.",
+    "does_not_mean": [
+      "Ketamine is contraindicated or that etomidate is risk-free; the absolute mortality was high in both groups, and proactive haemodynamic optimisation is essential regardless of agent."
+    ],
+    "caveats": [
+      "If ketamine is used (e.g., etomidate unavailable or contraindicated), anticipate and mitigate hypotension with early vasopressor readiness and careful dose selection.",
+      "Findings do not apply to trauma, prehospital, or paediatric settings."
+    ],
+    "takeaway": "For emergency intubation in critically ill adults, use etomidate over ketamine when both are options, as ketamine does not improve survival and causes more peri-intubation hypotension.",
+    "authors_conclusion": "In critically ill adults undergoing emergency tracheal intubation, ketamine did not reduce 28-day in-hospital mortality compared with etomidate but increased peri-intubation cardiovascular collapse."
+  },
+  "outcomes": [
+    {
+      "name": "Death by day 28 while in hospital",
+      "role": "primary",
+      "a": {
+        "events": 330,
+        "total": 1173,
+        "text": "330/1173 (28.1%)",
+        "pct": 28.1
+      },
+      "b": {
+        "events": 345,
+        "total": 1186,
+        "text": "345/1186 (29.1%)",
+        "pct": 29.1
+      },
+      "effect": {
+        "measure": "Adjusted RD",
+        "value": -0.8,
+        "ci": [
+          -4.5,
+          2.9
+        ],
+        "p": "0.65",
+        "text": "Adjusted RD −0.8 pp −4.5 to 2.9"
+      },
+      "note": "ITT; adjusted for site (random effect) with marginal standardisation",
+      "plot": {
+        "measure": "RR",
+        "value": 0.967,
+        "ci": [
+          0.851,
+          1.099
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiovascular collapse between induction and 2 min after intubation (secondary)",
+      "role": "secondary",
+      "a": {
+        "events": 260,
+        "total": 1176,
+        "text": "260/1176 (22.1%)",
+        "pct": 22.1
+      },
+      "b": {
+        "events": 202,
+        "total": 1189,
+        "text": "202/1189 (17.0%)",
+        "pct": 17.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 5.1,
+        "ci": [
+          1.9,
+          8.3
+        ],
+        "p": "",
+        "text": "RD 5.1 pp 1.9 to 8.3"
+      },
+      "note": "Composite: new/increased vasopressor, SBP <65 mmHg, or cardiac arrest",
+      "plot": {
+        "measure": "RR",
+        "value": 1.301,
+        "ci": [
+          1.103,
+          1.535
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "New or increased vasopressor use (component)",
+      "role": "secondary",
+      "a": {
+        "events": 252,
+        "total": 1173,
+        "text": "252/1173 (21.5%)",
+        "pct": 21.5
+      },
+      "b": {
+        "events": 192,
+        "total": 1186,
+        "text": "192/1186 (16.2%)",
+        "pct": 16.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 5.3,
+        "ci": [
+          2.1,
+          8.6
+        ],
+        "p": "",
+        "text": "RD 5.3 pp 2.1 to 8.6"
+      },
+      "note": "Component of cardiovascular collapse",
+      "plot": {
+        "measure": "RR",
+        "value": 1.327,
+        "ci": [
+          1.12,
+          1.572
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Systolic BP <65 mmHg (component)",
+      "role": "secondary",
+      "a": {
+        "events": 93,
+        "total": 1173,
+        "text": "93/1173 (7.9%)",
+        "pct": 7.9
+      },
+      "b": {
+        "events": 71,
+        "total": 1186,
+        "text": "71/1186 (6.0%)",
+        "pct": 6.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 1.9,
+        "ci": [
+          -0.1,
+          3.9
+        ],
+        "p": "",
+        "text": "RD 1.9 pp −0.1 to 3.9"
+      },
+      "note": "Component of cardiovascular collapse",
+      "plot": {
+        "measure": "RR",
+        "value": 1.324,
+        "ci": [
+          0.983,
+          1.784
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrest between induction and 2 min after intubation (component)",
+      "role": "secondary",
+      "a": {
+        "events": 22,
+        "total": 1176,
+        "text": "22/1176 (1.9%)",
+        "pct": 1.9
+      },
+      "b": {
+        "events": 17,
+        "total": 1189,
+        "text": "17/1189 (1.4%)",
+        "pct": 1.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.4,
+        "ci": [
+          -0.5,
+          1.4
+        ],
+        "p": "",
+        "text": "RD 0.4 pp −0.5 to 1.4"
+      },
+      "note": "Component of cardiovascular collapse",
+      "plot": {
+        "measure": "RR",
+        "value": 1.308,
+        "ci": [
+          0.698,
+          2.451
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "First-attempt intubation success (exploratory)",
+      "role": "secondary",
+      "a": {
+        "events": 1028,
+        "total": 1176,
+        "text": "1028/1176 (87.4%)",
+        "pct": 87.4
+      },
+      "b": {
+        "events": 1034,
+        "total": 1189,
+        "text": "1034/1189 (87.0%)",
+        "pct": 87.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.4,
+        "ci": [
+          -2.3,
+          3.2
+        ],
+        "p": "",
+        "text": "RD 0.4 pp −2.3 to 3.2"
+      },
+      "note": "No clinically meaningful difference",
+      "plot": {
+        "measure": "RR",
+        "value": 1.005,
+        "ci": [
+          0.975,
+          1.037
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time from induction to successful intubation (sec), median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "79 (56–115)"
+      },
+      "b": {
+        "text": "70 (50–100)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 9.0,
+        "ci": [
+          3.0,
+          14.0
+        ],
+        "p": "",
+        "text": "Median difference 9 sec 3 to 14"
+      },
+      "note": "Exploratory; small absolute delay with ketamine",
+      "plot": null
+    },
+    {
+      "name": "Lowest systolic BP between induction and 2 min (mmHg), median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "86 (75–98)"
+      },
+      "b": {
+        "text": "90 (79–102)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -6.0,
+        "ci": [
+          -8.0,
+          -3.0
+        ],
+        "p": "",
+        "text": "Median difference −6 mmHg −8 to −3"
+      },
+      "note": "Physiological separation consistent with higher collapse rates in ketamine group",
+      "plot": null
+    },
+    {
+      "name": "Systolic BP <80 mmHg between induction and 2 min (post hoc threshold)",
+      "role": "secondary",
+      "a": {
+        "events": 294,
+        "total": 1167,
+        "text": "294/1167 (25.2%)",
+        "pct": 25.2
+      },
+      "b": {
+        "events": 254,
+        "total": 1183,
+        "text": "254/1183 (21.5%)",
+        "pct": 21.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.7,
+        "ci": [
+          0.2,
+          7.2
+        ],
+        "p": "",
+        "text": "RD 3.7 pp 0.2 to 7.2"
+      },
+      "note": "Post hoc analysis",
+      "plot": {
+        "measure": "RR",
+        "value": 1.173,
+        "ci": [
+          1.013,
+          1.359
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Vasopressor use at 24 hours (safety)",
+      "role": "safety",
+      "a": {
+        "events": 457,
+        "total": 1176,
+        "text": "457/1176 (38.9%)",
+        "pct": 38.9
+      },
+      "b": {
+        "events": 503,
+        "total": 1189,
+        "text": "503/1189 (42.3%)",
+        "pct": 42.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -3.4,
+        "ci": [
+          -7.5,
+          0.7
+        ],
+        "p": "",
+        "text": "RD −3.4 pp −7.5 to 0.7"
+      },
+      "note": "No clear between-group difference at 24 hours",
+      "plot": {
+        "measure": "RR",
+        "value": 0.919,
+        "ci": [
+          0.833,
+          1.013
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrest requiring CPR between induction and hospital discharge (safety)",
+      "role": "safety",
+      "a": {
+        "events": 88,
+        "total": 1176,
+        "text": "88/1176 (7.5%)",
+        "pct": 7.5
+      },
+      "b": {
+        "events": 63,
+        "total": 1189,
+        "text": "63/1189 (5.3%)",
+        "pct": 5.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.1,
+        "ci": [
+          0.0,
+          4.2
+        ],
+        "p": "",
+        "text": "RD 2.1 pp 0.0 to 4.2"
+      },
+      "note": "Safety outcome reported through hospital discharge",
+      "plot": {
+        "measure": "RR",
+        "value": 1.412,
+        "ci": [
+          1.032,
+          1.932
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventricular tachycardia between induction and 2 min (post hoc safety signal)",
+      "role": "safety",
+      "a": {
+        "events": 9,
+        "total": 884,
+        "text": "9/884 (1.0%)",
+        "pct": 1.0
+      },
+      "b": {
+        "events": 2,
+        "total": 905,
+        "text": "2/905 (0.2%)",
+        "pct": 0.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.8,
+        "ci": [
+          0.1,
+          1.5
+        ],
+        "p": "",
+        "text": "RD 0.8 pp 0.1 to 1.5"
+      },
+      "note": "Collected after an early event prompted systematic ascertainment; denominators reflect those with data",
+      "plot": {
+        "measure": "RR",
+        "value": 4.607,
+        "ci": [
+          0.998,
+          21.263
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A large, well-conducted pragmatic trial with high internal validity for its primary mortality outcome, though the unblinded design introduces potential bias for clinician-driven secondary haemodynamic endpoints.",
+    "internal_validity": "Strong overall: large sample size, robust randomisation with high protocol adherence, and objective primary outcome; the main internal validity caveat is the unblinded nature of haemodynamic co-interventions embedded in the secondary composite.",
+    "external_validity": "Good generalisability to adult non-trauma emergency intubations in ED/ICU practice; extrapolation to trauma, prehospital, and markedly different resource contexts should be cautious.",
+    "strengths": [
+      "Large, multicentre pragmatic randomised trial powered for a patient-centred endpoint (28-day in-hospital mortality).",
+      "High treatment adherence (99.2%) with clear physiological separation in haemodynamics.",
+      "Clinically relevant secondary endpoint (peri-intubation cardiovascular collapse) aligned with prior airway trials and implementation priorities."
+    ],
+    "limitations": [
+      "Unblinded design, with potential influence on clinician-triggered components of the cardiovascular collapse composite (vasopressor initiation).",
+      "Exclusion of trauma and situations where clinicians required a specific agent may restrict inference in those high-stakes subgroups.",
+      "No direct measurement of adrenal function/cortisol response; the mechanistic pathway for etomidate-related harm could not be adjudicated.",
+      "Some safety signals (e.g., ventricular tachycardia) were collected after early events prompted additional ascertainment, and should be interpreted as hypothesis-generating."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Whether the post hoc safety signal for ventricular tachycardia with ketamine is reproducible.",
+      "The role of ketamine vs etomidate in trauma and prehospital intubations.",
+      "The impact of induction agent choice in settings where propofol or midazolam are the dominant agents."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=2365",
+      "28-day mortality: 29.6% ketamine vs 30.9% etomidate (RD −0.8 pp; P=0.65)",
+      "Cardiovascular collapse: 22.1% ketamine vs 17.0% etomidate (RD 5.1 pp)",
+      "Nadir SBP: 86 mmHg ketamine vs 90 mmHg etomidate (median difference −6 mmHg)"
+    ],
+    "takeaway": "For emergency intubation in critically ill adults, use etomidate over ketamine when both are options, as ketamine does not improve survival and causes more peri-intubation hypotension."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Emergency tracheal intubation is common in critical care and emergency medicine, with high downstream morbidity and mortality; peri-intubation hypotension/cardiovascular collapse is frequent and prognostically adverse. Etomidate is widely used because of rapid onset and relative haemodynamic stability, but a single dose inhibits adrenal 11β-hydroxylase and suppresses cortisol synthesis for up to ~72 hours, raising concern for worse outcomes (particularly in sepsis). Ketamine is an alternative with analgesia and sympathetic stimulation, but in catecholamine-depleted shock its direct myocardial depressant effects may predominate, plausibly increasing hypotension/collapse.\n\n**Gap.** Pre-RSI evidence (small randomised trials and heterogeneous meta-analyses) did not establish whether the net clinical effect favours ketamine (avoid adrenal suppression) or etomidate (haemodynamic stability).\n\n**Hypothesis.** Ketamine would lower mortality by avoiding etomidate-associated adrenal suppression while maintaining acceptable peri-intubation haemodynamics."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicentre, parallel-group, investigator-initiated randomised trial; 1:1 allocation; stratified by site with variable block sizes; unblinded.\n\n**Setting:** 14 US sites (6 emergency departments; 8 intensive care units); enrolment April 2022 to August 2025.\n\n**Inclusion**\n- Adults (≥18 years) undergoing emergency tracheal intubation with an induction agent, where the treating clinician judged both ketamine and etomidate to be reasonable options.\n\n**Exclusion**\n- Trauma-related intubation\n- Immediate need precluding randomisation without delaying care\n- Clinician-determined requirement for (or contraindication to) one of the two study drugs\n- Known pregnancy\n- Prisoners\n\n**Intervention:** Ketamine as the induction agent for intubation (intravenous), with clinician-selected dose within a protocol-specified range (1–2 mg/kg). Other peri-intubation care at clinician discretion.\n\n**Comparison:** Etomidate as the induction agent for intubation (intravenous), with clinician-selected dose within a protocol-specified range (0.15–0.30 mg/kg). Other peri-intubation care at clinician discretion.\n\n**Blinding:** Unblinded (treating clinicians, patients, and data collectors); mortality outcome objective; peri-intubation haemodynamic outcomes based on recorded blood pressure/vasopressor use.\n\n**Sample size & power:** 2308 patients required to detect a 5.2 percentage-point absolute reduction in 28-day in-hospital mortality (30.0% to 24.8%) with 90% power at two-sided α=0.05; inflation for withdrawal yielded a target sample size of 2364.\n\n**Primary outcome:** Death by day 28 while in hospital.\n\n**Secondary outcomes**\n- Cardiovascular collapse between induction and 2 min after intubation (composite: new/increased vasopressor, SBP <65 mmHg, or cardiac arrest)\n- First-attempt intubation success\n- Time from induction to successful intubation\n- Lowest systolic BP between induction and 2 min\n- Vasopressor use at 24 hours\n- Cardiac arrest requiring CPR between induction and hospital discharge\n- Ventricular tachycardia between induction and 2 min (post hoc)\n\n**Follow-up:** Primary endpoint through day 28 while in hospital (censored at discharge); peri-intubation endpoints from induction through 2 minutes after intubation; additional safety/organ support outcomes through 24 hours and to discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in 28-day in-hospital mortality: 29.6% ketamine vs 30.9% etomidate (adjusted RD −0.8 pp; P=0.65).\n- Ketamine increased peri-intubation cardiovascular collapse (22.1% vs 17.0%; RD 5.1 pp).\n- Ketamine was associated with a lower nadir systolic BP (86 vs 90 mmHg; median difference −6 mmHg).\n- No difference in first-pass intubation success (87.4% vs 87.0%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Sepsis/septic shock (mortality) | 38.8% | 38.2% | Adjusted RD | 1.0 pp | −4.8 to 6.7 |  |\n| Sepsis/septic shock (cardiovascular collapse) | 23.5% | 17.0% | RD | 6.4 pp | 2.0 to 10.8 |  |\n| APACHE II ≥20 (cardiovascular collapse) | 27.9% | 20.9% | RD | 7.0 pp | 3.0 to 11.1 |  |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Cardiac arrest requiring CPR between induction and hospital discharge: 7.5% ketamine vs 5.3% etomidate (RD 2.1 pp; 95% CI 0.0 to 4.2).\n- Ventricular tachycardia between induction and 2 min (post hoc): 1.0% ketamine vs 0.2% etomidate (RD 0.8 pp; 95% CI 0.1 to 1.5)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Site-stratified randomisation with variable block sizes and allocation concealment via sequential opaque envelopes; randomisation occurred after the clinician decided to intubate and to use an induction agent but before administration.\n- **Blinding / performance bias:** Unblinded design; mortality is objective, but the secondary composite includes clinician-driven vasopressor initiation (potentially behaviour-sensitive). Objective blood pressure separation (nadir SBP) supports that the haemodynamic signal was not solely definitional.\n- **Attrition / ITT vs per-protocol:** 2367 patients randomised; 2365 included in the primary analysis after post-enrolment withdrawals (very low proportion); primary outcome ascertainment was complete for analysed participants.\n- **Protocol adherence / crossover:** High adherence (99.2% received induction medication consistent with assignment); dose separation was clinically substantial (median ketamine 1.6 mg/kg [IQR 1.2–1.9] vs etomidate 0.28 mg/kg [IQR 0.23–0.30]).\n- **Baseline balance:** Groups were similar in key prognostic variables (e.g., median age 61 vs 60 years; median APACHE II 20 vs 20; sepsis/septic shock 37.1% vs 37.4%; vasopressors within 1 hour before induction 22.0% vs 22.9%), supporting successful randomisation.\n\n**Verdict:** Strong overall: large sample size, robust randomisation with high protocol adherence, and objective primary outcome; the main internal validity caveat is the unblinded nature of haemodynamic co-interventions embedded in the secondary composite."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad adult, non-trauma critically ill population across emergency department and ICU settings, including a high prevalence of sepsis/septic shock and respiratory failure; enrolment under emergency research consent processes mirrors real-world urgency.\n- **Applicability / setting:** Pragmatic co-intervention flexibility and dosing ranges aligned with common practice support translation to similar high-resource ED/ICU environments; generalisability is more limited for trauma, prehospital settings, paediatrics, and healthcare systems where etomidate is unavailable or dosing/RSI bundles differ materially. The trial answers a two-agent question (ketamine vs etomidate) and does not directly inform settings where propofol or midazolam are the dominant induction agents.\n\n**Verdict:** Good generalisability to adult non-trauma emergency intubations in ED/ICU practice; extrapolation to trauma, prehospital, and markedly different resource contexts should be cautious."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre pragmatic randomised trial powered for a patient-centred endpoint (28-day in-hospital mortality).\n- High treatment adherence (99.2%) with clear physiological separation in haemodynamics.\n- Clinically relevant secondary endpoint (peri-intubation cardiovascular collapse) aligned with prior airway trials and implementation priorities.\n\n**Limitations**\n- Unblinded design, with potential influence on clinician-triggered components of the cardiovascular collapse composite (vasopressor initiation).\n- Exclusion of trauma and situations where clinicians required a specific agent may restrict inference in those high-stakes subgroups.\n- No direct measurement of adrenal function/cortisol response; the mechanistic pathway for etomidate-related harm could not be adjudicated.\n- Some safety signals (e.g., ventricular tachycardia) were collected after early events prompted additional ascertainment, and should be interpreted as hypothesis-generating."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In critically ill adults undergoing emergency tracheal intubation, ketamine did not reduce 28-day in-hospital mortality compared with etomidate but increased peri-intubation cardiovascular collapse."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Reconciling prior randomised evidence with RSI:** Earlier smaller trials comparing ketamine and etomidate suggested mixed short-term morbidity signals and were not mortality-definitive, leaving persistent uncertainty that RSI was designed to resolve.\n- **Meta-analytic synthesis pre-RSI:** Recent meta-analyses reached differing conclusions depending on inclusion criteria and analytic frameworks (frequentist vs Bayesian), reflecting small trial sizes, heterogeneity, and outcome definition variability—limitations addressed by RSI’s scale and pragmatic design.\n- **Observational signals and confounding:** Large observational analyses have associated etomidate use with worse outcomes in some cohorts, but confounding by indication and practice-pattern effects remain plausible; RSI provides randomised evidence that any net mortality disadvantage of etomidate (relative to ketamine) is not large in the studied population.\n- **Composite haemodynamic endpoint interpretation:** The cardiovascular collapse endpoint includes clinician-triggered vasopressor escalation; in an unblinded trial this can embed practice behaviour. RSI mitigates (but does not eliminate) this concern by also demonstrating objective blood pressure separation (median nadir SBP 86 vs 90 mmHg; median difference −6 mmHg).\n- **Guideline implications:** The most recent RSI-specific guideline from the Society of Critical Care Medicine (pre-RSI) recommended either ketamine or etomidate as reasonable options, emphasising individualisation; RSI provides large randomised evidence favouring etomidate for peri-intubation haemodynamic stability without showing a ketamine mortality advantage, and should inform future updates.\n- **Positioning within evolving airway guidance:** Contemporary Difficult Airway Society guidance (post-RSI publication window) addresses rapid sequence induction and difficult intubation management; RSI’s findings are directly relevant to haemodynamically fragile patients undergoing RSI within these frameworks.\n- **Post-publication commentary emphasis:** Expert commentary has highlighted that induction-agent choice should prioritise outcomes that matter (mortality and major complications) while acknowledging that peri-intubation haemodynamics are a near-term, modifiable mediator; RSI meaningfully shifts the evidentiary balance towards etomidate in many critically ill intubations."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Whether the post hoc safety signal for ventricular tachycardia with ketamine is reproducible.\n- The role of ketamine vs etomidate in trauma and prehospital intubations.\n- The impact of induction agent choice in settings where propofol or midazolam are the dominant agents."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "41369227",
+    "note": "Primary outcome corrected to the PubMed abstract (in-hospital death by day 28: 330/1173 vs 345/1186)."
+  },
+  "status": "verified"
+}

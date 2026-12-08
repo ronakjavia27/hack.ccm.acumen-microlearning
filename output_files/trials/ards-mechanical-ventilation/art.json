@@ -1,0 +1,538 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "art",
+  "acronym": "ART",
+  "title": "Effect of Lung Recruitment and Titrated PEEP vs Low PEEP on Mortality in ARDS",
+  "year": 2017,
+  "citation": {
+    "text": "Cavalcanti AB, Suzumura ÉA, Laranjeira LN, et al; Writing Group for the Alveolar Recruitment for Acute Respiratory Distress Syndrome Trial (ART) Investigators. Effect of lung recruitment and titrated positive end-expiratory pressure (PEEP) vs low PEEP on mortality in patients with acute respiratory distress syndrome: a randomized clinical trial. JAMA. 2017;318(14):1335-1345",
+    "journal": "JAMA",
+    "first_author": "The ART Investigators",
+    "doi": "10.1001/jama.2017.14171",
+    "registration": "",
+    "funding": "Brazilian Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "ARDS",
+    "tags": [
+      "ARDS",
+      "recruitment manoeuvre",
+      "PEEP titration",
+      "open lung",
+      "lung-protective ventilation",
+      "barotrauma",
+      "compliance-guided PEEP"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "PEEP, Recruitment & Driving Pressure"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "art",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/ART"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, international, open-label, parallel-group",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 1010,
+    "evidence_level": "High-quality RCT",
+    "setting": "120 ICUs, 9 countries; enrolled patients with ARDS within 72 hours of onset.",
+    "follow_up": "Mortality to 28 days (primary) and 6 months; in-hospital and ICU outcomes within index admission."
+  },
+  "pico": {
+    "population": "Adults with moderate-to-severe ARDS within 72 hours of onset, after standardized ventilation confirmation (PaO2:FiO2 ≤200 mm Hg)",
+    "intervention": "Maximum recruitment manoeuvre (pressure-controlled, PEEP up to 45 cmH2O) followed by decremental PEEP titration to best respiratory-system compliance, then set PEEP at best compliance +2 cmH2O, with reassessment",
+    "comparison": "Low-PEEP strategy using ARDSNet PEEP–FiO2 table, no recruitment manoeuvres",
+    "outcome": "28-day mortality (primary)"
+  },
+  "pico_question": "In adult patients with moderate to severe ARDS (Population), does a strategy involving a lung recruitment maneuver and PEEP titrated according to best respiratory system compliance (Intervention) compared to a conventional low-PEEP strategy (Comparison) reduce 28-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Recruitment + titrated PEEP",
+      "detail": "Maximum recruitment manoeuvre (pressure-controlled, PEEP up to 45 cmH2O) followed by decremental PEEP titration to best respiratory-system compliance, then set PEEP at best compliance +2 cmH2O, with reassessment",
+      "n": 501
+    },
+    {
+      "id": "b",
+      "label": "ARDSNet low PEEP",
+      "detail": "Low-PEEP strategy using ARDSNet PEEP–FiO2 table, no recruitment manoeuvres",
+      "n": 509
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In early moderate-to-severe ARDS, a strategy of recruitment manoeuvre plus compliance-titrated PEEP increased 28-day mortality compared with a low-PEEP strategy (55.3% vs 49.3%; HR 1.20).",
+    "bottom_line": "Do not use routine aggressive recruitment manoeuvres with compliance-titrated PEEP in early moderate-to-severe ARDS; this strategy increases mortality.",
+    "applies_to": "Adults with early moderate-to-severe ARDS (PaO2:FiO2 ≤200 mm Hg) within 72 hours of onset, managed in ICUs.",
+    "does_not_mean": [
+      "Higher PEEP without recruitment manoeuvres is harmful; the trial tested a specific recruitment + titration strategy, not higher PEEP alone."
+    ],
+    "caveats": [
+      "If recruitment manoeuvres are used, they should be brief, low-pressure, and with careful haemodynamic monitoring.",
+      "Prioritise proven ARDS interventions (e.g., prone positioning, lung-protective ventilation) over recruitment manoeuvres.",
+      "Consider higher PEEP without recruitment in moderate-to-severe ARDS per current guidelines."
+    ],
+    "takeaway": "Avoid aggressive recruitment manoeuvres with compliance-titrated PEEP in ARDS; use higher PEEP without recruitment if needed, per guidelines.",
+    "authors_conclusion": "Routine use of aggressive recruitment manoeuvres combined with compliance-guided PEEP titration in early moderate-to-severe ARDS increased mortality and should not be adopted as standard care."
+  },
+  "outcomes": [
+    {
+      "name": "Death ≤28 days",
+      "role": "primary",
+      "a": {
+        "events": 277,
+        "total": 501,
+        "text": "277/501 (55.3%)",
+        "pct": 55.3
+      },
+      "b": {
+        "events": 251,
+        "total": 509,
+        "text": "251/509 (49.3%)",
+        "pct": 49.3
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.2,
+        "ci": [
+          1.01,
+          1.42
+        ],
+        "p": "0.041",
+        "text": "HR 1.20 1.01 to 1.42"
+      },
+      "note": "Final α=0.042",
+      "plot": {
+        "measure": "RR",
+        "value": 1.121,
+        "ci": [
+          0.996,
+          1.262
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death ≤6 months",
+      "role": "secondary",
+      "a": {
+        "events": 327,
+        "total": 501,
+        "text": "327/501 (65.3%)",
+        "pct": 65.3
+      },
+      "b": {
+        "events": 303,
+        "total": 509,
+        "text": "303/509 (59.5%)",
+        "pct": 59.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.18,
+        "ci": [
+          1.01,
+          1.38
+        ],
+        "p": "0.04",
+        "text": "HR 1.18 1.01 to 1.38"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.096,
+        "ci": [
+          0.996,
+          1.207
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 272,
+        "total": 501,
+        "text": "272/501 (54.3%)",
+        "pct": 54.3
+      },
+      "b": {
+        "events": 251,
+        "total": 509,
+        "text": "251/509 (49.3%)",
+        "pct": 49.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.8,
+        "ci": [
+          1.0,
+          8.7
+        ],
+        "p": "0.03",
+        "text": "RD 4.8% 1.0 to 8.7"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.101,
+        "ci": [
+          0.977,
+          1.24
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 295,
+        "total": 501,
+        "text": "295/501 (58.9%)",
+        "pct": 58.9
+      },
+      "b": {
+        "events": 277,
+        "total": 509,
+        "text": "277/509 (54.4%)",
+        "pct": 54.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.5,
+        "ci": [
+          0.6,
+          8.4
+        ],
+        "p": "0.04",
+        "text": "RD 4.5% 0.6 to 8.4"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.082,
+        "ci": [
+          0.971,
+          1.205
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days ≤28 days",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 5.3 (SD 8.4)"
+      },
+      "b": {
+        "text": "Mean 6.4 (SD 9.5)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.1,
+        "ci": [
+          -2.2,
+          0.1
+        ],
+        "p": "0.07",
+        "text": "MD −1.1 days −2.2 to 0.1"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Barotrauma ≤7 days",
+      "role": "secondary",
+      "a": {
+        "events": 28,
+        "total": 501,
+        "text": "28/501 (5.6%)",
+        "pct": 5.6
+      },
+      "b": {
+        "events": 8,
+        "total": 509,
+        "text": "8/509 (1.6%)",
+        "pct": 1.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.0,
+        "ci": [
+          2.1,
+          5.9
+        ],
+        "p": "<0.001",
+        "text": "RD 4.0% 2.1 to 5.9"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 3.556,
+        "ci": [
+          1.637,
+          7.726
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Pneumothorax requiring drainage ≤7 days",
+      "role": "secondary",
+      "a": {
+        "events": 16,
+        "total": 501,
+        "text": "16/501 (3.2%)",
+        "pct": 3.2
+      },
+      "b": {
+        "events": 6,
+        "total": 509,
+        "text": "6/509 (1.2%)",
+        "pct": 1.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.0,
+        "ci": [
+          0.4,
+          3.7
+        ],
+        "p": "0.03",
+        "text": "RD 2.0% 0.4 to 3.7"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 2.709,
+        "ci": [
+          1.069,
+          6.868
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death ≤7 days",
+      "role": "secondary",
+      "a": {
+        "events": 160,
+        "total": 501,
+        "text": "160/501 (31.9%)",
+        "pct": 31.9
+      },
+      "b": {
+        "events": 130,
+        "total": 509,
+        "text": "130/509 (25.5%)",
+        "pct": 25.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 6.4,
+        "ci": [
+          2.7,
+          10.1
+        ],
+        "p": "0.001",
+        "text": "RD 6.4% 2.7 to 10.1"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.25,
+        "ci": [
+          1.028,
+          1.521
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Commencement/increase vasopressors or hypotension ≤1 hour",
+      "role": "secondary",
+      "a": {
+        "events": 174,
+        "total": 501,
+        "text": "174/501 (34.8%)",
+        "pct": 34.7
+      },
+      "b": {
+        "events": 144,
+        "total": 509,
+        "text": "144/509 (28.3%)",
+        "pct": 28.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 6.5,
+        "ci": [
+          1.0,
+          12.0
+        ],
+        "p": "0.02",
+        "text": "RD 6.5% 1.0 to 12.0"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.228,
+        "ci": [
+          1.022,
+          1.474
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU length of stay",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 18.2 (SD 18.2)"
+      },
+      "b": {
+        "text": "Mean 19.2 (SD 20.1)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.0,
+        "ci": [
+          -3.4,
+          1.4
+        ],
+        "p": "0.42",
+        "text": "MD −1.0 days −3.4 to 1.4"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "ART is a large, well-conducted trial that demonstrated harm from aggressive recruitment manoeuvres plus compliance-titrated PEEP in early moderate-to-severe ARDS, with increased mortality and safety signals; internal validity is moderate-to-strong, and external validity is good for similar ICU settings.",
+    "internal_validity": "Internal validity moderate-to-strong: robust randomisation, clear separation of ventilator strategy, objective primary endpoint, though open-label delivery and mid-trial protocol modification introduce complexity.",
+    "external_validity": "External validity good for early moderate-to-severe ARDS in well-resourced ICUs; generalisability limited for unstable patients or settings without intensive monitoring.",
+    "strengths": [
+      "Large, international, multicentre ARDS ventilation trial with patient-centred primary outcome.",
+      "Early ARDS enrolment with standardised eligibility confirmation to reduce misclassification.",
+      "Protocolised and clearly separated ventilator strategies with objective primary endpoint.",
+      "Preplanned interim monitoring and time-to-event primary analysis."
+    ],
+    "limitations": [
+      "Open-label intervention with potential for performance bias (mitigated for mortality but relevant for process outcomes).",
+      "Mid-trial protocol modification after safety concerns, potentially introducing treatment heterogeneity over time.",
+      "Complex intervention bundle (recruitment + titration + repeated manoeuvres) limits attribution of harm/benefit to individual components.",
+      "Control strategy PEEP levels may be higher than 'low PEEP' in some historic comparators, affecting interpretation of the counterfactual."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "PHARLAP",
+        "relation": "Phase II maximal recruitment open lung strategy halted after ART; reported no improvement in ventilator-free days or mortality, with increased cardiovascular adverse events, supporting safety concerns."
+      }
+    ],
+    "unresolved": [
+      "Optimal method for PEEP titration in ARDS remains uncertain.",
+      "Role of brief, low-pressure recruitment manoeuvres in specific subgroups (e.g., severe hypoxaemia) not addressed.",
+      "Whether higher PEEP without recruitment improves outcomes in moderate-to-severe ARDS is still debated, though guidelines conditionally recommend it."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1010",
+      "28-day mortality: 55.3% vs 49.3% (HR 1.20, 95% CI 1.01–1.42)",
+      "Barotrauma ≤7 days: 5.6% vs 1.6%",
+      "Early death ≤7 days: 31.9% vs 25.5%"
+    ],
+    "takeaway": "Avoid aggressive recruitment manoeuvres with compliance-titrated PEEP in ARDS; use higher PEEP without recruitment if needed, per guidelines."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** In ARDS, collapsed lung units promote atelectrauma; higher PEEP and recruitment can improve oxygenation but risk haemodynamic compromise and overdistension. Prior trials of higher vs lower PEEP and open lung approaches had mixed results.\n\n**Gap.** Uncertainty about patient selection and optimal PEEP titration method; physiology-based strategies proposed individualising PEEP after recruitment using respiratory-system compliance.\n\n**Hypothesis.** Lung recruitment with compliance-guided higher PEEP would reduce mortality by reducing ventilator-induced lung injury (via improved mechanics and reduced driving pressure)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, investigator-initiated, international, open-label, parallel-group trial in 120 ICUs across 9 countries.\n\n**Setting:** 120 ICUs, 9 countries; enrolled patients with ARDS within 72 hours of onset.\n\n**Inclusion**\n- Berlin-definition ARDS; after 3 hours of standardised ventilation (VT 6 mL/kg PBW, RR ≤35/min, FiO2 1.0, PEEP 10 cmH2O) and a further 30 min at FiO2 1.0 and PEEP 10 cmH2O, required PaO2:FiO2 ≤200 mm Hg.\n\n**Exclusion**\n- More than 72 hours since ARDS onset; contraindications to recruitment/higher airway pressures (e.g., untreated pneumothorax, bronchopleural fistula); severe haemodynamic instability; intracranial hypertension; severe chronic lung disease; other protocol-defined exclusions.\n\n**Intervention:** Core strategy: maximum recruitment manoeuvre (pressure-controlled, ΔP 15 cmH2O; PEEP 25 for 1 min, 35 for 1 min, 45 for 2 min; target max airway pressure 60 cmH2O) followed by decremental PEEP titration (volume-control VT 5 mL/kg; PEEP from 23 cmH2O down to 11 in steps of 3 cmH2O, each step 4 min, selecting best compliance). Then set PEEP at best compliance +2 cmH2O, with a second recruitment at PEEP 45 for 2 min. After 556th patient, protocol modified: recruitment pressures reduced (PEEP 25, 30, 35 for 1,1,2 min; max airway pressure 50 cmH2O; titration step duration 3 min; final recruitment at PEEP 35 for 2 min). Co-interventions: lung-protective ventilation targets in both groups; rescue therapies permitted.\n\n**Comparison:** Low-PEEP strategy using ARDSNet PEEP–FiO2 table; no recruitment manoeuvres; rescue therapies permitted.\n\n**Blinding:** Open-label; primary outcome (mortality) objective.\n\n**Sample size & power:** Event-driven: planned to continue until 520 deaths by 28 days to provide 90% power to detect HR 0.75 with type I error 5%; final α=0.042 due to interim monitoring.\n\n**Primary outcome:** 28-day mortality\n\n**Secondary outcomes**\n- 6-month mortality\n- ICU mortality\n- hospital mortality\n- ventilator-free days at 28 days\n- barotrauma within 7 days\n- pneumothorax requiring drainage within 7 days\n- death within 7 days\n- commencement/increase vasopressors or hypotension within 1 hour\n- ICU length of stay\n\n**Follow-up:** Mortality to 28 days (primary) and 6 months; in-hospital and ICU outcomes within index admission."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 28-day mortality higher with recruitment + titrated PEEP (55.3% vs 49.3%; HR 1.20, 95% CI 1.01–1.42, P=0.041).\n- 6-month mortality also higher (65.3% vs 59.5%; HR 1.18, 95% CI 1.01–1.38).\n- Early harm signal: death ≤7 days 31.9% vs 25.5% (RD 6.4%, P=0.001); barotrauma ≤7 days 5.6% vs 1.6% (P<0.001).\n- No subgroup showed benefit; harm direction consistent across prespecified strata."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| PaO2:FiO2 >100 mm Hg |  |  | HR | 1.30 | 1.00 to 1.69 | 0.33 |\n| Pulmonary ARDS |  |  | HR | 1.32 | 1.03 to 1.69 | 0.15 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Barotrauma ≤7 days: 5.6% vs 1.6% (RD 4.0%, 95% CI 2.1–5.9, P<0.001)\n- Pneumothorax requiring drainage ≤7 days: 3.2% vs 1.2% (RD 2.0%, 95% CI 0.4–3.7, P=0.03)\n- Haemodynamic instability (vasopressor initiation/increase or hypotension ≤1 hour): 34.8% vs 28.3% (RD 6.5%, 95% CI 1.0–12.0, P=0.02)\n- Early death ≤7 days: 31.9% vs 25.5% (RD 6.4%, 95% CI 2.7–10.1, P=0.001)\n- Rescue therapies within 7 days similar (15.6% vs 17.5%); prone positioning 15.2% vs 16.1%."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central web-based randomisation with permuted blocks (size 4), stratified by ICU, age, and PaO2:FiO2 (≤100 vs >100); allocation concealment credible.\n- **Blinding / performance bias:** Open-label ventilation strategies; primary outcome (mortality) objective and centrally defined; co-interventions tracked.\n- **Attrition / ITT vs per-protocol:** 1013 randomised; 3 withdrew consent, excluded from analyses; primary analysis sample 1010 (501 vs 509).\n- **Protocol adherence / crossover:** 480/501 (95.8%) received recruitment manoeuvre; 21/501 (4.2%) did not; protocol modification after 556th patient reduced manoeuvre intensity.\n- **Baseline balance:** Well balanced (age 51.4 vs 50.8 years; SAPS 3 63.5 vs 62.7; baseline PaO2:FiO2 119.5 vs 117.2 mm Hg; shock 63.5% vs 61.7%).\n- **Separation of ventilator strategy:** Clear early separation: at 1 hour, PEEP 16.4 vs 13.0 cmH2O, driving pressure 11.5 vs 13.0 cmH2O, plateau pressure 27.9 vs 25.9 cmH2O; Day 1: PEEP 16.2 vs 12.0, driving pressure 11.7 vs 13.5; Day 3: PEEP 14.2 vs 10.5, driving pressure 12.1 vs 13.5.\n- **Co-interventions:** Rescue therapies within 7 days similar (15.6% vs 17.5%); prone positioning 15.2% vs 16.1%.\n- **Outcome assessment:** Mortality outcomes clear; safety outcomes included prespecified barotrauma definitions and clinically relevant pneumothorax requiring drainage.\n- **Statistical rigor:** Prespecified interim monitoring and adjusted primary alpha; primary time-to-event analysis with Cox model; secondary outcomes interpreted as exploratory.\n\n**Verdict:** Internal validity moderate-to-strong: robust randomisation, clear separation of ventilator strategy, objective primary endpoint, though open-label delivery and mid-trial protocol modification introduce complexity."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with moderate-to-severe ARDS early in syndrome, enrolled across diverse international ICUs; pneumonia most common risk factor, high septic shock prevalence.\n- **Applicability / setting:** Applies to early moderate-to-severe ARDS in ICUs capable of protocolised recruitment and haemodynamic monitoring; limited for very unstable patients or resource-constrained settings.\n- **Important exclusions:** Patients with contraindications to high airway pressures, severe haemodynamic instability, or other protocol-defined safety exclusions may limit application to the most unstable phenotypes.\n- **Resource considerations:** Protocolised recruitment and decremental titration require experienced staff and close haemodynamic monitoring; feasibility may be limited in resource-constrained settings.\n\n**Verdict:** External validity good for early moderate-to-severe ARDS in well-resourced ICUs; generalisability limited for unstable patients or settings without intensive monitoring."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, international, multicentre ARDS ventilation trial with patient-centred primary outcome.\n- Early ARDS enrolment with standardised eligibility confirmation to reduce misclassification.\n- Protocolised and clearly separated ventilator strategies with objective primary endpoint.\n- Preplanned interim monitoring and time-to-event primary analysis.\n\n**Limitations**\n- Open-label intervention with potential for performance bias (mitigated for mortality but relevant for process outcomes).\n- Mid-trial protocol modification after safety concerns, potentially introducing treatment heterogeneity over time.\n- Complex intervention bundle (recruitment + titration + repeated manoeuvres) limits attribution of harm/benefit to individual components.\n- Control strategy PEEP levels may be higher than 'low PEEP' in some historic comparators, affecting interpretation of the counterfactual."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine use of aggressive recruitment manoeuvres combined with compliance-guided PEEP titration in early moderate-to-severe ARDS increased mortality and should not be adopted as standard care."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Benefit–harm balance:** Editorial emphasised that intensity of recruitment/PEEP and early haemodynamic/barotrauma signals provide plausible mechanisms for increased mortality, tempering enthusiasm for open lung strategies.\n- **PEEP titration target (compliance as surrogate):** Correspondence argued that selecting PEEP by best compliance may not reliably identify safe PEEP, potentially permitting overdistension despite improved compliance metrics.\n- **Intervention delivery and protocol complexity:** Correspondence highlighted implementation complexity and questioned whether manoeuvre timing/intensity contributed to harm in real-world delivery.\n- **Hyperoxia and stretch interaction:** Correspondence noted that eligibility confirmation and manoeuvre phases used FiO2 1.0, raising concern that hyperoxia could amplify ventilator-induced lung injury during high-stress manoeuvres.\n- **Trialists’ reply:** Investigators responded addressing protocol design, feasibility/training, and alternative mechanistic explanations (including breath stacking and lung-protective features of control strategy).\n- **Outcome set and reporting governance:** Published statistical analysis plan clarified outcome handling, underscoring importance of prospectively specified analysis frameworks.\n- **Subsequent trials:** PHARLAP halted enrolment after ART and reported no improvement in ventilator-free days or mortality, with increased cardiovascular adverse events, aligning with safety-limited benefit–harm profile.\n- **Evidence synthesis after ART:** Bayesian network meta-analysis suggested higher PEEP without recruitment had highest probability of mortality benefit, while higher PEEP with prolonged recruitment had high probability of harm, concordant with ART.\n- **Guideline incorporation:** ESICM guidelines recommend against prolonged high-pressure recruitment manoeuvres and against routine brief recruitment manoeuvres; ATS guideline update suggests higher PEEP without recruitment and recommends against prolonged recruitment manoeuvres (strong recommendation)."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal method for PEEP titration in ARDS remains uncertain.\n- Role of brief, low-pressure recruitment manoeuvres in specific subgroups (e.g., severe hypoxaemia) not addressed.\n- Whether higher PEEP without recruitment improves outcomes in moderate-to-severe ARDS is still debated, though guidelines conditionally recommend it."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "28973363",
+    "note": "Primary outcome checked against the PubMed abstract; re-labelled harm (28-day mortality 55.3% vs 49.3%, HR 1.20, P=0.041). The abstract gives 6-month control mortality as 59.9%; the table keeps 303/509 (59.5%)."
+  },
+  "status": "verified"
+}

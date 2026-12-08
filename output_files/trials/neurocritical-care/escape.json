@@ -1,0 +1,211 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "escape",
+  "acronym": "ESCAPE",
+  "title": "Randomized Assessment of Rapid Endovascular Treatment of Ischemic Stroke",
+  "year": 2015,
+  "citation": {
+    "text": "Goyal M, Demchuk AM, Menon BK, et al. Randomized assessment of rapid endovascular treatment of ischemic stroke. N Engl J Med. 2015;372(11):1019- 1030. DOI: 10.1056/NEJMoa1414905",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Mayank Goyal, M.D.",
+    "doi": "10.1056/nejmoa1414905",
+    "registration": "",
+    "funding": "Covidien; The Heart and Stroke Foundation of Canada; and others."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Ischemic & Hemorrhagic Stroke",
+    "tags": [
+      "Ischemic Stroke",
+      "Mechanical Thrombectomy",
+      "Endovascular Therapy",
+      "t-PA"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Ischemic & Hemorrhagic Stroke"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "escape",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 500,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with acute ischemic stroke from a large-vessel occlusion in the anterior circulation",
+    "intervention": "rapid endovascular thrombectomy",
+    "comparison": "standard medical care (including intravenous t-PA where eligible)",
+    "outcome": "functional outcomes at 90 days"
+  },
+  "pico_question": "In adult patients with acute ischemic stroke from a large-vessel occlusion in the anterior circulation (Population), does rapid endovascular thrombectomy (Intervention) compared to standard medical care (including intravenous t-PA where eligible) (Comparison) improve functional outcomes at 90 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Thrombectomy",
+      "detail": "rapid endovascular thrombectomy",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Medical care",
+      "detail": "standard medical care (including intravenous t-PA where eligible)",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "We conclude that in patients with acute ischemic stroke, rapid endovascular treatment improves functional outcome and reduces mortality.",
+    "bottom_line": "This was a profoundly practice-changing trial. As one of five major positive thrombectomy trials published in 2015, it definitively established mechanical thrombectomy as the standard of care for eligible patients with large-vessel occlusion stroke. - Specific Recommendations:",
+    "applies_to": "For adult patients with acute ischemic stroke from a proximal large-vessel occlusion who present within 12 hours and have a favorable imaging profile.",
+    "does_not_mean": [
+      "This trial does NOT mean that all stroke patients benefit from thrombectomy. The benefit is limited to those with a confirmed large-vessel occlusion and a small infarct core."
+    ],
+    "caveats": [
+      "The success of this strategy is entirely dependent on having a well-organized system of care for rapid patient identification, imaging, and transfer to a comprehensive stroke center."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in patients with acute ischemic stroke with a small infarct core and a proximal large-vessel occlusion, rapid endovascular thrombectomy was associated with significantly better functional outcomes and lower mortality than standard care alone."
+  },
+  "outcomes": [
+    {
+      "name": "mRS shift at 90 days (common OR)",
+      "role": "primary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 2.6,
+        "ci": [
+          1.7,
+          3.8
+        ],
+        "p": "0.001",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "OR",
+        "value": 2.6,
+        "ci": [
+          1.7,
+          3.8
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, controlled design with blinded outcome assessment provided high-quality evidence. The emphasis on rapid treatment times (\"time is brain\") was a key strength.",
+      "**Generalizability:** The inclusion of 22 diverse centers increases the applicability of the findings.",
+      "**Statistical Power:** The study showed such a large treatment effect that a benefit was clear even with early termination.",
+      "**Patient-Centered Outcomes:** The primary outcome of the mRS distribution is a robust and highly patient-centered endpoint that captures the full spectrum of disability."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label, which introduces a risk of performance bias. However, the primary outcome was assessed by blinded adjudicators, which mitigates this concern.",
+      "**External Validity (Generalizability):** The findings are only applicable to patients who meet the specific imaging criteria (small core, good collaterals) and are treated at comprehensive stroke centers capable of rapid thrombectomy.",
+      "**Other:** The trial was stopped early for benefit, which can sometimes lead to an overestimation of the true treatment effect. The trial was partly funded by the manufacturer of a thrombectomy device."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Intravenous thrombolysis (t-PA) was the established standard of care for acute ischemic stroke, but its efficacy was limited, especially for large-vessel occlusions. Early, small trials of endovascular therapy (thrombectomy) had been neutral, but newer stent-retriever devices showed much higher rates of successful revascularization.\n- **Knowledge Gap:** It was a critical and unanswered question whether the superior rates of vessel opening with modern thrombectomy devices would translate into better patient-centered functional outcomes compared to standard medical care alone.\n- **Proposed Hypothesis:** The authors hypothesized that rapid endovascular thrombectomy would be superior to standard medical care in improving functional outcomes at 90 days."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, open-label, controlled trial with blinded outcome assessment (used to test the effectiveness of interventions).\n- **Setting:** 22 comprehensive stroke centers worldwide (primarily in Canada).\n- **Trial Period:** Enrollment ran from March 2013 to February 2015.\n- Population:\n  - **Inclusion Criteria:** Adult patients with acute ischemic stroke who could be treated within 12 hours of symptom onset, had a proximal large-vessel occlusion in the anterior circulation confirmed by CT angiography, and had a small infarct core with good collateral circulation on imaging.\n  - **Exclusion Criteria:** Included a large established infarct or poor baseline functional status.\n- **Intervention:** Patients received mechanical thrombectomy using available stent-retriever devices plus standard medical care.\n- **Control:** Patients received standard medical care alone.\n- **Management Common to Both Groups:** All eligible patients in both groups received intravenous alteplase (t-PA) as part of standard care.\n- **Power and Sample Size:** The authors calculated that a sample size of 500 patients would provide 80% power to detect a 20% absolute difference in the rate of favorable outcomes. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** The distribution of functional outcomes on the modified Rankin Scale (mRS) for disability at 90 days.\n  - **Secondary Outcomes:** Included the rate of functional independence (mRS score of 0-2) at 90 days and 90-day mortality."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 316 patients were randomized (165 to thrombectomy and 151 to control). The groups were well-matched at baseline.\n- **Trial Status:** The trial was stopped early by the data and safety monitoring board after a pre-planned interim analysis showed a clear and overwhelming benefit in the thrombectomy group.\n- **Primary Outcome:** The distribution of functional outcomes on the mRS at 90 days was significantly better in the thrombectomy group (p<0.001).\n- **Secondary Outcomes:** The rate of functional independence at 90 days was dramatically higher in the thrombectomy group (53.0% vs. 29.3%; p<0.001). 90-day mortality was significantly lower in the thrombectomy group (10.4% vs. 19.0%; p=0.04).\n- **Adverse Events:** The incidence of symptomatic intracranial hemorrhage was low and not significantly different between the groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a proportional-odds model.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the overall distribution of mRS scores between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the rate of functional independence and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of <0.001 for both the primary and key secondary outcomes is extremely low, indicating a highly statistically significant result that is very unlikely to be due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures:\n  - Absolute Risk Reduction (ARR) (for the outcome of functional dependence): § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group) § Calculation: ARR = (100% - 29.3%) - (100% - 53.0%) = 70.7% - 47.0% = 23.7%. § Clinical Meaning: For every 100 patients treated with thrombectomy, about 24 were saved from death or severe disability.\n  - **Number Needed to Treat (NNT):** § Formula: NNT = 1 / ARR § Calculation: NNT = 1 / 0.237 = 4.2, which is rounded down to 4. § Clinical Meaning: You would only need to treat 4 patients with thrombectomy in this selected population to achieve one additional case of functional independence.\n- **Subgroup Analyses:** The benefit was consistent across all subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, controlled design with blinded outcome assessment provided high-quality evidence. The emphasis on rapid treatment times (\"time is brain\") was a key strength.\n- **Generalizability:** The inclusion of 22 diverse centers increases the applicability of the findings.\n- **Statistical Power:** The study showed such a large treatment effect that a benefit was clear even with early termination.\n- **Patient-Centered Outcomes:** The primary outcome of the mRS distribution is a robust and highly patient-centered endpoint that captures the full spectrum of disability."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label, which introduces a risk of performance bias. However, the primary outcome was assessed by blinded adjudicators, which mitigates this concern.\n- **External Validity (Generalizability):** The findings are only applicable to patients who meet the specific imaging criteria (small core, good collaterals) and are treated at comprehensive stroke centers capable of rapid thrombectomy.\n- **Other:** The trial was stopped early for benefit, which can sometimes lead to an overestimation of the true treatment effect. The trial was partly funded by the manufacturer of a thrombectomy device."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in patients with acute ischemic stroke with a small infarct core and a proximal large-vessel occlusion, rapid endovascular thrombectomy was associated with significantly better functional outcomes and lower mortality than standard care alone."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a profoundly practice-changing trial. As one of five major positive thrombectomy trials published in 2015, it definitively established mechanical thrombectomy as the standard of care for eligible patients with large-vessel occlusion stroke.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with acute ischemic stroke from a proximal large-vessel occlusion who present within 12 hours and have a favorable imaging profile.\n  - **Actionable Intervention:** Proceed with emergent mechanical thrombectomy.\n  - **Expected Benefit:** This intervention has a very large effect, with an NNT of only 4 to achieve one additional good outcome.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that all stroke patients benefit from thrombectomy. The benefit is limited to those with a confirmed large-vessel occlusion and a small infarct core.\n- **Implementation Caveats:** The success of this strategy is entirely dependent on having a well-organized system of care for rapid patient identification, imaging, and transfer to a comprehensive stroke center."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The ESCAPE trial (2015) was one of the pivotal \"first wave\" of positive thrombectomy trials (along with MR CLEAN, EXTEND-IA, SWIFT PRIME, and REVASCAT) that overturned the neutral results of earlier trials that had used older devices.\n- **Influence on Subsequent Research:** The definitive positive result of this trial and its contemporaries led to a rapid and major revision of international stroke guidelines. It also spurred the next wave of research into extending the time window for thrombectomy, which led to the DAWN (2018) and DEFUSE 3 (2018) trials."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial did not answer whether patients with larger infarct cores or those presenting beyond 12 hours could benefit from thrombectomy.\n- **Future Directions:** The results of this trial directly led to the design of the DAWN and DEFUSE 3 trials to investigate the benefit of thrombectomy in an extended time window (up to 24 hours)."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, testing a promising but unproven therapy for a devastating disease.\n- **Methods:** The multicenter RCT design with blinded outcome adjudication was of high quality. The use of a pragmatic but imaging-based inclusion criterion was a key strength that allowed for the selection of patients most likely to benefit.\n- **Results:** The study reported a very large and statistically overwhelming benefit for the intervention, with an extremely low p-value and a very impressive NNT of 4. The trial was appropriately stopped early for efficacy.\n- **Conclusions and Applicability:** The authors' conclusion is strongly supported by the data. The trial is a landmark in stroke care and a classic example of how technological advances (new stent-retriever devices) combined with better patient selection can transform a previously ineffective therapy into a highly effective one."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,468 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "basics",
+  "acronym": "BaSICS",
+  "title": "Balanced Solution vs 0.9% Saline in Critically Ill Patients",
+  "year": 2021,
+  "citation": {
+    "text": "Zampieri FG, Machado FR, Biondi RS, Freitas FGR, Veiga VC, Figueiredo RC, et al. Effect of Intravenous Fluid Treatment With a Balanced Solution vs 0.9% Saline Solution on Mortality in Critically Ill Patients: The BaSICS Randomized Clinical Trial. JAMA. 2021;326(9):818-829",
+    "journal": "JAMA",
+    "first_author": "Fernando G. Zampieri, M.D., Ph.D.",
+    "doi": "10.1001/jama.2021.11684",
+    "registration": "",
+    "funding": "Brazilian Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Fluid Resuscitation",
+    "tags": [
+      "balanced crystalloid",
+      "saline",
+      "Plasma-Lyte",
+      "fluid resuscitation",
+      "acute kidney injury",
+      "traumatic brain injury"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Fluid Choice"
+      ],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "basics",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/BASICS_-_Fluids"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, 2x2 factorial, pragmatic",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "pragmatic",
+      "factorial"
+    ],
+    "n": 10520,
+    "evidence_level": "High-quality RCT",
+    "setting": "75 ICUs in Brazil",
+    "follow_up": "90 days after enrolment"
+  },
+  "pico": {
+    "population": "Adults admitted to ICU with expected stay >24h, requiring IV fluids and at risk of AKI",
+    "intervention": "Balanced multielectrolyte solution (Plasma-Lyte 148) for fluid challenges, maintenance, and drug infusions >100 mL",
+    "comparison": "0.9% saline",
+    "outcome": "90-day mortality"
+  },
+  "pico_question": "In a broad population of critically ill adult patients (Population), does the use of a balanced crystalloid solution (Intervention) compared to 0.9% saline (Comparison) reduce 90-day all-cause mortality (Outcome)? A second question was whether a slower infusion rate was superior to a faster one.",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Plasma-Lyte 148",
+      "detail": "Balanced multielectrolyte solution (Plasma-Lyte 148) for fluid challenges, maintenance, and drug infusions >100 mL",
+      "n": 5230
+    },
+    {
+      "id": "b",
+      "label": "0.9% saline",
+      "detail": "0.9% saline",
+      "n": 5290
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In a broad ICU population, Plasma-Lyte 148 did not reduce 90-day mortality compared with 0.9% saline (HR 0.97; 95% CI 0.90–1.05).",
+    "bottom_line": "In a broad ICU population, Plasma-Lyte 148 does not improve survival or kidney outcomes compared to saline, making either fluid a reasonable choice for most patients.",
+    "applies_to": "Mixed medical-surgical ICU patients at risk of AKI receiving modest-to-moderate crystalloid volumes.",
+    "does_not_mean": [
+      "Balanced solutions are harmful in general; the neutral result excludes a large average mortality benefit but does not rule out small, context-dependent effects."
+    ],
+    "caveats": [
+      "Avoid routine use of Plasma-Lyte–type balanced crystalloids in traumatic brain injury pending further data.",
+      "Generalisation to other balanced solutions (e.g., lactated Ringer’s) is plausible but not directly tested.",
+      "The trial may underestimate benefit in patients requiring very large-volume resuscitation."
+    ],
+    "takeaway": "For most ICU patients, Plasma-Lyte and saline are equivalent for survival, but avoid balanced solutions in traumatic brain injury.",
+    "authors_conclusion": "In a broad ICU population where clinicians deemed either fluid acceptable, Plasma-Lyte 148 did not reduce 90-day mortality or kidney endpoints compared with 0.9% saline."
+  },
+  "outcomes": [
+    {
+      "name": "90-day mortality",
+      "role": "primary",
+      "a": {
+        "events": 1381,
+        "total": 5230,
+        "text": "1381/5230 (26.4%)",
+        "pct": 26.4
+      },
+      "b": {
+        "events": 1439,
+        "total": 5290,
+        "text": "1439/5290 (27.2%)",
+        "pct": 27.2
+      },
+      "effect": {
+        "measure": "Adjusted HR",
+        "value": 0.97,
+        "ci": [
+          0.9,
+          1.05
+        ],
+        "p": "0.47",
+        "text": "Adjusted HR 0.97 0.90 to 1.05"
+      },
+      "note": "Modified intention-to-treat population",
+      "plot": {
+        "measure": "RR",
+        "value": 0.971,
+        "ci": [
+          0.911,
+          1.034
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Kidney replacement therapy during hospital stay",
+      "role": "secondary",
+      "a": {
+        "events": 393,
+        "total": 5218,
+        "text": "393/5218 (7.5%)",
+        "pct": 7.5
+      },
+      "b": {
+        "events": 427,
+        "total": 5287,
+        "text": "427/5287 (8.1%)",
+        "pct": 8.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.93,
+        "ci": [
+          0.81,
+          1.06
+        ],
+        "p": "Not reported",
+        "text": "OR 0.93 0.81 to 1.06"
+      },
+      "note": "Prespecified secondary outcome; no multiplicity adjustment",
+      "plot": {
+        "measure": "RR",
+        "value": 0.933,
+        "ci": [
+          0.818,
+          1.064
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "AKI (KDIGO stage ≥2) at day 3",
+      "role": "secondary",
+      "a": {
+        "events": 850,
+        "total": 3128,
+        "text": "850/3128 (27.2%)",
+        "pct": 27.2
+      },
+      "b": {
+        "events": 859,
+        "total": 3094,
+        "text": "859/3094 (27.8%)",
+        "pct": 27.8
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.99,
+        "ci": [
+          0.88,
+          1.11
+        ],
+        "p": "Not reported",
+        "text": "OR 0.99 0.88 to 1.11"
+      },
+      "note": "Assessed among those with creatinine/urine output data at day 3",
+      "plot": {
+        "measure": "RR",
+        "value": 0.979,
+        "ci": [
+          0.903,
+          1.061
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total SOFA score at day 7",
+      "role": "secondary",
+      "a": {
+        "text": "Median 4 (IQR 2 to 7); n=1531"
+      },
+      "b": {
+        "text": "Median 4 (IQR 2 to 7); n=1594"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.27,
+        "ci": [
+          0.08,
+          0.45
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 0.27 0.08 to 0.45"
+      },
+      "note": "Day-7 SOFA available in a minority due to discharge/death before day 7",
+      "plot": null
+    },
+    {
+      "name": "Neurological SOFA >2 at day 7",
+      "role": "secondary",
+      "a": {
+        "events": 492,
+        "total": 1531,
+        "text": "492/1531 (32.1%)",
+        "pct": 32.1
+      },
+      "b": {
+        "events": 415,
+        "total": 1594,
+        "text": "415/1594 (26.0%)",
+        "pct": 26.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.4,
+        "ci": [
+          1.18,
+          1.66
+        ],
+        "p": "Not reported",
+        "text": "OR 1.40 1.18 to 1.66"
+      },
+      "note": "Interpret cautiously given multiplicity",
+      "plot": {
+        "measure": "RR",
+        "value": 1.234,
+        "ci": [
+          1.106,
+          1.378
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days not requiring mechanical ventilation within 28 days",
+      "role": "secondary",
+      "a": {
+        "text": "Median 27 (IQR 13 to 28)"
+      },
+      "b": {
+        "text": "Median 27 (IQR 10 to 28)"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.14,
+        "ci": [
+          -0.35,
+          0.64
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 0.14 days −0.35 to 0.64"
+      },
+      "note": "Prespecified secondary outcome",
+      "plot": null
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 906,
+        "total": 5218,
+        "text": "906/5218 (17.4%)",
+        "pct": 17.4
+      },
+      "b": {
+        "events": 922,
+        "total": 5287,
+        "text": "922/5287 (17.4%)",
+        "pct": 17.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.01,
+        "ci": [
+          0.91,
+          1.12
+        ],
+        "p": "Not reported",
+        "text": "OR 1.01 0.91 to 1.12"
+      },
+      "note": "Tertiary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.996,
+        "ci": [
+          0.916,
+          1.082
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital length of stay",
+      "role": "secondary",
+      "a": {
+        "text": "Median 8 days (IQR 5 to 18)"
+      },
+      "b": {
+        "text": "Median 9 days (IQR 5 to 18)"
+      },
+      "effect": {
+        "measure": "MR",
+        "value": 0.98,
+        "ci": [
+          0.93,
+          1.03
+        ],
+        "p": "Not reported",
+        "text": "MR 0.98 0.93 to 1.03"
+      },
+      "note": "Tertiary outcome; MR = mean ratio",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A large, well-blinded RCT with an objective primary outcome, providing moderate-to-strong internal validity for the primary mortality comparison, though diluted by incomplete exposure separation and a modified ITT analysis.",
+    "internal_validity": "Overall, internal validity for the primary mortality comparison appears moderate-to-strong given robust randomisation, effective blinding for fluid type, and objective primary outcome; key threats include modified intention-to-treat exclusions after randomisation and incomplete exposure separation due to pre-enrolment and non-trial crystalloid use.",
+    "external_validity": "Overall generalisability is good for mixed medical–surgical ICU patients receiving modest-to-moderate crystalloid volumes, but is more limited for neurocritical care (traumatic brain injury) and for scenarios involving very large-volume resuscitation or materially different baseline fluid practices.",
+    "strengths": [
+      "Large, multicentre ICU trial (10,520 analysed) with patient-level randomisation and pragmatic implementation.",
+      "Effective blinding for fluid type, reducing performance and detection bias for the key comparison.",
+      "Patient-centred primary endpoint (90-day mortality) with high completeness of follow-up.",
+      "Factorial design efficiently tested two clinically important questions and enabled interaction testing."
+    ],
+    "limitations": [
+      "Modified intention-to-treat with 4.8% excluded after randomisation (mostly consent not obtained), which may introduce selection bias.",
+      "Incomplete separation of exposure due to common pre-enrolment fluids and frequent non-trial crystalloids during ICU stay.",
+      "Overall illness severity and crystalloid exposure were modest; if benefits accrue mainly in high-volume resuscitation phenotypes, the trial may underestimate them.",
+      "Multiple secondary outcomes without multiplicity adjustment and substantial missingness for day-7 SOFA measures due to discharge/death.",
+      "Signal of harm in traumatic brain injury subgroup requires careful interpretation and may not be fully mechanistically resolved within the trial dataset."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "SMART",
+        "relation": "Pragmatic cluster-crossover trial suggesting balanced crystalloids reduce composite kidney endpoints and may reduce mortality in some subgroups, providing the background for BaSICS.",
+        "id": "smart"
+      },
+      {
+        "name": "SALT-ED",
+        "relation": "Trial of balanced crystalloids vs saline in noncritically ill adults, complementing the ICU evidence base.",
+        "id": "salt-ed"
+      },
+      {
+        "name": "PLUS",
+        "relation": "Patient-level ICU RCT similarly finding no difference in 90-day mortality between a balanced multielectrolyte solution and saline, supporting that any average mortality effect is likely small.",
+        "id": "plus"
+      },
+      {
+        "name": "BEST-Living",
+        "relation": "Individual patient data meta-analysis reporting no overall mortality difference, while suggesting possible benefit in sepsis and possible harm in traumatic brain injury, aligning with a phenotype- and context-dependent interpretation of balanced crystalloids."
+      }
+    ],
+    "unresolved": [
+      "Is there a mortality benefit with balanced crystalloids in patients requiring very large-volume resuscitation?",
+      "What is the mechanism of potential harm with balanced solutions in traumatic brain injury?",
+      "Are the results generalisable to other balanced solutions like lactated Ringer's?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=10,520",
+      "90-day mortality: 26.4% vs 27.2% (HR 0.97, 95% CI 0.90–1.05)",
+      "TBI subgroup mortality: 31.3% vs 21.1% (HR 1.48, 95% CI 1.03–2.12)"
+    ],
+    "takeaway": "For most ICU patients, Plasma-Lyte and saline are equivalent for survival, but avoid balanced solutions in traumatic brain injury."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** 0.9% saline is a high-chloride, non-buffered crystalloid; mechanistic and observational work linked chloride-liberal strategies to hyperchloraemic acidosis and potential kidney hypoperfusion/injury. Balanced crystalloids (e.g., Plasma-Lyte, lactated Ringer’s) more closely approximate plasma electrolyte composition and include buffer anions.\n\n**Gap.** Pragmatic cluster-crossover trials suggested balanced crystalloids reduce composite kidney endpoints and may reduce mortality in some subgroups, but design features left residual uncertainty regarding true mortality effects in general ICU populations.\n\n**Hypothesis.** In critically ill adult ICU patients requiring IV fluids and at risk of acute kidney injury, a balanced multielectrolyte solution (Plasma-Lyte 148) compared with 0.9% saline improves 90-day survival."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, pragmatic, multicentre, double-blind (fluid type), 2×2 factorial, randomised clinical trial conducted in 75 ICUs in Brazil.\n\n**Setting:** 75 ICUs in Brazil\n\n**Inclusion**\n- Adults admitted to the ICU with expected ICU stay >24 hours, for whom the treating clinician considered both trial fluids appropriate.\n- Required IV fluid therapy in ICU (fluid challenges, maintenance fluids, and/or drug infusions >100 mL).\n- ≥1 AKI risk factor (age >65 years; hypotension/MAP <65 mmHg or SBP <90 mmHg or vasopressor use; sepsis; mechanical ventilation including high-flow nasal cannula expected ≥12 hours; oliguria <0.5 mL/kg/h for >6 hours or serum creatinine >1.2 mg/dL; liver cirrhosis or acute liver failure).\n\n**Exclusion**\n- Need for kidney replacement therapy (or expected within 6 hours).\n- Serum sodium ≤120 or ≥160 mmol/L.\n- Death considered imminent within 24 hours, suspected/confirmed brain death, or palliative care only.\n- Previously enrolled.\n\n**Intervention:** Plasma-Lyte 148 supplied in indistinguishable 500 mL bags, used as the preferred crystalloid for fluid challenges, maintenance fluids, and drug infusions >100 mL throughout ICU stay (up to 90 days after enrolment).\n\n**Comparison:** 0.9% saline supplied in indistinguishable coded 500 mL bags and used with the same indications/duration as the intervention group.\n\n**Blinding:** Fluid type was blinded to clinicians, patients, and outcome assessors via coded, indistinguishable bags; the infusion-rate co-intervention was not feasibly blinded, but was randomised in a factorial design.\n\n**Sample size & power:** A total sample size of 11,000 was planned to detect a hazard ratio of 0.90 for 90-day mortality (assuming 35% baseline mortality) with 89% power at a 5% two-sided significance level.\n\n**Primary outcome:** 90-day mortality\n\n**Secondary outcomes**\n- Kidney replacement therapy during hospital stay\n- AKI (KDIGO stage ≥2) at day 3\n- Total SOFA score at day 7\n- Neurological SOFA >2 at day 7\n- Days not requiring mechanical ventilation within 28 days\n- ICU mortality\n- Hospital length of stay\n\n**Follow-up:** 90 days after enrolment"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Balanced solution did not improve 90-day survival compared with saline (HR 0.97; 95% CI 0.90 to 1.05).\n- Kidney outcomes (RRT/AKI) were similar between groups.\n- A significant interaction suggested higher mortality with balanced solution in traumatic brain injury (31.3% vs 21.1%; HR 1.48; 95% CI 1.03 to 2.12).\n- Exposure separation was incomplete: ~68% received pre-enrolment fluids and ~52% received non-trial crystalloids on day 1."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Traumatic brain injury (90-day mortality) | 77/246 (31.3%) | 50/237 (21.1%) | HR | 1.48 | 1.03 to 2.12 | 0.02 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No unexpected treatment-related severe adverse events were reported in either group."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central web-based randomisation using permuted blocks (size 12), stratified by centre within a 2×2 factorial design. Allocation concealment for fluid type was supported by indistinguishable coded fluid bags.\n- **Blinding / performance bias:** Fluid type was blinded to treating clinicians and outcome assessors; primary outcome (mortality) is objective and resistant to ascertainment bias. The infusion-rate co-intervention could not be practically blinded; however, factorial randomisation balances this influence across fluid-type groups.\n- **Attrition / ITT vs per-protocol:** 11,052 randomised; 10,520 included in the modified intention-to-treat analysis (5230 balanced vs 5290 saline). 532/11,052 (4.8%) were excluded after randomisation because trial fluid was not administered (predominantly lack of consent; some duplicate randomisation). Lost to 90-day follow-up: 15 balanced vs 10 saline; primary outcome data were imputed for a small number with missing death status. Modified ITT and post-randomisation exclusions could bias estimates if exclusions were prognostically imbalanced, although reasons were similar in nature across groups.\n- **Protocol adherence / crossover:** Study fluid exposure (day 1): 5200/5218 (99.7%) balanced vs 5276/5287 (99.8%) saline; median study fluid volume day 1 was 1500 mL (IQR 500 to 2500) vs 1500 mL (IQR 500 to 2000). Non-trial crystalloids (day 1): 2688/5218 (51.5%) balanced vs 2794/5287 (52.8%) saline; median 500 mL (IQR 250 to 1000) in both groups. Pre-enrolment fluids (within 24 hours): 3537/5230 (67.6%) balanced vs 3608/5290 (68.2%) saline; median total 1000 mL (IQR 500 to 2000) in both groups; >1000 mL in 44.6% vs 46.0%. Serum chloride differed between groups over time (P<0.001), indicating some biochemical separation, but absolute values were not tabulated in the main results. Substantial pre-randomisation and concurrent non-trial crystalloid exposure plausibly diluted any chloride-mediated treatment effect.\n- **Baseline balance:** Groups were well balanced at baseline: mean age 60.9 vs 61.2 years; women 44.4% vs 44.1%; sepsis 18.5% vs 19.2%; traumatic brain injury 4.7% vs 4.5%. Severity of illness was moderate (APACHE II median 12 in both; total SOFA median 4 in both), with a large elective surgical cohort (planned admission 47.8% vs 49.0%). Time from ICU admission to randomisation was early (median 0 days [IQR 0 to 1] in both groups), yet many had already received fluids before enrolment.\n\n**Verdict:** Overall, internal validity for the primary mortality comparison appears moderate-to-strong given robust randomisation, effective blinding for fluid type, and objective primary outcome; key threats include modified intention-to-treat exclusions after randomisation and incomplete exposure separation due to pre-enrolment and non-trial crystalloid use."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Represents a broad mixed ICU population at risk of AKI, but with a high proportion of planned surgical admissions and overall moderate illness severity. Patients needing imminent kidney replacement therapy, those with extreme sodium derangements, and those expected to die within 24 hours were excluded; effects may differ in more extreme phenotypes (e.g., profound septic shock with high-volume resuscitation). Conducted in 75 Brazilian ICUs; applicability depends on similarity of ICU case-mix, fluid practices, and resource availability.\n- **Applicability / setting:** Directly applicable to settings where Plasma-Lyte 148 and 0.9% saline are available and routinely used for ICU maintenance/resuscitation and larger-volume drug infusions. Generalisation to other “balanced” solutions (e.g., lactated Ringer’s) is plausible but not directly tested here. Neurocritical care: the traumatic brain injury interaction suggests findings should not be extrapolated uncritically to intracranial pathology populations.\n\n**Verdict:** Overall generalisability is good for mixed medical–surgical ICU patients receiving modest-to-moderate crystalloid volumes, but is more limited for neurocritical care (traumatic brain injury) and for scenarios involving very large-volume resuscitation or materially different baseline fluid practices."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre ICU trial (10,520 analysed) with patient-level randomisation and pragmatic implementation.\n- Effective blinding for fluid type, reducing performance and detection bias for the key comparison.\n- Patient-centred primary endpoint (90-day mortality) with high completeness of follow-up.\n- Factorial design efficiently tested two clinically important questions and enabled interaction testing.\n\n**Limitations**\n- Modified intention-to-treat with 4.8% excluded after randomisation (mostly consent not obtained), which may introduce selection bias.\n- Incomplete separation of exposure due to common pre-enrolment fluids and frequent non-trial crystalloids during ICU stay.\n- Overall illness severity and crystalloid exposure were modest; if benefits accrue mainly in high-volume resuscitation phenotypes, the trial may underestimate them.\n- Multiple secondary outcomes without multiplicity adjustment and substantial missingness for day-7 SOFA measures due to discharge/death.\n- Signal of harm in traumatic brain injury subgroup requires careful interpretation and may not be fully mechanistically resolved within the trial dataset."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In a broad ICU population where clinicians deemed either fluid acceptable, Plasma-Lyte 148 did not reduce 90-day mortality or kidney endpoints compared with 0.9% saline."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Neutral result despite strong physiologic rationale:** Contemporary commentary emphasised that modest crystalloid exposure and substantial pre-enrolment fluid administration could attenuate any biologic advantage of balanced solutions, and that BaSICS should primarily be interpreted as excluding a large average mortality benefit in this population.\n- **Modified intention-to-treat and selection:** Published correspondence highlighted that post-randomisation exclusions (largely due to deferred consent not obtained) can threaten strict intention-to-treat inference, and raised questions about generalisability given enrolment required clinician judgement that both fluids were appropriate; the authors’ reply contextualised these issues and defended the trial’s pragmatic design choices.\n- **Traumatic brain injury (TBI) signal:** The statistically significant interaction (worse mortality with balanced solution in TBI) is clinically salient because balanced solutions differ in chloride, buffer, and tonicity characteristics; the signal reinforces cautious fluid selection in intracranial pathology rather than assuming class-wide safety."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is there a mortality benefit with balanced crystalloids in patients requiring very large-volume resuscitation?\n- What is the mechanism of potential harm with balanced solutions in traumatic brain injury?\n- Are the results generalisable to other balanced solutions like lactated Ringer's?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "34375394",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

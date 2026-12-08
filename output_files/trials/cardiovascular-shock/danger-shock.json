@@ -1,0 +1,506 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "danger-shock",
+  "acronym": "DanGer Shock",
+  "title": "DanGer Shock",
+  "year": 2024,
+  "citation": {
+    "text": "Møller JE, Engstrøm T, Jensen LO, Eiskjær H, Mangner N, Polzin A, et al. Microaxial Flow Pump or Standard Care in Infarct-Related Cardiogenic Shock. N Engl J Med. 2024;390:1382-1393",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2312572",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Cardiogenic Shock",
+    "tags": [
+      "Impella CP",
+      "cardiogenic shock",
+      "mechanical circulatory support",
+      "STEMI",
+      "microaxial flow pump",
+      "RCT"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/DanGer_Shock"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 360,
+    "evidence_level": "High-quality RCT",
+    "setting": "High-volume tertiary centres in Denmark and Germany with 24/7 invasive cardiology and critical care.",
+    "follow_up": "180 days (primary), with in-hospital and 30-day outcomes reported."
+  },
+  "pico": {
+    "population": "Adults with ST-segment elevation myocardial infarction and cardiogenic shock (systolic BP <100 mmHg or vasopressor/inotrope, arterial lactate ≥2.5 mmol/L, LVEF <45%)",
+    "intervention": "Routine microaxial flow pump (Impella CP) placement plus standard care",
+    "comparison": "Standard care alone (guideline-concordant shock care, with rescue MCS at discretion)",
+    "outcome": "All-cause mortality at 180 days"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Impella CP",
+      "detail": "Routine microaxial flow pump (Impella CP) placement plus standard care",
+      "n": 179
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "Standard care alone (guideline-concordant shock care, with rescue MCS at discretion)",
+      "n": 176
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Routine Impella CP reduced 180-day mortality (45.8% vs 58.5%) but increased severe bleeding (20.1% vs 3.4%) and renal-replacement therapy (41.9% vs 26.7%) in selected infarct-related cardiogenic shock.",
+    "bottom_line": "This trial changes practice by providing evidence that Impella CP can improve survival in carefully selected patients, but mandates rigorous patient selection, procedural expertise, and integrated shock systems to mitigate harm.",
+    "applies_to": "Patients with STEMI-related cardiogenic shock without coma after OHCA, treated in high-volume centres with shock teams.",
+    "does_not_mean": [
+      "Does not mean Impella CP should be used routinely in all cardiogenic shock; benefit-risk profile is unfavourable in less selected populations or centres without expertise."
+    ],
+    "caveats": [
+      "Requires immediate access to large-bore access and catheter lab",
+      "High risk of severe bleeding and renal failure necessitates careful monitoring and management",
+      "Exclude comatose post-arrest patients",
+      "Benefit likely depends on early placement and protocolised support duration"
+    ],
+    "takeaway": "In selected STEMI-related cardiogenic shock, routine Impella CP reduced 180-day mortality but doubled severe bleeding and increased renal-replacement therapy, making patient selection and shock-team expertise essential.",
+    "authors_conclusion": "Routine Impella CP support in selected infarct-related cardiogenic shock was associated with improved survival at 180 days, but with a substantial increase in major harms, shifting practice from 'device enthusiasm' to 'device plus selection plus systems'."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause death",
+      "role": "primary",
+      "a": {
+        "events": 82,
+        "total": 179,
+        "text": "82/179 (45.8%)",
+        "pct": 45.8
+      },
+      "b": {
+        "events": 103,
+        "total": 176,
+        "text": "103/176 (58.5%)",
+        "pct": 58.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.74,
+        "ci": [
+          0.55,
+          0.99
+        ],
+        "p": "0.04",
+        "text": "HR 0.74 0.55 to 0.99"
+      },
+      "note": "Time-to-event analysis",
+      "plot": {
+        "measure": "RR",
+        "value": 0.783,
+        "ci": [
+          0.64,
+          0.958
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause death (30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 69,
+        "total": 179,
+        "text": "69/179 (38.5%)",
+        "pct": 38.5
+      },
+      "b": {
+        "events": 91,
+        "total": 176,
+        "text": "91/176 (51.7%)",
+        "pct": 51.7
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.73,
+        "ci": [
+          0.52,
+          1.02
+        ],
+        "p": "",
+        "text": "HR 0.73 0.52 to 1.02"
+      },
+      "note": "Secondary outcome; not statistically definitive",
+      "plot": {
+        "measure": "RR",
+        "value": 0.746,
+        "ci": [
+          0.59,
+          0.942
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Composite secondary efficacy endpoint",
+      "role": "secondary",
+      "a": {
+        "events": 105,
+        "total": 179,
+        "text": "105/179 (58.7%)",
+        "pct": 58.7
+      },
+      "b": {
+        "events": 122,
+        "total": 176,
+        "text": "122/176 (69.3%)",
+        "pct": 69.3
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.72,
+        "ci": [
+          0.55,
+          0.93
+        ],
+        "p": "",
+        "text": "HR 0.72 0.55 to 0.93"
+      },
+      "note": "Composite of major adverse clinical events (trial-defined)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.846,
+        "ci": [
+          0.723,
+          0.991
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days alive and out of hospital (180 days)",
+      "role": "secondary",
+      "a": {
+        "text": "106.6 ± 59.2"
+      },
+      "b": {
+        "text": "89.2 ± 70.9"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 17.4,
+        "ci": [
+          4.2,
+          30.6
+        ],
+        "p": "",
+        "text": "Mean difference 17.4 days 4.2 to 30.6"
+      },
+      "note": "Higher 'home time' with Impella strategy",
+      "plot": null
+    },
+    {
+      "name": "Composite safety endpoint",
+      "role": "safety",
+      "a": {
+        "events": 43,
+        "total": 179,
+        "text": "43/179 (24.0%)",
+        "pct": 24.0
+      },
+      "b": {
+        "events": 11,
+        "total": 176,
+        "text": "11/176 (6.2%)",
+        "pct": 6.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 4.74,
+        "ci": [
+          2.36,
+          9.55
+        ],
+        "p": "",
+        "text": "RR 4.74 2.36 to 9.55"
+      },
+      "note": "Severe bleeding, limb ischaemia, haemolysis, device failure, or worsening aortic regurgitation",
+      "plot": {
+        "measure": "RR",
+        "value": 3.844,
+        "ci": [
+          2.05,
+          7.207
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe bleeding",
+      "role": "safety",
+      "a": {
+        "events": 36,
+        "total": 179,
+        "text": "36/179 (20.1%)",
+        "pct": 20.1
+      },
+      "b": {
+        "events": 6,
+        "total": 176,
+        "text": "6/176 (3.4%)",
+        "pct": 3.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 6.11,
+        "ci": [
+          2.64,
+          14.13
+        ],
+        "p": "",
+        "text": "RR 6.11 2.64 to 14.13"
+      },
+      "note": "Defined as BARC 3 or 5 bleeding",
+      "plot": {
+        "measure": "RR",
+        "value": 5.899,
+        "ci": [
+          2.55,
+          13.65
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Renal-replacement therapy",
+      "role": "secondary",
+      "a": {
+        "events": 75,
+        "total": 179,
+        "text": "75/179 (41.9%)",
+        "pct": 41.9
+      },
+      "b": {
+        "events": 47,
+        "total": 176,
+        "text": "47/176 (26.7%)",
+        "pct": 26.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.98,
+        "ci": [
+          1.27,
+          3.09
+        ],
+        "p": "",
+        "text": "RR 1.98 1.27 to 3.09"
+      },
+      "note": "Clinically important excess organ support requirement",
+      "plot": {
+        "measure": "RR",
+        "value": 1.569,
+        "ci": [
+          1.163,
+          2.117
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Limb ischaemia requiring surgery",
+      "role": "secondary",
+      "a": {
+        "events": 10,
+        "total": 179,
+        "text": "10/179 (5.6%)",
+        "pct": 5.6
+      },
+      "b": {
+        "events": 2,
+        "total": 176,
+        "text": "2/176 (1.1%)",
+        "pct": 1.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 5.64,
+        "ci": [
+          1.23,
+          25.81
+        ],
+        "p": "",
+        "text": "RR 5.64 1.23 to 25.81"
+      },
+      "note": "Large-bore access complication signal",
+      "plot": {
+        "measure": "RR",
+        "value": 4.916,
+        "ci": [
+          1.093,
+          22.119
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Haemolysis",
+      "role": "secondary",
+      "a": {
+        "events": 14,
+        "total": 179,
+        "text": "14/179 (7.8%)",
+        "pct": 7.8
+      },
+      "b": {
+        "events": 1,
+        "total": 176,
+        "text": "1/176 (0.6%)",
+        "pct": 0.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 13.79,
+        "ci": [
+          1.81,
+          104.92
+        ],
+        "p": "",
+        "text": "RR 13.79 1.81 to 104.92"
+      },
+      "note": "Low absolute numbers; wide confidence interval",
+      "plot": {
+        "measure": "RR",
+        "value": 13.765,
+        "ci": [
+          1.83,
+          103.57
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "DanGer Shock is a well-conducted RCT demonstrating a mortality benefit with Impella CP in selected STEMI-related cardiogenic shock, but the benefit is accompanied by a substantial increase in major complications, limiting net clinical benefit to settings with expert shock teams and careful patient selection.",
+    "internal_validity": "Overall, internal validity appears moderate-to-strong given robust randomisation, minimal crossover, and an objective primary outcome; limitations include open-label co-intervention potential and small post-randomisation exclusions related to consent.",
+    "external_validity": "Generalisability is moderate-to-limited: results most applicable to carefully selected infarct-related cardiogenic shock patients in experienced, high-resource centres with established shock pathways.",
+    "strengths": [
+      "Large pragmatic randomised trial in a high-mortality condition",
+      "Clinically meaningful follow-up (180 days)",
+      "Objective primary endpoint",
+      "Strong protocol separation (95.0% vs 1.7% microaxial pump placement)",
+      "Comprehensive safety reporting"
+    ],
+    "limitations": [
+      "Open-label design with potential co-intervention imbalance",
+      "Substantial exclusions during screening (notably coma after OHCA)",
+      "Post-randomisation exclusions due to consent issues",
+      "High rate of major device-related complications",
+      "Recruitment over many years with evolving practice patterns"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Optimal patient selection criteria to maximise benefit and minimise harm",
+      "Long-term functional outcomes beyond 180 days",
+      "Cost-effectiveness of routine Impella CP strategy",
+      "Effect in non-STEMI shock and mixed shock aetiologies",
+      "Impact of timing of device placement relative to PCI"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=360 (355 analysed)",
+      "180-day mortality: 45.8% vs 58.5% (HR 0.74, 95% CI 0.55–0.99, P=0.04)",
+      "Severe bleeding: 20.1% vs 3.4%",
+      "Renal-replacement therapy: 41.9% vs 26.7%"
+    ],
+    "takeaway": "In selected STEMI-related cardiogenic shock, routine Impella CP reduced 180-day mortality but doubled severe bleeding and increased renal-replacement therapy, making patient selection and shock-team expertise essential."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Infarct-related cardiogenic shock remains a high-mortality syndrome despite rapid reperfusion and modern intensive care. Temporary mechanical circulatory support devices are widely used but prior evidence was dominated by observational studies and small trials, with concerns about bleeding and vascular complications.\n\n**Gap.** Equipoise persisted regarding whether routine early left ventricular unloading/support improves survival or simply shifts morbidity.\n\n**Hypothesis.** Routine microaxial flow pump support plus standard care reduces all-cause mortality at 180 days compared with standard care alone."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** International, multicentre, randomised, open-label, parallel-group trial with 1:1 allocation, stratified by site, intention-to-treat analysis.\n\n**Setting:** High-volume tertiary centres in Denmark and Germany with 24/7 invasive cardiology and critical care.\n\n**Inclusion**\n- ST-segment elevation myocardial infarction\n- Cardiogenic shock defined by systolic BP <100 mmHg (or vasopressor/inotrope) and arterial lactate ≥2.5 mmol/L and LVEF <45%\n\n**Exclusion**\n- Coma after out-of-hospital cardiac arrest\n- Overt right ventricular failure\n- Mechanical complications of MI\n- Severe peripheral vascular disease precluding large-bore access\n- Other conditions limiting feasibility/safety of device placement\n\n**Intervention:** Routine Impella CP placement after randomisation (typically before PCI completion), run at highest performance level, goal support ≥48 hours, managed in specialised cardiac ICU with protocolised weaning.\n\n**Comparison:** Standard care: guideline-concordant shock care, revascularisation, vasopressors/inotropes, ventilation, and escalation to other MCS (IABP, VA-ECMO) at clinician discretion.\n\n**Blinding:** Open-label (device strategy not amenable to blinding); primary outcome (all-cause death) objective.\n\n**Sample size & power:** Planned to detect 18% absolute mortality reduction (60% to 42%) with 80% power, two-sided α=0.05; target 360 patients (162 per group) to accommodate dropouts; one interim analysis after 180 patients with stopping boundary P≤0.001.\n\n**Primary outcome:** All-cause mortality at 180 days.\n\n**Secondary outcomes**\n- All-cause mortality at 30 days\n- Composite of major adverse clinical events\n- Days alive and out of hospital at 180 days\n- Composite safety endpoint (severe bleeding, limb ischaemia, haemolysis, device failure, worsening aortic regurgitation)\n- Severe bleeding (BARC 3 or 5)\n- Renal-replacement therapy\n- Limb ischaemia requiring surgery\n- Haemolysis\n\n**Follow-up:** 180 days (primary), with in-hospital and 30-day outcomes reported."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Mortality was lower with Impella CP at 180 days (45.8% vs 58.5%; HR 0.74; 95% CI 0.55–0.99; P=0.04).\n- Device strategy increased major harms: severe bleeding (20.1% vs 3.4%) and renal-replacement therapy (41.9% vs 26.7%).\n- Protocol separation was substantial: Impella CP placed in 95.0% vs 1.7% crossover."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Severe bleeding (BARC 3 or 5): 20.1% vs 3.4%\n- Renal-replacement therapy: 41.9% vs 26.7%\n- Limb ischaemia requiring surgery: 5.6% vs 1.1%\n- Haemolysis: 7.8% vs 0.6%\n- Composite safety endpoint: 24.0% vs 6.2%"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** 1:1 randomisation stratified by site; central randomisation; independent DSMC.\n- **Blinding / performance bias:** Open-label design; primary outcome (all-cause death) objective, reducing detection bias; co-intervention differences possible.\n- **Attrition / ITT vs per-protocol:** 360 randomised, 5 excluded post-randomisation due to consent issues (1 Impella, 4 control), leaving 179 vs 176 analysed; ITT analysis.\n- **Protocol adherence / crossover:** Impella CP placed in 95.0% of intervention group; 5.0% did not receive device; crossover in control group 1.7% received Impella CP, plus 4 received as unloading during VA-ECMO.\n- **Baseline balance:** Age 67 vs 68 years; lactate 3.3 vs 3.4 mmol/L; SBP 80 vs 80 mm Hg; LVEF 29% vs 30%.\n\n**Verdict:** Overall, internal validity appears moderate-to-strong given robust randomisation, minimal crossover, and an objective primary outcome; limitations include open-label co-intervention potential and small post-randomisation exclusions related to consent."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Highly selected population; among 1211 screened, 851 excluded, with coma after OHCA a common exclusion (435 patients).\n- **Applicability / setting:** Requires immediate access to large-bore arterial cannulation, catheter lab workflows, and capability to manage bleeding/vascular complications and renal failure; applies to STEMI-related shock with predominant LV failure, not to comatose post-arrest or RV failure.\n\n**Verdict:** Generalisability is moderate-to-limited: results most applicable to carefully selected infarct-related cardiogenic shock patients in experienced, high-resource centres with established shock pathways."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic randomised trial in a high-mortality condition\n- Clinically meaningful follow-up (180 days)\n- Objective primary endpoint\n- Strong protocol separation (95.0% vs 1.7% microaxial pump placement)\n- Comprehensive safety reporting\n\n**Limitations**\n- Open-label design with potential co-intervention imbalance\n- Substantial exclusions during screening (notably coma after OHCA)\n- Post-randomisation exclusions due to consent issues\n- High rate of major device-related complications\n- Recruitment over many years with evolving practice patterns"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine Impella CP support in selected infarct-related cardiogenic shock was associated with improved survival at 180 days, but with a substantial increase in major harms, shifting practice from 'device enthusiasm' to 'device plus selection plus systems'."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Benefit–harm tension:** Mortality reduction (HR 0.74) but composite safety endpoint RR 4.74, severe bleeding 20.1% vs 3.4%, raising questions about net clinical benefit in broader populations.\n- **Selection and generalisability:** Exclusion of comatose post-OHCA patients (435 of 851 excluded) limits applicability; benefit may be concentrated in those without hypoxic brain injury.\n- **Timing of support relative to PCI:** Substantial proportion randomised after revascularisation; unclear if benefit reflects post-PCI support rather than pre-PCI unloading; subgroup analysis showed no interaction.\n- **Comparative MCS evidence:** Early VA-ECMO in infarct-related shock has not shown survival advantage and increases complications, reinforcing that modality and selection matter.\n- **Meta-analytic synthesis:** Recent meta-analysis including DanGer Shock reported mortality reduction signals for microaxial pumps alongside increased bleeding/vascular complications."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal patient selection criteria to maximise benefit and minimise harm\n- Long-term functional outcomes beyond 180 days\n- Cost-effectiveness of routine Impella CP strategy\n- Effect in non-STEMI shock and mixed shock aetiologies\n- Impact of timing of device placement relative to PCI"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "38587239",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

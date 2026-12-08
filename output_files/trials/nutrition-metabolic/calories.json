@@ -1,0 +1,607 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "calories",
+  "acronym": "CALORIES",
+  "title": "Trial of the Route of Early Nutritional Support in Critically Ill Adults",
+  "year": 2014,
+  "citation": {
+    "text": "Harvey SE, Parrott F, Harrison DA, Bear DE, Segaran E, Beale R, et al. Trial of the route of early nutritional support in critically ill adults. N Engl J Med. 2014;371(18):1673-1684",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Sheila E. Harvey, Ph.D.",
+    "doi": "10.1056/nejmoa1409860",
+    "registration": "",
+    "funding": "National Institute for Health Research Health Technology Assessment Programme (UK)."
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Enteral Nutrition",
+    "tags": [
+      "parenteral nutrition",
+      "enteral nutrition",
+      "route of feeding",
+      "critical care",
+      "nutritional support",
+      "CALORIES"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Nutrition, GI & Glycemic Control",
+        "Nutrition & GI Prophylaxis"
+      ],
+      "condensed": [
+        "Nutrition"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "calories",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Nutrition/CALORIES"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — pragmatic, multicenter, parallel-group, open-label",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 2400,
+    "evidence_level": "High-quality RCT",
+    "setting": "33 adult general critical care units in England.",
+    "follow_up": "30 days (primary), with outcomes reported through ICU discharge, hospital discharge, and 90 days."
+  },
+  "pico": {
+    "population": "Adult patients with unplanned ICU admission expected to require >3 days of ICU care and >2 days of nutritional support, enrolled within 36 hours of ICU admission.",
+    "intervention": "Early parenteral nutrition (PN) initiated within 36 hours of ICU admission, target ~25 kcal/kg/day for up to 5 days (or until ICU discharge/death/oral intake).",
+    "comparison": "Early enteral nutrition (EN) initiated within 36 hours of ICU admission, similar energy target (~25 kcal/kg/day).",
+    "outcome": "30-day all-cause mortality."
+  },
+  "pico_question": "In critically ill adults expected to require nutritional support for at least 3 days (Population), does a strategy of early parenteral nutrition (PN) (Intervention) compared to early enteral nutrition (EN) (Comparison) affect 30-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early parenteral nutrition",
+      "detail": "Early parenteral nutrition (PN) initiated within 36 hours of ICU admission, target ~25 kcal/kg/day for up to 5 days (or until ICU discharge/death/oral intake).",
+      "n": 1188
+    },
+    {
+      "id": "b",
+      "label": "Early enteral nutrition",
+      "detail": "Early enteral nutrition (EN) initiated within 36 hours of ICU admission, similar energy target (~25 kcal/kg/day).",
+      "n": 1195
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In 2400 critically ill adults, early parenteral nutrition did not reduce 30-day mortality compared with early enteral nutrition (33.1% vs 34.2%; RR 0.97; 95% CI 0.86–1.08).",
+    "bottom_line": "The route of early nutritional support does not affect mortality in critically ill adults; PN is a safe alternative when EN is not feasible or tolerated.",
+    "applies_to": "Unplanned ICU admissions requiring early nutritional support in settings with protocolised nutrition delivery and contemporary glycaemic control.",
+    "does_not_mean": [
+      "EN is harmful or should be avoided; EN remains first-line when feasible, but PN is an acceptable option when EN is not."
+    ],
+    "caveats": [
+      "Monitor for constipation with PN",
+      "Be aware of lower severe hypoglycaemia with PN, potentially reducing need for IV dextrose or frequent glucose checks",
+      "Consider local PN formulations and line-care bundles to minimise infection risk",
+      "Caloric targets should be conservative (~25 kcal/kg/day) to avoid overfeeding"
+    ],
+    "takeaway": "The route of early nutritional support doesn't affect survival; choose PN when EN is not feasible to avoid severe hypoglycaemia and vomiting, but be mindful of constipation.",
+    "authors_conclusion": "Early PN did not reduce 30-day mortality versus early EN. Route mainly altered tolerance profiles: PN reduced vomiting and severe hypoglycaemia but increased constipation. When EN is not feasible or poorly tolerated early, protocolised PN appears a reasonable alternative without clear excess infection or mortality risk, shifting emphasis towards timely, safe delivery and avoidance of overfeeding rather than route dogma."
+  },
+  "outcomes": [
+    {
+      "name": "Death by 30 days",
+      "role": "primary",
+      "a": {
+        "events": 393,
+        "total": 1188,
+        "text": "393/1188 (33.1%)",
+        "pct": 33.1
+      },
+      "b": {
+        "events": 409,
+        "total": 1195,
+        "text": "409/1195 (34.2%)",
+        "pct": 34.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.97,
+        "ci": [
+          0.86,
+          1.08
+        ],
+        "p": "0.57",
+        "text": "RR 0.97 0.86–1.08"
+      },
+      "note": "Absolute difference −1.1% (95% CI −4.2 to 2.0)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.967,
+        "ci": [
+          0.863,
+          1.082
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death in ICU",
+      "role": "secondary",
+      "a": {
+        "events": 263,
+        "total": 1191,
+        "text": "263/1191 (22.1%)",
+        "pct": 22.1
+      },
+      "b": {
+        "events": 270,
+        "total": 1197,
+        "text": "270/1197 (22.6%)",
+        "pct": 22.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.98,
+        "ci": [
+          0.84,
+          1.13
+        ],
+        "p": "",
+        "text": "RR 0.98 0.84–1.13"
+      },
+      "note": "No early survival difference",
+      "plot": {
+        "measure": "RR",
+        "value": 0.979,
+        "ci": [
+          0.843,
+          1.137
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death before hospital discharge",
+      "role": "secondary",
+      "a": {
+        "events": 407,
+        "total": 1191,
+        "text": "407/1191 (34.2%)",
+        "pct": 34.2
+      },
+      "b": {
+        "events": 421,
+        "total": 1197,
+        "text": "421/1197 (35.2%)",
+        "pct": 35.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.97,
+        "ci": [
+          0.87,
+          1.08
+        ],
+        "p": "",
+        "text": "RR 0.97 0.87–1.08"
+      },
+      "note": "Consistent with 30-day result",
+      "plot": {
+        "measure": "RR",
+        "value": 0.972,
+        "ci": [
+          0.87,
+          1.085
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death by 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 429,
+        "total": 1191,
+        "text": "429/1191 (36.0%)",
+        "pct": 36.0
+      },
+      "b": {
+        "events": 443,
+        "total": 1197,
+        "text": "443/1197 (37.0%)",
+        "pct": 37.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.97,
+        "ci": [
+          0.88,
+          1.07
+        ],
+        "p": "",
+        "text": "RR 0.97 0.88–1.07"
+      },
+      "note": "Survival curves similar through 90 days",
+      "plot": {
+        "measure": "RR",
+        "value": 0.973,
+        "ci": [
+          0.876,
+          1.082
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Infections (number per patient to 30 days)",
+      "role": "safety",
+      "a": {
+        "text": "0.22"
+      },
+      "b": {
+        "text": "0.21"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.01,
+        "ci": [
+          -0.05,
+          0.08
+        ],
+        "p": "0.72",
+        "text": "Difference 0.01 −0.05 to 0.08"
+      },
+      "note": "Antibiotic-treated infections; pragmatic adjudication",
+      "plot": null
+    },
+    {
+      "name": "Days alive and free of organ support to 30 days",
+      "role": "secondary",
+      "a": {
+        "text": "13.2 ± 11.8"
+      },
+      "b": {
+        "text": "13.0 ± 11.6"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.21,
+        "ci": [
+          -0.79,
+          1.2
+        ],
+        "p": "0.68",
+        "text": "Difference 0.21 days −0.79 to 1.20"
+      },
+      "note": "No clinically meaningful difference",
+      "plot": null
+    },
+    {
+      "name": "Severe hypoglycaemia (glucose <2.2 mmol/L)",
+      "role": "secondary",
+      "a": {
+        "events": 38,
+        "total": 1173,
+        "text": "38/1173 (3.2%)",
+        "pct": 3.2
+      },
+      "b": {
+        "events": 75,
+        "total": 1174,
+        "text": "75/1174 (6.4%)",
+        "pct": 6.4
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -3.1,
+        "ci": [
+          -4.8,
+          -1.5
+        ],
+        "p": "<0.001",
+        "text": "Difference −3.1 percentage points −4.8 to −1.5"
+      },
+      "note": "Lower in PN group",
+      "plot": {
+        "measure": "RR",
+        "value": 0.507,
+        "ci": [
+          0.346,
+          0.743
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Vomiting",
+      "role": "secondary",
+      "a": {
+        "events": 100,
+        "total": 1191,
+        "text": "100/1191 (8.4%)",
+        "pct": 8.4
+      },
+      "b": {
+        "events": 194,
+        "total": 1197,
+        "text": "194/1197 (16.2%)",
+        "pct": 16.2
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -7.8,
+        "ci": [
+          -10.5,
+          -5.2
+        ],
+        "p": "<0.001",
+        "text": "Difference −7.8 percentage points −10.5 to −5.2"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.518,
+        "ci": [
+          0.413,
+          0.65
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Diarrhoea",
+      "role": "secondary",
+      "a": {
+        "events": 392,
+        "total": 1191,
+        "text": "392/1191 (32.9%)",
+        "pct": 32.9
+      },
+      "b": {
+        "events": 434,
+        "total": 1197,
+        "text": "434/1197 (36.3%)",
+        "pct": 36.3
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -3.4,
+        "ci": [
+          -7.1,
+          0.4
+        ],
+        "p": "0.09",
+        "text": "Difference −3.4 percentage points −7.1 to 0.4"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.908,
+        "ci": [
+          0.813,
+          1.014
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Constipation",
+      "role": "secondary",
+      "a": {
+        "events": 283,
+        "total": 1191,
+        "text": "283/1191 (23.8%)",
+        "pct": 23.8
+      },
+      "b": {
+        "events": 212,
+        "total": 1197,
+        "text": "212/1197 (17.7%)",
+        "pct": 17.7
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 6.1,
+        "ci": [
+          2.9,
+          9.2
+        ],
+        "p": "<0.001",
+        "text": "Difference 6.1 percentage points 2.9 to 9.2"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.342,
+        "ci": [
+          1.144,
+          1.573
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Acute hospital length of stay (survivors), median (IQR) days",
+      "role": "secondary",
+      "a": {
+        "text": "32.1 (15.8–61.2)"
+      },
+      "b": {
+        "text": "29.9 (14.5–55.0)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.8,
+        "ci": [
+          -5.5,
+          -0.1
+        ],
+        "p": "0.04",
+        "text": "Difference −2.8 days −5.5 to −0.1"
+      },
+      "note": "Statistically significant but modest",
+      "plot": null
+    },
+    {
+      "name": "Serious adverse events to 30 days",
+      "role": "safety",
+      "a": {
+        "events": 59,
+        "total": 1191,
+        "text": "59/1191 (4.9%)",
+        "pct": 5.0
+      },
+      "b": {
+        "events": 57,
+        "total": 1197,
+        "text": "57/1197 (4.8%)",
+        "pct": 4.8
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.2,
+        "ci": [
+          -1.6,
+          2.0
+        ],
+        "p": "0.87",
+        "text": "Difference 0.2 percentage points −1.6 to 2.0"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.04,
+        "ci": [
+          0.729,
+          1.484
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "In this large pragmatic RCT, early PN did not reduce mortality compared with early EN, and the result is robust due to strong internal validity and low risk of bias for mortality. The open-label design and modest separation of nutritional exposures limit causal inference about route-specific effects on subjective outcomes, but the mortality equivalence is convincing.",
+    "internal_validity": "Internal validity is strong for the primary mortality outcome: robust randomisation and follow-up, objective endpoint. Limitations are open-label design and modest nonadherence/crossover that may have diluted small route effects.",
+    "external_validity": "External validity is moderate-to-strong for general adult ICUs in similar systems; may be limited where PN formulations, line-care bundles, or EN intolerance management differ substantially.",
+    "strengths": [
+      "Large pragmatic RCT (n=2400) across 33 ICUs",
+      "Early randomisation with objective primary endpoint",
+      "Prespecified statistical analysis plan",
+      "Very low loss to follow-up",
+      "Clinically meaningful secondary outcomes and safety reporting"
+    ],
+    "limitations": [
+      "Open-label design",
+      "Modest separation of nutritional exposures (especially protein) and overall calorie delivery below target in both groups",
+      "Nonadherence/crossover within the intervention window",
+      "Restricted to unplanned admissions in one national health system",
+      "Outcomes beyond 90 days not reported in main publication"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "NUTRIREA-2",
+        "relation": "Found no mortality difference between early EN and early PN in shock patients, but more gastrointestinal complications with EN, supporting harm profiles mattering in specific physiological states.",
+        "id": "nutrirea-2"
+      },
+      {
+        "name": "EPaNIC",
+        "relation": "Found that early supplemental PN (when EN insufficient) can worsen some outcomes compared with late PN, highlighting that timing and dose may dominate route effects.",
+        "id": "epanic"
+      }
+    ],
+    "unresolved": [
+      "Long-term functional outcomes and quality of life beyond 90 days",
+      "Optimal protein dosing and timing in critical illness",
+      "Interaction between route and specific shock states or vasopressor requirements",
+      "Role of post-pyloric feeding to improve EN tolerance and reduce vomiting",
+      "Impact of early PN in low-resource settings with different PN safety profiles"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=2400",
+      "30-day mortality: PN 33.1% vs EN 34.2% (RR 0.97, 95% CI 0.86–1.08)",
+      "No difference in infections or organ-support–free days",
+      "Severe hypoglycaemia: 3.2% vs 6.4% (P<0.001)"
+    ],
+    "takeaway": "The route of early nutritional support doesn't affect survival; choose PN when EN is not feasible to avoid severe hypoglycaemia and vomiting, but be mindful of constipation."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Enteral nutrition (EN) was the default early ICU strategy due to biological plausibility (gut integrity, immunological effects) and prior evidence suggesting fewer infections than parenteral nutrition (PN). However, EN delivery is often limited by intolerance and interruptions, while PN can provide more predictable energy/protein early but raises concerns about catheter-related infection, metabolic complications, and overfeeding.\n\n**Gap.** Whether the route of early nutritional support (PN vs EN) materially changed outcomes under contemporary practice with conservative energy targets and tighter glycaemic control was uncertain.\n\n**Hypothesis.** Early PN is superior to early EN in reducing 30-day all-cause mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicentre, parallel-group RCT, open-label.\n\n**Setting:** 33 adult general critical care units in England.\n\n**Inclusion**\n- Age ≥18 years\n- Unplanned ICU admission\n- Enrolled within 36 hours of ICU admission\n- Clinician expected ICU stay >3 days and need for nutritional support for ≥2 days\n\n**Exclusion**\n- Unable to receive nutrition via either route\n- Clinical contraindication to PN or EN at enrolment\n- Received nutritional support for >7 days before ICU admission\n- Gastrostomy/jejunostomy in situ\n- Pregnant\n- Likely to be outside the UK within 6 months (follow-up feasibility)\n\n**Intervention:** Early PN started as soon as possible after randomisation, target ~25 kcal/kg/day, protocolised, for up to 5 days (or until ICU discharge/death/oral intake).\n\n**Comparison:** Early EN started as soon as possible after randomisation, similar energy target (~25 kcal/kg/day), by nasogastric/enteral tube.\n\n**Blinding:** Open-label (route could not be blinded).\n\n**Sample size & power:** 2400 patients required to detect a 6.4% absolute reduction in 30-day mortality (from 32.0% to 25.6%) with 90% power at a two-sided 5% significance level.\n\n**Primary outcome:** 30-day all-cause mortality.\n\n**Secondary outcomes**\n- Death in ICU\n- Death before acute hospital discharge\n- Death by 90 days\n- Infections (number per patient to 30 days)\n- Days alive and free of organ support to 30 days\n- Severe hypoglycaemia (blood glucose <2.2 mmol/L)\n- Vomiting\n- Diarrhoea\n- Constipation\n- Acute hospital length of stay (survivors)\n- Serious adverse events to 30 days\n\n**Follow-up:** 30 days (primary), with outcomes reported through ICU discharge, hospital discharge, and 90 days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Early PN was not superior to early EN for 30-day mortality (RR 0.97, 95% CI 0.86–1.08, P=0.57); mortality similar at all time points.\n- Route mainly shifted tolerance/metabolic profiles: vomiting and severe hypoglycaemia were lower with PN, constipation higher with PN; infections and organ-support–free days were similar.\n- Prespecified subgroup analyses showed no significant effect modification."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| All prespecified subgroups |  |  |  |  |  |  | No significant effect modification was found; interaction tests not significant. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Severe hypoglycaemia: 3.2% vs 6.4% (P<0.001), lower in PN group\n- Vomiting: 8.4% vs 16.2% (P<0.001), lower in PN group\n- Constipation: 23.8% vs 17.7% (P<0.001), higher in PN group\n- Diarrhoea: trend lower with PN (32.9% vs 36.3%, P=0.09)\n- Serious adverse events: similar (4.9% vs 4.8%, P=0.87)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central telephone/web randomisation with minimisation (ICU, age, sex, severe malnutrition, cancer) supported allocation concealment; baseline groups well matched.\n- **Blinding / performance bias:** Open-label; objective endpoint (mortality) robust; subjective outcomes (vomiting, feeding intolerance) potentially influenced.\n- **Attrition / ITT vs per-protocol:** 12 patients withdrew permission for any data use; primary outcome missing for 5 patients (2 PN, 3 EN); very low loss to follow-up. Analyses were ITT excluding those who withdrew all data.\n- **Protocol adherence / crossover:** Nonadherence during 5-day intervention: 150/1191 (12.6%) PN vs 127/1197 (10.6%) EN; crossover: 12 PN-assigned received EN, 4 EN-assigned received PN; 27 PN vs 18 EN received no nutrition for some/all of the period. Achieved nutritional separation: calories 89±44 vs 74±44 kcal/kg; protein 3.0±2.0 vs 3.0±2.1 g/kg; enteral exposure days 0.9±1.5 vs 3.3±1.8; prokinetic use 2.2% vs 35.6%.\n- **Baseline balance:** Well matched: median age 61 vs 61 years; APACHE II 19.0 vs 18.8; ~70% mechanically ventilated; ~25% on vasoactive drugs.\n\n**Verdict:** Internal validity is strong for the primary mortality outcome: robust randomisation and follow-up, objective endpoint. Limitations are open-label design and modest nonadherence/crossover that may have diluted small route effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Pragmatic enrolment of unplanned UK ICU admissions expected to require prolonged support; baseline severity and ventilation/vasopressor rates reflect typical general ICU case-mix. Excluded patients with contraindications to either route and those with >7 days pre-ICU nutrition.\n- **Applicability / setting:** Best generalised to high-income ICUs with protocolised PN and EN, contemporary infection prevention, and conservative energy targets. Applicability to resource-limited settings or those with markedly different nutrition delivery capability is less certain.\n\n**Verdict:** External validity is moderate-to-strong for general adult ICUs in similar systems; may be limited where PN formulations, line-care bundles, or EN intolerance management differ substantially."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic RCT (n=2400) across 33 ICUs\n- Early randomisation with objective primary endpoint\n- Prespecified statistical analysis plan\n- Very low loss to follow-up\n- Clinically meaningful secondary outcomes and safety reporting\n\n**Limitations**\n- Open-label design\n- Modest separation of nutritional exposures (especially protein) and overall calorie delivery below target in both groups\n- Nonadherence/crossover within the intervention window\n- Restricted to unplanned admissions in one national health system\n- Outcomes beyond 90 days not reported in main publication"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Early PN did not reduce 30-day mortality versus early EN. Route mainly altered tolerance profiles: PN reduced vomiting and severe hypoglycaemia but increased constipation. When EN is not feasible or poorly tolerated early, protocolised PN appears a reasonable alternative without clear excess infection or mortality risk, shifting emphasis towards timely, safe delivery and avoidance of overfeeding rather than route dogma."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Does CALORIES truly test 'route' or mostly test tolerance management?:** The editorial emphasised that pragmatic delivery and modest differences in achieved macronutrient exposure can limit inference that route itself is causal for outcomes, arguing for focus on deliverability and harm avoidance.\n- **Withdrawal of permission and modified ITT:** Exclusion of 12 post-randomisation withdrawals (data removal requests) represents an unavoidable ethical constraint; strict ITT is compromised in principle, but the small number makes material bias unlikely.\n- **Route interacts with haemodynamic context:** NUTRIREA-2 (shock, mechanically ventilated) also found no mortality difference but more gastrointestinal complications with EN, supporting that route choice may matter more for harm profiles in specific physiological states than for survival.\n- **How CALORIES fits with 'timing of PN' debates:** EPaNIC showed that early supplemental PN (when EN insufficient) can worsen outcomes compared with late PN, highlighting that timing, dose, and metabolic context may dominate route effects; CALORIES differs by comparing early PN vs early EN under contemporary targets.\n- **Systematic reviews after CALORIES:** Updated analyses incorporating CALORIES and later trials generally show no consistent mortality advantage for EN vs PN, with infection differences attenuated compared with older literature and heterogeneity driven by trial era, caloric dose, and co-interventions.\n- **Guideline evolution:** Post-CALORIES guidelines generally recommend early EN when feasible, but accept early PN when EN is contraindicated or clearly inadequate, framing PN as an alternative or supplement rather than an inherently inferior route."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Long-term functional outcomes and quality of life beyond 90 days\n- Optimal protein dosing and timing in critical illness\n- Interaction between route and specific shock states or vasopressor requirements\n- Role of post-pyloric feeding to improve EN tolerance and reduce vomiting\n- Impact of early PN in low-resource settings with different PN safety profiles"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "25271389",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

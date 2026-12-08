@@ -1,0 +1,487 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "soap-ii",
+  "acronym": "SOAP II",
+  "title": "Comparison of Dopamine and Norepinephrine in the Treatment of Shock",
+  "year": 2010,
+  "citation": {
+    "text": "De Backer D, Biston P, Devriendt J, et al. Comparison of dopamine and norepinephrine in the treatment of shock. N Engl J Med. 2010;362(9):779-789.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Daniel De Backer, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa0907118",
+    "registration": "not specified in source",
+    "funding": "European Society of Intensive Care Medicine (ESICM)."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Cardiogenic Shock",
+    "tags": [
+      "dopamine",
+      "norepinephrine",
+      "shock",
+      "vasopressor",
+      "SOAP II",
+      "RCT",
+      "arrhythmia"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Vasopressors"
+      ],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "soap-ii",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/SOAP_II"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "double-blind"
+    ],
+    "n": 1679,
+    "evidence_level": "High-quality RCT",
+    "setting": "8 ICUs in Belgium, Austria, Spain.",
+    "follow_up": "Primary endpoint at 28 days; secondary mortality follow‑up at ICU discharge, hospital discharge, 6 and 12 months (6‑month data available for 1443/1679, 12‑month for 1036/1679)."
+  },
+  "pico": {
+    "population": "Adults in ICU with shock (MAP <70 mmHg or SBP <100 mmHg after fluids, plus hypoperfusion signs)",
+    "intervention": "Dopamine infusion (weight-based, max 20 mcg/kg/min) with open‑label norepinephrine rescue",
+    "comparison": "Norepinephrine infusion (weight-based, max 0.19 mcg/kg/min) with open‑label norepinephrine rescue",
+    "outcome": "28‑day all‑cause mortality (primary); arrhythmias, ICU/hospital/6‑month/12‑month mortality, days without vasopressors"
+  },
+  "pico_question": "In adult patients with shock (Population), does the use of dopamine as the first-line vasopressor (Intervention) compared to norepinephrine (Comparison) affect the 28-day mortality rate (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Dopamine",
+      "detail": "Dopamine infusion (weight-based, max 20 mcg/kg/min) with open‑label norepinephrine rescue",
+      "n": 858
+    },
+    {
+      "id": "b",
+      "label": "Norepinephrine",
+      "detail": "Norepinephrine infusion (weight-based, max 0.19 mcg/kg/min) with open‑label norepinephrine rescue",
+      "n": 821
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In ICU shock, dopamine did not improve 28-day mortality vs. norepinephrine but caused more arrhythmias, making norepinephrine the safer first-line vasopressor.",
+    "bottom_line": "Does not change the primary mortality strategy but confirms that norepinephrine is safer than dopamine as the default first‑line vasopressor in ICU shock, driven by arrhythmia risk.",
+    "applies_to": "ICU patients with shock requiring vasopressors, especially those at risk for tachyarrhythmias; limited application if dopamine is needed for chronotropy or norepinephrine is unavailable.",
+    "does_not_mean": [
+      "That dopamine is ineffective or harmful in all shock subgroups; the mortality difference was not statistically significant, and the cardiogenic shock signal is hypothesis‑generating only."
+    ],
+    "caveats": [
+      "Use norepinephrine as first‑line; reserve dopamine for selected patients with low arrhythmia risk and a need for chronotropy, or when norepinephrine is unavailable.",
+      "Monitor closely for atrial fibrillation and consider rhythm‑control strategy if dopamine must be used."
+    ],
+    "takeaway": "Norepinephrine is preferred over dopamine for ICU shock: similar survival but much less arrhythmia.",
+    "authors_conclusion": "Dopamine did not reduce 28‑day mortality compared with norepinephrine and was associated with significantly higher rates of arrhythmias, supporting norepinephrine as the preferred first‑line vasopressor in ICU shock."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite (28‑day death)",
+      "role": "primary",
+      "a": {
+        "events": 450,
+        "total": 858,
+        "text": "450/858 (52.5%)",
+        "pct": 52.4
+      },
+      "b": {
+        "events": 398,
+        "total": 821,
+        "text": "398/821 (48.5%)",
+        "pct": 48.5
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.17,
+        "ci": [
+          0.97,
+          1.42
+        ],
+        "p": "0.10",
+        "text": "OR 1.17 0.97–1.42"
+      },
+      "note": "Absolute difference +4.0% (dopamine higher)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.082,
+        "ci": [
+          0.984,
+          1.19
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 431,
+        "total": 858,
+        "text": "431/858 (50.2%)",
+        "pct": 50.2
+      },
+      "b": {
+        "events": 377,
+        "total": 821,
+        "text": "377/821 (45.9%)",
+        "pct": 45.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.19,
+        "ci": [
+          0.98,
+          1.44
+        ],
+        "p": "0.07",
+        "text": "OR 1.19 0.98–1.44"
+      },
+      "note": "Secondary endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 1.094,
+        "ci": [
+          0.99,
+          1.209
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 503,
+        "total": 858,
+        "text": "503/858 (59.4%)",
+        "pct": 58.6
+      },
+      "b": {
+        "events": 460,
+        "total": 821,
+        "text": "460/821 (56.6%)",
+        "pct": 56.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.12,
+        "ci": [
+          0.92,
+          1.37
+        ],
+        "p": "0.24",
+        "text": "OR 1.12 0.92–1.37"
+      },
+      "note": "Secondary endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 1.046,
+        "ci": [
+          0.963,
+          1.136
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "6‑month mortality",
+      "role": "secondary",
+      "a": {
+        "events": 548,
+        "total": 858,
+        "text": "548/858 (63.8%)",
+        "pct": 63.9
+      },
+      "b": {
+        "events": 516,
+        "total": 821,
+        "text": "516/821 (62.9%)",
+        "pct": 62.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.06,
+        "ci": [
+          0.86,
+          1.31
+        ],
+        "p": "0.71",
+        "text": "OR 1.06 0.86–1.31"
+      },
+      "note": "Follow‑up incomplete: data for 1443/1679",
+      "plot": {
+        "measure": "RR",
+        "value": 1.016,
+        "ci": [
+          0.945,
+          1.093
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "12‑month mortality",
+      "role": "secondary",
+      "a": {
+        "events": 566,
+        "total": 858,
+        "text": "566/858 (65.9%)",
+        "pct": 66.0
+      },
+      "b": {
+        "events": 517,
+        "total": 821,
+        "text": "517/821 (63.0%)",
+        "pct": 63.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.15,
+        "ci": [
+          0.91,
+          1.46
+        ],
+        "p": "0.34",
+        "text": "OR 1.15 0.91–1.46"
+      },
+      "note": "Follow‑up incomplete: data for 1036/1679",
+      "plot": {
+        "measure": "RR",
+        "value": 1.048,
+        "ci": [
+          0.976,
+          1.125
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any arrhythmia",
+      "role": "safety",
+      "a": {
+        "events": 207,
+        "total": 858,
+        "text": "207/858 (24.1%)",
+        "pct": 24.1
+      },
+      "b": {
+        "events": 102,
+        "total": 821,
+        "text": "102/821 (12.4%)",
+        "pct": 12.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Driven by atrial fibrillation (20.5% vs 11.0%)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.942,
+        "ci": [
+          1.563,
+          2.412
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Study drug discontinued due to severe arrhythmia",
+      "role": "safety",
+      "a": {
+        "events": 52,
+        "total": 858,
+        "text": "52/858 (6.1%)",
+        "pct": 6.1
+      },
+      "b": {
+        "events": 13,
+        "total": 821,
+        "text": "13/821 (1.6%)",
+        "pct": 1.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Major protocol contamination source",
+      "plot": {
+        "measure": "RR",
+        "value": 3.828,
+        "ci": [
+          2.1,
+          6.975
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days without need for open‑label vasopressors (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "12.6 ± 12.5"
+      },
+      "b": {
+        "text": "14.2 ± 12.3"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.007",
+        "text": "mean difference"
+      },
+      "note": "Consistent with more rescue therapy in dopamine group",
+      "plot": null
+    },
+    {
+      "name": "Days without need for trial drug (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "11.0 ± 12.1"
+      },
+      "b": {
+        "text": "12.5 ± 12.1"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.01",
+        "text": "mean difference"
+      },
+      "note": "Consistent with higher drug discontinuation",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well‑designed, blinded RCT with complete primary outcome follow‑up that demonstrates no mortality benefit for dopamine over norepinephrine but a clear and clinically relevant excess of arrhythmias, supporting norepinephrine as the safer first‑line vasopressor.",
+    "internal_validity": "Strong for primary mortality given blinded design, objective endpoint, and complete 28‑day follow‑up; diluted by rescue therapy and early stopping per sequential design.",
+    "external_validity": "Moderate‑to‑strong for ICU shock care: broad, pragmatic inclusion, though evolving sepsis bundles and the European ICU era slightly constrain direct transportability to all modern settings.",
+    "strengths": [
+      "Large, multicentre, double‑blind RCT",
+      "Objective primary endpoint (all‑cause mortality)",
+      "Prespecified sequential monitoring with predefined stopping rules",
+      "Broad shock aetiologies enhance generalisability",
+      "Detailed adverse‑event capture (arrhythmias) with clear between‑group separation"
+    ],
+    "limitations": [
+      "Pragmatic clinician‑driven BP targets and permitted rescue norepinephrine reduced contrast between strategies",
+      "Heterogeneity of shock types limits disease‑specific treatment effect estimates",
+      "Cardiogenic shock subgroup signal not supported by interaction test",
+      "Incomplete long‑term follow‑up (especially at 12 months)",
+      "Dose‑range equipotency between maximally‑dosed dopamine and norepinephrine uncertain"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Is dopamine truly harmful in cardiogenic shock or merely a marker of unmeasured severity?",
+      "What is the optimal vasopressor titration strategy to minimize arrhythmias while maintaining perfusion?",
+      "How do newer vasopressors (vasopressin, angiotensin II) compare in arrhythmia risk in similar populations?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1679",
+      "28‑day mortality 52.5% vs 48.5% (OR 1.17, p=0.10)",
+      "Arrhythmias 24.1% vs 12.4% (p<0.001)",
+      "Discontinuation for severe arrhythmia 6.1% vs 1.6% (p<0.001)"
+    ],
+    "takeaway": "Norepinephrine is preferred over dopamine for ICU shock: similar survival but much less arrhythmia."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Dopamine and norepinephrine were both widely used as first‑line vasopressors for shock, but with different pharmacology; observational data suggested potential harm with dopamine.\n\n**Gap.** Prior comparative randomised evidence was limited, and equipoise remained over whether dopamine reduced mortality without excess adverse events.\n\n**Hypothesis.** Dopamine would reduce 28‑day mortality compared with norepinephrine in ICU shock patients without excess adverse events."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double‑blind trial with prespecified sequential (triangular‑test) monitoring design; enrolment Dec 2003 to Oct 2007.\n\n**Setting:** 8 ICUs in Belgium, Austria, Spain.\n\n**Inclusion**\n- Age ≥18 years\n- Shock defined as MAP <70 mmHg or SBP <100 mmHg despite adequate fluid resuscitation (≥1000 mL crystalloids or ≥500 mL colloids, or CVP >12 mmHg/PAOP >14 mmHg)\n- Signs of tissue hypoperfusion: altered mental state, mottled skin, urine output <0.5 mL/kg/h for 1 h, or lactate >2 mmol/L\n\n**Exclusion**\n- Vasopressor therapy for >4 h in current shock episode\n- Serious arrhythmia (rapid atrial fibrillation >160/min, ventricular tachycardia)\n- Brain death\n- Age <18 years\n\n**Intervention:** Dopamine infusion (weight‑based), increased by 2 mcg/kg/min up to 20 mcg/kg/min; open‑label norepinephrine permitted if target BP not reached; rescue vasopressors (epinephrine, vasopressin) and inotropes allowed.\n\n**Comparison:** Norepinephrine (noradrenaline) infusion (weight‑based), increased by 0.02 mcg/kg/min up to 0.19 mcg/kg/min; same open‑label norepinephrine and rescue rules as dopamine arm (open‑label dopamine not permitted).\n\n**Blinding:** Double‑blind: allocation by sealed opaque envelopes; study drug prepared by unblinded person not involved in care; clinicians, investigators, personnel remained blinded.\n\n**Sample size & power:** 765 per group planned to detect 15% relative reduction in 28‑day mortality (43% vs 36%) with 80% power at two‑sided α=0.05; stopped after 1679 randomised when sequential boundary indicated ‘no difference’.\n\n**Primary outcome:** 28‑day all‑cause mortality\n\n**Secondary outcomes**\n- ICU mortality\n- Hospital mortality\n- Mortality at 6 and 12 months\n- Arrhythmias (any, atrial fibrillation)\n- Days without need for open‑label vasopressors\n- Days without need for trial drug\n- Study‑drug discontinuation due to severe arrhythmia\n\n**Follow-up:** Primary endpoint at 28 days; secondary mortality follow‑up at ICU discharge, hospital discharge, 6 and 12 months (6‑month data available for 1443/1679, 12‑month for 1036/1679)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in 28‑day mortality: 52.5% dopamine vs 48.5% norepinephrine (OR 1.17, 95% CI 0.97–1.42, p=0.10).\n- Arrhythmias were more frequent with dopamine: 24.1% vs 12.4% (p<0.001), predominantly atrial fibrillation (20.5% vs 11.0%).\n- More study‑drug discontinuation due to severe arrhythmia with dopamine (6.1% vs 1.6%, p<0.001), increasing rescue‑therapy crossover.\n- A cardiogenic shock subgroup signal (log‑rank p=0.03) was not supported by a significant interaction test (p=0.87)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Cardiogenic shock | 135 (dopamine) | 145 (norepinephrine) | Not reported |  |  | 0.87 | Log‑rank P=0.03 for higher mortality with dopamine; interaction test NS. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Atrial fibrillation: 20.5% of dopamine vs 11.0% of norepinephrine (driving overall arrhythmia difference).\n- Any arrhythmia: 24.1% vs 12.4% (P<0.001).\n- Study‑drug discontinuation due to severe arrhythmia: 6.1% vs 1.6% (P<0.001).\n- No other major adverse events reported beyond the rhythm toxicity."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer‑generated sequence, permuted blocks, stratified by ICU; sealed opaque envelopes; drug prepared by unblinded person – low risk.\n- **Blinding / performance bias:** Double‑blind maintained; mortality objective. Clinician‑defined BP targets introduced pragmatic variability but did not affect primary outcome ascertainment.\n- **Attrition / ITT vs per‑protocol:** 28‑day mortality complete for all 1679 patients. 6‑ and 12‑month mortality incomplete (1443/1679 and 1036/1679 available) – some attrition risk for later endpoints.\n- **Protocol adherence / crossover:** Open‑label norepinephrine rescue more common in dopamine arm (26% vs 20%, P<0.001); severe arrhythmia led to more discontinuation in dopamine arm (52 vs 13 patients). Both attenuated treatment separation.\n- **Baseline balance:** Groups well matched: median APACHE II 20 vs 20, SOFA 9 vs 9; shock aetiology distribution similar (septic 63.2% vs 61.1%). Some pretreatment differences: open‑label norepinephrine before enrolment 18.3% vs 13.0%, dobutamine 14.8% vs 19.4%.\n\n**Verdict:** Strong for primary mortality given blinded design, objective endpoint, and complete 28‑day follow‑up; diluted by rescue therapy and early stopping per sequential design."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad ICU shock population (septic 63.2% vs 61.1%, cardiogenic 15.7% vs 17.7%, hypovolaemic 14.7% vs 14.4%, other 6.4% vs 6.8%) with few exclusions (serious arrhythmias, prolonged prior vasopressors). Real‑world relevance high.\n- **Applicability / setting:** Conducted in European ICUs 2003–2007; co‑interventions (e.g., activated protein C in a minority) have changed, but catecholamine physiology and arrhythmia risk remain directly applicable. Generalises best to ICU shock requiring catecholamines with clinician‑titrated BP targets.\n\n**Verdict:** Moderate‑to‑strong for ICU shock care: broad, pragmatic inclusion, though evolving sepsis bundles and the European ICU era slightly constrain direct transportability to all modern settings."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre, double‑blind RCT\n- Objective primary endpoint (all‑cause mortality)\n- Prespecified sequential monitoring with predefined stopping rules\n- Broad shock aetiologies enhance generalisability\n- Detailed adverse‑event capture (arrhythmias) with clear between‑group separation\n\n**Limitations**\n- Pragmatic clinician‑driven BP targets and permitted rescue norepinephrine reduced contrast between strategies\n- Heterogeneity of shock types limits disease‑specific treatment effect estimates\n- Cardiogenic shock subgroup signal not supported by interaction test\n- Incomplete long‑term follow‑up (especially at 12 months)\n- Dose‑range equipotency between maximally‑dosed dopamine and norepinephrine uncertain"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Dopamine did not reduce 28‑day mortality compared with norepinephrine and was associated with significantly higher rates of arrhythmias, supporting norepinephrine as the preferred first‑line vasopressor in ICU shock."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Pre‑randomisation catecholamine use and fluid resuscitation:** Editorial critique highlighted that many patients had already received open‑label vasopressors and that adequacy of fluid resuscitation could be questioned, potentially affecting generalisability.\n- **Rescue norepinephrine contamination:** More frequent open‑label norepinephrine use in dopamine arm (26% vs 20%) may blur comparison; sensitivity analysis excluding those patients still showed no mortality difference (P=0.45).\n- **Cardiogenic shock subgroup interpretation:** Higher mortality with dopamine (P=0.03) but non‑significant interaction (P=0.87) and possible unmeasured confounding (mechanical support, revascularisation details) limit causal inference.\n- **Meta‑analytic synthesis:** Subsequent meta‑analysis of RCTs in septic shock reported higher mortality and substantially increased arrhythmias with dopamine vs. norepinephrine, consistent with SOAP II safety findings.\n- **Guideline impact:** Modern sepsis guidelines recommend norepinephrine first‑line, largely based on SOAP II; cardiogenic shock guidelines similarly prefer norepinephrine over dopamine."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is dopamine truly harmful in cardiogenic shock or merely a marker of unmeasured severity?\n- What is the optimal vasopressor titration strategy to minimize arrhythmias while maintaining perfusion?\n- How do newer vasopressors (vasopressin, angiotensin II) compare in arrhythmia risk in similar populations?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "20200382",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}

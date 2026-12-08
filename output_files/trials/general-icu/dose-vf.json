@@ -1,0 +1,481 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "dose-vf",
+  "acronym": "DOSE VF",
+  "title": "Defibrillation Strategies for Refractory Ventricular Fibrillation",
+  "year": 2022,
+  "citation": {
+    "text": "Cheskes S, Verbeek PR, Drennan IR, et al. Defibrillation Strategies for Refractory Ventricular Fibrillation. N Engl J Med. 2022;387(21):1947-1956",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2207304",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "General ICU",
+    "system": "Multisystem",
+    "subtopic": "ICU Quality Improvement",
+    "tags": [
+      "defibrillation",
+      "refractory ventricular fibrillation",
+      "double sequential external defibrillation",
+      "vector change",
+      "out-of-hospital cardiac arrest",
+      "resuscitation"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/DOSE_VF"
+    ]
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "Pragmatic, cluster-randomised, crossover, three-arm trial",
+    "features": [
+      "pragmatic",
+      "crossover"
+    ],
+    "n": 405,
+    "evidence_level": "High-quality RCT",
+    "setting": "Prehospital, six paramedic services.",
+    "follow_up": "Through hospital discharge."
+  },
+  "pico": {
+    "population": "Adults with out-of-hospital cardiac arrest and refractory VF/pulseless VT after three standard defibrillation attempts.",
+    "intervention": "DSED (two defibrillators, anterior-lateral and anterior-posterior pads, two sequential shocks <1 sec apart at max energy) or VC (switch to anterior-posterior pad position, max energy shocks).",
+    "comparison": "Continued standard defibrillation (anterior-lateral pads, single defibrillator, escalating then max energy).",
+    "outcome": "Survival to hospital discharge."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Double sequential defibrillation",
+      "detail": "DSED (two defibrillators, anterior-lateral and anterior-posterior pads, two sequential shocks <1 sec apart at max energy) or VC (switch to anterior-posterior pad position, max energy shocks).",
+      "n": 125
+    },
+    {
+      "id": "b",
+      "label": "Standard defibrillation",
+      "detail": "Continued standard defibrillation (anterior-lateral pads, single defibrillator, escalating then max energy).",
+      "n": 136
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In adult OHCA with refractory VF after three shocks, double sequential external defibrillation (DSED) improved survival to hospital discharge compared with standard defibrillation (30.4% vs 13.3%), while vector change (VC) showed a less certain benefit.",
+    "bottom_line": "DSED should be considered for refractory VF after three standard shocks in systems with the capability; VC is a simpler alternative but with less certain survival benefit.",
+    "applies_to": "Adult OHCA with refractory VF/pulseless VT in EMS systems that can implement protocolised escalation.",
+    "does_not_mean": [
+      "DSED is not a replacement for high-quality CPR and standard defibrillation; it is an escalation after failure."
+    ],
+    "caveats": [
+      "DSED requires two defibrillators, additional pads, and team training.",
+      "VC is easier to implement but survival benefit is less robust.",
+      "Extrapolation to in-hospital arrest is uncertain."
+    ],
+    "takeaway": "For refractory VF after three shocks, double sequential defibrillation improves survival to discharge; vector change is a simpler but less certain alternative.",
+    "authors_conclusion": "After three unsuccessful shocks for VF/pulseless VT in OHCA, protocolised escalation to an alternative defibrillation strategy (particularly DSED) can plausibly improve survival to discharge in capable EMS systems."
+  },
+  "outcomes": [
+    {
+      "name": "Survival to hospital discharge",
+      "role": "primary",
+      "a": {
+        "events": 38,
+        "total": 125,
+        "text": "DSED 38/125 (30.4%)",
+        "pct": 30.4
+      },
+      "b": {
+        "events": 18,
+        "total": 136,
+        "text": "Standard 18/136 (13.3%)",
+        "pct": 13.2
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 2.21,
+        "ci": [
+          1.33,
+          3.67
+        ],
+        "p": "Global P=0.009",
+        "text": "Adjusted RR 2.21 1.33 to 3.67"
+      },
+      "note": "Absolute difference 17.1%",
+      "plot": {
+        "measure": "RR",
+        "value": 2.297,
+        "ci": [
+          1.385,
+          3.808
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital discharge",
+      "role": "secondary",
+      "a": {
+        "events": 31,
+        "total": 144,
+        "text": "VC 31/144 (21.7%)",
+        "pct": 21.5
+      },
+      "b": {
+        "events": 18,
+        "total": 136,
+        "text": "Standard 18/136 (13.3%)",
+        "pct": 13.2
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.71,
+        "ci": [
+          1.01,
+          2.88
+        ],
+        "p": "",
+        "text": "Adjusted RR 1.71 1.01 to 2.88"
+      },
+      "note": "Fragility index 1",
+      "plot": {
+        "measure": "RR",
+        "value": 1.627,
+        "ci": [
+          0.956,
+          2.767
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "VF termination after first eligible shock",
+      "role": "secondary",
+      "a": {
+        "events": 105,
+        "total": 125,
+        "text": "DSED 105/125 (84.0%)",
+        "pct": 84.0
+      },
+      "b": {
+        "events": 92,
+        "total": 136,
+        "text": "Standard 92/136 (67.6%)",
+        "pct": 67.6
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.25,
+        "ci": [
+          1.09,
+          1.44
+        ],
+        "p": "",
+        "text": "Adjusted RR 1.25 1.09 to 1.44"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.242,
+        "ci": [
+          1.08,
+          1.427
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "VF termination after first eligible shock",
+      "role": "secondary",
+      "a": {
+        "events": 115,
+        "total": 144,
+        "text": "VC 115/144 (79.9%)",
+        "pct": 79.9
+      },
+      "b": {
+        "events": 92,
+        "total": 136,
+        "text": "Standard 92/136 (67.6%)",
+        "pct": 67.6
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.18,
+        "ci": [
+          1.03,
+          1.36
+        ],
+        "p": "",
+        "text": "Adjusted RR 1.18 1.03 to 1.36"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.181,
+        "ci": [
+          1.024,
+          1.361
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ROSC",
+      "role": "secondary",
+      "a": {
+        "events": 58,
+        "total": 125,
+        "text": "DSED 58/125 (46.4%)",
+        "pct": 46.4
+      },
+      "b": {
+        "events": 36,
+        "total": 136,
+        "text": "Standard 36/136 (26.5%)",
+        "pct": 26.5
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.72,
+        "ci": [
+          1.22,
+          2.42
+        ],
+        "p": "",
+        "text": "Adjusted RR 1.72 1.22 to 2.42"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.753,
+        "ci": [
+          1.251,
+          2.457
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ROSC",
+      "role": "secondary",
+      "a": {
+        "events": 51,
+        "total": 144,
+        "text": "VC 51/144 (35.4%)",
+        "pct": 35.4
+      },
+      "b": {
+        "events": 36,
+        "total": 136,
+        "text": "Standard 36/136 (26.5%)",
+        "pct": 26.5
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.39,
+        "ci": [
+          0.97,
+          1.99
+        ],
+        "p": "",
+        "text": "Adjusted RR 1.39 0.97 to 1.99"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.338,
+        "ci": [
+          0.937,
+          1.911
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Good neurological outcome (mRS ≤2) at discharge",
+      "role": "secondary",
+      "a": {
+        "events": 34,
+        "total": 124,
+        "text": "DSED 34/124 (27.4%)",
+        "pct": 27.4
+      },
+      "b": {
+        "events": 15,
+        "total": 134,
+        "text": "Standard 15/134 (11.2%)",
+        "pct": 11.2
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 2.21,
+        "ci": [
+          1.26,
+          3.88
+        ],
+        "p": "",
+        "text": "Adjusted RR 2.21 1.26 to 3.88"
+      },
+      "note": "Denominators differ due to missing data",
+      "plot": {
+        "measure": "RR",
+        "value": 2.449,
+        "ci": [
+          1.404,
+          4.272
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Good neurological outcome (mRS ≤2) at discharge",
+      "role": "secondary",
+      "a": {
+        "events": 23,
+        "total": 142,
+        "text": "VC 23/142 (16.2%)",
+        "pct": 16.2
+      },
+      "b": {
+        "events": 15,
+        "total": 134,
+        "text": "Standard 15/134 (11.2%)",
+        "pct": 11.2
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.48,
+        "ci": [
+          0.81,
+          2.71
+        ],
+        "p": "",
+        "text": "Adjusted RR 1.48 0.81 to 2.71"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.447,
+        "ci": [
+          0.789,
+          2.653
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "DOSE VF provides the strongest randomised evidence to date that switching defibrillation strategy after three failed shocks improves survival, but early termination and methodological constraints temper confidence in the magnitude of benefit.",
+    "internal_validity": "Moderate: early stopping, small cluster count, open-label, and prognostic imbalance limit certainty.",
+    "external_validity": "Reasonable for EMS systems that can protocolise escalation after three failed shocks, especially for VC; DSED adoption depends on resources.",
+    "strengths": [
+      "Pragmatic cluster-crossover design aligned with EMS implementation.",
+      "Clinically meaningful primary outcome with concordant secondary outcomes.",
+      "High protocol adherence for complex DSED intervention.",
+      "Comparable CPR quality and drug use across arms."
+    ],
+    "limitations": [
+      "Early termination (405/930) increases imprecision and risk of overestimation.",
+      "Small number of clusters (six) increases susceptibility to confounding.",
+      "Open-label delivery; neurological outcome at discharge may be less robust.",
+      "Post-ROSC/in-hospital care not standardised.",
+      "Harms/adverse events not comprehensively reported."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Optimal DSED energy, pad vectors, and inter-shock delay.",
+      "Long-term neurological outcomes beyond discharge.",
+      "Effectiveness in in-hospital cardiac arrest.",
+      "Comparative effectiveness in systems with different baseline survival rates."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=405 (planned 930)",
+      "DSED survival 30.4% vs standard 13.3% (RR 2.21)",
+      "VC survival 21.7% vs 13.3% (RR 1.71, fragility index 1)",
+      "DSED VF termination 84.0% vs 67.6%"
+    ],
+    "takeaway": "For refractory VF after three shocks, double sequential defibrillation improves survival to discharge; vector change is a simpler but less certain alternative."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Refractory VF after multiple shocks has very low survival. Standard repeated shocks in fixed pad vector may fail due to inadequate current vector. VC and DSED were proposed as alternatives.\n\n**Gap.** Lack of randomised evidence on patient-centred outcomes for VC and DSED.\n\n**Hypothesis.** Switching defibrillation strategy (VC or DSED) after three failed standard shocks improves survival to discharge."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, cluster-randomised, crossover, three-arm trial in six paramedic services in Ontario, Canada.\n\n**Setting:** Prehospital, six paramedic services.\n\n**Inclusion**\n- Adult OHCA with VF/pulseless VT persisting after three consecutive standard defibrillation attempts with 2-min CPR cycles between shocks.\n\n**Exclusion**\n- Not meeting refractory shock criteria prior to randomisation, inability to deliver assigned strategy (e.g., equipment availability).\n\n**Intervention:** DSED: two defibrillators, anterior-lateral pads retained, additional anterior-posterior pads, two sequential shocks <1 sec apart at max energy (ZOLL 200 J, LIFEPAK 360 J). VC: switch to anterior-posterior pads, max energy shocks.\n\n**Comparison:** Standard: continued anterior-lateral pads, single defibrillator, escalating energy then max (ZOLL: 120/150/200 J for shocks 1-3; LIFEPAK: 200/300/360 J).\n\n**Blinding:** Open-label for clinicians; objective primary outcome.\n\n**Sample size & power:** Planned 930 patients (310 per arm) to detect 8% absolute increase in survival (12% to 20%) with >80% power, two-sided alpha 0.05; no multiplicity adjustment. Trial stopped early at 405 patients.\n\n**Primary outcome:** Survival to hospital discharge.\n\n**Secondary outcomes**\n- VF termination after first eligible shock\n- Return of spontaneous circulation (ROSC)\n- Good neurological outcome at discharge (mRS ≤2)\n\n**Follow-up:** Through hospital discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- DSED improved survival to discharge (30.4% vs 13.3%, adjusted RR 2.21, 95% CI 1.33-3.67).\n- VC showed a survival signal (21.7% vs 13.3%, adjusted RR 1.71, 95% CI 1.01-2.88) but with fragility index 1.\n- Both DSED and VC improved VF termination (84.0% and 79.9% vs 67.6%).\n- Trial stopped early at 405 of planned 930 patients."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Harms/adverse events not comprehensively reported beyond feasibility/safety observations."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Cluster randomisation with crossover reduces contamination but only six clusters, risk of period effects and confounding. Only three crossover periods and early termination increase susceptibility to time-varying confounding (e.g., pandemic-related changes).\n- **Blinding / performance bias:** Open-label; objective primary outcome reduces but does not eliminate bias; neurological outcome may be less robust. CPR process measures similar across groups (chest compression fraction ~90%, amiodarone use ~86-89%, epinephrine doses ~2.2-2.4).\n- **Attrition / ITT vs per-protocol:** Survival outcome missing for 2 patients; mRS missing for 3 patients. ITT analysis.\n- **Protocol adherence / crossover:** Assigned strategy delivered in 87.7% overall; adherence: standard 84.6%, VC 86.8%, DSED 92.0%. Non-adherence operational (e.g., second defibrillator not available). Number of standard shocks delivered: standard 7.4±3.0, VC 4.2±2.1, DSED 3.9±1.4, indicating separation.\n- **Baseline balance:** Bystander-witnessed arrest imbalance: standard 60.3%, VC 76.4%, DSED 66.4% (prognostic). Age, sex, bystander CPR similar. Time from 911 call to first shock ~9 min, paramedic arrival to first shock ~1.3-1.5 min, similar across arms.\n\n**Verdict:** Moderate: early stopping, small cluster count, open-label, and prognostic imbalance limit certainty."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult OHCA with shockable rhythms progressing to refractory VF in organised EMS; bystander witness/CPR rates may be higher than some regions.\n- **Applicability / setting:** VC is low-cost, implementable; DSED requires two defibrillators, training, and may not be feasible in all systems. Results apply to out-of-hospital, not in-hospital.\n\n**Verdict:** Reasonable for EMS systems that can protocolise escalation after three failed shocks, especially for VC; DSED adoption depends on resources."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic cluster-crossover design aligned with EMS implementation.\n- Clinically meaningful primary outcome with concordant secondary outcomes.\n- High protocol adherence for complex DSED intervention.\n- Comparable CPR quality and drug use across arms.\n\n**Limitations**\n- Early termination (405/930) increases imprecision and risk of overestimation.\n- Small number of clusters (six) increases susceptibility to confounding.\n- Open-label delivery; neurological outcome at discharge may be less robust.\n- Post-ROSC/in-hospital care not standardised.\n- Harms/adverse events not comprehensively reported."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "After three unsuccessful shocks for VF/pulseless VT in OHCA, protocolised escalation to an alternative defibrillation strategy (particularly DSED) can plausibly improve survival to discharge in capable EMS systems."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Early stopping and effect-size inflation risk:** Stopped at 405/930, wide CIs, potential overestimation of treatment effect sizes.\n- **Cluster-crossover complexity and small cluster count:** Only six clusters raises vulnerability to time-varying confounding (including pandemic-era system changes) despite crossover.\n- **VC versus DSED interpretation:** VC survival estimate fragile (fragility index 1); DSED more consistent but operationally demanding.\n- **Evidence synthesis trajectory:** Pre-DOSE VF syntheses found very low certainty; network meta-analyses now incorporate DOSE VF but limited by few randomised datasets."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal DSED energy, pad vectors, and inter-shock delay.\n- Long-term neurological outcomes beyond discharge.\n- Effectiveness in in-hospital cardiac arrest.\n- Comparative effectiveness in systems with different baseline survival rates."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "36342151",
+    "note": "Primary outcome and key secondary numbers checked against the PubMed abstract."
+  },
+  "status": "verified"
+}
