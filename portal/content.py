@@ -200,7 +200,7 @@ async def get_trial(request: Request, slug: str):
     row = find_unified_trial(slug)
     if not row:
         return JSONResponse(status_code=404, content={"error": f"Trial not found: {slug}"})
-    if not unified_trial_visible(row, _user_has_feature(user, "trials"), _user_has_feature(user, "condensed_trials")):
+    if not unified_trial_visible(row, _user_has_feature(user, "trials"), bool(user.get("is_admin"))):
         raise HTTPException(status_code=403, detail="Feature 'trials' is not enabled for this account")
     rec = load_unified_trial(row)
     if rec is None:

@@ -154,12 +154,13 @@ def find_unified_trial(key):
     return _unified_lookup(rows).get(key) if rows and key else None
 
 
-def unified_trial_visible(row, trials_on, condensed_on):
-    """A unified trial is shown when a flag covers one of its sources: `trials` covers
-    ESBICM-derived records, `condensed_trials` covers condensed-derived ones. This only
-    combines the two existing flags; the flag rules themselves stay in auth/redefined_ui/accounts."""
-    src = row.get("src") or []
-    return bool((trials_on and "esbicm" in src) or (condensed_on and "condensed" in src))
+def unified_trial_visible(row, trials_on, is_admin=False):
+    """One rule for trial visibility: the `trials` flag shows every record whose status is
+    `verified` or `reviewed`; `draft` records (not matched in PubMed) are admin-only. A row
+    without a status is treated as draft."""
+    if not trials_on:
+        return False
+    return row.get("status") in ("verified", "reviewed") or bool(is_admin)
 
 
 def load_unified_trial(row):

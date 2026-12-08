@@ -15,7 +15,6 @@ FEATURE_FLAGS = [
     "pearls",
     "trials",
     "trials_detail",
-    "condensed_trials",
     "search",
     "theory",
 ]
@@ -26,13 +25,11 @@ FEATURE_LABELS = {
     "pearls": "Pearls",
     "trials": "Trials",
     "trials_detail": "Trial Details",
-    "condensed_trials": "Condensed Trials",
     "search": "Search",
     "theory": "Theory",
 }
 
 DEFAULT_FEATURE_STATES = {
-    "condensed_trials": False,
     "theory": False,
 }
 

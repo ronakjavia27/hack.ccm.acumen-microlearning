@@ -322,7 +322,7 @@ def _note_index(theory_notes):
 # Unified trial rows (hackccm.trial/v1 index): `id` is the bookmark/digest key; `esbicm`/`cond`
 # carry legacy slugs and "System/Name" refs so old bookmarks and links resolve to the same trial.
 UNIFIED_ROW_KEYS = ("id", "acronym", "title", "year", "area", "system", "subtopic", "result", "n", "type",
-                    "one_liner", "kw", "arms", "pip", "esbicm", "cond", "check", "src")
+                    "one_liner", "kw", "arms", "pip", "esbicm", "cond", "check", "src", "status")
 
 
 def _unified_rows(index):
@@ -344,9 +344,10 @@ async def redefined_bootstrap(request: Request):
         p = pearls[datetime.utcnow().toordinal() % len(pearls)]
         pearl_of_day = {k: p.get(k) for k in ("id", "pearl", "system", "subtopic", "source_paper", "type")}
 
-    unified = legacy.load_unified_trial_index() if (features["trials"] or features["condensed_trials"]) else []
+    unified = legacy.load_unified_trial_index() if features["trials"] else []
+    is_admin = bool(user.get("is_admin"))
     trials = [r for r in _derived("unified_trials", unified, _unified_rows)
-              if legacy.unified_trial_visible(r, features["trials"], features["condensed_trials"])] if unified else []
+              if legacy.unified_trial_visible(r, features["trials"], is_admin)] if unified else []
     theory_on = features["theory"]
     decks = legacy.load_flashcard_decks() if theory_on else []
     notes = _derived("notes", legacy.load_theory_notes(), _note_index) if theory_on else []

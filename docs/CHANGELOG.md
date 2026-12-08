@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials Phase 4: per-record `status`, one visibility rule, `condensed_trials` flag retired
+- **Type:** feature
+- **Features:** P-13, P-14, X-13, P-04, accounts (console)
+- **Summary:** Every unified record now carries `status`, derived in the converter from `provenance.check` (`pubmed` → `verified`, `reviewed` → `reviewed`, `source` → `draft`) and mirrored in the index row. Visibility is one rule (`portal.loaders.unified_trial_visible(row, trials_on, is_admin)`): anyone with the `trials` flag sees `verified` and `reviewed` records (316); `draft` records (10, not matched in PubMed) are admin-only, in the bootstrap and on `/api/trial/{id}` (403 otherwise). The `condensed_trials` flag is removed from `portal/auth.py` (`FEATURE_FLAGS`, defaults) and `dashboard/modules/accounts.py`; the bootstrap no longer reads it (`redefined_ui`). Per-user `condensed_trials` values already stored in KV are now inert (nothing reads them). This makes the 123 condensed-only trials (120 PubMed-checked) visible to every user with `trials`; admins see a "Draft" tag on draft records in the list and reader. `--validate` now checks `status` against `provenance.check` and index sync.
+- **Files:** `scripts/unify_trials.py`, `portal/loaders.py`, `portal/content.py`, `portal/auth.py`, `dashboard/modules/accounts.py`, `redefined_ui.py`, `portal_static/redefined.js`, `output_files/trials/` (326 records + index regenerated: only the `status` field added)
+- **Dependencies checked:** feature-flag logic in its 3 places (`portal/auth.py`, `redefined_ui._has_feature` [generic, no per-flag code], `dashboard/modules/accounts.py`); P-04 bootstrap `trials` rows and `features` keys; `/api/trial/{slug}`; bookmarks/digest (unchanged, keyed by id)
+- **Verification:** `import webapp_redefined`; `node --check`; `--validate` (326 records, 0 errors, 0 warnings); TestClient with admin / `trials`-only / `trials`+stale `condensed_trials:false` / no-flag users: admin 326 (227 verified, 89 reviewed, 10 draft), `trials` users 316 (no drafts; `/api/trial/3mg` 403, `/api/trial/active` 200), no-flag user 0 (all 403); bootstrap `features` has no `condensed_trials`; Playwright as local admin: "Draft" tag on 3MG in the reader, no page errors. Spot-check of the 123 condensed-only records: all have two or more arms, a one-liner, a primary outcome and a verdict; 65 visible primary outcomes (about 8 condensed-only) have no effect text (pre-existing gap). Not tested: production KV, the console accounts page in a browser.
+- **Docs updated:** CHANGELOG, FEATURES (P-13/P-14), DEPENDENCY_MAP, AGENTS, PROJECT_STATUS (R19), TRIALS_MERGE_PLAN
+- **Follow-ups:** Phase 5 (`.vercelignore` for `archive/`); fill missing primary effect text; the 10 draft records need a manual source check
+
 ## 2026-12-08 — Trials Phase 3: legacy trial routes and UI removed
 - **Type:** refactor
 - **Features:** P-13, P-14, P-04, P-16, X-13

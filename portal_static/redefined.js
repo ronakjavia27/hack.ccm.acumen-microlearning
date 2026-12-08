@@ -776,7 +776,7 @@ function trList(){var T=S.trials,q=norm(T.q);
 function trRow(t){var arms=(t.arms||[]).filter(Boolean);
   return '<button class="row tr-row" style="--c:'+color(t.system)+'" data-trial="'+esc(t.id)+'"><span class="stripe"></span><span class="rb"><div class="t clamp"><b>'+esc(trName(t))+'</b>'+(t.year?' <span class="muted">'+t.year+'</span>':'')+(t.title&&t.title!==t.acronym?'<span class="tr-title"> · '+esc(t.title)+'</span>':'')+'</div>'+
    (arms.length===2?'<div class="tr-vs">'+esc(arms[0])+' <span class="muted">vs</span> '+esc(arms[1])+'</div>':'')+(t.one_liner?'<div class="one clamp">'+esc(t.one_liner)+'</div>':'')+
-   '<div class="m"><span class="tag '+uResTag(t.result)+'">'+resLab(t.result)+'</span><span>'+esc(t.area)+'</span>'+(t.type&&t.type!=='RCT'?'<span>'+esc(t.type)+'</span>':'')+(t.n?'<span>n = '+Number(t.n).toLocaleString()+'</span>':'')+'</div></span>'+
+   '<div class="m"><span class="tag '+uResTag(t.result)+'">'+resLab(t.result)+'</span>'+(t.status==='draft'?'<span class="tag" title="Not matched in PubMed; visible to admins only">Draft</span>':'')+'<span>'+esc(t.area)+'</span>'+(t.type&&t.type!=='RCT'?'<span>'+esc(t.type)+'</span>':'')+(t.n?'<span>n = '+Number(t.n).toLocaleString()+'</span>':'')+'</div></span>'+
    '<span class="r">'+pip(t.pip)+'</span></button>'}
 
 /* ---- reader ---- */
@@ -785,7 +785,7 @@ function openTrial(key){openReader('','<div class="empty">Loading…</div>');
     renderTrial(d)})}
 function renderTrial(d){var c=d.citation||{},v=d.verdict||{},tx=d.taxonomy||{};
   setReaderTop(bmBtn('trial:'+d.id,{kind:'trial',title:trName(d)+(d.year?' ('+d.year+')':''),system:tx.system||'General',type:(d.design||{}).type||'Trial',locator:{slug:d.id}})+(c.doi?'<a class="btn sm" href="'+esc(doi(c.doi))+'" target="_blank" rel="noopener">'+ic('i-ext')+'Source</a>':''));
-  var h=pill(tx.area||tx.system,tx.subtopic&&tx.subtopic!==tx.area?tx.subtopic:'')+' <span class="tag '+uResTag(v.result)+'">'+resLab(v.result)+'</span>'+
+  var h=pill(tx.area||tx.system,tx.subtopic&&tx.subtopic!==tx.area?tx.subtopic:'')+' <span class="tag '+uResTag(v.result)+'">'+resLab(v.result)+'</span>'+(d.status==='draft'?' <span class="tag" title="Not matched in PubMed; visible to admins only">Draft</span>':'')+
     '<h1 class="rt">'+esc(trName(d))+(d.year?' <span class="muted" style="font-weight:400">'+d.year+'</span>':'')+'</h1>'+(d.title&&d.title!==d.acronym?'<p class="tr-sub serif">'+esc(d.title)+'</p>':'')+
     '<div class="rmeta">'+[c.journal,c.first_author,c.registration].filter(Boolean).map(function(x){return '<span>'+esc(trunc(x,60))+'</span>'}).join('')+'</div>';
   h+=visualAbstract(d)+forest(d)+appliesBlock(d);

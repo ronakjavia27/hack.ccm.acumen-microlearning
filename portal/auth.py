@@ -74,10 +74,9 @@ def _local_dev_login():
     return user, sid
 
 # ---- Auth helpers ----
-FEATURE_FLAGS = ["papers", "guidelines", "pearls", "trials", "trials_detail", "condensed_trials", "search", "bookmarks", "theory"]
+FEATURE_FLAGS = ["papers", "guidelines", "pearls", "trials", "trials_detail", "search", "bookmarks", "theory"]
 
 DEFAULT_FEATURE_STATES = {
-    "condensed_trials": False,
     "theory": False,
 }
 

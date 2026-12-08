@@ -10,7 +10,7 @@ Status: **proposal, awaiting approval** (2026-12-08). Phase 0 is done; nothing b
 | ESBICM (legacy) | `archive/trials_raw/esbicm_trials/` (4.1 MB; moved from `output_files/` in Phase 2) | 228 indexed | `scripts/unify_trials.py` input only (routes and fallback removed in Phase 3) |
 | Condensed (legacy) | `archive/trials_raw/trials_database_condensed/` (4.9 MB; moved in Phase 2) | 242 files | `scripts/unify_trials.py` input only (routes and fallback removed in Phase 3) |
 
-Verification level of the 326 unified records (`provenance.check`): **227 pubmed**, 89 reviewed, **10 source** (after the Phase 1 step 1 PubMed pass of 2026-12-08; as converted it was 52 / 89 / 185). 123 condensed-only records are hidden unless the `condensed_trials` flag is on.
+Verification level of the 326 unified records (`provenance.check`): **227 pubmed**, 89 reviewed, **10 source** (after the Phase 1 step 1 PubMed pass of 2026-12-08; as converted it was 52 / 89 / 185). Since Phase 4 the 123 condensed-only records are visible to everyone with `trials` (120 are PubMed-checked); the 10 `source` records are `draft` and admin-only.
 
 ## Target
 
@@ -37,7 +37,7 @@ One store (`output_files/trials/`), one flag (`trials`), one set of routes, and 
 - Config and generator: remove the ESBICM/condensed constants that nothing reads; keep `trials` in `NON_SUMMARY_JSON_DIRS`.
 - Check `/api/search` (R10): it walks every JSON in `output_files/`; exclude `trials/` or retire the route.
 
-**Phase 4: one flag, one visibility rule (needs approval: feature flags)**
+**Phase 4: one flag, one visibility rule (done 2026-12-08, Option 1: verified + reviewed to everyone, draft admin-only)**
 - Replace the `src`-based rule (`trials` + ESBICM source, or `condensed_trials` + condensed source) with a record-level `status` (`verified` / `reviewed` / `draft`). Show `verified` and `reviewed` to everyone with `trials`; show `draft` only to admins.
 - Retire the `condensed_trials` flag. The flag logic exists in three places (`portal/auth.py`, `redefined_ui._has_feature`, `dashboard/modules/accounts.py`) and must change together; stored per-user values for the old flag become inert.
 
@@ -65,6 +65,6 @@ Each of Phases 3 and 4 is a significant change under CLAUDE.md (API, feature fla
 
 ## Open decisions
 
-1. Archive the raw directories in-repo (recommended) or delete them?
-2. Show `reviewed` records to everyone, or only `verified`?
-3. Retire `condensed_trials` as soon as Phase 1 step 4 is done, or keep it for a trial period?
+1. Archive the raw directories in-repo (recommended) or delete them? **Decided: archived in Phase 2.**
+2. Show `reviewed` records to everyone, or only `verified`? **Decided: everyone.**
+3. Retire `condensed_trials` as soon as Phase 1 step 4 is done, or keep it for a trial period? **Decided: retired in Phase 4.**

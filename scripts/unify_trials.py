@@ -87,6 +87,9 @@ CONDENSED_SUB_AREA = [
 ]
 SUB_SYSTEM = [(r"glyc|insulin|diabet|adrenal|thyroid|bone", "Endocrinology"), (r"liver|cirrho|hepat", "Hepatology")]
 
+# Record status (Phase 4): drives portal visibility. verified/reviewed are shown to everyone with the
+# `trials` flag, draft (not matched in PubMed) is admin-only. Derived from provenance.check.
+STATUS_OF_CHECK = {"pubmed": "verified", "reviewed": "reviewed", "source": "draft"}
 RESULT_LABEL = {"positive": "Positive", "neutral": "Neutral", "harm": "Harm", "mixed": "Mixed", "association": "Association"}
 # provenance.check: how far a record was verified -> "pubmed" (numbers checked against the PubMed abstract),
 # "reviewed" (read and corrected in curation), "source" (as converted from the source files).
@@ -727,6 +730,7 @@ def apply_patch(rec, patch):
 def finish(rec):
     """Normalise outcome shape and derive the plotted effect (pip) per outcome."""
     rec["verdict"]["label"] = RESULT_LABEL.get(rec["verdict"]["result"], "Neutral")
+    rec["status"] = STATUS_OF_CHECK.get(rec["provenance"].get("check", "source"), "draft")
     for o in rec["outcomes"]:
         o.pop("_auto", None)
         o.setdefault("a", {})
@@ -782,6 +786,7 @@ def index_row(rec):
         "path": f"{slugify(rec['taxonomy']['area'])}/{rec['id']}.json",
         "esbicm": [x for x in [rec["legacy"]["esbicm_slug"]] + rec["legacy"].get("esbicm_aliases", []) if x], "cond": rec["legacy"]["condensed"],
         "src": rec["provenance"]["sources"], "check": rec["provenance"].get("check", "source"),
+        "status": rec["status"],
     }
 
 
@@ -908,8 +913,10 @@ def validate_store():
             errs.append(f"{rid}: provenance.check is pubmed but pmid {prov.get('pmid')!r} is not numeric")
         if prov.get("check") == "pubmed" and not (rec.get("citation") or {}).get("doi"):
             warns.append(f"{rid}: pubmed-checked record without a DOI")
-        if row.get("result") != v.get("result") or row.get("check") != prov.get("check"):
-            errs.append(f"{rid}: index row (result/check) is out of date with the record")
+        if rec.get("status") != STATUS_OF_CHECK.get(prov.get("check")):
+            errs.append(f"{rid}: status {rec.get('status')!r} does not match provenance.check {prov.get('check')!r} (expected {STATUS_OF_CHECK.get(prov.get('check'))!r})")
+        if row.get("result") != v.get("result") or row.get("check") != prov.get("check") or row.get("status") != rec.get("status"):
+            errs.append(f"{rid}: index row (result/check/status) is out of date with the record")
         outs = rec.get("outcomes") or []
         if not any(o.get("role") == "primary" for o in outs):
             warns.append(f"{rid}: no primary outcome row")

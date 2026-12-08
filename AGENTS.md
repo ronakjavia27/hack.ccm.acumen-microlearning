@@ -37,7 +37,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `auth.py` | Password hashing, sessions, local-dev auto-login, `FEATURE_FLAGS` + feature checks, per-user KV data; routes `/api/signup`, `/api/login`, `/api/logout`, `/api/me`, `/api/debug`, `/api/admin/users*` |
 | `loaders.py` | `load_approved_ledger`, `load_pearls`, `load_unified_trial_index`, `find_unified_trial`, `unified_trial_visible`, `load_unified_trial`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` + `_cached_loader` |
 | `bookmarks.py` | `/api/bookmarks*` (items + folders, KV `user:{email}:bookmarks`) |
-| `content.py` | `/api/summary`, `/export/print`, `/api/search`, `/api/pearls`, `/api/trial/{slug}` (unified record by id or legacy ESBICM slug/alias; visible if `trials` + ESBICM source or `condensed_trials` + condensed source; the legacy `/api/trials*` and `/api/condensed-trial*` routes were removed in Phase 3), `/favicon.ico` |
+| `content.py` | `/api/summary`, `/export/print`, `/api/search`, `/api/pearls`, `/api/trial/{slug}` (unified record by id or legacy ESBICM slug/alias; visible if the user has `trials` and the record `status` is `verified`/`reviewed`, or the user is admin (`draft`); the legacy `/api/trials*` and `/api/condensed-trial*` routes were removed in Phase 3), `/favicon.ico` |
 | `render.py` | `format_new_schema_as_markdown`, `render_printable`, `extract_search_text`, `extract_metadata` |
 
 Routers are attached by appending `router.routes` to `app.router.routes` (not `include_router`), because `redefined_ui` copies routes one by one and filters on `route.path`. Module dependency order: `settings` → `auth`, `loaders`, `render` → `bookmarks`, `content`; never import `revamped_webapp` from inside `portal/`.
