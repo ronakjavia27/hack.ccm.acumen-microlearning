@@ -11,7 +11,7 @@ from portal.auth import _get_session_user, _require_feature, _user_has_feature
 from portal.loaders import (find_unified_trial, load_condensed_trial, load_condensed_trial_index, load_pearls,
                             load_trial_index, load_unified_trial, load_unified_trial_index, unified_trial_visible)
 from portal.render import extract_metadata, extract_search_text, format_new_schema_as_markdown, render_printable
-from portal.settings import OUTPUT_DIR
+from portal.settings import ESBICM_INDEX_PATH, OUTPUT_DIR
 
 
 from fastapi import APIRouter
@@ -260,7 +260,8 @@ async def get_trial(request: Request, slug: str):
     if not match:
         return JSONResponse(status_code=404, content={"error": f"Trial not found: {slug}"})
     file_path = match.get("file_path", "")
-    target = os.path.join(OUTPUT_DIR, file_path)
+    # index file_path is relative to the raw-trials root (archive/trials_raw), the parent of the ESBICM dir
+    target = os.path.join(os.path.dirname(os.path.dirname(ESBICM_INDEX_PATH)), file_path)
     if not os.path.exists(target):
         return JSONResponse(status_code=404, content={"error": f"Trial file not found: {file_path}"})
     try:

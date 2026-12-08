@@ -321,6 +321,7 @@ TRIALS (unified store for the portal Trials view)
 ================================================================
   python scripts/unify_trials.py             # rebuild output_files/trials/ (no LLM, idempotent)
   python scripts/unify_trials.py --dry-run   # report only
+  python scripts/unify_trials.py --validate  # schema-check the committed store (exit 1 on errors); run before committing output_files/trials/
   python scripts/unify_trials.py --digest conflicts   # review digests (esbicm|arms|conflicts)
 
   To fix a trial: edit trials_curation/*.json (patch / exclude / id / doi),

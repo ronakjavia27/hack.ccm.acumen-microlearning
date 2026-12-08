@@ -86,7 +86,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | X-10 | HTML to Markdown sidecar converter (deterministic, bs4; CLI `--file/--out/--all`) | `acumen_core/html_to_md.py` |
 | X-11 | HTML topic contract validator (max 400 KB, no external resources/iframes/forms/fetch, needs `<title>`, `<h2>`, `[data-theme="dark"]`) | `acumen_core/html_topic_check.py`, `scripts/validate_topic_html.py` |
 | X-12 | Skill to author HTML topics | `.claude/skills/hackccm-html-topic/` (`SKILL.md`, `contract.md`, `template.html`) |
-| X-13 | Unified trial converter: ESBICM + condensed + curation → `hackccm.trial/v1` store (`--dry-run`, `--digest esbicm|arms|conflicts`; idempotent, deterministic, no LLM) | `scripts/unify_trials.py`, `trials_curation/*.json` (`merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`) |
+| X-13 | Unified trial converter: ESBICM + condensed + curation → `hackccm.trial/v1` store (`--dry-run`, `--validate`, `--digest esbicm|arms|conflicts`; raw inputs live in `archive/trials_raw/`; idempotent, deterministic, no LLM) | `scripts/unify_trials.py`, `trials_curation/*.json` (`merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`) |
 
 ## E. Documented but **not present** in the repo
 

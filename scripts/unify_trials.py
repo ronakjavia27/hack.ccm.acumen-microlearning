@@ -838,11 +838,122 @@ def digest(records, notes, kind):
 
 
 # ---------------------------------------------------------------- main
+def validate_store():
+    """Check the committed unified store (output_files/trials) without rebuilding it.
+    Returns (errors, warnings, n_records). Errors fail the run (exit 1); warnings are advisory."""
+    errs, warns = [], []
+    idx_path = UNIFIED_TRIALS_INDEX_FILE
+    if not os.path.exists(idx_path):
+        return [f"index missing: {idx_path}"], warns, 0
+    with open(idx_path, encoding="utf-8") as fh:
+        rows = json.load(fh)
+    if not isinstance(rows, list) or not rows:
+        return ["index is not a non-empty list"], warns, 0
+    roles_ok = {"primary", "secondary", "safety"}
+    checks_ok = {"pubmed", "reviewed", "source"}
+    ids, alias_owner, files = {}, {}, set()
+    for row in rows:
+        rid = row.get("id")
+        if not rid or not isinstance(rid, str):
+            errs.append(f"index row without id: {row.get('acronym')}")
+            continue
+        if rid in ids:
+            errs.append(f"duplicate id in index: {rid}")
+        ids[rid] = row
+    for rid, row in ids.items():
+        for kind in ("esbicm", "cond"):
+            for a in row.get(kind) or []:
+                if a in ids and a != rid:
+                    errs.append(f"{rid}: {kind} alias '{a}' is also the id of another record")
+                if (kind, a) in alias_owner and alias_owner[(kind, a)] != rid:
+                    errs.append(f"{kind} alias '{a}' claimed by both {alias_owner[(kind, a)]} and {rid}")
+                alias_owner[(kind, a)] = rid
+    for rid, row in ids.items():
+        rel = row.get("path") or ""
+        path = os.path.join(UNIFIED_TRIALS_DIR, rel)
+        files.add(os.path.normpath(path))
+        if not os.path.exists(path):
+            errs.append(f"{rid}: file missing ({rel})")
+            continue
+        try:
+            with open(path, encoding="utf-8") as fh:
+                rec = json.load(fh)
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{rid}: unreadable JSON ({e})")
+            continue
+        if rec.get("schema") != SCHEMA:
+            errs.append(f"{rid}: schema is {rec.get('schema')!r}, expected {SCHEMA!r}")
+        if rec.get("id") != rid:
+            errs.append(f"{rid}: record id {rec.get('id')!r} differs from the index")
+        for key in ("acronym", "title", "year", "taxonomy", "design", "arms", "verdict", "outcomes", "provenance", "citation"):
+            if rec.get(key) in (None, "", [], {}):
+                errs.append(f"{rid}: required field '{key}' is empty")
+        if not isinstance(rec.get("year"), int):
+            errs.append(f"{rid}: year is not an integer")
+        if not (rec.get("taxonomy") or {}).get("area"):
+            errs.append(f"{rid}: taxonomy.area is empty")
+        v = rec.get("verdict") or {}
+        if v.get("result") not in RESULT_LABEL:
+            errs.append(f"{rid}: verdict.result {v.get('result')!r} is not one of {sorted(RESULT_LABEL)}")
+        elif v.get("label") != RESULT_LABEL[v["result"]]:
+            errs.append(f"{rid}: verdict.label {v.get('label')!r} does not match result {v['result']!r}")
+        if not v.get("one_liner"):
+            warns.append(f"{rid}: no verdict.one_liner")
+        if len(rec.get("arms") or []) < 2 or any(not a.get("label") for a in rec.get("arms") or []):
+            errs.append(f"{rid}: needs at least two labelled arms")
+        prov = rec.get("provenance") or {}
+        if prov.get("check") not in checks_ok:
+            errs.append(f"{rid}: provenance.check {prov.get('check')!r} is not one of {sorted(checks_ok)}")
+        if prov.get("check") == "pubmed" and not re.fullmatch(r"\d{5,9}", str(prov.get("pmid") or "")):
+            errs.append(f"{rid}: provenance.check is pubmed but pmid {prov.get('pmid')!r} is not numeric")
+        if prov.get("check") == "pubmed" and not (rec.get("citation") or {}).get("doi"):
+            warns.append(f"{rid}: pubmed-checked record without a DOI")
+        if row.get("result") != v.get("result") or row.get("check") != prov.get("check"):
+            errs.append(f"{rid}: index row (result/check) is out of date with the record")
+        outs = rec.get("outcomes") or []
+        if not any(o.get("role") == "primary" for o in outs):
+            warns.append(f"{rid}: no primary outcome row")
+        for n, o in enumerate(outs):
+            tag = f"{rid} outcome {n} ({str(o.get('name', ''))[:30]})"
+            if not o.get("name"):
+                errs.append(f"{tag}: no name")
+            if o.get("role") not in roles_ok:
+                errs.append(f"{tag}: role {o.get('role')!r} is not one of {sorted(roles_ok)}")
+            for arm in ("a", "b"):
+                x = o.get(arm) or {}
+                if x.get("events") is not None and x.get("total"):
+                    if abs(100 * x["events"] / x["total"] - (x.get("pct") or 0)) > 0.11:
+                        errs.append(f"{tag}: arm {arm} pct {x.get('pct')} does not match {x['events']}/{x['total']}")
+            eff = o.get("effect") or {}
+            plot = o.get("plot")
+            if is_ratio(eff.get("measure")) and eff.get("value") and not eff.get("ci") and not plot:
+                warns.append(f"{tag}: ratio {eff.get('measure')} {eff.get('value')} has no CI and no arm totals, so it cannot be plotted")
+            if plot:
+                lo, hi, val = plot["ci"][0], plot["ci"][1], plot["value"]
+                if not (lo > 0 and lo <= val <= hi):
+                    errs.append(f"{tag}: plot value {val} outside its CI [{lo}, {hi}]")
+    for f in glob.glob(os.path.join(UNIFIED_TRIALS_DIR, "*", "*.json")):
+        if os.path.normpath(f) not in files:
+            errs.append(f"orphan file not in the index: {os.path.relpath(f, UNIFIED_TRIALS_DIR)}")
+    return errs, warns, len(ids)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="build and report, write nothing")
     ap.add_argument("--digest", choices=["esbicm", "arms", "conflicts"], help="print a curation worksheet and exit")
+    ap.add_argument("--validate", action="store_true",
+                    help="schema-check the committed store (fields, enums, ids, aliases, plots) and exit; non-zero on errors")
     args = ap.parse_args()
+
+    if args.validate:
+        errs, warns, n = validate_store()
+        for w in warns:
+            print("WARN ", w)
+        for e in errs:
+            print("ERROR", e)
+        print(f"validated {n} records: {len(errs)} error(s), {len(warns)} warning(s)")
+        return 1 if errs else 0
 
     esb, cond, cur = load_esbicm(), load_condensed(), load_curation()
     records, notes = build(esb, cond, cur)

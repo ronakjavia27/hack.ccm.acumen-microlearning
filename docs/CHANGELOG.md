@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials Phase 2: canonical unified store, `--validate`, raw sets archived
+- **Type:** refactor
+- **Features:** X-13, P-13, P-14
+- **Summary:** (1) `python scripts/unify_trials.py --validate` schema-checks the committed store (required fields, `verdict.result` enum and label, unique ids, alias collisions, `provenance.check`/PMID, arm pct vs counts, plot value inside its CI, orphan files, index in sync); exits 1 on errors. (2) The raw ESBICM and condensed directories moved from `output_files/` to `archive/trials_raw/` (`git mv`; `TRIALS_RAW_DIR`, `ESBICM_TRIALS_DIR`, `CONDENSED_TRIALS_DIR`, `ESBICM_TRIALS_INDEX_FILE` repointed; the legacy `/api/trial` fallback now resolves index `file_path` against the new root). `output_files/trials/` is canonical and is edited only through `trials_curation/` patches. (3) The validator found two legacy-slug clashes: ESBICM `waterfall` (CLASSIC) and `prevent` (SUP-ICU) were also ids of unrelated unified records, so old bookmarks resolved to the wrong trial. The unrelated records are now `waterfall-2022` and `prevent-2018` (the unified store is not on `main`, so no production bookmark uses the new ids); the sibling `prevent-2019` / `prevent-3` ids were pinned so they do not shift.
+- **Files:** `scripts/unify_trials.py`, `acumen_core/config.py`, `portal/content.py`, `archive/trials_raw/` (moved), `trials_curation/00_merge.json`, `10_arms.json`, `31_pubmed_ards.json`, `37_pubmed_gi.json`, `output_files/trials/`
+- **Dependencies checked:** `portal/loaders.py` (`load_trial_index`, `load_condensed_trial*`, alias lookup), `portal/settings.py` re-exports, `generator.py` `NON_SUMMARY_JSON_DIRS` (now moot for the two names, left in place), `/api/search` and the summary-file walk over `output_files/` (no longer see the raw trial JSON, which also removes file-name collisions with summaries), Dockerfile/`.vercelignore` (`archive/` still ships; Phase 5 excludes it).
+- **Verification:** `--validate` 326 records, 0 errors, 0 warnings; converter rebuild from `archive/` writes 0 files on second run; TestClient: bootstrap (326 rows), `/api/trial/{waterfall,prevent}` resolve to `classic` and `sup-icu`, new ids resolve, `/api/trials`, `/api/trials/stats`, `/api/condensed-trials`, `/api/condensed-trial/*` 200; `node --check` passes. Not tested: the `/api/trial` fallback branch end to end (path resolution checked directly), production KV bookmarks, Vercel bundle size.
+- **Docs updated:** AGENTS.md, FILE_INDEX.txt, HOW_TO_RUN.txt, docs/ARCHITECTURE.md, docs/FEATURES.md, docs/DEPENDENCY_MAP.md, docs/TRIALS_MERGE_PLAN.md, PROJECT_STATUS.md (R19).
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the Hematology, Infection and Sedation batches (last areas)
 - **Type:** data
 - **Features:** P-13, P-14, X-13

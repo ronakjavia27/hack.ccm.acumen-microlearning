@@ -7,8 +7,8 @@ Status: **proposal, awaiting approval** (2026-12-08). Phase 0 is done; nothing b
 | Store | Path | Records | Still used at runtime by |
 |---|---|---|---|
 | **Unified** (`hackccm.trial/v1`) | `output_files/trials/` (+ `trials_index.json`) | 326 | new Trials view, `/api/trial/{id-or-legacy-slug}`, bootstrap rows, bookmarks, digest, palette |
-| ESBICM (legacy) | `output_files/esbicm_trials/` (4.1 MB) | 228 indexed | `/api/trials`, `/api/trials/stats`, fallback view when the unified index is missing, `scripts/unify_trials.py` input |
-| Condensed (legacy) | `output_files/trials_database_condensed/` (4.9 MB) | 242 files | `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}`, fallback view, `scripts/unify_trials.py` input |
+| ESBICM (legacy) | `archive/trials_raw/esbicm_trials/` (4.1 MB; moved from `output_files/` in Phase 2) | 228 indexed | `/api/trials`, `/api/trials/stats`, fallback view when the unified index is missing, `scripts/unify_trials.py` input |
+| Condensed (legacy) | `archive/trials_raw/trials_database_condensed/` (4.9 MB; moved in Phase 2) | 242 files | `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}`, fallback view, `scripts/unify_trials.py` input |
 
 Verification level of the 326 unified records (`provenance.check`): **227 pubmed**, 89 reviewed, **10 source** (after the Phase 1 step 1 PubMed pass of 2026-12-08; as converted it was 52 / 89 / 185). 123 condensed-only records are hidden unless the `condensed_trials` flag is on.
 
@@ -26,7 +26,7 @@ One store (`output_files/trials/`), one flag (`trials`), one set of routes, and 
 5. Add cross-links: trial to guidelines, pearls, theory notes and decks, using the existing linker output.
 6. Add `provenance.verified_at` and a PubMed correction/retraction check at each refresh.
 
-**Phase 2: make the unified store canonical**
+**Phase 2: make the unified store canonical (done 2026-12-08)**
 1. Add `python scripts/unify_trials.py --validate`: schema check (required fields, result enum, ids unique, aliases do not collide, every plot-able outcome has totals or CI). Run it in the smoke test.
 2. Decide how edits are made from now on. Recommended: keep `trials_curation/` patches as the edit log and keep the raw directories only as an archive input; do not hand-edit `output_files/trials/*.json`.
 3. Move the raw directories to `archive/trials_raw/` (git history keeps them either way) so the converter can still rebuild from them, and point `ESBICM_TRIALS_DIR` / `CONDENSED_TRIALS_DIR` there.

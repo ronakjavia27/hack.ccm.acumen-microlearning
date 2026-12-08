@@ -87,9 +87,7 @@ flashcards_input/
 
 output_files/
   {Specialty}/{Type}/{filename}.json        — Structured summaries
-  esbicm_trials/                            — ESBICM trial data
-  trials_database_condensed/                — Condensed trial JSON
-  trials/                                   — Unified trial store (hackccm.trial/v1): trials_index.json, {area-slug}/{id}.json, _report.json (not deployed); built by scripts/unify_trials.py
+  trials/                                   — Canonical unified trial store (hackccm.trial/v1): trials_index.json, {area-slug}/{id}.json, _report.json (not deployed); built by scripts/unify_trials.py
   flashcards/{System}/{Subtopic}.json       — Unified flashcard store (system/subtopic files, UUID cards, explicit front/back)
   flashcards_index.json                     — Derived flashcard index (v2) powering portal/global-search/console
   mcqs/{System}/{Subtopic}.json             — MCQ store (from mcq_generator.py; questions with options/answer/explanation/source, status published|rejected (auto-published; legacy draft/approved still shown); override dir with MCQ_DIR)
@@ -365,7 +363,7 @@ Reads classified notes (`output_files/Theory MDs/{System}/{Subtopic}/*.md`, `BOO
 --debug            Debug logging
 --max-trials N     Cap at N trials
 ```
-Parses the ESBICM "Recent and Landmark Trials" PDF using PyMuPDF, outputs to `output_files/esbicm_trials/`.
+Parses the ESBICM "Recent and Landmark Trials" PDF using PyMuPDF, outputs to `esbicm_trials/` (raw set, archived at `archive/trials_raw/esbicm_trials/` since 2026-12-08; `ESBICM_TRIALS_DIR`).
 
 ### `condense_trials.py` — Trial Condensation
 ```
@@ -373,15 +371,16 @@ Parses the ESBICM "Recent and Landmark Trials" PDF using PyMuPDF, outputs to `ou
 --single Path              Process one trial file
 --max N                    Cap at N trials
 ```
-Reads raw scraped trials from `trials_database/`, condenses via LLM, saves to `output_files/trials_database_condensed/`.
+Reads raw scraped trials from `trials_database/`, condenses via LLM, saves to `trials_database_condensed/` (raw set, archived at `archive/trials_raw/trials_database_condensed/` since 2026-12-08; `CONDENSED_TRIALS_DIR`).
 
 ### `scripts/unify_trials.py` — Unified Trial Store (X-13)
 ```
 python scripts/unify_trials.py                       # build/refresh output_files/trials/ (idempotent; rerun writes 0 files)
 --dry-run                                            # report only, write nothing
 --digest esbicm|arms|conflicts                       # print review digests used when writing curation
+--validate                                           # schema-check the committed store (required fields, result enum, unique ids, alias collisions, plot sanity); exit 1 on errors
 ```
-Inputs: `ESBICM_TRIALS_DIR`, `CONDENSED_TRIALS_DIR`, `TRIALS_CURATION_DIR` (`trials_curation/`, applied in file-name order: `merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`). Output: `UNIFIED_TRIALS_DIR` / `UNIFIED_TRIALS_INDEX_FILE`. Each record carries `provenance.check` (`pubmed` | `reviewed` | `source`). To change content: edit `trials_curation/`, rerun, commit `output_files/trials/`. Changing a record id re-keys `trial:` bookmarks unless the old ESBICM slug stays in `esbicm`.
+Inputs: `ESBICM_TRIALS_DIR`, `CONDENSED_TRIALS_DIR` (both under `TRIALS_RAW_DIR` = `archive/trials_raw/`), `TRIALS_CURATION_DIR` (`trials_curation/`, applied in file-name order: `merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`). Output: `UNIFIED_TRIALS_DIR` / `UNIFIED_TRIALS_INDEX_FILE`. Each record carries `provenance.check` (`pubmed` | `reviewed` | `source`). To change content: edit `trials_curation/`, rerun, commit `output_files/trials/`. Changing a record id re-keys `trial:` bookmarks unless the old ESBICM slug stays in `esbicm`.
 
 ### `acumen_core/linker.py` — Cross-Linking (papers ↔ guidelines ↔ theory ↔ decks)
 ```

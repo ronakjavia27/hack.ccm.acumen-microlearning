@@ -301,7 +301,7 @@ scripts/unify_trials.py
   - Purpose: Deterministic (no LLM) converter: ESBICM + condensed trial JSON +
     trials_curation/*.json -> unified hackccm.trial/v1 store output_files/trials/
     (trials_index.json, {area}/{id}.json, _report.json). Idempotent.
-  - Usage: python scripts/unify_trials.py [--dry-run] [--digest esbicm|arms|conflicts]
+  - Usage: python scripts/unify_trials.py [--dry-run] [--validate] [--digest esbicm|arms|conflicts]
 
 trials_curation/ (00_merge.json, 10_arms.json, 20_esbicm.json)
   - Purpose: Hand-reviewed curation for the trial converter: merges, exclusions
