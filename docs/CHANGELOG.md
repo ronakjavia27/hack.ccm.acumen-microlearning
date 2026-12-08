@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the General ICU batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 11 general-ICU trials checked against PubMed abstracts; numbers matched the source for all of them. EMERGE and AIRWAYS-2 had no DOI and were matched by author search (DOIs added); BOX-Oxygenation `design.n` set to the 789 randomised. FAST has no DOI and was not matched, so it stays at `source`.
+- **Files:** `trials_curation/38_pubmed_general.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the GI & Liver batch
 - **Type:** data
 - **Features:** P-13, P-14, X-13
