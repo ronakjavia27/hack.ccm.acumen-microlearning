@@ -113,13 +113,22 @@ def to_int(x):
     return int(m.group(0).replace(",", "")) if m else None
 
 
+# An en/em dash directly before a digit at the start of a value or after a space or bracket is a minus sign
+# (source text such as "–0.03 to 0.20"); a dash between digits ("0.8–1.2") stays a range separator.
+_DASH_MINUS = re.compile(r"(^|[\s(\[])[–—−](?=\d)")
+
+
+def _minus(s):
+    return _DASH_MINUS.sub(r"\1-", str(s or "").replace("·", ".").replace("−", "-"))
+
+
 def num(s):
-    m = re.match(r"^\s*([−-]?\d+(?:\.\d+)?)", str(s or "").replace("·", "."))
-    return float(m.group(1).replace("−", "-")) if m else None
+    m = re.match(r"^\s*(-?\d+(?:\.\d+)?)", _minus(s))
+    return float(m.group(1)) if m else None
 
 
 def ci_pair(s):
-    s = str(s or "").replace("·", ".").replace("−", "-")
+    s = _minus(s)
     m = re.search(r"(-?\d+(?:\.\d+)?)\s*(?:–|—|-|to|,)\s*(-?\d+(?:\.\d+)?)", s)
     if not m:
         return None

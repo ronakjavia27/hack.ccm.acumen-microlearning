@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the Airway & Procedures batch; converter minus-sign fix
+- **Type:** data | fix
+- **Features:** P-13, P-14, X-13
+- **Summary:** 19 airway trials checked against PubMed abstracts. Corrections: RSI primary-outcome counts (330/1173 vs 345/1186), PreVent 2 (laryngeal injury, SF-36, cognitive, possible VAP, IVAC counts and CIs), IRIS event counts attached to the wrong arms plus risk difference, DEVICE and BEAM effect sizes. Converter fix: `num()` / `ci_pair()` in `scripts/unify_trials.py` now read an en/em dash before a digit as a minus sign (source text such as "–0.03 to 0.20" had lost its sign, giving wrong CIs on 4 records: PreVent 2, TARGET-protein, ARREST, REALITY). BREATHE tracheostomy and antibiotic-use CIs corrected.
+- **Files:** `scripts/unify_trials.py`, `trials_curation/31_pubmed_ards.json`, `trials_curation/32_pubmed_airway.json`, `output_files/trials/`
+- **Dependencies checked:** only the converter's numeric parsing changed; a repo-wide audit found no remaining record whose point estimate lies outside its CI.
+- **Verification:** converter run, audit script, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the ARDS & Mechanical Ventilation batch
 - **Type:** data
 - **Features:** P-13, P-14, X-13
