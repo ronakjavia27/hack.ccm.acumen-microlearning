@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicolegal Risk in the ICU (India)</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>⚖️ Medicolegal Risk in the ICU (India)</h1>
+  <p>Standard of care, consent, high-risk processes, hazard analysis and the records that protect clinician and patient</p>
+  <div class="chips"><span>Negligence</span><span>Bolam and Bolitho</span><span>Informed consent</span><span>LAMA</span><span>HIRA and FMEA</span><span>BNS 106</span><span>Consumer court</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#law">2 Legal framework</a><a href="#consent">3 Consent</a><a href="#pitfalls">4 Pitfalls</a><a href="#hira">5 Risk assessment</a><a href="#docs">6 Records</a><a href="#eol">7 End of life</a><a href="#strategy">8 Risk reduction</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> medicolegal risk is the chance of legal liability from a departure from the standard of care, poor documentation, failed communication, consent lapses, ethical decisions (withholding or withdrawing treatment, DNR) and adverse events. The ICU is high-risk because patients are sick, interventions are invasive, drugs are high-alert, many teams hand over care and families are under stress. <b>Protection rests on competent care, early honest communication, valid consent and contemporaneous, clear records.</b> This page is an educational summary, not legal advice; the law changes, so confirm with your hospital's legal team.</div>
+<div class="grid g2">
+<div class="card red"><h4>Why the ICU is high-risk</h4><ul><li>High mortality, vulnerable patients</li><li>Invasive procedures and organ support</li><li>Polypharmacy and high-alert infusions</li><li>Multi-team coordination and handovers</li><li>Distressed families with changing expectations</li></ul></div>
+<div class="card blue"><h4>Main sources of claims</h4><ul><li>Delayed recognition or escalation</li><li>Procedure complications</li><li>Medication errors, infections</li><li>Premature ICU discharge</li><li>Consent and communication failures</li></ul></div>
+</div>
+</section>
+
+<section id="law">
+<h2><span class="num">2</span> Legal framework in India</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Area</th><th>Key points</th></tr>
+<tr><td>Civil and consumer negligence</td><td>Claims for deficiency in service go to consumer commissions under the Consumer Protection Act 2019; civil liability follows the tort of negligence</td></tr>
+<tr><td>Criminal negligence</td><td>The Bharatiya Nyaya Sanhita (BNS) 2023, in force from July 2024, replaced the IPC. Section 106(1) replaces IPC 304A for death by negligence; for a registered medical practitioner performing a medical procedure the maximum is imprisonment up to two years with fine<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td>Standard for doctors</td><td><i>Jacob Mathew v State of Punjab</i> (2005): the Bolam test applies in India, and criminal liability needs gross negligence, not an error of judgement or an unfortunate outcome<sup class="cite"><a href="#ref-2">[2]</a></sup></td></tr>
+<tr><td>Informed consent</td><td><i>Samira Kohli v Dr Prabha Manchanda</i> (2008): consent must be informed, covering nature, material risks and alternatives</td></tr>
+<tr><td>End-of-life decisions</td><td><i>Common Cause v Union of India</i> (2018), modified on 24 January 2023: passive euthanasia and advance directives are lawful under safeguards; see the withdrawal page<sup class="cite"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td>Medico-legal cases (MLC)</td><td>Injuries, poisoning, suspicious deaths and similar cases need police intimation per the law and hospital policy, and LAMA or transfer must be handled accordingly</td></tr>
+<tr><td>Regulatory</td><td>National Medical Commission professional conduct rules, hospital policy and accreditation standards such as NABH</td></tr>
+</table></div>
+<ul>
+<li><b>Bolam test:</b> a doctor is not negligent if acting in accordance with a practice accepted as proper by a responsible body of medical opinion. <b>Bolitho:</b> that opinion must be capable of withstanding logical analysis.</li>
+<li><b>Adverse outcome is not negligence.</b> The claimant must show a breach of duty that caused the harm; death alone does not prove it.</li>
+</ul>
+</section>
+
+<section id="consent">
+<h2><span class="num">3</span> Informed consent in the ICU</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Who consents</h4><ul><li>The patient, if they have capacity</li><li>Otherwise the legally acceptable representative (next of kin)</li><li>Emergency exception: treat without consent when delay would cause harm, and record the reason</li></ul></div>
+<div class="card green"><h4>Elements of valid consent</h4><ul><li>Who consented and their relationship</li><li>Diagnosis, proposed intervention, material risks, benefits, alternatives (including none)</li><li>Understanding confirmed, questions allowed</li><li>Voluntary; signed form plus a note in the record</li></ul></div>
+</div>
+<div class="tw"><table class="wrap">
+<tr><th>Procedure or decision</th><th>Consent and record</th></tr>
+<tr><td>Emergency intubation</td><td>Consent implied; document urgency and reason</td></tr>
+<tr><td>Central line, arterial line, tracheostomy, CRRT, ECMO</td><td>Explicit consent from patient or representative; discuss specific risks (bleeding, infection, death for ECMO); procedure note</td></tr>
+<tr><td>Blood transfusion, high-risk drugs</td><td>Documented consent with explanation</td></tr>
+<tr><td>Withholding or withdrawing treatment, DNR</td><td>Process in the withdrawal page; clear order plus documented family discussion</td></tr>
+<tr><td>Leave against medical advice (LAMA)</td><td>Record who requested, risks explained including death, family's understanding, a signed LAMA form, the condition at leaving and any advice given</td></tr>
+</table></div>
+</section>
+
+<section id="pitfalls">
+<h2><span class="num">4</span> Common medicolegal pitfalls</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Category</th><th>Examples</th></tr>
+<tr><td>Clinical</td><td>Delayed recognition of deterioration; unaddressed abnormal vitals or labs; failure to escalate to a senior; premature ICU discharge with return within hours; complications of procedures without a post-procedure check</td></tr>
+<tr><td>Documentation</td><td>Late or retrospective entries; vague notes ("stable"); no reasoning; altered records (original text must stay visible)</td></tr>
+<tr><td>Consent and communication</td><td>No consent for high-risk procedures; no record of prognosis discussion; incomplete LAMA records</td></tr>
+<tr><td>End of life</td><td>Unilateral withdrawal without family discussion; no advance directive or surrogate recorded; futility discussions unrecorded</td></tr>
+<tr><td>System</td><td>Facility without ICU, blood bank or specialist cover accepting a high-risk case without disclosure or transfer</td></tr>
+</table></div>
+</section>
+
+<section id="hira">
+<h2><span class="num">5</span> Hazard identification and risk assessment</h2>
+<div class="steps">
+  <div class="s"><b>Identify hazards</b>What can go wrong: ventilator alarm failure, wrong drug or dose, accidental extubation, line infection, transfer disconnection.</div>
+  <div class="s"><b>Assess risk</b>Severity of harm and likelihood of occurrence; in failure mode and effects analysis (FMEA) a risk priority number is severity × occurrence × detectability.</div>
+  <div class="s"><b>Prioritise</b>Rank by risk and by whether controls are feasible.</div>
+  <div class="s"><b>Control</b>Protocols, checklists, double-checks for high-alert drugs, alarm management, training and simulation.</div>
+  <div class="s"><b>Monitor and review</b>Audit, incident data and near-misses feed the next cycle.</div>
+</div>
+<p>Processes that FMEA studies commonly rank as high-risk in the ICU: respiratory care (alarms, extubation, suctioning), medication administration, invasive procedures, patient transfer, infection control and documentation.</p>
+</section>
+
+<section id="docs">
+<h2><span class="num">6</span> Records as the main defence</h2>
+<div class="grid g2">
+<div class="card orange"><h4>Principles</h4><ul><li>Contemporaneous, factual, complete, clear</li><li>Never delete or overwrite; add dated corrections</li><li>Record reasoning, especially when deviating from protocol</li><li>Address every abnormal finding or state why no action was taken</li></ul></div>
+<div class="card purple"><h4>Key entries</h4><ul><li>Admission note with severity scores, consent status and first family counselling</li><li>Daily note: organ support, drug changes with reasons, results with interpretation</li><li>Procedure notes with operator, consent, complications, post-procedure checks</li><li>Cardiac arrest record: times, rhythm, drugs, shocks, ROSC, personnel</li><li>Family communication log</li><li>Discharge: stability criteria, handover, follow-up</li></ul></div>
+</div>
+<p>See the Documentation in Critical Care page for formats and legal rules.</p>
+</section>
+
+<section id="eol">
+<h2><span class="num">7</span> End-of-life decisions in brief</h2>
+<ul>
+<li>Withholding and withdrawing are ethically and legally treated alike, and neither is euthanasia.</li>
+<li>Grounds are informed refusal by the patient or representative, or futility with consensus.</li>
+<li>In India the two-board process and magistrate intimation set out in the Supreme Court order must be followed for patients without capacity.</li>
+<li>Record the diagnosis and prognosis, who took part, what was agreed and the palliative plan.</li>
+</ul>
+</section>
+
+<section id="strategy">
+<h2><span class="num">8</span> Risk reduction strategies</h2>
+<div class="tw"><table class="wrap">
+<tr><th>System level</th><th>Individual level</th></tr>
+<tr><td>Bundles and protocols: sepsis, weaning, sedation breaks, thromboprophylaxis</td><td>Document reasoning for significant decisions</td></tr>
+<tr><td>Checklists: line insertion, daily goals, handover</td><td>Respond to every abnormal finding</td></tr>
+<tr><td>Simulation and crisis resource training</td><td>Reassess before ICU discharge and record stability</td></tr>
+<tr><td>Audit of events, near-misses, documentation</td><td>Communicate early and often; involve seniors</td></tr>
+<tr><td>Accreditation standards for staffing, equipment, infection control</td><td>Know your competence and the facility's limits; transfer when needed</td></tr>
+</table></div>
+<div class="call info"><b>Lessons from consumer-court cases:</b> premature ICU discharge, unmet facility limitations and documentation gaps are recurring themes. Outcomes depend on the facts and the evidence of care; check current judgments with legal counsel.</div>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Criminal law references.</b> The note cites IPC sections 304A, 336, 337, 338 and CrPC section 39. These have been replaced by the BNS 2023 and the Bharatiya Nagarik Suraksha Sanhita 2023 since July 2024; the page uses BNS section 106.</div>
+<div class="call warn"><b>Case law and awards.</b> The note lists several judgments and compensation figures from 2017 to 2026 (including awards of specific rupee amounts). These could not be confirmed against primary sources here and are not reproduced; only <i>Jacob Mathew</i>, <i>Samira Kohli</i> and <i>Common Cause</i> are named.</div>
+<div class="call warn"><b>FMEA numbers.</b> The note gives a risk priority number of 288 for respiratory care. That figure comes from one study and is not a general value; the page lists the process categories only.</div>
+<div class="call warn"><b>Risk formula.</b> The note says risk is probability × severity and also uses RPN; the page distinguishes the two (RPN is severity × occurrence × detectability).</div>
+<div class="call warn"><b>Withholding versus withdrawing.</b> The note's statement that they are "legally equivalent" is kept in its Indian context after the 2018 and 2023 orders, but the procedure for patients without capacity is mandatory.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>An adverse outcome is not negligence; a breach of duty that caused the harm must be shown.</li>
+<li>Gross negligence is the criminal threshold for doctors in India.</li>
+<li>If a decision was reasoned and recorded, it is far easier to defend.</li>
+<li>Document consent for each high-risk procedure, and record emergency exceptions.</li>
+<li>Record LAMA fully, including the risks explained.</li>
+<li>Premature ICU discharge is a recurring cause of complaint: record why the patient was safe to move.</li>
+<li>Early honest communication prevents many complaints.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Public legal summaries of the BNS, the Supreme Court's <i>Jacob Mathew</i> judgment and the 2023 <i>Common Cause</i> order, plus the user's source note; retrieved 2026-12-08. Educational summary, not legal advice. Confirm with local protocol and your hospital's legal team.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://www.drishtijudiciary.com/bharatiya-nyaya-sanhita-&-indian-penal-code/medical-negligence-under-bns" target="_blank" rel="noopener noreferrer">Medical negligence under the Bharatiya Nyaya Sanhita, Section 106, summary</a></li>
+<li id="ref-2"><a href="https://main.sci.gov.in/judgment/judis/27088.pdf" target="_blank" rel="noopener noreferrer">Jacob Mathew v State of Punjab (2005) 6 SCC 1, Supreme Court of India</a></li>
+<li id="ref-3"><a href="https://www.scconline.com/blog/post/2023/01/25/supreme-court-simplifies-procedure-to-withhold-life-support-of-a-terminally-ill-patient-modifies-guidelines-given-in-2018-euthanasia-judgment-legal-research-legal-news-updates/" target="_blank" rel="noopener noreferrer">Supreme Court simplifies procedure to withhold life support, modifying Common Cause v Union of India guidelines, SCC Online, 24 Jan 2023</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What is the Bolam test?</summary><div class="a">A doctor is not negligent if acting in line with a practice accepted as proper by a responsible body of medical opinion.</div></details>
+<details class="fc"><summary>What does Bolitho add?</summary><div class="a">The accepted practice must withstand logical analysis.</div></details>
+<details class="fc"><summary>Which case set the criminal negligence standard for doctors in India?</summary><div class="a">Jacob Mathew v State of Punjab (2005): gross negligence is required.</div></details>
+<details class="fc"><summary>Which BNS section replaced IPC 304A?</summary><div class="a">Section 106(1).</div></details>
+<details class="fc"><summary>Maximum jail term for a registered medical practitioner under BNS 106(1) during a medical procedure?</summary><div class="a">Two years with fine.</div></details>
+<details class="fc"><summary>Does death alone prove negligence?</summary><div class="a">No; breach of duty and causation must be shown.</div></details>
+<details class="fc"><summary>Which Supreme Court case addresses informed consent?</summary><div class="a">Samira Kohli v Dr Prabha Manchanda (2008).</div></details>
+<details class="fc"><summary>Which case permits passive euthanasia and advance directives?</summary><div class="a">Common Cause v Union of India (2018), modified on 24 January 2023.</div></details>
+<details class="fc"><summary>Who gives consent for an incapacitated patient?</summary><div class="a">The legally acceptable representative, usually next of kin.</div></details>
+<details class="fc"><summary>When can treatment proceed without consent?</summary><div class="a">In a life-threatening emergency where delay would cause harm; record the reason.</div></details>
+<details class="fc"><summary>What must a valid consent cover?</summary><div class="a">Diagnosis, intervention, material risks, benefits, alternatives and understanding.</div></details>
+<details class="fc"><summary>What must be recorded for LAMA?</summary><div class="a">Who requested, risks explained (including death), understanding, signed form, patient's condition.</div></details>
+<details class="fc"><summary>How is an RPN calculated in FMEA?</summary><div class="a">Severity × occurrence × detectability.</div></details>
+<details class="fc"><summary>Steps of HIRA?</summary><div class="a">Identify hazards, assess risk, prioritise, control, monitor and review.</div></details>
+<details class="fc"><summary>Which ICU processes are commonly high-risk in FMEA?</summary><div class="a">Respiratory care, medication administration, procedures, transfers, infection control, documentation.</div></details>
+<details class="fc"><summary>Why is premature ICU discharge a medicolegal risk?</summary><div class="a">Return within hours with complications suggests inadequate assessment unless stability was documented.</div></details>
+<details class="fc"><summary>How should a record be corrected?</summary><div class="a">Keep the original visible; add a dated, signed correction.</div></details>
+<details class="fc"><summary>Why must facility limitations be disclosed?</summary><div class="a">Foreseeable risks without ICU, blood bank or specialist cover create liability; transfer when needed.</div></details>
+<details class="fc"><summary>Are withholding and withdrawing treatment equivalent?</summary><div class="a">Yes ethically and legally, but each needs documented consent or board process.</div></details>
+<details class="fc"><summary>What should an emergency event record include?</summary><div class="a">Times, rhythm, drugs, shocks, ROSC and personnel present.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: public legal summaries, Supreme Court judgments, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
