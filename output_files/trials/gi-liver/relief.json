@@ -98,14 +98,25 @@
         "text": "58.9%"
       },
       "effect": {
-        "measure": "",
-        "value": null,
-        "ci": null,
+        "measure": "OR",
+        "value": 0.87,
+        "ci": [
+          0.44,
+          1.72
+        ],
         "p": "0.79",
         "text": ""
       },
       "note": "ITT n=179 (MARS 90, SMT 89); 3 liver transplants per group",
-      "plot": null
+      "plot": {
+        "measure": "OR",
+        "value": 0.87,
+        "ci": [
+          0.44,
+          1.72
+        ],
+        "source": "reported"
+      }
     },
     {
       "name": "28-day transplant-free survival (per-protocol)",
@@ -552,8 +563,8 @@
     ],
     "conflicts": [],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "23213075",
+    "note": "Primary 28-day survival checked against the PubMed abstract; added the adjusted OR (0.87, 95% CI 0.44-1.72)."
   }
 }

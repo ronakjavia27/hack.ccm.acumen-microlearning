@@ -64,13 +64,13 @@
       "id": "a",
       "label": "Amoxicillin-clavulanate",
       "detail": "Prednisolone 40 mg orally once daily + amoxicillin 1 g/clavulanate 125 mg oral suspension three times daily for 30 days.",
-      "n": 142
+      "n": null
     },
     {
       "id": "b",
       "label": "Placebo",
       "detail": "Prednisolone 40 mg orally once daily + matching placebo oral suspension three times daily for 30 days.",
-      "n": 142
+      "n": null
     }
   ],
   "verdict": {
@@ -96,16 +96,16 @@
       "name": "All-cause mortality at 60 days",
       "role": "primary",
       "a": {
-        "events": 24,
-        "total": 142,
-        "text": "24/142 (17.3%)",
-        "pct": 16.9
+        "events": null,
+        "total": null,
+        "text": "17.3%",
+        "pct": 17.3
       },
       "b": {
-        "events": 31,
-        "total": 142,
-        "text": "31/142 (21.9%)",
-        "pct": 21.8
+        "events": null,
+        "total": null,
+        "text": "21.3%",
+        "pct": 21.3
       },
       "effect": {
         "measure": "HR",
@@ -119,13 +119,13 @@
       },
       "note": "Between-group difference −4.7% (95% CI −14.0 to 4.7)",
       "plot": {
-        "measure": "RR",
-        "value": 0.774,
+        "measure": "HR",
+        "value": 0.77,
         "ci": [
-          0.479,
-          1.25
+          0.45,
+          1.31
         ],
-        "source": "computed"
+        "source": "reported"
       }
     },
     {
@@ -568,8 +568,8 @@
     ],
     "conflicts": [],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "37159035",
+    "note": "Primary outcome checked against the PubMed abstract (60-day mortality 17.3% vs 21.3%, HR 0.77, 95% CI 0.45-1.31); the abstract gives percentages only, so the source's event counts were removed from the primary row."
   }
 }

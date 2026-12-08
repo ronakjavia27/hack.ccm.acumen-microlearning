@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the GI & Liver batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 12 GI/liver trials checked against PubMed abstracts. Corrections: SORT event counts for renal impairment, mortality and infection resolution were on the wrong arms (ORs inverted to the albumin arm); CONFIRM HRS-reversal count 78/199; AntibioCor primary row now carries the abstract percentages (event counts not in the abstract); RELIEF adjusted OR added. ELAD has no PubMed abstract and Keays has no DOI, so both stay at `source`.
+- **Files:** `trials_curation/37_pubmed_gi.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only; no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the Nutrition & Metabolic batch
 - **Type:** data
 - **Features:** P-13, P-14, X-13
