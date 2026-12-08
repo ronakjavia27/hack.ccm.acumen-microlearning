@@ -107,7 +107,7 @@ Each row is a shared data shape. Change the producer and every consumer must be 
 | **P-09 MCQs** | G-06/seeds/C-06, `_load_mcq_store`, progress (P-20), report endpoint | P-06, P-17 (wrong list), P-05, P-21, C-06 (reports), console MCQ counts in C-05 |
 | **P-10 Pearls** | G-03 Pass 2, G-05, `pearls.json`, IndexedDB cache | P-06 none; P-16 (`pearl:`), P-15, `pearl_of_day` in P-04/P-05, C-03, C-02 cascade |
 | **P-11/P-12 Guidelines/Papers** | G-03, `sent_summaries.json`, summary JSON files | P-06 (digest picks), P-15, P-16, P-19, G-06 (guideline MCQs), G-07 (links) |
-| **P-13/P-14 Trials** | X-13 `scripts/unify_trials.py` ← archived raw ESBICM + condensed trial data (`archive/trials_raw/`, no in-repo producer) + `trials_curation/`; `UNIFIED_TRIALS_INDEX_FILE` (runtime reads only the unified store since Phase 3) | P-04 bootstrap rows, P-06 (digest key `id`), P-16 (bookmarks `trial:`/`condensed:`), P-18 (palette) |
+| **P-13/P-14 Trials** | X-13 `scripts/unify_trials.py` ← archived raw ESBICM + condensed trial data (`archive/trials_raw/`, no in-repo producer) + `trials_curation/`; `UNIFIED_TRIALS_INDEX_FILE` (runtime reads only the unified store since Phase 3) | P-04 bootstrap rows (filtered by `unified_trial_visible`: `trials` flag × `status` × admin), `/api/trial/{slug}` (same rule), P-06 (digest key `id`), P-16 (bookmarks `trial:`/`condensed:`), P-18 (palette) |
 | **P-15 Related** | G-07, `entity_catalog` (summaries + notes + decks) | Any entity id change (P-07/P-08/P-11/P-12) invalidates edges until re-linked |
 | **P-16 Saved** | P-01, KV bookmarks, `BOOKMARK_KINDS`, ref formats | P-21 (admin counts/reset) |
 | **P-20 Progress** | P-01, KV | P-05, P-06, P-07, P-08, P-09, P-17, P-21 |
@@ -141,4 +141,4 @@ Find the file you are changing → read which features/files you must re-check.
 | CLI flags of `flashcards.py` / `mcq_generator.py` / `theory_pearls.py` / `classify_theory.py` | `ingest_watcher.run` calls, `dashboard/modules/theory.py` job spawner |
 | `vercel.json` / import order in `webapp_redefined.py` | production routing, Google OAuth, every route copied into `redefined_ui.app` |
 | KV key names | portal auth/bookmarks/progress, console accounts/mcqs, `scripts/*`, any stored production data (needs migration) |
-| `scripts/unify_trials.py` record/row shape or `trials_curation/` ids | `portal/loaders` unified helpers, `/api/trial/{slug}`, `redefined_ui.UNIFIED_ROW_KEYS`, `redefined.js` (`trRow`, `renderTrial`, `visualAbstract`, `forest`, `appliesBlock`, `openRef`, digest), saved `trial:` bookmarks; rerun the converter and commit `output_files/trials/` |
+| `scripts/unify_trials.py` record/row shape (incl. `status`) or `trials_curation/` ids | `portal/loaders` unified helpers, `/api/trial/{slug}`, `redefined_ui.UNIFIED_ROW_KEYS`, `redefined.js` (`trRow`, `renderTrial`, `visualAbstract`, `forest`, `appliesBlock`, `openRef`, digest), saved `trial:` bookmarks; rerun the converter and commit `output_files/trials/` |

@@ -300,13 +300,18 @@ acumen_core/html_topic_check.py, scripts/validate_topic_html.py
 scripts/unify_trials.py
   - Purpose: Deterministic (no LLM) converter: ESBICM + condensed trial JSON +
     trials_curation/*.json -> unified hackccm.trial/v1 store output_files/trials/
-    (trials_index.json, {area}/{id}.json, _report.json). Idempotent.
+    (trials_index.json, {area}/{id}.json, _report.json). Idempotent. Each record and
+    index row carries `status` (verified/reviewed/draft) derived from provenance.check.
   - Usage: python scripts/unify_trials.py [--dry-run] [--validate] [--digest esbicm|arms|conflicts]
 
 trials_curation/ (00_merge.json, 10_arms.json, 20_esbicm.json)
   - Purpose: Hand-reviewed curation for the trial converter: merges, exclusions
     (with reasons), duplicates, id/DOI fixes, field patches, PubMed-checked rewrites.
     Not deployed (.vercelignore).
+
+archive/trials_raw/ (esbicm_trials/, trials_database_condensed/)
+  - Purpose: Raw ESBICM and condensed trial sets, input of scripts/unify_trials.py only.
+    Not read by the portal; not deployed (.vercelignore, Phase 5).
 
 .claude/skills/hackccm-html-topic/ (SKILL.md, contract.md, template.html)
   - Purpose: Skill that generates a compliant HTML topic with built-in light/dark colour schemes.
