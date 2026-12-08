@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the Cardiovascular & Shock and Cardiac Arrest batches
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 15 cardiovascular/shock and 17 cardiac-arrest trials checked against PubMed abstracts. Corrections: Bickell survival counts on the wrong arms, BOX Fever Control arm order and p-value, INCEPTION control denominator, BOX 90-day CI, LINC CI, Hayes re-labelled harm, ARREST (2020) DOI/PMID added. 3MG and CHASTER: the source DOI resolves to an unrelated PubMed record, so it was removed (numbers unverified). DIABOLO not found in PubMed under its DOI.
+- **Files:** `trials_curation/33_pubmed_cv.json`, `trials_curation/34_pubmed_ca.json`, `output_files/trials/`
+- **Dependencies checked:** converter patch semantics only (arm_labels / arm_detail shorthands, citation, outcomes); no code change.
+- **Verification:** converter run, spot check of patched records, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the Airway & Procedures batch; converter minus-sign fix
 - **Type:** data | fix
 - **Features:** P-13, P-14, X-13
