@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intra-abdominal Hypertension and Abdominal Compartment Syndrome</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🎈 Intra-abdominal Hypertension and Abdominal Compartment Syndrome</h1>
+  <p>WSACS definitions, bladder pressure measurement, organ effects, medical steps and decompressive laparotomy</p>
+  <div class="chips"><span>IAP ≥ 12 mmHg</span><span>ACS</span><span>APP</span><span>Bladder pressure</span><span>WSACS</span><span>Decompressive laparotomy</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#causes">2 Causes</a><a href="#physio">3 Organ effects</a><a href="#dx">4 Diagnosis</a><a href="#mgmt">5 Management</a><a href="#evidence">6 Evidence</a><a href="#corr">7 Corrections</a><a href="#pearls">8 Pearls</a><a href="#sources">9 Sources</a><a href="#recall">10 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Definitions and grading</h2>
+<div class="call pearl"><b>In 30 seconds:</b> <b>IAH</b> is a sustained or repeated intra-abdominal pressure (IAP) of <b>12 mmHg or more</b>. <b>ACS</b> is a sustained IAP <b>above 20 mmHg</b> (with or without an abdominal perfusion pressure below 60 mmHg) <b>with new organ dysfunction</b>. IAH is a pressure diagnosis; ACS needs pressure plus organ failure. Measure <b>bladder pressure</b> in at-risk patients, protect <b>abdominal perfusion pressure (MAP − IAP)</b>, treat the cause and the physiology step by step, and decompress surgically if organ failure persists despite medical measures.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="tw"><table class="wrap">
+<tr><th>Grade</th><th>IAP (mmHg)</th></tr>
+<tr><td>Normal in critically ill adults</td><td>About 5 to 7</td></tr>
+<tr><td>Grade I</td><td>12 to 15</td></tr>
+<tr><td>Grade II</td><td>16 to 20</td></tr>
+<tr><td>Grade III</td><td>21 to 25</td></tr>
+<tr><td>Grade IV</td><td>Above 25</td></tr>
+</table></div>
+<p>The 2013 update of the World Society of the Abdominal Compartment Syndrome (WSACS) consensus defined these terms and added definitions of the open abdomen, lateralisation of the abdominal wall, polycompartment syndrome and abdominal compliance.<sup class="cite"><a href="#ref-1">[1]</a></sup> Values up to about 12 mmHg can be seen in obesity or pregnancy without necessarily being harmful.</p>
+</section>
+
+<section id="causes">
+<h2><span class="num">2</span> Causes and risk factors</h2>
+<div class="grid g2">
+<div class="card orange"><h4>More abdominal content</h4><ul><li>Ileus, obstruction, gastric distension</li><li>Ascites, haemoperitoneum, abscess, pancreatitis</li><li>Retroperitoneal haemorrhage</li></ul></div>
+<div class="card blue"><h4>Less abdominal wall compliance</h4><ul><li>Tight closure after laparotomy, packing</li><li>Burns with eschar, pain and muscle tone, prone position, high body mass index</li><li>Elevated head of bed raises IAP</li></ul></div>
+<div class="card red"><h4>Capillary leak and large resuscitation</h4><ul><li>Sepsis, septic shock, burns</li><li>Massive transfusion, coagulopathy, acidosis, hypothermia</li><li>Large positive fluid balance</li></ul></div>
+<div class="card purple"><h4>Patient factors</h4><ul><li>Obesity, pregnancy, chronic liver disease with ascites</li><li>High PEEP or other raised intrathoracic pressure</li></ul></div>
+</div>
+<p>High-risk ICU settings: septic shock with large-volume resuscitation, major abdominal or pelvic trauma, post-laparotomy with temporary closure, severe acute pancreatitis, burns and massive transfusion.</p>
+</section>
+
+<section id="physio">
+<h2><span class="num">3</span> Pathophysiology: effects on organs</h2>
+<div class="tw"><table class="wrap">
+<tr><th>System</th><th>Effect</th></tr>
+<tr><td>Cardiovascular</td><td>Inferior vena cava compression lowers venous return and cardiac output. Intrathoracic pressure transmitted upward raises CVP and PAOP, which can falsely suggest volume overload; filling pressures mislead, so use dynamic or echo-based assessment</td></tr>
+<tr><td>Respiratory</td><td>Diaphragm pushed up: lower compliance, higher peak and plateau pressures, basal atelectasis, hypoxaemia, hypercapnia, difficult weaning</td></tr>
+<tr><td>Renal</td><td>Lower renal perfusion pressure and compression of vein and parenchyma cause oliguria; renin and ADH activation add to fluid retention</td></tr>
+<tr><td>Gut and liver</td><td>Reduced splanchnic flow causes ileus, mucosal ischaemia, translocation and lactate rise; hepatic dysfunction</td></tr>
+<tr><td>Brain</td><td>Higher intrathoracic and venous pressure raise ICP and lower cerebral perfusion pressure</td></tr>
+</table></div>
+<div class="call info"><b>Abdominal perfusion pressure (APP) = MAP − IAP.</b> An APP of at least 60 mmHg is the usual target in the literature, but the 2013 WSACS update made no recommendation on routine APP-guided resuscitation.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+</section>
+
+<section id="dx">
+<h2><span class="num">4</span> Diagnosis</h2>
+<div class="steps">
+  <div class="s"><b>Think of IAH</b>Unexplained oliguria, rising airway pressures, escalating vasopressors, rising lactate, tense abdomen or feeding intolerance. Examination is unreliable in sedated or paralysed patients.</div>
+  <div class="s"><b>Measure bladder pressure</b>Patient supine, abdominal muscles relaxed, transducer zeroed at the mid-axillary line, end-expiration, no more than 25 mL sterile saline instilled into the bladder, read after about 30 to 60 seconds.</div>
+  <div class="s"><b>Repeat</b>Every 4 to 6 hours while at risk and the pressure is raised; the 2013 WSACS recommendation is to measure IAP in at-risk patients and to protocolise monitoring.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+  <div class="s"><b>Classify</b>IAH grade I to IV; ACS if pressure above 20 mmHg with new organ dysfunction.</div>
+</div>
+<ul>
+<li><b>Other monitoring:</b> urine output, lactate, base deficit, gas exchange, ventilator pressures, daily weight and fluid balance, echo or cardiac output monitoring in severe IAH.</li>
+<li><b>Differential diagnosis:</b> cardiogenic shock, tension pneumothorax, tamponade, severe ARDS, primary renal failure and vasodilatory sepsis can look similar; a raised bladder pressure supports IAH or ACS.</li>
+</ul>
+</section>
+
+<section id="mgmt">
+<h2><span class="num">5</span> Management</h2>
+<div class="algo">
+  <div class="row"><div class="a"><b>Step 1 · Evacuate contents</b>Nasogastric and rectal tubes, prokinetics, enemas, stop enteral feed if the gut is not working, consider colonic decompression.</div><div class="arr">→</div><div class="b"><b>Recheck IAP</b>Within hours; if falling, continue.</div></div>
+  <div class="row"><div class="a"><b>Step 2 · Remove fluid and masses</b>Percutaneous drainage of ascites, abscess or haemoperitoneum.</div><div class="arr">→</div><div class="b"><b>Recheck IAP</b></div></div>
+  <div class="row"><div class="a"><b>Step 3 · Improve wall compliance</b>Analgesia and sedation, short course of neuromuscular blockade, remove tight dressings, position flat or tilted rather than head-up when practical.</div><div class="arr">→</div><div class="b"><b>Recheck IAP</b></div></div>
+  <div class="row"><div class="a"><b>Step 4 · Fluids and perfusion</b>Avoid a positive balance after initial resuscitation; consider diuretics or ultrafiltration once stable; vasopressors to hold MAP and APP.</div><div class="arr">→</div><div class="b"><b>Recheck IAP</b></div></div>
+  <div class="row"><div class="a"><b>Step 5 · Surgery</b>Decompressive laparotomy for overt ACS with refractory organ dysfunction.</div><div class="arr">→</div><div class="b"><b>Afterwards</b>Temporary closure; staged fascial closure.</div></div>
+</div>
+<ul>
+<li><b>Treat the cause:</b> control sepsis, relieve obstruction, stop bleeding, drain ascites.</li>
+<li><b>Ventilation:</b> lung-protective settings; do not assume plateau pressure reflects lung stress alone, because chest wall compliance is reduced; prone positioning is possible but IAP needs monitoring.</li>
+<li><b>WSACS 2013 grading:</b> decompressive laparotomy for overt ACS and protocolised monitoring and avoidance of sustained IAH are recommendations; medical therapies, percutaneous drainage, body position and avoiding positive fluid balance are suggestions; no recommendation could be made on diuretics, renal replacement therapy, albumin or APP-guided care.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
+<li><b>After laparotomy:</b> temporary abdominal closure with negative pressure therapy, with attempts at fascial closure in the same hospital stay; risks include enteric fistula, infection, evisceration and later hernia.</li>
+</ul>
+<div class="call warn"><b>Timing matters.</b> Delay in decompressing refractory ACS is associated with worse outcomes in observational data.</div>
+</section>
+
+<section id="evidence">
+<h2><span class="num">6</span> Evidence and prognosis</h2>
+<div class="trial"><span class="tag neutral">Guideline</span><div class="t">WSACS consensus definitions and guidelines 2013</div><div class="meta">Kirkpatrick et al. · Intensive Care Med 2013 · modified Delphi and GRADE</div>
+<div class="row"><b>Quality of evidence:</b> the authors concluded that IAH and ACS are common and often associated with poor outcomes, but the overall quality of evidence for recommendations was generally low.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="take"><b>Take-home:</b> definitions, monitoring and decompression for overt ACS are the firm points; much else is suggestion level and calls for trials.</div></div>
+<ul>
+<li>Complications: multiple organ dysfunction, AKI requiring RRT, prolonged ventilation, gut ischaemia, abdominal wall complications after decompression.</li>
+<li>Mortality rises with higher IAP and delayed recognition or decompression.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">7</span> Corrections to the source note</h2>
+<div class="call warn"><b>ACS definition.</b> The note defines ACS as pressure above 20 mmHg with new organ dysfunction; the WSACS wording also allows for a low abdominal perfusion pressure with it. The note's text is otherwise consistent with the consensus.</div>
+<div class="call warn"><b>APP target.</b> The note says an APP of at least 60 mmHg "is associated with improved survival" and lists APP monitoring as standard. In the 2013 WSACS guideline no recommendation was possible on APP-guided management; the target is stated here as the usual target from observational literature.</div>
+<div class="call warn"><b>Prevalence figures.</b> IAH prevalence of 30 to 50% and ACS prevalence of 5 to 15% could not be confirmed against a primary source and are omitted.</div>
+<div class="call warn"><b>Medical therapies.</b> The note presents diuretics, albumin and neuromuscular blockade as part of the stepwise plan. WSACS found insufficient evidence for diuretics and albumin and made suggestions for the other measures; they are shown here as options to be used with judgement.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">8</span> Pearls</h2>
+<ul>
+<li>IAH is 12 mmHg or more; ACS is above 20 mmHg plus new organ failure.</li>
+<li>Bladder pressure is the standard measure; keep the technique constant.</li>
+<li>APP = MAP − IAP; do not rely on MAP alone.</li>
+<li>CVP and wedge pressure can be falsely high in IAH.</li>
+<li>Think IAH in any patient with oliguria, high airway pressure and escalating vasopressors after large resuscitation.</li>
+<li>Medical measures first, then decompressive laparotomy for refractory ACS.</li>
+<li>Avoid ongoing positive fluid balance once resuscitated.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">9</span> Sources</h2>
+<p class="small">WSACS 2013 consensus definitions and guidelines from PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1007/s00134-013-2906-z" target="_blank" rel="noopener noreferrer">Kirkpatrick AW et al. Intra-abdominal hypertension and the abdominal compartment syndrome: updated consensus definitions and clinical practice guidelines from the WSACS, Intensive Care Med 2013</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">10</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Define IAH.</summary><div class="a">Sustained or repeated IAP of 12 mmHg or more.</div></details>
+<details class="fc"><summary>Define ACS.</summary><div class="a">Sustained IAP above 20 mmHg with new organ dysfunction.</div></details>
+<details class="fc"><summary>Normal IAP in critically ill adults?</summary><div class="a">About 5 to 7 mmHg.</div></details>
+<details class="fc"><summary>WSACS grade I IAP range?</summary><div class="a">12 to 15 mmHg.</div></details>
+<details class="fc"><summary>WSACS grade II IAP range?</summary><div class="a">16 to 20 mmHg.</div></details>
+<details class="fc"><summary>WSACS grade III IAP range?</summary><div class="a">21 to 25 mmHg.</div></details>
+<details class="fc"><summary>WSACS grade IV?</summary><div class="a">Above 25 mmHg.</div></details>
+<details class="fc"><summary>How is APP calculated?</summary><div class="a">MAP minus IAP.</div></details>
+<details class="fc"><summary>Usual APP target?</summary><div class="a">At least 60 mmHg (no WSACS recommendation on APP-guided care).</div></details>
+<details class="fc"><summary>Standard method of IAP measurement?</summary><div class="a">Bladder pressure: supine, zero at mid-axillary line, end-expiration, 25 mL saline or less.</div></details>
+<details class="fc"><summary>How often to measure IAP in at-risk patients?</summary><div class="a">Every 4 to 6 hours.</div></details>
+<details class="fc"><summary>Why can CVP and PAOP mislead in IAH?</summary><div class="a">Raised intrathoracic pressure falsely elevates them.</div></details>
+<details class="fc"><summary>Renal effect of IAH?</summary><div class="a">Oliguria from lower perfusion pressure and compression, with RAAS and ADH activation.</div></details>
+<details class="fc"><summary>Respiratory effect of IAH?</summary><div class="a">Diaphragm pushed up: lower compliance, higher airway pressures, hypoxaemia and hypercapnia.</div></details>
+<details class="fc"><summary>First-line medical steps for IAH?</summary><div class="a">Decompress gut, drain fluid, improve wall compliance, avoid positive fluid balance, support APP.</div></details>
+<details class="fc"><summary>Which position raises IAP?</summary><div class="a">Head-of-bed elevation.</div></details>
+<details class="fc"><summary>Indication for decompressive laparotomy?</summary><div class="a">Overt ACS with organ dysfunction refractory to medical therapy.</div></details>
+<details class="fc"><summary>Closure after decompression?</summary><div class="a">Temporary closure (for example negative pressure), then staged fascial closure.</div></details>
+<details class="fc"><summary>WSACS 2013 conclusion on the evidence base?</summary><div class="a">IAH and ACS are common with poor outcomes, but the quality of evidence was generally low.</div></details>
+<details class="fc"><summary>Which drugs or measures are suggested rather than recommended by WSACS 2013?</summary><div class="a">Medical therapies, percutaneous drainage, body position and avoiding a positive fluid balance (suggestions); no recommendation on diuretics, RRT or albumin.</div></details>
+<details class="fc"><summary>Risks after decompressive laparotomy?</summary><div class="a">Enteric fistula, infection, evisceration and later hernia.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: WSACS 2013 consensus, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

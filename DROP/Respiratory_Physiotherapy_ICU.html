@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respiratory Physiotherapy in the ICU</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🫁 Respiratory Physiotherapy in the ICU</h1>
+  <p>Why intubation and bed rest weaken the lung and diaphragm, which techniques help, and when to avoid them</p>
+  <div class="chips"><span>Secretion clearance</span><span>Hyperinflation</span><span>Flow bias</span><span>VIDD</span><span>IMT</span><span>Early mobilisation</span><span>Contraindications</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#effects">2 Effects of illness</a><a href="#vidd">3 Diaphragm</a><a href="#tech">4 Techniques</a><a href="#safety">5 Selection and safety</a><a href="#evidence">6 Evidence</a><a href="#corr">7 Corrections</a><a href="#pearls">8 Pearls</a><a href="#sources">9 Sources</a><a href="#recall">10 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview and aims</h2>
+<div class="call pearl"><b>In 30 seconds:</b> respiratory physiotherapy targets four things: <b>airway secretion clearance, lung volume recruitment, oxygenation and inspiratory muscle strength</b>. Intubation removes humidification and the cough, bed rest cuts lung volume and muscle strength, and the ventilator itself can weaken the diaphragm. Physiological benefits of individual techniques are plausible and often short-term; trial evidence for patient-centred outcomes is limited, and a large trial of more intensive early mobilisation found no benefit and more adverse events. Choose techniques by the problem, check the contraindications first and monitor throughout.</div>
+<div class="tw"><table class="wrap">
+<tr><th>Target</th><th>Goal</th><th>Examples</th></tr>
+<tr><td>Secretion clearance</td><td>Mobilise and remove retained secretions, prevent plugging and atelectasis</td><td>Positioning, hyperinflation, percussion and vibration, suction, insufflation-exsufflation, PEP devices</td></tr>
+<tr><td>Lung volume recruitment</td><td>Re-expand collapsed units, improve compliance</td><td>Positioning, hyperinflation, deep breathing, incentive spirometry, CPAP and NIV</td></tr>
+<tr><td>Oxygenation and gas exchange</td><td>Improve V/Q matching, reduce shunt</td><td>Prone and upright positioning, NIV, recruitment</td></tr>
+<tr><td>Inspiratory muscle strength</td><td>Prevent or reverse diaphragm weakness, support weaning</td><td>Assisted ventilation modes, inspiratory muscle training, mobilisation</td></tr>
+</table></div>
+</section>
+
+<section id="effects">
+<h2><span class="num">2</span> Effects of bed rest and intubation</h2>
+<div class="grid g2">
+<div class="card orange"><h4>Bed rest and immobility</h4><ul><li>Lower lung volumes (FVC, TLC) and expiratory flow</li><li>Weaker inspiratory muscles (lower maximal inspiratory pressure)</li><li>Lower lung and chest wall compliance, V/Q mismatch, more work of breathing</li><li>Weak cough: atelectasis and pneumonia</li><li>Prolonged mechanical ventilation is a risk factor for ICU-acquired weakness</li></ul></div>
+<div class="card blue"><h4>Intubation</h4><ul><li>The upper airway no longer warms, humidifies or filters inspired gas</li><li>The tube prevents glottic closure, so an effective cough is impossible</li><li>Dry gas and high flows slow cilia; secretions thicken</li><li>Supine position and low FRC promote dependent atelectasis</li><li>Micro-aspiration of pooled oropharyngeal secretions around the cuff leads to ventilator-associated pneumonia</li></ul></div>
+</div>
+<div class="call info"><b>Flow bias.</b> If the peak inspiratory flow exceeds the peak expiratory flow, secretions are driven deeper. An expiratory flow bias (peak expiratory flow higher than inspiratory flow, in the range of a few tens of L/min) favours movement of secretions toward the airway opening. Check the flow-time waveform and adjust inspiratory time and flow before considering manual techniques.</div>
+</section>
+
+<section id="vidd">
+<h2><span class="num">3</span> Ventilator-induced diaphragm dysfunction (VIDD)</h2>
+<p>Controlled ventilation unloads the diaphragm, which then atrophies and weakens within days. VIDD is distinct from, but often overlaps with, peripheral ICU-acquired weakness.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Mechanism</th><th>Detail</th></tr>
+<tr><td>Disuse atrophy</td><td>Fibre cross-sectional area falls within days of controlled ventilation (seen in brain-dead organ donors ventilated for under three days)</td></tr>
+<tr><td>Proteolysis</td><td>Ubiquitin-proteasome (MAFbx, MuRF-1) and autophagy-lysosome pathways activated</td></tr>
+<tr><td>Oxidative stress</td><td>Reactive oxygen species modify contractile proteins</td></tr>
+<tr><td>Calcium handling</td><td>Leaky ryanodine receptors impair excitation-contraction coupling</td></tr>
+<tr><td>Inflammation</td><td>Sepsis adds catabolic mediators such as IL-6</td></tr>
+</table></div>
+<div class="trial"><span class="tag mixed">Observational</span><div class="t">Diaphragm thickness and outcomes</div><div class="meta">Goligher et al. · Am J Respir Crit Care Med 2018 · 191 ventilated adults, daily ultrasound</div>
+<div class="row"><b>Atrophy:</b> thickness fell by more than 10% in 41% of patients by about day 4. Each 10% decrease was linked to a lower daily chance of liberation (adjusted HR 0.69), a longer ICU stay and more complications (adjusted OR 3.00).<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="row"><b>Too much effort:</b> thickening also increased in 24% (excessive effort) and likewise predicted prolonged ventilation.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="row"><b>Sweet spot:</b> a thickening fraction of 15 to 30% in the first 3 days (similar to quiet breathing) had the shortest duration of ventilation.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="take"><b>Take-home:</b> both over-assist (diaphragm idle) and under-assist (excessive effort) are harmful; titrate support to keep respiratory effort near normal. This is an association, not a proved intervention.</div></div>
+<p>Risk factors: sepsis, prolonged controlled ventilation, corticosteroids, neuromuscular blockers, hyperglycaemia and older age. No drug is approved to protect the diaphragm.</p>
+</section>
+
+<section id="tech">
+<h2><span class="num">4</span> Techniques</h2>
+<h3>Airway clearance</h3>
+<div class="tw"><table class="wrap">
+<tr><th>Technique</th><th>What it does</th><th>Key points</th></tr>
+<tr><td>Manual hyperinflation</td><td>Self-inflating bag delivers a larger breath, then a fast release</td><td>Can reverse lobar collapse and mobilise secretions; risks: barotrauma, loss of PEEP, haemodynamic effect; use a PEEP valve; contraindicated in high ICP, pneumothorax or bronchopleural fistula</td></tr>
+<tr><td>Ventilator hyperinflation</td><td>Ventilator delivers a larger tidal volume or sigh</td><td>Keeps PEEP and allows pressure monitoring</td></tr>
+<tr><td>Positioning and postural drainage</td><td>Gravity-assisted drainage; side-lying with the affected lung uppermost</td><td>Avoid head-down tilt in raised ICP, cardiac failure, aspiration risk or recent surgery</td></tr>
+<tr><td>Percussion, vibration, shaking</td><td>Loosens secretions from airway walls</td><td>Avoid over fractured ribs, anticoagulation, coagulopathy, bronchospasm</td></tr>
+<tr><td>Suction (closed or open)</td><td>Removes secretions from tube and trachea</td><td>Needed after manual techniques; closed circuit keeps PEEP</td></tr>
+<tr><td>Mechanical insufflation-exsufflation</td><td>Positive then rapid negative pressure simulates a cough</td><td>Weak cough, neuromuscular disease; via tube or mask</td></tr>
+<tr><td>PEP devices, ACBT, assisted cough</td><td>Oscillating positive expiratory pressure; breathing control, thoracic expansion and huffing; manual abdominal or chest compression</td><td>For cooperative, spontaneously breathing patients</td></tr>
+<tr><td>Nebulised saline, mucolytic or bronchodilator</td><td>Hydration and bronchodilation before clearance</td><td>See the Nebulisation page</td></tr>
+</table></div>
+<h3>Lung recruitment, oxygenation and inspiratory muscles</h3>
+<ul>
+<li><b>Positioning:</b> side-lying and upright reduce basal atelectasis; prone positioning improves V/Q matching in ARDS (see ARDS pages).</li>
+<li><b>Deep breathing and incentive spirometry:</b> sustained maximal inspiration; breath stacking and thoracic expansion exercises increase lung volume.</li>
+<li><b>CPAP, NIV and IPPB:</b> sustained recruitment and reduced work of breathing.</li>
+<li><b>Inspiratory muscle training (IMT):</b> threshold or flow-resistive devices load the inspiratory muscles. Small trials show better inspiratory strength; effects on weaning, length of stay and readmission are inconsistent.</li>
+<li><b>Mobilisation:</b> progressive sequence from bed exercises to sitting, standing, marching and walking, with in-bed cycling and neuromuscular electrical stimulation for patients who cannot exercise actively.</li>
+</ul>
+</section>
+
+<section id="safety">
+<h2><span class="num">5</span> Patient selection, monitoring and safety</h2>
+<div class="steps">
+  <div class="s"><b>Assess</b>Chest X-ray, auscultation, secretion volume and consistency, ventilator mode and settings, gases, haemodynamics and vasopressor dose, sedation (RASS), diaphragm ultrasound or maximal inspiratory pressure.</div>
+  <div class="s"><b>Choose a technique for the problem</b>Retained secretions, lobar collapse, weak cough, weaning failure or deconditioning each need a different approach.</div>
+  <div class="s"><b>Monitor throughout</b>Continuous SpO<sub>2</sub> and ECG, airway pressure and tidal volume waveforms, blood pressure and heart rate before, during and after. Suction and airway equipment at the bedside.</div>
+  <div class="s"><b>Stop on deterioration</b>Fall in saturation, arrhythmia, bronchospasm, rise in ICP or distress.</div>
+</div>
+<div class="grid g2">
+<div class="card red"><h4>Do not use hyperinflation, percussion or vibration with</h4><ul><li>Undrained pneumothorax or bronchopleural fistula</li><li>Unexplained haemoptysis or active pulmonary haemorrhage</li><li>Raised intracranial pressure</li><li>Unstable head, neck or spinal injury</li><li>Rib fractures or flail chest (over the injured area)</li><li>Acute pulmonary oedema or acute pulmonary embolism</li></ul></div>
+<div class="card orange"><h4>Use caution or modified technique with</h4><ul><li>Anticoagulation or coagulopathy</li><li>Recent thoracic surgery, osteoporosis</li><li>High-dose vasopressors and haemodynamic instability</li><li>Acute coronary syndrome, uncontrolled hypertension</li><li>Recent feeding (aspiration risk)</li></ul></div>
+</div>
+<p class="small">These are common precautions in physiotherapy practice rather than trial-derived rules. Confirm with local protocol and discuss with the treating team.</p>
+</section>
+
+<section id="evidence">
+<h2><span class="num">6</span> Evidence</h2>
+<div class="trial"><span class="tag mixed">Meta-analysis</span><div class="t">Physical therapy for the critically ill</div><div class="meta">Kayambu et al. · Crit Care Med 2013 · 10 RCTs and 5 reviews</div>
+<div class="row"><b>Better:</b> quality of life, physical function, peripheral and respiratory muscle strength; more ventilator-free days; shorter ICU and hospital stay.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="row"><b>No effect on mortality.</b> The authors noted that larger, higher-quality trials were needed.<sup class="cite"><a href="#ref-2">[2]</a></sup></div></div>
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">Respiratory physiotherapy in ventilated pneumonia</div><div class="meta">van der Lee et al. · Physiother Can 2021 · 14 studies, 251 patients; 8 pooled</div>
+<div class="row"><b>Physiology:</b> interventions that increased inspiratory volume improved secretion clearance (mean difference 1.97 g) and static compliance (about 5.4 mL/cmH<sub>2</sub>O) immediately after treatment; very low certainty. No adverse events were found.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<div class="row"><b>Patient outcomes:</b> effect on mortality, stay and function unclear.<sup class="cite"><a href="#ref-3">[3]</a></sup></div></div>
+<div class="trial"><span class="tag harm">Caution</span><div class="t">TEAM trial: more early mobilisation</div><div class="meta">TEAM Study Investigators · N Engl J Med 2022 · 750 ventilated adults</div>
+<div class="row"><b>Result:</b> median days alive and out of hospital at 180 days were 143 versus 145 (difference −2.0 days, 95% CI −10 to 6). Mobilisation was 20.8 versus 8.8 minutes per day. Death at day 180 was 22.5% versus 19.5% (OR 1.15, 95% CI 0.81 to 1.65).<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+<div class="row"><b>Safety:</b> potentially mobilisation-related adverse events (arrhythmia, blood pressure change, desaturation) 9.2% versus 4.1% (p = 0.005); serious adverse events 7 versus 1.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+<div class="take"><b>Take-home:</b> mobilise early and safely, but pushing intensity beyond usual care did not improve outcomes and increased events. Select patients carefully.</div></div>
+<p>Evidence gaps: the best timing, dose and frequency of respiratory physiotherapy are unknown, and no standard of practice exists. Resourcing often decides what is delivered.</p>
+</section>
+
+<section id="corr">
+<h2><span class="num">7</span> Corrections to the source note</h2>
+<div class="call warn"><b>Pneumonia review.</b> The note describes "a systematic review of 8 studies". The review included 14 studies (251 patients) and pooled 8 in the meta-analysis.</div>
+<div class="call warn"><b>Diaphragm thickness figures.</b> The note cites a 56% rate of thickness change. The 2018 study (191 patients) reported a more than 10% decrease in 41% and an increase in 24%, and linked both directions to worse outcomes; this page uses those figures.</div>
+<div class="call warn"><b>Unsourced figures dropped.</b> Loss of 1 to 1.5% of body mass per day, 50% in two weeks, VAP rates of 9 to 27% with 33 to 55% mortality, the specific flow-bias threshold, and the figure of 64% for diaphragm dysfunction at 24 hours could not be confirmed here and are not stated as facts.</div>
+<div class="call warn"><b>Absolute contraindications.</b> The note lists acute myocardial infarction, uncontrolled hypertension and others as absolute. These are common precautions, not trial-derived; they are shown as cautions to be decided with the team.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">8</span> Pearls</h2>
+<ul>
+<li>The tube removes the cough and humidification at once: plan airway clearance from day one.</li>
+<li>Check the ventilator flow bias before reaching for percussion.</li>
+<li>Hyperinflation needs a PEEP valve and a monitored patient; avoid it in raised ICP or air leak.</li>
+<li>Both over-assisted and under-assisted breathing hurt the diaphragm; aim for near-normal effort.</li>
+<li>Positioning is a treatment: affected lung uppermost, upright, or prone in ARDS.</li>
+<li>Early mobilisation helps function in meta-analysis, but TEAM warns against more intense mobilisation as a rule.</li>
+<li>Do not give physiotherapy straight after a bolus feed.</li>
+<li>No drug protects the respiratory muscles; growth hormone raised mortality in ICU patients.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">9</span> Sources</h2>
+<p class="small">PubMed abstracts for Kayambu 2013, van der Lee 2021, Goligher 2018 and the TEAM trial, plus the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1164/rccm.201703-0536OC" target="_blank" rel="noopener noreferrer">Goligher EC et al. Mechanical ventilation-induced diaphragm atrophy strongly impacts clinical outcomes, Am J Respir Crit Care Med 2018</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1097/CCM.0b013e31827ca637" target="_blank" rel="noopener noreferrer">Kayambu G et al. Physical therapy for the critically ill in the ICU: systematic review and meta-analysis, Crit Care Med 2013</a></li>
+<li id="ref-3"><a href="https://doi.org/10.3138/ptc-2019-0025" target="_blank" rel="noopener noreferrer">van der Lee L et al. Efficacy of respiratory physiotherapy for intubated adults with pneumonia: systematic review and meta-analysis, Physiother Can 2021</a></li>
+<li id="ref-4"><a href="https://doi.org/10.1056/NEJMoa2209083" target="_blank" rel="noopener noreferrer">TEAM Study Investigators. Early active mobilization during mechanical ventilation in the ICU, N Engl J Med 2022</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">10</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Four targets of respiratory physiotherapy in the ICU?</summary><div class="a">Secretion clearance, lung volume recruitment, oxygenation, inspiratory muscle strength.</div></details>
+<details class="fc"><summary>How does intubation impair airway defence?</summary><div class="a">Loses humidification and filtration, abolishes cough via glottic bypass, slows mucociliary clearance.</div></details>
+<details class="fc"><summary>What does an inspiratory flow bias do to secretions?</summary><div class="a">Pushes them deeper; an expiratory flow bias moves them toward the airway opening.</div></details>
+<details class="fc"><summary>What is VIDD?</summary><div class="a">Ventilator-induced diaphragmatic dysfunction: atrophy and weakness from controlled ventilation.</div></details>
+<details class="fc"><summary>Goligher 2018: proportion with diaphragm thickness fall over 10%?</summary><div class="a">41% of 191 patients by about day 4.</div></details>
+<details class="fc"><summary>Goligher 2018: adjusted HR for liberation per 10% thickness decrease?</summary><div class="a">0.69 (95% CI 0.54 to 0.87).</div></details>
+<details class="fc"><summary>Diaphragm thickening fraction linked to the shortest ventilation?</summary><div class="a">15 to 30% in the first 3 days (like quiet breathing).</div></details>
+<details class="fc"><summary>Is over-assist harmful?</summary><div class="a">Yes; an idle diaphragm atrophies, and excessive effort is also associated with worse outcomes.</div></details>
+<details class="fc"><summary>Manual hyperinflation: key safety device?</summary><div class="a">A PEEP valve on the circuit.</div></details>
+<details class="fc"><summary>Hyperinflation is avoided in which conditions?</summary><div class="a">Pneumothorax, bronchopleural fistula, raised ICP, haemodynamic instability.</div></details>
+<details class="fc"><summary>Positioning for lobar collapse?</summary><div class="a">Side-lying with the affected lung uppermost.</div></details>
+<details class="fc"><summary>When are percussion and vibration avoided?</summary><div class="a">Rib fractures, coagulopathy or anticoagulation, bronchospasm, haemoptysis.</div></details>
+<details class="fc"><summary>Device for weak cough in neuromuscular disease?</summary><div class="a">Mechanical insufflation-exsufflation.</div></details>
+<details class="fc"><summary>ACBT stands for?</summary><div class="a">Active cycle of breathing technique: breathing control, thoracic expansion, forced expiration.</div></details>
+<details class="fc"><summary>Kayambu 2013: what improved with physical therapy?</summary><div class="a">Quality of life, function, muscle strength, ventilator-free days, shorter stays; no mortality effect.</div></details>
+<details class="fc"><summary>van der Lee 2021: pooled secretion clearance benefit?</summary><div class="a">Mean difference 1.97 g (95% CI 0.80 to 3.14), very low certainty.</div></details>
+<details class="fc"><summary>TEAM trial: primary outcome?</summary><div class="a">Days alive and out of hospital at 180 days; 143 versus 145, no difference.</div></details>
+<details class="fc"><summary>TEAM trial: mobilisation-related adverse events?</summary><div class="a">9.2% versus 4.1% (p = 0.005).</div></details>
+<details class="fc"><summary>Daily active mobilisation in TEAM?</summary><div class="a">20.8 versus 8.8 minutes.</div></details>
+<details class="fc"><summary>Is there a drug that protects the diaphragm?</summary><div class="a">No; growth hormone increased mortality in ICU patients.</div></details>
+<details class="fc"><summary>Why avoid physiotherapy straight after a feed?</summary><div class="a">Aspiration risk.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: PubMed reviews and trials, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
