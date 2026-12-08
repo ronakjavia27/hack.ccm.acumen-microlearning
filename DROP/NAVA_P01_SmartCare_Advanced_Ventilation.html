@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVA, P0.1 and SmartCare</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🫁 NAVA, P0.1 and SmartCare</h1>
+  <p>Mechanical ventilation · neural assist · respiratory drive · automated weaning</p>
+  <div class="chips"><span>NAVA / EAdi</span><span>P0.1</span><span>SmartCare/PS</span><span>Evidence</span><span>Pitfalls</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#nava">2 NAVA</a><a href="#navaset">3 NAVA set-up</a><a href="#navaev">4 NAVA evidence</a><a href="#p01">5 P0.1</a><a href="#p01use">6 P0.1 values</a><a href="#smart">7 SmartCare</a><a href="#smartev">8 SmartCare evidence</a><a href="#pit">9 Pitfalls</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> NAVA delivers pressure in proportion to the electrical activity of the diaphragm (EAdi), so the patient's own neural drive controls timing and depth. P0.1 is the drop in airway pressure in the first 100 ms of an occluded inspiration. It is a bedside estimate of respiratory drive that most ventilators report automatically. SmartCare/PS is a closed-loop system that adjusts pressure support to keep the patient in a comfort zone of respiratory rate, tidal volume and end-tidal CO₂, and then runs an automatic spontaneous breathing trial. NAVA improves synchrony, P0.1 helps to detect too much or too little assist, and SmartCare reduces weaning time in some populations, but none has shown a clear mortality benefit.</div>
+<div class="tw"><table class="wrap">
+<tr><th>Feature</th><th>NAVA</th><th>P0.1</th><th>SmartCare/PS</th></tr>
+<tr><td>What it is</td><td>Ventilation mode</td><td>Bedside measurement</td><td>Automated weaning system</td></tr>
+<tr><td>Signal</td><td>EAdi from a catheter in the oesophagus</td><td>Airway pressure at 100 ms of an occluded breath</td><td>Respiratory rate, tidal volume, end-tidal CO₂</td></tr>
+<tr><td>Main use</td><td>Synchrony, proportional assist</td><td>Estimate drive, detect over- or under-assist</td><td>Reduce time spent weaning</td></tr>
+<tr><td>Needs</td><td>Compatible ventilator and EAdi catheter</td><td>Spontaneous breathing effort</td><td>Compatible ventilator and capnography</td></tr>
+<tr><td>Main limit</td><td>Needs intact neural drive and phrenic pathway</td><td>Thresholds are study ranges, not validated targets</td><td>Benefit mainly in mixed or medical ICU populations</td></tr>
+</table></div>
+</section>
+
+<section id="nava">
+<h2><span class="num">2</span> NAVA: neurally adjusted ventilatory assist</h2>
+<p>A catheter with an electrode array, placed in the oesophagus at the level of the crural diaphragm, records the electrical activity of the diaphragm (EAdi). The ventilator triggers, sizes and cycles each breath from that signal. The pressure applied is proportional to the EAdi at each moment:</p>
+<div class="call info"><b>Airway pressure = NAVA level × EAdi + PEEP.</b> The NAVA level (cmH₂O per µV) is a gain. A higher level means the ventilator does more of the work for the same neural signal; a lower level leaves more work to the patient.</div>
+<div class="grid g2">
+  <div class="card teal"><h4>Why it can help</h4><ul><li>Trigger and cycle-off come from the neural signal, so delay and ineffective efforts are reduced.</li><li>Breath size and rate follow drive, so natural variability is kept.</li><li>The EAdi trace is a continuous drive monitor.</li><li>Rationale for less diaphragm disuse and for lower sedation needs; clinical proof of those outcomes is limited.</li></ul></div>
+  <div class="card orange"><h4>Limits and contraindications</h4><ul><li>No assist if neural drive is absent: deep sedation, neuromuscular blockade, brain injury with loss of drive, central apnoea.</li><li>No usable signal with phrenic nerve injury or diaphragm paralysis.</li><li>Catheter malposition, electrical interference and oesophageal pathology (for example surgery or varices) are practical problems.</li><li>A backup mode and apnoea settings must be set for loss of signal or drive.</li></ul></div>
+</div>
+<p><b>Indications often discussed:</b> acute hypoxaemic respiratory failure and ARDS, COPD with asynchrony, weaning, and non-invasive NAVA after extubation. In neonates and children it is used in respiratory distress syndrome, bronchopulmonary dysplasia, central hypoventilation and after congenital diaphragmatic hernia repair.</p>
+</section>
+
+<section id="navaset">
+<h2><span class="num">3</span> NAVA set-up and titration</h2>
+<div class="steps">
+  <div class="s"><b>1. Place the catheter</b>Insert the EAdi catheter, confirm position from the on-screen signals and check signal quality.</div>
+  <div class="s"><b>2. Choose a starting NAVA level</b>Often 0.5 to 1.0 cmH₂O/µV, or a level that gives a peak pressure similar to the previous pressure support. Confirm with local protocol.</div>
+  <div class="s"><b>3. Read the EAdi</b>A commonly used working range for the peak is about 5 to 15 µV. This is a practical teaching range, not a trial-proven target.</div>
+  <div class="s"><b>4. Adjust the level</b>Peak EAdi high (above about 15 µV) with distress or large effort: the patient is under-assisted, so raise the level. Peak EAdi very low (below about 5 µV) with large tidal volume or sedation: over-assist, so lower the level.</div>
+  <div class="s"><b>5. Monitor</b>EAdi peak and minimum, tidal volume, respiratory rate, peak pressure and comfort. Set backup ventilation and alarms.</div>
+</div>
+<div class="call pearl"><b>Weaning with NAVA:</b> reduce the NAVA level step by step and watch the EAdi. If the EAdi rises as support falls, the patient is taking over the work. Stop reducing when effort becomes too high.</div>
+</section>
+
+<section id="navaev">
+<h2><span class="num">4</span> NAVA: evidence</h2>
+<div class="trial"><span class="tag mixed">Mixed</span><div class="t">NAVA trials</div><div class="meta">Randomised trials in adults</div><div class="row"><b>Kacmarek 2020:</b> 306 patients intubated for 5 days or less who were expected to need ventilation for at least 72 hours and could breathe spontaneously. NAVA gave a median of 22 ventilator-free days at day 28 versus 18 with conventional ventilation (difference 4 days, 95% CI 0 to 8, p = 0.016). Hospital deaths: 25.5% with NAVA and 30.7% with control.<sup class="cite"><a href="#ref-1">[1]</a></sup> <b>Hadfield 2020:</b> feasibility trial of NAVA versus pressure support in 77 patients at risk of prolonged ventilation; ventilator-free days were exploratory (median 15.5 versus 0).<sup class="cite"><a href="#ref-2">[2]</a></sup> <b>Demoule 2016:</b> NAVA versus pressure support in early weaning did not increase ventilator-free days (median 21 versus 17, p = 0.12) or reduce stay or mortality.<sup class="cite"><a href="#ref-3">[3]</a></sup></div><div class="take">NAVA is physiologically attractive and can improve ventilator-free days against a conventional control, but trials against pressure support do not show a clear clinical advantage. It is a tool for synchrony problems, not a proven routine mode.</div></div>
+</section>
+
+<section id="p01">
+<h2><span class="num">5</span> P0.1: airway occlusion pressure</h2>
+<p>P0.1 is the negative airway pressure generated 100 ms after the start of an inspiratory effort against a briefly occluded airway. The occlusion happens so early that the patient cannot react to it, and flow has not yet changed lung volume, so P0.1 reflects the output of the respiratory centres. Most ICU ventilators measure it automatically during spontaneous breathing, and it is a non-invasive alternative to an oesophageal balloon.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+<div class="grid g2">
+  <div class="card teal"><h4>What it tells you</h4><ul><li>High value: strong drive from load, pain, anxiety, acidosis or too little assist.</li><li>Very low value: over-assist, over-sedation, weakness or lost drive.</li><li>Trend it on the same ventilator in the same mode, and read it with tidal volume and respiratory rate.</li></ul></div>
+  <div class="card orange"><h4>Limits</h4><ul><li>Needs spontaneous effort; there is no value in controlled ventilation with no trigger.</li><li>Respiratory muscle weakness and dynamic hyperinflation can make the pressure fall smaller than the drive, so a low P0.1 does not always mean low drive.</li><li>Leak (especially non-invasive ventilation) and device-to-device differences reduce accuracy.</li></ul></div>
+</div>
+<div class="call warn"><b>Correction to the source note:</b> the note calls P0.1 "effort-independent" and "unaffected by compliance and resistance". It measures drive and is useful because it does not need an oesophageal balloon, but it is influenced by muscle function and hyperinflation, and it is not a precise effort measure. The note also gives an exam threshold of above 6 cmH₂O in COPD and a target of 2 to 4 cmH₂O in weaning; these could not be matched to a validated source and are not used below.</div>
+</section>
+
+<section id="p01use">
+<h2><span class="num">6</span> P0.1: reference values and thresholds</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Situation</th><th>Value (cmH₂O)</th><th>Comment</th></tr>
+<tr><td>Healthy subjects at rest</td><td>About 0.5 to 1.5</td><td>Reference range<sup class="cite"><a href="#ref-5">[5]</a></sup></td></tr>
+<tr><td>Stable non-intubated COPD</td><td>About 2.5 to 5.0</td><td>Higher baseline drive<sup class="cite"><a href="#ref-5">[5]</a></sup></td></tr>
+<tr><td>High inspiratory effort during assisted ventilation</td><td>Above 3.5</td><td>Sensitivity 92% and specificity 89% in one study; 80% and 77% in a later multicentre analysis<sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td>Low inspiratory effort</td><td>1.0 or less</td><td>Sensitivity 100% and specificity 92% for low effort in the same analysis<sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td>Over-assistance</td><td>1.6 or less</td><td>Modest sensitivity (62%) and specificity (87%) in one study</td></tr>
+</table></div>
+<p>An optimal target range for drive and effort during assisted ventilation has not been established. The authors of the 2018 review suggested that values in patients who are successfully liberated from ventilation could serve as a reference.<sup class="cite"><a href="#ref-5">[5]</a></sup> For weaning prediction, results are mixed: in a 130-patient study P0.1 measured during a first pressure-support trial helped little in predicting extubation failure,<sup class="cite"><a href="#ref-6">[6]</a></sup> and the P0.1 to maximal inspiratory pressure ratio has been proposed as a combined index, with a value below 0.3 associated with success.<sup class="cite"><a href="#ref-7">[7]</a></sup></p>
+<div class="call pearl"><b>Bedside use:</b> use P0.1 as a trend and a flag. A rising value with distress means too much load or too little assist. A very low value in a sedated, over-assisted patient means room to lower support. It does not replace a spontaneous breathing trial or clinical assessment.</div>
+</section>
+
+<section id="smart">
+<h2><span class="num">7</span> SmartCare/PS: automated weaning</h2>
+<p>SmartCare/PS is a knowledge-based closed-loop system on selected Dräger ventilators. Every few minutes it reads respiratory rate, tidal volume and end-tidal CO₂, classifies the patient's ventilatory state, and moves the pressure support up or down to keep them inside a "zone of respiratory comfort".</p>
+<div class="grid g2">
+  <div class="card teal"><h4>Comfort zone (trial definitions)</h4><ul><li>Respiratory rate: 15 to 30 breaths/min in the first feasibility work and 12 to 30 in the 2008 trial.</li><li>Tidal volume above 300 mL (above 250 mL if body weight is under 55 kg).</li><li>End-tidal CO₂ below 55 mmHg, or below 65 mmHg in patients with documented CO₂ retention (COPD setting).<sup class="cite"><a href="#ref-8">[8]</a></sup></li><li>The zone is set by the clinician; read the manufacturer's current settings.</li></ul></div>
+  <div class="card blue"><h4>How it proceeds</h4><ol><li>Stabilise: raise or lower pressure support to bring the patient into the zone.</li><li>Reduce: lower support step by step while the patient stays in the zone.</li><li>Test: at minimal support it runs an automatic spontaneous breathing trial and, if the patient passes, signals that separation can be considered.</li><li>The clinician decides on extubation.</li></ol></div>
+</div>
+<div class="call warn"><b>Correction to the source note:</b> the note describes four classes ("optimal, suboptimal, critical, apnoea") and "8 ventilation states" with timings and pressure steps. The classification and numbers could not be matched to the manufacturer's documentation or the trials and have been left out. Use the device manual for the diagnoses and alarm logic.</div>
+<p><b>Suitable:</b> intubated patients on spontaneous modes, particularly in mixed or medical ICUs. <b>Not suitable or needs caution:</b> apnoea or neuromuscular blockade, haemodynamic instability, raised intracranial pressure, severe neurological impairment, and some surgical or post-cardiac-surgery populations, where benefit has not been shown.</p>
+</section>
+
+<section id="smartev">
+<h2><span class="num">8</span> SmartCare: evidence</h2>
+<div class="trial"><span class="tag mixed">Mixed</span><div class="t">Automated versus non-automated weaning</div><div class="meta">Cochrane review and meta-analysis</div><div class="row">In 16 trials reporting weaning duration, automated closed-loop systems cut the geometric mean weaning duration by 30% (95% CI 13% to 45%), with substantial heterogeneity. Total ventilation duration fell by 10% (95% CI 3% to 16%) and ICU stay by 8% (95% CI 0% to 15%). There was no strong evidence of an effect on mortality, hospital stay, reintubation, self-extubation or non-invasive ventilation after extubation. Weaning time fell in mixed or medical ICU populations (42%, 95% CI 10% to 63%) and with SmartCare/PS (28%, 95% CI 7% to 49%), but not in surgical populations or with other systems.<sup class="cite"><a href="#ref-9">[9]</a></sup></div><div class="take">The gain is faster weaning in selected populations, not survival. Strict protocolised weaning by an experienced team gives similar results.</div></div>
+<div class="call warn"><b>Correction to the source note:</b> the note quotes "21 trials, 1676 patients", a 2.68-day reduction in weaning and a 5.7-day reduction in ICU stay, and a trial attributed to "Burns 2008". Those figures could not be matched to a source. The pooled figures above come from the review itself.</div>
+</section>
+
+<section id="pit">
+<h2><span class="num">9</span> Pitfalls</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Tool</th><th>Pitfall</th><th>Response</th></tr>
+<tr><td>NAVA</td><td>Poor signal or catheter slipped; no signal reaching the ventilator</td><td>Check catheter position and signal; the ventilator switches to backup, so set it appropriately</td></tr>
+<tr><td>NAVA</td><td>Assuming low EAdi is always good</td><td>Low EAdi can mean over-assist or sedation; match to tidal volume, rate and comfort</td></tr>
+<tr><td>P0.1</td><td>Using one threshold to decide extubation</td><td>Combine with rapid shallow breathing, gas exchange, secretions, mental state and a spontaneous breathing trial</td></tr>
+<tr><td>P0.1</td><td>Weak muscles or hyperinflation lower the pressure change</td><td>Read with the clinical picture; consider other drive or effort measures</td></tr>
+<tr><td>SmartCare</td><td>Treating it as autopilot</td><td>It does not replace a daily screening, a spontaneous breathing trial or ward-round review</td></tr>
+<tr><td>SmartCare</td><td>Using it in unsuitable populations</td><td>Check the exclusions: instability, raised intracranial pressure, neuromuscular blockade</td></tr>
+</table></div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>NAVA: pressure = NAVA level × EAdi + PEEP. The level is a gain; the patient sets timing and depth.</li>
+<li>NAVA needs neural drive and a working phrenic pathway. No drive, no assist.</li>
+<li>Against pressure support, NAVA trials do not show clear gains in ventilator-free days.</li>
+<li>P0.1 estimates respiratory drive without an oesophageal balloon. Above 3.5 cmH₂O suggests high effort; 1.0 or less suggests low effort; healthy range is about 0.5 to 1.5.</li>
+<li>P0.1 is not a stand-alone extubation test.</li>
+<li>SmartCare shortens weaning in mixed or medical ICUs, not in surgical populations, and has no clear effect on mortality or reintubation.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Trial and review summaries retrieved 2026-12-08. Thresholds from studies are study ranges, not guideline cut-offs. Titration ranges for NAVA are practical teaching ranges. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://link.springer.com/content/pdf/10.1007/s00134-020-06181-5.pdf" target="_blank" rel="noopener noreferrer">Neurally adjusted ventilatory assist in acute respiratory failure: a randomized controlled trial, Intensive Care Med 2020</a></li>
+<li id="ref-2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7224141" target="_blank" rel="noopener noreferrer">Neurally adjusted ventilatory assist versus pressure support ventilation: randomized feasibility trial, Crit Care 2020</a></li>
+<li id="ref-3"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4798043/" target="_blank" rel="noopener noreferrer">Comparison of NAVA and pressure support during the early phase of weaning from mechanical ventilation: randomised controlled study, Crit Care 2016</a></li>
+<li id="ref-4"><a href="https://pubmed.ncbi.nlm.nih.gov/32097569/" target="_blank" rel="noopener noreferrer">Airway occlusion pressure as an estimate of respiratory drive and inspiratory effort during assisted ventilation, Am J Respir Crit Care Med 2020</a></li>
+<li id="ref-5"><a href="https://link.springer.com/doi/10.1007/s00134-018-5045-8" target="_blank" rel="noopener noreferrer">Importance of monitoring respiratory drive during mechanical ventilation, Intensive Care Med 2018</a></li>
+<li id="ref-6"><a href="https://link.springer.com/article/10.1007/s00134-003-2070-y" target="_blank" rel="noopener noreferrer">P0.1 and prediction of extubation failure after a first pressure-support trial (130 patients), Intensive Care Med 2003</a></li>
+<li id="ref-7"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7560807/table/tbl2" target="_blank" rel="noopener noreferrer">Indices used to predict success for weaning and ventilator discontinuation (table)</a></li>
+<li id="ref-8"><a href="https://www.draeger.com/Content/Documents/Content/smartcare-ps-po-5382-en.pdf" target="_blank" rel="noopener noreferrer">SmartCare/PS product information, Dräger</a></li>
+<li id="ref-9"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4344786" target="_blank" rel="noopener noreferrer">Automated versus non-automated weaning for reducing the duration of mechanical ventilation for critically ill adults and children: Cochrane systematic review and meta-analysis, Crit Care 2015</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What does NAVA use to control the ventilator?</summary><div class="a">The electrical activity of the diaphragm (EAdi) from an oesophageal catheter.</div></details>
+<details class="fc"><summary>NAVA pressure equation?</summary><div class="a">Airway pressure = NAVA level × EAdi + PEEP.</div></details>
+<details class="fc"><summary>What does a higher NAVA level do?</summary><div class="a">More ventilator work for the same neural signal; less patient work.</div></details>
+<details class="fc"><summary>Commonly used peak EAdi working range?</summary><div class="a">About 5 to 15 µV (teaching range).</div></details>
+<details class="fc"><summary>EAdi persistently high with distress?</summary><div class="a">Under-assist: raise the NAVA level.</div></details>
+<details class="fc"><summary>EAdi very low with large tidal volume?</summary><div class="a">Over-assist or sedation: lower the NAVA level.</div></details>
+<details class="fc"><summary>When does NAVA fail to assist?</summary><div class="a">When neural drive is absent or the phrenic nerve or diaphragm is not working.</div></details>
+<details class="fc"><summary>Key trial showing NAVA benefit?</summary><div class="a">Kacmarek 2020: ventilator-free days 22 versus 18 at day 28 against conventional ventilation (p = 0.016).</div></details>
+<details class="fc"><summary>NAVA versus pressure support in early weaning (Demoule)?</summary><div class="a">No significant gain in ventilator-free days (21 versus 17, p = 0.12).</div></details>
+<details class="fc"><summary>Definition of P0.1?</summary><div class="a">Negative airway pressure 100 ms after the start of an inspiratory effort against an occluded airway.</div></details>
+<details class="fc"><summary>What does P0.1 estimate?</summary><div class="a">Respiratory drive, without an oesophageal balloon.</div></details>
+<details class="fc"><summary>P0.1 in healthy subjects?</summary><div class="a">About 0.5 to 1.5 cmH₂O.</div></details>
+<details class="fc"><summary>P0.1 above which suggests high inspiratory effort?</summary><div class="a">Above 3.5 cmH₂O.</div></details>
+<details class="fc"><summary>P0.1 value suggesting low effort?</summary><div class="a">1.0 cmH₂O or less.</div></details>
+<details class="fc"><summary>P0.1 value suggested for over-assistance in one study?</summary><div class="a">1.6 cmH₂O or less (modest sensitivity).</div></details>
+<details class="fc"><summary>Why is P0.1 not "effort-independent"?</summary><div class="a">Muscle weakness and hyperinflation change the pressure fall, so it is an estimate of drive, not an exact effort measure.</div></details>
+<details class="fc"><summary>Can P0.1 alone predict extubation failure?</summary><div class="a">No; its predictive value is mixed, so combine it with other indices and a trial.</div></details>
+<details class="fc"><summary>P0.1 to maximal inspiratory pressure ratio proposed for success?</summary><div class="a">Below 0.3.</div></details>
+<details class="fc"><summary>What does SmartCare/PS adjust?</summary><div class="a">Pressure support, to keep the patient in a respiratory comfort zone.</div></details>
+<details class="fc"><summary>Three signals SmartCare monitors?</summary><div class="a">Respiratory rate, tidal volume and end-tidal CO₂.</div></details>
+<details class="fc"><summary>End-tidal CO₂ limit in the comfort zone?</summary><div class="a">Below 55 mmHg; below 65 mmHg with documented CO₂ retention.</div></details>
+<details class="fc"><summary>Tidal volume limit in the comfort zone?</summary><div class="a">Above 300 mL, or above 250 mL if body weight is under 55 kg.</div></details>
+<details class="fc"><summary>Last step of the SmartCare sequence?</summary><div class="a">An automatic spontaneous breathing trial at minimal support; the clinician then decides on extubation.</div></details>
+<details class="fc"><summary>Pooled effect of automated weaning on weaning duration?</summary><div class="a">30% shorter (95% CI 13% to 45%), with high heterogeneity.</div></details>
+<details class="fc"><summary>Effect of automated weaning on total ventilation and ICU stay?</summary><div class="a">About 10% and 8% shorter, respectively.</div></details>
+<details class="fc"><summary>Where does SmartCare not shorten weaning?</summary><div class="a">In surgical populations and with other systems in the review.</div></details>
+<details class="fc"><summary>Does SmartCare reduce mortality or reintubation?</summary><div class="a">No clear effect on either.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: trials, reviews and manufacturer information. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
