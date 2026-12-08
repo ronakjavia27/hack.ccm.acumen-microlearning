@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VV ECMO Troubleshooting</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🔧 VV ECMO Troubleshooting</h1>
+  <p>Patient · circuit · cannula · hypoxaemia, recirculation, low flow, oxygenator failure, emergencies</p>
+  <div class="chips"><span>Systematic approach</span><span>Hypoxaemia</span><span>Recirculation</span><span>Low flow</span><span>Oxygenator</span><span>Emergencies</span><span>Weaning</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Approach</a><a href="#hypox">2 Hypoxaemia</a><a href="#recirc">3 Recirculation</a><a href="#flow">4 Low flow</a><a href="#oxy">5 Oxygenator</a><a href="#sepsis">6 Sepsis and bleeding</a><a href="#rv">7 RV and ventilator</a><a href="#emerg">8 Emergencies</a><a href="#wean">9 Weaning</a><a href="#monitor">10 Monitoring</a><a href="#pearls">11 Pearls</a><a href="#sources">12 Sources</a><a href="#recall">13 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Systematic approach: patient, circuit, cannula</h2>
+<div class="call pearl"><b>In 30 seconds:</b> When a VV ECMO patient deteriorates, assess three things in order. <b>Patient:</b> saturation, haemodynamics, mental state, ventilator settings, sepsis, bleeding, new lung pathology. <b>Circuit:</b> flow, pump speed, pre-pump (drainage), pre- and post-oxygenator pressures, oxygenator appearance and blood gases, sweep gas and FdO₂. <b>Cannulae:</b> position on imaging, kinking, compression, distance between drainage and return ports. The usual causes of hypoxaemia are recirculation, low ECMO flow relative to cardiac output, a failing oxygenator and a low mixed-venous saturation. VV ECMO gives gas exchange only, so cardiac arrest needs CPR.</div>
+<p>Use this page with the ECMO centre's own protocols: pressure limits, flow ranges and anticoagulation targets differ between circuits, pumps and units. Where numbers are shown they are commonly used values, so confirm with local protocol.</p>
+</section>
+
+<section id="hypox">
+<h2><span class="num">2</span> Hypoxaemia on VV ECMO</h2>
+<p>Systemic saturation on VV ECMO is usually accepted at a lower level than on the ventilator alone. A target of about 80 to 85% at rest settings is cited from ELSO guidance, provided cardiac output and haemoglobin are adequate.<sup class="cite"><a href="#ref-1">[1]</a></sup> Act when saturation falls below the agreed goal or oxygen delivery is clearly inadequate (lactate rising, low venous saturation).</p>
+<div class="tw"><table class="wrap">
+<tr><th>Cause</th><th>Mechanism</th><th>Clues</th></tr>
+<tr><td>Recirculation</td><td>Oxygenated return blood is drawn back into the drainage cannula and does not reach the systemic circulation</td><td>High pre-oxygenator saturation; both lines bright red; saturation falls as flow rises; cannula tips close together</td></tr>
+<tr><td>Low ECMO flow relative to cardiac output</td><td>Too much venous blood bypasses the circuit</td><td>High cardiac output (fever, sepsis, agitation, pain); low venous saturation</td></tr>
+<tr><td>Oxygenator dysfunction</td><td>Thrombus, plasma leak or membrane failure</td><td>Rising pressure drop across the membrane, low post-oxygenator PaO₂ on 100% FdO₂, visible clot</td></tr>
+<tr><td>Low venous saturation</td><td>Anaemia, high oxygen consumption (fever, shivering, seizure), low cardiac output</td><td>Low SvO₂, high lactate</td></tr>
+<tr><td>Gas or ventilator failure</td><td>Sweep gas off, disconnected, kinked line, ventilator in standby</td><td>Check connections, FdO₂ and sweep</td></tr>
+<tr><td>Native lung deterioration</td><td>New consolidation, pneumothorax, secretions, falling compliance</td><td>Chest film or ultrasound, rising plateau pressure</td></tr>
+</table></div>
+<div class="algo">
+  <div class="row"><div class="a"><b>1 · Basics</b>Sweep on and connected, FdO₂ set to 1.0, ventilator running, no kinks.</div><div class="arr">→</div><div class="b"><b>Next</b>Oxygenator check.</div></div>
+  <div class="row"><div class="a"><b>2 · Oxygenator</b>Pressure drop trend, colour change, post-oxygenator gas on FdO₂ 1.0, visible clot.</div><div class="arr">→</div><div class="b"><b>If failing</b>Prepare a circuit or oxygenator change.</div></div>
+  <div class="row"><div class="a"><b>3 · Recirculation</b>Pre-oxygenator saturation, line colour, effect of flow change, cannula position on imaging.</div><div class="arr">→</div><div class="b"><b>Fix</b>Reduce speed, reposition, add drainage.</div></div>
+  <div class="row"><div class="a"><b>4 · Flow versus cardiac output</b>Venous saturation, fever, agitation.</div><div class="arr">→</div><div class="b"><b>Fix</b>Raise flow, treat the cause of high output.</div></div>
+  <div class="row"><div class="a"><b>5 · Oxygen content and consumption</b>Haemoglobin, shivering, sedation, temperature.</div><div class="arr">→</div><div class="b"><b>Fix</b>Transfuse if low, cool, sedate, paralyse if needed.</div></div>
+  <div class="row"><div class="a"><b>6 · Native lung</b>Chest film or ultrasound, ventilator mechanics.</div><div class="arr">→</div><div class="b"><b>Fix</b>Treat pneumothorax and secretions; adjust PEEP; consider proning.</div></div>
+</div>
+</section>
+
+<section id="recirc">
+<h2><span class="num">3</span> Recirculation in detail</h2>
+<p>Recirculation is the return of post-oxygenator blood to the drainage side. Its size depends on cannula position, pump flow and cardiac output.<sup class="cite"><a href="#ref-2">[2]</a></sup> Suspect it when oxygen delivery is inadequate, and especially when systemic saturation paradoxically falls as VV ECMO flow is raised.<sup class="cite"><a href="#ref-1">[1]</a></sup> Quantify it from saturations: recirculation fraction = (pre-oxygenator saturation − mixed venous saturation) ÷ (post-oxygenator saturation − mixed venous saturation).</p>
+<div class="grid g2">
+  <div class="card orange"><h4>Clues</h4><ul><li>Rising pre-oxygenator ("venous") saturation with falling systemic saturation.</li><li>Drainage and return blood both bright red.</li><li>Little or no gradient between systemic and pre-oxygenator saturation.</li><li>Saturation improves when flow is turned down (diagnostic test).</li><li>Cannula tips close together on imaging.</li></ul></div>
+  <div class="card teal"><h4>Fixes</h4><ul><li>Lower pump speed.</li><li>Reposition cannulae on imaging: separate drainage and return ports as far as the circuit allows; for dual-lumen cannulae, direct the return jet to the tricuspid valve.</li><li>Add a second drainage cannula to reach the target flow at lower speed.</li><li>Treat high cardiac output (a larger share of output through the circuit reduces the effect of recirculation).</li></ul></div>
+</div>
+</section>
+
+<section id="flow">
+<h2><span class="num">4</span> Low circuit flow and return problems</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Cause</th><th>Clues</th><th>Action</th></tr>
+<tr><td>Hypovolaemia or low preload</td><td>Very negative pre-pump pressure, line "chatter", low central venous pressure, flow improves with a leg raise</td><td>Reduce pump speed until chatter stops; fluid bolus if responsive</td></tr>
+<tr><td>Cannula malposition (for example tip in a hepatic vein, against the wall)</td><td>Sudden fall after movement; imaging shows position</td><td>Reposition under echo or fluoroscopy</td></tr>
+<tr><td>Kink, external compression or clot in the line or cannula</td><td>Visible kink, high pressures, chatter</td><td>Release the kink, inspect, replace if clotted</td></tr>
+<tr><td>Excessive pump speed</td><td>Vessel collapses around the drainage port, chatter, falling flow at higher speed</td><td>Lower speed (flow can rise)</td></tr>
+<tr><td>Abdominal compartment syndrome, tamponade, tension pneumothorax</td><td>Tense abdomen, high bladder pressure, hypotension, high central pressure</td><td>Measure bladder pressure, echo, ultrasound; treat the cause</td></tr>
+<tr><td>Return obstruction</td><td>High return pressure with normal membrane pressure drop</td><td>Check return line and cannula for kink, thrombus, position; upsize or add a return cannula</td></tr>
+</table></div>
+<p>A pre-pump pressure more negative than about −100 mmHg is commonly used as the sign of inadequate drainage; local limits vary. If flow stays inadequate despite optimisation, add a drainage cannula or change to a bicaval dual-lumen cannula under imaging guidance.</p>
+</section>
+
+<section id="oxy">
+<h2><span class="num">5</span> Oxygenator (membrane lung) dysfunction</h2>
+<ul>
+<li><b>Signs:</b> rising pressure drop across the membrane, falling post-oxygenator PaO₂ on FdO₂ 1.0 at adequate sweep, falling CO₂ clearance, visible clots or fibrin, blood in the gas exhaust (plasma leakage, an emergency).</li>
+<li><b>Look at trends</b> against the manufacturer's limits and the unit's own thresholds, not one reading.</li>
+<li><b>Response:</b> a brief high-sweep flush can clear condensation (not clots). Adjust anticoagulation if thrombosis is increasing, and replace the oxygenator or circuit for plasma leak, large clot, severe pressure rise or failing gas transfer.</li>
+</ul>
+</section>
+
+<section id="sepsis">
+<h2><span class="num">6</span> Sepsis, anticoagulation and bleeding</h2>
+<div class="grid g2">
+  <div class="card red"><h4>Sepsis</h4><ul><li>Fever may be absent because the circuit controls temperature. Look for rising vasopressor and fluid needs, worsening oxygenation, rising lactate and new organ dysfunction.</li><li>Common sources: ventilator pneumonia, line and cannula infections, urinary tract.</li><li>Cultures from line and periphery, early broad-spectrum antibiotics, source control. Sepsis raises cardiac output and oxygen consumption, which worsens hypoxaemia on ECMO.</li></ul></div>
+  <div class="card blue"><h4>Anticoagulation and bleeding</h4><ul><li>Target set by the unit: an anti-Xa range (0.3 to 0.7 IU/mL is commonly used) or aPTT target; EOLIA used a lower-intensity strategy. Track platelets, fibrinogen, haemolysis markers and, where used, viscoelastic tests.</li><li>Major bleeding: pause or reduce heparin, correct platelets and fibrinogen to the unit's thresholds, consider antifibrinolytics, keep flow adequate to avoid circuit thrombosis.</li><li>Suspected heparin-induced thrombocytopenia: switch to a direct thrombin inhibitor.</li></ul></div>
+</div>
+</section>
+
+<section id="rv">
+<h2><span class="num">7</span> Right ventricle and ventilator management</h2>
+<div class="grid g2">
+  <div class="card orange"><h4>Right ventricular dysfunction</h4><ul><li>Hypoxaemia, hypercapnia and acidosis raise pulmonary vascular resistance. VV ECMO corrects gas exchange but the RV can still fail.</li><li>Echo: dilated RV, septal flattening, reduced TAPSE. Raised central venous pressure, low output, lactate rise.</li><li>Optimise gas exchange and acid-base, consider inhaled pulmonary vasodilators, inotropes, diuresis; if severe, add an arterial return (VAV) or convert to VA ECMO.</li></ul></div>
+  <div class="card teal"><h4>Lung rest settings</h4><ul><li>Low tidal volume, low driving and plateau pressures, enough PEEP to keep lung open, low respiratory rate, modest FiO₂.</li><li>CO₂ is cleared mainly by sweep gas; titrate to PaCO₂ and pH.</li><li>Avoid abrupt large falls in PaCO₂ in chronically hypercapnic patients.</li><li>Lowering CO₂ can reduce respiratory drive and sedation needs.</li></ul></div>
+</div>
+</section>
+
+<section id="emerg">
+<h2><span class="num">8</span> Emergencies</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Event</th><th>Immediate actions</th></tr>
+<tr><td>Cardiac arrest on VV ECMO</td><td>VV ECMO does not support circulation. Start CPR and advanced life support, raise ventilator FiO₂, keep ECMO running for oxygenation, and consider conversion to VA ECMO if the arrest persists</td></tr>
+<tr><td>Pump or drive failure</td><td>Use the hand crank if available, clamp lines per protocol to avoid air entry and blood loss, call perfusion, prepare a circuit exchange</td></tr>
+<tr><td>Air in the circuit</td><td>Clamp lines, stop the pump, tilt the patient head down, aspirate air where possible, call for help</td></tr>
+<tr><td>Circuit clotting</td><td>Watch pressure and flow trends, prepare an exchange; temporise with the ventilator</td></tr>
+<tr><td>Accidental decannulation</td><td>Clamp, apply direct pressure, call surgical and perfusion help, prepare re-cannulation, ventilate fully meanwhile</td></tr>
+</table></div>
+</section>
+
+<section id="wean">
+<h2><span class="num">9</span> Weaning from VV ECMO</h2>
+<div class="steps">
+  <div class="s"><b>Readiness</b>The lung disease is improving (clinical picture, chest imaging, compliance); the ventilator can supply acceptable gas exchange at safe pressures and low FiO₂.</div>
+  <div class="s"><b>Trial</b>Reduce sweep gas stepwise (to a minimal level or off), with the flow and FdO₂ reduced as the unit protocol dictates, while the ventilator supports the patient. Monitor saturation, gases, work of breathing and haemodynamics for the set period.</div>
+  <div class="s"><b>Decide</b>If the patient stays stable, decannulate. A tracheostomy can be done on ECMO if planned.</div>
+</div>
+<div class="call warn"><b>Correction to the source note:</b> the note gives readiness thresholds (for example FiO₂ 60% or less, plateau 28 or less, rate 28 or less, flow 2 L/min, sweep below 1 L/min for 4 to 12 hours) and detailed targets for pressures, ΔP, aPTT and transfusion. Those are local conventions that could not be matched to a published source; use your unit's protocol.</div>
+</section>
+
+<section id="monitor">
+<h2><span class="num">10</span> Monitoring parameters</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Parameter</th><th>Why it matters</th><th>Concern</th></tr>
+<tr><td>Systemic SpO₂</td><td>Overall oxygenation</td><td>Below the agreed goal (often about 80 to 85% on rest settings)</td></tr>
+<tr><td>Mixed venous or pre-oxygenator saturation</td><td>Oxygen supply and demand, recirculation</td><td>Low: poor delivery. Rising while SpO₂ falls: recirculation</td></tr>
+<tr><td>Flow and its share of cardiac output</td><td>Oxygen delivery through the circuit</td><td>Low share of cardiac output means worse systemic oxygenation</td></tr>
+<tr><td>Pre-pump pressure</td><td>Adequacy of drainage</td><td>Very negative: hypovolaemia, malposition, excess speed</td></tr>
+<tr><td>Return pressure</td><td>Return limb patency</td><td>Rising: kink, thrombus, cannula problem</td></tr>
+<tr><td>Pressure drop across the membrane</td><td>Oxygenator thrombosis</td><td>Rising trend</td></tr>
+<tr><td>Post-oxygenator PaO₂ on FdO₂ 1.0</td><td>Membrane gas transfer</td><td>Falling trend</td></tr>
+<tr><td>Anticoagulation, platelets, fibrinogen, haemolysis markers</td><td>Thrombosis versus bleeding</td><td>Out of unit range</td></tr>
+</table></div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">11</span> Pearls</h2>
+<ul>
+<li>Hypoxaemia: think recirculation first, then low flow to cardiac output ratio, then the oxygenator, then the native lung.</li>
+<li>Line chatter with low flow: lower the speed first, then give fluid, then check cannula position.</li>
+<li>Rising pre-oxygenator saturation with falling systemic saturation is classic recirculation.</li>
+<li>Fever can be masked by the circuit; look for haemodynamic and oxygenation changes.</li>
+<li>VV ECMO does not support the circulation: CPR in arrest, consider VA conversion.</li>
+<li>Avoid rapid correction of chronic hypercapnia.</li>
+<li>Judge oxygenator health from trends, not a single value.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">12</span> Sources</h2>
+<p class="small">ELSO guidance and reviews, retrieved 2026-12-08. Pressure limits, flow ranges and anticoagulation targets are common practice values that differ by circuit and unit. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://www.elso.org/Portals/0/files/pdf/Management_of_Adult_Patients_Supported_with.1.pdf" target="_blank" rel="noopener noreferrer">ELSO guidelines: management of adult patients supported with VV ECMO for respiratory failure, ASAIO J 2021</a></li>
+<li id="ref-2"><a href="https://www.elso.org/Portals/0/Files/ELSO_Recirculation_guideline_May2015.pdf" target="_blank" rel="noopener noreferrer">ELSO guideline: recirculation in VV ECMO, 2015</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">13</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Three layers of the troubleshooting approach?</summary><div class="a">Patient, circuit and cannulae.</div></details>
+<details class="fc"><summary>Commonest causes of hypoxaemia on VV ECMO?</summary><div class="a">Recirculation, low ECMO flow relative to cardiac output, oxygenator failure and low venous saturation.</div></details>
+<details class="fc"><summary>What is recirculation?</summary><div class="a">Oxygenated return blood drawn back into the drainage cannula without reaching the systemic circulation.</div></details>
+<details class="fc"><summary>What determines the amount of recirculation?</summary><div class="a">Cannula position, pump flow and cardiac output.</div></details>
+<details class="fc"><summary>Paradoxical sign of recirculation?</summary><div class="a">Systemic saturation falls as ECMO flow is increased.</div></details>
+<details class="fc"><summary>Recirculation fraction formula?</summary><div class="a">(Pre-oxygenator saturation − mixed venous saturation) ÷ (post-oxygenator saturation − mixed venous saturation).</div></details>
+<details class="fc"><summary>Visual clue of recirculation?</summary><div class="a">Both drainage and return blood are bright red.</div></details>
+<details class="fc"><summary>First fix for recirculation?</summary><div class="a">Lower pump speed, then reposition cannulae or add a drainage cannula.</div></details>
+<details class="fc"><summary>Fix for low ECMO flow relative to a high cardiac output?</summary><div class="a">Raise flow and treat fever, agitation, pain and sepsis.</div></details>
+<details class="fc"><summary>Systemic saturation target cited from ELSO on rest settings?</summary><div class="a">About 80 to 85%, with adequate cardiac output and haemoglobin.</div></details>
+<details class="fc"><summary>Chatter in the drainage line means?</summary><div class="a">Vessel collapse around the drainage port: reduce speed, then fluid, then check position.</div></details>
+<details class="fc"><summary>Why can lowering pump speed raise flow?</summary><div class="a">It relieves suction on the vessel around the drainage port.</div></details>
+<details class="fc"><summary>Commonly used drainage pressure concern?</summary><div class="a">Pre-pump pressure more negative than about −100 mmHg.</div></details>
+<details class="fc"><summary>High return pressure with normal membrane drop suggests?</summary><div class="a">Return obstruction: kink, thrombus or cannula problem.</div></details>
+<details class="fc"><summary>Signs of oxygenator failure?</summary><div class="a">Rising membrane pressure drop, falling post-oxygenator PaO₂ on FdO₂ 1.0, falling CO₂ clearance, clots, plasma leak.</div></details>
+<details class="fc"><summary>Emergency sign at the oxygenator?</summary><div class="a">Blood or plasma in the gas exhaust (plasma leakage).</div></details>
+<details class="fc"><summary>Does a high sweep flush fix clots?</summary><div class="a">No; it only clears condensation.</div></details>
+<details class="fc"><summary>Why might sepsis be missed on ECMO?</summary><div class="a">The circuit controls temperature so fever may be absent.</div></details>
+<details class="fc"><summary>Anti-Xa range commonly used for ECMO anticoagulation?</summary><div class="a">0.3 to 0.7 IU/mL, subject to local protocol.</div></details>
+<details class="fc"><summary>Anticoagulant if heparin-induced thrombocytopenia is suspected?</summary><div class="a">A direct thrombin inhibitor such as bivalirudin or argatroban.</div></details>
+<details class="fc"><summary>Management of RV failure on VV ECMO?</summary><div class="a">Optimise gas exchange, inhaled vasodilators, inotropes, diuresis; consider VAV or VA ECMO if severe.</div></details>
+<details class="fc"><summary>Main CO₂ control on ECMO?</summary><div class="a">Sweep gas flow, titrated to PaCO₂ and pH.</div></details>
+<details class="fc"><summary>Risk of rapid PaCO₂ correction in chronic hypercapnia?</summary><div class="a">Neurological injury such as cerebral oedema or seizures.</div></details>
+<details class="fc"><summary>Cardiac arrest on VV ECMO?</summary><div class="a">VV ECMO gives no circulatory support: start CPR and consider converting to VA ECMO.</div></details>
+<details class="fc"><summary>Air in the circuit?</summary><div class="a">Clamp lines, stop the pump, tilt head down and aspirate air if possible.</div></details>
+<details class="fc"><summary>Accidental decannulation?</summary><div class="a">Clamp, direct pressure, call help and prepare for re-cannulation.</div></details>
+<details class="fc"><summary>Basic weaning trial?</summary><div class="a">Reduce sweep gas stepwise (to minimal or off) with ventilator support and monitor; decannulate if stable.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: ELSO guidelines and reviews. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
