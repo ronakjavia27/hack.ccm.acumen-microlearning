@@ -18,6 +18,18 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the sepsis batch; consolidation plan
+- **Type:** data | docs
+- **Features:** P-13, P-14, X-13
+- **Summary:** 31 sepsis trials checked against PubMed abstracts (`check: pubmed`, PMID stored; total now 52 pubmed, 89 reviewed, 185 source). Corrections: ANDROMEDA-SHOCK-2 usual-care wins, CLOVERS percentage, CLASSIC effect shown as the abstract's adjusted absolute difference, LOVIT control denominators (434) and result changed to harm, VICTAS ICU-mortality CI (signs reversed), CITRIS-ALI numbers and n=167 filled in, BICAR-ICU p-value, SSSP-2 / 6S / FEAST result changed to harm. JONES 2017 and BESSON 1995 could not be matched in PubMed and stay at `source`. New `docs/TRIALS_MERGE_PLAN.md` proposes how to retire the ESBICM and condensed stores (awaiting approval).
+- **Files:** `trials_curation/30_pubmed_sepsis.json`, `output_files/trials/` (31 records, index, report), `docs/TRIALS_MERGE_PLAN.md`
+- **Dependencies checked:** converter patch semantics (`provenance`, `verdict`, `outcomes`, `design`); result-label and plot derivation reran from the new values; no change to routes, flags or UI code.
+- **Verification:** converter run (31 files written), spot check of patched outcomes, plot values recomputed, index counts.
+- **Docs updated:** this entry; `docs/TRIALS_MERGE_PLAN.md`
+- **Follow-ups:** PubMed-check the remaining 185; decisions listed in the plan.
+
+---
+
 ## 2026-12-08 — Credits removed from the About dialog
 - **Type:** fix | content
 - **Features:** P-04 (bootstrap), account menu "About"

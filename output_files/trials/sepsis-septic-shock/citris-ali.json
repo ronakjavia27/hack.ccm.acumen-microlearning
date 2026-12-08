@@ -45,7 +45,7 @@
       "double-blind",
       "placebo-controlled"
     ],
-    "n": 166,
+    "n": 167,
     "evidence_level": "",
     "setting": "",
     "follow_up": ""
@@ -88,20 +88,23 @@
   },
   "outcomes": [
     {
-      "name": "organ dysfunction scores and biomarkers of inflammation",
+      "name": "Change in modified SOFA score to 96 h (primary), with CRP and thrombomodulin at 168 h",
       "role": "primary",
       "a": {
-        "text": ""
+        "text": "ΔSOFA 3.0 (9.8→6.8)"
       },
       "b": {
-        "text": ""
+        "text": "ΔSOFA 3.5 (10.3→6.8)"
       },
       "effect": {
-        "measure": "",
-        "value": null,
-        "ci": null,
+        "measure": "MD",
+        "value": -0.1,
+        "ci": [
+          -1.23,
+          1.03
+        ],
         "p": "0.86",
-        "text": ""
+        "text": "ΔSOFA difference −0.10 (−1.23 to 1.03); CRP +7.94 µg/mL (−8.2 to 24.11), P=0.33; thrombomodulin +0.69 ng/mL (−2.8 to 4.2), P=0.70"
       },
       "note": "",
       "plot": null
@@ -200,8 +203,8 @@
       }
     ],
     "curated": true,
-    "check": "source",
-    "pmid": "",
-    "note": ""
+    "check": "pubmed",
+    "pmid": "31573637",
+    "note": "Numbers taken from the PubMed abstract; the source summary listed no values for the primary outcome."
   }
 }
