@@ -18,6 +18,17 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-08 — Trials: PubMed check of the ARDS & Mechanical Ventilation batch
+- **Type:** data
+- **Features:** P-13, P-14, X-13
+- **Summary:** 27 trials checked against PubMed abstracts (`check: pubmed`, PMID stored). Corrections: ACTiVE ventilator-free-day IQRs, PILOT intermediate-arm n and higher-target median, FACTT and ALVEOLI risk-difference sign/CI, OSCAR unverifiable ICU-mortality CI removed, ART and OSCILLATE re-labelled harm (mortality increased), PROMIZING p-value added.
+- **Files:** `trials_curation/31_pubmed_ards.json`, `output_files/trials/`
+- **Dependencies checked:** same as the sepsis batch (converter patch semantics only; no code change).
+- **Verification:** converter run, spot check of patched outcomes, second run writes 0 files.
+- **Docs updated:** this entry.
+
+---
+
 ## 2026-12-08 — Trials: PubMed check of the sepsis batch; consolidation plan
 - **Type:** data | docs
 - **Features:** P-13, P-14, X-13
