@@ -1,0 +1,408 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "ardsnet-arma",
+  "acronym": "ARMA",
+  "title": "Lower vs Traditional Tidal Volumes for ARDS",
+  "year": 2000,
+  "citation": {
+    "text": "Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. N Engl J Med. 2000;342(18):1301-1308.",
+    "journal": "N Engl J Med",
+    "first_author": "The Acute Respiratory Distress Syndrome (ARDS) Network",
+    "doi": "10.1056/nejm200005043421801",
+    "registration": "",
+    "funding": "The National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "ARDS",
+    "tags": [
+      "ARDS",
+      "lung-protective ventilation",
+      "tidal volume",
+      "plateau pressure",
+      "ventilator-induced lung injury"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Lung Protective Ventilation"
+      ],
+      "condensed": [
+        "Endocrine",
+        "Nutrition",
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "ardsnet-arma",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/ARMA",
+      "Endocrine/NICE-SUGAR",
+      "Nutrition/PermiT"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, parallel-group, open-label",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 861,
+    "evidence_level": "High-quality RCT (moderate-to-strong internal validity)",
+    "setting": "ICUs in 10 university-affiliated centres in the US.",
+    "follow_up": "Daily through day 28; survival and breathing status assessed to day 180."
+  },
+  "pico": {
+    "population": "Intubated adults with acute onset, bilateral infiltrates, PaO2/FiO2 ≤300, and no clinical evidence of left atrial hypertension.",
+    "intervention": "Ventilation with initial tidal volume 6 mL/kg PBW, plateau pressure target ≤30 cm H2O.",
+    "comparison": "Ventilation with initial tidal volume 12 mL/kg PBW, plateau pressure limit ≤50 cm H2O.",
+    "outcome": "Death before discharge home with unassisted breathing, ventilator-free days."
+  },
+  "pico_question": "In patients with acute lung injury (ALI) and ARDS (Population), does a lung- protective ventilation strategy using lower tidal volumes (Intervention) compared to a traditional strategy with higher tidal volumes (Comparison) reduce mortality and increase ventilator-free days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Vt 6 mL/kg",
+      "detail": "Ventilation with initial tidal volume 6 mL/kg PBW, plateau pressure target ≤30 cm H2O.",
+      "n": 432
+    },
+    {
+      "id": "b",
+      "label": "Vt 12 mL/kg",
+      "detail": "Ventilation with initial tidal volume 12 mL/kg PBW, plateau pressure limit ≤50 cm H2O.",
+      "n": 429
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "A lower tidal volume strategy (6 mL/kg PBW) reduced mortality and increased ventilator-free days compared with a traditional tidal volume strategy (12 mL/kg PBW) in adults with ALI/ARDS.",
+    "bottom_line": "This trial is practice-changing, establishing a lung-protective strategy (6 mL/kg PBW) as the standard of care to reduce mortality in ALI/ARDS.",
+    "applies_to": "Adult patients with acute onset ALI/ARDS in settings capable of performing PBW calculations and monitoring plateau pressures.",
+    "does_not_mean": [
+      "A tidal volume of 6 mL/kg is uniquely optimal; the benefit may be driven by a bundled strategy including plateau pressure limits, higher PEEP, and permissive hypercapnia compared to a potentially injurious control."
+    ],
+    "caveats": [
+      "Requires accurate PBW calculation based on height and sex.",
+      "Necessitates routine plateau pressure measurement.",
+      "Requires comfort with managing mild-moderate permissive hypercapnia."
+    ],
+    "takeaway": "Using 6 mL/kg PBW tidal volume and limiting plateau pressure to ≤30 cm H2O is the cornerstone of ARDS management, reducing mortality by nearly one-tenth.",
+    "authors_conclusion": "In patients with acute lung injury and the acute respiratory distress syndrome, mechanical ventilation with a lower tidal volume than is traditionally used results in decreased mortality and increases the number of days without ventilator use."
+  },
+  "outcomes": [
+    {
+      "name": "Death before discharge home with unassisted breathing",
+      "role": "primary",
+      "a": {
+        "events": 134,
+        "total": 432,
+        "text": "134/432 (31.0%)",
+        "pct": 31.0
+      },
+      "b": {
+        "events": 171,
+        "total": 429,
+        "text": "171/429 (39.8%)",
+        "pct": 39.9
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 8.8,
+        "ci": [
+          2.4,
+          15.3
+        ],
+        "p": "0.007",
+        "text": "Absolute difference 8.8 2.4 to 15.3"
+      },
+      "note": "Primary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.778,
+        "ci": [
+          0.648,
+          0.934
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days (to day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "12 ± 11"
+      },
+      "b": {
+        "text": "10 ± 11"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.007",
+        "text": "Mean difference"
+      },
+      "note": "Days alive and breathing without assistance to day 28",
+      "plot": null
+    },
+    {
+      "name": "Days without failure of any nonpulmonary organ system (to day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "15 ± 11"
+      },
+      "b": {
+        "text": "12 ± 11"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.006",
+        "text": "Mean difference"
+      },
+      "note": "Nonpulmonary organ failure defined a priori (e.g., shock, renal failure)",
+      "plot": null
+    },
+    {
+      "name": "Breathing without assistance at day 28",
+      "role": "secondary",
+      "a": {
+        "events": 284,
+        "total": 432,
+        "text": "284/432 (65.7%)",
+        "pct": 65.7
+      },
+      "b": {
+        "events": 236,
+        "total": 429,
+        "text": "236/429 (55.0%)",
+        "pct": 55.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": null,
+        "p": "0.009",
+        "text": "Absolute difference"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.195,
+        "ci": [
+          1.071,
+          1.333
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Barotrauma",
+      "role": "secondary",
+      "a": {
+        "events": 43,
+        "total": 432,
+        "text": "43/432 (10%)",
+        "pct": 10.0
+      },
+      "b": {
+        "events": 47,
+        "total": 429,
+        "text": "47/429 (11%)",
+        "pct": 11.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": null,
+        "p": "0.43",
+        "text": "Absolute difference"
+      },
+      "note": "Pneumothorax, pneumomediastinum, pneumoperitoneum, subcutaneous emphysema, or air cysts",
+      "plot": {
+        "measure": "RR",
+        "value": 0.909,
+        "ci": [
+          0.614,
+          1.344
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at day 180",
+      "role": "secondary",
+      "a": {
+        "events": 150,
+        "total": 432,
+        "text": "150/432 (34.7%)",
+        "pct": 34.7
+      },
+      "b": {
+        "events": 182,
+        "total": 429,
+        "text": "182/429 (42.5%)",
+        "pct": 42.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": null,
+        "p": "0.007",
+        "text": "Absolute difference"
+      },
+      "note": "Vital status known for all but 9 patients",
+      "plot": {
+        "measure": "RR",
+        "value": 0.818,
+        "ci": [
+          0.691,
+          0.97
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Breathing without assistance at day 180",
+      "role": "secondary",
+      "a": {
+        "events": 311,
+        "total": 432,
+        "text": "311/432 (71.9%)",
+        "pct": 72.0
+      },
+      "b": {
+        "events": 266,
+        "total": 429,
+        "text": "266/429 (62.0%)",
+        "pct": 62.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": null,
+        "ci": null,
+        "p": "0.003",
+        "text": "Absolute difference"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.161,
+        "ci": [
+          1.056,
+          1.276
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A landmark, well-conducted trial with objective outcomes that provides strong evidence for a mortality benefit from lung-protective ventilation, though interpretation is tempered by an unbundled control group and early stopping.",
+    "internal_validity": "Internal validity appears moderate-to-strong given concealed randomisation, objective outcomes, and clear protocol separation, but is tempered by the open-label design, small between-group differences in PEEP, and early stopping.",
+    "external_validity": "Findings are highly generalisable to adult ALI/ARDS patients receiving invasive ventilation in well-resourced ICUs, but should be extrapolated cautiously to excluded groups and contexts with limited monitoring/training.",
+    "strengths": [
+      "Large multicentre randomised trial with central allocation concealment within an established critical care network.",
+      "Clear, protocolised ventilator management with large, quantifiable separation in tidal volume and plateau pressure.",
+      "Clinically meaningful, objective primary outcomes with follow-up to 180 days.",
+      "Consistent directionality across mortality and ventilator/organ-failure–free outcomes."
+    ],
+    "limitations": [
+      "Unblinded intervention with potential for differential co-interventions (including small but statistically significant differences in PEEP early after randomisation).",
+      "Early stopping for benefit increases the risk of overestimating effect size and limits precision.",
+      "Control strategy (12 mL/kg PBW; plateau pressure limit ≤50) may be viewed as injurious by contemporary standards, complicating interpretation as \"optimisation\" vs \"harm avoidance\".",
+      "Power calculation and original target sample size were not reported in the manuscript, limiting transparency around planned operating characteristics."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Various small protective ventilation trials (pre-2000)",
+        "relation": "ARMA was designed to provide a definitive answer after these smaller trials produced conflicting results."
+      }
+    ],
+    "unresolved": [
+      "How much of the benefit is attributable to tidal volume reduction vs plateau pressure limitation vs higher PEEP?",
+      "What is the optimal tidal volume within a lung-protective range (e.g., 4 vs 6 vs 8 mL/kg PBW)?",
+      "How generalizable is the finding to patient subgroups excluded from the trial (e.g., severe chronic lung disease, intracranial hypertension)?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=861",
+      "Mortality: 31% vs 40% (absolute reduction 8.8%)",
+      "Number needed to treat (NNT) to prevent one death is ~11",
+      "Tidal volume targets: 6 vs 12 mL/kg PBW"
+    ],
+    "takeaway": "Using 6 mL/kg PBW tidal volume and limiting plateau pressure to ≤30 cm H2O is the cornerstone of ARDS management, reducing mortality by nearly one-tenth."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** By the mid-1990s, ventilator-induced lung injury (volutrauma/barotrauma and \"biotrauma\") was increasingly recognised as an iatrogenic amplifier of acute lung injury. Common practice used comparatively large tidal volumes (often 10–15 mL/kg). Small randomised trials of \"protective\" strategies produced conflicting results.\n\n**Gap.** A definitive, adequately powered multicentre trial was needed to determine whether limiting tidal volume and plateau pressure improves patient-centred outcomes in ALI/ARDS.\n\n**Hypothesis.** In intubated adults with ALI/ARDS, a ventilation strategy targeting lower tidal volumes and lower plateau pressures will reduce mortality and increase ventilator-free days compared with \"traditional\" tidal volumes."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, parallel-group, investigator-initiated ARDS Network trial conducted in 10 university-affiliated centres (United States); open-label ventilation strategy with protocolised co-interventions.\n\n**Setting:** ICUs in 10 university-affiliated centres in the US.\n\n**Inclusion**\n- Intubated and mechanically ventilated\n- Acute onset\n- Bilateral infiltrates consistent with pulmonary oedema\n- PaO2/FiO2 ≤300 (ALI) and ≤200 (ARDS)\n- No clinical evidence of left atrial hypertension (pulmonary-artery wedge pressure ≤18 mm Hg if measured)\n\n**Exclusion**\n- Age <18 years\n- Pregnancy\n- Severe chronic respiratory disease\n- Intracranial hypertension\n- Neuromuscular disease impairing spontaneous breathing\n- Bone marrow transplant\n- Burns >30% total body surface area\n- Weight >1 kg per cm of height\n- Other conditions with an estimated 6‑month mortality >50%\n\n**Intervention:** Ventilation strategy: Initial tidal volume 6 mL/kg predicted body weight (PBW), with a plateau pressure target ≤30 cm H2O; adjustments permitted per protocol (range 4–8 mL/kg PBW depending on plateau pressure and pH). Gas-exchange targets: PaO2 55–80 mm Hg or SpO2 88–95% using a protocolised FiO2/PEEP table. Increased respiratory rate to offset reduced tidal volume; permissive hypercapnia accepted within protocolised pH thresholds. Daily assessment for discontinuation of ventilation using prespecified criteria.\n\n**Comparison:** Ventilation strategy: Initial tidal volume 12 mL/kg PBW with plateau pressure limit ≤50 cm H2O; protocolised adjustments permitted. Same PaO2/SpO2 goals, FiO2/PEEP table, and weaning approach as the intervention arm.\n\n**Blinding:** Unblinded (ventilator settings could not be masked); primary outcomes were objective (mortality, ventilator-free days).\n\n**Sample size & power:** Power calculation / target effect size / required sample size not reported in the published manuscript. Group sequential monitoring with interim analyses using the Lan‑DeMets alpha-spending approach with O’Brien‑Fleming boundaries.\n\n**Primary outcome:** Death before discharge home with unassisted breathing.\n\n**Secondary outcomes**\n- Ventilator-free days (to day 28)\n- Days without failure of any nonpulmonary organ system (to day 28)\n- Breathing without assistance at day 28\n- Barotrauma (pneumothorax, pneumomediastinum, pneumoperitoneum, subcutaneous emphysema, or air cysts)\n- Death at day 180\n- Breathing without assistance at day 180\n\n**Follow-up:** Daily through day 28; survival and breathing status assessed to day 180."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early at the fourth interim analysis (n=861) due to significantly lower mortality in the lower tidal volume group (P=0.005, stopping boundary 0.023).\n- Mortality before discharge home with unassisted breathing was 31.0% vs 39.8% (8.8 percentage point reduction, P=0.007).\n- Protocol separation was substantial: mean tidal volumes days 1-3 were 6.2 ± 0.8 vs 11.8 ± 0.8 mL/kg PBW.\n- Benefit was durable to day 180, without an observed reduction in barotrauma."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Barotrauma rates were similar between groups (10% vs 11%, P=0.43).\n- The lower tidal volume strategy resulted in higher PaCO2 and slightly lower pH early in the course (e.g., day 1 PaCO2 44 ± 11 mm Hg vs 40 ± 10 mm Hg; pH 7.38 ± 0.07 vs 7.41 ± 0.07)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation via an automated telephone system; allocation concealment likely robust; factorial co-randomisation to ketoconazole/lisofylline balanced by design.\n- **Blinding / performance bias:** Open-label ventilation strategy introduces risk of differential co-interventions; primary outcomes (mortality, ventilator-free days) are objective and less prone to assessment bias.\n- **Attrition / ITT vs per-protocol:** 861 randomised (432 vs 429); 180‑day vital status unknown for 9 patients; primary in-hospital outcomes were essentially complete. Intention-to-treat analyses.\n- **Protocol adherence / crossover:** Clear, protocolised ventilator management with large, quantifiable separation in tidal volume and plateau pressure. Mean tidal volumes days 1-3 were 6.2 ± 0.8 vs 11.8 ± 0.8 mL/kg PBW (P<0.001).\n- **Baseline balance:** Groups were well matched (e.g., age 51 ± 17 vs 52 ± 18 years; APACHE III 81 ± 28 vs 84 ± 28; PaO2/FiO2 138 ± 64 vs 134 ± 58; baseline plateau pressure 33 ± 10 vs 33 ± 11 cm H2O).\n\n**Verdict:** Internal validity appears moderate-to-strong given concealed randomisation, objective outcomes, and clear protocol separation, but is tempered by the open-label design, small between-group differences in PEEP, and early stopping."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical adult ALI/ARDS case-mix in academic ICUs (baseline PaO2/FiO2 ~135–140), but excludes several clinically important subgroups (e.g., severe chronic respiratory disease, intracranial hypertension, extreme obesity, major burns).\n- **Applicability / setting:** Feasible in most ventilated ICU environments, but requires accurate height measurement, PBW calculation, and staff familiarity with permissive hypercapnia and plateau pressure measurement. The core intervention is low-cost, but adherence may be constrained by staffing and monitoring capacity in resource-limited settings.\n\n**Verdict:** Findings are highly generalisable to adult ALI/ARDS patients receiving invasive ventilation in well-resourced ICUs, but should be extrapolated cautiously to excluded groups and contexts with limited monitoring/training."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large multicentre randomised trial with central allocation concealment within an established critical care network.\n- Clear, protocolised ventilator management with large, quantifiable separation in tidal volume and plateau pressure.\n- Clinically meaningful, objective primary outcomes with follow-up to 180 days.\n- Consistent directionality across mortality and ventilator/organ-failure–free outcomes.\n\n**Limitations**\n- Unblinded intervention with potential for differential co-interventions (including small but statistically significant differences in PEEP early after randomisation).\n- Early stopping for benefit increases the risk of overestimating effect size and limits precision.\n- Control strategy (12 mL/kg PBW; plateau pressure limit ≤50) may be viewed as injurious by contemporary standards, complicating interpretation as \"optimisation\" vs \"harm avoidance\".\n- Power calculation and original target sample size were not reported in the manuscript, limiting transparency around planned operating characteristics."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In patients with acute lung injury and the acute respiratory distress syndrome, mechanical ventilation with a lower tidal volume than is traditionally used results in decreased mortality and increases the number of days without ventilator use."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Mechanistic uncertainty (bundled strategy vs isolated component):** Correspondence emphasised that the comparison was between bundled ventilation strategies (including modestly higher PEEP and more permissive hypercapnia in the lower tidal volume arm) rather than tidal volume in isolation.\n- **Optimality of control arm:** The control arm (12 mL/kg PBW with plateau pressure ≤50 cm H2O) has been criticised as potentially injurious by modern standards; this reframes the observed benefit as avoidance of harm rather than proof that 6 mL/kg is uniquely optimal.\n- **Generalizability of protocol separation:** The large separation in tidal volumes (6 vs 12 mL/kg) does not inform whether a more modest reduction (e.g., from 8 to 6 mL/kg) would yield the same benefit."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- How much of the benefit is attributable to tidal volume reduction vs plateau pressure limitation vs higher PEEP?\n- What is the optimal tidal volume within a lung-protective range (e.g., 4 vs 6 vs 8 mL/kg PBW)?\n- How generalizable is the finding to patient subgroups excluded from the trial (e.g., severe chronic lung disease, intracranial hypertension)?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

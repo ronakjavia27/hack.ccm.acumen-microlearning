@@ -1,0 +1,433 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "abc",
+  "acronym": "ABC",
+  "title": "Awakening and Breathing Controlled",
+  "year": 2008,
+  "citation": {
+    "text": "Girard TD, Kress JP, Fuchs BD, Thomason JWW, Schweickert WD, Pun BT, et al. Efficacy and safety of a paired sedation and ventilator weaning protocol for mechanically ventilated patients in intensive care (Awakening and Breathing Controlled trial): a randomised controlled trial. Lancet. 2008;371:126-34.",
+    "journal": "The Lancet",
+    "first_author": "Timothy D. Girard, M.D., M.S.C.I.",
+    "doi": "10.1016/s0140-6736(08)60105-1",
+    "registration": "",
+    "funding": "United States National Institutes of Health (NIH)"
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Delirium & ICU Cognitive Dysfunction",
+    "tags": [
+      "sedation",
+      "weaning",
+      "spontaneous awakening trial",
+      "spontaneous breathing trial",
+      "delirium",
+      "coma",
+      "mechanical ventilation"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Oxygenation & Weaning"
+      ],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "abc",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/ABC"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 336,
+    "evidence_level": "High-quality RCT",
+    "setting": "4 tertiary-care hospitals in Tennessee, USA; medical and surgical ICUs.",
+    "follow_up": "28 days for primary outcome; 1 year for mortality"
+  },
+  "pico": {
+    "population": "Adults ≥18 years receiving invasive mechanical ventilation for ≥12 hours, expected to require ≥24 additional hours, on continuous IV sedation/analgesia",
+    "intervention": "Daily spontaneous awakening trial (SAT) with sedation interruption, followed immediately by spontaneous breathing trial (SBT) if SAT passed",
+    "comparison": "Usual care sedation with daily SBT protocol but no systematic SAT before SBT",
+    "outcome": "Ventilator-free days at day 28"
+  },
+  "pico_question": "In mechanically ventilated adult ICU patients (Population), does a paired strategy of daily spontaneous awakening trials (SATs) and spontaneous breathing trials (SBTs) (Intervention) compared to usual sedation and weaning practices (Comparison) increase ventilator-free days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Daily SAT + SBT",
+      "detail": "Daily spontaneous awakening trial (SAT) with sedation interruption, followed immediately by spontaneous breathing trial (SBT) if SAT passed",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "SBT alone",
+      "detail": "Usual care sedation with daily SBT protocol but no systematic SAT before SBT",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Daily paired spontaneous awakening and breathing trials increased ventilator-free days by 3.1 days and reduced 1-year mortality (HR 0.68) in mechanically ventilated ICU patients.",
+    "bottom_line": "This trial supports implementing a daily paired SAT+SBT protocol in mechanically ventilated ICU patients to reduce ventilation duration and improve survival, but requires careful safety monitoring for self-extubation.",
+    "applies_to": "Adult mixed ICU patients requiring ongoing ventilation and continuous sedation, excluding those with contraindications like intracranial hypertension or active myocardial ischaemia.",
+    "does_not_mean": [
+      "That daily sedation interruption alone is sufficient; the benefit comes from pairing with SBT and structured coordination."
+    ],
+    "caveats": [
+      "Requires multidisciplinary coordination (nursing-led SAT, respiratory therapy-led SBT)",
+      "Increased self-extubation risk necessitates monitoring and preventive measures",
+      "Benefit may be attenuated in ICUs already using light sedation protocols"
+    ],
+    "takeaway": "Pairing daily sedation interruption with spontaneous breathing trials reduces ventilation duration and improves 1-year survival in mechanically ventilated ICU patients.",
+    "authors_conclusion": "Daily paired SAT+SBT increased ventilator-free days, reduced ICU and hospital stay, and improved 1-year survival, supporting an integrated liberation strategy."
+  },
+  "outcomes": [
+    {
+      "name": "Ventilator-free days (days 1–28)",
+      "role": "primary",
+      "a": {
+        "text": "14.7 (0.9)"
+      },
+      "b": {
+        "text": "11.6 (0.9)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 3.1,
+        "ci": [
+          0.7,
+          5.6
+        ],
+        "p": "0.02",
+        "text": "Difference 3.1 0.7 to 5.6"
+      },
+      "note": "Primary outcome; mean (dispersion as published)",
+      "plot": null
+    },
+    {
+      "name": "Ventilator days",
+      "role": "secondary",
+      "a": {
+        "text": "7.4 (0.6)"
+      },
+      "b": {
+        "text": "10.3 (0.6)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.9,
+        "ci": [
+          -4.2,
+          -1.6
+        ],
+        "p": "0.02",
+        "text": "Difference -2.9 -4.2 to -1.6"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Time to discharge alive from ICU (days)",
+      "role": "secondary",
+      "a": {
+        "text": "9.1 (5.1–17.8)"
+      },
+      "b": {
+        "text": "12.9 (7.2–24.6)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.01",
+        "text": ""
+      },
+      "note": "Median (IQR)",
+      "plot": null
+    },
+    {
+      "name": "Time to discharge alive from hospital (days)",
+      "role": "secondary",
+      "a": {
+        "text": "14.9 (8.3–33.2)"
+      },
+      "b": {
+        "text": "19.2 (11.0–39.5)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.04",
+        "text": ""
+      },
+      "note": "Median (IQR)",
+      "plot": null
+    },
+    {
+      "name": "Duration of coma (days)",
+      "role": "secondary",
+      "a": {
+        "text": "0 (0–3)"
+      },
+      "b": {
+        "text": "1 (0–4)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.04",
+        "text": ""
+      },
+      "note": "Median (IQR)",
+      "plot": null
+    },
+    {
+      "name": "Duration of delirium (days)",
+      "role": "secondary",
+      "a": {
+        "text": "2 (0–6)"
+      },
+      "b": {
+        "text": "4 (0–10)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Median (IQR); assessed with CAM-ICU",
+      "plot": null
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "text": "29.3%"
+      },
+      "b": {
+        "text": "41.3%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": ""
+      },
+      "note": "Effect estimate (RR/HR) not reported",
+      "plot": null
+    },
+    {
+      "name": "28-day mortality",
+      "role": "secondary",
+      "a": {
+        "text": "28.0%"
+      },
+      "b": {
+        "text": "35.0%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.21",
+        "text": ""
+      },
+      "note": "Not significant",
+      "plot": null
+    },
+    {
+      "name": "Mortality up to 1 year",
+      "role": "secondary",
+      "a": {
+        "text": "44.3%"
+      },
+      "b": {
+        "text": "58.3%"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.68,
+        "ci": [
+          0.5,
+          0.92
+        ],
+        "p": "0.01",
+        "text": "HR 0.68 0.50 to 0.92"
+      },
+      "note": "NNT to prevent one death: 7",
+      "plot": {
+        "measure": "HR",
+        "value": 0.68,
+        "ci": [
+          0.5,
+          0.92
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Self-extubation",
+      "role": "secondary",
+      "a": {
+        "text": "10.0%"
+      },
+      "b": {
+        "text": "4.0%"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 6.0,
+        "ci": [
+          0.6,
+          11.8
+        ],
+        "p": "0.03",
+        "text": "Difference 6.0% 0.6 to 11.8"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Reintubation",
+      "role": "secondary",
+      "a": {
+        "text": "13.6%"
+      },
+      "b": {
+        "text": "12.3%"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 1.3,
+        "ci": [
+          -5.9,
+          8.6
+        ],
+        "p": "0.73",
+        "text": "Difference 1.3% -5.9 to 8.6"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "ABC demonstrated that a paired SAT+SBT protocol improves ventilator-free days and 1-year survival, with moderate-to-strong internal validity despite lack of blinding; generalisability is reasonable but limited in certain populations.",
+    "internal_validity": "Internal validity is moderate-to-strong given robust randomisation and clear intervention–control separation, tempered by unavoidable lack of blinding, meaningful pre-randomisation exclusions, and minor post-randomisation withdrawal/protocol discontinuation.",
+    "external_validity": "Generalisability is reasonable for adult mixed ICUs with capacity for multidisciplinary protocol delivery, but more limited in neurocritical care, highly unstable patients excluded by safety screens, and environments lacking staffing/structure to deliver daily paired wake-up and breathing trials.",
+    "strengths": [
+      "Pragmatic, protocol-based intervention targeting a high-impact process of care.",
+      "Multicentre delivery with clear intervention–control separation in sedation practice.",
+      "Clinically meaningful outcomes, including ventilator-free days and 1-year mortality with reported hazard ratio and confidence interval.",
+      "Control arm received daily SBT protocol, strengthening the inference that benefit derives from pairing SAT to SBT rather than generic weaning protocolisation."
+    ],
+    "limitations": [
+      "Unblinded care pathway with potential performance and detection bias, particularly for delirium/coma outcomes.",
+      "Large pre-randomisation exclusions/refusals, raising concern for selection and implementation feasibility in routine practice.",
+      "Protocol deviations in control group (discontinuations) and a small post-randomisation withdrawal in the intervention group.",
+      "Increased self-extubation risk, highlighting the need for careful implementation and monitoring."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Whether daily SAT adds benefit in ICUs with existing light sedation protocols",
+      "Optimal management of agitation and self-extubation risk during SAT",
+      "Long-term cognitive and functional outcomes beyond 1 year"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=336",
+      "Ventilator-free days difference 3.1 (95% CI 0.7–5.6)",
+      "1-year mortality HR 0.68 (95% CI 0.50–0.92)",
+      "Self-extubation 10% vs 4%"
+    ],
+    "takeaway": "Pairing daily sedation interruption with spontaneous breathing trials reduces ventilation duration and improves 1-year survival in mechanically ventilated ICU patients."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Continuous sedation during invasive ventilation can delay weaning and prolong ICU stay. Prior trials showed structured weaning protocols and daily sedation interruption individually shorten ventilation duration, but they were not integrated.\n\n**Gap.** Whether a paired protocol of daily sedation interruption (SAT) immediately followed by a spontaneous breathing trial (SBT) improves outcomes compared with usual care plus daily SBT alone.\n\n**Hypothesis.** Coupling sedation interruption with ventilator liberation testing would create stronger separation in wakefulness/ventilatory readiness, leading to faster liberation without excess harm."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, parallel-group, randomised controlled trial; open-label; investigator-initiated.\n\n**Setting:** 4 tertiary-care hospitals in Tennessee, USA; medical and surgical ICUs.\n\n**Inclusion**\n- Adults ≥18 years\n- Invasive mechanical ventilation for ≥12 hours\n- Expected to require ventilation for ≥24 additional hours\n- Receiving continuous IV sedation and/or analgesia\n\n**Exclusion**\n- Moribund/expected death within 24 hours\n- Ongoing myocardial ischaemia\n- Neuromuscular blockade use\n- Active seizures or escalating sedation for seizures/agitation\n- Increased intracranial pressure\n- Other protocol-specified safety exclusions\n\n**Intervention:** Daily SAT safety screen: if no exclusions, all sedative/analgesic infusions stopped. SAT failure criteria: sustained agitation (RASS ≥+2), respiratory rate >35/min, SpO2 <88% for ≥5 min, acute arrhythmia, or other safety events. If SAT passed, immediate SBT safety screen (FiO2 ≤0.50, PEEP ≤8 cm H2O, no or low-dose vasopressors, no myocardial ischaemia, able to initiate inspiratory efforts). SBT using low-level pressure support/CPAP; failure criteria included tachypnoea, hypoxaemia, distress, or haemodynamic instability. If SBT passed, clinicians encouraged to extubate when appropriate.\n\n**Comparison:** Usual care sedation at clinicians' discretion (no mandated daily interruption). Both groups had a daily SBT protocol, but in the control group sedatives were not systematically stopped before SBT. Other ICU care (extubation, tracheostomy, post-extubation support) was clinician-directed.\n\n**Blinding:** Unblinded (bedside clinicians and outcome assessors could not be blinded to a wake-up/breathe protocol).\n\n**Sample size & power:** Planned 334 (increased to 336) to detect a 3-day difference in ventilator-free days (assumed mean 12.9 days, SD 10.4), 80% power, two-sided α=0.05.\n\n**Primary outcome:** Ventilator-free days during the first 28 days\n\n**Secondary outcomes**\n- Ventilator days\n- Time to discharge alive from ICU\n- Time to discharge alive from hospital\n- Duration of coma\n- Duration of delirium\n- Hospital mortality\n- 28-day mortality\n- 1-year mortality\n- Self-extubation\n- Reintubation\n\n**Follow-up:** 28 days for primary outcome; 1 year for mortality"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Paired SAT+SBT increased ventilator-free days by 3.1 days (95% CI 0.7–5.6) and shortened ICU and hospital time-to-discharge (P=0.01 and P=0.04) without increasing overall reintubation.\n- Acute brain dysfunction improved: coma 0 vs 1 day (P=0.04), delirium 2 vs 4 days (P=0.02).\n- 1-year mortality reduced (HR 0.68, 95% CI 0.50–0.92, P=0.01), but 28-day mortality did not differ significantly (28.0% vs 35.0%, P=0.21)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Self-extubation more common in intervention (10.0% vs 4.0%, difference 6.0%, 95% CI 0.6 to 11.8, P=0.03)\n- Reintubation rates similar (13.6% vs 12.3%, difference 1.3%, 95% CI -5.9 to 8.6, P=0.73)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated, stratified randomisation with permuted blocks; allocation via sequentially numbered, sealed opaque envelopes. Groups balanced (168 per arm).\n- **Blinding / performance bias:** Unblinded; clinicians knew allocation and could alter co-interventions. Primary outcome partly objective, but extubation timing and delirium/coma assessments susceptible to bias.\n- **Attrition / ITT vs per-protocol:** Substantial pre-randomisation exclusions (1,322 of 1,658 eligible). Post-randomisation: 1 withdrawal in intervention arm (167 analysed), 1–2 lost to follow-up in control. Minor deviation from pure ITT.\n- **Protocol adherence / crossover:** Strong separation: SAT in 90% of opportunities in intervention vs 0% in control; sedatives held before SBT in 90% vs 31%. Control arm had 7 protocol discontinuations.\n- **Baseline balance:** Broadly balanced: mean age 58 vs 61 years, APACHE II 27 vs 28, similar pre-enrolment ventilation hours. Mixed medical/surgical ICU population with substantial sepsis burden.\n\n**Verdict:** Internal validity is moderate-to-strong given robust randomisation and clear intervention–control separation, tempered by unavoidable lack of blinding, meaningful pre-randomisation exclusions, and minor post-randomisation withdrawal/protocol discontinuation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Represents a broad adult mixed ICU cohort requiring ongoing ventilation and continuous sedation. Key exclusions (intracranial hypertension, active myocardial ischaemia, neuromuscular blockade) limit applicability to neurocritical care and some high-risk cardiopulmonary subgroups. High exclusion/refusal rates suggest participants may be a selected subset.\n- **Applicability / setting:** Requires reliable staffing, training, and culture supporting daily SAT and SBT coordination. Settings with already light sedation may see attenuated benefit. Resource-limited settings may face barriers (fewer respiratory therapists, less frequent delirium assessments).\n\n**Verdict:** Generalisability is reasonable for adult mixed ICUs with capacity for multidisciplinary protocol delivery, but more limited in neurocritical care, highly unstable patients excluded by safety screens, and environments lacking staffing/structure to deliver daily paired wake-up and breathing trials."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic, protocol-based intervention targeting a high-impact process of care.\n- Multicentre delivery with clear intervention–control separation in sedation practice.\n- Clinically meaningful outcomes, including ventilator-free days and 1-year mortality with reported hazard ratio and confidence interval.\n- Control arm received daily SBT protocol, strengthening the inference that benefit derives from pairing SAT to SBT rather than generic weaning protocolisation.\n\n**Limitations**\n- Unblinded care pathway with potential performance and detection bias, particularly for delirium/coma outcomes.\n- Large pre-randomisation exclusions/refusals, raising concern for selection and implementation feasibility in routine practice.\n- Protocol deviations in control group (discontinuations) and a small post-randomisation withdrawal in the intervention group.\n- Increased self-extubation risk, highlighting the need for careful implementation and monitoring."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Daily paired SAT+SBT increased ventilator-free days, reduced ICU and hospital stay, and improved 1-year survival, supporting an integrated liberation strategy."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Lancet commentary:** Framed 'wake up and breathe' as a compelling integrated concept while emphasising that safety and feasibility depend on unit culture, staffing, and careful management of agitation/self-extubation risk.\n- **Lack of blinding:** Raises concern for co-intervention effects (e.g., clinician behaviour around extubation, mobilisation, sedative choice) that could influence time-to-extubation and ICU discharge, although the magnitude of sedation separation suggests the intervention itself materially changed exposure.\n- **Subsequent evidence on daily sedation interruption:** Subsequent randomised evidence suggested that in ICUs already using protocolised sedation, adding a daily sedation interruption may not further reduce ventilation duration and may increase workload or adverse events, challenging the generalisability of ABC's SAT component as a universal add-on.\n- **Lighter/no-sedation strategies:** Trials of lighter/no-sedation strategies reinforced the principle that minimising sedation can shorten ventilation and ICU stay but may trade off with agitation and safety events, underscoring that 'less sedation' requires structured delivery rather than simple dose reduction.\n- **Contemporary guidelines:** Guidelines incorporate the liberation philosophy: emphasising light sedation, routine assessment, and structured ventilator liberation approaches, while recognising that specific elements (e.g., daily sedation interruption) should be implemented with attention to baseline sedation practice and feasibility."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Whether daily SAT adds benefit in ICUs with existing light sedation protocols\n- Optimal management of agitation and self-extubation risk during SAT\n- Long-term cognitive and functional outcomes beyond 1 year"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "verdict.result",
+        "condensed": "Positive",
+        "esbicm": "Neutral"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

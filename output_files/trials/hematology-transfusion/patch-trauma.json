@@ -1,0 +1,555 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "patch-trauma",
+  "acronym": "PATCH-Trauma",
+  "title": "Prehospital Tranexamic Acid for Severe Trauma",
+  "year": 2023,
+  "citation": {
+    "text": "PATCH-Trauma Investigators and the ANZICS Clinical Trials Group. Prehospital Tranexamic Acid for Severe Trauma. N Engl J Med. 2023;389(2):127-136.",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2215457",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "Coagulation Disorders",
+    "tags": [
+      "tranexamic acid",
+      "TXA",
+      "prehospital",
+      "trauma",
+      "coagulopathy",
+      "hyperfibrinolysis",
+      "GOS-E"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Haematology",
+        "Trauma"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/PATCH-Trauma",
+      "Trauma/PATCH-Trauma"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, double-dummy, placebo-controlled, pragmatic prehospital setting",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "pragmatic",
+      "placebo-controlled"
+    ],
+    "n": 1300,
+    "evidence_level": "High-quality RCT",
+    "setting": "Participating ambulance services and trauma hospitals within advanced trauma systems in Australia, New Zealand, and Germany.",
+    "follow_up": "Clinical outcomes to 28 days (or hospital discharge/death); functional outcome at 6 months (structured telephone GOS-E interview by blinded assessors)."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) with major trauma at risk of trauma-induced coagulopathy (COAST score ≥3), treated by advanced EMS, feasible initiation within 3 hours of injury",
+    "intervention": "Tranexamic acid 1 g IV/IO bolus prehospital (over ~10 min) followed by 1 g IV infusion over 8 h started in hospital",
+    "comparison": "Placebo (0.9% NaCl) in identical volumes and timings (prehospital bolus + in-hospital infusion)",
+    "outcome": "Survival with favourable functional outcome at 6 months (Glasgow Outcome Scale–Extended score 5–8)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Prehospital tranexamic acid",
+      "detail": "Tranexamic acid 1 g IV/IO bolus prehospital (over ~10 min) followed by 1 g IV infusion over 8 h started in hospital",
+      "n": 572
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo (0.9% NaCl) in identical volumes and timings (prehospital bolus + in-hospital infusion)",
+      "n": 559
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Prehospital plus in-hospital TXA did not improve 6-month favourable functional survival in severe trauma despite signals of reduced early mortality.",
+    "bottom_line": "Routine prehospital TXA does not improve long‑term functional recovery in unselected severe trauma, but may still prevent early haemorrhagic death.",
+    "applies_to": "Adult severe blunt trauma managed in advanced EMS/trauma systems, especially those with hyperfibrinolysis or early haemorrhage.",
+    "does_not_mean": [
+      "TXA is ineffective—a mortality reduction in the first 28 days was observed, but this did not translate into better 6‑month functional outcomes."
+    ],
+    "caveats": [
+      "Benefit is likely concentrated in preventing early haemorrhagic death, not in improving neurological or rehabilitative recovery.",
+      "Use requires robust prehospital IV/IO capability and seamless transition to hospital infusion.",
+      "Clinicians should weigh potential early survival gains against the lack of long‑term functional improvement and the absence of a clear thrombotic signal."
+    ],
+    "takeaway": "Prehospital TXA does not improve long‑term functional outcome in severe trauma despite reducing early mortality; use remains reasonable for preventing early haemorrhagic death in appropriately resourced systems.",
+    "authors_conclusion": "In severe trauma at risk of coagulopathy, early TXA (prehospital bolus + in‑hospital infusion) did not improve survival with favourable functional outcome at 6 months, despite signals of reduced early mortality."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite: 6-month favourable functional outcome (GOS-E 5–8) – complete case",
+      "role": "primary",
+      "a": {
+        "events": 307,
+        "total": 572,
+        "text": "307/572 (53.7%)",
+        "pct": 53.7
+      },
+      "b": {
+        "events": 300,
+        "total": 559,
+        "text": "300/559 (53.7%)",
+        "pct": 53.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.9,
+          1.12
+        ],
+        "p": "0.95",
+        "text": "RR 1.00 0.90–1.12"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.897,
+          1.114
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Primary composite – multiple imputation",
+      "role": "primary",
+      "a": {
+        "text": "56.1%"
+      },
+      "b": {
+        "text": "56.1%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.9,
+          1.11
+        ],
+        "p": "0.98",
+        "text": "RR 1.00 0.90–1.11"
+      },
+      "note": "Supplementary analysis for missing GOS-E",
+      "plot": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.9,
+          1.11
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Mortality at 24 hours",
+      "role": "secondary",
+      "a": {
+        "events": 64,
+        "total": 657,
+        "text": "64/657 (9.7%)",
+        "pct": 9.7
+      },
+      "b": {
+        "events": 91,
+        "total": 643,
+        "text": "91/643 (14.1%)",
+        "pct": 14.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.69,
+        "ci": [
+          0.51,
+          0.94
+        ],
+        "p": "",
+        "text": "RR 0.69 0.51–0.94"
+      },
+      "note": "Secondary outcome; P not reported",
+      "plot": {
+        "measure": "RR",
+        "value": 0.688,
+        "ci": [
+          0.51,
+          0.93
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at 28 days",
+      "role": "secondary",
+      "a": {
+        "events": 114,
+        "total": 657,
+        "text": "114/657 (17.3%)",
+        "pct": 17.4
+      },
+      "b": {
+        "events": 140,
+        "total": 643,
+        "text": "140/643 (21.8%)",
+        "pct": 21.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.79,
+        "ci": [
+          0.63,
+          0.99
+        ],
+        "p": "",
+        "text": "RR 0.79 0.63–0.99"
+      },
+      "note": "Secondary outcome; P not reported",
+      "plot": {
+        "measure": "RR",
+        "value": 0.797,
+        "ci": [
+          0.638,
+          0.995
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at 6 months (time‑to‑event)",
+      "role": "secondary",
+      "a": {
+        "events": 122,
+        "total": 657,
+        "text": "122/657 (18.5%)",
+        "pct": 18.6
+      },
+      "b": {
+        "events": 148,
+        "total": 643,
+        "text": "148/643 (23.0%)",
+        "pct": 23.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.81,
+        "ci": [
+          0.65,
+          1.02
+        ],
+        "p": "",
+        "text": "HR 0.81 0.65–1.02"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.807,
+        "ci": [
+          0.652,
+          0.999
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cause‑specific mortality: bleeding (to 6 months)",
+      "role": "safety",
+      "a": {
+        "events": 35,
+        "total": 657,
+        "text": "35/657 (5.3%)",
+        "pct": 5.3
+      },
+      "b": {
+        "events": 48,
+        "total": 643,
+        "text": "48/643 (7.5%)",
+        "pct": 7.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.66,
+        "ci": [
+          0.43,
+          1.01
+        ],
+        "p": "",
+        "text": "HR 0.66 0.43–1.01"
+      },
+      "note": "Clinician‑assigned cause of death, blinded",
+      "plot": {
+        "measure": "RR",
+        "value": 0.714,
+        "ci": [
+          0.468,
+          1.088
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cause‑specific mortality: head injury (to 6 months)",
+      "role": "secondary",
+      "a": {
+        "events": 72,
+        "total": 657,
+        "text": "72/657 (11.0%)",
+        "pct": 11.0
+      },
+      "b": {
+        "events": 79,
+        "total": 643,
+        "text": "79/643 (12.3%)",
+        "pct": 12.3
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.88,
+        "ci": [
+          0.64,
+          1.21
+        ],
+        "p": "",
+        "text": "HR 0.88 0.64–1.21"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.892,
+        "ci": [
+          0.661,
+          1.204
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any vascular occlusive event (to day 28/discharge/death)",
+      "role": "secondary",
+      "a": {
+        "events": 56,
+        "total": 657,
+        "text": "56/657 (8.5%)",
+        "pct": 8.5
+      },
+      "b": {
+        "events": 63,
+        "total": 643,
+        "text": "63/643 (9.8%)",
+        "pct": 9.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.87,
+        "ci": [
+          0.62,
+          1.22
+        ],
+        "p": "",
+        "text": "RR 0.87 0.62–1.22"
+      },
+      "note": "DVT/PE/MI/stroke/other arterial events",
+      "plot": {
+        "measure": "RR",
+        "value": 0.87,
+        "ci": [
+          0.617,
+          1.226
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Sepsis episodes (to day 28/discharge/death)",
+      "role": "secondary",
+      "a": {
+        "events": 114,
+        "total": 657,
+        "text": "114/657 (17.4%)",
+        "pct": 17.4
+      },
+      "b": {
+        "events": 117,
+        "total": 643,
+        "text": "117/643 (18.2%)",
+        "pct": 18.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.95,
+        "ci": [
+          0.76,
+          1.2
+        ],
+        "p": "",
+        "text": "RR 0.95 0.76–1.20"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.954,
+        "ci": [
+          0.755,
+          1.205
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Red blood cell transfusion within 24 hours: bags used (among those transfused)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 4 (IQR 2–8)"
+      },
+      "b": {
+        "text": "Median 5 (IQR 2–9)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -1.0,
+        "ci": [
+          -1.68,
+          -0.32
+        ],
+        "p": "",
+        "text": "Median difference -1.00 -1.68 to -0.32"
+      },
+      "note": "Difference in medians (TXA minus placebo)",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well‑designed, pragmatic prehospital trial with a patient‑centred primary endpoint that found no improvement in 6‑month favourable functional survival, though early mortality was reduced. Internal validity is weakened by missing outcomes and crossing over, while external validity is strong for similarly resourced blunt trauma systems.",
+    "internal_validity": "Overall internal validity is moderate: randomisation and blinding were strong, but 13% missing primary outcome and substantial protocol deviations (incomplete dosing, open‑label TXA in both arms) likely diluted separation and complicate causal interpretation.",
+    "external_validity": "Highly applicable to adult severe blunt trauma managed in well‑resourced prehospital and trauma‑centre systems, but less generalisable to penetrating‑dominant settings, paediatrics, pregnancy, and settings without reliable early IV/infusion delivery.",
+    "strengths": [
+      "Large pragmatic multicentre double‑blind RCT spanning prehospital to in‑hospital care.",
+      "Enrolment enriched by a prehospital coagulopathy risk score (COAST ≥3).",
+      "Patient‑centred 6‑month GOS‑E primary outcome.",
+      "Pre‑specified statistical analysis plan with sensitivity analyses for missing data."
+    ],
+    "limitations": [
+      "Primary outcome missing in 13% of participants, requiring imputation.",
+      "Only ~75–78% received both protocol doses; ~16% received open‑label TXA in each arm, reducing treatment separation.",
+      "Limited power to detect treatment‑effect heterogeneity in small subgroups (penetrating/burn).",
+      "External validity uncertain for systems without advanced trauma pathways; lack of screening denominators for non‑enrolled patients."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CRASH-2",
+        "relation": "Large hospital‑based RCT showing TXA within 3 h reduces all‑cause mortality in bleeding trauma; PATCH extends this to prehospital use with a long‑term functional endpoint.",
+        "id": "crash-2"
+      },
+      {
+        "name": "STAAMP",
+        "relation": "Prior prehospital RCT of TXA in trauma; did not show consistent improvement in patient‑important long‑term outcomes, providing impetus for PATCH’s larger, disability‑sensitive design."
+      },
+      {
+        "name": "Subsequent meta‑analyses",
+        "relation": "Systematic reviews including PATCH confirm modest early mortality reduction; debate continues over optimal targeting and functional outcome improvement."
+      }
+    ],
+    "unresolved": [
+      "Which patients (e.g., those with hyperfibrinolysis confirmed by viscoelastic testing) benefit most?",
+      "What is the optimal endpoint to detect TXA’s haemorrhage‑specific benefit without dilution by non‑haemorrhagic disability?",
+      "Can a trial with lower contamination and better dosing adherence show a meaningful improvement in long‑term functional outcomes?",
+      "What is the role of prehospital TXA in penetrating trauma, given the small subgroup in PATCH?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n = 1300",
+      "6‑month favourable functional outcome: 53.7% vs 53.7% (RR 1.00)",
+      "28‑day mortality: 17.3% vs 21.8% (RR 0.79, 95% CI 0.63–0.99)",
+      "24‑hour mortality: 9.7% vs 14.1% (RR 0.69, 95% CI 0.51–0.94)"
+    ],
+    "takeaway": "Prehospital TXA does not improve long‑term functional outcome in severe trauma despite reducing early mortality; use remains reasonable for preventing early haemorrhagic death in appropriately resourced systems."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Trauma-induced coagulopathy and hyperfibrinolysis drive early haemorrhagic death. CRASH-2 showed TXA reduces mortality when given within 3 h in hospital-based settings, but external validity to advanced trauma systems and systematic prehospital use remained uncertain.\n\n**Gap.** Prehospital RCTs (e.g., STAAMP) did not consistently show improvement in long-term functional outcomes, and the balance of benefit vs thrombosis in modern trauma care was unclear.\n\n**Hypothesis.** Prehospital TXA (with in-hospital continuation) would increase survival with favourable functional outcome at 6 months compared with placebo in adults with severe trauma at risk of coagulopathy."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double-blind, placebo-controlled, pragmatic trial with prehospital enrolment and in-hospital continuation.\n\n**Setting:** Participating ambulance services and trauma hospitals within advanced trauma systems in Australia, New Zealand, and Germany.\n\n**Inclusion**\n- Adults (≥18 years) with major trauma\n- At risk of trauma-induced coagulopathy: COAST score ≥3\n- Initiation of study treatment feasible within 3 hours of injury\n\n**Exclusion**\n- Suspected pregnancy\n- Nursing home or residential aged care facility residence\n\n**Intervention:** Tranexamic acid 1 g IV/IO bolus (10 mL) initiated prehospital, delivered over ~10 minutes, followed by 1 g IV infusion in 100 mL over 8 hours commenced after hospital arrival.\n\n**Comparison:** Placebo (0.9% sodium chloride) bolus + infusion in identical volumes and timings.\n\n**Blinding:** Double-blind (prehospital clinicians, in-hospital teams, patients/surrogates, investigators, outcome assessors); identical study packs and matched placebo.\n\n**Sample size & power:** 1184 required to detect a 9% absolute increase in 6-month favourable GOS-E outcome (60% to 69%) with 90% power at two-sided α=0.05; target increased to 1316 for 10% loss to follow-up; 1310 actually randomised.\n\n**Primary outcome:** Survival with favourable functional outcome at 6 months (GOS-E 5–8).\n\n**Secondary outcomes**\n- Mortality at 24 hours, 28 days, and 6 months\n- Cause-specific mortality (bleeding, head injury) at 6 months\n- Any vascular occlusive event (DVT/PE/MI/stroke/other arterial) to day 28/discharge/death\n- Sepsis episodes to day 28/discharge/death\n- Red blood cell transfusion within 24 hours\n\n**Follow-up:** Clinical outcomes to 28 days (or hospital discharge/death); functional outcome at 6 months (structured telephone GOS-E interview by blinded assessors)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary endpoint neutral: 53.7% vs 53.7% (RR 1.00; 95% CI 0.90–1.12; P=0.95).\n- Reduced early mortality with TXA: 24‑h mortality 9.7% vs 14.1% (RR 0.69; 95% CI 0.51–0.94); 28‑d mortality 17.3% vs 21.8% (RR 0.79; 95% CI 0.63–0.99); 6‑month mortality HR 0.81 (95% CI 0.65–1.02).\n- No excess thrombotic events: vascular occlusive events 8.5% vs 9.8% (RR 0.87; 95% CI 0.62–1.22).\n- Subgroup analyses showed no convincing heterogeneity, with wide CIs in penetrating trauma and time‑to‑treatment strata."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Time to first dose <1 hour |  |  | RR | 1.03 | 0.82–1.28 |  |\n| Time to first dose 1 to <2 hours |  |  | RR | 1.09 | 0.93–1.26 |  |\n| Time to first dose ≥2 hours |  |  | RR | 0.83 | 0.66–1.03 |  |\n| Penetrating/burn injury |  |  | RR | 1.30 | 0.92–1.83 |  |\n| AIS head/neck >2 (post hoc) |  |  | RR | 0.93 | 0.73–1.18 |  |\n| AIS head/neck ≤2 (post hoc) |  |  | RR | 1.06 | 0.96–1.18 |  |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any vascular occlusive event: 8.5% TXA vs 9.8% placebo (RR 0.87; 95% CI 0.62–1.22).\n- Sepsis episodes: 17.4% vs 18.2% (RR 0.95; 95% CI 0.76–1.20).\n- No signal of increased thrombotic or infectious harm."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Pre-prepared identical packs, stratification by jurisdiction and GCS category, robust blinding maintained across prehospital and in‑hospital phases.\n- **Blinding / performance bias:** Double‑blind design with matched placebo; outcome assessors blinded; open‑label TXA use in ~16% of each arm, likely biasing towards null.\n- **Attrition / ITT vs per‑protocol:** ITT analysis (n=1300). Primary outcome missing in 13% (similar between arms); multiple imputation confirmed consistency. Sensitive long‑term follow‑up in major trauma may still be informative.\n- **Protocol adherence / crossover:** Full protocol adherence 67% vs 63%; both doses received 78% vs 75%; first dose only 21% vs 25%. Open‑label TXA use 16% in both arms dilutes treatment separation.\n- **Baseline balance:** Groups well matched (age, ISS, blunt trauma ~92%, GCS <9 ~39‑41%, hypotension ~38‑41%).\n\n**Verdict:** Overall internal validity is moderate: randomisation and blinding were strong, but 13% missing primary outcome and substantial protocol deviations (incomplete dosing, open‑label TXA in both arms) likely diluted separation and complicate causal interpretation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Severely injured, physiologically compromised adults (median ISS 29, ~40% with GCS <9 or systolic BP ≤75 mm Hg), predominantly blunt trauma (92%); limited penetrating and burn subgroups.\n- **Applicability / setting:** Requires advanced EMS with IV/IO access and a receiving trauma centre able to start an 8‑hour infusion; less generalisable to resource‑limited systems or very prolonged transport.\n\n**Verdict:** Highly applicable to adult severe blunt trauma managed in well‑resourced prehospital and trauma‑centre systems, but less generalisable to penetrating‑dominant settings, paediatrics, pregnancy, and settings without reliable early IV/infusion delivery."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic multicentre double‑blind RCT spanning prehospital to in‑hospital care.\n- Enrolment enriched by a prehospital coagulopathy risk score (COAST ≥3).\n- Patient‑centred 6‑month GOS‑E primary outcome.\n- Pre‑specified statistical analysis plan with sensitivity analyses for missing data.\n\n**Limitations**\n- Primary outcome missing in 13% of participants, requiring imputation.\n- Only ~75–78% received both protocol doses; ~16% received open‑label TXA in each arm, reducing treatment separation.\n- Limited power to detect treatment‑effect heterogeneity in small subgroups (penetrating/burn).\n- External validity uncertain for systems without advanced trauma pathways; lack of screening denominators for non‑enrolled patients."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In severe trauma at risk of coagulopathy, early TXA (prehospital bolus + in‑hospital infusion) did not improve survival with favourable functional outcome at 6 months, despite signals of reduced early mortality."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Endpoint selection vs mechanistic plausibility:** TXA targets haemorrhage/hyperfibrinolysis, but the primary composite (6‑month GOS‑E) is heavily influenced by traumatic brain injury and rehabilitation trajectory, potentially obscuring a haemorrhage‑specific benefit.\n- **Neutral primary with early mortality signal:** The reduction in 24‑h and 28‑d mortality occurred as secondary outcomes without multiplicity correction, raising interpretive tension; however, estimates align with the broader TXA trauma evidence base (CRASH‑2, STAAMP).\n- **Phenotyping and biological enrichment:** COAST score enriches for physiological shock and injury pattern but does not directly measure fibrinolysis. Without a marker of hyperfibrinolysis, any benefit may be diluted by patients unlikely to respond.\n- **Protocol contamination and ‘real‑world’ delivery:** ~21–25% received only the bolus, and ~16% received open‑label TXA in both arms; this reflects contemporary clinician behaviour but biases against detecting a true causal effect.\n- **Implications for meta‑analysis and guidelines:** Updated meta‑analyses incorporating PATCH generally support a modest reduction in early mortality, but effects on long‑term functional outcomes remain uncertain. Guidelines continue to recommend early TXA in bleeding trauma with acknowledgment of limitations."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Which patients (e.g., those with hyperfibrinolysis confirmed by viscoelastic testing) benefit most?\n- What is the optimal endpoint to detect TXA’s haemorrhage‑specific benefit without dilution by non‑haemorrhagic disability?\n- Can a trial with lower contamination and better dosing adherence show a meaningful improvement in long‑term functional outcomes?\n- What is the role of prehospital TXA in penetrating trauma, given the small subgroup in PATCH?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

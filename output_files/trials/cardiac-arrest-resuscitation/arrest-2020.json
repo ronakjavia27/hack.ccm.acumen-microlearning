@@ -1,0 +1,390 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "arrest-2020",
+  "acronym": "ARREST",
+  "title": "ECMO-facilitated Resuscitation for Refractory VF/VT OHCA",
+  "year": 2020,
+  "citation": {
+    "text": "Yannopoulos D, Bartos JA, Raveendran G, Walser E, Connett J, Murray TA, et al. Advanced reperfusion strategies for patients with out-of-hospital cardiac arrest and refractory ventricular fibrillation (ARREST): a phase 2, single centre, open-label, randomised controlled trial. Lancet. 2020;396(10265):1807-1816",
+    "journal": "The Lancet",
+    "first_author": "",
+    "doi": "",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Extracorporeal Organ Support",
+    "tags": [
+      "ECPR",
+      "VA-ECMO",
+      "refractory ventricular fibrillation",
+      "out-of-hospital cardiac arrest",
+      "mechanical CPR"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/ARREST"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — single-centre, open-label, phase 2, pragmatic, Bayesian adaptive",
+    "features": [
+      "single-centre",
+      "open-label",
+      "pragmatic",
+      "adaptive"
+    ],
+    "n": 30,
+    "evidence_level": "Moderate-quality RCT (early termination, small sample)",
+    "setting": "An ECMO-capable centre within an integrated regional EMS system.",
+    "follow_up": "Survival to hospital discharge (primary) and survival/functional status to 3 and 6 months."
+  },
+  "pico": {
+    "population": "Adults (18–75 years) with refractory VF/VT OHCA after ≥3 shocks, no sustained ROSC, mechanical CPR in use, and estimated transport time <30 minutes",
+    "intervention": "Early ECMO-facilitated resuscitation: immediate transfer to catheterisation lab for VA-ECMO and coronary angiography/PCI",
+    "comparison": "Standard ACLS in the emergency department without VA-ECMO capability",
+    "outcome": "Survival to hospital discharge"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "ECMO-facilitated resuscitation",
+      "detail": "Early ECMO-facilitated resuscitation: immediate transfer to catheterisation lab for VA-ECMO and coronary angiography/PCI",
+      "n": 14
+    },
+    {
+      "id": "b",
+      "label": "Standard ACLS",
+      "detail": "Standard ACLS in the emergency department without VA-ECMO capability",
+      "n": 15
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In a highly selected cohort with refractory VF/VT OHCA, an ECMO-facilitated resuscitation pathway increased survival to hospital discharge (43% vs 7%) compared to standard ACLS, but the trial was stopped early after 30 patients.",
+    "bottom_line": "This trial supports the plausibility of benefit for ECPR in refractory shockable OHCA when systems can deliver rapid cannulation and invasive management; it does not justify indiscriminate ECPR expansion.",
+    "applies_to": "Highly selected patients (18-75 years, refractory VF/VT, mechanical CPR, short transport) treated in mature, high-volume ECPR-capable systems.",
+    "does_not_mean": [
+      "ECPR is superior to standard ACLS in all OHCA patients or that ECMO alone is the key driver of benefit."
+    ],
+    "caveats": [
+      "Requires reproducing the entire system bundle (prehospital triage, mechanical CPR, rapid transport, 24/7 cath lab + ECMO team).",
+      "Mean time from 911 call to ECMO initiation was 59 minutes, a benchmark that may be difficult to achieve in many settings."
+    ],
+    "takeaway": "A bundled ECMO-facilitated resuscitation pathway can dramatically improve survival in highly selected refractory VF/VT OHCA, but only in systems that can replicate its rapid timelines and strict patient selection.",
+    "authors_conclusion": "In a rigorously selected refractory VF/VT OHCA cohort, the early ECMO strategy was associated with substantially higher survival to discharge and preserved 6-month survival, with favourable functional outcomes among survivors."
+  },
+  "outcomes": [
+    {
+      "name": "Survival to hospital discharge",
+      "role": "primary",
+      "a": {
+        "events": 6,
+        "total": 14,
+        "text": "6/14 (43%)",
+        "pct": 42.9
+      },
+      "b": {
+        "events": 1,
+        "total": 15,
+        "text": "1/15 (7%)",
+        "pct": 6.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 36.2,
+        "ci": [
+          3.7,
+          59.2
+        ],
+        "p": "osterior probability=0.9861",
+        "text": "Risk Difference 36.2% 3.7 to 59.2 (95% credible interval)"
+      },
+      "note": "Primary outcome obtained in 29/30 (one early-ECMO patient withdrew on day 3).",
+      "plot": {
+        "measure": "RR",
+        "value": 6.429,
+        "ci": [
+          0.881,
+          46.925
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to 3 months",
+      "role": "secondary",
+      "a": {
+        "events": 6,
+        "total": 14,
+        "text": "6/14 (43%)",
+        "pct": 42.9
+      },
+      "b": {
+        "events": 0,
+        "total": 15,
+        "text": "0/15 (0%)",
+        "pct": 0.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.0063",
+        "text": ""
+      },
+      "note": "No survivors in the standard ACLS arm beyond discharge except one in-hospital survivor (CPC 4, mRS 5).",
+      "plot": null
+    },
+    {
+      "name": "Survival to 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 6,
+        "total": 14,
+        "text": "6/14 (43%)",
+        "pct": 42.9
+      },
+      "b": {
+        "events": 0,
+        "total": 15,
+        "text": "0/15 (0%)",
+        "pct": 0.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.0063",
+        "text": ""
+      },
+      "note": "Among survivors in the early ECMO arm: mean CPC 1.16 ± 0.4 (n=6) and mean mRS 1.3 ± 0.8 (n=6) at 6 months.",
+      "plot": null
+    },
+    {
+      "name": "Cumulative survival (time-to-event)",
+      "role": "secondary",
+      "a": {
+        "text": "Higher cumulative survival"
+      },
+      "b": {
+        "text": "Lower cumulative survival"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.16,
+        "ci": [
+          0.06,
+          0.41
+        ],
+        "p": "<0.0001 (log-rank)",
+        "text": "HR 0.16 0.06 to 0.41"
+      },
+      "note": "Cox model of survival time to death/discharge.",
+      "plot": {
+        "measure": "HR",
+        "value": 0.16,
+        "ci": [
+          0.06,
+          0.41
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "VA-ECMO initiated",
+      "role": "secondary",
+      "a": {
+        "events": 12,
+        "total": 15,
+        "text": "12/15 (80%)",
+        "pct": 80.0
+      },
+      "b": {
+        "events": 0,
+        "total": 15,
+        "text": "0/15 (0%)",
+        "pct": 0.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Two early-ECMO patients were pronounced dead due to severe metabolic derangements before cannulation.",
+      "plot": null
+    },
+    {
+      "name": "Access-site bleeding requiring >3 units PRBC (ICU subgroup)",
+      "role": "safety",
+      "a": {
+        "events": 2,
+        "total": 13,
+        "text": "2/13 (15%)",
+        "pct": 15.4
+      },
+      "b": {
+        "text": "Not applicable"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Complications reported among ICU admissions (early ECMO arm n=13; standard ACLS arm n=2).",
+      "plot": null
+    },
+    {
+      "name": "IVC trauma/retroperitoneal bleeding (ICU subgroup)",
+      "role": "safety",
+      "a": {
+        "events": 1,
+        "total": 13,
+        "text": "1/13 (8%)",
+        "pct": 7.7
+      },
+      "b": {
+        "text": "Not applicable"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "No unanticipated device-related adverse events were reported.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A small, single-centre RCT with a large effect size but wide uncertainty due to early termination, providing proof-of-concept for an ECMO-facilitated system-of-care in highly selected refractory shockable OHCA.",
+    "internal_validity": "Internal validity is moderate: allocation concealment and objective primary outcome support credibility, but early stopping, small sample size, open-label delivery, and one missing primary endpoint meaningfully limit precision and robustness.",
+    "external_validity": "External validity is limited: results best generalise to mature ECPR-capable systems with short low-flow times and strict selection for refractory shockable OHCA.",
+    "strengths": [
+      "Randomised evaluation of an ECPR-based system-of-care.",
+      "Prespecified adaptive/Bayesian monitoring.",
+      "Clear intervention–control separation (VA-ECMO 80% vs 0%).",
+      "Objective primary outcome.",
+      "Blinded ICU team and blinded functional outcome assessors.",
+      "Detailed time-metric reporting."
+    ],
+    "limitations": [
+      "Single centre.",
+      "Very small sample.",
+      "Early stopping at first interim analysis.",
+      "Open-label delivery.",
+      "One withdrawal leading to missing primary outcome.",
+      "Comparator reflects ED-based ACLS without ECPR access and may not represent the best achievable conventional strategy in all regions.",
+      "Adverse event comparisons are hard to interpret because most standard-arm patients died before ICU admission."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "INCEPTION",
+        "relation": "A subsequent multicentre RCT that did not demonstrate a statistically significant increase in 30-day survival with favourable neurological outcome (20% vs 16%; OR 1.4; 95% CI 0.5 to 3.5; P=0.52), and excluded 26/160 after randomisation, emphasising practical challenges of strict selection and delivery fidelity at scale.",
+        "id": "inception"
+      },
+      {
+        "name": "PRAGUE OHCA",
+        "relation": "An individual patient data pooled analysis combining ARREST and PRAGUE OHCA data explored how patient selection and low-flow times may modify benefit."
+      }
+    ],
+    "unresolved": [
+      "Can the results be replicated in a multicentre, larger-scale RCT?",
+      "What is the optimal timing for randomisation and ECMO initiation?",
+      "What are the independent contributions of ECMO vs. early coronary angiography to the observed benefit?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=30 (stopped early)",
+      "Survival to discharge: 43% vs 7% (risk difference 36.2%)",
+      "6-month survival: 43% vs 0%",
+      "Mean time 911 call to ECMO: 59 minutes"
+    ],
+    "takeaway": "A bundled ECMO-facilitated resuscitation pathway can dramatically improve survival in highly selected refractory VF/VT OHCA, but only in systems that can replicate its rapid timelines and strict patient selection."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Adults with OHCA and persistent shockable rhythms after multiple defibrillations have very low survival with conventional ACLS. ECPR plus immediate coronary angiography/PCI had shown promising outcomes in observational cohorts, but confounding by selection and system factors limited causal inference.\n\n**Gap.** Whether a protocolised ECMO-facilitated resuscitation strategy improves hard outcomes versus best conventional resuscitation, and whether benefits persist with acceptable neurological recovery.\n\n**Hypothesis.** In adults with refractory VF/VT OHCA meeting strict transport and device criteria, early ECMO-facilitated resuscitation increases survival to hospital discharge compared with continued standard ACLS."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Phase 2, single-centre, open-label, pragmatic RCT with a hybrid Bayesian group-sequential design and response-adaptive randomisation. Randomisation occurred on hospital arrival.\n\n**Setting:** An ECMO-capable centre within an integrated regional EMS system.\n\n**Inclusion**\n- Age 18–75 years\n- Refractory VF/VT (ongoing after 3 defibrillations)\n- No sustained ROSC\n- Automated mechanical CPR device in use\n- Estimated transport time <30 minutes\n\n**Exclusion**\n- Non-shockable rhythm (PEA/asystole)\n- Sustained ROSC achieved within the first 3 shocks\n- Estimated transport time >30 minutes\n- No automated mechanical CPR\n\n**Intervention:** Early ECMO-facilitated resuscitation strategy: immediate transfer to the catheterisation laboratory for VA-ECMO initiation and coronary angiography/PCI, followed by protocolised ICU care.\n\n**Comparison:** Standard ACLS strategy: continued conventional resuscitation in the emergency department without VA-ECMO capability. Patients achieving ROSC could proceed to standard post-arrest care and invasive coronary management.\n\n**Blinding:** Open-label treatment assignment. Emergency teams were masked before randomisation; ICU team was masked to allocation; functional outcome assessors were blinded.\n\n**Sample size & power:** Simulated design targeted survival probabilities of 0.37 (ECMO) vs 0.12 (ACLS), with ~5% type I error and 90% power. Maximum sample size 150 evaluable outcomes (planned randomisation up to 174).\n\n**Primary outcome:** Survival to hospital discharge\n\n**Secondary outcomes**\n- Survival to 3 months\n- Survival to 6 months\n- Functional outcome (CPC and mRS) at discharge, 3 months, and 6 months\n- Cumulative survival (time-to-event)\n\n**Follow-up:** Survival to hospital discharge (primary) and survival/functional status to 3 and 6 months."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early by DSMB after 30 patients due to efficacy (posterior probability of benefit 0.9861).\n- Survival to discharge was 43% (6/14) with early ECMO vs 7% (1/15) with standard ACLS.\n- At 6 months, all 6 survivors in the ECMO arm were alive with favourable neurological function (mean CPC 1.16); there were no survivors in the standard ACLS arm.\n- VA-ECMO was initiated in 80% (12/15) of the intervention arm; mean time from 911 call to ECMO initiation was 59 minutes."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Access-site bleeding requiring >3 units PRBC: 2/13 (15%) in the early ECMO arm.\n- IVC trauma/retroperitoneal bleeding: 1/13 (8%) in the early ECMO arm.\n- No unanticipated device-related adverse events were reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Secure randomisation schedule using permuted blocks (sizes 2, 4, 6) with allocation concealed by a scratch-off opaque layer; emergency teams were masked before randomisation.\n- **Blinding / performance bias:** Open-label delivery is unavoidable; the primary endpoint (survival) is objective; ICU clinicians were masked to allocation; functional outcome assessment used blinded evaluators.\n- **Attrition / ITT vs per-protocol:** 6/36 screened patients excluded pre-randomisation due to protocol misclassification; 30 randomised; 1/30 (early ECMO) withdrew consent on day 3 leading to missing primary outcome (primary endpoint analysed in 14 vs 15).\n- **Protocol adherence / crossover:** Early ECMO arm: all transferred to the catheterisation laboratory; VA-ECMO initiated in 12/15; 2/15 were declared dead due to severe metabolic derangements. Standard ACLS arm: VA-ECMO not available/used (0/15), with 2/15 transferred to the catheterisation laboratory after ROSC.\n- **Baseline balance:** Groups were broadly similar for prehospital timings and characteristics; small imbalances (male sex 93.3% vs 73.3%) are difficult to interpret with n=30.\n\n**Verdict:** Internal validity is moderate: allocation concealment and objective primary outcome support credibility, but early stopping, small sample size, open-label delivery, and one missing primary endpoint meaningfully limit precision and robustness."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Highly selected cohort (18–75 years, refractory VF/VT after 3 shocks, mechanical CPR in use, and estimated transport time <30 minutes) within a specialised regional system; excludes non-shockable rhythms and longer transport/low-resource contexts.\n- **Applicability / setting:** Findings are tightly coupled to a coordinated EMS-to-cath-lab pathway with immediate access to VA-ECMO cannulation and coronary intervention; many systems cannot replicate time-to-cannulation (mean 59 minutes from 911 call). The tested strategy is a bundled pathway, so translation requires reproducing the bundle rather than adopting a single component.\n\n**Verdict:** External validity is limited: results best generalise to mature ECPR-capable systems with short low-flow times and strict selection for refractory shockable OHCA."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised evaluation of an ECPR-based system-of-care.\n- Prespecified adaptive/Bayesian monitoring.\n- Clear intervention–control separation (VA-ECMO 80% vs 0%).\n- Objective primary outcome.\n- Blinded ICU team and blinded functional outcome assessors.\n- Detailed time-metric reporting.\n\n**Limitations**\n- Single centre.\n- Very small sample.\n- Early stopping at first interim analysis.\n- Open-label delivery.\n- One withdrawal leading to missing primary outcome.\n- Comparator reflects ED-based ACLS without ECPR access and may not represent the best achievable conventional strategy in all regions.\n- Adverse event comparisons are hard to interpret because most standard-arm patients died before ICU admission."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In a rigorously selected refractory VF/VT OHCA cohort, the early ECMO strategy was associated with substantially higher survival to discharge and preserved 6-month survival, with favourable functional outcomes among survivors."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Timing and randomisation point:** Correspondence argued that randomising on hospital arrival (mean 48.5 minutes from 911 call) may not optimally capture the time-sensitive biology of ECPR, suggesting earlier triage/randomisation could be important.\n- **Early stopping and small-sample inferential fragility:** Termination after 30 participants raises the likelihood of effect-size inflation and leaves wide uncertainty (95% credible interval for the primary risk difference 3.7 to 59.2).\n- **Bundle versus single-component attribution:** The intervention combines ECPR with immediate invasive coronary evaluation and highly organised logistics; causal attribution to VA-ECMO alone is not supported by the design."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Can the results be replicated in a multicentre, larger-scale RCT?\n- What is the optimal timing for randomisation and ECMO initiation?\n- What are the independent contributions of ECMO vs. early coronary angiography to the observed benefit?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

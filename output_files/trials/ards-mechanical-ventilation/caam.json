@@ -1,0 +1,526 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "caam",
+  "acronym": "CAAM",
+  "title": "Effect of Bag-Mask Ventilation vs Endotracheal Intubation During Cardiopulmonary Resuscitation on Neurological Outcome After Out-of-Hospital Cardiorespiratory Arrest",
+  "year": 2018,
+  "citation": {
+    "text": "Jabre P, Penaloza A, Pinero D, et al. Effect of Bag-Mask Ventilation vs Endotracheal Intubation During Cardiopulmonary Resuscitation on Neurologic Outcome After Out-of-Hospital Cardiorespiratory Arrest: A Randomized Clinical Trial. JAMA. 2018;319(8):779-787",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2018.0156",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Airway & Ventilation",
+    "tags": [
+      "out-of-hospital cardiac arrest",
+      "airway management",
+      "bag-mask ventilation",
+      "endotracheal intubation",
+      "non-shockable rhythm",
+      "prehospital physician"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway",
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/CAAM",
+      "Airway/CAAM"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, non-inferiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "non-inferiority"
+    ],
+    "n": 2043,
+    "evidence_level": "High-quality RCT",
+    "setting": "15 centres in France and 5 centres in Belgium, basic life support teams plus physician-staffed ALS units.",
+    "follow_up": "28–35 days (primary endpoint assessed at day 28)."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) with non-traumatic OHCA and initial non-shockable rhythm, treated by physician-led prehospital ALS teams",
+    "intervention": "Initial bag-mask ventilation (BMV) by emergency physician; rescue intubation permitted for failure/regurgitation",
+    "comparison": "Initial endotracheal intubation (ETI) by emergency physician; rescue BMV permitted before/between attempts or if failure",
+    "outcome": "Favourable neurological outcome at 28 days (Cerebral Performance Category 1-2)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Bag-mask ventilation",
+      "detail": "Initial bag-mask ventilation (BMV) by emergency physician; rescue intubation permitted for failure/regurgitation",
+      "n": 1018
+    },
+    {
+      "id": "b",
+      "label": "Intubation",
+      "detail": "Initial endotracheal intubation (ETI) by emergency physician; rescue BMV permitted before/between attempts or if failure",
+      "n": 1022
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "In adults with non-shockable OHCA, initial bag-mask ventilation did not meet non-inferiority vs endotracheal intubation for 28-day favourable neurological outcome, with similar survival but differing safety profiles.",
+    "bottom_line": "Do not abandon BMV or mandate ETI; outcomes are similar. BMV carries higher risk of regurgitation/airway failure, ETI carries risk of oesophageal intubation. Choose strategy based on provider skill, system resources, and scenario.",
+    "applies_to": "Non-traumatic OHCA with non-shockable rhythm, treated in physician-led or similarly skilled prehospital systems.",
+    "does_not_mean": [
+      "ETI is superior to BMV for neurologic outcome in all OHCA patients; point estimates were nearly identical and the trial studied a low-survival subgroup."
+    ],
+    "caveats": [
+      "If using BMV, ensure rapid response to regurgitation (suction, early consideration of definitive airway).",
+      "Emphasize rigorous ETI placement confirmation (waveform capnography) and preparedness for oesophageal intubation.",
+      "In paramedic-only systems, supraglottic devices may be an alternative intermediate strategy; they were not tested here.",
+      "The trial does not address airway strategy for shockable rhythms or patients with high predicted survival."
+    ],
+    "takeaway": "In non-shockable OHCA, bag-mask ventilation is not inferior to endotracheal intubation for neurologic outcome—either strategy works similarly; choose based on skill and system, knowing BMV risks regurgitation and ETI risks misplacement.",
+    "authors_conclusion": "In non-shockable OHCA, BMV did not meet non-inferiority criteria vs ETI; the nearly identical neurological outcomes and survival, together with differing safety trade-offs, support equipoise and the importance of matching airway strategy to system capabilities."
+  },
+  "outcomes": [
+    {
+      "name": "Favourable neurological outcome at day 28 (CPC 1-2) – ITT",
+      "role": "primary",
+      "a": {
+        "events": 44,
+        "total": 1018,
+        "text": "44/1018 (4.3%)",
+        "pct": 4.3
+      },
+      "b": {
+        "events": 43,
+        "total": 1022,
+        "text": "43/1022 (4.2%)",
+        "pct": 4.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.11,
+        "ci": null,
+        "p": "0.11 (non-inferiority)",
+        "text": "Risk difference 0.11% 1-sided 97.5% CI −1.64% to ∞"
+      },
+      "note": "Non-inferiority margin −1.0% not met.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.027,
+        "ci": [
+          0.681,
+          1.55
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival at day 28 – ITT",
+      "role": "secondary",
+      "a": {
+        "events": 55,
+        "total": 1018,
+        "text": "55/1018 (5.4%)",
+        "pct": 5.4
+      },
+      "b": {
+        "events": 54,
+        "total": 1022,
+        "text": "54/1022 (5.3%)",
+        "pct": 5.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.1,
+        "ci": null,
+        "p": "0.90",
+        "text": "Risk difference 0.1% 95% CI −1.8% to 2.1%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.023,
+        "ci": [
+          0.71,
+          1.473
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital admission – ITT",
+      "role": "secondary",
+      "a": {
+        "events": 337,
+        "total": 1018,
+        "text": "337/1018 (33.1%)",
+        "pct": 33.1
+      },
+      "b": {
+        "events": 376,
+        "total": 1022,
+        "text": "376/1022 (36.8%)",
+        "pct": 36.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -3.7,
+        "ci": null,
+        "p": "0.07",
+        "text": "Risk difference −3.7% 95% CI −7.7% to 0.3%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.9,
+        "ci": [
+          0.799,
+          1.013
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Return of spontaneous circulation – ITT",
+      "role": "secondary",
+      "a": {
+        "events": 289,
+        "total": 1018,
+        "text": "289/1018 (28.4%)",
+        "pct": 28.4
+      },
+      "b": {
+        "events": 339,
+        "total": 1022,
+        "text": "339/1022 (33.2%)",
+        "pct": 33.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -4.7,
+        "ci": null,
+        "p": "0.03",
+        "text": "Risk difference −4.7% 95% CI −8.8% to −0.5%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.856,
+        "ci": [
+          0.751,
+          0.975
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Airway management difficulty (safety population)",
+      "role": "safety",
+      "a": {
+        "events": 186,
+        "total": 1028,
+        "text": "186/1028 (18.1%)",
+        "pct": 18.1
+      },
+      "b": {
+        "events": 138,
+        "total": 1030,
+        "text": "138/1030 (13.4%)",
+        "pct": 13.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.7,
+        "ci": null,
+        "p": "0.004",
+        "text": "Risk difference 4.7% 95% CI 1.5% to 7.9%"
+      },
+      "note": "Composite procedural difficulty; open-label may influence reporting.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.35,
+        "ci": [
+          1.103,
+          1.654
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Airway management failure (safety population)",
+      "role": "safety",
+      "a": {
+        "events": 69,
+        "total": 1028,
+        "text": "69/1028 (6.7%)",
+        "pct": 6.7
+      },
+      "b": {
+        "events": 22,
+        "total": 1030,
+        "text": "22/1030 (2.1%)",
+        "pct": 2.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.6,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Risk difference 4.6% 95% CI 2.8% to 6.4%"
+      },
+      "note": "BMV group: rescue intubation in 146 patients (55 ventilation failure, 100 gastric regurgitation; not mutually exclusive).",
+      "plot": {
+        "measure": "RR",
+        "value": 3.142,
+        "ci": [
+          1.96,
+          5.038
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Regurgitation (safety population)",
+      "role": "safety",
+      "a": {
+        "events": 156,
+        "total": 1028,
+        "text": "156/1028 (15.2%)",
+        "pct": 15.2
+      },
+      "b": {
+        "events": 77,
+        "total": 1030,
+        "text": "77/1030 (7.5%)",
+        "pct": 7.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 7.7,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Risk difference 7.7% 95% CI 4.9% to 10.4%"
+      },
+      "note": "Safety signal favouring ETI.",
+      "plot": {
+        "measure": "RR",
+        "value": 2.03,
+        "ci": [
+          1.567,
+          2.63
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Recognised oesophageal intubation (ETI group only)",
+      "role": "secondary",
+      "a": {
+        "text": "Not applicable"
+      },
+      "b": {
+        "events": 105,
+        "total": 1030,
+        "text": "105/1030 (10.2%)",
+        "pct": 10.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Recognised and corrected. Also mainstem intubation 21/1030 (2.0%), dental injury 7/1030 (0.7%), accidental extubation 5/1030 (0.5%).",
+      "plot": null
+    },
+    {
+      "name": "Mainstem intubation (ETI group only)",
+      "role": "secondary",
+      "a": {
+        "text": "0"
+      },
+      "b": {
+        "events": 21,
+        "total": 1030,
+        "text": "21/1030 (2.0%)",
+        "pct": 2.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Dental injury (ETI group only)",
+      "role": "secondary",
+      "a": {
+        "text": "0"
+      },
+      "b": {
+        "events": 7,
+        "total": 1030,
+        "text": "7/1030 (0.7%)",
+        "pct": 0.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Accidental extubation (ETI group only)",
+      "role": "secondary",
+      "a": {
+        "text": "0"
+      },
+      "b": {
+        "events": 5,
+        "total": 1030,
+        "text": "5/1030 (0.5%)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "Despite randomisation and blinded outcome assessment, the trial did not establish non-inferiority of BMV vs ETI due to very low event rates and dilution from frequent crossover, but near-identical patient-centred outcomes suggest clinical equipoise.",
+    "internal_validity": "Overall internal validity moderate: randomisation and blinded outcome assessment are strengths, but open-label delivery, substantial rescue/crossover, and low event rate limit precision and interpretability.",
+    "external_validity": "Generalisability moderate: most applicable to physician-led EMS treating predominately non-shockable OHCA, less so to other system configurations and patient populations.",
+    "strengths": [
+      "Large, pragmatic, multicentre RCT with centre-stratified randomisation and allocation concealment.",
+      "Clinically meaningful primary endpoint assessed by a blinded investigator.",
+      "Prespecified non-inferiority framework with supportive per-protocol and modified ITT analyses.",
+      "Broad real-world prehospital cohort within a defined rhythm category."
+    ],
+    "limitations": [
+      "Open-label design may introduce performance bias in intermediate outcomes (e.g., airway difficulty).",
+      "Restricted to non-shockable rhythms, yielding low event rate and limited applicability to shockable rhythms.",
+      "Frequent rescue intubation in BMV arm (14.3%) dilutes strategy separation.",
+      "Airway-related mechanisms (chest compression interruption, ventilation quality) not quantified.",
+      "Non-inferiority margin (1.0% absolute) proportionally large relative to ~4% event rate; interpretation sensitive to CI width."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "AIRWAYS-22",
+        "relation": "Compared i-gel supraglottic device vs ETI; no difference in neurological outcome but higher initial airway success with i-gel, highlighting safety trade-offs similar to CAAM."
+      },
+      {
+        "name": "PART3",
+        "relation": "Compared laryngeal tube vs ETI; no difference in 72-hour survival but better airway success with laryngeal tube, supporting the concept that intermediate airways are viable alternatives."
+      }
+    ],
+    "unresolved": [
+      "What are the quantitative effects of airway technique on chest compression interruption and ventilation quality during BMV vs ETI?",
+      "How would a BMV-first strategy perform in paramedic-only systems with different rescue thresholds and ETI success rates?",
+      "Does initial airway strategy interact with post-resuscitation care (e.g., TTM, early angiography) to affect neurological outcome?",
+      "Would BMV be non-inferior in a population with higher baseline survival (e.g., shockable rhythms) where complication rates might differ?",
+      "How should advanced airway timing and technique be incorporated into optimal CPR bundles for prolonged downtime or refractory arrest?",
+      "What is the role of supraglottic airways as a bridge between BMV and ETI in this population?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=2043",
+      "Favourable neurological outcome at 28 days: 4.3% vs 4.2% (risk difference 0.11%)",
+      "ROSC: 28.4% vs 33.2% (difference −4.7%)",
+      "28-day survival: 5.4% vs 5.3% (difference 0.1%)"
+    ],
+    "takeaway": "In non-shockable OHCA, bag-mask ventilation is not inferior to endotracheal intubation for neurologic outcome—either strategy works similarly; choose based on skill and system, knowing BMV risks regurgitation and ETI risks misplacement."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Airway strategies during OHCA lacked high-quality comparative evidence. ETI offers a definitive airway but may cause interruptions and misplacement; BMV is immediately deployable but risks gastric insufflation and inadequate ventilation. Prior evidence was observational and confounded.\n\n**Gap.** No randomised evidence comparing initial BMV vs ETI strategies in OHCA existed.\n\n**Hypothesis.** In adults with non-traumatic OHCA and initial non-shockable rhythm, initial BMV is non-inferior to initial ETI for 28-day favourable neurological outcome (non-inferiority margin: 1.0% absolute difference)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, open-label, parallel-group, non-inferiority trial; stratified by centre with permuted blocks; prehospital physician-led advanced life support.\n\n**Setting:** 15 centres in France and 5 centres in Belgium, basic life support teams plus physician-staffed ALS units.\n\n**Inclusion**\n- age ≥18 years\n- non-traumatic OHCA\n- initial rhythm non-shockable\n- no spontaneous breathing and requiring advanced airway management\n\n**Exclusion**\n- foreign body/airway obstruction\n- trauma\n- major external bleeding\n- do-not-resuscitate status\n\n**Intervention:** Initial BMV by emergency physician. Rescue intubation allowed for ventilation failure or regurgitation.\n\n**Comparison:** Initial ETI by emergency physician during CPR. Rescue BMV allowed before/between intubation attempts and in case of failure.\n\n**Blinding:** Open-label; 28-day neurological outcome assessed by a blinded investigator.\n\n**Sample size & power:** Assuming 3.0% favourable neurological outcome in both groups, 2000 patients needed for 80% power at 1-sided α=2.5% with 1.0% absolute non-inferiority margin. Primary analysis ITT with supportive per-protocol and modified ITT analyses.\n\n**Primary outcome:** Favourable neurological outcome at day 28 (CPC 1–2).\n\n**Secondary outcomes**\n- Survival at day 28\n- Survival to hospital admission\n- Return of spontaneous circulation\n- Airway management difficulty\n- Airway management failure\n- Regurgitation\n- Recognised oesophageal intubation\n- Mainstem intubation\n- Dental injury\n- Accidental extubation\n\n**Follow-up:** 28–35 days (primary endpoint assessed at day 28)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Favourable neurological outcome was similarly low in both groups (4.3% vs 4.2%), and non-inferiority of BMV was not demonstrated.\n- ROSC was lower with BMV (28.4% vs 33.2%), but 28-day survival was nearly identical (5.4% vs 5.3%).\n- BMV had more regurgitation (15.2%) and airway failure (6.7%), while ETI had a high rate of recognised oesophageal intubation (10.2%)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- BMV: regurgitation 156/1028 (15.2%), airway failure 69/1028 (6.7%); rescue intubation performed in 146 (55 ventilation failure, 100 regurgitation).\n- ETI: recognised oesophageal intubation 105/1030 (10.2%), mainstem intubation 21/1030 (2.0%), dental injury 7/1030 (0.7%), accidental extubation 5/1030 (0.5%).\n- Composite procedural difficulty higher with BMV (18.1% vs 13.4%, risk difference 4.7%, p=0.004)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centre-stratified, permuted blocks, sealed opaque envelopes opened in field; adequate concealment.\n- **Blinding / performance bias:** Open-label delivery; primary outcome assessed by blinded investigator, reducing detection bias.\n- **Attrition / ITT vs per-protocol:** 3/2043 excluded from ITT (2 DNR, 1 not in cardiac arrest). Per-protocol numbers differed (BMV 995, ETI 943) due to crossovers/deviations.\n- **Protocol adherence / crossover:** Substantial rescue intubation in BMV arm (146, 14.3%) and some crossover in ETI arm (14 received BMV initially); strategy separation diluted.\n- **Baseline balance:** Well balanced: mean age 67.5 vs 68.7 years, male 67.1% vs 67.1%, bystander CPR 70.5% vs 72.7%, asystole 61.4% vs 60.9%, collapse-to-ALS time 15 min (IQR 10–23) in both groups.\n- **Outcome assessment:** CPC at 28 days, standard but coarse; blinded assessment; susceptible to post-resuscitation care variability.\n- **Statistical rigour:** Planned size achieved; low event rate widened confidence intervals; non-inferiority not demonstrated despite near-identical point estimates.\n\n**Verdict:** Overall internal validity moderate: randomisation and blinded outcome assessment are strengths, but open-label delivery, substantial rescue/crossover, and low event rate limit precision and interpretability."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Restricted to non-shockable OHCA with very low survival (4% favourable outcome); not applicable to shockable rhythms or higher-survival populations.\n- **Applicability / setting:** Physician-staffed EMS with high ETI skill; thresholds for BMV failure/rescue may differ in paramedic-led or resource-limited systems. Supraglottic devices not tested.\n\n**Verdict:** Generalisability moderate: most applicable to physician-led EMS treating predominately non-shockable OHCA, less so to other system configurations and patient populations."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, multicentre RCT with centre-stratified randomisation and allocation concealment.\n- Clinically meaningful primary endpoint assessed by a blinded investigator.\n- Prespecified non-inferiority framework with supportive per-protocol and modified ITT analyses.\n- Broad real-world prehospital cohort within a defined rhythm category.\n\n**Limitations**\n- Open-label design may introduce performance bias in intermediate outcomes (e.g., airway difficulty).\n- Restricted to non-shockable rhythms, yielding low event rate and limited applicability to shockable rhythms.\n- Frequent rescue intubation in BMV arm (14.3%) dilutes strategy separation.\n- Airway-related mechanisms (chest compression interruption, ventilation quality) not quantified.\n- Non-inferiority margin (1.0% absolute) proportionally large relative to ~4% event rate; interpretation sensitive to CI width."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In non-shockable OHCA, BMV did not meet non-inferiority criteria vs ETI; the nearly identical neurological outcomes and survival, together with differing safety trade-offs, support equipoise and the importance of matching airway strategy to system capabilities."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Non-inferiority design sensitivity:** With favourable outcome ~4%, a 1% absolute non-inferiority margin is proportionally large; result sensitive to small shifts and protocol deviations.\n- **Interpretation of crossover/rescue:** Rescue intubation in 146 BMV patients (14.3%) indicates pragmatic step-up practice but dilutes strategy separation and complicates attribution of downstream effects.\n- **Generalisability debate:** Physician-staffed ETI performance and BMV failure thresholds may not translate to paramedic systems, where supraglottic devices are often the default intermediate airway.\n- **Relationship to other pragmatic airway RCTs:** Two 2018 trials (AIRWAYS-22 and PART3) compared supraglottic devices with ETI and found no clear functional superiority, aligning with CAAM’s message that airway choice should be system-appropriate.\n- **Guideline incorporation:** Resuscitation guidelines now emphasise choosing an airway strategy that minimises interruptions and matches provider competence; BMV and supraglottic airways are appropriate early strategies, ETI reserved for highly trained operators."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What are the quantitative effects of airway technique on chest compression interruption and ventilation quality during BMV vs ETI?\n- How would a BMV-first strategy perform in paramedic-only systems with different rescue thresholds and ETI success rates?\n- Does initial airway strategy interact with post-resuscitation care (e.g., TTM, early angiography) to affect neurological outcome?\n- Would BMV be non-inferior in a population with higher baseline survival (e.g., shockable rhythms) where complication rates might differ?\n- How should advanced airway timing and technique be incorporated into optimal CPR bundles for prolonged downtime or refractory arrest?\n- What is the role of supraglottic airways as a bridge between BMV and ETI in this population?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

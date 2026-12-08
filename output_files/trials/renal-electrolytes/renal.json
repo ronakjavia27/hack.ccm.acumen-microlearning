@@ -1,0 +1,489 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "renal",
+  "acronym": "RENAL",
+  "title": "Intensity of Continuous Renal-Replacement Therapy in Critically Ill Patients",
+  "year": 2009,
+  "citation": {
+    "text": "The RENAL Replacement Therapy Study Investigators. Intensity of continuous renal-replacement therapy in critically ill patients. N Engl J Med. 2009;361(17):1627-1638.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "The RENAL Replacement Therapy Study Investigators",
+    "doi": "10.1056/nejmoa0902413",
+    "registration": "",
+    "funding": "The Australian and New Zealand National Health and Medical Research Council; and others."
+  },
+  "taxonomy": {
+    "area": "Renal & Electrolytes",
+    "system": "Nephrology",
+    "subtopic": "Renal Replacement Therapy",
+    "tags": [
+      "CRRT",
+      "CVVHDF",
+      "acute kidney injury",
+      "dose intensity",
+      "effluent flow rate",
+      "mortality"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Renal & Electrolytes (AKI, RRT)",
+        "General"
+      ],
+      "condensed": [
+        "Renal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "renal",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Renal/RENAL"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, parallel-group, open-label, pragmatic",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 1508,
+    "evidence_level": "High-quality RCT",
+    "setting": "35 ICUs in Australia and New Zealand; recruitment 2005–2008.",
+    "follow_up": "90 days (primary endpoint); additional outcomes assessed at 28 days and at ICU/hospital discharge."
+  },
+  "pico": {
+    "population": "Critically ill adults (≥18 years, weight 60–100 kg) with AKI requiring CVVHDF in 35 ICUs in Australia and New Zealand.",
+    "intervention": "Higher-intensity CVVHDF (post-dilution) prescribed at an effluent flow of 40 mL/kg/h.",
+    "comparison": "Lower-intensity CVVHDF (post-dilution) prescribed at an effluent flow of 25 mL/kg/h.",
+    "outcome": "Death from any cause by day 90."
+  },
+  "pico_question": "In critically ill adult patients with acute kidney injury (AKI) requiring continuous renal-replacement therapy (CRRT) (Population), does a strategy of high-intensity CRRT (Intervention) compared to a less-intensive, standard-dose strategy (Comparison) reduce 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Higher-intensity CVVHDF",
+      "detail": "Higher-intensity CVVHDF (post-dilution) prescribed at an effluent flow of 40 mL/kg/h.",
+      "n": 721
+    },
+    {
+      "id": "b",
+      "label": "Lower-intensity CVVHDF",
+      "detail": "Lower-intensity CVVHDF (post-dilution) prescribed at an effluent flow of 25 mL/kg/h.",
+      "n": 743
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In critically ill adults with AKI requiring CRRT, higher-intensity CVVHDF (40 mL/kg/h) did not reduce 90-day mortality compared with lower-intensity treatment (25 mL/kg/h).",
+    "bottom_line": "Escalating CVVHDF intensity from 25 to 40 mL/kg/h does not improve survival or renal recovery and increases complications. Routine 'high-intensity' prescriptions are not justified for outcome improvement.",
+    "applies_to": "Adult ICU patients with AKI requiring CVVHDF, particularly those with severe sepsis and high illness severity, in settings capable of delivering and monitoring CRRT.",
+    "does_not_mean": [
+      "That any dose of CRRT is acceptable; the trial does not address whether very low doses are inferior to an adequate standard."
+    ],
+    "caveats": [
+      "Focus on reliably delivering an adequate dose (targeting 20–25 mL/kg/h delivered) rather than escalating intensity.",
+      "Actively monitor for and mitigate electrolyte depletion, particularly hypophosphataemia, with higher clearances.",
+      "Prescribe a higher dose to compensate for expected downtime to achieve the target delivered dose."
+    ],
+    "takeaway": "For CRRT in AKI, more is not better: targeting a delivered dose of 20-25 mL/kg/h is adequate, and escalating intensity only adds cost and complications without improving survival.",
+    "authors_conclusion": "In critically ill patients with acute kidney injury, treatment with higher-intensity continuous renal-replacement therapy did not reduce mortality at 90 days."
+  },
+  "outcomes": [
+    {
+      "name": "Death from any cause by day 90",
+      "role": "primary",
+      "a": {
+        "events": 322,
+        "total": 721,
+        "text": "322/721 (44.7%)",
+        "pct": 44.7
+      },
+      "b": {
+        "events": 332,
+        "total": 743,
+        "text": "332/743 (44.7%)",
+        "pct": 44.7
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.0,
+        "ci": [
+          0.81,
+          1.23
+        ],
+        "p": "0.99",
+        "text": "OR 1.00 0.81 to 1.23"
+      },
+      "note": "No mortality difference despite substantial separation in delivered dose.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.999,
+        "ci": [
+          0.892,
+          1.12
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death from any cause by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 247,
+        "total": 721,
+        "text": "247/721 (34.3%)",
+        "pct": 34.3
+      },
+      "b": {
+        "events": 251,
+        "total": 743,
+        "text": "251/743 (33.8%)",
+        "pct": 33.8
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.02,
+        "ci": [
+          0.8,
+          1.3
+        ],
+        "p": "0.88",
+        "text": "OR 1.02 0.80 to 1.30"
+      },
+      "note": "Early mortality unchanged.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.014,
+        "ci": [
+          0.879,
+          1.17
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death in ICU",
+      "role": "secondary",
+      "a": {
+        "events": 220,
+        "total": 721,
+        "text": "220/721 (30.5%)",
+        "pct": 30.5
+      },
+      "b": {
+        "events": 233,
+        "total": 743,
+        "text": "233/743 (31.4%)",
+        "pct": 31.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.96,
+        "ci": [
+          0.75,
+          1.23
+        ],
+        "p": "0.74",
+        "text": "OR 0.96 0.75 to 1.23"
+      },
+      "note": "No signal of benefit.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.973,
+        "ci": [
+          0.835,
+          1.134
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cessation of renal-replacement therapy (by day 90)",
+      "role": "secondary",
+      "a": {
+        "events": 630,
+        "total": 721,
+        "text": "630/721 (87.4%)",
+        "pct": 87.4
+      },
+      "b": {
+        "events": 648,
+        "total": 743,
+        "text": "648/743 (87.2%)",
+        "pct": 87.2
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.01,
+        "ci": [
+          0.93,
+          1.1
+        ],
+        "p": "0.74",
+        "text": "HR 1.01 0.93 to 1.10"
+      },
+      "note": "Higher intensity did not accelerate liberation from RRT.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.002,
+        "ci": [
+          0.963,
+          1.042
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Alive and receiving dialysis at day 90",
+      "role": "secondary",
+      "a": {
+        "events": 27,
+        "total": 399,
+        "text": "27/399 (6.8%)",
+        "pct": 6.8
+      },
+      "b": {
+        "events": 18,
+        "total": 411,
+        "text": "18/411 (4.4%)",
+        "pct": 4.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.59,
+        "ci": [
+          0.86,
+          2.92
+        ],
+        "p": "0.14",
+        "text": "OR 1.59 0.86 to 2.92"
+      },
+      "note": "Numerically higher dialysis-dependence with higher intensity; not statistically significant.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.545,
+        "ci": [
+          0.865,
+          2.76
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "12.2 ± 10.2"
+      },
+      "b": {
+        "text": "12.6 ± 11.2"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.51",
+        "text": ""
+      },
+      "note": "No reduction in ICU resource use.",
+      "plot": null
+    },
+    {
+      "name": "Hospital length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "35.4 ± 31.9"
+      },
+      "b": {
+        "text": "35.5 ± 29.9"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.97",
+        "text": ""
+      },
+      "note": "No difference in total hospital stay.",
+      "plot": null
+    },
+    {
+      "name": "Mechanical ventilation duration (days)",
+      "role": "secondary",
+      "a": {
+        "text": "12.1 ± 13.9"
+      },
+      "b": {
+        "text": "13.0 ± 15.6"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.20",
+        "text": ""
+      },
+      "note": "No evidence of faster organ support resolution.",
+      "plot": null
+    },
+    {
+      "name": "Hypophosphataemia (complication)",
+      "role": "safety",
+      "a": {
+        "events": 461,
+        "total": 708,
+        "text": "461/708 (65.1%)",
+        "pct": 65.1
+      },
+      "b": {
+        "events": 396,
+        "total": 733,
+        "text": "396/733 (54.0%)",
+        "pct": 54.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.0001",
+        "text": ""
+      },
+      "note": "More frequent with higher intensity; episodes 1495 vs 1059 (P<0.0001).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.205,
+        "ci": [
+          1.106,
+          1.313
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events judged related to study treatment",
+      "role": "safety",
+      "a": {
+        "text": "7 patients"
+      },
+      "b": {
+        "text": "5 patients"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Types included dysrhythmia, hypoxaemia/hypotension, venous air embolus, and peritoneal haemorrhage/bleeding.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "RENAL is a large, well-conducted pragmatic trial with strong internal validity that convincingly demonstrates no mortality benefit from escalating CRRT intensity beyond an adequate dose, though open-label delivery and weight-based exclusions slightly limit confidence and generalisability.",
+    "internal_validity": "Overall, internal validity appears strong given concealed randomisation, large sample size, objective primary outcome, and clear separation in delivered CRRT intensity; limitations include open-label delivery and modest post-randomisation data withdrawal due to deferred-consent processes.",
+    "external_validity": "Overall generalisability is moderate: the trial is highly applicable to many modern ICUs using CVVHDF, but weight restrictions and the specific 'control' dose constrain extrapolation to all real-world CRRT practices.",
+    "strengths": [
+      "Large multicentre randomised trial with planned sample size achieved (1508 randomised).",
+      "Pragmatic delivery within routine ICU care, improving ecological validity.",
+      "Clear separation in delivered dose (33.4 vs 22.0 mL/kg/h) and robust reporting of delivery metrics (filter use, delivered/achieved clearances).",
+      "Clinically meaningful primary endpoint (90-day mortality) with near-complete follow-up."
+    ],
+    "limitations": [
+      "Open-label design could influence discretionary co-interventions, although primary outcome was objective.",
+      "Post-randomisation exclusions due to deferred consent/data withdrawal (imbalanced, though numerically modest) create potential attrition bias.",
+      "Weight restriction (60–100 kg) limits generalisability, especially for obesity and underweight populations.",
+      "Intervention tested a 'higher vs already adequate' intensity comparison; it does not address whether very low doses are inferior.",
+      "Higher intensity increased hypophosphataemia and filter consumption, highlighting a harm/resource trade-off."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "The optimal timing of CRRT initiation remains unaddressed by this trial.",
+      "Whether very low CRRT doses are inferior to an adequate standard dose is not answered."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1508",
+      "90-day mortality identical: 44.7% vs 44.7% (OR 1.00, 95% CI 0.81-1.23)",
+      "Higher intensity increased hypophosphataemia: 65.1% vs 54.0%"
+    ],
+    "takeaway": "For CRRT in AKI, more is not better: targeting a delivered dose of 20-25 mL/kg/h is adequate, and escalating intensity only adds cost and complications without improving survival."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** CRRT was widely used in haemodynamically unstable ICU patients, but the optimal 'dose' (effluent flow, mL/kg/h) was uncertain. Earlier smaller trials and practice variation suggested potential benefit from higher-dose haemofiltration/haemodiafiltration.\n\n**Gap.** Estimates of benefit were imprecise, and biologically plausible harms (electrolyte losses, micronutrient removal, workload, filter use) were recognised. Delivered dose commonly differed from prescribed dose due to downtime.\n\n**Hypothesis.** In critically ill adults with AKI requiring CRRT, a higher-intensity CVVHDF prescription (40 mL/kg/h) would reduce 90-day all-cause mortality compared with a lower-intensity prescription (25 mL/kg/h)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, parallel-group, randomised controlled trial; open-label treatment; investigator-initiated.\n\n**Setting:** 35 ICUs in Australia and New Zealand; recruitment 2005–2008.\n\n**Inclusion**\n- Age ≥18 years\n- Body weight 60–100 kg\n- AKI with an intention to deliver CVVHDF\n- Common triggers for initiating CVVHDF: oliguria, hyperkalaemia, severe metabolic acidaemia, uraemia, rising creatinine, fluid overload/organ oedema\n\n**Exclusion**\n- Pre-existing end-stage kidney disease requiring maintenance dialysis\n- Weight outside 60–100 kg\n- Inability to obtain consent via deferred process, or contraindications to protocolised CVVHDF\n\n**Intervention:** Higher-intensity CVVHDF (post-dilution) prescribed at an effluent flow of 40 mL/kg/h. Delivered using CVVHDF with centre-selected anticoagulation and routine ICU co-interventions.\n\n**Comparison:** Lower-intensity CVVHDF (post-dilution) prescribed at an effluent flow of 25 mL/kg/h. Intermittent haemodialysis could be used after randomisation when clinically indicated.\n\n**Blinding:** Not blinded (clinicians and bedside staff aware of prescribed intensity); primary outcome (mortality) was objective and centrally analysed.\n\n**Sample size & power:** 1500 planned to detect an 8.5% absolute reduction in 90-day mortality (from 60.0% to 51.5%) with 90% power at a two-sided 5% significance level; two interim analyses with Haybittle–Peto boundary (P<0.001) and final alpha 0.048.\n\n**Primary outcome:** Death from any cause by day 90.\n\n**Secondary outcomes**\n- Death from any cause by day 28\n- Death in ICU\n- Cessation of renal-replacement therapy by day 90\n- Alive and receiving dialysis at day 90\n- ICU length of stay\n- Hospital length of stay\n- Mechanical ventilation duration\n- Hypophosphataemia (complication)\n- Serious adverse events\n\n**Follow-up:** 90 days (primary endpoint); additional outcomes assessed at 28 days and at ICU/hospital discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 90-day mortality was identical: 44.7% in both groups (OR 1.00; 95% CI 0.81 to 1.23; P=0.99).\n- Higher intensity achieved better biochemical control (e.g., lower urea/creatinine) but did not improve clinical endpoints (liberation from RRT, ICU/hospital LOS).\n- Higher intensity increased electrolyte complications, most notably hypophosphataemia (65.1% vs 54.0%; P<0.0001)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Higher intensity increased hypophosphataemia (65.1% vs 54.0%; P<0.0001).\n- Serious adverse events judged related to study treatment occurred in 7 patients (higher intensity) vs 5 patients (lower intensity). Types included dysrhythmia, hypoxaemia/hypotension, venous air embolus, and peritoneal haemorrhage/bleeding."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with allocation concealment before assignment; 1:1 allocation across 35 ICUs.\n- **Blinding / performance bias:** Open-label treatment could influence co-interventions; however, major outcomes were objective (mortality, RRT status), and co-interventions were broadly similar. Use of intermittent haemodialysis after randomisation was similar (7.6% vs 7.0%).\n- **Attrition / ITT vs per-protocol:** 1508 randomised; analysed for primary outcome: 721 (higher) and 743 (lower). Post-randomisation exclusions due to deferred-consent/data withdrawal (imbalanced: 26 vs 18), introducing a small risk of attrition bias. Follow-up for vital status at 90 days was near-complete (one patient lost to follow-up).\n- **Protocol adherence / crossover:** Delivered effluent flow (mean ± SD): 33.4 ± 12.8 vs 22.0 ± 17.8 mL/kg/h, demonstrating meaningful separation. Dialysis circuit utilisation differed: filters used per day 1.06 ± 0.49 vs 0.84 ± 0.42 (P<0.001).\n- **Baseline balance:** Groups were well balanced: age 64.7 vs 64.4 years; severe sepsis 49.9% vs 48.9%; APACHE III score 102.5 vs 102.3; serum creatinine 338 vs 330 µmol/L.\n\n**Verdict:** Overall, internal validity appears strong given concealed randomisation, large sample size, objective primary outcome, and clear separation in delivered CRRT intensity; limitations include open-label delivery and modest post-randomisation data withdrawal due to deferred-consent processes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Represents adult ICU patients with AKI for whom clinicians chose CVVHDF, including ~50% with severe sepsis and high severity of illness (APACHE III ~102). Exclusions limit representativeness: body weight restricted to 60–100 kg; patients with established end-stage kidney disease were excluded.\n- **Applicability / setting:** Findings generalise best to high-resource ICUs using CVVHDF with capacity to deliver prescribed effluent rates and monitor electrolytes closely. Applicability is less certain for extremes of body size, centres routinely delivering substantially lower doses (e.g., <20 mL/kg/h delivered), or settings where CVVHDF is not standard.\n\n**Verdict:** Overall generalisability is moderate: the trial is highly applicable to many modern ICUs using CVVHDF, but weight restrictions and the specific 'control' dose constrain extrapolation to all real-world CRRT practices."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large multicentre randomised trial with planned sample size achieved (1508 randomised).\n- Pragmatic delivery within routine ICU care, improving ecological validity.\n- Clear separation in delivered dose (33.4 vs 22.0 mL/kg/h) and robust reporting of delivery metrics (filter use, delivered/achieved clearances).\n- Clinically meaningful primary endpoint (90-day mortality) with near-complete follow-up.\n\n**Limitations**\n- Open-label design could influence discretionary co-interventions, although primary outcome was objective.\n- Post-randomisation exclusions due to deferred consent/data withdrawal (imbalanced, though numerically modest) create potential attrition bias.\n- Weight restriction (60–100 kg) limits generalisability, especially for obesity and underweight populations.\n- Intervention tested a 'higher vs already adequate' intensity comparison; it does not address whether very low doses are inferior.\n- Higher intensity increased hypophosphataemia and filter consumption, highlighting a harm/resource trade-off."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In critically ill patients with acute kidney injury, treatment with higher-intensity continuous renal-replacement therapy did not reduce mortality at 90 days."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Interpretation of 'dose' vs 'delivered clearance':** Published correspondence raised concerns about generalisability and the interpretation of 'dose' versus 'delivered clearance' in routine practice, underscoring the methodological point that interruptions and filter performance can decouple prescription from true solute clearance."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- The optimal timing of CRRT initiation remains unaddressed by this trial.\n- Whether very low CRRT doses are inferior to an adequate standard dose is not answered."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

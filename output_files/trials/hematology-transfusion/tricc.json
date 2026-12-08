@@ -1,0 +1,604 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "tricc",
+  "acronym": "TRICC",
+  "title": "Transfusion Requirements in Critical Care",
+  "year": 1999,
+  "citation": {
+    "text": "Hébert PC, Wells G, Blajchman MA, et al. A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care. N Engl J Med 1999;340(6):409–417",
+    "journal": "N Engl J Med",
+    "first_author": "Paul C. Hébert, M.D., M.H.A.",
+    "doi": "",
+    "registration": "",
+    "funding": "Medical Research Council of Canada."
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "Blood Product Transfusion",
+    "tags": [
+      "red-cell transfusion",
+      "transfusion threshold",
+      "restrictive strategy",
+      "liberal strategy",
+      "anaemia",
+      "critical care"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Hematology & Transfusion",
+        "General"
+      ],
+      "condensed": [
+        "Haematology"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "tricc",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/TRIC"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, equivalence",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 838,
+    "evidence_level": "High-quality RCT",
+    "setting": "25 ICUs (22 tertiary, 3 community) in Canada; enrolled Nov 1994–Nov 1997.",
+    "follow_up": "30 days (primary), 60 days, and hospital discharge."
+  },
+  "pico": {
+    "population": "Critically ill adults with early ICU anaemia (Hb ≤9.0 g/dL) and no active bleeding, expected to stay >24h",
+    "intervention": "Restrictive red-cell transfusion strategy: transfuse when Hb <7.0 g/dL, target 7.0–9.0 g/dL",
+    "comparison": "Liberal strategy: transfuse when Hb <10.0 g/dL, target 10.0–12.0 g/dL",
+    "outcome": "30-day all-cause mortality (primary), 60-day mortality, ICU/hospital mortality, organ dysfunction, cardiac complications, transfusion exposure"
+  },
+  "pico_question": "In euvolemic, critically ill adult patients (Population), does a restrictive red blood cell transfusion strategy (hemoglobin trigger of 7 g/dL) (Intervention) compared to a liberal transfusion strategy (hemoglobin trigger of 10 g/dL) (Comparison) affect 30-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Restrictive transfusion",
+      "detail": "Restrictive red-cell transfusion strategy: transfuse when Hb <7.0 g/dL, target 7.0–9.0 g/dL",
+      "n": 418
+    },
+    {
+      "id": "b",
+      "label": "Liberal transfusion",
+      "detail": "Liberal strategy: transfuse when Hb <10.0 g/dL, target 10.0–12.0 g/dL",
+      "n": 420
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "In stable ICU patients, a restrictive transfusion strategy (Hb 7–9 g/dL) reduced transfusion exposure and cardiac complications without increasing mortality compared to a liberal strategy (Hb 10–12 g/dL).",
+    "bottom_line": "A restrictive transfusion strategy (Hb 7–9 g/dL) is safe and reduces transfusion exposure and cardiac complications in stable ICU patients without active bleeding.",
+    "applies_to": "Haemodynamically stable, non-bleeding critically ill adults with early ICU anaemia (Hb ≤9 g/dL).",
+    "does_not_mean": [
+      "Does not mean that all ICU patients should have a Hb threshold of 7 g/dL; patients with acute coronary syndromes or acute brain injury may require higher thresholds."
+    ],
+    "caveats": [
+      "Use one-unit transfusion and reassess Hb after each unit",
+      "Consider higher thresholds in patients with ongoing ischaemia or acute neurological injury",
+      "Apply only after initial resuscitation and euvolaemia achieved"
+    ],
+    "takeaway": "In stable ICU patients, a restrictive transfusion trigger of 7 g/dL reduces transfusion and cardiac complications without increasing mortality.",
+    "authors_conclusion": "In critically ill patients without active bleeding, a restrictive strategy of red-cell transfusion is at least as effective as and possibly superior to a liberal transfusion strategy, with the exception of patients with acute myocardial infarction and unstable angina."
+  },
+  "outcomes": [
+    {
+      "name": "Mean haemoglobin during ICU stay (g/dL)",
+      "role": "secondary",
+      "a": {
+        "text": "8.5 ± 0.7"
+      },
+      "b": {
+        "text": "10.7 ± 0.7"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 2.2,
+        "ci": null,
+        "p": "<0.01",
+        "text": "Mean difference 2.2"
+      },
+      "note": "Protocol period",
+      "plot": null
+    },
+    {
+      "name": "Units of red cells transfused per patient",
+      "role": "secondary",
+      "a": {
+        "text": "2.6 ± 4.1"
+      },
+      "b": {
+        "text": "5.6 ± 5.3"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 3.0,
+        "ci": null,
+        "p": "<0.01",
+        "text": "Mean difference 3.0"
+      },
+      "note": "Protocol period",
+      "plot": null
+    },
+    {
+      "name": "No red-cell transfusion after randomisation",
+      "role": "secondary",
+      "a": {
+        "text": "33%"
+      },
+      "b": {
+        "text": "0%"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 33.0,
+        "ci": null,
+        "p": "<0.01",
+        "text": "Risk difference 33%"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "30-day all-cause mortality",
+      "role": "primary",
+      "a": {
+        "events": 78,
+        "total": 418,
+        "text": "78/418 (18.7%)",
+        "pct": 18.7
+      },
+      "b": {
+        "events": 98,
+        "total": 420,
+        "text": "98/420 (23.3%)",
+        "pct": 23.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.7,
+        "ci": [
+          -0.84,
+          10.2
+        ],
+        "p": "0.11",
+        "text": "Risk difference 4.7% -0.84 to 10.2"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.8,
+        "ci": [
+          0.614,
+          1.042
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "60-day all-cause mortality",
+      "role": "secondary",
+      "a": {
+        "events": 95,
+        "total": 418,
+        "text": "95/418 (22.7%)",
+        "pct": 22.7
+      },
+      "b": {
+        "events": 111,
+        "total": 420,
+        "text": "111/420 (26.5%)",
+        "pct": 26.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.7,
+        "ci": [
+          -2.1,
+          9.5
+        ],
+        "p": "0.23",
+        "text": "Risk difference 3.7% -2.1 to 9.5"
+      },
+      "note": "3 patients lost to follow-up (2 restrictive, 1 liberal)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.86,
+        "ci": [
+          0.678,
+          1.091
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 56,
+        "total": 418,
+        "text": "56/418 (13.4%)",
+        "pct": 13.4
+      },
+      "b": {
+        "events": 68,
+        "total": 420,
+        "text": "68/420 (16.2%)",
+        "pct": 16.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.3,
+        "ci": [
+          -2.0,
+          7.6
+        ],
+        "p": "0.29",
+        "text": "Risk difference 2.3% -2.0 to 7.6"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.827,
+        "ci": [
+          0.597,
+          1.147
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 93,
+        "total": 418,
+        "text": "93/418 (22.2%)",
+        "pct": 22.2
+      },
+      "b": {
+        "events": 118,
+        "total": 420,
+        "text": "118/420 (28.1%)",
+        "pct": 28.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 5.8,
+        "ci": [
+          -0.3,
+          11.7
+        ],
+        "p": "0.05",
+        "text": "Risk difference 5.8% -0.3 to 11.7"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.792,
+        "ci": [
+          0.626,
+          1.002
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Multiple-organ-dysfunction score (adjusted)",
+      "role": "secondary",
+      "a": {
+        "text": "10.7 ± 7.5"
+      },
+      "b": {
+        "text": "11.8 ± 7.7"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 1.1,
+        "ci": [
+          0.8,
+          2.2
+        ],
+        "p": "0.03",
+        "text": "Mean difference 1.1 0.8 to 2.2"
+      },
+      "note": "Deaths assigned maximum score (24)",
+      "adjusted": true,
+      "plot": null
+    },
+    {
+      "name": "ICU length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "11.0 ± 10.7"
+      },
+      "b": {
+        "text": "11.5 ± 11.3"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.5,
+        "ci": [
+          -1.0,
+          2.1
+        ],
+        "p": "0.53",
+        "text": "Mean difference 0.5 -1.0 to 2.1"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Any cardiac complication",
+      "role": "safety",
+      "a": {
+        "events": 55,
+        "total": 418,
+        "text": "55/418 (13.2%)",
+        "pct": 13.2
+      },
+      "b": {
+        "events": 88,
+        "total": 420,
+        "text": "88/420 (21.0%)",
+        "pct": 21.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 7.8,
+        "ci": [
+          2.7,
+          12.9
+        ],
+        "p": "<0.01",
+        "text": "Risk difference 7.8% 2.7 to 12.9"
+      },
+      "note": "Composite cardiac complications during ICU stay",
+      "plot": {
+        "measure": "RR",
+        "value": 0.628,
+        "ci": [
+          0.461,
+          0.855
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Pulmonary oedema",
+      "role": "secondary",
+      "a": {
+        "events": 22,
+        "total": 418,
+        "text": "22/418 (5.3%)",
+        "pct": 5.3
+      },
+      "b": {
+        "events": 45,
+        "total": 420,
+        "text": "45/420 (10.7%)",
+        "pct": 10.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 5.5,
+        "ci": [
+          1.8,
+          9.1
+        ],
+        "p": "<0.01",
+        "text": "Risk difference 5.5% 1.8 to 9.1"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.491,
+        "ci": [
+          0.3,
+          0.803
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Myocardial infarction",
+      "role": "secondary",
+      "a": {
+        "events": 3,
+        "total": 418,
+        "text": "3/418 (0.7%)",
+        "pct": 0.7
+      },
+      "b": {
+        "events": 12,
+        "total": 420,
+        "text": "12/420 (2.9%)",
+        "pct": 2.9
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.1,
+        "ci": null,
+        "p": "0.02",
+        "text": "Risk difference 2.1%"
+      },
+      "note": "CI not reported",
+      "plot": {
+        "measure": "RR",
+        "value": 0.251,
+        "ci": [
+          0.071,
+          0.884
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ARDS",
+      "role": "secondary",
+      "a": {
+        "events": 32,
+        "total": 418,
+        "text": "32/418 (7.7%)",
+        "pct": 7.7
+      },
+      "b": {
+        "events": 48,
+        "total": 420,
+        "text": "48/420 (11.4%)",
+        "pct": 11.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.8,
+        "ci": [
+          -0.2,
+          7.8
+        ],
+        "p": "0.06",
+        "text": "Risk difference 3.8% -0.2 to 7.8"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.67,
+        "ci": [
+          0.437,
+          1.026
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "TRICC is a landmark trial that provided randomised evidence supporting restrictive transfusion in general ICU patients, though early termination and open-label design introduce uncertainty.",
+    "internal_validity": "Moderate-to-strong internal validity: robust randomisation and clear treatment separation, but limited by open-label design and early termination reducing precision.",
+    "external_validity": "Moderate external validity: highly applicable to many general ICU patients, but enrolment fraction and exclusions limit inference for specific high-risk subgroups.",
+    "strengths": [
+      "Pragmatic multicentre design with broad diagnostic mix",
+      "Explicit transfusion triggers and targets with strong protocol separation",
+      "Clinically meaningful primary outcome (30-day mortality) with near-complete follow-up",
+      "Prospective assessment of complications, identifying increased cardiac morbidity with liberal transfusion"
+    ],
+    "limitations": [
+      "Terminated early for slow recruitment, limiting power/precision for equivalence",
+      "Unblinded strategy with potential for co-intervention and complication ascertainment bias",
+      "Low enrolment fraction (13% of assessed), with substantial physician and family refusal",
+      "Subgroup findings hypothesis-generating, not adjusted for multiplicity"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "TRISS",
+        "relation": "TRISS (Transfusion Requirements in Septic Shock) confirmed similar mortality with restrictive threshold in septic shock, supporting TRICC's findings in a high-risk subgroup.",
+        "id": "triss"
+      },
+      {
+        "name": "Robertson et al. 2014 (TBI transfusion threshold trial)",
+        "relation": "Subsequent RCTs in acute brain injury suggested potential harm with restrictive thresholds, indicating that TRICC's 'one threshold for most' may not apply to neurocritical care."
+      }
+    ],
+    "unresolved": [
+      "Optimal transfusion threshold in acute coronary syndromes",
+      "Threshold in acute brain injury",
+      "Impact of leukodepletion and modern blood processing on outcomes",
+      "Long-term functional outcomes beyond mortality"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=838",
+      "30-day mortality: 18.7% restrictive vs 23.3% liberal (P=0.11)",
+      "Hospital mortality: 22.2% vs 28.1% (P=0.05)",
+      "Cardiac complications: 13.2% vs 21.0% (P<0.01)",
+      "Transfusion exposure: 2.6 vs 5.6 units/patient"
+    ],
+    "takeaway": "In stable ICU patients, a restrictive transfusion trigger of 7 g/dL reduces transfusion and cardiac complications without increasing mortality."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Red-cell transfusion was common in ICU, driven by the '10/30' paradigm (Hb ~10 g/dL / Hct ~30%) despite limited evidence. Observational studies suggested worse outcomes in transfused patients, but confounding by indication limited causal inference.\n\n**Gap.** Uncertainty over the optimal transfusion threshold in haemodynamically stable, non-bleeding critically ill adults.\n\n**Hypothesis.** A restrictive transfusion strategy (trigger 7.0 g/dL, target 7.0–9.0) would be at least as safe as a liberal strategy (trigger 10.0 g/dL, target 10.0–12.0) for major outcomes."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, controlled, open-label equivalence trial.\n\n**Setting:** 25 ICUs (22 tertiary, 3 community) in Canada; enrolled Nov 1994–Nov 1997.\n\n**Inclusion**\n- Critically ill ICU patients expected to stay >24h\n- Hb ≤9.0 g/dL within 72h of ICU admission\n- Euvolaemic after initial treatment\n\n**Exclusion**\n- Age <16 years\n- Inability to receive blood products\n- Acute blood loss (Hb drop ≥3.0 g/dL in 12h or need ≥3 units in 12h)\n- Chronic anaemia (Hb <9.0 g/dL >1 month before admission)\n- Pregnancy\n- Brain death or anticipated death within 24h\n- Intent to withhold/withdraw life-sustaining treatment\n- Admission after routine cardiac surgery\n\n**Intervention:** Restrictive strategy: transfuse 1 unit when Hb <7.0 g/dL, target 7.0–9.0 g/dL. Packed red cells (non-leukodepleted, citrate-phosphate-dextrose-adenine).\n\n**Comparison:** Liberal strategy: transfuse 1 unit when Hb <10.0 g/dL, target 10.0–12.0 g/dL.\n\n**Blinding:** Open-label; mortality outcomes objective, but complication ascertainment could be biased.\n\n**Sample size & power:** Initial target 2300 to detect 4% absolute difference in 30-day mortality (18% baseline); after blinded interim analysis (n=404, mortality 23%), revised to 1620 to detect 5.5% difference; α=0.05, β=0.05 (95% power). Trial stopped early at 838 due to slow recruitment.\n\n**Primary outcome:** 30-day all-cause mortality.\n\n**Secondary outcomes**\n- 60-day mortality\n- ICU mortality\n- Hospital mortality\n- Multiple-organ-dysfunction score (adjusted)\n- ICU length of stay\n- Cardiac complications (composite)\n- Pulmonary oedema\n- Myocardial infarction\n- ARDS\n- Transfusion exposure (units, proportion transfused)\n\n**Follow-up:** 30 days (primary), 60 days, and hospital discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in 30-day mortality: 18.7% restrictive vs 23.3% liberal (absolute difference 4.7%, 95% CI -0.84 to 10.2, P=0.11)\n- Hospital mortality lower with restrictive strategy: 22.2% vs 28.1% (P=0.05)\n- Restrictive strategy reduced transfusion exposure: 2.6 vs 5.6 units/patient, 33% received no transfusion vs 0%\n- Liberal strategy increased cardiac complications: 21.0% vs 13.2% (P<0.01), including pulmonary oedema and MI"
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | p value |\n|---|---|---|---|---|---|---|---|\n| Age <55 years (30-day mortality) | 5.7% | 13.0% | Risk difference | 7.3% | 1.1 to 13.5 |  | 0.02 |\n| APACHE II ≤20 (30-day mortality) | 8.7% | 16.1% | Risk difference | 7.4% | 1.0 to 13.6 |  | 0.03 |\n| Clinically significant cardiac disease (30-day mortality) | 20.5% | 22.9% | Risk difference | 2.3% | -6.7 to 11.3 |  | 0.69 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Liberal strategy associated with higher cardiac complications (21.0% vs 13.2%, P<0.01)\n- Pulmonary oedema: 10.7% vs 5.3% (P<0.01)\n- Myocardial infarction: 2.9% vs 0.7% (P=0.02)\n- ARDS: 11.4% vs 7.7% (P=0.06)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated sequence, sealed opaque envelopes, stratified by centre and APACHE II (≤15 vs >15); envelopes audited.\n- **Blinding / performance bias:** Open-label; mortality objective, but co-interventions and complication reporting could be biased.\n- **Attrition / ITT vs per-protocol:** ITT analysis; 3 patients lost to 60-day follow-up (2 restrictive, 1 liberal).\n- **Protocol adherence / crossover:** Hb outside target for ≥48h in 1.4% restrictive vs 4.3% liberal (P=0.02); crossover 1.8% overall.\n- **Baseline balance:** Groups well balanced on age, APACHE II, MOD score, mechanical ventilation.\n\n**Verdict:** Moderate-to-strong internal validity: robust randomisation and clear treatment separation, but limited by open-label design and early termination reducing precision."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad adult ICU case-mix across tertiary and community ICUs, but only 13% of assessed patients enrolled; excluded active bleeding, chronic anaemia, cardiac surgery.\n- **Applicability / setting:** Findings most generalisable to stable, non-bleeding ICU patients with early anaemia; caution in acute coronary syndromes or neurocritical care.\n\n**Verdict:** Moderate external validity: highly applicable to many general ICU patients, but enrolment fraction and exclusions limit inference for specific high-risk subgroups."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre design with broad diagnostic mix\n- Explicit transfusion triggers and targets with strong protocol separation\n- Clinically meaningful primary outcome (30-day mortality) with near-complete follow-up\n- Prospective assessment of complications, identifying increased cardiac morbidity with liberal transfusion\n\n**Limitations**\n- Terminated early for slow recruitment, limiting power/precision for equivalence\n- Unblinded strategy with potential for co-intervention and complication ascertainment bias\n- Low enrolment fraction (13% of assessed), with substantial physician and family refusal\n- Subgroup findings hypothesis-generating, not adjusted for multiplicity"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In critically ill patients without active bleeding, a restrictive strategy of red-cell transfusion is at least as effective as and possibly superior to a liberal transfusion strategy, with the exception of patients with acute myocardial infarction and unstable angina."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Equivalence intent vs achieved precision:** Early termination widened confidence intervals, so equivalence not definitively established.\n- **Subgroup findings and multiplicity:** Mortality benefit in younger and less severely ill patients is hypothesis-generating.\n- **Sepsis/septic shock corroboration:** TRISS trial supported restrictive thresholds in septic shock.\n- **Neurocritical care nuance:** Later trials suggest potential benefit of higher thresholds in acute brain injury.\n- **Guideline uptake:** Major sepsis guidelines recommend restrictive transfusion (Hb <70 g/L) in absence of extenuating ischaemic concerns."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal transfusion threshold in acute coronary syndromes\n- Threshold in acute brain injury\n- Impact of leukodepletion and modern blood processing on outcomes\n- Long-term functional outcomes beyond mortality"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "verdict.result",
+        "condensed": "Mixed",
+        "esbicm": "Neutral"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

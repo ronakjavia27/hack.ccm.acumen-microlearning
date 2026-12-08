@@ -1,0 +1,526 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "protect",
+  "acronym": "PROTECT",
+  "title": "Dalteparin vs Unfractionated Heparin in Critically Ill Patients",
+  "year": 2011,
+  "citation": {
+    "text": "PROTECT Investigators for the Canadian Critical Care Trials Group and the Australian and New Zealand Intensive Care Society Clinical Trials Group. Dalteparin versus unfractionated heparin in critically ill patients. N Engl J Med. 2011;364(14):1305-14.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "The PROTECT Investigators",
+    "doi": "10.1056/nejmoa1014475",
+    "registration": "",
+    "funding": "The Canadian Institutes of Health Research and others."
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Thrombosis",
+    "tags": [
+      "dalteparin",
+      "unfractionated heparin",
+      "thromboprophylaxis",
+      "ICU",
+      "pulmonary embolism",
+      "HIT"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Trauma, Hemorrhage, Coagulopathy & VTE",
+        "Venous Thromboembolism (VTE)"
+      ],
+      "condensed": [
+        "Haematology"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "protect",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Haematology/PROTECT"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, double-dummy, superiority",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 3746,
+    "evidence_level": "High-quality RCT",
+    "setting": "67 ICUs in Canada, United States, United Kingdom, Australia, Brazil, Saudi Arabia.",
+    "follow_up": "Screening ultrasonography within 2 days of ICU admission and twice weekly while in ICU; clinical events assessed until death or discharge, with data censored at death or discharge (or at 100 days if still hospitalised)."
+  },
+  "pico": {
+    "population": "Critically ill adults expected to stay in ICU ≥3 days, without major trauma, neurosurgery, orthopaedic surgery, therapeutic anticoagulation need, or contraindication to heparin.",
+    "intervention": "Dalteparin 5000 IU subcutaneously once daily plus a daily placebo injection to maintain twice-daily schedule.",
+    "comparison": "Unfractionated heparin 5000 IU subcutaneously twice daily.",
+    "outcome": "Primary: incident proximal lower-limb DVT (time-to-event, detected by twice‑weekly compression ultrasonography). Key secondary: pulmonary embolism, bleeding, HIT, mortality."
+  },
+  "pico_question": "In a broad population of critically ill adult patients (Population), is prophylactic dalteparin (a low-molecular-weight heparin) (Intervention) superior to prophylactic unfractionated heparin (UFH) (Comparison) in reducing the incidence of proximal deep-vein thrombosis (DVT) (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Dalteparin",
+      "detail": "Dalteparin 5000 IU subcutaneously once daily plus a daily placebo injection to maintain twice-daily schedule.",
+      "n": 1873
+    },
+    {
+      "id": "b",
+      "label": "Unfractionated heparin",
+      "detail": "Unfractionated heparin 5000 IU subcutaneously twice daily.",
+      "n": 1873
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "Dalteparin did not reduce proximal DVT vs UFH but reduced PE (1.2% vs 2.1%) without increasing bleeding.",
+    "bottom_line": "Dalteparin is a reasonable alternative to UFH for ICU thromboprophylaxis, especially to reduce PE, without increasing bleeding.",
+    "applies_to": "Adult medical‑surgical ICU patients expected to stay ≥3 days, except those with major trauma, neurosurgery, orthopaedic surgery, or need for therapeutic anticoagulation.",
+    "does_not_mean": [
+      "Routine LMWH use does not necessarily reduce proximal DVT (surrogate) but does reduce clinically relevant PE."
+    ],
+    "caveats": [
+      "Consider renal function when using dalteparin; pharmacokinetics in renal failure vary.",
+      "Once‑daily administration may reduce nursing burden compared with twice‑daily UFH.",
+      "The trial used UFH twice daily; results may not apply if UFH three times daily is standard.",
+      "Scheduled screening for DVT is not required for benefit."
+    ],
+    "takeaway": "LMWH may be preferred over UFH for ICU thromboprophylaxis to reduce PE, with no bleeding penalty.",
+    "authors_conclusion": "For mixed ICU populations receiving UFH twice daily, dalteparin did not improve proximal DVT prevention but reduced adjudicated definite/probable PE (1.2% vs 2.1%) without bleeding penalty. This creates a credible clinical outcome argument for LMWH use when bleeding risk is acceptable and renal function policies allow."
+  },
+  "outcomes": [
+    {
+      "name": "Incident proximal DVT",
+      "role": "primary",
+      "a": {
+        "events": 96,
+        "total": 1873,
+        "text": "96/1873 (5.1%)",
+        "pct": 5.1
+      },
+      "b": {
+        "events": 109,
+        "total": 1873,
+        "text": "109/1873 (5.8%)",
+        "pct": 5.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.92,
+        "ci": [
+          0.68,
+          1.23
+        ],
+        "p": "0.57",
+        "text": "HR 0.92 0.68–1.23"
+      },
+      "note": "Time-to-event; detected by scheduled compression ultrasound",
+      "plot": {
+        "measure": "RR",
+        "value": 0.881,
+        "ci": [
+          0.675,
+          1.15
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any DVT",
+      "role": "secondary",
+      "a": {
+        "events": 146,
+        "total": 1873,
+        "text": "146/1873 (7.8%)",
+        "pct": 7.8
+      },
+      "b": {
+        "events": 148,
+        "total": 1873,
+        "text": "148/1873 (7.9%)",
+        "pct": 7.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.98,
+        "ci": [
+          0.78,
+          1.25
+        ],
+        "p": "0.82",
+        "text": "HR 0.98 0.78–1.25"
+      },
+      "note": "Includes distal + proximal DVT",
+      "plot": {
+        "measure": "RR",
+        "value": 0.986,
+        "ci": [
+          0.792,
+          1.229
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Pulmonary embolism (definite or probable)",
+      "role": "secondary",
+      "a": {
+        "events": 23,
+        "total": 1873,
+        "text": "23/1873 (1.2%)",
+        "pct": 1.2
+      },
+      "b": {
+        "events": 39,
+        "total": 1873,
+        "text": "39/1873 (2.1%)",
+        "pct": 2.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.53,
+        "ci": [
+          0.3,
+          0.92
+        ],
+        "p": "0.02",
+        "text": "HR 0.53 0.30–0.92"
+      },
+      "note": "Clinically suspected and adjudicated",
+      "plot": {
+        "measure": "RR",
+        "value": 0.59,
+        "ci": [
+          0.354,
+          0.983
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any VTE (DVT or PE)",
+      "role": "secondary",
+      "a": {
+        "events": 154,
+        "total": 1873,
+        "text": "154/1873 (8.2%)",
+        "pct": 8.2
+      },
+      "b": {
+        "events": 186,
+        "total": 1873,
+        "text": "186/1873 (9.9%)",
+        "pct": 9.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.83,
+        "ci": [
+          0.68,
+          1.03
+        ],
+        "p": "0.10",
+        "text": "HR 0.83 0.68–1.03"
+      },
+      "note": "Directionally favoured dalteparin",
+      "plot": {
+        "measure": "RR",
+        "value": 0.828,
+        "ci": [
+          0.675,
+          1.015
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Major bleeding",
+      "role": "safety",
+      "a": {
+        "events": 103,
+        "total": 1873,
+        "text": "103/1873 (5.5%)",
+        "pct": 5.5
+      },
+      "b": {
+        "events": 105,
+        "total": 1873,
+        "text": "105/1873 (5.6%)",
+        "pct": 5.6
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.0,
+        "ci": [
+          0.75,
+          1.34
+        ],
+        "p": "0.96",
+        "text": "HR 1.00 0.75–1.34"
+      },
+      "note": "Critical-site bleeding, transfusion ≥2 units RBC, or surgical intervention",
+      "plot": {
+        "measure": "RR",
+        "value": 0.981,
+        "ci": [
+          0.753,
+          1.278
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any bleeding",
+      "role": "safety",
+      "a": {
+        "events": 440,
+        "total": 1873,
+        "text": "440/1873 (23.5%)",
+        "pct": 23.5
+      },
+      "b": {
+        "events": 459,
+        "total": 1873,
+        "text": "459/1873 (24.5%)",
+        "pct": 24.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.95,
+        "ci": [
+          0.84,
+          1.09
+        ],
+        "p": "0.36",
+        "text": "HR 0.95 0.84–1.09"
+      },
+      "note": "Broad bleeding outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.959,
+        "ci": [
+          0.855,
+          1.074
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Heparin-induced thrombocytopenia",
+      "role": "secondary",
+      "a": {
+        "events": 5,
+        "total": 1873,
+        "text": "5/1873 (0.3%)",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 12,
+        "total": 1873,
+        "text": "12/1873 (0.6%)",
+        "pct": 0.6
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.47,
+        "ci": [
+          0.16,
+          1.37
+        ],
+        "p": "0.16",
+        "text": "HR 0.47 0.16–1.37"
+      },
+      "note": "Rare outcome; confirmed with serotonin-release assay",
+      "plot": {
+        "measure": "RR",
+        "value": 0.417,
+        "ci": [
+          0.147,
+          1.18
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death in ICU",
+      "role": "secondary",
+      "a": {
+        "events": 253,
+        "total": 1873,
+        "text": "253/1873 (13.5%)",
+        "pct": 13.5
+      },
+      "b": {
+        "events": 284,
+        "total": 1873,
+        "text": "284/1873 (15.2%)",
+        "pct": 15.2
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.87,
+        "ci": [
+          0.74,
+          1.02
+        ],
+        "p": "0.09",
+        "text": "HR 0.87 0.74–1.02"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.891,
+        "ci": [
+          0.762,
+          1.042
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death in hospital",
+      "role": "secondary",
+      "a": {
+        "events": 406,
+        "total": 1873,
+        "text": "406/1873 (21.7%)",
+        "pct": 21.7
+      },
+      "b": {
+        "events": 445,
+        "total": 1873,
+        "text": "445/1873 (23.8%)",
+        "pct": 23.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.9,
+        "ci": [
+          0.78,
+          1.03
+        ],
+        "p": "0.12",
+        "text": "HR 0.90 0.78–1.03"
+      },
+      "note": "Censored at 100 days if still hospitalised",
+      "plot": {
+        "measure": "RR",
+        "value": 0.912,
+        "ci": [
+          0.811,
+          1.027
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "PROTECT is a rigorous, large, international double‑blind RCT. While the primary surrogate endpoint was neutral, the clinically important secondary reduction in pulmonary embolism without bleeding excess is compelling.",
+    "internal_validity": "Internal validity is strong with robust blinding and allocation concealment, though surrogate primary endpoint and incomplete ultrasound surveillance in a minority are limitations.",
+    "external_validity": "Generalisability is moderate: highly informative for adult mixed medical–surgical ICUs using UFH twice daily as standard prophylaxis, but extrapolation to trauma/neurosurgical populations and to settings without routine imaging surveillance should be cautious.",
+    "strengths": [
+      "Large sample size (n=3764) with adequate power for the prespecified primary endpoint.",
+      "International, multicentre ICU trial with rigorous double-blind, double-dummy design.",
+      "Systematic, protocolised ultrasonography enabling robust ascertainment of proximal DVT and separation from clinically triggered imaging.",
+      "Clinically relevant secondary outcomes (PE, bleeding, mortality) with adjudication processes."
+    ],
+    "limitations": [
+      "Primary endpoint is an imaging‑detected surrogate (proximal DVT), which may not align perfectly with outcomes that drive ICU harm (PE, death).",
+      "PE outcome incorporated an adjudication schema; statistically significant reduction was demonstrated for definite or probable PE, but PE remains a relatively infrequent event and was a secondary endpoint.",
+      "Comparator was UFH 5000 IU twice daily; results may not generalise to practices using more frequent UFH dosing.",
+      "Exclusion of several high‑risk ICU subgroups (major trauma, neurosurgical, orthopaedic) limits applicability to those populations."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Is the reduction in pulmonary embolism consistent across other LMWHs and dosing regimens?",
+      "What is the impact of LMWH in patients with significant renal dysfunction?",
+      "Do long‑term outcomes and HIT risk differ in broader populations?",
+      "How applicable are these findings to trauma/neurosurgical patients?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=3746 ITT (3764 randomised)",
+      "Primary proximal DVT: 5.1% vs 5.8% (HR 0.92, P=0.57)",
+      "PE: 1.2% vs 2.1% (HR 0.53, 95% CI 0.30–0.92, P=0.02)",
+      "Major bleeding: 5.5% vs 5.6% (no difference)",
+      "ICU mortality: 13.5% vs 15.2% (P=0.09)"
+    ],
+    "takeaway": "LMWH may be preferred over UFH for ICU thromboprophylaxis to reduce PE, with no bleeding penalty."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Critically ill adults have high baseline VTE risk due to immobility, inflammation, invasive devices, and organ failure. UFH and LMWH were both used for thromboprophylaxis, but comparative evidence in ICU populations was limited to small trials and indirect evidence.\n\n**Gap.** Unclear if LMWH provides superior protection against clinically important events (particularly PE) without increasing bleeding, or whether it alters HIT risk.\n\n**Hypothesis.** Once-daily dalteparin, compared with twice-daily UFH, would reduce incident proximal lower-limb DVT. Secondary hypotheses included reduced PE and HIT without excess bleeding."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, investigator-initiated, international, double-blind, double-dummy, parallel-group trial.\n\n**Setting:** 67 ICUs in Canada, United States, United Kingdom, Australia, Brazil, Saudi Arabia.\n\n**Inclusion**\n- Adults admitted to ICU expected to remain in ICU for at least 3 days.\n\n**Exclusion**\n- Major trauma\n- Neurosurgery\n- Orthopaedic surgery\n- Need for therapeutic anticoagulation\n- Receipt of heparin in ICU for ≥3 days\n- Contraindication to heparin or blood products\n- Pregnancy\n- Limitations of life support\n- Enrolment in a related trial\n\n**Intervention:** Dalteparin 5000 IU subcutaneously once daily, plus a daily placebo injection to maintain indistinguishable twice-daily administration. Study drug continued for duration of ICU stay, with protocol allowances for withholding during bleeding/thrombocytopenia and use of mechanical prophylaxis.\n\n**Comparison:** Unfractionated heparin 5000 IU subcutaneously twice daily. Co-interventions (aspirin, clopidogrel, warfarin, low-dose heparin for line patency, pneumatic compression) permitted and recorded.\n\n**Blinding:** Double-blind with a research pharmacist preparing identically appearing syringes; investigators, bedside clinicians, patients, outcome assessors, and adjudicators were blinded to allocation.\n\n**Sample size & power:** A total of 3618 patients required to detect a 30% relative reduction in incident proximal DVT (from 8.0% to 5.6%) with 80% power at 5% significance. Enrolment completed at 3764 randomised (3746 ITT).\n\n**Primary outcome:** Incident proximal lower-limb deep-vein thrombosis, time-to-event, detected by protocolised twice‑weekly compression ultrasonography.\n\n**Secondary outcomes**\n- Any DVT\n- Pulmonary embolism (definite or probable)\n- Any VTE\n- Major bleeding\n- Any bleeding\n- Heparin-induced thrombocytopenia\n- ICU death\n- Hospital death\n\n**Follow-up:** Screening ultrasonography within 2 days of ICU admission and twice weekly while in ICU; clinical events assessed until death or discharge, with data censored at death or discharge (or at 100 days if still hospitalised)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Enrolment completed at 3764 randomised (3746 ITT); trial not stopped early.\n- Dalteparin did not reduce the primary endpoint of incident proximal DVT (5.1% vs 5.8%).\n- Dalteparin reduced adjudicated definite/probable PE (1.2% vs 2.1%), without increasing major bleeding (5.5% vs 5.6%).\n- Directionally favourable signals for any VTE and mortality did not meet conventional statistical significance."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Medical vs surgical admissions (primary endpoint) | Medical: HR 0.89 (95% CI 0.64–1.25) | Surgical: HR 1.02 (95% CI 0.60–1.71) | Interaction P |  |  | 0.41 | No effect modification; all prespecified subgroup interaction P >0.05 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Major bleeding: 5.5% vs 5.6% (HR 1.00, 95% CI 0.75–1.34) — no difference.\n- Any bleeding: 23.5% vs 24.5% (HR 0.95, 95% CI 0.84–1.09).\n- HIT: 0.3% vs 0.6% (HR 0.47, 95% CI 0.16–1.37; per‑protocol: 3/1566 [0.2%] vs 12/1561 [0.8%]; HR 0.27, 95% CI 0.08–0.98, P=0.046)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with allocation concealment; stratified by centre and type of ICU admission (medical vs surgical). Double-dummy preparation by research pharmacy supported concealment at bedside.\n- **Blinding / performance bias:** Double-blind with identical syringes, twice-daily injections in both groups, and blinded adjudication of clinical events. Primary endpoint relied on scheduled imaging (less vulnerable to clinician suspicion bias) but vulnerable to missing imaging.\n- **Attrition / ITT vs per-protocol:** Randomised 3764, ITT 3746 after withdrawals of consent. Per-protocol analysis excluded prevalent VTE treated, ≤1 ultrasound, or only 1 day of study drug (substantial exclusions for ultrasound-based endpoints). ITT analysis was primary.\n- **Protocol adherence / crossover:** Doses missed on 3.3% of study days; nonstudy anticoagulant used on 1.0% of days. Median exposure 7 days (IQR 4–12) in both groups. Key concomitant drug/device exposures similar.\n- **Baseline balance:** Groups well balanced: age 61.1±16.5 vs 61.7±16.1; APACHE II 21.4±7.8 vs 21.7±7.8; mechanical ventilation 89.3% vs 91.1%; vasopressors 43.2% vs 46.8%; medical admissions 75.2% vs 75.9%.\n\n**Verdict:** Internal validity is strong with robust blinding and allocation concealment, though surrogate primary endpoint and incomplete ultrasound surveillance in a minority are limitations."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad, mixed ICU population dominated by medical admissions, with high illness severity (APACHE II ~21) and very high mechanical ventilation rates (~90%). Key exclusions (major trauma, neurosurgery, orthopaedic surgery, therapeutic anticoagulation needs, pregnancy) limit applicability to several high‑risk ICU subgroups.\n- **Applicability / setting:** Clinical outcomes (PE, bleeding, mortality) are broadly transportable across systems; scheduled ultrasonography surveillance is less representative of routine care. Implementation in lower‑resource settings may differ, particularly where LMWH cost or monitoring constraints exist. Renal dysfunction considerations remain practice‑defining; subgroup results did not show interaction by dialysis status, but dalteparin pharmacokinetics and institutional LMWH policies vary.\n\n**Verdict:** Generalisability is moderate: highly informative for adult mixed medical–surgical ICUs using UFH twice daily as standard prophylaxis, but extrapolation to trauma/neurosurgical populations and to settings without routine imaging surveillance should be cautious."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large sample size (n=3764) with adequate power for the prespecified primary endpoint.\n- International, multicentre ICU trial with rigorous double-blind, double-dummy design.\n- Systematic, protocolised ultrasonography enabling robust ascertainment of proximal DVT and separation from clinically triggered imaging.\n- Clinically relevant secondary outcomes (PE, bleeding, mortality) with adjudication processes.\n\n**Limitations**\n- Primary endpoint is an imaging‑detected surrogate (proximal DVT), which may not align perfectly with outcomes that drive ICU harm (PE, death).\n- PE outcome incorporated an adjudication schema; statistically significant reduction was demonstrated for definite or probable PE, but PE remains a relatively infrequent event and was a secondary endpoint.\n- Comparator was UFH 5000 IU twice daily; results may not generalise to practices using more frequent UFH dosing.\n- Exclusion of several high‑risk ICU subgroups (major trauma, neurosurgical, orthopaedic) limits applicability to those populations."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "For mixed ICU populations receiving UFH twice daily, dalteparin did not improve proximal DVT prevention but reduced adjudicated definite/probable PE (1.2% vs 2.1%) without bleeding penalty. This creates a credible clinical outcome argument for LMWH use when bleeding risk is acceptable and renal function policies allow."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Primary endpoint choice (screen‑detected proximal DVT vs clinical outcomes):** Correspondence highlighted that asymptomatic, screen‑detected DVT can be a contested surrogate for patient‑important outcomes, and that interpretation should focus on PE, bleeding, and mortality. The authors’ reply emphasised that most PEs were clinically suspected and associated with worse outcomes, supporting PE as a meaningful endpoint.\n- **Multiplicity and interpretive hierarchy:** The trial’s primary endpoint was neutral; the PE reduction (HR 0.53, 95% CI 0.30–0.92, P=0.02) is a secondary outcome and should be interpreted within the prespecified analytic framework and multiplicity context.\n- **HIT signal and analytical sensitivity:** In the main ITT analysis, HIT was numerically lower with dalteparin (0.3% vs 0.6%) but not statistically significant (P=0.16). Per‑protocol analysis suggested a larger relative difference (0.2% vs 0.8%; HR 0.27, 95% CI 0.08–0.98, P=0.046), but this rests on a reduced analysis population and a small number of events.\n- **Subgroup credibility and consistency:** Prespecified subgroup analyses for the primary endpoint did not show effect modification (all interaction P values >0.05), limiting arguments for targeted LMWH use based solely on the trial’s subgroup signals."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is the reduction in pulmonary embolism consistent across other LMWHs and dosing regimens?\n- What is the impact of LMWH in patients with significant renal dysfunction?\n- Do long‑term outcomes and HIT risk differ in broader populations?\n- How applicable are these findings to trauma/neurosurgical patients?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

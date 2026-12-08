@@ -7,8 +7,9 @@ import html
 from fastapi import Request, Response, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 
-from portal.auth import _get_session_user, _require_feature
-from portal.loaders import load_condensed_trial, load_condensed_trial_index, load_pearls, load_trial_index
+from portal.auth import _get_session_user, _require_feature, _user_has_feature
+from portal.loaders import (find_unified_trial, load_condensed_trial, load_condensed_trial_index, load_pearls,
+                            load_trial_index, load_unified_trial, load_unified_trial_index, unified_trial_visible)
 from portal.render import extract_metadata, extract_search_text, format_new_schema_as_markdown, render_printable
 from portal.settings import OUTPUT_DIR
 
@@ -234,9 +235,21 @@ async def get_trials(
 
 @router.get("/api/trial/{slug}")
 async def get_trial(request: Request, slug: str):
+    """Unified trial record (hackccm.trial/v1) by unified id or legacy ESBICM slug.
+    Falls back to the legacy ESBICM file only while the unified store is not built."""
     user = _get_session_user(request)
     if not user:
         raise HTTPException(status_code=401, detail="Login required")
+    if load_unified_trial_index():
+        row = find_unified_trial(slug)
+        if not row:
+            return JSONResponse(status_code=404, content={"error": f"Trial not found: {slug}"})
+        if not unified_trial_visible(row, _user_has_feature(user, "trials"), _user_has_feature(user, "condensed_trials")):
+            raise HTTPException(status_code=403, detail="Feature 'trials' is not enabled for this account")
+        rec = load_unified_trial(row)
+        if rec is None:
+            return JSONResponse(status_code=404, content={"error": f"Trial file not found: {row.get('path', '')}"})
+        return rec
     _require_feature(user, "trials")
     idx = load_trial_index()
     match = None

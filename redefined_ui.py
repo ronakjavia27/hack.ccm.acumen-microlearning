@@ -328,6 +328,16 @@ def _trial_rows(index):
     return [{k: t.get(k) for k in TRIAL_ROW_KEYS} for t in index]
 
 
+# Unified trial rows (hackccm.trial/v1 index): `id` is the bookmark/digest key; `esbicm`/`cond`
+# carry legacy slugs and "System/Name" refs so old bookmarks and links resolve to the same trial.
+UNIFIED_ROW_KEYS = ("id", "acronym", "title", "year", "area", "system", "subtopic", "result", "n", "type",
+                    "one_liner", "kw", "arms", "pip", "esbicm", "cond", "check", "src")
+
+
+def _unified_rows(index):
+    return [{k: t.get(k) for k in UNIFIED_ROW_KEYS} for t in index]
+
+
 def _condensed_rows(index):
     return [{k: t.get(k) for k in CONDENSED_ROW_KEYS} for t in index]
 
@@ -347,9 +357,15 @@ async def redefined_bootstrap(request: Request):
         p = pearls[datetime.utcnow().toordinal() % len(pearls)]
         pearl_of_day = {k: p.get(k) for k in ("id", "pearl", "system", "subtopic", "source_paper", "type")}
 
-    trials = _derived("trials", legacy.load_trial_index(), _trial_rows) if features["trials"] else []
-    condensed = (_derived("condensed", legacy.load_condensed_trial_index(), _condensed_rows)
-                 if features["condensed_trials"] else [])
+    unified = legacy.load_unified_trial_index() if (features["trials"] or features["condensed_trials"]) else []
+    if unified:  # one list from the unified store; `condensed` stays for older clients
+        trials = [r for r in _derived("unified_trials", unified, _unified_rows)
+                  if legacy.unified_trial_visible(r, features["trials"], features["condensed_trials"])]
+        condensed = []
+    else:
+        trials = _derived("trials", legacy.load_trial_index(), _trial_rows) if features["trials"] else []
+        condensed = (_derived("condensed", legacy.load_condensed_trial_index(), _condensed_rows)
+                     if features["condensed_trials"] else [])
     theory_on = features["theory"]
     decks = legacy.load_flashcard_decks() if theory_on else []
     notes = _derived("notes", legacy.load_theory_notes(), _note_index) if theory_on else []
@@ -372,6 +388,7 @@ async def redefined_bootstrap(request: Request):
         "pearl_topics": pearl_topics,
         "pearl_of_day": pearl_of_day,
         "trials": trials,
+        "trials_schema": "hackccm.trial/v1" if unified else "esbicm",
         "condensed": condensed,
         "decks": decks,
         "notes": notes,

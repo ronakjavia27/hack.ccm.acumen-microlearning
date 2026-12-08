@@ -197,6 +197,11 @@ MAX_TOKENS_QUESTION = 256
 # =====================================================================
 CONDENSED_TRIALS_DIR = os.path.join(PROJECT_DIR, "output_files", "trials_database_condensed")
 ESBICM_TRIALS_INDEX_FILE = os.path.join(OUTPUT_DIR, "esbicm_trials", "esbicm_trials_index.json")  # portal ESBICM trial index
+ESBICM_TRIALS_DIR = os.path.join(OUTPUT_DIR, "esbicm_trials")
+# Unified trial store (hackccm.trial/v1) built by scripts/unify_trials.py from the two sets above + curation.
+UNIFIED_TRIALS_DIR = os.path.join(OUTPUT_DIR, "trials")
+UNIFIED_TRIALS_INDEX_FILE = os.path.join(UNIFIED_TRIALS_DIR, "trials_index.json")
+TRIALS_CURATION_DIR = os.path.join(PROJECT_DIR, "trials_curation")
 CONDENSATION_PROGRESS_FILE = os.path.join(PROJECT_DIR, "trial_condensation_progress.json")
 CONDENSATION_PROMPT_FILE = os.path.join(PROJECT_DIR, "trial_condensation_prompt.md")
 TRIALS_DATABASE_DIR = os.path.join(PROJECT_DIR, "trials_database")

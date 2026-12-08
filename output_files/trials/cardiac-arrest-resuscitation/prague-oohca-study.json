@@ -1,0 +1,350 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "prague-oohca-study",
+  "acronym": "Prague OOHCA Study",
+  "title": "Intra-arrest Transport, ECPR, and Immediate Invasive Assessment in Refractory Out-of-Hospital Cardiac Arrest",
+  "year": 2022,
+  "citation": {
+    "text": "Belohlavek J, Smalcova J, Rob D, Franek O, Smid O, Pokorna M, et al; for the Prague OHCA Study Group. Effect of intra-arrest transport, extracorporeal cardiopulmonary resuscitation, and immediate invasive assessment and treatment on functional neurologic outcome in refractory out-of-hospital cardiac arrest: a randomized clinical trial. JAMA. 2022;327(8):737-747.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2022.1025",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Extracorporeal Organ Support",
+    "tags": [
+      "extracorporeal cardiopulmonary resuscitation",
+      "refractory cardiac arrest",
+      "out-of-hospital cardiac arrest",
+      "ECPR",
+      "mechanical CPR",
+      "hyperinvasive approach"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/Prague_OOHCA_Study"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — single-center, open-label, parallel-group, with blinded outcome assessment",
+    "features": [
+      "single-centre",
+      "open-label"
+    ],
+    "n": 256,
+    "evidence_level": "Moderate-quality RCT (single-center, early terminated for futility)",
+    "setting": "Prague metropolitan area: physician‑staffed EMS with direct access to a dedicated cardiac arrest center (catheterization lab + ICU)",
+    "follow_up": "180 days (primary); 30 days (secondary); last follow‑up March 30, 2021"
+  },
+  "pico": {
+    "population": "Adults 18–65 years with witnessed, refractory OOHCA of presumed cardiac cause after ≥5 min of advanced life support without sustained ROSC, in a physician-staffed EMS system",
+    "intervention": "Prehospital mechanical CPR with immediate intra-arrest transport to a dedicated cardiac arrest center; in‑hospital ECPR for persistent arrest/refractory shock, immediate coronary angiography/PCI, and ICU post‑resuscitation care with TTM",
+    "comparison": "Standard on‑scene advanced life support, transport after sustained ROSC, and post‑resuscitation care (TTM and invasive evaluation after ROSC)",
+    "outcome": "Survival with favorable neurological outcome (CPC 1–2) at 180 days"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Invasive strategy (ECPR)",
+      "detail": "Prehospital mechanical CPR with immediate intra-arrest transport to a dedicated cardiac arrest center; in‑hospital ECPR for persistent arrest/refractory shock, immediate coronary angiography/PCI, and ICU post‑resuscitation care with TTM",
+      "n": 124
+    },
+    {
+      "id": "b",
+      "label": "Standard ALS",
+      "detail": "Standard on‑scene advanced life support, transport after sustained ROSC, and post‑resuscitation care (TTM and invasive evaluation after ROSC)",
+      "n": 132
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In refractory OOHCA, a bundle of intra-arrest transport, ECPR, and immediate invasive care increased 180-day favorable neurological survival by 9.5% but did not reach statistical significance; 30-day neurological recovery was significantly higher.",
+    "bottom_line": "The hyperinvasive bundle did not reach statistical significance for the primary outcome, but the direction and magnitude of effect (9.5% absolute increase in good outcome) combined with significant early neurological recovery support considering an ECPR‑enabled system for highly selected refractory OOHCA patients when feasible and timely.",
+    "applies_to": "Metropolitan regions with physician‑staffed EMS, dedicated cardiac arrest centers, and established ECPR teams; patients aged 18–65 with witnessed, presumed cardiac cause OOHCA refractory to ≥5 min ALS.",
+    "does_not_mean": [
+      "ECPR should be applied indiscriminately or without a comprehensive system that includes mechanical CPR, rapid transport, and immediate invasive diagnostics; it does not guarantee long‑term good outcome."
+    ],
+    "caveats": [
+      "Requires meticulous system coordination (EMS dispatch, transport logistics, cath‑lab availability).",
+      "Major bleeding is significantly higher; rigorous cannulation technique and anticoagulation protocols are critical.",
+      "The intervention is a bundle; maximizing benefit may depend on all components rather than ECPR alone.",
+      "Evidence remains limited in non‑shockable rhythms and prolonged low‑flow times beyond those in this trial."
+    ],
+    "takeaway": "In refractory OOHCA, an ECPR‑enabled hyperinvasive bundle improves early neurologic recovery but fails to prove conclusive long‑term survival benefit; implementation requires an integrated system and careful bleeding risk management.",
+    "authors_conclusion": "Among patients with refractory out‑of‑hospital cardiac arrest, a bundled hyperinvasive strategy (intra‑arrest transport, ECPR, immediate invasive assessment/treatment) did not significantly improve 180‑day survival with favorable neurologic outcome, but significantly improved 30‑day neurologic recovery."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: 180‑day survival with CPC 1–2",
+      "role": "primary",
+      "a": {
+        "events": 39,
+        "total": 124,
+        "text": "39/124 (31.5%)",
+        "pct": 31.5
+      },
+      "b": {
+        "events": 29,
+        "total": 132,
+        "text": "29/132 (22.0%)",
+        "pct": 22.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.63,
+        "ci": [
+          0.93,
+          2.85
+        ],
+        "p": "0.09",
+        "text": "OR 1.63 0.93 to 2.85"
+      },
+      "note": "Absolute difference 9.5% (95% CI −1.3 to 20.1)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.432,
+        "ci": [
+          0.947,
+          2.164
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Neurological recovery within 30 days (CPC 1–2 at any time)",
+      "role": "secondary",
+      "a": {
+        "events": 38,
+        "total": 124,
+        "text": "38/124 (30.6%)",
+        "pct": 30.6
+      },
+      "b": {
+        "events": 24,
+        "total": 132,
+        "text": "24/132 (18.2%)",
+        "pct": 18.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.99,
+        "ci": [
+          1.11,
+          3.57
+        ],
+        "p": "0.02",
+        "text": "OR 1.99 1.11 to 3.57"
+      },
+      "note": "Absolute difference 12.4% (95% CI 1.9 to 22.7)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.685,
+        "ci": [
+          1.076,
+          2.639
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac recovery within 30 days (no support ≥24 h)",
+      "role": "secondary",
+      "a": {
+        "events": 54,
+        "total": 124,
+        "text": "54/124 (43.5%)",
+        "pct": 43.5
+      },
+      "b": {
+        "events": 45,
+        "total": 132,
+        "text": "45/132 (34.1%)",
+        "pct": 34.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.49,
+        "ci": [
+          0.91,
+          2.47
+        ],
+        "p": "0.12",
+        "text": "OR 1.49 0.91 to 2.47"
+      },
+      "note": "Absolute difference 9.4% (95% CI −2.5 to 21.0)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.277,
+        "ci": [
+          0.936,
+          1.743
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to 180 days (any CPC) – post hoc",
+      "role": "secondary",
+      "a": {
+        "events": 39,
+        "total": 124,
+        "text": "39/124 (31.5%)",
+        "pct": 31.5
+      },
+      "b": {
+        "events": 31,
+        "total": 132,
+        "text": "31/132 (23.5%)",
+        "pct": 23.5
+      },
+      "effect": {
+        "measure": "log-rank test",
+        "value": null,
+        "ci": null,
+        "p": "0.014",
+        "text": "log-rank test"
+      },
+      "note": "Kaplan‑Meier analysis; HR not reported",
+      "plot": {
+        "measure": "RR",
+        "value": 1.339,
+        "ci": [
+          0.895,
+          2.004
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A methodologically sound but single‑center RCT with early termination that leaves the primary outcome inconclusive; signal consistently favors the invasive bundle, supported by significant improvement in 30‑day neurologic recovery, but bleeding trade‑offs and dilution from crossovers temper confidence.",
+    "internal_validity": "Internal validity is moderate: randomization, concealed allocation, and blinded outcome assessment are robust, but open‑label delivery, post‑randomisation exclusions, crossovers, and early stopping reduce precision and may dilute true effects.",
+    "external_validity": "Generalisability is limited‑to‑moderate: findings are most transferable to comparable urban, organised ECPR‑capable cardiac arrest center systems.",
+    "strengths": [
+      "Randomised evaluation of a time‑critical system‑of‑care intervention during active resuscitation (high pragmatic relevance).",
+      "Clinically meaningful primary endpoint at 180 days with blinded neurological assessment.",
+      "Detailed reporting of process measures (transport, ECLS, invasive diagnostics) enabling appraisal of treatment separation.",
+      "Prespecified sequential monitoring with DSMB oversight."
+    ],
+    "limitations": [
+      "Single‑center design in a highly organised EMS/cardiac arrest center network (system‑specific generalisability).",
+      "Early stopping reduced achieved sample size and precision of the primary effect estimate.",
+      "Open‑label delivery with crossovers and protocol deviations in a time‑critical context.",
+      "Bundled intervention prevents attribution of benefit/harm to any single component (transport vs ECPR vs invasive assessment vs co‑interventions)."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "ARREST",
+        "relation": "Single‑center pilot RCT that suggested benefit of an ECPR‑based strategy in refractory VF/VT OOHCA; pooled with Prague OHCA, it supported improved 180‑day survival with favorable neurologic outcome.",
+        "id": "arrest"
+      },
+      {
+        "name": "INCEPTION",
+        "relation": "Multicenter RCT that found no significant difference in survival with favorable neurologic outcome with early ECPR vs conventional resuscitation in refractory OOHCA, highlighting heterogeneity across settings and patient selection.",
+        "id": "inception"
+      },
+      {
+        "name": "Meta‑analysis (various)",
+        "relation": "Multiple meta‑analyses, including one with trial sequential analysis, note clinical signal but persistent imprecision, and emphasise that effect estimates are sensitive to which trials are included."
+      }
+    ],
+    "unresolved": [
+      "Which component(s) of the hyperinvasive bundle (transport, ECPR, invasive assessment) drive benefit?",
+      "What is the optimal timing and selection criteria for ECPR initiation (e.g., low‑flow time, rhythm, age cut‑offs)?",
+      "How do results translate to non‑shockable rhythms and extended low‑flow times?",
+      "Can the observed increase in major bleeding be mitigated without losing efficacy?",
+      "What is the cost‑effectiveness of implementing a regional hyperinvasive system?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=256 analyzed (planned 285, stopped early)",
+      "180‑day favorable neurological survival: 31.5% vs 22.0% (OR 1.63, 95% CI 0.93–2.85, P=0.09)",
+      "30‑day neurological recovery: 30.6% vs 18.2% (OR 1.99, P=0.02)",
+      "ECLS implanted: 66% vs 8%",
+      "Major bleeding: 31% vs 15%"
+    ],
+    "takeaway": "In refractory OOHCA, an ECPR‑enabled hyperinvasive bundle improves early neurologic recovery but fails to prove conclusive long‑term survival benefit; implementation requires an integrated system and careful bleeding risk management."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Refractory OOHCA with ongoing ALS and no sustained ROSC carries extremely poor survival and neurological outcomes. ECPR offers physiological support during arrest to enable diagnosis and treatment of reversible causes, but prior evidence was from observational cohorts with confounding, and randomized data remain scarce, mostly in selected shockable-rhythm populations.\n\n**Gap.** No prior RCT tested a bundled system-level ‘hyperinvasive’ strategy (intra‑arrest transport + ECPR + immediate invasive assessment) against a standard on‑scene resuscitation strategy for refractory OOHCA.\n\n**Hypothesis.** A hyperinvasive strategy improves 180‑day survival with favorable neurological outcome (CPC 1–2) compared with a conventional on‑scene strategy in patients with refractory OOHCA of presumed cardiac cause."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomized, single-center, parallel-group, investigator‑initiated trial with prehospital enrolment/randomization; open‑label delivery; blinded neurological outcome assessment; sequential monitoring with a DSMB\n\n**Setting:** Prague metropolitan area: physician‑staffed EMS with direct access to a dedicated cardiac arrest center (catheterization lab + ICU)\n\n**Inclusion**\n- Age 18–65 years\n- Witnessed OOHCA of presumed cardiac cause\n- Ongoing resuscitation with no sustained ROSC after ≥5 minutes of advanced life support\n- Unconscious\n- ECPR team and ICU bed capacity available\n\n**Exclusion**\n- Suspected non‑cardiac cause (trauma, drowning, intoxication)\n- Unwitnessed collapse\n- Pregnancy\n- Early sustained ROSC\n- Severe comorbidity/advanced chronic organ failure\n- Pre‑arrest poor neurological status (CPC ≥3)\n- Known DNR/anticipated futility\n\n**Intervention:** Prehospital: mechanical CPR (LUCAS) with immediate intra‑arrest transport to the cardiac arrest center, avoiding prolonged on‑scene resuscitation. In‑hospital: immediate invasive assessment in the catheterization lab (coronary angiography ± PCI) and consideration of veno‑arterial ECPR for persistent arrest or refractory shock, followed by ICU care with TTM per contemporary practice.\n\n**Comparison:** Conventional advanced life support delivered predominantly on scene; transport to hospital after sustained ROSC; subsequent post‑resuscitation care (TTM and invasive evaluation when clinically indicated after ROSC).\n\n**Blinding:** Unblinded intervention delivery (logistically unavoidable); neurological outcome (CPC) assessed by a neurologist blinded to treatment allocation.\n\n**Sample size & power:** Planned 285 patients to detect a 15% absolute increase in favorable neurological survival (from 10% to 25%) with 90% power and two‑sided α = 0.05; sequential monitoring with DSMB stopping rules.\n\n**Primary outcome:** Survival with favorable neurological outcome (CPC 1–2) at 180 days\n\n**Secondary outcomes**\n- Neurological recovery within 30 days (CPC 1–2 at any time within 30 days)\n- Cardiac recovery within 30 days (no pharmacological/mechanical support ≥24 hours)\n- Survival to 180 days (any CPC)\n\n**Follow-up:** 180 days (primary); 30 days (secondary); last follow‑up March 30, 2021"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early after 256 patients analyzed (futility boundary met); planned 285 patients.\n- Primary endpoint favored invasive strategy (31.5% vs 22.0%) but not statistically significant (OR 1.63, 95% CI 0.93–2.85, P=0.09).\n- 30‑day neurological recovery significantly higher with invasive strategy (30.6% vs 18.2%, OR 1.99, P=0.02).\n- Large care‑pathway separation: hospital arrival 99% vs 66%, ECLS implanted 66% vs 8%, but major bleeding higher (31% vs 15%)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Major bleeding (TIMI major) more frequent in the invasive group: 36/116 (31%) vs 10/69 (15%) among patients with bleeding assessment available. TIMI major criteria included intracranial haemorrhage, fatal bleeding, or haemoglobin decrease ≥5 g/dL."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Web‑based 1:1 randomisation, concealed allocation, stratified by sex and age (≤45 vs >45), block size 8 (not disclosed to investigators).\n- **Blinding / performance bias:** Open‑label treatment delivery; neurological outcome assessed by blinded neurologist.\n- **Attrition / ITT vs per‑protocol:** 264 randomised; 8 post‑randomisation exclusions (7 consent not obtained, 1 after DSMB stop). Primary analysis complete‑case in 256 patients; crossover (20 patients) and ECPR in standard group (10 patients) may dilute effect.\n- **Protocol adherence / crossover:** Large treatment‑separation: ECLS 66% vs 8%, hospital arrival 99% vs 66%, TTM 95% vs 70%. Crossover accepted in 20 patients (11 standard→invasive, 9 invasive→standard).\n- **Baseline balance:** Well‑balanced: median time collapse‑randomisation 24 vs 26 min, bystander CPR 99% vs 98%, initial VF 58% vs 64%.\n\n**Verdict:** Internal validity is moderate: randomization, concealed allocation, and blinded outcome assessment are robust, but open‑label delivery, post‑randomisation exclusions, crossovers, and early stopping reduce precision and may dilute true effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Highly selected: witnessed, presumed cardiac cause, age 18–65, very high bystander CPR (98–99%), single metropolitan physician‑staffed EMS system with a mature cardiac arrest center.\n- **Applicability / setting:** Requires rapid intra‑arrest transport, immediate cath‑lab access, and experienced ECPR team; generalisability limited in rural, paramedic‑only, or resource‑limited settings where similar timelines cannot be achieved.\n\n**Verdict:** Generalisability is limited‑to‑moderate: findings are most transferable to comparable urban, organised ECPR‑capable cardiac arrest center systems."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised evaluation of a time‑critical system‑of‑care intervention during active resuscitation (high pragmatic relevance).\n- Clinically meaningful primary endpoint at 180 days with blinded neurological assessment.\n- Detailed reporting of process measures (transport, ECLS, invasive diagnostics) enabling appraisal of treatment separation.\n- Prespecified sequential monitoring with DSMB oversight.\n\n**Limitations**\n- Single‑center design in a highly organised EMS/cardiac arrest center network (system‑specific generalisability).\n- Early stopping reduced achieved sample size and precision of the primary effect estimate.\n- Open‑label delivery with crossovers and protocol deviations in a time‑critical context.\n- Bundled intervention prevents attribution of benefit/harm to any single component (transport vs ECPR vs invasive assessment vs co‑interventions)."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among patients with refractory out‑of‑hospital cardiac arrest, a bundled hyperinvasive strategy (intra‑arrest transport, ECPR, immediate invasive assessment/treatment) did not significantly improve 180‑day survival with favorable neurologic outcome, but significantly improved 30‑day neurologic recovery."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Early stopping vs effect direction:** The trial stopped for futility despite a point estimate favoring the invasive strategy; the wide confidence interval leaves persistent uncertainty about a clinically meaningful benefit.\n- **Post‑randomisation exclusions and consent dynamics:** Excluding patients after randomisation due to delayed consent is unusual in emergency research; it challenges strict intention‑to‑treat inference.\n- **Protocol deviations and crossovers:** Crossovers (including ECPR in standard arm) and deviations (intra‑arrest transport in standard arm without crossover approval) may have diluted the between‑group difference.\n- **Bundled intervention attribution:** Because the bundle combined transport, ECPR, and immediate invasive assessment (plus differential mechanical CPR and intranasal cooling), it is impossible to determine which component drove observed effects.\n- **Correspondence focus:** Follow‑up correspondence questioned enrolment fraction, baseline process differences, and interpretation of outcomes; authors clarified resuscitation timelines, selection logic, and crossover outcomes.\n- **Subsequent RCT evidence (INCEPTION trial):** The multicentre INCEPTION trial did not demonstrate a significant improvement in favorable neurological survival with early ECPR vs conventional resuscitation in refractory OOHCA.\n- **Pooled patient‑level evidence:** A pooled individual patient data analysis of ARREST and Prague OHCA concluded that an ECPR‑facilitated strategy improved 180‑day survival and neurological outcomes compared with conventional CPR, with benefit emerging predominantly in the hospital phase.\n- **Long‑term follow‑up:** Long‑term survival in the invasive arm was higher (34/123 [27.6%] vs 26/132 [19.7%]; log‑rank P=0.01) with similar severe neurological disability rates among survivors (CPC 3: 1/34 vs 1/26).\n- **Meta‑analytic uncertainty:** Updated meta‑analysis with trial sequential methods highlights persistent imprecision and sensitivity to trial inclusion in estimating ECPR benefit across arrest settings.\n- **Guideline position:** Contemporary guidelines remain cautious and selective, supporting consideration of ECPR only within organised systems capable of rapid delivery and appropriate patient selection."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Which component(s) of the hyperinvasive bundle (transport, ECPR, invasive assessment) drive benefit?\n- What is the optimal timing and selection criteria for ECPR initiation (e.g., low‑flow time, rhythm, age cut‑offs)?\n- How do results translate to non‑shockable rhythms and extended low‑flow times?\n- Can the observed increase in major bleeding be mitigated without losing efficacy?\n- What is the cost‑effectiveness of implementing a regional hyperinvasive system?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

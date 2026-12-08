@@ -1,0 +1,395 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "sssp-2",
+  "acronym": "SSSP-2",
+  "title": "Effect of an Early Resuscitation Protocol on In-Hospital Mortality Among Adults With Sepsis and Hypotension",
+  "year": 2017,
+  "citation": {
+    "text": "Andrews B, Semler MW, Muchemwa L, Kelly P, Lakhi S, Heimburger DC, et al. Effect of an early resuscitation protocol on in-hospital mortality among adults with sepsis and hypotension: a randomized clinical trial. JAMA. 2017;318(13):1233-1240.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2017.10913",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Fluids & Resuscitation",
+    "tags": [
+      "sepsis",
+      "resuscitation protocol",
+      "fluid resuscitation",
+      "low-resource setting",
+      "dopamine",
+      "sub-Saharan Africa",
+      "HIV"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Sepsis/SSSP-2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — single-centre, open-label, parallel-group, superiority",
+    "features": [
+      "single-centre",
+      "open-label"
+    ],
+    "n": 209,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "Emergency Department of University Teaching Hospital, Lusaka, Zambia; enrolled Jun 2012–Oct 2013. Only 0.5% managed in an ICU.",
+    "follow_up": "In-hospital outcomes to discharge; vital status assessed to 28 days."
+  },
+  "pico": {
+    "population": "Adults with suspected infection, ≥2 SIRS criteria, and hypotension (SBP ≤90 mm Hg or MAP ≤65 mm Hg) in a low-resource emergency department in Zambia.",
+    "intervention": "Protocolised 6-hour resuscitation (2 L crystalloid in hour 1, up to 4 L by 6 h, dopamine for persistent hypotension, and PRBC transfusion for Hb <7 g/dL).",
+    "comparison": "Usual care determined by treating clinicians with study nurse monitoring but no mandated protocol targets.",
+    "outcome": "In-hospital mortality."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early resuscitation protocol",
+      "detail": "Protocolised 6-hour resuscitation (2 L crystalloid in hour 1, up to 4 L by 6 h, dopamine for persistent hypotension, and PRBC transfusion for Hb <7 g/dL).",
+      "n": 106
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "Usual care determined by treating clinicians with study nurse monitoring but no mandated protocol targets.",
+      "n": 103
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults with sepsis and hypotension in a low-resource Zambian emergency department, a protocolised 6-hour resuscitation protocol significantly increased in-hospital mortality compared with usual care (48.1% vs 33.0%).",
+    "bottom_line": "Do not implement rigid fixed-volume resuscitation protocols in low-resource settings without critical care backup; individualized frequent reassessment is essential.",
+    "applies_to": "Adult ED patients with sepsis and hypotension in low-resource health systems with high HIV prevalence and limited ICU capacity.",
+    "does_not_mean": [
+      "Resuscitation fluids and vasopressors should be withheld entirely in resource-limited settings."
+    ],
+    "caveats": [
+      "Fixed fluid boluses (2–4 L) without ventilatory backup risk iatrogenic pulmonary oedema.",
+      "Dopamine is no longer first-line vasopressor in modern practice.",
+      "Biochemical improvements (e.g., lactate clearance) do not guarantee survival benefit."
+    ],
+    "takeaway": "In low-resource settings lacking ICU backup, rigid early fluid/vasopressor protocols increase mortality despite improving lactate clearance.",
+    "authors_conclusion": "In adults with sepsis and hypotension in a low-resource Zambian emergency department, a simplified 6-hour resuscitation protocol increased in-hospital mortality compared with usual care."
+  },
+  "outcomes": [
+    {
+      "name": "In-hospital mortality",
+      "role": "primary",
+      "a": {
+        "events": 51,
+        "total": 106,
+        "text": "51/106 (48.1%)",
+        "pct": 48.1
+      },
+      "b": {
+        "events": 34,
+        "total": 103,
+        "text": "34/103 (33.0%)",
+        "pct": 33.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.46,
+        "ci": [
+          1.04,
+          2.05
+        ],
+        "p": "0.03",
+        "text": "RR 1.46 1.04–2.05"
+      },
+      "note": "Absolute difference 15.1% (95% CI 2.0% to 28.3%). Unadjusted OR 1.88 (95% CI 1.07–3.30; P=0.03); Adjusted OR 1.93 (95% CI 1.09–3.43; P=0.03); Unadjusted HR 1.65 (95% CI 1.12–2.44; P=0.01); Adjusted HR 1.68 (95% CI 1.14–2.49; P=0.009)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.458,
+        "ci": [
+          1.039,
+          2.045
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day mortality",
+      "role": "secondary",
+      "a": {
+        "text": "67.0%"
+      },
+      "b": {
+        "text": "45.3%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.48,
+        "ci": [
+          1.14,
+          1.91
+        ],
+        "p": "0.002",
+        "text": "RR 1.48 1.14–1.91"
+      },
+      "note": "Vital status at day 28 available for 94.2% overall",
+      "plot": {
+        "measure": "RR",
+        "value": 1.48,
+        "ci": [
+          1.14,
+          1.91
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Length of hospital stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 5 (IQR 3–7)"
+      },
+      "b": {
+        "text": "Median 7 (IQR 4–11)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.01",
+        "text": "Difference"
+      },
+      "note": "Shorter stay reflects higher early mortality in protocol group",
+      "plot": null
+    },
+    {
+      "name": "Intravenous fluid volume in first 6 h (L)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 3.5 (IQR 2.7–4.0)"
+      },
+      "b": {
+        "text": "Median 2.0 (IQR 1.0–2.5)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Difference"
+      },
+      "note": "Fluid >3 L: 68.9% vs 6.8% (P<0.001); Fluid >4 L: 16.0% vs 1.0% (P<0.001)",
+      "plot": null
+    },
+    {
+      "name": "Dopamine use in first 6 h",
+      "role": "secondary",
+      "a": {
+        "events": 15,
+        "total": 106,
+        "text": "15/106 (14.2%)",
+        "pct": 14.2
+      },
+      "b": {
+        "events": 2,
+        "total": 103,
+        "text": "2/103 (1.9%)",
+        "pct": 1.9
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.001",
+        "text": "Difference"
+      },
+      "note": "Dopamine duration: median 4 (IQR 4–5) h vs 4 (IQR 4–4) h; P=0.52",
+      "plot": {
+        "measure": "RR",
+        "value": 7.288,
+        "ci": [
+          1.709,
+          31.078
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Clinical respiratory compromise in first 6 h",
+      "role": "secondary",
+      "a": {
+        "events": 38,
+        "total": 106,
+        "text": "38/106 (35.8%)",
+        "pct": 35.8
+      },
+      "b": {
+        "events": 23,
+        "total": 103,
+        "text": "23/103 (22.3%)",
+        "pct": 22.3
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": "Difference"
+      },
+      "note": "Iatrogenic pulmonary oedema: 2/106 (1.9%) vs 0/103 (0%)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.605,
+        "ci": [
+          1.033,
+          2.496
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Change in lactate at 6 h (mmol/L)",
+      "role": "secondary",
+      "a": {
+        "text": "Median −1.2 (IQR −3.4 to 0.3)"
+      },
+      "b": {
+        "text": "Median −0.5 (IQR −2.2 to 1.1)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": "Difference"
+      },
+      "note": "Hypotension resolution at 6 h: 76.4% vs 95.1% (P<0.001)",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "SSSP-2 provides moderate-quality evidence that fixed-volume resuscitation protocols in low-resource settings lacking critical care rescue increase mortality.",
+    "internal_validity": "Internal validity is moderate due to open-label design, minor post-randomisation exclusions, and single-centre setting.",
+    "external_validity": "External validity is strong for similar low-resource emergency settings with high HIV burden, but limited for high-resource critical care environments.",
+    "strengths": [
+      "First randomized trial evaluating protocolised sepsis resuscitation in a low-resource sub-Saharan ED.",
+      "Pragmatic design integrated into emergency workflow with rapid enrolment (median ~70-75 min from ED registration).",
+      "Clear separation achieved between arms for fluid and vasopressor exposures.",
+      "Objective primary endpoint with findings consistent across unadjusted, adjusted, and Cox proportional hazard models."
+    ],
+    "limitations": [
+      "Single-centre, open-label trial with potential for co-intervention bias.",
+      "Observed control mortality (33.0%) was far lower than hypothesized (65%), reducing power.",
+      "Multi-component bundle prevents isolating individual effect of fluids vs dopamine vs transfusion.",
+      "Used dopamine rather than norepinephrine as the protocolised vasopressor.",
+      "Clinical volume status assessment (JVP, respiratory examination) is operator-dependent."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CLASSIC",
+        "relation": "Supported fluid-sparing strategies and caution with liberal early fluids in ICU sepsis.",
+        "id": "classic"
+      },
+      {
+        "name": "CLOVERS",
+        "relation": "Demonstrated equivalent outcomes between restrictive and liberal fluid strategies in early septic shock.",
+        "id": "clovers"
+      }
+    ],
+    "unresolved": [
+      "What is the optimal fluid volume and vasopressor threshold in low-resource settings lacking mechanical ventilation?",
+      "Which specific protocol element (fluids vs dopamine) contributed most to the excess mortality?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "In-hospital mortality: 48.1% protocol vs 33.0% control (RR 1.46, P=0.03)",
+      "28-day mortality: 67.0% vs 45.3% (RR 1.48, P=0.002)",
+      "IV fluid in first 6 h: median 3.5 L vs 2.0 L (P<0.001)"
+    ],
+    "takeaway": "In low-resource settings lacking ICU backup, rigid early fluid/vasopressor protocols increase mortality despite improving lactate clearance."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Early protocolised sepsis resuscitation (fluids, vasopressors, antimicrobials) was developed and tested in high-resource systems with reliable ICU support.\n\n**Gap.** Low-resource settings have limited ICU beds, mechanical ventilation, and monitoring, raising uncertainty about the balance between benefit and iatrogenic harm from aggressive resuscitation.\n\n**Hypothesis.** A simplified 6-hour early resuscitation protocol for adults with suspected infection and hypotension in a low-resource emergency department would reduce in-hospital mortality compared with usual care."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, single-centre, open-label, parallel-group trial.\n\n**Setting:** Emergency Department of University Teaching Hospital, Lusaka, Zambia; enrolled Jun 2012–Oct 2013. Only 0.5% managed in an ICU.\n\n**Inclusion**\n- Adults with suspected infection\n- ≥2 SIRS criteria\n- Hypotension (SBP ≤90 mm Hg or MAP ≤65 mm Hg)\n- Enrolment within 4 h of qualifying BP and within 24 h of ED registration\n\n**Exclusion**\n- Suspected GI bleeding without fever\n- Immediate surgery required\n- Severe hypoxaemic respiratory failure (RR >40/min and SpO2 <90%)\n- Suspected heart failure exacerbation\n- End-stage renal disease\n\n**Intervention:** Protocolised 6-hour resuscitation delivered by study nurse: rapid crystalloid (2 L in first hour, reassessment up to 4 L by 6 h), dopamine for persistent hypotension after fluids, and PRBC transfusion for Hb <7 g/dL. Clinical reassessments included JVP, RR, and SpO2.\n\n**Comparison:** Usual care by treating clinicians with study nurse monitoring, without mandated targets for fluids, vasopressors, or transfusions.\n\n**Blinding:** Open-label (unblinded delivery; objective primary outcome).\n\n**Sample size & power:** 212 patients required to detect a 20% absolute reduction in in-hospital mortality (65% to 45%) with 80% power at 5% significance level.\n\n**Primary outcome:** In-hospital mortality.\n\n**Secondary outcomes**\n- 28-day mortality\n- Length of hospital stay\n- Intravenous fluid volume in first 6 h\n- Dopamine use in first 6 h\n- Clinical respiratory compromise in first 6 h\n- Change in lactate at 6 h\n\n**Follow-up:** In-hospital outcomes to discharge; vital status assessed to 28 days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- The trial completed planned enrolment without early termination (209 analyzed of 212 randomized).\n- Protocolised resuscitation significantly increased in-hospital mortality (48.1% vs 33.0%, RR 1.46) and 28-day mortality (67.0% vs 45.3%, RR 1.48).\n- Clear exposure separation occurred in early IV fluids (median 3.5 L vs 2.0 L in 6 h) and dopamine use (14.2% vs 1.9%).\n- Protocol group had significantly higher early clinical respiratory compromise (35.8% vs 22.3%) despite greater 6-hour lactate reduction."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| As-treated analysis by fluid volume (≥3 L vs <3 L) | ≥3 L fluid | <3 L fluid | Adjusted OR | 1.41 | 0.80–2.49 | 0.24 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Clinical respiratory compromise in first 6 h was higher in protocol group: 35.8% vs 22.3% (P=0.03).\n- Iatrogenic pulmonary oedema occurred in 2/106 (1.9%) protocol patients vs 0/103 (0%) usual care patients."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Sequential envelopes used for allocation concealment after eligibility confirmation; baseline SAPS-3 scores were comparable (median 52 vs 54).\n- **Blinding / performance bias:** Open-label delivery allowed potential co-intervention and discharge bias; primary mortality endpoint is objective. Nurse monitoring in control arm created a monitored usual care condition.\n- **Attrition / ITT vs per-protocol:** 3 of 212 patients excluded post-randomisation due to ineligibility (n=209 analyzed). 28-day vital status recorded in 94.2%.\n- **Protocol adherence / crossover:** Clear exposure separation in fluid volume (median 3.5 L vs 2.0 L) and dopamine (14.2% vs 1.9%). Hypotension resolution at 6 h was lower in protocol group (76.4% vs 95.1%; P<0.001).\n- **Baseline balance:** Severely immunocompromised cohort (89.5% HIV-positive, median CD4 66–68 cells/µL, median albumin 2.1–2.3 g/dL, mean Hb 7.8 g/dL). Baseline JVP above sternal angle present in 20.8% vs 10.7%.\n\n**Verdict:** Internal validity is moderate due to open-label design, minor post-randomisation exclusions, and single-centre setting."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** High-burden low-resource ED population with advanced HIV, severe anaemia, and hypoalbuminaemia; only 0.5% treated in ICU.\n- **Applicability / setting:** Highly applicable to resource-constrained settings lacking ICU and ventilatory rescue; less applicable to high-resource ICUs using norepinephrine, infusion pumps, and advanced hemodynamic monitoring.\n\n**Verdict:** External validity is strong for similar low-resource emergency settings with high HIV burden, but limited for high-resource critical care environments."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- First randomized trial evaluating protocolised sepsis resuscitation in a low-resource sub-Saharan ED.\n- Pragmatic design integrated into emergency workflow with rapid enrolment (median ~70-75 min from ED registration).\n- Clear separation achieved between arms for fluid and vasopressor exposures.\n- Objective primary endpoint with findings consistent across unadjusted, adjusted, and Cox proportional hazard models.\n\n**Limitations**\n- Single-centre, open-label trial with potential for co-intervention bias.\n- Observed control mortality (33.0%) was far lower than hypothesized (65%), reducing power.\n- Multi-component bundle prevents isolating individual effect of fluids vs dopamine vs transfusion.\n- Used dopamine rather than norepinephrine as the protocolised vasopressor.\n- Clinical volume status assessment (JVP, respiratory examination) is operator-dependent."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In adults with sepsis and hypotension in a low-resource Zambian emergency department, a simplified 6-hour resuscitation protocol increased in-hospital mortality compared with usual care."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Iatrogenic harm vs context mismatch:** Aggressive fluid protocols increase mortality when ventilatory support and critical care rescue are unavailable to treat fluid overload.\n- **Protocol component attribution:** Debate exists over whether fluid volume, dopamine toxicity, or delayed antibiotics drove harm; trialists noted antibiotic timing was identical between groups.\n- **Surrogate endpoints in sepsis trials:** Protocol improved 6-hour lactate clearance (−1.2 vs −0.5 mmol/L) yet increased mortality, proving biochemical markers are unreliable surrogates for outcome."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal fluid volume and vasopressor threshold in low-resource settings lacking mechanical ventilation?\n- Which specific protocol element (fluids vs dopamine) contributed most to the excess mortality?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

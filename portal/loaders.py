@@ -77,6 +77,8 @@ from acumen_core.config import (  # noqa: E402
     FLASHCARDS_DIR as _FLASHCARD_DIR,
     FLASHCARDS_INDEX_FILE as _FLASHCARD_INDEX,
     THEORY_MDS_DIR as _THEORY_DIR,
+    UNIFIED_TRIALS_DIR as _UNIFIED_TRIALS_DIR,
+    UNIFIED_TRIALS_INDEX_FILE as _UNIFIED_TRIALS_INDEX,
 )
 
 @_cached_loader(files=lambda: [JSON_TRACKER_FILE])
@@ -134,6 +136,58 @@ def load_trial_index():
             return json.load(f)
     except (json.JSONDecodeError, Exception):
         return []
+
+@_cached_loader(files=lambda: [_UNIFIED_TRIALS_INDEX])
+def load_unified_trial_index():
+    """Rows of the unified trial store (hackccm.trial/v1, built by scripts/unify_trials.py).
+    [] when the store has not been built, so callers can fall back to the ESBICM index."""
+    try:
+        with open(_UNIFIED_TRIALS_INDEX, "r", encoding="utf-8") as f:
+            rows = json.load(f)
+        return rows if isinstance(rows, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+def _unified_lookup(rows):
+    by = {}
+    for r in rows:
+        by.setdefault(r.get("id", ""), r)
+    for r in rows:  # legacy ESBICM slugs and aliases resolve to the unified record
+        for s in r.get("esbicm") or []:
+            by.setdefault(s, r)
+    return by
+
+
+def find_unified_trial(key):
+    """Index row for a unified id or a legacy ESBICM slug/alias, else None."""
+    rows = load_unified_trial_index()
+    return _unified_lookup(rows).get(key) if rows and key else None
+
+
+def find_unified_trial_by_condensed(system, name):
+    """Index row whose legacy condensed refs include "System/Name", else None."""
+    ref = f"{system}/{name}"
+    return next((r for r in load_unified_trial_index() if ref in (r.get("cond") or [])), None)
+
+
+def unified_trial_visible(row, trials_on, condensed_on):
+    """A unified trial is shown when a flag covers one of its sources: `trials` covers
+    ESBICM-derived records, `condensed_trials` covers condensed-derived ones. This only
+    combines the two existing flags; the flag rules themselves stay in auth/redefined_ui/accounts."""
+    src = row.get("src") or []
+    return bool((trials_on and "esbicm" in src) or (condensed_on and "condensed" in src))
+
+
+def load_unified_trial(row):
+    """Full record for an index row (path is relative to the unified store)."""
+    rel = str(row.get("path") or "")
+    target = os.path.normpath(os.path.join(_UNIFIED_TRIALS_DIR, rel))
+    if not rel or not target.startswith(os.path.normpath(_UNIFIED_TRIALS_DIR) + os.sep) or not os.path.exists(target):
+        return None
+    with open(target, "r", encoding="utf-8") as f:
+        return json.load(f)
+
 
 @_cached_loader(files=lambda: [_FLASHCARD_INDEX], dirs=lambda: [_FLASHCARD_DIR])
 def load_flashcard_decks():

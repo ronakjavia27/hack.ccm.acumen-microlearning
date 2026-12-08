@@ -1,0 +1,477 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "violet",
+  "acronym": "VIOLET",
+  "title": "Early High-Dose Vitamin D3 for Critically Ill, Vitamin D–Deficient Patients",
+  "year": 2019,
+  "citation": {
+    "text": "National Heart, Lung, and Blood Institute PETAL Clinical Trials Network; Ginde AA, Brower RG, Caterino JM, Finck L, Banner-Goodspeed VM, Grissom CK, et al. Early high-dose vitamin D3 for critically ill, vitamin D-deficient patients. N Engl J Med. 2019 Dec 26;381(26):2529-2540.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa1911124",
+    "registration": "NCT03452839",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Endocrinology",
+    "subtopic": "Bone & Mineral Disorders",
+    "tags": [
+      "vitamin D",
+      "cholecalciferol",
+      "critical illness",
+      "mortality",
+      "RCT",
+      "futility"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Endocrine"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Endocrine/VIOLET"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, superiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 1360,
+    "evidence_level": "High-quality RCT (early stopping for futility reduces precision)",
+    "setting": "Multicentre, PETAL network sites in the United States; enrolment from emergency department, hospital ward, operating theatre, or transfer hospitals.",
+    "follow_up": "90 days after randomisation; additional assessments at 28 days and day 7 for selected physiological endpoints."
+  },
+  "pico": {
+    "population": "Adults with an ICU admission decision and point-of-care 25-hydroxyvitamin D <20 ng/mL, within 12 hours of ICU decision, with a qualifying acute condition (e.g., pneumonia, sepsis, shock, mechanical ventilation for acute respiratory failure).",
+    "intervention": "Single enteral dose of cholecalciferol 540,000 IU (liquid), administered orally or via nasogastric/orogastric tube within 2 hours of randomization; clinicians asked to avoid additional vitamin D testing or supplementation for 1 month.",
+    "comparison": "Matched placebo, same volume and route, administered within the same time window.",
+    "outcome": "All-cause mortality at 90 days (primary); also 28-day mortality, in-hospital mortality, patient-centred recovery endpoint, ventilator-free days, safety (hypercalcaemia, kidney stones)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Vitamin D3",
+      "detail": "Single enteral dose of cholecalciferol 540,000 IU (liquid), administered orally or via nasogastric/orogastric tube within 2 hours of randomization; clinicians asked to avoid additional vitamin D testing or supplementation for 1 month.",
+      "n": 531
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matched placebo, same volume and route, administered within the same time window.",
+      "n": 528
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Single enteral 540,000 IU vitamin D3 bolus given early to vitamin D-deficient ICU patients did not reduce 90-day mortality compared with placebo (23.5% vs 20.6%, P=0.26).",
+    "bottom_line": "Do not routinely administer high-dose bolus vitamin D3 to vitamin D-deficient ICU patients; no survival or recovery benefit was found.",
+    "applies_to": "Adults with early critical illness and vitamin D deficiency (<20 ng/mL) who can take enteral medications.",
+    "does_not_mean": [
+      "This does not imply that nutritional vitamin D repletion or sustained supplementation in severe, prolonged deficiency has no role."
+    ],
+    "caveats": [
+      "Single bolus strategy tested; sustained or repeated dosing may have different effects.",
+      "Excluded patients unable to take enteral drugs or with hypercalcaemia/kidney stone history.",
+      "No evidence of harm, but also no evidence of benefit—de-implementation of indiscriminate testing and acute bolus supplementation is supported."
+    ],
+    "takeaway": "Early high-dose vitamin D3 bolus does not improve survival or recovery in vitamin D-deficient ICU patients; avoid routine screening and bolus supplementation in acute critical illness.",
+    "authors_conclusion": "Routine early high-dose (540,000 IU) bolus vitamin D3 for critically ill patients selected by point-of-care low 25-hydroxyvitamin D is not supported."
+  },
+  "outcomes": [
+    {
+      "name": "Death from any cause to day 90",
+      "role": "primary",
+      "a": {
+        "events": 125,
+        "total": 531,
+        "text": "125/531 (23.5%)",
+        "pct": 23.5
+      },
+      "b": {
+        "events": 109,
+        "total": 528,
+        "text": "109/528 (20.6%)",
+        "pct": 20.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.26",
+        "text": "None None None"
+      },
+      "note": "Primary endpoint; denominators exclude those lost to follow-up for day-90 status.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.14,
+        "ci": [
+          0.909,
+          1.431
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death from any cause to day 28 (confirmed deficiency)",
+      "role": "secondary",
+      "a": {
+        "events": 92,
+        "total": 531,
+        "text": "92/531 (17.3%)",
+        "pct": 17.3
+      },
+      "b": {
+        "events": 69,
+        "total": 528,
+        "text": "69/528 (13.1%)",
+        "pct": 13.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.3,
+        "ci": [
+          -0.1,
+          8.6
+        ],
+        "p": "None",
+        "text": "RD 4.3 -0.1 to 8.6"
+      },
+      "note": "Absolute risk difference (percentage points).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.326,
+        "ci": [
+          0.994,
+          1.768
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death in hospital to day 90 (confirmed deficiency)",
+      "role": "secondary",
+      "a": {
+        "events": 92,
+        "total": 538,
+        "text": "92/538 (17.1%)",
+        "pct": 17.1
+      },
+      "b": {
+        "events": 72,
+        "total": 539,
+        "text": "72/539 (13.4%)",
+        "pct": 13.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.7,
+        "ci": [
+          -0.5,
+          8.0
+        ],
+        "p": "None",
+        "text": "RD 3.7 -0.5 to 8.0"
+      },
+      "note": "None",
+      "plot": {
+        "measure": "RR",
+        "value": 1.28,
+        "ci": [
+          0.963,
+          1.701
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Alive and at home under previous level of care at day 90 (confirmed deficiency)",
+      "role": "secondary",
+      "a": {
+        "events": 348,
+        "total": 528,
+        "text": "348/528 (65.9%)",
+        "pct": 65.9
+      },
+      "b": {
+        "events": 345,
+        "total": 526,
+        "text": "345/526 (65.6%)",
+        "pct": 65.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.3,
+        "ci": [
+          -5.4,
+          6.0
+        ],
+        "p": "None",
+        "text": "RD 0.3 -5.4 to 6.0"
+      },
+      "note": "Patient-centred recovery composite.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.005,
+        "ci": [
+          0.921,
+          1.096
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days to day 28 (confirmed deficiency)",
+      "role": "secondary",
+      "a": {
+        "text": "21.3 ± 11.3 (n=523)"
+      },
+      "b": {
+        "text": "22.1 ± 10.5 (n=534)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.8,
+        "ci": [
+          -2.1,
+          0.5
+        ],
+        "p": "None",
+        "text": "MD -0.8 -2.1 to 0.5"
+      },
+      "note": "Higher is better; no signal of benefit.",
+      "plot": null
+    },
+    {
+      "name": "25-hydroxyvitamin D at day 3 (ng/mL) (confirmed deficiency subset)",
+      "role": "secondary",
+      "a": {
+        "text": "46.9 ± 23.2 (n=145)"
+      },
+      "b": {
+        "text": "11.4 ± 5.6 (n=133)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 35.5,
+        "ci": [
+          31.5,
+          39.6
+        ],
+        "p": "None",
+        "text": "MD 35.5 31.5 to 39.6"
+      },
+      "note": "Strong biochemical separation confirming delivery/absorption.",
+      "plot": null
+    },
+    {
+      "name": "Hypercalcaemia to day 14 (confirmed deficiency)",
+      "role": "secondary",
+      "a": {
+        "events": 14,
+        "total": 513,
+        "text": "14/513 (2.7%)",
+        "pct": 2.7
+      },
+      "b": {
+        "events": 11,
+        "total": 523,
+        "text": "11/523 (2.1%)",
+        "pct": 2.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.51",
+        "text": "None None None"
+      },
+      "note": "Safety endpoint.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.298,
+        "ci": [
+          0.595,
+          2.831
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Kidney stones to day 90 (confirmed deficiency)",
+      "role": "secondary",
+      "a": {
+        "events": 0,
+        "total": 507,
+        "text": "0/507 (0.0%)",
+        "pct": 0.0
+      },
+      "b": {
+        "events": 3,
+        "total": 507,
+        "text": "3/507 (0.6%)",
+        "pct": 0.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.25",
+        "text": "None None None"
+      },
+      "note": "Rare events; limited precision.",
+      "plot": null
+    },
+    {
+      "name": "Death from any cause to day 90 (screened-deficient population, point-of-care positive)",
+      "role": "secondary",
+      "a": {
+        "events": 159,
+        "total": 682,
+        "text": "159/682 (23.3%)",
+        "pct": 23.3
+      },
+      "b": {
+        "events": 137,
+        "total": 656,
+        "text": "137/656 (20.9%)",
+        "pct": 20.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.28",
+        "text": "None None None"
+      },
+      "note": "Prespecified broader analysis, consistent with primary.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.116,
+        "ci": [
+          0.912,
+          1.366
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "Despite a strong biochemical effect, a single early high-dose vitamin D3 bolus produced no clinical benefit in a well-conducted RCT; early stopping for futility limits precision but the trial provides robust evidence against a large mortality reduction.",
+    "internal_validity": "Moderate. Randomisation, blinding, objective primary outcome, and strong biochemical separation support causal inference, but early stopping for futility reduced power/precision and the prespecified confirmed-deficiency primary analysis population departs from a pure ‘all randomised’ ITT framework.",
+    "external_validity": "Generalisability is reasonable for early ICU admissions in similar high-resource hospitals, but extrapolation to patients without enteral access, with contraindications to high-dose vitamin D, or with extreme deficiency/longer-duration critical illness is limited.",
+    "strengths": [
+      "Pragmatic ‘screen early, treat early’ design aligned with real-world implementation.",
+      "Double-blind randomised methodology with objective primary outcome.",
+      "Strong physiological separation in measured 25-hydroxyvitamin D concentrations by day 3.",
+      "Low loss to follow-up for vital status to day 90."
+    ],
+    "limitations": [
+      "Stopped early for futility, reducing power and narrowing inference to larger effect sizes.",
+      "Primary analysis population required confirmation of deficiency by reference assay after randomisation (departs from strict ITT).",
+      "Single bolus strategy does not test sustained supplementation during recovery.",
+      "Outcome table reporting emphasised P value for the primary endpoint without an accompanying effect estimate/CI in the main table."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "VITdAL-ICU",
+        "relation": "Earlier RCT that did not shorten hospital LOS overall but suggested possible mortality benefit in severe deficiency, motivating this larger definitive trial.",
+        "id": "vitdal-icu"
+      },
+      {
+        "name": "VITDALIZE",
+        "relation": "Ongoing phase III RCT (high-dose vitamin D3 in severe deficiency) that addresses targeting and regimen questions left open by VIOLET’s single-bolus design."
+      }
+    ],
+    "unresolved": [
+      "Does a sustained repletion strategy improve outcomes in patients with severe vitamin D deficiency?",
+      "Are there specific subphenotypes (e.g., ARDS, sepsis, severe deficiency) that could benefit from high-dose vitamin D?",
+      "What is the biological relevance of total 25-hydroxyvitamin D during acute inflammation, and should alternative biomarkers guide therapy?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1360 randomized; primary analysis in 1078 with confirmed deficiency",
+      "90-day mortality: 23.5% (vitamin D3) vs 20.6% (placebo), P=0.26",
+      "28-day mortality: 17.3% vs 13.1%, risk difference 4.3% (95% CI -0.1 to 8.6)",
+      "Day-3 25-hydroxyvitamin D: 46.9 vs 11.4 ng/mL (mean difference 35.5)"
+    ],
+    "takeaway": "Early high-dose vitamin D3 bolus does not improve survival or recovery in vitamin D-deficient ICU patients; avoid routine screening and bolus supplementation in acute critical illness."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Vitamin D deficiency is common in critically ill adults; observational studies link low 25-hydroxyvitamin D to infection, lung injury, organ dysfunction, and mortality. Prior RCT, VITdAL-ICU, did not shorten hospital length of stay overall but suggested possible benefit in severe deficiency subgroup.\n\n**Gap.** Whether a single high-dose enteral vitamin D3 bolus given very early in critical illness improves survival or recovery in vitamin D-deficient patients.\n\n**Hypothesis.** Early high-dose vitamin D3 reduces 90-day all-cause mortality in vitamin D-deficient ICU patients."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, double-blind, placebo-controlled trial within the NHLBI PETAL Clinical Trials Network (United States).\n\n**Setting:** Multicentre, PETAL network sites in the United States; enrolment from emergency department, hospital ward, operating theatre, or transfer hospitals.\n\n**Inclusion**\n- Adults with an ICU admission decision\n- At least one qualifying acute condition (pneumonia, sepsis, shock, mechanical ventilation for acute respiratory failure, aspiration, smoke inhalation, pancreatitis, lung contusion)\n- Point-of-care 25-hydroxyvitamin D concentration <20 ng/mL\n\n**Exclusion**\n- Inability to take enteral medication\n- Inability to obtain timely consent/surrogate\n- Hypercalcaemia\n- History of kidney stones\n- Withholding/withdrawal of life-sustaining treatment\n- Expected survival <48 hours\n- >72 hours since hospital presentation\n- Other protocol-defined exclusions\n\n**Intervention:** Single enteral dose of cholecalciferol 540,000 IU (liquid), given orally or via nasogastric/orogastric tube within 2 hours of randomisation. No mandated co-interventions; clinicians were asked to avoid additional vitamin D testing or supplementation for 1 month.\n\n**Comparison:** Matched placebo, single enteral dose, identical administration window and route.\n\n**Blinding:** Double-blind (participants, clinicians, investigators, outcome assessors); central electronic allocation with concealment.\n\n**Sample size & power:** Planned enrolment of 3000 to detect a 5% absolute mortality reduction (20% to 15%) with 87% power at two-sided α=0.05, with 3 interim analyses and a Bayesian futility rule. Early termination for futility after 1360 randomised.\n\n**Primary outcome:** All-cause mortality at 90 days in the prespecified confirmed-deficiency population.\n\n**Secondary outcomes**\n- All-cause mortality at 28 days\n- In-hospital mortality to day 90\n- Alive and at home under previous level of care at day 90 (patient-centred recovery)\n- Ventilator-free days to day 28\n- 25-hydroxyvitamin D concentration at day 3\n- Safety: hypercalcaemia, kidney stones\n\n**Follow-up:** 90 days after randomisation; additional assessments at 28 days and day 7 for selected physiological endpoints."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Early bolus vitamin D3 did not reduce 90-day mortality (23.5% vs 20.6%; P=0.26) despite strong biochemical separation (day-3 25-hydroxyvitamin D 46.9 vs 11.4 ng/mL).\n- Key secondary outcomes showed no improvement; point estimates often numerically favoured placebo (e.g., 28-day mortality 17.3% vs 13.1%; risk difference 4.3%, 95% CI -0.1 to 8.6).\n- Clinically important harms were not apparent: hypercalcaemia 2.7% vs 2.1% (P=0.51), kidney stones 0.0% vs 0.6% (P=0.25)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Hypercalcaemia to day 14: 2.7% (vitamin D3) vs 2.1% (placebo), P=0.51.\n- Kidney stones to day 90: 0.0% vs 0.6%, P=0.25.\n- No other major safety signals were detected."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Central electronic randomisation with permuted blocks stratified by site; double-blind design ensures concealment.\n- **Blinding / performance bias:** Double-blind; primary outcome (all-cause mortality) is objective.\n- **Attrition / ITT vs per-protocol:** 2 randomised participants excluded (inadequate consent, withdrawal); day-90 vital status missing for 7 vs 12 in primary analysis (low, balanced). Primary analysis on confirmed-deficiency subset is not pure ITT.\n- **Protocol adherence / crossover:** Study drug administered in 532/538 (98.9%) vs 532/540 (98.5%); wrong-drug rare (1 vs 3).\n- **Baseline balance:** Well balanced; mean age ~55 years, SOFA ~5.5, baseline 25-hydroxyvitamin D ~11 ng/mL.\n- **Statistical rigor & interim monitoring:** Prespecified Bayesian futility thresholds; early stopping reduces precision and ability to exclude small effects.\n- **Separation of variable:** Day-3 25-hydroxyvitamin D 46.9 vs 11.4 ng/mL (MD 35.5) confirms strong biochemical effect.\n\n**Verdict:** Moderate. Randomisation, blinding, objective primary outcome, and strong biochemical separation support causal inference, but early stopping for futility reduced power/precision and the prespecified confirmed-deficiency primary analysis population departs from a pure ‘all randomised’ ITT framework."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad inclusion of common ICU syndromes (pneumonia, sepsis, shock, ARF); required rapid consent/surrogate and enteral access. Excluded patients unable to take enteral medications, with hypercalcaemia, kidney stone history, or imminent death.\n- **Applicability / setting:** Most applicable to high-resource ICUs able to perform rapid point-of-care screening and early enteral bolus. Generalisability limited for severe malnutrition, delayed ICU access, or different vitamin D status distributions.\n\n**Verdict:** Generalisability is reasonable for early ICU admissions in similar high-resource hospitals, but extrapolation to patients without enteral access, with contraindications to high-dose vitamin D, or with extreme deficiency/longer-duration critical illness is limited."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic ‘screen early, treat early’ design aligned with real-world implementation.\n- Double-blind randomised methodology with objective primary outcome.\n- Strong physiological separation in measured 25-hydroxyvitamin D concentrations by day 3.\n- Low loss to follow-up for vital status to day 90.\n\n**Limitations**\n- Stopped early for futility, reducing power and narrowing inference to larger effect sizes.\n- Primary analysis population required confirmation of deficiency by reference assay after randomisation (departs from strict ITT).\n- Single bolus strategy does not test sustained supplementation during recovery.\n- Outcome table reporting emphasised P value for the primary endpoint without an accompanying effect estimate/CI in the main table."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine early high-dose (540,000 IU) bolus vitamin D3 for critically ill patients selected by point-of-care low 25-hydroxyvitamin D is not supported."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Illness severity and phenotype heterogeneity:** Patients may have been too heterogeneous; benefit might be restricted to severe deficiency or specific inflammatory phenotypes.\n- **Biomarker validity:** Total 25-hydroxyvitamin D behaves as a negative acute-phase reactant, complicating eligibility targeting and mechanistic interpretation.\n- **Bolus vs sustained dosing:** The single bolus rapidly corrected measured 25-hydroxyvitamin D but may not replicate potential benefits of sustained repletion; ongoing trials (VITDALIZE) address this.\n- **Relation to prior RCTs:** VITdAL-ICU did not show overall benefit but had a possible signal in severe deficiency, motivating VIOLET.\n- **Meta-analyses:** Post-VIOLET meta-analyses have not demonstrated consistent mortality benefit from vitamin D supplementation in critical illness.\n- **Ongoing definitive testing:** The VITDALIZE programme is evaluating high-dose vitamin D3 in critically ill adults with severe deficiency.\n- **Guideline positioning:** Paediatric Surviving Sepsis guidelines suggest against acute repletion in sepsis/septic shock; ESPEN emphasises cautious, targeted vitamin D use during nutritional support."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does a sustained repletion strategy improve outcomes in patients with severe vitamin D deficiency?\n- Are there specific subphenotypes (e.g., ARDS, sepsis, severe deficiency) that could benefit from high-dose vitamin D?\n- What is the biological relevance of total 25-hydroxyvitamin D during acute inflammation, and should alternative biomarkers guide therapy?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

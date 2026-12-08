@@ -1,0 +1,438 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "ketased",
+  "acronym": "KETASED",
+  "title": "Etomidate vs Ketamine for RSI in Acutely Ill Patients",
+  "year": 2009,
+  "citation": {
+    "text": "Jabre P, Combes X, Lapostolle F, Dhaouadi M, Ricard JD, et al. Etomidate versus ketamine for rapid sequence intubation in acutely ill patients: a multicentre randomised controlled trial. Lancet. 2009;374(9686):293-300.",
+    "journal": "The Lancet",
+    "first_author": "",
+    "doi": "10.1016/s0140-6736(09)60949-1",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "etomidate",
+      "ketamine",
+      "rapid sequence intubation",
+      "RSI",
+      "adrenal insufficiency",
+      "SOFA",
+      "emergency airway"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/KETASED"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, single-blind, superiority",
+    "features": [
+      "multicentre"
+    ],
+    "n": 655,
+    "evidence_level": "High-quality RCT",
+    "setting": "12 participating centres in France across prehospital/emergency departments, with subsequent ICU care across 65 ICUs. Enrolled April 2007 to February 2008.",
+    "follow_up": "Primary endpoint assessed over the first 3 ICU days; clinical outcomes reported to day 28."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) requiring sedation for emergency tracheal intubation with RSI in prehospital or emergency department settings.",
+    "intervention": "Etomidate 0.3 mg/kg IV bolus for induction.",
+    "comparison": "Ketamine 2 mg/kg IV bolus for induction.",
+    "outcome": "Maximum SOFA score over the first 3 ICU days."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Etomidate",
+      "detail": "Etomidate 0.3 mg/kg IV bolus for induction.",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Ketamine",
+      "detail": "Ketamine 2 mg/kg IV bolus for induction.",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In acutely ill adults requiring emergency RSI, etomidate and ketamine resulted in similar early organ dysfunction and 28-day mortality, despite etomidate causing significantly more adrenal suppression.",
+    "bottom_line": "KETASED does not mandate a change in practice away from etomidate for all patients but reinforces that ketamine is a reasonable alternative without the endocrine side effects. Agent selection should be individualized.",
+    "applies_to": "Acutely ill adults requiring emergency RSI in systems with physician-led prehospital care or emergency departments, using succinylcholine as a paralytic.",
+    "does_not_mean": [
+      "Etomidate is proven safe in septic shock. The trial was not powered for mortality in this subgroup, and confidence intervals remain wide."
+    ],
+    "caveats": [
+      "Integrate agent choice into a broader airway bundle (preoxygenation, haemodynamic optimisation, vasopressor readiness).",
+      "Exercise particular caution with etomidate in biologically vulnerable phenotypes like sepsis where harm is not excluded.",
+      "Applicability may differ in systems using rocuronium or with different post-intubation sedation practices."
+    ],
+    "takeaway": "For emergency RSI, etomidate and ketamine have similar clinical outcomes, but etomidate causes significant adrenal suppression, so choose based on individual patient risk, not a perceived mortality benefit of one agent over the other.",
+    "authors_conclusion": "Etomidate and ketamine yielded similar procedural conditions and no clear difference in early organ dysfunction or 28-day mortality within the analysed primary endpoint population, despite etomidate producing substantial adrenal suppression."
+  },
+  "outcomes": [
+    {
+      "name": "Maximum SOFA score over first 3 ICU days",
+      "role": "primary",
+      "a": {
+        "text": "10.3 ± 3.7"
+      },
+      "b": {
+        "text": "9.6 ± 3.9"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.7,
+        "ci": [
+          0.0,
+          1.4
+        ],
+        "p": "0.056",
+        "text": "Mean difference (E−K) 0.7 0.0 to 1.4"
+      },
+      "note": "Primary endpoint; modified ITT population (n=234 vs 235). ITT sensitivity analysis mean difference 0.4 (95% CI −0.2 to 1.0; P=0.20).",
+      "plot": null
+    },
+    {
+      "name": "28-day mortality",
+      "role": "secondary",
+      "a": {
+        "events": 81,
+        "total": 234,
+        "text": "81/234 (35%)",
+        "pct": 34.6
+      },
+      "b": {
+        "events": 72,
+        "total": 235,
+        "text": "72/235 (31%)",
+        "pct": 30.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.0,
+        "ci": [
+          -4.0,
+          12.0
+        ],
+        "p": "0.36",
+        "text": "Absolute difference (E−K) 4% −4 to 12"
+      },
+      "note": "Modified ITT population.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.13,
+        "ci": [
+          0.87,
+          1.466
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Catecholamine support (any)",
+      "role": "secondary",
+      "a": {
+        "events": 137,
+        "total": 234,
+        "text": "137/234 (59%)",
+        "pct": 58.5
+      },
+      "b": {
+        "events": 120,
+        "total": 235,
+        "text": "120/235 (51%)",
+        "pct": 51.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 7.5,
+        "ci": [
+          -1.5,
+          16.5
+        ],
+        "p": "0.10",
+        "text": "Absolute difference (E−K) 7.5% −1.5 to 16.5"
+      },
+      "note": "Modified ITT population.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.147,
+        "ci": [
+          0.972,
+          1.352
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Difficult intubation",
+      "role": "secondary",
+      "a": {
+        "events": 24,
+        "total": 234,
+        "text": "24/234 (10%)",
+        "pct": 10.3
+      },
+      "b": {
+        "events": 20,
+        "total": 235,
+        "text": "20/235 (9%)",
+        "pct": 8.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.0,
+        "ci": [
+          -4.0,
+          7.0
+        ],
+        "p": "0.52",
+        "text": "Absolute difference (E−K) 2% −4 to 7"
+      },
+      "note": "Modified ITT population.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.205,
+        "ci": [
+          0.685,
+          2.121
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrest during intubation",
+      "role": "secondary",
+      "a": {
+        "events": 7,
+        "total": 234,
+        "text": "7/234 (3%)",
+        "pct": 3.0
+      },
+      "b": {
+        "events": 4,
+        "total": 235,
+        "text": "4/235 (2%)",
+        "pct": 1.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 1.3,
+        "ci": [
+          -1.5,
+          4.0
+        ],
+        "p": "0.36",
+        "text": "Absolute difference (E−K) 1.3% −1.5 to 4.0"
+      },
+      "note": "Procedural adverse event; modified ITT population.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.757,
+        "ci": [
+          0.521,
+          5.924
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Non-responder to ACTH test",
+      "role": "secondary",
+      "a": {
+        "events": 93,
+        "total": 116,
+        "text": "93/116 (81%)",
+        "pct": 80.2
+      },
+      "b": {
+        "events": 49,
+        "total": 116,
+        "text": "49/116 (42%)",
+        "pct": 42.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 5.8,
+        "ci": [
+          3.2,
+          10.5
+        ],
+        "p": "<0.0001",
+        "text": "OR (E vs K) 5.8 3.2 to 10.5"
+      },
+      "note": "ACTH testing subset (n=116 vs 116); test performed ~48 h after ICU admission.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.898,
+        "ci": [
+          1.506,
+          2.392
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Adrenal insufficiency (study definition)",
+      "role": "secondary",
+      "a": {
+        "events": 100,
+        "total": 116,
+        "text": "100/116 (86%)",
+        "pct": 86.2
+      },
+      "b": {
+        "events": 56,
+        "total": 116,
+        "text": "56/116 (48%)",
+        "pct": 48.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 6.7,
+        "ci": [
+          3.5,
+          12.7
+        ],
+        "p": "<0.0001",
+        "text": "OR (E vs K) 6.7 3.5 to 12.7"
+      },
+      "note": "ACTH testing subset (n=116 vs 116).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.786,
+        "ci": [
+          1.459,
+          2.185
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A landmark pragmatic RCT with moderate internal and external validity that shifted the debate from endocrine surrogates to clinical outcomes, but its modified ITT analysis and imprecise mortality/subgroup findings leave residual uncertainty.",
+    "internal_validity": "Overall, internal validity is moderate: randomisation and blinded ICU outcome assessment support causal inference for ICU endpoints, but the pre-specified modified ITT primary analysis excluded a substantial post-randomisation fraction, weakening a strict intention-to-treat interpretation.",
+    "external_validity": "Generalisability is moderate: findings are most applicable to similar emergency RSI pathways with ICU admission and comparable drug dosing, but should be extrapolated cautiously to different prehospital systems, paralytic choices, and patients at the extremes of early death or rapid recovery.",
+    "strengths": [
+      "Large, pragmatic, multicentre randomised comparison of two commonly used induction agents in real-world emergency RSI, including prehospital enrolment.",
+      "Blinding of ICU clinicians for downstream outcomes, reducing detection bias for SOFA and ICU co-interventions.",
+      "High protocol fidelity with standardised paralytic dosing and post-intubation sedation targets, and objective outcome definitions.",
+      "Mechanistic endocrine testing (ACTH stimulation) provided clear biological separation between agents."
+    ],
+    "limitations": [
+      "Single-blind design: intubating clinicians were unblinded at drug administration.",
+      "Primary endpoint analysed in a modified ITT cohort, excluding patients with early ICU discharge and prehospital death, which complicates population-level interpretation.",
+      "Not powered for mortality, and subgroup analyses (particularly sepsis) were imprecise with wide confidence intervals.",
+      "ACTH testing was performed in a subset (116 per group) and at ~48 h, limiting inference about endocrine effects across the full cohort and across earlier time windows."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "EvK trial",
+        "relation": "A later RCT using 7-day survival as the primary endpoint reported lower day-7 survival with etomidate (77.3%) than ketamine (85.1%) (P=0.005), while day-28 survival was similar, sustaining debate about early, context-dependent harm from etomidate."
+      }
+    ],
+    "unresolved": [
+      "Is there a mortality difference between etomidate and ketamine in specific subgroups like septic shock, which KETASED was underpowered to detect?",
+      "What is the clinical significance of transient adrenal suppression after a single dose of etomidate?",
+      "Do the results generalize to systems using rocuronium as the primary paralytic agent?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=655",
+      "Primary outcome (max SOFA): 10.3 vs 9.6 (mean diff 0.7, P=0.056)",
+      "28-day mortality: 35% vs 31% (P=0.36)",
+      "Adrenal insufficiency: 86% vs 48% (OR 6.7)"
+    ],
+    "takeaway": "For emergency RSI, etomidate and ketamine have similar clinical outcomes, but etomidate causes significant adrenal suppression, so choose based on individual patient risk, not a perceived mortality benefit of one agent over the other."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Emergency RSI is a high-frequency intervention. Etomidate was widely used for hemodynamic stability but inhibits adrenal steroidogenesis, raising concern for adrenal insufficiency in critical illness. Ketamine provides cardiovascular stability without this effect.\n\n**Gap.** Comparative outcome data for etomidate vs. ketamine in acutely ill RSI populations were sparse, with debate driven by observational data and biochemical endpoints rather than pragmatic randomized evidence.\n\n**Hypothesis.** In acutely ill adults requiring emergency RSI, etomidate (0.3 mg/kg) compared with ketamine (2 mg/kg) would increase early organ dysfunction (maximum SOFA over the first 3 ICU days), particularly in higher-risk subgroups like sepsis or trauma."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, controlled, single-blind trial (ICU clinicians blinded); investigator-initiated.\n\n**Setting:** 12 participating centres in France across prehospital/emergency departments, with subsequent ICU care across 65 ICUs. Enrolled April 2007 to February 2008.\n\n**Inclusion**\n- Adults (≥18 years) requiring sedation for emergency tracheal intubation with RSI.\n\n**Exclusion**\n- Cardiac arrest\n- Contraindication to succinylcholine, ketamine, or etomidate\n- Known pregnancy\n\n**Intervention:** Induction agent: Etomidate 0.3 mg/kg IV bolus. Neuromuscular blockade: Succinylcholine 1 mg/kg IV. Post-intubation sedation: Midazolam infusion 0.1 mg/kg/h plus fentanyl 2–5 μg/kg/h or sufentanil 0.2–0.5 μg/kg/h (target Ramsay sedation score 3–4).\n\n**Comparison:** Induction agent: Ketamine 2 mg/kg IV bolus. Neuromuscular blockade: Succinylcholine 1 mg/kg IV. Post-intubation sedation: Same protocolised midazolam + opioid regimen as the etomidate group.\n\n**Blinding:** Single-blind: ICU nurses and intensivists were blinded to the induction agent; the intubating emergency physician was not blinded.\n\n**Sample size & power:** Planned 650 participants to ensure at least 130 evaluable patients with suspected sepsis or trauma, powered to detect a 2-point difference in maximum SOFA score (assumed SD 4) with 80% power at a 5% two-sided significance level, allowing for ~30% exclusions and ~5% missing data.\n\n**Primary outcome:** Maximum SOFA score over the first 3 ICU days.\n\n**Secondary outcomes**\n- 28-day mortality\n- Catecholamine support (any)\n- Difficult intubation\n- Cardiac arrest during intubation\n- Adrenal insufficiency (ACTH test subset)\n\n**Follow-up:** Primary endpoint assessed over the first 3 ICU days; clinical outcomes reported to day 28."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in the primary outcome of maximum SOFA score over 3 days (mean difference 0.7; P=0.056).\n- 28-day mortality was 35% for etomidate vs 31% for ketamine (P=0.36).\n- Etomidate caused significantly more adrenal insufficiency in a tested subset (86% vs 48%; OR 6.7)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Sepsis (28-day mortality) | N/A | N/A | OR (E vs K) | 1.4 | 0.5 to 3.5 | N/A |\n| Trauma (28-day mortality) | N/A | N/A | OR (E vs K) | 0.8 | 0.4 to 2.0 | N/A |\n| Non-trauma/non-septic (28-day mortality) | N/A | N/A | OR (E vs K) | 1.3 | 0.8 to 2.1 | N/A |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Difficult intubation: 10% (etomidate) vs 9% (ketamine), P=0.52.\n- Cardiac arrest during intubation: 3% (etomidate) vs 2% (ketamine), P=0.36."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated list (block size 4), stratified by centre; sequentially numbered identical drug boxes supported allocation concealment.\n- **Blinding / performance bias:** Intubating clinicians were unblinded (potential performance bias), but ICU clinicians were blinded (mitigating detection bias for ICU-delivered outcomes and SOFA ascertainment).\n- **Attrition / ITT vs per-protocol:** 655 randomised; 650 in ITT population. Primary endpoint analysed in a modified ITT population of 469 (234 vs 235) after excluding patients discharged from ICU alive within 3 days (79 vs 75) and patients dying before reaching hospital (12 vs 15). This complicates a strict ITT interpretation.\n- **Protocol adherence / crossover:** All randomised patients received allocated induction agent. Procedural separation appeared good (intubation difficulty scale median 1 in both groups). Endocrine separation was large in the tested subset.\n- **Baseline balance:** Broadly similar severity at inclusion (e.g., age 57 ± 18 vs 59 ± 19 years; SAPS II 51.2 ± 16.0 vs 50.5 ± 15.7).\n\n**Verdict:** Overall, internal validity is moderate: randomisation and blinded ICU outcome assessment support causal inference for ICU endpoints, but the pre-specified modified ITT primary analysis excluded a substantial post-randomisation fraction, weakening a strict intention-to-treat interpretation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Included a broad spectrum of critically ill adults undergoing emergency RSI in prehospital and ED pathways; excluded cardiac arrest and specific contraindications.\n- **Applicability / setting:** Conducted in a French physician-led prehospital model. Transferability to paramedic-led or anaesthetist-led systems may differ. RSI used succinylcholine; applicability may be limited where rocuronium is routine. Primary endpoint evaluated only in those remaining in ICU ≥3 days, limiting applicability to patients with rapidly resolving illness or very early death.\n\n**Verdict:** Generalisability is moderate: findings are most applicable to similar emergency RSI pathways with ICU admission and comparable drug dosing, but should be extrapolated cautiously to different prehospital systems, paralytic choices, and patients at the extremes of early death or rapid recovery."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, multicentre randomised comparison of two commonly used induction agents in real-world emergency RSI, including prehospital enrolment.\n- Blinding of ICU clinicians for downstream outcomes, reducing detection bias for SOFA and ICU co-interventions.\n- High protocol fidelity with standardised paralytic dosing and post-intubation sedation targets, and objective outcome definitions.\n- Mechanistic endocrine testing (ACTH stimulation) provided clear biological separation between agents.\n\n**Limitations**\n- Single-blind design: intubating clinicians were unblinded at drug administration.\n- Primary endpoint analysed in a modified ITT cohort, excluding patients with early ICU discharge and prehospital death, which complicates population-level interpretation.\n- Not powered for mortality, and subgroup analyses (particularly sepsis) were imprecise with wide confidence intervals.\n- ACTH testing was performed in a subset (116 per group) and at ~48 h, limiting inference about endocrine effects across the full cohort and across earlier time windows."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Etomidate and ketamine yielded similar procedural conditions and no clear difference in early organ dysfunction or 28-day mortality within the analysed primary endpoint population, despite etomidate producing substantial adrenal suppression."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Modified ITT primary endpoint population:** Excluding patients dying before hospital arrival and those discharged alive from ICU within 3 days improves SOFA data completeness but departs from classical intention-to-treat reasoning, potentially removing patients in whom early drug effects are most consequential.\n- **Biochemistry–outcomes disconnect:** KETASED demonstrated marked endocrine effects of etomidate without a definitive downstream organ dysfunction or mortality signal, leaving the clinical significance of single-dose etomidate-associated adrenal inhibition unresolved."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is there a mortality difference between etomidate and ketamine in specific subgroups like septic shock, which KETASED was underpowered to detect?\n- What is the clinical significance of transient adrenal suppression after a single dose of etomidate?\n- Do the results generalize to systems using rocuronium as the primary paralytic agent?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

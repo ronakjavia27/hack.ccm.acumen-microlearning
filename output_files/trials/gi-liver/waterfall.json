@@ -1,0 +1,465 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "waterfall",
+  "acronym": "WATERFALL",
+  "title": "Aggressive or Moderate Fluid Resuscitation in Acute Pancreatitis",
+  "year": 2022,
+  "citation": {
+    "text": "de-Madaria E, Buxbaum JL, Maisonneuve P, et al. Aggressive or moderate fluid resuscitation in acute pancreatitis. N Engl J Med. 2022;387(11):989-1000.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2202884",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Gastroenterology",
+    "subtopic": "Acute Pancreatitis",
+    "tags": [
+      "acute pancreatitis",
+      "fluid resuscitation",
+      "lactated Ringer's",
+      "aggressive hydration",
+      "fluid overload"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Gastrointestinal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Gastrointestinal/WATERFALL"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 249,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "Emergency departments (early disease window).",
+    "follow_up": "Protocolised clinical reassessments through 72 hours; primary and major secondary outcomes assessed during the index hospitalisation."
+  },
+  "pico": {
+    "population": "Adults ≥18 years with acute pancreatitis diagnosed within 8 hours, symptom onset within 24 hours, no baseline organ failure or high-risk comorbidities (decompensated heart failure, chronic renal failure).",
+    "intervention": "Aggressive lactated Ringer's: 20 mL/kg bolus over 2 hours, then 3 mL/kg/h infusion, with protocolised reassessment at 3, 12, 24, 48, 72 hours and adjustment/cessation per clinical targets.",
+    "comparison": "Moderate lactated Ringer's: 10 mL/kg bolus only if hypovolaemic, then 1.5 mL/kg/h infusion, with identical reassessment and adjustment rules.",
+    "outcome": "Primary: moderately severe or severe acute pancreatitis (composite severity endpoint during index admission). Key safety: fluid overload."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Aggressive fluids",
+      "detail": "Aggressive lactated Ringer's: 20 mL/kg bolus over 2 hours, then 3 mL/kg/h infusion, with protocolised reassessment at 3, 12, 24, 48, 72 hours and adjustment/cessation per clinical targets.",
+      "n": 122
+    },
+    {
+      "id": "b",
+      "label": "Moderate fluids",
+      "detail": "Moderate lactated Ringer's: 10 mL/kg bolus only if hypovolaemic, then 1.5 mL/kg/h infusion, with identical reassessment and adjustment rules.",
+      "n": 127
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Aggressive fluid resuscitation did not reduce severity of acute pancreatitis but increased fluid overload, supporting a moderate, reassessment-driven strategy.",
+    "bottom_line": "Do not use routine aggressive fluid resuscitation in early acute pancreatitis; use moderate maintenance with bolus only for hypovolaemia, and reassess frequently.",
+    "applies_to": "Adults with acute pancreatitis presenting to the ED within 24 hours of symptom onset, without baseline organ failure or significant cardiopulmonary/renal comorbidities.",
+    "does_not_mean": [
+      "This does not mean that all fluid should be withheld; patients with hypovolaemia still require boluses, and those with shock or organ failure may need individualized resuscitation."
+    ],
+    "caveats": [
+      "Frequent reassessment (at 3, 12, 24, 48, 72 hours) is essential to adjust fluid rates and detect overload early.",
+      "Lactated Ringer's is the preferred crystalloid.",
+      "Avoid automatic high-rate infusions; de-escalate as oral intake resumes."
+    ],
+    "takeaway": "In early acute pancreatitis, aggressive fluid resuscitation increases fluid overload without improving severity; use moderate maintenance and bolus only for hypovolaemia.",
+    "authors_conclusion": "Aggressive LR strategy did not reduce moderately severe/severe pancreatitis but substantially increased fluid overload, shifting the risk–benefit balance against routine aggressive hydration. A default approach of moderate maintenance (~1.5 mL/kg/h) with boluses reserved for demonstrable hypovolaemia is better aligned with safety."
+  },
+  "outcomes": [
+    {
+      "name": "Moderately severe or severe acute pancreatitis",
+      "role": "primary",
+      "a": {
+        "events": 27,
+        "total": 122,
+        "text": "27/122 (22.1%)",
+        "pct": 22.1
+      },
+      "b": {
+        "events": 22,
+        "total": 127,
+        "text": "22/127 (17.3%)",
+        "pct": 17.3
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.3,
+        "ci": [
+          0.78,
+          2.18
+        ],
+        "p": "0.32",
+        "text": "Adjusted RR 1.30 0.78 to 2.18"
+      },
+      "note": "Composite severity endpoint during index admission",
+      "plot": {
+        "measure": "RR",
+        "value": 1.278,
+        "ci": [
+          0.771,
+          2.117
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Fluid overload (safety)",
+      "role": "safety",
+      "a": {
+        "events": 25,
+        "total": 122,
+        "text": "25/122 (20.5%)",
+        "pct": 20.5
+      },
+      "b": {
+        "events": 8,
+        "total": 127,
+        "text": "8/127 (6.3%)",
+        "pct": 6.3
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 2.85,
+        "ci": [
+          1.36,
+          5.94
+        ],
+        "p": "0.004",
+        "text": "Adjusted RR 2.85 1.36 to 5.94"
+      },
+      "note": "Protocol-defined syndrome (symptoms/signs/imaging/haemodynamic evidence)",
+      "plot": {
+        "measure": "RR",
+        "value": 3.253,
+        "ci": [
+          1.527,
+          6.931
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU admission",
+      "role": "secondary",
+      "a": {
+        "events": 8,
+        "total": 122,
+        "text": "8/122 (6.6%)",
+        "pct": 6.6
+      },
+      "b": {
+        "events": 2,
+        "total": 127,
+        "text": "2/127 (1.6%)",
+        "pct": 1.6
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 2.71,
+        "ci": [
+          0.64,
+          11.51
+        ],
+        "p": "0.17",
+        "text": "Adjusted RR 2.71 0.64 to 11.51"
+      },
+      "note": "Low event counts; wide CI",
+      "plot": {
+        "measure": "RR",
+        "value": 4.164,
+        "ci": [
+          0.902,
+          19.219
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any organ failure",
+      "role": "secondary",
+      "a": {
+        "events": 9,
+        "total": 122,
+        "text": "9/122 (7.4%)",
+        "pct": 7.4
+      },
+      "b": {
+        "events": 5,
+        "total": 127,
+        "text": "5/127 (3.9%)",
+        "pct": 3.9
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.23,
+        "ci": [
+          0.47,
+          3.23
+        ],
+        "p": "0.67",
+        "text": "Adjusted RR 1.23 0.47 to 3.23"
+      },
+      "note": "Organ failure by modified Marshall criteria",
+      "plot": {
+        "measure": "RR",
+        "value": 1.874,
+        "ci": [
+          0.646,
+          5.433
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Persistent organ failure (>48 h)",
+      "role": "secondary",
+      "a": {
+        "events": 8,
+        "total": 122,
+        "text": "8/122 (6.6%)",
+        "pct": 6.6
+      },
+      "b": {
+        "events": 2,
+        "total": 127,
+        "text": "2/127 (1.6%)",
+        "pct": 1.6
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 2.69,
+        "ci": [
+          0.56,
+          12.88
+        ],
+        "p": "0.22",
+        "text": "Adjusted RR 2.69 0.56 to 12.88"
+      },
+      "note": "Severity-defining component; wide CI",
+      "plot": {
+        "measure": "RR",
+        "value": 4.164,
+        "ci": [
+          0.902,
+          19.219
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death",
+      "role": "secondary",
+      "a": {
+        "events": 4,
+        "total": 122,
+        "text": "4/122 (3.3%)",
+        "pct": 3.3
+      },
+      "b": {
+        "events": 1,
+        "total": 127,
+        "text": "1/127 (0.8%)",
+        "pct": 0.8
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 3.05,
+        "ci": [
+          0.32,
+          28.76
+        ],
+        "p": "0.33",
+        "text": "Adjusted RR 3.05 0.32 to 28.76"
+      },
+      "note": "Underpowered; no multiplicity adjustment",
+      "plot": {
+        "measure": "RR",
+        "value": 4.164,
+        "ci": [
+          0.472,
+          36.733
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death, persistent organ failure, or infected necrotising pancreatitis",
+      "role": "secondary",
+      "a": {
+        "events": 9,
+        "total": 122,
+        "text": "9/122 (7.4%)",
+        "pct": 7.4
+      },
+      "b": {
+        "events": 4,
+        "total": 127,
+        "text": "4/127 (3.1%)",
+        "pct": 3.1
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.6,
+        "ci": [
+          0.5,
+          5.1
+        ],
+        "p": "0.43",
+        "text": "Adjusted RR 1.60 0.50 to 5.10"
+      },
+      "note": "Clinically 'hard' composite",
+      "plot": {
+        "measure": "RR",
+        "value": 2.342,
+        "ci": [
+          0.741,
+          7.407
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Median duration of hospital stay (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "6 (4–8) days"
+      },
+      "b": {
+        "text": "5 (3–7) days"
+      },
+      "effect": {
+        "measure": "Ratio of medians",
+        "value": 1.31,
+        "ci": [
+          0.98,
+          1.75
+        ],
+        "p": "Not reported",
+        "text": "Ratio of medians 1.31 0.98 to 1.75"
+      },
+      "note": "Longer stay consistent with higher overload/respiratory complications",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "WATERFALL is a well-designed, pragmatic RCT that provides moderate-quality evidence against routine aggressive fluid resuscitation in early acute pancreatitis. The harm signal (fluid overload) is robust, but early termination and open-label design limit confidence in efficacy estimates.",
+    "internal_validity": "Moderate. Allocation methods and protocolisation were strong, and the harm signal is internally credible; however, open-label care and early termination materially limit the precision of efficacy and many secondary outcome estimates.",
+    "external_validity": "Moderate. Results are highly relevant to early ED-presenting acute pancreatitis without established organ failure, but are less generalisable to older, multimorbid patients and those with early severe physiology where aggressive resuscitation may be unavoidable.",
+    "strengths": [
+      "Pragmatic ED enrolment in the early window",
+      "Clear weight-based dosing regimens",
+      "Protocolised reassessment at multiple timepoints",
+      "Clinically meaningful safety endpoint (fluid overload)",
+      "Multicentre multinational design",
+      "Prespecified interim monitoring with DSMB oversight"
+    ],
+    "limitations": [
+      "Stopped early (underpowered for efficacy)",
+      "Open-label (risk of performance bias for discretionary outcomes)",
+      "Composite primary outcome may complicate mechanistic interpretation",
+      "Exclusions limit generalisability to high-risk cardiopulmonary/renal populations"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Optimal fluid strategy in patients with baseline organ failure or shock remains uncertain.",
+      "Long-term outcomes beyond index hospitalization not assessed.",
+      "Role of balanced crystalloids other than LR not studied."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=249 (stopped early)",
+      "Primary outcome: 22.1% vs 17.3% (adjusted RR 1.30, 95% CI 0.78–2.18)",
+      "Fluid overload: 20.5% vs 6.3% (adjusted RR 2.85, p=0.004)",
+      "Median fluid 0–12h: 3.7 L vs 2.0 L"
+    ],
+    "takeaway": "In early acute pancreatitis, aggressive fluid resuscitation increases fluid overload without improving severity; use moderate maintenance and bolus only for hypovolaemia."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Early IV crystalloid is standard supportive care for acute pancreatitis to mitigate hypovolaemia. Guidelines historically recommended early aggressive hydration based on physiology and observational data.\n\n**Gap.** Evidence for aggressive hydration was weak, and there was concern about iatrogenic fluid overload causing respiratory compromise.\n\n**Hypothesis.** Early aggressive, weight-based lactated Ringer's resuscitation would reduce moderately severe or severe pancreatitis compared with a moderate, reassessment-guided strategy, without increasing harm."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, open-label, parallel-group, investigator-initiated superiority trial; ED-based enrolment across 18 centres in four countries (India, Italy, Mexico, Spain); enrolment May 2020 to September 2021.\n\n**Setting:** Emergency departments (early disease window).\n\n**Inclusion**\n- Age ≥18 years\n- Acute pancreatitis diagnosed using standard criteria\n- Symptom onset within 24 hours\n- Diagnosis within 8 hours prior to randomisation\n- Written informed consent\n\n**Exclusion**\n- Pancreatitis severity already declaring itself (baseline organ failure)\n- Decompensated heart failure\n- Chronic renal failure\n- Other conditions at high risk of fluid complications or requiring alternative resuscitation strategies\n\n**Intervention:** Aggressive lactated Ringer's: 20 mL/kg bolus over 2 hours followed by 3 mL/kg/hour infusion. Reassessment checkpoints (3, 12, 24, 48, 72 hours): infusion adjusted per protocolised clinical targets (including signs of hypovolaemia/overload) and stopped/reduced as oral intake resumed. Fluid overload management: mandated reduction/cessation of infusion, with diuretics and supportive therapies at clinician discretion when overload criteria met.\n\n**Comparison:** Moderate lactated Ringer's: 10 mL/kg bolus over 2 hours only if baseline hypovolaemia present; otherwise no initial bolus. Maintenance 1.5 mL/kg/hour with the same scheduled reassessment and protocolised adjustment/cessation rules as the intervention arm. Rescue/co-interventions: additional therapies (imaging, nutrition, antibiotics, procedures) per treating teams; protocol focused on fluid strategy rather than downstream management algorithms.\n\n**Blinding:** Open-label (fluid rates/boluses not feasibly blinded); raises risk of performance bias for discretionary outcomes, but primary and many key components were clinically anchored and protocol-defined.\n\n**Sample size & power:** A total sample size of 744 patients was planned to detect a 10% absolute difference in the primary outcome (35% vs 25%) with 80% power at a two-sided 5% significance level, incorporating O'Brien–Fleming interim monitoring and an allowance for attrition, with a modified intention-to-treat primary analysis.\n\n**Primary outcome:** Moderately severe or severe acute pancreatitis (composite severity endpoint during index admission)\n\n**Secondary outcomes**\n- Fluid overload (safety)\n- ICU admission\n- Any organ failure\n- Persistent organ failure (>48 h)\n- Death\n- Composite of death, persistent organ failure, or infected necrotising pancreatitis\n- Duration of hospital stay\n\n**Follow-up:** Protocolised clinical reassessments through 72 hours; primary and major secondary outcomes assessed during the index hospitalisation."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early after first interim analysis (n=249) due to excess fluid overload without benefit.\n- Primary outcome not improved: moderately severe/severe pancreatitis 22.1% vs 17.3% (adjusted RR 1.30, 95% CI 0.78–2.18, p=0.32).\n- Fluid overload significantly increased: 20.5% vs 6.3% (adjusted RR 2.85, 95% CI 1.36–5.94, p=0.004).\n- Median fluid volume 0–12h: 3.7 L vs 2.0 L; 0–72h: 8.3 L vs 6.6 L.\n- Early termination limits precision for efficacy and low-frequency endpoints."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Fluid overload occurred in 20.5% vs 6.3% (adjusted RR 2.85, p=0.004).\n- Diuretic use and oxygen supplementation were more frequent in the aggressive arm."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with stratification (centre; baseline SIRS; baseline hypovolaemia) and concealed allocation via electronic system; reduces selection bias.\n- **Blinding / performance bias:** Open-label design may influence discretionary care (e.g., discharge decisions), but core outcomes (organ failure, death, ICU admission) are relatively objective and protocol-defined.\n- **Attrition / ITT vs per-protocol:** All 249 randomised included in reported comparison; missing outcome data minimal for primary and most clinical endpoints.\n- **Protocol adherence / crossover:** Protocol mandated scheduled reassessment at 3, 12, 24, 48, 72 hours with prespecified rate adjustments; fluid overload triggered reduction/cessation and diuretic use, likely attenuating ongoing exposure in aggressive arm after harm emerged. Clear early fluid separation: 0–12h median 3.7 L vs 2.0 L; 0–72h 8.3 L vs 6.6 L.\n- **Baseline balance:** Generally balanced in age (54.7 vs 56.4 years) and BMI (26.8 vs 26.3 kg/m²); modest sex imbalance (men 44.3% vs 53.5%); aetiology similar (biliary 54.1% vs 54.3%; alcoholic 23.0% vs 21.3%).\n\n**Verdict:** Moderate. Allocation methods and protocolisation were strong, and the harm signal is internally credible; however, open-label care and early termination materially limit the precision of efficacy and many secondary outcome estimates."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Patients enrolled early in the ED, largely with mild disease at baseline (no baseline organ failure), reflecting a common clinical entry point, but excluding many high-risk patients (cardiac/renal comorbidity; established organ failure) who often complicate real-world fluid decisions. Aetiology predominantly biliary and alcohol-related; applicability to hypertriglyceridaemia, post-ERCP, or complex iatrogenic cases less certain.\n- **Applicability / setting:** Conducted across four countries with heterogeneous ward/ICU thresholds; biological harm mechanism (volume-related pulmonary congestion) should generalise. Findings most directly inform early ED/ward management of uncomplicated acute pancreatitis; extrapolation to patients in shock, with evolving organ failure, or requiring ICU-level resuscitation should be cautious and individualized.\n\n**Verdict:** Moderate. Results are highly relevant to early ED-presenting acute pancreatitis without established organ failure, but are less generalisable to older, multimorbid patients and those with early severe physiology where aggressive resuscitation may be unavoidable."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic ED enrolment in the early window\n- Clear weight-based dosing regimens\n- Protocolised reassessment at multiple timepoints\n- Clinically meaningful safety endpoint (fluid overload)\n- Multicentre multinational design\n- Prespecified interim monitoring with DSMB oversight\n\n**Limitations**\n- Stopped early (underpowered for efficacy)\n- Open-label (risk of performance bias for discretionary outcomes)\n- Composite primary outcome may complicate mechanistic interpretation\n- Exclusions limit generalisability to high-risk cardiopulmonary/renal populations"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Aggressive LR strategy did not reduce moderately severe/severe pancreatitis but substantially increased fluid overload, shifting the risk–benefit balance against routine aggressive hydration. A default approach of moderate maintenance (~1.5 mL/kg/h) with boluses reserved for demonstrable hypovolaemia is better aligned with safety."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Early stopping and inference:** The DSMB-driven halt strengthens confidence in the safety signal but makes efficacy estimates imprecise; the absence of benefit cannot be interpreted as definitive equivalence.\n- **Composite primary outcome interpretability:** The primary endpoint aggregates different severity constructs (local complications, systemic complications, organ failure, comorbidity exacerbation), which can dilute mechanistic specificity even when clinically meaningful.\n- **Open-label downstream decisions:** Discretionary endpoints (hospital length of stay) could be influenced by clinician awareness of assignment; however, imaging use was similar and objective outcomes (fluid overload criteria, organ failure, death) anchor the main message.\n- **Editorial perspective:** Contemporary commentary emphasised that WATERFALL provides high-quality evidence against routine aggressive hydration and highlighted the practical message: bolus for hypovolaemia only, and reassess frequently to avoid pulmonary congestion.\n- **Meta-analytic synthesis:** Post-WATERFALL meta-analyses focusing on RCT evidence generally report no improvement in clinically important outcomes with aggressive strategies but increased fluid overload/respiratory complications, reinforcing the trial's harm signal.\n- **Guideline evolution:** Newer guidance increasingly favours more conservative, goal-directed fluid with lactated Ringer's and explicit avoidance of indiscriminate 'aggressive' resuscitation, reflecting incorporation of WATERFALL's safety findings into recommendations."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal fluid strategy in patients with baseline organ failure or shock remains uncertain.\n- Long-term outcomes beyond index hospitalization not assessed.\n- Role of balanced crystalloids other than LR not studied."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

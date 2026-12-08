@@ -1,0 +1,414 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "proseva",
+  "acronym": "PROSEVA",
+  "title": "Prone Positioning in Severe ARDS",
+  "year": 2013,
+  "citation": {
+    "text": "Guérin C, Reignier J, Richard JC et al. Prone positioning in severe acute respiratory distress syndrome. N Engl J Med 2013;368(23):2159–2168.",
+    "journal": "N Engl J Med",
+    "first_author": "Claude Guérin, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa1214103",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "ARDS",
+    "tags": [
+      "prone positioning",
+      "ARDS",
+      "severe ARDS",
+      "mechanical ventilation",
+      "lung-protective ventilation",
+      "mortality",
+      "randomized controlled trial"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Prone Positioning"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "proseva",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/PROSEVA"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 466,
+    "evidence_level": "High-quality RCT",
+    "setting": "27 ICUs (26 France, 1 Spain); enrollment period not specified.",
+    "follow_up": "90 days"
+  },
+  "pico": {
+    "population": "Adults with severe ARDS (PaO2/FiO2 <150 mmHg, FiO2 ≥0.60, PEEP ≥5 cm H2O) within 36 hours of invasive ventilation",
+    "intervention": "Early prolonged prone positioning sessions ≥16 hours/day, with lung-protective ventilation",
+    "comparison": "Supine (semi-recumbent) positioning with identical lung-protective ventilation",
+    "outcome": "28-day all-cause mortality"
+  },
+  "pico_question": "In adult patients with severe ARDS (Population), does an early and prolonged prone- positioning strategy (Intervention) compared to standard semi-recumbent (supine) positioning (Comparison) reduce 28-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Prone ≥16 h/day",
+      "detail": "Early prolonged prone positioning sessions ≥16 hours/day, with lung-protective ventilation",
+      "n": 237
+    },
+    {
+      "id": "b",
+      "label": "Supine",
+      "detail": "Supine (semi-recumbent) positioning with identical lung-protective ventilation",
+      "n": 229
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In severe ARDS, early prolonged prone positioning reduced 28-day mortality from 32.8% to 16.0% (HR 0.39).",
+    "bottom_line": "This trial changes practice: early, prolonged prone positioning should be standard for eligible patients with severe ARDS.",
+    "applies_to": "Adult patients with severe ARDS (PaO2/FiO2 <150 mmHg, FiO2 ≥0.60, PEEP ≥5 cm H2O) within 36 hours of intubation, managed with lung-protective ventilation, in ICUs with experienced teams.",
+    "does_not_mean": [
+      "Proning is not a substitute for lung-protective ventilation; it is an adjunct. It is not indicated for mild ARDS or as a late rescue-only measure."
+    ],
+    "caveats": [
+      "Requires trained staff and safety protocols for turning and managing lines/airway",
+      "Deep sedation and neuromuscular blockade may be needed, especially early",
+      "Sessions should be ≥16 hours daily",
+      "Early initiation (<36h of ventilation) is key",
+      "May not be feasible in all ICUs without prior expertise"
+    ],
+    "takeaway": "In severe ARDS, early prolonged prone positioning cuts mortality by half and should be implemented early with trained teams.",
+    "authors_conclusion": "In severe ARDS (PaO2/FiO2 <150 mmHg with high FiO2 and PEEP) managed with lung-protective ventilation, early prolonged prone positioning reduced 28-day mortality compared with supine management, with benefit persisting to day 90 and higher rates of successful extubation."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality (day 28)",
+      "role": "primary",
+      "a": {
+        "events": 38,
+        "total": 237,
+        "text": "38/237 (16.0%)",
+        "pct": 16.0
+      },
+      "b": {
+        "events": 75,
+        "total": 229,
+        "text": "75/229 (32.8%)",
+        "pct": 32.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.39,
+        "ci": [
+          0.25,
+          0.63
+        ],
+        "p": "<0.001",
+        "text": "HR 0.39 0.25–0.63"
+      },
+      "note": "Primary endpoint; adjusted HR 0.42 (0.26–0.66)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.49,
+        "ci": [
+          0.347,
+          0.692
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause mortality (day 90)",
+      "role": "secondary",
+      "a": {
+        "events": 56,
+        "total": 237,
+        "text": "56/237 (23.6%)",
+        "pct": 23.6
+      },
+      "b": {
+        "events": 94,
+        "total": 229,
+        "text": "94/229 (41.0%)",
+        "pct": 41.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.44,
+        "ci": [
+          0.29,
+          0.67
+        ],
+        "p": "<0.001",
+        "text": "HR 0.44 0.29–0.67"
+      },
+      "note": "Adjusted HR 0.48 (0.32–0.72)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.576,
+        "ci": [
+          0.437,
+          0.759
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Successful extubation (day 90)",
+      "role": "secondary",
+      "a": {
+        "events": 186,
+        "total": 231,
+        "text": "186/231 (80.5%)",
+        "pct": 80.5
+      },
+      "b": {
+        "events": 145,
+        "total": 223,
+        "text": "145/223 (65.0%)",
+        "pct": 65.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.45,
+        "ci": [
+          0.29,
+          0.7
+        ],
+        "p": "<0.001",
+        "text": "HR 0.45 0.29–0.70"
+      },
+      "note": "Defined as extubation without reintubation or NIV within 48 h",
+      "plot": {
+        "measure": "RR",
+        "value": 1.238,
+        "ci": [
+          1.103,
+          1.39
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days (day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "14 ± 9"
+      },
+      "b": {
+        "text": "10 ± 10"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": "MD not reported not reported"
+      },
+      "note": "Mean ± SD; higher is better",
+      "plot": null
+    },
+    {
+      "name": "Ventilator-free days (day 90)",
+      "role": "secondary",
+      "a": {
+        "text": "57 ± 34"
+      },
+      "b": {
+        "text": "43 ± 38"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": "MD not reported not reported"
+      },
+      "note": "Mean ± SD; higher is better",
+      "plot": null
+    },
+    {
+      "name": "Pneumothorax (to day 90)",
+      "role": "secondary",
+      "a": {
+        "events": 15,
+        "total": 237,
+        "text": "15/237 (6.3%)",
+        "pct": 6.3
+      },
+      "b": {
+        "events": 13,
+        "total": 229,
+        "text": "13/229 (5.7%)",
+        "pct": 5.7
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.89,
+        "ci": [
+          0.39,
+          2.02
+        ],
+        "p": "0.85",
+        "text": "OR 0.89 0.39–2.02"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.115,
+        "ci": [
+          0.543,
+          2.291
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrest (adverse event)",
+      "role": "safety",
+      "a": {
+        "events": 16,
+        "total": 237,
+        "text": "16/237 (6.8%)",
+        "pct": 6.8
+      },
+      "b": {
+        "events": 31,
+        "total": 229,
+        "text": "31/229 (13.5%)",
+        "pct": 13.5
+      },
+      "effect": {
+        "measure": "OR",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": "OR not reported not reported"
+      },
+      "note": "No CI reported for between-group comparison",
+      "plot": {
+        "measure": "RR",
+        "value": 0.499,
+        "ci": [
+          0.281,
+          0.887
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "PROSEVA is a well-conducted, multicentre RCT with a large, consistent mortality benefit in severe ARDS. The open-label design and experienced centres require cautious generalisation, but the internal validity is strong.",
+    "internal_validity": "Overall, internal validity appears strong, supported by centralised stratified randomisation, objective primary outcome assessment, and excellent separation in prone “dose”; limitations include open-label care and small post-randomisation exclusions consistent with a modified intention-to-treat population.",
+    "external_validity": "Generalisability is moderate: PROSEVA provides high-confidence evidence for early prolonged proning in severe ARDS, but translation to milder ARDS, units without established proning expertise, or settings with limited staffing remains less certain.",
+    "strengths": [
+      "Clear severe ARDS phenotype with protocolised stabilisation before randomisation",
+      "Early initiation and high “dose” of prone positioning with excellent protocol adherence (mean 17-hour sessions; repeated daily)",
+      "Contemporary lung-protective ventilation in both groups, supporting isolation of the positioning effect",
+      "Objective primary endpoint with consistent mortality benefit at day 28 and day 90"
+    ],
+    "limitations": [
+      "Open-label design introduces potential performance bias for co-interventions and weaning decisions",
+      "Modified intention-to-treat analysis (8 post-randomisation exclusions)",
+      "Highly experienced centres and selected population may limit real-world reproducibility without robust training and implementation programmes",
+      "Rescue crossover to prone in the control arm (7.4%) and co-intervention imbalances (e.g., neuromuscular blockade, vasopressors) complicate causal attribution in pragmatic deployment"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Effectiveness of prone positioning in ICUs without established expertise",
+      "Optimal duration and timing to stop prone sessions",
+      "Role of concurrent neuromuscular blockade in achieving benefit",
+      "Effect in milder ARDS (PaO2/FiO2 150–200)",
+      "Feasibility and safety of prone positioning during ECMO"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=466",
+      "28-day mortality: 16% vs 33% (HR 0.39)",
+      "90-day mortality: 24% vs 41% (HR 0.44)",
+      "Mean prone session 17 h, 4 sessions, 73% of ICU time"
+    ],
+    "takeaway": "In severe ARDS, early prolonged prone positioning cuts mortality by half and should be implemented early with trained teams."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Prone positioning improves oxygenation in ARDS by redistributing transpulmonary pressures and ventilation–perfusion, reducing ventral overdistension and dorsal atelectrauma. Earlier RCTs in acute hypoxaemic respiratory failure/ARDS improved oxygenation but did not consistently show a mortality benefit; many enrolled patients with less severe hypoxaemia and/or used shorter daily prone sessions, often before low tidal volume ventilation became standard.\n\n**Gap.** It remained uncertain whether applying prone positioning early, for prolonged sessions, in a clearly defined severe ARDS population receiving lung-protective ventilation could deliver a survival benefit.\n\n**Hypothesis.** Early initiation of prolonged prone positioning sessions (≥16 consecutive hours/day) reduces 28-day mortality compared with supine positioning under a lung-protective ventilation strategy."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, investigator-initiated, open-label, parallel-group trial with central computer-generated allocation stratified by ICU (27 ICUs: 26 in France, 1 in Spain).\n\n**Setting:** 27 ICUs (26 France, 1 Spain); enrollment period not specified.\n\n**Inclusion**\n- Adults with ARDS (acute onset, bilateral infiltrates, PaO2/FiO2 ≤300 mmHg, no left atrial hypertension), intubated and invasively ventilated for <36 hours\n- Severe ARDS confirmed after 12–24 hour stabilisation: PaO2/FiO2 <150 mmHg, FiO2 ≥0.60, PEEP ≥5 cm H2O, tidal volume ~6 mL/kg predicted body weight\n\n**Exclusion**\n- Age <18 years or pregnancy\n- Contraindication to prone positioning (e.g., unstable spine, raised ICP, recent tracheal surgery, massive haemoptysis)\n- Chronic respiratory failure requiring long-term oxygen or home NIV\n- ECMO at screening\n- Anticipated end-of-life decision\n\n**Intervention:** Prone positioning started as soon as possible after randomisation (mean 55 ± 55 minutes) and delivered in sessions of ≥16 consecutive hours (mean 17 ± 3 hours), repeated daily until pre-specified stopping criteria or day 28. Lung-protective ventilation in volume-controlled mode: tidal volume 6 mL/kg predicted body weight; plateau pressure ≤30 cm H2O; PEEP/FiO2 table; permissive hypercapnia (target pH 7.20–7.45). Deep sedation targeted early; neuromuscular blockade strongly recommended during the first 48 hours and during prone sessions.\n\n**Comparison:** Supine (semi-recumbent) positioning with identical protocolised lung-protective ventilation and supportive care. Crossover to prone positioning prohibited except as protocolised rescue for life-threatening hypoxaemia after optimisation and rescue measures (FiO2 1.0, maximal PEEP per table, inhaled nitric oxide 10 ppm, almitrine 4 µg/kg/min, recruitment manoeuvres).\n\n**Blinding:** Unblinded (positioning not feasibly blindable); mortality objective, but co-interventions and liberation-from-ventilation decisions could be influenced by lack of blinding.\n\n**Sample size & power:** 456 patients required to detect a 15% absolute reduction in 28-day mortality (from 60% to 45%) with 90% power at a one-sided 5% significance level; interim analysis planned after 50% enrolment with two one-sided analyses at the 2.5% level.\n\n**Primary outcome:** All-cause mortality at day 28\n\n**Secondary outcomes**\n- All-cause mortality at day 90\n- Successful extubation by day 90 (no reintubation or NIV within 48 hours)\n- Ventilator-free days at day 28 and day 90\n- Pneumothorax\n- Cardiac arrest\n\n**Follow-up:** 90 days"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 28-day mortality: 16.0% vs 32.8% (HR 0.39, 95% CI 0.25–0.63, P<0.001)\n- 90-day mortality: 23.6% vs 41.0% (HR 0.44, 95% CI 0.29–0.67, P<0.001)\n- Successful extubation by day 90: 80.5% vs 65.0% (HR 0.45, P<0.001)\n- Ventilator-free days significantly higher in prone group (14 vs 10 at day 28, P<0.001)\n- Cardiac arrest less frequent in prone group (6.8% vs 13.5%, P=0.02); pneumothorax similar"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Pneumothorax: 6.3% prone vs 5.7% supine (OR 0.89, 95% CI 0.39–2.02, P=0.85)\n- Cardiac arrest: 6.8% prone vs 13.5% supine (P=0.02)\n- No other major safety concerns reported"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central computer-generated allocation stratified by ICU; web-based system supports allocation concealment.\n- **Drop out or exclusions:** 474 randomised, 8 excluded post-randomisation for eligibility/procedural reasons, leaving 466 analysed (modified ITT). 90-day vital status reported for the analysed cohort.\n- **Performance/detection bias:** Unblinded positioning could influence co-interventions and extubation decisions; primary endpoint (mortality) is objective and less vulnerable to ascertainment bias.\n- **Protocol adherence and separation:** First prone session 55 ± 55 min after randomisation; mean 4 ± 4 sessions per patient; mean session duration 17 ± 3 h; prone positioning comprised 73% of total ICU hours in the prone group.\n- **Crossover:** 17/229 (7.4%) in supine group crossed to prone for refractory hypoxaemia per protocolised rescue; this direction biases estimates toward the null.\n- **Baseline comparability:** Severe ARDS severity well matched: PaO2/FiO2 100 ± 20 vs 100 ± 30; FiO2 0.74 ± 0.18 vs 0.74 ± 0.17; PEEP 10 ± 3 vs 10 ± 3 cm H2O; tidal volume 6.1 ± 0.6 vs 6.1 ± 0.6 mL/kg PBW. SAPS II 45 ± 15 vs 47 ± 17; SOFA 9.6 ± 3.2 vs 10.4 ± 3.4.\n- **Timing and dose:** Randomisation after 12–24 h stabilisation and within 36 h of mechanical ventilation; time from intubation to randomisation 33 ± 24 h vs 31 ± 26 h. Sessions were long-duration (≥16 h; mean 17 h) and repeated.\n- **Adjunctive therapy use:** High use of vasopressors (72.6% vs 83.0%) and neuromuscular blockers (91.0% vs 82.3%) at inclusion. Low use of inhaled nitric oxide (11.0% vs 14.4%), almitrine (3.8% vs 2.6%), ECMO (1.7% vs 2.2%).\n- **Outcome assessment and statistical rigour:** Mortality endpoints analysed with Kaplan–Meier/log-rank and Cox regression stratified by centre; target sample size achieved (466 analysed vs 456 required). Large and consistent effect estimates.\n\n**Verdict:** Overall, internal validity appears strong, supported by centralised stratified randomisation, objective primary outcome assessment, and excellent separation in prone “dose”; limitations include open-label care and small post-randomisation exclusions consistent with a modified intention-to-treat population."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Selected severe ARDS subset (466 analysed from 3,449 ARDS cases screened), with exclusions removing patients with common proning barriers (e.g., major contraindications, chronic respiratory failure).\n- **Setting and expertise:** Conducted in 27 ICUs (predominantly France) where all participating units reported routine prone positioning use for >5 years; may not reflect implementation conditions in less experienced ICUs.\n- **Applicability:** Most applicable to invasively ventilated adults with severe ARDS receiving contemporary lung-protective ventilation, where a trained team can reliably deliver prolonged prone sessions and manage associated sedation, neuromuscular blockade, and line/airway risks.\n- **Resource-limited settings:** Intervention is equipment-light but staff- and process-intensive; generalisability depends on staffing, training, and ability to maintain safety during turns and prolonged sessions.\n\n**Verdict:** Generalisability is moderate: PROSEVA provides high-confidence evidence for early prolonged proning in severe ARDS, but translation to milder ARDS, units without established proning expertise, or settings with limited staffing remains less certain."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Clear severe ARDS phenotype with protocolised stabilisation before randomisation\n- Early initiation and high “dose” of prone positioning with excellent protocol adherence (mean 17-hour sessions; repeated daily)\n- Contemporary lung-protective ventilation in both groups, supporting isolation of the positioning effect\n- Objective primary endpoint with consistent mortality benefit at day 28 and day 90\n\n**Limitations**\n- Open-label design introduces potential performance bias for co-interventions and weaning decisions\n- Modified intention-to-treat analysis (8 post-randomisation exclusions)\n- Highly experienced centres and selected population may limit real-world reproducibility without robust training and implementation programmes\n- Rescue crossover to prone in the control arm (7.4%) and co-intervention imbalances (e.g., neuromuscular blockade, vasopressors) complicate causal attribution in pragmatic deployment"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In severe ARDS (PaO2/FiO2 <150 mmHg with high FiO2 and PEEP) managed with lung-protective ventilation, early prolonged prone positioning reduced 28-day mortality compared with supine management, with benefit persisting to day 90 and higher rates of successful extubation."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Generalisability to less experienced ICUs:** Editorial highlighted that PROSEVA was conducted in ICUs with substantial prior experience, raising implementation concerns about achieving similar outcomes in less experienced units.\n- **Magnitude of benefit:** The mortality effect size (HR 0.39) was larger than earlier proning trials, contextualised by differences in patient selection (more severe ARDS), earlier initiation, and longer daily prone exposure.\n- **Physiology and practicalities:** Published correspondence raised issues including interpretation of PaCO2 changes and logistics of CPR in the prone position, underscoring the need for safety protocols and team training.\n- **Subsequent evidence synthesis:** Post-PROSEVA meta-analysis in the low tidal volume era confirmed reduced mortality with prone positioning, with benefit concentrated in more severe ARDS and with longer prone sessions.\n- **Guideline incorporation:** International clinical practice guidelines after PROSEVA recommend prone positioning as a core therapy for moderate-to-severe/severe ARDS when deliverable safely by trained teams."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Effectiveness of prone positioning in ICUs without established expertise\n- Optimal duration and timing to stop prone sessions\n- Role of concurrent neuromuscular blockade in achieving benefit\n- Effect in milder ARDS (PaO2/FiO2 150–200)\n- Feasibility and safety of prone positioning during ECMO"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

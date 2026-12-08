@@ -1,0 +1,460 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "promizing",
+  "acronym": "PROMIZING",
+  "title": "Proportional-Assist Ventilation for Minimizing the Duration of Mechanical Ventilation",
+  "year": 2025,
+  "citation": {
+    "text": "Bosma KJ, Burns KEA, Martin CM, et al. Proportional-assist ventilation for minimizing the duration of mechanical ventilation. N Engl J Med. 2025;393:1088-1103",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2505708",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Weaning & Liberation from Ventilation",
+    "tags": [
+      "proportional assist ventilation",
+      "PAV+",
+      "weaning",
+      "liberation",
+      "mechanical ventilation",
+      "pressure support ventilation"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/PROMIZING"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, international, open-label, parallel-group, investigator-initiated",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 573,
+    "evidence_level": "High-quality RCT",
+    "setting": "Adult ICUs; enrolled after ≥24 hours of invasive ventilation, when transitioning (or attempting to transition) to assisted ventilation.",
+    "follow_up": "28 days for ventilator‑free days; 90 days for vital status."
+  },
+  "pico": {
+    "population": "Adults invasively ventilated for ≥24 hours, transitioning to assisted ventilation, not yet meeting unassisted breathing criteria or recently failed a weaning assessment",
+    "intervention": "PAV+ (load-adjustable gain factors) targeting peak respiratory muscle pressure (Pmus) 5–10 cm H2O, structured weaning algorithm, daily SBT screening, T-piece SBTs",
+    "comparison": "PSV adjusted to maintain RR 12–35 breaths/min and tidal volume 5–10 mL/kg PBW, same structured weaning algorithm and SBT/workflow",
+    "outcome": "Time to successful liberation from IMV (≥7 consecutive days free of IMV), death as competing risk"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "PAV+",
+      "detail": "PAV+ (load-adjustable gain factors) targeting peak respiratory muscle pressure (Pmus) 5–10 cm H2O, structured weaning algorithm, daily SBT screening, T-piece SBTs",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Pressure support",
+      "detail": "PSV adjusted to maintain RR 12–35 breaths/min and tidal volume 5–10 mL/kg PBW, same structured weaning algorithm and SBT/workflow",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In 573 invasively ventilated ICU adults, PAV+ did not reduce time to sustained liberation from IMV compared with PSV (HR 0.96, 95% CI 0.80–1.15).",
+    "bottom_line": "PAV+ does not shorten time to liberation from IMV compared with an optimised PSV strategy embedded in structured weaning algorithms. Do not adopt PAV+ for the purpose of reducing ventilation duration; focus on high‑yield weaning processes (consistent readiness screening, SBTs, minimising sedatives, early mobilisation) rather than mode substitution.",
+    "applies_to": "Adults in ICU requiring assisted ventilation during weaning from prolonged mechanical ventilation.",
+    "does_not_mean": [
+      "This does not mean PAV+ is harmful or ineffective for other purposes (e.g., improving synchrony); it simply offers no advantage in shortening ventilation duration when compared with a properly executed PSV protocol."
+    ],
+    "caveats": [
+      "Requires ventilators with PAV+ capability and clinician expertise in effort‑targeted ventilation.",
+      "The study’s structured weaning algorithms were rigorous; in settings without such processes, the relative performance of PAV+ vs PSV might differ.",
+      "Rescue to assist‑control was more common with PAV+; units adopting PAV+ must expect and manage this pattern."
+    ],
+    "takeaway": "PAV+ does not shorten time to successful liberation compared with optimized PSV; prioritize structured weaning processes, not mode substitution.",
+    "authors_conclusion": "PAV+ should not be adopted solely to shorten IMV duration in broadly defined ICU weaning populations; when both arms receive structured weaning protocols, mode substitution alone does not improve time to sustained liberation."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite: time to successful liberation from IMV (≥7 consecutive days free)",
+      "role": "primary",
+      "a": {
+        "text": "Median 7.3 days (IQR 3.6–13.8)"
+      },
+      "b": {
+        "text": "Median 6.8 days (IQR 3.4–12.8)"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.96,
+        "ci": [
+          0.8,
+          1.15
+        ],
+        "p": "–",
+        "text": "HR 0.96 0.80–1.15"
+      },
+      "note": "Death treated as competing risk",
+      "plot": {
+        "measure": "HR",
+        "value": 0.96,
+        "ci": [
+          0.8,
+          1.15
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Ventilator‑free days to day 28",
+      "role": "secondary",
+      "a": {
+        "text": "Median 19.9 days (IQR 0.0–24.8)"
+      },
+      "b": {
+        "text": "Median 20.5 days (IQR 0.1–25.2)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.6,
+        "ci": [
+          -3.0,
+          2.9
+        ],
+        "p": "not reported",
+        "text": "Median difference 0.6 days −3.0 to 2.9"
+      },
+      "note": "Higher is better",
+      "plot": null
+    },
+    {
+      "name": "Death by day 90",
+      "role": "secondary",
+      "a": {
+        "events": 85,
+        "total": 287,
+        "text": "85/287 (29.6%)",
+        "pct": 29.6
+      },
+      "b": {
+        "events": 76,
+        "total": 286,
+        "text": "76/286 (26.6%)",
+        "pct": 26.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.13,
+        "ci": [
+          0.83,
+          1.54
+        ],
+        "p": "–",
+        "text": "RR 1.13 0.83–1.54"
+      },
+      "note": "CI includes clinically important harm/benefit",
+      "plot": {
+        "measure": "RR",
+        "value": 1.115,
+        "ci": [
+          0.857,
+          1.449
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Reintubation within 7 days after extubation",
+      "role": "secondary",
+      "a": {
+        "events": 46,
+        "total": 207,
+        "text": "46/207 (22.2%)",
+        "pct": 22.2
+      },
+      "b": {
+        "events": 47,
+        "total": 202,
+        "text": "47/202 (23.3%)",
+        "pct": 23.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.93,
+        "ci": [
+          0.61,
+          1.44
+        ],
+        "p": "–",
+        "text": "RR 0.93 0.61–1.44"
+      },
+      "note": "Denominator: extubated patients",
+      "plot": {
+        "measure": "RR",
+        "value": 0.955,
+        "ci": [
+          0.668,
+          1.365
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Tracheostomy",
+      "role": "secondary",
+      "a": {
+        "events": 60,
+        "total": 287,
+        "text": "60/287 (20.9%)",
+        "pct": 20.9
+      },
+      "b": {
+        "events": 55,
+        "total": 286,
+        "text": "55/286 (19.2%)",
+        "pct": 19.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.12,
+        "ci": [
+          0.73,
+          1.7
+        ],
+        "p": "–",
+        "text": "RR 1.12 0.73–1.70"
+      },
+      "note": "Procedural thresholds vary by site",
+      "plot": {
+        "measure": "RR",
+        "value": 1.087,
+        "ci": [
+          0.784,
+          1.508
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Assist‑control mode used at least once during study ventilation",
+      "role": "secondary",
+      "a": {
+        "events": 169,
+        "total": 287,
+        "text": "169/287 (58.9%)",
+        "pct": 58.9
+      },
+      "b": {
+        "events": 142,
+        "total": 286,
+        "text": "142/286 (49.7%)",
+        "pct": 49.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.2,
+        "ci": [
+          1.0,
+          1.4
+        ],
+        "p": "–",
+        "text": "RR 1.2 1.0–1.4"
+      },
+      "note": "Absolute difference 9.2 percentage points (95% CI 1.1–17.4)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.186,
+        "ci": [
+          1.019,
+          1.38
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse event",
+      "role": "safety",
+      "a": {
+        "events": 31,
+        "total": 287,
+        "text": "31/287 (10.8%)",
+        "pct": 10.8
+      },
+      "b": {
+        "events": 28,
+        "total": 286,
+        "text": "28/286 (9.8%)",
+        "pct": 9.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 1.0,
+        "ci": [
+          -4.0,
+          6.0
+        ],
+        "p": "0.79",
+        "text": "Absolute difference 1.0% −4.0 to 6.0"
+      },
+      "note": "No signal of excess serious harm",
+      "plot": {
+        "measure": "RR",
+        "value": 1.103,
+        "ci": [
+          0.68,
+          1.79
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Non‑severe self‑extubation",
+      "role": "secondary",
+      "a": {
+        "events": 14,
+        "total": 287,
+        "text": "14/287 (4.9%)",
+        "pct": 4.9
+      },
+      "b": {
+        "events": 7,
+        "total": 286,
+        "text": "7/286 (2.4%)",
+        "pct": 2.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.4,
+        "ci": [
+          -0.6,
+          5.5
+        ],
+        "p": "0.19",
+        "text": "Absolute difference 2.4% −0.6 to 5.5"
+      },
+      "note": "Event numbers small, imprecise estimate",
+      "plot": {
+        "measure": "RR",
+        "value": 1.993,
+        "ci": [
+          0.816,
+          4.865
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "PROMIZING is a methodologically robust, pragmatic RCT with high follow‑up and an objective primary outcome; however, the open‑label design and differential rescue use introduce important threats that could have diluted a true effect.",
+    "internal_validity": "Moderate‑to‑strong internal validity overall; key threats are open‑label performance bias and differential rescue/early discontinuation, which could dilute a modest true effect.",
+    "external_validity": "Generalisability good for well‑resourced ICUs with structured weaning; limited in settings lacking PAV+ technology/expertise or where weaning is less standardised.",
+    "strengths": [
+      "Largest pragmatic randomised evaluation of PAV+ vs PSV focused on patient‑centred weaning outcomes.",
+      "International, multicentre design with high follow‑up completeness and broadly representative ICU case‑mix.",
+      "Protocolised delivery in both arms reduced confounding by variable weaning practices and ensured meaningful separation in respiratory effort targets.",
+      "Appropriate competing‑risk primary analysis for death as a non‑ignorable intercurrent event."
+    ],
+    "limitations": [
+      "Open‑label delivery risks performance bias (sedation, extubation timing, rescue strategies are clinician‑mediated).",
+      "Differential use of rescue assist‑control ventilation and higher early discontinuation of study ventilation in the PAV+ group may have reduced exposure to the intended assisted mode.",
+      "Effect estimates for some outcomes (e.g., 90‑day mortality) were imprecise; clinically meaningful benefit or harm cannot be fully excluded.",
+      "Implementation complexity (PAV+ tuning and interpretation) may affect reproducibility outside experienced centres."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Does PAV+ benefit selected subgroups, such as patients with high respiratory drive or severe patient–ventilator asynchrony?",
+      "Can effort‑targeted ventilation combined with other co‑interventions (e.g., early mobilisation, sedation minimisation) yield additive benefit?",
+      "Are there weaning phenotypes identifiable by machine learning or physiologic monitoring that would respond to PAV+?",
+      "What is the minimal required exposure to PAV+ (i.e., avoiding rescue to assist‑control) to see a clinical effect, and can protocols be designed to achieve it?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=573",
+      "Primary HR 0.96 (95% CI 0.80–1.15)",
+      "90‑day mortality 29.6% vs 26.6% (RR 1.13)",
+      "PAV+ rescue to assist‑control 58.9% vs 49.7%"
+    ],
+    "takeaway": "PAV+ does not shorten time to successful liberation compared with optimized PSV; prioritize structured weaning processes, not mode substitution."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Prolonged IMV leads to diaphragm weakness, asynchrony, delirium, and complications. PSV, the standard assisted weaning mode, can over‑assist or under‑assist. PAV+ provides proportional, effort‑based support, potentially improving synchrony and preserving respiratory muscle function.\n\n**Gap.** Prior evidence from small trials and physiological studies was insufficient to determine whether PAV+ meaningfully shortens IMV duration at scale.\n\n**Hypothesis.** PAV+ would shorten time to successful liberation by better matching ventilatory assistance to patient demand, preserving respiratory muscle activity."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicenter, parallel‑group, open‑label, investigator‑initiated RCT in 23 ICUs across 7 countries; allocation stratified by site with variable block sizes; pragmatic protocolised weaning in both arms.\n\n**Setting:** Adult ICUs; enrolled after ≥24 hours of invasive ventilation, when transitioning (or attempting to transition) to assisted ventilation.\n\n**Inclusion**\n- Invasively ventilated, able to trigger breaths\n- Requiring assisted ventilation with planned weaning attempts\n- Not yet meeting criteria for unassisted breathing or recently failed a weaning assessment\n\n**Exclusion**\n- Inability to trigger\n- Clinical scenarios requiring full control or incompatible with protocolised assisted ventilation\n- Other protocol‑specified exclusion criteria (including those discovered post‑randomisation)\n\n**Intervention:** PAV+ as primary assisted mode during weaning. Ventilator gain adjusted to target peak Pmus 5–10 cm H2O, with algorithmic responses to hypoventilation, hyperventilation, and distress. Daily weaning readiness screening; T‑piece SBT with extubation intended within 2 hours after passing.\n\n**Comparison:** PSV as primary assisted mode during weaning, adjusted to maintain RR 12–35/min and Vt 5–10 mL/kg PBW, with same protocolised responses and identical SBT/extubation workflow.\n\n**Blinding:** Open‑label (clinicians unblinded); trial statistician and DSMB blinded. Primary outcome (time to sustained liberation) is objective but influenced by clinician‑mediated decisions.\n\n**Sample size & power:** 558 patients required for HR 1.30 (80% power, two‑sided α=0.05), corresponding to median liberation time reduction from 7.70 to 5.92 days.\n\n**Primary outcome:** Time to successful liberation from IMV, defined as ≥7 consecutive days free of IMV, with death as a competing risk.\n\n**Secondary outcomes**\n- Ventilator‑free days to day 28\n- Death by day 90\n- Reintubation within 7 days after extubation\n- Tracheostomy\n- Use of assist‑control ventilation at least once\n\n**Follow-up:** 28 days for ventilator‑free days; 90 days for vital status."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- PAV+ did not shorten time to successful liberation: median 7.3 vs 6.8 days, HR 0.96 (95% CI 0.80–1.15).\n- PAV+ patients required assist‑control ventilation at least once more often (58.9% vs 49.7%).\n- 90‑day mortality was 29.6% vs 26.6% (RR 1.13, 95% CI 0.83–1.54), not statistically significant.\n- Physiologic separation was confirmed (higher patient effort and lower estimated assist on PAV+), but did not translate into clinical benefit."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events: 10.8% PAV+ vs 9.8% PSV (absolute difference 1.0%, 95% CI −4.0 to 6.0, P=0.79).\n- Non‑severe self‑extubation: 4.9% vs 2.4% (absolute difference 2.4%, 95% CI −0.6 to 5.5, P=0.19).\n- Early discontinuation of study ventilation: 27 (PAV+) vs 9 (PSV), mainly due to transfer, protocol violations, withdrawal, or discovery of exclusion criteria.\n- No signal of excess serious harm with PAV+."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central, secure web‑based randomisation with site stratification and variable blocks; strong allocation concealment, low risk of selection bias.\n- **Blinding / performance bias:** Open‑label design; clinicians aware of mode assignment could alter sedation, extubation timing, or rescue strategies. Primary outcome is objective but still clinician‑mediated. Statistician and DSMB were blinded.\n- **Attrition / ITT vs per-protocol:** Primary outcome data available for 99.5% (570/573); day‑90 vital status for 99.8% (572/573). Three patients withdrew consent and were censored at last contact; minimal impact.\n- **Protocol adherence / crossover:** Non‑protocol modes used on only 2.5% of trial days. Pmus target (5–10 cmH2O) met on 80.3% of PAV+ days. PAV+ more often rescued to assist‑control (58.9% vs 49.7%) and had longer median assist‑control duration (0.44 vs 0.00 days), which may have reduced exposure to the intended mode.\n- **Baseline balance:** Groups broadly similar; median pre‑randomisation IMV duration 4.8 vs 5.0 days. Physiologic separation confirmed (Pmus 7.7 vs 7.0 cmH2O, P=0.02; WOB 5.5 vs 4.6 J/min, P=0.01; estimated assist 60.6% vs 64.0%, P=0.003).\n\n**Verdict:** Moderate‑to‑strong internal validity overall; key threats are open‑label performance bias and differential rescue/early discontinuation, which could dilute a modest true effect."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult ICU patients in the weaning phase (median ~5 days ventilated), with medical–surgical heterogeneity, reflecting typical tertiary ICU case‑mix.\n- **Applicability / setting:** Requires PAV+‑capable ventilators and clinician training in effort‑based metrics; may not be feasible in resource‑limited units. Both arms received structured, protocolised weaning that may exceed usual care in some settings, potentially reducing any incremental mode effect.\n\n**Verdict:** Generalisability good for well‑resourced ICUs with structured weaning; limited in settings lacking PAV+ technology/expertise or where weaning is less standardised."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Largest pragmatic randomised evaluation of PAV+ vs PSV focused on patient‑centred weaning outcomes.\n- International, multicentre design with high follow‑up completeness and broadly representative ICU case‑mix.\n- Protocolised delivery in both arms reduced confounding by variable weaning practices and ensured meaningful separation in respiratory effort targets.\n- Appropriate competing‑risk primary analysis for death as a non‑ignorable intercurrent event.\n\n**Limitations**\n- Open‑label delivery risks performance bias (sedation, extubation timing, rescue strategies are clinician‑mediated).\n- Differential use of rescue assist‑control ventilation and higher early discontinuation of study ventilation in the PAV+ group may have reduced exposure to the intended assisted mode.\n- Effect estimates for some outcomes (e.g., 90‑day mortality) were imprecise; clinically meaningful benefit or harm cannot be fully excluded.\n- Implementation complexity (PAV+ tuning and interpretation) may affect reproducibility outside experienced centres."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "PAV+ should not be adopted solely to shorten IMV duration in broadly defined ICU weaning populations; when both arms receive structured weaning protocols, mode substitution alone does not improve time to sustained liberation."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Prior evidence of benefit not reproduced:** Smaller trials and meta‑analyses suggested PAV+ (and other proportional modes) improved weaning success; PROMIZING’s precise null result will attenuate pooled estimates and increase uncertainty about patient‑important benefit outside selected subgroups.\n- **Physiologic separation vs clinical outcome:** PAV+ achieved protocolised effort targets (Pmus 7.7 vs 7.0 cmH2O), confirming separation, yet this did not translate into shorter ventilation, suggesting effort‑targeting alone is insufficient to overcome other determinants of weaning delay.\n- **Potential for differential rescue bias:** Nearly 10% more PAV+ patients required assist‑control rescue; this dilution of exposure may have attenuated a true benefit and raises questions about real‑world PAV+ tolerability.\n- **Applicability of proportional modes in general:** Meta‑analyses aggregating PAV and NAVA have suggested clinical benefit, but they rely on heterogeneous populations and small single‑centre trials. PROMIZING provides a contemporary benchmark, showing that feasibility and synchrony improvement do not guarantee faster liberation.\n- **Role of structured weaning processes:** Both groups received high‑quality, protocolised weaning. The trial’s neutral result supports the view that optimising processes (readiness assessment, SBTs, sedation minimisation) matters more than the specific assisted mode, consistent with major weaning guidelines."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does PAV+ benefit selected subgroups, such as patients with high respiratory drive or severe patient–ventilator asynchrony?\n- Can effort‑targeted ventilation combined with other co‑interventions (e.g., early mobilisation, sedation minimisation) yield additive benefit?\n- Are there weaning phenotypes identifiable by machine learning or physiologic monitoring that would respond to PAV+?\n- What is the minimal required exposure to PAV+ (i.e., avoiding rescue to assist‑control) to see a clinical effect, and can protocols be designed to achieve it?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

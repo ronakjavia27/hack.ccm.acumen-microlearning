@@ -1,0 +1,412 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "ttm",
+  "acronym": "TTM",
+  "title": "Targeted Temperature Management at 33°C versus 36°C after Cardiac Arrest",
+  "year": 2013,
+  "citation": {
+    "text": "Nielsen N, Wetterslev J, Cronberg T, et al. Targeted temperature management at 33°C versus 36°C after cardiac arrest. N Engl J Med. 2013;369:2197-2206.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Niklas Nielsen, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa1310519",
+    "registration": "",
+    "funding": "European Union, Swedish Heart–Lung Foundation, and others."
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Temperature Management",
+    "tags": [
+      "targeted temperature management",
+      "therapeutic hypothermia",
+      "cardiac arrest",
+      "out-of-hospital cardiac arrest",
+      "fever prevention"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Cardiac Arrest & Post-Resuscitation Care",
+        "General"
+      ],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "ttm",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/TTM"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — international, multicenter, parallel-group, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 939,
+    "evidence_level": "High-quality RCT",
+    "setting": "36 ICUs across Europe and Australia; enrollment directly from ICU or Emergency Department.",
+    "follow_up": "180 days"
+  },
+  "pico": {
+    "population": "Unconscious adult survivors of out-of-hospital cardiac arrest of presumed cardiac cause with sustained ROSC >20 minutes.",
+    "intervention": "Targeted temperature management at 33°C for 28 hours, controlled rewarming to 37°C (0.5°C/hr), and fever prevention through 72 hours post-ROSC.",
+    "comparison": "Targeted temperature management at 36°C for 28 hours, controlled rewarming to 37°C, and fever prevention through 72 hours post-ROSC.",
+    "outcome": "Primary: 180-day all-cause mortality. Secondary: 180-day poor neurological outcome (CPC 3–5, mRS 4–6), serious adverse events."
+  },
+  "pico_question": "In adult patients who are unconscious after an out-of-hospital cardiac arrest of presumed cardiac cause (Population), does targeted temperature management at 33°C (Intervention) compared to targeted temperature management at 36°C (Comparison) reduce all-cause mortality at the end of the trial (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "TTM 33°C",
+      "detail": "Targeted temperature management at 33°C for 28 hours, controlled rewarming to 37°C (0.5°C/hr), and fever prevention through 72 hours post-ROSC.",
+      "n": 473
+    },
+    {
+      "id": "b",
+      "label": "TTM 36°C",
+      "detail": "Targeted temperature management at 36°C for 28 hours, controlled rewarming to 37°C, and fever prevention through 72 hours post-ROSC.",
+      "n": 466
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In unconscious adult OHCA survivors, targeting 33°C did not reduce 180-day mortality or improve neurological outcomes compared to targeting 36°C under active fever prevention.",
+    "bottom_line": "33°C targeted hypothermia does not improve survival or neurological recovery over 36°C controlled normothermia with fever prevention.",
+    "applies_to": "Comatose adult survivors of out-of-hospital cardiac arrest of presumed cardiac cause.",
+    "does_not_mean": [
+      "Temperature control is unnecessary; uncontrolled fever must still be actively prevented."
+    ],
+    "caveats": [
+      "Active temperature management and fever prevention must be strictly maintained if targeting 36°C.",
+      "If 33°C is used, monitor closely for hypokalaemia, shivering, and hemodynamic instability."
+    ],
+    "takeaway": "Target 36°C with active fever control instead of 33°C hypothermia post-OHCA to avoid cooling side effects without sacrificing survival or neurological recovery.",
+    "authors_conclusion": "In comatose survivors of out-of-hospital cardiac arrest of presumed cardiac cause, targeted temperature management at 33°C did not confer a survival or functional benefit compared to 36°C."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality through 180 days",
+      "role": "primary",
+      "a": {
+        "events": 235,
+        "total": 473,
+        "text": "235/473 (50%)",
+        "pct": 49.7
+      },
+      "b": {
+        "events": 225,
+        "total": 466,
+        "text": "225/466 (48%)",
+        "pct": 48.3
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.06,
+        "ci": [
+          0.89,
+          1.28
+        ],
+        "p": "0.51",
+        "text": "HR 1.06 0.89–1.28"
+      },
+      "note": "Time-to-event analysis in modified intention-to-treat population",
+      "plot": {
+        "measure": "RR",
+        "value": 1.029,
+        "ci": [
+          0.903,
+          1.173
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at 180 days (secondary binary)",
+      "role": "secondary",
+      "a": {
+        "events": 236,
+        "total": 473,
+        "text": "236/473 (50%)",
+        "pct": 49.9
+      },
+      "b": {
+        "events": 225,
+        "total": 466,
+        "text": "225/466 (48%)",
+        "pct": 48.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.01,
+        "ci": [
+          0.87,
+          1.15
+        ],
+        "p": "0.92",
+        "text": "RR 1.01 0.87–1.15"
+      },
+      "note": "Binary mortality comparison at day 180",
+      "plot": {
+        "measure": "RR",
+        "value": 1.033,
+        "ci": [
+          0.907,
+          1.177
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Poor neurological outcome at 180 days (CPC 3–5)",
+      "role": "secondary",
+      "a": {
+        "events": 242,
+        "total": 469,
+        "text": "242/469 (52%)",
+        "pct": 51.6
+      },
+      "b": {
+        "events": 247,
+        "total": 464,
+        "text": "247/464 (53%)",
+        "pct": 53.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.98,
+        "ci": [
+          0.88,
+          1.1
+        ],
+        "p": "0.78",
+        "text": "RR 0.98 0.88–1.10"
+      },
+      "note": "Evaluated among patients with available 180-day CPC",
+      "plot": {
+        "measure": "RR",
+        "value": 0.969,
+        "ci": [
+          0.858,
+          1.095
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Poor neurological outcome at 180 days (mRS 4–6)",
+      "role": "secondary",
+      "a": {
+        "events": 239,
+        "total": 469,
+        "text": "239/469 (51%)",
+        "pct": 51.0
+      },
+      "b": {
+        "events": 247,
+        "total": 464,
+        "text": "247/464 (53%)",
+        "pct": 53.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.96,
+        "ci": [
+          0.85,
+          1.08
+        ],
+        "p": "0.48",
+        "text": "RR 0.96 0.85–1.08"
+      },
+      "note": "Evaluated among patients with available 180-day mRS",
+      "plot": {
+        "measure": "RR",
+        "value": 0.957,
+        "ci": [
+          0.846,
+          1.083
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any serious adverse event excluding death (days 1–7)",
+      "role": "safety",
+      "a": {
+        "events": 439,
+        "total": 472,
+        "text": "439/472 (93%)",
+        "pct": 93.0
+      },
+      "b": {
+        "events": 420,
+        "total": 466,
+        "text": "420/466 (90%)",
+        "pct": 90.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.086",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Collected in supplementary appendix during days 1–7",
+      "plot": {
+        "measure": "RR",
+        "value": 1.032,
+        "ci": [
+          0.993,
+          1.073
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hypokalaemia (serious adverse event; days 1–7)",
+      "role": "safety",
+      "a": {
+        "events": 86,
+        "total": 472,
+        "text": "86/472 (19%)",
+        "pct": 18.2
+      },
+      "b": {
+        "events": 58,
+        "total": 466,
+        "text": "58/466 (13%)",
+        "pct": 12.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.018",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Electrolyte disturbance related to deeper cooling",
+      "plot": {
+        "measure": "RR",
+        "value": 1.464,
+        "ci": [
+          1.076,
+          1.991
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "Landmark trial demonstrating that hypothermia at 33°C is not superior to 36°C when fever is actively controlled in both groups.",
+    "internal_validity": "Internal validity is moderate-to-strong given concealed randomisation, complete follow-up, and clear temperature separation, with main potential risk being unblinded care delivery.",
+    "external_validity": "External validity is good for comatose adult OHCA survivors in modern ICU settings, but limited for non-cardiac arrests, unwitnessed asystole, or resource-constrained environments.",
+    "strengths": [
+      "Large, international multicentre design across 36 ICUs with robust power.",
+      "Near-complete follow-up at 180 days for primary and secondary outcomes.",
+      "Active temperature control and fever prevention used in both arms, directly isolating target temperature.",
+      "Structured protocol for neuroprognostication and withdrawal of life-sustaining therapy to limit bias."
+    ],
+    "limitations": [
+      "Open-label design may influence clinical decision-making or co-interventions.",
+      "Enrolled up to 4 hours post-ROSC, leaving ultra-early or intra-arrest cooling unstudied.",
+      "CPC and mRS functional scales are relatively coarse outcome measures.",
+      "Increased rate of hypokalaemia and occasional early rewarming due to instability in the 33°C group."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "TTM2",
+        "relation": "Follow-up RCT in 2021 comparing 33°C hypothermia to targeted normothermia (fever prevention), confirming no survival benefit and higher arrhythmia rates with hypothermia.",
+        "id": "ttm2"
+      }
+    ],
+    "unresolved": [
+      "Does intra-arrest or ultra-early cooling initiated immediately at ROSC provide neuroprotection?",
+      "Are there specific patient subgroups or biological endotypes that derive benefit from 33°C cooling?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=939 analyzed",
+      "180-day mortality: 50% (33°C) vs 48% (36°C), HR 1.06",
+      "Poor neurological outcome: 52% vs 53%, RR 0.98",
+      "Hypokalaemia: 19% vs 13%, P=0.018"
+    ],
+    "takeaway": "Target 36°C with active fever control instead of 33°C hypothermia post-OHCA to avoid cooling side effects without sacrificing survival or neurological recovery."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Mild therapeutic hypothermia (32–34°C) became standard care following 2002 trials showing improved neurological outcomes compared to non-protocolised usual care where fever was common.\n\n**Gap.** Uncertainty existed whether clinical benefits stemmed from true hypothermia or simply avoidance of hyperthermia, given that deeper cooling causes electrolyte shifts, arrhythmias, coagulopathy, infection, and prolonged sedation.\n\n**Hypothesis.** In comatose adult survivors of OHCA of presumed cardiac cause, targeting 33°C improves survival and neurological outcomes compared with targeting 36°C when both groups receive active temperature control."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, international, multicentre (36 ICUs), parallel-group superiority trial with open-label temperature allocation and structured, blinded neuroprognostication.\n\n**Setting:** 36 ICUs across Europe and Australia; enrollment directly from ICU or Emergency Department.\n\n**Inclusion**\n- Adults aged ≥18 years\n- Out-of-hospital cardiac arrest of presumed cardiac cause\n- Sustained ROSC >20 minutes\n- Unconscious at screening (GCS < 8)\n\n**Exclusion**\n- Time from ROSC to screening >240 minutes\n- Unwitnessed arrest with initial asystole\n- Suspected intracranial haemorrhage or stroke\n- Initial body temperature <30°C\n\n**Intervention:** Active cooling to target 33°C using surface or intravascular devices with sedation/analgesia/anti-shivering. Maintained for 28 hours post-randomisation, rewarmed to 37°C at 0.5°C/hr, with ongoing fever prevention up to 72 hours post-ROSC.\n\n**Comparison:** Active temperature control to maintain 36°C (including warming if needed) using identical timeline: 28-hour maintenance, controlled rewarming to 37°C, and active fever prevention up to 72 hours post-ROSC.\n\n**Blinding:** Treating clinical team was unblinded to target temperature; outcome assessors and neuroprognostication assessors followed a strict protocol designed to minimise bias.\n\n**Sample size & power:** 900 patients required to detect a hazard ratio of 0.80 for 180-day death (33°C vs 36°C) with 90% power at a two-sided 5% significance level; 950 planned for attrition.\n\n**Primary outcome:** All-cause mortality through end of trial (180 days).\n\n**Secondary outcomes**\n- Poor neurological outcome at 180 days defined by Cerebral Performance Category (CPC 3–5)\n- Poor neurological outcome at 180 days defined by modified Rankin Scale (mRS 4–6)\n- Binary 180-day death\n- Serious adverse events (days 1–7)\n\n**Follow-up:** 180 days"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No difference in 180-day all-cause mortality between 33°C and 36°C targets (50% vs 48%; HR 1.06; P=0.51).\n- Poor neurological outcomes at 180 days were equivalent between groups by CPC (52% vs 53%) and mRS (51% vs 53%).\n- Hypokalaemia was significantly more frequent in the 33°C group (19% vs 13%; P=0.018).\n- No prespecified subgroup demonstrated treatment effect modification."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Time to ROSC ≤25 min | N/A | N/A | HR | 0.92 | 0.68–1.24 | 0.20 |\n| Time to ROSC >25 min | N/A | N/A | HR | 1.20 | 0.96–1.50 | 0.20 |\n| Shock at admission absent | N/A | N/A | HR | 1.03 | 0.83–1.28 | 0.17 |\n| Shock at admission present | N/A | N/A | HR | 1.35 | 0.90–2.03 | 0.17 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any non-fatal serious adverse event (days 1–7): 93% (33°C) vs 90% (36°C), P=0.086.\n- Hypokalaemia occurred significantly more frequently in the 33°C group (19% vs 13%; P=0.018).\n- Early rewarming in the 33°C group occurred for clinical instability: arrhythmia (n=6), severe circulatory instability (n=4), bleeding (n=2), uncontrolled lactate rise (n=2), and urgent CABG (n=1)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated assignment with concealed allocation stratified by site; baseline characteristics were well balanced.\n- **Blinding / performance bias:** Unblinded care team. Mortality is objective; potential bias in withdrawal of life-sustaining therapy was mitigated by structured neuroprognostication. Withdrawal within 10 days was similar (HR 1.11, 95% CI 0.88–1.40, P=0.38; median 5 days IQR 3–8 in both).\n- **Attrition / ITT vs per-protocol:** Screened 1431, randomised 950. Consent withdrawn in 1/476 (0.2%) in 33°C vs 3/474 (0.6%) in 36°C. Final modified ITT n=473 vs n=466. Per-protocol n=472 vs n=464. 180-day CPC/mRS complete for 469/473 and 464/466.\n- **Protocol adherence / crossover:** Crossovers rare (received wrong target 0 vs 1). Clear temperature separation achieved on Day 2 (36.0±1.5°C vs 37.2±0.7°C, P<0.001); fever prevented in both arms (hours >38°C median 0 vs 0, P=0.070; rebound >39°C 0 vs 0).\n- **Baseline balance:** Groups matched for witnessed arrest (93% vs 93%), bystander CPR (74% vs 75%), initial shockable rhythm (359/473 [76%] vs 348/466 [75%]), day 1 angiography (60% vs 61%), day 1 PCI (40% vs 39%), shock at admission (15% vs 14%), and STEMI (40% vs 42%). Median ICU LOS 8 vs 8 days; hospital LOS 11 vs 10 days.\n\n**Verdict:** Internal validity is moderate-to-strong given concealed randomisation, complete follow-up, and clear temperature separation, with main potential risk being unblinded care delivery."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled mostly witnessed OHCA with high rates of bystander CPR and shockable rhythms. Excluded unwitnessed asystolic arrests, non-cardiac causes, severe initial hypothermia (<30°C), or delayed screening (>240 min post-ROSC).\n- **Applicability / setting:** Highly generalisable to adult comatose OHCA survivors managed in well-resourced ICUs with protocolised temperature management and structured post-arrest care pathways.\n\n**Verdict:** External validity is good for comatose adult OHCA survivors in modern ICU settings, but limited for non-cardiac arrests, unwitnessed asystole, or resource-constrained environments."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, international multicentre design across 36 ICUs with robust power.\n- Near-complete follow-up at 180 days for primary and secondary outcomes.\n- Active temperature control and fever prevention used in both arms, directly isolating target temperature.\n- Structured protocol for neuroprognostication and withdrawal of life-sustaining therapy to limit bias.\n\n**Limitations**\n- Open-label design may influence clinical decision-making or co-interventions.\n- Enrolled up to 4 hours post-ROSC, leaving ultra-early or intra-arrest cooling unstudied.\n- CPC and mRS functional scales are relatively coarse outcome measures.\n- Increased rate of hypokalaemia and occasional early rewarming due to instability in the 33°C group."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In comatose survivors of out-of-hospital cardiac arrest of presumed cardiac cause, targeted temperature management at 33°C did not confer a survival or functional benefit compared to 36°C."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Misinterpretation as absence of temperature control:** TTM compared two active temperature management protocols (33°C vs 36°C with fever prevention in both), not hypothermia versus passive care.\n- **Timing of therapeutic window:** Inclusion allowed up to 240 minutes post-ROSC, raising questions whether immediate intra-arrest cooling might yield different results.\n- **Shift in trial evidence base:** Subsequent trials (TTM2) confirmed these findings, solidifying targeted normothermia and fever prevention as standard of care."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does intra-arrest or ultra-early cooling initiated immediately at ROSC provide neuroprotection?\n- Are there specific patient subgroups or biological endotypes that derive benefit from 33°C cooling?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

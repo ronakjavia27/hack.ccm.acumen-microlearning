@@ -1,0 +1,591 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "crash-3",
+  "acronym": "CRASH-3",
+  "title": "Tranexamic Acid vs Placebo in Adults with Acute TBI within 3 Hours of Injury",
+  "year": 2019,
+  "citation": {
+    "text": "The CRASH-3 trial collaborators. Effects of tranexamic acid on death, disability, vascular occlusive events and other morbidities in patients with acute traumatic brain injury (CRASH-3): a randomised, placebo-controlled trial. Lancet. 2019;394:1713–23.",
+    "journal": "The Lancet",
+    "first_author": "The CRASH-3 trial collaborators",
+    "doi": "10.1016/s0140-6736(19)32233-0",
+    "registration": "",
+    "funding": "UK National Institute for Health Research Health Technology Assessment programme; and others."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Traumatic Brain Injury — Haemostatic Therapy",
+    "tags": [
+      "tranexamic acid",
+      "TBI",
+      "intracranial hemorrhage",
+      "antifibrinolytic",
+      "head trauma"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Traumatic Brain Injury (TBI)"
+      ],
+      "condensed": [
+        "Haematology",
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "crash-3",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/CRASH-3",
+      "Haematology/CRASH-3"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Multicentre, double-blind, placebo-controlled randomised trial",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "pragmatic",
+      "placebo-controlled"
+    ],
+    "n": 12737,
+    "evidence_level": "High-quality RCT",
+    "setting": "175 hospitals across 29 countries; enrolment from emergency departments/acute hospital settings.",
+    "follow_up": "Outcomes assessed in hospital up to 28 days (or earlier discharge); disability recorded at discharge/day 28."
+  },
+  "pico": {
+    "population": "Adults with acute TBI within 3 hours of injury, GCS ≤12 or intracranial bleeding on CT, no major extracranial bleeding, where clinician is substantially uncertain about TXA.",
+    "intervention": "Tranexamic acid 1 g IV loading dose over 10 minutes followed by 1 g IV infusion over 8 hours.",
+    "comparison": "Matching placebo (same volume and infusion schedule).",
+    "outcome": "Primary: head injury-related death in hospital within 28 days among those treated within 3 hours."
+  },
+  "pico_question": "In adult patients with acute traumatic brain injury (TBI) (Population), does early administration of tranexamic acid (TXA) (Intervention) compared to placebo (Comparison) reduce the risk of head injury-related death at 28 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Tranexamic acid",
+      "detail": "Tranexamic acid 1 g IV loading dose over 10 minutes followed by 1 g IV infusion over 8 hours.",
+      "n": 4613
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebo (same volume and infusion schedule).",
+      "n": 4514
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "Early TXA within 3 hours of TBI modestly reduces head injury-related death, particularly in patients with mild-to-moderate injury and reactive pupils, without clear increase in vascular events.",
+    "bottom_line": "CRASH-3 supports early TXA (within 3h) in adult TBI, particularly in patients with mild-to-moderate injury and reactive pupils, to reduce head injury-related death without major safety concerns.",
+    "applies_to": "Adult blunt TBI patients with GCS ≤12 or intracranial bleeding on CT, who can receive IV TXA within 3h of injury, without significant extracranial bleeding.",
+    "does_not_mean": [
+      "TXA is not proven to improve functional disability; should not replace standard neurocritical care or be used in severe moribund TBI."
+    ],
+    "caveats": [
+      "Time-critical: benefit plausibly within 3h; systems must minimise delay.",
+      "Dose: 1g bolus over 10min, then 1g infusion over 8h.",
+      "Seizure risk may be slightly increased; monitor.",
+      "Exclude patients with known contraindications or where TXA clearly indicated/contraindicated per clinician judgement."
+    ],
+    "takeaway": "For adults with TBI within 3h, give TXA 1g IV bolus + 1g infusion; it modestly reduces head injury-related death, especially if GCS 9-15 and pupils reactive, without clear excess vascular events.",
+    "authors_conclusion": "Early TXA should be considered for eligible adult TBI patients, especially those with mild-to-moderate injury and reactive pupils, to reduce head injury-related death; no clear excess vascular occlusive events, but seizure risk remains uncertain."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: head injury-related death within 28 days (treated within 3h, ITT)",
+      "role": "primary",
+      "a": {
+        "events": 855,
+        "total": 4613,
+        "text": "855/4613 (18.5%)",
+        "pct": 18.5
+      },
+      "b": {
+        "events": 892,
+        "total": 4514,
+        "text": "892/4514 (19.8%)",
+        "pct": 19.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.94,
+        "ci": [
+          0.86,
+          1.02
+        ],
+        "p": "Not reported",
+        "text": "RR 0.94 0.86–1.02"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.938,
+        "ci": [
+          0.862,
+          1.021
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Sensitivity: head injury-related death (treated within 3h, excluding GCS 3 and bilateral unreactive pupils)",
+      "role": "secondary",
+      "a": {
+        "events": 485,
+        "total": 3880,
+        "text": "485/3880 (12.5%)",
+        "pct": 12.5
+      },
+      "b": {
+        "events": 525,
+        "total": 3757,
+        "text": "525/3757 (14.0%)",
+        "pct": 14.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.89,
+        "ci": [
+          0.8,
+          1.0
+        ],
+        "p": "Not reported",
+        "text": "RR 0.89 0.80–1.00"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.895,
+        "ci": [
+          0.797,
+          1.004
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Subgroup: mild-to-moderate injury (GCS 9–15, within 3h)",
+      "role": "secondary",
+      "a": {
+        "events": 166,
+        "total": 2846,
+        "text": "166/2846 (5.8%)",
+        "pct": 5.8
+      },
+      "b": {
+        "events": 207,
+        "total": 2769,
+        "text": "207/2769 (7.5%)",
+        "pct": 7.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.78,
+        "ci": [
+          0.64,
+          0.95
+        ],
+        "p": "Interaction p = 0.030",
+        "text": "RR 0.78 0.64–0.95"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.78,
+        "ci": [
+          0.64,
+          0.95
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Subgroup: severe injury (GCS 3–8, within 3h)",
+      "role": "secondary",
+      "a": {
+        "events": 689,
+        "total": 1739,
+        "text": "689/1739 (39.6%)",
+        "pct": 39.6
+      },
+      "b": {
+        "events": 685,
+        "total": 1710,
+        "text": "685/1710 (40.1%)",
+        "pct": 40.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.99,
+        "ci": [
+          0.91,
+          1.07
+        ],
+        "p": "Not reported",
+        "text": "RR 0.99 0.91–1.07"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.989,
+        "ci": [
+          0.911,
+          1.074
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Subgroup: both pupils reactive (within 3h)",
+      "role": "secondary",
+      "a": {
+        "events": 440,
+        "total": 3820,
+        "text": "440/3820 (11.5%)",
+        "pct": 11.5
+      },
+      "b": {
+        "events": 493,
+        "total": 3728,
+        "text": "493/3728 (13.2%)",
+        "pct": 13.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.87,
+        "ci": [
+          0.77,
+          0.98
+        ],
+        "p": "Interaction p = 0.032",
+        "text": "RR 0.87 0.77–0.98"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.871,
+        "ci": [
+          0.772,
+          0.982
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Subgroup: any non-reactive pupil (within 3h)",
+      "role": "secondary",
+      "a": {
+        "events": 415,
+        "total": 793,
+        "text": "415/793 (52.3%)",
+        "pct": 52.3
+      },
+      "b": {
+        "events": 399,
+        "total": 786,
+        "text": "399/786 (50.8%)",
+        "pct": 50.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.94,
+          1.13
+        ],
+        "p": "Not reported",
+        "text": "RR 1.03 0.94–1.13"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.031,
+        "ci": [
+          0.937,
+          1.134
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Head injury-related death within 24h (treated within 3h)",
+      "role": "secondary",
+      "a": {
+        "text": "Not reported"
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.81,
+        "ci": [
+          0.69,
+          0.95
+        ],
+        "p": "Not reported",
+        "text": "RR 0.81 0.69–0.95"
+      },
+      "note": "Early effect on bleeding-related deaths",
+      "plot": {
+        "measure": "RR",
+        "value": 0.81,
+        "ci": [
+          0.69,
+          0.95
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "All vascular occlusive events (treated within 3h)",
+      "role": "secondary",
+      "a": {
+        "events": 69,
+        "total": 4613,
+        "text": "69/4613 (1.5%)",
+        "pct": 1.5
+      },
+      "b": {
+        "events": 60,
+        "total": 4514,
+        "text": "60/4514 (1.3%)",
+        "pct": 1.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.13,
+        "ci": [
+          0.8,
+          1.59
+        ],
+        "p": "Not reported",
+        "text": "RR 1.13 0.80–1.59"
+      },
+      "note": "High-specificity ascertainment (imaging/post-mortem)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.125,
+        "ci": [
+          0.798,
+          1.587
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Seizure (treated within 3h)",
+      "role": "secondary",
+      "a": {
+        "events": 130,
+        "total": 4613,
+        "text": "130/4613 (2.8%)",
+        "pct": 2.8
+      },
+      "b": {
+        "events": 105,
+        "total": 4514,
+        "text": "105/4514 (2.3%)",
+        "pct": 2.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.21,
+        "ci": [
+          0.94,
+          1.56
+        ],
+        "p": "Not reported",
+        "text": "RR 1.21 0.94–1.56"
+      },
+      "note": "All-patient: 206/6359 (3.2%) vs 186/6280 (3.0%); RR 1.09 (0.90–1.33)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.212,
+        "ci": [
+          0.94,
+          1.562
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Disability: unable to wash or dress (within 3h)",
+      "role": "secondary",
+      "a": {
+        "events": 580,
+        "total": 4613,
+        "text": "580/4613 (12.6%)",
+        "pct": 12.6
+      },
+      "b": {
+        "events": 583,
+        "total": 4514,
+        "text": "583/4514 (12.9%)",
+        "pct": 12.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.97,
+        "ci": [
+          0.87,
+          1.08
+        ],
+        "p": "Not reported",
+        "text": "RR 0.97 0.87–1.08"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.974,
+        "ci": [
+          0.874,
+          1.084
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "DRS score among survivors (within 3h)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 4.99 (SD 7.04); n=2758"
+      },
+      "b": {
+        "text": "Mean 5.03 (SD 7.16); n=2748"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": "MD"
+      },
+      "note": "Continuous disability measure; no between-group estimate",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "CRASH-3 is a large, well-conducted trial suggesting early TXA modestly reduces head injury-related death, especially in milder TBI, with acceptable safety. Confidence is somewhat limited by mid-trial amendments and outcome ascertainment, but overall moderate-to-strong internal validity and good generalisability.",
+    "internal_validity": "Overall, internal validity is moderate-to-strong: randomisation and masking were robust, adherence high, missing data minimal, but confidence is tempered by mid-trial protocol/endpoint modification and reliance on clinician-assigned cause of death.",
+    "external_validity": "External validity is good for adult blunt TBI patients who can receive IV TXA rapidly within 3h and without major extracranial bleeding.",
+    "strengths": [
+      "Very large, international, pragmatic randomised trial with double-blind placebo control.",
+      "High protocol adherence to TXA dosing regimen, strong separation between study arms.",
+      "Low missing data for primary outcome; prespecified sensitivity analysis to mitigate dilution by non-salvageable patients.",
+      "Clinically implementable intervention with a clear biologically plausible time-sensitive mechanism."
+    ],
+    "limitations": [
+      "Protocol amendment restricted enrolment time window (8h to 3h) and modified primary analysis during the trial, increasing interpretive complexity.",
+      "Primary endpoint relied on clinician classification of cause of death; non-differential misclassification could attenuate observed effects.",
+      "Disability outcomes assessed at discharge/28 days, potentially too early to capture long-term recovery.",
+      "Thromboembolic event capture used high-specificity criteria (imaging/post-mortem), which may underestimate total events but is less likely to bias relative comparisons."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CRASH-2",
+        "relation": "Demonstrated TXA reduces bleeding deaths in trauma with major extracranial haemorrhage, establishing safety and efficacy in polytrauma; CRASH-3 extends evidence to isolated TBI.",
+        "id": "crash-2"
+      }
+    ],
+    "unresolved": [
+      "Optimal TXA dosing regimen (single bolus vs continued infusion, higher doses)?",
+      "Efficacy and safety in severe TBI with fixed pupils?",
+      "Long-term functional and cognitive outcomes beyond 28 days?",
+      "Role of prehospital TXA administration?",
+      "Effect in pediatric and penetrating TBI?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=12,737 randomised; 9,202 treated within 3h",
+      "Primary outcome: 18.5% vs 19.8% (RR 0.94, 95% CI 0.86–1.02)",
+      "Sensitivity (excluding moribund): 12.5% vs 14.0% (RR 0.89, 0.80–1.00)",
+      "Mild-to-moderate GCS: RR 0.78 (0.64–0.95); reactive pupils: RR 0.87 (0.77–0.98)",
+      "24h death: RR 0.81 (0.69–0.95)"
+    ],
+    "takeaway": "For adults with TBI within 3h, give TXA 1g IV bolus + 1g infusion; it modestly reduces head injury-related death, especially if GCS 9-15 and pupils reactive, without clear excess vascular events."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Progressive intracranial haemorrhage after TBI is common and associated with raised ICP, herniation, death, and disability. Haemorrhage expansion occurs mainly in the first hours, providing a time-critical window for haemostatic intervention. TXA is an antifibrinolytic with proven efficacy in surgical bleeding and in reducing bleeding deaths in trauma with major extracranial haemorrhage (CRASH-2). Prior to CRASH-3, two small RCTs in TBI showed a possible mortality reduction (RR 0.63; 95% CI 0.40–0.99).\n\n**Gap.** Lack of high-quality evidence on efficacy and safety of TXA specifically in isolated TBI, especially regarding disability outcomes and risk of vascular occlusive events.\n\n**Hypothesis.** Early TXA reduces head injury-related death and disability in adults with acute TBI, with greatest benefit when given within 3 hours and in patients with less severe injury."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, international, multicentre, randomised, placebo-controlled, double-blind superiority trial.\n\n**Setting:** 175 hospitals across 29 countries; enrolment from emergency departments/acute hospital settings.\n\n**Inclusion**\n- Adults with TBI within 3 hours of injury (amended from 8h)\n- GCS ≤12 OR any intracranial bleeding on CT\n- Clinician substantially uncertain about TXA appropriateness\n- No major extracranial bleeding\n\n**Exclusion**\n- Significant extracranial bleeding\n- TXA given before randomisation\n- Contraindication to TXA\n- Clinician not substantially uncertain (TXA clearly indicated or contraindicated)\n\n**Intervention:** TXA 1 g IV loading dose over 10 min, then 1 g IV infusion over 8 h.\n\n**Comparison:** Matching placebo (same volume and infusion schedule).\n\n**Blinding:** Double-blind; identical treatment packs numbered, allocation by selecting a pack from a box; patients, clinicians, outcome assessors masked.\n\n**Sample size & power:** Planned 10,000 to provide 90% power (two-sided alpha 1%) to detect 15% relative mortality reduction (20% to 17%). After protocol change to treat-within-3h, target increased to 13,000 to ensure ~10,000 treated within 3 h. Final: 12,737 randomised, 9,202 treated within 3 h.\n\n**Primary outcome:** Head injury-related death in hospital within 28 days among patients treated within 3 hours of injury (amended primary analysis population).\n\n**Secondary outcomes**\n- All-cause mortality\n- Head injury-related death within 24h\n- Vascular occlusive events (composite of MI, stroke, PE, DVT)\n- Seizure\n- Disability at discharge/28 days: inability to wash or dress, and Disability Rating Scale (DRS) score among survivors\n\n**Follow-up:** Outcomes assessed in hospital up to 28 days (or earlier discharge); disability recorded at discharge/day 28."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- In the prespecified within-3h population, TXA showed a modest reduction in head injury-related death (RR 0.94; 95% CI 0.86–1.02), with larger effect after excluding moribund patients (RR 0.89; 0.80–1.00).\n- Benefit signals were concentrated in patients with milder injury severity proxies (GCS 9–15; both pupils reactive), suggesting TXA prevents expansion of salvageable intracranial haemorrhage.\n- Major safety outcomes showed no clear excess vascular occlusive events; seizure estimates compatible with no effect and modest harm.\n- The effect on head injury-related death within 24h (RR 0.81, 95% CI 0.69–0.95) supports a timely mechanism on early bleeding-related deaths."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Time to treatment ≤1h | Not reported | Not reported | RR | 0.96 | 0.79–1.17 | Not reported |\n| Time to treatment >1–3h | Not reported | Not reported | RR | 0.93 | 0.85–1.02 | Not reported |\n| Time to treatment >3h | Not reported | Not reported | RR | 0.94 | 0.81–1.09 | Not reported |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Vascular occlusive events: 69/4613 (1.5%) TXA vs 60/4514 (1.3%) placebo; RR 1.13, 95% CI 0.80–1.59.\n- Seizure: 130/4613 (2.8%) TXA vs 105/4514 (2.3%) placebo; RR 1.21, 95% CI 0.94–1.56; all-patient RR 1.09 (0.90–1.33).\n- No other major safety signals reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Concealed, identical packs, allocation by selection from a box; baseline characteristics well balanced.\n- **Blinding / performance bias:** Double-blind; only 13 patients unblinded (6 TXA, 7 placebo), unlikely to bias mortality outcomes.\n- **Attrition / ITT vs per-protocol:** Minimal missing data (0.8% in each group for primary outcome); ITT analysis.\n- **Protocol adherence / crossover:** High adherence: loading dose given to 98.6% TXA vs 98.7% placebo; maintenance dose 93.4% vs 92.9%.\n- **Baseline balance:** Balanced age (mean 41.7 vs 41.9), sex (81.1% male both), and GCS/pupil reactivity categories.\n- **Outcome assessment:** Clinician-assigned cause of death, masked but inherently subjective; non-differential misclassification may attenuate observed effects.\n- **Protocol changes:** Mid-trial amendment reduced time window from 8h to 3h and focused primary analysis on within-3h population; conducted blind to outcome data but complicates interpretation.\n\n**Verdict:** Overall, internal validity is moderate-to-strong: randomisation and masking were robust, adherence high, missing data minimal, but confidence is tempered by mid-trial protocol/endpoint modification and reliance on clinician-assigned cause of death."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad international adult TBI population (29 countries, mean age ~42, 80% male); includes wide severity range.\n- **Applicability / setting:** Simple IV intervention feasible in ED/prehospital settings; benefit time-dependent (<3h). Excludes major extracranial bleeding, so polytrauma with haemorrhagic shock requires caution (better informed by CRASH-2).\n- **Excluded groups:** Children, penetrating TBI, delayed presentation >3h, and patients where TXA clearly indicated/contraindicated were excluded.\n\n**Verdict:** External validity is good for adult blunt TBI patients who can receive IV TXA rapidly within 3h and without major extracranial bleeding."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Very large, international, pragmatic randomised trial with double-blind placebo control.\n- High protocol adherence to TXA dosing regimen, strong separation between study arms.\n- Low missing data for primary outcome; prespecified sensitivity analysis to mitigate dilution by non-salvageable patients.\n- Clinically implementable intervention with a clear biologically plausible time-sensitive mechanism.\n\n**Limitations**\n- Protocol amendment restricted enrolment time window (8h to 3h) and modified primary analysis during the trial, increasing interpretive complexity.\n- Primary endpoint relied on clinician classification of cause of death; non-differential misclassification could attenuate observed effects.\n- Disability outcomes assessed at discharge/28 days, potentially too early to capture long-term recovery.\n- Thromboembolic event capture used high-specificity criteria (imaging/post-mortem), which may underestimate total events but is less likely to bias relative comparisons."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Early TXA should be considered for eligible adult TBI patients, especially those with mild-to-moderate injury and reactive pupils, to reduce head injury-related death; no clear excess vascular occlusive events, but seizure risk remains uncertain."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Endpoint selection and timing:** Lancet Comment: 28-day head injury-related mortality biases toward null; early bleeding-related endpoints and optimal dosing remain uncertain. VTE under-ascertainment possible.\n- **Subgroup inference and statistical thresholds:** Correspondence cautioned against over-interpreting mild-to-moderate subgroup, citing heterogeneity in severe TBI, instability of early GCS/pupils, and need for stringent interaction thresholds.\n- **Time-to-treatment confounding:** Earlier-treated patients may be more severely injured, confounding 'earlier is better' analyses; supports need for adjusted models.\n- **Cause-specific vs all-cause mortality:** Concerns about misclassification with cause-specific outcome; investigators argued blind allocation biases misclassification toward null, not creating spurious benefit.\n- **Trialists' reply:** Investigators explained that misclassification would bias towards null, defended interaction testing, and addressed time-to-treatment confounding.\n- **Subsequent evidence overview:** Post-CRASH-3 evidence generally supportive of early TXA for selected TBI; greatest plausibility in mild-to-moderate injury; uncertainty persists in severe injury, delayed treatment, and prehospital delivery."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal TXA dosing regimen (single bolus vs continued infusion, higher doses)?\n- Efficacy and safety in severe TBI with fixed pupils?\n- Long-term functional and cognitive outcomes beyond 28 days?\n- Role of prehospital TXA administration?\n- Effect in pediatric and penetrating TBI?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.n",
+        "condensed": 12737,
+        "esbicm": 10000
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "sup-icu",
+  "acronym": "SUP-ICU",
+  "title": "Pantoprazole vs Placebo for Stress Ulcer Prophylaxis",
+  "year": 2018,
+  "citation": {
+    "text": "Krag M, Marker S, Perner A, Wetterslev J, Wise MP, Schefold JC, et al. Pantoprazole in Patients at Risk for Gastrointestinal Bleeding in the ICU. N Engl J Med. 2018;379:2199-2208.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Mette Krag, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa1714919",
+    "registration": "",
+    "funding": "The Danish Council for Independent Research and others."
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Gastrointestinal Bleeding",
+    "tags": [
+      "pantoprazole",
+      "stress ulcer prophylaxis",
+      "GI bleeding",
+      "proton pump inhibitor",
+      "ICU",
+      "critical illness"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Nutrition, GI & Glycemic Control",
+        "Nutrition & GI Prophylaxis"
+      ],
+      "condensed": [
+        "Gastrointestinal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "sup-icu",
+    "esbicm_aliases": [
+      "prevent"
+    ],
+    "condensed": [
+      "Gastrointestinal/SUP-ICU"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, superiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 3350,
+    "evidence_level": "High-quality RCT",
+    "setting": "33 adult ICUs in Denmark, Finland, Netherlands, Norway, Switzerland, and the United Kingdom; enrolled January 2016 to October 2017.",
+    "follow_up": "90 days for primary outcome; in-ICU outcomes collected up to day 90."
+  },
+  "pico": {
+    "population": "Adults acutely admitted to the ICU with ≥1 risk factor for GI bleeding (shock, coagulopathy, RRT, anticoagulants, mechanical ventilation >24 h, hepatic failure).",
+    "intervention": "Intravenous pantoprazole 40 mg once daily until ICU discharge, death, or day 90.",
+    "comparison": "Matching intravenous placebo once daily, with open-label acid suppression only if clinically indicated.",
+    "outcome": "90-day all-cause mortality (primary); clinically important GI bleeding; composite of clinically important events; infectious adverse events; days alive without life support."
+  },
+  "pico_question": "In adult ICU patients at risk for clinically important gastrointestinal bleeding (Population), does prophylactic pantoprazole (Intervention) compared to placebo (Comparison) reduce 90- day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Pantoprazole",
+      "detail": "Intravenous pantoprazole 40 mg once daily until ICU discharge, death, or day 90.",
+      "n": 1642
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching intravenous placebo once daily, with open-label acid suppression only if clinically indicated.",
+      "n": 1640
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "Pantoprazole 40 mg IV daily reduced clinically important GI bleeding but did not reduce 90-day mortality in ICU patients at risk.",
+    "bottom_line": "Pantoprazole is effective for preventing clinically important GI bleeding in ICU patients at risk, but does not reduce mortality. Prophylaxis should be targeted to those with highest bleeding risk and discontinued when risk factors resolve.",
+    "applies_to": "Adult ICU patients with risk factors for GI bleeding who are not already on acid suppression.",
+    "does_not_mean": [
+      "Absence of mortality benefit does not mean bleeding prevention is unimportant, but the absolute benefit is modest and must be weighed against potential harms."
+    ],
+    "caveats": [
+      "Initiate only in patients meeting risk criteria",
+      "Discontinue prophylaxis when bleeding risk factors resolve (e.g., weaning from ventilation, resolution of shock)",
+      "Monitor for possible infectious complications in prolonged use (although not shown in this trial)"
+    ],
+    "takeaway": "Pantoprazole cuts clinically important GI bleeding by 42% (relative) but has no effect on 90-day survival; use it selectively, not universally.",
+    "authors_conclusion": "Pantoprazole reduced clinically important upper gastrointestinal bleeding but did not improve 90-day survival; routine prophylaxis for all ICU patients is not supported."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality at day 90",
+      "role": "primary",
+      "a": {
+        "events": 510,
+        "total": 1642,
+        "text": "510/1642 (31.1%)",
+        "pct": 31.1
+      },
+      "b": {
+        "events": 499,
+        "total": 1640,
+        "text": "499/1640 (30.4%)",
+        "pct": 30.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.02,
+        "ci": [
+          0.91,
+          1.13
+        ],
+        "p": "0.76",
+        "text": "RR 1.02 0.91–1.13"
+      },
+      "note": "Modified ITT; 7 withdrew consent for data use, 9 lost to follow-up for this outcome.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.021,
+        "ci": [
+          0.921,
+          1.131
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Clinically important gastrointestinal bleeding (day 90)",
+      "role": "safety",
+      "a": {
+        "events": 41,
+        "total": 1644,
+        "text": "41/1644 (2.5%)",
+        "pct": 2.5
+      },
+      "b": {
+        "events": 69,
+        "total": 1647,
+        "text": "69/1647 (4.2%)",
+        "pct": 4.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.58,
+        "ci": [
+          0.4,
+          0.86
+        ],
+        "p": "not reported",
+        "text": "RR 0.58 0.40–0.86"
+      },
+      "note": "Secondary outcome without multiplicity adjustment.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.595,
+        "ci": [
+          0.407,
+          0.871
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Composite of clinically important events (GI bleeding, pneumonia, C. difficile, acute myocardial ischaemia)",
+      "role": "safety",
+      "a": {
+        "events": 360,
+        "total": 1644,
+        "text": "360/1644 (21.9%)",
+        "pct": 21.9
+      },
+      "b": {
+        "events": 372,
+        "total": 1647,
+        "text": "372/1647 (22.6%)",
+        "pct": 22.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.97,
+        "ci": [
+          0.83,
+          1.12
+        ],
+        "p": "not reported",
+        "text": "RR 0.97 0.83–1.12"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.97,
+        "ci": [
+          0.853,
+          1.102
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "One or more infectious adverse events",
+      "role": "safety",
+      "a": {
+        "events": 276,
+        "total": 1644,
+        "text": "276/1644 (16.8%)",
+        "pct": 16.8
+      },
+      "b": {
+        "events": 279,
+        "total": 1647,
+        "text": "279/1647 (16.9%)",
+        "pct": 16.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.99,
+        "ci": [
+          0.84,
+          1.16
+        ],
+        "p": "not reported",
+        "text": "RR 0.99 0.84–1.16"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.991,
+        "ci": [
+          0.852,
+          1.153
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days alive without life support at day 90 (median % of days)",
+      "role": "secondary",
+      "a": {
+        "text": "92 (IQR 60–97)"
+      },
+      "b": {
+        "text": "92 (IQR 65–97)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": "not reported"
+      },
+      "note": "Median percentage, no between-group testing reported; metric may be insensitive to small bleeding-prevention benefits.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "This large, well-blinded RCT demonstrated a reduction in clinically important GI bleeding without improving 90-day mortality or the net benefit composite, supporting a targeted approach rather than universal prophylaxis.",
+    "internal_validity": "Strong overall: rigorous concealment and blinding, objective primary outcome, and high follow-up completeness support internal validity; the main threats are the modified ITT exclusions (mis-randomisation before first dose) and non-trivial early discontinuation, which modestly reduce confidence in very small effect estimates.",
+    "external_validity": "Good external validity for general mixed ICUs initiating prophylaxis in high-risk admissions; limited for patients already on chronic acid suppression or for settings with markedly different baseline bleeding or infection burdens.",
+    "strengths": [
+      "Large sample size (3350 randomised)",
+      "Multicentre, international ICU setting (33 ICUs, 6 countries)",
+      "Placebo-controlled, double-blind design",
+      "Clinically meaningful bleeding definition requiring objective consequences",
+      "Patient-centred primary outcome (90-day mortality)",
+      "Prespecified interim monitoring with O’Brien–Fleming boundaries",
+      "Adjudication of key clinical events by blinded committee"
+    ],
+    "limitations": [
+      "Modified ITT due to post-randomisation exclusions before first dose (52 patients)",
+      "Moderate early discontinuation of assigned regimen (~17–19%)",
+      "Secondary outcomes not adjusted for multiplicity",
+      "Median drug exposure short (4 days), potentially limiting impact on later ICU/hospital events",
+      "Applicability limited to patients not already receiving acid suppression at ICU admission"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "PEPTIC",
+        "relation": "Cluster-crossover trial comparing PPI- vs H2RA-based prophylaxis; did not demonstrate a clear mortality advantage of one strategy, consistent with SUP-ICU’s null mortality result.",
+        "id": "peptic"
+      },
+      {
+        "name": "REVISE",
+        "relation": "Large placebo-controlled RCT of pantoprazole in invasively ventilated patients; showed fewer clinically important upper GI bleeds (1.9% vs 3.5%) and no reduction in 90-day mortality (HR 0.91; 95% CI 0.77–1.08), directly reinforcing the SUP-ICU findings.",
+        "id": "revise-2024"
+      }
+    ],
+    "unresolved": [
+      "Which subgroups derive the most net benefit from prophylaxis?",
+      "How to balance bleeding reduction against rare but serious harms (e.g., C. difficile, ischaemia) in individual patients?",
+      "Optimal duration of prophylaxis once risk factors resolve?",
+      "Whether a risk-stratified, biomarker-guided approach can further reduce unnecessary exposure."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=3350 randomised",
+      "90-day mortality: 31.1% vs 30.4% (RR 1.02; 95% CI 0.91–1.13; P=0.76)",
+      "Clinically important GI bleeding: 2.5% vs 4.2% (RR 0.58; 95% CI 0.40–0.86)",
+      "Absolute reduction in bleeding: 1.7 percentage points"
+    ],
+    "takeaway": "Pantoprazole cuts clinically important GI bleeding by 42% (relative) but has no effect on 90-day survival; use it selectively, not universally."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Stress-related mucosal disease and upper GI bleeding were historically frequent in critical illness. Modern ICU care (early enteral feeding, lung-protective ventilation, improved haemodynamic support) reduced bleeding incidence, shifting the risk–benefit balance for routine prophylaxis. Acid-suppressive prophylaxis (H2RAs/PPIs) remained common despite uncertainty about patient-important benefits (especially mortality) and plausible harms (e.g., infection through loss of gastric decontamination).\n\n**Gap.** Whether prophylactic pantoprazole reduces mortality or clinically important bleeding in contemporary ICU patients at risk of GI bleeding.\n\n**Hypothesis.** Pantoprazole would reduce 90-day all-cause mortality compared with placebo."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, multicentre, parallel-group, randomised, placebo-controlled, double-blind trial conducted in 33 adult ICUs across six European countries.\n\n**Setting:** 33 adult ICUs in Denmark, Finland, Netherlands, Norway, Switzerland, and the United Kingdom; enrolled January 2016 to October 2017.\n\n**Inclusion**\n- Adults (≥18 years) acutely admitted to ICU\n- ≥1 predefined risk factor for GI bleeding (e.g., shock/vasopressor requirement, coagulopathy, renal-replacement therapy, anticoagulant treatment, invasive mechanical ventilation expected >24 hours, acute or chronic hepatic failure)\n\n**Exclusion**\n- Existing/ongoing GI bleeding at ICU admission\n- Clinical indication for acid suppression\n- Current PPI/H2RA use at ICU admission (or inability to discontinue)\n- Prior randomisation\n- Pregnancy\n- Inability to receive trial intervention per protocol constraints\n\n**Intervention:** Intravenous pantoprazole 40 mg once daily, initiated after randomisation, continued until ICU discharge, death, or day 90.\n\n**Comparison:** Matching intravenous placebo once daily, same initiation and discontinuation rules; open-label acid suppression permitted only if clinically indicated.\n\n**Blinding:** Double-blind (patients, clinicians, investigators, statisticians); identical drug and placebo; independent blinded adjudication committee for key clinical events.\n\n**Sample size & power:** 3350 patients to detect a 20% relative risk reduction in 90-day mortality (from 25% to 20%) with 90% power at α=0.05.\n\n**Primary outcome:** All-cause mortality at day 90.\n\n**Secondary outcomes**\n- Clinically important gastrointestinal bleeding (day 90)\n- Composite of clinically important events (GI bleeding, pneumonia, C. difficile infection, acute myocardial ischaemia)\n- One or more infectious adverse events\n- Days alive without life support at day 90\n\n**Follow-up:** 90 days for primary outcome; in-ICU outcomes collected up to day 90."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Mortality at 90 days was nearly identical (31.1% vs 30.4%; RR 1.02; 95% CI 0.91–1.13; P=0.76).\n- Clinically important GI bleeding was reduced (2.5% vs 4.2%; RR 0.58; 95% CI 0.40–0.86).\n- Composite of clinically important events showed no difference (21.9% vs 22.6%; RR 0.97; 95% CI 0.83–1.12).\n- No difference in infectious adverse events (16.8% vs 16.9%; RR 0.99; 95% CI 0.84–1.16)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No increase in C. difficile infection or acute myocardial ischaemia (components of the composite, not separately reported).\n- Infectious adverse events occurred in 16.8% vs 16.9% (RR 0.99; 95% CI 0.84–1.16).\n- Pneumonia rates not significantly different (part of composite).\n- No other safety signals identified."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central computer-generated sequence stratified by site and haematological malignancy; variable block sizes; concealment maintained via indistinguishable pantoprazole and placebo.\n- **Blinding / performance bias:** Double-blind with identical drug and placebo; independent adjudication committee blinded to allocation; primary outcome objective (mortality), bleeding outcome required overt bleeding plus consequence and was adjudicated blinded.\n- **Attrition / ITT vs per-protocol:** 52 excluded post-randomisation (mis-randomised before first dose, 23 vs 29); 7 withdrew consent, 9 lost to follow-up; primary analysis modified ITT (excluding mis-randomised but including others). Early discontinuation of assigned regimen in 274/1645 (16.7%) vs 319/1653 (19.4%).\n- **Protocol adherence / crossover:** Major protocol violations: 46/1645 (2.8%) vs 43/1653 (2.6%); concurrent open-label acid suppression while on trial drug: 17/1645 (1.0%) vs 17/1653 (1.0%); median trial drug exposure 4 days (IQR 2–7) in both groups.\n- **Baseline balance:** Groups comparable; median SAPS II 49 (IQR 38–62) vs 48 (IQR 37–60); median SOFA 8 (IQR 5–10) vs 8 (IQR 5–10); small imbalance in chronic lung disease (20.7% vs 17.0%) unlikely to bias primary outcome.\n\n**Verdict:** Strong overall: rigorous concealment and blinding, objective primary outcome, and high follow-up completeness support internal validity; the main threats are the modified ITT exclusions (mis-randomisation before first dose) and non-trivial early discontinuation, which modestly reduce confidence in very small effect estimates."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad, pragmatic inclusion of acutely admitted adult ICU patients with common bleeding-risk features and high illness severity (median SAPS II 49) supports applicability to general mixed ICUs in high-income settings.\n- **Applicability / setting:** Excluded patients already on or requiring acid suppression and those with active GI bleeding; results apply to initiation of prophylaxis in acid-suppression–naïve patients. Six European countries; differences in transfusion, endoscopy, and infection surveillance may influence absolute event rates elsewhere.\n\n**Verdict:** Good external validity for general mixed ICUs initiating prophylaxis in high-risk admissions; limited for patients already on chronic acid suppression or for settings with markedly different baseline bleeding or infection burdens."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large sample size (3350 randomised)\n- Multicentre, international ICU setting (33 ICUs, 6 countries)\n- Placebo-controlled, double-blind design\n- Clinically meaningful bleeding definition requiring objective consequences\n- Patient-centred primary outcome (90-day mortality)\n- Prespecified interim monitoring with O’Brien–Fleming boundaries\n- Adjudication of key clinical events by blinded committee\n\n**Limitations**\n- Modified ITT due to post-randomisation exclusions before first dose (52 patients)\n- Moderate early discontinuation of assigned regimen (~17–19%)\n- Secondary outcomes not adjusted for multiplicity\n- Median drug exposure short (4 days), potentially limiting impact on later ICU/hospital events\n- Applicability limited to patients not already receiving acid suppression at ICU admission"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Pantoprazole reduced clinically important upper gastrointestinal bleeding but did not improve 90-day survival; routine prophylaxis for all ICU patients is not supported."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Modified ITT and post-randomisation exclusions:** Excluding mis-randomised patients before first dose strengthens ‘received treatment’ interpretability but weakens strict randomisation-based inference; because exclusions occurred after allocation, this remains a key methodological point.\n- **Low absolute bleeding risk and clinical value judgement:** Absolute reduction in clinically important bleeding of 1.7 percentage points (2.5% vs 4.2%) may be considered small; whether this is ‘worth’ prophylaxis depends on patient values, competing risks, and local harms.\n- **Multiplicity and subgroup signals:** Secondary outcomes reported without multiplicity adjustment; borderline SAPS II interaction in the primary report should be treated as hypothesis-generating, not practice-changing.\n- **Follow-up trial evidence:** PEPTIC trial (cluster-crossover, PPI vs H2RA) found no mortality difference, supporting the view that any survival effect is small. REVISE (placebo-controlled, mechanically ventilated patients) confirmed reduced GI bleeding (1.9% vs 3.5%) and mortality HR 0.91 (95% CI 0.77–1.08), reinforcing the bleeding benefit, mortality-neutral pattern.\n- **Evidence synthesis:** A 2024 NEJM Evidence meta-analysis concluded that PPIs reduce clinically important upper GI bleeding with little or no effect on mortality; remaining uncertainty centres on rare harms and optimal targeting.\n- **Guideline incorporation:** 2024 SCCM/ASHP guideline emphasises restricting prophylaxis to adults at increased bleeding risk and discontinuing prophylaxis when risk factors resolve, explicitly incorporating contemporary placebo-controlled evidence."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Which subgroups derive the most net benefit from prophylaxis?\n- How to balance bleeding reduction against rare but serious harms (e.g., C. difficile, ischaemia) in individual patients?\n- Optimal duration of prophylaxis once risk factors resolve?\n- Whether a risk-stratified, biomarker-guided approach can further reduce unnecessary exposure."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "tich-2",
+  "acronym": "TICH-2",
+  "title": "Tranexamic acid for hyperacute primary IntraCerebral Haemorrhage (TICH-2): an international randomised, placebo-controlled, phase 3 superiority trial",
+  "year": 2018,
+  "citation": {
+    "text": "Sprigg N, Flaherty K, Appleton JP, et al; for the TICH-2 Investigators. Tranexamic acid for hyperacute primary IntraCerebral Haemorrhage (TICH-2): an international randomised, placebo-controlled, phase 3 superiority trial. Lancet. 2018;391(10135):2107-2115. doi:10.1016/S0140-6736(18)31033-X.",
+    "journal": "The Lancet",
+    "first_author": "Nikola Sprigg, Ph.D., F.R.C.P.",
+    "doi": "",
+    "registration": "",
+    "funding": "UK National Institute for Health Research."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Ischemic & Hemorrhagic Stroke",
+    "tags": [
+      "Intracerebral Hemorrhage (ICH)",
+      "Stroke",
+      "Tranexamic Acid",
+      "Antifibrinolytic",
+      "Hematoma"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Ischemic & Hemorrhagic Stroke"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "tich-2",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 2325,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with acute spontaneous intracerebral hemorrhage (ICH)",
+    "intervention": "early administration of tranexamic acid",
+    "comparison": "placebo",
+    "outcome": "functional outcome at 90 days"
+  },
+  "pico_question": "In adult patients with acute spontaneous intracerebral hemorrhage (ICH) (Population), does early administration of tranexamic acid (Intervention) compared to placebo (Comparison) improve functional outcome at 90 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Tranexamic acid",
+      "detail": "early administration of tranexamic acid",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In patients with intracerebral haemorrhage, tranexamic acid was not associated with a significant reduction in the risk of death or dependency at 90 days, but it was associated with a reduction in early mortality and fewer serious adverse events.",
+    "bottom_line": "The TICH-2 trial was a landmark study that clarified the role of tranexamic acid in ICH. Despite failing to improve long-term functional outcome, it confirmed the drug's safety and its ability to reduce hematoma expansion and early mortality. This has led to its consideration in guidelines as a potential early treatment, although it is not a definitive standard of care due to the neutral primary outcome. - Specific Recommendations:",
+    "applies_to": "For adult patients with acute, spontaneous intracerebral hemorrhage presenting within 8 hours of onset.",
+    "does_not_mean": [
+      "This trial does not mean TXA is ineffective. The lack of functional benefit despite reduced hematoma growth suggests that the initial brain injury from the hemorrhage itself is the dominant driver of long-term outcome."
+    ],
+    "caveats": [
+      "The benefit is likely time-dependent, so if used, it should be administered as early as possible."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"Tranexamic acid did not significantly improve functional outcome at 90 days in patients with intracerebral haemorrhage, despite a reduction in early deaths and serious adverse events. Thrombo-embolic events were not increased.\""
+  },
+  "outcomes": [
+    {
+      "name": "Functional status (mRS shift) at day 90",
+      "role": "primary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.88,
+        "ci": [
+          0.76,
+          1.03
+        ],
+        "p": "0.11",
+        "text": "Adjusted OR 0.88 (0.76–1.03)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "OR",
+        "value": 0.88,
+        "ci": [
+          0.76,
+          1.03
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** This was a large, international, multicenter, randomized, double-blind, placebo-controlled trial, representing the highest level of evidence.",
+      "**Generalizability:** The pragmatic design and inclusion of a large number of diverse hospitals worldwide increase the applicability of the findings.",
+      "**Patient-Centered Outcomes:** The primary outcome of 90-day functional status (mRS) is the standard, patient-centered endpoint for stroke trials."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** No major limitations to internal validity.",
+      "**External Validity (Generalizability):** The trial included patients up to 8 hours from onset; the effect might be different in patients treated more rapidly.",
+      "**Other:** The primary outcome was neutral, despite a positive effect on the surrogate outcome of hematoma expansion."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Hematoma expansion occurs in about one-third of patients with ICH and is a major predictor of poor outcome. Tranexamic acid (TXA) is an antifibrinolytic agent that reduces bleeding and has been shown to improve outcomes in trauma (CRASH-2 trial).\n- **Knowledge Gap:** It was unknown if the hemostatic benefit of TXA would translate to improved functional outcomes in patients with spontaneous ICH. Smaller pilot studies had suggested it was safe and could reduce hematoma growth, but a large, definitive trial was needed.\n- **Proposed Hypothesis:** The authors hypothesized that tranexamic acid would improve functional outcome at 90 days in patients with ICH."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, international, randomized, double-blind, placebo-controlled, phase 3 trial.\n- **Setting:** 124 hospitals in 12 countries.\n- **Trial Period:** Enrollment from March 2013 to September 2017.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) with spontaneous ICH, able to start treatment within 8 hours of symptom onset.\n  - **Exclusion Criteria:** ICH secondary to trauma, aneurysm, or AVM; pre-existing disability (mRS >4); or clear indication or contraindication to TXA.\n- **Intervention:** Tranexamic acid, administered as a 1 g intravenous bolus over 10 minutes, followed by a 1 g infusion over 8 hours.\n- **Control:** Matching placebo (0.9% saline) administered in the same manner.\n- **Management Common to Both Groups:** All patients received standard of care for ICH, including blood pressure management, according to local guidelines.\n- **Power and Sample Size:** The trial was powered to detect a 6% absolute difference in the primary outcome, requiring 2000 patients.\n- Outcomes:\n  - **Primary Outcome:** Functional status at 90 days, assessed by the modified Rankin Scale (mRS) and analyzed as an ordinal shift across the scale.\n  - **Secondary Outcomes:** Included 90-day mortality, hematoma expansion at 24 hours, and safety outcomes (e.g., thromboembolic events)."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 2325 patients were randomized (1161 to tranexamic acid, 1164 to placebo). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** There was no significant difference in the primary outcome of functional status (ordinal mRS) at 90 days between the tranexamic acid and placebo groups.\n- **Secondary Outcomes:** Tranexamic acid was associated with a significant reduction in hematoma expansion at 24 hours and a significant reduction in death by day 7. However, there was no significant difference in 90-day mortality.\n- **Adverse Events:** The rates of thromboembolic events and other serious adverse events were similar between the two groups, confirming the safety of TXA in this population."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcome was analyzed using an ordinal logistic regression model.\n- **Primary Outcome Analysis:** The distribution of mRS scores at 90 days was compared between the two groups.\n- **Key Statistic(s) Reported:** Adjusted common Odds Ratio (aOR) for a better outcome on the mRS: 1.03 (95% CI, 0.88 to 1.20; P=0.73).\n- Interpretation of Key Statistic(s):\n  - **Odds Ratio (OR):** § Formula: An ordinal OR represents the odds of a patient in the intervention group having a better outcome score compared to a patient in the control group. § Calculation: The paper reports the adjusted OR as 1.03. § Clinical Meaning: An aOR of 1.03 means there was a 3% higher odds of a better functional outcome with tranexamic acid, a difference that is not statistically significant.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The reported 95% CI was 0.88 to 1.20. § Clinical Meaning: This confidence interval is centered around the line of no effect (1.0) and is relatively narrow, indicating that any true effect of TXA on functional outcome is likely to be small. Since it crosses 1.0, the result is not statistically significant.\n  - **P-value:** § Calculation: The reported p-value was 0.73. § Clinical Meaning: The p-value of 0.73 is far above the 0.05 threshold, confirming that the observed result is very likely due to chance. A result is conventionally considered statistically significant if the p-value is less than 0.05.\n- **Clinical Impact Measures:** Not applicable for the primary outcome as no benefit was shown.\n- **Subgroup Analyses:** No significant benefit was found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** This was a large, international, multicenter, randomized, double-blind, placebo-controlled trial, representing the highest level of evidence.\n- **Generalizability:** The pragmatic design and inclusion of a large number of diverse hospitals worldwide increase the applicability of the findings.\n- **Patient-Centered Outcomes:** The primary outcome of 90-day functional status (mRS) is the standard, patient-centered endpoint for stroke trials."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** No major limitations to internal validity.\n- **External Validity (Generalizability):** The trial included patients up to 8 hours from onset; the effect might be different in patients treated more rapidly.\n- **Other:** The primary outcome was neutral, despite a positive effect on the surrogate outcome of hematoma expansion."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"Tranexamic acid did not significantly improve functional outcome at 90 days in patients with intracerebral haemorrhage, despite a reduction in early deaths and serious adverse events. Thrombo-embolic events were not increased.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** The TICH-2 trial was a landmark study that clarified the role of tranexamic acid in ICH. Despite failing to improve long-term functional outcome, it confirmed the drug's safety and its ability to reduce hematoma expansion and early mortality. This has led to its consideration in guidelines as a potential early treatment, although it is not a definitive standard of care due to the neutral primary outcome.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with acute, spontaneous intracerebral hemorrhage presenting within 8 hours of onset.\n  - **Actionable Intervention:** Administration of tranexamic acid can be considered, particularly if given very early, as it is safe and reduces early death.\n  - **Expected Benefit:** No proven benefit on 90-day functional outcome, but a reduction in hematoma growth and early mortality.\n- **What This Trial Does NOT Mean:** This trial does not mean TXA is ineffective. The lack of functional benefit despite reduced hematoma growth suggests that the initial brain injury from the hemorrhage itself is the dominant driver of long-term outcome.\n- **Implementation Caveats:** The benefit is likely time-dependent, so if used, it should be administered as early as possible."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** This trial was a direct follow-up to smaller pilot studies and was designed to be the definitive trial on TXA in ICH, mirroring the success of the CRASH-2 trial (2010) in trauma.\n- **Influence on Subsequent Research:** The neutral finding has spurred further research. The subsequent STOP-AUST trial (2020), a smaller study focusing on ultra-early (within 4.5 hours) administration, also found a reduction in hematoma expansion but no improvement in functional outcome."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** Does ultra-early administration (<3-4 hours) of TXA lead to an improvement in functional outcome? Are there specific subgroups of ICH patients who might benefit?\n- **Future Directions:** Research is ongoing to determine if there is a therapeutic window for TXA that is earlier than the 8 hours studied in TICH-2, and to combine hemostatic therapy with other neuroprotective strategies."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was highly relevant, testing a widely available, inexpensive, and potentially life-saving drug for a devastating form of stroke.\n- **Methods:** The study's design was of the highest quality: a large, international, multicenter, double-blind, placebo-controlled phase 3 RCT.\n- **Results:** This is a classic example of a trial where a positive effect on a key surrogate outcome (hematoma expansion) and an early clinical outcome (7-day mortality) did not translate into a benefit for the primary long-term functional outcome. The safety findings were also critically important.\n- **Conclusions and Applicability:** The authors' conclusion is a precise and fair summary of the data. The trial is highly applicable and informs clinical practice by demonstrating the safety of TXA but tempering expectations about its ability to improve long-term disability. It supports its use as a reasonable, safe, but not definitively proven, early intervention."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  }
+}

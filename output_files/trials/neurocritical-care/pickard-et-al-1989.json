@@ -1,0 +1,411 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "pickard-et-al-1989",
+  "acronym": "British Aneurysm Nimodipine Trial",
+  "title": "Effect of nimodipine on cerebral infarction and outcome after subarachnoid haemorrhage: British aneurysm nimodipine trial",
+  "year": 1989,
+  "citation": {
+    "text": "Pickard JD, Murray GD, Illingworth R, Shaw MDM, Teasdale GM, Foy PM, et al. Effect of oral nimodipine on cerebral infarction and outcome after subarachnoid haemorrhage: British aneurysm nimodipine trial. BMJ. 1989 Mar 11;298(6674):636-42.",
+    "journal": "BMJ",
+    "first_author": "J. D. Pickard, on behalf of the trial group",
+    "doi": "10.1136/bmj.298.6674.636",
+    "registration": "",
+    "funding": "Bayer UK."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Subarachnoid Hemorrhage",
+    "tags": [
+      "nimodipine",
+      "calcium channel blocker",
+      "subarachnoid hemorrhage",
+      "delayed cerebral ischemia",
+      "cerebral infarction"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Traumatic Brain Injury (TBI)"
+      ],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "pickard-et-al-1989",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/British_Aneurysm_Nimodipine_Trial"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 554,
+    "evidence_level": "High-quality RCT",
+    "setting": "4 UK neurosurgical centres (London, Southampton, Liverpool, Glasgow); enrolled patients admitted within 96 h of SAH",
+    "follow_up": "At least 3 months after trial entry (Glasgow Outcome Scale), including postal/telephone follow‑up if patients moved away."
+  },
+  "pico": {
+    "population": "Adult patients with aneurysmal SAH admitted within 96 hours of symptom onset, confirmed by LP or CT, not comatose in the preceding week",
+    "intervention": "Oral nimodipine 60 mg every 4 hours (via mouth or NG tube) for 21 days in survivors",
+    "comparison": "Matching placebo tablets on the same schedule",
+    "outcome": "Cerebral infarction (primary) and functional outcome at ≥3 months (death, vegetative state, severe disability)"
+  },
+  "pico_question": "In adult patients with subarachnoid hemorrhage from a ruptured aneurysm (Population), does treatment with oral nimodipine (Intervention) compared to placebo (Comparison) reduce the incidence of cerebral infarction and poor outcome at 3 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Nimodipine",
+      "detail": "Oral nimodipine 60 mg every 4 hours (via mouth or NG tube) for 21 days in survivors",
+      "n": 278
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebo tablets on the same schedule",
+      "n": 276
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Oral nimodipine 60 mg every 4 h for 21 days reduced cerebral infarction and poor functional outcome at 3 months after aneurysmal SAH.",
+    "bottom_line": "Routine oral nimodipine is standard of care to reduce cerebral infarction and improve functional recovery after aneurysmal SAH.",
+    "applies_to": "Adult patients with aneurysmal SAH presenting within 96 hours, without major contraindications (e.g., recent myocardial infarction, decompensated organ failure) and able to receive enteral dosing.",
+    "does_not_mean": [
+      "Nimodipine does not eliminate all poor outcomes; mortality reduction is not statistically robust; benefit may not be solely by preventing large‑vessel vasospasm."
+    ],
+    "caveats": [
+      "Enteral dosing via NG tube if needed; monitor for hypotension (rarely dose‑limiting)",
+      "Continue for 21 days or until discharge/ambulation",
+      "Benefit demonstrated in pre‑endovascular coiling era, but modern guidelines still recommend"
+    ],
+    "takeaway": "Start oral nimodipine 60 mg every 4 hours within 96 hours of aneurysmal SAH to reduce cerebral infarction and poor functional outcome.",
+    "authors_conclusion": "Oral nimodipine 60 mg every 4 hours for 21 days, started within 96 hours of SAH, reduces cerebral infarction and poor functional outcome, supporting routine early administration in eligible patients."
+  },
+  "outcomes": [
+    {
+      "name": "Cerebral infarction (all)",
+      "role": "primary",
+      "a": {
+        "events": 61,
+        "total": 278,
+        "text": "61/278 (22%)",
+        "pct": 21.9
+      },
+      "b": {
+        "events": 92,
+        "total": 276,
+        "text": "92/276 (33%)",
+        "pct": 33.3
+      },
+      "effect": {
+        "measure": "Relative reduction",
+        "value": 34.0,
+        "ci": [
+          13.0,
+          50.0
+        ],
+        "p": "0.003",
+        "text": "Relative reduction 34% 13 to 50%"
+      },
+      "note": "Primary outcome; confirmed radiologically/pathologically",
+      "plot": {
+        "measure": "RR",
+        "value": 0.658,
+        "ci": [
+          0.499,
+          0.869
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Poor outcome (death, vegetative state, severe disability) at ≥3 months",
+      "role": "secondary",
+      "a": {
+        "events": 55,
+        "total": 278,
+        "text": "55/278 (20%)",
+        "pct": 19.8
+      },
+      "b": {
+        "events": 91,
+        "total": 276,
+        "text": "91/276 (33%)",
+        "pct": 33.0
+      },
+      "effect": {
+        "measure": "Relative reduction",
+        "value": 40.0,
+        "ci": [
+          20.0,
+          55.0
+        ],
+        "p": "0.0001",
+        "text": "Relative reduction 40% 20 to 55%"
+      },
+      "note": "Glasgow Outcome Scale dichotomised as poor vs not poor",
+      "plot": {
+        "measure": "RR",
+        "value": 0.6,
+        "ci": [
+          0.449,
+          0.802
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Rebleed",
+      "role": "safety",
+      "a": {
+        "events": 25,
+        "total": 278,
+        "text": "25/278 (9%)",
+        "pct": 9.0
+      },
+      "b": {
+        "events": 38,
+        "total": 276,
+        "text": "38/276 (14%)",
+        "pct": 13.8
+      },
+      "effect": {
+        "measure": "Relative reduction",
+        "value": 35.0,
+        "ci": [
+          -5.0,
+          59.0
+        ],
+        "p": "0.077",
+        "text": "Relative reduction 35% -5 to 59%"
+      },
+      "note": "Not statistically significant",
+      "plot": {
+        "measure": "RR",
+        "value": 0.653,
+        "ci": [
+          0.406,
+          1.052
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at ≥3 months",
+      "role": "secondary",
+      "a": {
+        "events": 43,
+        "total": 278,
+        "text": "43/278 (15.5%)",
+        "pct": 15.5
+      },
+      "b": {
+        "events": 60,
+        "total": 276,
+        "text": "60/276 (21.7%)",
+        "pct": 21.7
+      },
+      "effect": {
+        "measure": "Relative reduction",
+        "value": 29.0,
+        "ci": [
+          -1.0,
+          50.0
+        ],
+        "p": "~0.06",
+        "text": "Relative reduction 29% -1 to 50%"
+      },
+      "note": "Observed significance level 6%",
+      "plot": {
+        "measure": "RR",
+        "value": 0.712,
+        "ci": [
+          0.499,
+          1.014
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe disability at ≥3 months",
+      "role": "secondary",
+      "a": {
+        "events": 11,
+        "total": 278,
+        "text": "11/278 (4.0%)",
+        "pct": 4.0
+      },
+      "b": {
+        "events": 29,
+        "total": 276,
+        "text": "29/276 (10.5%)",
+        "pct": 10.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Reduction in severe disability numerically prominent; effect size not formally reported",
+      "plot": {
+        "measure": "RR",
+        "value": 0.377,
+        "ci": [
+          0.192,
+          0.739
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Adverse reactions attributed to trial drug",
+      "role": "safety",
+      "a": {
+        "events": 14,
+        "total": 278,
+        "text": "14/278 (5.0%)",
+        "pct": 5.0
+      },
+      "b": {
+        "events": 10,
+        "total": 276,
+        "text": "10/276 (3.6%)",
+        "pct": 3.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "27 reactions in 24 patients (17 nimodipine, 10 placebo)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.39,
+        "ci": [
+          0.628,
+          3.076
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "This large multicentre RCT demonstrated that oral nimodipine significantly reduces cerebral infarction and poor functional outcome after SAH, with moderate to strong internal validity despite high drug discontinuation; findings remain applicable to current practice and are guideline‑recommended.",
+    "internal_validity": "Moderate to strong: randomisation, double‑blinding, and independent outcome assessment strengthen internal validity; the main threats are high early discontinuation and background care heterogeneity typical of pragmatic multicentre trials from that era.",
+    "external_validity": "Good for typical adult aneurysmal SAH care in well‑resourced systems; less certain for very elderly, severely co‑morbid, or haemodynamically fragile patients, and in settings where intensive monitoring cannot support frequent dosing.",
+    "strengths": [
+      "Large, multicentre, randomised, double‑blind, placebo‑controlled design with clinically meaningful endpoints",
+      "Primary outcome incorporated objective infarction ascertainment (CT / necropsy when appropriate)",
+      "3‑month functional outcome assessed independently of early clinical team, supporting credible measurement",
+      "Recruitment met/exceeded prespecified sample size target (554 vs 540 minimum)"
+    ],
+    "limitations": [
+      "Substantial early discontinuation of study drug (130 patients), reducing treatment separation and complicating dose‑response inference",
+      "Background management (including timing of aneurysm surgery and supportive strategies) was not protocolised and reflects 1980s practice, limiting comparability to contemporary pathways",
+      "Small fixed‑block randomisation may carry theoretical risk of allocation predictability if concealment breached",
+      "Mechanism of benefit cannot be confidently inferred (infarction reduction does not specify whether via vasospasm modification, neuroprotection, or other pathways)"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Does nimodipine primarily work by neuroprotection or microvascular mechanisms?",
+      "Is there a benefit of intravenous over enteral nimodipine in patients with impaired gut absorption?",
+      "Does the treatment effect persist with modern early aneurysm securing and contemporary neurocritical care?",
+      "Can the ideal duration of therapy be shortened without loss of benefit?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=554",
+      "Cerebral infarction: 22% vs 33% (relative reduction 34%, NNT ≈ 9)",
+      "Poor functional outcome: 20% vs 33% (relative reduction 40%, NNT ≈ 7.7)",
+      "Mortality: 15.5% vs 21.7% (relative reduction 29%, not significant)"
+    ],
+    "takeaway": "Start oral nimodipine 60 mg every 4 hours within 96 hours of aneurysmal SAH to reduce cerebral infarction and poor functional outcome."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Delayed neurological deterioration after aneurysmal SAH was a major driver of death and severe disability, commonly associated with cerebral ischaemia and infarction. Nimodipine (a dihydropyridine calcium antagonist) was hypothesised to reduce ischaemic events via vascular and/or neuroprotective mechanisms.\n\n**Gap.** Definitive multicentre evidence with clinically meaningful endpoints was limited; oral administration offered simplicity but required confirmation of benefit and safety in routine neurosurgical practice.\n\n**Hypothesis.** Early oral nimodipine, compared with placebo, reduces cerebral infarction and improves 3‑month neurological outcome after SAH."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double‑blind, placebo‑controlled trial\n\n**Setting:** 4 UK neurosurgical centres (London, Southampton, Liverpool, Glasgow); enrolled patients admitted within 96 h of SAH\n\n**Inclusion**\n- Patients admitted within 96 hours of onset of symptoms and signs of SAH\n- Diagnosis confirmed by lumbar puncture and/or computed tomography\n- Patient consent or (if unconscious) next‑of‑kin consent\n\n**Exclusion**\n- Pregnancy\n- Major renal/hepatic/pulmonary disease\n- Cardiac decompensation\n- Myocardial infarction within previous 6 months\n- Age <18 years\n- Coma in the week preceding the most recent SAH\n- Refusal of consent\n\n**Intervention:** Oral nimodipine 60 mg every 4 hours (two 30 mg tablets), for 21 days in survivors. Administration by mouth or via nasogastric tube if unable to swallow. Dose modification for hypotension permitted by protocol but not usually necessary.\n\n**Comparison:** Matching placebo tablets on the same schedule (every 4 hours for 21 days in survivors) with identical appearance and packaging.\n\n**Blinding:** Double‑blind (patients, clinicians, outcome assessors); identical tablets; four code breaks reported.\n\n**Sample size & power:** Minimum 540 patients required to detect a 50% reduction in cerebral infarction from 15% to 7.5% with 80% power at 5% significance; 554 randomised.\n\n**Primary outcome:** Cerebral infarction (all) confirmed radiologically and/or pathologically\n\n**Secondary outcomes**\n- Poor functional outcome (death, vegetative state, or severe disability) at ≥3 months on Glasgow Outcome Scale\n- Rebleed\n- Death\n- Severe disability\n- Adverse reactions\n\n**Follow-up:** At least 3 months after trial entry (Glasgow Outcome Scale), including postal/telephone follow‑up if patients moved away."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Cerebral infarction reduced from 33% (92/276) to 22% (61/278): relative reduction 34% (95% CI 13‑50, P=0.003)\n- Poor functional outcome reduced from 33% (91/276) to 20% (55/278): relative reduction 40% (95% CI 20‑55, P=0.0001)\n- Mortality numerically lower (43/278 vs 60/276; P≈0.06) but not robustly significant\n- Rebleed rate lower (9% vs 14%) but not statistically significant (P=0.077)\n- High early discontinuation of study drug (130 patients) likely diluted treatment effects"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Adverse reactions attributed to trial drug: 17 in nimodipine group (including rash, headache, hypotension) vs 10 in placebo\n- Early discontinuation in 130 patients (70 nimodipine, 60 placebo); common reasons: surgery, hypotension (6), cardiac complications (7), hepatic/biliary (4), GI symptoms (4)\n- Nimodipine well tolerated; hypotension rarely dose‑limiting despite a pharmacodynamic signal (systolic BP fell by mean 7.1 mmHg, diastolic 3.6 mmHg, pulse rose from 76 to 85 bpm)\n- Four blinded code breaks reported"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centre‑specific randomisation lists, balanced in blocks of four; sequentially numbered identical tablets. Adequate concealment, but small fixed blocks may present predictability risk if sequences compromised.\n- **Blinding / performance bias:** Double‑blind with identical tablets. 3‑month outcome assessed by a doctor not involved in early management (or postal/telephone enquiry), supporting independence of outcome assessment.\n- **Attrition / ITT vs per-protocol:** One withdrawal after 4 days of placebo; otherwise no post‑entry exclusions. Intention‑to‑treat framework reported.\n- **Protocol adherence / crossover:** Early discontinuation in 130 patients (70 nimodipine, 60 placebo), often at time of surgery or due to complications; this would dilute measured treatment effects.\n- **Baseline balance:** Groups broadly similar: e.g., clinical grade II: 168/278 vs 159/276; cisternal blood >2 mm on initial CT: 177/278 vs 168/276; time to operation 10.8 vs 11.3 days.\n\n**Verdict:** Moderate to strong: randomisation, double‑blinding, and independent outcome assessment strengthen internal validity; the main threats are high early discontinuation and background care heterogeneity typical of pragmatic multicentre trials from that era."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults presenting within 96 h, broad clinical grades (I–V) but predominance II–III; excluded patients with major organ failure or recent MI, limiting applicability to multi‑morbid cohorts.\n- **Applicability / setting:** Aneurysm‑securing strategies and ICU care have evolved (endovascular coiling, earlier intervention, modern protocols), but delayed cerebral ischaemia remains common and the tested nimodipine regimen is still feasible in high‑resource settings.\n\n**Verdict:** Good for typical adult aneurysmal SAH care in well‑resourced systems; less certain for very elderly, severely co‑morbid, or haemodynamically fragile patients, and in settings where intensive monitoring cannot support frequent dosing."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre, randomised, double‑blind, placebo‑controlled design with clinically meaningful endpoints\n- Primary outcome incorporated objective infarction ascertainment (CT / necropsy when appropriate)\n- 3‑month functional outcome assessed independently of early clinical team, supporting credible measurement\n- Recruitment met/exceeded prespecified sample size target (554 vs 540 minimum)\n\n**Limitations**\n- Substantial early discontinuation of study drug (130 patients), reducing treatment separation and complicating dose‑response inference\n- Background management (including timing of aneurysm surgery and supportive strategies) was not protocolised and reflects 1980s practice, limiting comparability to contemporary pathways\n- Small fixed‑block randomisation may carry theoretical risk of allocation predictability if concealment breached\n- Mechanism of benefit cannot be confidently inferred (infarction reduction does not specify whether via vasospasm modification, neuroprotection, or other pathways)"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Oral nimodipine 60 mg every 4 hours for 21 days, started within 96 hours of SAH, reduces cerebral infarction and poor functional outcome, supporting routine early administration in eligible patients."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Mechanism of benefit:** Nimodipine improves clinical outcome, but this improvement does not map cleanly onto reductions in angiographic vasospasm, implying neuroprotective and microvascular effects beyond large‑artery spasm.\n- **Route of administration and haemodynamic trade‑offs:** Enteral dosing is guideline‑preferred because IV nimodipine can cause hypotension. Network meta‑analyses show no clear superiority of one route, reinforcing pragmatic concerns about haemodynamic tolerance.\n- **Care‑era generalisability:** The trial occurred in an era of later aneurysm surgery and different ICU standards, yet major modern guidelines still embed nimodipine as standard therapy, suggesting perceived biological generalisability.\n- **Rebleeding signal:** Rebleeding was numerically lower (9% vs 14%) but not statistically significant, and later evidence has not positioned nimodipine as an anti‑rebleeding strategy; its role is centred on ischaemic injury and outcomes."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does nimodipine primarily work by neuroprotection or microvascular mechanisms?\n- Is there a benefit of intravenous over enteral nimodipine in patients with impaired gut absorption?\n- Does the treatment effect persist with modern early aneurysm securing and contemporary neurocritical care?\n- Can the ideal duration of therapy be shortened without loss of benefit?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "verdict.result",
+        "condensed": "Positive",
+        "esbicm": "Neutral"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "balance",
+  "acronym": "BALANCE",
+  "title": "Antibiotic Treatment for 7 versus 14 Days in Patients with Bloodstream Infections",
+  "year": 2025,
+  "citation": {
+    "text": "The BALANCE Investigators; for the Canadian Critical Care Trials Group, the Association of Medical Microbiology and Infectious Disease Canada Clinical Research Network, the Australian and New Zealand Intensive Care Society Clinical Trials Group, and the Australasian Society for Infectious Diseases Clinical Research Network. Antibiotic treatment for 7 versus 14 days in patients with bloodstream infections. N Engl J Med 2025;392:1065-1078.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2404991",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Adjunctive Therapies",
+    "tags": [
+      "bloodstream infection",
+      "bacteremia",
+      "antibiotic duration",
+      "antimicrobial stewardship",
+      "non-inferiority"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Sepsis/BALANCE",
+      "Sepsis/TRISS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Pragmatic, randomised, international, multicentre, parallel-group, non-inferiority RCT",
+    "features": [
+      "multicentre",
+      "pragmatic",
+      "non-inferiority"
+    ],
+    "n": 3608,
+    "evidence_level": "High-quality RCT",
+    "setting": "74 hospitals in 7 countries (Canada, Australia, New Zealand, Saudi Arabia, Israel, Switzerland, United States) across ICU and hospital ward settings.",
+    "follow_up": "90 days for primary mortality outcome; selected secondary and safety outcomes assessed through day 28 and hospital stay."
+  },
+  "pico": {
+    "population": "3,608 hospitalized adults with bacterial bloodstream infection (including ICU patients, excluding S. aureus, fungal BSI, severe immunosuppression, and complex focal infections).",
+    "intervention": "7-day systemic antibiotic strategy.",
+    "comparison": "14-day systemic antibiotic strategy.",
+    "outcome": "90-day all-cause mortality (non-inferiority margin 4 percentage points)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "7-day antibiotics",
+      "detail": "7-day systemic antibiotic strategy.",
+      "n": 1802
+    },
+    {
+      "id": "b",
+      "label": "14-day antibiotics",
+      "detail": "14-day systemic antibiotic strategy.",
+      "n": 1779
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In hospitalized adults with bacterial bloodstream infection, a 7-day antibiotic course was non-inferior to 14 days for 90-day all-cause mortality.",
+    "bottom_line": "Adopt 7 days of antibiotics as the default treatment duration for hospitalized and ICU adults with bacterial bloodstream infections who demonstrate clinical recovery and source control.",
+    "applies_to": "Hospitalized adults and ICU patients with bacterial BSI (Gram-negative, non-S. aureus Gram-positive, or polymicrobial) originating from common sources like urinary, intra-abdominal, or respiratory tracks.",
+    "does_not_mean": [
+      "Does not apply to S. aureus or fungal BSIs, neutropenic/transplant patients, endocarditis, osteomyelitis, or un-drained abscesses."
+    ],
+    "caveats": [
+      "Ensure adequate source control is achieved prior to stopping therapy at day 7.",
+      "Verify that patient does not have S. aureus, Candida, or high-risk focal infection syndromes.",
+      "Reassess clinical trajectory if patient remains febrile or unstable on day 7."
+    ],
+    "takeaway": "A 7-day antibiotic strategy is non-inferior to 14 days for bacterial bloodstream infections in ICU and ward patients with controlled infection sources.",
+    "authors_conclusion": "In hospitalized adults with bacterial bloodstream infection, a 7-day antibiotic strategy was non-inferior to a 14-day strategy regarding 90-day all-cause mortality, while significantly reducing overall antibiotic exposure."
+  },
+  "outcomes": [
+    {
+      "name": "Death from any cause by day 90",
+      "role": "primary",
+      "a": {
+        "events": 261,
+        "total": 1802,
+        "text": "261/1802 (14.5%)",
+        "pct": 14.5
+      },
+      "b": {
+        "events": 286,
+        "total": 1779,
+        "text": "286/1779 (16.1%)",
+        "pct": 16.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.6,
+        "ci": [
+          -4.0,
+          0.8
+        ],
+        "p": "",
+        "text": "RD -1.6 -4.0 to 0.8"
+      },
+      "note": "Non-inferiority met (upper 95.7% CI 0.8 < 4 percentage-point margin)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.901,
+        "ci": [
+          0.772,
+          1.051
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death from any cause by day 90 (per-protocol)",
+      "role": "secondary",
+      "a": {
+        "events": 212,
+        "total": 1536,
+        "text": "212/1536 (13.8%)",
+        "pct": 13.8
+      },
+      "b": {
+        "events": 250,
+        "total": 1602,
+        "text": "250/1602 (15.6%)",
+        "pct": 15.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.0,
+        "ci": [
+          -4.5,
+          0.6
+        ],
+        "p": "",
+        "text": "RD -2.0 -4.5 to 0.6"
+      },
+      "note": "Adherence-defined population (7±2 vs 14±2 days)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.884,
+        "ci": [
+          0.747,
+          1.047
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death from any cause by day 90 (modified ITT)",
+      "role": "secondary",
+      "a": {
+        "events": 247,
+        "total": 1788,
+        "text": "247/1788 (13.8%)",
+        "pct": 13.8
+      },
+      "b": {
+        "events": 269,
+        "total": 1764,
+        "text": "269/1764 (15.2%)",
+        "pct": 15.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.4,
+        "ci": [
+          -3.9,
+          0.7
+        ],
+        "p": "",
+        "text": "RD -1.4 -3.9 to 0.7"
+      },
+      "note": "Excluded patients dying before day 7 of adequate treatment",
+      "plot": {
+        "measure": "RR",
+        "value": 0.906,
+        "ci": [
+          0.772,
+          1.063
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death in hospital",
+      "role": "secondary",
+      "a": {
+        "events": 168,
+        "total": 1814,
+        "text": "168/1814 (9.3%)",
+        "pct": 9.3
+      },
+      "b": {
+        "events": 184,
+        "total": 1794,
+        "text": "184/1794 (10.3%)",
+        "pct": 10.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.0,
+        "ci": [
+          -2.9,
+          0.9
+        ],
+        "p": "",
+        "text": "RD -1.0 -2.9 to 0.9"
+      },
+      "note": "Objective in-hospital endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 0.903,
+        "ci": [
+          0.74,
+          1.101
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death in ICU",
+      "role": "secondary",
+      "a": {
+        "events": 91,
+        "total": 1014,
+        "text": "91/1014 (9.0%)",
+        "pct": 9.0
+      },
+      "b": {
+        "events": 97,
+        "total": 1008,
+        "text": "97/1008 (9.6%)",
+        "pct": 9.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.6,
+        "ci": [
+          -3.2,
+          1.9
+        ],
+        "p": "",
+        "text": "RD -0.6 -3.2 to 1.9"
+      },
+      "note": "Denominator reflects ICU-exposed subgroup",
+      "plot": {
+        "measure": "RR",
+        "value": 0.933,
+        "ci": [
+          0.71,
+          1.225
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Relapse of bacteremia",
+      "role": "secondary",
+      "a": {
+        "events": 47,
+        "total": 1814,
+        "text": "47/1814 (2.6%)",
+        "pct": 2.6
+      },
+      "b": {
+        "events": 39,
+        "total": 1794,
+        "text": "39/1794 (2.2%)",
+        "pct": 2.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.4,
+        "ci": [
+          -0.6,
+          1.4
+        ],
+        "p": "",
+        "text": "RD 0.4 -0.6 to 1.4"
+      },
+      "note": "Low absolute relapse rate in both strategies",
+      "plot": {
+        "measure": "RR",
+        "value": 1.192,
+        "ci": [
+          0.783,
+          1.813
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Clostridioides difficile infection",
+      "role": "safety",
+      "a": {
+        "events": 31,
+        "total": 1814,
+        "text": "31/1814 (1.7%)",
+        "pct": 1.7
+      },
+      "b": {
+        "events": 35,
+        "total": 1794,
+        "text": "35/1794 (2.0%)",
+        "pct": 2.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.2,
+        "ci": [
+          -1.1,
+          0.6
+        ],
+        "p": "",
+        "text": "RD -0.2 -1.1 to 0.6"
+      },
+      "note": "No signal of increased C. difficile with shorter course",
+      "plot": {
+        "measure": "RR",
+        "value": 0.876,
+        "ci": [
+          0.543,
+          1.414
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Secondary infection/colonization with antibiotic-resistant organisms",
+      "role": "safety",
+      "a": {
+        "events": 173,
+        "total": 1814,
+        "text": "173/1814 (9.5%)",
+        "pct": 9.5
+      },
+      "b": {
+        "events": 152,
+        "total": 1794,
+        "text": "152/1794 (8.5%)",
+        "pct": 8.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 1.1,
+        "ci": [
+          -0.8,
+          2.9
+        ],
+        "p": "",
+        "text": "RD 1.1 -0.8 to 2.9"
+      },
+      "note": "Adjudicated outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.126,
+        "ci": [
+          0.914,
+          1.386
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Secondary infection/colonization with resistant organisms in sterile culture",
+      "role": "safety",
+      "a": {
+        "events": 20,
+        "total": 1814,
+        "text": "20/1814 (1.1%)",
+        "pct": 1.1
+      },
+      "b": {
+        "events": 24,
+        "total": 1794,
+        "text": "24/1794 (1.3%)",
+        "pct": 1.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.2,
+        "ci": [
+          -1.0,
+          0.5
+        ],
+        "p": "",
+        "text": "RD -0.2 -1.0 to 0.5"
+      },
+      "note": "Severe/sterile-site resistant isolates uncommon",
+      "plot": {
+        "measure": "RR",
+        "value": 0.824,
+        "ci": [
+          0.457,
+          1.486
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Antibiotic-free days up to day 28",
+      "role": "secondary",
+      "a": {
+        "text": "19 (11–21)"
+      },
+      "b": {
+        "text": "14 (11–14)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 5.0,
+        "ci": [
+          4.6,
+          5.4
+        ],
+        "p": "",
+        "text": "Median diff 5.0 4.6 to 5.4"
+      },
+      "note": "IQR values listed in groups; missing data for 2 patients in 14-day group",
+      "plot": null
+    },
+    {
+      "name": "Days in hospital",
+      "role": "secondary",
+      "a": {
+        "text": "10 (5–20)"
+      },
+      "b": {
+        "text": "11 (6–20)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -1.0,
+        "ci": [
+          -1.5,
+          -0.5
+        ],
+        "p": "",
+        "text": "Median diff -1.0 -1.5 to -0.5"
+      },
+      "note": "IQR values listed in groups",
+      "plot": null
+    },
+    {
+      "name": "ICU days (ICU-exposed subgroup)",
+      "role": "secondary",
+      "a": {
+        "text": "5 (2–12)"
+      },
+      "b": {
+        "text": "5 (2–12)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.0,
+        "ci": [
+          -0.4,
+          0.4
+        ],
+        "p": "",
+        "text": "Median diff 0.0 -0.4 to 0.4"
+      },
+      "note": "IQR values listed in groups",
+      "plot": null
+    },
+    {
+      "name": "Hospital-free days by day 28",
+      "role": "secondary",
+      "a": {
+        "text": "17 (8–20)"
+      },
+      "b": {
+        "text": "15 (8–20)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 2.0,
+        "ci": [
+          0.8,
+          3.2
+        ],
+        "p": "",
+        "text": "Median diff 2.0 0.8 to 3.2"
+      },
+      "note": "IQR values listed in groups",
+      "plot": null
+    },
+    {
+      "name": "Allergy, hypersensitivity reaction, or both",
+      "role": "secondary",
+      "a": {
+        "events": 12,
+        "total": 1814,
+        "text": "12/1814 (0.7%)",
+        "pct": 0.7
+      },
+      "b": {
+        "events": 8,
+        "total": 1794,
+        "text": "8/1794 (0.4%)",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.2,
+        "ci": [
+          -0.2,
+          0.7
+        ],
+        "p": "",
+        "text": "RD 0.2 -0.2 to 0.7"
+      },
+      "note": "Rare in both groups",
+      "plot": {
+        "measure": "RR",
+        "value": 1.483,
+        "ci": [
+          0.608,
+          3.62
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Acute kidney injury",
+      "role": "secondary",
+      "a": {
+        "events": 14,
+        "total": 1814,
+        "text": "14/1814 (0.8%)",
+        "pct": 0.8
+      },
+      "b": {
+        "events": 14,
+        "total": 1794,
+        "text": "14/1794 (0.8%)",
+        "pct": 0.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.0,
+        "ci": [
+          -0.6,
+          0.5
+        ],
+        "p": "",
+        "text": "RD 0.0 -0.6 to 0.5"
+      },
+      "note": "Captured as antimicrobial-related adverse outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.989,
+        "ci": [
+          0.473,
+          2.069
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "BALANCE is a well-designed pragmatic non-inferiority RCT providing robust evidence that 7 days of antibiotics is non-inferior to 14 days for hospitalized and ICU adults with bacterial BSI.",
+    "internal_validity": "Internal validity is moderate to strong, supported by delayed allocation reveal and an objective mortality endpoint, but limited by open-label treatment after day 7 and higher protocol nonadherence in the short-course group.",
+    "external_validity": "External validity is moderate: findings apply broadly to hospital and ICU patients with uncomplicated bacterial BSI and adequate source control, but cannot be extended to excluded populations such as S. aureus, fungal BSI, severe immunosuppression, or endocarditis.",
+    "strengths": [
+      "Large, pragmatic, international multicenter RCT addressing a major stewardship question.",
+      "Concealed allocation until day 7 aligned methodologically with the clinical decision point.",
+      "High rate of follow-up for an objective primary endpoint (90-day mortality).",
+      "Broad inclusion of ICU patients (~55%) and diverse pathogen/source profiles."
+    ],
+    "limitations": [
+      "Open-label design after day 7 introduces potential for differential co-interventions.",
+      "Higher nonadherence in the 7-day arm (23.1%) biases ITT estimates toward non-inferiority.",
+      "Exclusion of S. aureus, fungal BSI, severe immunocompromise, and un-drained foci limits generalizability.",
+      "Non-inferiority margin of 4 percentage points represents a value judgment that clinicians may weigh differently."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Safety and efficacy of 7-day courses in severely immunocompromised or neutropenic patients.",
+      "Optimal treatment duration for specific Gram-positive bacteremias such as Enterococcus species.",
+      "Safety of short courses when source control is delayed or incomplete."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=3608",
+      "90-day mortality 14.5% vs 16.1% (RD -1.6%, 95.7% CI -4.0 to 0.8)",
+      "Antibiotic-free days: 19 vs 14 days (median diff 5 days)"
+    ],
+    "takeaway": "A 7-day antibiotic strategy is non-inferior to 14 days for bacterial bloodstream infections in ICU and ward patients with controlled infection sources."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Bloodstream infections are common in hospital and ICU practice, with historically routine treatment lasting 10-14 days despite limited randomized evidence.\n\n**Gap.** Prior RCT evidence supporting shorter antibiotic courses largely focused on selected, uncomplicated Gram-negative bacteremia in non-critically ill populations, excluding complex syndromes, Gram-positive pathogens, and ICU patients.\n\n**Hypothesis.** A 7-day antibiotic strategy is non-inferior to a 14-day strategy for 90-day all-cause mortality in hospitalized adults with bacterial bloodstream infection."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, randomised, international, multicentre, parallel-group, non-inferiority trial.\n\n**Setting:** 74 hospitals in 7 countries (Canada, Australia, New Zealand, Saudi Arabia, Israel, Switzerland, United States) across ICU and hospital ward settings.\n\n**Inclusion**\n- Adults (>=18 years)\n- >=1 blood culture positive for pathogenic bacteria\n- Admitted to hospital or ICU at the time index blood culture was drawn or resulted positive\n\n**Exclusion**\n- Severe immune compromise (neutrophils <0.5x10^9/L, solid-organ or bone marrow transplant immunosuppression)\n- Prosthetic heart valve or synthetic endovascular graft\n- Suspected infection requiring prolonged therapy (endocarditis, osteomyelitis/septic arthritis, undrainable abscess, unremovable prosthetic infection)\n- Single positive blood culture with a common contaminant\n- Staphylococcus aureus or S. lugdunensis infection\n- Candida or other fungal species\n\n**Intervention:** 7-day strategy: Stop adequate systemic antibiotic therapy after 7 days of treatment for the index BSI (clinician choice of agent consistent with pragmatic stewardship intent).\n\n**Comparison:** 14-day strategy: Continue adequate systemic antibiotic therapy to complete 14 days for the index BSI (pragmatic agent selection and switching permitted).\n\n**Blinding:** Group assignment concealed until day 7 after first positive blood culture; unblinded thereafter; primary outcome objective, with outcome adjudication and analyses blinded.\n\n**Sample size & power:** Target sample size 3,626 provided 80% power at one-sided alpha 2.5%, assuming 22% 90-day mortality in 14-day group, 5% loss to follow-up, 3 interim analyses (95.7% CI for primary analysis), and a non-inferiority margin of 4 percentage points.\n\n**Primary outcome:** Death from any cause by day 90 (intention-to-treat).\n\n**Secondary outcomes**\n- Death from any cause by day 90 (per-protocol and modified ITT)\n- In-hospital death\n- ICU death\n- Relapse of bacteremia\n- Clostridioides difficile infection\n- Secondary infection or colonization with antibiotic-resistant organisms\n- Antibiotic-free days up to day 28\n- Days in hospital\n- ICU days\n- Hospital-free days by day 28\n- Allergy or hypersensitivity reaction\n- Acute kidney injury\n\n**Follow-up:** 90 days for primary mortality outcome; selected secondary and safety outcomes assessed through day 28 and hospital stay."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 3608 patients randomized (1814 to 7-day arm, 1794 to 14-day arm); 15 lost to follow-up for day-90 mortality.\n- Primary outcome of 90-day mortality was 14.5% (7-day) vs 16.1% (14-day), meeting non-inferiority (RD -1.6%, 95.7% CI -4.0 to 0.8).\n- Antibiotic-free days to day 28 were significantly higher with 7 days (median 19 vs 14 days, difference 5 days, 95% CI 4.6 to 5.4).\n- Relapse rates (2.6% vs 2.2%) and C. difficile infections (1.7% vs 2.0%) were low and comparable between arms."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Gram-negative BSI | 71.6% | 70.4% | RD | -2.8 | -5.6 to -0.1 |  |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Allergy or hypersensitivity reaction occurred in 12/1814 (0.7%) vs 8/1794 (0.4%), RD 0.2 (95% CI -0.2 to 0.7).\n- Acute kidney injury occurred in 14/1814 (0.8%) vs 14/1794 (0.8%), RD 0.0 (95% CI -0.6 to 0.5).\n- Clostridioides difficile infection occurred in 31/1814 (1.7%) vs 35/1794 (2.0%), RD -0.2 (95% CI -1.1 to 0.6)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with stratification; group assignment concealed until day 7 of adequate treatment to mitigate early selection and differential management bias.\n- **Blinding / performance bias:** Open-label after day 7; however, primary 90-day mortality endpoint is objective and secondary outcomes were adjudicated with blinded analyses.\n- **Attrition / ITT vs per-protocol:** 3,608 randomized with only 15 lost to follow-up for primary outcome; per-protocol (13.8% vs 15.6%) and modified ITT (13.8% vs 15.2%) were concordant with primary ITT.\n- **Protocol adherence / crossover:** Nonadherence occurred in 23.1% of the 7-day arm vs 10.7% of the 14-day arm, introducing potential bias toward non-inferiority in ITT analysis.\n- **Baseline balance:** Well balanced: median age 70 years, ICU enrolment 55.1% vs 54.2%, median SOFA score 4 vs 5, mechanical ventilation 20.6% vs 21.9%.\n\n**Verdict:** Internal validity is moderate to strong, supported by delayed allocation reveal and an objective mortality endpoint, but limited by open-label treatment after day 7 and higher protocol nonadherence in the short-course group."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad hospital and ICU cohort with diverse infection sources (urinary ~42%, intra-abdominal ~19%, lung ~13%) and etiology (Gram-negative ~71%, Gram-positive ~17%, polymicrobial ~12%).\n- **Applicability / setting:** Conducted across 74 ICUs and wards in 7 countries; findings directly apply to settings capable of establishing source control and identifying pathogens.\n\n**Verdict:** External validity is moderate: findings apply broadly to hospital and ICU patients with uncomplicated bacterial BSI and adequate source control, but cannot be extended to excluded populations such as S. aureus, fungal BSI, severe immunosuppression, or endocarditis."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, international multicenter RCT addressing a major stewardship question.\n- Concealed allocation until day 7 aligned methodologically with the clinical decision point.\n- High rate of follow-up for an objective primary endpoint (90-day mortality).\n- Broad inclusion of ICU patients (~55%) and diverse pathogen/source profiles.\n\n**Limitations**\n- Open-label design after day 7 introduces potential for differential co-interventions.\n- Higher nonadherence in the 7-day arm (23.1%) biases ITT estimates toward non-inferiority.\n- Exclusion of S. aureus, fungal BSI, severe immunocompromise, and un-drained foci limits generalizability.\n- Non-inferiority margin of 4 percentage points represents a value judgment that clinicians may weigh differently."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In hospitalized adults with bacterial bloodstream infection, a 7-day antibiotic strategy was non-inferior to a 14-day strategy regarding 90-day all-cause mortality, while significantly reducing overall antibiotic exposure."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Non-inferiority margin threshold:** The 4 percentage-point margin reflects a normative trade-off between reduced antibiotic exposure and tolerated mortality difference.\n- **Differential protocol nonadherence:** Higher nonadherence in the 7-day arm (23.1% vs 10.7%) biases ITT estimates toward non-inferiority, though per-protocol analysis produced consistent results (RD -2.0%).\n- **Subgroup signals in Gram-negative BSI:** Prespecified Gram-negative subgroup showed potential signal favoring 7 days (RD -2.8%, 95.7% CI -5.6 to -0.1), though unadjusted for multiplicity."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Safety and efficacy of 7-day courses in severely immunocompromised or neutropenic patients.\n- Optimal treatment duration for specific Gram-positive bacteremias such as Enterococcus species.\n- Safety of short courses when source control is delayed or incomplete."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

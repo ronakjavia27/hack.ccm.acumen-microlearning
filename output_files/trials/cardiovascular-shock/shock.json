@@ -1,0 +1,203 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "shock",
+  "acronym": "SHOCK",
+  "title": "Early Revascularization in Acute Myocardial Infarction Complicated by Cardiogenic Shock",
+  "year": 1999,
+  "citation": {
+    "text": "Hochman JS, Sleeper LA, Webb JG, et al; for the SHOCK Investigators. Early Revascularization in Acute Myocardial Infarction Complicated by Cardiogenic Shock. N Engl J Med. 1999;341(9):625-634. doi:10.1056/NEJM199908263410901.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Judith S. Hochman, M.D.",
+    "doi": "",
+    "registration": "",
+    "funding": "National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Resuscitation & Hemodynamic Targets",
+    "tags": [
+      "Cardiogenic Shock",
+      "Acute Myocardial Infarction",
+      "Revascularization",
+      "Percutaneous Coronary"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Resuscitation & Hemodynamic Targets"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "shock",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Observational",
+    "features": [
+      "multicentre"
+    ],
+    "n": 302,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "patients with cardiogenic shock complicating an acute myocardial infarction",
+    "intervention": "a strategy of emergency/early revascularization (by PCI or CABG)",
+    "comparison": "a strategy of initial medical stabilization (including IABP and fibrinolytics)",
+    "outcome": "30-day all-cause mortality"
+  },
+  "pico_question": "In patients with cardiogenic shock complicating an acute myocardial infarction (Population), does a strategy of emergency/early revascularization (by PCI or CABG) (Intervention) compared to a strategy of initial medical stabilization (including IABP and fibrinolytics) (Comparison) reduce 30-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early revascularisation",
+      "detail": "a strategy of emergency/early revascularization (by PCI or CABG)",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Medical stabilisation",
+      "detail": "a strategy of initial medical stabilization (including IABP and fibrinolytics)",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "Although a strategy of initial medical stabilization with intra-aortic balloon counterpulsation and subsequent revascularization did not result in a significant difference in 30-day mortality, as compared with a strategy of initial medical stabilization alone, the mortality rates were lower at 6 months in the group assigned to early revascularization.",
+    "bottom_line": "Despite not meeting its primary 30-day endpoint, the SHOCK trial was practice-changing. The clear and significant mortality benefit at 6 months was compelling enough to establish early revascularization as the standard of care for patients with cardiogenic shock complicating AMI. - Specific Recommendations:",
+    "applies_to": "Patients with acute myocardial infarction complicated by cardiogenic shock.",
+    "does_not_mean": [
+      "This trial does not mean that medical stabilization is unimportant. Hemodynamic support with IABP (though its role is now debated) and vasoactive drugs remains a critical bridge to revascularization."
+    ],
+    "caveats": [
+      "This strategy requires rapid diagnosis and transfer to a center with 24/7 cardiac catheterization capabilities."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"For patients with cardiogenic shock due to myocardial infarction, a strategy of early revascularization did not lead to a significant reduction in 30-day mortality as compared with initial medical stabilization. However, a survival benefit with early revascularization was evident at six months.\""
+  },
+  "outcomes": [
+    {
+      "name": "30-day mortality",
+      "role": "primary",
+      "a": {
+        "text": "46.7%"
+      },
+      "b": {
+        "text": "56.0%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.11",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** This was a landmark randomized controlled trial that addressed a critical, high-mortality clinical condition.",
+      "**Generalizability:** The multicenter design and broad inclusion criteria increase the applicability of the findings.",
+      "**Long-term Follow-up:** The inclusion of 6-month and 1-year follow-up was crucial and ultimately revealed the true benefit of the intervention."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The primary outcome at 30 days was not statistically significant. A significant number of patients (20%) in the medical stabilization group crossed over to receive revascularization.",
+      "**External Validity (Generalizability):** The technologies for PCI (e.g., stents, antiplatelet agents) have evolved significantly since the trial was conducted, which may affect the applicability of the exact results today, although the principle remains valid.",
+      "**Other:** The trial was underpowered due to slower-than-expected enrollment."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Cardiogenic shock complicating acute myocardial infarction (AMI) was a highly lethal condition with in-hospital mortality rates exceeding 70- 80%. The standard of care consisted of medical stabilization with inotropes, vasopressors, and often an intra-aortic balloon pump (IABP) to support circulation.\n- **Knowledge Gap:** While restoring blood flow to the ischemic myocardium with revascularization was a logical approach to reverse the underlying cause of shock, its effectiveness had not been proven in a large, randomized trial. It was unknown if the risks of an early invasive procedure outweighed the potential benefits.\n- **Proposed Hypothesis:** The authors hypothesized that a strategy of early revascularization would reduce all-cause mortality compared to a strategy of initial medical stabilization."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, randomized, controlled trial.\n- **Setting:** 30 clinical centers in the United States and other countries.\n- **Trial Period:** Enrollment from April 1993 to August 1998.\n- Population:\n  - **Inclusion Criteria:** Patients with AMI complicated by cardiogenic shock, defined by clinical (e.g., hypotension, signs of hypoperfusion) and hemodynamic criteria.\n  - **Exclusion Criteria:** Age >75 years was initially an exclusion but later removed, shock not due to left ventricular failure, and contraindications to revascularization.\n- **Intervention:** Emergency revascularization, to be performed within 6 hours of randomization. The method (PCI or CABG) was chosen by the clinical team.\n- **Control:** Initial medical stabilization, which included fibrinolytic therapy (if eligible) and IABP insertion. Delayed revascularization was permitted for refractory ischemia or failure to stabilize.\n- **Management Common to Both Groups:** All patients were recommended to have IABP insertion for hemodynamic support.\n- **Power and Sample Size:** The trial was designed to enroll 600 patients to detect a 20% relative reduction in mortality. Due to slow enrollment, the sample size was later revised.\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 30 days.\n  - **Secondary Outcomes:** All-cause mortality at 6 months and 1 year, and survival status."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 302 patients were randomized (152 to early revascularization, 150 to initial medical stabilization). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed, but enrollment was slower than anticipated.\n- **Primary Outcome:** There was no statistically significant difference in 30-day mortality between the early revascularization and medical stabilization groups (46.7% vs 56.0%; P=0.11).\n- **Secondary Outcomes:** Mortality at 6 months was significantly lower in the early revascularization group (50.3% vs 63.1%; P=0.027). This survival benefit was maintained at 1 year.\n- **Adverse Events:** The rates of major adverse events like reinfarction, stroke, and severe bleeding were similar between the two groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test. Survival over time was analyzed using the Kaplan-Meier method and log-rank test.\n- **Primary Outcome Analysis:** The proportion of deaths at day 30 was compared between the two groups.\n- Key Statistic(s) Reported:\n  - 30-Day Mortality: RR 0.83 (95% CI, 0.67 to 1.04); P=0.11.\n  - 6-Month Mortality: RR 0.80 (95% CI, 0.65 to 0.98); P=0.027.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.11 for the primary outcome did not meet the conventional threshold for statistical significance. However, the p-value of 0.027 for the 6-month outcome was statistically significant.\n- Clinical Impact Measures (based on 6-month mortality):\n  - **Absolute Risk Reduction (ARR):** 12.8% (63.1% - 50.3%).\n  - **Number Needed to Treat (NNT):** 8 (1 / 0.128). To save one life at 6 months, approximately 8 patients with cardiogenic shock need to be treated with a strategy of early revascularization.\n- **Subgroup Analyses:** The survival benefit at 6 months was consistent across most subgroups, including patients older than 75 years."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** This was a landmark randomized controlled trial that addressed a critical, high-mortality clinical condition.\n- **Generalizability:** The multicenter design and broad inclusion criteria increase the applicability of the findings.\n- **Long-term Follow-up:** The inclusion of 6-month and 1-year follow-up was crucial and ultimately revealed the true benefit of the intervention."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The primary outcome at 30 days was not statistically significant. A significant number of patients (20%) in the medical stabilization group crossed over to receive revascularization.\n- **External Validity (Generalizability):** The technologies for PCI (e.g., stents, antiplatelet agents) have evolved significantly since the trial was conducted, which may affect the applicability of the exact results today, although the principle remains valid.\n- **Other:** The trial was underpowered due to slower-than-expected enrollment."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"For patients with cardiogenic shock due to myocardial infarction, a strategy of early revascularization did not lead to a significant reduction in 30-day mortality as compared with initial medical stabilization. However, a survival benefit with early revascularization was evident at six months.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** Despite not meeting its primary 30-day endpoint, the SHOCK trial was practice-changing. The clear and significant mortality benefit at 6 months was compelling enough to establish early revascularization as the standard of care for patients with cardiogenic shock complicating AMI.\n- Specific Recommendations:\n  - **Patient Selection:** Patients with acute myocardial infarction complicated by cardiogenic shock.\n  - **Actionable Intervention:** Pursue an immediate invasive strategy with coronary angiography and prompt revascularization (usually PCI) as the first-line treatment.\n  - **Expected Benefit:** A significant reduction in 6-month mortality, with an NNT of approximately 8.\n- **What This Trial Does NOT Mean:** This trial does not mean that medical stabilization is unimportant. Hemodynamic support with IABP (though its role is now debated) and vasoactive drugs remains a critical bridge to revascularization.\n- **Implementation Caveats:** This strategy requires rapid diagnosis and transfer to a center with 24/7 cardiac catheterization capabilities."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The SHOCK trial was the definitive study that moved the field beyond observational data and established a new standard of care.\n- **Influence on Subsequent Research:** This trial cemented the \"open-artery hypothesis\" for cardiogenic shock. Subsequent research has focused on optimizing the revascularization strategy (e.g., culprit-lesion only vs. multivessel PCI, studied in the CULPRIT-SHOCK trial, 2017) and the role of more advanced mechanical circulatory support devices."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The optimal revascularization strategy (culprit-vessel only vs. complete) and the role of various mechanical circulatory support devices (e.g., Impella, ECMO) in addition to revascularization remain areas of active investigation.\n- **Future Directions:** Research is focused on improving outcomes further by optimizing hemodynamic support, minimizing reperfusion injury, and developing better risk stratification tools."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was of the highest clinical importance, addressing an intervention with the potential to dramatically reduce mortality in a condition that was previously almost uniformly fatal.\n- **Methods:** The randomized, multicenter design was appropriate. The main methodological issue was being underpowered, which likely contributed to the non-significant 30-day result.\n- **Results:** This is a classic example of a trial where the totality of the evidence, particularly the robust and significant 6-month mortality benefit, outweighed the non-significant primary endpoint. The p-value of 0.11 at 30 days suggested a strong trend, which matured into a clear benefit over time.\n- **Conclusions and Applicability:** The authors' conclusion is a precise reflection of the data. Despite the statistical nuance of the primary endpoint, the clinical community correctly interpreted the trial as a clear mandate for an early invasive strategy. The results are highly applicable and form the basis of all modern international guidelines for the management of cardiogenic shock."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "bicaricu-2",
+  "acronym": "BICARICU-2",
+  "title": "Sodium bicarbonate for severe metabolic acidemia and acute kidney injury",
+  "year": 2025,
+  "citation": {
+    "text": "Jung B, Jabaudon M, De Jong A, et al; BICARICU-2 Study Group. Sodium bicarbonate for severe metabolic acidemia and acute kidney injury: the BICARICU-2 randomized clinical trial. JAMA. 2025;334(22):2000-2010.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2025.20231",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Renal & Electrolytes",
+    "system": "Nephrology",
+    "subtopic": "Acute Kidney Injury",
+    "tags": [
+      "sodium bicarbonate",
+      "metabolic acidemia",
+      "acute kidney injury",
+      "kidney replacement therapy",
+      "critical care",
+      "pH management"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Renal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Renal/BICARICU-2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 640,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "43 ICUs in France",
+    "follow_up": "180 days"
+  },
+  "pico": {
+    "population": "ICU adults with AKI stage 2-3 (KDIGO) and severe metabolic acidaemia (≥2 ABGs pH ≤7.20, bicarbonate ≤20 mEq/L, PaCO2 ≤45 mm Hg, plus total SOFA>4 or lactate ≥2 mmol/L within 48h of admission).",
+    "intervention": "IV sodium bicarbonate 4.2% (0.5 mmol/mL) in 125–250 mL infusions over 30 min, repeated to achieve/maintain arterial pH ≥7.30; max 1000 mL first 24 h.",
+    "comparison": "Usual care without protocolised bicarbonate.",
+    "outcome": "90-day all-cause mortality (primary), KRT use, MAKE90, safety."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Sodium bicarbonate",
+      "detail": "IV sodium bicarbonate 4.2% (0.5 mmol/mL) in 125–250 mL infusions over 30 min, repeated to achieve/maintain arterial pH ≥7.30; max 1000 mL first 24 h.",
+      "n": 314
+    },
+    {
+      "id": "b",
+      "label": "No bicarbonate",
+      "detail": "Usual care without protocolised bicarbonate.",
+      "n": 313
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In severe metabolic acidemia with AKI stage 2-3, protocolised sodium bicarbonate did not reduce 90-day mortality (62.1% vs 61.7%) but reduced KRT use (34.7% vs 50.2%).",
+    "bottom_line": "No survival benefit; may reduce KRT exposure in this phenotype. KRT reduction must be interpreted cautiously due to pH-dependent triggers.",
+    "applies_to": "Adult ICU patients with severe metabolic acidaemia (pH ≤7.20) and AKI stage 2–3, without primary respiratory acidosis or immediate KRT indication.",
+    "does_not_mean": [
+      "Bicarbonate is ineffective—it reduces KRT use, a patient-centred outcome—but does not improve survival."
+    ],
+    "caveats": [
+      "Expect increased fluid balance (~1 L) in the first 48 hours",
+      "Monitor for metabolic alkalosis and hypernatraemia",
+      "KRT reduction may reflect pH avoidance rather than true renal recovery; cautious interpretation required"
+    ],
+    "takeaway": "Bicarbonate doesn’t save lives in severe metabolic acidosis with AKI, but reduces KRT use by 15%, at the cost of extra fluid — think carefully about KRT trigger contamination.",
+    "authors_conclusion": "Protocolised sodium bicarbonate targeting pH ≥7.30 did not improve 90-day mortality in severe metabolic acidaemia with AKI stage 2–3, but was associated with less KRT use and fewer major adverse kidney events, with increased early fluid balance and occasional metabolic alkalosis/hypernatraemia."
+  },
+  "outcomes": [
+    {
+      "name": "90-day all-cause mortality",
+      "role": "primary",
+      "a": {
+        "events": 195,
+        "total": 314,
+        "text": "195/314 (62.1%)",
+        "pct": 62.1
+      },
+      "b": {
+        "events": 193,
+        "total": 313,
+        "text": "193/313 (61.7%)",
+        "pct": 61.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.4,
+        "ci": [
+          -7.2,
+          8.0
+        ],
+        "p": "0.91",
+        "text": "Absolute difference 0.4% -7.2 to 8.0"
+      },
+      "note": "Modified ITT (n=627)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.007,
+        "ci": [
+          0.891,
+          1.139
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "180-day all-cause mortality",
+      "role": "secondary",
+      "a": {
+        "events": 217,
+        "total": 314,
+        "text": "217/314 (69.1%)",
+        "pct": 69.1
+      },
+      "b": {
+        "events": 218,
+        "total": 313,
+        "text": "218/313 (69.6%)",
+        "pct": 69.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.5,
+        "ci": [
+          -7.7,
+          6.7
+        ],
+        "p": "",
+        "text": "Absolute difference -0.5% -7.7 to 6.7"
+      },
+      "note": "Exploratory secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.992,
+        "ci": [
+          0.894,
+          1.101
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any kidney replacement therapy",
+      "role": "secondary",
+      "a": {
+        "events": 109,
+        "total": 314,
+        "text": "109/314 (34.7%)",
+        "pct": 34.7
+      },
+      "b": {
+        "events": 157,
+        "total": 313,
+        "text": "157/313 (50.2%)",
+        "pct": 50.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -15.5,
+        "ci": [
+          -23.1,
+          -7.8
+        ],
+        "p": "<0.001",
+        "text": "Absolute difference -15.5% -23.1 to -7.8"
+      },
+      "note": "HR 0.59 (95% CI 0.46–0.75)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.692,
+        "ci": [
+          0.574,
+          0.835
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to KRT initiation (among those receiving KRT)",
+      "role": "secondary",
+      "a": {
+        "text": "31 h (12–70)"
+      },
+      "b": {
+        "text": "18 h (5–37)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 10.0,
+        "ci": [
+          7.0,
+          20.0
+        ],
+        "p": "",
+        "text": "Median difference 10 h 7 to 20"
+      },
+      "note": "IQRs in parentheses",
+      "plot": null
+    },
+    {
+      "name": "Major adverse kidney events by day 90",
+      "role": "safety",
+      "a": {
+        "events": 188,
+        "total": 314,
+        "text": "188/314 (59.9%)",
+        "pct": 59.9
+      },
+      "b": {
+        "events": 215,
+        "total": 313,
+        "text": "215/313 (68.7%)",
+        "pct": 68.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -8.8,
+        "ci": [
+          -16.3,
+          -1.3
+        ],
+        "p": "",
+        "text": "Absolute difference -8.8% -16.3 to -1.3"
+      },
+      "note": "Composite outcome, exploratory",
+      "plot": {
+        "measure": "RR",
+        "value": 0.872,
+        "ci": [
+          0.775,
+          0.98
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU-acquired bloodstream infection",
+      "role": "safety",
+      "a": {
+        "events": 14,
+        "total": 314,
+        "text": "14/314 (4.5%)",
+        "pct": 4.5
+      },
+      "b": {
+        "events": 28,
+        "total": 313,
+        "text": "28/313 (8.9%)",
+        "pct": 8.9
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -4.5,
+        "ci": [
+          -8.4,
+          -0.6
+        ],
+        "p": "",
+        "text": "Absolute difference -4.5% -8.4 to -0.6"
+      },
+      "note": "Exploratory",
+      "plot": {
+        "measure": "RR",
+        "value": 0.498,
+        "ci": [
+          0.268,
+          0.929
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Fluid balance at 48 h (H0–H48), mL",
+      "role": "secondary",
+      "a": {
+        "text": "2805 (750–5950)"
+      },
+      "b": {
+        "text": "2220 (0–4870)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 954.0,
+        "ci": [
+          320.0,
+          1615.0
+        ],
+        "p": "",
+        "text": "Median difference 954 mL 320 to 1615"
+      },
+      "note": "IQRs",
+      "plot": null
+    },
+    {
+      "name": "Blood pH >7.50 (≥1 episode)",
+      "role": "secondary",
+      "a": {
+        "events": 87,
+        "total": 314,
+        "text": "87/314 (28%)",
+        "pct": 27.7
+      },
+      "b": {
+        "events": 73,
+        "total": 313,
+        "text": "73/313 (23%)",
+        "pct": 23.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 4.4,
+        "ci": [
+          -2.4,
+          11.2
+        ],
+        "p": "",
+        "text": "Absolute difference 4.4% -2.4 to 11.2"
+      },
+      "note": "Adverse metabolic event",
+      "plot": {
+        "measure": "RR",
+        "value": 1.188,
+        "ci": [
+          0.908,
+          1.554
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serum sodium >155 mmol/L (≥1 episode)",
+      "role": "secondary",
+      "a": {
+        "events": 15,
+        "total": 314,
+        "text": "15/314 (4.8%)",
+        "pct": 4.8
+      },
+      "b": {
+        "events": 7,
+        "total": 313,
+        "text": "7/313 (2.2%)",
+        "pct": 2.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.5,
+        "ci": [
+          -0.3,
+          5.4
+        ],
+        "p": "",
+        "text": "Absolute difference 2.5% -0.3 to 5.4"
+      },
+      "note": "Adverse metabolic event",
+      "plot": {
+        "measure": "RR",
+        "value": 2.136,
+        "ci": [
+          0.883,
+          5.167
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "BICARICU-2 is a well-conducted, large multicentre RCT with robust follow-up, providing moderate-quality evidence that protocolised bicarbonate does not reduce mortality but may reduce KRT use, tempered by unblinding and contamination.",
+    "internal_validity": "Moderate. Randomisation and follow-up robust, but open-label design, contamination, and decision-sensitive secondary endpoints (especially KRT) temper causal certainty for non-mortality outcomes.",
+    "external_validity": "Moderate generalisability for adult ICUs managing severe metabolic acidaemia with AKI stage 2–3, but limited for hypercapnic acidaemia, ketoacidosis, or immediate KRT populations.",
+    "strengths": [
+      "Large, multicentre RCT in a high-risk population",
+      "Pragmatic protocol reflecting real ICU practice",
+      "Explicit KRT decision framework",
+      "Excellent follow-up for mortality",
+      "Clinically relevant outcomes (mortality, KRT, MAKE90)"
+    ],
+    "limitations": [
+      "Open-label without placebo",
+      "15% contamination in usual-care group",
+      "KRT initiation criteria included pH, a direct treatment target, complicating causal interpretation",
+      "Post-randomisation exclusions (modified ITT)",
+      "Trial powered for larger mortality effect than observed (80% assumed vs 62% actual control mortality)",
+      "Secondary outcomes not adjusted for multiplicity"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "BICAR-ICU",
+        "relation": "Earlier multicentre trial in severe metabolic acidosis; overall neutral but prespecified AKI subgroup showed less KRT use, motivating the BICARICU-2 focus on AKI.",
+        "id": "bicar-icu"
+      },
+      {
+        "name": "Early vs delayed KRT trials (AKIKI, IDEAL-ICU, STARRT-AKI)",
+        "relation": "These trials consistently show that delayed KRT reduces KRT exposure without mortality benefit, contextualising the BICARICU-2 finding of less KRT without survival gain."
+      },
+      {
+        "name": "Double-blind pilot bicarbonate RCT",
+        "relation": "A small blinded pilot trial suggested feasibility and safety of bicarbonate in similar populations, but was underpowered for clinical outcomes."
+      },
+      {
+        "name": "Target-trial emulation study",
+        "relation": "Non-randomised evidence suggesting potential mortality benefit of bicarbonate in severe metabolic acidaemia; BICARICU-2 provides conflicting randomised evidence."
+      }
+    ],
+    "unresolved": [
+      "Does bicarbonate-mediated KRT delay/avoidance translate into long-term renal recovery or dialysis dependence?",
+      "What is the optimal patient phenotype for bicarbonate (beyond KRT avoidance)?",
+      "Role of bicarbonate in other acidaemia phenotypes (hypercapnic, DKA)?",
+      "Long-term safety and cost-effectiveness in survivors."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=627 analysed",
+      "90-day mortality: 62.1% vs 61.7%",
+      "Any KRT: 34.7% vs 50.2% (ARR -15.5%)",
+      "48-h fluid balance: +954 mL median difference"
+    ],
+    "takeaway": "Bicarbonate doesn’t save lives in severe metabolic acidosis with AKI, but reduces KRT use by 15%, at the cost of extra fluid — think carefully about KRT trigger contamination."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Severe metabolic acidaemia in critical illness is associated with haemodynamic compromise, impaired catecholamine responsiveness, arrhythmias, and high mortality. Sodium bicarbonate is widely used to buffer severe acidaemia, but it can increase CO2 generation, sodium load, fluid load, and precipitate alkalosis/hypocalcaemia; equipoise persists regarding patient selection and net clinical benefit. The earlier BICAR-ICU trial in severe metabolic acidosis was neutral overall but suggested benefit in the prespecified subgroup with acute kidney injury (AKI) stage 2–3, including less kidney replacement therapy (KRT) use. Prior non-randomised evidence (target-trial emulation) and a small double-blind pilot RCT suggested potential benefit in selected populations, but residual confounding and imprecision limited inference.\n\n**Gap.** Does protocolised sodium bicarbonate, titrated to arterial pH ≥7.30, reduce 90-day all-cause mortality in ICU patients with severe metabolic acidaemia and AKI stage 2–3 compared with usual care, and does it reduce KRT use without clinically important harm?\n\n**Hypothesis.** Protocolised sodium bicarbonate reduces 90-day mortality in severe metabolic acidaemia with AKI stage 2–3 compared to usual care."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, multicentre (43 French ICUs), parallel-group, randomised, open-label trial with minimisation/stratification by centre, age (<65 vs ≥65), and pH stratum (<7.10 vs 7.11–7.20). Enrolment Oct 2019–Dec 2023; follow-up to Jun 2024.\n\n**Setting:** 43 ICUs in France\n\n**Inclusion**\n- ICU adults with AKI stage 2 or 3 (KDIGO)\n- ≥2 arterial blood gases ≥30 min apart with pH ≤7.20 and bicarbonate ≤20 mEq/L, PaCO2 ≤45 mm Hg\n- Total SOFA score >4 and/or arterial lactate ≥2 mmol/L within 48 h of ICU admission\n\n**Exclusion**\n- Immediate indication for KRT (K >6.5 mmol/L with ECG changes and/or cardiogenic pulmonary oedema with anuria and PaO2/FiO2<200 while FiO2>50% and PEEP >5 cm H2O)\n- Primary respiratory acidaemia (PaCO2 >45 mm Hg)\n- Diabetic ketoacidosis\n- Acute gastrointestinal bicarbonate losses\n\n**Intervention:** IV sodium bicarbonate 4.2% (0.5 mmol/mL) in 125–250 mL infusions over 30 min, repeated to achieve and maintain arterial pH ≥7.30; max 1000 mL first 24 h, subsequent permitted up to day 28 if pH <7.30. KRT recommended if ≥2 criteria present ≥24 h after enrolment: urine output <0.3 mL/kg/h for 24 h, K >6.5, or pH <7.20 despite bicarbonate for ≥6 h.\n\n**Comparison:** Usual care without protocolised bicarbonate; KRT recommended if ≥2 criteria present (same immediate indications plus pH ≤7.20 despite resuscitation).\n\n**Blinding:** Open-label (unblinded).\n\n**Sample size & power:** 588 patients required to detect 10% absolute reduction in 90-day mortality (80%→70%) with 80% power at two-sided α=0.05; planned enrolment 640 allowing ~8% unevaluable.\n\n**Primary outcome:** 90-day all-cause mortality\n\n**Secondary outcomes**\n- 180-day all-cause mortality\n- Kidney replacement therapy (any)\n- Time to KRT initiation\n- Major adverse kidney events by day 90 (MAKE90)\n- ICU-acquired bloodstream infection\n- Fluid balance at 48 h\n- Metabolic adverse events (pH >7.50, Na >155 mmol/L)\n\n**Follow-up:** 180 days"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No difference in 90-day mortality: 62.1% vs 61.7% (absolute difference 0.4%; 95% CI -7.2 to 8.0).\n- KRT use significantly lower with bicarbonate: 34.7% vs 50.2% (absolute difference -15.5%; HR 0.59; 95% CI 0.46–0.75).\n- Higher 48-h net fluid balance with bicarbonate (median difference 954 mL) and modestly more metabolic alkalosis/hypernatraemia."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| pH <7.10 |  |  | OR (mortality) | 0.62 | 0.34 to 1.15 |  |\n| pH 7.11–7.20 |  |  | OR (mortality) | 1.23 | 0.84 to 1.81 |  |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Higher early net fluid balance at 48 h: median difference +954 mL (95% CI 320–1615).\n- Metabolic alkalosis (pH >7.50): 28% vs 23%, absolute difference 4.4% (95% CI -2.4 to 11.2).\n- Hypernatraemia (Na >155 mmol/L): 4.8% vs 2.2%, absolute difference 2.5% (95% CI -0.3 to 5.4).\n- ICU-acquired bloodstream infection: lower with bicarbonate (4.5% vs 8.9%)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with minimisation for centre, age, and pH stratum; baseline characteristics well balanced.\n- **Blinding / performance bias:** Open-label; mortality is objective, but KRT initiation and secondary outcomes susceptible to performance bias.\n- **Attrition / ITT vs per-protocol:** 640 randomised, 627 in modified ITT (13 excluded for ineligibility/outlier); per-protocol analysis of exposure groups showed similar mortality findings.\n- **Protocol adherence / crossover:** Intervention group adherence 94.3%; contamination: 15% of usual-care group received bicarbonate.\n- **Baseline balance:** Similar age, pH (7.15 vs 7.15), lactate (5.8 vs 5.9 mmol/L), and septic shock (55% vs 53%).\n- **Outcome assessment:** Mortality objective; KRT guided by prespecified criteria but pH-dependent thresholds could bias; infections prespecified.\n\n**Verdict:** Moderate. Randomisation and follow-up robust, but open-label design, contamination, and decision-sensitive secondary endpoints (especially KRT) temper causal certainty for non-mortality outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** High-acuity ICU phenotype with severe metabolic acidaemia and AKI; typical for many units. But excluded hypercapnic acidaemia, DKA, toxin-related, and immediate KRT indications, narrowing scope.\n- **Applicability / setting:** Generalisable to similarly resourced ICUs with routine ABG monitoring and KRT access; used 4.2% bicarbonate, which may differ elsewhere.\n\n**Verdict:** Moderate generalisability for adult ICUs managing severe metabolic acidaemia with AKI stage 2–3, but limited for hypercapnic acidaemia, ketoacidosis, or immediate KRT populations."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre RCT in a high-risk population\n- Pragmatic protocol reflecting real ICU practice\n- Explicit KRT decision framework\n- Excellent follow-up for mortality\n- Clinically relevant outcomes (mortality, KRT, MAKE90)\n\n**Limitations**\n- Open-label without placebo\n- 15% contamination in usual-care group\n- KRT initiation criteria included pH, a direct treatment target, complicating causal interpretation\n- Post-randomisation exclusions (modified ITT)\n- Trial powered for larger mortality effect than observed (80% assumed vs 62% actual control mortality)\n- Secondary outcomes not adjusted for multiplicity"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Protocolised sodium bicarbonate targeting pH ≥7.30 did not improve 90-day mortality in severe metabolic acidaemia with AKI stage 2–3, but was associated with less KRT use and fewer major adverse kidney events, with increased early fluid balance and occasional metabolic alkalosis/hypernatraemia."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Power and effect size assumptions:** Trial powered for 80%→70% mortality reduction; observed ~62% mortality reduced power for smaller, yet plausible, effects.\n- **KRT endpoints in an unblinded trial:** KRT initiation criteria included pH thresholds, directly modifiable by bicarbonate, potentially confounding interpretation of kidney outcomes.\n- **Contamination:** 15% of usual-care patients received bicarbonate, diluting the estimated treatment effect.\n- **Generalizability of KRT findings:** Similar patterns (less KRT without mortality benefit) seen in early vs delayed KRT trials, suggesting pH management may delay rather than prevent KRT."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does bicarbonate-mediated KRT delay/avoidance translate into long-term renal recovery or dialysis dependence?\n- What is the optimal patient phenotype for bicarbonate (beyond KRT avoidance)?\n- Role of bicarbonate in other acidaemia phenotypes (hypercapnic, DKA)?\n- Long-term safety and cost-effectiveness in survivors."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

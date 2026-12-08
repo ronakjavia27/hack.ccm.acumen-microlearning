@@ -1,0 +1,562 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "catis-1-2014",
+  "acronym": "CATIS",
+  "title": "Immediate Blood Pressure Reduction in Acute Ischemic Stroke",
+  "year": 2014,
+  "citation": {
+    "text": "He J, Zhang Y, Xu T, et al; CATIS Investigators. Effects of Immediate Blood Pressure Reduction on Death and Major Disability in Patients With Acute Ischemic Stroke: The CATIS Randomized Clinical Trial. JAMA. 2014;311(5):479-489.",
+    "journal": "JAMA",
+    "first_author": "The CATIS Investigators",
+    "doi": "10.1001/jama.2013.282543",
+    "registration": "Not reported",
+    "funding": "The Chinese Ministry of Science and Technology and Ministry of Health."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Blood Pressure Management in Acute Ischemic Stroke",
+    "tags": [
+      "acute ischemic stroke",
+      "blood pressure reduction",
+      "antihypertensive therapy",
+      "functional outcome",
+      "modified Rankin Scale"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "General ICU & Miscellaneous",
+        "General"
+      ],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "catis-1-2014",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/CATIS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, single-blind, blinded end-point",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 4071,
+    "evidence_level": "High-quality RCT",
+    "setting": "26 hospitals in China",
+    "follow_up": "14 days or hospital discharge (whichever came first) and 3 months post-randomisation."
+  },
+  "pico": {
+    "population": "Adults ≥22 years with acute ischaemic stroke confirmed by CT/MRI, randomisation within 48 hours, systolic BP 140 to <220 mm Hg",
+    "intervention": "Immediate discontinuation of pre-stroke antihypertensives, then protocolised antihypertensive treatment targeting SBP reduction 10%–25% in first 24 hours, then <140/<90 mm Hg within 7 days and maintained",
+    "comparison": "Temporary discontinuation of all pre-stroke antihypertensives during hospitalisation, with no antihypertensive treatment unless clinically required outside trial",
+    "outcome": "Death or major disability (modified Rankin Scale 3–6) at 14 days or hospital discharge, whichever came first; also at 3 months"
+  },
+  "pico_question": "In adult patients with acute ischemic stroke and elevated systolic blood pressure (Population), does a strategy of immediate antihypertensive treatment (Intervention) compared to standard care without antihypertensive treatment (Comparison) reduce the composite risk of death and major disability at 14 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Antihypertensive treatment",
+      "detail": "Immediate discontinuation of pre-stroke antihypertensives, then protocolised antihypertensive treatment targeting SBP reduction 10%–25% in first 24 hours, then <140/<90 mm Hg within 7 days and maintained",
+      "n": 2038
+    },
+    {
+      "id": "b",
+      "label": "No antihypertensives",
+      "detail": "Temporary discontinuation of all pre-stroke antihypertensives during hospitalisation, with no antihypertensive treatment unless clinically required outside trial",
+      "n": 2033
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In non-thrombolysed acute ischaemic stroke with SBP 140–<220 mm Hg, immediate BP reduction did not improve death or major disability at 14 days or 3 months.",
+    "bottom_line": "Does not change practice for non-reperfused acute ischaemic stroke: routine early BP reduction to <140/90 does not improve outcomes; temporary withholding of home antihypertensives is safe.",
+    "applies_to": "Hospital-treated, non-thrombolysed acute ischaemic stroke patients with SBP 140–<220 mm Hg.",
+    "does_not_mean": [
+      "That BP lowering is harmful or that severe hypertension should not be treated; the trial excluded severe hypertension and thrombolysis."
+    ],
+    "caveats": [
+      "Not applicable to patients receiving thrombolysis or thrombectomy",
+      "Timing matters: potential benefit if treatment started ≥24 hours after onset (hypothesis-generating)",
+      "Stroke severity was mild-to-moderate; effects in severe stroke unknown"
+    ],
+    "takeaway": "In non-thrombolysed acute ischaemic stroke with SBP 140–<220 mm Hg, early BP reduction does not improve functional outcomes; temporary withholding of antihypertensives is safe.",
+    "authors_conclusion": "CATIS demonstrated that, in non-thrombolysed acute ischaemic stroke within 48 hours and SBP 140–<220 mm Hg, immediate protocolised BP reduction achieves robust physiological separation but does not improve death or functional outcome at either early (14 days/discharge) or standard (3 months) timepoints. The trial’s main value is in de-escalating routine early antihypertensive intensification in this population while sharpening questions about timing and context."
+  },
+  "outcomes": [
+    {
+      "name": "Systolic BP at 24 h, mean (SD), mm Hg",
+      "role": "secondary",
+      "a": {
+        "text": "144.7 (15.0)"
+      },
+      "b": {
+        "text": "152.9 (15.9)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -8.1,
+        "ci": [
+          -9.1,
+          -7.2
+        ],
+        "p": "<.001",
+        "text": "Mean difference -8.1 -9.1 to -7.2"
+      },
+      "note": "Early physiological separation",
+      "plot": null
+    },
+    {
+      "name": "Systolic BP at day 7, mean (SD), mm Hg",
+      "role": "secondary",
+      "a": {
+        "text": "137.3 (11.8)"
+      },
+      "b": {
+        "text": "146.5 (13.6)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -9.3,
+        "ci": [
+          -10.1,
+          -8.4
+        ],
+        "p": "<.001",
+        "text": "Mean difference -9.3 -10.1 to -8.4"
+      },
+      "note": "Targeting <140/90 by day 7",
+      "plot": null
+    },
+    {
+      "name": "Systolic BP at day 14, mean (SD), mm Hg",
+      "role": "secondary",
+      "a": {
+        "text": "135.2 (10.4)"
+      },
+      "b": {
+        "text": "143.7 (14.0)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -8.6,
+        "ci": [
+          -9.7,
+          -7.4
+        ],
+        "p": "<.001",
+        "text": "Mean difference -8.6 -9.7 to -7.4"
+      },
+      "note": "Sustained in-hospital BP separation",
+      "plot": null
+    },
+    {
+      "name": "Primary: death or major disability (mRS 3–6) at 14 days/discharge",
+      "role": "primary",
+      "a": {
+        "events": 683,
+        "total": 2038,
+        "text": "683/2038 (33.6%)",
+        "pct": 33.5
+      },
+      "b": {
+        "events": 681,
+        "total": 2033,
+        "text": "681/2033 (33.6%)",
+        "pct": 33.5
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.0,
+        "ci": [
+          0.88,
+          1.14
+        ],
+        "p": "0.98",
+        "text": "OR 1.00 0.88 to 1.14"
+      },
+      "note": "Primary endpoint neutral",
+      "plot": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.918,
+          1.091
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "mRS shift (odds of 1-unit higher mRS) at 14 days/discharge",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.98,
+        "ci": [
+          0.88,
+          1.09
+        ],
+        "p": "0.70",
+        "text": "OR 0.98 0.88 to 1.09"
+      },
+      "note": "Ordinal analysis neutral",
+      "plot": {
+        "measure": "OR",
+        "value": 0.98,
+        "ci": [
+          0.88,
+          1.09
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Death at 14 days/discharge",
+      "role": "secondary",
+      "a": {
+        "events": 25,
+        "total": 2038,
+        "text": "25/2038 (1.2%)",
+        "pct": 1.2
+      },
+      "b": {
+        "events": 25,
+        "total": 2033,
+        "text": "25/2033 (1.2%)",
+        "pct": 1.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.0,
+        "ci": [
+          0.57,
+          1.74
+        ],
+        "p": "0.99",
+        "text": "OR 1.00 0.57 to 1.74"
+      },
+      "note": "Low early mortality",
+      "plot": {
+        "measure": "RR",
+        "value": 0.998,
+        "ci": [
+          0.575,
+          1.731
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Systolic BP reduction from baseline at 24h, mean (SD), mm Hg",
+      "role": "secondary",
+      "a": {
+        "text": "-21.8 (17.7)"
+      },
+      "b": {
+        "text": "-12.7 (16.3)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -9.1,
+        "ci": [
+          -10.2,
+          -8.1
+        ],
+        "p": "<.001",
+        "text": "Mean difference -9.1 -10.2 to -8.1"
+      },
+      "note": "Dose achieved",
+      "plot": null
+    },
+    {
+      "name": "Systolic BP at 3 months, mean (SD), mm Hg",
+      "role": "secondary",
+      "a": {
+        "text": "139.3 (11.7)"
+      },
+      "b": {
+        "text": "142.2 (2.5)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.9,
+        "ci": [
+          -3.7,
+          -2.2
+        ],
+        "p": "None",
+        "text": "Mean difference -2.9 -3.7 to -2.2"
+      },
+      "note": "Between-group separation narrowed",
+      "plot": null
+    },
+    {
+      "name": "Antihypertensive medication use at 3 months",
+      "role": "secondary",
+      "a": {
+        "events": 1680,
+        "total": 1988,
+        "text": "1680/1988 (84.5%)",
+        "pct": 84.5
+      },
+      "b": {
+        "events": 1499,
+        "total": 1987,
+        "text": "1499/1987 (75.4%)",
+        "pct": 75.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.78,
+        "ci": [
+          1.52,
+          2.09
+        ],
+        "p": "None",
+        "text": "OR 1.78 1.52 to 2.09"
+      },
+      "note": "More patients on BP therapy at follow-up in intervention arm",
+      "plot": {
+        "measure": "RR",
+        "value": 1.12,
+        "ci": [
+          1.086,
+          1.156
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death or major disability (mRS 3–6) at 3 months",
+      "role": "secondary",
+      "a": {
+        "events": 500,
+        "total": 1988,
+        "text": "500/1988 (25.2%)",
+        "pct": 25.2
+      },
+      "b": {
+        "events": 502,
+        "total": 1987,
+        "text": "502/1987 (25.3%)",
+        "pct": 25.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.99,
+        "ci": [
+          0.86,
+          1.15
+        ],
+        "p": "0.93",
+        "text": "OR 0.99 0.86 to 1.15"
+      },
+      "note": "Sustained neutrality",
+      "plot": {
+        "measure": "RR",
+        "value": 0.996,
+        "ci": [
+          0.894,
+          1.108
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at 3 months",
+      "role": "secondary",
+      "a": {
+        "events": 68,
+        "total": 1988,
+        "text": "68/1988 (3.4%)",
+        "pct": 3.4
+      },
+      "b": {
+        "events": 54,
+        "total": 1987,
+        "text": "54/1987 (2.7%)",
+        "pct": 2.7
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.27,
+        "ci": [
+          0.88,
+          1.82
+        ],
+        "p": "0.20",
+        "text": "OR 1.27 0.88 to 1.82"
+      },
+      "note": "No statistically significant difference",
+      "plot": {
+        "measure": "RR",
+        "value": 1.259,
+        "ci": [
+          0.885,
+          1.789
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Recurrent stroke at 3 months",
+      "role": "secondary",
+      "a": {
+        "events": 28,
+        "total": 1988,
+        "text": "28/1988 (1.4%)",
+        "pct": 1.4
+      },
+      "b": {
+        "events": 43,
+        "total": 1987,
+        "text": "43/1987 (2.2%)",
+        "pct": 2.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.65,
+        "ci": [
+          0.4,
+          1.04
+        ],
+        "p": "0.07",
+        "text": "OR 0.65 0.40 to 1.04"
+      },
+      "note": "Numerical reduction; not statistically significant",
+      "plot": {
+        "measure": "RR",
+        "value": 0.651,
+        "ci": [
+          0.406,
+          1.043
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted, moderate-to-strong internal validity trial that showed no benefit of early BP reduction in non-reperfused mild-to-moderate acute ischaemic stroke, despite sustained BP separation. The neutral result and exclusion of thrombolysis limit generalisability to reperfusion settings, but the findings support de-escalating routine early antihypertensive intensification in similar patients.",
+    "internal_validity": "Moderate-to-strong internal validity: central randomisation, balanced baseline, blinded endpoint, sustained BP separation, but unblinded treatment delivery and minor control contamination could influence co-interventions.",
+    "external_validity": "Moderate generalisability: informs early BP lowering vs withholding in non-thrombolysed acute ischaemic stroke with SBP 140–<220; extrapolation to reperfusion-treated, hyperacute, or very severe cohorts should be cautious.",
+    "strengths": [
+      "Large pragmatic multicentre RCT (n=4071) with clinically important endpoints and high follow-up completeness",
+      "Clear and sustained BP separation between groups (~8–9 mm Hg in-hospital SBP differences)",
+      "Blinded outcome assessment and adjudication for functional endpoints",
+      "Explicit comparison of an 'active BP-lowering strategy' versus 'temporary discontinuation' of antihypertensive drugs, addressing a common real-world decision"
+    ],
+    "limitations": [
+      "Exclusion of thrombolysis limits relevance to modern reperfusion-heavy pathways",
+      "Mean onset-to-randomisation time ~15 hours means the trial does not answer hyperacute (prehospital/first hours) BP-lowering questions",
+      "Open-label treatment delivery may influence co-interventions despite blinded endpoints",
+      "Stroke severity was generally mild-to-moderate (NIHSS median 4), which may reduce ability to detect effects in severe stroke phenotypes"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Does hyperacute BP lowering (first hours) improve outcomes in acute ischaemic stroke?",
+      "What is the optimal BP management in severe stroke (NIHSS >15)?",
+      "Does BP management differ in patients receiving thrombolysis or thrombectomy?",
+      "Is the time-dependent effect (≥24 hours) real and replicable?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=4071",
+      "Primary outcome 14d: 33.6% vs 33.6% (OR 1.00)",
+      "3-month death/disability: 25.2% vs 25.3% (OR 0.99)",
+      "SBP difference at 24h: 144.7 vs 152.9 mm Hg (mean difference -8.1)",
+      "Time-to-randomisation subgroup ≥24h: OR 0.73 (95% CI 0.55–0.97)"
+    ],
+    "takeaway": "In non-thrombolysed acute ischaemic stroke with SBP 140–<220 mm Hg, early BP reduction does not improve functional outcomes; temporary withholding of antihypertensives is safe."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Elevated BP is common in the first hours–days after acute ischaemic stroke and is observationally associated with both favourable and unfavourable outcomes depending on timing, stroke subtype, and reperfusion status. Prior small trials of early BP modulation were inconclusive.\n\n**Gap.** Whether early BP reduction improves outcomes compared with temporarily withholding antihypertensives in acute ischaemic stroke.\n\n**Hypothesis.** Immediate protocolised antihypertensive treatment would reduce death or major disability compared with temporary discontinuation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, single-blind, blinded end-point trial\n\n**Setting:** 26 hospitals in China\n\n**Inclusion**\n- Age ≥22 years\n- Acute ischaemic stroke confirmed by CT/MRI\n- Randomisation within 48 hours of symptom onset\n- Systolic BP 140 to <220 mm Hg\n\n**Exclusion**\n- Systolic BP ≥220 mm Hg or diastolic BP ≥120 mm Hg\n- Receipt of intravenous thrombolysis\n- Major comorbid cardiovascular instability (e.g., acute myocardial infarction/unstable angina, heart failure)\n- Deep coma\n- Other conditions judged to mandate urgent BP treatment\n\n**Intervention:** Discontinuation of pre-stroke antihypertensives then immediate protocolised antihypertensive treatment. Targets: reduce SBP by 10%–25% within first 24 hours; achieve SBP/DBP <140/<90 mm Hg within 7 days and maintain during hospitalisation. Stepwise, centre-protocol using commonly available agents.\n\n**Comparison:** Temporary discontinuation of all pre-stroke antihypertensives during hospitalisation, with no antihypertensive treatment unless clinically required outside trial framework.\n\n**Blinding:** Treating clinicians unblinded; patients and outcome assessors blinded; outcomes adjudicated by blinded end-point committee.\n\n**Sample size & power:** 4000 planned to detect 5% absolute reduction (from 35% to 30%) with 90% power at 5% two-sided significance, allowing ~8% non-adherence/loss.\n\n**Primary outcome:** Death or major disability (mRS 3–6) at 14 days or hospital discharge, whichever came first.\n\n**Secondary outcomes**\n- mRS shift (ordinal analysis) at 14 days/discharge\n- Death or major disability at 3 months\n- Death at 14 days and 3 months\n- Recurrent stroke at 3 months\n- Systolic blood pressure at various time points\n\n**Follow-up:** 14 days or hospital discharge (whichever came first) and 3 months post-randomisation."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Protocolised BP reduction achieved sustained SBP separation of ~8–9 mm Hg in-hospital.\n- No difference in primary outcome: 33.6% vs 33.6% (OR 1.00, 95% CI 0.88–1.14, P=.98).\n- Neutral at 3 months: 25.2% vs 25.3% (OR 0.99, 95% CI 0.86–1.15, P=.93).\n- Subgroup by time to randomisation suggested possible benefit when treatment started ≥24 h after onset (OR 0.73, 95% CI 0.55–0.97, P=.03)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Time from onset to randomisation ≥24 h | 108/597 (18.1%) | 139/600 (23.2%) | OR | 0.73 | 0.55 to 0.97 | 0.03 |"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation, stratified by hospital and pre-stroke antihypertensive use; allocation concealed; baseline characteristics well balanced.\n- **Blinding / performance bias:** Treating clinicians unblinded; outcome assessors and patients blinded; blinded endpoint adjudication reduces detection bias.\n- **Attrition / ITT vs per-protocol:** 3-month follow-up data available for 1988 intervention and 1987 control (50 and 46 missing, respectively). Missing data relatively low. Primary analysis was ITT.\n- **Protocol adherence / crossover:** Intervention achieved sustained BP separation; control contamination: 2.3% of control participants did not discontinue home antihypertensives.\n- **Baseline balance:** Well balanced: entry SBP 166.7±17.3 vs 165.6±16.5 mm Hg; NIHSS median 4.0 (IQR 2.0–7.0) vs 4.0 (3.0–8.0); age 62.0 vs 62.2 years; 64.4% vs 65.3% men.\n\n**Verdict:** Moderate-to-strong internal validity: central randomisation, balanced baseline, blinded endpoint, sustained BP separation, but unblinded treatment delivery and minor control contamination could influence co-interventions."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Represents hospital-treated, predominantly mild-to-moderate acute ischaemic stroke with elevated BP (SBP 140–<220) in a Chinese multicentre setting. Excludes thrombolysis, extreme hypertension, major cardiovascular instability, deep coma.\n- **Applicability / setting:** Most applicable to non-reperfused acute ischaemic stroke; less applicable to thrombolysis/thrombectomy pathways. Background care (e.g., anticoagulant/heparin use) may differ from other health systems.\n\n**Verdict:** Moderate generalisability: informs early BP lowering vs withholding in non-thrombolysed acute ischaemic stroke with SBP 140–<220; extrapolation to reperfusion-treated, hyperacute, or very severe cohorts should be cautious."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic multicentre RCT (n=4071) with clinically important endpoints and high follow-up completeness\n- Clear and sustained BP separation between groups (~8–9 mm Hg in-hospital SBP differences)\n- Blinded outcome assessment and adjudication for functional endpoints\n- Explicit comparison of an 'active BP-lowering strategy' versus 'temporary discontinuation' of antihypertensive drugs, addressing a common real-world decision\n\n**Limitations**\n- Exclusion of thrombolysis limits relevance to modern reperfusion-heavy pathways\n- Mean onset-to-randomisation time ~15 hours means the trial does not answer hyperacute (prehospital/first hours) BP-lowering questions\n- Open-label treatment delivery may influence co-interventions despite blinded endpoints\n- Stroke severity was generally mild-to-moderate (NIHSS median 4), which may reduce ability to detect effects in severe stroke phenotypes"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "CATIS demonstrated that, in non-thrombolysed acute ischaemic stroke within 48 hours and SBP 140–<220 mm Hg, immediate protocolised BP reduction achieves robust physiological separation but does not improve death or functional outcome at either early (14 days/discharge) or standard (3 months) timepoints. The trial’s main value is in de-escalating routine early antihypertensive intensification in this population while sharpening questions about timing and context."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Collateral perfusion concerns:** Early BP reduction may compromise penumbral perfusion; CATIS evaluated a mean 15-hour window, not hyperacute.\n- **Consistency with systematic reviews:** Systematic reviews of BP-lowering trials in early ischaemic stroke also show no clear functional outcome improvement, supporting CATIS neutrality.\n- **Guideline alignment:** Post-CATIS guidelines recommend against routine BP lowering in acute ischaemic stroke except severe hypertension or thrombolysis/thrombectomy settings, consistent with CATIS findings."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does hyperacute BP lowering (first hours) improve outcomes in acute ischaemic stroke?\n- What is the optimal BP management in severe stroke (NIHSS >15)?\n- Does BP management differ in patients receiving thrombolysis or thrombectomy?\n- Is the time-dependent effect (≥24 hours) real and replicable?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "citation.doi",
+        "condensed": "10.1001/jama.2013.282543",
+        "esbicm": "10.1001/jama.2013.285479"
+      },
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  }
+}

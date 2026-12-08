@@ -1,0 +1,404 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "rose",
+  "acronym": "ROSE",
+  "title": "Reevaluation of Systemic Early Neuromuscular Blockade in ARDS",
+  "year": 2019,
+  "citation": {
+    "text": "Moss M, Huang DT, Brower RG, Ferguson ND, Ginde AA, Gong MN, et al; National Heart, Lung, and Blood Institute PETAL Clinical Trials Network. Early neuromuscular blockade in the acute respiratory distress syndrome. N Engl J Med. 2019;380:1997-2008.",
+    "journal": "N Engl J Med",
+    "first_author": "The National Heart, Lung, and Blood Institute Prevention and Early Treatment of Acute Lung Injury (PETAL) Clinical Trials Network",
+    "doi": "10.1056/nejmoa1901686",
+    "registration": "",
+    "funding": "The National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Neuromuscular Blockade in ARDS",
+    "tags": [
+      "neuromuscular blockade",
+      "cisatracurium",
+      "ARDS",
+      "lung-protective ventilation",
+      "sedation",
+      "ROSE"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Paralytics (Neuromuscular Blockade)"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "rose",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/ROSE"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 1006,
+    "evidence_level": "High-quality RCT",
+    "setting": "48 ICUs in the United States.",
+    "follow_up": "In-hospital outcomes through day 90; survivorship and functional follow-up out to 12 months."
+  },
+  "pico": {
+    "population": "Adults with early moderate-to-severe ARDS (PaO2:FiO2 ≤150 with PEEP ≥8 cm H2O, bilateral infiltrates) within 48 hours of onset, receiving invasive ventilation in US ICUs.",
+    "intervention": "Cisatracurium bolus + continuous infusion for 48 hours, with mandated deep sedation (RASS deep range).",
+    "comparison": "Usual care avoiding routine neuromuscular blockade, targeting lighter sedation (RASS lighter targets) with rescue NMBA permitted.",
+    "outcome": "In-hospital death by day 90."
+  },
+  "pico_question": "In adult patients with moderate to severe ARDS (Population), does a strategy of early and continuous neuromuscular blockade with cisatracurium (Intervention) compared to a strategy of usual care with light sedation (Comparison) reduce 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Cisatracurium + deep sedation",
+      "detail": "Cisatracurium bolus + continuous infusion for 48 hours, with mandated deep sedation (RASS deep range).",
+      "n": 501
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "Usual care avoiding routine neuromuscular blockade, targeting lighter sedation (RASS lighter targets) with rescue NMBA permitted.",
+      "n": 505
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In patients with moderate-to-severe ARDS managed with contemporary lung-protective ventilation and lighter sedation targets, early continuous cisatracurium infusion with deep sedation did not reduce 90-day mortality compared with no routine paralysis (42.5% vs 42.8%; P=0.93).",
+    "bottom_line": "This trial does not support routine early continuous NMBA infusion in ARDS; NMBA should be used selectively for severe dyssynchrony or refractory hypoxaemia.",
+    "applies_to": "Patients with early moderate-to-severe ARDS receiving invasive ventilation in ICUs with protocolised lung-protective/high-PEEP ventilation and capability for lighter sedation.",
+    "does_not_mean": [
+      "NMBA are never useful in ARDS; they may still have a role in rescue situations."
+    ],
+    "caveats": [
+      "Avoid routine deep sedation for NMBA; if NMBA used, limit duration and monitor for haemodynamic instability.",
+      "Ensure co-interventions (lung-protective ventilation, prone positioning) are optimised before resorting to NMBA."
+    ],
+    "takeaway": "Routine early continuous cisatracurium infusion with deep sedation does not improve survival in moderate-to-severe ARDS under contemporary lung-protective ventilation and should be reserved for selective rescue, not used as default therapy.",
+    "authors_conclusion": "Routine early continuous cisatracurium infusion with deep sedation did not improve survival in moderate-to-severe ARDS under contemporary ventilation and lighter-sedation usual care, and was associated with more cardiovascular events; routine NMBA should be reserved for selective rescue indications."
+  },
+  "outcomes": [
+    {
+      "name": "In-hospital death by day 90",
+      "role": "primary",
+      "a": {
+        "events": 213,
+        "total": 501,
+        "text": "213/501 (42.5%)",
+        "pct": 42.5
+      },
+      "b": {
+        "events": 216,
+        "total": 505,
+        "text": "216/505 (42.8%)",
+        "pct": 42.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.3,
+        "ci": [
+          -6.4,
+          5.9
+        ],
+        "p": "0.93",
+        "text": "Risk difference −0.3 percentage points −6.4 to 5.9"
+      },
+      "note": "ITT analysis",
+      "plot": {
+        "measure": "RR",
+        "value": 0.994,
+        "ci": [
+          0.861,
+          1.147
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital death by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 160,
+        "total": 501,
+        "text": "160/501 (32.0%)",
+        "pct": 31.9
+      },
+      "b": {
+        "events": 163,
+        "total": 505,
+        "text": "163/505 (32.3%)",
+        "pct": 32.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.3,
+        "ci": [
+          -6.0,
+          5.5
+        ],
+        "p": "0.93",
+        "text": "Risk difference −0.3 percentage points −6.0 to 5.5"
+      },
+      "note": "Secondary endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 0.989,
+        "ci": [
+          0.827,
+          1.184
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days through day 28",
+      "role": "secondary",
+      "a": {
+        "text": "8.8 ± 10.6"
+      },
+      "b": {
+        "text": "8.8 ± 10.8"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.1,
+        "ci": [
+          -1.4,
+          1.2
+        ],
+        "p": "0.97",
+        "text": "Difference in means −0.1 days −1.4 to 1.2"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "ICU-free days through day 28",
+      "role": "secondary",
+      "a": {
+        "text": "11.7 ± 10.8"
+      },
+      "b": {
+        "text": "11.4 ± 11.0"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.3,
+        "ci": [
+          -1.0,
+          1.7
+        ],
+        "p": "0.72",
+        "text": "Difference in means 0.3 days −1.0 to 1.7"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Hospital-free days through day 28",
+      "role": "secondary",
+      "a": {
+        "text": "7.0 ± 8.7"
+      },
+      "b": {
+        "text": "7.4 ± 9.0"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.4,
+        "ci": [
+          -1.5,
+          0.7
+        ],
+        "p": "0.41",
+        "text": "Difference in means −0.4 days −1.5 to 0.7"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Serious cardiovascular adverse events (events)",
+      "role": "safety",
+      "a": {
+        "text": "14"
+      },
+      "b": {
+        "text": "4"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Count of events; statistical model not specified",
+      "plot": null
+    },
+    {
+      "name": "Early vasopressor escalation (supplementary)",
+      "role": "secondary",
+      "a": {
+        "text": "45.9%"
+      },
+      "b": {
+        "text": "36.6%"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 9.3,
+        "ci": [
+          3.2,
+          15.3
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 9.3 percentage points 3.2 to 15.3"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Physical Function in ICU Test (PFIT-s) at ICU discharge",
+      "role": "secondary",
+      "a": {
+        "text": "5.5 ± 3.2"
+      },
+      "b": {
+        "text": "7.3 ± 2.4"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.8,
+        "ci": [
+          -2.8,
+          -0.8
+        ],
+        "p": "Not reported",
+        "text": "Difference in means -1.8 −2.8 to −0.8"
+      },
+      "note": "From supplementary reporting; among those assessed at ICU discharge",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-designed, multicentre randomised trial that failed to demonstrate a benefit of routine early NMBA infusion in moderate-to-severe ARDS managed with contemporary ventilation and lighter-sedation usual care, with signals of harm. The open-label nature and early stopping temper confidence but do not overturn the conclusion.",
+    "internal_validity": "Internal validity appears moderate: randomisation and objective primary outcome support credibility, but open-label delivery, partial crossover, bundled sedation differences, and early stopping constrain causal attribution and the ability to detect small-but-real effects.",
+    "external_validity": "External validity is good for contemporary, high-resource ICUs managing early moderate-to-severe ARDS with protocolised ventilation and sedation, but may be limited in settings where sedation/mobilisation practices or rescue adjunct availability differ substantially.",
+    "strengths": [
+      "Large, multicentre RCT in a contemporary ARDS care context (protocolised low tidal volume + high PEEP).",
+      "Clinically meaningful primary endpoint (90-day in-hospital mortality) with objective ascertainment.",
+      "Rich supplementary reporting, including sedation separation metrics, co-interventions, haemodynamic effects, and longer-term outcomes."
+    ],
+    "limitations": [
+      "Open-label design with a bundled intervention (NMBA + mandated deep sedation) versus a bundled comparator (avoid routine NMBA + lighter sedation), limiting isolation of the “pure” NMBA effect.",
+      "Stopped early for futility, reducing power to detect modest effects and amplifying uncertainty around secondary endpoints.",
+      "Partial crossover NMBA exposure in the control arm (17.0% received non-cisatracurium NMBA during first 48 hours), potentially diluting treatment separation.",
+      "Functional/rehabilitation outcomes sensitive to unblinded practice patterns and incomplete in the sickest patients (death/early discharge)."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "ACURASYS",
+        "relation": "Earlier trial suggesting possible mortality benefit with early continuous NMBA in severe ARDS using a different sedation strategy; ROSE re-evaluated this in a modern context with lighter-sedation usual care.",
+        "id": "acurasys"
+      }
+    ],
+    "unresolved": [
+      "Could there be a subgroup (e.g., most severe hypoxaemia, high driving pressure) that might benefit from early NMBA when lighter sedation is maintained?",
+      "Does intermittent bolus NMBA provide benefit without the haemodynamic downsides observed with continuous infusion?",
+      "What is the role of NMBA in the era of ultra-protective ventilation strategies (ECCO2R, APRV)?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1,006",
+      "Primary 90-day mortality: 42.5% vs 42.8% (risk difference −0.3 pp, P=0.93)",
+      "Ventilator-free days at 28 days: 8.8 ± 10.6 vs 8.8 ± 10.8",
+      "Serious cardiovascular adverse events: 14 vs 4 (P=0.02)"
+    ],
+    "takeaway": "Routine early continuous cisatracurium infusion with deep sedation does not improve survival in moderate-to-severe ARDS under contemporary lung-protective ventilation and should be reserved for selective rescue, not used as default therapy."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** NMBA can reduce patient–ventilator dyssynchrony, facilitate lung-protective ventilation, and may mitigate ventilator-induced lung injury in early, severe ARDS. Prior trials (notably ACURASYS) suggested potential mortality benefit but in a different sedation/ventilation era.\n\n**Gap.** It was unclear whether routine early continuous NMBA infusion improved survival in contemporary ARDS care with robust lung-protective ventilation and targeted lighter sedation.\n\n**Hypothesis.** Early continuous cisatracurium infusion with mandated deep sedation reduces 90-day in-hospital mortality compared with usual care avoiding routine paralysis and targeting lighter sedation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, parallel-group, open-label trial in 48 US hospitals (PETAL network), site-stratified randomisation, investigator-initiated.\n\n**Setting:** 48 ICUs in the United States.\n\n**Inclusion**\n- Moderate-to-severe ARDS (PaO2:FiO2 ≤150 with PEEP ≥8 cm H2O)\n- Bilateral infiltrates consistent with ARDS\n- Enrolment within 48 hours of meeting ARDS criteria\n- Receiving invasive mechanical ventilation\n\n**Exclusion**\n- Baseline neuromuscular disease\n- Pregnancy\n- Contraindications to cisatracurium or deep sedation\n- Conditions where deep sedation/paralysis would be unsafe or confounded\n\n**Intervention:** Cisatracurium bolus followed by continuous infusion for 48 hours, with protocolised dosing and escalation permitted; mandated deep sedation (RASS deep range); protocolised lung-protective ventilation with low tidal volume and high PEEP.\n\n**Comparison:** Usual-care strategy: avoid routine continuous NMBA infusion, target lighter sedation (with structured guidance); rescue NMBA permitted for clinical indications. Same ventilation protocol.\n\n**Blinding:** Open-label (no blinding of clinicians or participants).\n\n**Sample size & power:** Planned sample size 1,408 patients to detect 8% absolute reduction in 90-day mortality (35% to 27%) with 90% power at two-sided 5% significance; trial stopped at 1,006 patients after second interim futility analysis.\n\n**Primary outcome:** In-hospital death by day 90.\n\n**Secondary outcomes**\n- In-hospital death by day 28\n- Ventilator-free days through day 28\n- ICU-free days through day 28\n- Hospital-free days through day 28\n- Serious cardiovascular adverse events\n- Physical function (PFIT-s) at ICU discharge\n- Days alive and free of organ support\n- Functional and patient-reported outcomes at 6 and 12 months (supplementary reporting)\n\n**Follow-up:** In-hospital outcomes through day 90; survivorship and functional follow-up out to 12 months."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early for futility at second interim analysis (1,006 patients enrolled of planned 1,408).\n- No difference in 90-day in-hospital mortality (42.5% vs 42.8%; difference −0.3 percentage points; 95% CI −6.4 to 5.9; P=0.93).\n- All prespecified organ-support endpoints (ventilator-free days, ICU-free days, hospital-free days) were closely overlapping.\n- Safety signals favoured usual-care strategy: more serious cardiovascular adverse events (14 vs 4; P=0.02) and more early vasopressor escalation (45.9% vs 36.6%; absolute difference 9.3 percentage points)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Hispanic ethnicity | Not reported | Not reported | Interaction P | 0.015 | Not reported | 0.015 | Prespecified subgroup, no multiplicity adjustment; hypothesis-generating |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious cardiovascular adverse events were more frequent in the NMBA group (14 vs 4 events, P=0.02).\n- Early vasopressor escalation was more common in the NMBA group (45.9% vs 36.6%, absolute difference 9.3 percentage points, 95% CI 3.2–15.3).\n- No other clear safety differences reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central, site-stratified randomisation; allocation concealment adequate; baseline characteristics broadly balanced though minor imbalances in shock prevalence and ARDS-to-randomisation interval.\n- **Blinding / performance bias:** Open-label delivery risks differential co-interventions (sedation depth, mobilisation, ventilator management) especially for subjective/behavioural endpoints.\n- **Attrition / ITT vs per-protocol:** ITT analysis appropriate; minimal attrition for primary outcome; early stopping reduced sample size, increasing uncertainty.\n- **Protocol adherence / crossover:** Cisatracurium infusion started in 97.4% of intervention group; 74.5% completed 48-hour infusion; usual-care group had 17.0% receive non-cisatracurium NMBA during first 48 hours, indicating partial contamination.\n- **Baseline balance:** Baseline characteristics mostly similar; minor imbalance in vasopressor use at baseline not detailed.\n\n**Verdict:** Internal validity appears moderate: randomisation and objective primary outcome support credibility, but open-label delivery, partial crossover, bundled sedation differences, and early stopping constrain causal attribution and the ability to detect small-but-real effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled patients had moderate-to-severe ARDS early after onset and were managed in US hospitals with protocolised lung-protective/high-PEEP ventilation; this resembles many high-resource ICUs, but excludes patients outside early ARDS windows and those in settings without protocolised ventilation/sedation infrastructure.\n- **Applicability / setting:** Continuous cisatracurium infusion with mandated deep sedation is feasible in most ICUs, but practice patterns vary. The usual-care comparator explicitly targeted lighter sedation and tolerated rescue NMBA; applicability is strongest where light-sedation strategies are achievable and where alternative ARDS adjuncts (proning, ECMO) are available.\n\n**Verdict:** External validity is good for contemporary, high-resource ICUs managing early moderate-to-severe ARDS with protocolised ventilation and sedation, but may be limited in settings where sedation/mobilisation practices or rescue adjunct availability differ substantially."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre RCT in a contemporary ARDS care context (protocolised low tidal volume + high PEEP).\n- Clinically meaningful primary endpoint (90-day in-hospital mortality) with objective ascertainment.\n- Rich supplementary reporting, including sedation separation metrics, co-interventions, haemodynamic effects, and longer-term outcomes.\n\n**Limitations**\n- Open-label design with a bundled intervention (NMBA + mandated deep sedation) versus a bundled comparator (avoid routine NMBA + lighter sedation), limiting isolation of the “pure” NMBA effect.\n- Stopped early for futility, reducing power to detect modest effects and amplifying uncertainty around secondary endpoints.\n- Partial crossover NMBA exposure in the control arm (17.0% received non-cisatracurium NMBA during first 48 hours), potentially diluting treatment separation.\n- Functional/rehabilitation outcomes sensitive to unblinded practice patterns and incomplete in the sickest patients (death/early discharge)."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine early continuous cisatracurium infusion with deep sedation did not improve survival in moderate-to-severe ARDS under contemporary ventilation and lighter-sedation usual care, and was associated with more cardiovascular events; routine NMBA should be reserved for selective rescue indications."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **“NMBA effect” vs “sedation strategy effect”:** ROSE intentionally contrasted deep-sedation paralysis against a light-sedation, no-routine-paralysis strategy, strengthening pragmatic relevance but limiting mechanistic attribution; some critics argue the observed harm may be due to deep sedation rather than NMBA itself.\n- **Stopping for futility:** The protocolised monitoring plan did not include a formal futility boundary, yet the DSMB stopped for futility at the second interim analysis; this decision reduces the likelihood of detecting smaller but clinically important benefits (or delayed harms) and remains methodologically debated.\n- **Subgroup signal — Hispanic ethnicity:** A prespecified subgroup analysis showed a statistical interaction by Hispanic ethnicity (P=0.015) without multiplicity control, considered hypothesis-generating only.\n- **Meta-analytic synthesis after ROSE:** Post-ROSE meta-analyses incorporating ROSE and earlier trials consistently show little-to-no mortality benefit with routine early continuous NMBA infusion, with some suggesting reduced barotrauma but uncertain net clinical benefit.\n- **Guideline evolution:** Contemporary guidelines and rapid practice recommendations published after ROSE generally move away from routine early continuous NMBA infusion in ARDS, favouring selective use (often intermittent boluses) in patients with severe dyssynchrony or refractory hypoxaemia while prioritising lung-protective ventilation and prone positioning."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Could there be a subgroup (e.g., most severe hypoxaemia, high driving pressure) that might benefit from early NMBA when lighter sedation is maintained?\n- Does intermittent bolus NMBA provide benefit without the haemodynamic downsides observed with continuous infusion?\n- What is the role of NMBA in the era of ultra-protective ventilation strategies (ECCO2R, APRV)?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

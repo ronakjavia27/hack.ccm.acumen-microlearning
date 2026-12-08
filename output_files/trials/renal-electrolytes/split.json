@@ -1,0 +1,217 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "split",
+  "acronym": "SPLIT",
+  "title": "Association Between a Buffered Crystalloid Solution vs Saline Solution and Acute Kidney Injury Among Critically Ill Patients: The SPLIT Randomized Clinical Trial",
+  "year": 2015,
+  "citation": {
+    "text": "Young P, Bailey M, Beasley R, et al; for the SPLIT Investigators and the ANZICS CTG. Association Between a Buffered Crystalloid Solution vs Saline Solution and Acute Kidney Injury Among Critically Ill Patients: The SPLIT Randomized Clinical Trial. JAMA. 2015;314(16):1701-1710. doi:10.1001/jama.2015.12334.",
+    "journal": "The Journal of the American Medical Association (JAMA)",
+    "first_author": "Paul Young, Ph.D.",
+    "doi": "",
+    "registration": "",
+    "funding": "Health Research Council of New Zealand."
+  },
+  "taxonomy": {
+    "area": "Renal & Electrolytes",
+    "system": "Nephrology",
+    "subtopic": "Fluid Choice",
+    "tags": [
+      "Intravenous Fluids",
+      "Crystalloid Solutions",
+      "Balanced Crystalloids",
+      "Saline",
+      "Plasma-Lyte"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Fluid Choice"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "split",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "Observational",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "crossover"
+    ],
+    "n": 2278,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "critically ill adults requiring crystalloid fluid therapy in the ICU",
+    "intervention": "the use of a buffered crystalloid (Plasma-Lyte 148)",
+    "comparison": "0.9% saline",
+    "outcome": "the incidence of acute kidney injury (AKI)"
+  },
+  "pico_question": "In critically ill adults requiring crystalloid fluid therapy in the ICU (Population), does the use of a buffered crystalloid (Plasma-Lyte 148) (Intervention) compared to 0.9% saline (Comparison) reduce the incidence of acute kidney injury (AKI) (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Plasma-Lyte 148",
+      "detail": "the use of a buffered crystalloid (Plasma-Lyte 148)",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "0.9% saline",
+      "detail": "0.9% saline",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In this randomized clinical trial of critically ill adults, we did not find a significant difference in the incidence of acute kidney injury between patients receiving a buffered crystalloid and those receiving saline.",
+    "bottom_line": "The SPLIT trial was one of the first large, blinded RCTs to challenge the long-held belief that saline was harmful to the kidneys. Its neutral finding was surprising to many and generated significant debate. It suggested that for many general ICU patients receiving modest volumes of fluid, the choice between saline and a buffered crystalloid may not be critically important for renal outcomes. - Specific Recommendations:",
+    "applies_to": "For a general population of critically ill adults requiring modest volumes of crystalloid fluid.",
+    "does_not_mean": [
+      "This trial does not mean that saline is harmless in all situations. The findings may not apply to patients receiving very large volumes of fluid (e.g., in major trauma or severe septic shock) where the effects of hyperchloremia could be more pronounced."
+    ],
+    "caveats": [
+      "The results provide reassurance that the use of saline for routine fluid therapy in a general ICU population is not associated with a high risk of AKI."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"Among critically ill adults, the use of a buffered crystalloid compared with saline did not reduce the risk of acute kidney injury.\""
+  },
+  "outcomes": [
+    {
+      "name": "AKI within 90 days",
+      "role": "primary",
+      "a": {
+        "text": "9.6%"
+      },
+      "b": {
+        "text": "9.2%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.04,
+        "ci": [
+          0.8,
+          1.36
+        ],
+        "p": "0.77",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.04,
+        "ci": [
+          0.8,
+          1.36
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The double-blind, cluster-randomized, double-crossover design was methodologically rigorous and minimized bias.",
+      "**Generalizability:** The pragmatic inclusion of nearly all ICU patients increases the external validity of the findings to a general ICU population.",
+      "**Blinding:** This was one of the few large fluid trials to successfully maintain blinding of clinicians to the treatment allocation."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** No major limitations to internal validity.",
+      "**External Validity (Generalizability):** The study was conducted in a specific healthcare system (New Zealand) which may differ from others. The patient population had a relatively low severity of illness and low mortality rate.",
+      "**Other:** The volume of study fluid administered was relatively small (median of <2 liters), which may have been insufficient to cause or prevent a significant amount of AKI. The study may have been underpowered to detect a smaller, but still potentially important, difference."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Saline (0.9% sodium chloride) was a very common intravenous fluid, but its high chloride content was known to cause hyperchloremic metabolic acidosis and was associated with renal vasoconstriction and acute kidney injury in animal and observational studies.\n- **Knowledge Gap:** Prior to this study, there were no large, multicenter, randomized controlled trials to definitively determine if using a buffered, lower-chloride crystalloid fluid improved kidney outcomes compared to saline in a broad population of critically ill patients.\n- **Proposed Hypothesis:** The authors hypothesized that the use of a buffered crystalloid solution (Plasma-Lyte) would result in a lower incidence of AKI compared to the use of saline."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, double-blind, cluster-randomized, double-crossover trial.\n- **Setting:** Four intensive care units (ICUs) in New Zealand.\n- **Trial Period:** Enrollment from April 2014 to October 2014.\n- Population:\n  - **Inclusion Criteria:** All adult patients (≥18 years) admitted to a participating ICU who were prescribed crystalloid fluid therapy.\n  - **Exclusion Criteria:** Patients expected to be discharged within 24 hours, those with end-stage kidney disease on dialysis, or those admitted for kidney transplantation.\n- **Intervention:** Plasma-Lyte 148 (a buffered crystalloid) as the sole crystalloid fluid for all patients in the ICU.\n- **Control:** 0.9% saline as the sole crystalloid fluid for all patients in the ICU.\n- **Management Common to Both Groups:** The assigned study fluid was used for all crystalloid therapy (resuscitation, maintenance, and drug dilution). The ICUs were cluster-randomized to a fluid, and then crossed over to the other fluid after a 7-week period. This was repeated once.\n- **Power and Sample Size:** The trial was powered to detect a 2.2% absolute difference in the incidence of AKI, requiring 2252 patients.\n- Outcomes:\n  - **Primary Outcome:** Proportion of patients who developed acute kidney injury (AKI), defined as stage 2 or 3 of the KDIGO criteria, within 90 days of enrollment.\n  - **Secondary Outcomes:** Included the incidence of renal replacement therapy (RRT), peak creatinine level, and in-hospital mortality."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 2278 patients were included in the analysis (1152 assigned to buffered crystalloid, 1126 to saline). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** There was no significant difference in the incidence of AKI between the buffered crystalloid and saline groups (9.6% vs 9.2%; P=0.77).\n- **Secondary Outcomes:** There were no significant differences in the incidence of RRT (3.3% vs 3.4%) or in-hospital mortality (7.6% vs 8.6%).\n- **Adverse Events:** The incidence of adverse events was similar in the two groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed, accounting for the cluster-crossover design.\n- **Statistical Tests Used:** The primary outcome was analyzed using a mixed-effects logistic regression model.\n- **Primary Outcome Analysis:** The proportion of patients developing AKI was compared between the two groups.\n- **Key Statistic(s) Reported:** Adjusted Odds Ratio (aOR) for AKI with buffered crystalloid: 1.04 (95% CI, 0.80 to 1.36; P=0.77).\n- Interpretation of Key Statistic(s):\n  - **Odds Ratio (OR):** An aOR of 1.04 suggests a 4% higher odds of AKI with buffered crystalloid, but this was not statistically significant.\n  - **Confidence Interval (CI):** The 95% CI widely crosses 1.0 (from a 20% reduction to a 36% increase in odds), indicating no statistically significant difference.\n  - **P-value:** The p-value of 0.77 is far above the 0.05 threshold, confirming the lack of a statistically significant difference.\n- **Clinical Impact Measures:** Not applicable as no benefit was shown for the primary outcome.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The double-blind, cluster-randomized, double-crossover design was methodologically rigorous and minimized bias.\n- **Generalizability:** The pragmatic inclusion of nearly all ICU patients increases the external validity of the findings to a general ICU population.\n- **Blinding:** This was one of the few large fluid trials to successfully maintain blinding of clinicians to the treatment allocation."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** No major limitations to internal validity.\n- **External Validity (Generalizability):** The study was conducted in a specific healthcare system (New Zealand) which may differ from others. The patient population had a relatively low severity of illness and low mortality rate.\n- **Other:** The volume of study fluid administered was relatively small (median of <2 liters), which may have been insufficient to cause or prevent a significant amount of AKI. The study may have been underpowered to detect a smaller, but still potentially important, difference."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"Among critically ill adults, the use of a buffered crystalloid compared with saline did not reduce the risk of acute kidney injury.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** The SPLIT trial was one of the first large, blinded RCTs to challenge the long-held belief that saline was harmful to the kidneys. Its neutral finding was surprising to many and generated significant debate. It suggested that for many general ICU patients receiving modest volumes of fluid, the choice between saline and a buffered crystalloid may not be critically important for renal outcomes.\n- Specific Recommendations:\n  - **Patient Selection:** For a general population of critically ill adults requiring modest volumes of crystalloid fluid.\n  - **Actionable Intervention:** This trial does not support the preferential use of Plasma-Lyte over saline for the purpose of preventing AKI.\n  - **Expected Benefit:** No difference in the rate of AKI was demonstrated.\n- **What This Trial Does NOT Mean:** This trial does not mean that saline is harmless in all situations. The findings may not apply to patients receiving very large volumes of fluid (e.g., in major trauma or severe septic shock) where the effects of hyperchloremia could be more pronounced.\n- **Implementation Caveats:** The results provide reassurance that the use of saline for routine fluid therapy in a general ICU population is not associated with a high risk of AKI."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** This trial provided high-quality RCT evidence that contrasted with the signals of harm seen in prior observational studies.\n- **Influence on Subsequent Research:** The neutral findings of SPLIT were a major impetus for the much larger SMART (2018) and SALT-ED (2018) trials. These later trials, using a different pragmatic design, did find a benefit for balanced crystalloids on a composite outcome (MAKE-30), suggesting that the patient population and the specific outcome measured are critical."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** Does the choice of crystalloid matter in patients receiving large-volume resuscitation? Are specific subgroups of patients (e.g., those with sepsis or DKA) more susceptible to the effects of high-chloride fluids?\n- **Future Directions:** Research has continued with larger trials (SMART, BaSICS, PLUS) to clarify the role of different crystalloids in specific, high-risk populations and to understand the seemingly conflicting results between studies."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was highly relevant, addressing a fundamental and ubiquitous intervention in critical care.\n- **Methods:** The double-blind, cluster-randomized, crossover design was methodologically excellent and is a major strength of the trial.\n- **Results:** The trial had a clear and robustly negative result for its primary outcome. The lack of difference in any secondary outcome further strengthened this conclusion.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair interpretation of the data. The results are applicable to general ICU patients with moderate severity of illness receiving modest fluid volumes. The trial was a crucial piece of the puzzle that tempered enthusiasm for abandoning saline and highlighted the need for larger, more definitive trials in higher-risk populations."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "Cluster RCT"
+      }
+    ],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  }
+}

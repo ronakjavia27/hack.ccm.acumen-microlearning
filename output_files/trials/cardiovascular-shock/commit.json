@@ -1,0 +1,283 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "commit",
+  "acronym": "COMMIT",
+  "title": "Intravenous and oral metoprolol in acute myocardial infarction (COMMIT/CCS-2)",
+  "year": 2005,
+  "citation": {
+    "text": "Chen ZM, Pan HC, Chen YP, et al. Early intravenous then oral metoprolol in 45,852 patients with acute myocardial infarction: randomised placebo-controlled trial. Lancet. 2005;366(9497):1622-1632. DOI: 10.1016/S0140-6736(05)67661-1",
+    "journal": "The Lancet",
+    "first_author": "Zheng-Ming Chen, on behalf of the COMMIT collaborative group",
+    "doi": "10.1016/s0140-6736(05)67661-1",
+    "registration": "",
+    "funding": "The British Heart Foundation; UK Medical Research Council; and others."
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "",
+    "tags": [
+      "Acute Myocardial Infarction",
+      "Beta-Blockers",
+      "Metoprolol",
+      "Cardiogenic Shock"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Cardiovascular Critical Care",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "commit",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 45852,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with acute myocardial infarction (MI)",
+    "intervention": "early treatment with intravenous followed by oral metoprolol",
+    "comparison": "placebo",
+    "outcome": "the composite outcome of death, reinfarction, or cardiac arrest at 28 days"
+  },
+  "pico_question": "In adult patients with acute myocardial infarction (MI) (Population), does early treatment with intravenous followed by oral metoprolol (Intervention) compared to placebo (Comparison) reduce the composite outcome of death, reinfarction, or cardiac arrest at 28 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Metoprolol",
+      "detail": "early treatment with intravenous followed by oral metoprolol",
+      "n": 22929
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "placebo",
+      "n": 22923
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "In a wide range of patients with acute myocardial infarction, early intravenous then oral metoprolol was well tolerated but did not significantly reduce 28-day mortality.",
+    "bottom_line": "This was a profoundly practice-changing trial. It provided definitive evidence that the routine, early use of intravenous beta-blockers in all patients with acute MI is not beneficial and can be harmful in some. It led to a major shift in guidelines, which now recommend against this practice, particularly in hemodynamically unstable patients. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult patients with acute MI.",
+    "does_not_mean": [
+      "This trial does NOT mean that beta-blockers are not beneficial after MI. It only argues against the routine, early intravenous administration. The benefit of starting oral beta-blockers later in hemodynamically stable patients is well-established."
+    ],
+    "caveats": [
+      "The key takeaway is to \"first, do no harm.\" Early IV beta-blockers should be avoided, especially in patients with any signs of hemodynamic instability."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that routine use of early intravenous metoprolol in patients with acute MI was not associated with any net benefit on the primary composite outcome. While it reduced the risk of reinfarction and ventricular fibrillation, this was counteracted by an increased risk of cardiogenic shock."
+  },
+  "outcomes": [
+    {
+      "name": "Death, reinfarction or cardiac arrest",
+      "role": "primary",
+      "a": {
+        "text": "2166/22929 (9.4%)",
+        "events": 2166,
+        "total": 22929,
+        "pct": 9.4
+      },
+      "b": {
+        "text": "2261/22923 (9.9%)",
+        "events": 2261,
+        "total": 22923,
+        "pct": 9.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.96,
+        "ci": [
+          0.9,
+          1.01
+        ],
+        "p": "0.1",
+        "text": "OR 0.96 (0.90–1.01)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.958,
+        "ci": [
+          0.906,
+          1.013
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death",
+      "role": "primary",
+      "a": {
+        "text": "1774/22929 (7.7%)",
+        "events": 1774,
+        "total": 22929,
+        "pct": 7.7
+      },
+      "b": {
+        "text": "1797/22923 (7.8%)",
+        "events": 1797,
+        "total": 22923,
+        "pct": 7.8
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.99,
+        "ci": [
+          0.92,
+          1.05
+        ],
+        "p": "0.69",
+        "text": "OR 0.99 (0.92–1.05)"
+      },
+      "note": "Co-primary",
+      "plot": {
+        "measure": "RR",
+        "value": 0.987,
+        "ci": [
+          0.927,
+          1.051
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiogenic shock",
+      "role": "safety",
+      "a": {
+        "text": "1141/22929 (5.0%)",
+        "events": 1141,
+        "total": 22929,
+        "pct": 5.0
+      },
+      "b": {
+        "text": "885/22923 (3.9%)",
+        "events": 885,
+        "total": 22923,
+        "pct": 3.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.3,
+        "ci": [
+          1.19,
+          1.41
+        ],
+        "p": "<0.00001",
+        "text": "OR 1.30 (1.19–1.41)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.289,
+        "ci": [
+          1.183,
+          1.404
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The very large, multicenter, randomized, double-blind, placebo-controlled design is the gold standard and provided a massive amount of high-quality data.",
+      "**Generalizability:** The pragmatic design with very broad inclusion criteria makes the findings highly generalizable to a wide range of patients with acute MI.",
+      "**Statistical Power:** The enormous sample size provided definitive power to rule out even a small net benefit of the intervention.",
+      "**Patient-Centered Outcomes:** The study focused on the most important patient-centered outcomes: death, reinfarction, and cardiac arrest."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a very low risk of bias.",
+      "**External Validity (Generalizability):** The study was conducted in China, and the standard of care at the time (e.g., low rates of primary PCI) may be different from other parts of the world.",
+      "**Other:** The study tested a specific \"front-loaded\" intravenous beta-blocker strategy, and the results do not necessarily apply to starting oral beta-blockers later in the hospital course."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Beta-blockers were known to be beneficial for the long-term secondary prevention of death after MI. However, the role of initiating beta-blockers very early (intravenously) in the acute phase of an MI was highly uncertain. Smaller, older trials had suggested a benefit, but there were significant concerns about causing harm, particularly hypotension and cardiogenic shock.\n- **Knowledge Gap:** A very large, pragmatic randomized controlled trial was needed to definitively determine the risk-benefit balance of early intravenous beta-blocker therapy in a broad range of patients with acute MI.\n- **Proposed Hypothesis:** The authors hypothesized that early intravenous followed by oral metoprolol would be superior to placebo in reducing the risk of death, reinfarction, or cardiac arrest."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A very large, multicenter, prospective, randomized, double-blind, placebo-controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 1250 hospitals in China.\n- **Trial Period:** Enrollment ran from July 1999 to June 2005.\n- Population:\n  - **Inclusion Criteria:** Adult patients (no upper age limit) presenting within 24 hours of the onset of suspected acute MI with either ST-segment elevation or left bundle-branch block.\n  - **Exclusion Criteria:** Included systolic blood pressure <100 mm Hg, heart rate <60 bpm, and other contraindications to beta-blockers.\n- **Intervention:** Patients received up to three intravenous boluses of metoprolol (5 mg each), followed by oral metoprolol (200 mg daily).\n- **Control:** Patients received matching intravenous and oral placebos.\n- **Management Common to Both Groups:** All patients received standard care for acute MI, which could include aspirin, clopidogrel, and fibrinolytic therapy.\n- **Power and Sample Size:** The authors planned to enroll 46,000 patients, which would provide very high power to detect even a small but clinically important difference in the primary outcome. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** A composite of death, reinfarction, or cardiac arrest during the hospital stay (up to 28 days).\n  - **Secondary Outcomes:** Included death from any cause and the incidence of cardiogenic shock."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of patients who met the composite endpoint between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute rates of the primary outcome and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.39 for the primary outcome is much higher than the 0.05 threshold, indicating that the result was not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral for its primary outcome, ARR and NNT are not applicable.\n- **Subgroup Analyses:** The increased risk of cardiogenic shock was most pronounced in patients who presented with signs of hemodynamic instability (e.g., higher Killip class)."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The very large, multicenter, randomized, double-blind, placebo-controlled design is the gold standard and provided a massive amount of high-quality data.\n- **Generalizability:** The pragmatic design with very broad inclusion criteria makes the findings highly generalizable to a wide range of patients with acute MI.\n- **Statistical Power:** The enormous sample size provided definitive power to rule out even a small net benefit of the intervention.\n- **Patient-Centered Outcomes:** The study focused on the most important patient-centered outcomes: death, reinfarction, and cardiac arrest."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a very low risk of bias.\n- **External Validity (Generalizability):** The study was conducted in China, and the standard of care at the time (e.g., low rates of primary PCI) may be different from other parts of the world.\n- **Other:** The study tested a specific \"front-loaded\" intravenous beta-blocker strategy, and the results do not necessarily apply to starting oral beta-blockers later in the hospital course."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that routine use of early intravenous metoprolol in patients with acute MI was not associated with any net benefit on the primary composite outcome. While it reduced the risk of reinfarction and ventricular fibrillation, this was counteracted by an increased risk of cardiogenic shock."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a profoundly practice-changing trial. It provided definitive evidence that the routine, early use of intravenous beta-blockers in all patients with acute MI is not beneficial and can be harmful in some. It led to a major shift in guidelines, which now recommend against this practice, particularly in hemodynamically unstable patients.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult patients with acute MI.\n  - **Actionable Intervention:** Do not routinely administer early intravenous beta-blockers to all patients with acute MI.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that beta-blockers are not beneficial after MI. It only argues against the routine, early intravenous administration. The benefit of starting oral beta-blockers later in hemodynamically stable patients is well-established.\n- **Implementation Caveats:** The key takeaway is to \"first, do no harm.\" Early IV beta-blockers should be avoided, especially in patients with any signs of hemodynamic instability."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The COMMIT trial (2005) was designed to provide a definitive answer to a question that had been debated for years, with previous smaller trials (like ISIS-1) suggesting a benefit.\n- **Influence on Subsequent Research:** The definitive neutral-to-harmful result of this massive trial has largely settled the question of early IV beta-blocker use in MI."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial definitively answered its primary question.\n- **Future Directions:** Research in the management of acute MI has shifted to focus on optimizing reperfusion strategies, antiplatelet therapy, and long-term secondary prevention."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, testing a common and physiologically plausible intervention in a very common and deadly disease.\n- **Methods:** The very large, multicenter, double-blind RCT design was of the highest quality. The pragmatic and inclusive nature of the patient population is a major strength, enhancing generalizability.\n- **Results:** The study reported a clear neutral finding for its primary outcome. The key finding was the demonstration of a trade-off: a reduction in arrhythmic events was offset by an increase in cardiogenic shock, resulting in no net benefit.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable. This is a classic example of a high-quality \"negative\" trial that was profoundly practice-changing by providing strong evidence to stop a common but ultimately unhelpful and potentially harmful practice."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "16271643",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  }
+}

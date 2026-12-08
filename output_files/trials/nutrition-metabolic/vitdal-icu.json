@@ -1,0 +1,505 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "vitdal-icu",
+  "acronym": "VITdAL-ICU",
+  "title": "High-Dose Vitamin D3 in Critically Ill Patients with Vitamin D Deficiency",
+  "year": 2014,
+  "citation": {
+    "text": "Amrein K, Schnedl C, Holl A, Riedl R, Christopher KB, Pachler C, et al. Effect of high-dose vitamin D3 on hospital length of stay in critically ill patients with vitamin D deficiency: the VITdAL-ICU randomized clinical trial. JAMA. 2014;312(15):1520-1530",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2014.13204",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Endocrinology",
+    "subtopic": "Bone & Mineral Disorders",
+    "tags": [
+      "vitamin D3",
+      "cholecalciferol",
+      "critical illness",
+      "25-hydroxyvitamin D",
+      "length of stay",
+      "mortality",
+      "deficiency"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Endocrine"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Endocrine/VITdAL-ICU"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — single-center, double-blind, placebo-controlled, superiority",
+    "features": [
+      "single-centre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 492,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "5 adult ICUs (medical, surgical, neurological, cardiothoracic) at Medical University of Graz, Austria; enrolment May 2010–Mar 2012",
+    "follow_up": "In-hospital outcomes; mortality assessed at ICU discharge, 28 days, hospital discharge, 6 months; biochemical follow-up at days 3, 7, 28, and 6 months; functional outcomes at 6 months"
+  },
+  "pico": {
+    "population": "Adult ICU patients with 25(OH)D ≤20 ng/mL, anticipated ICU stay ≥48 hours",
+    "intervention": "Enteral cholecalciferol 540,000 IU loading dose + 90,000 IU monthly ×5 months",
+    "comparison": "Matching placebo (same schedule)",
+    "outcome": "Primary: hospital length of stay; secondary: ICU length of stay, mortality (ICU, 28-day, hospital, 6-month), biochemical correction"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Vitamin D3",
+      "detail": "Enteral cholecalciferol 540,000 IU loading dose + 90,000 IU monthly ×5 months",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebo (same schedule)",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "High-dose vitamin D3 did not reduce hospital length of stay; a mortality benefit was seen only in the severe deficiency subgroup (≤12 ng/mL), requiring confirmation.",
+    "bottom_line": "Does not change practice for most ICU patients. High-dose vitamin D3 quickly normalizes levels but does not reduce length of stay. Any mortality benefit appears limited to severe deficiency and remains unproven.",
+    "applies_to": "Adult ICU patients with 25(OH)D ≤20 ng/mL, particularly those with very low levels (≤12 ng/mL).",
+    "does_not_mean": [
+      "Vitamin D is harmful or should be withheld; correction of severe deficiency may still matter, but routine screening/treatment for LOS reduction is not justified."
+    ],
+    "caveats": [
+      "Routine screening and high-dose bolus are not supported for ICU-wide practice.",
+      "If targeted to severely deficient patients, close monitoring of calcium and falls may be needed.",
+      "Results from larger multicentre trials (e.g., VIOLET) did not confirm benefit."
+    ],
+    "takeaway": "High-dose vitamin D3 corrects deficiency but does not shorten stay; any mortality benefit is unconfirmed and limited to severe deficiency.",
+    "authors_conclusion": "Routine high-dose cholecalciferol to shorten hospital stay in vitamin D–deficient ICU patients is not supported. The severe deficiency subgroup signal (≤12 ng/mL) is hypothesis-generating and warrants further trials targeting profound deficiency and patient-centred outcomes."
+  },
+  "outcomes": [
+    {
+      "name": "Hospital length of stay (days), median (range)",
+      "role": "primary",
+      "a": {
+        "text": "19.3 (0–693)"
+      },
+      "b": {
+        "text": "20.1 (0–679)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.98",
+        "text": ""
+      },
+      "note": "Mann-Whitney U test; primary endpoint",
+      "plot": null
+    },
+    {
+      "name": "ICU length of stay (days), median (range)",
+      "role": "secondary",
+      "a": {
+        "text": "10.7 (0–693)"
+      },
+      "b": {
+        "text": "9.6 (0–679)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.38",
+        "text": ""
+      },
+      "note": "Mann-Whitney U test",
+      "plot": null
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 54,
+        "total": 237,
+        "text": "54/237 (22.8%)",
+        "pct": 22.8
+      },
+      "b": {
+        "events": 63,
+        "total": 238,
+        "text": "63/238 (26.5%)",
+        "pct": 26.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.97,
+        "ci": [
+          0.67,
+          1.39
+        ],
+        "p": "0.86",
+        "text": "HR 0.97 0.67–1.39"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.861,
+        "ci": [
+          0.628,
+          1.18
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day mortality",
+      "role": "secondary",
+      "a": {
+        "events": 52,
+        "total": 237,
+        "text": "52/237 (21.9%)",
+        "pct": 21.9
+      },
+      "b": {
+        "events": 68,
+        "total": 238,
+        "text": "68/238 (28.6%)",
+        "pct": 28.6
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.76,
+        "ci": [
+          0.53,
+          1.09
+        ],
+        "p": "0.14",
+        "text": "HR 0.76 0.53–1.09"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.768,
+        "ci": [
+          0.562,
+          1.05
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 67,
+        "total": 237,
+        "text": "67/237 (28.3%)",
+        "pct": 28.3
+      },
+      "b": {
+        "events": 84,
+        "total": 238,
+        "text": "84/238 (35.3%)",
+        "pct": 35.3
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.81,
+        "ci": [
+          0.58,
+          1.11
+        ],
+        "p": "0.18",
+        "text": "HR 0.81 0.58–1.11"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.801,
+        "ci": [
+          0.614,
+          1.045
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "6-month mortality",
+      "role": "secondary",
+      "a": {
+        "events": 83,
+        "total": 237,
+        "text": "83/237 (35.0%)",
+        "pct": 35.0
+      },
+      "b": {
+        "events": 102,
+        "total": 238,
+        "text": "102/238 (42.9%)",
+        "pct": 42.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.78,
+        "ci": [
+          0.58,
+          1.04
+        ],
+        "p": "0.09",
+        "text": "HR 0.78 0.58–1.04"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.817,
+        "ci": [
+          0.651,
+          1.026
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serum 25(OH)D at day 7 (ng/mL), mean ± SD",
+      "role": "secondary",
+      "a": {
+        "text": "35.5 ± 20.6"
+      },
+      "b": {
+        "text": "14.5 ± 5.1"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "n=202 per group",
+      "plot": null
+    },
+    {
+      "name": "Hypercalcemia (>10.6 mg/dL) at 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 4,
+        "total": 37,
+        "text": "4/37 (11%)",
+        "pct": 10.8
+      },
+      "b": {
+        "events": 1,
+        "total": 43,
+        "text": "1/43 (2%)",
+        "pct": 2.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Subset with 6-month labs",
+      "plot": {
+        "measure": "RR",
+        "value": 4.649,
+        "ci": [
+          0.543,
+          39.781
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Falls by 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 33,
+        "total": 136,
+        "text": "33/136 (24.3%)",
+        "pct": 24.3
+      },
+      "b": {
+        "events": 27,
+        "total": 153,
+        "text": "27/153 (17.7%)",
+        "pct": 17.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.17",
+        "text": ""
+      },
+      "note": "Supplemental data",
+      "plot": {
+        "measure": "RR",
+        "value": 1.375,
+        "ci": [
+          0.874,
+          2.163
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Fractures by 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 2,
+        "total": 136,
+        "text": "2/136 (1.5%)",
+        "pct": 1.5
+      },
+      "b": {
+        "events": 2,
+        "total": 153,
+        "text": "2/153 (1.3%)",
+        "pct": 1.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.86",
+        "text": ""
+      },
+      "note": "Supplemental data",
+      "plot": {
+        "measure": "RR",
+        "value": 1.125,
+        "ci": [
+          0.161,
+          7.878
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "Well-designed but single-centre trial showing biochemical correction without reduction in length of stay; mortality signal in severe deficiency is hypothesis-generating only.",
+    "internal_validity": "Moderate-to-strong internal validity: robust randomisation, allocation concealment, blinding and biochemical separation, but limited by modified ITT, incomplete long-term data and an organisational-sensitive primary endpoint.",
+    "external_validity": "Reasonably applicable to similar tertiary ICUs caring for vitamin D–deficient patients, but generalisability constrained by single-centre design, homogeneous ethnicity, and length-of-stay dependence on local discharge practices.",
+    "strengths": [
+      "Randomised, double-blind, placebo-controlled with pharmacy allocation.",
+      "Large ICU vitamin D trial with stratification by ICU type/sex reducing imbalance.",
+      "Robust serial biochemical measurements clearly separating groups.",
+      "Objective mortality outcomes with 6-month follow-up; functional outcomes collected."
+    ],
+    "limitations": [
+      "Single-centre, 100% White cohort limits generalisability.",
+      "Primary endpoint (hospital LOS) sensitive to discharge processes and competing risk of death.",
+      "Modified ITT (475/492) risks bias; more vitamin D3 patients excluded.",
+      "Underpowered for mortality; mortality benefit confined to severe deficiency subgroup.",
+      "Long-term safety data limited to small subsets."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "VIOLET",
+        "relation": "A subsequent larger multicentre RCT that used a single 540,000 IU vitamin D3 dose within 12 hours of ICU admission; found no benefit on 90-day mortality (RR 1.17, 95% CI 0.96–1.43), stopped early for futility, challenging the subgroup mortality signal in VITdAL-ICU.",
+        "id": "violet"
+      }
+    ],
+    "unresolved": [
+      "Does high-dose vitamin D3 improve mortality in patients with severe deficiency (<12 ng/mL) if given early?",
+      "What is the optimal dosing strategy (bolus vs daily) and timing?",
+      "Does vitamin D administration affect patient-centred outcomes beyond length of stay?",
+      "Confirming long-term safety of high-dose bolus (hypercalcemia, falls, fractures) in larger populations."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=492 (475 analysed)",
+      "Primary hospital LOS neutral: 19.3 vs 20.1 days (P=0.98)",
+      "Severe deficiency hospital mortality HR 0.56 (0.35–0.90), interaction P=0.04",
+      "6-month mortality HR 0.78 (0.58–1.04, P=0.09)"
+    ],
+    "takeaway": "High-dose vitamin D3 corrects deficiency but does not shorten stay; any mortality benefit is unconfirmed and limited to severe deficiency."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Vitamin D deficiency is common in critically ill patients, linked observationally to higher mortality, infections, and longer stay. Confounding and reverse causality limit causal inference. Vitamin D replacement is inexpensive and biologically plausible.\n\n**Gap.** Uncertainty about optimal dose, timing, and whether correction improves clinical outcomes, particularly in severe deficiency. Prior interventional evidence was limited and heterogeneous.\n\n**Hypothesis.** Rapid correction of vitamin D deficiency using high-dose cholecalciferol reduces hospital length of stay compared with placebo."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomized, double-blind, placebo-controlled, single-center, stratified, parallel-group\n\n**Setting:** 5 adult ICUs (medical, surgical, neurological, cardiothoracic) at Medical University of Graz, Austria; enrolment May 2010–Mar 2012\n\n**Inclusion**\n- Adult ICU patients\n- 25(OH)D ≤20 ng/mL at inclusion\n- Anticipated ICU stay ≥48 hours\n- Enteral access and able to receive study drug\n\n**Exclusion**\n- Hypercalcaemia (total calcium >10.6 mg/dL or ionised Ca >5.4 mg/dL)\n- Nephrolithiasis\n- Granulomatous disease, tuberculosis, sarcoidosis\n- Pregnancy/lactation\n- Competing trial enrolment\n- Inability to take study medication\n\n**Intervention:** Cholecalciferol (vitamin D3) 540,000 IU enteral loading dose, then 90,000 IU monthly ×5 months; background standard vitamin D (≈200 IU/day) allowed but additional supplementation discouraged\n\n**Comparison:** Matching placebo (same schedule and route)\n\n**Blinding:** Double-blind (participants, clinicians, investigators, outcome assessors); pharmacy-controlled allocation\n\n**Sample size & power:** Planned n=490 to detect 2-day reduction in mean hospital length of stay (two-sided α=0.05, power 80%); analysed 475 (modified ITT)\n\n**Primary outcome:** Hospital length of stay (days)\n\n**Secondary outcomes**\n- ICU length of stay\n- ICU mortality\n- 28-day mortality\n- Hospital mortality\n- 6-month mortality\n- Serum 25(OH)D at day 7\n- Safety (hypercalcemia, falls, fractures)\n\n**Follow-up:** In-hospital outcomes; mortality assessed at ICU discharge, 28 days, hospital discharge, 6 months; biochemical follow-up at days 3, 7, 28, and 6 months; functional outcomes at 6 months"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary endpoint neutral: median hospital LOS 19.3 vs 20.1 days (P=0.98).\n- ICU LOS unchanged (10.7 vs 9.6 days, P=0.38).\n- All-cause mortality numerically lower with vitamin D3 but not statistically significant overall (6-month HR 0.78, 95% CI 0.58–1.04, P=0.09).\n- In severe deficiency (≤12 ng/mL), hospital mortality was significantly reduced (28.6% vs 46.1%; HR 0.56, 95% CI 0.35–0.90, P=0.01, interaction P=0.04).\n- Biochemical separation was large (day 7 mean 25(OH)D 35.5 vs 14.5 ng/mL, P<0.001); 52% of vitamin D3 group reached >30 ng/mL by day 7."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | p value |\n|---|---|---|---|---|---|---|---|\n| Severe vitamin D deficiency (25(OH)D ≤12 ng/mL) — Hospital mortality | 28.6% (n not reported) | 46.1% (n not reported) | HR | 0.56 | 0.35–0.90 | 0.04 | 0.01 |\n| Severe vitamin D deficiency (25(OH)D ≤12 ng/mL) — 28-day mortality | 20.4% (n not reported) | 36.3% (n not reported) | HR | 0.52 | 0.30–0.89 | 0.04 | 0.02 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Hypercalcemia (>10.6 mg/dL) at 6 months: 4/37 (11%) vitamin D3 vs 1/43 (2%) placebo (subset with labs).\n- Falls by 6 months: 33/136 (24.3%) vs 27/153 (17.7%), P=0.17.\n- Fractures by 6 months: 2/136 (1.5%) vs 2/153 (1.3%), P=0.86."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Computer-generated sequence (block size 8), stratified by ICU type and sex; pharmacy-controlled packaging ensures concealment.\n- **Blinding / performance bias:** Double-blind with matched preparations; mortality outcomes are objective; hospital LOS is objective but influenced by discharge processes.\n- **Attrition / ITT vs per-protocol:** Modified ITT: 492 randomised, 480 received treatment, 475 analysed (237 vs 238). 9 vitamin D3 patients excluded vs 3 placebo; risk of bias if exclusions prognostic.\n- **Protocol adherence / crossover:** Biochemical separation confirmed (day 7 25(OH)D 35.5 vs 14.5 ng/mL); only 52% of vitamin D3 group reached >30 ng/mL, reflecting variability.\n- **Baseline balance:** Groups well matched (age, SAPS II, mechanical ventilation, norepinephrine use).\n- **Heterogeneity & timing:** Broad ICU case-mix increases heterogeneity; randomisation occurred median 2.1 days after ICU admission, potentially late for early immunomodulation.\n- **Outcome missingness:** Long-term biochemical and functional data available in subsets (e.g., month 6 labs: 37 vs 43), limiting precision for safety and longer outcomes.\n- **Statistical rigour:** Primary analysis underpowered (n=475 vs planned 490); mortality analyses secondary; subgroup testing interaction P=0.04 but still hypothesis-generating.\n\n**Verdict:** Moderate-to-strong internal validity: robust randomisation, allocation concealment, blinding and biochemical separation, but limited by modified ITT, incomplete long-term data and an organisational-sensitive primary endpoint."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Single-center, 100% White European adult ICU cohort with documented deficiency (≤20 ng/mL) and anticipated stay ≥48 hours; may not generalise to more diverse ethnic groups, shorter-stay ICUs, or ICUs with different discharge practices.\n- **Applicability / setting:** Enteral high-dose cholecalciferol is inexpensive and feasible, but routine ICU screening for 25(OH)D and rapid treatment pathways vary. Benefit may depend on deficiency severity and timing.\n\n**Verdict:** Reasonably applicable to similar tertiary ICUs caring for vitamin D–deficient patients, but generalisability constrained by single-centre design, homogeneous ethnicity, and length-of-stay dependence on local discharge practices."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised, double-blind, placebo-controlled with pharmacy allocation.\n- Large ICU vitamin D trial with stratification by ICU type/sex reducing imbalance.\n- Robust serial biochemical measurements clearly separating groups.\n- Objective mortality outcomes with 6-month follow-up; functional outcomes collected.\n\n**Limitations**\n- Single-centre, 100% White cohort limits generalisability.\n- Primary endpoint (hospital LOS) sensitive to discharge processes and competing risk of death.\n- Modified ITT (475/492) risks bias; more vitamin D3 patients excluded.\n- Underpowered for mortality; mortality benefit confined to severe deficiency subgroup.\n- Long-term safety data limited to small subsets."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine high-dose cholecalciferol to shorten hospital stay in vitamin D–deficient ICU patients is not supported. The severe deficiency subgroup signal (≤12 ng/mL) is hypothesis-generating and warrants further trials targeting profound deficiency and patient-centred outcomes."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Primary endpoint choice:** Hospital length of stay is multifactorial and influenced by discharge processes; a neutral LOS finding does not exclude biologically meaningful effects on mortality or organ dysfunction, but makes the trial vulnerable to context-specific practice variation.\n- **Modified ITT and post-randomisation exclusions:** Excluding 17/492 randomised patients (5 consent withdrawals; 12 not treated) can bias effect estimates if exclusions correlate with prognosis, particularly when mortality is an outcome.\n- **Severe deficiency subgroup:** Mortality benefit was confined to 25(OH)D ≤12 ng/mL (hospital mortality interaction P=0.04); despite interaction testing, multiplicity and subgroup fragility limit certainty, and this subgroup effect is not a sufficient basis for practice change without confirmation.\n- **Subsequent large multicentre RCT (VIOLET):** In vitamin D–deficient critically ill adults randomised to a single enteral 540,000 IU vitamin D3 dose vs placebo within 12 hours of ICU admission decision, 90-day mortality was 23.5% vs 20.6% (RR 1.17; 95% CI 0.96 to 1.43; P=0.26), and the trial was stopped early for futility, challenging the generalisability of subgroup mortality benefits seen in VITdAL-ICU.\n- **Updated systematic review/meta-analysis:** An updated meta-analysis of randomised trials reported reduced overall mortality with vitamin D administration (RR 0.78; 95% CI 0.62 to 0.97; P=0.03), shorter ICU length of stay (mean difference −3.13 days; 95% CI −5.36 to −0.90; P=0.006) and shorter duration of mechanical ventilation (mean difference −5.07 days; 95% CI −9.68 to −0.47; P=0.03); heterogeneity across dosing strategies, routes, baseline deficiency definitions and trial quality remains a central interpretive challenge."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does high-dose vitamin D3 improve mortality in patients with severe deficiency (<12 ng/mL) if given early?\n- What is the optimal dosing strategy (bolus vs daily) and timing?\n- Does vitamin D administration affect patient-centred outcomes beyond length of stay?\n- Confirming long-term safety of high-dose bolus (hypercalcemia, falls, fractures) in larger populations."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

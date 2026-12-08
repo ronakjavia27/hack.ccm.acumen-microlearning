@@ -1,0 +1,654 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "epanic",
+  "acronym": "EPaNIC",
+  "title": "Early vs Late Parenteral Nutrition in Critically Ill Adults",
+  "year": 2011,
+  "citation": {
+    "text": "Casaer MP, Mesotten D, Hermans G, Wouters PJ, Schetz M, Meyfroidt G, et al. Early versus late parenteral nutrition in critically ill adults. N Engl J Med. 2011;365(6):506-17",
+    "journal": "N Engl J Med",
+    "first_author": "Michael P. Casaer, M.D.",
+    "doi": "10.1056/nejmoa1102662",
+    "registration": "",
+    "funding": "The Research Foundation–Flanders (FWO); and others."
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Parenteral Nutrition",
+    "tags": [
+      "parenteral nutrition",
+      "enteral nutrition",
+      "critical illness",
+      "timing",
+      "caloric debt",
+      "infection",
+      "length of stay"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Nutrition, GI & Glycemic Control",
+        "Nutrition & GI Prophylaxis"
+      ],
+      "condensed": [
+        "Nutrition"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "epanic",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Nutrition/EPaNIC"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group",
+    "features": [
+      "multicentre",
+      "single-centre",
+      "open-label"
+    ],
+    "n": 4640,
+    "evidence_level": "High-quality RCT",
+    "setting": "7 ICUs in Belgium; enrolled patients at nutritional risk.",
+    "follow_up": "ICU and hospital outcomes to discharge; vital status to 90 days; functional outcomes at hospital discharge."
+  },
+  "pico": {
+    "population": "Adults admitted to ICU, nutritionally at risk (NRS 2002 ≥3), with central venous access.",
+    "intervention": "Late initiation of parenteral nutrition (PN withheld until ICU day 8 if enteral nutrition insufficient; IV glucose hydration days 1–7).",
+    "comparison": "Early initiation of parenteral nutrition (IV glucose days 1–2, PN from day 3 to meet caloric goal).",
+    "outcome": "Time to discharge alive from ICU (primary); new infections, mortality, organ support duration, costs."
+  },
+  "pico_question": "In critically ill adults for whom enteral nutrition was contraindicated or not tolerated (Population), does a strategy of early parenteral nutrition (PN) (Intervention) compared to a strategy of late PN (Comparison) reduce the length of ICU stay (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Late parenteral nutrition",
+      "detail": "Late initiation of parenteral nutrition (PN withheld until ICU day 8 if enteral nutrition insufficient; IV glucose hydration days 1–7).",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Early parenteral nutrition",
+      "detail": "Early initiation of parenteral nutrition (IV glucose days 1–2, PN from day 3 to meet caloric goal).",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In nutritionally at-risk adult ICU patients, delaying parenteral nutrition until day 8 (if enteral nutrition insufficient) reduced infections and accelerated ICU discharge without affecting mortality.",
+    "bottom_line": "Deferring PN until day 8 in nutritionally at-risk ICU patients who can tolerate some EN reduces infections and may shorten ICU stay without affecting mortality.",
+    "applies_to": "Well-nourished or mildly at-risk mixed ICU patients in high-resource settings with tight glycaemic control.",
+    "does_not_mean": [
+      "That PN is harmful; rather, early full feeding may be unnecessary or harmful in low-risk patients. It does not apply to severely malnourished or those with prolonged EN intolerance."
+    ],
+    "caveats": [
+      "Consider early PN in patients with high nutritional risk or prolonged EN contraindication.",
+      "Avoid routine early supplemental PN in low-risk patients.",
+      "Monitor for hypoglycaemia if using tight glycaemic control with late PN strategy."
+    ],
+    "takeaway": "In nutritionally at-risk ICU patients, withholding PN until day 8 reduces infections and speeds recovery without affecting survival, but beware of hypoglycaemia in tight glycaemic control settings.",
+    "authors_conclusion": "In a large, nutritionally at-risk but predominantly non-malnourished adult ICU cohort, deferring PN until ICU day 8 (while pursuing EN and providing micronutrients) was associated with fewer infections and faster recovery markers without a mortality penalty."
+  },
+  "outcomes": [
+    {
+      "name": "Time to discharge alive from ICU",
+      "role": "primary",
+      "a": {
+        "text": "Median 3 (2–7) days"
+      },
+      "b": {
+        "text": "Median 4 (2–9) days"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.06,
+        "ci": [
+          1.0,
+          1.13
+        ],
+        "p": "0.04",
+        "text": "HR 1.06 1.00–1.13"
+      },
+      "note": "Cox model; deaths censored after last surviving discharge.",
+      "plot": {
+        "measure": "HR",
+        "value": 1.06,
+        "ci": [
+          1.0,
+          1.13
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Discharged alive from ICU within 8 days",
+      "role": "secondary",
+      "a": {
+        "events": 1750,
+        "total": 2328,
+        "text": "1750/2328 (75.2%)",
+        "pct": 75.2
+      },
+      "b": {
+        "events": 1658,
+        "total": 2312,
+        "text": "1658/2312 (71.7%)",
+        "pct": 71.7
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.271,
+        "ci": [
+          1.08,
+          1.495
+        ],
+        "p": "0.007",
+        "text": "OR 1.271 1.080–1.495"
+      },
+      "note": "Prespecified dichotomised endpoint.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.048,
+        "ci": [
+          1.013,
+          1.085
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 141,
+        "total": 2328,
+        "text": "141/2328 (6.1%)",
+        "pct": 6.1
+      },
+      "b": {
+        "events": 146,
+        "total": 2312,
+        "text": "146/2312 (6.3%)",
+        "pct": 6.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.76",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.959,
+        "ci": [
+          0.767,
+          1.2
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 242,
+        "total": 2328,
+        "text": "242/2328 (10.4%)",
+        "pct": 10.4
+      },
+      "b": {
+        "events": 251,
+        "total": 2312,
+        "text": "251/2312 (10.9%)",
+        "pct": 10.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.63",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.958,
+        "ci": [
+          0.81,
+          1.131
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "90-day mortality",
+      "role": "secondary",
+      "a": {
+        "events": 257,
+        "total": 2289,
+        "text": "257/2289 (11.2%)",
+        "pct": 11.2
+      },
+      "b": {
+        "events": 255,
+        "total": 2268,
+        "text": "255/2268 (11.2%)",
+        "pct": 11.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "1.00",
+        "text": ""
+      },
+      "note": "Some non-Belgian survivors censored at hospital discharge.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.999,
+        "ci": [
+          0.848,
+          1.176
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any new infection",
+      "role": "safety",
+      "a": {
+        "events": 531,
+        "total": 2328,
+        "text": "531/2328 (22.8%)",
+        "pct": 22.8
+      },
+      "b": {
+        "events": 605,
+        "total": 2312,
+        "text": "605/2312 (26.2%)",
+        "pct": 26.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.008",
+        "text": ""
+      },
+      "note": "Composite of adjudicated new infections during ICU stay.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.872,
+        "ci": [
+          0.788,
+          0.965
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Airway or lung infection",
+      "role": "safety",
+      "a": {
+        "events": 381,
+        "total": 2328,
+        "text": "381/2328 (16.4%)",
+        "pct": 16.4
+      },
+      "b": {
+        "events": 447,
+        "total": 2312,
+        "text": "447/2312 (19.3%)",
+        "pct": 19.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.009",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.846,
+        "ci": [
+          0.748,
+          0.958
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Bloodstream infection",
+      "role": "safety",
+      "a": {
+        "events": 142,
+        "total": 2328,
+        "text": "142/2328 (6.1%)",
+        "pct": 6.1
+      },
+      "b": {
+        "events": 174,
+        "total": 2312,
+        "text": "174/2312 (7.5%)",
+        "pct": 7.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.05",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.81,
+        "ci": [
+          0.654,
+          1.004
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Wound infection",
+      "role": "safety",
+      "a": {
+        "events": 64,
+        "total": 2328,
+        "text": "64/2328 (2.7%)",
+        "pct": 2.7
+      },
+      "b": {
+        "events": 98,
+        "total": 2312,
+        "text": "98/2312 (4.2%)",
+        "pct": 4.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.006",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.649,
+        "ci": [
+          0.476,
+          0.884
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hypoglycaemia (<40 mg/dL)",
+      "role": "secondary",
+      "a": {
+        "events": 81,
+        "total": 2328,
+        "text": "81/2328 (3.5%)",
+        "pct": 3.5
+      },
+      "b": {
+        "events": 45,
+        "total": 2312,
+        "text": "45/2312 (1.9%)",
+        "pct": 1.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.001",
+        "text": ""
+      },
+      "note": "Despite lower insulin doses (31 vs 58 IU/day) and lower mean glucose (102 vs 107 mg/dL).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.788,
+        "ci": [
+          1.247,
+          2.562
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mechanical ventilation duration",
+      "role": "secondary",
+      "a": {
+        "text": "Median 2 (1–5) days"
+      },
+      "b": {
+        "text": "Median 2 (1–5) days"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Distributional difference; weaning HR not significant (P=0.07).",
+      "plot": null
+    },
+    {
+      "name": "Duration of renal replacement therapy (RRT recipients)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 7 (3–16) days"
+      },
+      "b": {
+        "text": "Median 10 (4–19) days"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.008",
+        "text": ""
+      },
+      "note": "Any RRT use: 8.6% vs 8.9% (P=0.77).",
+      "plot": null
+    },
+    {
+      "name": "Hospital stay (overall)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 14 (8–28) days"
+      },
+      "b": {
+        "text": "Median 16 (9–30) days"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.004",
+        "text": ""
+      },
+      "note": "Time-to-discharge-alive-from-hospital HR 1.064 (1.001–1.131; P=0.04).",
+      "plot": null
+    },
+    {
+      "name": "Total incremental healthcare costs",
+      "role": "secondary",
+      "a": {
+        "text": "Mean €16,863 (IQR 11,184–29,887)"
+      },
+      "b": {
+        "text": "Mean €17,973 (IQR 11,617–34,568)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.04",
+        "text": ""
+      },
+      "note": "Belgium-specific costing; PN acquisition costs not directly deducted.",
+      "plot": null
+    },
+    {
+      "name": "ICU-acquired weakness (substudy)",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 8.0,
+        "ci": [
+          4.1,
+          11.9
+        ],
+        "p": "<0.0001",
+        "text": "Absolute difference 8.0% 4.1–11.9"
+      },
+      "note": "Prespecified neuromuscular subanalysis; fewer patients with weakness in late PN group.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "EPaNIC is a large, well-conducted RCT that demonstrated a strategy of late PN reduced infections and accelerated recovery without mortality difference, but open-label design and discharge criteria tied to nutrition intake weaken confidence in length-of-stay benefits.",
+    "internal_validity": "Moderate-to-strong: robust randomisation and allocation concealment, substantial separation, but open-label design and discharge-related endpoints introduce plausible performance and endpoint-dependence bias.",
+    "external_validity": "Moderate: most applicable to well-nourished or mildly at-risk mixed ICU cohorts in high-resource settings; less certain for markedly malnourished patients or different glycaemic strategies.",
+    "strengths": [
+      "Large sample size (N=4640) with stratified randomisation and high protocol operationalisation via PDMS.",
+      "Clinically relevant endpoints spanning infections, organ support, functional outcomes, and costs; blinded outcome adjudication.",
+      "Pragmatic, implementable strategies reflecting common ICU feeding dilemmas."
+    ],
+    "limitations": [
+      "Open-label design with endpoints potentially influenced by nutrition strategy and clinician behaviour.",
+      "High proportion of post-cardiac surgery and low-to-moderate nutritional risk patients may limit inference for malnourished or prolonged-stay phenotypes.",
+      "Tight glycaemic control and equation-based caloric targets represent a specific care context; macronutrient composition and protein dosing may not reflect current best practice.",
+      "Multiple secondary endpoints without multiplicity adjustment increase risk of overinterpreting isolated significant findings."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Heidegger 2013",
+        "relation": "Used indirect calorimetry-guided targets and supplemental PN from day 4; found reduced nosocomial infection, suggesting timing effects interact with energy targeting.",
+        "id": "heidegger"
+      },
+      {
+        "name": "Doig 2013",
+        "relation": "Studied early PN in patients with short-term EN contraindications; found increased energy/protein delivery without clear harm, supporting context-specific use."
+      },
+      {
+        "name": "CALORIES",
+        "relation": "Compared early EN vs early PN; no mortality difference, suggesting route alone is less decisive than dose/timing/phenotype.",
+        "id": "calories"
+      },
+      {
+        "name": "NUTRIREA-2",
+        "relation": "Compared early EN vs early PN in shock; similar mortality but more GI complications with EN, complicating 'EN-first' dogma.",
+        "id": "nutrirea-2"
+      },
+      {
+        "name": "PEPaNIC",
+        "relation": "Extended late PN concept to paediatric ICU, showing clinical superiority of late PN in children, reinforcing biological hypothesis.",
+        "id": "pepanic"
+      }
+    ],
+    "unresolved": [
+      "Optimal timing of PN in severely malnourished patients or those with prolonged EN intolerance remains uncertain.",
+      "Interaction between glycaemic control targets and feeding strategy needs further study.",
+      "Role of indirect calorimetry-guided targets vs fixed equations in determining PN timing."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=4640",
+      "Late PN: faster ICU discharge (HR 1.06, P=0.04)",
+      "Fewer infections: 22.8% vs 26.2% (P=0.008)",
+      "No mortality difference: 90-day 11.2% vs 11.2%",
+      "More hypoglycaemia with late PN: 3.5% vs 1.9%"
+    ],
+    "takeaway": "In nutritionally at-risk ICU patients, withholding PN until day 8 reduces infections and speeds recovery without affecting survival, but beware of hypoglycaemia in tight glycaemic control settings."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Early enteral nutrition was advocated, but real-world delivery often fell short of caloric targets, prompting common 'top-up' PN. Prior guidance diverged on timing of PN initiation.\n\n**Gap.** Equipoise existed on whether early supplemental PN improves outcomes vs permissive underfeeding.\n\n**Hypothesis.** In adult ICU patients at nutritional risk, early caloric completion with PN (from day 3) compared with withholding PN until day 8 would improve recovery (time to ICU discharge alive) and reduce morbidity without increasing mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre (7 ICUs in Belgium), open-label, parallel-group trial.\n\n**Setting:** 7 ICUs in Belgium; enrolled patients at nutritional risk.\n\n**Inclusion**\n- Adults admitted to participating ICUs, nutritionally at risk (NRS 2002 score ≥3) on ICU admission; central venous access required.\n\n**Exclusion**\n- Age <18 years; DNR/moribund; BMI <17 kg/m2; transfer from another ICU with established nutrition regimen; short bowel syndrome; home ventilation; pregnancy/lactation; ketoacidotic/hyperosmolar coma; not critically ill (no indication for central line / ready for oral nutrition on admission).\n\n**Intervention:** Late initiation strategy: 5% glucose IV (hydration) during ICU days 1–7; EN attempted; if EN insufficient after 7 days, PN commenced on day 8 to reach caloric goal. Micronutrients provided early.\n\n**Comparison:** Early initiation strategy: 20% glucose IV (400 kcal day 1, 800 kcal day 2); PN initiated on day 3 and titrated to 100% caloric goal via combined EN+PN (reduced when EN/oral intake ≥80% goal). PN products: OliClinomel or Clinimix; max 2880 kcal/day.\n\n**Blinding:** Open-label to clinicians/patients; outcome adjudicators blinded.\n\n**Sample size & power:** 4640 patients (2320/arm) to detect 1-day ICU stay difference with ≥80% power and 3% ICU mortality difference with ≥70% power.\n\n**Primary outcome:** Time to discharge alive from ICU.\n\n**Secondary outcomes**\n- New infections\n- ICU mortality\n- Hospital mortality\n- 90-day mortality\n- Mechanical ventilation duration\n- RRT duration\n- Hospital stay\n- Healthcare costs\n- Hypoglycaemia\n- ICU-acquired weakness (substudy)\n\n**Follow-up:** ICU and hospital outcomes to discharge; vital status to 90 days; functional outcomes at hospital discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Late PN was associated with faster discharge alive from ICU (median 3 vs 4 days; HR 1.06; 95% CI 1.00–1.13; P=0.04).\n- Fewer new infections occurred with late PN (22.8% vs 26.2%; P=0.008), with no difference in ICU, hospital, or 90-day mortality.\n- Late PN had more hypoglycaemia (3.5% vs 1.9%; P=0.001) despite lower insulin doses and lower mean glucose."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Surgical contraindication to EN (N=517) | Late PN | Early PN | HR | 1.198 | 0.999–1.437 | 0.1197 | Time to ICU discharge alive; also alive ICU discharge within 8 days OR 1.749 (1.141–2.683). |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Hypoglycaemia (<40 mg/dL): 3.5% late vs 1.9% early (P=0.001), despite lower insulin doses and lower mean glucose in late PN group."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Stratified randomisation across 16 diagnostic strata; sequential sealed opaque envelopes (later digital) with permuted blocks of 10; clinicians unaware of block size.\n- **Blinding / performance bias:** Open-label design; potential for co-intervention and discharge decision bias; mitigated by blinded outcome adjudicators and protocolised ICU care (weaning, EN escalation, insulin target).\n- **Attrition / ITT vs per-protocol:** All randomised patients included in ITT; 15 late-initiation patients had protocol violation (inadvertent PN ≥1 L/day for ≥2 days) but retained.\n- **Protocol adherence / crossover:** Clear temporal separation (early PN from day 3 vs no PN until day 8); matched-volume IV glucose in late group; PDMS calculated daily volumes.\n- **Baseline balance:** Groups well matched on baseline demographics and illness severity; large sample size reduces chance imbalance.\n- **Outcome assessment:** Primary endpoint used time-to-discharge-alive with defined censoring; however, discharge readiness criteria included nutritional intake thresholds (ability to receive ≥2/3 caloric requirements orally), making endpoint not fully independent of intervention.\n- **Statistical rigour:** Prespecified ITT analyses, time-to-event modelling, adjusted/unadjusted comparisons; multiple secondary endpoints tested without multiplicity correction.\n\n**Verdict:** Moderate-to-strong: robust randomisation and allocation concealment, substantial separation, but open-label design and discharge-related endpoints introduce plausible performance and endpoint-dependence bias."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Predominantly high-income Belgian ICUs with large cardiac surgery cohort; excluded severely malnourished (BMI<17) and those without central access or already on oral nutrition.\n- **Applicability / setting:** Delivered within intensive insulin therapy (target 80–110 mg/dL) and structured EN escalation; may differ from contemporary glycaemic targets and feeding practices.\n- **Intervention feasibility:** Strategy of delaying PN until day 8 is operationally feasible in most ICUs; balance of benefit vs harm may shift in populations with higher baseline malnutrition or prolonged EN intolerance.\n- **Health system transferability:** Cost findings sensitive to national reimbursement; clinical endpoints more transferable than economic endpoints.\n\n**Verdict:** Moderate: most applicable to well-nourished or mildly at-risk mixed ICU cohorts in high-resource settings; less certain for markedly malnourished patients or different glycaemic strategies."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large sample size (N=4640) with stratified randomisation and high protocol operationalisation via PDMS.\n- Clinically relevant endpoints spanning infections, organ support, functional outcomes, and costs; blinded outcome adjudication.\n- Pragmatic, implementable strategies reflecting common ICU feeding dilemmas.\n\n**Limitations**\n- Open-label design with endpoints potentially influenced by nutrition strategy and clinician behaviour.\n- High proportion of post-cardiac surgery and low-to-moderate nutritional risk patients may limit inference for malnourished or prolonged-stay phenotypes.\n- Tight glycaemic control and equation-based caloric targets represent a specific care context; macronutrient composition and protein dosing may not reflect current best practice.\n- Multiple secondary endpoints without multiplicity adjustment increase risk of overinterpreting isolated significant findings."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In a large, nutritionally at-risk but predominantly non-malnourished adult ICU cohort, deferring PN until ICU day 8 (while pursuing EN and providing micronutrients) was associated with fewer infections and faster recovery markers without a mortality penalty."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Endpoint dependence and discharge criteria:** Primary endpoint (time to ICU discharge alive) incorporated nutritional intake (ability to receive ≥2/3 caloric requirements orally), which may be influenced by early PN via appetite suppression, making the endpoint not fully independent of the intervention.\n- **Care-context sensitivity (glycaemia and full feeding):** Intensive insulin therapy (80–110 mg/dL target) and early delivery of near-goal calories could potentiate harms via hypoglycaemia and overfeeding, raising uncertainty about translation to contemporary glycaemic targets and more conservative early caloric strategies.\n- **Population phenotype (nutritional risk vs reserve):** Post-hoc analysis suggested early completion feeding was not broadly beneficial; patient selection (baseline reserve) matters more than universal timing rules.\n- **Mechanistic debate (autophagy and muscle outcomes):** Trialists proposed suppression of autophagy as a mechanism; a prespecified neuromuscular subanalysis found late PN associated with fewer ICU-acquired weakness (absolute difference 8.0%; 95% CI 4.1–11.9; P<0.0001).\n- **Health-economic implications:** Formal cost analysis reported higher mean healthcare costs per patient with early PN (Crit Care 2012;16:R96), supporting resource stewardship when clinical benefit is absent.\n- **Contrasting RCT signals with different targeting strategies:** Heidegger et al (indirect calorimetry-guided, supplemental PN from day 4) reduced nosocomial infection; Doig et al (early PN in EN contraindication) increased energy/protein without clear harm; CALORIES (EN vs PN) no mortality difference; NUTRIREA-2 (EN vs PN in shock) similar mortality but more GI complications with EN; PEPaNIC extended late PN benefit to children.\n- **Meta-analytic synthesis:** Subsequent syntheses generally report no mortality difference between EN and PN routes but fewer bloodstream infections with EN; heterogeneity in dose, timing, and glycaemic strategies limits 'one-size' conclusions.\n- **Guideline evolution:** Post-EPaNIC guidance increasingly separates 'PN when EN is contraindicated' from 'supplemental PN to meet targets', with timing influenced by nutritional risk (e.g., SCCM/ASPEN 2016 recommend withholding PN for first 7 days in low-risk patients; ESPEN 2019 suggests starting PN within 3–7 days when EN is contraindicated)."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal timing of PN in severely malnourished patients or those with prolonged EN intolerance remains uncertain.\n- Interaction between glycaemic control targets and feeding strategy needs further study.\n- Role of indirect calorimetry-guided targets vs fixed equations in determining PN timing."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

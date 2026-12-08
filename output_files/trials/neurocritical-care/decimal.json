@@ -1,0 +1,174 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "decimal",
+  "acronym": "DECIMAL",
+  "title": "Early decompressive craniectomy in malignant middle cerebral artery infarction (DECIMAL)",
+  "year": 2007,
+  "citation": {
+    "text": "",
+    "journal": "Stroke",
+    "first_author": "Lila Bouadma, M.D., Ph.D.",
+    "doi": "10.1161/strokeaha.107.485235",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "",
+    "tags": [
+      "COVID-19",
+      "ARDS",
+      "Corticosteroids",
+      "Dexamethasone",
+      "Mechanical Ventilation"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sedation, Analgesia & Delirium",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "decimal",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [],
+    "n": 38,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "Adults 18–55 y with malignant MCA infarction",
+    "intervention": "Early decompressive craniectomy",
+    "comparison": "Medical therapy alone",
+    "outcome": "mRS ≤3 at 6 months"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Decompressive craniectomy",
+      "detail": "Early decompressive craniectomy",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Medical therapy",
+      "detail": "Medical therapy alone",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Stopped early after 38 patients; craniectomy cut deaths by 52.8 percentage points, but the functional primary outcome did not reach significance.",
+    "bottom_line": "Contributes to the pooled DECIMAL–DESTINY–HAMLET analysis that supports early hemicraniectomy in younger patients.",
+    "applies_to": "Patients aged 18–55 with malignant MCA infarction.",
+    "does_not_mean": [
+      "It does not show that craniectomy is ineffective: the trial was underpowered and mortality fell sharply."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+  },
+  "outcomes": [
+    {
+      "name": "mRS ≤3 at 6 months",
+      "role": "primary",
+      "a": {
+        "text": "25%"
+      },
+      "b": {
+        "text": "5.6%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.18",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "mRS ≤3 at 1 year",
+      "role": "secondary",
+      "a": {
+        "text": "50%"
+      },
+      "b": {
+        "text": "22.2%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.10",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Death",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.0001",
+        "text": "Absolute reduction 52.8% with craniectomy"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "summary",
+      "heading": "Summary (verified against PubMed)",
+      "md": "- **Design:** French multicentre sequential-design RCT, stopped after 38 patients because of slow recruitment, to allow a pooled analysis with DESTINY and HAMLET.\n- **Primary result:** mRS ≤3 at 6 months 25% with surgery vs 5.6% without (p=0.18); at 1 year 50% vs 22.2% (p=0.10).\n- **Mortality:** 52.8% absolute reduction in death after craniectomy (p<0.0001).\n- **Source:** Vahedi et al., Stroke 2007 (PubMed 17690311)."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "17690311",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+  }
+}

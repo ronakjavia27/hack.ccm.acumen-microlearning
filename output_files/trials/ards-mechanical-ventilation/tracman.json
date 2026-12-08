@@ -1,0 +1,491 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "tracman",
+  "acronym": "TracMan",
+  "title": "Early vs Late Tracheostomy in Prolonged Mechanical Ventilation",
+  "year": 2013,
+  "citation": {
+    "text": "Young D, Harrison DA, Cuthbertson BH, Rowan K; TracMan Collaborators. Effect of early vs late tracheostomy placement on survival in patients receiving mechanical ventilation: the TracMan randomized trial. JAMA. 2013;309(20):2121-2129.",
+    "journal": "JAMA",
+    "first_author": "Duncan Young, F.R.C.A.",
+    "doi": "10.1001/jama.2013.5154",
+    "registration": "",
+    "funding": "UK National Institute for Health Research Health Technology Assessment Programme."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Weaning & Liberation from Ventilation",
+    "tags": [
+      "tracheostomy",
+      "mechanical ventilation",
+      "timing",
+      "weaning",
+      "sedation"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Oxygenation & Weaning"
+      ],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "tracman",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/TracMan"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 909,
+    "evidence_level": "High-quality RCT",
+    "setting": "72 adult general and cardiothoracic critical care units in the UK (13 university and 59 non-university hospitals); recruitment 2004–2011.",
+    "follow_up": "Primary endpoint at 30 days after randomisation; mortality follow-up to 2 years."
+  },
+  "pico": {
+    "population": "Adult ICU patients invasively ventilated for <4 days and predicted to need ≥7 further days of ventilatory support.",
+    "intervention": "Early tracheostomy placed within 4 days of ICU admission.",
+    "comparison": "Deferred strategy: tracheostomy on day 10 or later, and only if still clinically indicated.",
+    "outcome": "30-day all-cause mortality."
+  },
+  "pico_question": "In adult critically ill patients predicted to require prolonged mechanical ventilation (Population), does a policy of early tracheostomy (≤4 days) (Intervention) compared to a policy of late tracheostomy (≥10 days) (Comparison) reduce 30-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early tracheostomy",
+      "detail": "Early tracheostomy placed within 4 days of ICU admission.",
+      "n": 451
+    },
+    {
+      "id": "b",
+      "label": "Late tracheostomy",
+      "detail": "Deferred strategy: tracheostomy on day 10 or later, and only if still clinically indicated.",
+      "n": 448
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Routine early tracheostomy (≤4 days) did not improve 30-day mortality compared with a deferred strategy (≥10 days, only if still indicated) in patients predicted to need prolonged ventilation.",
+    "bottom_line": "Routine early tracheostomy (≤4 days) does not improve survival or shorten ICU stay. A deferred, selective strategy (waiting until day 10 or later) is supported, avoiding unnecessary procedures in many patients.",
+    "applies_to": "General adult ICU patients predicted to need prolonged ventilation, excluding those with chronic neurological disease.",
+    "does_not_mean": [
+      "Tracheostomy is never indicated early. It may still be required for specific indications like airway protection or secretion management."
+    ],
+    "caveats": [
+      "Bedside prediction of prolonged ventilation is inaccurate, supporting a 'watchful waiting' approach.",
+      "The primary benefit of early tracheostomy appears to be reduced sedative exposure, not improved survival or shorter ICU stay."
+    ],
+    "takeaway": "Wait until day 10 for tracheostomy in patients predicted to need prolonged ventilation; early placement reduces sedation but not mortality or ICU stay.",
+    "authors_conclusion": "Routine early tracheostomy (≤4 days) for patients predicted to need prolonged ventilation did not improve survival and did not shorten ICU stay compared with a deferred, selective strategy."
+  },
+  "outcomes": [
+    {
+      "name": "30-day all-cause mortality",
+      "role": "primary",
+      "a": {
+        "events": 139,
+        "total": 451,
+        "text": "139/451 (30.8%)",
+        "pct": 30.8
+      },
+      "b": {
+        "events": 141,
+        "total": 448,
+        "text": "141/448 (31.5%)",
+        "pct": 31.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.98,
+        "ci": [
+          0.81,
+          1.19
+        ],
+        "p": "0.89",
+        "text": "RR 0.98 0.81–1.19"
+      },
+      "note": "Absolute risk reduction 0.7%; 95% CI −5.4 to 6.7",
+      "plot": {
+        "measure": "RR",
+        "value": 0.979,
+        "ci": [
+          0.806,
+          1.189
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at ICU discharge",
+      "role": "secondary",
+      "a": {
+        "events": 134,
+        "total": 451,
+        "text": "134/451 (29.7%)",
+        "pct": 29.7
+      },
+      "b": {
+        "events": 133,
+        "total": 448,
+        "text": "133/448 (29.7%)",
+        "pct": 29.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.82,
+          1.22
+        ],
+        "p": "0.99",
+        "text": "RR 1.00 0.82–1.22"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.001,
+        "ci": [
+          0.818,
+          1.224
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at hospital discharge",
+      "role": "secondary",
+      "a": {
+        "events": 146,
+        "total": 451,
+        "text": "146/451 (32.4%)",
+        "pct": 32.4
+      },
+      "b": {
+        "events": 151,
+        "total": 448,
+        "text": "151/448 (33.8%)",
+        "pct": 33.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.96,
+        "ci": [
+          0.8,
+          1.16
+        ],
+        "p": "0.68",
+        "text": "RR 0.96 0.80–1.16"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.96,
+        "ci": [
+          0.797,
+          1.157
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at 1 year",
+      "role": "secondary",
+      "a": {
+        "events": 207,
+        "total": 451,
+        "text": "207/451 (45.9%)",
+        "pct": 45.9
+      },
+      "b": {
+        "events": 219,
+        "total": 447,
+        "text": "219/447 (49.0%)",
+        "pct": 49.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.94,
+        "ci": [
+          0.82,
+          1.08
+        ],
+        "p": "0.38",
+        "text": "RR 0.94 0.82–1.08"
+      },
+      "note": "Denominators differ (late group n=447)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.937,
+        "ci": [
+          0.816,
+          1.075
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality at 2 years",
+      "role": "secondary",
+      "a": {
+        "events": 230,
+        "total": 451,
+        "text": "230/451 (51.0%)",
+        "pct": 51.0
+      },
+      "b": {
+        "events": 240,
+        "total": 447,
+        "text": "240/447 (53.7%)",
+        "pct": 53.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.95,
+        "ci": [
+          0.84,
+          1.08
+        ],
+        "p": "0.47",
+        "text": "RR 0.95 0.84–1.08"
+      },
+      "note": "Cause of death not recorded",
+      "plot": {
+        "measure": "RR",
+        "value": 0.95,
+        "ci": [
+          0.838,
+          1.076
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total days of respiratory support (mean (SD))",
+      "role": "secondary",
+      "a": {
+        "text": "13.6 (12.0)"
+      },
+      "b": {
+        "text": "15.2 (14.4)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.7,
+        "ci": [
+          -3.4,
+          0.1
+        ],
+        "p": "0.06",
+        "text": "Mean difference −1.7 days −3.4 to 0.1"
+      },
+      "note": "Defined as any day receiving positive pressure ventilation or CPAP",
+      "plot": null
+    },
+    {
+      "name": "Days in critical care among 30-day survivors (median (IQR))",
+      "role": "secondary",
+      "a": {
+        "text": "13.0 (8.0–27.0)"
+      },
+      "b": {
+        "text": "13.1 (8.0–27.0)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.74",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Days of any IV sedation among 30-day survivors (median (IQR))",
+      "role": "secondary",
+      "a": {
+        "text": "5 (3–9)"
+      },
+      "b": {
+        "text": "8 (4–12)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Days alive and free of antibiotics among 30-day survivors (median (IQR))",
+      "role": "secondary",
+      "a": {
+        "text": "5 (1–8)"
+      },
+      "b": {
+        "text": "5 (1–10)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.95",
+        "text": ""
+      },
+      "note": "Used as a proxy for hospital-acquired infection",
+      "plot": null
+    },
+    {
+      "name": "Procedure-related complications (among those receiving tracheostomy)",
+      "role": "safety",
+      "a": {
+        "events": 23,
+        "total": 418,
+        "text": "23/418 (5.5%)",
+        "pct": 5.5
+      },
+      "b": {
+        "events": 16,
+        "total": 204,
+        "text": "16/204 (7.8%)",
+        "pct": 7.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Overall 39/622 (6.3%); most frequent was bleeding requiring IV fluids/other intervention (19/622; 3.1%)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.702,
+        "ci": [
+          0.379,
+          1.299
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-conducted pragmatic trial with an objective primary endpoint, but early termination and significant dilution of the treatment contrast reduce confidence in excluding a modest benefit from early tracheostomy.",
+    "internal_validity": "Overall internal validity is moderate: randomisation and follow-up for mortality were strong, but unblinded care plus substantial dilution (many deferred-group patients never needing tracheostomy and protocol deviations in both directions) limits sensitivity to detect anything other than larger effects.",
+    "external_validity": "Generalisability is good for general adult ICU patients with early invasive ventilation in high-income settings, but extrapolation is more limited for specialised neuro/trauma cohorts and for health systems where tracheostomy thresholds and downstream resources differ materially.",
+    "strengths": [
+      "Large, pragmatic, multicentre randomised evaluation of a common ICU procedure.",
+      "Objective primary endpoint (30-day all-cause mortality) with longer-term mortality follow-up to 2 years.",
+      "Centralised randomisation with minimisation to balance key prognostic factors across diverse centres.",
+      "Clinically realistic comparator (watchful waiting with selective tracheostomy after day 10 if still indicated)."
+    ],
+    "limitations": [
+      "Stopped before the revised target sample size (1692), reducing power for modest but clinically important effects.",
+      "Unblinded design with plausible influence on co-interventions and process outcomes.",
+      "Dilution of treatment contrast: only 44.9% of the deferred group ultimately received tracheostomy; protocol deviations occurred in both groups.",
+      "Technique and peri-procedural practices were not standardised (percutaneous vs surgical), which increases pragmatic relevance but introduces heterogeneity in delivery.",
+      "Nosocomial infection was not adjudicated as ventilator-associated pneumonia; antibiotic-free days were used as a proxy, which may not capture infection epidemiology precisely."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "SETPOINT2",
+        "relation": "Later RCT in severe stroke evaluating early vs standard tracheostomy with functional outcomes, showing the timing question is population-dependent.",
+        "id": "setpoint2"
+      }
+    ],
+    "unresolved": [
+      "Is there a subgroup of patients (e.g., those with certain neurological injuries) who benefit from early tracheostomy?",
+      "What is the optimal timing for tracheostomy when indicated for reasons other than predicted prolonged ventilation (e.g., airway protection)?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=909",
+      "30-day mortality: 30.8% vs 31.5% (RR 0.98, 95% CI 0.81–1.19)",
+      "Sedation days in survivors: 5 vs 8 (P<0.001)",
+      "Tracheostomy avoided in 55.1% of the deferred group"
+    ],
+    "takeaway": "Wait until day 10 for tracheostomy in patients predicted to need prolonged ventilation; early placement reduces sedation but not mortality or ICU stay."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Tracheostomy was commonly performed when clinicians predicted prolonged invasive ventilation, with expected advantages over translaryngeal intubation (comfort, reduced sedative exposure, easier weaning, fewer airway complications, and possibly fewer infections).\n\n**Gap.** Before TracMan, evidence to guide timing was limited, with practice variation (including early procedures) despite uncertainty about patient-centred benefits.\n\n**Hypothesis.** Does performing tracheostomy early (within 4 days of ICU admission) reduce mortality compared with deferring tracheostomy until day 10 or later and only if still clinically indicated, among adult ICU patients predicted to require prolonged mechanical ventilation?"
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, open, multicentre, randomised clinical trial.\n\n**Setting:** 72 adult general and cardiothoracic critical care units in the UK (13 university and 59 non-university hospitals); recruitment 2004–2011.\n\n**Inclusion**\n- Invasively mechanically ventilated.\n- Identified within the first 4 ICU days as likely to require ≥7 further days of ventilatory support.\n\n**Exclusion**\n- Immediate life-saving tracheostomy required.\n- Tracheostomy contraindicated (anatomical/other).\n- Respiratory failure due to chronic neurological disease (where early tracheostomy was usual practice in participating centres).\n\n**Intervention:** Early tracheostomy placed within 4 days of ICU admission. Technique (percutaneous or surgical), location, and operator seniority followed local unit practice.\n\n**Comparison:** Deferred strategy: tracheostomy on day 10 or later, and only if still clinically indicated by the treating clinician. Until then, usual care with translaryngeal intubation and clinician-directed co-interventions (sedation/weaning/antibiotics).\n\n**Blinding:** Unblinded (care teams and analysts could not be blinded because timing/airway status is apparent); primary endpoint (mortality) is objective.\n\n**Sample size & power:** Planned N=1692 to detect a 6.3% absolute (21% relative) mortality reduction with 80% power at 5% significance (two-sided), based on updated effect-size estimates. Recruitment stopped early at 909 due to study fatigue and exhaustion of funding.\n\n**Primary outcome:** 30-day all-cause mortality.\n\n**Secondary outcomes**\n- Mortality at ICU discharge, hospital discharge, 1 year, and 2 years.\n- Total days of respiratory support.\n- Days in critical care among 30-day survivors.\n- Days of any IV sedation among 30-day survivors.\n- Days alive and free of antibiotics among 30-day survivors (proxy for hospital-acquired infection).\n- Procedure-related complications.\n\n**Follow-up:** Primary endpoint at 30 days after randomisation; mortality follow-up to 2 years."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in 30-day mortality: 30.8% (early) vs 31.5% (deferred); RR 0.98 (95% CI 0.81–1.19).\n- Early tracheostomy reduced sedative exposure in 30-day survivors (median 5 vs 8 days; P<0.001) but did not shorten ICU stay or days of respiratory support.\n- The deferred strategy avoided tracheostomy in 55.1% of patients, highlighting prediction uncertainty."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Overall procedure-related complication rate was 6.3% (39/622) among those who received a tracheostomy.\n- Most frequent complication was bleeding requiring IV fluids/other intervention (3.1%)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** 24-hour automated telephone randomisation used minimisation (80% probability to the group that minimised imbalance) across centre, age, sex, and seven diagnostic groups; baseline characteristics were closely balanced (mean age 63.9 years; men 58.6%; mean APACHE II 19.8).\n- **Blinding / performance bias:** Unblinded design could influence co-interventions and process measures (sedation, extubation decisions); primary outcome (mortality) is objective.\n- **Attrition / ITT vs per-protocol:** 899/909 (98.9%) were included in the primary analysis after exclusions for duplicate randomisation/randomisation error and withdrawals.\n- **Protocol adherence / crossover:** 385/455 (84.6%) received tracheostomy within 4 days as randomised; 66/455 did not (reasons included instability and recovery). In the deferred group, 33/454 received tracheostomy before day 10 (protocol deviation), and only 204/454 (44.9%) received a tracheostomy at any time.\n- **Baseline balance:** Closely balanced across groups.\n\n**Verdict:** Overall internal validity is moderate: randomisation and follow-up for mortality were strong, but unblinded care plus substantial dilution (many deferred-group patients never needing tracheostomy and protocol deviations in both directions) limits sensitivity to detect anything other than larger effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Pragmatic enrolment across 72 UK ICUs (university and non-university) with predominantly medical admissions (79.2%) and pulmonary pathology common (69.3%); severity typical of general ICU ventilation cohorts (mean APACHE II 19.8).\n- **Applicability / setting:** The 'predicted prolonged ventilation' inclusion criterion mirrors real-world decision-making, making results relevant to everyday ICU practice. Patients with chronic neurological disease causing respiratory failure were excluded, limiting generalisability to that subgroup. UK ICU bed constraints and practice patterns may differ from systems with different ventilation thresholds, step-down capacity, and reimbursement incentives.\n\n**Verdict:** Generalisability is good for general adult ICU patients with early invasive ventilation in high-income settings, but extrapolation is more limited for specialised neuro/trauma cohorts and for health systems where tracheostomy thresholds and downstream resources differ materially."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, multicentre randomised evaluation of a common ICU procedure.\n- Objective primary endpoint (30-day all-cause mortality) with longer-term mortality follow-up to 2 years.\n- Centralised randomisation with minimisation to balance key prognostic factors across diverse centres.\n- Clinically realistic comparator (watchful waiting with selective tracheostomy after day 10 if still indicated).\n\n**Limitations**\n- Stopped before the revised target sample size (1692), reducing power for modest but clinically important effects.\n- Unblinded design with plausible influence on co-interventions and process outcomes.\n- Dilution of treatment contrast: only 44.9% of the deferred group ultimately received tracheostomy; protocol deviations occurred in both groups.\n- Technique and peri-procedural practices were not standardised (percutaneous vs surgical), which increases pragmatic relevance but introduces heterogeneity in delivery.\n- Nosocomial infection was not adjudicated as ventilator-associated pneumonia; antibiotic-free days were used as a proxy, which may not capture infection epidemiology precisely."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine early tracheostomy (≤4 days) for patients predicted to need prolonged ventilation did not improve survival and did not shorten ICU stay compared with a deferred, selective strategy."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Predicting 'prolonged ventilation':** TracMan demonstrated that many patients expected to require prolonged ventilation can recover (or die) before a delayed tracheostomy threshold, creating dilution when comparing a routine early approach against a selective deferred strategy.\n- **Early stopping and effect-size interpretation:** Although recruitment stopped early, the observed relative risks for mortality outcomes clustered near 1.0 with confidence intervals that do not support a large mortality benefit from routine early placement.\n- **Financial and policy implications:** The accompanying editorial emphasised that evidence favouring a 'wait-and-see' strategy could conflict with reimbursement structures in some health systems, potentially creating misaligned incentives for early tracheostomy.\n- **Meta-analytic synthesis after TracMan:** Subsequent systematic reviews and meta-analyses report that earlier tracheostomy may reduce pneumonia and ventilator days in some settings, but without consistent mortality benefit—reinforcing TracMan’s central message that routine early timing is not a survival intervention.\n- **Selected populations and endpoints:** Later randomised evidence in severe stroke (e.g., SETPOINT2) evaluated early vs standard tracheostomy with longer-horizon functional outcomes, illustrating that the 'best' timing question can be population- and outcome-dependent rather than ICU-generic.\n- **Quality and safety emphasis:** Beyond timing, post-TracMan work has increasingly focused on standardisation and safety of tracheostomy care delivery, including multi-hospital quality improvement programmes."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is there a subgroup of patients (e.g., those with certain neurological injuries) who benefit from early tracheostomy?\n- What is the optimal timing for tracheostomy when indicated for reasons other than predicted prolonged ventilation (e.g., airway protection)?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

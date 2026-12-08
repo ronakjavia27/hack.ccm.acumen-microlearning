@@ -1,0 +1,501 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "eolia",
+  "acronym": "EOLIA",
+  "title": "Early VV-ECMO vs Conventional Ventilation in Severe ARDS",
+  "year": 2018,
+  "citation": {
+    "text": "Combes A, Hajage D, Capellier G, et al. Extracorporeal Membrane Oxygenation for Severe Acute Respiratory Distress Syndrome. N Engl J Med. 2018;378(21):1965-1975.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Alain Combes, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa1800385",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "ECMO",
+    "tags": [
+      "ECMO",
+      "VV-ECMO",
+      "ARDS",
+      "severe respiratory failure",
+      "rescue therapy"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "ECMO & Advanced Ventilation Modes"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "eolia",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/EOLIA"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, international, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "crossover"
+    ],
+    "n": 249,
+    "evidence_level": "High-quality RCT (stopped early for futility)",
+    "setting": "Not specified in source.",
+    "follow_up": "Primary endpoint at 60 days; additional follow-up through day 90 for mortality and selected secondary outcomes."
+  },
+  "pico": {
+    "population": "Adults with very severe ARDS (PaO2/FiO2 < 50 mmHg for >3h, <80 mmHg for >6h, or pH <7.25 with PaCO2 ≥60 mmHg for >6h) despite lung-protective ventilation.",
+    "intervention": "Early VV-ECMO (goal initiation within 2h) with ultra-protective ventilation (VT 3-4 mL/kg PBW, Pplat ≤24 cmH2O).",
+    "comparison": "Conventional lung-protective ventilation (Pplat 28-30 cmH2O) with protocolized escalation (prone positioning, NMBA) and rescue ECMO for refractory hypoxemia.",
+    "outcome": "60-day all-cause mortality."
+  },
+  "pico_question": "In adult patients with very severe ARDS (Population), does a strategy of early initiation of venovenous ECMO (Intervention) compared to a strategy of continued conventional mechanical ventilation with the option for rescue ECMO (Comparison) reduce 60-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early VV-ECMO",
+      "detail": "Early VV-ECMO (goal initiation within 2h) with ultra-protective ventilation (VT 3-4 mL/kg PBW, Pplat ≤24 cmH2O).",
+      "n": 124
+    },
+    {
+      "id": "b",
+      "label": "Conventional ventilation",
+      "detail": "Conventional lung-protective ventilation (Pplat 28-30 cmH2O) with protocolized escalation (prone positioning, NMBA) and rescue ECMO for refractory hypoxemia.",
+      "n": 125
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In very severe ARDS, early VV-ECMO did not significantly reduce 60-day mortality compared to conventional ventilation with rescue ECMO (35% vs 46%; RR 0.76; P=0.09), but high crossover and early stopping complicate interpretation.",
+    "bottom_line": "EOLIA supports VV-ECMO as part of a structured escalation pathway (optimised conventional care plus rescue ECMO capability) for very severe ARDS, rather than as a mandatory early intervention for all.",
+    "applies_to": "Patients with very severe ARDS (meeting EOLIA criteria) in experienced ECMO centres.",
+    "does_not_mean": [
+      "ECMO is proven to reduce mortality in all severe ARDS; the primary endpoint was not statistically significant."
+    ],
+    "caveats": [
+      "Requires a mature ECMO program with rapid cannulation capability.",
+      "Careful patient selection is critical, balancing potential benefit against a 46% risk of transfusion-requiring bleeding.",
+      "Optimal conventional care (including prone positioning) must be maximized before considering ECMO."
+    ],
+    "takeaway": "For very severe ARDS, early VV-ECMO is a reasonable rescue strategy in experienced centers after optimizing conventional care, but it does not confer a proven mortality benefit and carries significant bleeding risk.",
+    "authors_conclusion": "EOLIA did not demonstrate a statistically significant reduction in 60-day mortality on the prespecified frequentist analysis, but the point estimate and secondary outcomes are compatible with clinically meaningful benefit in a subset of patients with very severe ARDS."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality at day 60",
+      "role": "primary",
+      "a": {
+        "events": 44,
+        "total": 124,
+        "text": "44/124 (35%)",
+        "pct": 35.5
+      },
+      "b": {
+        "events": 57,
+        "total": 125,
+        "text": "57/125 (46%)",
+        "pct": 45.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.76,
+        "ci": [
+          0.55,
+          1.04
+        ],
+        "p": "0.09",
+        "text": "RR 0.76 0.55 to 1.04"
+      },
+      "note": "Frequentist primary endpoint did not cross prespecified significance boundary.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.778,
+        "ci": [
+          0.574,
+          1.056
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Treatment failure by day 60",
+      "role": "secondary",
+      "a": {
+        "events": 44,
+        "total": 124,
+        "text": "44/124 (35%)",
+        "pct": 35.5
+      },
+      "b": {
+        "events": 72,
+        "total": 125,
+        "text": "72/125 (58%)",
+        "pct": 57.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.62,
+        "ci": [
+          0.47,
+          0.82
+        ],
+        "p": "<0.001",
+        "text": "RR 0.62 0.47 to 0.82"
+      },
+      "note": "Key secondary endpoint; structurally penalises rescue ECMO crossover in control.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.616,
+        "ci": [
+          0.465,
+          0.816
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause mortality at day 90",
+      "role": "secondary",
+      "a": {
+        "events": 50,
+        "total": 124,
+        "text": "50/124 (40%)",
+        "pct": 40.3
+      },
+      "b": {
+        "events": 59,
+        "total": 125,
+        "text": "59/125 (47%)",
+        "pct": 47.2
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -7.0,
+        "ci": [
+          -19.0,
+          5.0
+        ],
+        "p": "Not reported",
+        "text": "Difference −7% −19 to 5"
+      },
+      "note": "Between-group difference not statistically tested in the reported table.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.854,
+        "ci": [
+          0.644,
+          1.134
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Median days free from mechanical ventilation (inclusion to day 60)",
+      "role": "secondary",
+      "a": {
+        "text": "23 (0 to 40)"
+      },
+      "b": {
+        "text": "3 (0 to 36)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 20.0,
+        "ci": [
+          -5.0,
+          32.0
+        ],
+        "p": "Not reported",
+        "text": "Median difference 20 days −5 to 32"
+      },
+      "note": "Composite of survival and time off invasive ventilation; highly influenced by early deaths.",
+      "plot": null
+    },
+    {
+      "name": "Median days free from renal failure (inclusion to day 60)",
+      "role": "secondary",
+      "a": {
+        "text": "46 (0 to 56)"
+      },
+      "b": {
+        "text": "21 (0 to 53)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 25.0,
+        "ci": [
+          6.0,
+          53.0
+        ],
+        "p": "Not reported",
+        "text": "Median difference 25 days 6 to 53"
+      },
+      "note": "Supports a signal toward reduced multi-organ failure burden.",
+      "plot": null
+    },
+    {
+      "name": "Prone positioning (any use)",
+      "role": "secondary",
+      "a": {
+        "events": 82,
+        "total": 124,
+        "text": "82/124 (66%)",
+        "pct": 66.1
+      },
+      "b": {
+        "events": 112,
+        "total": 125,
+        "text": "112/125 (90%)",
+        "pct": 89.6
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -24.0,
+        "ci": [
+          -35.0,
+          -14.0
+        ],
+        "p": "Not reported",
+        "text": "Difference −24% −35 to −14"
+      },
+      "note": "Co-intervention use was greater in control (as intended by protocolised escalation).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.738,
+        "ci": [
+          0.642,
+          0.848
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Bleeding leading to transfusion (safety)",
+      "role": "safety",
+      "a": {
+        "events": 57,
+        "total": 124,
+        "text": "57/124 (46%)",
+        "pct": 46.0
+      },
+      "b": {
+        "events": 35,
+        "total": 125,
+        "text": "35/125 (28%)",
+        "pct": 28.0
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 18.0,
+        "ci": [
+          6.0,
+          30.0
+        ],
+        "p": "Not reported",
+        "text": "Difference 18% 6 to 30"
+      },
+      "note": "Clinically important harm signal consistent with ECMO anticoagulation and cannulation risks.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.642,
+        "ci": [
+          1.169,
+          2.306
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe thrombocytopenia (safety)",
+      "role": "safety",
+      "a": {
+        "events": 34,
+        "total": 124,
+        "text": "34/124 (27%)",
+        "pct": 27.4
+      },
+      "b": {
+        "events": 20,
+        "total": 125,
+        "text": "20/125 (16%)",
+        "pct": 16.0
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 12.0,
+        "ci": [
+          1.0,
+          22.0
+        ],
+        "p": "Not reported",
+        "text": "Difference 12% 1 to 22"
+      },
+      "note": "Potentially reflects circuit-related platelet consumption and/or anticoagulation effects.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.714,
+        "ci": [
+          1.046,
+          2.807
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ischaemic stroke (safety)",
+      "role": "safety",
+      "a": {
+        "events": 0,
+        "total": 124,
+        "text": "0/124 (0%)",
+        "pct": 0.0
+      },
+      "b": {
+        "events": 6,
+        "total": 125,
+        "text": "6/125 (5%)",
+        "pct": 4.8
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -5.0,
+        "ci": [
+          -10.0,
+          -2.0
+        ],
+        "p": "Not reported",
+        "text": "Difference −5% −10 to −2"
+      },
+      "note": "Direction unexpected; small numbers; interpret cautiously.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "EOLIA is a well-conducted but inconclusive trial due to early stopping and high crossover; the point estimate suggests potential benefit, but the confidence interval crosses 1.0, and the open-label design introduces potential for bias in co-intervention use.",
+    "internal_validity": "Moderate: randomisation and objective primary outcome support internal validity, but early stopping and substantial rescue ECMO crossover plausibly diluted mortality differences and complicate interpretation of effect size.",
+    "external_validity": "Good for patients with very severe ARDS in experienced ECMO networks; limited for broader ARDS populations and health systems without rapid VV-ECMO capability.",
+    "strengths": [
+      "Enrolled a clearly defined, very severe ARDS population.",
+      "Pragmatic network design including non-ECMO centres with retrieval.",
+      "Protocolised conventional management with explicit rescue ECMO criteria.",
+      "Objective primary endpoint.",
+      "High adherence to allocated ECMO strategy (97.6% received ECMO)."
+    ],
+    "limitations": [
+      "Open-label.",
+      "Early stopping for futility with reduced sample size versus plan (249 vs 331 maximum).",
+      "Substantial rescue ECMO crossover (28%).",
+      "Large attrition from eligibility to randomisation (249/1015), potentially limiting representativeness.",
+      "Composite “treatment failure” endpoint embeds crossover in the control definition."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CESAR",
+        "relation": "An individual patient data meta-analysis of CESAR and EOLIA reported lower 90-day mortality with ECMO (RR 0.75; 95% CI 0.60 to 0.94).",
+        "id": "cesar"
+      }
+    ],
+    "unresolved": [
+      "What is the optimal timing for ECMO initiation in severe ARDS?",
+      "Can a subgroup of patients who benefit most from early ECMO be reliably identified at the bedside?",
+      "How can the significant bleeding risk associated with ECMO be mitigated?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=249",
+      "60-day mortality: 35% vs 46% (RR 0.76, P=0.09)",
+      "Rescue ECMO in control group: 28%",
+      "Transfusion-requiring bleeding: 46% vs 28%"
+    ],
+    "takeaway": "For very severe ARDS, early VV-ECMO is a reasonable rescue strategy in experienced centers after optimizing conventional care, but it does not confer a proven mortality benefit and carries significant bleeding risk."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** VV-ECMO was increasingly used as rescue support for refractory hypoxaemia/hypercapnia in ARDS, but contemporary randomised evidence was limited and confounded by centre effects, co-interventions, and evolving ventilatory standards.\n\n**Gap.** Equipoise persisted about whether “early” ECMO (before multi-organ injury accrues) improves survival compared with an optimised conventional strategy that includes prone positioning, neuromuscular blockade, higher PEEP, and rescue options.\n\n**Hypothesis.** In adults with very severe ARDS, early initiation of VV-ECMO reduces 60-day mortality compared with conventional lung-protective ventilation with standardised escalation and the option of rescue ECMO."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, open-label, controlled, international trial with central randomisation (stratified by centre and by duration of mechanical ventilation before randomisation < 3 days vs ≥ 3 days) and a sequential (two-sided triangular) monitoring design.\n\n**Setting:** Not specified in source.\n\n**Inclusion**\n- Adult ICU patients with ARDS and very severe respiratory failure despite low tidal-volume ventilation (target 6 mL/kg PBW) and PEEP ≥ 10 cmH2O, meeting at least one of: PaO2/FiO2 < 50 mmHg for > 3 h; PaO2/FiO2 < 80 mmHg for > 6 h; or pH < 7.25 with PaCO2 ≥ 60 mmHg for > 6 h despite RR increased to 35/min (maintaining Pplat ≤ 32 cmH2O).\n\n**Exclusion**\n- ≥ 7 days of mechanical ventilation before randomisation\n- Age < 18\n- Pregnancy\n- BMI > 45 kg/m2\n- Irreversible comorbidity/expected death\n- Contraindication to anticoagulation/ECMO\n- Decision to limit life-sustaining treatment\n\n**Intervention:** Early VV-ECMO (goal initiation within 2 h after randomisation) using percutaneous cannulation; anticoagulation with unfractionated heparin targeting aPTT 40–55 s (or anti-Xa 0.2–0.3 IU/mL). Post-cannulation “ultra-protective” ventilation targets: VT 3–4 mL/kg PBW; PEEP ≥ 10 cmH2O; Pplat ≤ 24 cmH2O; FiO2 0.30–0.60; RR 10–30/min.\n\n**Comparison:** Conventional lung-protective ventilation, including higher-PEEP strategy (target Pplat 28–30 cmH2O) with strong encouragement to use neuromuscular blockade and prone positioning. Rescue therapies permitted (including inhaled nitric oxide/prostacyclin and recruitment manoeuvres); rescue ECMO allowed for refractory hypoxaemia (SaO2 < 80% for > 6 h despite recruitment manoeuvres, inhaled nitric oxide/prostacyclin, and prone positioning when feasible) and in the absence of irreversible multi-organ failure.\n\n**Blinding:** Open-label; primary outcome (all-cause mortality) objective, but decisions around escalation and crossover were clinically mediated (with protocolised rescue criteria).\n\n**Sample size & power:** Assumed 60-day mortality 60% (control) vs 40% (ECMO) (absolute reduction 20%); α=0.05; power 80%; maximum sample size 331; interim analyses planned every 60 patients.\n\n**Primary outcome:** All-cause mortality at day 60.\n\n**Secondary outcomes**\n- Treatment failure by day 60 (death in ECMO group; death or crossover to ECMO in control)\n- All-cause mortality at day 90\n- Median days free from mechanical ventilation (inclusion to day 60)\n- Median days free from renal failure (inclusion to day 60)\n\n**Follow-up:** Primary endpoint at 60 days; additional follow-up through day 90 for mortality and selected secondary outcomes."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early for futility at 249 patients (331 planned).\n- 60-day mortality was 35% (ECMO) vs 46% (control), RR 0.76 (95% CI 0.55–1.04, P=0.09).\n- 28% of the control group crossed over to rescue ECMO.\n- ECMO increased transfusion-requiring bleeding (46% vs 28%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| PaO2/FiO2 ≥ 66 mmHg | Not reported | Not reported | RR | 0.56 | 0.34 to 0.91 | 0.173 |\n| PaO2/FiO2 < 66 mmHg | Not reported | Not reported | RR | 1.04 | 0.68 to 1.58 | 0.173 |\n| SOFA < 11 | Not reported | Not reported | RR | 0.55 | 0.31 to 0.99 | 0.105 |\n| SOFA ≥ 11 | Not reported | Not reported | RR | 0.95 | 0.67 to 1.35 | 0.105 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Bleeding leading to transfusion: 57/124 (46%) ECMO vs 35/125 (28%) control (difference 18%; 95% CI 6 to 30).\n- Severe thrombocytopenia: 34/124 (27%) ECMO vs 20/125 (16%) control (difference 12%; 95% CI 1 to 22).\n- Ischaemic stroke: 0/124 (0%) ECMO vs 6/125 (5%) control (difference −5%; 95% CI −10 to −2)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation stratified by centre and pre-randomisation duration of mechanical ventilation (< 3 days vs ≥ 3 days), supporting allocation concealment and balance.\n- **Blinding / performance bias:** Open-label design; primary outcome objective. However, decisions to cross over to rescue ECMO (and timing) were clinically mediated, even with protocol criteria.\n- **Attrition / ITT vs per-protocol:** Primary analysis by intention-to-treat. 121/124 (97.6%) assigned to ECMO received ECMO; control “contamination” occurred via rescue crossover in 35/125 (28%).\n- **Protocol adherence / crossover:** Control received more prone positioning (90% vs 66%; difference −24%; 95% CI −35 to −14) and more inhaled vasodilators (62% vs 46%; difference −16%; 95% CI −29 to −3), which could reduce apparent incremental benefit of ECMO.\n- **Baseline balance:** Groups were similar at enrolment (e.g., age 51.9 ± 12.5 vs 54.4 ± 13.4 years; SOFA 10.8 ± 3.4 vs 10.6 ± 3.3; PaO2/FiO2 73 ± 30 vs 72 ± 24 mmHg).\n\n**Verdict:** Moderate: randomisation and objective primary outcome support internal validity, but early stopping and substantial rescue ECMO crossover plausibly diluted mortality differences and complicate interpretation of effect size."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** The cohort represents a highly selected, very severe ARDS population (PaO2/FiO2 ~72 mmHg) meeting strict physiological thresholds; patients ventilated ≥ 7 days, those with BMI > 45, pregnancy, and those with major contraindications were excluded. Of 1015 eligible patients, 249 were randomised, implying substantial screening/selection.\n- **Applicability / setting:** Implementation requires mature ECMO programmes (and, in this trial, a mobile ECMO retrieval model for non-ECMO centres), limiting immediate generalisability to low-volume or resource-limited settings. Most applicable to high-income ICUs that can deliver contemporary lung-protective ventilation, prone positioning, and timely VV-ECMO with complication management.\n\n**Verdict:** Good for patients with very severe ARDS in experienced ECMO networks; limited for broader ARDS populations and health systems without rapid VV-ECMO capability."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Enrolled a clearly defined, very severe ARDS population.\n- Pragmatic network design including non-ECMO centres with retrieval.\n- Protocolised conventional management with explicit rescue ECMO criteria.\n- Objective primary endpoint.\n- High adherence to allocated ECMO strategy (97.6% received ECMO).\n\n**Limitations**\n- Open-label.\n- Early stopping for futility with reduced sample size versus plan (249 vs 331 maximum).\n- Substantial rescue ECMO crossover (28%).\n- Large attrition from eligibility to randomisation (249/1015), potentially limiting representativeness.\n- Composite “treatment failure” endpoint embeds crossover in the control definition."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "EOLIA did not demonstrate a statistically significant reduction in 60-day mortality on the prespecified frequentist analysis, but the point estimate and secondary outcomes are compatible with clinically meaningful benefit in a subset of patients with very severe ARDS."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Early stopping and “negative” framing:** Stopping for futility at 249 patients widened uncertainty, and the confidence interval remains consistent with meaningful mortality reduction; interpretation depends on philosophy of evidence thresholds and the weight given to rescue crossover.\n- **Crossover as dilution vs ethical necessity:** Rescue ECMO was frequent (28%) and associated with high mortality (57%), raising debates about whether earlier ECMO could be superior to delayed salvage in carefully selected patients.\n- **Bayesian re-interpretation:** A post hoc Bayesian analysis estimated a high posterior probability of mortality benefit across a range of priors, reframing EOLIA as “uncertain but likely beneficial” rather than “no effect”.\n- **Meta-analytic synthesis:** An individual patient data meta-analysis of CESAR and EOLIA reported lower 90-day mortality with ECMO (RR 0.75; 95% CI 0.60 to 0.94) and highlighted the extent of rescue ECMO in controls (17% overall; 35 in EOLIA).\n- **Guidelines reflect conditional endorsement:** Contemporary international guidelines recommend considering VV-ECMO in selected patients with severe ARDS at experienced centres, typically as escalation after evidence-based conventional strategies (including prone positioning)."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal timing for ECMO initiation in severe ARDS?\n- Can a subgroup of patients who benefit most from early ECMO be reliably identified at the bedside?\n- How can the significant bleeding risk associated with ECMO be mitigated?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.n",
+        "condensed": 249,
+        "esbicm": 331
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

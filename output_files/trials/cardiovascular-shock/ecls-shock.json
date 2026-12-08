@@ -1,0 +1,514 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "ecls-shock",
+  "acronym": "ECLS-SHOCK",
+  "title": "Routine Early VA-ECMO vs Standard Care in Infarct-Related Cardiogenic Shock",
+  "year": 2023,
+  "citation": {
+    "text": "Thiele H, Zeymer U, Akin I, et al. Extracorporeal Life Support in Infarct-Related Cardiogenic Shock. N Engl J Med. 2023;389:1286-97.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Holger Thiele, M.D.",
+    "doi": "10.1056/nejmoa2307227",
+    "registration": "",
+    "funding": "German Heart Research Foundation; German Research Foundation; and others."
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Mechanical Circulatory Support",
+    "tags": [
+      "VA-ECMO",
+      "ECLS",
+      "cardiogenic shock",
+      "myocardial infarction",
+      "mechanical circulatory support",
+      "revascularization"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Cardiovascular Critical Care",
+        "General"
+      ],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "ecls-shock",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/ECLS-SHOCK"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "crossover"
+    ],
+    "n": 417,
+    "evidence_level": "High-quality RCT",
+    "setting": "Patients with acute myocardial infarction complicated by cardiogenic shock identified after coronary angiography; revascularisation planned (PCI or CABG).",
+    "follow_up": "30 days for the primary endpoint; mid-term follow-up planned at 6 and 12 months."
+  },
+  "pico": {
+    "population": "Adults with acute MI complicated by cardiogenic shock (SBP <90 mmHg for >30 min or on catecholamines, signs of organ hypoperfusion, arterial lactate >3 mmol/L) and planned revascularization",
+    "intervention": "Routine early femoro-femoral VA-ECMO initiated around the time of revascularization plus standard care",
+    "comparison": "Standard care without routine ECLS (rescue ECLS permitted for clinical deterioration)",
+    "outcome": "All-cause mortality at 30 days"
+  },
+  "pico_question": "In adult patients with acute myocardial infarction (AMI) complicated by cardiogenic shock (Population), does a strategy of early extracorporeal life support (ECLS) plus standard medical therapy (Intervention) compared to standard medical therapy alone (Comparison) reduce 30-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early VA-ECMO",
+      "detail": "Routine early femoro-femoral VA-ECMO initiated around the time of revascularization plus standard care",
+      "n": 209
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "Standard care without routine ECLS (rescue ECLS permitted for clinical deterioration)",
+      "n": 208
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Routine early VA-ECMO did not reduce 30-day mortality in severe infarct-related cardiogenic shock and significantly increased major bleeding and limb complications.",
+    "bottom_line": "Routine early VA-ECMO should not be used for all patients with infarct-related cardiogenic shock. The default strategy should be standard care without routine ECLS, reserving ECLS for highly selected patients with refractory shock.",
+    "applies_to": "Patients with severe infarct-related cardiogenic shock (lactate >3 mmol/L) undergoing early revascularisation in experienced tertiary centres.",
+    "does_not_mean": [
+      "ECLS has no role in cardiogenic shock. It means routine, unselected early deployment is not beneficial and causes harm. Selective use in refractory shock or as a bridge to decision/recovery may still be appropriate."
+    ],
+    "caveats": [
+      "LV unloading was used in only 5.8% of ECLS patients; outcomes with routine unloading strategies remain untested in an RCT.",
+      "High-acuity cohort (median lactate ~6.8 mmol/L, ~78% post-arrest); benefit in less severe shock cannot be excluded.",
+      "Rescue ECLS in the control arm (12.5%) reflects real-world ethical practice and may bias results toward the null."
+    ],
+    "takeaway": "Routine early VA-ECMO in severe infarct-related cardiogenic shock does not improve survival and causes significant harm; use it selectively, not routinely.",
+    "authors_conclusion": "In patients with acute myocardial infarction complicated by cardiogenic shock, routine early venoarterial extracorporeal life support did not reduce 30-day mortality compared with standard care and was associated with more bleeding and vascular complications."
+  },
+  "outcomes": [
+    {
+      "name": "Death from any cause at 30 days",
+      "role": "primary",
+      "a": {
+        "events": 100,
+        "total": 209,
+        "text": "100/209 (47.8%)",
+        "pct": 47.8
+      },
+      "b": {
+        "events": 102,
+        "total": 208,
+        "text": "102/208 (49.0%)",
+        "pct": 49.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.98,
+        "ci": [
+          0.8,
+          1.19
+        ],
+        "p": "0.81",
+        "text": "RR 0.98 0.80 to 1.19"
+      },
+      "note": "No survival benefit; CI includes clinically meaningful benefit and harm.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.976,
+        "ci": [
+          0.8,
+          1.189
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time until haemodynamic stabilisation (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 3.1 (IQR 2.2–6.7)"
+      },
+      "b": {
+        "text": "Median 3.1 (IQR 2.4–5.5)"
+      },
+      "effect": {
+        "measure": "Hodges–Lehmann",
+        "value": 0.27,
+        "ci": [
+          -0.41,
+          1.14
+        ],
+        "p": "Not reported",
+        "text": "Hodges–Lehmann 0.27 −0.41 to 1.14"
+      },
+      "note": "Key secondary outcome; no signal of earlier stabilisation.",
+      "plot": null
+    },
+    {
+      "name": "Acute renal failure warranting renal-replacement therapy",
+      "role": "secondary",
+      "a": {
+        "events": 17,
+        "total": 209,
+        "text": "17/209 (8.1%)",
+        "pct": 8.1
+      },
+      "b": {
+        "events": 29,
+        "total": 208,
+        "text": "29/208 (13.9%)",
+        "pct": 13.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.58,
+        "ci": [
+          0.33,
+          1.03
+        ],
+        "p": "Not reported",
+        "text": "RR 0.58 0.33 to 1.03"
+      },
+      "note": "Trend towards fewer RRT events; CI crosses 1.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.583,
+        "ci": [
+          0.331,
+          1.029
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Recurrent myocardial infarction at 30 days",
+      "role": "secondary",
+      "a": {
+        "events": 10,
+        "total": 209,
+        "text": "10/209 (4.8%)",
+        "pct": 4.8
+      },
+      "b": {
+        "events": 7,
+        "total": 208,
+        "text": "7/208 (3.4%)",
+        "pct": 3.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.42,
+        "ci": [
+          0.55,
+          3.66
+        ],
+        "p": "Not reported",
+        "text": "RR 1.42 0.55 to 3.66"
+      },
+      "note": "Wide CI (imprecision).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.422,
+        "ci": [
+          0.552,
+          3.664
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Rehospitalisation for congestive heart failure at 30 days",
+      "role": "secondary",
+      "a": {
+        "events": 3,
+        "total": 209,
+        "text": "3/209 (1.4%)",
+        "pct": 1.4
+      },
+      "b": {
+        "events": 7,
+        "total": 208,
+        "text": "7/208 (3.4%)",
+        "pct": 3.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.43,
+        "ci": [
+          0.11,
+          1.62
+        ],
+        "p": "Not reported",
+        "text": "RR 0.43 0.11 to 1.62"
+      },
+      "note": "Few events.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.427,
+        "ci": [
+          0.112,
+          1.627
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Poor neurological outcome at 30 days (CPC 3–4 among survivors)",
+      "role": "secondary",
+      "a": {
+        "events": 27,
+        "total": 109,
+        "text": "27/109 (24.8%)",
+        "pct": 24.8
+      },
+      "b": {
+        "events": 24,
+        "total": 106,
+        "text": "24/106 (22.6%)",
+        "pct": 22.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.88,
+          1.19
+        ],
+        "p": "Not reported",
+        "text": "RR 1.03 0.88 to 1.19"
+      },
+      "note": "Defined post hoc; CPC 5 excluded from denominator; interpret cautiously.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.094,
+        "ci": [
+          0.677,
+          1.769
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Moderate or severe bleeding (BARC 3–5) (safety)",
+      "role": "safety",
+      "a": {
+        "events": 49,
+        "total": 209,
+        "text": "49/209 (23.4%)",
+        "pct": 23.4
+      },
+      "b": {
+        "events": 20,
+        "total": 208,
+        "text": "20/208 (9.6%)",
+        "pct": 9.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.44,
+        "ci": [
+          1.5,
+          3.95
+        ],
+        "p": "Not reported",
+        "text": "RR 2.44 1.50 to 3.95"
+      },
+      "note": "Clinically important harm signal.",
+      "plot": {
+        "measure": "RR",
+        "value": 2.438,
+        "ci": [
+          1.504,
+          3.954
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Peripheral ischaemic vascular complications requiring surgical/interventional therapy (safety)",
+      "role": "safety",
+      "a": {
+        "events": 23,
+        "total": 209,
+        "text": "23/209 (11.0%)",
+        "pct": 11.0
+      },
+      "b": {
+        "events": 8,
+        "total": 208,
+        "text": "8/208 (3.8%)",
+        "pct": 3.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.86,
+        "ci": [
+          1.31,
+          6.25
+        ],
+        "p": "Not reported",
+        "text": "RR 2.86 1.31 to 6.25"
+      },
+      "note": "Major limb complications increased with ECLS.",
+      "plot": {
+        "measure": "RR",
+        "value": 2.861,
+        "ci": [
+          1.31,
+          6.25
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Stroke or systemic embolisation (safety)",
+      "role": "safety",
+      "a": {
+        "events": 8,
+        "total": 209,
+        "text": "8/209 (3.8%)",
+        "pct": 3.8
+      },
+      "b": {
+        "events": 6,
+        "total": 208,
+        "text": "6/208 (2.9%)",
+        "pct": 2.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.33,
+        "ci": [
+          0.47,
+          3.76
+        ],
+        "p": "Not reported",
+        "text": "RR 1.33 0.47 to 3.76"
+      },
+      "note": "Numerically higher; imprecise estimate.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.327,
+        "ci": [
+          0.469,
+          3.758
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "ECLS-SHOCK is a well-conducted, practice-changing RCT that robustly demonstrates no 30-day survival benefit from routine early VA-ECMO in severe infarct-related cardiogenic shock, with a clear signal of increased major bleeding and limb complications; incomplete intervention separation and low LV unloading rates are important caveats.",
+    "internal_validity": "Overall, internal validity is moderate: randomisation and objective primary outcome support causal inference, but open-label care, meaningful non-adherence/crossover (8.1% and 12.5%), and heterogeneity in ECLS adjunct strategies (notably low LV unloading) plausibly attenuated detectable treatment effects.",
+    "external_validity": "Generalisability is moderate: results are most relevant to high-acuity infarct-related shock in specialised centres; transferability to earlier shock, lower-resource systems, and alternative VA-ECMO management paradigms (particularly routine unloading) is limited.",
+    "strengths": [
+      "Large, pragmatic randomised trial in a high-mortality condition",
+      "Objective primary endpoint",
+      "Prespecified interim monitoring and alpha control",
+      "Delivered within an experienced shock network",
+      "Rich reporting of clinically important harms (bleeding and limb ischaemia)"
+    ],
+    "limitations": [
+      "Open-label design",
+      "Incomplete intervention separation (8.1% non-initiation in ECLS arm; 12.5% rescue ECLS in control arm)",
+      "Heterogeneity in ECLS adjunct strategies with low LV unloading utilisation (5.8%)",
+      "Several secondary outcomes influenced by clinician behaviour and competing risks",
+      "Neurological outcome definition was post hoc"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Does routine LV unloading during VA-ECMO improve outcomes in infarct-related shock?",
+      "Can a phenotype of 'modifiable' shock be identified early enough to benefit from ECLS?",
+      "What is the role of ECLS in non-AMI cardiogenic shock?",
+      "Does prehospital or very early (pre-PCI) ECLS initiation change outcomes?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=417",
+      "30-day mortality: 47.8% ECLS vs 49.0% control (RR 0.98, P=0.81)",
+      "Major bleeding: 23.4% vs 9.6% (RR 2.44)",
+      "Limb ischaemia: 11.0% vs 3.8% (RR 2.86)"
+    ],
+    "takeaway": "Routine early VA-ECMO in severe infarct-related cardiogenic shock does not improve survival and causes significant harm; use it selectively, not routinely."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Infarct-related cardiogenic shock carries very high short-term mortality despite urgent revascularisation, vasopressors/inotropes, and contemporary ICU care. Physiologically, VA-ECMO can provide immediate circulatory support but increases afterload and exposes patients to major bleeding and limb/ischaemic complications. Before ECLS-SHOCK, evidence for routine ECLS in infarct-related shock was largely observational and vulnerable to confounding.\n\n**Gap.** Guidelines and scientific statements had highlighted the need for adequately powered randomised trials of mechanical circulatory support strategies in cardiogenic shock.\n\n**Hypothesis.** Early ECLS would improve survival by limiting systemic hypoperfusion and end-organ injury in severe infarct-related shock."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, multicentre, investigator-initiated, randomised, open-label strategy trial conducted in catheterisation laboratories and ICUs at experienced centres within a cardiogenic shock network.\n\n**Setting:** Patients with acute myocardial infarction complicated by cardiogenic shock identified after coronary angiography; revascularisation planned (PCI or CABG).\n\n**Inclusion**\n- AMI (STEMI or NSTEMI) with planned revascularisation\n- Systolic blood pressure <90 mmHg for >30 minutes or catecholamines required to maintain systolic pressure >90 mmHg\n- Signs of impaired organ perfusion (altered mental status or cold/clammy skin and extremities or oliguria <30 mL/h)\n- Arterial lactate >3 mmol/L\n- Informed consent (stepwise process)\n\n**Exclusion**\n- Cardiopulmonary resuscitation >45 minutes\n- Mechanical cause of cardiogenic shock\n- Onset of shock >12 hours\n- Severe peripheral artery disease precluding cannulation\n- Age <18 or >80 years (age threshold amended during the trial)\n- Shock of another cause (e.g., sepsis, hypovolaemia)\n- Life expectancy <6 months from severe comorbidity\n- Pregnancy\n- Participation in another trial\n\n**Intervention:** Routine early femoro-femoral ECLS (VA-ECMO) in addition to revascularisation and optimal medical care. ECLS insertion recommended before PCI provided no procedure delay >20 minutes; otherwise insertion could occur during/after revascularisation. Anticoagulation with IV unfractionated heparin bolus, target ACT >200 seconds. Antegrade distal limb perfusion was commonly used. Protocolised daily weaning assessment with stepwise reduction of flows using haemodynamic and metabolic criteria.\n\n**Comparison:** No routine ECLS; culprit lesion identification and revascularisation performed using standard technique. Cross-over to ECLS was discouraged; escalation to other devices (e.g., IABP, Impella, TandemHeart) permitted for clinical deterioration using pre-specified haemodynamic/metabolic criteria.\n\n**Blinding:** Unblinded (open-label) due to the nature of ECLS; primary outcome (death) is objective.\n\n**Sample size & power:** 394 patients required to detect a reduction in 30-day mortality from 49% to 35% with 80% power at a two-sided final alpha of 0.048 (group-sequential design with one interim analysis); allowing for 6% drop-out, planned enrolment was 420.\n\n**Primary outcome:** Death from any cause at 30 days\n\n**Secondary outcomes**\n- Time until haemodynamic stabilisation\n- Acute renal failure warranting renal-replacement therapy\n- Recurrent myocardial infarction at 30 days\n- Rehospitalisation for congestive heart failure at 30 days\n- Poor neurological outcome at 30 days (CPC 3–4 among survivors)\n- Moderate or severe bleeding (BARC 3–5)\n- Peripheral ischaemic vascular complications requiring surgical/interventional therapy\n- Stroke or systemic embolisation\n\n**Follow-up:** 30 days for the primary endpoint; mid-term follow-up planned at 6 and 12 months."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 30-day mortality was similar between groups (47.8% ECLS vs 49.0% control; RR 0.98; P=0.81).\n- Routine early ECLS significantly increased moderate/severe bleeding (23.4% vs 9.6%; RR 2.44) and limb ischaemic complications requiring intervention (11.0% vs 3.8%; RR 2.86).\n- Resource utilisation was higher in the ECLS group (median ventilation 7 vs 5 days; ICU stay 10 vs 8 days)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Moderate or severe bleeding (BARC 3–5): 23.4% ECLS vs 9.6% control (RR 2.44, 95% CI 1.50 to 3.95)\n- Peripheral ischaemic vascular complications requiring intervention: 11.0% ECLS vs 3.8% control (RR 2.86, 95% CI 1.31 to 6.25)\n- Stroke or systemic embolisation: 3.8% ECLS vs 2.9% control (RR 1.33, 95% CI 0.47 to 3.76)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central computerised, block-wise randomisation per site via an internet-based system; randomisation occurred immediately after diagnostic coronary angiography.\n- **Blinding / performance bias:** Open-label delivery creates risk of differential co-interventions and thresholds for organ support; the primary endpoint (death) is objective and less vulnerable to ascertainment bias.\n- **Attrition / ITT vs per-protocol:** 420 patients enrolled; 3 excluded from ITT analyses because informed consent could not be obtained (2 ECLS, 1 control), leaving 209 vs 208 analysed.\n- **Protocol adherence / crossover:** ECLS initiated during index angiography in 192/209 (91.9%) in the ECLS group; not initiated in 17/209 (8.1%). Rescue ECLS in control group: 26/208 (12.5%).\n- **Baseline balance:** Groups closely matched on key severity markers (median age 62 vs 63 years; 81% male; median lactate 6.8 vs 6.9 mmol/L; resuscitation before randomisation 77.5% vs 77.9%).\n\n**Verdict:** Overall, internal validity is moderate: randomisation and objective primary outcome support causal inference, but open-label care, meaningful non-adherence/crossover (8.1% and 12.5%), and heterogeneity in ECLS adjunct strategies (notably low LV unloading) plausibly attenuated detectable treatment effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled cohort reflects a very high-acuity phenotype (arterial lactate >3 mmol/L by design; ~78% resuscitated before randomisation; median lactate ~6.8–6.9 mmol/L), which may differ from 'earlier' shock populations.\n- **Applicability / setting:** Findings apply most directly to infarct-related shock managed with early revascularisation and femoro-femoral VA-ECMO delivered in tertiary systems; extrapolation to non-AMI shock, prehospital ECLS, or mandated LV unloading ('ECMELLA' pathways) should be cautious. Patients with prolonged resuscitation (>45 minutes), late shock onset (>12 hours), or vascular disease precluding cannulation were excluded.\n\n**Verdict:** Generalisability is moderate: results are most relevant to high-acuity infarct-related shock in specialised centres; transferability to earlier shock, lower-resource systems, and alternative VA-ECMO management paradigms (particularly routine unloading) is limited."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic randomised trial in a high-mortality condition\n- Objective primary endpoint\n- Prespecified interim monitoring and alpha control\n- Delivered within an experienced shock network\n- Rich reporting of clinically important harms (bleeding and limb ischaemia)\n\n**Limitations**\n- Open-label design\n- Incomplete intervention separation (8.1% non-initiation in ECLS arm; 12.5% rescue ECLS in control arm)\n- Heterogeneity in ECLS adjunct strategies with low LV unloading utilisation (5.8%)\n- Several secondary outcomes influenced by clinician behaviour and competing risks\n- Neurological outcome definition was post hoc"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In patients with acute myocardial infarction complicated by cardiogenic shock, routine early venoarterial extracorporeal life support did not reduce 30-day mortality compared with standard care and was associated with more bleeding and vascular complications."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Physiology vs protocol reality (LV unloading):** The trial evaluated routine VA-ECMO without mandated unloading; active LV unloading during ECLS occurred in only 5.8% of the ECLS group, limiting applicability to contemporary 'ECMO + unloading' strategies.\n- **Phenotype enrichment and the 'too sick / too late' problem:** High lactate (median ~6.8–6.9 mmol/L) and high prevalence of cardiac arrest before randomisation (~78%) may indicate a population where neurological injury and established multiorgan failure dominate mortality, potentially limiting the modifiable fraction of risk.\n- **Treatment separation and rescue ethics:** Non-initiation of assigned ECLS (8.1%) and rescue ECLS in the control arm (12.5%) plausibly attenuate a mortality signal; however, these features reflect pragmatic care delivery and ethically necessary rescue in deteriorating shock.\n- **Secondary neurological outcome definition:** 'Poor neurological outcome' was defined post hoc as CPC 3–4 among survivors; this design choice affects interpretability, especially in a cohort with frequent pre-randomisation arrest."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does routine LV unloading during VA-ECMO improve outcomes in infarct-related shock?\n- Can a phenotype of 'modifiable' shock be identified early enough to benefit from ECLS?\n- What is the role of ECLS in non-AMI cardiogenic shock?\n- Does prehospital or very early (pre-PCI) ECLS initiation change outcomes?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

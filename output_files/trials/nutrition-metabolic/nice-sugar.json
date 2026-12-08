@@ -1,0 +1,211 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "nice-sugar",
+  "acronym": "NICE-SUGAR",
+  "title": "Intensive versus Conventional Glucose Control in Critically Ill Patients",
+  "year": 2009,
+  "citation": {
+    "text": "The NICE-SUGAR Study Investigators. Intensive versus Conventional Glucose Control in Critically Ill Patients. N Engl J Med. 2009;360(13):1283-1297. DOI: 10.1056/NEJMoa0810625",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "The NICE-SUGAR Study Investigators",
+    "doi": "10.1056/nejmoa0810625",
+    "registration": "",
+    "funding": "The Australian and New Zealand National Health and Medical Research Council; Health Research Council of New Zealand; and others."
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Endocrinology",
+    "subtopic": "Glycemic Control",
+    "tags": [
+      "Intensive Insulin Therapy",
+      "Hyperglycemia",
+      "Glycemic Control",
+      "Critical Illness",
+      "Sepsis"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Nutrition, GI & Glycemic Control",
+        "Glycemic Control"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "nice-sugar",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre"
+    ],
+    "n": 6100,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "a mixed population of critically ill adult patients expected to require ICU care for 3 or more days",
+    "intervention": "a strategy of intensive glucose control",
+    "comparison": "a strategy of conventional glucose control",
+    "outcome": "90-day all-cause mortality"
+  },
+  "pico_question": "In a mixed population of critically ill adult patients expected to require ICU care for 3 or more days (Population), does a strategy of intensive glucose control (Intervention) compared to a strategy of conventional glucose control (Comparison) reduce 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Intensive glucose control",
+      "detail": "a strategy of intensive glucose control",
+      "n": 3010
+    },
+    {
+      "id": "b",
+      "label": "Conventional glucose control",
+      "detail": "a strategy of conventional glucose control",
+      "n": 3012
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In this large, international, randomized trial, we found that intensive glucose control increased mortality among adults in the ICU.",
+    "bottom_line": "This was a profoundly practice-changing trial. It provided definitive evidence that the widespread practice of \"tight glycemic control\" was not just ineffective, but actively harmful. It led to the immediate and universal de-adoption of this practice. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult ICU patients.",
+    "does_not_mean": [
+      "This trial does NOT mean that hyperglycemia should go untreated. It only argues against a very strict and aggressive target."
+    ],
+    "caveats": [
+      "The key takeaway is the critical importance of avoiding severe hypoglycemia, which was a major driver of harm in the intensive-control group."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in a large, international cohort of critically ill adults, intensive glucose control increased mortality at 90 days."
+  },
+  "outcomes": [
+    {
+      "name": "90-day mortality",
+      "role": "primary",
+      "a": {
+        "text": "829/3010",
+        "events": 829,
+        "total": 3010,
+        "pct": 27.5
+      },
+      "b": {
+        "text": "751/3012",
+        "events": 751,
+        "total": 3012,
+        "pct": 24.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.14,
+        "ci": [
+          1.02,
+          1.28
+        ],
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.105,
+        "ci": [
+          1.015,
+          1.202
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The very large, multicenter, randomized, controlled design provided a massive amount of high-quality data and minimized bias.",
+      "**Generalizability:** The pragmatic design and inclusion of a very large, heterogeneous population of medical and surgical ICU patients make the findings highly generalizable to real-world practice.",
+      "**Statistical Power:** The enormous sample size provided definitive power to confidently rule out a benefit and to detect a small but clinically important harm.",
+      "**Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The findings are highly generalizable to the broad population of critically ill patients.",
+      "**Other:** The study was not placebo-controlled, as it was considered unethical to not treat significant hyperglycemia in the control group."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The landmark single-center LEUVEN I trial (2001) had shown a dramatic mortality benefit with \"tight\" glycemic control (target 80-110 mg/dL) in a surgical ICU population. This led to the widespread adoption of this practice. However, a subsequent trial by the same group in a medical ICU population (LEUVEN II, 2006) failed to show a survival benefit and revealed a high risk of severe hypoglycemia.\n- **Knowledge Gap:** There was major clinical uncertainty and controversy regarding the true risk-benefit balance of tight glycemic control in a general, mixed population of critically ill patients. A large, definitive, multicenter trial was urgently needed to resolve this conflict.\n- **Proposed Hypothesis:** The authors hypothesized that intensive glucose control would be superior to conventional glucose control in reducing 90-day mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A very large, international, multicenter, prospective, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 42 intensive care units (ICUs) in Australia, New Zealand, and Canada.\n- **Trial Period:** Enrollment ran from December 2004 to August 2008.\n- Population:\n  - **Inclusion Criteria:** Adult patients admitted to the ICU who were expected to require ICU care for 3 or more consecutive days.\n  - **Exclusion Criteria:** Included patients with a contraindication to tight glucose control, those not expected to survive, and those with diabetic ketoacidosis.\n- **Intervention:** An \"intensive\" insulin therapy strategy. Patients received a continuous intravenous insulin infusion, with the dose aggressively titrated to maintain a target blood glucose level between 81 and 108 mg/dL (4.5 to 6.0 mmol/L).\n- **Control:** A \"conventional\" strategy. Patients only received an insulin infusion if their blood glucose level exceeded 180 mg/dL (10.0 mmol/L), with a target of maintaining the glucose below this level.\n- **Management Common to Both Groups:** All other aspects of ICU care, including nutritional support, were at the discretion of the treating clinicians according to local guidelines.\n- **Power and Sample Size:** The authors calculated that a sample size of 6100 patients would provide 90% power to detect a 3.8% absolute risk reduction in 90-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 90% power means the study had a 90% chance of detecting the specified effect, which is considered very high).\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 90 days.\n  - **Secondary Outcomes:** Included cause-specific mortality, duration of organ support, and the incidence of severe hypoglycemia."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** Odds Ratio (OR) for death at 90 days: 1.14 (95% CI, 1.02 to 1.28; P-value: 0.02).\n- Interpretation of Key Statistic(s):\n  - **Odds Ratio (OR):** § Formula: Conceptually, OR = (Odds of Death in Intervention Group) / (Odds of Death in Control Group). § Calculation: The paper reports the result as 1.14. § Clinical Meaning: An OR of 1.14 means that patients in the intensive-control group had a 14% higher odds of dying at 90 days compared to the conventional-control group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 1.02 to 1.28. § Clinical Meaning: Since this entire range is above the line of no effect (1.0), it confirms that the result is statistically significant and demonstrates a clear signal of harm.\n  - **P-value:** The p-value of 0.02 is below the 0.05 threshold, indicating the result is statistically significant (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures:\n  - **Absolute Risk Increase (ARI):** § Formula: ARI = (Risk in Intervention Group) - (Risk in Control Group) § Calculation: ARI = 27.5% - 24.9% = 2.6%. § Clinical Meaning: For every 100 critically ill patients treated with intensive glucose control, about 2-3 additional deaths occurred.\n  - **Number Needed to Harm (NNH):** § Formula: NNH = 1 / ARI § Calculation: NNH = 1 / 0.026 = 38. § Clinical Meaning: You would only need to treat 38 patients with intensive glucose control to cause one additional death.\n- **Subgroup Analyses:** The finding of harm was consistent across all pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The very large, multicenter, randomized, controlled design provided a massive amount of high-quality data and minimized bias.\n- **Generalizability:** The pragmatic design and inclusion of a very large, heterogeneous population of medical and surgical ICU patients make the findings highly generalizable to real-world practice.\n- **Statistical Power:** The enormous sample size provided definitive power to confidently rule out a benefit and to detect a small but clinically important harm.\n- **Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The findings are highly generalizable to the broad population of critically ill patients.\n- **Other:** The study was not placebo-controlled, as it was considered unethical to not treat significant hyperglycemia in the control group."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in a large, international cohort of critically ill adults, intensive glucose control increased mortality at 90 days."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a profoundly practice-changing trial. It provided definitive evidence that the widespread practice of \"tight glycemic control\" was not just ineffective, but actively harmful. It led to the immediate and universal de-adoption of this practice.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult ICU patients.\n  - **Actionable Intervention:** Do not target strict normoglycemia (81-108 mg/dL). A more moderate target (e.g., <180 mg/dL) is safer and associated with better survival.\n  - **Expected Benefit:** Avoiding tight glycemic control prevents one additional death for every 38 patients treated.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that hyperglycemia should go untreated. It only argues against a very strict and aggressive target.\n- **Implementation Caveats:** The key takeaway is the critical importance of avoiding severe hypoglycemia, which was a major driver of harm in the intensive-control group."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The NICE-SUGAR trial (2009) was designed to definitively resolve the major clinical controversy created by the conflicting results of the single-center LEUVEN I (2001) and LEUVEN II (2006) trials.\n- **Influence on Subsequent Research:** The definitive finding of harm in this trial has been the cornerstone of all subsequent international critical care and diabetes guidelines, which now universally recommend a more conservative approach to glucose control in the ICU."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial definitively answered its primary question with a clear finding of harm.\n- **Future Directions:** The results of this trial have shifted the focus of research in this area towards understanding the optimal management of hyperglycemia in specific subgroups and the long-term consequences of glycemic variability."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was of the highest relevance, seeking to provide a definitive answer to one of the most significant controversies in critical care at the time.\n- **Methods:** The very large, multicenter, pragmatic RCT design was of the highest quality and was essential for providing a generalizable and definitive answer. The main methodological weakness is the open-label design, but the primary outcome of mortality is objective and unlikely to be biased.\n- **Results:** The study reported a statistically significant and clinically important increase in harm (NNH of 38) for its primary outcome. The finding of a dramatic increase in severe hypoglycemia provided a plausible mechanism for this harm.\n- **Conclusions and Applicability:** The authors' conclusion is strongly supported by the data. The trial is a landmark in evidence-based medicine, serving as a powerful example of how a large, high-quality trial is essential for validating the findings of smaller, single-center studies before a risky intervention is widely adopted. Its findings are broadly applicable and have become the global standard of care."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+  }
+}

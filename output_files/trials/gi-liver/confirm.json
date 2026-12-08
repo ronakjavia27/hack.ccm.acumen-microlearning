@@ -1,0 +1,426 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "confirm",
+  "acronym": "CONFIRM",
+  "title": "Terlipressin plus Albumin for Type 1 Hepatorenal Syndrome",
+  "year": 2021,
+  "citation": {
+    "text": "Wong F, Pappas SC, Curry MP, et al. Terlipressin plus albumin for the treatment of type 1 hepatorenal syndrome. N Engl J Med. 2021;384(9):818-828.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2008290",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Hepatology",
+    "subtopic": "Cirrhosis",
+    "tags": [
+      "terlipressin",
+      "hepatorenal syndrome",
+      "HRS-1",
+      "cirrhosis",
+      "albumin",
+      "vasoconstrictor",
+      "renal replacement therapy"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Liver"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Liver/CONFIRM"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, phase 3",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 300,
+    "evidence_level": "High-quality RCT",
+    "setting": "Multicentre, US and Canada.",
+    "follow_up": "Treatment up to 14 days; key renal endpoints assessed through day 14 and day 30; RRT, transplantation, and mortality tracked through day 90."
+  },
+  "pico": {
+    "population": "Adults with cirrhosis, ascites, and type 1 hepatorenal syndrome (serum creatinine ≥2.25 mg/dL with a trajectory consistent with doubling within 2 weeks), evaluated after diuretic withdrawal and an albumin challenge.",
+    "intervention": "Terlipressin 1 mg IV every 6 hours, with protocolised dose escalation to 2 mg every 6 hours at day 4 if serum creatinine had not decreased by ≥30% from baseline, for up to 14 days, plus concomitant IV albumin.",
+    "comparison": "Placebo IV every 6 hours with matching escalation rules, plus concomitant IV albumin.",
+    "outcome": "Verified reversal of HRS (composite of serum creatinine ≤1.5 mg/dL twice ≥2 h apart by day 14, no RRT for ≥10 days, and survival for ≥10 days)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Terlipressin",
+      "detail": "Terlipressin 1 mg IV every 6 hours, with protocolised dose escalation to 2 mg every 6 hours at day 4 if serum creatinine had not decreased by ≥30% from baseline, for up to 14 days, plus concomitant IV albumin.",
+      "n": 199
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo IV every 6 hours with matching escalation rules, plus concomitant IV albumin.",
+      "n": 101
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "Terlipressin plus albumin improved verified reversal of HRS-1 (32% vs 17%) but did not improve 90-day survival (51% vs 45%) and was associated with a higher rate of respiratory failure (14% vs 5%).",
+    "bottom_line": "Terlipressin plus albumin is an effective pharmacotherapy for reversing HRS-1 and reducing the need for RRT in carefully selected patients with advanced cirrhosis, but it does not improve survival and carries a risk of respiratory failure.",
+    "applies_to": "Hospitalised patients with severe HRS-1 (high creatinine, rapid progression) in settings with access to close respiratory monitoring and transplant/RRT.",
+    "does_not_mean": [
+      "Terlipressin should be used in all patients with HRS-AKI or that renal recovery guarantees a survival benefit."
+    ],
+    "caveats": [
+      "Meticulous patient selection is required, avoiding those with poor baseline respiratory reserve or uncontrolled fluid overload.",
+      "Close monitoring for respiratory decompensation is mandatory during therapy.",
+      "The optimal albumin dosing and fluid management strategy to mitigate pulmonary complications remains undefined."
+    ],
+    "takeaway": "Terlipressin improves renal outcomes in severe HRS-1 but does not improve survival and causes respiratory failure; use it only in carefully selected patients with close monitoring.",
+    "authors_conclusion": "Terlipressin was more effective than placebo in improving renal function in patients with cirrhosis and HRS-1 but was associated with serious adverse events, including respiratory failure."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: Verified reversal of HRS",
+      "role": "primary",
+      "a": {
+        "events": 63,
+        "total": 199,
+        "text": "63/199 (32%)",
+        "pct": 31.7
+      },
+      "b": {
+        "events": 17,
+        "total": 101,
+        "text": "17/101 (17%)",
+        "pct": 16.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.006",
+        "text": ""
+      },
+      "note": "Composite included serum creatinine ≤1.5 mg/dL twice (≥2 h apart) by day 14, no RRT for ≥10 days, and survival for ≥10 days.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.881,
+        "ci": [
+          1.165,
+          3.037
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Secondary: HRS reversal",
+      "role": "secondary",
+      "a": {
+        "events": 77,
+        "total": 199,
+        "text": "77/199 (39%)",
+        "pct": 38.7
+      },
+      "b": {
+        "events": 18,
+        "total": 101,
+        "text": "18/101 (18%)",
+        "pct": 17.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Renal endpoint without the full verification components.",
+      "plot": {
+        "measure": "RR",
+        "value": 2.171,
+        "ci": [
+          1.379,
+          3.418
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Secondary: HRS reversal with no RRT through day 30",
+      "role": "secondary",
+      "a": {
+        "events": 69,
+        "total": 199,
+        "text": "69/199 (35%)",
+        "pct": 34.7
+      },
+      "b": {
+        "events": 18,
+        "total": 101,
+        "text": "18/101 (18%)",
+        "pct": 17.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.001",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.946,
+        "ci": [
+          1.228,
+          3.082
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Secondary: Received RRT by day 90",
+      "role": "secondary",
+      "a": {
+        "events": 58,
+        "total": 199,
+        "text": "58/199 (29%)",
+        "pct": 29.1
+      },
+      "b": {
+        "events": 39,
+        "total": 101,
+        "text": "39/101 (39%)",
+        "pct": 38.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Table 3 (time-point proportions reported; no P value provided).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.755,
+        "ci": [
+          0.544,
+          1.048
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Secondary: Died by day 90",
+      "role": "secondary",
+      "a": {
+        "events": 101,
+        "total": 199,
+        "text": "101/199 (51%)",
+        "pct": 50.8
+      },
+      "b": {
+        "events": 45,
+        "total": 101,
+        "text": "45/101 (45%)",
+        "pct": 44.6
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 6.0,
+        "ci": [
+          -6.0,
+          18.0
+        ],
+        "p": "",
+        "text": "Difference 6 percentage points −6 to 18"
+      },
+      "note": "No survival advantage despite higher HRS reversal.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.139,
+        "ci": [
+          0.881,
+          1.473
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Adverse event: Respiratory failure",
+      "role": "safety",
+      "a": {
+        "events": 28,
+        "total": 200,
+        "text": "28/200 (14%)",
+        "pct": 14.0
+      },
+      "b": {
+        "events": 5,
+        "total": 99,
+        "text": "5/99 (5%)",
+        "pct": 5.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Safety population denominators.",
+      "plot": {
+        "measure": "RR",
+        "value": 2.772,
+        "ci": [
+          1.104,
+          6.96
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Adverse events leading to death (respiratory disorders) by day 90",
+      "role": "safety",
+      "a": {
+        "events": 22,
+        "total": 199,
+        "text": "22/199 (11%)",
+        "pct": 11.1
+      },
+      "b": {
+        "events": 2,
+        "total": 101,
+        "text": "2/101 (2%)",
+        "pct": 2.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Likely contributor to the numerical mortality difference; also highlighted in the Supplementary Appendix.",
+      "plot": {
+        "measure": "RR",
+        "value": 5.583,
+        "ci": [
+          1.339,
+          23.274
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "CONFIRM is a high-quality RCT demonstrating renal efficacy for terlipressin in severe HRS-1, but its clinical value is significantly constrained by a lack of survival benefit and a clear respiratory toxicity signal, making patient selection paramount.",
+    "internal_validity": "Overall, internal validity appears moderate-to-strong, supported by double-blinding, objective endpoint definitions, and prespecified statistical methods, but tempered by composite endpoint complexity, imputation, and a clinically important harm signal that could influence adherence and co-interventions.",
+    "external_validity": "Findings are most generalisable to hospitalised patients with advanced cirrhosis meeting severe HRS-1 criteria in high-resource settings; generalisability is more limited for earlier HRS-AKI, septic/shocked ICU patients, and settings where close respiratory monitoring or transplant access is reduced.",
+    "strengths": [
+      "Randomised, double-blind, placebo-controlled design with protocolised dosing and escalation.",
+      "Multicentre North American conduct and a predefined clinically anchored primary endpoint (renal recovery plus short-term survival without RRT).",
+      "Clear signal for improved renal endpoints (verified reversal and HRS reversal) with consistent direction across related measures."
+    ],
+    "limitations": [
+      "No improvement in 90-day mortality (51% vs 45%) despite higher reversal rates, challenging assumptions that renal reversal translates into survival benefit.",
+      "Clinically important respiratory harm signal (respiratory failure 14% vs 5%; respiratory-disorder deaths 11% vs 2%), raising patient-selection and monitoring concerns.",
+      "Use of a severe HRS-1 definition (high creatinine threshold and rapid progression) limits applicability to earlier HRS-AKI presentations.",
+      "Placebo comparator does not resolve comparative effectiveness versus norepinephrine-based ICU strategies."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "What is the optimal patient selection strategy to maximise renal benefit while minimising respiratory harm?",
+      "What is the comparative effectiveness of terlipressin versus norepinephrine-based vasoconstrictor strategies in the ICU?",
+      "Does a continuous infusion of terlipressin offer a better safety profile than bolus dosing?",
+      "What is the role of terlipressin in earlier stages of HRS-AKI?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=300",
+      "Verified HRS reversal: 32% vs 17% (P=0.006)",
+      "90-day mortality: 51% vs 45% (difference 6%, 95% CI −6 to 18)",
+      "Respiratory failure: 14% vs 5%"
+    ],
+    "takeaway": "Terlipressin improves renal outcomes in severe HRS-1 but does not improve survival and causes respiratory failure; use it only in carefully selected patients with close monitoring."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Type 1 hepatorenal syndrome (HRS-1) represents rapidly progressive renal dysfunction in advanced cirrhosis, with very high short-term mortality and limited disease-modifying options beyond liver transplantation. Vasoconstrictor therapy combined with albumin had longstanding biological plausibility (splanchnic vasodilatation, reduced effective arterial volume) and was used in many settings.\n\n**Gap.** Robust confirmatory evidence with a clinically meaningful endpoint and contemporary trial conduct was needed. Earlier studies and varied endpoints (biochemistry-only reversal vs harder outcomes) left uncertainty about the balance between renal benefit, transplant bridging, and clinically important harms (particularly respiratory complications) in an advanced, fragile population.\n\n**Hypothesis.** In adults with cirrhosis, ascites, and HRS-1, terlipressin (added to albumin) increases the rate of verified reversal of HRS compared with placebo (with albumin), without unacceptable harm."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Phase 3, randomised, multicentre, double-blind, placebo-controlled trial (sites in the United States and Canada).\n\n**Setting:** Multicentre, US and Canada.\n\n**Inclusion**\n- Adults with cirrhosis and ascites with HRS-1 (serum creatinine ≥2.25 mg/dL with a trajectory consistent with doubling within 2 weeks), evaluated after diuretic withdrawal and an albumin challenge.\n\n**Exclusion**\n- Severe intrinsic renal disease\n- Serum creatinine >7 mg/dL\n- Shock\n- Sepsis/uncontrolled infection or inadequate antibiotic duration\n- Recent large-volume paracentesis ≥4 L within 2 days\n\n**Intervention:** Terlipressin 1 mg IV every 6 hours. Protocolised dose escalation to 2 mg every 6 hours at day 4 if serum creatinine had not decreased by ≥30% from baseline; treatment for up to 14 days or until HRS reversal or discontinuation criteria were met. Concomitant IV albumin was recommended/used as standard care (in 165/199 [83%] in the terlipressin group; mean total dose 199.4 ± 146.8 g over median 5.0 days).\n\n**Comparison:** Placebo IV every 6 hours with matching escalation rules to preserve blinding. Concomitant IV albumin used in 92/101 (91%); mean total dose 239.5 ± 183.6 g over median 5.5 days. RRT and other supportive care delivered per local practice.\n\n**Blinding:** Double-blind (participants, clinicians, and investigators); matching placebo with protocolised titration to maintain concealment.\n\n**Sample size & power:** Power targeted detection of an increase in verified HRS reversal from 13.28% (placebo) to 28.36% (terlipressin) with 90% power at a two-sided 5% significance level; planned total sample size 300 with interim monitoring (O’Brien–Fleming-type boundaries per protocol).\n\n**Primary outcome:** Verified reversal of HRS (composite of serum creatinine ≤1.5 mg/dL twice ≥2 h apart by day 14, no RRT for ≥10 days, and survival for ≥10 days).\n\n**Secondary outcomes**\n- HRS reversal (renal endpoint without the full verification components)\n- HRS reversal with no RRT through day 30\n- Received RRT by day 90\n- Died by day 90\n\n**Follow-up:** Treatment up to 14 days; key renal endpoints assessed through day 14 and day 30; RRT, transplantation, and mortality tracked through day 90."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Verified reversal of HRS was higher with terlipressin (32% vs 17%, P=0.006).\n- Terlipressin reduced the need for RRT by day 90 (29% vs 39%).\n- There was no improvement in 90-day survival (51% vs 45%; difference 6 percentage points, 95% CI −6 to 18).\n- Respiratory failure was more common with terlipressin (14% vs 5%), including deaths from respiratory disorders (11% vs 2%)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Respiratory failure occurred in 28/200 (14%) in the terlipressin group vs 5/99 (5%) in the placebo group.\n- Deaths attributed to respiratory disorders by day 90 occurred in 22/199 (11%) in the terlipressin group vs 2/101 (2%) in the placebo group."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with stratification and matching placebo supported allocation concealment and reduced selection bias.\n- **Blinding / performance bias:** Double-blinding with objective renal laboratory criteria for primary endpoint reduced detection bias; however, clinically overt adverse events (e.g., ischaemia, respiratory decompensation) could plausibly threaten blinding at bedside.\n- **Attrition / ITT vs per-protocol:** Intention-to-treat efficacy denominators were 199 vs 101 (total 300); safety denominators differed slightly (200 vs 99) because of treatment exposure/misdosing.\n- **Protocol adherence / crossover:** Albumin was administered in 165/199 (83%) vs 92/101 (91%), with mean total albumin exposure 199.4 ± 146.8 g (median 5.0 days) vs 239.5 ± 183.6 g (median 5.5 days). Terlipressin exposure was protocolised (1 mg IV q6h with escalation to 2 mg q6h at day 4 if creatinine response was inadequate), while placebo mimicked identical escalation rules.\n- **Baseline balance:** Groups were broadly comparable in key severity markers (serum creatinine 3.5 ± 1.0 vs 3.5 ± 1.1 mg/dL; MELD 32.7 ± 6.6 vs 33.1 ± 6.2; mean arterial pressure 78.7 ± 12.1 vs 77.5 ± 9.4; SIRS 42% vs 48%).\n\n**Verdict:** Overall, internal validity appears moderate-to-strong, supported by double-blinding, objective endpoint definitions, and prespecified statistical methods, but tempered by composite endpoint complexity, imputation, and a clinically important harm signal that could influence adherence and co-interventions."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Participants had very advanced liver disease (mean MELD ~33; Child–Pugh ~10) and severe renal dysfunction (baseline creatinine ~3.5 mg/dL), aligning with sick inpatient populations but representing a late-stage phenotype of HRS compared with modern earlier HRS-AKI definitions. Exclusion of shock and uncontrolled infection limits direct translation to mixed ICU populations where sepsis, vasopressors, and multi-organ failure are common.\n- **Applicability / setting:** Conducted in US/Canadian centres with access to transplantation and RRT; applicability may be limited where these resources are constrained. Placebo-controlled design informs efficacy versus supportive care, but does not directly answer comparative effectiveness against ICU norepinephrine-based strategies used in many critical care environments.\n\n**Verdict:** Findings are most generalisable to hospitalised patients with advanced cirrhosis meeting severe HRS-1 criteria in high-resource settings; generalisability is more limited for earlier HRS-AKI, septic/shocked ICU patients, and settings where close respiratory monitoring or transplant access is reduced."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised, double-blind, placebo-controlled design with protocolised dosing and escalation.\n- Multicentre North American conduct and a predefined clinically anchored primary endpoint (renal recovery plus short-term survival without RRT).\n- Clear signal for improved renal endpoints (verified reversal and HRS reversal) with consistent direction across related measures.\n\n**Limitations**\n- No improvement in 90-day mortality (51% vs 45%) despite higher reversal rates, challenging assumptions that renal reversal translates into survival benefit.\n- Clinically important respiratory harm signal (respiratory failure 14% vs 5%; respiratory-disorder deaths 11% vs 2%), raising patient-selection and monitoring concerns.\n- Use of a severe HRS-1 definition (high creatinine threshold and rapid progression) limits applicability to earlier HRS-AKI presentations.\n- Placebo comparator does not resolve comparative effectiveness versus norepinephrine-based ICU strategies."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Terlipressin was more effective than placebo in improving renal function in patients with cirrhosis and HRS-1 but was associated with serious adverse events, including respiratory failure."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Benefit–harm tension (renal recovery vs respiratory toxicity):** The accompanying editorial emphasised that terlipressin’s renal benefits must be interpreted alongside a meaningful respiratory harm signal, raising questions about patient selection, albumin/volume management, and how to operationalise safety monitoring in real-world practice.\n- **Reversal without survival debate:** Correspondence highlighted that improved renal endpoints did not translate into increased 90-day survival or transplantation rates, and pressed for clarity on co-interventions (including albumin strategy and beta-blocker exposure) that might modify both benefit and harm; the investigators’ reply contextualised the endpoint choice and reiterated the complexity of mortality drivers in advanced cirrhosis.\n- **Post-CONFIRM synthesis:** Subsequent meta-analytic work continues to support improved HRS reversal with vasoconstrictors, but survival effects remain inconsistent and safety (particularly respiratory complications) is emphasised as a key determinant of net clinical value.\n- **Guideline incorporation:** Major post-2021 guidance and consensus documents addressing decompensated cirrhosis/HRS-AKI incorporate vasoconstrictor-plus-albumin approaches and explicitly acknowledge the need to balance renal efficacy with adverse-event risk, reflecting the CONFIRM-era evidence base.\n- **Risk stratification for pulmonary complications:** Emerging observational work has explored pulmonary congestion/respiratory reserve as prognostic modifiers in HRS-AKI, aligning mechanistically with the respiratory adverse-event concerns raised by CONFIRM."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal patient selection strategy to maximise renal benefit while minimising respiratory harm?\n- What is the comparative effectiveness of terlipressin versus norepinephrine-based vasoconstrictor strategies in the ICU?\n- Does a continuous infusion of terlipressin offer a better safety profile than bolus dosing?\n- What is the role of terlipressin in earlier stages of HRS-AKI?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

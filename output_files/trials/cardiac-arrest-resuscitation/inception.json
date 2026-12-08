@@ -1,0 +1,413 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "inception",
+  "acronym": "INCEPTION",
+  "title": "Early Extracorporeal CPR for Refractory Out-of-Hospital Cardiac Arrest",
+  "year": 2023,
+  "citation": {
+    "text": "Suverein MM, Delnoij TSR, Lorusso R, et al. Early extracorporeal CPR for refractory out-of-hospital cardiac arrest. N Engl J Med. 2023;388(4):299-309",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2204511",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Extracorporeal Organ Support",
+    "tags": [
+      "ECPR",
+      "out-of-hospital cardiac arrest",
+      "extracorporeal membrane oxygenation",
+      "cardiopulmonary resuscitation",
+      "refractory ventricular fibrillation"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/INCEPTION"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicentre, pragmatic, randomized, open-label trial",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 134,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "Prehospital EMS networks and 10 ECPR-capable hospitals in the Netherlands.",
+    "follow_up": "30 days (primary), 3 months, and 6 months."
+  },
+  "pico": {
+    "population": "Adults aged 18–70 years with witnessed refractory out-of-hospital cardiac arrest, initial shockable rhythm (VF/VT), bystander CPR, and no ROSC within 15 minutes.",
+    "intervention": "Early ECPR strategy: prehospital activation of ECPR team during ongoing CPR, intra-arrest transport, and VA-ECLS cannulation on ED arrival.",
+    "comparison": "Conventional CPR strategy: continued guideline-based ALS without planned extracorporeal life support.",
+    "outcome": "30-day survival with favourable neurological outcome (Cerebral Performance Category 1–2)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early ECPR",
+      "detail": "Early ECPR strategy: prehospital activation of ECPR team during ongoing CPR, intra-arrest transport, and VA-ECLS cannulation on ED arrival.",
+      "n": 70
+    },
+    {
+      "id": "b",
+      "label": "Conventional CPR",
+      "detail": "Conventional CPR strategy: continued guideline-based ALS without planned extracorporeal life support.",
+      "n": 62
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults with witnessed refractory shockable out-of-hospital cardiac arrest, an early ECPR strategy did not significantly improve 30-day favourable neurological survival compared with conventional CPR.",
+    "bottom_line": "Early ECPR should not be implemented as a universal rescue strategy for refractory OHCA unless supported by strict candidate selection and optimized regional systems achieving rapid time-to-flow.",
+    "applies_to": "Adults aged 18–70 with witnessed refractory VF/VT OHCA receiving bystander CPR within organized ECPR networks.",
+    "does_not_mean": [
+      "ECPR is universally ineffective; the wide CI (OR 0.5–3.5) does not rule out clinically meaningful benefit in highly selected patients or faster systems."
+    ],
+    "caveats": [
+      "Requires system capability to achieve median arrest-to-flow times ≤74 minutes.",
+      "Complications are frequent: major bleeding (16%) and limb ischemia (6%) require active monitoring.",
+      "Dramatically increases ICU resource burden (81% vs 36% ICU admission)."
+    ],
+    "takeaway": "In a regional network, an early ECPR strategy did not significantly improve 30-day favourable neurological survival for refractory shockable OHCA.",
+    "authors_conclusion": "Among patients with refractory out-of-hospital cardiac arrest, an early ECPR strategy did not significantly improve survival with a favourable neurological outcome at 30 days compared with conventional CPR."
+  },
+  "outcomes": [
+    {
+      "name": "30-day survival with CPC 1–2",
+      "role": "primary",
+      "a": {
+        "events": 14,
+        "total": 70,
+        "text": "14/70 (20%)",
+        "pct": 20.0
+      },
+      "b": {
+        "events": 10,
+        "total": 62,
+        "text": "10/62 (16%)",
+        "pct": 16.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.4,
+        "ci": [
+          0.5,
+          3.5
+        ],
+        "p": "0.52",
+        "text": "OR 1.4 0.5–3.5"
+      },
+      "note": "Model-based Risk Ratio 1.05 (95% CI 0.97–1.13)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.24,
+        "ci": [
+          0.594,
+          2.589
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "3-month survival with CPC 1–2",
+      "role": "secondary",
+      "a": {
+        "events": 13,
+        "total": 70,
+        "text": "13/70 (19%)",
+        "pct": 18.6
+      },
+      "b": {
+        "events": 9,
+        "total": 62,
+        "text": "9/62 (15%)",
+        "pct": 14.5
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.5,
+        "ci": [
+          0.6,
+          3.8
+        ],
+        "p": "None",
+        "text": "OR 1.5 0.6–3.8"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.279,
+        "ci": [
+          0.588,
+          2.786
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "6-month survival with CPC 1–2",
+      "role": "secondary",
+      "a": {
+        "events": 13,
+        "total": 70,
+        "text": "13/70 (19%)",
+        "pct": 18.6
+      },
+      "b": {
+        "events": 10,
+        "total": 62,
+        "text": "10/62 (16%)",
+        "pct": 16.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.3,
+        "ci": [
+          0.5,
+          3.3
+        ],
+        "p": "None",
+        "text": "OR 1.3 0.5–3.3"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.151,
+        "ci": [
+          0.544,
+          2.438
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital discharge",
+      "role": "secondary",
+      "a": {
+        "events": 14,
+        "total": 70,
+        "text": "14/70 (20%)",
+        "pct": 20.0
+      },
+      "b": {
+        "events": 13,
+        "total": 64,
+        "text": "13/64 (20%)",
+        "pct": 20.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.0,
+        "ci": [
+          0.4,
+          2.4
+        ],
+        "p": "None",
+        "text": "OR 1.0 0.4–2.4"
+      },
+      "note": "In-hospital endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 0.985,
+        "ci": [
+          0.502,
+          1.933
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Admitted to ICU",
+      "role": "secondary",
+      "a": {
+        "events": 57,
+        "total": 70,
+        "text": "57/70 (81%)",
+        "pct": 81.4
+      },
+      "b": {
+        "events": 23,
+        "total": 64,
+        "text": "23/64 (36%)",
+        "pct": 35.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.1,
+        "ci": [
+          0.1,
+          0.3
+        ],
+        "p": "None",
+        "text": "OR 0.1 0.1–0.3"
+      },
+      "note": "Reflects pathway separation",
+      "plot": {
+        "measure": "RR",
+        "value": 2.266,
+        "ci": [
+          1.604,
+          3.202
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Percutaneous Coronary Intervention (PCI)",
+      "role": "secondary",
+      "a": {
+        "events": 34,
+        "total": 70,
+        "text": "34/70 (49%)",
+        "pct": 48.6
+      },
+      "b": {
+        "events": 14,
+        "total": 64,
+        "text": "14/64 (22%)",
+        "pct": 21.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "None",
+        "text": "None None None"
+      },
+      "note": "Coronary intervention rate",
+      "plot": {
+        "measure": "RR",
+        "value": 2.22,
+        "ci": [
+          1.317,
+          3.742
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "INCEPTION is a pragmatic multicentre RCT demonstrating that an early ECPR strategy within a regional EMS network did not significantly improve 30-day CPC 1–2 survival, though findings are limited by low power and protocol non-adherence.",
+    "internal_validity": "Internal validity is moderate, limited by post-randomisation exclusions and unblinded post-arrest care, but supported by concealed prehospital allocation and blinded primary endpoint adjudication.",
+    "external_validity": "External validity is limited to highly organized regional networks treating strictly selected young-to-middle-aged patients with witnessed shockable refractory OHCA.",
+    "strengths": [
+      "Pragmatic, multicentre RCT embedded in a mature national prehospital EMS and hospital network.",
+      "Blinded neurological assessment for the primary clinical outcome (30-day CPC 1–2).",
+      "Prehospital concealed randomisation preventing differential early prehospital resuscitation.",
+      "Granular reporting of time intervals, including transport, cannulation, and ECLS flow start."
+    ],
+    "limitations": [
+      "Modified ITT design with post-randomisation exclusions (26/160; 16%) after hospital arrival.",
+      "Incomplete intervention delivery: 26% of ECPR group were not cannulated (mostly due to pre-initiation ROSC).",
+      "Wide 95% confidence intervals (OR 0.5–3.5) due to small sample size, leaving potential benefit or harm uncertain.",
+      "Unblinded downstream post-cardiac arrest care without standardized neuroprognostication guidelines."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Resuscitation Guidelines",
+        "relation": "Guideline updates maintain conditional/selective recommendations for ECPR in refractory cardiac arrest within experienced, protocolised systems."
+      }
+    ],
+    "unresolved": [
+      "What is the maximum arrest-to-ECLS-flow time limit beyond which ECPR confers no benefit?",
+      "Does ECPR improve survival in specific subgroups like acute coronary occlusion or ultra-short transport times?",
+      "How do standardized protocols for withdrawal of life-sustaining therapy impact ECPR trial results?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=134 analyzed (70 ECPR vs 64 conventional)",
+      "30-day CPC 1–2: 20% vs 16% (OR 1.4, 95% CI 0.5–3.5, P=0.52)",
+      "Median arrest-to-ECLS flow: 74 minutes (IQR 63–87)",
+      "Major bleeding 16% vs 3%; Limb ischaemia 6% vs 0%"
+    ],
+    "takeaway": "In a regional network, an early ECPR strategy did not significantly improve 30-day favourable neurological survival for refractory shockable OHCA."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Refractory out-of-hospital cardiac arrest (OHCA) with an initial shockable rhythm carries very high mortality once conventional ALS is prolonged. Extracorporeal CPR (ECPR) provides immediate circulatory support to allow time for definitive therapy.\n\n**Gap.** Pre-trial evidence was largely observational, heterogeneous, and limited in sample size, leaving uncertainty about ECPR effectiveness within real-world regional EMS systems.\n\n**Hypothesis.** An early ECPR strategy improves 30-day survival with favourable neurological outcome compared with continued conventional CPR in witnessed refractory shockable OHCA."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, open-label RCT in the Netherlands; prehospital randomisation during intra-arrest transport (1:1 allocation using variable permuted blocks of 2, 4, 6, stratified by ECPR centre).\n\n**Setting:** Prehospital EMS networks and 10 ECPR-capable hospitals in the Netherlands.\n\n**Inclusion**\n- Age 18–70 years\n- Witnessed OHCA\n- Initial rhythm VF/VT or AED shock delivered\n- Bystander basic life support delivered\n- No sustained ROSC within 15 minutes of conventional CPR\n\n**Exclusion**\n- Sustained ROSC within 15 minutes with sustained haemodynamic recovery\n- Terminal heart failure (NYHA III–IV)\n- Severe pulmonary disease (COPD GOLD III–IV)\n- Disseminated malignancy\n- Suspected or obvious pregnancy\n- Bilateral femoral bypass surgery\n- Known contraindication to ECPR or pre-arrest CPC 3–4\n- Known advance directive refusing life support\n- Multitrauma with Injury Severity Score >15\n- Expected time-to-start cannulation >60 minutes from cardiac arrest onset\n\n**Intervention:** Activation of ECPR team during ongoing CPR and intra-arrest transport; VA-ECLS cannulation performed on ED arrival if arrest persisted, followed by downstream coronary angiography/PCI and post-arrest care.\n\n**Comparison:** Continued conventional guideline-based ALS without planned ECLS initiation; hospital resuscitation and post-arrest care at clinician discretion.\n\n**Blinding:** Open-label allocation; prehospital EMS teams were kept unaware of assignment during early care; primary outcome assessed by independent neurologist blinded to allocation.\n\n**Sample size & power:** Initially 110 patients planned (80% power, two-sided alpha 0.05 to detect CPC 1–2 increase from 8% to 30%). Adaptive recalculation expanded sample to 134 patients (160 randomised; 26 excluded post-arrival).\n\n**Primary outcome:** Survival with favourable neurological outcome (CPC 1–2) at 30 days.\n\n**Secondary outcomes**\n- Survival with favourable neurological outcome (CPC 1–2) at 3 months\n- Survival with favourable neurological outcome (CPC 1–2) at 6 months\n- Survival to hospital discharge\n- ICU admission rate\n\n**Follow-up:** 30 days (primary), 3 months, and 6 months."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 30-day favourable neurological survival was 20% (14/70) with ECPR vs 16% (10/62) with conventional CPR (OR 1.4, 95% CI 0.5–3.5, P=0.52).\n- Large delivery separation was achieved: ECPR initiated in 74% vs 5%, and ICU admission rate was 81% vs 36%.\n- Median time from arrest to ECLS flow among treated patients was 74 minutes (IQR 63–87).\n- ECPR caused major bleeding in 16% vs 3% and lower limb ischaemia in 6% vs 0%."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Time from arrest to EMS transport start | 21 ± 9 min | 25 ± 9 min | Mean diff | -4.1 min | -7.2 to -0.9 | None |\n| Time from arrest to ED arrival | 36 ± 12 min | 38 ± 11 min | Mean diff | -2.1 min | -6.0 to 1.7 | None |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Major bleeding (serious adverse event): 11/70 (16%) in ECPR strategy vs 2/64 (3%) in conventional CPR strategy.\n- Lower limb ischaemia (serious adverse event): 4/70 (6%) in ECPR strategy vs 0/64 (0%) in conventional CPR strategy."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** 1:1 allocation using smartphone app with variable permuted blocks (2, 4, 6) stratified by ECPR centre; prehospital assignment while teams mobilised.\n- **Blinding / performance bias:** Open-label design once ECPR team mobilised. Prehospital EMS teams were kept unaware of assignment; primary 30-day CPC outcome was evaluated by an independent blinded neurologist.\n- **Attrition / ITT vs per-protocol:** 160 randomised; 26 excluded post-arrival (eligibility criteria not met on ED evaluation). Primary analysis on 132–134 patients (70 ECPR, 62–64 conventional; 1 missing assessment, 1 withdrawn in conventional arm).\n- **Protocol adherence / crossover:** ECPR initiated in 52/70 (74%) in ECPR arm (13 had ROSC [19%], 3 logistic failure [4%]). Crossover to ECPR occurred in 3/64 (5%) in conventional arm.\n- **Baseline balance:** Well balanced: age 54±12 vs 57±10 years; male 90% vs 89%; witnessed arrest 97% vs 98%; CPR started ≤5 min 99% vs 95%; acute MI etiology 73% vs 81%.\n\n**Verdict:** Internal validity is moderate, limited by post-randomisation exclusions and unblinded post-arrest care, but supported by concealed prehospital allocation and blinded primary endpoint adjudication."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Highly selected candidate cohort (aged 18–70, witnessed shockable rhythm, bystander CPR, refractory after 15 min). Excludes unwitnessed arrests, non-shockable rhythms, and older patients.\n- **Applicability / setting:** Applies to mature prehospital regional health systems with intra-arrest transport capability, rapid time-to-flow (median 74 min achieved), and immediate access to ECPR and PCI.\n\n**Verdict:** External validity is limited to highly organized regional networks treating strictly selected young-to-middle-aged patients with witnessed shockable refractory OHCA."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic, multicentre RCT embedded in a mature national prehospital EMS and hospital network.\n- Blinded neurological assessment for the primary clinical outcome (30-day CPC 1–2).\n- Prehospital concealed randomisation preventing differential early prehospital resuscitation.\n- Granular reporting of time intervals, including transport, cannulation, and ECLS flow start.\n\n**Limitations**\n- Modified ITT design with post-randomisation exclusions (26/160; 16%) after hospital arrival.\n- Incomplete intervention delivery: 26% of ECPR group were not cannulated (mostly due to pre-initiation ROSC).\n- Wide 95% confidence intervals (OR 0.5–3.5) due to small sample size, leaving potential benefit or harm uncertain.\n- Unblinded downstream post-cardiac arrest care without standardized neuroprognostication guidelines."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among patients with refractory out-of-hospital cardiac arrest, an early ECPR strategy did not significantly improve survival with a favourable neurological outcome at 30 days compared with conventional CPR."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Modified ITT and Post-Randomisation Exclusions:** 26 of 160 patients were excluded after hospital arrival because eligibility criteria were not met, introducing potential bias in modified ITT analysis.\n- **Time-to-Flow and Non-Cannulation:** 26% assigned to ECPR did not receive ECLS (19% due to ROSC), diluting intervention efficacy; overall median arrest-to-flow of 74 minutes may be beyond the optimal neurological rescue window.\n- **Post-Arrest Care and Neuroprognostication:** Non-standardized neuroprognostication and withdrawal of life-sustaining treatment decisions in open-label post-arrest ICUs can directly alter 30-day CPC outcomes.\n- **Resource Allocation and Organ Donation:** ECPR doubled ICU admissions (81% vs 36%) without increasing 30-day CPC 1–2 survival, raising economic and societal considerations including organ donation opportunities."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the maximum arrest-to-ECLS-flow time limit beyond which ECPR confers no benefit?\n- Does ECPR improve survival in specific subgroups like acute coronary occlusion or ultra-short transport times?\n- How do standardized protocols for withdrawal of life-sustaining therapy impact ECPR trial results?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

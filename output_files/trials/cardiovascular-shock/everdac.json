@@ -1,0 +1,562 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "everdac",
+  "acronym": "EVERDAC",
+  "title": "Deferring Arterial Catheterization in Critically Ill Patients with Shock",
+  "year": 2025,
+  "citation": {
+    "text": "Muller G, Contou D, Ehrmann S, Martin M, Andreu P, Kamel T, et al.; EVERDAC Trial Group. Deferring arterial catheterization in shock. N Engl J Med. 2025;393:1875-1888.",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2502136",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Hemodynamic Monitoring",
+    "tags": [
+      "arterial catheter",
+      "non-invasive blood pressure",
+      "shock",
+      "vasopressors",
+      "de-implementation",
+      "hemodynamic monitoring",
+      "ICU"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/EVERDAC"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, pragmatic, non-inferiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic",
+      "non-inferiority"
+    ],
+    "n": 1010,
+    "evidence_level": "High-quality RCT",
+    "setting": "22 ICUs in France.",
+    "follow_up": "Primary endpoint at day 28; follow-up extended to day 90."
+  },
+  "pico": {
+    "population": "Adults admitted to ICU with shock requiring vasopressors (norepinephrine or epinephrine) and at least one sign of hypoperfusion, expected vasopressor duration ≥6 hours.",
+    "intervention": "Noninvasive strategy: oscillometric brachial cuff NIBP monitoring, with removal of existing arterial catheters within 1 hour, and rescue arterial catheterization only if prespecified safety criteria met; arterial punctures discouraged, venous sampling alternatives encouraged.",
+    "comparison": "Invasive strategy: routine early insertion of an arterial catheter (radial or femoral) for continuous invasive ABP monitoring, attempted within 4 hours of randomization.",
+    "outcome": "All-cause mortality at 28 days (non-inferiority margin 5 percentage points)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Noninvasive BP",
+      "detail": "Noninvasive strategy: oscillometric brachial cuff NIBP monitoring, with removal of existing arterial catheters within 1 hour, and rescue arterial catheterization only if prespecified safety criteria met; arterial punctures discouraged, venous sampling alternatives encouraged.",
+      "n": 504
+    },
+    {
+      "id": "b",
+      "label": "Arterial catheter",
+      "detail": "Invasive strategy: routine early insertion of an arterial catheter (radial or femoral) for continuous invasive ABP monitoring, attempted within 4 hours of randomization.",
+      "n": 502
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In ICU patients with vasopressor-treated shock, a noninvasive-first monitoring strategy with rescue arterial catheterization was non-inferior to routine early arterial catheterization for 28-day mortality, while reducing catheter-related complications.",
+    "bottom_line": "For most ICU patients with vasopressor-treated shock, routine early arterial catheterization is not necessary to preserve survival when a structured noninvasive-first strategy with rescue criteria is used. This supports selective, patient-tailored arterial line use.",
+    "applies_to": "Adults with moderate vasopressor-dependent shock (norepinephrine ≤2.5 μg/kg/min) in high-resource ICUs, excluding those requiring ECMO or mandatory invasive monitoring.",
+    "does_not_mean": [
+      "That arterial catheters are never needed; rescue insertion remains essential for patients meeting safety criteria, and the strategy does not apply to profound shock or perioperative contexts."
+    ],
+    "caveats": [
+      "Requires reliable oscillometric NIBP monitoring and protocolized rescue triggers",
+      "May increase arterial puncture attempts and monitoring-related discomfort",
+      "Clinicians must be vigilant for monitoring failure and timely rescue insertion",
+      "Not validated in very high vasopressor doses or ECMO"
+    ],
+    "takeaway": "In vasopressor-treated shock, a noninvasive-first monitoring strategy with rescue arterial catheterization is non-inferior to routine early arterial catheterization for 28-day mortality, enabling selective arterial line use and reducing catheter-related complications.",
+    "authors_conclusion": "A noninvasive-first strategy with prespecified rescue arterial catheterisation can be implemented in ICU shock without increasing 28-day mortality, while materially reducing arterial catheter use and some catheter-related harms."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality at day 28",
+      "role": "primary",
+      "a": {
+        "events": 173,
+        "total": 504,
+        "text": "173/504 (34.3%)",
+        "pct": 34.3
+      },
+      "b": {
+        "events": 185,
+        "total": 502,
+        "text": "185/502 (36.9%)",
+        "pct": 36.9
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -3.2,
+        "ci": [
+          -8.9,
+          2.5
+        ],
+        "p": "0.006 (non-inferiority); 0.20 (superiority)",
+        "text": "Adjusted risk difference −3.2 −8.9 to 2.5"
+      },
+      "note": "Non-inferiority met (margin 5 percentage points).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.931,
+        "ci": [
+          0.789,
+          1.1
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause mortality at day 90",
+      "role": "secondary",
+      "a": {
+        "events": 215,
+        "total": 504,
+        "text": "215/504 (42.7%)",
+        "pct": 42.7
+      },
+      "b": {
+        "events": 221,
+        "total": 502,
+        "text": "221/502 (44.0%)",
+        "pct": 44.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.7,
+        "ci": [
+          -7.0,
+          3.5
+        ],
+        "p": "",
+        "text": "Adjusted risk difference −1.7 −7.0 to 3.5"
+      },
+      "note": "Time-to-event HR 1.0 (95% CI 0.8–1.2).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.969,
+        "ci": [
+          0.841,
+          1.116
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Vasopressor therapy by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 469,
+        "total": 504,
+        "text": "469/504 (93.1%)",
+        "pct": 93.1
+      },
+      "b": {
+        "events": 487,
+        "total": 502,
+        "text": "487/502 (97.0%)",
+        "pct": 97.0
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -4.0,
+        "ci": [
+          -6.6,
+          -1.3
+        ],
+        "p": "",
+        "text": "Difference −4.0 −6.6 to −1.3"
+      },
+      "note": "Lower proportion receiving vasopressors in noninvasive group.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.959,
+        "ci": [
+          0.932,
+          0.987
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Duration of vasopressor therapy (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 2.0 (IQR 1.0–5.0)"
+      },
+      "b": {
+        "text": "Median 3.0 (IQR 1.0–5.0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -1.0,
+        "ci": [
+          -1.0,
+          0.0
+        ],
+        "p": "",
+        "text": "Median difference (Hodges-Lehmann) −1.0 −1.0 to 0.0"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Mechanical ventilation-free days by day 28",
+      "role": "secondary",
+      "a": {
+        "text": "Median 20.0 (IQR 0.0–25.0)"
+      },
+      "b": {
+        "text": "Median 19.0 (IQR 0.0–25.0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 1.0,
+        "ci": [
+          -10.0,
+          2.0
+        ],
+        "p": "",
+        "text": "Median difference 1.0 −10.0 to 2.0"
+      },
+      "note": "Wide CI; no clear difference.",
+      "plot": null
+    },
+    {
+      "name": "Renal replacement therapy by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 105,
+        "total": 504,
+        "text": "105/504 (20.8%)",
+        "pct": 20.8
+      },
+      "b": {
+        "events": 105,
+        "total": 502,
+        "text": "105/502 (20.9%)",
+        "pct": 20.9
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.1,
+        "ci": [
+          -5.1,
+          5.0
+        ],
+        "p": "",
+        "text": "Difference −0.1 −5.1 to 5.0"
+      },
+      "note": "No signal of renal harm.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.996,
+        "ci": [
+          0.783,
+          1.267
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 6.0 (IQR 3.0–12.0)"
+      },
+      "b": {
+        "text": "Median 6.5 (IQR 3.0–13.0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -1.0,
+        "ci": [
+          -2.0,
+          1.0
+        ],
+        "p": "",
+        "text": "Median difference −1.0 −2.0 to 1.0"
+      },
+      "note": "Similar ICU utilisation.",
+      "plot": null
+    },
+    {
+      "name": "Arterial catheterisation at any time",
+      "role": "secondary",
+      "a": {
+        "events": 74,
+        "total": 504,
+        "text": "74/504 (14.7%)",
+        "pct": 14.7
+      },
+      "b": {
+        "events": 493,
+        "total": 502,
+        "text": "493/502 (98.2%)",
+        "pct": 98.2
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -83.5,
+        "ci": [
+          -88.2,
+          -78.8
+        ],
+        "p": "<0.001",
+        "text": "Difference −83.5 −88.2 to −78.8"
+      },
+      "note": "Median time to insertion: 22 h (IQR 6–141) vs 1 h (IQR 0–2).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.15,
+        "ci": [
+          0.121,
+          0.185
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Arterial catheter-related bloodstream infections (per 1000 ICU-days)",
+      "role": "safety",
+      "a": {
+        "text": "0.6"
+      },
+      "b": {
+        "text": "2.7"
+      },
+      "effect": {
+        "measure": "Incidence ratio",
+        "value": 0.18,
+        "ci": [
+          0.06,
+          0.54
+        ],
+        "p": "",
+        "text": "Incidence ratio 0.18 0.06 to 0.54"
+      },
+      "note": "Event rates low; absolute counts not reported.",
+      "plot": null
+    },
+    {
+      "name": "Attempts at arterial puncture (per 1000 ICU-days)",
+      "role": "secondary",
+      "a": {
+        "text": "742"
+      },
+      "b": {
+        "text": "269"
+      },
+      "effect": {
+        "measure": "Incidence ratio",
+        "value": 2.76,
+        "ci": [
+          2.41,
+          3.16
+        ],
+        "p": "",
+        "text": "Incidence ratio 2.76 2.41 to 3.16"
+      },
+      "note": "Noninvasive strategy increased puncture attempts.",
+      "plot": null
+    },
+    {
+      "name": "Haematoma/haemorrhage related to arterial catheter insertion",
+      "role": "safety",
+      "a": {
+        "events": 5,
+        "total": 504,
+        "text": "5/504 (1.0%)",
+        "pct": 1.0
+      },
+      "b": {
+        "events": 41,
+        "total": 502,
+        "text": "41/502 (8.2%)",
+        "pct": 8.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Insertion-related harm substantially lower with noninvasive strategy.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.121,
+        "ci": [
+          0.048,
+          0.305
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "≥1 day with pain/discomfort related to monitoring device",
+      "role": "secondary",
+      "a": {
+        "events": 66,
+        "total": 504,
+        "text": "66/504 (13.1%)",
+        "pct": 13.1
+      },
+      "b": {
+        "events": 45,
+        "total": 502,
+        "text": "45/502 (9.0%)",
+        "pct": 9.0
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 4.1,
+        "ci": [
+          0.3,
+          8.0
+        ],
+        "p": "0.05",
+        "text": "Difference 4.1 0.3 to 8.0"
+      },
+      "note": "Subjective outcome; potentially influenced by open-label design.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.461,
+        "ci": [
+          1.021,
+          2.09
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "EVERDAC is a well-conducted pragmatic non-inferiority trial demonstrating that a noninvasive-first monitoring strategy with rescue arterial catheterization does not increase 28-day mortality in vasopressor-treated shock, while reducing catheter-related complications. Internal validity is moderate to strong, with some limitations from open-label design and strategy crossover. External validity is good for typical ICU shock patients in high-resource settings but limited for the most severe shock phenotypes.",
+    "internal_validity": "Overall, internal validity appears moderate to strong given robust randomisation, objective primary outcome, and large separation in intervention exposure; limitations relate to open-label conduct, discretionary exclusions prior to randomisation, and strategy-based crossover intrinsic to the pragmatic intervention.",
+    "external_validity": "Generalisability is good for adults with moderate vasopressor-dependent shock in high-resource ICUs, but limited for extracorporeal support populations, perioperative contexts requiring mandatory invasive monitoring, and patients with profound catecholamine requirements.",
+    "strengths": [
+      "Large pragmatic multicentre randomised trial addressing a ubiquitous ICU intervention.",
+      "Clinically meaningful primary endpoint (28-day all-cause mortality) with objective ascertainment.",
+      "Appropriate non-inferiority framework with both intention-to-treat and per-protocol analyses.",
+      "Marked protocol separation in arterial catheter exposure (14.7% vs 98.2%) with detailed measurement of downstream testing behaviours.",
+      "Captured patient-centred harms (pain/discomfort) alongside procedural complications and infection outcomes."
+    ],
+    "limitations": [
+      "Open-label design introduces potential performance bias (testing frequency, transfusion/lab triggers, clinician thresholds for rescue insertion).",
+      "Non-inferiority margin (5 percentage points) may be considered large relative to observed mortality (~35%), affecting clinical tolerance for uncertainty.",
+      "Intervention is a strategy with rescue criteria rather than absolute avoidance; outcomes depend on timely recognition of monitoring failure and prompt arterial catheterisation when needed.",
+      "Most profound shock phenotypes were excluded or under-represented (e.g., very high vasopressor doses, extracorporeal support), limiting conclusions for these groups.",
+      "Local catheter infection was inconsistently recorded and non-catheter bloodstream infections were not captured, constraining full infection attribution."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Is the non-inferiority margin of 5 percentage points clinically acceptable given the high baseline mortality?",
+      "What is the safety and efficacy of the noninvasive strategy in patients with very high vasopressor requirements (>1.0 μg/kg/min) or on ECMO?",
+      "How can the increased arterial puncture attempts and discomfort be mitigated in practice?",
+      "What are the long-term outcomes beyond 90 days, and cost-effectiveness?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1010",
+      "28-day mortality: 34.3% vs 36.9% (adjusted risk difference −3.2 pp, non-inferiority P=0.006)",
+      "Arterial catheter use: 14.7% vs 98.2%",
+      "Haematoma/haemorrhage: 1.0% vs 8.2%",
+      "Catheter-related BSI: 0.6 vs 2.7 per 1000 ICU-days"
+    ],
+    "takeaway": "In vasopressor-treated shock, a noninvasive-first monitoring strategy with rescue arterial catheterization is non-inferior to routine early arterial catheterization for 28-day mortality, enabling selective arterial line use and reducing catheter-related complications."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Invasive arterial catheters are widely used in ICU shock for continuous ABP monitoring and blood sampling, but potential harms include bleeding, thrombosis, infection, and procedural burden. Oscillometric NIBP may be less reliable in low-perfusion states, but clinical consequences of measurement error vs invasive harms were uncertain.\n\n**Gap.** Robust randomized evidence on patient-centred outcomes (especially mortality) comparing routine invasive ABP monitoring to a noninvasive strategy was lacking.\n\n**Hypothesis.** A noninvasive-first strategy with rescue arterial catheterization would be non-inferior to routine early arterial catheterization for 28-day mortality in vasopressor-treated shock."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, open-label, pragmatic, randomized, parallel-group, non-inferiority trial; investigator-initiated; 22 ICUs in France; 1:1 allocation; stratified by centre, invasive mechanical ventilation status, and vasopressor dose category (<0.18 vs ≥0.18 μg/kg/min norepinephrine tartrate or epinephrine).\n\n**Setting:** 22 ICUs in France.\n\n**Inclusion**\n- Vasopressor infusion (norepinephrine tartrate or epinephrine) with at least one sign of hypoperfusion (e.g., lactate ≥2 mmol/L, poor skin perfusion, oliguria, altered mental status); expected vasopressor duration ≥6 hours; eligibility regardless of existing arterial catheter.\n\n**Exclusion**\n- Adults under legal guardianship; immediate/mandatory need for invasive ABP monitoring (e.g., ECMO); very high vasopressor dose (>2.5 μg/kg/min norepinephrine tartrate or epinephrine); inability to obtain NIBP measurements; situations where protocolized strategy could not be delivered safely.\n\n**Intervention:** Noninvasive strategy: oscillometric brachial cuff NIBP monitoring; removal of existing arterial catheter within 1 hour; rescue arterial catheterization allowed if predefined safety triggers (e.g., very high vasopressor dose, high-risk procedures, unreliable NIBP); arterial punctures discouraged, venous sampling alternatives encouraged; if arterial catheter inserted for high-risk surgery, removal after return to ICU unless ongoing criteria met.\n\n**Comparison:** Invasive strategy: routine early insertion of arterial catheter (radial or femoral) for continuous invasive ABP monitoring; attempted within 4 hours of randomization (median achieved 1 hour); removal when no longer useful.\n\n**Blinding:** Open-label (clinicians and patients not blinded); primary outcome (mortality) objective.\n\n**Sample size & power:** Planned 1010 patients to test non-inferiority with 5 percentage-point absolute margin, assuming 28-day mortality ~22.5–25%, 80% power, α=0.05.\n\n**Primary outcome:** All-cause mortality at day 28.\n\n**Secondary outcomes**\n- All-cause mortality at day 90\n- Vasopressor therapy by day 28\n- Duration of vasopressor therapy\n- Mechanical ventilation-free days by day 28\n- Renal replacement therapy by day 28\n- ICU length of stay\n- Arterial catheterization at any time\n- Arterial catheter-related bloodstream infections\n- Attempts at arterial puncture\n- Haematoma/haemorrhage related to arterial catheter insertion\n- ≥1 day with pain/discomfort related to monitoring device\n\n**Follow-up:** Primary endpoint at day 28; follow-up extended to day 90."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Noninvasive strategy was non-inferior for 28-day mortality (34.3% vs 36.9%; adjusted risk difference −3.2 percentage points; 95% CI −8.9 to 2.5; non-inferiority P=0.006).\n- Arterial catheter exposure was markedly reduced (14.7% vs 98.2%), with later insertion when needed (median 22 h vs 1 h).\n- Fewer insertion-related haematoma/haemorrhage (1.0% vs 8.2%) and lower catheter-related bloodstream infection rate (0.6 vs 2.7 per 1000 ICU-days), but more arterial puncture attempts (742 vs 269 per 1000 ICU-days) and more device-related discomfort (13.1% vs 9.0%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Very high vasopressor dose at randomization (>1.0 μg/kg/min norepinephrine tartrate or epinephrine) | 54.0% | 41.0% | Adjusted risk difference | 13.0 | −3.0 to 29.0 | 0.11 | Post hoc; numerical increase in mortality with noninvasive strategy, but CI includes zero. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Haematoma/haemorrhage related to arterial catheter insertion: 1.0% vs 8.2% (P<0.001).\n- Arterial catheter-related bloodstream infections: 0.6 vs 2.7 per 1000 ICU-days (incidence ratio 0.18, 95% CI 0.06–0.54).\n- ≥1 day with pain/discomfort related to monitoring device: 13.1% vs 9.0% (difference 4.1 pp, 95% CI 0.3–8.0, P=0.05).\n- No significant differences in renal replacement therapy, mechanical ventilation-free days, or ICU length of stay."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with allocation concealment; stratified by centre, invasive mechanical ventilation status, and vasopressor dose category.\n- **Blinding / performance bias:** Open-label design could influence thresholds for interventions, testing frequency, and clinician perceptions; primary outcome (mortality) is objective and less prone to detection bias.\n- **Attrition / ITT vs per-protocol:** 1010 randomised; 1006 included in ITT analysis (4 excluded due to legal guardianship/withdrawal of consent). Per-protocol sets defined (492/504 and 490/504).\n- **Protocol adherence / crossover:** Invasive strategy achieved arterial catheterisation in 98.2% (95.4% within 4 hours); noninvasive strategy limited to 14.7% with rescue catheterisation. Crossover: 14.7% in noninvasive group received arterial catheter; some deviations in invasive group.\n- **Baseline balance:** Groups closely matched: mean age 66.3 vs 66.3; SAPS II 56 vs 56; SOFA 11 vs 11; MAP 63.6 vs 63.8 mmHg; norepinephrine dose 0.44 vs 0.41 μg/kg/min; septic shock 70.6% vs 68.9%.\n\n**Verdict:** Overall, internal validity appears moderate to strong given robust randomisation, objective primary outcome, and large separation in intervention exposure; limitations relate to open-label conduct, discretionary exclusions prior to randomisation, and strategy-based crossover intrinsic to the pragmatic intervention."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical ICU shock population in high-income setting (mean age 66; majority septic shock; high illness severity). Excluded patients with very high vasopressor requirements (>2.5 μg/kg/min) and mandatory immediate invasive monitoring (e.g., ECMO), limiting applicability to most profound shock phenotypes.\n- **Applicability / setting:** Most applicable to ICUs able to implement close oscillometric NIBP monitoring and protocolised rescue thresholds; performance may differ where cuff reliability is poor or arterial blood gas sampling is deeply embedded. Generalisable to comparable European/UK/Irish ICU systems; external validity may be reduced in resource-limited settings.\n\n**Verdict:** Generalisability is good for adults with moderate vasopressor-dependent shock in high-resource ICUs, but limited for extracorporeal support populations, perioperative contexts requiring mandatory invasive monitoring, and patients with profound catecholamine requirements."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic multicentre randomised trial addressing a ubiquitous ICU intervention.\n- Clinically meaningful primary endpoint (28-day all-cause mortality) with objective ascertainment.\n- Appropriate non-inferiority framework with both intention-to-treat and per-protocol analyses.\n- Marked protocol separation in arterial catheter exposure (14.7% vs 98.2%) with detailed measurement of downstream testing behaviours.\n- Captured patient-centred harms (pain/discomfort) alongside procedural complications and infection outcomes.\n\n**Limitations**\n- Open-label design introduces potential performance bias (testing frequency, transfusion/lab triggers, clinician thresholds for rescue insertion).\n- Non-inferiority margin (5 percentage points) may be considered large relative to observed mortality (~35%), affecting clinical tolerance for uncertainty.\n- Intervention is a strategy with rescue criteria rather than absolute avoidance; outcomes depend on timely recognition of monitoring failure and prompt arterial catheterisation when needed.\n- Most profound shock phenotypes were excluded or under-represented (e.g., very high vasopressor doses, extracorporeal support), limiting conclusions for these groups.\n- Local catheter infection was inconsistently recorded and non-catheter bloodstream infections were not captured, constraining full infection attribution."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "A noninvasive-first strategy with prespecified rescue arterial catheterisation can be implemented in ICU shock without increasing 28-day mortality, while materially reducing arterial catheter use and some catheter-related harms."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Non-inferiority margin:** A 5 percentage-point margin may be viewed as clinically permissive given baseline mortality ~35%, meaning small harms could be masked while still meeting non-inferiority.\n- **Strategy versus device effect:** The intervention is a monitoring strategy (defer with rescue) rather than a pure comparison of invasive versus noninvasive measurement accuracy; efficacy and safety rely on trigger thresholds, clinician vigilance, and workflow.\n- **Profound shock uncertainty:** In a post hoc subgroup with very high vasopressor dose (>1.0 μg/kg/min), mortality was numerically higher in the noninvasive strategy group (54.0% vs 41.0%; adjusted risk difference 13.0 pp; 95% CI −3.0 to 29.0; P=0.11), leaving residual uncertainty in the sickest patients.\n- **Downstream burden shift:** Avoiding arterial catheters reduced invasive line days but increased arterial puncture attempts; whether this 'burden shift' is acceptable may depend on local staffing, ultrasound availability, and pain management practices.\n- **Interpretation of discomfort outcomes:** Reported device-related discomfort may reflect repeated cuff cycling and puncture attempts; mitigation strategies (e.g., optimised cuff protocols and ultrasound-guided selective arterial access) may influence real-world acceptability."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is the non-inferiority margin of 5 percentage points clinically acceptable given the high baseline mortality?\n- What is the safety and efficacy of the noninvasive strategy in patients with very high vasopressor requirements (>1.0 μg/kg/min) or on ECMO?\n- How can the increased arterial puncture attempts and discomfort be mitigated in practice?\n- What are the long-term outcomes beyond 90 days, and cost-effectiveness?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

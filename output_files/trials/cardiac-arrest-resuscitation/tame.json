@@ -1,0 +1,496 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "tame",
+  "acronym": "TAME",
+  "title": "Mild Hypercapnia or Normocapnia after Out-of-Hospital Cardiac Arrest",
+  "year": 2023,
+  "citation": {
+    "text": "Eastwood GM, Schneider AG, Suzuki S, et al. Mild hypercapnia or normocapnia after out-of-hospital cardiac arrest. N Engl J Med. 2023;389(1):45-57.",
+    "journal": "N Engl J Med",
+    "first_author": "The TAME Cardiac Arrest Trial Investigators.",
+    "doi": "10.1056/nejmoa2214552",
+    "registration": "",
+    "funding": "National Health and Medical Research Council of Australia; Health Research Council of New Zealand, and others."
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Temperature Management",
+    "tags": [
+      "out-of-hospital cardiac arrest",
+      "OHCA",
+      "hypercapnia",
+      "normocapnia",
+      "post-cardiac arrest brain injury",
+      "mechanical ventilation",
+      "PaCO2"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Cardiac Arrest & Post-Resuscitation Care",
+        "General"
+      ],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "tame",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/TAME"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Investigator-initiated, randomised, multicentre, international, parallel-group clinical trial",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 1700,
+    "evidence_level": "High-quality RCT",
+    "setting": "63 ICUs across 17 countries; recruitment March 2018 to September 2021.",
+    "follow_up": "6 months (~180 days)"
+  },
+  "pico": {
+    "population": "Comatose, mechanically ventilated adult survivors of out-of-hospital cardiac arrest (OHCA) admitted to ICU within 180 minutes of ROSC.",
+    "intervention": "Targeted mild hypercapnia (PaCO2 50–55 mm Hg) for 24 hours post-randomisation.",
+    "comparison": "Targeted normocapnia (PaCO2 35–45 mm Hg) for 24 hours post-randomisation.",
+    "outcome": "Favourable neurological outcome at 6 months (GOS-E score 5–8)."
+  },
+  "pico_question": "In comatose adult patients successfully resuscitated from out-of-hospital cardiac arrest (Population), does targeted therapeutic mild hypercapnia (PaCO2 50-55 mmHg) (Intervention) compared to targeted normocapnia (PaCO2 35-45 mmHg) (Comparison) improve favorable neurological outcome at 6 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Mild hypercapnia",
+      "detail": "Targeted mild hypercapnia (PaCO2 50–55 mm Hg) for 24 hours post-randomisation.",
+      "n": 764
+    },
+    {
+      "id": "b",
+      "label": "Normocapnia",
+      "detail": "Targeted normocapnia (PaCO2 35–45 mm Hg) for 24 hours post-randomisation.",
+      "n": 784
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In comatose OHCA survivors, targeting mild hypercapnia (PaCO2 50–55 mm Hg) for 24 hours did not improve 6-month favourable neurological outcomes or mortality compared to targeting normocapnia.",
+    "bottom_line": "Do not routinely target mild hypercapnia post-OHCA. Maintain normocapnia and avoid hypocapnia and extreme hypercapnia.",
+    "applies_to": "Comatose mechanically ventilated adult OHCA survivors resuscitated and admitted to ICU.",
+    "does_not_mean": [
+      "Does not mean hypocapnia is safe; avoiding hypocapnia (<35 mm Hg) remains a critical standard of care."
+    ],
+    "caveats": [
+      "Focus on preventing hypocapnia rather than actively driving PaCO2 above 50 mm Hg.",
+      "Deliberate hypercapnia increases sedation and neuromuscular blockade requirements without patient-centred benefit."
+    ],
+    "takeaway": "Maintain normocapnia and avoid hypocapnia in post-cardiac arrest care; routine targeted mild hypercapnia provides no neurological or survival benefit.",
+    "authors_conclusion": "In comatose adults resuscitated after out-of-hospital cardiac arrest, targeted mild hypercapnia did not result in a significantly higher percentage of patients with a favourable neurological outcome at 6 months than targeted normocapnia."
+  },
+  "outcomes": [
+    {
+      "name": "Favourable neurological outcome at 6 months (GOS-E 5–8)",
+      "role": "primary",
+      "a": {
+        "events": 332,
+        "total": 764,
+        "text": "332/764 (43.5%)",
+        "pct": 43.5
+      },
+      "b": {
+        "events": 350,
+        "total": 784,
+        "text": "350/784 (44.6%)",
+        "pct": 44.6
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 0.98,
+        "ci": [
+          0.87,
+          1.11
+        ],
+        "p": "0.76",
+        "text": "Adjusted RR 0.98 0.87–1.11"
+      },
+      "note": "Primary outcome; structured blinded assessment",
+      "plot": {
+        "measure": "RR",
+        "value": 0.973,
+        "ci": [
+          0.87,
+          1.089
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Dichotomised favourable neurological outcome at 6 months (all data)",
+      "role": "secondary",
+      "a": {
+        "events": 348,
+        "total": 788,
+        "text": "348/788 (44.2%)",
+        "pct": 44.2
+      },
+      "b": {
+        "events": 365,
+        "total": 806,
+        "text": "365/806 (45.3%)",
+        "pct": 45.3
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 0.98,
+        "ci": [
+          0.87,
+          1.11
+        ],
+        "p": "",
+        "text": "Adjusted RR 0.98 0.87–1.11"
+      },
+      "note": "Secondary approach to reduce missingness",
+      "plot": {
+        "measure": "RR",
+        "value": 0.975,
+        "ci": [
+          0.874,
+          1.088
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Poor functional outcome at 6 months (mRS 4–6)",
+      "role": "secondary",
+      "a": {
+        "events": 407,
+        "total": 762,
+        "text": "407/762 (53.4%)",
+        "pct": 53.4
+      },
+      "b": {
+        "events": 400,
+        "total": 779,
+        "text": "400/779 (51.3%)",
+        "pct": 51.3
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.05,
+        "ci": [
+          0.95,
+          1.15
+        ],
+        "p": "",
+        "text": "Adjusted RR 1.05 0.95–1.15"
+      },
+      "note": "Includes death (mRS 6)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.04,
+        "ci": [
+          0.946,
+          1.144
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death within 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 393,
+        "total": 816,
+        "text": "393/816 (48.2%)",
+        "pct": 48.2
+      },
+      "b": {
+        "events": 382,
+        "total": 832,
+        "text": "382/832 (45.9%)",
+        "pct": 45.9
+      },
+      "effect": {
+        "measure": "Adjusted RR",
+        "value": 1.05,
+        "ci": [
+          0.94,
+          1.16
+        ],
+        "p": "",
+        "text": "Adjusted RR 1.05 0.94–1.16"
+      },
+      "note": "Evaluated at 6 months",
+      "plot": {
+        "measure": "RR",
+        "value": 1.049,
+        "ci": [
+          0.947,
+          1.162
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "EQ-VAS at 6 months (survivors only)",
+      "role": "secondary",
+      "a": {
+        "text": "76.4 (74.1–78.6)"
+      },
+      "b": {
+        "text": "74.5 (72.2–76.7)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 1.9,
+        "ci": [
+          -0.9,
+          4.7
+        ],
+        "p": "",
+        "text": "Mean difference 1.9 -0.9 to 4.7"
+      },
+      "note": "Higher scores indicate better perceived health",
+      "plot": null
+    },
+    {
+      "name": "EQ-VAS at 6 months (all patients; non-survivors = 0)",
+      "role": "secondary",
+      "a": {
+        "text": "35.8 (32.6–39.0)"
+      },
+      "b": {
+        "text": "36.8 (33.6–40.0)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.0,
+        "ci": [
+          -5.0,
+          3.0
+        ],
+        "p": "",
+        "text": "Mean difference -1.0 -5.0 to 3.0"
+      },
+      "note": "Preplanned approach for competing risk of death",
+      "plot": null
+    },
+    {
+      "name": "Pneumonia (ICU days 1–7)",
+      "role": "secondary",
+      "a": {
+        "events": 335,
+        "total": 821,
+        "text": "335/821 (40.8%)",
+        "pct": 40.8
+      },
+      "b": {
+        "events": 358,
+        "total": 831,
+        "text": "358/831 (43.1%)",
+        "pct": 43.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.35",
+        "text": ""
+      },
+      "note": "Prespecified adverse event",
+      "plot": {
+        "measure": "RR",
+        "value": 0.947,
+        "ci": [
+          0.845,
+          1.061
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe bleeding (GUSTO severe)",
+      "role": "safety",
+      "a": {
+        "events": 16,
+        "total": 829,
+        "text": "16/829 (1.9%)",
+        "pct": 1.9
+      },
+      "b": {
+        "events": 14,
+        "total": 839,
+        "text": "14/839 (1.7%)",
+        "pct": 1.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.69",
+        "text": ""
+      },
+      "note": "Prespecified adverse event",
+      "plot": {
+        "measure": "RR",
+        "value": 1.157,
+        "ci": [
+          0.568,
+          2.355
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Suspected/confirmed raised ICP requiring normocapnia (ICU days 1–7)",
+      "role": "secondary",
+      "a": {
+        "events": 13,
+        "total": 829,
+        "text": "13/829 (1.6%)",
+        "pct": 1.6
+      },
+      "b": {
+        "events": 19,
+        "total": 839,
+        "text": "19/839 (2.3%)",
+        "pct": 2.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.31",
+        "text": ""
+      },
+      "note": "Prespecified serious adverse event",
+      "plot": {
+        "measure": "RR",
+        "value": 0.692,
+        "ci": [
+          0.344,
+          1.393
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "TAME is a high-quality, large-scale international RCT demonstrating that targeting mild hypercapnia after OHCA does not improve 6-month neurological outcomes or survival.",
+    "internal_validity": "Internal validity is moderate-to-strong with robust randomisation and blinded outcome assessment, though limited by open-label design, overlap in achieved PaCO2, and differential paralytic use.",
+    "external_validity": "External validity is moderate for comatose intubated OHCA survivors in advanced ICUs, but limited for non-shockable arrests, unwitnessed events, or severe COPD.",
+    "strengths": [
+      "Definitive sample size (n=1700) across 63 international ICUs.",
+      "Blinded assessment of 6-month primary neurological outcome (GOS-E) and prognostication.",
+      "Demonstrable physiological separation in PaCO2 (time-weighted mean 49.8 vs 40.8 mm Hg).",
+      "Prespecified statistical analysis accounting for trial centres and TTM2 co-enrolment."
+    ],
+    "limitations": [
+      "Open-label intervention allowed differential co-interventions (e.g., higher neuromuscular blockade use: 67.7% vs 59.1%).",
+      "Randomisation occurred a median ~2.5 hours post-arrest, after baseline PaCO2 was already elevated (~53 mm Hg).",
+      "Limited duration spent in target PaCO2 range (median 4 hours in hypercapnia group).",
+      "Withdrawal of life-sustaining therapy was clinician-directed.",
+      "6.9% missingness for primary outcome (mitigated by multiple imputation and record adjudication)."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "TTM2",
+        "relation": "Co-enrolment permitted; TAME analysis controlled for TTM2 assignment, confirming consistent neutral outcomes across temperature strategies.",
+        "id": "ttm2"
+      },
+      {
+        "name": "CCC",
+        "relation": "Phase II feasibility RCT that established mild hypercapnia safety but was underpowered for neurological endpoints."
+      }
+    ],
+    "unresolved": [
+      "Would hypercapnia delivered immediately post-ROSC (pre-hospital or <1 hour post-arrest) alter early reperfusion injury?",
+      "Is there a specific subpopulation (e.g., severe hypoxic-ischemic brain injury phenotypes) that benefits from augmented CBF via hypercapnia?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1700 across 63 ICUs",
+      "Primary GOS-E 5–8: 43.5% vs 44.6% (RR 0.98, p=0.76)",
+      "6-month mortality: 48.2% vs 45.9% (RR 1.05)",
+      "Time-weighted mean PaCO2: 49.8 vs 40.8 mm Hg"
+    ],
+    "takeaway": "Maintain normocapnia and avoid hypocapnia in post-cardiac arrest care; routine targeted mild hypercapnia provides no neurological or survival benefit."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Death and disability after OHCA are driven by post-cardiac arrest brain injury, compounded by systemic reperfusion injury and hemodynamic instability. PaCO2 strongly regulates cerebral blood flow and vascular tone.\n\n**Gap.** Observational data linked hypocapnia to worse outcomes after arrest, but suffered from confounding. Mild hypercapnia augments cerebral perfusion but can increase ICP, acidemia, and arrhythmias; net clinical impact was unknown.\n\n**Hypothesis.** Actively targeting mild hypercapnia (PaCO2 50–55 mm Hg) for 24 hours improves early cerebral perfusion and increases the proportion of patients achieving favourable 6-month neurological recovery."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, randomised, multicentre, international, parallel-group RCT with open-label delivery and blinded outcome assessment.\n\n**Setting:** 63 ICUs across 17 countries; recruitment March 2018 to September 2021.\n\n**Inclusion**\n- Adult (≥18 years)\n- Out-of-hospital cardiac arrest (OHCA)\n- Sustained ROSC ≥20 minutes\n- Comatose on admission (FOUR motor score 0–3)\n- Mechanically ventilated\n- Randomisation within 180 minutes of ROSC\n\n**Exclusion**\n- Unwitnessed asystole\n- Admission tympanic temperature <30°C\n- ECMO prior to ROSC\n- Pregnancy\n- Suspected intracranial bleeding\n- Severe COPD with home oxygen therapy\n\n**Intervention:** Targeted mild hypercapnia (PaCO2 50–55 mm Hg) for 24 hours. Recommended deep sedation (RASS -4), ABGs checked at least q4h (alpha-stat approach), and ETCO2-guided ventilator titrations.\n\n**Comparison:** Targeted normocapnia (PaCO2 35–45 mm Hg) for 24 hours using identical monitoring protocol (alpha-stat, q4h ABGs, ETCO2 guidance).\n\n**Blinding:** Clinicians unblinded; assessors of neurological prognostication (≥96 hours) and 6-month outcomes were blinded; statisticians and authors blinded during analysis.\n\n**Sample size & power:** 1624 patients required for 90% power to detect an 8% absolute increase in favourable outcome (50% to 58%, two-sided α=0.05); inflated to 1700 for withdrawal. Single interim analysis at 850 enrolments (O'Brien–Fleming boundary, P=0.005).\n\n**Primary outcome:** Favourable neurological outcome at 6 months, defined as Glasgow Outcome Scale–Extended (GOS-E) score 5–8.\n\n**Secondary outcomes**\n- Dichotomised favourable neurological outcome at 6 months using all available data\n- Poor functional outcome at 6 months (mRS 4–6)\n- All-cause mortality within 6 months\n- Health-related quality of life (EQ-VAS) at 6 months\n\n**Follow-up:** 6 months (~180 days)"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Targeted mild hypercapnia did not significantly alter 6-month favourable neurological outcome (43.5% vs 44.6%; adjusted RR 0.98, 95% CI 0.87–1.11; P=0.76).\n- All-cause mortality at 6 months was similar between groups (48.2% vs 45.9%; adjusted RR 1.05, 95% CI 0.94–1.16).\n- Sensitivity analysis excluding co-enrolment in TTM2 was concordant (44.6% vs 44.7%; adjusted RR 1.00, 95% CI 0.87–1.15).\n- Clear physiological PaCO2 separation was achieved (mean 49.8±4.7 vs 40.8±4.2 mm Hg), but median time in target range was short (4 vs 7 hours)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Sensitivity excluding TTM2 co-enrolment | 267/599 (44.6%) | 275/615 (44.7%) | Adjusted RR | 1.00 | 0.87–1.15 |  |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Pneumonia (ICU days 1–7): 40.8% (335/821) in hypercapnia vs 43.1% (358/831) in normocapnia (P=0.35).\n- Severe bleeding (GUSTO severe): 1.9% (16/829) vs 1.7% (14/839) (P=0.69).\n- Suspected/confirmed raised intracranial pressure necessitating normocapnia: 1.6% (13/829) vs 2.3% (19/839) (P=0.31)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation concealed allocation until assignment; TTM2 co-enrolment incorporated as prespecified covariate.\n- **Blinding / performance bias:** Open-label delivery created scope for co-intervention bias; however, outcome assessors and prognostication (≥96h) were blinded.\n- **Attrition / ITT vs per-protocol:** 1700 randomised; 24 excluded due to consent withdrawal. Primary outcome available for 1548 (6.9% missingness); mortality for 1648 (0.9% missingness). ITT analysis used.\n- **Protocol adherence / crossover:** Target PaCO2 achieved in 93.4% (hypercapnia) vs 95.9% (normocapnia); median hours in target were 4 vs 7. Early discontinuation in 8.2% vs 3.0% (pH <7.1 in 12 vs 3). NMB used in 67.7% vs 59.1%.\n- **Baseline balance:** Well-balanced groups: age 61.2±14.3 vs 61.6±13.3 years, shockable rhythm 70.1% vs 72.5%, median arrest-to-ROSC 26 vs 25 min, initial PaCO2 52.8±17.3 vs 52.5±20.3 mm Hg.\n\n**Verdict:** Internal validity is moderate-to-strong with robust randomisation and blinded outcome assessment, though limited by open-label design, overlap in achieved PaCO2, and differential paralytic use."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Reflects a high-functioning OHCA system (mostly witnessed, high bystander CPR, shockable rhythms). Excluded unwitnessed asystole, severe COPD, hypothermia <30°C, and intracranial bleeding.\n- **Applicability / setting:** Requires frequent ABGs, ETCO2 monitoring, and ventilator titrations in well-resourced ICUs; less generalisable to non-shockable arrests or lower-resource settings.\n\n**Verdict:** External validity is moderate for comatose intubated OHCA survivors in advanced ICUs, but limited for non-shockable arrests, unwitnessed events, or severe COPD."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Definitive sample size (n=1700) across 63 international ICUs.\n- Blinded assessment of 6-month primary neurological outcome (GOS-E) and prognostication.\n- Demonstrable physiological separation in PaCO2 (time-weighted mean 49.8 vs 40.8 mm Hg).\n- Prespecified statistical analysis accounting for trial centres and TTM2 co-enrolment.\n\n**Limitations**\n- Open-label intervention allowed differential co-interventions (e.g., higher neuromuscular blockade use: 67.7% vs 59.1%).\n- Randomisation occurred a median ~2.5 hours post-arrest, after baseline PaCO2 was already elevated (~53 mm Hg).\n- Limited duration spent in target PaCO2 range (median 4 hours in hypercapnia group).\n- Withdrawal of life-sustaining therapy was clinician-directed.\n- 6.9% missingness for primary outcome (mitigated by multiple imputation and record adjudication)."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In comatose adults resuscitated after out-of-hospital cardiac arrest, targeted mild hypercapnia did not result in a significantly higher percentage of patients with a favourable neurological outcome at 6 months than targeted normocapnia."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Timing of intervention & biological leverage:** Intervention began median 154 min post-arrest with initial PaCO2 ~53 mm Hg, meaning the early post-ROSC hypoperfusion phase had passed.\n- **Target fidelity & exposure duration:** Median time within the target PaCO2 range was only 4 hours in the hypercapnia group, with 8.2% early discontinuation due to acidemia.\n- **Co-interventions & WLST:** Higher neuromuscular blocker use in hypercapnia group (67.7% vs 59.1%); withdrawal of life-sustaining therapy was unblinded and clinician-directed."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would hypercapnia delivered immediately post-ROSC (pre-hospital or <1 hour post-arrest) alter early reperfusion injury?\n- Is there a specific subpopulation (e.g., severe hypoxic-ischemic brain injury phenotypes) that benefits from augmented CBF via hypercapnia?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -27,6 +27,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `build_trials_organsystem.py` | Build trials by organ system index |
 | `generate_preview.py` | Preview generation helper |
 | `scrape_foundational_trials.py` | Web-scrapes trial data |
+| `scripts/unify_trials.py` | **In repo.** Deterministic converter (no LLM): ESBICM + condensed trial JSON + `trials_curation/*.json` → unified `hackccm.trial/v1` store in `output_files/trials/` (served by the portal Trials view) |
 | `backfill_markdown.py` | Backfill markdown rendering for old summaries |
 
 ### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
@@ -34,9 +35,9 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 |------|---------|
 | `settings.py` | Form links, disclaimer / credits / trial-disclaimer texts, colour maps, data paths (imported from `acumen_core/config.py`) |
 | `auth.py` | Password hashing, sessions, local-dev auto-login, `FEATURE_FLAGS` + feature checks, per-user KV data; routes `/api/signup`, `/api/login`, `/api/logout`, `/api/me`, `/api/debug`, `/api/admin/users*` |
-| `loaders.py` | `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_condensed_trial`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` + `_cached_loader` |
+| `loaders.py` | `load_approved_ledger`, `load_pearls`, `load_trial_index`, `load_condensed_trial_index`, `load_condensed_trial`, `load_unified_trial_index`, `find_unified_trial`, `find_unified_trial_by_condensed`, `unified_trial_visible`, `load_unified_trial`, `load_flashcard_decks`, `load_theory_notes`, `load_related_links` + `_cached_loader` |
 | `bookmarks.py` | `/api/bookmarks*` (items + folders, KV `user:{email}:bookmarks`) |
-| `content.py` | `/api/summary`, `/export/print`, `/api/search`, `/api/pearls`, `/api/trials*`, `/api/trial/{slug}`, `/api/condensed-trial*`, `/favicon.ico` |
+| `content.py` | `/api/summary`, `/export/print`, `/api/search`, `/api/pearls`, `/api/trials*`, `/api/trial/{slug}` (unified record by id or legacy ESBICM slug; visible if `trials` + ESBICM source or `condensed_trials` + condensed source), `/api/condensed-trial*`, `/favicon.ico` |
 | `render.py` | `format_new_schema_as_markdown`, `render_printable`, `extract_search_text`, `extract_metadata` |
 
 Routers are attached by appending `router.routes` to `app.router.routes` (not `include_router`), because `redefined_ui` copies routes one by one and filters on `route.path`. Module dependency order: `settings` → `auth`, `loaders`, `render` → `bookmarks`, `content`; never import `revamped_webapp` from inside `portal/`.
@@ -88,6 +89,7 @@ output_files/
   {Specialty}/{Type}/{filename}.json        — Structured summaries
   esbicm_trials/                            — ESBICM trial data
   trials_database_condensed/                — Condensed trial JSON
+  trials/                                   — Unified trial store (hackccm.trial/v1): trials_index.json, {area-slug}/{id}.json, _report.json (not deployed); built by scripts/unify_trials.py
   flashcards/{System}/{Subtopic}.json       — Unified flashcard store (system/subtopic files, UUID cards, explicit front/back)
   flashcards_index.json                     — Derived flashcard index (v2) powering portal/global-search/console
   mcqs/{System}/{Subtopic}.json             — MCQ store (from mcq_generator.py; questions with options/answer/explanation/source, status published|rejected (auto-published; legacy draft/approved still shown); override dir with MCQ_DIR)
@@ -373,6 +375,14 @@ Parses the ESBICM "Recent and Landmark Trials" PDF using PyMuPDF, outputs to `ou
 ```
 Reads raw scraped trials from `trials_database/`, condenses via LLM, saves to `output_files/trials_database_condensed/`.
 
+### `scripts/unify_trials.py` — Unified Trial Store (X-13)
+```
+python scripts/unify_trials.py                       # build/refresh output_files/trials/ (idempotent; rerun writes 0 files)
+--dry-run                                            # report only, write nothing
+--digest esbicm|arms|conflicts                       # print review digests used when writing curation
+```
+Inputs: `ESBICM_TRIALS_DIR`, `CONDENSED_TRIALS_DIR`, `TRIALS_CURATION_DIR` (`trials_curation/`, applied in file-name order: `merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`). Output: `UNIFIED_TRIALS_DIR` / `UNIFIED_TRIALS_INDEX_FILE`. Each record carries `provenance.check` (`pubmed` | `reviewed` | `source`). To change content: edit `trials_curation/`, rerun, commit `output_files/trials/`. Changing a record id re-keys `trial:` bookmarks unless the old ESBICM slug stays in `esbicm`.
+
 ### `acumen_core/linker.py` — Cross-Linking (papers ↔ guidelines ↔ theory ↔ decks)
 ```
 python acumen_core/linker.py                 # interactive: inline [G]emini / [O]penRouter choice
@@ -433,7 +443,7 @@ PDF in input_pdfs/
                 ▼ Portal (revamped_webapp.py → webapp_google.py → redefined_ui.py → webapp_redefined.py → Vercel)
                 ├─ Reads sent_summaries.json for articles
                 ├─ Reads pearls.json for pearls
-                └─ Reads esbicm_trials_index.json for trials
+                └─ Reads output_files/trials/trials_index.json for trials (falls back to esbicm_trials_index.json if missing)
 ```
 
 ## Key Conventions

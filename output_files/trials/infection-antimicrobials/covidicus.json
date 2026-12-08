@@ -1,0 +1,207 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "covidicus",
+  "acronym": "COVIDICUS",
+  "title": "High-dose dexamethasone and oxygen support strategies in ICU patients with severe COVID-19 (COVIDICUS)",
+  "year": 2022,
+  "citation": {
+    "text": "",
+    "journal": "JAMA Internal Medicine",
+    "first_author": "Djillali Annane, M.D., Ph.D.",
+    "doi": "10.1001/jamainternmed.2022.2168",
+    "registration": "",
+    "funding": "French Ministry of Health; and others."
+  },
+  "taxonomy": {
+    "area": "Infection & Antimicrobials",
+    "system": "Infectious Diseases",
+    "subtopic": "Other ARDS Therapies",
+    "tags": [
+      "COVID-19",
+      "ARDS",
+      "Corticosteroids",
+      "Hydrocortisone",
+      "Mechanical Ventilation"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Other ARDS Therapies"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "covidicus",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [],
+    "n": 546,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "ICU adults with severe COVID-19 acute hypoxaemic respiratory failure",
+    "intervention": "High-dose dexamethasone",
+    "comparison": "Standard-dose dexamethasone (6 mg, 37 patients received placebo early in the trial)",
+    "outcome": "60-day mortality"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "High-dose dexamethasone",
+      "detail": "High-dose dexamethasone",
+      "n": 270
+    },
+    {
+      "id": "b",
+      "label": "Standard-dose dexamethasone",
+      "detail": "Standard-dose dexamethasone (6 mg, 37 patients received placebo early in the trial)",
+      "n": 276
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "High-dose dexamethasone did not lower 60-day mortality in severe COVID-19 hypoxaemic failure, and neither CPAP nor high-flow oxygen beat standard oxygen.",
+    "bottom_line": "Use standard-dose dexamethasone; this trial gives no support for escalating the dose.",
+    "applies_to": "ICU adults with severe COVID-19 acute hypoxaemic respiratory failure (2020–2021, French ICUs).",
+    "does_not_mean": [
+      "It does not show that corticosteroids are ineffective in COVID-19: both arms received dexamethasone."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+  },
+  "outcomes": [
+    {
+      "name": "60-day mortality",
+      "role": "primary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.96,
+        "ci": [
+          0.69,
+          1.33
+        ],
+        "p": "0.79",
+        "text": "HR 0.96 (0.69–1.33)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "HR",
+        "value": 0.96,
+        "ci": [
+          0.69,
+          1.33
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Need for invasive ventilation by day 28 (standard O2 vs CPAP)",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.08,
+        "ci": [
+          0.71,
+          1.63
+        ],
+        "p": "",
+        "text": "HR 1.08 (0.71–1.63)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "HR",
+        "value": 1.08,
+        "ci": [
+          0.71,
+          1.63
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Need for invasive ventilation by day 28 (standard O2 vs HFNO)",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.04,
+        "ci": [
+          0.69,
+          1.55
+        ],
+        "p": "",
+        "text": "HR 1.04 (0.69–1.55)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "HR",
+        "value": 1.04,
+        "ci": [
+          0.69,
+          1.55
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "summary",
+      "heading": "Summary (verified against PubMed)",
+      "md": "- **Design:** 2×3 factorial open-label RCT; 546 patients randomised to standard (276) or high-dose dexamethasone (270); 333 also randomised among standard oxygen, CPAP and high-flow nasal oxygen.\n- **Primary result:** no difference in 60-day mortality between high-dose and standard dexamethasone (HR 0.96, 95% CI 0.69–1.33; p=0.79).\n- **Oxygen strategies:** no difference in the need for invasive ventilation by day 28 or 60-day mortality between standard oxygen, CPAP and high-flow oxygen.\n- **Source:** Bouadma et al., JAMA Intern Med 2022 (PubMed 35788622)."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "35788622",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+  }
+}

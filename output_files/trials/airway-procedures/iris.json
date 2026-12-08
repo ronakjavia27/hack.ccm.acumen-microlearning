@@ -1,0 +1,493 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "iris",
+  "acronym": "IRIS",
+  "title": "Cricoid Pressure vs Sham in Rapid Sequence Induction",
+  "year": 2019,
+  "citation": {
+    "text": "Birenbaum A, Hajage D, Roche S, et al. Effect of cricoid pressure compared with a sham procedure in the rapid sequence induction of anesthesia: The IRIS randomized clinical trial. JAMA Surg. 2019;154(1):9-17.",
+    "journal": "JAMA Surgery",
+    "first_author": "",
+    "doi": "10.1001/jamasurg.2018.3577",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "cricoid pressure",
+      "Sellick manoeuvre",
+      "rapid sequence induction",
+      "RSI",
+      "pulmonary aspiration",
+      "airway management"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/IRIS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, non-inferiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "non-inferiority"
+    ],
+    "n": 3472,
+    "evidence_level": "High-quality RCT",
+    "setting": "10 academic centres in France",
+    "follow_up": "Primary endpoint assessed peri-intubation; secondary outcomes included early pulmonary outcomes (first 24 hours and first 7 days) and mortality to day 28 (or hospital discharge)."
+  },
+  "pico": {
+    "population": "Adults undergoing surgery under general anaesthesia requiring RSI with aspiration risk factors (full stomach or ≥1 risk factor)",
+    "intervention": "Sham procedure (no cricoid pressure applied)",
+    "comparison": "Cricoid pressure (Sellick manoeuvre) with target force 30 N",
+    "outcome": "Pulmonary aspiration (primary); Cormack-Lehane grade, intubation time, traumatic complications (secondary)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Sham (no cricoid)",
+      "detail": "Sham procedure (no cricoid pressure applied)",
+      "n": 1729
+    },
+    {
+      "id": "b",
+      "label": "Cricoid pressure",
+      "detail": "Cricoid pressure (Sellick manoeuvre) with target force 30 N",
+      "n": 1730
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Sham procedure could not be declared non-inferior to cricoid pressure for preventing pulmonary aspiration, but cricoid pressure worsened laryngoscopic view and prolonged intubation.",
+    "bottom_line": "IRIS does not prove that omitting cricoid pressure is safe, but it strongly suggests that the airway harm from cricoid pressure is real and more common than the aspiration it seeks to prevent. Practice should shift toward a readiness to immediately release cricoid pressure if it impairs laryngoscopy or ventilation.",
+    "applies_to": "Elective and emergency surgical patients undergoing RSI in the operating theatre with standard aspiration risk factors.",
+    "does_not_mean": [
+      "Cricoid pressure is proven to be ineffective or harmful for preventing aspiration. The trial was inconclusive on this point."
+    ],
+    "caveats": [
+      "Findings are least applicable to crash intubations in the ED/ICU where patients cannot consent and aspiration risk may be higher.",
+      "Clinicians must be trained not just to apply cricoid pressure, but to recognize when it is causing harm and to release it immediately."
+    ],
+    "takeaway": "Cricoid pressure worsens laryngoscopic view and prolongs intubation without a proven reduction in the already-rare event of pulmonary aspiration; be ready to release it immediately if it causes difficulty.",
+    "authors_conclusion": "Sham could not be declared non-inferior to cricoid pressure for pulmonary aspiration, largely due to imprecision from very low aspiration event rates. Cricoid pressure worsened laryngoscopic conditions and prolonged intubation, with more recorded traumatic complications."
+  },
+  "outcomes": [
+    {
+      "name": "Pulmonary aspiration",
+      "role": "primary",
+      "a": {
+        "events": 10,
+        "total": 1729,
+        "text": "10/1729 (0.6%)",
+        "pct": 0.6
+      },
+      "b": {
+        "events": 9,
+        "total": 1730,
+        "text": "9/1730 (0.5%)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.9,
+        "ci": [
+          0.39,
+          2.0
+        ],
+        "p": "0.14",
+        "text": "RR 0.90 90% CI 0.39 to 2.00"
+      },
+      "note": "RR expressed as Sham/Sellick; upper CI (2.00) exceeded non-inferiority margin (1.50); non-inferiority not demonstrated.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.112,
+        "ci": [
+          0.453,
+          2.729
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Pulmonary aspiration",
+      "role": "primary",
+      "a": {
+        "events": 10,
+        "total": 1784,
+        "text": "10/1784 (0.6%)",
+        "pct": 0.6
+      },
+      "b": {
+        "events": 9,
+        "total": 1736,
+        "text": "9/1736 (0.5%)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.9,
+        "ci": [
+          0.39,
+          1.99
+        ],
+        "p": "0.14",
+        "text": "RR 0.90 90% CI 0.39 to 1.99"
+      },
+      "note": "Risk difference (Sham − Sellick) −0.06% (two-sided 95% CI −0.57 to 0.42); non-inferiority not demonstrated.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.081,
+        "ci": [
+          0.44,
+          2.654
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Aspiration pneumonia (first 24 hours)",
+      "role": "secondary",
+      "a": {
+        "events": 16,
+        "total": 1735,
+        "text": "16/1735 (0.9%)",
+        "pct": 0.9
+      },
+      "b": {
+        "events": 15,
+        "total": 1736,
+        "text": "15/1736 (0.9%)",
+        "pct": 0.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.94,
+        "ci": [
+          0.46,
+          1.93
+        ],
+        "p": "0.86",
+        "text": "OR 0.94 95% CI 0.46 to 1.93"
+      },
+      "note": "Secondary endpoint; odds ratios reported in trial publication.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.067,
+        "ci": [
+          0.529,
+          2.152
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe aspiration pneumonia (first 7 days)",
+      "role": "secondary",
+      "a": {
+        "events": 5,
+        "total": 1735,
+        "text": "5/1735 (0.3%)",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 7,
+        "total": 1736,
+        "text": "7/1736 (0.4%)",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.4,
+        "ci": [
+          0.45,
+          4.4
+        ],
+        "p": "0.56",
+        "text": "OR 1.40 95% CI 0.45 to 4.40"
+      },
+      "note": "Secondary endpoint; wide CI due to rarity.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.715,
+        "ci": [
+          0.227,
+          2.248
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Suspected aspiration pneumonia (first 24 hours)",
+      "role": "secondary",
+      "a": {
+        "events": 160,
+        "total": 1735,
+        "text": "160/1735 (9.2%)",
+        "pct": 9.2
+      },
+      "b": {
+        "events": 169,
+        "total": 1736,
+        "text": "169/1736 (9.7%)",
+        "pct": 9.7
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.06,
+        "ci": [
+          0.84,
+          1.35
+        ],
+        "p": "0.61",
+        "text": "OR 1.06 95% CI 0.84 to 1.35"
+      },
+      "note": "Defined as new infiltrate on chest radiography within 24 hours.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.947,
+        "ci": [
+          0.771,
+          1.164
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mortality (day 28)",
+      "role": "secondary",
+      "a": {
+        "events": 30,
+        "total": 1735,
+        "text": "30/1735 (1.7%)",
+        "pct": 1.7
+      },
+      "b": {
+        "events": 27,
+        "total": 1736,
+        "text": "27/1736 (1.6%)",
+        "pct": 1.6
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.9,
+        "ci": [
+          0.53,
+          1.54
+        ],
+        "p": "0.70",
+        "text": "OR 0.90 95% CI 0.53 to 1.54"
+      },
+      "note": "Follow-up to day 28 or discharge.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.112,
+        "ci": [
+          0.664,
+          1.862
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cormack–Lehane grade 3–4 (first attempt)",
+      "role": "secondary",
+      "a": {
+        "events": 175,
+        "total": 1736,
+        "text": "175/1736 (10%)",
+        "pct": 10.1
+      },
+      "b": {
+        "events": 93,
+        "total": 1736,
+        "text": "93/1736 (5%)",
+        "pct": 5.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Worse laryngoscopic view with cricoid pressure.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.882,
+        "ci": [
+          1.476,
+          2.398
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Intubation time, median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "27 (20–38) s"
+      },
+      "b": {
+        "text": "23 (18–32) s"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Prolonged intubation time with cricoid pressure.",
+      "plot": null
+    },
+    {
+      "name": "Traumatic complications",
+      "role": "safety",
+      "a": {
+        "events": 47,
+        "total": 1736,
+        "text": "47/1736 (3%)",
+        "pct": 2.7
+      },
+      "b": {
+        "events": 25,
+        "total": 1736,
+        "text": "25/1736 (1%)",
+        "pct": 1.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Includes dental damage (0.6% vs 0.2%; P=0.03) and other recorded trauma events.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.88,
+        "ci": [
+          1.163,
+          3.04
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-designed non-inferiority trial that was inconclusive for its primary endpoint due to a low event rate, but which provides strong evidence that cricoid pressure worsens intubating conditions.",
+    "internal_validity": "Moderate-to-strong: randomisation and blinding were methodologically robust and protocol violations were rare, but frequent manoeuvre interruption and a markedly lower-than-anticipated primary event rate limited the inferential strength of the non-inferiority conclusion.",
+    "external_validity": "Moderate: findings are most applicable to elective/emergency surgical RSI under anaesthesia care in well-resourced settings; generalisability to ED/ICU RSI and to patients unable to consent is limited.",
+    "strengths": [
+      "Large multicentre double-blind RCT",
+      "Clinically meaningful primary endpoint (aspiration)",
+      "Pre-specified non-inferiority design and analysis strategy",
+      "Low protocol violation rate",
+      "Objective reporting of airway process metrics and complications"
+    ],
+    "limitations": [
+      "Primary event rarer than assumed (reduced precision)",
+      "Non-inferiority not demonstrated (inconclusive rather than equivalence)",
+      "Frequent manoeuvre interruption",
+      "Exclusion of patients unable to consent (limits applicability to the sickest emergency RSI cohort)",
+      "Inability to directly measure applied force at the bedside beyond training approximation"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Is cricoid pressure effective in populations with a higher baseline risk of aspiration (e.g., emergency department, ICU, or pre-hospital RSI)?",
+      "What is the optimal force and technique for cricoid pressure application, and can it be reliably measured and maintained in real-world practice?",
+      "Would a larger trial, or one using a different non-inferiority margin, yield a definitive answer on the efficacy of cricoid pressure for preventing aspiration?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=3472",
+      "Pulmonary aspiration: 0.6% vs 0.5% (non-inferiority not met)",
+      "Cormack-Lehane grade 3-4: 10% vs 5% (P<0.001)",
+      "Traumatic complications: 3% vs 1% (P<0.001)"
+    ],
+    "takeaway": "Cricoid pressure worsens laryngoscopic view and prolongs intubation without a proven reduction in the already-rare event of pulmonary aspiration; be ready to release it immediately if it causes difficulty."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Cricoid pressure (Sellick manoeuvre) has been widely incorporated into rapid sequence induction (RSI) as an aspiration-prevention manoeuvre, despite limited direct trial evidence linking it to reduced pulmonary aspiration.\n\n**Gap.** Physiologic and imaging studies have raised concern that cricoid pressure can distort upper airway anatomy (including postcricoid hypopharyngeal compression), potentially worsening laryngoscopic view and prolonging intubation. The aspiration endpoint is rare in modern practice; therefore, prior studies were underpowered to address clinically important outcomes (aspiration/aspiration pneumonia) rather than surrogate endpoints.\n\n**Hypothesis.** Whether omitting cricoid pressure (sham procedure) is non-inferior to cricoid pressure during RSI for preventing pulmonary aspiration in surgical patients with a “full stomach” or other aspiration risk factors."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre (10 academic centres), double-blind, non-inferiority, parallel-group trial (France); enrolment February 2014 to February 2017; follow-up to 28 days or hospital discharge.\n\n**Setting:** 10 academic centres in France\n\n**Inclusion**\n- Adults undergoing surgery under general anaesthesia requiring RSI.\n- “Full stomach” defined as <6 hours fasting.\n- Or ≥1 aspiration risk factor: gastro-oesophageal reflux; diabetes; opioid use; peptic ulcer; previous gastric surgery; obesity (BMI >30); pregnancy; intestinal obstruction; delayed gastric emptying.\n\n**Exclusion**\n- Inability to provide informed consent (notably, emergency RSI in patients unable to consent)\n- Outpatient surgery\n- RSI without tracheal intubation\n\n**Intervention:** Cricoid pressure (Sellick manoeuvre) applied with target force 30 N using the first three fingers on the cricoid cartilage. Operator training used a 50 mL syringe model (compressing from 40 mL to 33 mL to approximate 30 N) to standardise applied force. Applied by an anaesthesiologist not otherwise involved in patient care; a screen/cover was used to blind the intubating clinician to manoeuvre allocation.\n\n**Comparison:** Sham manoeuvre with identical positioning/ritualisation but without applying cricoid pressure. Same blinding approach (screen/cover) to preserve clinician blinding. Cricoid pressure/sham could be interrupted if requested by the intubating clinician (e.g., impaired view).\n\n**Blinding:** Double-blind for the anaesthesiologist and intubating clinician (screen/cover over neck); the individual applying the manoeuvre was not blinded but was not otherwise involved in airway management.\n\n**Sample size & power:** A total of 3434 patients (1717 per arm) were required to test non-inferiority of sham vs Sellick for pulmonary aspiration, assuming 1% event incidence and a non-inferiority margin corresponding to a 50% relative increase (RR margin 1.5), with 80% power and a one-sided alpha of 2.5% (reported as 0.025). Target sample size was 3500 allowing 1.5% consent withdrawal; primary analysis was per-protocol with supportive intention-to-treat analysis.\n\n**Primary outcome:** Pulmonary aspiration\n\n**Secondary outcomes**\n- Aspiration pneumonia (first 24 hours)\n- Severe aspiration pneumonia (first 7 days)\n- Suspected aspiration pneumonia (first 24 hours)\n- Mortality (day 28)\n- Cormack–Lehane grade 3–4 (first attempt)\n- Intubation time\n- Traumatic complications\n\n**Follow-up:** Primary endpoint assessed peri-intubation; secondary outcomes included early pulmonary outcomes (first 24 hours and first 7 days) and mortality to day 28 (or hospital discharge)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Sham could not be declared non-inferior to Sellick for pulmonary aspiration because the upper confidence limit for RR (2.00) exceeded the pre-specified non-inferiority margin (1.50), despite very low absolute aspiration rates (~0.5–0.6%).\n- Cricoid pressure meaningfully worsened airway process metrics (Cormack–Lehane grade 3–4: 10% vs 5%; P<0.001) and prolonged intubation time (median 27 vs 23 seconds; P<0.001).\n- Cricoid pressure was interrupted more often (14% vs 5%; P<0.001) and was associated with more traumatic complications (3% vs 1%; P<0.001)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Traumatic complications were more frequent with cricoid pressure (3% vs 1%; P<0.001), including higher dental injury (0.6% vs 0.2%; P=0.03)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised web-based randomisation (block size 6), stratified by centre; allocation concealment maintained until assignment.\n- **Blinding / performance bias:** Intubating clinician and managing anaesthesiologist were blinded using a neck screen/cover; the manoeuvre performer was unblinded but not otherwise involved in airway management.\n- **Attrition / ITT vs per-protocol:** 3472 randomised; intention-to-treat population 1735 vs 1736; per-protocol population 1729 vs 1730; major protocol violations were uncommon (12/3471; 0.3%). Primary endpoint had no missing values; for day-28 outcomes, losses to follow-up were 33/1735 (1.9%) vs 28/1736 (1.6%).\n- **Protocol adherence / crossover:** Substantial “release” of the assigned manoeuvre occurred by clinical request: interruption of cricoid pressure/sham 246/1736 (14%) vs 86/1736 (5%); P<0.001.\n- **Baseline balance:** Not explicitly detailed in source, but randomisation was stratified and protocol violations were rare.\n\n**Verdict:** Moderate-to-strong: randomisation and blinding were methodologically robust and protocol violations were rare, but frequent manoeuvre interruption and a markedly lower-than-anticipated primary event rate limited the inferential strength of the non-inferiority conclusion."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Surgical RSI population with defined aspiration risks (including emergency surgery); highest-acuity “crash” intubations and patients unable to consent (a common real-world emergency RSI cohort) were excluded.\n- **Applicability / setting:** Operating theatre environment with anaesthesia-trained teams and standardised application training; transferability to ED/ICU/pre-hospital RSI (different operator mix, time pressure, physiology, and aspiration-risk distributions) is uncertain. Target force (30 N) and formal training may not reflect real-world variability in technique; conversely, frequent interruption suggests that “persistent” cricoid pressure may be uncommon in challenging airways. Extremely low aspiration incidence in this trial may not match contexts with higher baseline aspiration risk (e.g., profoundly obtunded emergency presentations), limiting the ability to extrapolate absolute risks.\n\n**Verdict:** Moderate: findings are most applicable to elective/emergency surgical RSI under anaesthesia care in well-resourced settings; generalisability to ED/ICU RSI and to patients unable to consent is limited."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large multicentre double-blind RCT\n- Clinically meaningful primary endpoint (aspiration)\n- Pre-specified non-inferiority design and analysis strategy\n- Low protocol violation rate\n- Objective reporting of airway process metrics and complications\n\n**Limitations**\n- Primary event rarer than assumed (reduced precision)\n- Non-inferiority not demonstrated (inconclusive rather than equivalence)\n- Frequent manoeuvre interruption\n- Exclusion of patients unable to consent (limits applicability to the sickest emergency RSI cohort)\n- Inability to directly measure applied force at the bedside beyond training approximation"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Sham could not be declared non-inferior to cricoid pressure for pulmonary aspiration, largely due to imprecision from very low aspiration event rates. Cricoid pressure worsened laryngoscopic conditions and prolonged intubation, with more recorded traumatic complications."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Interpretation of non-inferiority result:** The accompanying commentary argued that the IRIS result should not be interpreted as vindication of cricoid pressure, emphasising long-standing evidentiary fragility, plausible mechanisms of airway compromise, and the need for clinician readiness to release pressure when it impairs laryngoscopy or ventilation.\n- **Mechanism of cricoid pressure:** Mechanistic and imaging work (pre-dating IRIS) has demonstrated that cricoid pressure may not reliably compress the oesophagus as traditionally conceptualised, with compression of postcricoid hypopharyngeal structures occurring instead; these data support biologic plausibility for worsened laryngoscopic conditions observed in IRIS.\n- **Practice variability and evidence quality:** Comprehensive reviews have highlighted variability in cricoid pressure technique, uncertainty regarding effectiveness in aspiration prevention, and the potential for harm via airway distortion—contextualising IRIS as a necessary but not definitive trial in an area with persistent practice heterogeneity.\n- **Role in trauma airway guidelines:** Trauma airway guidance has historically included cricoid pressure among RSI adjuncts, but recommendations have been constrained by evidence quality and balanced against airway management priorities; IRIS reinforces the clinical logic embedded in such guidance that airway management success and oxygenation take precedence when cricoid pressure impairs intubation."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is cricoid pressure effective in populations with a higher baseline risk of aspiration (e.g., emergency department, ICU, or pre-hospital RSI)?\n- What is the optimal force and technique for cricoid pressure application, and can it be reliably measured and maintained in real-world practice?\n- Would a larger trial, or one using a different non-inferiority margin, yield a definitive answer on the efficacy of cricoid pressure for preventing aspiration?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

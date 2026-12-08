@@ -1,0 +1,479 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "paramedic2",
+  "acronym": "PARAMEDIC2",
+  "title": "Epinephrine in Out-of-Hospital Cardiac Arrest",
+  "year": 2018,
+  "citation": {
+    "text": "Perkins GD, Ji C, Deakin CD, et al. A randomized trial of epinephrine in out-of-hospital cardiac arrest. N Engl J Med. 2018;379(8):711-721.",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa1806842",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Hemodynamic Monitoring",
+    "tags": [
+      "epinephrine",
+      "adrenaline",
+      "cardiac arrest",
+      "out-of-hospital",
+      "ROSC",
+      "neurological outcome"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/PARAMEDIC2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, prehospital",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "pragmatic",
+      "placebo-controlled"
+    ],
+    "n": 8014,
+    "evidence_level": "High-quality RCT",
+    "setting": "Five UK NHS ambulance services (England and Wales); paramedic-led ALS; randomisation at the point a study drug pack was opened during ongoing resuscitation.",
+    "follow_up": "Primary at 30 days; neurological outcomes at discharge and 3 months; longer-term follow-up at 6 and 12 months reported subsequently."
+  },
+  "pico": {
+    "population": "Adults with out-of-hospital cardiac arrest treated by paramedics",
+    "intervention": "Epinephrine 1 mg IV/IO every 3–5 minutes (max 10 doses)",
+    "comparison": "Placebo (0.9% saline) in identical syringes and schedule",
+    "outcome": "30-day survival"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Epinephrine",
+      "detail": "Epinephrine 1 mg IV/IO every 3–5 minutes (max 10 doses)",
+      "n": 4012
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo (0.9% saline) in identical syringes and schedule",
+      "n": 3995
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "Epinephrine increased 30-day survival but did not significantly improve neurologically favourable survival, with more severe disability among survivors.",
+    "bottom_line": "Epinephrine remains a standard ALS drug for OHCA, but its benefit is primarily in achieving ROSC and hospital admission; the survival gain is small and comes with a trade-off of more severe disability among survivors.",
+    "applies_to": "Adult OHCA patients treated by paramedic-led ALS in systems with similar response intervals; most applicable to non-shockable rhythms.",
+    "does_not_mean": [
+      "Epinephrine should be withheld; it still improves survival, but clinicians and systems must weigh the survival–disability trade-off."
+    ],
+    "caveats": [
+      "Guidelines continue to recommend epinephrine; timing and rhythm-based algorithms unchanged.",
+      "Shared decision-making and advance care planning may be informed by the quantified disability risk.",
+      "Systems should anticipate increased ICU/hospital utilisation from more ROSC and admissions."
+    ],
+    "takeaway": "Epinephrine increases ROSC and modestly improves survival but does not clearly improve neurologically favourable survival, and increases severe disability among survivors.",
+    "authors_conclusion": "Epinephrine increased 30-day survival but did not significantly improve favourable neurological outcome, and increased severe neurological impairment among survivors."
+  },
+  "outcomes": [
+    {
+      "name": "Survival at 30 days",
+      "role": "primary",
+      "a": {
+        "events": 130,
+        "total": 4012,
+        "text": "130/4012 (3.2%)",
+        "pct": 3.2
+      },
+      "b": {
+        "events": 94,
+        "total": 3995,
+        "text": "94/3995 (2.4%)",
+        "pct": 2.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.39,
+        "ci": [
+          1.06,
+          1.82
+        ],
+        "p": "0.02",
+        "text": "OR 1.39 1.06 to 1.82"
+      },
+      "note": "Adjusted OR 1.47; 95% CI 1.09 to 1.97",
+      "plot": {
+        "measure": "RR",
+        "value": 1.377,
+        "ci": [
+          1.06,
+          1.789
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival until hospital admission (sustained ROSC)",
+      "role": "secondary",
+      "a": {
+        "events": 947,
+        "total": 3973,
+        "text": "947/3973 (23.8%)",
+        "pct": 23.8
+      },
+      "b": {
+        "events": 319,
+        "total": 3982,
+        "text": "319/3982 (8.0%)",
+        "pct": 8.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 3.59,
+        "ci": [
+          3.14,
+          4.12
+        ],
+        "p": "Not reported",
+        "text": "OR 3.59 3.14 to 4.12"
+      },
+      "note": "Adjusted OR 3.83; 95% CI 3.30 to 4.43",
+      "plot": {
+        "measure": "RR",
+        "value": 2.975,
+        "ci": [
+          2.641,
+          3.351
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital discharge",
+      "role": "secondary",
+      "a": {
+        "events": 128,
+        "total": 4009,
+        "text": "128/4009 (3.2%)",
+        "pct": 3.2
+      },
+      "b": {
+        "events": 91,
+        "total": 3995,
+        "text": "91/3995 (2.3%)",
+        "pct": 2.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.41,
+        "ci": [
+          1.08,
+          1.86
+        ],
+        "p": "Not reported",
+        "text": "OR 1.41 1.08 to 1.86"
+      },
+      "note": "Adjusted OR 1.48; 95% CI 1.10 to 2.00",
+      "plot": {
+        "measure": "RR",
+        "value": 1.402,
+        "ci": [
+          1.075,
+          1.827
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to discharge with favourable neurological outcome (mRS 0–3)",
+      "role": "secondary",
+      "a": {
+        "events": 87,
+        "total": 4007,
+        "text": "87/4007 (2.2%)",
+        "pct": 2.2
+      },
+      "b": {
+        "events": 74,
+        "total": 3994,
+        "text": "74/3994 (1.9%)",
+        "pct": 1.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.18,
+        "ci": [
+          0.86,
+          1.61
+        ],
+        "p": "Not reported",
+        "text": "OR 1.18 0.86 to 1.61"
+      },
+      "note": "Adjusted OR 1.19; 95% CI 0.85 to 1.68",
+      "plot": {
+        "measure": "RR",
+        "value": 1.172,
+        "ci": [
+          0.862,
+          1.593
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival at 3 months",
+      "role": "secondary",
+      "a": {
+        "events": 121,
+        "total": 4009,
+        "text": "121/4009 (3.0%)",
+        "pct": 3.0
+      },
+      "b": {
+        "events": 86,
+        "total": 3991,
+        "text": "86/3991 (2.2%)",
+        "pct": 2.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.41,
+        "ci": [
+          1.07,
+          1.87
+        ],
+        "p": "Not reported",
+        "text": "OR 1.41 1.07 to 1.87"
+      },
+      "note": "Adjusted OR 1.47; 95% CI 1.08 to 2.00",
+      "plot": {
+        "measure": "RR",
+        "value": 1.401,
+        "ci": [
+          1.066,
+          1.84
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival at 3 months with favourable neurological outcome (mRS 0–3)",
+      "role": "secondary",
+      "a": {
+        "events": 82,
+        "total": 3986,
+        "text": "82/3986 (2.1%)",
+        "pct": 2.1
+      },
+      "b": {
+        "events": 63,
+        "total": 3979,
+        "text": "63/3979 (1.6%)",
+        "pct": 1.6
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.31,
+        "ci": [
+          0.94,
+          1.82
+        ],
+        "p": "Not reported",
+        "text": "OR 1.31 0.94 to 1.82"
+      },
+      "note": "Adjusted OR 1.39; 95% CI 0.97 to 2.01",
+      "plot": {
+        "measure": "RR",
+        "value": 1.299,
+        "ci": [
+          0.938,
+          1.799
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe neurological impairment among survivors at discharge (mRS 4–5)",
+      "role": "secondary",
+      "a": {
+        "events": 39,
+        "total": 126,
+        "text": "39/126 (31.0%)",
+        "pct": 31.0
+      },
+      "b": {
+        "events": 16,
+        "total": 90,
+        "text": "16/90 (17.8%)",
+        "pct": 17.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Reported among survivors; illustrates disability burden",
+      "plot": {
+        "measure": "RR",
+        "value": 1.741,
+        "ci": [
+          1.04,
+          2.915
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Median ICU length of stay among survivors (days)",
+      "role": "secondary",
+      "a": {
+        "text": "7.5 (IQR 3.6–14.4)"
+      },
+      "b": {
+        "text": "7.0 (IQR 3.7–19.1)"
+      },
+      "effect": {
+        "measure": "Not applicable",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": "Not applicable Not applicable Not applicable"
+      },
+      "note": "Among non-survivors: 2.0 (0.9–3.8) vs 3.0 (1.6–5.6)",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted, pragmatic RCT that provides high-certainty evidence of a small survival benefit from epinephrine in OHCA, but no clear improvement in neurologically favourable survival, with a concerning increase in severe disability among survivors.",
+    "internal_validity": "Internal validity is strong overall (concealed allocation, double-blind, near-complete follow-up), modestly tempered by post-randomisation exclusions and modified ITT.",
+    "external_validity": "External validity is generally good for adult OHCA managed by paramedic-led ALS in high-income EMS systems, limited for excluded subgroups and settings with different prehospital care structure.",
+    "strengths": [
+      "Large sample size (n=8014) with high event ascertainment for primary endpoint.",
+      "Rare prehospital placebo-controlled, double-blind design, directly addressing confounding by indication.",
+      "Pragmatic delivery embedded within routine ALS pathways across multiple ambulance services.",
+      "Clinically meaningful outcome hierarchy: 30-day survival plus functional neurological outcomes (mRS) at discharge and 3 months."
+    ],
+    "limitations": [
+      "Modified ITT analysis and post-randomisation exclusions introduce small risk of bias vs strict ITT.",
+      "Absolute survival benefit small (0.8% at 30 days); estimates for favourable neurological survival imprecise due to low survivor numbers.",
+      "Median drug delivery time (~21 min from call) reflects real-world systems but limits inference about earlier administration.",
+      "mRS provides broad disability signal but may not capture cognitive and psychosocial morbidity typical after cardiac arrest."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Haywood 2021 long-term follow-up",
+        "relation": "Long-term outcomes of PARAMEDIC2 participants, reporting 6- and 12-month survival and neurological status."
+      },
+      {
+        "name": "AHA 2025 guidelines",
+        "relation": "Guideline update that incorporates PARAMEDIC2 evidence, continuing to recommend epinephrine in ALS."
+      },
+      {
+        "name": "ERC 2025 guidelines",
+        "relation": "European guideline update similarly maintaining epinephrine in ALS algorithms."
+      }
+    ],
+    "unresolved": [
+      "Would earlier epinephrine administration (e.g., first dose before 21 min) alter the survival–disability trade-off?",
+      "Is there a subgroup (e.g., initial shockable rhythm, witnessed arrest) that derives net benefit without increased disability?",
+      "Can post-resuscitation care be optimised to reduce severe neurological impairment in epinephrine-treated survivors?",
+      "What are the long-term functional, cognitive, and quality-of-life outcomes beyond mRS?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=8014",
+      "30-day survival: 3.2% vs 2.4% (OR 1.39, NNT 112)",
+      "ROSC: 36.3% vs 11.7%",
+      "Severe disability among survivors at discharge: 31.0% vs 17.8%"
+    ],
+    "takeaway": "Epinephrine increases ROSC and modestly improves survival but does not clearly improve neurologically favourable survival, and increases severe disability among survivors."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Adrenaline has been embedded in adult ALS algorithms for decades for its α-adrenergic vasoconstrictor effect, but evidence for clinically meaningful outcomes was limited and conflicted.\n\n**Gap.** Observational data were confounded by indication; it was unclear whether adrenaline improved long-term survival with good neurological function or merely increased ROSC at the cost of worse neurological outcomes.\n\n**Hypothesis.** Standard-dose epinephrine would improve 30-day survival compared with placebo, and any survival benefit would translate into more survivors with favourable neurological outcome (mRS 0–3)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, individually randomised, multicentre, double-blind, placebo-controlled, prehospital trial with deferred consent.\n\n**Setting:** Five UK NHS ambulance services (England and Wales); paramedic-led ALS; randomisation at the point a study drug pack was opened during ongoing resuscitation.\n\n**Inclusion**\n- Adult out-of-hospital cardiac arrest with resuscitation attempted by participating paramedics\n- Trial pack opened for IV/IO study-drug administration during ALS\n\n**Exclusion**\n- Known/suspected age <16 years\n- Known pregnancy\n- Arrest due to anaphylaxis or life-threatening asthma\n- Adrenaline administered before ambulance arrival\n- Other protocol-specified ineligibility (e.g., DNAR status, ROSC before drug administration)\n\n**Intervention:** Epinephrine 1 mg (10 mL of 1:10,000) IV or IO; non-shockable rhythms: as soon as IV/IO access achieved; shockable rhythms: after the third shock; repeated every 3–5 minutes, up to 10 doses.\n\n**Comparison:** 0.9% saline in identical prefilled syringes, same dosing schedule and 10-dose cap.\n\n**Blinding:** Double-blind (paramedics, receiving clinicians, outcome assessors, trial team); allocation concealed via identical packs/syringes.\n\n**Sample size & power:** Planned 8000 to detect a 2% absolute difference in 30-day survival (6% vs 8%) with 93% power at two-sided 5% significance.\n\n**Primary outcome:** Survival at 30 days\n\n**Secondary outcomes**\n- Survival until hospital admission (sustained ROSC)\n- Survival to hospital discharge\n- Survival to discharge with favourable neurological outcome (mRS 0–3)\n- Survival at 3 months\n- Survival at 3 months with favourable neurological outcome (mRS 0–3)\n- Severe neurological impairment among survivors at discharge (mRS 4–5)\n- ICU length of stay\n\n**Follow-up:** Primary at 30 days; neurological outcomes at discharge and 3 months; longer-term follow-up at 6 and 12 months reported subsequently."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Epinephrine increased 30-day survival from 2.4% to 3.2% (OR 1.39; 95% CI 1.06–1.82; P=0.02), NNT 112.\n- Large physiological signal: ROSC 36.3% vs 11.7%; sustained ROSC to hospital admission 23.8% vs 8.0% (OR 3.59).\n- No significant increase in favourable neurological survival at discharge (2.2% vs 1.9%) or 3 months (2.1% vs 1.6%).\n- Among survivors, severe disability at discharge (mRS 4–5) more frequent with epinephrine (31.0% vs 17.8%)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Shockable vs non-shockable rhythm | Not reported | Not reported | Not reported | Not reported | Not reported | 0.15 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No specific safety concerns reported beyond the disability signal."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Individual allocation via concealed trial packs opened during resuscitation; 1:1 minimisation algorithm; allocation concealment robust due to indistinguishable packs/syringes.\n- **Blinding / performance bias:** Double-blind across prehospital and in-hospital phases; primary outcome objective; neurological outcome (mRS) more vulnerable but prespecified and standardised.\n- **Attrition / ITT vs per-protocol:** Modified ITT: 8103 packs opened, 87 excluded post-randomisation (plus 2 unknown allocation), leaving 8014 analysed; primary outcome ascertainment near-complete (99.9%).\n- **Protocol adherence / crossover:** Median call-to-drug time similar (21.5 vs 21.1 min); mean doses similar (4.9 vs 5.1); resuscitation duration modestly longer in epinephrine arm (47.5 vs 43.1 min).\n- **Baseline balance:** Well balanced: age ~70 years, male ~65%, shockable rhythm ~19%, bystander CPR ~59%, medical cause ~91%.\n\n**Verdict:** Internal validity is strong overall (concealed allocation, double-blind, near-complete follow-up), modestly tempered by post-randomisation exclusions and modified ITT."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical adult OHCA case-mix (mean age ~70, ~78% non-shockable rhythms, ~59% bystander CPR); excludes children, pregnancy, anaphylaxis/asthma, and pre-EMS adrenaline.\n- **Applicability / setting:** Generalises well to paramedic-led ALS in high-income EMS systems with similar response intervals; not directly tested in physician-led systems with earlier drug delivery or in-hospital cardiac arrest; comparator was placebo, not alternative vasopressor.\n\n**Verdict:** External validity is generally good for adult OHCA managed by paramedic-led ALS in high-income EMS systems, limited for excluded subgroups and settings with different prehospital care structure."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large sample size (n=8014) with high event ascertainment for primary endpoint.\n- Rare prehospital placebo-controlled, double-blind design, directly addressing confounding by indication.\n- Pragmatic delivery embedded within routine ALS pathways across multiple ambulance services.\n- Clinically meaningful outcome hierarchy: 30-day survival plus functional neurological outcomes (mRS) at discharge and 3 months.\n\n**Limitations**\n- Modified ITT analysis and post-randomisation exclusions introduce small risk of bias vs strict ITT.\n- Absolute survival benefit small (0.8% at 30 days); estimates for favourable neurological survival imprecise due to low survivor numbers.\n- Median drug delivery time (~21 min from call) reflects real-world systems but limits inference about earlier administration.\n- mRS provides broad disability signal but may not capture cognitive and psychosocial morbidity typical after cardiac arrest."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Epinephrine increased 30-day survival but did not significantly improve favourable neurological outcome, and increased severe neurological impairment among survivors."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Survival–neurological outcome tension:** Absolute survival gain small (3.2% vs 2.4%), favourable neurological survival not significantly improved, and severe disability more common with epinephrine (31.0% vs 17.8%), challenging the ethical framing of 'benefit' in cardiac arrest trials.\n- **Longer-term outcomes:** At 6 months: favourable neurological outcome 2.0% vs 1.5% (adjusted OR 1.35; 95% CI 0.93–1.97); survival 2.9% vs 2.2% (adjusted OR 1.43; 95% CI 1.05–1.96). At 12 months: survival 2.7% vs 2.0% (adjusted OR 1.38; 95% CI 1.00–1.92). Functional, cognitive, and quality-of-life domains assessed but detailed differences not reported in abstract.\n- **Economic evaluation:** PARAMEDIC2 programme included an economic evaluation from NHS perspective (2016/17 GBP); cost-effectiveness results not reported in available abstract.\n- **Guideline impact:** International guidelines (AHA 2025, ERC 2025) continue to incorporate epinephrine as standard therapy within adult ALS algorithms, with dosing and timing aligned to rhythm-based pathways."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would earlier epinephrine administration (e.g., first dose before 21 min) alter the survival–disability trade-off?\n- Is there a subgroup (e.g., initial shockable rhythm, witnessed arrest) that derives net benefit without increased disability?\n- Can post-resuscitation care be optimised to reduce severe neurological impairment in epinephrine-treated survivors?\n- What are the long-term functional, cognitive, and quality-of-life outcomes beyond mRS?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

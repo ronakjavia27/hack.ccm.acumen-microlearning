@@ -1,0 +1,394 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "heidegger",
+  "acronym": "Heidegger (Optimisation of energy provision with supplemental parenteral nutrition in critically ill patients)",
+  "title": "Heidegger (Optimisation of energy provision with supplemental parenteral nutrition in critically ill patients)",
+  "year": 2013,
+  "citation": {
+    "text": "Heidegger CP, Berger MM, Graf S, et al. Optimisation of energy provision with supplemental parenteral nutrition in critically ill patients: a randomised controlled clinical trial. Lancet. 2013;381(9864):385-393.",
+    "journal": "The Lancet",
+    "first_author": "",
+    "doi": "10.1016/s0140-6736(12)61351-8",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Parenteral Nutrition",
+    "tags": [
+      "nutrition",
+      "supplemental parenteral nutrition",
+      "enteral nutrition",
+      "nosocomial infection",
+      "critical illness"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Nutrition"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Nutrition/Heidegger"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — two-centre, open-label, stratified, superiority",
+    "features": [
+      "open-label"
+    ],
+    "n": 305,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "Two mixed medical-surgical ICUs in two Swiss university hospitals (Geneva and Lausanne).",
+    "follow_up": "28 days"
+  },
+  "pico": {
+    "population": "Adult ICU patients receiving EN but achieving <60% of calculated energy target by day 3, expected ICU stay >5 days and survival >7 days",
+    "intervention": "Supplemental parenteral nutrition (SPN) added to EN from day 4 to day 8, titrated to 100% of prespecified energy target (indirect calorimetry preferred), using all-in-one PN admixture",
+    "comparison": "EN alone during days 4–8, no supplemental PN per protocol",
+    "outcome": "Primary: nosocomial infection (CDC criteria) between day 9 and day 28; Secondary: antibiotic days, ventilation hours in patients without infection, 28-day and ICU mortality"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Supplemental PN",
+      "detail": "Supplemental parenteral nutrition (SPN) added to EN from day 4 to day 8, titrated to 100% of prespecified energy target (indirect calorimetry preferred), using all-in-one PN admixture",
+      "n": 153
+    },
+    {
+      "id": "b",
+      "label": "Enteral nutrition alone",
+      "detail": "EN alone during days 4–8, no supplemental PN per protocol",
+      "n": 152
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Adding supplemental parenteral nutrition from days 4–8 to achieve energy targets in ICU patients with persistent EN underfeeding reduces nosocomial infections and antibiotic exposure, but not mortality.",
+    "bottom_line": "In select ICU patients with persistent EN underfeeding at day 3, supplemental PN (days 4–8) targeting 100% of measured energy expenditure reduces nosocomial infections and antibiotic days, but does not improve mortality.",
+    "applies_to": "Patients with expected ICU stay >5 days, still receiving <60% of energy target by day 3 despite optimized EN.",
+    "does_not_mean": [
+      "Not applicable to all ICU patients; not a license for early PN or overfeeding; the benefit could be from energy, protein, or both, not necessarily a route-specific effect."
+    ],
+    "caveats": [
+      "Use indirect calorimetry to guide energy target and minimize overfeeding risk",
+      "Ensure safe PN delivery processes (line care, infection prevention)",
+      "Limit SPN duration to the intervention window (5 days) unless EN remains insufficient and patient continues to meet high-risk criteria"
+    ],
+    "takeaway": "In persistently underfed ICU patients, delayed supplemental PN cuts nosocomial infections, but the benefit may be from protein/energy correction and requires safe delivery.",
+    "authors_conclusion": "Among ICU patients still substantially underfed by EN on day 3, a time-limited SPN strategy to reach energy targets reduced nosocomial infection and antibiotic exposure without a clear signal of mortality benefit."
+  },
+  "outcomes": [
+    {
+      "name": "Nosocomial infection (day 9–28)",
+      "role": "primary",
+      "a": {
+        "events": 41,
+        "total": 153,
+        "text": "41/153 (27%)",
+        "pct": 26.8
+      },
+      "b": {
+        "events": 58,
+        "total": 152,
+        "text": "58/152 (38%)",
+        "pct": 38.2
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.65,
+        "ci": [
+          0.43,
+          0.97
+        ],
+        "p": "0.0338",
+        "text": "HR 0.65 0.43 to 0.97"
+      },
+      "note": "Primary endpoint; time-to-first infection; CDC criteria, confirmed by independent specialist.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.702,
+        "ci": [
+          0.504,
+          0.978
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Energy delivery (days 4–8)",
+      "role": "secondary",
+      "a": {
+        "text": "28 ± 6 kcal/kg/day"
+      },
+      "b": {
+        "text": "20 ± 5 kcal/kg/day"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.0001",
+        "text": "mean difference"
+      },
+      "note": "Process measure; group separation achieved.",
+      "plot": null
+    },
+    {
+      "name": "Protein delivery (days 4–8)",
+      "role": "secondary",
+      "a": {
+        "text": "1.2 ± 0.3 g/kg/day"
+      },
+      "b": {
+        "text": "0.8 ± 0.2 g/kg/day"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.0001",
+        "text": "mean difference"
+      },
+      "note": "Process measure; protein delivery increased alongside energy.",
+      "plot": null
+    },
+    {
+      "name": "Days with antibiotic therapy (day 9–28)",
+      "role": "secondary",
+      "a": {
+        "text": "6 (7)"
+      },
+      "b": {
+        "text": "8 (8)"
+      },
+      "effect": {
+        "measure": "adjusted difference (β)",
+        "value": -2.3,
+        "ci": [
+          -4.1,
+          -0.5
+        ],
+        "p": "0.001",
+        "text": "adjusted difference (β) -2.3 -4.1 to -0.5"
+      },
+      "note": "Adjusted regression model.",
+      "plot": null
+    },
+    {
+      "name": "Mechanical ventilation hours in patients without nosocomial infection (day 9–28)",
+      "role": "safety",
+      "a": {
+        "text": "15 (59)"
+      },
+      "b": {
+        "text": "29 (61)"
+      },
+      "effect": {
+        "measure": "adjusted difference (β)",
+        "value": -1.3,
+        "ci": [
+          -2.1,
+          -0.4
+        ],
+        "p": "0.0028",
+        "text": "adjusted difference (β) -1.3 -2.1 to -0.4"
+      },
+      "note": "Post-hoc restriction to those without infection; interpret cautiously.",
+      "plot": null
+    },
+    {
+      "name": "28-day all-cause mortality",
+      "role": "secondary",
+      "a": {
+        "events": 20,
+        "total": 153,
+        "text": "20/153 (13%)",
+        "pct": 13.1
+      },
+      "b": {
+        "events": 28,
+        "total": 152,
+        "text": "28/152 (18%)",
+        "pct": 18.4
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.6,
+        "ci": [
+          0.3,
+          1.2
+        ],
+        "p": "0.1193",
+        "text": "HR 0.6 0.3 to 1.2"
+      },
+      "note": "Not statistically significant.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.71,
+        "ci": [
+          0.418,
+          1.203
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 8,
+        "total": 153,
+        "text": "8/153 (5%)",
+        "pct": 5.2
+      },
+      "b": {
+        "events": 12,
+        "total": 152,
+        "text": "12/152 (8%)",
+        "pct": 7.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.6,
+        "ci": [
+          0.2,
+          1.6
+        ],
+        "p": "0.2118",
+        "text": "HR 0.6 0.2 to 1.6"
+      },
+      "note": "Not statistically significant.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.662,
+        "ci": [
+          0.279,
+          1.575
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-conducted RCT with concealed allocation and meaningful between-group nutrition separation; however, open-label design, adjudicated primary endpoint, and higher discontinuation in the intervention arm introduce some bias. The observed reduction in nosocomial infections is likely real but should be interpreted in the context of these limitations.",
+    "internal_validity": "Moderate-to-strong: allocation concealment and meaningful exposure separation support causal inference, but open-label delivery and a partly adjudicated primary outcome leave residual risk of performance and ascertainment bias.",
+    "external_validity": "Generalisability is focused rather than broad: the results support a step‑up SPN strategy for persistently underfed ICU patients, particularly in centres capable of safe PN delivery and avoidance of overfeeding.",
+    "strengths": [
+      "Concealed allocation using sequentially numbered opaque envelopes",
+      "Clinically meaningful primary endpoint with prespecified CDC definitions",
+      "Deliberate separation window (intervention days 4–8; infections counted days 9–28) to reduce contamination",
+      "Preference for indirect calorimetry to set energy targets, reducing overfeeding risk",
+      "Meaningful separation in energy and protein delivery between groups",
+      "Masked statisticians and partially blinded infection ascertainment/confirmation by independent specialist"
+    ],
+    "limitations": [
+      "Open-label care allows potential co-intervention bias (e.g., antibiotic use, feeding advancement)",
+      "Two-centre design may limit external validity",
+      "Protocol violations and discontinuations more frequent in SPN arm (20/153 vs 10/152)",
+      "Primary endpoint depends on clinical adjudication of infections, less objective than mortality",
+      "Intervention increased both energy and protein, preventing attribution of benefit to a specific nutrient or route",
+      "No statistically significant mortality benefit demonstrated"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "EPaNIC",
+        "relation": "Compared early full PN with late PN in a broad ICU population; showed potential harm with early PN, contrasting with delayed SPN in selected underfed patients where benefit was seen.",
+        "id": "epanic"
+      },
+      {
+        "name": "CALORIES",
+        "relation": "Pragmatic comparison of early EN vs early PN found no mortality difference; supports that route may matter less than timing and nutritional adequacy in broad populations.",
+        "id": "calories"
+      },
+      {
+        "name": "NUTRIREA-3",
+        "relation": "Trial comparing early enteral vs parenteral nutrition in shock patients; reinforces that route questions are highly context-dependent and population-specific."
+      }
+    ],
+    "unresolved": [
+      "Is the reduction in infections attributable to energy, protein, or both?",
+      "Would an isocaloric, isoprotein comparator yield the same benefit?",
+      "Does SPN reduce long-term functional outcomes or mortality in larger trials?",
+      "Is indirect calorimetry essential to guide targets, or can predictive equations suffice?",
+      "What is the optimal duration of SPN – would longer treatment increase benefit or harm?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=305",
+      "Primary: nosocomial infection 27% vs 38%, HR 0.65 (95% CI 0.43-0.97)",
+      "Energy delivered: 28 vs 20 kcal/kg/day; Protein: 1.2 vs 0.8 g/kg/day",
+      "28-day mortality: 13% vs 18% (HR 0.60, P=0.12, not significant)"
+    ],
+    "takeaway": "In persistently underfed ICU patients, delayed supplemental PN cuts nosocomial infections, but the benefit may be from protein/energy correction and requires safe delivery."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Enteral nutrition is first-line in critical illness, but delivery commonly falls short of energy/protein targets. Observational data associate cumulative deficits with worse outcomes including infections. Early full parenteral nutrition is controversial due to overfeeding, hyperglycaemia, and infection risk.\n\n**Gap.** Whether a delayed step‑up strategy—adding supplemental PN only when EN remains insufficient after several days—can improve outcomes without the harms of early PN.\n\n**Hypothesis.** In ICU patients still underfed after 3 days of EN, adding SPN from days 4–8 to reach 100% of energy target will reduce subsequent nosocomial infections."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, controlled, investigator-initiated, two-centre (Swiss university hospital ICUs), open-label trial; stratified block randomisation (block size 4); infection ascertainment by blinded cross-centre investigator and confirmatory infectious disease specialist; statisticians masked.\n\n**Setting:** Two mixed medical-surgical ICUs in two Swiss university hospitals (Geneva and Lausanne).\n\n**Inclusion**\n- Adult ICU patients receiving EN but failing to reach 60% of calculated/measured energy target by day 3\n- Expected ICU stay >5 days and expected survival >7 days\n\n**Intervention:** EN continued plus supplemental PN (SPN) for 5 days (days 4–8 after enrolment). SPN titrated daily to achieve 100% of the prespecified energy target, using an all-in-one PN admixture delivered via central venous catheter if present (otherwise peripheral). Co-interventions: daily calorie/protein tracking, glycaemic management with algorithmised insulin.\n\n**Comparison:** EN alone during the intervention window (days 4–8), with ongoing attempts to optimise EN as per routine care. No supplemental PN allowed per protocol.\n\n**Blinding:** Open-label to clinicians/patients. Infection data collected by a blinded investigator from the alternate centre and diagnoses confirmed by an independent infectious diseases specialist. Statisticians masked to group assignment.\n\n**Sample size & power:** 296 patients required to detect a 33% relative reduction in nosocomial infection rate (assumed 50% baseline) with 80% power; alpha not reported. 305 patients randomised.\n\n**Primary outcome:** Time from day 9 to first nosocomial infection (defined by CDC criteria across five categories: respiratory, bloodstream, urogenital, abdominal, other) up to day 28.\n\n**Secondary outcomes**\n- Energy delivery (kcal/kg/day) during days 4–8\n- Protein delivery (g/kg/day) during days 4–8\n- Days with antibiotic therapy (day 9–28)\n- Mechanical ventilation hours in patients without nosocomial infection (day 9–28)\n- 28-day all-cause mortality\n- ICU mortality\n\n**Follow-up:** 28 days"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- SPN achieved near-target energy delivery: 28 ± 6 vs 20 ± 5 kcal/kg/day (P<0.0001)\n- Primary endpoint: nosocomial infection 27% vs 38% (HR 0.65, 95% CI 0.43–0.97, P=0.0338)\n- No significant difference in 28-day mortality (13% vs 18%, HR 0.6, 95% CI 0.3–1.2)\n- Antibiotic days reduced: 6 (7) vs 8 (8) days (adjusted difference −2.3, 95% CI −4.1 to −0.5, P=0.001)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Stratified allocation with block size of four; sequentially numbered, sealed, opaque envelopes used, supporting concealment.\n- **Blinding / performance bias:** Open-label trial; risk of co-intervention bias (e.g., antibiotic thresholds, line care) mitigated by blinded cross-centre infection data collection and independent confirmation by infectious diseases specialist; statisticians masked.\n- **Attrition / ITT vs per-protocol:** Discontinuation higher in SPN arm (20/153 vs 10/152, mainly protocol violations); primary analysis was intention-to-treat, preserving randomisation integrity.\n- **Protocol adherence / exposure separation:** Substantial separation in nutrition delivery: 28±6 vs 20±5 kcal/kg/day and 1.2±0.3 vs 0.8±0.2 g/kg/day during days 4–8, confirming intervention fidelity.\n- **Baseline balance:** Groups broadly similar in severity (SAPS II 49 vs 47, APACHE II 22 vs 23), age (61 vs 60), surgical admissions (46% vs 45%); minor diagnostic imbalances reduced by adjusted analyses.\n- **Timing of outcome assessment:** Infection window (day 9–28) after intervention window (days 4–8) reduces contamination by early infections unlikely related to intervention.\n- **Outcome assessment / adjudication:** Primary outcome requires clinical adjudication; use of prespecified CDC definitions and independent confirmation strengthens confidence, but complete objectivity impossible in open-label design.\n- **Statistical rigour:** Prespecified sample size met (305 vs 296); ITT with time-to-event analysis (Cox regression) appropriate; multiplicity control (Benjamini‑Hochberg) for secondary outcomes.\n\n**Verdict:** Moderate-to-strong: allocation concealment and meaningful exposure separation support causal inference, but open-label delivery and a partly adjudicated primary outcome leave residual risk of performance and ascertainment bias."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enriched for a selected subgroup: patients still receiving <60% of energy targets by EN at day 3 and expected prolonged ICU stay; not generalisable to all ICU patients.\n- **Setting and feasibility:** Two well-resourced Swiss ICUs with access to indirect calorimetry; infection reduction may be harder to reproduce where PN delivery, line care, and calorimetry are less standardised.\n- **Applicability:** Results support a ‘step‑up’ SPN strategy in persistently underfed patients at centres capable of safe PN delivery and overfeeding avoidance; not for routine early PN.\n\n**Verdict:** Generalisability is focused rather than broad: the results support a step‑up SPN strategy for persistently underfed ICU patients, particularly in centres capable of safe PN delivery and avoidance of overfeeding."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Concealed allocation using sequentially numbered opaque envelopes\n- Clinically meaningful primary endpoint with prespecified CDC definitions\n- Deliberate separation window (intervention days 4–8; infections counted days 9–28) to reduce contamination\n- Preference for indirect calorimetry to set energy targets, reducing overfeeding risk\n- Meaningful separation in energy and protein delivery between groups\n- Masked statisticians and partially blinded infection ascertainment/confirmation by independent specialist\n\n**Limitations**\n- Open-label care allows potential co-intervention bias (e.g., antibiotic use, feeding advancement)\n- Two-centre design may limit external validity\n- Protocol violations and discontinuations more frequent in SPN arm (20/153 vs 10/152)\n- Primary endpoint depends on clinical adjudication of infections, less objective than mortality\n- Intervention increased both energy and protein, preventing attribution of benefit to a specific nutrient or route\n- No statistically significant mortality benefit demonstrated"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among ICU patients still substantially underfed by EN on day 3, a time-limited SPN strategy to reach energy targets reduced nosocomial infection and antibiotic exposure without a clear signal of mortality benefit."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Editorial interpretation:** Editorial framed trial as supporting delayed, targeted SPN with indirect calorimetry as safeguard against overfeeding, not routine early PN.\n- **Underfeeding of control group:** Control group remained markedly underfed (20 kcal/kg/day); observed effect may reflect correction of energy/protein deficit rather than a route-specific benefit; an isocaloric/isoprotein comparator was not tested.\n- **Bias vector from open-label design:** Open-label delivery and adjudicated infection endpoint may introduce co-intervention and ascertainment bias, partially mitigated by blinded cross‑centre infection collection and independent confirmation.\n- **Enrolment timing and infection window:** Authors emphasised enrolment of patients with persistent EN failure at day 3; infections counted from day 9 to avoid misclassification of early infections unrelated to intervention.\n- **Comparison with other trials:** Subsequent RCTs (EPaNIC, CALORIES, NUTRIREA‑3) highlight that timing and patient selection are critical; early full PN in broad populations differs from delayed SPN in underfed patients, and pragmatic route comparison found no mortality difference.\n- **Early PN in short-term barriers:** Early PN has been used without excess infectious harm in patients with short-term EN barriers, supporting context‑dependent use when EN is not feasible.\n- **Guidelines and step‑up approach:** Guidelines endorse early EN when feasible and a step‑up SPN approach after several days if EN remains insufficient, emphasising nutritional risk and safe PN delivery processes.\n- **Meta‑analytic synthesis:** Meta‑analyses of SPN trials report heterogeneous effects; trial context (timing, calorimetry, baseline deficits, protein co‑delivery) materially shapes estimated benefit."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is the reduction in infections attributable to energy, protein, or both?\n- Would an isocaloric, isoprotein comparator yield the same benefit?\n- Does SPN reduce long-term functional outcomes or mortality in larger trials?\n- Is indirect calorimetry essential to guide targets, or can predictive equations suffice?\n- What is the optimal duration of SPN – would longer treatment increase benefit or harm?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

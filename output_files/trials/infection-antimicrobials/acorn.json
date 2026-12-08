@@ -1,0 +1,211 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "acorn",
+  "acronym": "ACORN",
+  "title": "Cefepime vs Piperacillin-Tazobactam in Hospitalized Adults With Suspected Infection: The ACORN Randomized Clinical Trial",
+  "year": 2023,
+  "citation": {
+    "text": "Qian ET, Rhee C, D'Silva KM, et al; for the ACORN Trial Investigators. Cefepime vs Piperacillin-Tazobactam in Hospitalized Adults With Suspected Infection: The ACORN Randomized Clinical Trial. JAMA. 2023;330(15):1446-1455. doi:10.1001/jama.2023.19582.",
+    "journal": "the Journal of the American Medical Association (JAMA)",
+    "first_author": "Edward T. Qian, M.D., M.Sc.",
+    "doi": "10.1001/jama.2023.20583",
+    "registration": "",
+    "funding": "National Institutes of Health (NIH)."
+  },
+  "taxonomy": {
+    "area": "Infection & Antimicrobials",
+    "system": "Infectious Diseases",
+    "subtopic": "",
+    "tags": [
+      "Antibiotics",
+      "Cefepime",
+      "Piperacillin-Tazobactam",
+      "Acute Kidney Injury (AKI)",
+      "Neurological"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "General ICU & Miscellaneous",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "acorn",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Observational",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic",
+      "crossover"
+    ],
+    "n": 2511,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "hospitalized adults with suspected infection",
+    "intervention": "treatment with cefepime",
+    "comparison": "piperacillin-tazobactam",
+    "outcome": "result in a lower incidence of acute kidney injury or death at 14 days"
+  },
+  "pico_question": "In hospitalized adults with suspected infection (Population), does treatment with cefepime (Intervention) compared to piperacillin-tazobactam (Comparison) result in a lower incidence of acute kidney injury or death at 14 days (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Cefepime",
+      "detail": "treatment with cefepime",
+      "n": 1214
+    },
+    {
+      "id": "b",
+      "label": "Piperacillin-tazobactam",
+      "detail": "piperacillin-tazobactam",
+      "n": 1297
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among hospitalized adults in this randomized clinical trial, cefepime, compared with piperacillin-tazobactam, did not improve the primary outcome of the highest stage of acute kidney injury or death by day 14.",
+    "bottom_line": "This was a major \"negative\" trial that provided strong evidence to refute the common belief that piperacillin-tazobactam causes more kidney injury than cefepime. It also provided randomized trial evidence to support the concern that cefepime is associated with more neurological dysfunction. - Specific Recommendations:",
+    "applies_to": "For hospitalized adults requiring broad-spectrum antibiotic coverage with either cefepime or piperacillin-tazobactam.",
+    "does_not_mean": [
+      "This trial does not mean that one antibiotic is superior to the other for all patients. The choice should still be guided by local antibiograms, the suspected source of infection, and patient-specific factors."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": "\"Among hospitalized adults with suspected infection, treatment with cefepime compared with piperacillin-tazobactam did not significantly improve the primary outcome of incidence of AKI or death.\""
+  },
+  "outcomes": [
+    {
+      "name": "Highest stage of AKI or death by day 14 (ordinal)",
+      "role": "primary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.95,
+        "ci": [
+          0.8,
+          1.13
+        ],
+        "p": "0.56",
+        "text": "OR 0.95 (0.80–1.13)"
+      },
+      "note": "",
+      "plot": {
+        "measure": "OR",
+        "value": 0.95,
+        "ci": [
+          0.8,
+          1.13
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Pragmatic Design:** The trial's design, embedded within the electronic health record, allowed for the rapid randomization of a large, real-world population, increasing its generalizability.",
+      "**Large Sample Size:** The study was large enough to provide a precise estimate of the effect on the primary outcome.",
+      "**Important Clinical Question:** The trial addressed a very common and important clinical decision for which high-quality evidence was lacking."
+    ],
+    "limitations": [
+      "**Single-Center Study:** Although large, the trial was conducted at a single academic medical center, which may limit generalizability to other types of hospitals.",
+      "**Open-Label Design:** Clinicians were aware of the treatment allocation, which could have introduced bias.",
+      "**Other:** The primary outcome was a composite of death and a laboratory-based endpoint (AKI), which can sometimes be difficult to interpret."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Cefepime and piperacillin-tazobactam are two of the most commonly used broad-spectrum antibiotics in hospitals. Observational studies had suggested that piperacillin-tazobactam was associated with a higher risk of acute kidney injury (AKI), while cefepime was associated with a higher risk of neurological dysfunction.\n- **Knowledge Gap:** There was no large-scale, pragmatic randomized trial to directly compare the safety of these two common antibiotics and determine which one was associated with a lower risk of adverse outcomes.\n- **Proposed Hypothesis:** The authors hypothesized that the use of cefepime would result in a lower incidence of AKI and death compared to piperacillin-tazobactam."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A large, pragmatic, multicenter, randomized, open-label, crossover trial.\n- **Setting:** A single large academic medical center in the United States (Vanderbilt University Medical Center).\n- **Trial Period:** Enrollment from October 2019 to October 2021.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) for whom a clinician ordered at least one dose of cefepime or piperacillin-tazobactam in the emergency department or medical ICU.\n  - **Exclusion Criteria:** Known allergies to either drug, pregnancy, incarceration, or receiving renal replacement therapy.\n- **Intervention:** Cefepime Group: Patients received cefepime as the primary antibiotic.\n- **Control:** Piperacillin-Tazobactam Group: Patients received piperacillin-tazobactam as the primary antibiotic.\n- **Management Common to Both Groups:** The choice of antibiotic was determined by the randomization of the clinical unit, but clinicians could override the assigned drug if clinically indicated. All other aspects of care were at the discretion of the clinical team."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcome was analyzed using a multivariable logistic regression model.\n- Key Statistic(s) Reported:\n  - **Primary Outcome (AKI or Death):** Adjusted Odds Ratio (OR) 1.04 (95% CI, 0.88 to 1.23; P=0.64).\n- Interpretation of Key Statistic(s):\n  - **Odds Ratio (OR):** § Formula: Conceptually, OR = (Odds of event in Intervention Group) / (Odds of event in Control Group). § Calculation: The paper reports the adjusted OR as 1.04. § Clinical Meaning: An OR of 1.04 means that the odds of experiencing the primary outcome (AKI or death) were 4% higher in the cefepime group, a difference that is not statistically significant.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The reported 95% CI was 0.88 to 1.23. § Clinical Meaning: Since the 95% CI broadly crosses the line of no effect (1.0), ranging from a 12% benefit to a 23% harm, it confirms that the result is not statistically significant and is consistent with chance.\n  - **P-value:** § Calculation: The reported p-value was 0.64. § Clinical Meaning: The p-value of 0.64 is very high, far above the 0.05 threshold, confirming the lack of a statistically significant difference between the two antibiotics for the primary outcome."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Pragmatic Design:** The trial's design, embedded within the electronic health record, allowed for the rapid randomization of a large, real-world population, increasing its generalizability.\n- **Large Sample Size:** The study was large enough to provide a precise estimate of the effect on the primary outcome.\n- **Important Clinical Question:** The trial addressed a very common and important clinical decision for which high-quality evidence was lacking."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Single-Center Study:** Although large, the trial was conducted at a single academic medical center, which may limit generalizability to other types of hospitals.\n- **Open-Label Design:** Clinicians were aware of the treatment allocation, which could have introduced bias.\n- **Other:** The primary outcome was a composite of death and a laboratory-based endpoint (AKI), which can sometimes be difficult to interpret."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"Among hospitalized adults with suspected infection, treatment with cefepime compared with piperacillin-tazobactam did not significantly improve the primary outcome of incidence of AKI or death.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a major \"negative\" trial that provided strong evidence to refute the common belief that piperacillin-tazobactam causes more kidney injury than cefepime. It also provided randomized trial evidence to support the concern that cefepime is associated with more neurological dysfunction.\n- Specific Recommendations:\n  - **Patient Selection:** For hospitalized adults requiring broad-spectrum antibiotic coverage with either cefepime or piperacillin-tazobactam.\n  - **Actionable Intervention:** The choice between these two antibiotics should not be based on a concern for differential effects on kidney function. In patients at high risk for delirium or neurological complications, piperacillin-tazobactam may be a safer choice.\n- **What This Trial Does NOT Mean:** This trial does not mean that one antibiotic is superior to the other for all patients. The choice should still be guided by local antibiograms, the suspected source of infection, and patient-specific factors."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The ACORN trial was designed to provide a definitive, randomized answer to the safety concerns raised by numerous prior observational studies about both piperacillin-tazobactam (nephrotoxicity) and cefepime (neurotoxicity).\n- **Influence on Subsequent Research:** This trial provides a high-quality, pragmatic framework for conducting future comparative effectiveness trials of other common hospital interventions."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** What is the precise mechanism by which cefepime is associated with worse neurological outcomes? Are there specific patient populations who are more susceptible to this effect?\n- **Future Directions:** Future research may focus on understanding the mechanisms of antibiotic-associated neurotoxicity and on developing strategies to mitigate this risk."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was highly relevant, addressing a very common clinical decision with significant safety implications.\n- **Methods:** The pragmatic, randomized, crossover design was innovative and highly efficient, allowing for a large trial to be conducted with minimal research infrastructure.\n- **Results:** The trial had a clear neutral result for its primary outcome, refuting the hypothesis that cefepime was safer for the kidneys. The finding of worse neurological outcomes with cefepime was a key secondary result.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair interpretation of the data. The results are highly applicable and should influence the choice of antibiotic for hospitalized adults, particularly those at risk for delirium."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "37837651",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "peptic",
+  "acronym": "PEPTIC",
+  "title": "PPI vs H2RB Stress Ulcer Prophylaxis in Mechanically Ventilated ICU Patients",
+  "year": 2020,
+  "citation": {
+    "text": "The PEPTIC Investigators. Effect of stress ulcer prophylaxis with proton pump inhibitors vs histamine-2 receptor blockers on in-hospital mortality among ICU patients receiving invasive mechanical ventilation: the PEPTIC randomized clinical trial. JAMA. 2020;323(7):616-626.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2019.22190",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Gastroenterology",
+    "subtopic": "Gastrointestinal Bleeding",
+    "tags": [
+      "stress ulcer prophylaxis",
+      "proton pump inhibitor",
+      "histamine-2 receptor blocker",
+      "upper gastrointestinal bleeding",
+      "mechanical ventilation",
+      "cluster randomization",
+      "crossover trial"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Gastrointestinal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Gastrointestinal/PEPTIC"
+    ]
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "RCT — multicenter, cluster-randomized, cluster crossover, open-label, pragmatic",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic",
+      "crossover"
+    ],
+    "n": 26828,
+    "evidence_level": "High-quality RCT",
+    "setting": "50 adult ICUs in Australia, New Zealand, Canada, England, Ireland; enrolled August 2016 – January 2019.",
+    "follow_up": "90 days in-hospital."
+  },
+  "pico": {
+    "population": "Adults admitted to 50 ICUs in 5 countries who received invasive mechanical ventilation during the index ICU stay",
+    "intervention": "ICU-level default proton pump inhibitor (PPI) stress ulcer prophylaxis strategy, at clinician discretion",
+    "comparison": "ICU-level default histamine-2 receptor blocker (H2RB) stress ulcer prophylaxis strategy, at clinician discretion",
+    "outcome": "In-hospital all-cause mortality up to 90 days (primary); clinically important upper GI bleeding, C. difficile infection, and ventilation duration (secondary)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "PPI default",
+      "detail": "ICU-level default proton pump inhibitor (PPI) stress ulcer prophylaxis strategy, at clinician discretion",
+      "n": 13415
+    },
+    {
+      "id": "b",
+      "label": "H2 blocker default",
+      "detail": "ICU-level default histamine-2 receptor blocker (H2RB) stress ulcer prophylaxis strategy, at clinician discretion",
+      "n": 13356
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "In mechanically ventilated ICU patients, a default PPI strategy reduced clinically important upper GI bleeding (1.3% vs 1.8%; RR 0.73) but showed no significant mortality difference (18.3% vs 17.5%; RR 1.05, P=0.054), with substantial treatment crossover complicating causal attribution.",
+    "bottom_line": "The trial does not mandate a universal switch to PPI; it supports a risk-targeted approach to stress ulcer prophylaxis with discontinuation when risk resolves. The bleeding benefit is modest (~0.5% absolute reduction) and the mortality signal is uncertain.",
+    "applies_to": "Mechanically ventilated ICU patients with relatively short ICU stay in high-income, registry-linked settings.",
+    "does_not_mean": [
+      "PPI prophylaxis is clearly superior in all outcomes; the trial does not establish that mortality is neutral with certainty, and substantial crossover means the real-world bleeding reduction may be even smaller than observed."
+    ],
+    "caveats": [
+      "High rates of non-adherence mean that changing an ICU’s default alone may not achieve the desired class shift.",
+      "Individual patient bleeding risk should guide prescription.",
+      "Prophylaxis should be discontinued when mechanical ventilation is no longer required or bleeding risk has resolved.",
+      "Famotidine (current H2RB) may have a different safety profile than ranitidine, which was used during the trial."
+    ],
+    "takeaway": "PPI default reduces GI bleeding by ~0.5% but has an uncertain mortality signal; real-world impact is blunted by clinical non-adherence.",
+    "authors_conclusion": "Default PPI strategies modestly reduced clinically important upper GI bleeding without clear evidence of increased C. difficile in this dataset; mortality results were non-significant but numerically higher with PPI, making a small harm vs null effect difficult to exclude."
+  },
+  "outcomes": [
+    {
+      "name": "In-hospital all-cause mortality by 90 days",
+      "role": "primary",
+      "a": {
+        "events": 2459,
+        "total": 13415,
+        "text": "2459/13,415 (18.3%)",
+        "pct": 18.3
+      },
+      "b": {
+        "events": 2333,
+        "total": 13356,
+        "text": "2333/13,356 (17.5%)",
+        "pct": 17.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.05,
+        "ci": [
+          1.0,
+          1.1
+        ],
+        "p": "0.054",
+        "text": "RR 1.05 1.00 to 1.10"
+      },
+      "note": "Absolute risk difference 0.93 percentage points (95% CI –0.01 to 1.88).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.049,
+        "ci": [
+          0.997,
+          1.105
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Clinically important upper GI bleeding (secondary)",
+      "role": "safety",
+      "a": {
+        "events": 172,
+        "total": 13436,
+        "text": "172/13,436 (1.3%)",
+        "pct": 1.3
+      },
+      "b": {
+        "events": 239,
+        "total": 13392,
+        "text": "239/13,392 (1.8%)",
+        "pct": 1.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.73,
+        "ci": [
+          0.57,
+          0.92
+        ],
+        "p": "0.009",
+        "text": "RR 0.73 0.57 to 0.92"
+      },
+      "note": "Absolute risk difference –0.51 percentage points (95% CI –0.90 to –0.12).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.717,
+        "ci": [
+          0.591,
+          0.871
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "C. difficile infection (secondary)",
+      "role": "safety",
+      "a": {
+        "events": 40,
+        "total": 13436,
+        "text": "40/13,436 (0.30%)",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 57,
+        "total": 13392,
+        "text": "57/13,392 (0.43%)",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.74,
+        "ci": [
+          0.51,
+          1.09
+        ],
+        "p": "0.13",
+        "text": "RR 0.74 0.51 to 1.09"
+      },
+      "note": "Low event rates; ascertainment heterogeneous; interpretation limited.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.699,
+        "ci": [
+          0.467,
+          1.047
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Days until discharged alive from ICU (competing risk)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 3.6 (IQR 1.6–10.4)"
+      },
+      "b": {
+        "text": "Median 3.3 (IQR 1.5–10.0)"
+      },
+      "effect": {
+        "measure": "ROM",
+        "value": 1.0,
+        "ci": [
+          0.97,
+          1.03
+        ],
+        "p": "0.85",
+        "text": "ROM 1.00 0.97 to 1.03"
+      },
+      "note": "Ratio of cumulative incidence functions.",
+      "plot": null
+    },
+    {
+      "name": "Days until discharged alive from hospital (competing risk)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 12.2 (IQR 6.0–40.0)"
+      },
+      "b": {
+        "text": "Median 12.0 (IQR 6.0–39.3)"
+      },
+      "effect": {
+        "measure": "ROM",
+        "value": 1.01,
+        "ci": [
+          0.98,
+          1.03
+        ],
+        "p": "0.66",
+        "text": "ROM 1.01 0.98 to 1.03"
+      },
+      "note": "Competing risk: mortality.",
+      "plot": null
+    },
+    {
+      "name": "Hours until removed alive from mechanical ventilation (tertiary subset)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 48.0 (IQR 12.1–271); n=6047"
+      },
+      "b": {
+        "text": "Median 48.0 (IQR 14.3–265); n=5438"
+      },
+      "effect": {
+        "measure": "ROM",
+        "value": 0.98,
+        "ci": [
+          0.92,
+          1.04
+        ],
+        "p": "0.43",
+        "text": "ROM 0.98 0.92 to 1.04"
+      },
+      "note": "Restricted to those with available ventilation duration data.",
+      "plot": null
+    },
+    {
+      "name": "Ventilator-associated conditions (tertiary; Canadian subset)",
+      "role": "secondary",
+      "a": {
+        "events": 143,
+        "total": 2217,
+        "text": "143/2217 (6.5%)",
+        "pct": 6.5
+      },
+      "b": {
+        "events": 124,
+        "total": 2148,
+        "text": "124/2148 (5.8%)",
+        "pct": 5.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.18,
+        "ci": [
+          0.87,
+          1.59
+        ],
+        "p": "0.28",
+        "text": "RR 1.18 0.87 to 1.59"
+      },
+      "note": "Canadian ICUs only.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.117,
+        "ci": [
+          0.885,
+          1.411
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A large, pragmatic trial demonstrating a small reduction in clinically important GI bleeding with a default PPI strategy but no significant mortality difference; interpretability is heavily constrained by high crossover and non-adherence, limiting causal attribution.",
+    "internal_validity": "Moderate internal validity: the cluster crossover and registry mortality support robust primary outcome ascertainment, but substantial treatment crossover/non-adherence and heterogeneous ascertainment of key secondary outcomes meaningfully limit causal attribution and dilute separation between strategies.",
+    "external_validity": "External validity is strong for mechanically ventilated ICU populations in high-income, registry-participating systems, but extrapolation to prolonged ventilation/high-bleeding-risk cohorts and to settings with different infection testing and formulary constraints should be cautious.",
+    "strengths": [
+      "Extremely large sample size (n=26,828) and multinational participation.",
+      "Pragmatic cluster-crossover design that mirrors real-world default prophylaxis strategies.",
+      "Registry-embedded objective mortality ascertainment.",
+      "Prespecified analytic plan with appropriate methods for cluster-crossover inference.",
+      "Clinically important bleeding definition anchored to haemodynamic/clinical consequences."
+    ],
+    "limitations": [
+      "Unblinded strategy implementation with substantial crossover/non-adherence.",
+      "Incomplete and heterogeneous capture of actual drug exposure in some regions.",
+      "Secondary outcomes vulnerable to ascertainment and practice variation (especially C. difficile testing).",
+      "Co-interventions influencing bleeding/infection risk not comprehensively characterised.",
+      "Secondary end points exploratory with multiplicity concerns."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Does a PPI strategy improve or worsen mortality in longer-stay, high-bleeding-risk populations?",
+      "What is the optimal duration of stress ulcer prophylaxis when bleeding risk is dynamic?",
+      "How do risk-stratification tools perform in identifying patients who benefit most from prophylaxis?",
+      "Does a direct PPI vs no-prophylaxis comparison yield different clinical outcomes in modern ICUs?",
+      "Is famotidine-based H2RB strategy equivalent to ranitidine-based in terms of efficacy and safety?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=26,828 patients, 50 ICUs",
+      "Mortality: 18.3% vs 17.5% (RR 1.05, 95% CI 1.00–1.10, P=0.054)",
+      "Clinically important UGIB: 1.3% vs 1.8% (RR 0.73, P=0.009)",
+      "C. difficile: 0.30% vs 0.43% (RR 0.74, P=0.13)",
+      "Crossover: 20.1% of H2RB-period patients received PPI"
+    ],
+    "takeaway": "PPI default reduces GI bleeding by ~0.5% but has an uncertain mortality signal; real-world impact is blunted by clinical non-adherence."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Stress-related mucosal disease and overt upper GI bleeding are recognised complications in mechanically ventilated ICU patients. H2RBs have long been used; PPIs became common due to more potent acid suppression and lower bleeding risk in earlier evidence, though concerns about infections (pneumonia, C. difficile) grew. Prior to PEPTIC, large-scale modern RCTs comparing PPIs vs H2RBs were limited, and whether any bleeding differences translated into patient-centred outcomes (especially mortality) was uncertain.\n\n**Gap.** Whether a default PPI strategy versus H2RB strategy alters in-hospital mortality and balances bleeding reduction against infectious complications in real-world ICU practice.\n\n**Hypothesis.** A default PPI strategy would change in-hospital mortality up to 90 days compared with a default H2RB strategy, and would affect clinically important upper GI bleeding and C. difficile infection."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, international, multicentre, cluster-randomised, cluster crossover, open-label, registry-embedded RCT with two treatment periods per ICU (no washout).\n\n**Setting:** 50 adult ICUs in Australia, New Zealand, Canada, England, Ireland; enrolled August 2016 – January 2019.\n\n**Inclusion**\n- Adults admitted to a participating ICU who received invasive mechanical ventilation during the index ICU admission.\n\n**Exclusion**\n- Previously admitted to ICU during the same hospitalisation.\n- Admitted to ICU with upper gastrointestinal bleeding (registry-coded).\n- ICU stay >48 h before first invasive mechanical ventilation.\n- >24 h between ICU admission and first invasive mechanical ventilation.\n- Jurisdictional exclusions for registry linkage in some regions.\n- Age <16 years (Australia/New Zealand) or <18 years (Canada).\n\n**Intervention:** Default PPI strategy: PPIs were the default stress ulcer prophylaxis drug class (agent/route per local formulary), used at clinician discretion. Continued until death, ICU discharge, development of clinically important upper GI bleeding, or clinician decision to stop. Rescue PPI permitted for GI bleeding irrespective of randomisation.\n\n**Comparison:** Default H2RB strategy: H2RBs were the default stress ulcer prophylaxis drug class (agent/route per local formulary), used at clinician discretion. No mandated prophylaxis; strategy targeted the default class when prophylaxis was provided.\n\n**Blinding:** Unblinded (cluster-level default strategy); primary outcome (mortality) registry-derived and objective; secondary outcomes susceptible to performance/ascertainment bias.\n\n**Sample size & power:** 80% power (two-sided α=0.05) to detect a 2.4% absolute in-hospital mortality reduction (15.0% → 12.6%; RRR 16%), assuming mean cluster-period size 310, coefficient of variation 0.50, within-cluster within-period correlation 0.035, autocorrelation 0.71. Actual analysed: 13,415 vs 13,356 for primary outcome.\n\n**Primary outcome:** In-hospital all-cause mortality up to 90 days from index ICU admission.\n\n**Secondary outcomes**\n- Clinically important upper GI bleeding (requiring haemodynamic/laboratory/transfusion consequences).\n- C. difficile infection (based on local testing and trial-specific ascertainment).\n- ICU discharge alive (competing risk analysis).\n- Hospital discharge alive (competing risk analysis).\n- Removal from invasive mechanical ventilation alive (tertiary; in subset).\n- Ventilator-associated conditions (tertiary; Canadian ICUs only).\n\n**Follow-up:** 90 days in-hospital."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary outcome: in-hospital mortality at 90 days was 18.3% vs 17.5% (RR 1.05, 95% CI 1.00–1.10, P=0.054), absolute difference 0.93% (–0.01 to 1.88).\n- Clinically important upper GI bleeding was significantly reduced: 1.3% vs 1.8% (RR 0.73, 95% CI 0.57–0.92, P=0.009), absolute reduction –0.51%.\n- C. difficile infection was uncommon (0.30% vs 0.43%; RR 0.74, 95% CI 0.51–1.09) and not statistically different.\n- Substantial crossover: 20.1% of patients in H2RB periods received PPI, diluting separation between strategies."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- C. difficile infection: 0.30% vs 0.43% (RR 0.74, 95% CI 0.51–1.09).\n- Ventilator-associated conditions (Canadian subset): 6.5% vs 5.8% (RR 1.18, 95% CI 0.87–1.59).\n- No statistically significant increase in infectious complications; absolute event rates very low, ascertainment heterogeneous."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** ICU-level cluster randomisation in batches with crossover; appropriate for pragmatic design, but no patient-level allocation concealment.\n- **Blinding / performance bias:** Unblinded default-strategy delivery; primary outcome (mortality) is objective and registry-derived, but secondary outcomes (bleeding, infection) susceptible to detection and ascertainment bias.\n- **Attrition / ITT vs per-protocol:** ITT analysis; 0.6% (154/26,982) opted out; primary outcome missing for only 57 participants; minimal attrition.\n- **Protocol adherence / crossover:** Substantial non-adherence: PPI receipt estimated 82.5% in PPI periods vs 20.1% in H2RB periods; H2RB receipt 4.1% vs 63.6%. This materially dilutes treatment separation and biases toward null.\n- **Baseline balance:** Broadly balanced: mean APACHE II 18.7 in both groups; high proportion elective surgery (32.9%) lowers baseline bleeding risk.\n- **Statistical rigour:** Prespecified analysis plan; cluster-crossover GEE with robust SEs, adjustment for batch/order; secondary outcomes considered exploratory; adequate power for primary outcome.\n\n**Verdict:** Moderate internal validity: the cluster crossover and registry mortality support robust primary outcome ascertainment, but substantial treatment crossover/non-adherence and heterogeneous ascertainment of key secondary outcomes meaningfully limit causal attribution and dilute separation between strategies."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Very large multinational cohort (n=26,828) with minimal exclusions beyond prior ICU admission and baseline GI bleeding; reflects routine ICU ventilation populations in high-income settings.\n- **Applicability / setting:** Default-strategy design mirrors real-world implementation (order sets, clinician discretion). However, median ICU stay was only ~3 days, which may under-represent prolonged, highest-risk bleeding phenotypes. Since ranitidine withdrawal in many settings, H2RB comparator now typically famotidine. Infection ascertainment (C. difficile) depends on local practice.\n\n**Verdict:** External validity is strong for mechanically ventilated ICU populations in high-income, registry-participating systems, but extrapolation to prolonged ventilation/high-bleeding-risk cohorts and to settings with different infection testing and formulary constraints should be cautious."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Extremely large sample size (n=26,828) and multinational participation.\n- Pragmatic cluster-crossover design that mirrors real-world default prophylaxis strategies.\n- Registry-embedded objective mortality ascertainment.\n- Prespecified analytic plan with appropriate methods for cluster-crossover inference.\n- Clinically important bleeding definition anchored to haemodynamic/clinical consequences.\n\n**Limitations**\n- Unblinded strategy implementation with substantial crossover/non-adherence.\n- Incomplete and heterogeneous capture of actual drug exposure in some regions.\n- Secondary outcomes vulnerable to ascertainment and practice variation (especially C. difficile testing).\n- Co-interventions influencing bleeding/infection risk not comprehensively characterised.\n- Secondary end points exploratory with multiplicity concerns."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Default PPI strategies modestly reduced clinically important upper GI bleeding without clear evidence of increased C. difficile in this dataset; mortality results were non-significant but numerically higher with PPI, making a small harm vs null effect difficult to exclude."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Interpretability under high crossover:** The pragmatic default-strategy design trades internal separation for real-world relevance; substantial PPI use during H2RB periods (20.1%) likely attenuated both bleeding benefit and any true mortality or infection signal, complicating ‘class superiority’ conclusions.\n- **Borderline primary outcome and inferential framing:** Mortality narrowly missed prespecified significance (P=0.054) with a point estimate favouring H2RBs. This drives debate on whether to act on the statistically significant bleeding reduction versus a possible mortality harm that is imprecise.\n- **Composite endpoint revision:** The original registered primary endpoint was a composite (clinically important bleeding, C. difficile, prolonged ventilation); it was changed to mortality primacy before completion of recruitment. Though transparent, endpoint changes influence interpretive priors.\n- **Subgroup signals (hypothesis-generating):** Prespecified subgroups (postoperative cardiac surgery, elective vs emergency surgery, geographic region) suggested variable effects, but interaction tests were not compelling and multiplicity limits inference; these remain exploratory.\n- **Subsequent syntheses and guidelines:** Later systematic reviews and network meta-analyses incorporating PEPTIC generally support that PPIs reduce clinically important GI bleeding compared with H2RBs, while effects on mortality and infections remain uncertain. Recent critical care pharmacy/ICU society guidance integrates PEPTIC within a broader evidence base and emphasises targeted prophylaxis and early discontinuation.\n- **Newer placebo-controlled evidence context:** Contemporary placebo-controlled stress ulcer prophylaxis trials in invasive mechanical ventilation have further reduced certainty that routine acid suppression improves patient-centred outcomes beyond bleeding prevention, reinforcing a risk-targeted approach."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does a PPI strategy improve or worsen mortality in longer-stay, high-bleeding-risk populations?\n- What is the optimal duration of stress ulcer prophylaxis when bleeding risk is dynamic?\n- How do risk-stratification tools perform in identifying patients who benefit most from prophylaxis?\n- Does a direct PPI vs no-prophylaxis comparison yield different clinical outcomes in modern ICUs?\n- Is famotidine-based H2RB strategy equivalent to ranitidine-based in terms of efficacy and safety?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

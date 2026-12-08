@@ -1,0 +1,559 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "relief",
+  "acronym": "RELIEF",
+  "title": "Extracorporeal Albumin Dialysis (MARS) in Acute-on-Chronic Liver Failure",
+  "year": 2013,
+  "citation": {
+    "text": "Bañares R, Nevens F, Larsen FS, Jalan R, Albillos A, Dollinger M, et al. Extracorporeal albumin dialysis with the molecular adsorbent recirculating system in acute-on-chronic liver failure: the RELIEF trial. Hepatology. 2013;57(3):1153-1162.",
+    "journal": "Hepatology",
+    "first_author": "",
+    "doi": "10.1002/hep.26185",
+    "registration": "Not reported in source",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Hepatology",
+    "subtopic": "Acute-on-Chronic Liver Failure",
+    "tags": [
+      "MARS",
+      "albumin dialysis",
+      "acute-on-chronic liver failure",
+      "ACLF",
+      "extracorporeal liver support",
+      "transplant-free survival"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Liver"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Liver/RELIEF"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 189,
+    "evidence_level": "High-quality RCT",
+    "setting": "19 European centres; enrolled April 2003–March 2009.",
+    "follow_up": "90 days"
+  },
+  "pico": {
+    "population": "Adults with cirrhosis and acute decompensation, total bilirubin >5 mg/dL, plus ≥1 of: hepatorenal syndrome, hepatic encephalopathy grade ≥II, or rapidly progressive hyperbilirubinaemia.",
+    "intervention": "MARS albumin dialysis + standard medical therapy (planned 4 consecutive daily sessions, then 3/week up to 10 sessions over 21 days).",
+    "comparison": "Standard medical therapy alone.",
+    "outcome": "28-day transplant-free survival."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "MARS albumin dialysis",
+      "detail": "MARS albumin dialysis + standard medical therapy (planned 4 consecutive daily sessions, then 3/week up to 10 sessions over 21 days).",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Standard therapy",
+      "detail": "Standard medical therapy alone.",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults with severe ACLF, adding intermittent MARS albumin dialysis to standard medical therapy did not improve 28-day or 90-day transplant-free survival despite early biochemical improvements.",
+    "bottom_line": "MARS should not be expected to improve short-term transplant-free survival when applied as intermittent liver support in broadly-selected severe ACLF.",
+    "applies_to": "ACLF patients stable enough to receive intermittent extracorporeal therapy in specialist centres; less applicable to the most haemodynamically unstable or coagulopathic ICU patients.",
+    "does_not_mean": [
+      "Early biochemical improvements with extracorporeal support do not imply a mortality benefit."
+    ],
+    "caveats": [
+      "MARS is complex, costly, and resource-intensive.",
+      "Treatment delivery feasibility is a major challenge in the sickest patients."
+    ],
+    "takeaway": "Intermittent MARS albumin dialysis does not improve transplant-free survival in severe ACLF, despite improving short-term biochemistry, and should not be used routinely outside of trials.",
+    "authors_conclusion": "MARS did not improve 28-day or 90-day transplant-free survival in patients with ACLF despite early biochemical improvements."
+  },
+  "outcomes": [
+    {
+      "name": "28-day transplant-free survival (ITT)",
+      "role": "primary",
+      "a": {
+        "text": "60.7%"
+      },
+      "b": {
+        "text": "58.9%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.79",
+        "text": ""
+      },
+      "note": "ITT n=179 (MARS 90, SMT 89); 3 liver transplants per group",
+      "plot": null
+    },
+    {
+      "name": "28-day transplant-free survival (per-protocol)",
+      "role": "secondary",
+      "a": {
+        "text": "60.0%"
+      },
+      "b": {
+        "text": "59.2%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.88",
+        "text": ""
+      },
+      "note": "Per-protocol n=156 (MARS 71, SMT 85)",
+      "plot": null
+    },
+    {
+      "name": "90-day transplant-free survival (ITT)",
+      "role": "secondary",
+      "a": {
+        "text": "46.1%"
+      },
+      "b": {
+        "text": "42.2%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.71",
+        "text": ""
+      },
+      "note": "No survival separation on Kaplan–Meier analysis",
+      "plot": null
+    },
+    {
+      "name": "90-day transplant-free survival (per-protocol)",
+      "role": "secondary",
+      "a": {
+        "text": "44.7%"
+      },
+      "b": {
+        "text": "43.7%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.97",
+        "text": ""
+      },
+      "note": "No survival separation on Kaplan–Meier analysis",
+      "plot": null
+    },
+    {
+      "name": "28-day mortality (adjusted model)",
+      "role": "secondary",
+      "a": {
+        "text": "Not reported"
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.87,
+        "ci": [
+          0.44,
+          1.72
+        ],
+        "p": "0.694",
+        "text": "OR 0.87 0.44 to 1.72"
+      },
+      "note": "Adjusted for MELD >20 and spontaneous bacterial peritonitis as triggering event",
+      "adjusted": true,
+      "plot": {
+        "measure": "OR",
+        "value": 0.87,
+        "ci": [
+          0.44,
+          1.72
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Renal recovery at day 4 in baseline HRS (per-protocol): creatinine <1.5 mg/dL",
+      "role": "secondary",
+      "a": {
+        "events": 16,
+        "total": 34,
+        "text": "16/34 (47.1%)",
+        "pct": 47.1
+      },
+      "b": {
+        "events": 10,
+        "total": 38,
+        "text": "10/38 (26.3%)",
+        "pct": 26.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.4,
+        "ci": [
+          0.15,
+          1.07
+        ],
+        "p": "0.07",
+        "text": "OR 0.40 0.15 to 1.07"
+      },
+      "note": "Early signal only; effect not sustained at day 21",
+      "plot": {
+        "measure": "RR",
+        "value": 1.788,
+        "ci": [
+          0.942,
+          3.393
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Encephalopathy improvement at day 4 in baseline HE grade II–IV (per-protocol): improved to grade 0–I",
+      "role": "secondary",
+      "a": {
+        "events": 15,
+        "total": 24,
+        "text": "15/24 (62.5%)",
+        "pct": 62.5
+      },
+      "b": {
+        "events": 13,
+        "total": 34,
+        "text": "13/34 (38.2%)",
+        "pct": 38.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.37,
+        "ci": [
+          0.12,
+          1.09
+        ],
+        "p": "0.07",
+        "text": "OR 0.37 0.12 to 1.09"
+      },
+      "note": "Early signal only; effect not sustained at day 21",
+      "plot": {
+        "measure": "RR",
+        "value": 1.635,
+        "ci": [
+          0.964,
+          2.771
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total bilirubin (day 4 laboratory change set): baseline → day 4 (mg/dL)",
+      "role": "secondary",
+      "a": {
+        "text": "26.30 (11.66) → 17.58 (6.90)"
+      },
+      "b": {
+        "text": "26.65 (11.54) → 24.15 (11.30)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "% change: −26.4 (26.12) vs −8.92 (9.47)",
+      "plot": null
+    },
+    {
+      "name": "Creatinine (day 4 laboratory change set): baseline → day 4 (mg/dL)",
+      "role": "secondary",
+      "a": {
+        "text": "2.24 (2.01) → 1.43 (1.09)"
+      },
+      "b": {
+        "text": "2.13 (1.97) → 1.67 (1.29)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.022",
+        "text": ""
+      },
+      "note": "% change: −20.04 (35.06) vs −6.43 (33.50)",
+      "plot": null
+    },
+    {
+      "name": "Haemoglobin (day 4 laboratory change set): baseline → day 4 (g/dL)",
+      "role": "secondary",
+      "a": {
+        "text": "9.88 (1.59) → 8.99 (1.16)"
+      },
+      "b": {
+        "text": "10.26 (1.99) → 10.10 (1.79)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.009",
+        "text": ""
+      },
+      "note": "Consistent with extracorporeal circuit-related blood loss/haemodilution and/or bleeding risk",
+      "plot": null
+    },
+    {
+      "name": "Platelets (day 4 laboratory change set): baseline → day 4 (×10³/μL)",
+      "role": "secondary",
+      "a": {
+        "text": "133.17 (76.62) → 91.14 (65.05)"
+      },
+      "b": {
+        "text": "122.71 (73.90) → 114.08 (73.47)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "% change: −29.06 (29.37) vs −1.80 (40.59)",
+      "plot": null
+    },
+    {
+      "name": "Mechanical ventilation during hospitalisation",
+      "role": "secondary",
+      "a": {
+        "text": "22.5%"
+      },
+      "b": {
+        "text": "21.2%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.838",
+        "text": ""
+      },
+      "note": "No between-group difference",
+      "plot": null
+    },
+    {
+      "name": "Length of hospital stay (median; range)",
+      "role": "secondary",
+      "a": {
+        "text": "24 (2–28) days"
+      },
+      "b": {
+        "text": "23 (1–28) days"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "No evidence of shorter admission with MARS",
+      "plot": null
+    },
+    {
+      "name": "Severe adverse event: significant bleeding (any source)",
+      "role": "safety",
+      "a": {
+        "events": 17,
+        "total": 95,
+        "text": "17/95 (17.89%)",
+        "pct": 17.9
+      },
+      "b": {
+        "events": 9,
+        "total": 94,
+        "text": "9/94 (9.57%)",
+        "pct": 9.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.145",
+        "text": ""
+      },
+      "note": "Variceal bleeding: 5/95 vs 5/94 (P=0.892)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.869,
+        "ci": [
+          0.878,
+          3.98
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe adverse event: bacterial infection (where recorded)",
+      "role": "safety",
+      "a": {
+        "events": 32,
+        "total": 54,
+        "text": "32/54 (59.3%)",
+        "pct": 59.3
+      },
+      "b": {
+        "events": 33,
+        "total": 67,
+        "text": "33/67 (49.3%)",
+        "pct": 49.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.273",
+        "text": ""
+      },
+      "note": "Death related to infection: 10/32 (31.3%) vs 9/44 (20.5%) (P=0.283)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.203,
+        "ci": [
+          0.866,
+          1.671
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-designed but unblinded multicentre RCT with a patient-centred primary outcome, undermined by asymmetric protocol non-adherence and a power calculation assuming an unrealistically large treatment effect, resulting in moderate confidence that MARS does not improve survival in broadly-selected severe ACLF.",
+    "internal_validity": "Internal validity appears moderate: randomisation and primary outcome objectivity support robustness, but open-label care and substantial differential per-protocol exclusions (with feasibility-related under-delivery of MARS) limit causal certainty regarding treatment intensity and subgroup responsiveness.",
+    "external_validity": "Generalisability is moderate: findings apply best to ACLF patients who are stable enough to receive intermittent extracorporeal therapy in specialist centres, and less well to more haemodynamically unstable, profoundly coagulopathic, or dialysis-dependent ICU populations.",
+    "strengths": [
+      "Largest dedicated multicentre randomised evaluation of MARS in ACLF to date, across 19 European centres.",
+      "Clinically meaningful primary endpoint (28-day transplant-free survival) with 90-day follow-up.",
+      "Stratified randomisation by MELD and pre-specified subgroup analyses.",
+      "Documented biological separation (bilirubin/creatinine) demonstrating that the intervention had expected short-term physiological effects."
+    ],
+    "limitations": [
+      "Open-label design without sham therapy; risk of co-intervention and assessment bias for secondary outcomes.",
+      "Modified ITT definition (excluding post-randomisation inclusion violations) and pronounced imbalance in per-protocol exclusions (MARS 19 vs SMT 4).",
+      "Under-delivery/feasibility constraints: 12 MARS patients received <3 sessions and were excluded from per-protocol analysis.",
+      "Prolonged recruitment (2003–2009) with evolving 'standard medical therapy' could dilute or confound treatment effects over time.",
+      "Power calculation assumed a very large absolute survival benefit (20%), potentially underpowering detection of smaller but clinically relevant effects."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "HELIOS",
+        "relation": "Another major multicentre extracorporeal liver support trial (Prometheus/FPSA) that similarly failed to demonstrate an overall survival benefit in ACLF.",
+        "id": "helios"
+      },
+      {
+        "name": "DIALIVE",
+        "relation": "A newer albumin-focused device targeting dysfunctional albumin biology and inflammatory mediators, which has reported improvements in clinically relevant intermediate outcomes (e.g., ACLF resolution)."
+      }
+    ],
+    "unresolved": [
+      "Would a higher treatment intensity or continuous delivery of MARS yield a survival benefit?",
+      "Can better patient phenotyping identify a subgroup of ACLF patients who benefit from extracorporeal support?",
+      "Do newer devices targeting albumin dysfunction and inflammation (e.g., DIALIVE) improve patient-centred outcomes?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=189 (ITT 179)",
+      "28-day transplant-free survival: 60.7% vs 58.9% (P=0.79)",
+      "90-day transplant-free survival: 46.1% vs 42.2% (P=0.71)",
+      "Day 4 bilirubin: 17.58 vs 24.15 mg/dL (P<0.001)"
+    ],
+    "takeaway": "Intermittent MARS albumin dialysis does not improve transplant-free survival in severe ACLF, despite improving short-term biochemistry, and should not be used routinely outside of trials."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** ACLF is acute decompensation of cirrhosis with organ dysfunction and high short-term mortality, often driven by infection/haemorrhage. MARS is an extracorporeal albumin dialysis platform designed to remove albumin-bound and water-soluble toxins.\n\n**Gap.** Pre-RELIEF evidence for MARS in ACLF was small, heterogeneous, and focused on surrogate outcomes rather than robust patient-centred endpoints.\n\n**Hypothesis.** Adding MARS to standard medical therapy improves short-term transplant-free survival in ACLF patients with severe hyperbilirubinaemia and major organ complications."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, randomised, multicentre (19 European centres), open-label, parallel-group trial with stratified (MELD) permuted-block central randomisation.\n\n**Setting:** 19 European centres; enrolled April 2003–March 2009.\n\n**Inclusion**\n- Adults with cirrhosis and acute decompensation with an identifiable trigger\n- Total bilirubin >5 mg/dL\n- After initial stabilisation and re-evaluation (minimum 24 hours after screening; randomisation within 24–48 hours after re-evaluation)\n- Required ≥1 of: hepatorenal syndrome (per International Ascites Club definition), hepatic encephalopathy grade ≥II, or rapidly progressive hyperbilirubinaemia (bilirubin >20 mg/dL at randomisation with >50% increase since admission)\n\n**Exclusion**\n- Progressive jaundice due to natural course or extrahepatic cholestasis\n- Platelets <50,000/μL\n- INR >2.3 or disseminated intravascular coagulation\n- Need for renal replacement therapy at inclusion or intrinsic renal disease\n- Uncontrolled infection\n- Active bleeding at inclusion\n- Hepatocellular carcinoma >4 cm or portal vein thrombosis\n- Severe cardiopulmonary disease\n- Mean arterial pressure <60 mmHg despite vasopressors\n- Major surgery within 4 weeks\n- HIV infection\n\n**Intervention:** MARS + standard medical therapy. Planned dosing: 4 consecutive daily sessions (days 1–4), then 3 sessions/week until 'sustained improvement' or a maximum of 10 sessions within 21 days. Session delivery: 6–8 h/day via central double-lumen catheter; blood flow 100–250 mL/min; albumin circuit flow 150 mL/min; anticoagulation according to local policy.\n\n**Comparison:** Standard medical therapy alone, with protocolised guidance for common precipitants and complications. Escalation/rescue therapies permitted as clinically indicated.\n\n**Blinding:** Unblinded (no sham extracorporeal therapy). Primary outcome objective, but secondary outcomes vulnerable to detection bias.\n\n**Sample size & power:** 156 patients (78 per group) required to detect a 20% absolute increase in 28-day survival (from 60% to 80%) with 80% power at 5% significance; target increased to 172 to allow ~10% dropouts.\n\n**Primary outcome:** 28-day transplant-free survival\n\n**Secondary outcomes**\n- 90-day transplant-free survival\n- Renal recovery at day 4 in baseline HRS\n- Encephalopathy improvement at day 4 in baseline HE grade II–IV\n- Total bilirubin change at day 4\n- Creatinine change at day 4\n- Haemoglobin change at day 4\n- Platelet change at day 4\n- Mechanical ventilation during hospitalisation\n- Length of hospital stay\n- Severe adverse events (bleeding, infection)\n\n**Follow-up:** 90 days"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No significant difference in 28-day transplant-free survival (60.7% vs 58.9%; P=0.79) or 90-day survival (46.1% vs 42.2%; P=0.71).\n- MARS produced significant early biochemical improvements (bilirubin, creatinine) at day 4, but these did not translate into survival benefit.\n- Early signals for renal recovery and encephalopathy improvement were not statistically significant and not sustained.\n- MARS was associated with significant drops in haemoglobin and platelets, and numerically more bleeding events."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Significant bleeding (any source): 17/95 (17.89%) MARS vs 9/94 (9.57%) SMT (P=0.145)\n- Variceal bleeding: 5/95 MARS vs 5/94 SMT (P=0.892)\n- Bacterial infection (where recorded): 32/54 (59.3%) MARS vs 33/67 (49.3%) SMT (P=0.273)\n- Death related to infection: 10/32 (31.3%) MARS vs 9/44 (20.5%) SMT (P=0.283)\n- Significant drop in haemoglobin by day 4 with MARS (8.99 vs 10.10 g/dL; P=0.009)\n- Significant drop in platelets by day 4 with MARS (91.14 vs 114.08 ×10³/μL; P<0.001)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central computerised randomisation with stratification by MELD and permuted blocks; allocation via secure randomisation site. Stratification by disease severity is methodologically appropriate.\n- **Blinding / performance bias:** Unblinded design introduces risk of co-intervention imbalance; however, the primary endpoint (death/transplant-free survival) is objective. Secondary outcomes (encephalopathy grades, trigger identification, escalation decisions) are more vulnerable to subjective assessment and clinician behaviour.\n- **Attrition / ITT vs per-protocol:** Post-randomisation exclusions from the 'ITT' analysis set: 10/189 (5 per group) due to major inclusion-criteria violations, yielding ITT n=179. Per-protocol exclusions were asymmetric (MARS 19 vs SMT 4), including 12 patients allocated to MARS who received <3 sessions. The differential per-protocol attrition risks biased estimates if exclusions correlate with prognosis.\n- **Protocol adherence / crossover:** Among per-protocol MARS patients, mean number of sessions was 6.5 (SD 3.1), with median session duration 6.8 h (range 2.4–10.5). Delivered treatment intensity corresponds to MARS exposure on ~16.5% of days in the first 21 days, reflecting intermittent rather than continuous toxin clearance.\n- **Baseline balance:** Groups were broadly comparable at baseline in the ITT set: MELD 25.6 (8.2) vs 24.1 (9.6); bilirubin 27.2 (12.8) vs 26.9 (12.4) mg/dL; creatinine 2.42 (2.13) vs 2.24 (2.04) mg/dL. Some numerical differences (e.g., spontaneous bacterial peritonitis as trigger 14.4% vs 6.7%; HE grade >II 35.6% vs 43.8%), but without strong evidence of systematic imbalance.\n\n**Verdict:** Internal validity appears moderate: randomisation and primary outcome objectivity support robustness, but open-label care and substantial differential per-protocol exclusions (with feasibility-related under-delivery of MARS) limit causal certainty regarding treatment intensity and subgroup responsiveness."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Predominantly European tertiary centres, with common ACLF precipitants and severe hyperbilirubinaemia; broadly representative of high-resource liver/ICU practice. Exclusions (severe coagulopathy, dialysis requirement at inclusion, uncontrolled infection/bleeding, refractory shock) limit applicability to the sickest ACLF phenotypes seen in ICU.\n- **Applicability / setting:** MARS availability, staff expertise, and cost constrain implementation outside specialist centres; translation to resource-limited settings is limited. Low transplantation rates in the trial reduce direct inference regarding 'bridge-to-transplant' strategy settings.\n\n**Verdict:** Generalisability is moderate: findings apply best to ACLF patients who are stable enough to receive intermittent extracorporeal therapy in specialist centres, and less well to more haemodynamically unstable, profoundly coagulopathic, or dialysis-dependent ICU populations."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Largest dedicated multicentre randomised evaluation of MARS in ACLF to date, across 19 European centres.\n- Clinically meaningful primary endpoint (28-day transplant-free survival) with 90-day follow-up.\n- Stratified randomisation by MELD and pre-specified subgroup analyses.\n- Documented biological separation (bilirubin/creatinine) demonstrating that the intervention had expected short-term physiological effects.\n\n**Limitations**\n- Open-label design without sham therapy; risk of co-intervention and assessment bias for secondary outcomes.\n- Modified ITT definition (excluding post-randomisation inclusion violations) and pronounced imbalance in per-protocol exclusions (MARS 19 vs SMT 4).\n- Under-delivery/feasibility constraints: 12 MARS patients received <3 sessions and were excluded from per-protocol analysis.\n- Prolonged recruitment (2003–2009) with evolving 'standard medical therapy' could dilute or confound treatment effects over time.\n- Power calculation assumed a very large absolute survival benefit (20%), potentially underpowering detection of smaller but clinically relevant effects."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "MARS did not improve 28-day or 90-day transplant-free survival in patients with ACLF despite early biochemical improvements."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Concordance with other large device trials:** Another major multicentre extracorporeal liver support trial (Prometheus/FPSA; HELIOS) similarly failed to demonstrate an overall survival benefit in ACLF, reinforcing the broader uncertainty that extracorporeal detoxification alone alters hard outcomes in heterogeneous ACLF populations.\n- **Surrogate improvement versus patient-centred benefit:** High-level contemporary commentary around albumin 'regeneration' devices emphasised the recurring pattern of biochemical improvement without definitive survival translation, arguing for better patient selection and endpoints aligned to realistic biological targets.\n- **Meta-analytic synthesis and treatment intensity:** Individual patient data meta-analysis has evaluated albumin dialysis across ACLF trials with specific focus on treatment intensity, highlighting that any putative benefit may be contingent on delivered dose and patient severity, but remains uncertain given heterogeneity and feasibility constraints in the sickest patients. Network meta-analysis has underscored persistent uncertainty and imprecision in estimates for liver support systems in ACLF.\n- **Evolution of extracorporeal strategies:** Newer albumin-focused devices targeting dysfunctional albumin biology and inflammatory mediators (e.g., DIALIVE) have reported improvements in clinically relevant intermediate outcomes (e.g., ACLF resolution and organ dysfunction trajectories), supporting ongoing innovation but not superseding the need for adequately powered mortality-focused trials.\n- **Guidelines and practice positioning:** Recent European guidance on ACLF does not support routine use of extracorporeal liver support systems as standard therapy in ACLF, reflecting a persistent lack of consistent mortality benefit and resource implications. Contemporary American practice guidance similarly positions management around early recognition, trigger treatment, and organ support, with extracorporeal liver support generally confined to selected specialist-centre use and/or research contexts."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would a higher treatment intensity or continuous delivery of MARS yield a survival benefit?\n- Can better patient phenotyping identify a subgroup of ACLF patients who benefit from extracorporeal support?\n- Do newer devices targeting albumin dysfunction and inflammation (e.g., DIALIVE) improve patient-centred outcomes?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

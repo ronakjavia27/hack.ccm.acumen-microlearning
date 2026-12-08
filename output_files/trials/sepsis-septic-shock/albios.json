@@ -1,0 +1,522 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "albios",
+  "acronym": "ALBIOS",
+  "title": "Albumin Replacement in Severe Sepsis/Septic Shock",
+  "year": 2014,
+  "citation": {
+    "text": "Caironi P, Tognoni G, Masson S, Fumagalli R, Pesenti A, Romero M, et al. Albumin replacement in patients with severe sepsis or septic shock. N Engl J Med. 2014;370(15):1412-1421.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Pietro Caironi, M.D.",
+    "doi": "10.1056/nejmoa1305727",
+    "registration": "NCT00707122",
+    "funding": "Italian Medicines Agency; and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Fluid Resuscitation",
+    "tags": [
+      "albumin",
+      "sepsis",
+      "septic shock",
+      "fluid resuscitation",
+      "crystalloids",
+      "colloids",
+      "hypoalbuminaemia"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Fluid Choice"
+      ],
+      "condensed": [
+        "Circulatory",
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "albios",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/ALBIOS",
+      "Sepsis/ALBIOS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 1818,
+    "evidence_level": "High-quality RCT",
+    "setting": "100 ICUs in Italy.",
+    "follow_up": "28 days (primary) and 90 days (key secondary)."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) admitted to ICU with severe sepsis (Sepsis-1 era) within the prior 24 hours, including patients with septic shock.",
+    "intervention": "20% albumin plus crystalloids, with albumin dosing guided by daily serum albumin to target ≥30 g/L for up to 28 days or ICU discharge.",
+    "comparison": "Crystalloids alone for volume replacement, using the same haemodynamic targets; albumin and other colloids were discouraged.",
+    "outcome": "28-day all-cause mortality."
+  },
+  "pico_question": "In adult patients with severe sepsis or septic shock (Population), does fluid resuscitation with 20% albumin and crystalloids (Intervention) compared to crystalloids alone (Comparison) reduce 28-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Albumin + crystalloid",
+      "detail": "20% albumin plus crystalloids, with albumin dosing guided by daily serum albumin to target ≥30 g/L for up to 28 days or ICU discharge.",
+      "n": 895
+    },
+    {
+      "id": "b",
+      "label": "Crystalloid alone",
+      "detail": "Crystalloids alone for volume replacement, using the same haemodynamic targets; albumin and other colloids were discouraged.",
+      "n": 900
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults with severe sepsis/septic shock, protocolised 20% albumin replacement to maintain serum albumin ≥30 g/L did not reduce 28-day mortality compared with crystalloids alone.",
+    "bottom_line": "Routine protocolised albumin replacement to target a serum albumin ≥30 g/L does not improve survival in severe sepsis/septic shock and should not be standard practice.",
+    "applies_to": "Adult ICU patients with severe sepsis/septic shock in settings with access to albumin and serial lab monitoring.",
+    "does_not_mean": [
+      "Albumin is harmful or has no role as a rescue fluid in patients requiring large volumes of crystalloids; the trial tested a sustained replacement strategy, not a single resuscitation bolus."
+    ],
+    "caveats": [
+      "The intervention is resource-intensive (requires serial albumin measurement and 20% albumin).",
+      "A hypothesis-generating signal in the septic shock subgroup does not justify routine use without confirmation."
+    ],
+    "takeaway": "Protocolised albumin replacement to a target serum albumin ≥30 g/L does not improve survival in severe sepsis and should not be routine practice.",
+    "authors_conclusion": "In patients with severe sepsis, albumin replacement in addition to crystalloids did not improve survival compared with crystalloids alone."
+  },
+  "outcomes": [
+    {
+      "name": "Death at 28 days",
+      "role": "primary",
+      "a": {
+        "events": 285,
+        "total": 895,
+        "text": "285/895 (31.8%)",
+        "pct": 31.8
+      },
+      "b": {
+        "events": 288,
+        "total": 900,
+        "text": "288/900 (32.0%)",
+        "pct": 32.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.87,
+          1.14
+        ],
+        "p": "0.94",
+        "text": "RR 1.00 0.87–1.14"
+      },
+      "note": "ITT analysis.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.995,
+        "ci": [
+          0.869,
+          1.139
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 365,
+        "total": 888,
+        "text": "365/888 (41.1%)",
+        "pct": 41.1
+      },
+      "b": {
+        "events": 389,
+        "total": 893,
+        "text": "389/893 (43.6%)",
+        "pct": 43.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.94,
+        "ci": [
+          0.85,
+          1.05
+        ],
+        "p": "0.29",
+        "text": "RR 0.94 0.85–1.05"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.944,
+        "ci": [
+          0.847,
+          1.052
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "SOFA score (days 1–7; median)",
+      "role": "secondary",
+      "a": {
+        "text": "6.00 (IQR 4.00–8.50)"
+      },
+      "b": {
+        "text": "5.62 (IQR 3.92–8.28)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.23",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Cardiovascular SOFA subscore (median)",
+      "role": "secondary",
+      "a": {
+        "text": "1.20 (IQR 0.46–2.31)"
+      },
+      "b": {
+        "text": "1.42 (IQR 0.60–2.50)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": ""
+      },
+      "note": "Statistical difference; clinical magnitude modest.",
+      "plot": null
+    },
+    {
+      "name": "Time to suspension of vasopressor/inotropic agents (days; median)",
+      "role": "secondary",
+      "a": {
+        "text": "3 (IQR 1–6)"
+      },
+      "b": {
+        "text": "4 (IQR 2–7)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.007",
+        "text": ""
+      },
+      "note": "Tertiary outcome; susceptible to practice variation in an open-label design.",
+      "plot": null
+    },
+    {
+      "name": "Renal-replacement therapy",
+      "role": "secondary",
+      "a": {
+        "events": 222,
+        "total": 903,
+        "text": "222/903 (24.6%)",
+        "pct": 24.6
+      },
+      "b": {
+        "events": 194,
+        "total": 907,
+        "text": "194/907 (21.4%)",
+        "pct": 21.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.11",
+        "text": ""
+      },
+      "note": "Direction towards more RRT with albumin.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.149,
+        "ci": [
+          0.971,
+          1.361
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Acute kidney injury",
+      "role": "secondary",
+      "a": {
+        "events": 183,
+        "total": 834,
+        "text": "183/834 (21.9%)",
+        "pct": 21.9
+      },
+      "b": {
+        "events": 190,
+        "total": 837,
+        "text": "190/837 (22.7%)",
+        "pct": 22.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.71",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.967,
+        "ci": [
+          0.808,
+          1.156
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serum albumin at day 1 (g/L; mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "28.6 ± 5.4"
+      },
+      "b": {
+        "text": "24.0 ± 5.2"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Demonstrates biological separation.",
+      "plot": null
+    },
+    {
+      "name": "Mean arterial pressure at 6 hours (mmHg; mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "79 ± 14"
+      },
+      "b": {
+        "text": "77 ± 13"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Physiological effect.",
+      "plot": null
+    },
+    {
+      "name": "Net fluid balance at day 2 (mL; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "350 [–705 to 1607]"
+      },
+      "b": {
+        "text": "620 [–480 to 1945]"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.002",
+        "text": ""
+      },
+      "note": "Daily net balance differences were statistically significant on selected days; total 7-day net balance did not differ (P=0.13).",
+      "plot": null
+    },
+    {
+      "name": "Total administered fluids over 7 days (mL; median)",
+      "role": "secondary",
+      "a": {
+        "text": "31,867"
+      },
+      "b": {
+        "text": "31,970"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.51",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Total crystalloids over 7 days (mL; median)",
+      "role": "secondary",
+      "a": {
+        "text": "14,150"
+      },
+      "b": {
+        "text": "16,160"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.07",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Packed red blood cell volumes (mL; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "600 [0–1200]"
+      },
+      "b": {
+        "text": "300 [0–950]"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Co-intervention imbalance.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A large, well-randomised trial with an objective primary outcome, but open-label conduct, high crossover, and lower-than-expected event rate reduce confidence in the null finding and limit interpretation of secondary endpoints.",
+    "internal_validity": "Moderate: allocation procedures were robust and endpoints objective, but open-label conduct with substantial protocol deviations/crossover and potential co-intervention imbalances likely diluted any true treatment effect and complicate interpretation of tertiary outcomes.",
+    "external_validity": "Generalisability is reasonable for similar ICUs with access to albumin and serial labs, but translation to contemporary sepsis definitions and to resource-limited settings is constrained by changing standard care and the intervention’s resource intensity.",
+    "strengths": [
+      "Large multicentre ICU trial.",
+      "Central randomisation with stratification.",
+      "Pragmatic severe sepsis population including septic shock.",
+      "Objective primary outcome.",
+      "Demonstrated biochemical and physiological separation with detailed supplemental reporting."
+    ],
+    "limitations": [
+      "Open-label design.",
+      "High protocol nonadherence and clinically meaningful contamination (albumin exposure in control).",
+      "Power assumptions not met due to lower-than-expected baseline mortality.",
+      "Subgroup findings vulnerable to multiplicity and residual confounding in adjusted analyses."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "SAFE",
+        "relation": "Preceding ICU-wide trial comparing albumin vs saline; found no overall mortality difference. Its pre-specified severe sepsis subgroup suggested possible benefit, providing part of the rationale for ALBIOS.",
+        "id": "safe"
+      }
+    ],
+    "unresolved": [
+      "Does albumin as a primary resuscitation fluid (rather than a sustained replacement strategy) confer a mortality benefit in septic shock?",
+      "Is there a true, reproducible mortality benefit in the septic shock subgroup, or is the ALBIOS signal a product of multiplicity and confounding?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1818",
+      "28-day mortality: 31.8% vs 32.0% (RR 1.00, 95% CI 0.87–1.14)",
+      "90-day mortality: 41.1% vs 43.6% (RR 0.94, 95% CI 0.85–1.05)",
+      "37.1% of crystalloid arm received albumin (contamination)"
+    ],
+    "takeaway": "Protocolised albumin replacement to a target serum albumin ≥30 g/L does not improve survival in severe sepsis and should not be routine practice."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Colloids (including human albumin) were widely used in sepsis for presumed intravascular volume expansion, yet clinically important outcome benefit over crystalloids remained uncertain. The SAFE trial (ICU-wide) found no overall mortality difference between albumin and saline; its pre-specified severe sepsis subgroup suggested possible benefit, but this was hypothesis-generating.\n\n**Gap.** Observational and mechanistic work suggested potential non-oncotic effects of albumin (endothelial/glycocalyx interactions, binding/transport, antioxidant capacity), but translation to patient-centred benefit was unproven.\n\n**Hypothesis.** In adults with severe sepsis (including septic shock), adding 20% albumin (with a protocolised target serum albumin ≥30 g/L) to crystalloids reduces 28-day mortality compared with crystalloids alone."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, open-label, controlled trial in 100 ICUs (Italy); central computer-generated allocation; stratified by ICU and by time from severe sepsis criteria to randomisation (<6 hours vs 6–24 hours).\n\n**Setting:** 100 ICUs in Italy.\n\n**Inclusion**\n- Adults (≥18 years) admitted to ICU with severe sepsis (Sepsis-1 era) within the prior 24 hours, including patients with septic shock.\n\n**Exclusion**\n- Clinical conditions mandating albumin, contraindication/allergy, and other protocol-specified exclusions (e.g., consent constraints).\n\n**Intervention:** 20% albumin plus crystalloids, with albumin dosing guided by daily serum albumin to target ≥30 g/L for up to 28 days or ICU discharge (whichever occurred first), alongside haemodynamic resuscitation using standard targets.\n\n**Comparison:** Crystalloids alone for volume replacement, using the same haemodynamic targets; albumin and other colloids were discouraged except under defined exceptions/violations.\n\n**Blinding:** Open-label (no blinding of treating clinicians).\n\n**Sample size & power:** 1350 patients planned to detect a 17% relative reduction in 28-day mortality (from 45% to 37.4%) with 80% power at 5% significance; interim assessment allowed sample-size re-estimation up to ~1800.\n\n**Primary outcome:** Death at 28 days.\n\n**Secondary outcomes**\n- Death at 90 days\n- SOFA score\n- Time to suspension of vasopressor/inotropic agents\n- Renal-replacement therapy\n- Acute kidney injury\n- Serum albumin\n- Mean arterial pressure\n- Net fluid balance\n\n**Follow-up:** 28 days (primary) and 90 days (key secondary)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No difference in 28-day mortality: 31.8% albumin vs 32.0% crystalloids (RR 1.00, 95% CI 0.87–1.14, P=0.94).\n- No overall 90-day mortality benefit: 41.1% vs 43.6% (RR 0.94, 95% CI 0.85–1.05, P=0.29).\n- A septic shock subgroup signal at 90 days (RR 0.87, 95% CI 0.77–0.99) was attenuated with covariate adjustment (RR 0.88, 95% CI 0.77–1.01, P=0.07).\n- Albumin achieved biochemical separation and modest haemodynamic effects without improving global organ dysfunction."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Septic shock at enrolment (90-day mortality) | 243/558 (43.6%) | 281/563 (49.9%) | RR | 0.87 | 0.77–0.99 | 0.03 | Attenuated with covariate adjustment (RR 0.88, 95% CI 0.77–1.01, P=0.07). |\n| No septic shock at enrolment (90-day mortality) | 122/330 (37.0%) | 108/330 (32.7%) | RR | 1.13 | 0.92–1.39 | 0.25 | Directionally opposite to septic shock subgroup. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No statistically significant difference in renal-replacement therapy (24.6% vs 21.4%, P=0.11).\n- No difference in acute kidney injury incidence (21.9% vs 22.7%, P=0.71)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central, computer-generated assignment sequence; stratified by ICU and enrolment time stratum; allocation concealment was likely adequate up to assignment.\n- **Blinding / performance bias:** Open-label design risks co-intervention differences (e.g., fluid choices, transfusion thresholds, vasopressor weaning practices); mortality is objective, but tertiary outcomes (vasopressor duration) are more vulnerable to bias.\n- **Attrition / ITT vs per-protocol:** 1818 randomised; outcome denominators indicate limited missing follow-up for mortality (e.g., 28-day mortality assessed in 895/903 vs 900/907).\n- **Protocol adherence / crossover:** Protocol violations were common: 377/903 (41.8%) in the albumin arm were noncompliant with albumin administration at least once; 336/907 (37.1%) in the crystalloid arm received albumin at least once; synthetic colloids were administered as violations in 205/903 (22.7%) vs 214/907 (23.6%).\n- **Baseline balance:** Broadly similar at baseline for key reported variables (e.g., median age 70 vs 69 years; female sex 39.9% vs 39.4%; SAPS II median 48 vs 48).\n\n**Verdict:** Moderate: allocation procedures were robust and endpoints objective, but open-label conduct with substantial protocol deviations/crossover and potential co-intervention imbalances likely diluted any true treatment effect and complicate interpretation of tertiary outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad adult ICU severe sepsis cohort (median age ~70 years) across 100 ICUs supports generalisability within high-income ICU systems; however, definitions and care bundles reflect the Sepsis-1/EGDT era, not Sepsis-3 or contemporary resuscitation paradigms.\n- **Applicability / setting:** The tested strategy requires serial albumin measurement and access to 20% albumin; practice environments with limited albumin supply or cost constraints may not adopt a 'target ≥30 g/L' approach. Findings apply to sustained albumin replacement (hyperoncotic 20%) in addition to crystalloids, rather than a simple substitution of crystalloids with iso-oncotic albumin as an initial resuscitation bolus.\n\n**Verdict:** Generalisability is reasonable for similar ICUs with access to albumin and serial labs, but translation to contemporary sepsis definitions and to resource-limited settings is constrained by changing standard care and the intervention’s resource intensity."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large multicentre ICU trial.\n- Central randomisation with stratification.\n- Pragmatic severe sepsis population including septic shock.\n- Objective primary outcome.\n- Demonstrated biochemical and physiological separation with detailed supplemental reporting.\n\n**Limitations**\n- Open-label design.\n- High protocol nonadherence and clinically meaningful contamination (albumin exposure in control).\n- Power assumptions not met due to lower-than-expected baseline mortality.\n- Subgroup findings vulnerable to multiplicity and residual confounding in adjusted analyses."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In patients with severe sepsis, albumin replacement in addition to crystalloids did not improve survival compared with crystalloids alone."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **What ALBIOS actually tested:** The intervention was a sustained 'albumin replacement to target' strategy rather than albumin as the primary initial resuscitation fluid; extrapolation to early resuscitation fluid choice is limited.\n- **Protocol violations and contamination:** The high rate of deviations (including albumin exposure in 37.1% of controls) risks underestimating any true effect and complicates causal interpretation of secondary/tertiary outcomes.\n- **Septic shock subgroup:** The apparent 90-day benefit in septic shock was accompanied by opposite direction in non-shock and was attenuated in covariate-adjusted analyses; this creates a credible 'multiplicity + residual confounding' explanation for a borderline P=0.03 interaction finding.\n- **Power and event-rate assumptions:** Lower-than-anticipated mortality reduced the ability to detect modest absolute benefits, particularly when contamination and practice heterogeneity are present.\n- **Meta-analyses:** Post-ALBIOS systematic reviews/meta-analyses have been mixed, often suggesting no clear all-cause mortality benefit overall, while some report possible benefit signals in septic shock or specific albumin concentrations; conclusions are sensitive to inclusion criteria.\n- **Guidelines:** Surviving Sepsis Campaign guidelines recommend crystalloids as first-line and suggest considering albumin when substantial amounts of crystalloids are required (weak/conditional recommendation, low certainty), whereas newer albumin-specific guidance generally discourages routine albumin use in many critical care indications."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does albumin as a primary resuscitation fluid (rather than a sustained replacement strategy) confer a mortality benefit in septic shock?\n- Is there a true, reproducible mortality benefit in the septic shock subgroup, or is the ALBIOS signal a product of multiplicity and confounding?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "citation.doi",
+        "condensed": "10.1056/nejmoa1305727",
+        "esbicm": "10.1056/nejmoa1401682"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

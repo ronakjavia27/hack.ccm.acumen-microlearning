@@ -1,0 +1,557 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "sonia",
+  "acronym": "SONIA",
+  "title": "Adjunctive Glucocorticoids for Community-Acquired Pneumonia",
+  "year": 2025,
+  "citation": {
+    "text": "Lucinde RK, Gathuri H, Mwaniki P, et al. A Pragmatic Trial of Glucocorticoids for Community-Acquired Pneumonia. N Engl J Med. 2025;393(22):2187-2197",
+    "journal": "New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2507100",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Infection & Antimicrobials",
+    "system": "Infectious Diseases",
+    "subtopic": "Pneumonia",
+    "tags": [
+      "glucocorticoids",
+      "community-acquired pneumonia",
+      "mortality",
+      "low-resource setting",
+      "pragmatic trial"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/SONIA"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Pragmatic, open-label, multicentre RCT",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 2180,
+    "evidence_level": "High-quality RCT",
+    "setting": "General wards (HDU/ICU eligible but uncommon); enrolled Jun 2018–Aug 2022.",
+    "follow_up": "30 days post-randomisation (phone follow-up at day 14 and day 30)."
+  },
+  "pico": {
+    "population": "Adults ≥18 years admitted within 48 hours with clinician-diagnosed CAP in Kenyan public hospitals",
+    "intervention": "Standard care plus adjunctive low-dose systemic glucocorticoids (prednisolone-equivalent 50 mg once daily) for up to 10 days",
+    "comparison": "Standard care alone",
+    "outcome": "30-day all-cause mortality"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Glucocorticoids",
+      "detail": "Standard care plus adjunctive low-dose systemic glucocorticoids (prednisolone-equivalent 50 mg once daily) for up to 10 days",
+      "n": 1089
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "Standard care alone",
+      "n": 1091
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In adults with clinical CAP in Kenyan public hospitals, adjunctive low-dose glucocorticoids reduced 30-day mortality (HR 0.84, 95% CI 0.73–0.97).",
+    "bottom_line": "This landmark trial supports use of adjunctive low-dose glucocorticoids in hospitalised adults with CAP in LMIC settings where ICU access is limited.",
+    "applies_to": "Adults admitted with clinical CAP to general wards in resource-limited settings, particularly in sub-Saharan Africa.",
+    "does_not_mean": [
+      "The findings do not necessarily apply to severe ICU-managed CAP in high-income countries, or to patients with alternative steroid-responsive conditions (e.g., TB, PCP)."
+    ],
+    "caveats": [
+      "Requires capacity for glucose monitoring due to increased hyperglycaemia risk",
+      "Must differentiate CAP from steroid-sensitive or contraindicated diagnoses (e.g., TB, heart failure)",
+      "Oral, once-daily dosing is scalable but short in-hospital exposure may limit effect"
+    ],
+    "takeaway": "In ward-based CAP in resource-limited settings, a short course of low-dose glucocorticoids reduced 30-day mortality with a number needed to treat of about 30.",
+    "authors_conclusion": "In Kenyan inpatients with clinical CAP, adjunctive low-dose glucocorticoids were associated with lower 30-day mortality than standard care alone (HR 0.84; 95% CI 0.73 to 0.97)."
+  },
+  "outcomes": [
+    {
+      "name": "30-day all-cause mortality",
+      "role": "primary",
+      "a": {
+        "events": 246,
+        "total": 1089,
+        "text": "246/1089 (22.6%)",
+        "pct": 22.6
+      },
+      "b": {
+        "events": 284,
+        "total": 1091,
+        "text": "284/1091 (26.0%)",
+        "pct": 26.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.84,
+        "ci": [
+          0.73,
+          0.97
+        ],
+        "p": "0.02",
+        "text": "HR 0.84 0.73–0.97"
+      },
+      "note": "Cox model stratified by site",
+      "plot": {
+        "measure": "RR",
+        "value": 0.868,
+        "ci": [
+          0.748,
+          1.007
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause death by day 7",
+      "role": "secondary",
+      "a": {
+        "events": 156,
+        "total": 1089,
+        "text": "156/1089 (14.3%)",
+        "pct": 14.3
+      },
+      "b": {
+        "events": 179,
+        "total": 1091,
+        "text": "179/1091 (16.4%)",
+        "pct": 16.4
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.86,
+        "ci": [
+          0.73,
+          1.0
+        ],
+        "p": "Not reported",
+        "text": "HR 0.86 0.73–1.00"
+      },
+      "note": "Secondary time-to-event",
+      "plot": {
+        "measure": "RR",
+        "value": 0.873,
+        "ci": [
+          0.717,
+          1.064
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause death by day 14",
+      "role": "secondary",
+      "a": {
+        "events": 203,
+        "total": 1089,
+        "text": "203/1089 (18.6%)",
+        "pct": 18.6
+      },
+      "b": {
+        "events": 224,
+        "total": 1091,
+        "text": "224/1091 (20.5%)",
+        "pct": 20.5
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.87,
+        "ci": [
+          0.74,
+          1.01
+        ],
+        "p": "Not reported",
+        "text": "HR 0.87 0.74–1.01"
+      },
+      "note": "Secondary time-to-event",
+      "plot": {
+        "measure": "RR",
+        "value": 0.908,
+        "ci": [
+          0.766,
+          1.077
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause death by day 21",
+      "role": "secondary",
+      "a": {
+        "events": 231,
+        "total": 1089,
+        "text": "231/1089 (21.2%)",
+        "pct": 21.2
+      },
+      "b": {
+        "events": 262,
+        "total": 1091,
+        "text": "262/1091 (24.0%)",
+        "pct": 24.0
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.84,
+        "ci": [
+          0.73,
+          0.98
+        ],
+        "p": "Not reported",
+        "text": "HR 0.84 0.73–0.98"
+      },
+      "note": "Secondary time-to-event",
+      "plot": {
+        "measure": "RR",
+        "value": 0.883,
+        "ci": [
+          0.756,
+          1.032
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital death (≤30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 196,
+        "total": 1089,
+        "text": "196/1089 (18.0%)",
+        "pct": 18.0
+      },
+      "b": {
+        "events": 223,
+        "total": 1091,
+        "text": "223/1091 (20.4%)",
+        "pct": 20.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Count/proportion only",
+      "plot": {
+        "measure": "RR",
+        "value": 0.881,
+        "ci": [
+          0.741,
+          1.046
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Out-of-hospital death (≤30 days)",
+      "role": "secondary",
+      "a": {
+        "events": 50,
+        "total": 1089,
+        "text": "50/1089 (4.6%)",
+        "pct": 4.6
+      },
+      "b": {
+        "events": 61,
+        "total": 1091,
+        "text": "61/1091 (5.6%)",
+        "pct": 5.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Count/proportion only",
+      "plot": {
+        "measure": "RR",
+        "value": 0.821,
+        "ci": [
+          0.57,
+          1.182
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU transfer",
+      "role": "secondary",
+      "a": {
+        "events": 2,
+        "total": 1089,
+        "text": "2/1089 (0.2%)",
+        "pct": 0.2
+      },
+      "b": {
+        "events": 3,
+        "total": 1091,
+        "text": "3/1091 (0.3%)",
+        "pct": 0.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Reflects very low ICU access/transfer in this setting",
+      "plot": {
+        "measure": "RR",
+        "value": 0.668,
+        "ci": [
+          0.112,
+          3.989
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Duration of hospital stay",
+      "role": "secondary",
+      "a": {
+        "text": "Median 5 days (IQR 2–10)"
+      },
+      "b": {
+        "text": "Median 5 days (IQR 2–9)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Secondary descriptive outcome",
+      "plot": null
+    },
+    {
+      "name": "≥1 adverse event (patients)",
+      "role": "safety",
+      "a": {
+        "events": 184,
+        "total": 1089,
+        "text": "184/1089 (16.9%)",
+        "pct": 16.9
+      },
+      "b": {
+        "events": 154,
+        "total": 1091,
+        "text": "154/1091 (14.1%)",
+        "pct": 14.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "62/211 events (29.4%) in glucocorticoid arm judged related",
+      "plot": {
+        "measure": "RR",
+        "value": 1.197,
+        "ci": [
+          0.983,
+          1.458
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse event (patients)",
+      "role": "safety",
+      "a": {
+        "events": 44,
+        "total": 1089,
+        "text": "44/1089 (4.0%)",
+        "pct": 4.0
+      },
+      "b": {
+        "events": 48,
+        "total": 1091,
+        "text": "48/1091 (4.4%)",
+        "pct": 4.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "5 patients (0.5%) had events judged related to glucocorticoids",
+      "plot": {
+        "measure": "RR",
+        "value": 0.918,
+        "ci": [
+          0.615,
+          1.371
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hyperglycaemia (events)",
+      "role": "secondary",
+      "a": {
+        "text": "35 events"
+      },
+      "b": {
+        "text": "3 events"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Reported as adverse-event counts, not unique patients",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "SONIA provides moderate-quality evidence that adjunctive glucocorticoids reduce 30-day mortality in clinically diagnosed CAP in a LMIC ward setting, but open-label design and exposure heterogeneity limit certainty.",
+    "internal_validity": "Moderate internal validity: open-label design and withdrawals introduce bias, but objective outcome and concordant sensitivity analyses support the primary mortality finding.",
+    "external_validity": "High for LMIC ward-based CAP care similar to the Kenyan trial sites; limited for high-resource ICU contexts.",
+    "strengths": [
+      "Large, pragmatic, multicentre trial in a high-mortality, understudied setting",
+      "Objective, patient-centred primary outcome (30-day all-cause mortality) with time-to-event analysis",
+      "High delivery of allocated intervention (97.6%) and high antibiotic use in both arms",
+      "Prespecified sensitivity analyses and model checks (including proportional hazards testing)"
+    ],
+    "limitations": [
+      "Open-label design with potential performance bias and withdrawal-related bias (including non-trial steroid initiation)",
+      "Clinical (not microbiologic) CAP definition and limited radiography increase diagnostic heterogeneity",
+      "Heterogeneous glucocorticoid formulations and mid-trial formulation changes complicate attribution to a single agent",
+      "Planned 10-day exposure frequently truncated in-hospital (median 4 days); post-discharge adherence unverified"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CAPE COD",
+        "relation": "ICU severe CAP trial showing mortality benefit with hydrocortisone; SONIA extends the signal to ward-based LMIC CAP.",
+        "id": "cape-cod"
+      },
+      {
+        "name": "REMAP-CAP (corticosteroid domain for severe CAP)",
+        "relation": "Found futility for hydrocortisone in severe CAP, suggesting uncertain benefit and highlighting context dependence; SONIA’s positive result in a different setting adds complexity.",
+        "id": "remap-cap"
+      },
+      {
+        "name": "2024 non-viral CAP meta-analysis",
+        "relation": "Pooled analysis supporting overall mortality reduction; SONIA will likely strengthen this signal."
+      }
+    ],
+    "unresolved": [
+      "What is the optimal steroid agent and duration in CAP?",
+      "Can diagnostic algorithms reliably exclude TB/PCP in settings with limited resources to avoid harm?",
+      "Is the benefit consistent in severe CAP with high-resource ICU care?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=2180",
+      "30-day mortality: 22.6% vs 26.0% (HR 0.84, 95% CI 0.73–0.97)",
+      "Hyperglycaemia events: 35 vs 3",
+      "ICU transfer: 0.2% vs 0.3%"
+    ],
+    "takeaway": "In ward-based CAP in resource-limited settings, a short course of low-dose glucocorticoids reduced 30-day mortality with a number needed to treat of about 30."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** CAP is a major cause of morbidity and mortality, with disproportionately high case-fatality in sub-Saharan Africa despite a younger patient population. Glucocorticoids are biologically plausible adjuncts in CAP, targeting harmful host inflammatory responses that contribute to respiratory failure and shock. Prior RCTs and meta-analyses (largely high-income, often ICU-enriched) suggested possible reductions in mortality and clinical deterioration, but effect estimates varied by severity, steroid class/dose, and concomitant care. In many African settings, ward-based care predominates and ICU access is constrained, creating uncertainty about the applicability of ICU-centric steroid evidence to routine inpatient care.\n\n**Gap.** Applicability of ICU-centric steroid evidence to routine inpatient CAP care in LMIC settings.\n\n**Hypothesis.** Adjunctive glucocorticoids would reduce time-to-death risk over 30 days compared with standard care."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, open-label, individually randomised, multicentre, parallel-group trial across 18 public hospitals in Kenya.\n\n**Setting:** General wards (HDU/ICU eligible but uncommon); enrolled Jun 2018–Aug 2022.\n\n**Inclusion**\n- Adults ≥18 years\n- Clinician diagnosis of CAP (≥2 symptoms/signs for <14 days: cough, fever, dyspnoea, haemoptysis, chest pain, or crackles)\n- Written consent or deferred consent where too unwell\n\n**Exclusion**\n- Hospital-acquired pneumonia (>48h without symptoms at admission)\n- Clinician-determined requirement for glucocorticoids\n- Known/suspected condition requiring glucocorticoids (COPD, asthma, adrenal insufficiency, PCP)\n- Pregnancy/breastfeeding\n- Contraindication to glucocorticoids\n- Confirmed COVID-19 or strong clinical suspicion prompting steroid use\n\n**Intervention:** Standard care plus adjunctive low-dose systemic glucocorticoids for up to 10 days (prednisolone-equivalent 50 mg once daily). Formulations: betamethasone 5 mg, dexamethasone 6 mg, hydrocortisone 160 mg, methylprednisolone 30 mg, prednisolone 50 mg, prednisone 50 mg (choice by randomisation and availability). Route: oral (including NG) preferred; IV if oral unavailable. Median time to first dose: 1 day; median in-hospital duration: 4 days.\n\n**Comparison:** Standard care: clinician-directed antibiotics (e.g., beta-lactam + macrolide) and supportive care. Open-label glucocorticoids permitted if later clinically indicated (recorded as withdrawals).\n\n**Blinding:** Open-label, no placebo.\n\n**Sample size & power:** Planned 2180 participants to detect 5% absolute reduction in 30-day mortality (20% to 15%) with 85% power at two-sided α=0.05, allowing ~5% loss; primary analysis intention-to-treat.\n\n**Primary outcome:** 30-day all-cause mortality (time-to-event).\n\n**Secondary outcomes**\n- All-cause death at day 7, 14, 21\n- In-hospital death\n- Out-of-hospital death\n- ICU transfer\n- Duration of hospital stay\n- Adverse events\n- Serious adverse events\n- Hyperglycaemia events\n\n**Follow-up:** 30 days post-randomisation (phone follow-up at day 14 and day 30)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Adjunctive glucocorticoids reduced 30-day all-cause mortality compared with standard care (22.6% vs 26.0%; HR 0.84, 95% CI 0.73–0.97; P=0.02).\n- Mortality reduction appeared early (by day 7) and persisted through day 30; sensitivity analyses were consistent.\n- ICU transfer rates were very low (<0.3% in both arms), reflecting a ward-based, resource-limited context.\n- Adverse events were broadly similar; hyperglycaemia events were more frequent with glucocorticoids (35 vs 3 events)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Sex | Women (HR 0.70, 95% CI 0.55–0.89) | Men (HR 0.94, 95% CI 0.79–1.12) | HR | 0.70 vs 0.94 | 0.55–0.89 vs 0.79–1.12 | 0.10 | No statistically significant interaction |\n| Oxygen saturation | <90% (HR 0.92, 95% CI 0.75–1.14) | ≥90% (HR 0.80, 95% CI 0.65–0.97) | HR | 0.92 vs 0.80 | 0.75–1.14 vs 0.65–0.97 | 0.37 | No statistically significant interaction |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- ≥1 adverse event: 16.9% (glucocorticoid) vs 14.1% (control)\n- Serious adverse events: 4.0% vs 4.4%\n- Hyperglycaemia events: 35 vs 3 (event counts, not unique patients)\n- Adverse events judged related to glucocorticoids: 29.4% of events in intervention arm\n- Serious adverse events judged related to glucocorticoids: 5 patients (0.5%)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Site-specific computer-generated block randomisation; allocation concealment via tablet-based system with opaque envelopes as backup.\n- **Blinding / performance bias:** Open-label design may introduce performance bias and differential withdrawal; primary outcome (mortality) is objective, partially mitigating detection bias.\n- **Attrition / ITT vs per-protocol:** 8.9% withdrawn by day 30 (8.1% vs 9.7%); missingness not MCAR (Little’s test P<0.001) but non-differential by arm; sensitivity analyses concordant.\n- **Protocol adherence / crossover:** 97.6% of intervention arm received glucocorticoids; 3.0% of control arm received non-trial glucocorticoids; moderate contamination but high adherence overall.\n- **Baseline balance:** Groups well balanced on demographics, severity, and comorbidities.\n\n**Verdict:** Moderate internal validity: open-label design and withdrawals introduce bias, but objective outcome and concordant sensitivity analyses support the primary mortality finding."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with clinically defined CAP in Kenyan public hospitals, including prevalent HIV, resembling real-world LMIC general ward settings.\n- **Applicability / setting:** High for LMIC ward-based CAP with limited ICU access; limited applicability to high-resource ICU severe CAP.\n\n**Verdict:** High for LMIC ward-based CAP care similar to the Kenyan trial sites; limited for high-resource ICU contexts."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, multicentre trial in a high-mortality, understudied setting\n- Objective, patient-centred primary outcome (30-day all-cause mortality) with time-to-event analysis\n- High delivery of allocated intervention (97.6%) and high antibiotic use in both arms\n- Prespecified sensitivity analyses and model checks (including proportional hazards testing)\n\n**Limitations**\n- Open-label design with potential performance bias and withdrawal-related bias (including non-trial steroid initiation)\n- Clinical (not microbiologic) CAP definition and limited radiography increase diagnostic heterogeneity\n- Heterogeneous glucocorticoid formulations and mid-trial formulation changes complicate attribution to a single agent\n- Planned 10-day exposure frequently truncated in-hospital (median 4 days); post-discharge adherence unverified"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In Kenyan inpatients with clinical CAP, adjunctive low-dose glucocorticoids were associated with lower 30-day mortality than standard care alone (HR 0.84; 95% CI 0.73 to 0.97)."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Diagnostic heterogeneity:** Clinical CAP definition without routine microbiologic/radiographic confirmation may include syndromes where steroids could help, harm, or be neutral, complicating generalization.\n- **Multi-formulation exposure:** Protocol used multiple equivalent-dose glucocorticoids; hydrocortisone and prednisone were removed during trial due to pill burden, reducing precision for formulation-level inference.\n- **Contrast with ICU severe CAP trials:** CAPE COD found mortality reduction with hydrocortisone in severe ICU CAP, supporting benefit in high-resource severe-CAP; SONIA extends the signal to ward-based LMIC. REMAP-CAP found futility for hydrocortisone in severe CAP corticosteroid domain, highlighting persistent uncertainty about which CAP phenotypes benefit.\n- **Meta-analytic implications:** A 2024 non-viral CAP meta-analysis supports overall mortality reduction with corticosteroids but emphasises heterogeneity; SONIA will materially influence future pooled estimates because of its size and LMIC setting.\n- **Guidelines flux:** 2024 SCCM focused update recommends corticosteroids for severe CAP, while others restrict to critical care; SONIA’s LMIC ward data may shift recommendations. Formal updates incorporating SONIA not yet identified.\n- **Harms and monitoring:** Hyperglycaemia more frequent with glucocorticoids (35 vs 3 events); serious adverse events similar overall; implementation should include pragmatic glucose monitoring."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal steroid agent and duration in CAP?\n- Can diagnostic algorithms reliably exclude TB/PCP in settings with limited resources to avoid harm?\n- Is the benefit consistent in severe CAP with high-resource ICU care?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

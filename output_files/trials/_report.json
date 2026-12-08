@@ -1,0 +1,183 @@
+{
+  "coverage": {
+    "trials": 326,
+    "sources": {
+      "both": 88,
+      "condensed_only": 123,
+      "esbicm_only": 115
+    },
+    "curated": 326,
+    "with_n": 326,
+    "pico_complete": 321,
+    "arms_labelled": 326,
+    "primary_with_events": 209,
+    "primary_plottable": 240,
+    "applies_to": 326,
+    "does_not_mean": 326,
+    "results": {
+      "positive": 85,
+      "neutral": 193,
+      "harm": 8,
+      "mixed": 35,
+      "association": 5
+    },
+    "areas": {
+      "Sepsis & Septic Shock": 51,
+      "ARDS & Mechanical Ventilation": 41,
+      "Airway & Procedures": 20,
+      "Cardiac Arrest & Resuscitation": 21,
+      "Cardiovascular & Shock": 30,
+      "Neurocritical Care": 38,
+      "Sedation, Analgesia & Delirium": 11,
+      "Renal & Electrolytes": 16,
+      "Nutrition & Metabolic": 24,
+      "GI & Liver": 16,
+      "Hematology & Transfusion": 11,
+      "Trauma, Hemorrhage & VTE": 18,
+      "Infection & Antimicrobials": 16,
+      "General ICU": 13
+    },
+    "with_conflicts": 61,
+    "match_notes": 24
+  },
+  "match_notes": [
+    {
+      "esbicm": "brochard-et-al-1995",
+      "issue": "DOI match only (names differ)",
+      "condensed": [
+        "Respiratory/NIV_for_AECOPD"
+      ],
+      "esbicm_name": "Brochard et al. (1995)",
+      "condensed_name": "NIV_for_AECOPD"
+    },
+    {
+      "esbicm": "bougie",
+      "issue": "name match but ESBICM DOI points at another condensed trial",
+      "name_match": "10.1001/jama.2021.22002",
+      "doi_match": "10.1001/jama.2018.6496"
+    },
+    {
+      "esbicm": "ninds",
+      "issue": "DOI match only (names differ)",
+      "condensed": [
+        "Neuro/NINDS_rt-PA_Stroke_Study",
+        "Neuro/VA_Status_Epilepticus_Study"
+      ],
+      "esbicm_name": "NINDS",
+      "condensed_name": "NINDS_rt-PA_Stroke_Study"
+    },
+    {
+      "esbicm": "pickard-et-al-1989",
+      "issue": "DOI match only (names differ)",
+      "condensed": [
+        "Neuro/British_Aneurysm_Nimodipine_Trial"
+      ],
+      "esbicm_name": "Pickard et al. (1989)",
+      "condensed_name": "British_Aneurysm_Nimodipine_Trial"
+    },
+    {
+      "esbicm": "leuven-ii",
+      "issue": "DOI match only (names differ)",
+      "condensed": [
+        "Endocrine/Van_Den_Berghe_-_Medical"
+      ],
+      "esbicm_name": "LEUVEN II",
+      "condensed_name": "Van_Den_Berghe_-_Medical"
+    },
+    {
+      "esbicm": "revise-2023",
+      "issue": "excluded",
+      "reason": "Not a real trial: REVISE is the 2024 stress-ulcer trial; no vasopressin-vs-norepinephrine RCT with this DOI (10.1056/NEJMoa2305739) or numbers exists in PubMed."
+    },
+    {
+      "esbicm": "protection",
+      "issue": "excluded",
+      "reason": "Cannot be verified: the ESBICM DOI 10.1001/jama.2023.7311 and an intermediate- vs standard-dose COVID-19 anticoagulation 'PROTECTION' RCT were not found in PubMed; the acronym parse is also broken ('19')."
+    },
+    {
+      "esbicm": "precise",
+      "issue": "excluded",
+      "reason": "Cannot be verified: no ED 'PRECISe' personalised-resuscitation RCT (Lancet Respir Med 2023, DOI 10.1016/S2213-2600(23)00159-1) found in PubMed; PRECISe is the 2024 Lancet protein-feeding trial, kept from the condensed set."
+    },
+    {
+      "esbicm": "storm",
+      "issue": "excluded",
+      "reason": "Off-topic for ICU: STORM is adjuvant sorafenib after resection of hepatocellular carcinoma."
+    },
+    {
+      "esbicm": "sort-2022",
+      "issue": "excluded",
+      "reason": "Cannot be verified: no sildenafil-in-VV-ECMO RCT matching the source was not found in PubMed."
+    },
+    {
+      "esbicm": "choice",
+      "issue": "excluded",
+      "reason": "Cannot be verified: a 'CHOICE' dexamethasone vs hydrocortisone COVID-19 RCT was not found in PubMed."
+    },
+    {
+      "esbicm": "telstar",
+      "issue": "excluded",
+      "reason": "Cannot be verified: the source trial was not found in PubMed."
+    },
+    {
+      "esbicm": "peerless",
+      "issue": "excluded",
+      "reason": "Content does not match the real trial: PEERLESS compared large-bore thrombectomy with catheter-directed thrombolysis in pulmonary embolism, not Impella vs ECMO."
+    },
+    {
+      "esbicm": "first-abc",
+      "issue": "excluded",
+      "reason": "Content does not match the real trial: FIRST-ABC compared high-flow nasal cannula with CPAP in children, not remifentanil."
+    },
+    {
+      "esbicm": "supernova",
+      "issue": "excluded",
+      "reason": "Content does not match the real study: SUPERNOVA was a single-arm ECCO2R feasibility study."
+    },
+    {
+      "esbicm": "catis-2-2022",
+      "issue": "excluded",
+      "reason": "Content does not match the real trial: CATIS-2 compared early vs delayed antihypertensive treatment after ischaemic stroke; the source's numbers are not from it."
+    },
+    {
+      "esbicm": "cryostat-1",
+      "issue": "excluded",
+      "reason": "Content does not match the real trial: CRYOSTAT-1 was a cryoprecipitate feasibility pilot, not a prehospital fibrinogen RCT."
+    },
+    {
+      "esbicm": "eurohyp-1",
+      "issue": "excluded",
+      "reason": "Content does not match the real trial: EuroHYP-1 tested hypothermia in acute ischaemic stroke, not prehospital cooling after cardiac arrest."
+    },
+    {
+      "esbicm": "nordistemi",
+      "issue": "excluded",
+      "reason": "Content does not match the real trial: NORDISTEMI compared immediate transfer for PCI after thrombolysis, not prehospital cooling."
+    },
+    {
+      "esbicm": "mash-2",
+      "issue": "excluded",
+      "reason": "Content does not match the real trial: MASH-2 tested magnesium in subarachnoid haemorrhage, not methylprednisolone."
+    },
+    {
+      "esbicm": "protrata",
+      "issue": "excluded",
+      "reason": "Cannot be verified: a 'PROTRATA' prone-positioning RCT was not found in PubMed."
+    },
+    {
+      "esbicm": "ethicus-2",
+      "issue": "excluded",
+      "reason": "Content does not match the real study: ETHICUS-2 is an observational study of end-of-life practice, not an RCT of a palliative intervention."
+    },
+    {
+      "esbicm": "wind-2022",
+      "issue": "excluded",
+      "reason": "Cannot be verified: WIND is an observational weaning cohort; the source's SBT RCT duplicates Subirà 2019."
+    },
+    {
+      "esbicm": "practice-2024",
+      "issue": "excluded",
+      "reason": "Cannot be verified: a 2024 NEJM 'PRACTICE' procalcitonin RCT was not found in PubMed."
+    }
+  ]
+}

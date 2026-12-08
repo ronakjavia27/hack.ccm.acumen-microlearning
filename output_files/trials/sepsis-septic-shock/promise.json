@@ -1,0 +1,617 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "promise",
+  "acronym": "ProMISe",
+  "title": "Trial of Early, Goal-Directed Resuscitation for Septic Shock",
+  "year": 2015,
+  "citation": {
+    "text": "Mouncey PR, Osborn TM, Power GS, et al. Trial of early, goal-directed resuscitation for septic shock. N Engl J Med. 2015;372(14):1301-1311.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "The ProMISe Trial Investigators",
+    "doi": "10.1056/nejmoa1500896",
+    "registration": "ISRCTN56331908",
+    "funding": "UK National Institute for Health Research."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Septic Shock",
+    "tags": [
+      "early goal-directed therapy",
+      "EGDT",
+      "septic shock",
+      "resuscitation",
+      "ScvO2",
+      "dobutamine",
+      "central venous catheter"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Fluid Choice"
+      ],
+      "condensed": [
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "promise",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Sepsis/ProMISe"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Pragmatic, multicenter, open-label, 1:1 randomized controlled trial",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 1260,
+    "evidence_level": "High-quality RCT",
+    "setting": "56 UK NHS emergency departments with planned critical care admission capacity and no existing routine EGDT protocols; enrolment occurred between 2011 and 2014.",
+    "follow_up": "90 days for primary endpoint, quality of life, and healthcare resource utilization."
+  },
+  "pico": {
+    "population": "Adults presenting to the ED with early septic shock or severe sepsis with hyperlactatemia (SIRS >= 2 plus refractory hypotension or blood lactate >= 4 mmol/L).",
+    "intervention": "Protocolised 6-hour EGDT resuscitation bundle targeting CVP >= 8 mmHg, MAP >= 65 mmHg, and ScvO2 >= 70% with mandated central line placement and triggered blood transfusions/dobutamine.",
+    "comparison": "Usual resuscitation without mandated CVP/ScvO2 targets, transfusion algorithms, or dobutamine protocols.",
+    "outcome": "90-day all-cause mortality."
+  },
+  "pico_question": "In adult patients with early septic shock in the emergency department (Population), does a 6-hour protocol of early goal-directed therapy (EGDT) (Intervention) compared to standard, non-protocolized usual care (Comparison) reduce 90-day all- cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "EGDT",
+      "detail": "Protocolised 6-hour EGDT resuscitation bundle targeting CVP >= 8 mmHg, MAP >= 65 mmHg, and ScvO2 >= 70% with mandated central line placement and triggered blood transfusions/dobutamine.",
+      "n": 623
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "Usual resuscitation without mandated CVP/ScvO2 targets, transfusion algorithms, or dobutamine protocols.",
+      "n": 620
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In UK emergency departments, a 6-hour protocolised early goal-directed therapy (EGDT) resuscitation bundle did not decrease 90-day mortality compared to clinician-led usual care.",
+    "bottom_line": "De-adopt routine ScvO2/CVP-driven protocolised EGDT; focus resuscitation on rapid sepsis identification, early antibiotics, IV fluids, and vasopressors.",
+    "applies_to": "Adult patients presenting to the emergency department with septic shock or severe sepsis with hyperlactatemia.",
+    "does_not_mean": [
+      "Does not mean early resuscitation is ineffective; it shows that rigid protocolised invasive targets add no benefit over timely standard care."
+    ],
+    "caveats": [
+      "Usual care in ProMISe delivered median 2,000 mL fluids prior to randomisation and rapid antimicrobial therapy.",
+      "Dynamic markers of organ perfusion should guide escalation rather than routine CVP/ScvO2 catheters."
+    ],
+    "takeaway": "Mandated ScvO2/CVP-targeted EGDT increases invasive procedures and costs without improving survival in modern septic shock resuscitation.",
+    "authors_conclusion": "In patients presenting to the emergency department with early septic shock, protocolised early goal-directed therapy did not reduce 90-day all-cause mortality compared with usual resuscitation, while increasing resource use."
+  },
+  "outcomes": [
+    {
+      "name": "90-day all-cause mortality",
+      "role": "primary",
+      "a": {
+        "events": 184,
+        "total": 623,
+        "text": "184/623 (29.5%)",
+        "pct": 29.5
+      },
+      "b": {
+        "events": 181,
+        "total": 620,
+        "text": "181/620 (29.2%)",
+        "pct": 29.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.01,
+        "ci": [
+          0.85,
+          1.2
+        ],
+        "p": "0.90",
+        "text": "RR 1.01 0.85–1.20"
+      },
+      "note": "Adjusted OR 0.95 (95% CI 0.74–1.24; P=0.73)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.012,
+        "ci": [
+          0.851,
+          1.202
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "28-day all-cause mortality",
+      "role": "secondary",
+      "a": {
+        "events": 155,
+        "total": 625,
+        "text": "155/625 (24.8%)",
+        "pct": 24.8
+      },
+      "b": {
+        "events": 152,
+        "total": 621,
+        "text": "152/621 (24.5%)",
+        "pct": 24.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.01,
+        "ci": [
+          0.84,
+          1.21
+        ],
+        "p": "0.96",
+        "text": "RR 1.01 0.84–1.21"
+      },
+      "note": "Adjusted OR 0.95 (95% CI 0.73–1.23; P=0.69)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.013,
+        "ci": [
+          0.834,
+          1.23
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death before acute hospital discharge",
+      "role": "secondary",
+      "a": {
+        "events": 160,
+        "total": 625,
+        "text": "160/625 (25.6%)",
+        "pct": 25.6
+      },
+      "b": {
+        "events": 154,
+        "total": 625,
+        "text": "154/625 (24.6%)",
+        "pct": 24.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.04,
+        "ci": [
+          0.87,
+          1.25
+        ],
+        "p": "0.68",
+        "text": "RR 1.04 0.87–1.25"
+      },
+      "note": "Adjusted OR 0.98 (95% CI 0.76–1.26; P=0.87)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.039,
+        "ci": [
+          0.858,
+          1.258
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Advanced cardiovascular support (index admission)",
+      "role": "secondary",
+      "a": {
+        "events": 328,
+        "total": 623,
+        "text": "328/623 (52.6%)",
+        "pct": 52.6
+      },
+      "b": {
+        "events": 289,
+        "total": 622,
+        "text": "289/622 (46.5%)",
+        "pct": 46.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.13,
+        "ci": [
+          1.03,
+          1.24
+        ],
+        "p": "0.01",
+        "text": "RR 1.13 1.03–1.24"
+      },
+      "note": "Increased cardiovascular support in EGDT arm",
+      "plot": {
+        "measure": "RR",
+        "value": 1.133,
+        "ci": [
+          1.013,
+          1.268
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "SOFA score at 6 hours (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "6.7 ± 4.0"
+      },
+      "b": {
+        "text": "6.8 ± 4.2"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.1,
+        "ci": [
+          -0.6,
+          0.4
+        ],
+        "p": "0.72",
+        "text": "MD -0.10 -0.60 to 0.40"
+      },
+      "note": "No difference in early organ dysfunction",
+      "plot": null
+    },
+    {
+      "name": "SOFA score at 72 hours (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "6.0 ± 4.6"
+      },
+      "b": {
+        "text": "5.8 ± 4.8"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.2,
+        "ci": [
+          -0.4,
+          0.8
+        ],
+        "p": "0.46",
+        "text": "MD 0.20 -0.40 to 0.80"
+      },
+      "note": "No separation in later organ dysfunction",
+      "plot": null
+    },
+    {
+      "name": "QALYs to 90 days (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "0.054 ± 0.048"
+      },
+      "b": {
+        "text": "0.054 ± 0.048"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.001,
+        "ci": [
+          -0.006,
+          0.005
+        ],
+        "p": "0.85",
+        "text": "MD -0.001 -0.006 to 0.005"
+      },
+      "note": "No health utility gain",
+      "plot": null
+    },
+    {
+      "name": "Total costs to 90 days (£ mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "£12,414 ± 14,970"
+      },
+      "b": {
+        "text": "£11,424 ± 15,727"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": [
+          2.0,
+          705.0
+        ],
+        "p": "0.26",
+        "text": "MD £989 -£726 to £2,705"
+      },
+      "note": "Higher mean costs per patient in EGDT group",
+      "plot": null
+    },
+    {
+      "name": "Central venous catheter insertion (0–6h)",
+      "role": "secondary",
+      "a": {
+        "events": 575,
+        "total": 624,
+        "text": "575/624 (92.1%)",
+        "pct": 92.1
+      },
+      "b": {
+        "events": 318,
+        "total": 625,
+        "text": "318/625 (50.9%)",
+        "pct": 50.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.81,
+        "ci": [
+          1.7,
+          1.92
+        ],
+        "p": "<0.001",
+        "text": "RR 1.81 1.70–1.92"
+      },
+      "note": "Process-of-care treatment separation",
+      "plot": {
+        "measure": "RR",
+        "value": 1.811,
+        "ci": [
+          1.671,
+          1.963
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Dobutamine infusion (0–6h)",
+      "role": "secondary",
+      "a": {
+        "events": 113,
+        "total": 623,
+        "text": "113/623 (18.1%)",
+        "pct": 18.1
+      },
+      "b": {
+        "events": 15,
+        "total": 622,
+        "text": "15/622 (2.4%)",
+        "pct": 2.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 7.5,
+        "ci": [
+          4.43,
+          12.7
+        ],
+        "p": "<0.001",
+        "text": "RR 7.50 4.43–12.70"
+      },
+      "note": "Triggered by ScvO2 algorithm",
+      "plot": {
+        "measure": "RR",
+        "value": 7.521,
+        "ci": [
+          4.44,
+          12.74
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Red-cell transfusion (0–6h)",
+      "role": "secondary",
+      "a": {
+        "events": 55,
+        "total": 623,
+        "text": "55/623 (8.8%)",
+        "pct": 8.8
+      },
+      "b": {
+        "events": 23,
+        "total": 622,
+        "text": "23/622 (3.7%)",
+        "pct": 3.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.39,
+        "ci": [
+          1.49,
+          3.83
+        ],
+        "p": "<0.001",
+        "text": "RR 2.39 1.49–3.83"
+      },
+      "note": "Triggered by ScvO2 algorithm",
+      "plot": {
+        "measure": "RR",
+        "value": 2.387,
+        "ci": [
+          1.486,
+          3.835
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Vasopressor infusion (0–6h)",
+      "role": "secondary",
+      "a": {
+        "events": 332,
+        "total": 623,
+        "text": "332/623 (53.3%)",
+        "pct": 53.3
+      },
+      "b": {
+        "events": 290,
+        "total": 622,
+        "text": "290/622 (46.6%)",
+        "pct": 46.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.14,
+        "ci": [
+          1.03,
+          1.26
+        ],
+        "p": "0.01",
+        "text": "RR 1.14 1.03–1.26"
+      },
+      "note": "Higher vasopressor use in EGDT",
+      "plot": {
+        "measure": "RR",
+        "value": 1.143,
+        "ci": [
+          1.022,
+          1.278
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "IV fluids 0–6h (mean ± SD mL)",
+      "role": "secondary",
+      "a": {
+        "text": "2,226 ± 1,443"
+      },
+      "b": {
+        "text": "2,022 ± 1,271"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 204.0,
+        "ci": [
+          45.0,
+          364.0
+        ],
+        "p": "0.01",
+        "text": "MD 204 45 to 364"
+      },
+      "note": "Modest increase in early fluid volume",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A definitive pragmatic trial establishing that mandatory ScvO2-targeted EGDT provides no benefit over clinician-guided resuscitation when standard sepsis care is delivered promptly.",
+    "internal_validity": "Internal validity is strong with robust outcome objectivity and minimal missing data.",
+    "external_validity": "High generalisability to emergency and critical care settings in modern high-income health systems.",
+    "strengths": [
+      "Large pragmatic multicenter trial across 56 UK hospitals",
+      "Early randomisation (median 2.5 hours from ED arrival)",
+      "Clear process-of-care separation achieved between arms",
+      "Objective primary endpoint with prespecified analysis plan",
+      "Integrated health economics and quality-of-life evaluation"
+    ],
+    "limitations": [
+      "Open-label design unable to blind clinicians to intervention",
+      "Substantial baseline invasive monitoring in usual care (50.9% CVC use)",
+      "Lower baseline mortality than anticipated (29% actual vs 40% projected), reducing power for small effect sizes",
+      "Evaluated a rigid protocol combining static pressure and venous saturation triggers"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Rivers et al. (2001)",
+        "relation": "Original single-center RCT that established 6-hour EGDT bundle showing significant survival benefit, which ProMISe re-evaluated."
+      },
+      {
+        "name": "ProCESS (2014)",
+        "relation": "US multicenter trial showing no mortality benefit with EGDT vs protocolised standard or usual care.",
+        "id": "process"
+      },
+      {
+        "name": "ARISE (2014)",
+        "relation": "Australasian multicenter trial demonstrating equal 90-day survival between EGDT and usual resuscitation.",
+        "id": "arise"
+      },
+      {
+        "name": "PRISM (2017)",
+        "relation": "Individual patient data meta-analysis of ProCESS, ARISE, and ProMISe confirming no benefit of EGDT across all subgroups."
+      }
+    ],
+    "unresolved": [
+      "Role of advanced hemodynamic monitoring in select refractory septic shock non-responders.",
+      "Optimal fluid titration algorithms based on dynamic measures of fluid responsiveness."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1,260 across 56 UK hospitals",
+      "90-day mortality: 29.5% vs 29.2% (RR 1.01, P=0.90)",
+      "Dobutamine: 18.1% vs 2.4% (RR 7.50)",
+      "Transfusion: 8.8% vs 3.7% (RR 2.39)"
+    ],
+    "takeaway": "Mandated ScvO2/CVP-targeted EGDT increases invasive procedures and costs without improving survival in modern septic shock resuscitation."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** The single-center Rivers et al. (2001) trial reported a substantial mortality reduction in septic shock using a 6-hour early goal-directed therapy (EGDT) protocol targeting CVP, MAP, and ScvO2.\n\n**Gap.** By 2015, standard ED sepsis care routinely incorporated early antibiotics, lactate testing, and aggressive fluid/vasopressor resuscitation, creating uncertainty about whether mandated invasive EGDT provided incremental benefit.\n\n**Hypothesis.** A protocolised 6-hour EGDT resuscitation strategy reduces 90-day all-cause mortality compared with clinician-led usual resuscitation in ED patients with early septic shock."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, open-label, parallel-group 1:1 RCT across 56 UK National Health Service (NHS) hospitals with a published prespecified statistical analysis plan.\n\n**Setting:** 56 UK NHS emergency departments with planned critical care admission capacity and no existing routine EGDT protocols; enrolment occurred between 2011 and 2014.\n\n**Inclusion**\n- Age >= 18 years\n- Suspected or confirmed infection\n- >= 2 SIRS criteria\n- Refractory hypotension (SBP < 90 mmHg after >= 1,000 mL fluid within 60 min) OR hyperlactatemia (blood lactate >= 4 mmol/L)\n\n**Exclusion**\n- Age < 18 years\n- > 6 hours since meeting eligibility criteria\n- Randomisation > 2 hours post eligibility\n- Transferred from another acute hospital\n- Already admitted to critical care during current admission\n- Immediate emergency surgery required\n- Comfort measures only / treatment limitation decisions\n- Contraindication to central venous catheterization or protocol components\n- Pregnancy\n\n**Intervention:** Protocolised 6-hour EGDT bundle delivered by trained clinical staff. Targeted hierarchical goals: CVP >= 8 mmHg (IV fluids), MAP >= 65 mmHg or SBP >= 90 mmHg (vasopressors/vasodilators), and ScvO2 >= 70% (packed red blood cell transfusion to hematocrit/hemoglobin targets and/or dobutamine infusion). Mandatory CVC placement.\n\n**Comparison:** Usual resuscitation at clinician discretion without mandated CVP/ScvO2 targets, central venous line placement, transfusion triggers, or dobutamine algorithms.\n\n**Blinding:** Open-label intervention (blinding not feasible); primary mortality outcome assessed objectively via national registry tracking.\n\n**Sample size & power:** 1,260 patients (630 per arm) to detect an 8% absolute mortality reduction (40% to 32%) with 90% power at a two-sided 5% significance level.\n\n**Primary outcome:** All-cause mortality at 90 days post-randomisation.\n\n**Secondary outcomes**\n- 28-day all-cause mortality\n- In-hospital mortality (death before acute hospital discharge)\n- Receipt of advanced cardiovascular support during index admission\n- SOFA score at 6 hours and 72 hours\n- Quality-adjusted life-years (QALYs) to 90 days\n- Total costs per patient to 90 days\n- Serious adverse events (SAEs)\n\n**Follow-up:** 90 days for primary endpoint, quality of life, and healthcare resource utilization."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 90-day mortality was virtually identical between EGDT and usual care (29.5% vs 29.2%, RR 1.01, P=0.90).\n- EGDT markedly increased procedural and pharmacological intensity, including dobutamine (18.1% vs 2.4%) and blood transfusions (8.8% vs 3.7%).\n- Organ dysfunction trajectories (SOFA scores at 6h and 72h) were equivalent between groups.\n- EGDT increased mean 90-day costs by £989 per patient without producing any QALY gain."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Age quartiles | NR | NR | Interaction | NS | NR | >0.05 |\n| MEDS score quartiles | NR | NR | Interaction | NS | NR | >0.05 |\n| SOFA score quartiles | NR | NR | Interaction | NS | NR | >0.05 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events occurred in 30/625 (4.8%) in EGDT vs 26/623 (4.2%) in usual care (RR 1.16; 95% CI 0.69 to 1.93; P=0.58).\n- EGDT significantly increased procedural invasive risks (CVC insertion 92.1% vs 50.9%) and pharmacological risks (dobutamine 18.1% vs 2.4%; transfusion 8.8% vs 3.7%)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with site stratification; allocation concealed until enrolment.\n- **Blinding / performance bias:** Open-label design carries potential risk for non-protocolised decisions, but primary outcome (mortality) is objective.\n- **Attrition / ITT vs per-protocol:** Minimal loss post-randomisation (6/630 in EGDT, 11/630 in usual care withdrawn/excluded); primary ITT analysis intact.\n- **Protocol adherence / crossover:** Clear process separation; usual care included high background invasive line placement (50.9% CVC, 59.6% arterial lines).\n- **Baseline balance:** Well balanced: mean age 66.4 vs 64.3; APACHE II 18.7 vs 18.0; median pre-randomisation fluids 2,000 mL in both groups.\n\n**Verdict:** Internal validity is strong with robust outcome objectivity and minimal missing data."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult ED patients with early septic shock across 56 NHS hospitals; 90-day mortality (~29%) reflects contemporary high-income care.\n- **Applicability / setting:** Highly applicable to healthcare systems with mature sepsis pathways and rapid baseline antimicrobial/fluid delivery.\n\n**Verdict:** High generalisability to emergency and critical care settings in modern high-income health systems."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic multicenter trial across 56 UK hospitals\n- Early randomisation (median 2.5 hours from ED arrival)\n- Clear process-of-care separation achieved between arms\n- Objective primary endpoint with prespecified analysis plan\n- Integrated health economics and quality-of-life evaluation\n\n**Limitations**\n- Open-label design unable to blind clinicians to intervention\n- Substantial baseline invasive monitoring in usual care (50.9% CVC use)\n- Lower baseline mortality than anticipated (29% actual vs 40% projected), reducing power for small effect sizes\n- Evaluated a rigid protocol combining static pressure and venous saturation triggers"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In patients presenting to the emergency department with early septic shock, protocolised early goal-directed therapy did not reduce 90-day all-cause mortality compared with usual resuscitation, while increasing resource use."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Evolution of Standard Care:** Since Rivers (2001), usual care evolved to integrate early fluids and antibiotics, eliminating the incremental benefit of mandated EGDT protocols.\n- **Invasive Protocol Harms and Efficiency:** EGDT increased CVC placements, dobutamine infusions, and transfusions, increasing mean costs by £989 per patient without clinical gain.\n- **Flaws of Static Physiological Targets:** Highlighted the clinical inadequacy of static CVP and ScvO2 measurements as targets for tissue perfusion."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Role of advanced hemodynamic monitoring in select refractory septic shock non-responders.\n- Optimal fluid titration algorithms based on dynamic measures of fluid responsiveness."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "renovate",
+  "acronym": "RENOVATE",
+  "title": "High-Flow Nasal Oxygen vs Noninvasive Ventilation in Acute Respiratory Failure",
+  "year": 2025,
+  "citation": {
+    "text": "Maia IS, Kawano-Dourado L, Tramujas L, et al; RENOVATE Investigators and the BRICNet Authors. High-flow nasal oxygen vs noninvasive ventilation in patients with acute respiratory failure: the RENOVATE randomized clinical trial. JAMA. 2025;333(10):875-889.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2024.26244",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Noninvasive Respiratory Support",
+    "tags": [
+      "high-flow nasal oxygen",
+      "noninvasive ventilation",
+      "acute respiratory failure",
+      "Bayesian adaptive trial",
+      "non-inferiority"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/RENOVATE"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, Bayesian adaptive, open-label, non-inferiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic",
+      "non-inferiority",
+      "adaptive"
+    ],
+    "n": 1766,
+    "evidence_level": "High-quality RCT",
+    "setting": "33 hospitals in Brazil",
+    "follow_up": "Primary endpoint at 7 days; additional outcomes followed to 28 and 90 days."
+  },
+  "pico": {
+    "population": "Adults with acute respiratory failure requiring noninvasive respiratory support, across five prespecified clinical groups",
+    "intervention": "High-flow nasal oxygen (HFNO)",
+    "comparison": "Noninvasive ventilation (NIV) via mask interface",
+    "outcome": "Endotracheal intubation or death within 7 days"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "High-flow nasal oxygen",
+      "detail": "High-flow nasal oxygen (HFNO)",
+      "n": 883
+    },
+    {
+      "id": "b",
+      "label": "NIV",
+      "detail": "Noninvasive ventilation (NIV) via mask interface",
+      "n": 883
+    }
+  ],
+  "verdict": {
+    "result": "mixed",
+    "label": "Mixed",
+    "one_liner": "In adults with acute respiratory failure, HFNO met non-inferiority criteria vs NIV for intubation or death at 7 days in 4 of 5 syndrome groups, but not in immunocompromised hypoxaemia.",
+    "bottom_line": "HFNO is a reasonable first-line noninvasive support option across several acute respiratory failure syndromes, with a clear tolerability advantage over NIV. It does not replace NIV in established indications but offers an alternative pathway.",
+    "applies_to": "Adults with acute respiratory failure requiring noninvasive support, particularly where NIV tolerance is poor, in settings with established HFNO and NIV capability.",
+    "does_not_mean": [
+      "HFNO is non-inferior to NIV in all patient subgroups; caution is warranted in immunocompromised patients with hypoxaemia."
+    ],
+    "caveats": [
+      "Subgroup inferences in smaller strata are sensitive to modelling assumptions (dynamic borrowing).",
+      "Centres using alternative NIV interfaces (e.g., helmet) or achieving higher NIV tolerance may observe different comparative effects.",
+      "NIV remains positioned as first-line therapy in conditions with robust evidence (e.g., COPD with acidosis; acute cardiogenic pulmonary oedema)."
+    ],
+    "takeaway": "HFNO is a well-tolerated, non-inferior alternative to NIV for most acute respiratory failure syndromes, but avoid substituting it for NIV in immunocompromised patients with hypoxaemia.",
+    "authors_conclusion": "HFNO met prespecified non-inferiority criteria vs NIV for the day-7 composite endpoint in 4/5 groups; non-inferiority was not demonstrated in immunocompromised hypoxaemia. HFNO was better tolerated and more continuously delivered."
+  },
+  "outcomes": [
+    {
+      "name": "Primary (overall): Intubation or death within 7 days",
+      "role": "primary",
+      "a": {
+        "events": 344,
+        "total": 883,
+        "text": "344/883 (39.0%)",
+        "pct": 39.0
+      },
+      "b": {
+        "events": 336,
+        "total": 883,
+        "text": "336/883 (38.1%)",
+        "pct": 38.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.15,
+        "ci": [
+          0.83,
+          1.6
+        ],
+        "p": "",
+        "text": "OR 1.15 0.83 to 1.60"
+      },
+      "note": "Posterior probability of non-inferiority 0.989; did not meet prespecified overall threshold",
+      "plot": {
+        "measure": "RR",
+        "value": 1.024,
+        "ci": [
+          0.91,
+          1.152
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Primary: Nonimmunocompromised hypoxaemia",
+      "role": "primary",
+      "a": {
+        "events": 81,
+        "total": 249,
+        "text": "81/249 (32.5%)",
+        "pct": 32.5
+      },
+      "b": {
+        "events": 78,
+        "total": 236,
+        "text": "78/236 (33.1%)",
+        "pct": 33.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.02,
+        "ci": [
+          0.81,
+          1.26
+        ],
+        "p": "",
+        "text": "OR 1.02 0.81 to 1.26"
+      },
+      "note": "Posterior probability of non-inferiority 0.999; non-inferiority met",
+      "plot": {
+        "measure": "RR",
+        "value": 0.984,
+        "ci": [
+          0.763,
+          1.27
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Primary: Immunocompromised hypoxaemia",
+      "role": "primary",
+      "a": {
+        "events": 16,
+        "total": 28,
+        "text": "16/28 (57.1%)",
+        "pct": 57.1
+      },
+      "b": {
+        "events": 8,
+        "total": 22,
+        "text": "8/22 (36.4%)",
+        "pct": 36.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.07,
+        "ci": [
+          0.81,
+          1.39
+        ],
+        "p": "",
+        "text": "OR 1.07 0.81 to 1.39"
+      },
+      "note": "Posterior probability of non-inferiority 0.989; non-inferiority not met; group stopped for futility",
+      "plot": {
+        "measure": "RR",
+        "value": 1.571,
+        "ci": [
+          0.829,
+          2.978
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Primary: Acute cardiogenic pulmonary oedema",
+      "role": "primary",
+      "a": {
+        "events": 14,
+        "total": 136,
+        "text": "14/136 (10.3%)",
+        "pct": 10.3
+      },
+      "b": {
+        "events": 29,
+        "total": 136,
+        "text": "29/136 (21.3%)",
+        "pct": 21.3
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.97,
+        "ci": [
+          0.73,
+          1.23
+        ],
+        "p": "",
+        "text": "OR 0.97 0.73 to 1.23"
+      },
+      "note": "Posterior probability of non-inferiority 0.997; non-inferiority met; raw event rates favoured HFNO but Bayesian estimate was near-null",
+      "plot": {
+        "measure": "RR",
+        "value": 0.483,
+        "ci": [
+          0.267,
+          0.873
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Primary: COPD exacerbation with respiratory acidosis",
+      "role": "primary",
+      "a": {
+        "events": 10,
+        "total": 35,
+        "text": "10/35 (28.6%)",
+        "pct": 28.6
+      },
+      "b": {
+        "events": 11,
+        "total": 42,
+        "text": "11/42 (26.2%)",
+        "pct": 26.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.05,
+        "ci": [
+          0.79,
+          1.36
+        ],
+        "p": "",
+        "text": "OR 1.05 0.79 to 1.36"
+      },
+      "note": "Posterior probability of non-inferiority 0.992; non-inferiority met at the prespecified decision threshold",
+      "plot": {
+        "measure": "RR",
+        "value": 1.091,
+        "ci": [
+          0.526,
+          2.263
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Primary: Hypoxaemic COVID-19",
+      "role": "primary",
+      "a": {
+        "events": 223,
+        "total": 435,
+        "text": "223/435 (51.3%)",
+        "pct": 51.3
+      },
+      "b": {
+        "events": 210,
+        "total": 447,
+        "text": "210/447 (47.0%)",
+        "pct": 47.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.13,
+        "ci": [
+          0.94,
+          1.38
+        ],
+        "p": "",
+        "text": "OR 1.13 0.94 to 1.38"
+      },
+      "note": "Posterior probability of non-inferiority 0.997; non-inferiority met for the composite endpoint; high event rates in both arms",
+      "plot": {
+        "measure": "RR",
+        "value": 1.091,
+        "ci": [
+          0.954,
+          1.248
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Secondary: Discomfort score at 12 hours (0–100)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 25.89 (SD 24.42)"
+      },
+      "b": {
+        "text": "Mean 32.25 (SD 24.15)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -6.73,
+        "ci": [
+          -9.25,
+          -4.24
+        ],
+        "p": "",
+        "text": "Mean difference −6.73 −9.25 to −4.24"
+      },
+      "note": "HFNO was more comfortable",
+      "plot": null
+    },
+    {
+      "name": "Safety: ≥1 serious adverse event",
+      "role": "safety",
+      "a": {
+        "events": 83,
+        "total": 883,
+        "text": "83/883 (9.4%)",
+        "pct": 9.4
+      },
+      "b": {
+        "events": 87,
+        "total": 883,
+        "text": "87/883 (9.9%)",
+        "pct": 9.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Serious adverse events were similar between groups (no model estimate reported)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.954,
+        "ci": [
+          0.717,
+          1.27
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-designed pragmatic trial supporting HFNO as a reasonable first-line option in most acute respiratory failure syndromes, but open-label bias, post-randomisation exclusions, and model dependence in small subgroups limit confidence in syndrome-specific non-inferiority claims, particularly for immunocompromised patients.",
+    "internal_validity": "Overall internal validity is moderate-to-strong, supported by central randomisation and objective outcomes, but limited by open-label care, post-randomisation consent-based exclusions (modified intention-to-treat), and model dependence (dynamic borrowing) in small syndrome strata.",
+    "external_validity": "External validity is generally good for real-world 'first device' decisions, but syndrome-specific application should account for local expertise, interface choice, and evolving standards of care (particularly for COVID-19).",
+    "strengths": [
+      "Pragmatic multicentre randomised design",
+      "Clinically meaningful early failure endpoint",
+      "Prespecified adaptive Bayesian framework enabling group-specific inference",
+      "Detailed reporting of tolerability and delivery continuity (interruptions; discomfort)"
+    ],
+    "limitations": [
+      "Open-label design with clinician-mediated intubation decisions",
+      "Modified intention-to-treat analysis excluding 34 randomised patients without consent",
+      "Small samples in some strata (notably immunocompromised hypoxaemia and COPD) increasing uncertainty and model dependence"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "FLORALI",
+        "relation": "Earlier RCT evidence supporting HFNO as an effective, well-tolerated strategy in acute hypoxaemic respiratory failure, aligning directionally with RENOVATE's nonimmunocompromised hypoxaemia findings.",
+        "id": "florali"
+      }
+    ],
+    "unresolved": [
+      "Optimal noninvasive strategy in immunocompromised patients with hypoxaemic respiratory failure.",
+      "Impact of alternative NIV interfaces (e.g., helmet) on comparative effectiveness.",
+      "Generalisability of findings to centres with different intubation thresholds or NIV tolerance rates."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1766",
+      "HFNO non-inferior to NIV in 4/5 syndrome groups for day-7 intubation/death",
+      "Day 1 support interruption: 14.2% (HFNO) vs 53.3% (NIV)",
+      "Discomfort at 12 hours: mean 25.89 (HFNO) vs 32.25 (NIV), mean difference −6.73"
+    ],
+    "takeaway": "HFNO is a well-tolerated, non-inferior alternative to NIV for most acute respiratory failure syndromes, but avoid substituting it for NIV in immunocompromised patients with hypoxaemia."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** NIV is established therapy for selected acute respiratory failure syndromes (notably COPD exacerbation with acidosis and acute cardiogenic pulmonary oedema), but it can be poorly tolerated and is often delivered intermittently; HFNO is widely used for acute hypoxaemic respiratory failure (including COVID-19), offers humidified high-flow oxygen with a modest PEEP effect, and is generally better tolerated.\n\n**Gap.** Comparative effectiveness of HFNO vs NIV across different acute respiratory failure syndromes has been uncertain.\n\n**Hypothesis.** In adults with acute respiratory failure requiring noninvasive respiratory support, HFNO is non-inferior to NIV for preventing endotracheal intubation or death within 7 days, evaluated within prespecified clinical syndrome groups."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, Bayesian adaptive, open-label, randomised clinical trial\n\n**Setting:** 33 hospitals in Brazil\n\n**Inclusion**\n- Adults with acute respiratory failure requiring noninvasive respiratory support, categorised into one of five clinical groups: hypoxaemic nonimmunocompromised; hypoxaemic immunocompromised; acute cardiogenic pulmonary oedema; COPD exacerbation with respiratory acidosis; hypoxaemic COVID-19.\n\n**Exclusion**\n- Immediate indication for intubation\n- Do-not-intubate at enrolment\n- Contraindications to NIV/HFNO (e.g., inability to protect airway)\n\n**Intervention:** HFNO delivered via heated humidified high-flow system; flow and FiO2 titrated to oxygenation and work-of-breathing targets. Early delivered settings: at hour 1, typical HFNO flows were 50–60 L/min (FiO2 varied by syndrome; higher in COVID-19 and immunocompromised hypoxaemia).\n\n**Comparison:** NIV via mask interface; pressure settings titrated per syndrome/physiology (including higher pressure support in COPD), with FiO2 adjusted similarly. Among patients still receiving noninvasive support on day 1, support interruption occurred in 53.3% with NIV vs 14.2% with HFNO.\n\n**Blinding:** Open-label; outcomes were objective (intubation/death) but intubation is clinician-mediated; protocolised intubation criteria were used to reduce decision bias.\n\n**Sample size & power:** 1800 randomised; primary analysis population: 1766 (randomised with informed consent obtained). Power calculation not reported.\n\n**Primary outcome:** Endotracheal intubation or death within 7 days\n\n**Secondary outcomes**\n- Discomfort score at 12 hours (0–100)\n- Serious adverse events\n\n**Follow-up:** Primary endpoint at 7 days; additional outcomes followed to 28 and 90 days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- HFNO met prespecified non-inferiority criteria vs NIV for the day-7 composite endpoint in 4/5 syndrome groups; the immunocompromised hypoxaemia group did not meet non-inferiority.\n- Overall non-inferiority for the composite endpoint was not met (posterior probability 0.989, below the prespecified threshold), emphasising that inference was designed to be group-specific.\n- HFNO was delivered more continuously and was better tolerated: day 1 support interruption 14.2% (HFNO) vs 53.3% (NIV); discomfort at 12 hours mean 25.89 vs 32.25 (mean difference −6.73; 95% CrI −9.25 to −4.24)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events were similar between groups: 83/883 (9.4%) in HFNO vs 87/883 (9.9%) in NIV."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation supports allocation concealment and minimises selection bias.\n- **Blinding / performance bias:** Open-label design creates risk of performance bias for clinician-mediated intubation decisions; use of objective endpoints and protocolised intubation criteria mitigates but does not remove this risk.\n- **Attrition / ITT vs per-protocol:** 34/1800 randomised patients were excluded from the primary analysis population (1766 analysed), because informed consent was not obtained post randomisation; this modified intention-to-treat approach introduces potential post-randomisation exclusion bias.\n- **Protocol adherence / crossover:** Delivered 'dose' differed meaningfully, consistent with intended separation: day 1 support interruption among those still receiving support was 14.2% with HFNO vs 53.3% with NIV. Rescue NIV use in the HFNO arm occurred and was highest in the COPD group (22.9%); impact is likely towards dilution of between-group differences in COPD.\n- **Baseline balance:** Groups were broadly comparable at baseline overall (mean age 64 years; 40% women); syndrome heterogeneity was prespecified by design.\n\n**Verdict:** Overall internal validity is moderate-to-strong, supported by central randomisation and objective outcomes, but limited by open-label care, post-randomisation consent-based exclusions (modified intention-to-treat), and model dependence (dynamic borrowing) in small syndrome strata."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults requiring noninvasive respiratory support across five common acute respiratory failure syndromes, enhancing pragmatic relevance; syndrome-specific exclusions and thresholds may vary by centre and were not fully detailed.\n- **Applicability / setting:** Findings are most applicable to ICUs/EDs with established capability in both HFNO and NIV and similar intubation thresholds; centres using alternative NIV interfaces (e.g., helmet) or achieving higher NIV tolerance may observe different comparative effects. COVID-19 subgroup reflects pandemic-era case mix and care pathways; applicability to current COVID-19 practice depends on local standards of care and patient characteristics.\n\n**Verdict:** External validity is generally good for real-world 'first device' decisions, but syndrome-specific application should account for local expertise, interface choice, and evolving standards of care (particularly for COVID-19)."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre randomised design\n- Clinically meaningful early failure endpoint\n- Prespecified adaptive Bayesian framework enabling group-specific inference\n- Detailed reporting of tolerability and delivery continuity (interruptions; discomfort)\n\n**Limitations**\n- Open-label design with clinician-mediated intubation decisions\n- Modified intention-to-treat analysis excluding 34 randomised patients without consent\n- Small samples in some strata (notably immunocompromised hypoxaemia and COPD) increasing uncertainty and model dependence"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "HFNO met prespecified non-inferiority criteria vs NIV for the day-7 composite endpoint in 4/5 groups; non-inferiority was not demonstrated in immunocompromised hypoxaemia. HFNO was better tolerated and more continuously delivered."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Dynamic borrowing and subgroup interpretability:** Hierarchical modelling can shrink subgroup effects towards an overall mean and makes smaller strata particularly sensitive to modelling assumptions; editorials highlighted that qualitative interpretation may change under alternative (no-borrowing) analyses, especially in small groups.\n- **Non-inferiority margin acceptability:** A margin of OR 1.55 may permit clinically meaningful harm in high-event settings; acceptability differs by syndrome given differing baseline risk, established efficacy of NIV in some indications, and patient-centred trade-offs (comfort vs avoiding intubation).\n- **Guideline and prior trial context:** NIV remains positioned as first-line therapy in conditions with robust evidence (e.g., COPD with acidosis; acute cardiogenic pulmonary oedema) and oxygen strategies are typically framed as syndrome-specific; RENOVATE supports HFNO as an alternative pathway but does not, alone, displace NIV in established indications.\n- **De novo acute hypoxaemic respiratory failure:** Earlier RCT evidence supports HFNO as an effective, well-tolerated strategy in acute hypoxaemic respiratory failure, aligning directionally with RENOVATE's nonimmunocompromised hypoxaemia findings.\n- **COVID-19 evidence triangulation:** COVID-era RCTs comparing noninvasive strategies have shown heterogeneous results across interfaces and protocols; RENOVATE's COVID subgroup should be interpreted alongside other large COVID noninvasive strategy trials rather than in isolation."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal noninvasive strategy in immunocompromised patients with hypoxaemic respiratory failure.\n- Impact of alternative NIV interfaces (e.g., helmet) on comparative effectiveness.\n- Generalisability of findings to centres with different intubation thresholds or NIV tolerance rates."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

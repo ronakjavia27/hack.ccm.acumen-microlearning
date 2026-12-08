@@ -1,0 +1,218 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "permit",
+  "acronym": "PermiT",
+  "title": "Permissive Underfeeding or Standard Enteral Feeding in Critically Ill Adults",
+  "year": 2015,
+  "citation": {
+    "text": "Arabi YM, Aldawood AS, Haddad SH, et al. Permissive Underfeeding or Standard Enteral Feeding in Critically Ill Adults. N Engl J Med. 2015;372(25):2398- 2408. DOI: 10.1056/NEJMoa1502826",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Yaseen M. Arabi, M.D.",
+    "doi": "10.1056/nejmoa1502826",
+    "registration": "",
+    "funding": "King Abdullah International Medical Research Center, Saudi Arabia."
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Lung Protective Ventilation",
+    "tags": [
+      "Critical Care",
+      "Nutrition",
+      "Enteral Nutrition",
+      "Permissive Underfeeding",
+      "Hypocaloric"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Lung Protective Ventilation"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "permit",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Observational",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 894,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "critically ill adults requiring mechanical ventilation",
+    "intervention": "a strategy of permissive underfeeding (hypocaloric feeding)",
+    "comparison": "a strategy of standard, full enteral feeding",
+    "outcome": "90-day all-cause mortality"
+  },
+  "pico_question": "In critically ill adults requiring mechanical ventilation (Population), does a strategy of permissive underfeeding (hypocaloric feeding) (Intervention) compared to a strategy of standard, full enteral feeding (Comparison) affect 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Permissive underfeeding",
+      "detail": "a strategy of permissive underfeeding (hypocaloric feeding)",
+      "n": 445
+    },
+    {
+      "id": "b",
+      "label": "Standard feeding",
+      "detail": "a strategy of standard, full enteral feeding",
+      "n": 440
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In this randomized trial, we found no significant difference in 90-day mortality between critically ill adults who received a moderate amount of calories from enteral nutrition and those who received a full amount of calories.",
+    "bottom_line": "This was a landmark trial that provided strong evidence that a strategy of intentional underfeeding (while maintaining protein intake) is safe and not inferior to a strategy of aiming for full caloric replacement in the first two weeks of critical illness. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult ICU patients requiring mechanical ventilation who are not severely malnourished at baseline.",
+    "does_not_mean": [
+      "This trial does NOT mean that nutrition is unimportant or that patients should be starved. It specifically tested a hypocaloric, isonitrogenous strategy."
+    ],
+    "caveats": [
+      "The key takeaway is that avoiding overfeeding in the acute phase of critical illness is important. A strategy of permissive underfeeding simplifies nutrition delivery and may be associated with fewer interruptions."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in critically ill adults, permissive underfeeding was not associated with a different 90-day mortality rate than standard enteral feeding."
+  },
+  "outcomes": [
+    {
+      "name": "90-day mortality",
+      "role": "primary",
+      "a": {
+        "text": "121/445",
+        "events": 121,
+        "total": 445,
+        "pct": 27.2
+      },
+      "b": {
+        "text": "127/440",
+        "events": 127,
+        "total": 440,
+        "pct": 28.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.94,
+        "ci": [
+          0.76,
+          1.16
+        ],
+        "p": "0.58",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.942,
+        "ci": [
+          0.763,
+          1.164
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized, controlled design provided high-quality evidence on an important clinical question.",
+      "**Generalizability:** The pragmatic design and inclusion of a broad population of critically ill patients make the findings highly generalizable to real-world practice.",
+      "**Statistical Power:** The study was large and adequately powered to confidently rule out a modest but clinically important mortality difference.",
+      "**Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The study population was generally well-nourished at baseline and specifically excluded patients with severe malnutrition. The findings may not be applicable to this high-risk group.",
+      "**Other:** A key strength and unique feature of the trial was that both groups received the same amount of protein, isolating the effect of caloric intake."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Providing early enteral nutrition is a standard of care in the ICU. However, the optimal caloric target was a major controversy. While aiming for full caloric replacement seemed logical, observational data and smaller trials suggested that \"permissive underfeeding\" (intentionally providing fewer calories) might be safe and could potentially avoid complications associated with overfeeding in the acute phase of critical illness.\n- **Knowledge Gap:** There was no high-quality evidence from a large, multicenter randomized trial to definitively compare a hypocaloric feeding strategy to a standard full-feeding strategy in a general ICU population.\n- **Proposed Hypothesis:** The authors hypothesized that permissive underfeeding would be non-inferior to standard enteral feeding with respect to 90-day mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, open-label, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 7 intensive care units (ICUs) in Saudi Arabia and Canada.\n- **Trial Period:** Enrollment ran from November 2009 to May 2014.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) who were receiving mechanical ventilation and were expected to require it for more than 48 hours.\n  - **Exclusion Criteria:** Included pregnancy, contraindications to enteral feeding, and severe malnutrition at baseline.\n- **Intervention:** A permissive underfeeding strategy, where patients received enteral nutrition to provide 40% to 60% of their calculated caloric needs for up to 14 days.\n- **Control:** A standard feeding strategy, where enteral nutrition was advanced to provide 70% to 100% of calculated caloric needs.\n- **Management Common to Both Groups:** Both groups received the same amount of protein. All other aspects of ICU care were at the discretion of the treating clinicians.\n- **Power and Sample Size:** The authors calculated that a sample size of 894 patients would provide 80% power to detect a 7.5% absolute risk reduction in 90-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 90 days.\n  - **Secondary Outcomes:** Included 28-day and 180-day mortality, incidence of infections, and duration of organ support."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** Relative Risk (RR) for death at 90 days: 0.93 (95% CI, 0.76 to 1.15; P-value: 0.58).\n- Interpretation of Key Statistic(s):\n  - **Relative Risk (RR):** § Formula: Conceptually, RR = (Risk in Intervention Group) / (Risk in Control Group). § Calculation: The paper reports the result as 0.93. § Clinical Meaning: An RR of 0.93 suggests a non-significant 7% lower relative risk of death in the permissive-underfeeding group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 0.76 to 1.15. § Clinical Meaning: Since this range crosses the line of no effect (1.0), it confirms that the result is not statistically significant. Clinically, this means the true effect could range from a 24% benefit to a 15% harm.\n  - **P-value:** The p-value of 0.58 is much higher than the 0.05 threshold, indicating the result is not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized, controlled design provided high-quality evidence on an important clinical question.\n- **Generalizability:** The pragmatic design and inclusion of a broad population of critically ill patients make the findings highly generalizable to real-world practice.\n- **Statistical Power:** The study was large and adequately powered to confidently rule out a modest but clinically important mortality difference.\n- **Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The study population was generally well-nourished at baseline and specifically excluded patients with severe malnutrition. The findings may not be applicable to this high-risk group.\n- **Other:** A key strength and unique feature of the trial was that both groups received the same amount of protein, isolating the effect of caloric intake."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in critically ill adults, permissive underfeeding was not associated with a different 90-day mortality rate than standard enteral feeding."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark trial that provided strong evidence that a strategy of intentional underfeeding (while maintaining protein intake) is safe and not inferior to a strategy of aiming for full caloric replacement in the first two weeks of critical illness.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult ICU patients requiring mechanical ventilation who are not severely malnourished at baseline.\n  - **Actionable Intervention:** A strategy of permissive underfeeding (targeting 40-60% of caloric needs) is a safe and acceptable alternative to attempting full feeding.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that nutrition is unimportant or that patients should be starved. It specifically tested a hypocaloric, isonitrogenous strategy.\n- **Implementation Caveats:** The key takeaway is that avoiding overfeeding in the acute phase of critical illness is important. A strategy of permissive underfeeding simplifies nutrition delivery and may be associated with fewer interruptions."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The PermiT trial (2015) was designed to provide a definitive answer to the \"how much to feed\" question, building on the findings of earlier trials like EDEN (2012) and EPaNIC (2011) which also supported a more conservative approach to early nutrition.\n- **Influence on Subsequent Research:** The definitive neutral finding of this trial has been highly influential in shaping modern ICU nutrition guidelines, which now broadly support a more conservative, permissive underfeeding approach in the first week of critical illness for most patients."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The optimal nutritional strategy for patients with pre-existing severe malnutrition remains an important unanswered question. The ideal protein dose in critical illness is also an area of active investigation.\n- **Future Directions:** Future research is focused on identifying which specific subgroups of patients (e.g., those with different inflammatory or metabolic profiles) might benefit from earlier or more aggressive nutritional support."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and fundamental aspect of ICU care.\n- **Methods:** The large, multicenter, randomized controlled trial design was appropriate and robust. The main methodological weakness is the open-label design. A key strength was the isonitrogenous design, which isolated the effect of calories.\n- **Results:** The study reported a clear neutral finding for its primary outcome and all major secondary outcomes. This provides strong evidence against a meaningful clinical benefit of early full caloric feeding in this population.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable. This is a classic example of a high-quality \"negative\" trial that was profoundly practice-changing by providing strong evidence that a less aggressive and simpler strategy is not inferior to a more complex one."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "victas",
+  "acronym": "VICTAS",
+  "title": "Vitamin C, Thiamine, and Hydrocortisone in Sepsis",
+  "year": 2021,
+  "citation": {
+    "text": "Sevransky JE, Rothman RE, Hager DN, Bernard GR, Brown SM, Buchman TG, et al. Effect of Vitamin C, Thiamine, and Hydrocortisone on Ventilator- and Vasopressor-Free Days in Patients With Sepsis: The VICTAS Randomized Clinical Trial. JAMA. 2021;325(8):742-750",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2020.24505",
+    "registration": "Not provided",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Adrenal Disorders",
+    "tags": [
+      "vitamin C",
+      "thiamine",
+      "hydrocortisone",
+      "metabolic resuscitation",
+      "sepsis",
+      "organ-support-free days",
+      "adaptive trial"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Endocrine"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Endocrine/VICTAS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, adaptive, superiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "adaptive",
+      "placebo-controlled"
+    ],
+    "n": 501,
+    "evidence_level": "High-quality RCT",
+    "setting": "43 hospitals in the United States; enrolled August 2018 to January 2020 (administratively terminated after 501 patients).",
+    "follow_up": "Through day 30 for primary outcome; survival follow-up to day 180 (telephone)."
+  },
+  "pico": {
+    "population": "Adults ≥18 years with suspected infection and sepsis-induced acute respiratory and/or cardiovascular dysfunction requiring ICU admission, randomised within 24 hours of meeting organ dysfunction criteria",
+    "intervention": "IV vitamin C 1.5 g + thiamine 100 mg + hydrocortisone 50 mg every 6 hours for up to 96 hours (or until ICU discharge/death), started within 4 hours of randomisation",
+    "comparison": "Matching IV placebo every 6 hours on the same schedule and duration, with identical withholding rules (study hydrocortisone/placebo withheld if open-label corticosteroids reached ≥200 mg/day hydrocortisone-equivalent)",
+    "outcome": "Ventilator- and vasopressor-free days (VVFDs) through day 30 (primary)"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Vitamin C + thiamine + hydrocortisone",
+      "detail": "IV vitamin C 1.5 g + thiamine 100 mg + hydrocortisone 50 mg every 6 hours for up to 96 hours (or until ICU discharge/death), started within 4 hours of randomisation",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching IV placebo every 6 hours on the same schedule and duration, with identical withholding rules (study hydrocortisone/placebo withheld if open-label corticosteroids reached ≥200 mg/day hydrocortisone-equivalent)",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In ICU sepsis with respiratory/cardiovascular dysfunction, combination IV vitamin C + thiamine + hydrocortisone did not increase ventilator- and vasopressor-free days at 30 days compared with placebo (median 25 vs 26 days; P=0.85), with no supportive benefit across secondary outcomes.",
+    "bottom_line": "Do not use vitamin C + thiamine + hydrocortisone to improve organ-support-free days in ICU sepsis; no benefit was seen, and potential safety issues (e.g., glucometry interference) plus q6h dosing burden argue against routine use.",
+    "applies_to": "ICU patients with sepsis and acute respiratory or cardiovascular dysfunction requiring organ support.",
+    "does_not_mean": [
+      "This does not rule out a benefit in highly selected subgroups (e.g., measured vitamin C deficiency), but such benefit remains unproven. The trial did not find harm, but absence of benefit plus safety concerns support de-implementation."
+    ],
+    "caveats": [
+      "Requires q6-hourly IV dosing for up to 96 hours",
+      "Must use glucose meters validated to avoid interference with high-dose vitamin C (some point-of-care devices give falsely elevated readings)",
+      "Study hydrocortisone was withheld when open-label corticosteroids exceeded 200 mg/day; in settings where corticosteroids are standard, this may alter the effective dose of the combination"
+    ],
+    "takeaway": "VICTAS definitively shows no benefit from vitamin C + thiamine + hydrocortisone in ICU sepsis and supports guideline recommendations against routine use.",
+    "authors_conclusion": "VICTAS provides no support for routine use of combined vitamin C + thiamine + hydrocortisone to increase organ-support–free days in ICU sepsis. Given workflow burden and safety considerations, off-label use should be avoided outside trials or structured protocols with appropriate monitoring."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: VVFDs through day 30, median (IQR)",
+      "role": "primary",
+      "a": {
+        "text": "25 (0 to 29)"
+      },
+      "b": {
+        "text": "26 (0 to 28)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -1.0,
+        "ci": [
+          -4.0,
+          2.0
+        ],
+        "p": "0.85",
+        "text": "Median difference -1 day -4 to 2"
+      },
+      "note": "One-sided hypothesis, interim-adjusted α; death = 0 VVFDs",
+      "plot": null
+    },
+    {
+      "name": "30-day all-cause mortality, No. (%)",
+      "role": "secondary",
+      "a": {
+        "events": 55,
+        "total": 252,
+        "text": "55/252 (22%)",
+        "pct": 21.8
+      },
+      "b": {
+        "events": 60,
+        "total": 249,
+        "text": "60/249 (24%)",
+        "pct": 24.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Gated – formal testing not performed because primary VVFD was not significant",
+      "plot": {
+        "measure": "RR",
+        "value": 0.906,
+        "ci": [
+          0.657,
+          1.249
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU discharge mortality, No. (%)",
+      "role": "secondary",
+      "a": {
+        "events": 52,
+        "total": 252,
+        "text": "52/252 (20.6%)",
+        "pct": 20.6
+      },
+      "b": {
+        "events": 49,
+        "total": 249,
+        "text": "49/249 (19.7%)",
+        "pct": 19.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.9,
+        "ci": [
+          -8.0,
+          6.1
+        ],
+        "p": "0.79",
+        "text": "Absolute difference 0.9% -8.0 to 6.1"
+      },
+      "note": "Exploratory outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.049,
+        "ci": [
+          0.74,
+          1.486
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "180-day mortality (observed-status analysis), No. (%)",
+      "role": "secondary",
+      "a": {
+        "events": 94,
+        "total": 232,
+        "text": "94/232 (40.5%)",
+        "pct": 40.5
+      },
+      "b": {
+        "events": 85,
+        "total": 225,
+        "text": "85/225 (37.8%)",
+        "pct": 37.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.7,
+        "ci": [
+          -11.3,
+          5.8
+        ],
+        "p": "0.53",
+        "text": "Absolute difference 2.7% -11.3 to 5.8"
+      },
+      "note": "Incomplete follow-up; observed-status analysis",
+      "plot": {
+        "measure": "RR",
+        "value": 1.073,
+        "ci": [
+          0.853,
+          1.348
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to ICU discharge, median days (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "4 (2 to 8)"
+      },
+      "b": {
+        "text": "4 (2 to 8)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.0,
+        "ci": [
+          -2.0,
+          1.0
+        ],
+        "p": "0.82",
+        "text": "Difference 0 days -2 to 1"
+      },
+      "note": "Exploratory",
+      "plot": null
+    },
+    {
+      "name": "Time to hospital discharge, median days (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "10 (6 to 17)"
+      },
+      "b": {
+        "text": "9 (5 to 17)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 1.0,
+        "ci": [
+          -3.0,
+          2.0
+        ],
+        "p": "0.66",
+        "text": "Difference 1 day -3 to 2"
+      },
+      "note": "Exploratory",
+      "plot": null
+    },
+    {
+      "name": "Delirium- and coma-free days through day 30, median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "4 (2 to 5)"
+      },
+      "b": {
+        "text": "4 (2 to 5)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.0,
+        "ci": [
+          0.0,
+          1.0
+        ],
+        "p": "0.45",
+        "text": "Difference 0 days 0 to 1"
+      },
+      "note": "Exploratory; low medians reflect high delirium/coma burden even among survivors",
+      "plot": null
+    },
+    {
+      "name": "RRT-free days through day 30, median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "30 (0 to 30)"
+      },
+      "b": {
+        "text": "30 (0 to 30)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "p": "0.58",
+        "text": "Difference 0 days 0 to 0"
+      },
+      "note": "Exploratory",
+      "plot": null
+    },
+    {
+      "name": "SOFA score change (baseline to day 4), median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "5 (3 to 7)"
+      },
+      "b": {
+        "text": "5 (2 to 7)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.0,
+        "ci": [
+          -1.0,
+          0.0
+        ],
+        "p": "0.10",
+        "text": "Difference 0 -1 to 0"
+      },
+      "note": "Exploratory; directionality as defined in the report",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "VICTAS is a well-designed but underpowered test of metabolic resuscitation in sepsis; early termination and partial steroid contamination weaken confidence that even a small benefit would have been detected, but the complete lack of signal across all endpoints, corroborated by external RCTs, supports a conclusion of no clinically meaningful benefit.",
+    "internal_validity": "Overall, internal validity appears moderate-to-strong given robust randomisation/blinding, objective endpoints, and reasonable protocol delivery; the principal threat is early administrative termination (reduced precision and altered operating characteristics) alongside partial corticosteroid ‘contamination’ from open-label use.",
+    "external_validity": "Generalisability is moderate for ICU sepsis populations requiring organ support; translation to non-ICU settings or systems without robust medication-delivery and glucose-monitoring infrastructure is more limited.",
+    "strengths": [
+      "Double-blind, placebo-controlled, multicentre design across 43 hospitals",
+      "Patient-centred primary endpoint integrating survival and freedom from key organ supports (ventilation/vasopressors)",
+      "Prespecified adaptive design with multiplicity control (interim-adjusted α; gatekeeping for mortality)"
+    ],
+    "limitations": [
+      "Stopped early for administrative/funding reasons (N=501 vs planned N=2000), reducing precision and leaving residual uncertainty about smaller effects",
+      "Open-label corticosteroid use in ~1/3 of patients in both arms, potentially attenuating the hydrocortisone component separation",
+      "Missing 180-day survival status in a subset, with analyses using observed-status, risking bias if missingness is non-random"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Marik et al. (2017) before-after study",
+        "relation": "The initial retrospective report that sparked interest in HAT therapy, showing large mortality reductions; subsequent prospective RCTs (including VICTAS) did not confirm benefit."
+      },
+      {
+        "name": "CITRIS-ALI (2019)",
+        "relation": "Vitamin C monotherapy in ARDS; suggested secondary benefits but no clear improvement in primary outcome, raising multiplicity concerns and prompting further investigation in combination trials like VICTAS.",
+        "id": "citris-ali"
+      },
+      {
+        "name": "VITAMINS (2020)",
+        "relation": "Open-label RCT of vitamin C + thiamine + hydrocortisone vs hydrocortisone alone in septic shock; found no improvement in vasopressor-free days or mortality, consistent with VICTAS."
+      },
+      {
+        "name": "ATLAS (2021)",
+        "relation": "RCT testing a similar vitamin C–based combination in sepsis; results aligned with VICTAS in showing no benefit."
+      },
+      {
+        "name": "LOVIT (2022)",
+        "relation": "Large RCT of high-dose IV vitamin C monotherapy in ICU sepsis; showed no improvement and raised concern for potential harm on a composite organ-dysfunction endpoint, further undermining the case for vitamin C–based strategies.",
+        "id": "lovit"
+      }
+    ],
+    "unresolved": [
+      "Could a subset with true vitamin C deficiency benefit from replacement?",
+      "Is there a role for earlier initiation (pre-ICU) or longer duration?",
+      "Do specific host phenotypes (e.g., hyperinflammation) derive benefit, and can they be identified at the bedside?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=501 (252 intervention, 249 placebo)",
+      "Primary VVFDs median 25 vs 26 days (difference -1 day, P=0.85)",
+      "30-day mortality 22% vs 24% (not formally tested)"
+    ],
+    "takeaway": "VICTAS definitively shows no benefit from vitamin C + thiamine + hydrocortisone in ICU sepsis and supports guideline recommendations against routine use."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** High-dose IV vitamin C, thiamine, and hydrocortisone (‘HAT therapy’) gained attention after a retrospective before–after study reported large mortality reductions in septic shock. Vitamin C monotherapy trials in ARDS/sepsis showed biologic effects but unclear clinical benefit.\n\n**Gap.** Subsequent RCTs of combination regimens (with or without hydrocortisone) yielded neutral results, leaving equipoise regarding efficacy, optimal timing, and component-specific effects.\n\n**Hypothesis.** Early IV vitamin C + thiamine + hydrocortisone would increase VVFDs through day 30 compared with placebo in adults with sepsis-induced organ dysfunction."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double-blind, placebo-controlled, adaptive sample-size trial (planned maximum N=2000) in 43 US hospitals; patients enrolled from ED or ICU.\n\n**Setting:** 43 hospitals in the United States; enrolled August 2018 to January 2020 (administratively terminated after 501 patients).\n\n**Inclusion**\n- Age ≥18 years\n- Suspected infection (blood culture ordered AND antibiotics initiated)\n- ICU admission planned\n- Acute respiratory dysfunction: PaO2/FiO2 ≤300 or SpO2/FiO2 ≤315, AND requiring invasive ventilation, NIPPV, or HFNC ≥40 L/min with FiO2 ≥0.40 (persistent at randomisation)\n- Acute cardiovascular dysfunction: any vasopressor >1 hour to maintain MAP ≥65 mmHg despite ≥1 L crystalloid (persistent at randomisation)\n- Randomised within 24 hours of meeting organ dysfunction criteria\n\n**Exclusion**\n- Not fully enumerated in main report (refer to published protocol)\n\n**Intervention:** Vitamin C 1.5 g IV + thiamine 100 mg IV + hydrocortisone 50 mg IV q6h, started within 4 hours of randomisation, continued up to 96 hours or until ICU discharge/death. Study hydrocortisone withheld if open-label corticosteroids reached ≥200 mg/day hydrocortisone-equivalent.\n\n**Comparison:** Matching placebo IV q6h on same schedule, with identical withholding rules for open-label corticosteroids.\n\n**Blinding:** Double-blind (participants, clinicians, investigators, outcome assessors); investigational pharmacies prepared masked study kits.\n\n**Sample size & power:** Adaptive design maximum N=2000, targeting 1.5-day improvement in VVFDs (assuming ~25% 30-day mortality). Interim analyses at N=200/300/400 (stopping for ≥99% predictive probability of 30-day mortality benefit) and at N=500/1000/1500 (stopping for VVFD efficacy/futility). One-sided type I error controlled at 2.5%; primary VVFD hypothesis used one-sided P<0.022 after interim adjustment. Early termination due to administrative/funding reasons at N=501.\n\n**Primary outcome:** Ventilator- and vasopressor-free days (VVFDs) through day 30 (death assigned 0 VVFDs; last support status carried forward after discharge).\n\n**Secondary outcomes**\n- 30-day all-cause mortality (gated – formal testing only if primary VVFD significant)\n- ICU and hospital length of stay\n- Delirium- and coma-free days through day 30\n- Kidney replacement therapy–free days through day 30\n- SOFA score change from baseline to day 4\n- Mortality at 180 days\n\n**Follow-up:** Through day 30 for primary outcome; survival follow-up to day 180 (telephone)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No improvement in primary outcome: VVFDs median 25 vs 26 days, median difference –1 day (95% CI –4 to 2), P=0.85\n- 30-day mortality similar (22% vs 24%); not formally tested due to gatekeeping\n- No supportive trends across any exploratory outcome (ICU/hospital LOS, delirium/coma-free days, RRT-free days, SOFA change, 180-day mortality)\n- Per-protocol analysis also neutral (median VVFDs 26 vs 26 days; difference 0, 95% CI –3 to 2)"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- 2 adverse events judged possibly related to study drug in intervention arm (haemorrhagic shock; worsening kidney function)\n- No serious adverse events judged related to study treatment\n- High-dose vitamin C can cause spuriously elevated point-of-care glucose readings with some meters; VICTAS used a validated glucose meter unaffected by high vitamin C, which is important for internal validity and patient safety"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation 1:1, stratified by site; allocation concealed via numbered study kits prepared by investigational pharmacies.\n- **Blinding / performance bias:** Double-blind design; primary and most secondary outcomes objective (death, organ support, discharge), reducing detection bias.\n- **Attrition / ITT vs per-protocol:** 501 randomised, all included in main ITT analyses. 180-day mortality observed in 457/501 (91%) for observed-status analysis; incomplete follow-up could introduce bias if non-random. Per-protocol populations: 212/252 (84.1%) intervention vs 205/249 (82.3%) placebo; moderate protocol deviations but similar between arms.\n- **Protocol adherence / crossover:** Study hydrocortisone/placebo was withheld if open-label corticosteroids exceeded ≥200 mg/day; open-label corticosteroid use was 33.0% (intervention) vs 32.1% (placebo), partially attenuating the separation of the hydrocortisone component. Withholding rules applied equally to both arms.\n- **Baseline balance:** Similar severity: median SOFA 9 (IQR 6–12) in both arms; 44% in each arm had both respiratory and cardiovascular dysfunction; median time from meeting criteria to randomisation 15 vs 14 hours.\n\n**Verdict:** Overall, internal validity appears moderate-to-strong given robust randomisation/blinding, objective endpoints, and reasonable protocol delivery; the principal threat is early administrative termination (reduced precision and altered operating characteristics) alongside partial corticosteroid ‘contamination’ from open-label use."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** ICU-level adults with suspected infection and vasopressor/advanced respiratory support, broadly reflecting moderate–severe sepsis in high-income settings.\n- **Applicability / setting:** Regimen uses globally available drugs; however, q6-hourly dosing and need for glucose meters unaffected by high-dose vitamin C may challenge resource-limited settings. Exclusion of patients not requiring ICU admission limits applicability to ward/ED-only sepsis.\n\n**Verdict:** Generalisability is moderate for ICU sepsis populations requiring organ support; translation to non-ICU settings or systems without robust medication-delivery and glucose-monitoring infrastructure is more limited."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Double-blind, placebo-controlled, multicentre design across 43 hospitals\n- Patient-centred primary endpoint integrating survival and freedom from key organ supports (ventilation/vasopressors)\n- Prespecified adaptive design with multiplicity control (interim-adjusted α; gatekeeping for mortality)\n\n**Limitations**\n- Stopped early for administrative/funding reasons (N=501 vs planned N=2000), reducing precision and leaving residual uncertainty about smaller effects\n- Open-label corticosteroid use in ~1/3 of patients in both arms, potentially attenuating the hydrocortisone component separation\n- Missing 180-day survival status in a subset, with analyses using observed-status, risking bias if missingness is non-random"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "VICTAS provides no support for routine use of combined vitamin C + thiamine + hydrocortisone to increase organ-support–free days in ICU sepsis. Given workflow burden and safety considerations, off-label use should be avoided outside trials or structured protocols with appropriate monitoring."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Early administrative termination and funding transparency:** A JAMA editor’s note highlighted concerns about funding decisions and DSMB membership disclosures in VICTAS, emphasising the importance of trial governance in publicly funded critical care RCTs.\n- **Safety of high-dose vitamin C with glucometry:** High-dose vitamin C can cause falsely elevated point-of-care glucose readings, risking inappropriate insulin administration and hypoglycaemia; VICTAS mitigated this by using a validated device, but this remains a major implementation issue.\n- **Concordance with subsequent evidence:** Multiple subsequent RCTs and meta-analyses (including LOVIT, VITAMINS, ATLAS) have uniformly shown no benefit for vitamin C–based regimens in sepsis; VICTAS’s neutral result aligns with this body of evidence.\n- **Guideline recommendations:** Major sepsis guidelines recommend against routine IV vitamin C in sepsis, and a rapid practice guideline on IV vitamin C in critically ill adults similarly advises against routine use outside research."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Could a subset with true vitamin C deficiency benefit from replacement?\n- Is there a role for earlier initiation (pre-ICU) or longer duration?\n- Do specific host phenotypes (e.g., hyperinflammation) derive benefit, and can they be identified at the bedside?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

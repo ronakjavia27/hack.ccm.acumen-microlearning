@@ -1,0 +1,208 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "ideal-icu",
+  "acronym": "IDEAL-ICU",
+  "title": "Early versus Delayed Initiation of Renal Replacement Therapy for Severe Acute Kidney Injury in Critically Ill Patients With Septic Shock: A Multicenter, Randomized Controlled Trial",
+  "year": 2018,
+  "citation": {
+    "text": "Barbar SD, Clere-Jehl R, Bourredjem A, et al. Timing of Renal- Replacement Therapy in Patients with Acute Kidney Injury and Sepsis. N Engl J Med. 2018;379(15):1431-1442. DOI: 10.1056/NEJMoa1803213",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Sigismond D. Barbar, M.D.",
+    "doi": "10.1056/nejmoa1803213",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Renal & Electrolytes",
+    "system": "Nephrology",
+    "subtopic": "",
+    "tags": [
+      "Acute Kidney Injury (AKI)",
+      "Renal Replacement Therapy (RRT)",
+      "Sepsis",
+      "Septic"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "General ICU & Miscellaneous",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "ideal-icu",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 860,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "critically ill adult patients with early-stage septic shock and severe acute kidney injury",
+    "intervention": "an early strategy of initiating renal-replacement therapy (RRT)",
+    "comparison": "a delayed strategy",
+    "outcome": "90-day all- cause mortality"
+  },
+  "pico_question": "In critically ill adult patients with early-stage septic shock and severe acute kidney injury (Population), does an early strategy of initiating renal-replacement therapy (RRT) (Intervention) compared to a delayed strategy (Comparison) reduce 90-day all- cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early RRT",
+      "detail": "an early strategy of initiating renal-replacement therapy (RRT)",
+      "n": 246
+    },
+    {
+      "id": "b",
+      "label": "Delayed RRT",
+      "detail": "a delayed strategy",
+      "n": 242
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In this multicenter randomized controlled trial, we found no significant difference in 90-day mortality between an early and a delayed strategy for initiating renal replacement therapy in patients with septic shock and severe acute kidney injury.",
+    "bottom_line": "This trial provided strong, high-quality evidence that a routine early RRT strategy is not beneficial in patients with septic shock and severe AKI. It strongly supported the safety and appropriateness of a \"watchful waiting\" approach. - Specific Recommendations:",
+    "applies_to": "For critically ill patients with septic shock and severe AKI who do not have an immediate life-threatening indication for RRT.",
+    "does_not_mean": [
+      "This trial does NOT mean that RRT should be withheld from patients who develop clear, life-threatening indications (e.g., severe hyperkalemia, severe acidosis, or severe fluid overload)."
+    ],
+    "caveats": [
+      "A delayed strategy requires diligent and active monitoring to ensure that RRT is initiated promptly if and when an urgent indication arises."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that in patients with septic shock and severe AKI, there was no significant benefit associated with an early strategy for RRT initiation."
+  },
+  "outcomes": [
+    {
+      "name": "90-day mortality",
+      "role": "primary",
+      "a": {
+        "text": "138/239 (58%)",
+        "events": 138,
+        "total": 239,
+        "pct": 57.7
+      },
+      "b": {
+        "text": "128/238 (54%)",
+        "events": 128,
+        "total": 238,
+        "pct": 53.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.38",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.074,
+        "ci": [
+          0.915,
+          1.26
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, controlled design provided high-quality evidence on a critical clinical question.",
+      "**Generalizability:** The pragmatic design and inclusion of 29 diverse ICUs make the findings highly generalizable to real-world practice.",
+      "**Statistical Power:** Although stopped early, the trial was large enough to confidently rule out a major benefit from the early strategy.",
+      "**Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The study population was specific to patients with both septic shock and severe AKI.",
+      "**Other:** The trial was stopped early for futility, which means it was underpowered to definitively rule out a smaller, but still potentially important, treatment effect."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The optimal time to initiate renal-replacement therapy (RRT) for acute kidney injury (AKI) in septic shock was a major area of clinical uncertainty. Previous trials like AKIKI (2016) and ELAIN (2016) had produced conflicting results, with AKIKI suggesting a delayed strategy was safe and ELAIN suggesting an early strategy was beneficial.\n- **Knowledge Gap:** A definitive, multicenter trial was needed to clarify the optimal timing of RRT initiation specifically in the high-risk population of patients with both septic shock and severe AKI.\n- **Proposed Hypothesis:** The authors hypothesized that an early strategy for initiating RRT would be superior to a delayed strategy in reducing 90-day mortality in this patient population."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, open-label, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 29 intensive care units (ICUs) in France.\n- **Trial Period:** Enrollment ran from September 2012 to June 2016.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) with septic shock who had severe AKI, defined as meeting the criteria for the \"Failure\" category of the RIFLE classification, and who were not receiving etomidate.\n  - **Exclusion Criteria:** Included pre-existing end-stage renal disease and life-threatening complications mandating immediate RRT (e.g., severe hyperkalemia).\n- **Intervention:** An \"early\" strategy, where RRT was initiated within 12 hours of the patient meeting the criteria for RIFLE-Failure.\n- **Control:** A \"delayed\" strategy, where RRT was initiated only after a waiting period of 48 hours if renal recovery had not occurred, or earlier if an urgent indication developed.\n- **Management Common to Both Groups:** The choice of RRT modality was at the discretion of the treating clinicians. All other aspects of ICU care were managed according to standard practice.\n- **Power and Sample Size:** The authors calculated that a sample size of 860 patients would provide 80% power to detect an 11% absolute risk reduction in 90-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 90 days.\n  - **Secondary Outcomes:** Included RRT-free days, ventilator-free days, and ICU length of stay."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute mortality rates and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.59 for the primary outcome is much higher than the 0.05 threshold, indicating that the result was not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, controlled design provided high-quality evidence on a critical clinical question.\n- **Generalizability:** The pragmatic design and inclusion of 29 diverse ICUs make the findings highly generalizable to real-world practice.\n- **Statistical Power:** Although stopped early, the trial was large enough to confidently rule out a major benefit from the early strategy.\n- **Patient-Centered Outcomes:** The primary outcome of 90-day mortality is a robust and patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was open-label (unblinded), which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The study population was specific to patients with both septic shock and severe AKI.\n- **Other:** The trial was stopped early for futility, which means it was underpowered to definitively rule out a smaller, but still potentially important, treatment effect."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that in patients with septic shock and severe AKI, there was no significant benefit associated with an early strategy for RRT initiation."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This trial provided strong, high-quality evidence that a routine early RRT strategy is not beneficial in patients with septic shock and severe AKI. It strongly supported the safety and appropriateness of a \"watchful waiting\" approach.\n- Specific Recommendations:\n  - **Patient Selection:** For critically ill patients with septic shock and severe AKI who do not have an immediate life-threatening indication for RRT.\n  - **Actionable Intervention:** It is reasonable to adopt a delayed strategy, closely monitoring the patient for the development of urgent indications for RRT.\n  - **Expected Benefit:** This strategy may allow a significant proportion of patients (40% in this trial) to recover kidney function without ever needing RRT, thereby avoiding the risks and costs of the procedure.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that RRT should be withheld from patients who develop clear, life-threatening indications (e.g., severe hyperkalemia, severe acidosis, or severe fluid overload).\n- **Implementation Caveats:** A delayed strategy requires diligent and active monitoring to ensure that RRT is initiated promptly if and when an urgent indication arises."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The IDEAL-ICU trial (2018) was designed to help resolve the conflicting findings of the earlier AKIKI (2016) and ELAIN (2016) trials.\n- **Influence on Subsequent Research:** The findings of this trial were consistent with the larger AKIKI trial and were further confirmed by the very large STARRT-AKI trial (2020). Together, these trials have solidified the evidence base for a delayed RRT initiation strategy in the majority of critically ill patients."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The optimal timing of RRT in specific subgroups of patients (e.g., those with less severe AKI or different underlying causes) remains an area of investigation.\n- **Future Directions:** Future research is focused on identifying biomarkers that could help predict which patients will recover kidney function and which will progress to needing RRT, allowing for a more personalized approach to timing."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and important clinical dilemma in the ICU for which there was conflicting evidence.\n- **Methods:** The multicenter RCT design was appropriate and robust. The main methodological weakness is the open-label design. The early termination for futility is a key point for interpretation.\n- **Results:** The study reported a clear neutral finding for its primary outcome. A key secondary finding was that a delayed strategy allowed a large proportion of patients to avoid RRT altogether without an increase in harm.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable to the care of ICU patients with septic shock and severe AKI. The trial provides strong support for a \"watchful waiting\" approach in patients without urgent indications for dialysis."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "30304656",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  }
+}

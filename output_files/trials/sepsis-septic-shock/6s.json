@@ -1,0 +1,589 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "6s",
+  "acronym": "6S",
+  "title": "Hydroxyethyl Starch 130/0.42 vs Ringer's Acetate in Severe Sepsis",
+  "year": 2012,
+  "citation": {
+    "text": "Perner A, Haase N, Guttormsen AB, et al. Hydroxyethyl starch 130/0.42 versus Ringer’s acetate in severe sepsis. N Engl J Med. 2012;367(2):124-134.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Anders Perner, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa1204242",
+    "registration": "",
+    "funding": "Danish Research Council; Rigshospitalet; and others."
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "Fluid Resuscitation",
+    "tags": [
+      "hydroxyethyl starch",
+      "HES 130/0.42",
+      "Ringer's acetate",
+      "fluid resuscitation",
+      "sepsis",
+      "septic shock",
+      "acute kidney injury",
+      "renal replacement therapy"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sepsis & Septic Shock",
+        "Fluid Choice"
+      ],
+      "condensed": [
+        "Circulatory",
+        "Sepsis"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "6s",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/6S",
+      "Sepsis/6S"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 798,
+    "evidence_level": "High-quality RCT",
+    "setting": "26 ICUs across Denmark, Finland, Iceland, Norway, and Sweden.",
+    "follow_up": "90 days for the primary outcome; in-ICU secondary outcomes included organ failure metrics and adverse events during ICU stay."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) in ICU with severe sepsis within the previous 24 hours, judged by treating clinicians to require intravascular volume expansion.",
+    "intervention": "6% hydroxyethyl starch 130/0.42 in a balanced electrolyte solution for intravascular volume resuscitation, capped at 33 mL/kg ideal body weight per day.",
+    "comparison": "Ringer's acetate (balanced crystalloid) for intravascular volume resuscitation, with the same daily cap of 33 mL/kg ideal body weight.",
+    "outcome": "Composite of death or dialysis dependence at 90 days."
+  },
+  "pico_question": "In adult patients with severe sepsis in the ICU (Population), does fluid resuscitation with 6% hydroxyethyl starch (HES) 130/0.42 (Intervention) compared to Ringer's acetate (Comparison) affect 90-day mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "HES 130/0.42",
+      "detail": "6% hydroxyethyl starch 130/0.42 in a balanced electrolyte solution for intravascular volume resuscitation, capped at 33 mL/kg ideal body weight per day.",
+      "n": 398
+    },
+    {
+      "id": "b",
+      "label": "Ringer's acetate",
+      "detail": "Ringer's acetate (balanced crystalloid) for intravascular volume resuscitation, with the same daily cap of 33 mL/kg ideal body weight.",
+      "n": 400
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults with severe sepsis, resuscitation with 6% HES 130/0.42 increased 90-day mortality and the need for renal-replacement therapy compared with Ringer's acetate.",
+    "bottom_line": "HES 130/0.42 should be avoided for fluid resuscitation in patients with severe sepsis; it increases mortality and the need for renal replacement therapy compared to balanced crystalloids.",
+    "applies_to": "Adult ICU patients with severe sepsis or septic shock requiring fluid resuscitation, particularly in high-income healthcare settings.",
+    "does_not_mean": [
+      "This does not mean all synthetic colloids are harmful in all contexts; the finding is specific to HES 130/0.42 in severe sepsis. It also does not mean that the harm is due to volume overload, as fluid volumes were similar between groups."
+    ],
+    "caveats": [
+      "The trial used a balanced carrier solution for HES; results may not apply to HES in saline.",
+      "Extrapolation to early ED resuscitation or perioperative settings should be cautious.",
+      "The harm signal was seen despite a daily dose cap of 33 mL/kg ideal body weight."
+    ],
+    "takeaway": "In severe sepsis, avoid HES 130/0.42 for fluid resuscitation—it increases death and kidney failure compared to balanced crystalloids, and the harm is not due to giving more volume.",
+    "authors_conclusion": "In ICU patients with severe sepsis, HES 130/0.42 increased 90-day mortality and need for RRT compared with Ringer’s acetate, supporting avoidance of HES for sepsis resuscitation."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: death or dialysis dependence at day 90",
+      "role": "primary",
+      "a": {
+        "events": 202,
+        "total": 398,
+        "text": "202/398 (51%)",
+        "pct": 50.8
+      },
+      "b": {
+        "events": 173,
+        "total": 400,
+        "text": "173/400 (43%)",
+        "pct": 43.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.17,
+        "ci": [
+          1.01,
+          1.36
+        ],
+        "p": "0.03",
+        "text": "RR 1.17 1.01 to 1.36"
+      },
+      "note": "Modified intention-to-treat",
+      "plot": {
+        "measure": "RR",
+        "value": 1.173,
+        "ci": [
+          1.012,
+          1.361
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at day 90",
+      "role": "secondary",
+      "a": {
+        "events": 201,
+        "total": 398,
+        "text": "201/398 (51%)",
+        "pct": 50.5
+      },
+      "b": {
+        "events": 172,
+        "total": 400,
+        "text": "172/400 (43%)",
+        "pct": 43.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.17,
+        "ci": [
+          1.01,
+          1.36
+        ],
+        "p": "0.03",
+        "text": "RR 1.17 1.01 to 1.36"
+      },
+      "note": "Kaplan–Meier log-rank P=0.07",
+      "plot": {
+        "measure": "RR",
+        "value": 1.174,
+        "ci": [
+          1.012,
+          1.363
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death at day 28",
+      "role": "secondary",
+      "a": {
+        "events": 154,
+        "total": 398,
+        "text": "154/398 (39%)",
+        "pct": 38.7
+      },
+      "b": {
+        "events": 144,
+        "total": 400,
+        "text": "144/400 (36%)",
+        "pct": 36.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.08,
+        "ci": [
+          0.9,
+          1.28
+        ],
+        "p": "0.43",
+        "text": "RR 1.08 0.90 to 1.28"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.075,
+        "ci": [
+          0.898,
+          1.287
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Renal-replacement therapy (any use up to day 90)",
+      "role": "secondary",
+      "a": {
+        "events": 87,
+        "total": 398,
+        "text": "87/398 (22%)",
+        "pct": 21.9
+      },
+      "b": {
+        "events": 65,
+        "total": 400,
+        "text": "65/400 (16%)",
+        "pct": 16.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.35,
+        "ci": [
+          1.01,
+          1.8
+        ],
+        "p": "0.04",
+        "text": "RR 1.35 1.01 to 1.80"
+      },
+      "note": "Secondary outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 1.345,
+        "ci": [
+          1.007,
+          1.797
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Dialysis dependence at day 90",
+      "role": "secondary",
+      "a": {
+        "events": 1,
+        "total": 398,
+        "text": "1/398 (0.3%)",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 1,
+        "total": 400,
+        "text": "1/400 (0.3%)",
+        "pct": 0.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "1.00",
+        "text": ""
+      },
+      "note": "RRT during days 86–94 (protocol definition)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.005,
+        "ci": [
+          0.063,
+          16.013
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe bleeding (in ICU)",
+      "role": "safety",
+      "a": {
+        "events": 38,
+        "total": 398,
+        "text": "38/398 (10%)",
+        "pct": 9.5
+      },
+      "b": {
+        "events": 25,
+        "total": 400,
+        "text": "25/400 (6%)",
+        "pct": 6.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.52,
+        "ci": [
+          0.94,
+          2.48
+        ],
+        "p": "0.09",
+        "text": "RR 1.52 0.94 to 2.48"
+      },
+      "note": "Protocol-defined serious adverse reaction",
+      "plot": {
+        "measure": "RR",
+        "value": 1.528,
+        "ci": [
+          0.94,
+          2.482
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe allergic reaction (in ICU)",
+      "role": "secondary",
+      "a": {
+        "events": 1,
+        "total": 398,
+        "text": "1/398 (0.3%)",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 0,
+        "total": 400,
+        "text": "0/400 (0%)",
+        "pct": 0.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.32",
+        "text": ""
+      },
+      "note": "Protocol-defined serious adverse reaction",
+      "plot": null
+    },
+    {
+      "name": "Any bleeding (post-hoc; in ICU)",
+      "role": "safety",
+      "a": {
+        "events": 93,
+        "total": 398,
+        "text": "93/398 (23%)",
+        "pct": 23.4
+      },
+      "b": {
+        "events": 60,
+        "total": 399,
+        "text": "60/399 (15%)",
+        "pct": 15.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.003",
+        "text": ""
+      },
+      "note": "Missing source data for 1 participant in Ringer’s group",
+      "plot": {
+        "measure": "RR",
+        "value": 1.554,
+        "ci": [
+          1.159,
+          2.084
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Doubling in plasma creatinine OR RRT (post-hoc)",
+      "role": "secondary",
+      "a": {
+        "events": 175,
+        "total": 398,
+        "text": "175/398 (44%)",
+        "pct": 44.0
+      },
+      "b": {
+        "events": 147,
+        "total": 400,
+        "text": "147/400 (37%)",
+        "pct": 36.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.04",
+        "text": ""
+      },
+      "note": "Post-hoc composite renal injury",
+      "plot": {
+        "measure": "RR",
+        "value": 1.196,
+        "ci": [
+          1.01,
+          1.418
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mean % days alive without RRT up to day 90",
+      "role": "secondary",
+      "a": {
+        "text": "91"
+      },
+      "b": {
+        "text": "93"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.048",
+        "text": ""
+      },
+      "note": "Higher is better",
+      "plot": null
+    },
+    {
+      "name": "Mean % days alive and out of hospital up to day 90",
+      "role": "secondary",
+      "a": {
+        "text": "29"
+      },
+      "b": {
+        "text": "34"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.048",
+        "text": ""
+      },
+      "note": "Higher is better",
+      "plot": null
+    },
+    {
+      "name": "Cumulative trial fluid during ICU stay (mL; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "3000 (1500–5000)"
+      },
+      "b": {
+        "text": "3000 (1000–5000)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.20",
+        "text": ""
+      },
+      "note": "Median dose separation was by fluid type, not volume",
+      "plot": null
+    },
+    {
+      "name": "Blood products during ICU stay (mL; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "1340 (566–2700)"
+      },
+      "b": {
+        "text": "1055 (600–2755)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.003",
+        "text": ""
+      },
+      "note": "Packed red cells + plasma + platelets",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted, double-blind RCT demonstrating harm from a modern HES solution in severe sepsis, with a strong mortality signal and concordant renal and bleeding signals, though non-protocolised RRT initiation and pre-randomisation colloid exposure are minor limitations.",
+    "internal_validity": "Overall, internal validity appears moderate-to-strong, supported by double-blinding, objective primary outcome, and balanced baseline characteristics; the main threats are non-protocolised RRT initiation and pre-/post-randomisation colloid exposure that could attenuate treatment separation for renal endpoints.",
+    "external_validity": "Generalisability is good for adult ICU severe sepsis/septic shock populations in comparable health systems, but is more limited for earlier pre-ICU resuscitation phases and for populations excluded by protocol (e.g., those already receiving large-volume colloid or on established RRT).",
+    "strengths": [
+      "Large, multicentre, double-blind randomised design in routine ICU practice.",
+      "Clinically meaningful 90-day primary endpoint and high completeness of follow-up for the analysed population.",
+      "Comparator was a balanced crystalloid, reducing confounding by chloride load and aligning with contemporary crystalloid practice in many ICUs.",
+      "Pragmatic delivery increases applicability to real-world decision-making around fluid resuscitation."
+    ],
+    "limitations": [
+      "Modified intention-to-treat analysis (required receipt of trial fluid) slightly departs from strict intention-to-treat, although exclusions were few.",
+      "Initiation of RRT was not protocolised and may vary by centre, potentially affecting renal outcomes; mortality signal is less vulnerable to this concern.",
+      "Primary composite outcome was dominated by mortality because dialysis dependence at day 90 was rare (1 participant per group), which may reduce interpretability of the composite as 'death or end-stage kidney failure'.",
+      "Substantial pre-randomisation exposure to synthetic colloids (42% in each group) could dilute early separation in exposure and bias towards the null for some harm signals."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "CHEST",
+        "relation": "Subsequent large ICU RCT in a broader critically ill population that also demonstrated increased renal-replacement therapy with HES and no mortality benefit, supporting that the 6S findings were not isolated to one health system or one protocol.",
+        "id": "chest"
+      }
+    ],
+    "unresolved": [
+      "Would the harm signal be different with a saline-based HES solution?",
+      "Is there any role for HES in early, pre-ICU resuscitation of sepsis?",
+      "Are the findings generalizable to lower-resource settings with different baseline RRT practices?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=798",
+      "90-day mortality: 51% vs 43% (RR 1.17, P=0.03)",
+      "RRT use: 22% vs 16% (RR 1.35, P=0.04)",
+      "Trial fluid volumes were identical (median 3000 mL in both groups)"
+    ],
+    "takeaway": "In severe sepsis, avoid HES 130/0.42 for fluid resuscitation—it increases death and kidney failure compared to balanced crystalloids, and the harm is not due to giving more volume."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Hydroxyethyl starch (HES) solutions were widely used for intravascular volume resuscitation in sepsis and septic shock, partly driven by perceived haemodynamic efficiency. Concerns existed about HES-associated acute kidney injury and coagulopathy, but there was debate about whether newer low-molecular weight, low-substitution starches were safer than older products.\n\n**Gap.** Severe sepsis RCT evidence with older starch formulations suggested clinically important harm, including increased renal failure and renal-replacement therapy (RRT). High-quality blinded evidence comparing a commonly used modern HES preparation against a balanced crystalloid, with patient-centred outcomes, was needed to resolve equipoise in routine ICU practice.\n\n**Hypothesis.** In adults with severe sepsis requiring fluid resuscitation in ICU, does resuscitation with 6% HES 130/0.42 (balanced carrier solution) compared with Ringer’s acetate reduce death and/or dialysis dependence at 90 days?"
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, multicentre, randomised, parallel-group, double-blind trial conducted in 26 Scandinavian ICUs across Denmark, Finland, Iceland, Norway, and Sweden. Stratified randomisation by shock at randomisation, haematological malignancy, and university vs non-university hospital.\n\n**Setting:** 26 ICUs across Denmark, Finland, Iceland, Norway, and Sweden.\n\n**Inclusion**\n- Adults (≥18 years) in ICU with severe sepsis within the previous 24 hours\n- Judged by treating clinicians to require intravascular volume expansion\n\n**Exclusion**\n- Receipt of >1000 mL synthetic colloid within 24 hours pre-randomisation\n- Ongoing renal-replacement therapy at screening\n- Other protocolised exclusions (e.g., conditions where trial fluid use was considered inappropriate or unsafe)\n\n**Intervention:** 6% hydroxyethyl starch 130/0.42 in a balanced electrolyte solution (HES 130/0.42) used as the trial fluid for intravascular volume resuscitation in ICU. Maximum daily dose of trial fluid: 33 mL/kg ideal body weight; if additional volume expansion was required after reaching the cap, open-label Ringer’s acetate was used. Trial fluid was stopped permanently in protocol-defined severe adverse reactions (e.g., severe bleeding, severe allergic reaction) or if renal-replacement therapy was initiated.\n\n**Comparison:** Ringer’s acetate (balanced crystalloid) used as the trial fluid for intravascular volume resuscitation in ICU, with the same daily cap (33 mL/kg ideal body weight) to preserve blinding; open-label Ringer’s acetate permitted beyond the cap. Other fluids (e.g., maintenance crystalloid, nutrition, medication diluents) and standard sepsis co-interventions were permitted according to local practice.\n\n**Blinding:** Double-blind (trial fluids supplied in identical masked packaging); clinicians, patients, investigators, and outcome assessors were blinded.\n\n**Sample size & power:** A total of 800 patients were required to detect a 10% absolute reduction in the primary composite outcome (from 50% to 40%; assuming 45% mortality and 5% dialysis dependence) with 80% power at a two-sided 5% significance level.\n\n**Primary outcome:** Composite of death or dialysis dependence at day 90.\n\n**Secondary outcomes**\n- Death at day 90\n- Death at day 28\n- Renal-replacement therapy (any use up to day 90)\n- Dialysis dependence at day 90\n- Severe bleeding (in ICU)\n- Severe allergic reaction (in ICU)\n- Any bleeding (post-hoc; in ICU)\n- Doubling in plasma creatinine OR RRT (post-hoc)\n- Mean % days alive without RRT up to day 90\n- Mean % days alive and out of hospital up to day 90\n- Cumulative trial fluid during ICU stay\n- Blood products during ICU stay\n\n**Follow-up:** 90 days for the primary outcome; in-ICU secondary outcomes included organ failure metrics and adverse events during ICU stay."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- The primary composite outcome of death or dialysis dependence at 90 days was significantly higher in the HES group (51% vs 43%; RR 1.17; 95% CI 1.01 to 1.36; P=0.03).\n- 90-day mortality was higher with HES (51% vs 43%; RR 1.17; 95% CI 1.01 to 1.36; P=0.03).\n- Use of renal-replacement therapy was more frequent in the HES group (22% vs 16%; RR 1.35; 95% CI 1.01 to 1.80; P=0.04).\n- Trial fluid volumes were similar between groups (median 3000 mL in both; P=0.20), suggesting harm was related to the starch solution, not volume."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Shock at randomisation — Yes | 179/336 | 148/337 | RR | 1.21 | 1.04 to 1.42 | 0.22 |\n| Shock at randomisation — No | 23/62 | 25/63 | RR | 0.93 | 0.60 to 1.46 | 0.22 |\n| Acute kidney injury at randomisation — Yes | 72/142 | 63/140 | RR | 1.13 | 0.88 to 1.44 | 0.60 |\n| Acute kidney injury at randomisation — No | 130/256 | 110/260 | RR | 1.20 | 1.00 to 1.45 | 0.60 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Severe bleeding (in ICU): 38/398 (10%) vs 25/400 (6%), RR 1.52 (95% CI 0.94 to 2.48; P=0.09)\n- Severe allergic reaction (in ICU): 1/398 (0.3%) vs 0/400 (0%), P=0.32\n- Any bleeding (post-hoc; in ICU): 93/398 (23%) vs 60/399 (15%), P=0.003\n- Blood products during ICU stay (mL; median [IQR]): 1340 (566–2700) vs 1055 (600–2755), P=0.003"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation with stratification (shock at randomisation, haematological malignancy, and university vs non-university hospital) supports allocation concealment and balance across key prognostic factors.\n- **Blinding / performance bias:** Double-blinding and use of objective endpoints (mortality; dialysis dependence defined by receipt of RRT around day 90) reduce bias; clinician-driven initiation of RRT introduces potential variability for renal outcomes.\n- **Attrition / ITT vs per-protocol:** 804 patients were randomised; 798 were included in the modified intention-to-treat population (required receipt of trial fluid); primary 90-day outcome ascertainment was complete for analysed participants.\n- **Protocol adherence / crossover:** Daily trial-fluid cap exceeded in 28 participants in the HES group vs 41 in the Ringer’s acetate group (median excess 500 mL); synthetic colloids were administered after randomisation in 39 vs 38 participants, respectively (protocol deviations that may attenuate between-group separation).\n- **Baseline balance:** Groups were similar at baseline severity and organ failures (e.g., shock at randomisation 84% vs 84%; median SAPS II 50 vs 52; median SOFA 9 vs 9; kidney injury 36% vs 35%).\n\n**Verdict:** Overall, internal validity appears moderate-to-strong, supported by double-blinding, objective primary outcome, and balanced baseline characteristics; the main threats are non-protocolised RRT initiation and pre-/post-randomisation colloid exposure that could attenuate treatment separation for renal endpoints."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adults with severe sepsis treated in mixed Scandinavian ICUs with high illness severity and organ failure burden (84% with shock at randomisation; substantial respiratory and circulatory failure) are broadly representative of ICU sepsis populations in high-income settings.\n- **Applicability / setting:** Findings apply most directly to ICU-based resuscitation using HES 130/0.42 in a balanced carrier solution compared with a balanced crystalloid (Ringer’s acetate); extrapolation to early emergency department resuscitation, lower-risk perioperative populations, or non-sepsis indications should be cautious.\n\n**Verdict:** Generalisability is good for adult ICU severe sepsis/septic shock populations in comparable health systems, but is more limited for earlier pre-ICU resuscitation phases and for populations excluded by protocol (e.g., those already receiving large-volume colloid or on established RRT)."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre, double-blind randomised design in routine ICU practice.\n- Clinically meaningful 90-day primary endpoint and high completeness of follow-up for the analysed population.\n- Comparator was a balanced crystalloid, reducing confounding by chloride load and aligning with contemporary crystalloid practice in many ICUs.\n- Pragmatic delivery increases applicability to real-world decision-making around fluid resuscitation.\n\n**Limitations**\n- Modified intention-to-treat analysis (required receipt of trial fluid) slightly departs from strict intention-to-treat, although exclusions were few.\n- Initiation of RRT was not protocolised and may vary by centre, potentially affecting renal outcomes; mortality signal is less vulnerable to this concern.\n- Primary composite outcome was dominated by mortality because dialysis dependence at day 90 was rare (1 participant per group), which may reduce interpretability of the composite as 'death or end-stage kidney failure'.\n- Substantial pre-randomisation exposure to synthetic colloids (42% in each group) could dilute early separation in exposure and bias towards the null for some harm signals."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In ICU patients with severe sepsis, HES 130/0.42 increased 90-day mortality and need for RRT compared with Ringer’s acetate, supporting avoidance of HES for sepsis resuscitation."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Physiological framing and trial conduct:** Published correspondence challenged aspects of physiological framing and trial conduct (including monitoring strategy and interpretation of renal endpoints); the exchange emphasised that pragmatic, blinded evaluation of hard outcomes was prioritised over haemodynamic optimisation protocols.\n- **Renal outcome assessment:** Renal outcomes were debated because RRT initiation thresholds were not standardised; however, the mortality signal (objective, blinded) and concordant RRT signal strengthened the inference of harm."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would the harm signal be different with a saline-based HES solution?\n- Is there any role for HES in early, pre-ICU resuscitation of sepsis?\n- Are the findings generalizable to lower-resource settings with different baseline RRT practices?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

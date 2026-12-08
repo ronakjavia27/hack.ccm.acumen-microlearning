@@ -1,0 +1,207 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "mends2",
+  "acronym": "MENDS2",
+  "title": "Dexmedetomidine vs Propofol for Sedation in Mechanically Ventilated Adults With Sepsis",
+  "year": 2021,
+  "citation": {
+    "text": "Hughes CG, Mailloux PT, Devlin JW, et al. Dexmedetomidine or Propofol for Sedation in Mechanically Ventilated Adults with Sepsis. N Engl J Med. 2021;384(15):1424-1436. DOI: 10.1056/NEJMoa2024922. Note: The definitive MENDS2 publication was in 2021.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Christopher G. Hughes, M.D., M.S.",
+    "doi": "10.1056/nejmoa2024922",
+    "registration": "",
+    "funding": "The National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium",
+    "system": "Neurology",
+    "subtopic": "",
+    "tags": [
+      "Sepsis",
+      "Sedation",
+      "Delirium",
+      "Dexmedetomidine",
+      "Propofol",
+      "Mechanical Ventilation"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sedation, Analgesia & Delirium",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "mends2",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 420,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "critically ill adults with sepsis requiring mechanical ventilation",
+    "intervention": "a strategy of sedation with dexmedetomidine",
+    "comparison": "a strategy of sedation with propofol",
+    "outcome": "90-day all-cause mortality"
+  },
+  "pico_question": "In critically ill adults with sepsis requiring mechanical ventilation (Population), does a strategy of sedation with dexmedetomidine (Intervention) compared to a strategy of sedation with propofol (Comparison) affect 90-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Dexmedetomidine",
+      "detail": "a strategy of sedation with dexmedetomidine",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Propofol",
+      "detail": "a strategy of sedation with propofol",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Among critically ill adults with sepsis undergoing mechanical ventilation, sedation with dexmedetomidine, compared with propofol, did not result in a statistically significant difference in 90-day mortality.",
+    "bottom_line": "This large, high-quality trial provided strong evidence that, for septic patients, there is no clear superiority of dexmedetomidine over propofol in terms of major clinical outcomes. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult ICU patients with sepsis requiring mechanical ventilation and sedation.",
+    "does_not_mean": [
+      "This trial does NOT mean that the choice of sedative is unimportant. It reinforces the benefit of a non-benzodiazepine strategy but suggests that within that class, the choice can be guided by other factors."
+    ],
+    "caveats": [
+      "The choice between dexmedetomidine and propofol can be individualized based on the patient's specific clinical profile (e.g., avoiding propofol in severe hypotension, avoiding dexmedetomidine in severe bradycardia) and institutional costs."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that among critically ill adults with sepsis undergoing mechanical ventilation, there was no significant difference in 90-day mortality or other key clinical outcomes between sedation with dexmedetomidine and sedation with propofol."
+  },
+  "outcomes": [
+    {
+      "name": "Days alive without delirium or coma (14 d)",
+      "role": "primary",
+      "a": {
+        "text": "10.7 days"
+      },
+      "b": {
+        "text": "10.8 days"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.96,
+        "ci": [
+          0.74,
+          1.26
+        ],
+        "p": "0.88",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "OR",
+        "value": 0.96,
+        "ci": [
+          0.74,
+          1.26
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The multicenter, randomized, double-blind design is the gold standard for minimizing bias and provided high-quality evidence.",
+      "**Generalizability:** The inclusion of 13 diverse medical centers increases the applicability of the findings.",
+      "**Statistical Power:** The study was adequately powered for its primary outcome of mortality.",
+      "**Patient-Centered Outcomes:** The study focused on important patient-centered outcomes, including mortality, delirium, and duration of ventilation."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was well-conducted with a low risk of bias.",
+      "**External Validity (Generalizability):** The study population was limited to patients with sepsis, and the results may not be fully generalizable to other ICU populations (e.g., post-operative cardiac surgery patients).",
+      "**Other:** The study compared two active, high-quality sedation strategies, both of which represented a high standard of care. This may have made it more difficult to detect a difference between the two agents."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** The original MENDS trial (2007) showed that dexmedetomidine was superior to the benzodiazepine lorazepam in reducing delirium in septic patients. This contributed to a major shift away from benzodiazepine-based sedation. Propofol, a non-benzodiazepine sedative, became a common alternative.\n- **Knowledge Gap:** While dexmedetomidine was known to be less deliriogenic than benzodiazepines, it was unknown if it held any advantage over propofol, another commonly used non-benzodiazepine sedative. A large, definitive trial was needed to compare these two agents head-to-head.\n- **Proposed Hypothesis:** The authors hypothesized that sedation with dexmedetomidine would be superior to sedation with propofol in reducing 90-day mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, double-blind, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 13 tertiary care medical centers in the United States.\n- **Trial Period:** Enrollment ran from October 2012 to May 2018.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) with sepsis and respiratory failure who were receiving mechanical ventilation and were expected to require sedation for at least 72 hours.\n  - **Exclusion Criteria:** Included severe neurologic injury, pregnancy, and contraindications to either study drug (e.g., severe bradycardia for dexmedetomidine).\n- **Intervention:** Patients received a continuous intravenous infusion of dexmedetomidine.\n- **Control:** Patients received a continuous intravenous infusion of propofol.\n- **Management Common to Both Groups:** Both groups were managed with a protocol targeting a light level of sedation (RASS -2 to +1). Both also received fentanyl for analgesia and had daily sedation interruptions.\n- **Power and Sample Size:** The authors calculated that a sample size of 420 patients would provide 80% power to detect a 10% absolute difference in 90-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** 90-day all-cause mortality.\n  - **Secondary Outcomes:** Included days free of delirium and coma, ventilator-free days, and 28-day mortality."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a logistic regression model.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute mortality rates and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.88 for the primary outcome is much higher than the 0.05 threshold, indicating that the result was not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The multicenter, randomized, double-blind design is the gold standard for minimizing bias and provided high-quality evidence.\n- **Generalizability:** The inclusion of 13 diverse medical centers increases the applicability of the findings.\n- **Statistical Power:** The study was adequately powered for its primary outcome of mortality.\n- **Patient-Centered Outcomes:** The study focused on important patient-centered outcomes, including mortality, delirium, and duration of ventilation."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was well-conducted with a low risk of bias.\n- **External Validity (Generalizability):** The study population was limited to patients with sepsis, and the results may not be fully generalizable to other ICU populations (e.g., post-operative cardiac surgery patients).\n- **Other:** The study compared two active, high-quality sedation strategies, both of which represented a high standard of care. This may have made it more difficult to detect a difference between the two agents."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that among critically ill adults with sepsis undergoing mechanical ventilation, there was no significant difference in 90-day mortality or other key clinical outcomes between sedation with dexmedetomidine and sedation with propofol."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This large, high-quality trial provided strong evidence that, for septic patients, there is no clear superiority of dexmedetomidine over propofol in terms of major clinical outcomes.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult ICU patients with sepsis requiring mechanical ventilation and sedation.\n  - **Actionable Intervention:** The results suggest that either dexmedetomidine or propofol are acceptable choices for a non-benzodiazepine, light sedation strategy.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that the choice of sedative is unimportant. It reinforces the benefit of a non-benzodiazepine strategy but suggests that within that class, the choice can be guided by other factors.\n- **Implementation Caveats:** The choice between dexmedetomidine and propofol can be individualized based on the patient's specific clinical profile (e.g., avoiding propofol in severe hypotension, avoiding dexmedetomidine in severe bradycardia) and institutional costs."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The MENDS2 trial (2021) was the direct successor to the original MENDS trial (2007), designed to compare the \"best\" non-benzodiazepine sedative (dexmedetomidine) against the other commonly used non-benzodiazepine (propofol).\n- **Influence on Subsequent Research:** The definitive neutral finding of this trial has been highly influential in shaping sedation guidelines, which now recommend either dexmedetomidine or propofol as first-line agents over benzodiazepines."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** This trial definitively answered its primary question for the sepsis population.\n- **Future Directions:** Future research may focus on the role of these agents in non-septic populations and on more personalized sedation strategies."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and important clinical decision in the ICU.\n- **Methods:** The multicenter, double-blind RCT design was of high quality. The comparison of two active, high-quality treatment arms is a strength that reflects real-world clinical choices.\n- **Results:** The study reported a clear neutral finding for its primary outcome and all major secondary outcomes. This provides strong evidence against a meaningful clinical difference between the two agents in this population.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable to the management of sedation in most modern ICUs. This is a classic example of a high-quality \"negative\" trial that is practice-changing by providing strong evidence that a newer, more expensive intervention is not superior to an established standard of care."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": "Numbers in the outcome table were corrected in review; the narrative sections come from the ESBICM summary."
+  }
+}

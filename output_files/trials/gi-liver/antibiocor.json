@@ -1,0 +1,575 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "antibiocor",
+  "acronym": "AntibioCor",
+  "title": "Prophylactic Amoxicillin/Clavulanate in Severe Alcohol-Related Hepatitis",
+  "year": 2023,
+  "citation": {
+    "text": "Louvet A, Labreuche J, Dao T, Thévenot T, Oberti F, Bureau C, et al. Effect of prophylactic antibiotics on mortality in severe alcohol-related hepatitis: a randomized clinical trial. JAMA. 2023;329(18):1558-1566",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2023.4902",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Hepatology",
+    "subtopic": "Alcohol-Associated Liver Disease",
+    "tags": [
+      "alcohol-related hepatitis",
+      "prophylactic antibiotics",
+      "amoxicillin-clavulanate",
+      "prednisolone",
+      "mortality",
+      "infection",
+      "multidrug-resistant bacteria"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Liver"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Liver/AntibioCor"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, investigator-initiated trial",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 284,
+    "evidence_level": "High-quality RCT",
+    "setting": "Inpatient hepatology services at 25 centres in France and Belgium.",
+    "follow_up": "180 days (scheduled assessments at days 7, 14, 21, 30, 45, 60, 90, 180)."
+  },
+  "pico": {
+    "population": "Hospitalised adults age 18–75 with biopsy-proven severe alcohol-related hepatitis (MELD ≥21, Maddrey discriminant function >32) initiating prednisolone, without active sepsis or untreated infection at baseline.",
+    "intervention": "Prednisolone 40 mg orally once daily + amoxicillin 1 g/clavulanate 125 mg oral suspension three times daily for 30 days.",
+    "comparison": "Prednisolone 40 mg orally once daily + matching placebo oral suspension three times daily for 30 days.",
+    "outcome": "60-day all-cause mortality (primary); secondary: 90- and 180-day mortality, infection incidence, hepatorenal syndrome, corticosteroid response, MELD score, multidrug-resistant colonisation, serious adverse events."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Amoxicillin-clavulanate",
+      "detail": "Prednisolone 40 mg orally once daily + amoxicillin 1 g/clavulanate 125 mg oral suspension three times daily for 30 days.",
+      "n": 142
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Prednisolone 40 mg orally once daily + matching placebo oral suspension three times daily for 30 days.",
+      "n": 142
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In prednisolone-treated severe alcohol-related hepatitis, prophylactic amoxicillin/clavulanate reduced early infections but did not improve 60-day survival and increased multidrug-resistant colonisation.",
+    "bottom_line": "Prophylactic antibiotics should not be routinely added to prednisolone in severe AH; they reduce infections but do not improve survival and increase multidrug-resistant organism carriage.",
+    "applies_to": "Hospitalised patients with biopsy-proven severe AH (MELD ≥21) receiving prednisolone in specialist settings, without active sepsis at initiation.",
+    "does_not_mean": [
+      "Does not rule out targeted antibiotic therapy in high-risk patients or those with proven infection, and does not support prolonged prophylaxis in other cirrhosis populations."
+    ],
+    "caveats": [
+      "Infection screening and early treatment of confirmed infections remain paramount.",
+      "Prolonged broad-spectrum prophylaxis (30 days) carries a clear risk of antimicrobial resistance selection.",
+      "Adherence to the full course was incomplete; shorter durations could be considered if prophylaxis is ever used selectively.",
+      "The trial does not assess other antibiotic classes or use in patients on antibiotics at baseline."
+    ],
+    "takeaway": "In prednisolone-treated severe AH, prophylactic amoxicillin/clavulanate reduces infections but not mortality and increases multiresistant bacteria carriage — do not use routinely.",
+    "authors_conclusion": "Routine prophylactic amoxicillin/clavulanate added to prednisolone in severe AH reduced early infections but did not improve survival, arguing against blanket prophylaxis as a mortality-modifying strategy."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality at 60 days",
+      "role": "primary",
+      "a": {
+        "events": 24,
+        "total": 142,
+        "text": "24/142 (17.3%)",
+        "pct": 16.9
+      },
+      "b": {
+        "events": 31,
+        "total": 142,
+        "text": "31/142 (21.9%)",
+        "pct": 21.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.77,
+        "ci": [
+          0.45,
+          1.31
+        ],
+        "p": "0.33",
+        "text": "HR 0.77 0.45–1.31"
+      },
+      "note": "Between-group difference −4.7% (95% CI −14.0 to 4.7)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.774,
+        "ci": [
+          0.479,
+          1.25
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause mortality at 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 29,
+        "total": 142,
+        "text": "29/142 (21.2%)",
+        "pct": 20.4
+      },
+      "b": {
+        "events": 33,
+        "total": 142,
+        "text": "33/142 (23.9%)",
+        "pct": 23.2
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.87,
+        "ci": [
+          0.53,
+          1.43
+        ],
+        "p": "0.58",
+        "text": "HR 0.87 0.53–1.43"
+      },
+      "note": "Difference −2.8% (95% CI −12.7 to 7.2)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.879,
+        "ci": [
+          0.565,
+          1.366
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause mortality at 180 days",
+      "role": "secondary",
+      "a": {
+        "events": 43,
+        "total": 142,
+        "text": "43/142 (32.6%)",
+        "pct": 30.3
+      },
+      "b": {
+        "events": 48,
+        "total": 142,
+        "text": "48/142 (35.5%)",
+        "pct": 33.8
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.89,
+        "ci": [
+          0.57,
+          1.39
+        ],
+        "p": "0.62",
+        "text": "HR 0.89 0.57–1.39"
+      },
+      "note": "Difference −2.9% (95% CI −14.3 to 8.4)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.896,
+        "ci": [
+          0.638,
+          1.258
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Incidence of infection at 60 days",
+      "role": "safety",
+      "a": {
+        "events": 42,
+        "total": 142,
+        "text": "42/142 (29.7%)",
+        "pct": 29.6
+      },
+      "b": {
+        "events": 59,
+        "total": 142,
+        "text": "59/142 (41.5%)",
+        "pct": 41.5
+      },
+      "effect": {
+        "measure": "SHR",
+        "value": 0.62,
+        "ci": [
+          0.41,
+          0.91
+        ],
+        "p": "0.02",
+        "text": "SHR 0.62 0.41–0.91"
+      },
+      "note": "Difference −11.8% (95% CI −23.0 to −0.7)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.712,
+        "ci": [
+          0.517,
+          0.98
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Incidence of infection at 0–30 days (post hoc)",
+      "role": "safety",
+      "a": {
+        "events": 19,
+        "total": 142,
+        "text": "19/142 (13.4%)",
+        "pct": 13.4
+      },
+      "b": {
+        "events": 41,
+        "total": 142,
+        "text": "41/142 (28.9%)",
+        "pct": 28.9
+      },
+      "effect": {
+        "measure": "SHR",
+        "value": 0.41,
+        "ci": [
+          0.24,
+          0.7
+        ],
+        "p": "0.001",
+        "text": "SHR 0.41 0.24–0.70"
+      },
+      "note": "On-treatment window; difference −15.5% (95% CI −24.9 to −6.1)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.463,
+        "ci": [
+          0.283,
+          0.758
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Incidence of infection at 31–60 days (post hoc)",
+      "role": "safety",
+      "a": {
+        "events": 23,
+        "total": 116,
+        "text": "23/116 (20.0%)",
+        "pct": 19.8
+      },
+      "b": {
+        "events": 18,
+        "total": 95,
+        "text": "18/95 (18.9%)",
+        "pct": 18.9
+      },
+      "effect": {
+        "measure": "SHR",
+        "value": 1.06,
+        "ci": [
+          0.57,
+          1.96
+        ],
+        "p": "0.86",
+        "text": "SHR 1.06 0.57–1.96"
+      },
+      "note": "Off-treatment window; difference 1.0% (95% CI −9.8 to 11.9)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.046,
+        "ci": [
+          0.601,
+          1.821
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hepatorenal syndrome at 60 days",
+      "role": "secondary",
+      "a": {
+        "events": 11,
+        "total": 142,
+        "text": "11/142 (7.7%)",
+        "pct": 7.7
+      },
+      "b": {
+        "events": 12,
+        "total": 142,
+        "text": "12/142 (8.5%)",
+        "pct": 8.5
+      },
+      "effect": {
+        "measure": "SHR",
+        "value": 0.91,
+        "ci": [
+          0.4,
+          2.05
+        ],
+        "p": "0.81",
+        "text": "SHR 0.91 0.40–2.05"
+      },
+      "note": "Difference −0.7% (95% CI −5.0 to 3.7)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.917,
+        "ci": [
+          0.418,
+          2.008
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Corticosteroid response (Lille <0.45) at day 7",
+      "role": "secondary",
+      "a": {
+        "events": 80,
+        "total": 141,
+        "text": "80/141 (56.7%)",
+        "pct": 56.7
+      },
+      "b": {
+        "events": 76,
+        "total": 138,
+        "text": "76/138 (55.1%)",
+        "pct": 55.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.03,
+        "ci": [
+          0.83,
+          1.27
+        ],
+        "p": "0.78",
+        "text": "OR 1.03 0.83–1.27"
+      },
+      "note": "Difference 1.7% (95% CI −10.0 to 13.4)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.836,
+          1.269
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "MELD score at 60 days",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 16.9 (SD 4.8), n=100"
+      },
+      "b": {
+        "text": "Mean 17.3 (SD 6.2), n=91"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.41,
+        "ci": [
+          -1.98,
+          1.17
+        ],
+        "p": "0.61",
+        "text": "Mean difference −0.41 −1.98 to 1.17"
+      },
+      "note": "Continuous outcome; not a rate difference",
+      "plot": null
+    },
+    {
+      "name": "Multidrug-resistant bacteria colonisation",
+      "role": "secondary",
+      "a": {
+        "events": 29,
+        "total": 91,
+        "text": "29/91 (31.9%)",
+        "pct": 31.9
+      },
+      "b": {
+        "events": 8,
+        "total": 94,
+        "text": "8/94 (8.5%)",
+        "pct": 8.5
+      },
+      "effect": {
+        "measure": "p value",
+        "value": 0.004,
+        "ci": null,
+        "p": "0.004",
+        "text": "p value 0.004"
+      },
+      "note": "Safety surveillance; denominators reflect available swabs",
+      "plot": {
+        "measure": "RR",
+        "value": 3.745,
+        "ci": [
+          1.809,
+          7.753
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events",
+      "role": "safety",
+      "a": {
+        "events": 51,
+        "total": 141,
+        "text": "51/141 (36.2%)",
+        "pct": 36.2
+      },
+      "b": {
+        "events": 57,
+        "total": 143,
+        "text": "57/143 (39.9%)",
+        "pct": 39.9
+      },
+      "effect": {
+        "measure": "p value",
+        "value": 0.52,
+        "ci": null,
+        "p": "0.52",
+        "text": "p value 0.52"
+      },
+      "note": "As-treated safety population",
+      "plot": {
+        "measure": "RR",
+        "value": 0.907,
+        "ci": [
+          0.674,
+          1.222
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "This well-conducted double-blind RCT shows that routine prophylactic antibiotics in prednisolone-treated severe AH reduce early infections but do not improve survival and increase multidrug-resistant colonisation, providing high-quality evidence against blanket prophylaxis.",
+    "internal_validity": "Internal validity moderate-to-strong due to rigorous randomisation, blinding, and near-complete follow-up; limited by incomplete adherence, some contamination, and exploratorily handled secondary endpoints.",
+    "external_validity": "Generalisability is moderate for prednisolone-treated, high-risk AH patients in specialist centres; limited for broader ICU populations and settings with different resistance ecology.",
+    "strengths": [
+      "Randomised, double-blind, placebo-controlled design with concealed allocation.",
+      "Clinically meaningful primary endpoint (60-day all-cause mortality) with 180-day follow-up.",
+      "Biologically and prognostically enriched high-risk population (MELD ≥21), ensuring high event rate and relevance.",
+      "Clear on-treatment separation in infection rates during days 0–30, strengthening mechanistic inference."
+    ],
+    "limitations": [
+      "Assumed a large survival benefit (absolute 14%); observed mortality was lower than expected, reducing power to detect smaller but clinically relevant effects.",
+      "Incomplete adherence and some contamination (non-allocated intervention) could dilute true effects.",
+      "Infection outcomes clinically adjudicated despite blinding; potential centre-level variability in diagnosis.",
+      "Secondary outcomes exploratory without multiplicity correction; interpretation should prioritise effect sizes and consistency.",
+      "Higher multidrug-resistant colonisation in antibiotic group raises important antimicrobial stewardship concerns."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Would shorter or more targeted antibiotic prophylaxis improve outcomes without increasing resistance?",
+      "Can biomarker-driven strategies identify a subgroup of severe AH patients in whom infection prevention translates into survival benefit?",
+      "Does the increased multidrug-resistant colonisation translate into long-term adverse clinical outcomes?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=284 analysed",
+      "60-day mortality: 17.3% vs 21.9% (HR 0.77, 95% CI 0.45–1.31)",
+      "Infection at 60 days: 29.7% vs 41.5% (SHR 0.62, p=0.02)",
+      "Multidrug-resistant colonisation: 31.9% vs 8.5% (p=0.004)"
+    ],
+    "takeaway": "In prednisolone-treated severe AH, prophylactic amoxicillin/clavulanate reduces infections but not mortality and increases multiresistant bacteria carriage — do not use routinely."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Severe alcohol-related hepatitis has high short-term mortality; prednisolone modestly improves short-term outcomes but increases infection risk; bacterial infections are common and strongly associated with mortality.\n\n**Gap.** Whether prophylactic antibiotics added to prednisolone can reduce mortality by preventing early infections.\n\n**Hypothesis.** Prophylactic amoxicillin/clavulanate would reduce 60-day all-cause mortality by preventing early infections in severe AH patients treated with prednisolone."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double-blind, placebo-controlled, investigator-initiated trial (25 centres in France and Belgium; enrolment June 2015 – May 2019).\n\n**Setting:** Inpatient hepatology services at 25 centres in France and Belgium.\n\n**Inclusion**\n- Age 18–75 years\n- Jaundice onset <3 months\n- Heavy alcohol consumption (>40 g/day women, >50 g/day men)\n- Transjugular liver biopsy confirming alcohol-related hepatitis\n- Maddrey discriminant function >32\n- MELD score ≥21\n\n**Exclusion**\n- Sepsis at randomisation\n- Untreated infection or antibiotic cessation <7 days\n- Type 1 hepatorenal syndrome before treatment\n- Severe renal insufficiency\n- Uncontrolled gastrointestinal bleeding\n- Contraindication to prednisolone or beta-lactams\n\n**Intervention:** Prednisolone 40 mg orally once daily for 30 days. Amoxicillin 1 g + clavulanate 125 mg oral suspension three times daily for 30 days (total amoxicillin 3 g + clavulanate 375 mg per day).\n\n**Comparison:** Prednisolone 40 mg orally once daily for 30 days. Matching placebo oral suspension three times daily for 30 days.\n\n**Blinding:** Double-blind (participants, clinicians, investigators, outcome assessors); indistinguishable placebo; central allocation.\n\n**Sample size & power:** Planned 292 (inflated from 280) to detect absolute 14% increase in 60-day survival (73% → 87%) with 80% power at two-sided α=0.05; after excluding 8 patients without consent, 284 analysed via ITT.\n\n**Primary outcome:** All-cause mortality at 60 days.\n\n**Secondary outcomes**\n- All-cause mortality at 90 and 180 days\n- Incidence of infection at 60 days, and at 0–30 and 31–60 days (post hoc)\n- Incidence of hepatorenal syndrome at 60 days\n- Response to corticosteroids at day 7 (Lille score <0.45)\n- MELD score at 60 days\n- Multidrug-resistant bacteria colonisation\n- Serious adverse events\n\n**Follow-up:** 180 days (scheduled assessments at days 7, 14, 21, 30, 45, 60, 90, 180)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 60-day mortality: 17.3% vs 21.9% (HR 0.77, 95% CI 0.45–1.31; P=0.33).\n- Infection at 60 days: 29.7% vs 41.5% (SHR 0.62, 95% CI 0.41–0.91; P=0.02), mainly during first 30 days (13.4% vs 28.9%).\n- No improvement in hepatorenal syndrome, corticosteroid response, or MELD score.\n- Multidrug-resistant colonisation higher in antibiotic group (31.9% vs 8.5%, P=0.004)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Infection treated before randomisation (hypothesis-generating) | not reported | not reported | HR | 0.40 | 0.13–1.16 | not significant | Numerically lower mortality with prophylaxis; wide CI, no formal interaction P value |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events: similar between groups (36.2% vs 39.9%, P=0.52).\n- Multidrug-resistant colonisation: significantly higher in antibiotic arm (31.9% vs 8.5%, P=0.004).\n- No other specific adverse events reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised computer-generated randomisation stratified by centre (block size 4); allocation concealed; double-blind with matching placebo ensures low selection bias.\n- **Blinding / performance bias:** Double-blind, indistinguishable placebo. Mortality objective; infection diagnosis clinically mediated but blinding reduces differential ascertainment and treatment.\n- **Attrition / ITT vs per-protocol:** 8 excluded (withdrawal of consent) leaving 284 in ITT analysis; 15 did not receive allocated intervention (5.3%); follow-up near complete; sensitivity analysis excluding major protocol deviations consistent with primary result.\n- **Protocol adherence / crossover:** Completion of 30-day study drug: 71.1% vs 60.6%; 30-day prednisolone completion: 66.9% vs 69.7%; clinician-assessed good adherence: 61.8% vs 63.3%. Non-allocated intervention received by 7 vs 6 patients. Incomplete adherence likely biases toward null.\n- **Baseline balance:** Groups comparable: median MELD 24.9 (IQR 22.9–27.7) vs 25.8 (23.0–28.4); mean Maddrey 69.0 (SD 23.9) vs 71.2 (24.7); median Glasgow score 8.0 (IQR 8.0–9.0) in both.\n- **Heterogeneity / centre effect:** Multicentre with stratified randomisation, but centre-level differences in infection screening, antimicrobial prescribing, and escalation thresholds may still exist.\n- **Timing and dose:** High-dose oral amoxicillin/clavulanate (3 g/375 mg daily) for 30 days starting after biopsy confirmation; recent antibiotic washout required, potentially excluding patients at highest early infectious risk.\n- **Statistical rigor:** Planned sample size achieved; primary analysis by ITT with time-to-event methods; secondary outcomes exploratory without multiplicity correction.\n\n**Verdict:** Internal validity moderate-to-strong due to rigorous randomisation, blinding, and near-complete follow-up; limited by incomplete adherence, some contamination, and exploratorily handled secondary endpoints."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Biopsy-confirmed severe AH with MELD ≥21 represents a high-risk subset; in real-world practice, biopsy is not always performed and MELD thresholds may vary.\n- **Applicability / setting:** Trial conducted in specialist hepatology centres in France/Belgium; antimicrobial resistance patterns, infection screening protocols, and ICU transfer thresholds may differ internationally. Excluded patients with sepsis or recent antibiotic use without washout, limiting applicability to critically ill patients with active infection.\n\n**Verdict:** Generalisability is moderate for prednisolone-treated, high-risk AH patients in specialist centres; limited for broader ICU populations and settings with different resistance ecology."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised, double-blind, placebo-controlled design with concealed allocation.\n- Clinically meaningful primary endpoint (60-day all-cause mortality) with 180-day follow-up.\n- Biologically and prognostically enriched high-risk population (MELD ≥21), ensuring high event rate and relevance.\n- Clear on-treatment separation in infection rates during days 0–30, strengthening mechanistic inference.\n\n**Limitations**\n- Assumed a large survival benefit (absolute 14%); observed mortality was lower than expected, reducing power to detect smaller but clinically relevant effects.\n- Incomplete adherence and some contamination (non-allocated intervention) could dilute true effects.\n- Infection outcomes clinically adjudicated despite blinding; potential centre-level variability in diagnosis.\n- Secondary outcomes exploratory without multiplicity correction; interpretation should prioritise effect sizes and consistency.\n- Higher multidrug-resistant colonisation in antibiotic group raises important antimicrobial stewardship concerns."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine prophylactic amoxicillin/clavulanate added to prednisolone in severe AH reduced early infections but did not improve survival, arguing against blanket prophylaxis as a mortality-modifying strategy."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Power and clinical plausibility:** The planned 14% absolute survival improvement was large; observed mortality was lower, reducing power to detect smaller benefits. A much larger trial would be needed to rule out a modest benefit.\n- **Infection reduction without survival benefit:** Despite a significant reduction in early infections, there was no improvement in survival, hepatorenal syndrome, corticosteroid response, or MELD. This challenges a simple causal model where preventing infection alone is sufficient to improve outcomes in severe AH.\n- **Antibiotic choice and duration:** The 30-day course of broad-spectrum amoxicillin/clavulanate selected for multidrug-resistant colonisation (31.9% vs 8.5%), raising stewardship concerns that may offset any infection reduction benefit.\n- **Hypothesis-generating subgroup:** Among patients with infection treated before randomisation, mortality was numerically lower in the antibiotic group (HR 0.40; 95% CI 0.13–1.16), but the CI is very wide and interaction not significant; this should not guide practice.\n- **Meta-analytical evidence:** A 2024 systematic review did not establish a clear survival benefit for prophylactic antibiotics in steroid-treated alcohol-associated hepatitis, despite reduced infection signals.\n- **Corticosteroid context:** Landmark corticosteroid trials show only modest short-term benefit in severe AH and infection is a competing risk; an infection-focused co-intervention may not alter the dominant trajectory of liver failure."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would shorter or more targeted antibiotic prophylaxis improve outcomes without increasing resistance?\n- Can biomarker-driven strategies identify a subgroup of severe AH patients in whom infection prevention translates into survival benefit?\n- Does the increased multidrug-resistant colonisation translate into long-term adverse clinical outcomes?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "omega",
+  "acronym": "OMEGA",
+  "title": "Enteral Omega-3 Fatty Acid, γ-Linolenic Acid, and Antioxidant Supplementation in Acute Lung Injury",
+  "year": 2011,
+  "citation": {
+    "text": "Rice TW, Wheeler AP, Thompson BT, deBoisblanc BP, Steingrub J, Rock P, et al; National Heart, Lung, and Blood Institute Acute Respiratory Distress Syndrome Network of Investigators. Enteral omega-3 fatty acid, γ-linolenic acid, and antioxidant supplementation in acute lung injury. JAMA. 2011;306(14):1574-1581",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2011.1435",
+    "registration": "NCT03452839",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Enteral Nutrition",
+    "tags": [
+      "omega-3 fatty acids",
+      "γ-linolenic acid",
+      "antioxidants",
+      "acute lung injury",
+      "ARDS",
+      "enteral nutrition",
+      "ventilator-free days",
+      "pharmaconutrition"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Nutrition"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Nutrition/EDEN-Omega"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled, factorial with EDEN feeding trial",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "factorial",
+      "stopped early",
+      "placebo-controlled"
+    ],
+    "n": 272,
+    "evidence_level": "High-quality RCT",
+    "setting": "44 ARDSNet hospitals in ICUs",
+    "follow_up": "To day 60 or hospital discharge; primary endpoint assessed to day 28. Complete follow-up on all 272 participants."
+  },
+  "pico": {
+    "population": "Mechanically ventilated adults with early ALI (within 48 hours of meeting criteria) receiving enteral nutrition",
+    "intervention": "Twice-daily enteral bolus (120 mL each, total 240 mL/day) containing EPA 6.84 g, DHA 3.40 g, GLA 5.92 g, plus antioxidants (vitamin C 1000 mg, vitamin E 440 IU, beta-carotene 4.8 mg, zinc 24.2 mg, selenium 85.2 µg, L-carnitine 180 mg, taurine 350 mg), delivered alongside standard non–omega-3 enteral feeding",
+    "comparison": "Twice-daily isocaloric/isovolaemic control bolus (474 kcal, 22 g fat, 51.8 g carbohydrate, 20 g protein, no EPA/DHA/GLA, lower micronutrient doses), identical in appearance and smell",
+    "outcome": "Ventilator-free days (VFDs) from day 1 to day 28"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Omega-3 / GLA supplement",
+      "detail": "Twice-daily enteral bolus (120 mL each, total 240 mL/day) containing EPA 6.84 g, DHA 3.40 g, GLA 5.92 g, plus antioxidants (vitamin C 1000 mg, vitamin E 440 IU, beta-carotene 4.8 mg, zinc 24.2 mg, selenium 85.2 µg, L-carnitine 180 mg, taurine 350 mg), delivered alongside standard non–omega-3 enteral feeding",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Isocaloric control",
+      "detail": "Twice-daily isocaloric/isovolaemic control bolus (474 kcal, 22 g fat, 51.8 g carbohydrate, 20 g protein, no EPA/DHA/GLA, lower micronutrient doses), identical in appearance and smell",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In early acute lung injury (ALI)/ARDS, twice-daily bolus enteral supplementation with omega-3 fatty acids, γ-linolenic acid (GLA), and antioxidants resulted in fewer ventilator-free days and a mortality signal favoring control, leading to early trial termination for futility.",
+    "bottom_line": "Do not routinely use this specific bolus omega-3/GLA/antioxidant supplement in early ALI/ARDS; it may cause harm (fewer VFDs, possible mortality increase).",
+    "applies_to": "Mechanically ventilated adults within 48 hours of ALI onset receiving enteral nutrition in well-resourced ICUs.",
+    "does_not_mean": [
+      "These findings do not necessarily apply to continuous enteral immunomodulatory formulas, parenteral omega-3 lipids, or different patient populations (e.g., late-phase ARDS)."
+    ],
+    "caveats": [
+      "Bolus delivery of high-fat supplements may increase diarrhoea and could reduce tolerance.",
+      "The macronutrient profile difference between the omega-3 and control boluses (protein, carbohydrate) is a major confound; separating the effect of omega-3s from overall nutrition is difficult.",
+      "Prior small trials using continuous formulas suggested benefit, highlighting that delivery strategy and comparator choice matter."
+    ],
+    "takeaway": "In early ALI/ARDS, twice-daily bolus omega-3/GLA/antioxidant supplementation worsened ventilator-free days and trended toward increased mortality; it should not be used routinely.",
+    "authors_conclusion": "Twice-daily bolus enteral omega-3 fatty acid, GLA, and antioxidant supplementation did not improve clinical outcomes in early ALI and was associated with fewer ventilator-free days, potentially indicating harm; routine use is not recommended."
+  },
+  "outcomes": [
+    {
+      "name": "Ventilator-free days (day 1–28) — primary",
+      "role": "primary",
+      "a": {
+        "text": "14.0 (SD 11.1)"
+      },
+      "b": {
+        "text": "17.2 (SD 10.2)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -3.2,
+        "ci": [
+          -5.8,
+          -0.7
+        ],
+        "p": "0.02",
+        "text": "Difference -3.2 -5.8 to -0.7"
+      },
+      "note": "Negative value indicates fewer VFDs with intervention. Trial stopped for futility.",
+      "plot": null
+    },
+    {
+      "name": "ICU-free days (day 1–28)",
+      "role": "secondary",
+      "a": {
+        "text": "14.0 (SD 10.5)"
+      },
+      "b": {
+        "text": "16.7 (SD 9.5)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.7,
+        "ci": [
+          -5.1,
+          -0.3
+        ],
+        "p": "0.04",
+        "text": "Difference -2.7 -5.1 to -0.3"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Days without nonpulmonary organ failure (day 1–28)",
+      "role": "secondary",
+      "a": {
+        "text": "12.3 (SD 11.1)"
+      },
+      "b": {
+        "text": "15.5 (SD 11.4)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -3.2,
+        "ci": [
+          -5.9,
+          -0.5
+        ],
+        "p": "0.02",
+        "text": "Difference -3.2 -5.9 to -0.5"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "60-day hospital mortality (unadjusted)",
+      "role": "secondary",
+      "a": {
+        "text": "26.6% (95% CI 19.3–33.8)"
+      },
+      "b": {
+        "text": "16.3% (95% CI 9.9–22.7)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 10.3,
+        "ci": [
+          0.7,
+          19.9
+        ],
+        "p": "0.054",
+        "text": "Difference 10.3% 0.7 to 19.9"
+      },
+      "note": "Early stopping limits precision; not adjusted for multiplicity.",
+      "adjusted": true,
+      "plot": null
+    },
+    {
+      "name": "60-day hospital mortality (adjusted for baseline covariates)",
+      "role": "secondary",
+      "a": {
+        "text": "25.1% (95% CI 9.2–41.0)"
+      },
+      "b": {
+        "text": "17.6% (95% CI 3.3–31.9)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 7.5,
+        "ci": [
+          -3.1,
+          18.1
+        ],
+        "p": "0.11",
+        "text": "Difference 7.5% -3.1 to 18.1"
+      },
+      "note": "Pre-specified adjusted model.",
+      "adjusted": true,
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "Despite strong internal validity, early termination and the macronutrient mismatch between intervention and control boluses reduce confidence that the observed harm is solely attributable to omega-3/GLA/antioxidants; the signal of worse outcomes nevertheless refutes benefit from this specific bolus strategy in early ALI.",
+    "internal_validity": "Moderate to strong: strong randomisation, blinding, objective outcomes, and complete follow-up support validity, but early termination, non-inert control macronutrient composition, and baseline imbalances reduce confidence in precise effect estimates.",
+    "external_validity": "Moderate: results are broadly applicable to early, mechanically ventilated ALI/ARDS patients receiving enteral nutrition in well-resourced ICUs, but may not fully generalise to different formulations, continuous delivery, or late-phase ARDS.",
+    "strengths": [
+      "Randomised, double-blind, multicentre design with concealed allocation and excellent follow-up.",
+      "Protocolised co-interventions (ventilation, haemodynamics/fluid, glucose targets) reduced confounding.",
+      "Demonstrated pharmacodynamic separation (plasma EPA increased ~8-fold), confirming exposure.",
+      "Novel bolus strategy allowed intention-to-treat assessment despite feeding interruptions."
+    ],
+    "limitations": [
+      "Stopped early for futility after 272/1000 participants, reducing precision and stability of estimates (especially mortality).",
+      "Intervention and control boluses were isocaloric but not macronutrient-matched; control provided more protein (20 g/day vs 3.8 g) and carbohydrate, complicating attribution to omega-3/GLA/antioxidants vs nutritional composition.",
+      "Bolus delivery of high-fat supplement may increase diarrhoea (29% vs 21%) and may not reflect continuous immunomodulatory formulas used in earlier trials.",
+      "P values were not adjusted for multiple comparisons or early stopping."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "EDEN (Trophic vs Full-Calorie Feeding in ALI)",
+        "relation": "Conducted in factorial design with OMEGA; tested the effect of initial trophic vs full-calorie enteral feeding. No interaction between feeding allocation and omega-3 supplementation on VFDs (interaction P=0.47), indicating the OMEGA findings were independent of feeding strategy."
+      }
+    ],
+    "unresolved": [
+      "Would continuous infusion of omega-3 fatty acids (vs bolus) produce different outcomes?",
+      "Is there a subgroup (e.g., more severe hypoxaemia, sepsis) that might benefit from such supplementation?",
+      "What contribution did the large protein and carbohydrate differences between groups make to the outcome?",
+      "Can the harm signal be replicated or refuted in a fully macronutrient-matched trial?",
+      "What is the role of omega-3 fatty acids in parenteral nutrition for ARDS?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "VFDs: 14.0 vs 17.2 days (difference −3.2, P=0.02)",
+      "60-day mortality (unadjusted): 26.6% vs 16.3% (P=0.054, early stop)",
+      "Diarrhoea: 29% vs 21% (P=0.001)"
+    ],
+    "takeaway": "In early ALI/ARDS, twice-daily bolus omega-3/GLA/antioxidant supplementation worsened ventilator-free days and trended toward increased mortality; it should not be used routinely."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** ALI/ARDS is characterized by neutrophilic lung inflammation, permeability oedema, and prothrombotic signalling. Omega-3 fatty acids (EPA/DHA) may shift eicosanoid mediators toward less inflammatory profiles; GLA and antioxidants have anti-inflammatory/antioxidant effects. Prior small RCTs of enteral formula enriched with these nutrients reported improved oxygenation and other outcomes, but were limited by small samples and as-treated analyses. Observational data suggested low n-3 levels in ALI.\n\n**Gap.** No large, blinded, intention-to-treat RCT had confirmed the efficacy and safety of such supplementation in ALI/ARDS.\n\n**Hypothesis.** Enteral bolus supplementation with EPA/DHA, GLA, and antioxidants would increase ventilator-free days to day 28 compared with an isocaloric control supplement."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, double-blind, placebo-controlled, multicentre trial within the NHLBI ARDS Network, conducted in factorial design with the EDEN feeding trial (trophic vs full-calorie); enrolled 2 Jan 2008 to 21 Feb 2009, stopped early at first interim analysis for futility after 272 participants.\n\n**Setting:** 44 ARDSNet hospitals in ICUs\n\n**Inclusion**\n- Within 48 hours of meeting ALI criteria\n- PaO2/FiO2 < 300 (altitude-adjusted if >1000 m)\n- Bilateral infiltrates consistent with pulmonary oedema\n- Positive-pressure ventilation via endotracheal tube\n- No clinical evidence of left-sided cardiac failure\n- Clinical intent to provide enteral nutrition\n\n**Exclusion**\n- Severe chronic lung disease (n=500 screened excluded for this reason)\n- Inability to obtain consent (n=417)\n- Likely fatal underlying disease (n=306)\n- Recent intracranial haemorrhage (n=250)\n- Severe liver disease (n=194)\n- Moribund (n=167)\n- Refractory shock (n=113)\n- Coagulopathy (n=108)\n- Time window exceeded (ALI >48 h or intubated >72 h; n=445)\n\n**Intervention:** Twice-daily enteral bolus of 120 mL (total 240 mL/day) providing EPA 6.84 g, DHA 3.40 g, GLA 5.92 g, vitamin C 1000 mg, vitamin E 440 IU, beta-carotene 4.8 mg, zinc 24.2 mg, selenium 85.2 µg, L-carnitine 180 mg, taurine 350 mg. Started within 6 h of randomisation, continued until the earliest of 21 days, 48 h of unassisted breathing, or extubation. Background non-omega-3 enteral feeding via a protocolised algorithm.\n\n**Comparison:** Twice-daily isocaloric/isovolaemic control bolus (240 mL/day: 474 kcal, fat 22 g, carbohydrate 51.8 g, protein 20 g, EPA/DHA/GLA 0 g, vitamin C 76 mg, vitamin E 12 IU, zinc 5.6 mg, selenium 18 µg, L-carnitine 38 mg, taurine 138 mg). Identical appearance, smell, and background feeding protocol.\n\n**Blinding:** Double-blind; participants, clinicians, investigators, outcome assessors masked. Randomisation by central web-based system stratified by hospital and baseline shock.\n\n**Sample size & power:** Planned 1000 patients; 90.7% power to detect 2.25-day increase in VFDs (assumed mean 14, SD 10.5) with two-sided alpha 0.05, beta 0.093, using group sequential design with asymmetric efficacy/futility boundaries. Stopped at first interim analysis for futility after 272 randomised (143 intervention, 129 control).\n\n**Primary outcome:** Ventilator-free days (VFDs) from day 1 to day 28\n\n**Secondary outcomes**\n- ICU-free days to day 28\n- Days without nonpulmonary organ failure (circulatory, coagulation, hepatic, renal) to day 28\n- 60-day hospital mortality (unadjusted and adjusted)\n- Plasma EPA levels (pharmacodynamic assessment in first 60 patients)\n\n**Follow-up:** To day 60 or hospital discharge; primary endpoint assessed to day 28. Complete follow-up on all 272 participants."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early for futility after 272 patients; primary analysis intent-to-treat.\n- Ventilator-free days significantly fewer with intervention: 14.0 vs 17.2 days (difference −3.2, 95% CI −5.8 to −0.7, P=0.02).\n- Mortality direction favored control: 60-day unadjusted mortality 26.6% vs 16.3% (difference 10.3%, 95% CI 0.7 to 19.9, P=0.054).\n- Diarrhoea more frequent with intervention: 29% vs 21% (P=0.001).\n- Pharmacodynamic separation confirmed: plasma EPA rose from ~0.5% to ~3.5% in the intervention group by day 3, unchanged in control."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| EDEN feeding allocation (trophic vs full-calorie) | Not reported separately | Not reported separately | Interaction P |  |  | 0.47 | No evidence of interaction with feeding strategy on primary outcome. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Diarrhoea during ventilation: 29% (intervention) vs 21% (control), P=0.001.\n- No other specific adverse events reported; trial stopped early."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central web-based randomisation with stratification by hospital and baseline shock; concealed allocation.\n- **Blinding / performance bias:** Double-blind; intervention and control boluses identical in appearance and smell. Outcomes largely objective (VFDs, ICU-free days, mortality).\n- **Attrition / ITT vs per-protocol:** Complete follow-up to day 60/hospital discharge for all 272 participants; only 1/143 intervention patients received no n-3 doses. ITT analysis.\n- **Protocol adherence / crossover:** Mean receipt of 85% of planned bolus doses in both groups; background ventilation and fluid protocols standardised; bolus given even when continuous feeds interrupted.\n- **Baseline balance:** Groups broadly similar (APACHE III, aetiology), but small imbalances: minute ventilation 11.4 vs 10.6 L/min (P=0.04); trend toward higher pre-study fluid intake 5085 vs 4387 mL (P=0.09) – may have favoured control.\n\n**Verdict:** Moderate to strong: strong randomisation, blinding, objective outcomes, and complete follow-up support validity, but early termination, non-inert control macronutrient composition, and baseline imbalances reduce confidence in precise effect estimates."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical early ALI/ARDS population from 44 hospitals; common aetiologies: pneumonia (52%), sepsis (23%). Excluded many with severe chronic lung disease, delayed presentation, or severe comorbidities – may not represent frailer or late-presenting patients.\n- **Applicability / setting:** Findings apply to twice-daily bolus supplementation dissociated from background feeds in protocolised, well-resourced ICUs. Extrapolation to continuous immunomodulatory enteral formulas or parenteral lipid emulsions is uncertain.\n\n**Verdict:** Moderate: results are broadly applicable to early, mechanically ventilated ALI/ARDS patients receiving enteral nutrition in well-resourced ICUs, but may not fully generalise to different formulations, continuous delivery, or late-phase ARDS."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised, double-blind, multicentre design with concealed allocation and excellent follow-up.\n- Protocolised co-interventions (ventilation, haemodynamics/fluid, glucose targets) reduced confounding.\n- Demonstrated pharmacodynamic separation (plasma EPA increased ~8-fold), confirming exposure.\n- Novel bolus strategy allowed intention-to-treat assessment despite feeding interruptions.\n\n**Limitations**\n- Stopped early for futility after 272/1000 participants, reducing precision and stability of estimates (especially mortality).\n- Intervention and control boluses were isocaloric but not macronutrient-matched; control provided more protein (20 g/day vs 3.8 g) and carbohydrate, complicating attribution to omega-3/GLA/antioxidants vs nutritional composition.\n- Bolus delivery of high-fat supplement may increase diarrhoea (29% vs 21%) and may not reflect continuous immunomodulatory formulas used in earlier trials.\n- P values were not adjusted for multiple comparisons or early stopping."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Twice-daily bolus enteral omega-3 fatty acid, GLA, and antioxidant supplementation did not improve clinical outcomes in early ALI and was associated with fewer ventilator-free days, potentially indicating harm; routine use is not recommended."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Early termination for futility:** Stopping at 27% of planned enrolment reduces precision; the nominally significant morbidity endpoints and mortality trend must be interpreted with caution given multiple endpoints and early stopping (editorial emphasised this).\n- **Discordance with earlier trials:** Earlier small RCTs of continuous immunomodulatory enteral formulas reported improved oxygenation and outcomes. Discrepancies may stem from bolus vs continuous delivery, dissociated feeding design, macronutrient differences, and patient selection.\n- **Macronutrient confound:** The control bolus provided ~16 g/day more protein and substantially more carbohydrate; these differences could independently affect outcomes, making it unclear whether harm is due to omega-3s or to relative protein/energy delivery.\n- **Heterogeneity of meta-analyses:** Subsequent systematic reviews and meta-analyses have reported mixed findings; some suggest improved oxygenation or shorter ventilation with omega-3 formulas, but mortality effects are inconsistent and influenced by trial selection and small-study effects.\n- **Guideline synthesis:** Guidelines cite OMEGA as a key negative multicentre trial and do not recommend routine enteral omega-3/GLA/antioxidant-enriched formulas or supplements in ARDS outside trials."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would continuous infusion of omega-3 fatty acids (vs bolus) produce different outcomes?\n- Is there a subgroup (e.g., more severe hypoxaemia, sepsis) that might benefit from such supplementation?\n- What contribution did the large protein and carbohydrate differences between groups make to the outcome?\n- Can the harm signal be replicated or refuted in a fully macronutrient-matched trial?\n- What is the role of omega-3 fatty acids in parenteral nutrition for ARDS?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

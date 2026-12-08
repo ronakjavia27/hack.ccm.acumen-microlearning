@@ -1,0 +1,586 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "tip-ex",
+  "acronym": "TiP-Ex",
+  "title": "PSV vs T-Piece SBT in High-Risk ICU Patients",
+  "year": 2022,
+  "citation": {
+    "text": "Thille AW, Gacouin A, Coudroy R, et al. Spontaneous-Breathing Trials with Pressure-Support Ventilation or a T-Piece. N Engl J Med. 2022;387:1843-54.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2209041",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Weaning & Liberation from Ventilation",
+    "tags": [
+      "spontaneous breathing trial",
+      "SBT",
+      "pressure-support ventilation",
+      "T-piece",
+      "weaning",
+      "extubation",
+      "high-risk",
+      "NIV"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/TiP-Ex"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, parallel-group, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 969,
+    "evidence_level": "High-quality RCT",
+    "setting": "31 adult ICUs in France.",
+    "follow_up": "28 days for the primary outcome; 90 days for mortality and longer-term outcomes."
+  },
+  "pico": {
+    "population": "Adult ICU patients at high risk of extubation failure (age >65 years and/or chronic cardiac/respiratory disease), invasively ventilated for >24 hours and ready for an initial SBT.",
+    "intervention": "1-hour SBT with pressure-support ventilation (PSV 8 cmH2O, PEEP 0 cmH2O).",
+    "comparison": "1-hour SBT with a T-piece (oxygen flow 4–6 L/min).",
+    "outcome": "Ventilator-free days at day 28."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Pressure-support SBT",
+      "detail": "1-hour SBT with pressure-support ventilation (PSV 8 cmH2O, PEEP 0 cmH2O).",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "T-piece SBT",
+      "detail": "1-hour SBT with a T-piece (oxygen flow 4–6 L/min).",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In high-risk ICU patients, a PSV-based SBT strategy did not increase ventilator-free days at day 28 compared with a T-piece strategy, despite improving initial SBT success and reducing prolonged weaning.",
+    "bottom_line": "This trial does not mandate a change in practice but supports flexibility in SBT modality choice. PSV SBTs are a reasonable alternative to T-piece SBTs in high-risk patients, as they improve process metrics without worsening patient-centred outcomes.",
+    "applies_to": "High-risk adult ICU patients (age >65 and/or chronic cardiac/respiratory disease) in settings with protocolised liberation pathways and ready access to post-extubation respiratory support (NIV/HFNC).",
+    "does_not_mean": [
+      "PSV SBTs are superior to T-piece SBTs for improving ventilator-free days or survival. The choice of SBT modality should not override adherence to a structured weaning and extubation protocol."
+    ],
+    "caveats": [
+      "The PSV settings used (8 cmH2O, PEEP 0) may not be directly transferable to units using different 'low-level' PSV settings.",
+      "The high rate of prophylactic post-extubation NIV (78.3%) in this trial is a key contextual factor; results may differ in settings where this is not standard practice.",
+      "The signal for hypercapnic coma in the PSV arm warrants awareness, though it is not a confirmed causal harm."
+    ],
+    "takeaway": "In high-risk ICU patients, a PSV SBT improves weaning process metrics but does not increase ventilator-free days or reduce reintubation compared to a T-piece SBT, supporting flexibility in SBT modality choice within a protocolised liberation pathway.",
+    "authors_conclusion": "In high-risk patients, a PSV-based SBT strategy improved the probability of passing the initial SBT and reduced prolonged weaning, but did not translate into more ventilator-free days or lower reintubation; either strategy can be defended as clinically acceptable when embedded in a protocolised liberation pathway."
+  },
+  "outcomes": [
+    {
+      "name": "Ventilator-free days at day 28",
+      "role": "primary",
+      "a": {
+        "text": "27 (24 to 27)"
+      },
+      "b": {
+        "text": "27 (23 to 27)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.0,
+        "ci": [
+          -0.5,
+          1.0
+        ],
+        "p": "0.31",
+        "text": "Median difference 0 -0.5 to 1"
+      },
+      "note": "Median (IQR); death counted as 0 days",
+      "plot": null
+    },
+    {
+      "name": "Days alive without invasive or non-invasive ventilation at day 28",
+      "role": "secondary",
+      "a": {
+        "text": "25 (21 to 26)"
+      },
+      "b": {
+        "text": "25 (20 to 26)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.0,
+        "ci": [
+          0.0,
+          1.0
+        ],
+        "p": "Not reported",
+        "text": "Median difference 0 0 to 1"
+      },
+      "note": "Secondary outcome; median (IQR)",
+      "plot": null
+    },
+    {
+      "name": "Successful initial SBT",
+      "role": "secondary",
+      "a": {
+        "events": 383,
+        "total": 484,
+        "text": "383/484 (79.1%)",
+        "pct": 79.1
+      },
+      "b": {
+        "events": 348,
+        "total": 485,
+        "text": "348/485 (71.7%)",
+        "pct": 71.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 7.4,
+        "ci": [
+          2.0,
+          12.8
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 7.4 pp 2.0 to 12.8"
+      },
+      "note": "Initial 1-hour SBT success",
+      "plot": {
+        "measure": "RR",
+        "value": 1.103,
+        "ci": [
+          1.026,
+          1.185
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Median time to extubation after successful initial SBT",
+      "role": "secondary",
+      "a": {
+        "text": "2.8 h (2.0 to 4.2)"
+      },
+      "b": {
+        "text": "2.7 h (2.0 to 3.7)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.1,
+        "ci": [
+          -0.1,
+          0.3
+        ],
+        "p": "Not reported",
+        "text": "Median difference 0.1 h -0.1 to 0.3"
+      },
+      "note": "Among those with successful initial SBT",
+      "plot": null
+    },
+    {
+      "name": "Simple weaning (extubation <24 h after initial SBT)",
+      "role": "secondary",
+      "a": {
+        "events": 376,
+        "total": 484,
+        "text": "376/484 (77.7%)",
+        "pct": 77.7
+      },
+      "b": {
+        "events": 350,
+        "total": 485,
+        "text": "350/485 (72.2%)",
+        "pct": 72.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 5.5,
+        "ci": [
+          0.01,
+          10.9
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 5.5 pp 0.01 to 10.9"
+      },
+      "note": "Weaning classification",
+      "plot": {
+        "measure": "RR",
+        "value": 1.077,
+        "ci": [
+          1.001,
+          1.158
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Prolonged weaning (>7 days after initial SBT)",
+      "role": "secondary",
+      "a": {
+        "events": 11,
+        "total": 484,
+        "text": "11/484 (2.3%)",
+        "pct": 2.3
+      },
+      "b": {
+        "events": 27,
+        "total": 485,
+        "text": "27/485 (5.6%)",
+        "pct": 5.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -3.3,
+        "ci": [
+          -5.9,
+          -0.8
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference -3.3 pp -5.9 to -0.8"
+      },
+      "note": "Weaning classification",
+      "plot": {
+        "measure": "RR",
+        "value": 0.408,
+        "ci": [
+          0.205,
+          0.814
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Extubation ≤7 days after initial SBT",
+      "role": "secondary",
+      "a": {
+        "events": 473,
+        "total": 484,
+        "text": "473/484 (97.7%)",
+        "pct": 97.7
+      },
+      "b": {
+        "events": 458,
+        "total": 485,
+        "text": "458/485 (94.4%)",
+        "pct": 94.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.3,
+        "ci": [
+          0.8,
+          5.9
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 3.3 pp 0.8 to 5.9"
+      },
+      "note": "Any extubation attempt in ICU",
+      "plot": {
+        "measure": "RR",
+        "value": 1.035,
+        "ci": [
+          1.009,
+          1.062
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Extubation after one SBT without reintubation within 72 h",
+      "role": "secondary",
+      "a": {
+        "events": 318,
+        "total": 484,
+        "text": "318/484 (65.7%)",
+        "pct": 65.7
+      },
+      "b": {
+        "events": 302,
+        "total": 485,
+        "text": "302/485 (62.3%)",
+        "pct": 62.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.4,
+        "ci": [
+          -2.6,
+          9.4
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 3.4 pp -2.6 to 9.4"
+      },
+      "note": "Durable extubation surrogate",
+      "plot": {
+        "measure": "RR",
+        "value": 1.055,
+        "ci": [
+          0.96,
+          1.16
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Respiratory failure ≤7 days after extubation",
+      "role": "secondary",
+      "a": {
+        "events": 92,
+        "total": 481,
+        "text": "92/481 (19.1%)",
+        "pct": 19.1
+      },
+      "b": {
+        "events": 75,
+        "total": 477,
+        "text": "75/477 (15.7%)",
+        "pct": 15.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.4,
+        "ci": [
+          -1.4,
+          8.2
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 3.4 pp -1.4 to 8.2"
+      },
+      "note": "Denominator = patients with ≥1 extubation attempt",
+      "plot": {
+        "measure": "RR",
+        "value": 1.216,
+        "ci": [
+          0.922,
+          1.605
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Reintubation ≤7 days after extubation",
+      "role": "secondary",
+      "a": {
+        "events": 72,
+        "total": 481,
+        "text": "72/481 (14.9%)",
+        "pct": 15.0
+      },
+      "b": {
+        "events": 65,
+        "total": 477,
+        "text": "65/477 (13.6%)",
+        "pct": 13.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 1.3,
+        "ci": [
+          -3.1,
+          5.8
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference 1.3 pp -3.1 to 5.8"
+      },
+      "note": "Key safety/efficacy endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 1.098,
+        "ci": [
+          0.805,
+          1.498
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Reintubation in ICU (any time)",
+      "role": "secondary",
+      "a": {
+        "events": 78,
+        "total": 484,
+        "text": "78/484 (16.1%)",
+        "pct": 16.1
+      },
+      "b": {
+        "events": 71,
+        "total": 485,
+        "text": "71/485 (14.6%)",
+        "pct": 14.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.52",
+        "text": ""
+      },
+      "note": "Table of adverse events and causes",
+      "plot": {
+        "measure": "RR",
+        "value": 1.101,
+        "ci": [
+          0.819,
+          1.48
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death by day 90",
+      "role": "secondary",
+      "a": {
+        "events": 80,
+        "total": 484,
+        "text": "80/484 (16.5%)",
+        "pct": 16.5
+      },
+      "b": {
+        "events": 91,
+        "total": 485,
+        "text": "91/485 (18.7%)",
+        "pct": 18.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.2,
+        "ci": [
+          -7.0,
+          2.6
+        ],
+        "p": "Not reported",
+        "text": "Absolute difference -2.2 pp -7.0 to 2.6"
+      },
+      "note": "All-cause mortality",
+      "plot": {
+        "measure": "RR",
+        "value": 0.881,
+        "ci": [
+          0.671,
+          1.157
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-conducted pragmatic trial with moderate to strong internal validity, limited primarily by its open-label design and a primary endpoint that suffered from a ceiling effect, which may have obscured clinically meaningful differences in weaning processes.",
+    "internal_validity": "Overall, internal validity appears moderate to strong: randomisation and allocation concealment were robust and crossovers were rare, with clear separation in initial SBT success; the main limitations arise from the open-label nature of the intervention, post-randomisation eligibility exclusions, and reliance on a bounded composite primary endpoint sensitive to distributional ceiling effects.",
+    "external_validity": "Generalisability is moderate: findings are highly relevant to adult ICUs caring for older patients with cardiorespiratory comorbidity, particularly where prophylactic NIV/HFNC is commonly used, but may not fully extend to resource-limited settings, neurocritical care populations, or ICUs using substantially different SBT settings/durations.",
+    "strengths": [
+      "Pragmatic multicentre RCT in a clinically important, high-risk extubation population.",
+      "Clear operationalisation of SBT strategies (fixed 1-hour duration; PSV 8/PEEP 0 vs T-piece), producing measurable intervention separation.",
+      "High retention into the primary analysis (969/983 randomised) and low crossover.",
+      "Use of ventilator-free days at day 28 provides a patient-centred composite balancing earlier extubation against potential harm from reintubation and death."
+    ],
+    "limitations": [
+      "Open-label design with clinician-determined extubation and reintubation decisions, potentially introducing performance bias.",
+      "Post-randomisation eligibility exclusions create a modified intention-to-treat analysis set.",
+      "Primary outcome distribution was heavily bounded (median 27/28 days in both arms), reducing sensitivity to detect operationally important but small differences in liberation timing.",
+      "High prevalence of post-extubation prophylactic respiratory support may have reduced event rates and interacted with the SBT strategy, limiting transportability to ICUs with different extubation support practices.",
+      "Secondary outcomes were not adjusted for multiplicity; many p values were not reported, limiting inferential certainty for secondary signals such as hypercapnic coma as a reintubation reason."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Prior large RCT comparing PSV vs T-piece SBTs in a mixed-risk ICU population",
+        "relation": "Found higher rates of successful extubation with PSV without a clear increase in reintubation, supporting PSV as a reasonable approach in many settings; TiP-Ex suggests that in high-risk patients, the process benefits of PSV do not necessarily translate into improved ventilator-free days."
+      }
+    ],
+    "unresolved": [
+      "What is the optimal primary endpoint for future weaning trials to avoid ceiling effects?",
+      "Does the SBT strategy interact with the type and intensity of post-extubation respiratory support?",
+      "Is the signal for hypercapnic coma with PSV SBTs a true effect, and if so, what is the mechanism?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=969",
+      "Primary outcome (VFDs at day 28): 27 vs 27 (median difference 0; P=0.31)",
+      "Initial SBT success: 79.1% (PSV) vs 71.7% (T-piece)",
+      "Reintubation ≤7 days: 14.9% vs 13.6%"
+    ],
+    "takeaway": "In high-risk ICU patients, a PSV SBT improves weaning process metrics but does not increase ventilator-free days or reduce reintubation compared to a T-piece SBT, supporting flexibility in SBT modality choice within a protocolised liberation pathway."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** SBTs are a core readiness test before extubation, but the tested conditions vary (T-piece, low-level PSV, CPAP). T-piece SBTs remove ventilator assistance but retain ETT load; PSV SBTs add inspiratory assistance, potentially reducing work of breathing.\n\n**Gap.** Prior studies suggested PSV may increase SBT success and accelerate extubation, but concerns persisted that an easier test could permit premature extubation and increase reintubation, especially in high-risk patients.\n\n**Hypothesis.** In high-risk mechanically ventilated adults deemed ready for extubation assessment, a PSV-based SBT strategy (vs a T-piece SBT strategy) would increase ventilator-free days at day 28, without worsening clinically important harms such as reintubation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, investigator-initiated, pragmatic, parallel-group, randomised controlled superiority trial; open-label with central web-based randomisation stratified by centre (block size 4).\n\n**Setting:** 31 adult ICUs in France.\n\n**Inclusion**\n- Intubated and invasively ventilated for >24 hours.\n- High-risk: Age >65 years and/or chronic cardiac disease and/or chronic respiratory disease.\n- Readiness for initial SBT: Respiratory rate ≤35 breaths/min; SpO2 ≥90% with FIO2 ≤40% and PEEP ≤8 cmH2O (or PaO2/FIO2 ≥150 with PEEP ≤8); adequate cough; awake (RASS -2 to +1); no continuous sedation; no vasopressors or minimal doses.\n\n**Exclusion**\n- Do-not-reintubate decision at time of initial SBT.\n- Traumatic brain injury.\n- Pre-existing neuromuscular disease.\n- Already performed an initial SBT since intubation.\n- Other protocol exclusions (e.g., legal protections/consent constraints).\n\n**Intervention:** PSV SBT strategy: 1-hour SBT on the ventilator with PSV 8 cmH2O and PEEP 0 cmH2O (target FIO2 ≤0.40). After SBT success, extubation recommended as soon as possible after ~1 hour rest. If SBT failure, return to ventilatory support; repeat SBT daily until success.\n\n**Comparison:** T-piece SBT strategy: 1-hour SBT with a T-piece, using oxygen flow 4–6 L/min (target FIO2 ≤0.40). Same extubation encouragement and repeat-testing approach as intervention.\n\n**Blinding:** Unblinded (clinicians and patients). Extubation timing and post-extubation supports were clinician-driven.\n\n**Sample size & power:** 900 patients required to detect an absolute increase of 2 ventilator-free days at day 28 (two-sided alpha 0.05; 80% power); planned sample size increased to 1000 to allow for exclusions.\n\n**Primary outcome:** Ventilator-free days at day 28 (death counted as 0 days).\n\n**Secondary outcomes**\n- Days alive without invasive or non-invasive ventilation at day 28\n- Successful initial SBT\n- Median time to extubation after successful initial SBT\n- Simple weaning (extubation <24 h after initial SBT)\n- Prolonged weaning (>7 days after initial SBT)\n- Extubation ≤7 days after initial SBT\n- Extubation after one SBT without reintubation within 72 h\n- Respiratory failure ≤7 days after extubation\n- Reintubation ≤7 days after extubation\n- Reintubation in ICU (any time)\n- Death by day 90\n\n**Follow-up:** 28 days for the primary outcome; 90 days for mortality and longer-term outcomes."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- PSV SBTs increased initial SBT success (79.1% vs 71.7%) and reduced prolonged weaning (>7 days: 2.3% vs 5.6%).\n- No difference in the primary outcome of ventilator-free days at day 28 (median 27 vs 27; median difference 0; 95% CI -0.5 to 1; P=0.31).\n- Reintubation ≤7 days was similar (14.9% vs 13.6%), and 90-day mortality was similar (16.5% vs 18.7%).\n- Hypercapnic coma as a reintubation indication occurred only in the PSV arm (7/78 vs 0/71; P=0.01), a signal warranting cautious interpretation."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Hypercapnic coma as a reason for reintubation in ICU: 7/78 (9.0%) in PSV arm vs 0/71 (0%) in T-piece arm (P=0.01). Multiple reasons per patient; denominator = reintubated in ICU."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central, web-based randomisation stratified by centre with concealed allocation (block size 4). Post-randomisation eligibility validation by a blinded committee; 969/983 (98.6%) retained for the primary analysis.\n- **Blinding / performance bias:** Open-label intervention; clinicians knew assignment and determined timing of extubation and adjunctive supports. Primary outcome and reintubation are largely objective, but decisions can be susceptible to expectation.\n- **Attrition / ITT vs per-protocol:** 14/983 randomised patients were excluded after randomisation (6 PSV; 8 T-piece), including deaths before SBT, withdrawals, self-extubation, transfer before initial SBT, and missing data. This is a modified intention-to-treat population and could introduce bias.\n- **Protocol adherence / crossover:** Crossovers were uncommon: 6/484 (1.2%) in the PSV arm received at least one T-piece SBT; 10/485 (2.1%) in the T-piece arm received at least one PSV SBT. Mean SBT settings achieved separation consistent with the protocol.\n- **Baseline balance:** Groups were broadly balanced in illness severity and comorbidity burden (e.g., age 69±9 vs 68±9; SAPS II 53±17 vs 53±18; chronic cardiac disease 46.9% vs 48.2%; chronic respiratory disease 24.8% vs 27.0%). A substantial minority had COVID-19 (23.3% vs 24.5%).\n\n**Verdict:** Overall, internal validity appears moderate to strong: randomisation and allocation concealment were robust and crossovers were rare, with clear separation in initial SBT success; the main limitations arise from the open-label nature of the intervention, post-randomisation eligibility exclusions, and reliance on a bounded composite primary endpoint sensitive to distributional ceiling effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled a broadly defined 'high-risk' cohort (age >65 and/or chronic cardiorespiratory disease) with a median of 6 days of ventilation before initial SBT. Exclusions and non-enrolment were substantial: of 1,476 eligible, 381 were not randomised due to staff unavailability/logistics and 112 declined participation.\n- **Applicability / setting:** 31 French ICUs during the COVID-19 era; high use of prophylactic NIV/HFNC after extubation (78.3% overall among extubated patients). PSV 8 cmH2O with PEEP 0 and 1-hour duration may not match local norms. Exclusion of traumatic brain injury and neuromuscular disease limits direct extrapolation to neurocritical care.\n\n**Verdict:** Generalisability is moderate: findings are highly relevant to adult ICUs caring for older patients with cardiorespiratory comorbidity, particularly where prophylactic NIV/HFNC is commonly used, but may not fully extend to resource-limited settings, neurocritical care populations, or ICUs using substantially different SBT settings/durations."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre RCT in a clinically important, high-risk extubation population.\n- Clear operationalisation of SBT strategies (fixed 1-hour duration; PSV 8/PEEP 0 vs T-piece), producing measurable intervention separation.\n- High retention into the primary analysis (969/983 randomised) and low crossover.\n- Use of ventilator-free days at day 28 provides a patient-centred composite balancing earlier extubation against potential harm from reintubation and death.\n\n**Limitations**\n- Open-label design with clinician-determined extubation and reintubation decisions, potentially introducing performance bias.\n- Post-randomisation eligibility exclusions create a modified intention-to-treat analysis set.\n- Primary outcome distribution was heavily bounded (median 27/28 days in both arms), reducing sensitivity to detect operationally important but small differences in liberation timing.\n- High prevalence of post-extubation prophylactic respiratory support may have reduced event rates and interacted with the SBT strategy, limiting transportability to ICUs with different extubation support practices.\n- Secondary outcomes were not adjusted for multiplicity; many p values were not reported, limiting inferential certainty for secondary signals such as hypercapnic coma as a reintubation reason."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In high-risk patients, a PSV-based SBT strategy improved the probability of passing the initial SBT and reduced prolonged weaning, but did not translate into more ventilator-free days or lower reintubation; either strategy can be defended as clinically acceptable when embedded in a protocolised liberation pathway."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Ceiling effects and endpoint sensitivity:** The median ventilator-free days at day 28 was 27 (IQR near the upper bound) in both arms, raising concerns that a bounded composite outcome may have limited sensitivity to detect differences in extubation timing; this issue was explicitly highlighted in post-publication correspondence.\n- **Event rates, co-interventions, and generalisability:** The accompanying editorial emphasised that the reintubation signal and other outcomes should be interpreted in the context of modern, protocolised care (including frequent prophylactic NIV/HFNC), which can reduce extubation failure rates and potentially attenuate the effect of the SBT strategy.\n- **Protocol assumptions vs realised distribution:** The published trial protocol anticipated an absolute increase of 2 ventilator-free days at day 28 and powered the study accordingly; the observed distribution concentrated near the maximum suggests that future weaning trials may require alternative primary outcomes (e.g., time-to-successful extubation) or different analytic strategies for bounded composites."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal primary endpoint for future weaning trials to avoid ceiling effects?\n- Does the SBT strategy interact with the type and intensity of post-extubation respiratory support?\n- Is the signal for hypercapnic coma with PSV SBTs a true effect, and if so, what is the mechanism?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

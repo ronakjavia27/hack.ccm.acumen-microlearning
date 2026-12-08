@@ -1,0 +1,208 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "coiitss",
+  "acronym": "COIITSS",
+  "title": "Corticosteroid treatment and intensive insulin therapy for septic shock (COIITSS)",
+  "year": 2010,
+  "citation": {
+    "text": "",
+    "journal": "JAMA",
+    "first_author": "Djillali Annane, M.D., Ph.D.",
+    "doi": "10.1001/jama.2010.2",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Sepsis & Septic Shock",
+    "system": "Sepsis",
+    "subtopic": "",
+    "tags": [
+      "Sepsis",
+      "Septic Shock",
+      "Corticosteroids",
+      "Hydrocortisone",
+      "Intensive Insulin Therapy"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sedation, Analgesia & Delirium",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "coiitss",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [],
+    "n": 509,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "Adults with septic shock and multiorgan failure receiving hydrocortisone",
+    "intervention": "Intensive insulin therapy (2×2 factorial with oral fludrocortisone)",
+    "comparison": "Conventional insulin therapy",
+    "outcome": "In-hospital mortality"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Intensive insulin",
+      "detail": "Intensive insulin therapy (2×2 factorial with oral fludrocortisone)",
+      "n": 255
+    },
+    {
+      "id": "b",
+      "label": "Conventional insulin",
+      "detail": "Conventional insulin therapy",
+      "n": 254
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In hydrocortisone-treated septic shock, intensive insulin did not reduce in-hospital mortality and caused more severe hypoglycaemia; adding fludrocortisone did not help either.",
+    "bottom_line": "Avoid intensive insulin targets in septic shock; fludrocortisone added to hydrocortisone gave no significant benefit here.",
+    "applies_to": "Adults with septic shock and multiorgan dysfunction receiving hydrocortisone.",
+    "does_not_mean": [
+      "It does not test hydrocortisone against placebo: every patient received hydrocortisone."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+  },
+  "outcomes": [
+    {
+      "name": "In-hospital mortality (intensive vs conventional insulin)",
+      "role": "primary",
+      "a": {
+        "text": "117/255 (45.9%)",
+        "events": 117,
+        "total": 255,
+        "pct": 45.9
+      },
+      "b": {
+        "text": "109/254 (42.9%)",
+        "events": 109,
+        "total": 254,
+        "pct": 42.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.07,
+        "ci": [
+          0.88,
+          1.3
+        ],
+        "p": "0.50",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.069,
+        "ci": [
+          0.88,
+          1.299
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital mortality (fludrocortisone vs none)",
+      "role": "secondary",
+      "a": {
+        "text": "105/245 (42.9%)",
+        "events": 105,
+        "total": 245,
+        "pct": 42.9
+      },
+      "b": {
+        "text": "121/264 (45.8%)",
+        "events": 121,
+        "total": 264,
+        "pct": 45.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.94,
+        "ci": [
+          0.77,
+          1.14
+        ],
+        "p": "0.50",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.935,
+        "ci": [
+          0.769,
+          1.137
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe hypoglycaemia episodes per patient",
+      "role": "safety",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.003",
+        "text": "Mean difference 0.15 (0.02–0.28) more with intensive insulin"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "summary",
+      "heading": "Summary (verified against PubMed)",
+      "md": "- **Design:** 2×2 factorial multicentre RCT in 509 adults with septic shock, all given hydrocortisone; randomised to intensive vs conventional insulin and to oral fludrocortisone vs none.\n- **Insulin:** in-hospital mortality 45.9% vs 42.9% (RR 1.07, 0.88–1.30; p=0.50); more severe hypoglycaemia with intensive insulin.\n- **Fludrocortisone:** 42.9% vs 45.8% (RR 0.94, 0.77–1.14; p=0.50).\n- **Source:** COIITSS Study Investigators, JAMA 2010 (PubMed 20103758)."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "20103758",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+  }
+}

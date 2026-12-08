@@ -1,0 +1,339 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "wenzel",
+  "acronym": "Wenzel",
+  "title": "Vasopressin vs Epinephrine in Out-of-Hospital Cardiopulmonary Resuscitation",
+  "year": 2004,
+  "citation": {
+    "text": "Wenzel V, Krismer AC, Arntz HR, Sitter H, Stadlbauer KH, Lindner KH, for the European Resuscitation Council Vasopressor During Cardiopulmonary Resuscitation Study Group. A comparison of vasopressin and epinephrine for out-of-hospital cardiopulmonary resuscitation. N Engl J Med. 2004;350:105-13.",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa025431",
+    "registration": "N/A",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Hemodynamic Monitoring",
+    "tags": [
+      "vasopressin",
+      "epinephrine",
+      "cardiopulmonary resuscitation",
+      "out-of-hospital cardiac arrest",
+      "asystole",
+      "advanced life support"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/Wenzel"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, randomized controlled prehospital trial",
+    "features": [
+      "multicentre",
+      "double-blind"
+    ],
+    "n": 1186,
+    "evidence_level": "High-quality RCT",
+    "setting": "44 advanced life-support units (physician-staffed mobile ICUs) in Austria, Germany, and Switzerland.",
+    "follow_up": "To hospital admission and hospital discharge."
+  },
+  "pico": {
+    "population": "Adults with non-traumatic out-of-hospital cardiopulmonary arrest requiring intravenous vasopressors.",
+    "intervention": "Vasopressin 40 IU IV initial dose, repeated once after 3 minutes if no ROSC (max 80 IU), followed by optional epinephrine if needed.",
+    "comparison": "Epinephrine 1 mg IV initial dose, repeated once after 3 minutes if no ROSC (max 2 mg), followed by optional epinephrine if needed.",
+    "outcome": "Primary: survival to hospital admission. Secondary: ROSC, survival to hospital discharge, neurological CPC score at discharge."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Vasopressin",
+      "detail": "Vasopressin 40 IU IV initial dose, repeated once after 3 minutes if no ROSC (max 80 IU), followed by optional epinephrine if needed.",
+      "n": 589
+    },
+    {
+      "id": "b",
+      "label": "Epinephrine",
+      "detail": "Epinephrine 1 mg IV initial dose, repeated once after 3 minutes if no ROSC (max 2 mg), followed by optional epinephrine if needed.",
+      "n": 597
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In out-of-hospital cardiac arrest, initial vasopressin did not improve overall survival to hospital discharge compared to epinephrine.",
+    "bottom_line": "Vasopressin should not replace epinephrine as routine first-line therapy in unselected out-of-hospital cardiac arrest.",
+    "applies_to": "Adult patients with non-traumatic out-of-hospital cardiac arrest receiving advanced life support.",
+    "does_not_mean": [
+      "Does not imply vasopressin is completely inactive in resuscitation; it may play a role in combination protocols (e.g. IHCA VSE regimens), but mono-replacement in OHCA shows no overall discharge benefit."
+    ],
+    "caveats": [
+      "Asystole subgroup benefits were hypothesis-generating from a trial stopped early",
+      "International resuscitation guidelines do not endorse vasopressin mono-substitution"
+    ],
+    "takeaway": "Vasopressin does not improve overall survival to hospital discharge compared to epinephrine in out-of-hospital cardiac arrest.",
+    "authors_conclusion": "Vasopressin is superior to epinephrine in patients with asystole, but vasopressin and epinephrine are similarly effective in the treatment of out-of-hospital cardiac arrest overall."
+  },
+  "outcomes": [
+    {
+      "name": "ROSC with study drugs (overall)",
+      "role": "secondary",
+      "a": {
+        "events": 145,
+        "total": 589,
+        "text": "145/589 (24.6%)",
+        "pct": 24.6
+      },
+      "b": {
+        "events": 167,
+        "total": 597,
+        "text": "167/597 (28.0%)",
+        "pct": 28.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.2,
+        "ci": [
+          0.9,
+          1.5
+        ],
+        "p": "0.19",
+        "text": "OR 1.2 0.9–1.5"
+      },
+      "note": "Trial convention: OR < 1 indicates advantage for vasopressin.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.88,
+        "ci": [
+          0.727,
+          1.065
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital admission (overall primary)",
+      "role": "primary",
+      "a": {
+        "events": 214,
+        "total": 589,
+        "text": "214/589 (36.3%)",
+        "pct": 36.3
+      },
+      "b": {
+        "events": 186,
+        "total": 597,
+        "text": "186/597 (31.2%)",
+        "pct": 31.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.8,
+        "ci": [
+          0.6,
+          1.0
+        ],
+        "p": "0.06",
+        "text": "OR 0.8 0.6–1.0"
+      },
+      "note": "Borderline statistical significance; did not meet 0.05 threshold.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.166,
+        "ci": [
+          0.994,
+          1.369
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital discharge (overall)",
+      "role": "secondary",
+      "a": {
+        "events": 57,
+        "total": 578,
+        "text": "57/578 (9.9%)",
+        "pct": 9.9
+      },
+      "b": {
+        "events": 58,
+        "total": 588,
+        "text": "58/588 (9.9%)",
+        "pct": 9.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.0,
+        "ci": [
+          0.7,
+          1.5
+        ],
+        "p": "0.99",
+        "text": "OR 1.0 0.7–1.5"
+      },
+      "note": "11 (vasopressin) and 9 (epinephrine) lost to follow-up before discharge.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.707,
+          1.415
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Good CPC at discharge among survivors (overall)",
+      "role": "secondary",
+      "a": {
+        "events": 15,
+        "total": 46,
+        "text": "15/46 (32.6%)",
+        "pct": 32.6
+      },
+      "b": {
+        "events": 16,
+        "total": 46,
+        "text": "16/46 (34.8%)",
+        "pct": 34.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.35",
+        "text": "N/A N/A N/A"
+      },
+      "note": "CPC missing for 11 vasopressin and 12 epinephrine survivors.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.938,
+        "ci": [
+          0.528,
+          1.664
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A large, blinded prehospital trial demonstrating that initial vasopressin mono-replacement does not improve discharge survival over epinephrine in OHCA, though secondary subgroup findings are limited by early stopping and rescue drug crossover.",
+    "internal_validity": "Moderate internal validity: randomisation and blinding were strong, but early termination for funding, post-randomisation rescue epinephrine exposure diluting group separation, and unadjusted subgroup testing limit conclusions.",
+    "external_validity": "Moderate external validity, most applicable to adult non-traumatic OHCA managed by physician-led prehospital ALS teams with rapid IV access.",
+    "strengths": [
+      "Large multicenter double-blind prehospital RCT in high-acuity emergency resuscitation",
+      "Pragmatic integration into standard prehospital ALS operational workflows across 44 units",
+      "Objective primary and secondary endpoints with pre-specified rhythm subgroup reporting"
+    ],
+    "limitations": [
+      "Early stopping due to funding loss reduced statistical power for discharge survival and CPC outcomes",
+      "Primary endpoint of hospital admission is non-patient-centered and influenced by transport/termination practice",
+      "Dilution of treatment contrast because most vasopressin patients subsequently received rescue epinephrine",
+      "Post-randomisation subgrouping ('additional epinephrine' cohort) introduces selection bias",
+      "Incomplete CPC neurological data among survivors"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Mentzelopoulos VSE",
+        "relation": "Tested combination vasopressin + epinephrine + methylprednisolone in in-hospital cardiac arrest (IHCA), showing improved ROSC and discharge survival, contrasting with vasopressin mono-replacement in OHCA."
+      }
+    ],
+    "unresolved": [
+      "Does initial vasopressin offer true benefit in refractory asystolic arrest if given very early?",
+      "Is combination vasopressin plus epinephrine superior to epinephrine alone in prehospital OHCA?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "N=1186 analysed (planned 1500, stopped early for funding)",
+      "Hospital admission: 36.3% vs 31.2% (P=0.06)",
+      "Hospital discharge survival identical: 9.9% vs 9.9% (P=0.99)",
+      "Asystole discharge survival: 4.7% vs 1.5% (P=0.04)"
+    ],
+    "takeaway": "Vasopressin does not improve overall survival to hospital discharge compared to epinephrine in out-of-hospital cardiac arrest."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Epinephrine was the standard vasopressor in advanced life support for cardiac arrest based on alpha-adrenergic vasopressor physiology, but lacked firm evidence for improving neurologically intact survival. Vasopressin acts via non-adrenergic V1 receptors, retains vasoconstrictive properties in severe acidemia/hypoxia, and has a longer half-life than epinephrine.\n\n**Gap.** Uncertainty remained whether replacing epinephrine with vasopressin as a first-line agent or rescue drug would improve patient-centered outcomes like hospital discharge survival and neurological recovery, and whether effects varied by presenting rhythm.\n\n**Hypothesis.** In adult out-of-hospital cardiac arrest, vasopressin (40 IU, repeated once) compared with epinephrine (1 mg, repeated once) improves hospital admission and discharge survival, with potential rhythm-dependent treatment effects."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, investigator-initiated, double-blind, controlled prehospital trial.\n\n**Setting:** 44 advanced life-support units (physician-staffed mobile ICUs) in Austria, Germany, and Switzerland.\n\n**Inclusion**\n- Adults (≥18 years) with out-of-hospital cardiopulmonary arrest due to ventricular fibrillation (VF), pulseless electrical activity (PEA), or asystole requiring CPR and IV vasopressors.\n- VF patients were randomised only after three unsuccessful defibrillation shocks.\n\n**Exclusion**\n- Age <18 years\n- Pregnancy\n- Trauma\n- Primary intracerebral haemorrhage\n- Contraindication to vasopressors\n- Hypothermia\n- Terminal illness\n- Do-not-resuscitate order\n- Arrest due to haemorrhagic shock\n- Participation in another study\n\n**Intervention:** Vasopressin 40 IU IV initial injection. If no ROSC after 3 minutes, a second 40 IU vasopressin injection was administered (max 80 IU study drug). If ROSC did not occur after two study injections, additional epinephrine was permitted per standard local algorithm. All injections were followed by a 20 mL saline flush.\n\n**Comparison:** Epinephrine 1 mg IV initial injection. If no ROSC after 3 minutes, a second 1 mg epinephrine injection was administered (max 2 mg study drug). If ROSC did not occur after two study injections, additional epinephrine was permitted per standard local algorithm. All injections were followed by a 20 mL saline flush.\n\n**Blinding:** Double-blind (study drugs prepared in coded, indistinguishable packs centrally).\n\n**Sample size & power:** Planned N=1500 (571 per group needed for 80% power at alpha 0.05 to detect a 25% relative improvement in hospital admission, plus a 30% safety margin). Trial was stopped early due to funding loss after 1219 were randomised and 1186 analysed.\n\n**Primary outcome:** Survival to hospital admission.\n\n**Secondary outcomes**\n- ROSC with study drug\n- Survival to hospital discharge\n- Cerebral Performance Category (CPC) among survivors at hospital discharge\n\n**Follow-up:** To hospital admission and hospital discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early due to funding loss (1219 randomised, 1186 analysed).\n- Primary endpoint of survival to hospital admission showed a non-significant trend favoring vasopressin (36.3% vs 31.2%, P=0.06).\n- Overall survival to hospital discharge was identical in both groups (9.9% vs 9.9%, P=0.99).\n- Pre-specified subgroup analysis of asystole showed higher admission (29.0% vs 20.3%, P=0.02) and discharge survival (4.7% vs 1.5%, P=0.04) with vasopressin."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | p value |\n|---|---|---|---|---|---|---|---|\n| Asystole - Survival to hospital admission | 76/262 (29.0%) | 54/266 (20.3%) | OR | 0.6 | 0.4–0.9 | N/A | 0.02 |\n| Asystole - Survival to hospital discharge | 12/257 (4.7%) | 4/262 (1.5%) | OR | 0.3 | 0.1–1.0 | N/A | 0.04 |\n| No ROSC with study drug + received additional epinephrine - Admission | 96/373 (25.7%) | 59/359 (16.4%) | OR | 0.6 | 0.4–0.8 | N/A | 0.002 |\n| No ROSC with study drug + received additional epinephrine - Discharge | 23/369 (6.2%) | 6/355 (1.7%) | OR | 0.3 | 0.1–0.6 | N/A | 0.002 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Adverse events specific to study drugs were not separately detailed beyond standard resuscitation endpoints; early trial termination was due to funding loss rather than safety concerns."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Coded drug boxes prepared centrally and distributed to 44 units; stratified by centre.\n- **Blinding / performance bias:** Double-blind with indistinguishable packs. Objective primary/secondary survival endpoints minimized bias; CPC scoring was more subjective with missing data.\n- **Attrition / ITT vs per-protocol:** 1219 randomised, 1186 analysed (33 excluded due to missing drug codes). Loss to discharge follow-up: 1.9% (11/589) vs 1.5% (9/597). Missing CPC data in 11 vs 12 survivors.\n- **Protocol adherence / crossover:** Delivery timing was similar (time to 1st injection 9.6±4.1 vs 10.2±4.3 min; 2nd injection 13.3±5.6 vs 13.9±5.8 min). Key co-interventions similar (intubation 84.7% vs 86.1%; fibrinolysis 7.1% vs 7.0%; sodium bicarbonate 86.4% vs 85.9%). High post-study drug epinephrine use reduced group separation (total epinephrine dose 7.3±5.2 vs 7.2±5.1 mg; time to standard epinephrine protocol 17.5±6.3 vs 17.6±5.5 min).\n- **Baseline balance:** Groups well-balanced: age 66.9±15.7 vs 66.0±16.0 years; witnessed arrest 75.4% vs 74.2%; bystander CPR 45.2% vs 45.1%. Rhythms: VF 37.9% vs 41.7%; PEA 17.7% vs 13.7%; asystole 44.5% vs 44.6%.\n\n**Verdict:** Moderate internal validity: randomisation and blinding were strong, but early termination for funding, post-randomisation rescue epinephrine exposure diluting group separation, and unadjusted subgroup testing limit conclusions."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Non-traumatic adult OHCA patients studied. Screening yield was low (5967 assessed, 4748 excluded) due to strict field exclusion criteria (trauma, haemorrhagic shock, terminal illness, DNR).\n- **Applicability / setting:** Conducted in physician-staffed prehospital EMS units in Austria, Germany, and Switzerland. May not directly apply to paramedic-only EMS systems, delayed vasopressor protocols, or different termination-of-resuscitation rules.\n\n**Verdict:** Moderate external validity, most applicable to adult non-traumatic OHCA managed by physician-led prehospital ALS teams with rapid IV access."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large multicenter double-blind prehospital RCT in high-acuity emergency resuscitation\n- Pragmatic integration into standard prehospital ALS operational workflows across 44 units\n- Objective primary and secondary endpoints with pre-specified rhythm subgroup reporting\n\n**Limitations**\n- Early stopping due to funding loss reduced statistical power for discharge survival and CPC outcomes\n- Primary endpoint of hospital admission is non-patient-centered and influenced by transport/termination practice\n- Dilution of treatment contrast because most vasopressin patients subsequently received rescue epinephrine\n- Post-randomisation subgrouping ('additional epinephrine' cohort) introduces selection bias\n- Incomplete CPC neurological data among survivors"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Vasopressin is superior to epinephrine in patients with asystole, but vasopressin and epinephrine are similarly effective in the treatment of out-of-hospital cardiac arrest overall."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Short-term vs long-term endpoints:** Hospital admission favored vasopressin numerically (36.3% vs 31.2%, P=0.06), but discharge survival was identical (9.9% vs 9.9%), highlighting the disconnect between ROSC/admission and patient-centered discharge survival.\n- **Asystole subgroup interpretation:** The asystole signal (discharge survival 4.7% vs 1.5%, P=0.04) was unadjusted for multiplicity and involved small absolute event counts (12 vs 4 patients), making it hypothesis-generating.\n- **Post-randomisation subset bias:** The benefit seen in patients failing initial study drug who received rescue epinephrine represents a post-randomisation subset prone to selection bias rather than a clean trial of combination therapy.\n- **Guideline consensus:** Subsequent evidence syntheses and major guidelines (AHA/ERC) did not adopt vasopressin as a routine substitute for epinephrine in cardiac arrest."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does initial vasopressin offer true benefit in refractory asystolic arrest if given very early?\n- Is combination vasopressin plus epinephrine superior to epinephrine alone in prehospital OHCA?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

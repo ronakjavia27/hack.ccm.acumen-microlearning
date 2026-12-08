@@ -1,0 +1,197 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "improve",
+  "acronym": "Early PN (Doig 2013)",
+  "title": "Early Enteral Nutrition in Critically Ill Patients With Known Preexisting Malnutrition: A Randomized Controlled Trial",
+  "year": 2013,
+  "citation": {
+    "text": "Doig GS, Simpson F, Sweetman EA, et al. Early parenteral nutrition in critically ill patients with short-term relative contraindications to early enteral nutrition: a randomized controlled trial. JAMA. 2013;309(20):2130-2138. DOI: 10.1001/jama.2013.5124",
+    "journal": "The Journal of the American Medical Association (JAMA)",
+    "first_author": "Gordon S. Doig, Ph.D.",
+    "doi": "10.1001/jama.2013.5124",
+    "registration": "",
+    "funding": "Australian National Health and Medical Research Council."
+  },
+  "taxonomy": {
+    "area": "Nutrition & Metabolic",
+    "system": "Nutrition",
+    "subtopic": "Venous Thromboembolism (VTE)",
+    "tags": [
+      "Critical Care",
+      "Nutrition",
+      "Parenteral Nutrition",
+      "Enteral Nutrition",
+      "Malnutrition"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Trauma, Hemorrhage, Coagulopathy & VTE",
+        "Venous Thromboembolism (VTE)"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "improve",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre"
+    ],
+    "n": 1300,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "critically ill adult patients with a short-term contraindication to early enteral nutrition",
+    "intervention": "a strategy of early parenteral nutrition (PN)",
+    "comparison": "standard care (delayed enteral nutrition)",
+    "outcome": "60-day all- cause mortality"
+  },
+  "pico_question": "In critically ill adult patients with a short-term contraindication to early enteral nutrition (Population), does a strategy of early parenteral nutrition (PN) (Intervention) compared to standard care (delayed enteral nutrition) (Comparison) reduce 60-day all- cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early parenteral nutrition",
+      "detail": "a strategy of early parenteral nutrition (PN)",
+      "n": 686
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "standard care (delayed enteral nutrition)",
+      "n": 686
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In critically ill patients with relative contraindications to early enteral nutrition, initiating early parenteral nutrition was not associated with a lower 28-day mortality rate than a strategy of delayed enteral nutrition.",
+    "bottom_line": "This was an important \"negative\" trial that provided strong evidence against the routine use of early \"bridging\" parenteral nutrition in a general ICU population. It supported a more patient approach to initiating nutrition in patients with contraindications to EN. - Specific Recommendations:",
+    "applies_to": "For the broad population of adult ICU patients who have a temporary contraindication to early enteral nutrition.",
+    "does_not_mean": [
+      "This trial does NOT mean that parenteral nutrition is never indicated. It only argues against its routine, early use in patients who are expected to start enteral feeding within a few days."
+    ],
+    "caveats": [
+      "The findings of this trial support a more conservative approach to initiating parenteral nutrition in the ICU."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "The authors concluded that among critically ill adults with a relative contraindication to early enteral nutrition, the administration of early parenteral nutrition was not associated with a lower 60-day mortality rate than standard care."
+  },
+  "outcomes": [
+    {
+      "name": "Day-60 mortality",
+      "role": "primary",
+      "a": {
+        "text": "21.5%"
+      },
+      "b": {
+        "text": "22.8%"
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.26,
+        "ci": [
+          -6.6,
+          4.1
+        ],
+        "p": "0.60",
+        "text": "Risk difference −1.26% (−6.6 to 4.1)"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** The large, multicenter, randomized, controlled design provided high-quality evidence on an important clinical question.",
+      "**Generalizability:** The pragmatic design and inclusion of 31 diverse ICUs make the findings highly generalizable to real-world practice.",
+      "**Statistical Power:** The study was large and adequately powered to confidently rule out a modest but clinically important mortality difference.",
+      "**Patient-Centered Outcomes:** The primary outcome of 60-day mortality is a robust and patient-centered endpoint."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias.",
+      "**External Validity (Generalizability):** The study population was generally well-nourished at baseline and specifically excluded patients with severe malnutrition. The findings may not be applicable to this high-risk group.",
+      "**Other:** The duration of PN in the intervention group was relatively short (median of 2 days), as many patients quickly became eligible for enteral nutrition."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** While early enteral nutrition (EN) is the preferred method of feeding in the ICU, many critically ill patients have contraindications (e.g., postoperative ileus, shock) that delay its initiation. This often leads to significant caloric deficits in the first week of illness.\n- **Knowledge Gap:** It was a major clinical question whether these patients would benefit from \"bridging\" this nutritional gap with early parenteral nutrition (PN). The potential benefits of providing calories had to be weighed against the known risks of PN, such as infection and metabolic complications.\n- **Proposed Hypothesis:** The authors hypothesized that a strategy of early PN would be superior to standard care (waiting for EN to be feasible) in reducing 60-day mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 31 intensive care units (ICUs) in Australia and New Zealand.\n- **Trial Period:** Enrollment ran from November 2006 to June 2011.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) admitted to the ICU who had a relative contraindication to early enteral nutrition and were expected to remain in the ICU for at least 3 days.\n  - **Exclusion Criteria:** Included patients with an absolute contraindication to PN or those who were severely malnourished at baseline.\n- **Intervention:** Patients received early parenteral nutrition, initiated within 24 hours of ICU admission, to meet 100% of their estimated caloric needs.\n- **Control:** Patients received standard care, which consisted of intravenous 5% dextrose and waiting until enteral nutrition was deemed feasible by the clinical team.\n- **Management Common to Both Groups:** In both groups, enteral nutrition was initiated as soon as it was considered safe by the treating clinicians.\n- **Power and Sample Size:** The authors calculated that a sample size of 1300 patients would provide 80% power to detect a 6.5% absolute risk reduction in 60-day mortality. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality at 60 days.\n  - **Secondary Outcomes:** Included 90-day mortality, infection rates, and duration of organ support."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of death between the two groups.\n- **Key Statistic(s) Reported:** The key statistics were the absolute mortality rates and the associated P-value.\n- Interpretation of Key Statistic(s):\n  - **P-value:** The p-value of 0.68 for the primary outcome is much higher than the 0.05 threshold, indicating that the result was not statistically significant and very likely due to chance (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- **Clinical Impact Measures:** As the trial was neutral, ARR and NNT are not applicable.\n- **Subgroup Analyses:** No significant differences were found in any of the pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** The large, multicenter, randomized, controlled design provided high-quality evidence on an important clinical question.\n- **Generalizability:** The pragmatic design and inclusion of 31 diverse ICUs make the findings highly generalizable to real-world practice.\n- **Statistical Power:** The study was large and adequately powered to confidently rule out a modest but clinically important mortality difference.\n- **Patient-Centered Outcomes:** The primary outcome of 60-day mortality is a robust and patient-centered endpoint."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded, which introduces a risk of performance bias.\n- **External Validity (Generalizability):** The study population was generally well-nourished at baseline and specifically excluded patients with severe malnutrition. The findings may not be applicable to this high-risk group.\n- **Other:** The duration of PN in the intervention group was relatively short (median of 2 days), as many patients quickly became eligible for enteral nutrition."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- The authors concluded that among critically ill adults with a relative contraindication to early enteral nutrition, the administration of early parenteral nutrition was not associated with a lower 60-day mortality rate than standard care."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was an important \"negative\" trial that provided strong evidence against the routine use of early \"bridging\" parenteral nutrition in a general ICU population. It supported a more patient approach to initiating nutrition in patients with contraindications to EN.\n- Specific Recommendations:\n  - **Patient Selection:** For the broad population of adult ICU patients who have a temporary contraindication to early enteral nutrition.\n  - **Actionable Intervention:** The results do not support the routine initiation of early parenteral nutrition in this population. A strategy of providing standard intravenous fluids and waiting for enteral nutrition to become feasible is a safe and acceptable approach.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that parenteral nutrition is never indicated. It only argues against its routine, early use in patients who are expected to start enteral feeding within a few days.\n- **Implementation Caveats:** The findings of this trial support a more conservative approach to initiating parenteral nutrition in the ICU."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The IMPROVE trial (2013) added to the body of evidence from other major nutrition trials like EPaNIC (2011) and EDEN (2012), which also supported a more conservative, \"permissive underfeeding\" approach in the first week of critical illness.\n- **Influence on Subsequent Research:** The consistent neutral-to-harmful findings of these large trials have been highly influential in shaping modern ICU nutrition guidelines, which now strongly recommend against the routine use of early parenteral nutrition in patients who are not severely malnourished."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The optimal nutritional strategy for patients with pre-existing severe malnutrition, or for those in whom enteral nutrition is contraindicated for a prolonged period (>7 days), remains an area of investigation.\n- **Future Directions:** Future research is focused on identifying which specific subgroups of patients might benefit from earlier or more aggressive nutritional support, and on the optimal protein dose in critical illness."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a very common and practical clinical dilemma in the ICU.\n- **Methods:** The large, multicenter, randomized controlled trial design was appropriate and robust. The main methodological weakness is the open-label design.\n- **Results:** The study reported a clear neutral finding for its primary outcome and all major secondary outcomes.\n- **Conclusions and Applicability:** The authors' conclusion is a direct and fair reflection of the data. The high external validity of this pragmatic trial means its findings are broadly applicable. This is another classic example of a high-quality \"negative\" trial that was practice-changing by providing strong evidence that a more aggressive and expensive intervention is not superior to a simpler, more conservative approach."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "23689848",
+    "note": "Numbers in the outcome table were checked against the PubMed abstract; the narrative sections come from the ESBICM summary."
+  }
+}

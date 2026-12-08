@@ -1,0 +1,455 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "box-oxygenation",
+  "acronym": "Oxygen Targets in Comatose Survivors of Cardiac Arrest (BOX - Oxygenation)",
+  "title": "Oxygen Targets in Comatose Survivors of Cardiac Arrest (BOX - Oxygenation)",
+  "year": 2022,
+  "citation": {
+    "text": "Schmidt H, Kjaergaard J, Hassager C, et al. Oxygen Targets in Comatose Survivors of Cardiac Arrest. N Engl J Med. 2022;387(16):1467-1476.",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2208686",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "General ICU",
+    "system": "Multisystem",
+    "subtopic": "Critical Illness Recovery",
+    "tags": [
+      "oxygen targets",
+      "cardiac arrest",
+      "post-resuscitation care",
+      "normoxemia",
+      "blood gas monitoring"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/BOX_-_Oxygenation"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, 2×2 factorial, open-label oxygenation, double-blind blood-pressure target",
+    "features": [
+      "multicentre",
+      "open-label",
+      "double-blind",
+      "pragmatic",
+      "factorial"
+    ],
+    "n": 802,
+    "evidence_level": "High-quality RCT",
+    "setting": "Specialised cardiac arrest ICUs in two Danish tertiary centres.",
+    "follow_up": "90 days for clinical and neurological outcomes; 48 hours for NSE; ABG monitoring up to 48 hours (and longer if arterial line present, max 120 hours)."
+  },
+  "pico": {
+    "population": "Comatose adult survivors of out-of-hospital cardiac arrest of presumed cardiac cause, intubated and ventilated, screened within 240 min of ROSC, managed in two Danish specialised cardiac arrest ICUs.",
+    "intervention": "Restrictive oxygen target PaO2 9–10 kPa (initial FiO2 0.30, titrated by arterial blood gases at prespecified intervals up to 120 hours).",
+    "comparison": "Liberal oxygen target PaO2 13–14 kPa (initial FiO2 0.60, titrated by ABGs similarly).",
+    "outcome": "Primary composite: death within 90 days or discharge from hospital with Cerebral Performance Category 3 or 4."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Restrictive oxygen",
+      "detail": "Restrictive oxygen target PaO2 9–10 kPa (initial FiO2 0.30, titrated by arterial blood gases at prespecified intervals up to 120 hours).",
+      "n": 394
+    },
+    {
+      "id": "b",
+      "label": "Liberal oxygen",
+      "detail": "Liberal oxygen target PaO2 13–14 kPa (initial FiO2 0.60, titrated by ABGs similarly).",
+      "n": 395
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In comatose OHCA survivors, targeting PaO2 9–10 kPa vs 13–14 kPa did not reduce the composite of death or severe disability at 90 days (aHR 0.95; 95% CI 0.75–1.21).",
+    "bottom_line": "Fine-tuning PaO2 within normoxaemic ranges does not alter 90-day survival or neurological outcome after out-of-hospital cardiac arrest and supports avoidance of extremes rather than a specific narrow target.",
+    "applies_to": "Comatose adult survivors of cardiac arrest of presumed cardiac cause, with high rates of witnessed arrest and shockable rhythm, managed in ICUs with ABG-guided oxygen titration.",
+    "does_not_mean": [
+      "Does not indicate that allowing extreme hyperoxia is safe (trial did not test that), nor does it rule out a small potentially clinically meaningful effect that a larger or more physiologically separated trial might detect."
+    ],
+    "caveats": [
+      "The observed increase in bleeding events with the restrictive strategy should be considered, though may be a chance finding owing to multiple comparisons.",
+      "Results may not apply to patients with severe acute respiratory failure driving oxygenation needs.",
+      "Practice environments with different approaches to prognostication and withdrawal of life-sustaining therapy may yield different distributions of the discharge CPC component."
+    ],
+    "takeaway": "In post-cardiac arrest care, targeting a PaO2 of 9–10 kPa does not improve 90-day survival or neurological outcome compared with 13–14 kPa, but may increase bleeding; avoid extremes, not narrow targets.",
+    "authors_conclusion": "Among ventilated, comatose OHCA survivors managed in specialised ICUs, targeting PaO2 9–10 kPa did not improve survival or neurological recovery compared with targeting 13–14 kPa."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite (death within 90 days or discharge CPC 3–4)",
+      "role": "primary",
+      "a": {
+        "events": 126,
+        "total": 394,
+        "text": "126/394 (32.0%)",
+        "pct": 32.0
+      },
+      "b": {
+        "events": 134,
+        "total": 395,
+        "text": "134/395 (33.9%)",
+        "pct": 33.9
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.95,
+        "ci": [
+          0.75,
+          1.21
+        ],
+        "p": "0.69",
+        "text": "aHR 0.95 0.75–1.21"
+      },
+      "note": "Time-to-event analysis; absolute difference –1.9% (95% CI –8.4 to 4.6)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.943,
+        "ci": [
+          0.772,
+          1.15
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death within 90 days",
+      "role": "secondary",
+      "a": {
+        "events": 113,
+        "total": 394,
+        "text": "113/394 (28.7%)",
+        "pct": 28.7
+      },
+      "b": {
+        "events": 123,
+        "total": 395,
+        "text": "123/395 (31.1%)",
+        "pct": 31.1
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.93,
+        "ci": [
+          0.72,
+          1.19
+        ],
+        "p": "Not reported",
+        "text": "aHR 0.93 0.72–1.19"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.921,
+        "ci": [
+          0.744,
+          1.141
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Acute kidney injury requiring RRT",
+      "role": "secondary",
+      "a": {
+        "events": 35,
+        "total": 394,
+        "text": "35/394 (8.9%)",
+        "pct": 8.9
+      },
+      "b": {
+        "events": 48,
+        "total": 395,
+        "text": "48/395 (12.2%)",
+        "pct": 12.2
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.72,
+        "ci": [
+          0.49,
+          1.05
+        ],
+        "p": "Not reported",
+        "text": "aHR 0.72 0.49–1.05"
+      },
+      "note": "Also reported as adverse event",
+      "plot": {
+        "measure": "RR",
+        "value": 0.731,
+        "ci": [
+          0.484,
+          1.104
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any bleeding",
+      "role": "safety",
+      "a": {
+        "events": 64,
+        "total": 394,
+        "text": "64/394 (16.2%)",
+        "pct": 16.2
+      },
+      "b": {
+        "events": 41,
+        "total": 395,
+        "text": "41/395 (10.4%)",
+        "pct": 10.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.56,
+        "ci": [
+          1.07,
+          2.26
+        ],
+        "p": "0.02",
+        "text": "RR 1.56 1.07–2.26"
+      },
+      "note": "Multiplicity considerations apply",
+      "plot": {
+        "measure": "RR",
+        "value": 1.565,
+        "ci": [
+          1.085,
+          2.257
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Uncontrolled bleeding",
+      "role": "safety",
+      "a": {
+        "events": 23,
+        "total": 394,
+        "text": "23/394 (5.8%)",
+        "pct": 5.8
+      },
+      "b": {
+        "events": 11,
+        "total": 395,
+        "text": "11/395 (2.8%)",
+        "pct": 2.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.1,
+        "ci": [
+          1.05,
+          4.22
+        ],
+        "p": "0.04",
+        "text": "RR 2.10 1.05–4.22"
+      },
+      "note": "Ascertainment potentially influenced by open-label care",
+      "plot": {
+        "measure": "RR",
+        "value": 2.096,
+        "ci": [
+          1.036,
+          4.242
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Arrhythmia",
+      "role": "safety",
+      "a": {
+        "events": 182,
+        "total": 394,
+        "text": "182/394 (46.2%)",
+        "pct": 46.2
+      },
+      "b": {
+        "events": 194,
+        "total": 395,
+        "text": "194/395 (49.1%)",
+        "pct": 49.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.94,
+        "ci": [
+          0.8,
+          1.11
+        ],
+        "p": "0.47",
+        "text": "RR 0.94 0.80–1.11"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.941,
+        "ci": [
+          0.812,
+          1.089
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Infection",
+      "role": "safety",
+      "a": {
+        "events": 133,
+        "total": 394,
+        "text": "133/394 (33.8%)",
+        "pct": 33.8
+      },
+      "b": {
+        "events": 127,
+        "total": 395,
+        "text": "127/395 (32.2%)",
+        "pct": 32.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.05,
+        "ci": [
+          0.86,
+          1.28
+        ],
+        "p": "0.65",
+        "text": "RR 1.05 0.86–1.28"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.05,
+        "ci": [
+          0.86,
+          1.281
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "BOX Oxygenation is a high-quality, multicentre RCT demonstrating no benefit of restrictive (9–10 kPa) over liberal (13–14 kPa) normoxaemia on the composite of death or severe disability. Internal validity is moderate-to-strong, limited by open-label treatment and a composite endpoint incorporating discharge CPC, while external validity is moderate, primarily applying to witnessed cardiac arrest of cardiac cause in high-resource ICUs. The unexpected bleeding signal with restrictive targeting warrants cautious interpretation.",
+    "internal_validity": "Internal validity is moderate-to-strong for estimating the effect of two normoxaemic PaO2 targets, limited primarily by open-label oxygenation and the discharge-based CPC component in the primary composite.",
+    "external_validity": "Generalisability is moderate to similar tertiary-centre, ventilated OHCA populations; limited for non-cardiac arrest phenotypes and settings without routine ABG-guided oxygen titration.",
+    "strengths": [
+      "Randomised, pragmatic evaluation embedded in a factorial platform trial.",
+      "Early randomisation (median ~2.4 h post-arrest) targeting the reperfusion injury window.",
+      "High follow-up completeness with clinically meaningful neurological and cognitive endpoints at 90 days.",
+      "Demonstrated separation in oxygenation-related physiological measures over the early ICU course."
+    ],
+    "limitations": [
+      "Open-label oxygenation increases risk of differential co-interventions and ascertainment bias for bleeding events.",
+      "Two centres in one country; practice patterns and patient mix may not reflect all care systems.",
+      "Both targets were within normoxaemia; the trial did not test avoidance of extreme hyperoxia.",
+      "Composite primary endpoint includes discharge CPC, susceptible to local discharge and rehabilitation practices.",
+      "Cognitive testing (MoCA) available only in a subset of survivors, introducing potential informative missingness."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "BOX Blood-Pressure Target",
+        "relation": "Co-randomised factorial trial within the BOX platform, comparing a low-normal MAP target (63 mmHg) vs high-normal MAP target (77 mmHg)."
+      }
+    ],
+    "unresolved": [
+      "Would a strategy that completely avoids early extreme hyperoxia (PaO2 >15–20 kPa) improve outcomes compared with a strict normoxaemic target?",
+      "What is the optimal oxygenation approach for non-cardiac arrest (e.g., asphyxial, in-hospital) where ischaemia–reperfusion patterns differ?",
+      "Can individualised oxygen titration based on cerebral oxygenation monitoring or biomarkers refine the target?",
+      "What is the mechanism and clinical relevance of the bleeding signal—and should it influence practice?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=802",
+      "Primary composite 32.0% vs 33.9% (aHR 0.95, 95% CI 0.75–1.21)",
+      "Any bleeding 16.2% vs 10.4% (RR 1.56, P=0.02)"
+    ],
+    "takeaway": "In post-cardiac arrest care, targeting a PaO2 of 9–10 kPa does not improve 90-day survival or neurological outcome compared with 13–14 kPa, but may increase bleeding; avoid extremes, not narrow targets."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Comatose OHCA survivors are routinely ventilated and often exposed to high inspired oxygen fractions after ROSC. Experimental models show hyperoxia worsens oxidative injury; observational studies associate high PaO2 with worse neurological outcomes, but causality is uncertain due to confounding. Guidelines commonly recommend SpO2 94–98%.\n\n**Gap.** The optimal PaO2 target early after arrest is unknown; randomised evidence was lacking to determine whether a narrower normoxaemic target improves patient-centred outcomes.\n\n**Hypothesis.** A restrictive PaO2 strategy (9–10 kPa) would reduce the composite of death or severe neurological disability compared with a liberal strategy (13–14 kPa) in the early ICU phase."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, randomised, pragmatic, 2×2 factorial platform trial (BOX) at two Danish tertiary centres, with oxygenation assignment open-label and blood-pressure assignment double-blind.\n\n**Setting:** Specialised cardiac arrest ICUs in two Danish tertiary centres.\n\n**Inclusion**\n- Age ≥18 years\n- Out-of-hospital cardiac arrest of presumed cardiac cause\n- Sustained ROSC\n- Comatose at screening (GCS <9 or equivalent)\n- Intubated and mechanically ventilated\n- Screened within 240 minutes of ROSC\n\n**Exclusion**\n- Non-cardiac cause of arrest\n- Regained consciousness during screening\n- Unwitnessed asystole\n- Suspected or confirmed acute intracranial bleeding or stroke\n- Pre-arrest CPC 3–4\n- Treatment limitations or expected survival <180 days\n- Systolic BP <80 mmHg despite vasopressor support\n- Admission temperature <30°C\n- Pregnancy or breastfeeding (females of childbearing potential without negative hCG)\n- Logistical constraints\n\n**Intervention:** Restrictive oxygen target PaO2 9–10 kPa. Initial FiO2 0.30 (increased if SpO2 <93%); subsequently titrated by ABGs at 0, 2, 4, 6, 8, 10, 12, 18, 24, 30, 36, 48 hours and while arterial catheter in situ up to 120 hours.\n\n**Comparison:** Liberal oxygen target PaO2 13–14 kPa. Initial FiO2 0.60 (increased if SpO2 <93%); same ABG-based titration schedule.\n\n**Blinding:** Oxygenation intervention open-label; co-enrolled blood-pressure target double-blind; no specific blinding of 90-day neurological/cognitive outcome assessors reported.\n\n**Sample size & power:** Planned enrolment 800, with 732 needed to detect a 10 percentage-point absolute reduction in the primary outcome (28% to 18%) with 80% power at two-sided alpha 0.05 (final alpha 0.047 after interim monitoring).\n\n**Primary outcome:** Composite of death within 90 days or hospital discharge with CPC 3–4 (time-to-event analysis).\n\n**Secondary outcomes**\n- Death within 90 days\n- CPC at 90 days (ordinal)\n- Modified Rankin Scale at 90 days (ordinal)\n- Montreal Cognitive Assessment (MoCA) at 90 days among survivors\n- Neuron-specific enolase (NSE) at 48 hours\n- Acute kidney injury requiring renal-replacement therapy\n- Adverse events: any bleeding, uncontrolled bleeding, arrhythmia, infection\n\n**Follow-up:** 90 days for clinical and neurological outcomes; 48 hours for NSE; ABG monitoring up to 48 hours (and longer if arterial line present, max 120 hours)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary composite occurred in 32.0% (restrictive) vs 33.9% (liberal) (aHR 0.95; 95% CI 0.75–1.21; P=0.69).\n- No significant differences in 90-day mortality, neurological scales (CPC, mRS), cognitive scores (MoCA), or NSE at 48 hours.\n- Bleeding events were more frequent with the restrictive target: any bleeding 16.2% vs 10.4% (RR 1.56, P=0.02); uncontrolled bleeding 5.8% vs 2.8% (RR 2.10, P=0.04)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Pre-specified subgroups (including blood-pressure target allocation) |  |  |  |  |  | No significant interaction observed across subgroups. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Any bleeding: 16.2% restrictive vs 10.4% liberal (RR 1.56, 95% CI 1.07–2.26, P=0.02)\n- Uncontrolled bleeding: 5.8% vs 2.8% (RR 2.10, 95% CI 1.05–4.22, P=0.04)\n- Arrhythmia: 46.2% vs 49.1% (RR 0.94, 95% CI 0.80–1.11, P=0.47)\n- Infection: 33.8% vs 32.2% (RR 1.05, 95% CI 0.86–1.28, P=0.65)\n- No significant difference in serious adverse events overall."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Web-based, variable blocks (2,4,6), stratified by site; concealed allocation prevented selection bias. One patient erroneously randomised twice, corrected.\n- **Blinding / performance bias:** Oxygenation open-label, introducing potential for differential co-interventions (ventilator weaning, transfusion, anticoagulation). Blood-pressure target double-blind. Outcome assessors not specifically blinded; primary composite uses discharge CPC, possibly influenced by local practices.\n- **Attrition / ITT vs per-protocol:** Modified ITT after exclusions for consent denial/deferment (6 per group). Minimal loss to follow-up (2 transferred abroad, censored). Near-complete outcome ascertainment.\n- **Protocol adherence / crossover:** Good physiological separation: mean SaO2 difference at 24 h –2.27% (95% CI –2.76 to –1.78); small PEEP differences. Protocolised titration ensured intervention delivery.\n- **Baseline balance:** Well balanced on age, sex, shockable rhythm, STEMI, time to ROSC, bystander CPR.\n\n**Verdict:** Internal validity is moderate-to-strong for estimating the effect of two normoxaemic PaO2 targets, limited primarily by open-label oxygenation and the discharge-based CPC component in the primary composite."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Predominantly OHCA of cardiac cause with high rates of witnessed arrest, bystander CPR, and shockable rhythm, managed in high-resource specialised centres. May not generalise to in-hospital arrest, non-cardiac aetiology (asphyxial), or prolonged low-flow states.\n- **Applicability / setting:** Requires arterial blood gas monitoring and protocolised titration; feasible in ICUs with such capability. Discharge CPC may be sensitive to local withdrawal-of-care and rehabilitation pathways.\n\n**Verdict:** Generalisability is moderate to similar tertiary-centre, ventilated OHCA populations; limited for non-cardiac arrest phenotypes and settings without routine ABG-guided oxygen titration."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Randomised, pragmatic evaluation embedded in a factorial platform trial.\n- Early randomisation (median ~2.4 h post-arrest) targeting the reperfusion injury window.\n- High follow-up completeness with clinically meaningful neurological and cognitive endpoints at 90 days.\n- Demonstrated separation in oxygenation-related physiological measures over the early ICU course.\n\n**Limitations**\n- Open-label oxygenation increases risk of differential co-interventions and ascertainment bias for bleeding events.\n- Two centres in one country; practice patterns and patient mix may not reflect all care systems.\n- Both targets were within normoxaemia; the trial did not test avoidance of extreme hyperoxia.\n- Composite primary endpoint includes discharge CPC, susceptible to local discharge and rehabilitation practices.\n- Cognitive testing (MoCA) available only in a subset of survivors, introducing potential informative missingness."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among ventilated, comatose OHCA survivors managed in specialised ICUs, targeting PaO2 9–10 kPa did not improve survival or neurological recovery compared with targeting 13–14 kPa."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Magnitude of physiological contrast and the 'tested question':** Comparing two normoxaemic targets may have limited the mechanistic 'dose' of oxygen exposure contrast explored, potentially accounting for neutral clinical results.\n- **Power assumptions versus plausible effect sizes:** Sample size was based on a large 10 percentage-point absolute reduction; smaller, plausible effects of subtle PaO2 shifts would require much larger trials to exclude clinically meaningful benefits or harms.\n- **Safety signal: bleeding:** Increased bleeding in the restrictive group (any bleeding RR 1.56, P=0.02; uncontrolled bleeding RR 2.10, P=0.04) may be a chance finding from multiple safety comparisons, or could represent a biological signal (e.g., lower PaO2 altering coagulation). Open-label ascertainment is a concern.\n- **Evidence synthesis after BOX:** A recent systematic review/meta-analysis of restrictive oxygenation after OHCA, which incorporated BOX, found no clear improvement with restrictive targets, supporting an 'avoid extremes' approach.\n- **Guideline positioning:** Contemporary post-resuscitation guidelines recommend avoiding hypoxaemia and routine high oxygen exposure (SpO2 94–98%). BOX provides randomised evidence that two normoxaemic PaO2 targets yield similar outcomes, consistent with current guidance."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would a strategy that completely avoids early extreme hyperoxia (PaO2 >15–20 kPa) improve outcomes compared with a strict normoxaemic target?\n- What is the optimal oxygenation approach for non-cardiac arrest (e.g., asphyxial, in-hospital) where ischaemia–reperfusion patterns differ?\n- Can individualised oxygen titration based on cerebral oxygenation monitoring or biomarkers refine the target?\n- What is the mechanism and clinical relevance of the bleeding signal—and should it influence practice?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

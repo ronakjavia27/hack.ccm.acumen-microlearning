@@ -1,0 +1,489 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "react2",
+  "acronym": "REACT-2",
+  "title": "Immediate Total-Body CT Scanning vs Conventional Imaging & Selective CT in Severe Trauma",
+  "year": 2016,
+  "citation": {
+    "text": "Sierink JC, Treskes K, Edwards MJR, Beuker BJA, den Hartog D, Hohmann J, et al; REACT-2 study group. Immediate total-body CT scanning versus conventional imaging and selective CT scanning in patients with severe trauma (REACT-2): a randomised controlled trial. Lancet. 2016;388(10045):673-683.",
+    "journal": "The Lancet",
+    "first_author": "",
+    "doi": "10.1016/s0140-6736(16)30932-1",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Trauma, Hemorrhage & VTE",
+    "system": "Trauma",
+    "subtopic": "Trauma Imaging",
+    "tags": [
+      "total-body CT",
+      "pan-scan",
+      "trauma imaging",
+      "in-hospital mortality",
+      "radiation exposure",
+      "polytrauma"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Trauma"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Trauma/REACT2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicentre, randomised, controlled, parallel-group, open-label",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 1083,
+    "evidence_level": "High-quality RCT",
+    "setting": "Emergency department trauma resuscitation room during initial evaluation immediately upon patient arrival.",
+    "follow_up": "Index admission for primary endpoint; pre-specified secondary follow-up at 30 days and 6 months."
+  },
+  "pico": {
+    "population": "Adult trauma patients (≥18 years) with suspected severe injury based on compromised vital parameters (SBP <100 mmHg, HR >120 bpm, GCS <14, RR >30 or <10 bpm), clinical suspicion of major thoracic/abdominal/pelvic/fracture injury, or high-risk mechanisms.",
+    "intervention": "Immediate total-body CT (iTBCT) from head to pelvis performed as a standardized two-step protocol during initial resuscitation after primary survey.",
+    "comparison": "Standard work-up comprising conventional radiography and FAST followed by selective CT based on clinical criteria and physician judgment.",
+    "outcome": "Primary: In-hospital mortality. Key secondary: 24-hour and 30-day mortality, diagnostic process times, radiation exposure, 6-month readmissions, and hospital costs."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Immediate total-body CT",
+      "detail": "Immediate total-body CT (iTBCT) from head to pelvis performed as a standardized two-step protocol during initial resuscitation after primary survey.",
+      "n": 541
+    },
+    {
+      "id": "b",
+      "label": "Standard work-up",
+      "detail": "Standard work-up comprising conventional radiography and FAST followed by selective CT based on clinical criteria and physician judgment.",
+      "n": 542
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In adults with suspected severe trauma, immediate total-body CT shortened diagnostic process times but did not reduce in-hospital mortality compared to conventional imaging and selective CT.",
+    "bottom_line": "Routine 'pan-scan for all' should not be the universal default; imaging should remain selective and guided by clinical evaluation, vital signs, and mechanism of injury.",
+    "applies_to": "Adult patients with suspected major blunt trauma presenting to high-resource emergency trauma centers.",
+    "does_not_mean": [
+      "Total-body CT should be avoided; it means CT should be applied selectively based on clinical indication rather than mandated universally."
+    ],
+    "caveats": [
+      "Time gains from CT are modest (8–9 min) and do not substitute for rapid definitive operative or interventional hemorrhage control.",
+      "Radiation exposure is higher with upfront whole-body scanning.",
+      "Unstable patients requiring immediate operative resuscitation should not be delayed for pan-scanning."
+    ],
+    "takeaway": "Routine immediate whole-body CT speeds up trauma diagnosis by 8 minutes but does not reduce mortality, supporting selective CT over universal pan-scanning.",
+    "authors_conclusion": "Immediate total-body CT during initial trauma resuscitation does not reduce in-hospital mortality compared with standard conventional imaging and selective CT in patients with severe trauma."
+  },
+  "outcomes": [
+    {
+      "name": "In-hospital mortality",
+      "role": "primary",
+      "a": {
+        "events": 86,
+        "total": 541,
+        "text": "86/541 (16%)",
+        "pct": 15.9
+      },
+      "b": {
+        "events": 85,
+        "total": 542,
+        "text": "85/542 (16%)",
+        "pct": 15.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.01,
+        "ci": [
+          0.76,
+          1.34
+        ],
+        "p": "0.92",
+        "text": "RR 1.01 0.76–1.34"
+      },
+      "note": "Analysed in allocated groups",
+      "plot": {
+        "measure": "RR",
+        "value": 1.014,
+        "ci": [
+          0.77,
+          1.335
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "24-hour mortality",
+      "role": "secondary",
+      "a": {
+        "events": 20,
+        "total": 541,
+        "text": "20/541 (4%)",
+        "pct": 3.7
+      },
+      "b": {
+        "events": 20,
+        "total": 542,
+        "text": "20/542 (4%)",
+        "pct": 3.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.54,
+          1.85
+        ],
+        "p": "0.98",
+        "text": "RR 1.00 0.54–1.85"
+      },
+      "note": "Early mortality endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 1.002,
+        "ci": [
+          0.545,
+          1.841
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "30-day mortality (subset)",
+      "role": "secondary",
+      "a": {
+        "events": 69,
+        "total": 487,
+        "text": "69/487 (14%)",
+        "pct": 14.2
+      },
+      "b": {
+        "events": 65,
+        "total": 497,
+        "text": "65/497 (13%)",
+        "pct": 13.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.08,
+        "ci": [
+          0.79,
+          1.49
+        ],
+        "p": "0.65",
+        "text": "RR 1.08 0.79–1.49"
+      },
+      "note": "Excludes trauma-room deaths and protocol exclusions",
+      "plot": {
+        "measure": "RR",
+        "value": 1.083,
+        "ci": [
+          0.791,
+          1.484
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time in trauma room (min), median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "63 (50–79)"
+      },
+      "b": {
+        "text": "72 (55–87)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -9.0,
+        "ci": null,
+        "p": "<0.0001",
+        "text": "Median diff -9.0 NR"
+      },
+      "note": "Process metric",
+      "plot": null
+    },
+    {
+      "name": "Time to end of imaging (min), median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "30 (23–38)"
+      },
+      "b": {
+        "text": "37 (28–49)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -7.0,
+        "ci": null,
+        "p": "<0.0001",
+        "text": "Median diff -7.0 NR"
+      },
+      "note": "Primary diagnostic sequence completion",
+      "plot": null
+    },
+    {
+      "name": "Time to diagnosis (min), median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "50 (38–70)"
+      },
+      "b": {
+        "text": "58 (43–78)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -8.0,
+        "ci": null,
+        "p": "<0.0001",
+        "text": "Median diff -8.0 NR"
+      },
+      "note": "Diagnostic completion",
+      "plot": null
+    },
+    {
+      "name": "Trauma room radiation exposure (mSv), median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "20.9 (20.6–20.9)"
+      },
+      "b": {
+        "text": "20.6 (9.9–20.8)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.3,
+        "ci": null,
+        "p": "<0.0001",
+        "text": "Median diff 0.3 NR"
+      },
+      "note": "More patients in standard group received lower doses",
+      "plot": null
+    },
+    {
+      "name": "Total admission radiation exposure (mSv), median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "21.0 (20.6–22.9)"
+      },
+      "b": {
+        "text": "20.6 (9.9–22.8)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 0.4,
+        "ci": null,
+        "p": "<0.0001",
+        "text": "Median diff 0.4 NR"
+      },
+      "note": "Distributional shift toward higher early radiation",
+      "plot": null
+    },
+    {
+      "name": "Serious adverse events related to CT scanning",
+      "role": "safety",
+      "a": {
+        "events": 3,
+        "total": 541,
+        "text": "3/541 (1%)",
+        "pct": 0.6
+      },
+      "b": {
+        "events": 1,
+        "total": 542,
+        "text": "1/542 (<1%)",
+        "pct": 0.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 3.01,
+        "ci": [
+          0.31,
+          28.8
+        ],
+        "p": "NR",
+        "text": "RR 3.01 0.31–28.8"
+      },
+      "note": "5 serious events overall, all resulted in death (1 in post-randomisation excluded patient)",
+      "plot": {
+        "measure": "RR",
+        "value": 3.006,
+        "ci": [
+          0.314,
+          28.805
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Readmission within 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 90,
+        "total": 541,
+        "text": "90/541 (17%)",
+        "pct": 16.6
+      },
+      "b": {
+        "events": 57,
+        "total": 542,
+        "text": "57/542 (11%)",
+        "pct": 10.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.58,
+        "ci": [
+          1.16,
+          2.16
+        ],
+        "p": "0.01",
+        "text": "RR 1.58 1.16–2.16"
+      },
+      "note": "Higher readmissions in iTBCT group",
+      "plot": {
+        "measure": "RR",
+        "value": 1.582,
+        "ci": [
+          1.161,
+          2.156
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Total 6-month hospital costs (€), mean (95% CI)",
+      "role": "secondary",
+      "a": {
+        "text": "25,473 (23,589–27,357)"
+      },
+      "b": {
+        "text": "26,014 (24,010–28,019)"
+      },
+      "effect": {
+        "measure": "Mean diff",
+        "value": -541.0,
+        "ci": null,
+        "p": "0.44",
+        "text": "Mean diff -541 NR"
+      },
+      "note": "No significant overall economic difference",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A high-quality, pragmatic trial demonstrating that routine immediate total-body CT accelerates diagnostic workflow in blunt major trauma by several minutes but does not alter survival compared to selective CT, while increasing radiation exposure.",
+    "internal_validity": "Internal validity is moderate: causal inference for mortality is supported by randomisation and an objective endpoint, but constrained by 23% post-randomisation exclusions and an open-label design.",
+    "external_validity": "External validity is moderate: findings apply directly to high-resource blunt trauma systems but cannot be generalized to penetrating trauma or settings with constrained CT availability.",
+    "strengths": [
+      "Pragmatic multicentre RCT conducted in real-world level-1 trauma resuscitation settings.",
+      "Objective, clinically relevant primary endpoint (in-hospital mortality).",
+      "Standardized, two-step total-body CT imaging protocol.",
+      "Comprehensive evaluation of process times, radiation exposure, 6-month readmission, and health economics."
+    ],
+    "limitations": [
+      "Open-label design permitting potential performance bias in process metrics.",
+      "Substantial post-randomisation exclusions (23% of randomised cohort) creating a modified ITT population.",
+      "Modest absolute time savings (8–9 minutes) that may be insufficient to impact survival.",
+      "Exclusion of isolated penetrating trauma and extremely unstable patients requiring immediate surgical intervention."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Which specific clinical criteria or predictive rules best identify trauma subgroup populations that experience a true survival benefit from immediate whole-body CT?",
+      "What is the mechanism behind the increased 6-month readmission rate observed in the immediate total-body CT group?",
+      "Does immediate total-body CT offer survival or functional benefits in high-volume penetrating trauma cohorts?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "N=1,083 analysed (541 iTBCT vs 542 selective CT)",
+      "In-hospital mortality: 16% vs 16% (P=0.92)",
+      "Time to diagnosis: 50 min vs 58 min (P<0.0001)",
+      "6-month readmissions: 17% vs 11% (P=0.01)"
+    ],
+    "takeaway": "Routine immediate whole-body CT speeds up trauma diagnosis by 8 minutes but does not reduce mortality, supporting selective CT over universal pan-scanning."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Whole-body CT ('pan-scan') became common in high-resource trauma centers driven by diagnostic completeness and the premise that earlier injury mapping improves triage to surgery, IR, or ICU. Pre-REACT-2 evidence was predominantly observational registry data with high risk of confounding by indication.\n\n**Gap.** Lack of high-quality randomized evidence evaluating whether routine immediate whole-body CT improves patient-centered endpoints (mortality) compared to selective CT, given potential harms including radiation, contrast exposure, resource strain, and workflow interruption.\n\n**Hypothesis.** Immediate total-body CT reduces in-hospital mortality by accelerating diagnosis and definitive management without unacceptable harms."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, controlled, parallel-group, open-label trial at 5 level-1 trauma centres (4 in Netherlands, 1 in Switzerland).\n\n**Setting:** Emergency department trauma resuscitation room during initial evaluation immediately upon patient arrival.\n\n**Inclusion**\n- Non-pregnant adults age ≥18 years\n- Suspected severe injury based on vital sign compromise (SBP <100 mmHg, HR >120 bpm, GCS <14, RR >30 or <10/min)\n- Clinical suspicion of major thoracic, abdominal, or pelvic injury, or multiple long-bone fractures\n- High-risk trauma mechanisms (fall >3 m, ejection from vehicle, run over/crush)\n\n**Exclusion**\n- Age <18 years\n- Pregnancy\n- Inter-hospital transfer\n- Low-energy blunt trauma\n- Isolated penetrating injury\n- Requirement for immediate CPR or immediate emergency operative intervention with imminent death (too unstable to randomize)\n\n**Intervention:** Immediate total-body CT (iTBCT): standardized head-to-pelvis CT protocol (vertex to pubic symphysis; 64-slice scanners, IV contrast where appropriate) replacing standard sequence after initial primary survey.\n\n**Comparison:** Standard work-up: conventional X-rays plus FAST sonography, followed by selective CT of specific regions based on pre-specified criteria and clinician judgment. Additional rescue imaging permitted in both arms.\n\n**Blinding:** Open-label (unblinded to treating clinicians and patients; objective primary mortality endpoint).\n\n**Sample size & power:** 539 patients per group needed to detect a 5% absolute mortality reduction (12% to 7%) with 80% power at two-sided 5% significance level.\n\n**Primary outcome:** In-hospital mortality (analysed in allocated groups).\n\n**Secondary outcomes**\n- 24-hour mortality\n- 30-day mortality\n- Time in trauma room\n- Time to end of imaging\n- Time to diagnosis\n- Radiation exposure in trauma room and total hospital admission\n- Serious adverse events related to CT\n- 6-month readmission rate\n- Total 6-month hospital costs\n\n**Follow-up:** Index admission for primary endpoint; pre-specified secondary follow-up at 30 days and 6 months."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- In-hospital mortality was identical between immediate total-body CT and standard selective work-up (16% vs 16%, P=0.92).\n- Immediate total-body CT significantly reduced diagnostic process times, including time to end of imaging (30 vs 37 min) and time to diagnosis (50 vs 58 min, both P<0.0001).\n- Radiation exposure was higher in the immediate total-body CT group during trauma room resuscitation (20.9 vs 20.6 mSv, P<0.0001).\n- Readmission within 6 months was unexpectedly higher in the iTBCT group (17% vs 11%, P=0.01), with no difference in overall 6-month costs."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Polytrauma subgroup in-hospital mortality | 81/362 (22%) | 82/331 (25%) | RR | 0.90 | 0.69–1.18 | 0.46 |\n| Traumatic brain injury (TBI) subgroup in-hospital mortality | 68/178 (38%) | 66/151 (44%) | RR | 0.87 | 0.68–1.12 | 0.31 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events related to CT scanning occurred in 3/541 (1%) in iTBCT vs 1/542 (<1%) in standard work-up.\n- Five serious adverse events were reported overall across the trial, all resulting in death (including 1 patient excluded post-randomisation).\n- Radiation exposure was significantly higher in the iTBCT group during trauma room evaluation (20.9 vs 20.6 mSv, P<0.0001) and total hospital stay (21.0 vs 20.6 mSv, P<0.0001)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** 1:1 computerised randomisation (ALEA) following primary survey in the trauma resuscitation room across mature level-1 trauma centres.\n- **Blinding / performance bias:** Open-label trial design; primary endpoint (in-hospital mortality) is objective, but workflow and process timing endpoints are susceptible to unblinded clinical performance effects.\n- **Attrition / ITT vs per-protocol:** 1403 patients randomised, but only 1083 (77% in each arm: 541 iTBCT, 542 selective CT) were included in primary analysis due to post-randomisation exclusions for consent or eligibility criteria.\n- **Protocol adherence / crossover:** Crossovers occurred (6 in iTBCT vs 18 in standard arm); protocol violation rate was ~9%. Post-hoc per-protocol sensitivity analysis excluding crossovers yielded identical conclusions.\n- **Baseline balance:** Well-balanced for median age (42 vs 45 years), male sex (76% vs 76%), median ISS (20 vs 19), and hypotension (7% vs 8%). Slight imbalance in polytrauma (67% vs 61%) and TBI (33% vs 28%).\n\n**Verdict:** Internal validity is moderate: causal inference for mortality is supported by randomisation and an objective endpoint, but constrained by 23% post-randomisation exclusions and an open-label design."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Predominantly blunt trauma cohort (98–99%) with high injury severity (median ISS ~20, high prevalence of polytrauma and TBI) in mature European level-1 trauma systems. Excluded isolated penetrating trauma.\n- **Applicability / setting:** Highly applicable to well-resourced level-1 trauma centers with immediate CT access adjacent to resuscitation bays; limited generalisability to low-resource settings, non-level-1 centers, or penetrating trauma populations.\n\n**Verdict:** External validity is moderate: findings apply directly to high-resource blunt trauma systems but cannot be generalized to penetrating trauma or settings with constrained CT availability."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre RCT conducted in real-world level-1 trauma resuscitation settings.\n- Objective, clinically relevant primary endpoint (in-hospital mortality).\n- Standardized, two-step total-body CT imaging protocol.\n- Comprehensive evaluation of process times, radiation exposure, 6-month readmission, and health economics.\n\n**Limitations**\n- Open-label design permitting potential performance bias in process metrics.\n- Substantial post-randomisation exclusions (23% of randomised cohort) creating a modified ITT population.\n- Modest absolute time savings (8–9 minutes) that may be insufficient to impact survival.\n- Exclusion of isolated penetrating trauma and extremely unstable patients requiring immediate surgical intervention."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Immediate total-body CT during initial trauma resuscitation does not reduce in-hospital mortality compared with standard conventional imaging and selective CT in patients with severe trauma."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Time savings vs clinical impact:** Debate over whether a median 8-minute diagnostic time saving is clinically meaningful unless it directly accelerates emergency surgery or angioembolization.\n- **Post-randomisation exclusions:** Exclusion of 320 randomised patients (23%) due to consent and eligibility issues raised concerns regarding potential selection bias in the modified ITT cohort.\n- **RCT neutrality vs observational registry benefits:** REACT-2 refuted earlier observational registry studies showing survival benefits for pan-scanning, demonstrating that registry findings were likely confounded by center volume and quality of care.\n- **Six-month readmission disparity:** The statistically significant increase in 6-month readmissions in the iTBCT group (17% vs 11%, P=0.01) remains mechanistically unexplained."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Which specific clinical criteria or predictive rules best identify trauma subgroup populations that experience a true survival benefit from immediate whole-body CT?\n- What is the mechanism behind the increased 6-month readmission rate observed in the immediate total-body CT group?\n- Does immediate total-body CT offer survival or functional benefits in high-volume penetrating trauma cohorts?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

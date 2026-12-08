@@ -317,6 +317,17 @@ FILE LAYOUT (dashboard-specific):
   ccm_backup.py           CLI entry point for backup operations
   theory.json              Seeded automatically on first dashboard load
 ================================================================
+TRIALS (unified store for the portal Trials view)
+================================================================
+  python scripts/unify_trials.py             # rebuild output_files/trials/ (no LLM, idempotent)
+  python scripts/unify_trials.py --dry-run   # report only
+  python scripts/unify_trials.py --digest conflicts   # review digests (esbicm|arms|conflicts)
+
+  To fix a trial: edit trials_curation/*.json (patch / exclude / id / doi),
+  rerun the script, check output_files/trials/_report.json, commit
+  output_files/trials/. A push to main redeploys production.
+
+================================================================
 Each script has a CONFIGURATION section at the top (after imports)
 where you can change settings like:
   - Folder paths         (which directories to watch)

@@ -21,8 +21,8 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | P-10 | Pearls (search, filters, shuffle, quick-fire, Browse, IndexedDB cache, Serendipity button; Recall mode and the quick-fire key-hint line were removed 2026-12-07) | `?v=pearls`; `/api/redefined/pearls`, `/pearls/all` | `pearls` | `pearls.json` | bookmarks (`pearl:`) | `pearlsReady`, `_pearl_pack` |
 | P-11 | Guidelines list + reader | `?v=guidelines`; `GET /api/redefined/guideline` | `guidelines` | `sent_summaries.json`, summary JSON | bookmarks (`guideline:`) | `gList`, `openGuideline` |
 | P-12 | Papers library + reader | `?v=papers`; `GET /api/summary` | `papers` | ledger, summary JSON | bookmarks (`paper:`) | `lList`, `openArticle`, `portal/content.py` |
-| P-13 | Trials (ESBICM index) + reader | `?v=trials`; `/api/trials*`, `/api/trial/{slug}` | `trials`, `trials_detail` | `esbicm_trials_index.json` | bookmarks (`trial:`) | `trList`, `openTrial` |
-| P-14 | Condensed trials | `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}` | `condensed_trials` (default **off**) | `trials_database_condensed/` | bookmarks (`condensed:`) | `openCond` |
+| P-13 | Trials: one list (layout A: arms, result tag, primary-outcome pip) + reader (B visual abstract, C outcome forest plot, G applies-to / does-not-mean, sections, source note) over the unified store | `?v=trials`; `/api/trial/{slug}` (unified id or legacy ESBICM slug/alias; ESBICM file only when the store is absent); legacy `/api/trials*` unchanged | `trials` (ESBICM-sourced records), `condensed_trials` (condensed-sourced records); `trials_detail` unused | `output_files/trials/trials_index.json` + `<area>/<id>.json` (`hackccm.trial/v1`) | bookmarks (`trial:<id>`; old `trial:<slug>` resolve) | `trList`, `trRow`, `pip`, `openTrial`, `renderTrial`, `visualAbstract`, `forest`, `appliesBlock`; legacy `legacyTrialsView`/`legacyOpenTrial` when `trials_schema` ≠ `hackccm.trial/v1` |
+| P-14 | Condensed trials (legacy routes; content now served through P-13) | `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}` | `condensed_trials` (default **off**) | `trials_database_condensed/` | bookmarks (`condensed:` → opens the unified record holding that ref, else `openCond`) | `openCond` |
 | P-15 | Related-links modal | `GET /api/redefined/related?ref=` | – (auth only) | `related_links.json` | – | `load_related_links`, `openRef` |
 | P-16 | Saved (bookmarks + folders, tags) | `?v=saved`; `/api/bookmarks*` | `bookmarks` | KV bookmarks | KV bookmarks | `portal/bookmarks.py`, `savedRow` |
 | P-17 | Pending repetition (due cards + wrongly answered MCQs) | `?v=pending` | `theory` | progress | – | `pendingCount`, `wrongMcqIds` |
@@ -86,9 +86,10 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | X-10 | HTML to Markdown sidecar converter (deterministic, bs4; CLI `--file/--out/--all`) | `acumen_core/html_to_md.py` |
 | X-11 | HTML topic contract validator (max 400 KB, no external resources/iframes/forms/fetch, needs `<title>`, `<h2>`, `[data-theme="dark"]`) | `acumen_core/html_topic_check.py`, `scripts/validate_topic_html.py` |
 | X-12 | Skill to author HTML topics | `.claude/skills/hackccm-html-topic/` (`SKILL.md`, `contract.md`, `template.html`) |
+| X-13 | Unified trial converter: ESBICM + condensed + curation → `hackccm.trial/v1` store (`--dry-run`, `--digest esbicm|arms|conflicts`; idempotent, deterministic, no LLM) | `scripts/unify_trials.py`, `trials_curation/*.json` (`merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`) |
 
 ## E. Documented but **not present** in the repo
 
-`AGENTS.md`/`FILE_INDEX.txt` still describe these; the files do not exist (verified with `ls`). Trial data therefore has no in-repo producer.
+`AGENTS.md`/`FILE_INDEX.txt` still describe these; the files do not exist (verified with `ls`). The two source trial sets therefore have no in-repo producer; since 2026-12-08 `scripts/unify_trials.py` (X-13) derives the portal's unified trial store from them.
 
 `esbicm_parser.py`, `condense_trials.py`, `build_trials_organsystem.py`, `generate_preview.py`, `scrape_foundational_trials.py`, `master_app.py` (referenced by `Dockerfile`), `trial_condensation_prompt.md` (referenced by `config.py`), `specialties.txt`, plus the legacy files listed in `FILE_INDEX.txt` (`main_app.py`, `web_app.py`, …).

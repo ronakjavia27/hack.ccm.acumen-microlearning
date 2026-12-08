@@ -1,0 +1,540 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "akiki",
+  "acronym": "AKIKI",
+  "title": "Initiation Strategies for Renal-Replacement Therapy in the Intensive Care Unit",
+  "year": 2016,
+  "citation": {
+    "text": "Gaudry S, Hajage D, Schortgen F, Martin-Lefevre L, Pons B, Boulet E, et al. Initiation Strategies for Renal-Replacement Therapy in the Intensive Care Unit. N Engl J Med. 2016;375(2):122-133",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Stéphane Gaudry, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa1603017",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "Renal & Electrolytes",
+    "system": "Nephrology",
+    "subtopic": "Renal Replacement Therapy",
+    "tags": [
+      "AKI",
+      "renal replacement therapy",
+      "critical care",
+      "timing",
+      "KDIGO stage 3"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Renal & Electrolytes (AKI, RRT)",
+        "General"
+      ],
+      "condensed": [
+        "Renal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "akiki",
+    "esbicm_aliases": [
+      "ultra"
+    ],
+    "condensed": [
+      "Renal/AKIKI",
+      "Renal/AKIKI_2"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, group-sequential",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 620,
+    "evidence_level": "High-quality RCT",
+    "setting": "31 ICUs (medical and mixed) in France, enrolment September 2013 to January 2016.",
+    "follow_up": "60 days"
+  },
+  "pico": {
+    "population": "Adults (≥18) with KDIGO stage 3 AKI, requiring invasive mechanical ventilation and/or vasopressors, without immediate urgent RRT criteria (e.g., life-threatening hyperkalaemia, acidosis, pulmonary oedema)",
+    "intervention": "Immediate initiation of RRT as soon as possible after randomisation (target ≤6 h), modality at clinician discretion",
+    "comparison": "Delayed, trigger-based RRT: wait until any pre-specified criterion (potassium >6 mmol/L or >5.5 despite treatment, pH <7.15, urea >40 mmol/L, oliguria/anuria >72 h, severe pulmonary oedema with hypoxaemia); medical management of hyperkalaemia/acidosis and diuretics allowed",
+    "outcome": "All-cause mortality at 60 days"
+  },
+  "pico_question": "In critically ill patients with severe acute kidney injury (Population), does a delayed strategy for initiating renal-replacement therapy (RRT) (Intervention) compared to an early strategy (Comparison) affect 60-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Early RRT",
+      "detail": "Immediate initiation of RRT as soon as possible after randomisation (target ≤6 h), modality at clinician discretion",
+      "n": 309
+    },
+    {
+      "id": "b",
+      "label": "Delayed RRT",
+      "detail": "Delayed, trigger-based RRT: wait until any pre-specified criterion (potassium >6 mmol/L or >5.5 despite treatment, pH <7.15, urea >40 mmol/L, oliguria/anuria >72 h, severe pulmonary oedema with hypoxaemia); medical management of hyperkalaemia/acidosis and diuretics allowed",
+      "n": 308
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In severe ICU AKI without urgent indications, a delayed trigger-based RRT strategy resulted in similar 60-day mortality as immediate initiation while sparing nearly half of patients from RRT and reducing exposure-related complications.",
+    "bottom_line": "Adopt an indications-based, rather than routine, RRT initiation strategy in severe ICU AKI: begin RRT only when specific biochemical or clinical triggers are met, not simply upon reaching KDIGO stage 3.",
+    "applies_to": "Adult ICU patients with KDIGO stage 3 AKI, mechanical ventilation or vasopressors, and no immediate life-threatening complications; with reliable monitoring and rapid RRT access.",
+    "does_not_mean": [
+      "That RRT can be indefinitely delayed or withheld in all patients; excessive delay (beyond the protocol’s criteria) may be harmful, as suggested by AKIKI2."
+    ],
+    "caveats": [
+      "Close monitoring for the protocol triggers is essential",
+      "RRT must be available promptly once criteria are met",
+      "These findings may not extend to patients with advanced chronic kidney disease or those without organ support"
+    ],
+    "takeaway": "For severe ICU AKI without urgent indications, start RRT only when clear triggers arise, not routinely upon reaching stage 3, avoiding unnecessary dialysis and harm without impacting survival.",
+    "authors_conclusion": "In ICU patients with KDIGO stage 3 AKI without urgent indications, a delayed strategy based on pre-specified triggers resulted in similar 60-day mortality as immediate initiation, while avoiding RRT in nearly half of patients."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality at day 60",
+      "role": "primary",
+      "a": {
+        "events": 150,
+        "total": 309,
+        "text": "150/309 (48.5%)",
+        "pct": 48.5
+      },
+      "b": {
+        "events": 153,
+        "total": 308,
+        "text": "153/308 (49.7%)",
+        "pct": 49.7
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.03,
+        "ci": [
+          0.82,
+          1.29
+        ],
+        "p": "0.79",
+        "text": "HR 1.03 0.82–1.29"
+      },
+      "note": "ITT analysis; denominators reflect available vital status (early 309/311, delayed 308/308) due to 1 withdrawal and few missing",
+      "adjusted": true,
+      "plot": {
+        "measure": "RR",
+        "value": 0.977,
+        "ci": [
+          0.832,
+          1.148
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause mortality at day 60 (adjusted)",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.02,
+        "ci": [
+          0.8,
+          1.28
+        ],
+        "p": "0.84",
+        "text": "HR 1.02 0.80–1.28"
+      },
+      "note": "Adjusted for prespecified covariates",
+      "adjusted": true,
+      "plot": {
+        "measure": "HR",
+        "value": 1.02,
+        "ci": [
+          0.8,
+          1.28
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "All-cause mortality at day 28",
+      "role": "secondary",
+      "a": {
+        "events": 128,
+        "total": 308,
+        "text": "128/308 (41.6%)",
+        "pct": 41.6
+      },
+      "b": {
+        "events": 133,
+        "total": 306,
+        "text": "133/306 (43.5%)",
+        "pct": 43.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.956,
+        "ci": [
+          0.795,
+          1.149
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Received any RRT",
+      "role": "secondary",
+      "a": {
+        "events": 305,
+        "total": 311,
+        "text": "305/311 (98%)",
+        "pct": 98.1
+      },
+      "b": {
+        "events": 157,
+        "total": 308,
+        "text": "157/308 (51%)",
+        "pct": 51.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Absolute reduction 47%; in delayed group, 151/308 (49%) never received RRT. Total RRT sessions: 1665 early vs 943 delayed; median sessions per treated patient: 3 (IQR 2–6) early vs 4 (IQR 2–8) delayed.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.924,
+        "ci": [
+          1.722,
+          2.149
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "RRT-free days to day 28 (median, IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "17 (2–26)"
+      },
+      "b": {
+        "text": "19 (5–29)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Renal recovery at day 28 in survivors (RRT discontinued ≥7 days)",
+      "role": "secondary",
+      "a": {
+        "events": 82,
+        "total": 181,
+        "text": "82/181 (45.3%)",
+        "pct": 45.3
+      },
+      "b": {
+        "events": 82,
+        "total": 165,
+        "text": "82/165 (49.7%)",
+        "pct": 49.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.35",
+        "text": ""
+      },
+      "note": "Among patients alive at day 28",
+      "plot": {
+        "measure": "RR",
+        "value": 0.912,
+        "ci": [
+          0.73,
+          1.138
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Dialysis dependence at day 60 in survivors",
+      "role": "secondary",
+      "a": {
+        "events": 5,
+        "total": 237,
+        "text": "5/237 (2.1%)",
+        "pct": 2.1
+      },
+      "b": {
+        "events": 11,
+        "total": 231,
+        "text": "11/231 (4.8%)",
+        "pct": 4.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.12",
+        "text": ""
+      },
+      "note": "Among patients alive at day 60",
+      "plot": {
+        "measure": "RR",
+        "value": 0.443,
+        "ci": [
+          0.156,
+          1.255
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Catheter-related bloodstream infection",
+      "role": "safety",
+      "a": {
+        "events": 30,
+        "total": 311,
+        "text": "30/311 (10%)",
+        "pct": 9.6
+      },
+      "b": {
+        "events": 15,
+        "total": 308,
+        "text": "15/308 (5%)",
+        "pct": 4.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.981,
+        "ci": [
+          1.088,
+          3.607
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hypophosphataemia",
+      "role": "safety",
+      "a": {
+        "events": 68,
+        "total": 311,
+        "text": "68/311 (22%)",
+        "pct": 21.9
+      },
+      "b": {
+        "events": 47,
+        "total": 308,
+        "text": "47/308 (15%)",
+        "pct": 15.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.433,
+        "ci": [
+          1.023,
+          2.007
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Haemorrhage requiring transfusion",
+      "role": "safety",
+      "a": {
+        "events": 28,
+        "total": 311,
+        "text": "28/311 (9%)",
+        "pct": 9.0
+      },
+      "b": {
+        "events": 37,
+        "total": 308,
+        "text": "37/308 (12%)",
+        "pct": 12.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.21",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.749,
+        "ci": [
+          0.471,
+          1.193
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted pragmatic RCT demonstrating that protocolised delayed RRT initiation is safe and reduces unnecessary exposure in severe ICU AKI without urgent criteria; findings are robust for similar populations.",
+    "internal_validity": "Overall internal validity moderate to strong: robust randomisation and follow‑up with excellent separation in RRT exposure, but open‑label conduct and pragmatic co‑interventions introduce some performance‑bias risk (mitigated by objective mortality and protocolised delayed triggers).",
+    "external_validity": "Generalisability is moderate: findings apply well to adult, high-acuity ICU patients with KDIGO stage 3 AKI and ready access to RRT, but less clearly to earlier AKI, advanced chronic kidney disease, or resource-limited environments.",
+    "strengths": [
+      "Large, multicentre pragmatic RCT with high follow-up completeness",
+      "Clinically meaningful primary endpoint (60-day mortality) and clear protocolised triggers for delayed RRT",
+      "Marked separation in RRT exposure (98% vs 51%) supports a valid test of the clinical strategy"
+    ],
+    "limitations": [
+      "Open-label conduct with potential co-intervention and behavioural effects (e.g., diuretics and medical rescue therapies differed markedly)",
+      "RRT modality and prescription were not standardised, increasing heterogeneity in delivered treatment",
+      "Powered for a large mortality effect (15% absolute); smaller but clinically relevant differences cannot be excluded",
+      "Restricted inclusion (KDIGO stage 3 plus organ support) limits inference for earlier AKI or less severely ill populations"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "ELAIN",
+        "relation": "Single‑centre RCT that suggested mortality benefit with early initiation in KDIGO stage 2; its ‘early’ arm used triggers broadly similar to AKIKI’s delayed arm, so findings are not contradictory when accounting for patient selection and timing definitions.",
+        "id": "elain"
+      },
+      {
+        "name": "IDEAL-ICU",
+        "relation": "Multicentre RCT in patients with septic shock and severe AKI; stopped early for futility, with no mortality benefit to early RRT, reinforcing AKIKI’s signal in a sepsis‑enriched population.",
+        "id": "ideal-icu"
+      },
+      {
+        "name": "STARRT-AKI",
+        "relation": "Largest international RCT to date; no reduction in 90‑day mortality with accelerated RRT, increased adverse events, strongly supporting an on‑demand rather than routine initiation strategy.",
+        "id": "starrt-aki"
+      },
+      {
+        "name": "AKIKI2",
+        "relation": "Follow‑up RCT testing a more‑delayed initiation strategy versus the standard delayed approach used in AKIKI; suggested potential harm with excessive delay, supporting a balanced ‘wait, but not too long’ paradigm.",
+        "id": "akiki2"
+      }
+    ],
+    "unresolved": [
+      "Optimal timing in earlier AKI (KDIGO 1–2), patients with advanced CKD, and those not requiring organ support",
+      "Safety of more conservative triggers and impact on long‑term renal outcomes",
+      "Variation in effect by RRT modality and dose"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=620",
+      "60-day mortality: 48.5% early vs 49.7% delayed (HR 1.03, 95% CI 0.82–1.29)",
+      "RRT avoided in 49% of delayed group",
+      "Catheter-related BSI: 10% early vs 5% delayed"
+    ],
+    "takeaway": "For severe ICU AKI without urgent indications, start RRT only when clear triggers arise, not routinely upon reaching stage 3, avoiding unnecessary dialysis and harm without impacting survival."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** RRT is a high-frequency ICU intervention for severe AKI, but the optimal initiation timing in the absence of life-threatening complications was uncertain. Earlier initiation might prevent metabolic/volume complications and multi-organ failure, but exposes patients to catheter-related harms, haemodynamic instability, electrolyte derangements and resource use. Prior evidence was dominated by heterogeneous observational studies (strong confounding by indication) and small RCTs (e.g., ELAIN) which suggested possible benefit with early initiation.\n\n**Gap.** No large pragmatic trial had defined a safe ‘watchful waiting’ strategy with explicit, reproducible triggers that could standardise the decision to start RRT.\n\n**Hypothesis.** A delayed, trigger-based initiation strategy would result in similar 60-day survival compared with immediate initiation, while reducing RRT exposure and associated complications."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, multicentre, open-label, parallel-group randomised control trial with group-sequential design and two planned interim analyses.\n\n**Setting:** 31 ICUs (medical and mixed) in France, enrolment September 2013 to January 2016.\n\n**Inclusion**\n- Adults ≥18 years with AKI compatible with acute tubular necrosis (ischaemic/toxic context) and KDIGO stage 3 (creatinine >354 µmol/L or ≥3× baseline; anuria >12 h; or oliguria <0.3 mL/kg/h for >24 h)\n- Plus invasive mechanical ventilation and/or continuous IV catecholamines\n\n**Exclusion**\n- Severe chronic kidney disease (creatinine clearance <30 mL/min)\n- Kidney transplant\n- Obstructive/vascular AKI, tumour lysis, thrombotic microangiopathy, acute glomerulopathy\n- Dialysable intoxication\n- Child–Pugh C cirrhosis\n- Extracorporeal circulation\n- Moribund state or decision to withhold/withdraw active treatment\n- Pre-randomisation urgent RRT indications: oliguria/anuria >3 days, serum potassium >6 mmol/L (or >5.5 despite medical therapy), serum urea >40 mmol/L, metabolic acidosis with pH <7.15, acute pulmonary oedema with severe hypoxaemia despite diuretics\n\n**Intervention:** RRT initiated as soon as possible after randomisation (trial target ≤6 h). Modality (continuous or intermittent) chosen by treating team according to local practice and haemodynamic status.\n\n**Comparison:** No RRT at randomisation. RRT initiated only if at least one pre-specified criterion occurred: hyperkalaemia (potassium >6 mmol/L or >5.5 despite medical treatment), metabolic acidosis (pH <7.15), acute pulmonary oedema due to fluid overload with severe hypoxaemia, serum urea >40 mmol/L, or oliguria/anuria persisting >72 h after randomisation. Co-interventions: medical management of hyperkalaemia/acidosis and diuretics permitted; RRT started promptly once criteria met. In the delayed group, the first qualifying criterion leading to RRT was: oliguria/anuria >72 h 36.3%, hyperkalaemia 26.8%, urea >40 mmol/L 18.5%, metabolic acidosis 15.3%, pulmonary oedema 2.6%. Median trigger-to-RRT latency was 4.7 h (IQR 3.0–7.8).\n\n**Blinding:** Open-label; primary outcome (all-cause mortality) is objective, but co-interventions and decisions about RRT modality/dose could introduce performance bias.\n\n**Sample size & power:** 620 patients planned (powered to detect a 15 percentage-point absolute reduction in 60-day mortality from 55% to 40% with early initiation, two-sided α=0.05, 90% power, group-sequential design with 2 interim analyses inflated to 560, plus 10% anticipated loss to follow-up).\n\n**Primary outcome:** All-cause mortality at day 60\n\n**Secondary outcomes**\n- Mortality at day 28\n- Receipt of any RRT\n- RRT-free days to day 28\n- Renal recovery at day 28 in survivors (RRT discontinued ≥7 days)\n- Dialysis dependence at day 60 in survivors\n- Catheter-related bloodstream infection\n- Hypophosphataemia\n- Haemorrhage requiring transfusion\n\n**Follow-up:** 60 days"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- 60-day mortality nearly identical: 48.5% early vs 49.7% delayed (HR 1.03, 95% CI 0.82–1.29, P=0.79)\n- Delayed group avoided RRT entirely in 49% of patients (51% received RRT vs 98% early), with median time to first RRT 57 h vs 2 h\n- Early RRT increased catheter-related bloodstream infections (10% vs 5%, P=0.03) and hypophosphataemia (22% vs 15%, P=0.03)\n- No significant differences in renal recovery or dialysis dependence among survivors; haemorrhage rates similar (9% early vs 12% delayed, P=0.21)"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Catheter-related bloodstream infection more frequent in early group (10% vs 5%, P=0.03)\n- Hypophosphataemia higher with early RRT (22% vs 15%, P=0.03)\n- Haemorrhage requiring transfusion not significantly different (9% early vs 12% delayed, P=0.21)\n- No other adverse safety signals associated with delayed strategy"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central web-based randomisation with stratification by centre and variable block sizes; allocation concealed until assignment. Eligibility confirmed and randomisation occurred shortly after meeting KDIGO stage 3 criteria (trial target ≤5 h), limiting immortal time bias.\n- **Blinding / performance bias:** Open-label design. Primary outcome (mortality) is objective. Trigger-based criteria in delayed arm reduced clinician discretion over ‘when’ to start RRT, improving protocol fidelity. However, co-interventions (diuretics, medical management of hyperkalaemia) differed substantially: diuretic use 1.3% early vs 36.5% delayed; medical treatment for hyperkalaemia 5.5% early vs 22.9% delayed, reflecting predictable protocol consequences.\n- **Attrition / ITT vs per-protocol:** Randomised 620 patients; 1 withdrew permission to use data (619 analysed). Vital status available: day 28 — early 308/311 (99%), delayed 306/308 (99.4%); day 60 — early 309/311 (99.4%), delayed 308/308 (100%). Primary analysis ITT.\n- **Protocol adherence / crossover:** Early arm: 6/311 (1.9%) did not receive RRT (3 ineligible inclusions who survived, 2 died before RRT, 1 assignment misread). Delayed arm: 5/308 (1.6%) received RRT without meeting criteria (misinterpretation of assignment/criteria). Excellent separation in RRT exposure (98% vs 51%).\n- **Baseline balance:** Groups well matched: SOFA at randomisation 11±3 vs 11±3; SAPS III 73±12 vs 74±12; mechanical ventilation ~86–87%; vasopressors ~85–86%; sepsis ~80%.\n- **Timing and dose of the intervention:** Time to first RRT: median 2 h (IQR 1–3) early vs 57 h (IQR 25–83) delayed. Trigger-to-RRT latency in delayed arm: median 4.7 h (IQR 3.0–7.8). Biochemistry at RRT initiation (early vs delayed): creatinine 3.27 mg/dL (IQR 2.62–4.05) vs 5.33 (IQR 3.85–6.50); urea 52 mg/dL (IQR 40–65) vs 90 (IQR 65–106); potassium 4.4 mmol/L (IQR 3.8–4.8) vs 5.1 (IQR 4.4–5.7). RRT modality and prescription pragmatic, introducing within-group variability.\n- **Outcome assessment and statistical rigour:** Primary outcome is objective mortality. Sequential design with planned interim analyses, group-sequential stopping rules, and intention-to-treat analysis supports inferential integrity. Trial powered for a large effect (15% absolute reduction); smaller mortality differences remain statistically uncertain.\n\n**Verdict:** Overall internal validity moderate to strong: robust randomisation and follow‑up with excellent separation in RRT exposure, but open‑label conduct and pragmatic co‑interventions introduce some performance‑bias risk (mitigated by objective mortality and protocolised delayed triggers)."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Represents a common ICU phenotype: severe AKI with multi-organ failure (high rates of sepsis, mechanical ventilation, vasopressors). However, restricted to patients who have reached KDIGO stage 3 and require organ support; does not address earlier AKI (KDIGO 1–2), ward/non-ICU settings, or patients with advanced chronic kidney disease (eCrCl <30 mL/min), kidney transplant, Child–Pugh C cirrhosis, etc. who were excluded.\n- **Applicability / setting:** Delayed strategy requires close biochemical/clinical monitoring and capability to initiate RRT rapidly when triggers occur; centres with constrained access to RRT may not replicate the safety profile. Modality mix (intermittent vs continuous) and catheter-related complication rates may differ in other healthcare systems, influencing net benefit/harm.\n\n**Verdict:** Generalisability is moderate: findings apply well to adult, high-acuity ICU patients with KDIGO stage 3 AKI and ready access to RRT, but less clearly to earlier AKI, advanced chronic kidney disease, or resource-limited environments."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, multicentre pragmatic RCT with high follow-up completeness\n- Clinically meaningful primary endpoint (60-day mortality) and clear protocolised triggers for delayed RRT\n- Marked separation in RRT exposure (98% vs 51%) supports a valid test of the clinical strategy\n\n**Limitations**\n- Open-label conduct with potential co-intervention and behavioural effects (e.g., diuretics and medical rescue therapies differed markedly)\n- RRT modality and prescription were not standardised, increasing heterogeneity in delivered treatment\n- Powered for a large mortality effect (15% absolute); smaller but clinically relevant differences cannot be excluded\n- Restricted inclusion (KDIGO stage 3 plus organ support) limits inference for earlier AKI or less severely ill populations"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In ICU patients with KDIGO stage 3 AKI without urgent indications, a delayed strategy based on pre-specified triggers resulted in similar 60-day mortality as immediate initiation, while avoiding RRT in nearly half of patients."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Definition of ‘early’ and ‘delayed’ across trials:** Differences in enrolment KDIGO stage and trigger sets between AKIKI and the single‑centre ELAIN trial complicate direct comparisons; AKIKI’s delayed triggers are similar to ELAIN’s ‘early’ arm, explaining apparently discordant findings.\n- **Convergent evidence from subsequent RCTs:** IDEAL-ICU (septic shock, severe AKI) stopped early for futility, no mortality benefit to early initiation. STARRT-AKI (large international RCT) showed no reduction in 90‑day mortality with accelerated RRT while increasing adverse events. AKIKI2 suggested potential harm with a more‑delayed strategy, reinforcing a balanced ‘wait, but not too long’ paradigm.\n- **Evidence synthesis and guideline direction:** An individual patient data meta‑analysis found no survival benefit to early initiation across RCTs, with increased RRT exposure in early strategies. A Cochrane review reached similar conclusions. ICU guidance increasingly supports starting RRT for conventional urgent indications and avoiding routine early initiation in their absence, aligning with AKIKI’s trigger‑based approach."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal timing in earlier AKI (KDIGO 1–2), patients with advanced CKD, and those not requiring organ support\n- Safety of more conservative triggers and impact on long‑term renal outcomes\n- Variation in effect by RRT modality and dose"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

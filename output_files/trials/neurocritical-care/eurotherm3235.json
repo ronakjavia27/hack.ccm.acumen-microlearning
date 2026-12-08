@@ -1,0 +1,358 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "eurotherm3235",
+  "acronym": "Eurotherm3235",
+  "title": "Hypothermia for Intracranial Hypertension after TBI",
+  "year": 2015,
+  "citation": {
+    "text": "Andrews PJD, Sinclair HL, Rodriguez A, Harris BA, Battison CG, Rhodes JKJ, Murray GD, for the Eurotherm3235 Trial Collaborators. Hypothermia for intracranial hypertension after traumatic brain injury. N Engl J Med. 2015;373:2403-2412.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Peter J. D. Andrews, M.D.",
+    "doi": "10.1056/nejmoa1507581",
+    "registration": "",
+    "funding": "The European Union Seventh Framework Programme."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Raised Intracranial Pressure",
+    "tags": [
+      "therapeutic hypothermia",
+      "traumatic brain injury",
+      "intracranial pressure",
+      "neuroprotection"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Traumatic Brain Injury (TBI)"
+      ],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "eurotherm3235",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/Eurotherm3235"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 387,
+    "evidence_level": "High-quality RCT (early stopped)",
+    "setting": "47 centres in 18 countries; ICUs with invasive ICP monitoring.",
+    "follow_up": "6 months for primary outcome; in‑hospital/early adverse events captured."
+  },
+  "pico": {
+    "population": "Adults with severe TBI, invasive ICP monitoring, sustained ICP >20 mm Hg despite stage 1 measures",
+    "intervention": "Therapeutic hypothermia strategy (32–35°C) as preferred stage 2 ICP management",
+    "comparison": "Standard care without therapeutic hypothermia (stage 2 measures as needed)",
+    "outcome": "6‑month extended Glasgow Outcome Scale (GOS‑E) score (shift analysis); key secondary: mortality, adverse events"
+  },
+  "pico_question": "In adult patients with traumatic brain injury (TBI) and refractory intracranial hypertension (ICP > 20 mm Hg) (Population), does a strategy of therapeutic hypothermia (Intervention) compared to standard care with normothermia (Comparison) improve favorable functional outcomes at 6 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hypothermia 32–35°C",
+      "detail": "Therapeutic hypothermia strategy (32–35°C) as preferred stage 2 ICP management",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "Standard care without therapeutic hypothermia (stage 2 measures as needed)",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "In adults with severe TBI and intracranial hypertension, therapeutic hypothermia (32–35°C) as a stage 2 strategy worsened 6‑month functional outcome and increased mortality despite lower body temperature.",
+    "bottom_line": "Therapeutic hypothermia as a stage 2 ICP‑lowering strategy should not be used routinely in severe TBI; it worsened functional outcome and increased mortality.",
+    "applies_to": "Severe TBI patients with invasive ICP monitoring and sustained intracranial hypertension despite stage 1 measures, treated in high‑resource ICUs.",
+    "does_not_mean": [
+      "Does not necessarily apply to ultra‑early prophylactic hypothermia (see POLAR) or to late salvage therapy for refractory intracranial hypertension, though these indications have not shown benefit in large trials."
+    ],
+    "caveats": [
+      "Strict fever avoidance and targeted normothermia are preferred; any use of hypothermia outside trials should be highly selected and cautious.",
+      "Potential systemic harms (haemodynamic instability, bleeding, electrolyte disturbances, rewarming risks) must be weighed against any uncertain benefit."
+    ],
+    "takeaway": "Therapeutic hypothermia as an early strategy for intracranial hypertension worsens functional outcome and increases death; maintain normothermia and avoid cooling.",
+    "authors_conclusion": "As a strategy for early stage 2 management of intracranial hypertension after severe TBI, therapeutic hypothermia to 32–35°C was associated with worse long‑term neurological outcome and higher mortality. Routine use for this indication is difficult to justify outside research settings. The findings underscore that ICP‑lowering surrogates may be insufficient when an intervention carries systemic harms."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: GOS‑E ordinal shift at 6 months",
+      "role": "primary",
+      "a": {
+        "text": "Hypothermia (n=191 valid): Dead 67 (35.1%), Vegetative/lower severe 4 (2.1%), Upper severe 55 (28.8%), Lower moderate 16 (8.4%), Upper moderate 22 (11.5%), Good recovery 27 (14.1%)"
+      },
+      "b": {
+        "text": "Standard (n=189 valid): Dead 49 (25.9%), Vegetative/lower severe 7 (3.7%), Upper severe 43 (22.8%), Lower moderate 19 (10.1%), Upper moderate 29 (15.3%), Good recovery 42 (22.2%)"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.53,
+        "ci": [
+          1.02,
+          2.3
+        ],
+        "p": "0.04",
+        "text": "Adj common OR 1.53 1.02–2.30"
+      },
+      "note": "OR >1 indicates worse outcome; trial stopped early.",
+      "plot": {
+        "measure": "OR",
+        "value": 1.53,
+        "ci": [
+          1.02,
+          2.3
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Unfavourable outcome (GOS‑E 1–4) at 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 142,
+        "total": 191,
+        "text": "142/191 (74.3%)",
+        "pct": 74.3
+      },
+      "b": {
+        "events": 120,
+        "total": 189,
+        "text": "120/189 (63.5%)",
+        "pct": 63.5
+      },
+      "effect": {
+        "measure": "Adj OR",
+        "value": 1.69,
+        "ci": [
+          1.06,
+          2.7
+        ],
+        "p": "0.03",
+        "text": "Adj OR 1.69 1.06–2.70"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.171,
+        "ci": [
+          1.022,
+          1.342
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death by 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 68,
+        "total": 195,
+        "text": "68/195 (34.9%)",
+        "pct": 34.9
+      },
+      "b": {
+        "events": 51,
+        "total": 192,
+        "text": "51/192 (26.6%)",
+        "pct": 26.6
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.45,
+        "ci": [
+          1.01,
+          2.1
+        ],
+        "p": "0.047",
+        "text": "HR 1.45 1.01–2.10"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.313,
+        "ci": [
+          0.969,
+          1.778
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Mean core temperature (days 1–7), °C",
+      "role": "secondary",
+      "a": {
+        "text": "not reported"
+      },
+      "b": {
+        "text": "not reported"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -2.14,
+        "ci": [
+          -2.34,
+          -1.94
+        ],
+        "p": "<0.001",
+        "text": "Adj mean difference -2.14 -2.34 to -1.94"
+      },
+      "note": "Confirms robust temperature separation.",
+      "plot": null
+    },
+    {
+      "name": "Mean ICP (days 1–7), mm Hg",
+      "role": "secondary",
+      "a": {
+        "text": "not reported"
+      },
+      "b": {
+        "text": "not reported"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.48,
+        "ci": [
+          -2.04,
+          1.08
+        ],
+        "p": "0.55",
+        "text": "Adj mean difference -0.48 -2.04 to 1.08"
+      },
+      "note": "No meaningful ICP reduction despite cooling.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "Eurotherm3235 provides strong evidence that a strategy of early therapeutic hypothermia for intracranial hypertension worsens functional outcome and increases death, despite a convincing biological rationale. Internal validity is moderate due to open‑label design and early stopping, but the harm signal is robust. External validity is high for high‑resource ICUs.",
+    "internal_validity": "Moderate internal validity: strong allocation and blinded outcome, but open‑label design, early stopping, and co‑intervention differences limit causal certainty about mechanism, though the harm signal on patient‑centred outcomes is compelling.",
+    "external_validity": "Moderate external validity: directly relevant to modern neuro‑ICUs managing intracranial hypertension, but not to settings without invasive monitoring or to late‑stage salvage hypothermia.",
+    "strengths": [
+      "Pragmatic international multicenter design",
+      "Clinically relevant population with established intracranial hypertension",
+      "Robust patient‑centred primary outcome with blinded assessment",
+      "Meaningful temperature separation achieved",
+      "Prespecified subgroup analyses",
+      "Independent monitoring committee oversight with predefined safety stopping rules"
+    ],
+    "limitations": [
+      "Open‑label intervention with potential for differential co‑interventions",
+      "Hypothermia delivery technique varied across sites",
+      "Incomplete granular reporting of non‑temperature stage 2 therapies",
+      "Modest sample size with early termination for harm",
+      "Inclusion window allowed enrolment far beyond ultra‑early injury phase, limiting applicability to early neuroprotection",
+      "Minimal ICP reduction despite substantial cooling"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "POLAR",
+        "relation": "Large trial of early prophylactic hypothermia in severe TBI also found no improvement in neurological outcomes, reinforcing Eurotherm’s conclusion that cooling below normothermia does not benefit unselected severe TBI patients."
+      }
+    ],
+    "unresolved": [
+      "Whether longer‑duration or deeper hypothermia in highly selected patients with refractory intracranial hypertension might have a role.",
+      "Optimal temperature management strategy (e.g., targets, rewarming protocols) remains to be defined."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=387 (planned 600, stopped early)",
+      "Adj common OR for worse outcome: 1.53 (95% CI 1.02–2.30), P=0.04",
+      "6‑month mortality HR 1.45 (95% CI 1.01–2.10), P=0.047",
+      "Mean ICP reduction only 0.48 mm Hg despite cooling",
+      "Hypothermia reduced stage 3 therapies (43.8% vs 54.0%) but not outcomes"
+    ],
+    "takeaway": "Therapeutic hypothermia as an early strategy for intracranial hypertension worsens functional outcome and increases death; maintain normothermia and avoid cooling."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Elevated ICP after severe TBI worsens outcomes. Standard care follows a staged escalation (supportive measures, osmotherapy, then barbiturates/decompressive craniectomy). Hypothermia reduces cerebral metabolism and can lower ICP, with some meta‑analytic signals of benefit.\n\n**Gap.** Whether a strategy of early therapeutic hypothermia as a stage 2 ICP‑lowering therapy improves patient‑centred outcomes versus normothermia‑based care was uncertain.\n\n**Hypothesis.** Therapeutic hypothermia (32–35°C) used as early stage 2 therapy would reduce 6‑month unfavourable neurological outcome compared with standard care without hypothermia."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, parallel‑group, randomised (1:1) trial; open‑label management, blinded outcome assessment.\n\n**Setting:** 47 centres in 18 countries; ICUs with invasive ICP monitoring.\n\n**Inclusion**\n- Adults with severe TBI and invasive ICP monitoring\n- Abnormal cranial CT\n- Sustained ICP >20 mm Hg for ≥5 minutes despite stage 1 therapy (sedation, ventilation, physiological optimisation)\n- Enrolment up to 10 days after injury (protocol expanded; majority >12 hours)\n\n**Exclusion**\n- Barbiturate infusion before randomisation\n- Already receiving therapeutic hypothermia\n- Normal CT\n- Temperature <34°C on admission\n- Pregnancy\n- >10 days from injury\n- Unlikely to survive 24 hours\n\n**Intervention:** Therapeutic hypothermia strategy titrated to 32–35°C, aiming for ICP ≤20 mm Hg. Induction with refrigerated 0.9% saline bolus 20–30 mL/kg; maintenance by local cooling method (surface/endovascular), with shivering management. Minimum 48 hours; rewarming at 0.25°C/h once ICP controlled. Additional non‑temperature stage 2 measures added if ICP remained high; stage 3 therapies (barbiturates, decompressive craniectomy) if stage 2 failed.\n\n**Comparison:** Standard care strategy: no therapeutic hypothermia; stage 2 and 3 therapies used per local practice to control ICP. Temperature management aimed to avoid fever, but not protocolised to a specific normothermia target.\n\n**Blinding:** Open‑label for clinicians; primary outcome assessor at 6 months was blinded to allocation.\n\n**Sample size & power:** Target 600 patients to detect 9% absolute reduction in unfavourable outcome (60% to 51%) with 80% power and two‑sided α=0.05; planned primary analysis ordinal logistic regression.\n\n**Primary outcome:** 6‑month extended Glasgow Outcome Scale (GOS‑E) score (ordered categories: dead, vegetative/lower severe, upper severe, lower moderate, upper moderate, good recovery).\n\n**Secondary outcomes**\n- Dichotomised unfavourable outcome (GOS‑E 1‑4)\n- All‑cause mortality at 6 months\n- Requirement for stage 3 ICP therapies\n- Mean core temperature and ICP over days 1‑7\n- Serious adverse events\n\n**Follow-up:** 6 months for primary outcome; in‑hospital/early adverse events captured."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Despite substantial cooling (mean temp difference −2.14°C), hypothermia did not significantly reduce mean ICP over 7 days (−0.48 mm Hg) and was associated with worse 6‑month functional outcome.\n- Hypothermia reduced escalation to stage 3 therapies (43.8% vs 54.0%) but increased 6‑month mortality (34.9% vs 26.6%; HR 1.45).\n- The trial was stopped early for harm at 387 of the planned 600 patients."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Prespecified subgroup analyses | none identified | none identified |  |  |  |  | No consistent subgroup in which hypothermia improved outcomes was identified. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events: 33 events in hypothermia group vs 10 events in standard care group (haemorrhage, cardiovascular instability, skin/thermal injury)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central web‑based allocation with minimisation by centre, age, GCS motor, time from injury, pupil response; allocation concealed.\n- **Attrition / missing data:** 7/387 missing primary outcome (4 hypothermia, 3 control), balanced and small.\n- **Blinding / performance bias:** Open‑label temperature management introduces potential performance bias; primary outcome assessor blinded.\n- **Protocol adherence:** Temperature target adherence (days 1–4) was 64.8% hypothermia vs 68.8% control; moderate.\n- **Baseline balance:** Groups comparable on age, sex, ICP at randomisation.\n- **Heterogeneity / centre effects:** 47 centres, pragmatic delivery; minimisation by centre reduces but cannot eliminate centre‑level variation.\n- **Timing of intervention:** Mean time to randomisation ~48 h; only 16% within 12 h – tested hypothermia for established hypertension, not ultra‑early prophylaxis.\n- **Dose and separation:** Large temperature separation (Δ −2.14°C) but minimal ICP difference (Δ −0.48 mm Hg); mechanistic concerns.\n- **Co‑interventions:** Control group received more barbiturates (41 vs 20 patients); hypothermia group required fewer stage 3 escalations – confounding by co‑intervention possible.\n- **Outcome assessment:** GOS‑E is validated; blinded assessor.\n- **Statistical rigor / early stopping:** Prespecified ordinal primary analysis; powered for 600 but stopped at 387 for harm, increasing imprecision and risk of effect exaggeration.\n\n**Verdict:** Moderate internal validity: strong allocation and blinded outcome, but open‑label design, early stopping, and co‑intervention differences limit causal certainty about mechanism, though the harm signal on patient‑centred outcomes is compelling."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled typical severe TBI patients requiring ICP monitoring and escalation – reflects neuro‑ICU practice in high‑resource settings.\n- **Applicability / setting:** Most applicable to centres with invasive monitoring and hypothermia capability; less generalisable to settings without advanced neurocritical care.\n- **Clinical strategy scope:** Tested early stage 2 strategy; results should not be extrapolated to late rescue therapy or prehospital cooling.\n\n**Verdict:** Moderate external validity: directly relevant to modern neuro‑ICUs managing intracranial hypertension, but not to settings without invasive monitoring or to late‑stage salvage hypothermia."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic international multicenter design\n- Clinically relevant population with established intracranial hypertension\n- Robust patient‑centred primary outcome with blinded assessment\n- Meaningful temperature separation achieved\n- Prespecified subgroup analyses\n- Independent monitoring committee oversight with predefined safety stopping rules\n\n**Limitations**\n- Open‑label intervention with potential for differential co‑interventions\n- Hypothermia delivery technique varied across sites\n- Incomplete granular reporting of non‑temperature stage 2 therapies\n- Modest sample size with early termination for harm\n- Inclusion window allowed enrolment far beyond ultra‑early injury phase, limiting applicability to early neuroprotection\n- Minimal ICP reduction despite substantial cooling"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "As a strategy for early stage 2 management of intracranial hypertension after severe TBI, therapeutic hypothermia to 32–35°C was associated with worse long‑term neurological outcome and higher mortality. Routine use for this indication is difficult to justify outside research settings. The findings underscore that ICP‑lowering surrogates may be insufficient when an intervention carries systemic harms."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Strategy vs add‑on interpretation:** The protocol framed hypothermia as a preferred step in a care pathway; the trial compared clinical pathways rather than a simple adjunct, and the control group received more barbiturates, complicating attribution of harm solely to hypothermia.\n- **Early stopping and sample size:** Planned n=600 not reached; early termination for harm risks exaggerating effect sizes and imprecision in secondary/mechanistic outcomes.\n- **Position in hypothermia evidence base:** Earlier RCTs of prophylactic hypothermia in adults and children were largely neutral or harmful; Eurotherm aligns with this trajectory.\n- **Subsequent trial evidence (POLAR):** The POLAR trial of early prophylactic hypothermia also did not improve neurological outcomes, reinforcing the lack of benefit of cooling below normothermia in unselected severe TBI.\n- **Ongoing interest in selected indications:** Trials of longer‑duration mild hypothermia for refractory hypertension continue, but evidence remains mixed and cautious.\n- **Meta‑analytic synthesis:** Meta‑analyses post‑Eurotherm show heterogeneity; no consistent benefit of hypothermia on patient‑centred outcomes, and conclusions depend on trial quality.\n- **Guideline impact:** Guidelines now emphasize fever avoidance and targeted normothermia; routine therapeutic hypothermia is not endorsed, and any use beyond normothermia is considered evidence‑limited."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Whether longer‑duration or deeper hypothermia in highly selected patients with refractory intracranial hypertension might have a role.\n- Optimal temperature management strategy (e.g., targets, rewarming protocols) remains to be defined."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.n",
+        "condensed": 387,
+        "esbicm": 600
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

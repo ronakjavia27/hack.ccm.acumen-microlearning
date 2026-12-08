@@ -1,0 +1,560 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "preoxi",
+  "acronym": "PREOXI",
+  "title": "Noninvasive Ventilation for Preoxygenation during Emergency Intubation",
+  "year": 2024,
+  "citation": {
+    "text": "Gibbs KW, Semler MW, Driver BE, et al. Noninvasive Ventilation for Preoxygenation during Emergency Intubation. N Engl J Med. 2024;390:2165-2177.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa2313680",
+    "registration": "NCT05267652",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "preoxygenation",
+      "noninvasive ventilation",
+      "NIV",
+      "emergency intubation",
+      "peri-intubation hypoxaemia",
+      "critical care"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/PREOXI"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, parallel-group, unblinded, superiority",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 1301,
+    "evidence_level": "High-quality RCT",
+    "setting": "7 EDs and 15 ICUs across 17 US hospitals.",
+    "follow_up": "Physiological outcomes from induction through 2 minutes after intubation; safety outcomes to 24 hours; ICU/ventilator-free days and mortality assessed to day 28 (censored at discharge)."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) in an ED or ICU requiring emergency tracheal intubation with planned induction and laryngoscopy, excluding those needing immediate intubation, already on positive-pressure ventilation, or with contraindications to NIV.",
+    "intervention": "Preoxygenation with NIV via tight-fitting facemask (FiO2 1.0, expiratory pressure ≥5 cm H2O, inspiratory pressure ≥10 cm H2O, rate ≥10 breaths/min) from randomization until laryngoscopy, with continuation permitted between induction and laryngoscopy.",
+    "comparison": "Preoxygenation with an oxygen mask (non-rebreather or bag-mask without manual ventilation) at ≥15 L/min from randomization until laryngoscopy.",
+    "outcome": "Incidence of hypoxaemia (SpO2 <85%) between induction of anaesthesia and 2 minutes after tracheal intubation."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "NIV preoxygenation",
+      "detail": "Preoxygenation with NIV via tight-fitting facemask (FiO2 1.0, expiratory pressure ≥5 cm H2O, inspiratory pressure ≥10 cm H2O, rate ≥10 breaths/min) from randomization until laryngoscopy, with continuation permitted between induction and laryngoscopy.",
+      "n": 624
+    },
+    {
+      "id": "b",
+      "label": "Oxygen mask",
+      "detail": "Preoxygenation with an oxygen mask (non-rebreather or bag-mask without manual ventilation) at ≥15 L/min from randomization until laryngoscopy.",
+      "n": 637
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In critically ill adults undergoing emergency intubation, NIV preoxygenation halved the incidence of peri-intubation hypoxaemia (SpO2 <85%) compared with an oxygen mask (9.1% vs 18.5%).",
+    "bottom_line": "NIV preoxygenation should be the default strategy for emergency intubation in the ED/ICU when feasible, as it substantially reduces peri-intubation hypoxaemia without an observed increase in aspiration.",
+    "applies_to": "Adult ED/ICU patients requiring emergency intubation where NIV is not contraindicated (e.g., no active vomiting, facial trauma, or immediate need for intubation).",
+    "does_not_mean": [
+      "This trial does not prove that NIV preoxygenation improves mortality or other patient-centred outcomes, nor does it support its use in 'crash' intubations or patients with contraindications to NIV."
+    ],
+    "caveats": [
+      "Requires a reliable NIV setup (mask fit, rapid circuit connection, FiO2 1.0, EPAP/pressure support) and explicit contraindication screening.",
+      "Continuing NIV until laryngoscopy (rather than stopping at induction) is likely a key component of the tested strategy.",
+      "Training and standardised airway checklists can help ensure NIV is applied early enough (≥3 minutes when feasible)."
+    ],
+    "takeaway": "For emergency intubation in the ED/ICU, default to NIV preoxygenation when feasible—it halves the risk of severe desaturation without increasing aspiration.",
+    "authors_conclusion": "For adult ED/ICU intubations where NIV is feasible and not contraindicated, NIV preoxygenation should be considered the default strategy to reduce peri-intubation hypoxaemia."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: Hypoxaemia (SpO2 <85%)",
+      "role": "primary",
+      "a": {
+        "events": 57,
+        "total": 624,
+        "text": "57/624 (9.1%)",
+        "pct": 9.1
+      },
+      "b": {
+        "events": 118,
+        "total": 637,
+        "text": "118/637 (18.5%)",
+        "pct": 18.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -9.4,
+        "ci": [
+          -13.2,
+          -5.6
+        ],
+        "p": "<0.001",
+        "text": "Risk Difference -9.4 percentage points -13.2 to -5.6"
+      },
+      "note": "Induction to 2 min post-intubation.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.493,
+        "ci": [
+          0.367,
+          0.663
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Lowest oxygen saturation, median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "99 (95–100)"
+      },
+      "b": {
+        "text": "97 (89–100)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 2.0,
+        "ci": [
+          1.0,
+          3.0
+        ],
+        "p": "Not reported",
+        "text": "Median Difference 2 percentage points 1 to 3"
+      },
+      "note": "Key secondary outcome.",
+      "plot": null
+    },
+    {
+      "name": "Severe hypoxaemia (SpO2 <80%)",
+      "role": "secondary",
+      "a": {
+        "events": 39,
+        "total": 624,
+        "text": "39/624 (6.2%)",
+        "pct": 6.2
+      },
+      "b": {
+        "events": 84,
+        "total": 637,
+        "text": "84/637 (13.2%)",
+        "pct": 13.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -6.9,
+        "ci": [
+          -10.2,
+          -3.7
+        ],
+        "p": "Not reported",
+        "text": "Risk Difference -6.9 percentage points -10.2 to -3.7"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.474,
+        "ci": [
+          0.33,
+          0.682
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Very severe hypoxaemia (SpO2 <70%)",
+      "role": "secondary",
+      "a": {
+        "events": 15,
+        "total": 624,
+        "text": "15/624 (2.4%)",
+        "pct": 2.4
+      },
+      "b": {
+        "events": 36,
+        "total": 637,
+        "text": "36/637 (5.7%)",
+        "pct": 5.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -3.2,
+        "ci": [
+          -5.4,
+          -1.1
+        ],
+        "p": "Not reported",
+        "text": "Risk Difference -3.2 percentage points -5.4 to -1.1"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.425,
+        "ci": [
+          0.235,
+          0.769
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiovascular collapse",
+      "role": "secondary",
+      "a": {
+        "events": 113,
+        "total": 645,
+        "text": "113/645 (17.5%)",
+        "pct": 17.5
+      },
+      "b": {
+        "events": 127,
+        "total": 656,
+        "text": "127/656 (19.4%)",
+        "pct": 19.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.8,
+        "ci": [
+          -6.1,
+          2.4
+        ],
+        "p": "Not reported",
+        "text": "Risk Difference -1.8 percentage points -6.1 to 2.4"
+      },
+      "note": "Composite: SBP <65 mmHg, new/increased vasopressors, or cardiac arrest.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.905,
+        "ci": [
+          0.72,
+          1.138
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrest",
+      "role": "secondary",
+      "a": {
+        "events": 1,
+        "total": 645,
+        "text": "1/645 (0.2%)",
+        "pct": 0.2
+      },
+      "b": {
+        "events": 7,
+        "total": 656,
+        "text": "7/656 (1.1%)",
+        "pct": 1.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.9,
+        "ci": [
+          -1.8,
+          -0.1
+        ],
+        "p": "Not reported",
+        "text": "Risk Difference -0.9 percentage points -1.8 to -0.1"
+      },
+      "note": "4/8 arrests died within 1 hour (1 NIV; 3 oxygen mask).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.145,
+        "ci": [
+          0.018,
+          1.178
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Operator-reported aspiration",
+      "role": "secondary",
+      "a": {
+        "events": 6,
+        "total": 645,
+        "text": "6/645 (0.9%)",
+        "pct": 0.9
+      },
+      "b": {
+        "events": 9,
+        "total": 656,
+        "text": "9/656 (1.4%)",
+        "pct": 1.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.4,
+        "ci": [
+          -1.6,
+          0.7
+        ],
+        "p": "Not reported",
+        "text": "Risk Difference -0.4 percentage points -1.6 to 0.7"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.678,
+        "ci": [
+          0.243,
+          1.894
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "New infiltrate on chest imaging within 24 h",
+      "role": "secondary",
+      "a": {
+        "events": 144,
+        "total": 509,
+        "text": "144/509 (28.3%)",
+        "pct": 28.3
+      },
+      "b": {
+        "events": 148,
+        "total": 497,
+        "text": "148/497 (29.8%)",
+        "pct": 29.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.5,
+        "ci": [
+          -7.1,
+          4.1
+        ],
+        "p": "Not reported",
+        "text": "Risk Difference -1.5 percentage points -7.1 to 4.1"
+      },
+      "note": "Denominator reflects those with available imaging.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.95,
+        "ci": [
+          0.783,
+          1.153
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days to day 28, median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "21 (0–26)"
+      },
+      "b": {
+        "text": "17 (0–25)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 4.0,
+        "ci": [
+          -1.0,
+          9.0
+        ],
+        "p": "Not reported",
+        "text": "Median Difference 4 days -1 to 9"
+      },
+      "note": "Not adjusted for multiplicity; censored at discharge.",
+      "plot": null
+    },
+    {
+      "name": "ICU-free days to day 28, median (IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "16 (0–23)"
+      },
+      "b": {
+        "text": "14 (0–23)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 2.0,
+        "ci": [
+          -1.0,
+          8.0
+        ],
+        "p": "Not reported",
+        "text": "Median Difference 2 days -1 to 8"
+      },
+      "note": "Not adjusted for multiplicity; censored at discharge.",
+      "plot": null
+    },
+    {
+      "name": "In-hospital death to day 28",
+      "role": "secondary",
+      "a": {
+        "events": 209,
+        "total": 645,
+        "text": "209/645 (32.4%)",
+        "pct": 32.4
+      },
+      "b": {
+        "events": 217,
+        "total": 656,
+        "text": "217/656 (33.1%)",
+        "pct": 33.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.7,
+        "ci": [
+          -5.8,
+          4.4
+        ],
+        "p": "Not reported",
+        "text": "Risk Difference -0.7 percentage points -5.8 to 4.4"
+      },
+      "note": "Trial not powered for mortality.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.98,
+        "ci": [
+          0.838,
+          1.145
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted, pragmatic RCT providing high-certainty evidence that NIV preoxygenation substantially reduces peri-intubation hypoxaemia, though the open-label design and use of a physiological surrogate primary outcome limit definitive conclusions about patient-centred benefits.",
+    "internal_validity": "Overall, internal validity is strong for the primary physiological endpoint, supported by concealed randomisation, high protocol adherence, objective outcome measurement, and consistent subgroup effects; the main residual threats are lack of blinding and co-intervention variability.",
+    "external_validity": "Generalisability is moderate-to-high for adult ED/ICU intubations where NIV is feasible and not contraindicated, but is limited for immediate/emergent intubations, patients already on positive-pressure support, and those with high aspiration risk or facial/behavioural barriers to NIV.",
+    "strengths": [
+      "Large, pragmatic, multicentre RCT across both ED and ICU settings (n=1301), improving credibility and clinical relevance.",
+      "Objective primary outcome with continuous physiological data collection by an independent observer.",
+      "High adherence to assigned preoxygenation strategy (95.5% and 98.8%) with low crossover.",
+      "Broad clinical case-mix with consistent direction of effect across prespecified subgroups."
+    ],
+    "limitations": [
+      "Open-label design permits differential co-interventions (e.g., bag-mask ventilation and high-flow nasal oxygen), complicating mechanistic attribution and likely attenuating the estimated treatment effect.",
+      "Primary endpoint is a physiological surrogate; the trial was not powered for definitive conclusions about mortality or other patient-centred outcomes.",
+      "Selection based on clinician judgement that both strategies were acceptable, plus frequent non-enrolment of very urgent cases, limits inference for 'crash' intubations and those with clear NIV contraindications.",
+      "NIV settings and devices were pragmatic and variable across sites; the optimal NIV 'dose' for preoxygenation in different physiological phenotypes remains uncertain."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "PREVENT",
+        "relation": "Demonstrated that routine bag-mask ventilation during tracheal intubation reduces hypoxaemia compared with no ventilation, supporting the argument that the 'true' incremental benefit of NIV may depend on how aggressively the control strategy provides peri-induction ventilation.",
+        "id": "prevent"
+      },
+      {
+        "name": "BLING III",
+        "relation": "A 2025 systematic review and network meta-analysis of preoxygenation strategies for intubation in critically ill adults ranked NIV-based strategies as most effective for reducing hypoxaemia, supporting PREOXI's direction and magnitude of effect.",
+        "id": "bling-iii"
+      }
+    ],
+    "unresolved": [
+      "What is the optimal NIV 'dose' (pressure settings, duration) for preoxygenation in different physiological phenotypes?",
+      "Does the benefit of NIV preoxygenation translate to improved patient-centred outcomes like mortality in a trial powered for these endpoints?",
+      "What is the role of NIV preoxygenation in settings where bag-mask ventilation or high-flow nasal oxygen is already standard during induction?",
+      "Can the findings be safely extrapolated to patients with higher aspiration risk or those requiring immediate 'crash' intubation?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1301",
+      "Primary outcome (SpO2 <85%): 9.1% vs 18.5% (Risk Difference -9.4%, P<0.001)",
+      "Cardiac arrest: 0.2% vs 1.1% (Risk Difference -0.9%)"
+    ],
+    "takeaway": "For emergency intubation in the ED/ICU, default to NIV preoxygenation when feasible—it halves the risk of severe desaturation without increasing aspiration."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Emergency tracheal intubation in the ED/ICU is frequently complicated by peri-intubation hypoxaemia, which is associated with cardiovascular collapse, cardiac arrest, and death. Common standard preoxygenation (non-rebreather facemask or bag-mask without positive-pressure ventilation) can deliver high inspired oxygen but does not recruit atelectatic lung.\n\n**Gap.** Prior RCT evidence for NIV preoxygenation in critically ill adults was limited and often restricted to acute hypoxaemic respiratory failure, leaving uncertainty about general ED/ICU intubation populations and safety.\n\n**Hypothesis.** In critically ill adults undergoing emergency tracheal intubation, preoxygenation with NIV (vs oxygen mask) reduces the incidence of hypoxaemia (SpO2 <85%) between induction of anaesthesia and 2 minutes after tracheal intubation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicentre, parallel-group randomised controlled trial (1:1), unblinded; conducted in 7 emergency departments and 15 intensive care units at 17 hospitals in the United States; stratified by trial site.\n\n**Setting:** 7 EDs and 15 ICUs across 17 US hospitals.\n\n**Inclusion**\n- Adults (≥18 years) in an ED or ICU with a clinician decision to perform tracheal intubation using planned induction of anaesthesia and laryngoscopy.\n- Planned operator was a clinician expected to routinely perform tracheal intubation.\n\n**Exclusion**\n- Immediate need for intubation precluding trial procedures.\n- Receipt of positive-pressure ventilation at enrolment.\n- Factors increasing aspiration risk or making NIV difficult to apply (vomiting, haematemesis, haemoptysis, epistaxis, facial injury, severe agitation, profound encephalopathy).\n- Pregnancy, prisoner, prior enrolment.\n\n**Intervention:** Preoxygenation with NIV from randomisation until initiation of laryngoscopy. Delivered via a tight-fitting facemask connected to an NIV device or ventilator; recommended settings: FiO2 1.0, expiratory pressure ≥5 cm H2O, inspiratory pressure ≥10 cm H2O, and respiratory rate ≥10 breaths/min. NIV could be continued during the interval between induction and initiation of laryngoscopy.\n\n**Comparison:** Preoxygenation with an oxygen mask (non-rebreather facemask or bag-mask without manual ventilation) from randomisation until initiation of laryngoscopy; oxygen flow rate ≥15 L/min. Supplemental oxygen via nasal cannula or high-flow nasal oxygen was permitted; bag-mask ventilation after induction was permitted at clinician discretion.\n\n**Blinding:** Unblinded. Primary outcome was objective (pulse oximetry) and recorded continuously by an independent observer.\n\n**Sample size & power:** 1264 patients required to detect a 6 percentage point absolute reduction in hypoxaemia (from 17% to 11%) with 85% power at a two-sided alpha of 0.05. Planned enrolment was 1300 to account for ~3% missing primary outcome data.\n\n**Primary outcome:** Incidence of hypoxaemia (SpO2 <85%) between induction of anaesthesia and 2 minutes after tracheal intubation.\n\n**Secondary outcomes**\n- Lowest oxygen saturation (median, IQR) between induction and 2 minutes post-intubation.\n- Incidence of severe hypoxaemia (SpO2 <80%).\n- Incidence of very severe hypoxaemia (SpO2 <70%).\n- Cardiovascular collapse (composite: SBP <65 mmHg, new/increased vasopressors, or cardiac arrest).\n- Cardiac arrest.\n- Operator-reported aspiration.\n- New infiltrate on chest imaging within 24 hours.\n- Ventilator-free days to day 28.\n- ICU-free days to day 28.\n- In-hospital death to day 28.\n\n**Follow-up:** Physiological outcomes from induction through 2 minutes after intubation; safety outcomes to 24 hours; ICU/ventilator-free days and mortality assessed to day 28 (censored at discharge)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- NIV reduced the primary outcome of hypoxaemia (SpO2 <85%) by 9.4 percentage points (9.1% vs 18.5%, P<0.001).\n- NIV increased the median lowest peri-intubation SpO2 (99% vs 97%) and reduced severe desaturation (SpO2 <80%: 6.2% vs 13.2%).\n- Safety outcomes were similar for aspiration (0.9% vs 1.4%) and new infiltrate on imaging (28.3% vs 29.8%).\n- Patient-centred outcomes (mortality, ICU-free days) were not different, but the trial was not powered for these endpoints."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Receiving FiO2 >0.70 in the prior hour | 18/106 (17.0%) | 45/137 (32.8%) | Not reported | Not reported | Not reported | Not reported |\n| Body-mass index ≥30 | 20/222 (9.0%) | 58/220 (26.4%) | Not reported | Not reported | Not reported | Not reported |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Operator-reported aspiration: 0.9% (NIV) vs 1.4% (oxygen mask).\n- New infiltrate on chest imaging within 24 h: 28.3% (NIV) vs 29.8% (oxygen mask).\n- Pneumothorax among those with imaging: 1.4% in both groups."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** 1:1 randomisation stratified by trial site; allocation concealment via sequential opaque envelopes; randomisation occurred after the clinical decision to intubate, reducing selection bias.\n- **Blinding / performance bias:** Unblinded care team; however, oxygen saturation and haemodynamics were recorded continuously by an independent observer, and the primary endpoint (SpO2 <85%) is objective. The main residual risk is differential co-interventions rather than biased outcome measurement.\n- **Attrition / ITT vs per-protocol:** 1301 randomised; primary outcome oxygen-saturation data were missing for 40/1301 (3.1%), leaving 624 and 637 patients in the primary analysis. Missingness is small but not completely ignorable if related to severity or workflow.\n- **Protocol adherence / crossover:** Assigned preoxygenation was delivered in 95.5% (NIV) and 98.8% (oxygen-mask). Crossover occurred in 4.5% and 1.2%, respectively, likely biasing the primary estimate towards the null.\n- **Baseline balance:** Groups were well balanced for illness severity (median APACHE II score 17 in both groups) and pre-enrolment oxygenation. Small imbalances (e.g., BMI 27.6 vs 26.6) are unlikely to explain the effect size.\n\n**Verdict:** Overall, internal validity is strong for the primary physiological endpoint, supported by concealed randomisation, high protocol adherence, objective outcome measurement, and consistent subgroup effects; the main residual threats are lack of blinding and co-intervention variability."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Participants reflect common ED/ICU intubation indications with moderate-to-high illness severity, but the trial preferentially enrolled cases where clinicians judged both NIV and oxygen-mask preoxygenation acceptable. Patients requiring immediate 'crash' intubation, those already receiving positive-pressure ventilation, and those with clear aspiration risk or practical contraindications to NIV were commonly not enrolled.\n- **Applicability / setting:** The intervention requires rapid access to NIV-capable equipment and staff familiar with NIV setup during airway management; applicability is strongest in well-resourced ED/ICUs and may be more limited in resource-constrained settings or prehospital environments.\n\n**Verdict:** Generalisability is moderate-to-high for adult ED/ICU intubations where NIV is feasible and not contraindicated, but is limited for immediate/emergent intubations, patients already on positive-pressure support, and those with high aspiration risk or facial/behavioural barriers to NIV."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, multicentre RCT across both ED and ICU settings (n=1301), improving credibility and clinical relevance.\n- Objective primary outcome with continuous physiological data collection by an independent observer.\n- High adherence to assigned preoxygenation strategy (95.5% and 98.8%) with low crossover.\n- Broad clinical case-mix with consistent direction of effect across prespecified subgroups.\n\n**Limitations**\n- Open-label design permits differential co-interventions (e.g., bag-mask ventilation and high-flow nasal oxygen), complicating mechanistic attribution and likely attenuating the estimated treatment effect.\n- Primary endpoint is a physiological surrogate; the trial was not powered for definitive conclusions about mortality or other patient-centred outcomes.\n- Selection based on clinician judgement that both strategies were acceptable, plus frequent non-enrolment of very urgent cases, limits inference for 'crash' intubations and those with clear NIV contraindications.\n- NIV settings and devices were pragmatic and variable across sites; the optimal NIV 'dose' for preoxygenation in different physiological phenotypes remains uncertain."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "For adult ED/ICU intubations where NIV is feasible and not contraindicated, NIV preoxygenation should be considered the default strategy to reduce peri-intubation hypoxaemia."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Comparator choice and co-interventions:** Critique focused on whether an 'oxygen mask' comparator best represents contemporary best practice; the oxygen-mask group received bag-mask ventilation between induction and laryngoscopy in 30.8% and high-flow nasal oxygen during preoxygenation in 12.2%, potentially diluting the incremental effect of NIV and complicating mechanistic attribution.\n- **Bundled intervention vs 'pure' preoxygenation:** NIV was commonly continued during the interval between induction and laryngoscopy (82.5% received NIV in this interval), so PREOXI tests a package of preoxygenation plus peri-induction positive-pressure support; this complicates translation to environments that avoid post-induction ventilation because of aspiration concerns.\n- **Harms and rare events:** Aspiration (0.9% vs 1.4%) and pneumothorax (1.4% vs 1.4% among those with imaging) were uncommon; the trial cannot exclude small increases in rare complications, so careful patient selection and vigilance for gastric insufflation/aspiration remain necessary.\n- **Selection and workflow constraints:** Screening-to-enrolment attrition was substantial (4567 screened; 3266 not enrolled), with common non-enrolment due to urgency and pre-existing positive-pressure ventilation; findings apply most directly to intubations where clinicians have time and equipoise to apply either strategy."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal NIV 'dose' (pressure settings, duration) for preoxygenation in different physiological phenotypes?\n- Does the benefit of NIV preoxygenation translate to improved patient-centred outcomes like mortality in a trial powered for these endpoints?\n- What is the role of NIV preoxygenation in settings where bag-mask ventilation or high-flow nasal oxygen is already standard during induction?\n- Can the findings be safely extrapolated to patients with higher aspiration risk or those requiring immediate 'crash' intubation?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -1,0 +1,767 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "checklist-icu",
+  "acronym": "CHECKLIST-ICU",
+  "title": "Effect of a Quality Improvement Intervention With Daily Round Checklists, Goal Setting, and Clinician Prompting on Mortality of Critically Ill Patients",
+  "year": 2016,
+  "citation": {
+    "text": "Cavalcanti AB, Bozza FA, Machado FR, et al; Writing Group for the CHECKLIST-ICU Investigators and the Brazilian Research in Intensive Care Network (BRICNet). Effect of a quality improvement intervention with daily round checklists, goal setting, and clinician prompting on mortality of critically ill patients: a randomized clinical trial. JAMA. 2016;315(14):1480-1490.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2016.3463",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "General ICU",
+    "system": "Multisystem",
+    "subtopic": "Quality & Safety",
+    "tags": [
+      "checklist",
+      "daily goals",
+      "clinician prompting",
+      "quality improvement",
+      "cluster randomized trial",
+      "ICU processes",
+      "safety culture"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Miscellaneous"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Miscellaneous/CHECKLIST-ICU"
+    ]
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "RCT — cluster-randomized, multicenter, parallel-group, pragmatic",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 6761,
+    "evidence_level": "High-quality cluster RCT",
+    "setting": "118 adult ICUs in Brazil (all regions; public and private hospitals); enrolled consecutively eligible patients over ≤6 months per phase.",
+    "follow_up": "In-hospital mortality up to 60 days; secondary clinical outcomes within hospital stay; process outcomes measured repeatedly from ICU day 2 to 17."
+  },
+  "pico": {
+    "population": "Adult patients (≥18 years) with ICU stay >48 hours in 118 Brazilian ICUs capable of multidisciplinary rounds.",
+    "intervention": "Daily multidisciplinary rounds with a nurse-read checklist covering 11 care processes (VTE prevention, VAP prevention, device removal, nutrition, sedation, extubation readiness, sepsis/ARDS detection, antibiotic optimisation, low tidal volume), explicit daily goals recorded on a standardised form, and afternoon nurse-led clinician prompting to resolve pending items; supported by initiation visit, audit and feedback, SMS reminders, and targeted contact for low adherence.",
+    "comparison": "Routine care (multidisciplinary rounds if locally practised) with no structured checklist, goals form, or prompting.",
+    "outcome": "In-hospital mortality truncated at 60 days (primary); ICU mortality, central line–associated bloodstream infection, ventilator-associated pneumonia, urinary tract infection, ventilator-free days at 28 days, ICU/hospital length of stay, process-of-care adherence, safety culture (SAQ)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Checklist + goals review",
+      "detail": "Daily multidisciplinary rounds with a nurse-read checklist covering 11 care processes (VTE prevention, VAP prevention, device removal, nutrition, sedation, extubation readiness, sepsis/ARDS detection, antibiotic optimisation, low tidal volume), explicit daily goals recorded on a standardised form, and afternoon nurse-led clinician prompting to resolve pending items; supported by initiation visit, audit and feedback, SMS reminders, and targeted contact for low adherence.",
+      "n": 3327
+    },
+    {
+      "id": "b",
+      "label": "Usual care",
+      "detail": "Routine care (multidisciplinary rounds if locally practised) with no structured checklist, goals form, or prompting.",
+      "n": 3434
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In 118 Brazilian ICUs, a multifaceted checklist + daily goals + clinician prompting intervention did not reduce in-hospital mortality (32.9% vs 34.8%; adjusted OR 1.02, 95% CI 0.82–1.26), but improved some care processes and safety culture.",
+    "bottom_line": "Adopt daily rounding checklists with explicit goal setting and nurse-led prompting to improve ICU processes and team culture, but do not expect a mortality reduction from this strategy alone.",
+    "applies_to": "Adult ICU patients with prolonged stay in settings capable of structured multidisciplinary rounds; effects most evident for urinary catheter removal and lung-protective ventilation where baseline adherence is imperfect.",
+    "does_not_mean": [
+      "Checklists are ineffective; they improve reliability and safety climate but have a ceiling on hard clinical outcomes when the preventable fraction of mortality is small or the intervention dose/duration is limited."
+    ],
+    "caveats": [
+      "Weekday-only delivery may dilute effectiveness",
+      "Duration ≥6 months likely needed for deeper cultural change",
+      "May be less effective in ICUs with already high adherence or poor organisational readiness"
+    ],
+    "takeaway": "A well-implemented daily rounding checklist with explicit goals and clinician prompting improved ICU process reliability and team culture but did not reduce mortality in Brazilian ICUs.",
+    "authors_conclusion": "The intervention did not reduce in-hospital mortality but improved several care processes and perceptions of teamwork and safety climate. Checklists and daily goal setting with prompting are best viewed as tools to enhance care reliability and team function, not as standalone mortality-reduction strategies."
+  },
+  "outcomes": [
+    {
+      "name": "In-hospital mortality ≤60 days",
+      "role": "primary",
+      "a": {
+        "events": 1096,
+        "total": 3327,
+        "text": "1096/3327 (32.9%)",
+        "pct": 32.9
+      },
+      "b": {
+        "events": 1196,
+        "total": 3434,
+        "text": "1196/3434 (34.8%)",
+        "pct": 34.8
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.02,
+        "ci": [
+          0.82,
+          1.26
+        ],
+        "p": "0.88",
+        "text": "OR 1.02 0.82–1.26"
+      },
+      "note": "Adjusted for clustering, baseline ICU SMR, and patient SAPS 3.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.946,
+        "ci": [
+          0.885,
+          1.011
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 874,
+        "total": 3324,
+        "text": "874/3324 (26.3%)",
+        "pct": 26.3
+      },
+      "b": {
+        "events": 871,
+        "total": 3434,
+        "text": "871/3434 (25.4%)",
+        "pct": 25.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.17,
+        "ci": [
+          0.93,
+          1.47
+        ],
+        "p": "0.19",
+        "text": "OR 1.17 0.93–1.47"
+      },
+      "note": "Adjusted; ICC=0.13.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.037,
+        "ci": [
+          0.956,
+          1.124
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Central line–associated bloodstream infection (per 1000 catheter-days)",
+      "role": "safety",
+      "a": {
+        "events": 143,
+        "total": 17286,
+        "text": "143/17,286 (8.3/1000)",
+        "pct": 0.8
+      },
+      "b": {
+        "events": 153,
+        "total": 18475,
+        "text": "153/18,475 (8.3/1000)",
+        "pct": 0.8
+      },
+      "effect": {
+        "measure": "Rate ratio",
+        "value": 1.03,
+        "ci": [
+          0.73,
+          1.45
+        ],
+        "p": "0.88",
+        "text": "Rate ratio 1.03 0.73–1.45"
+      },
+      "note": "Adjudicated by blinded committee.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.999,
+        "ci": [
+          0.796,
+          1.254
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-associated pneumonia (per 1000 MV-days)",
+      "role": "secondary",
+      "a": {
+        "events": 64,
+        "total": 11823,
+        "text": "64/11,823 (5.4/1000)",
+        "pct": 0.5
+      },
+      "b": {
+        "events": 65,
+        "total": 13569,
+        "text": "65/13,569 (4.8/1000)",
+        "pct": 0.5
+      },
+      "effect": {
+        "measure": "Rate ratio",
+        "value": 1.04,
+        "ci": [
+          0.68,
+          1.58
+        ],
+        "p": "0.87",
+        "text": "Rate ratio 1.04 0.68–1.58"
+      },
+      "note": "Adjudicated by blinded committee.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.13,
+        "ci": [
+          0.801,
+          1.594
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Urinary tract infection (per 1000 UC-days)",
+      "role": "safety",
+      "a": {
+        "events": 158,
+        "total": 14975,
+        "text": "158/14,975 (10.6/1000)",
+        "pct": 1.1
+      },
+      "b": {
+        "events": 151,
+        "total": 18954,
+        "text": "151/18,954 (8.0/1000)",
+        "pct": 0.8
+      },
+      "effect": {
+        "measure": "Rate ratio",
+        "value": 1.28,
+        "ci": [
+          0.91,
+          1.81
+        ],
+        "p": "0.16",
+        "text": "Rate ratio 1.28 0.91–1.81"
+      },
+      "note": "No blinded adjudication.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.324,
+        "ci": [
+          1.061,
+          1.654
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days at 28 days",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 13.0 (95% CI 12.8–13.2)"
+      },
+      "b": {
+        "text": "Mean 13.4 (95% CI 13.2–13.6)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.4,
+        "ci": [
+          -1.26,
+          0.46
+        ],
+        "p": "0.36",
+        "text": "Mean difference -0.40 -1.26 to 0.46"
+      },
+      "note": "Prespecified secondary outcome.",
+      "plot": null
+    },
+    {
+      "name": "ICU length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 10.2 (95% CI 9.8–10.6)"
+      },
+      "b": {
+        "text": "Mean 10.4 (95% CI 10.1–10.7)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.24,
+        "ci": [
+          -0.67,
+          0.19
+        ],
+        "p": "0.28",
+        "text": "Mean difference -0.24 -0.67 to 0.19"
+      },
+      "note": "Cluster-adjusted.",
+      "plot": null
+    },
+    {
+      "name": "Hospital length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 18.7 (95% CI 18.2–19.2)"
+      },
+      "b": {
+        "text": "Mean 20.0 (95% CI 19.4–20.6)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -0.32,
+        "ci": [
+          -0.95,
+          0.31
+        ],
+        "p": "0.31",
+        "text": "Mean difference -0.32 -0.95 to 0.31"
+      },
+      "note": "Cluster-adjusted.",
+      "plot": null
+    },
+    {
+      "name": "Low tidal volume (≤8 mL/kg PBW; ventilated patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 3012,
+        "total": 4459,
+        "text": "3012/4459 (67.5%)",
+        "pct": 67.5
+      },
+      "b": {
+        "events": 3031,
+        "total": 5149,
+        "text": "3031/5149 (58.9%)",
+        "pct": 58.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.14,
+        "ci": [
+          1.03,
+          1.26
+        ],
+        "p": "0.01",
+        "text": "RR 1.14 1.03–1.26"
+      },
+      "note": "Process adherence; model-based adjusted RR.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.148,
+        "ci": [
+          1.113,
+          1.183
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Moderate/mild sedation or alert & calm (RASS –3 to 0; ventilated patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 1805,
+        "total": 4462,
+        "text": "1805/4462 (40.5%)",
+        "pct": 40.5
+      },
+      "b": {
+        "events": 1800,
+        "total": 5149,
+        "text": "1800/5149 (35.0%)",
+        "pct": 35.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.19,
+        "ci": [
+          1.0,
+          1.42
+        ],
+        "p": "0.05",
+        "text": "RR 1.19 1.00–1.42"
+      },
+      "note": "Borderline significance.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.157,
+        "ci": [
+          1.099,
+          1.218
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Central venous catheter use (patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 17286,
+        "total": 23861,
+        "text": "17,286/23,861 (72.4%)",
+        "pct": 72.4
+      },
+      "b": {
+        "events": 18475,
+        "total": 25329,
+        "text": "18,475/25,329 (72.9%)",
+        "pct": 72.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.9,
+        "ci": [
+          0.83,
+          0.98
+        ],
+        "p": "0.02",
+        "text": "RR 0.90 0.83–0.98"
+      },
+      "note": "Model-based adjusted RR.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.993,
+        "ci": [
+          0.982,
+          1.004
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Indwelling urinary catheter use (patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 14975,
+        "total": 23861,
+        "text": "14,975/23,861 (62.8%)",
+        "pct": 62.8
+      },
+      "b": {
+        "events": 18954,
+        "total": 25329,
+        "text": "18,954/25,329 (74.8%)",
+        "pct": 74.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.86,
+        "ci": [
+          0.8,
+          0.93
+        ],
+        "p": "<0.001",
+        "text": "RR 0.86 0.80–0.93"
+      },
+      "note": "Largest process effect; remained significant after Sidak correction (α=0.002).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.839,
+        "ci": [
+          0.829,
+          0.849
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Head-of-bed elevation ≥30° (eligible patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 7129,
+        "total": 7460,
+        "text": "7129/7460 (95.6%)",
+        "pct": 95.6
+      },
+      "b": {
+        "events": 7071,
+        "total": 7882,
+        "text": "7071/7882 (89.7%)",
+        "pct": 89.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.05,
+        "ci": [
+          0.99,
+          1.11
+        ],
+        "p": "0.14",
+        "text": "RR 1.05 0.99–1.11"
+      },
+      "note": "High baseline adherence.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.065,
+        "ci": [
+          1.056,
+          1.075
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Adequate VTE prophylaxis (eligible patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 6963,
+        "total": 9306,
+        "text": "6963/9306 (74.8%)",
+        "pct": 74.8
+      },
+      "b": {
+        "events": 7339,
+        "total": 9781,
+        "text": "7339/9781 (75.0%)",
+        "pct": 75.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.05,
+        "ci": [
+          0.91,
+          1.22
+        ],
+        "p": "0.50",
+        "text": "RR 1.05 0.91–1.22"
+      },
+      "note": "None",
+      "plot": {
+        "measure": "RR",
+        "value": 0.997,
+        "ci": [
+          0.981,
+          1.014
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Diet administration (eligible patient-days)",
+      "role": "secondary",
+      "a": {
+        "events": 7374,
+        "total": 9306,
+        "text": "7374/9306 (79.2%)",
+        "pct": 79.2
+      },
+      "b": {
+        "events": 7468,
+        "total": 9781,
+        "text": "7468/9781 (76.4%)",
+        "pct": 76.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.03,
+        "ci": [
+          0.89,
+          1.2
+        ],
+        "p": "0.65",
+        "text": "RR 1.03 0.89–1.20"
+      },
+      "note": "None",
+      "plot": {
+        "measure": "RR",
+        "value": 1.038,
+        "ci": [
+          1.022,
+          1.054
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Teamwork climate (SAQ positive responses)",
+      "role": "secondary",
+      "a": {
+        "events": 1683,
+        "total": 3130,
+        "text": "1683/3130 (53.8%)",
+        "pct": 53.8
+      },
+      "b": {
+        "events": 1471,
+        "total": 3212,
+        "text": "1471/3212 (45.8%)",
+        "pct": 45.8
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.3,
+        "ci": [
+          1.08,
+          1.57
+        ],
+        "p": "0.01",
+        "text": "OR 1.30 1.08–1.57"
+      },
+      "note": "Improved teamwork.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.174,
+        "ci": [
+          1.117,
+          1.234
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Safety climate (SAQ positive responses)",
+      "role": "safety",
+      "a": {
+        "events": 1142,
+        "total": 3128,
+        "text": "1142/3128 (36.5%)",
+        "pct": 36.5
+      },
+      "b": {
+        "events": 1024,
+        "total": 3214,
+        "text": "1024/3214 (31.9%)",
+        "pct": 31.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.27,
+        "ci": [
+          1.02,
+          1.57
+        ],
+        "p": "0.03",
+        "text": "OR 1.27 1.02–1.57"
+      },
+      "note": "Modest improvement; other SAQ domains not significantly different.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.146,
+        "ci": [
+          1.07,
+          1.227
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "CHECKLIST-ICU is a well-conducted, high-fidelity cluster RCT that provides strong evidence that a multifaceted checklist intervention does not reduce mortality in heterogeneous Brazilian ICUs, despite improving some care processes and safety culture.",
+    "internal_validity": "Moderate to strong internal validity: concealed allocation, high fidelity, objective primary endpoint; main threats are lack of clinician blinding and incomplete screening denominator data.",
+    "external_validity": "Generalisability is moderate to adult ICUs capable of structured multidisciplinary rounds; less certain in units with already high baseline adherence or different organisational constraints.",
+    "strengths": [
+      "Large pragmatic cluster-randomized design minimise contamination across 118 heterogeneous ICUs.",
+      "Prespecified protocol and statistical analysis plan with mixed-effects models properly accounting for clustering.",
+      "High implementation fidelity with direct measurement of both process adherence and safety culture (SAQ).",
+      "Blinded adjudication for VAP and CLABSI reduce outcome detection bias."
+    ],
+    "limitations": [
+      "Unblinded clinicians and adherence data collectors may inflate performance effects, especially for process outcomes.",
+      "Eligibility based on ICU stay >48h and exclusion of patients expected to die between 48–72h creates a selected cohort; screening logs for all admissions not reported.",
+      "Intervention duration limited to ≤6 months per ICU, potentially too short for mortality impact.",
+      "Multiple secondary outcomes; few persisted after multiplicity correction."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Would a longer intervention duration (>6 months) with continuous (7-day) coverage yield mortality benefit?",
+      "Which specific components (checklist, goal setting, prompting) are most effective, and are they additive?",
+      "Can baseline organisational culture predict which ICUs benefit most?",
+      "What is the optimal strategy to sustain improvements after the intervention period ends?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "118 ICUs, 6761 patients",
+      "In-hospital mortality 32.9% vs 34.8% (OR 1.02) – no benefit",
+      "Urinary catheter use 62.8% vs 74.8% (RR 0.86) – largest process gain",
+      "Teamwork climate improved (OR 1.30)"
+    ],
+    "takeaway": "A well-implemented daily rounding checklist with explicit goals and clinician prompting improved ICU process reliability and team culture but did not reduce mortality in Brazilian ICUs."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** ICU care requires consistent delivery of evidence-based processes under time pressure and high cognitive load; omission errors and failure to communicate daily goals are common and may be amplified by hierarchical team dynamics. Prior ICU checklist studies were mostly before–after designs with risk of bias and uncertain effects on mortality.\n\n**Gap.** Does a multifaceted checklist-based QI programme reduce mortality in heterogeneous, real-world ICUs?\n\n**Hypothesis.** The intervention would reduce in-hospital mortality via improved adherence to targeted care processes and improved safety culture/teamwork."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Two-phase (baseline observational then cluster-randomized), multicenter, pragmatic, investigator-initiated, parallel-group cluster trial; randomisation stratified by baseline ICU mortality.\n\n**Setting:** 118 adult ICUs in Brazil (all regions; public and private hospitals); enrolled consecutively eligible patients over ≤6 months per phase.\n\n**Inclusion**\n- Adult patients (≥18 years) with ICU stay >48 hours\n\n**Exclusion**\n- Moribund patients with high probability of death anticipated between 48 and 72 hours\n- Exclusive palliative care\n- Suspected or confirmed brain death\n\n**Intervention:** Core: Weekday multidisciplinary rounds where a nurse read a checklist targeting 11 care processes; explicit daily goals recorded and read aloud. Afternoon nurse reviewed goals and contacted on-call physician about pending items. Implementation: investigator meeting, initiation visit with steering-committee intensivist, monthly audit & feedback, website/resources, videos, active SMS reminders 1–3 times/week, targeted contact with directors if adherence low. Applied for all eligible patients throughout ICU stay (goal Monday–Friday).\n\n**Comparison:** Routine care, including local multidisciplinary visits, with no pre-intervention training, no structured checklist/goals form, and no clinician prompting. Control ICUs agreed to receive the intervention after study completion.\n\n**Blinding:** Caregivers not blinded (behavioural intervention); research coordinators and statistician not blinded to group assignment. VAP and CLABSI adjudicated by a blinded committee.\n\n**Sample size & power:** 102 ICUs (~5100 patients) required to detect a 6% absolute reduction in in-hospital mortality (from 30% to 24%) with 90% power at 5% significance, assuming cluster coefficient of variation K=0.25. Final enrolment: 118 ICUs, 6761 patients.\n\n**Primary outcome:** In-hospital mortality truncated at 60 days\n\n**Secondary outcomes**\n- ICU mortality\n- Central line–associated bloodstream infection (per 1000 catheter-days)\n- Ventilator-associated pneumonia (per 1000 ventilator-days)\n- Urinary tract infection associated with urinary catheter (per 1000 catheter-days)\n- Ventilator-free days at 28 days\n- ICU length of stay\n- Hospital length of stay\n- Adherence to care processes (low tidal volume ventilation, sedation depth, device utilisation, VTE prophylaxis, diet, head-of-bed elevation)\n- Safety culture and teamwork climate (Safety Attitudes Questionnaire)\n\n**Follow-up:** In-hospital mortality up to 60 days; secondary clinical outcomes within hospital stay; process outcomes measured repeatedly from ICU day 2 to 17."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No reduction in in-hospital mortality (32.9% vs 34.8%; adjusted OR 1.02, 95% CI 0.82–1.26, P=0.88).\n- Improved process adherence on several targets: urinary catheter use (62.8% vs 74.8% of patient-days; adjusted RR 0.86, P<0.001), low tidal volume ventilation (67.5% vs 58.9%; adjusted RR 1.14, P=0.01), central venous catheter use (adjusted RR 0.90, P=0.02).\n- Modest improvements in teamwork climate (positive SAQ 53.8% vs 45.8%; OR 1.30, P=0.01) and safety climate (36.5% vs 31.9%; OR 1.27, P=0.03).\n- No significant differences in infection rates, ventilator-free days, or length of stay."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Prespecified clinical subgroups (baseline ICU mortality, hospital regime, admission type, SOFA, sepsis, MV) | Not specified individually | Not specified individually | Interaction P | All non-significant | N/A | N/S | No evidence of effect modification across any prespecified clinical subgroup. |\n| Baseline safety climate below median | Not reported | Not reported | OR | 0.75 | 0.53–1.04 | <0.01 | Exploratory; direction suggests potential benefit in low-safety-climate ICUs. |\n| Baseline safety climate above median | Not reported | Not reported | OR | 1.38 | 0.99–1.92 | <0.01 | Exploratory. |\n| Baseline perception of management below median | Not reported | Not reported | OR | 0.73 | 0.53–1.02 | <0.01 | Exploratory. |\n| Baseline perception of management above median | Not reported | Not reported | OR | 1.43 | 1.02–1.99 | <0.01 | Exploratory; possible detrimental signal in high-management-perception ICUs. |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No intervention-related harms or adverse events were specifically reported beyond the prespecified clinical outcomes and infections. The intervention was a behavioral QI bundle; no direct patient harm is expected."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Cluster randomisation with concealed sequence generation: statistician received only ICU codes, not identities, before assigning allocation. Permuted blocks of 4, stratified by median baseline mortality. ICUs randomised only after meeting data completeness criteria (≥30 patients, SAQ response >75% staff), reducing post-randomisation attrition.\n- **Blinding / performance bias:** Clinicians unblinded (behavioural intervention); possible performance effects and differential co-interventions. Research staff not blinded for adherence data collection. Primary outcome (mortality) is objective; VAP and CLABSI adjudicated by blinded committee.\n- **Attrition / ITT vs per-protocol:** Vital status missing for only 3 patients, handled with multiple imputation; ITT principles maintained. No evidence of post-randomisation cluster dropout; all 118 ICUs completed follow-up.\n- **Protocol adherence / crossover:** High implementation fidelity: multidisciplinary rounds occurred on 92.8 vs 61.5 days/100 patient-weekdays (intervention vs control). Checklist use 90.6 days/100, and prompting 89.1 days/100 in intervention. Process separation confirmed by outcome data (e.g., urinary catheter use significantly lower).\n- **Baseline balance:** Cluster-level imbalances typical of pragmatic trials (e.g., academic status, bed numbers). Patient-level: mean SAPS 3 at admission was lower in intervention (51.2 ± 17.9 vs 54.2 ± 17.5), a difference that would bias toward benefit, yet no mortality reduction seen.\n- **Heterogeneity and clustering:** Large number of clusters (59 per arm) strengthens robustness; analyses accounted for ICU clustering with mixed-effects models. ICC for ICU mortality was 0.13.\n- **Timing and dose:** Intervention primarily on weekdays; potential limited dose if weekend drift is important. Duration capped at ≤6 months per ICU, limiting time for organisational change to affect hard outcomes.\n- **Outcome assessment and multiplicity:** Primary endpoint objective; multiple secondary outcomes tested. Authors reported Sidak correction; only urinary catheter use remained significant.\n\n**Verdict:** Moderate to strong internal validity: concealed allocation, high fidelity, objective primary endpoint; main threats are lack of clinician blinding and incomplete screening denominator data."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** ICUs from all Brazilian regions, both public and private, but required baseline data-collection capability and willingness for structured QI. Excluded ICUs already using checklists or not performing multidisciplinary rounds, limiting generalisability to settings without rounding infrastructure or with mature checklist systems.\n- **Applicability / setting:** Eligibility restricted to ICU stay >48h; findings apply to patients with prolonged ICU exposure but not to early trajectories. Intervention is low-tech and scalable but requires nursing empowerment, reliable rounds, and leadership engagement. Effects may be context-dependent (baseline adherence, safety culture).\n\n**Verdict:** Generalisability is moderate to adult ICUs capable of structured multidisciplinary rounds; less certain in units with already high baseline adherence or different organisational constraints."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic cluster-randomized design minimise contamination across 118 heterogeneous ICUs.\n- Prespecified protocol and statistical analysis plan with mixed-effects models properly accounting for clustering.\n- High implementation fidelity with direct measurement of both process adherence and safety culture (SAQ).\n- Blinded adjudication for VAP and CLABSI reduce outcome detection bias.\n\n**Limitations**\n- Unblinded clinicians and adherence data collectors may inflate performance effects, especially for process outcomes.\n- Eligibility based on ICU stay >48h and exclusion of patients expected to die between 48–72h creates a selected cohort; screening logs for all admissions not reported.\n- Intervention duration limited to ≤6 months per ICU, potentially too short for mortality impact.\n- Multiple secondary outcomes; few persisted after multiplicity correction."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "The intervention did not reduce in-hospital mortality but improved several care processes and perceptions of teamwork and safety climate. Checklists and daily goal setting with prompting are best viewed as tools to enhance care reliability and team function, not as standalone mortality-reduction strategies."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Selection and eligibility defined after 48 hours:** Enrolling only patients surviving to >48h (and excluding those expected to die between 48–72h) complicates interpretation; authors provided clarifications on design intent and bias control.\n- **Mortality as an insensitive endpoint for behavioral QI:** The intervention improved processes and safety culture but not mortality, suggesting mortality may be too distant or confounded to reflect checklist benefits unless baseline non-adherence is extreme or the intervention is more continuous.\n- **Multiplicity and interpretation of secondary outcomes:** Nominal significance for several secondary endpoints did not consistently survive Sidak correction; the clearest signal remains urinary catheter use.\n- **Hypothesis-generating heterogeneity by baseline culture:** Exploratory analyses suggest possible benefit in low-safety-climate ICUs vs harm signals in high-management-perception ICUs, but these are hypothesis-generating only.\n- **Alignment with infection-prevention implementation strategies:** Contemporary HAI prevention guidance emphasises daily assessment of device necessity and structured team processes—areas directly targeted by CHECKLIST-ICU—even though mortality was unchanged.\n- **Subsequent systematic syntheses:** Systematic reviews of ward-round/checklist interventions generally show improvements in process and communication outcomes with low-to-moderate certainty, while effects on mortality and length of stay remain inconsistent across heterogeneous designs and settings."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would a longer intervention duration (>6 months) with continuous (7-day) coverage yield mortality benefit?\n- Which specific components (checklist, goal setting, prompting) are most effective, and are they additive?\n- Can baseline organisational culture predict which ICUs benefit most?\n- What is the optimal strategy to sustain improvements after the intervention period ends?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

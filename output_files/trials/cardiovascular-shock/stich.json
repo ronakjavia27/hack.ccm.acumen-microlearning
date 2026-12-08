@@ -1,0 +1,213 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "stich",
+  "acronym": "STICH (CABG)",
+  "title": "Coronary-Artery Bypass Surgery in Patients with Ischemic Cardiomyopathy",
+  "year": 2011,
+  "citation": {
+    "text": "Velazquez EJ, Lee KL, Deja MA, et al; for the STICH Investigators. Coronary-artery bypass surgery in patients with left ventricular dysfunction. N Engl J Med. 2011;364(17):1607-1616. doi:10.1056/NEJMoa1100356.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Eric J. Velazquez, M.D.",
+    "doi": "",
+    "registration": "",
+    "funding": "National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Ischemic & Hemorrhagic Stroke",
+    "tags": [
+      "Ischemic Cardiomyopathy",
+      "Heart Failure",
+      "Coronary Artery Bypass Grafting (CABG)"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Ischemic & Hemorrhagic Stroke"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "stich",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Observational",
+    "features": [
+      "multicentre"
+    ],
+    "n": 1212,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "patients with coronary artery disease and severe left ventricular systolic dysfunction (ejection fraction ≤35%)",
+    "intervention": "coronary artery bypass grafting (CABG) plus optimal medical therapy",
+    "comparison": "optimal medical therapy alone",
+    "outcome": "the rate of all-cause mortality"
+  },
+  "pico_question": "In patients with coronary artery disease and severe left ventricular systolic dysfunction (ejection fraction ≤35%) (Population), does coronary artery bypass grafting (CABG) plus optimal medical therapy (Intervention) compared to optimal medical therapy alone (Comparison) reduce the rate of all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "CABG + medical therapy",
+      "detail": "coronary artery bypass grafting (CABG) plus optimal medical therapy",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Medical therapy",
+      "detail": "optimal medical therapy alone",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In a cohort of patients with coronary artery disease and left ventricular dysfunction, there was no significant difference in the rate of death from any cause between patients who underwent medical therapy alone and those who underwent medical therapy plus CABG.",
+    "bottom_line": "The STICH trial was highly influential. Despite the neutral primary outcome, the significant benefits seen in key cardiovascular secondary endpoints, combined with subsequent long-term follow-up showing a mortality benefit emerging over time, solidified the role of CABG as an important therapeutic option for appropriately selected patients with ischemic cardiomyopathy. - Specific Recommendations:",
+    "applies_to": "For patients with severe ischemic LV dysfunction (EF ≤35%) and significant coronary artery disease.",
+    "does_not_mean": [
+      "This trial does not mean all patients with ischemic cardiomyopathy should undergo CABG. The decision requires careful consideration of operative risk, coronary anatomy, and patient comorbidities."
+    ],
+    "caveats": [
+      "The benefits of CABG must be weighed against the upfront risks of major surgery."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"In this randomized trial, there was no significant difference between medical therapy alone and medical therapy plus CABG with respect to the primary end point of death from any cause. Patients assigned to CABG, as compared with those assigned to medical therapy alone, had lower rates of death from cardiovascular causes and of death from any cause or hospitalization for cardiovascular causes.\""
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality",
+      "role": "primary",
+      "a": {
+        "text": "36%"
+      },
+      "b": {
+        "text": "41%"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.86,
+        "ci": [
+          0.72,
+          1.04
+        ],
+        "p": "0.12",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "HR",
+        "value": 0.86,
+        "ci": [
+          0.72,
+          1.04
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** This was a large, international, multicenter, randomized trial that addressed a fundamental and long-standing question in cardiology.",
+      "**Generalizability:** The inclusion of 99 centers worldwide increases the applicability of the findings.",
+      "**Long-term Follow-up:** The nearly 5-year median follow-up was a major strength, allowing for the assessment of long-term outcomes."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded. A significant number of patients (17%) in the medical therapy group crossed over to receive CABG during follow-up.",
+      "**External Validity (Generalizability):** The medical therapy available for heart failure has continued to evolve since the trial was conducted (e.g., with the introduction of ARNIs and SGLT2 inhibitors).",
+      "**Other:** The primary outcome was not met, and the benefit was seen in secondary endpoints. The event rates were lower than anticipated, which may have underpowered the study for its primary endpoint."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Ischemic heart disease is a leading cause of heart failure. While CABG was known to improve survival in patients with coronary artery disease and preserved or moderately impaired LV function, its role in patients with severe LV dysfunction was uncertain.\n- **Knowledge Gap:** It was unknown whether the high operative risks of CABG in patients with severe heart failure were justified by a potential long-term survival benefit. The benefit of revascularizing dysfunctional but viable myocardium in this population had not been established in a large randomized trial.\n- **Proposed Hypothesis:** The authors hypothesized that CABG, when added to optimal medical therapy, would reduce the rate of death from any cause as compared with medical therapy alone."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, international, randomized, unblinded, controlled trial.\n- **Setting:** 99 clinical centers in 22 countries.\n- **Trial Period:** Enrollment from July 2002 to May 2007.\n- Population:\n  - **Inclusion Criteria:** Patients with an ejection fraction of ≤35% and coronary artery disease amenable to CABG.\n  - **Exclusion Criteria:** Recent myocardial infarction, cardiogenic shock, or left main coronary artery stenosis >50%.\n- **Intervention:** Optimal medical therapy plus CABG.\n- **Control:** Optimal medical therapy alone.\n- **Management Common to Both Groups:** Both groups received guideline-directed optimal medical therapy for heart failure, including ACE inhibitors/ARBs, beta-blockers, and aldosterone antagonists as appropriate.\n- **Power and Sample Size:** The trial was powered to detect a 22% relative reduction in the risk of death, requiring 1200 patients.\n- Outcomes:\n  - **Primary Outcome:** All-cause mortality.\n  - **Secondary Outcomes:** Included death from cardiovascular causes, and death from any cause or hospitalization for cardiovascular causes."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 1212 patients were randomized (610 to CABG plus medical therapy, 602 to medical therapy alone). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned, with a median follow-up of 56 months.\n- **Primary Outcome:** There was no significant difference in the primary outcome of all-cause mortality between the CABG and medical therapy alone groups (36% vs 41%; P=0.12).\n- **Secondary Outcomes:** The CABG group had significantly lower rates of death from cardiovascular causes and of the composite of death from any cause or hospitalization for cardiovascular causes.\n- **Adverse Events:** Patients in the CABG group had a higher risk of perioperative complications, including a higher rate of stroke within 30 days."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcome was analyzed using the log-rank test.\n- **Primary Outcome Analysis:** Time to death from any cause was compared between the two groups using a Kaplan-Meier analysis.\n- **Key Statistic(s) Reported:** Hazard Ratio (HR) for all-cause mortality with CABG: 0.86 (95% CI, 0.72 to 1.04; P=0.12).\n- Interpretation of Key Statistic(s):\n  - **Hazard Ratio (HR):** An HR of 0.86 suggests a 14% lower hazard of death with CABG, but this did not reach statistical significance.\n  - **Confidence Interval (CI):** The 95% CI crosses 1.0, confirming the lack of a statistically significant difference for the primary outcome.\n  - **P-value:** The p-value of 0.12 is above the 0.05 threshold.\n- **Clinical Impact Measures:** Not applicable for the primary outcome as no significant difference was shown.\n- **Subgroup Analyses:** No significant interactions were found in pre-specified subgroup analyses."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** This was a large, international, multicenter, randomized trial that addressed a fundamental and long-standing question in cardiology.\n- **Generalizability:** The inclusion of 99 centers worldwide increases the applicability of the findings.\n- **Long-term Follow-up:** The nearly 5-year median follow-up was a major strength, allowing for the assessment of long-term outcomes."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded. A significant number of patients (17%) in the medical therapy group crossed over to receive CABG during follow-up.\n- **External Validity (Generalizability):** The medical therapy available for heart failure has continued to evolve since the trial was conducted (e.g., with the introduction of ARNIs and SGLT2 inhibitors).\n- **Other:** The primary outcome was not met, and the benefit was seen in secondary endpoints. The event rates were lower than anticipated, which may have underpowered the study for its primary endpoint."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"In this randomized trial, there was no significant difference between medical therapy alone and medical therapy plus CABG with respect to the primary end point of death from any cause. Patients assigned to CABG, as compared with those assigned to medical therapy alone, had lower rates of death from cardiovascular causes and of death from any cause or hospitalization for cardiovascular causes.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** The STICH trial was highly influential. Despite the neutral primary outcome, the significant benefits seen in key cardiovascular secondary endpoints, combined with subsequent long-term follow-up showing a mortality benefit emerging over time, solidified the role of CABG as an important therapeutic option for appropriately selected patients with ischemic cardiomyopathy.\n- Specific Recommendations:\n  - **Patient Selection:** For patients with severe ischemic LV dysfunction (EF ≤35%) and significant coronary artery disease.\n  - **Actionable Intervention:** CABG should be considered in addition to optimal medical therapy to reduce cardiovascular death and hospitalization.\n  - **Expected Benefit:** No proven all-cause mortality benefit at 5 years, but a significant reduction in cardiovascular death and hospitalization.\n- **What This Trial Does NOT Mean:** This trial does not mean all patients with ischemic cardiomyopathy should undergo CABG. The decision requires careful consideration of operative risk, coronary anatomy, and patient comorbidities.\n- **Implementation Caveats:** The benefits of CABG must be weighed against the upfront risks of major surgery."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** STICH was the definitive trial that provided randomized evidence to guide a practice that was previously based on observational data and clinical judgment.\n- **Influence on Subsequent Research:** The long-term (10-year) follow-up of the STICHES trial (2016) was crucial, as it ultimately did show a significant reduction in all-cause mortality with CABG, confirming that the benefit of surgery accrues over time. This has cemented the recommendations in clinical guidelines."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** What is the role of percutaneous revascularization (PCI) compared to CABG in this high-risk population? How do newer medical therapies for heart failure modify the relative benefit of revascularization?\n- **Future Directions:** Future research is needed to compare surgical versus percutaneous revascularization in this population and to integrate the findings of STICH with the modern era of heart failure pharmacotherapy."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was of fundamental importance, addressing a major treatment decision for a large and high-risk patient population.\n- **Methods:** The large, multicenter, randomized design was appropriate. The main limitations were the open-label design and the significant crossover rate from the medical therapy arm.\n- **Results:** This is a classic example of a trial where the primary endpoint was neutral, but strong signals of benefit in important secondary endpoints and subsequent long-term follow-up were ultimately practice-changing. The separation of the Kaplan- Meier curves over time was a key finding.\n- **Conclusions and Applicability:** The authors' conclusion is a precise reflection of the initial 5-year data. However, the long-term STICHES results are now integral to the interpretation of the trial. The findings are highly applicable and form the evidentiary basis for recommending CABG in selected patients with ischemic cardiomyopathy."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  }
+}

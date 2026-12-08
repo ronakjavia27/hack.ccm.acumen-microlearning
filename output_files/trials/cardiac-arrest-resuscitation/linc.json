@@ -1,0 +1,395 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "linc",
+  "acronym": "LINC",
+  "title": "Mechanical Chest Compressions and Simultaneous Defibrillation vs Conventional CPR in OHCA",
+  "year": 2014,
+  "citation": {
+    "text": "Rubertsson S, Lindgren E, Smekal D, et al. Mechanical chest compressions and simultaneous defibrillation vs conventional cardiopulmonary resuscitation in out-of-hospital cardiac arrest: the LINC randomized trial. JAMA. 2014;311(1):53-61.",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "10.1001/jama.2013.282538",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiac Arrest & Resuscitation",
+    "system": "Cardiology",
+    "subtopic": "Out-of-Hospital Cardiac Arrest — CPR Strategies",
+    "tags": [
+      "mechanical CPR",
+      "LUCAS",
+      "timed defibrillation",
+      "cardiac arrest",
+      "out-of-hospital cardiac arrest",
+      "CPR quality",
+      "EMS",
+      "resuscitation"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/LINC"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 2589,
+    "evidence_level": "High",
+    "setting": "4 Swedish, 1 British, and 1 Dutch EMS systems; enrolment January 2008 to August 2012, follow‑up completed February 2013.",
+    "follow_up": "Outcomes recorded to hospital discharge, 1 month, and 6 months (Cerebral Performance Category)."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) with unexpected EMS-treated out-of-hospital cardiac arrest, excluding traumatic arrest, pregnancy, body size incompatible with LUCAS, defibrillation before device arrival, and crew-witnessed immediate ROSC after defibrillation.",
+    "intervention": "Mechanical CPR with LUCAS device using a 3-minute compression cycle algorithm: first shock delivered at 90 seconds without rhythm analysis, then rhythm check after each cycle; if VF/VT, new 3-minute cycle and shock at 90 seconds (again without rhythm analysis). Standard ALS care otherwise.",
+    "comparison": "Conventional manual CPR according to 2005 European Resuscitation Council guidelines, with standard rhythm analysis and defibrillation during pauses.",
+    "outcome": "Primary: 4-hour survival. Secondary: ROSC, arrival at ED with palpable pulse, survival to hospital discharge, 6-month survival, 6-month survival with favourable neurological outcome (CPC 1–2)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Mechanical CPR (LUCAS)",
+      "detail": "Mechanical CPR with LUCAS device using a 3-minute compression cycle algorithm: first shock delivered at 90 seconds without rhythm analysis, then rhythm check after each cycle; if VF/VT, new 3-minute cycle and shock at 90 seconds (again without rhythm analysis). Standard ALS care otherwise.",
+      "n": 1300
+    },
+    {
+      "id": "b",
+      "label": "Manual CPR",
+      "detail": "Conventional manual CPR according to 2005 European Resuscitation Council guidelines, with standard rhythm analysis and defibrillation during pauses.",
+      "n": 1289
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In out-of-hospital cardiac arrest, a LUCAS mechanical CPR plus timed defibrillation bundle did not improve 4-hour survival or 6-month favourable neurological outcome compared with conventional manual CPR.",
+    "bottom_line": "LINC does not support routine prehospital use of mechanical CPR with this timed defibrillation strategy; the bundled intervention did not improve patient‑centred outcomes.",
+    "applies_to": "High‑resource EMS systems considering deployment of this exact bundle; excludes patients defibrillated very early.",
+    "does_not_mean": [
+      "Mechanical CPR is harmful or should never be used; it means routine use as tested did not enhance survival. The device may still have a role in selected scenarios (transport, cath lab, ECPR)."
+    ],
+    "caveats": [
+      "Deployment delays can offset theoretical haemodynamic advantages.",
+      "Protocol fidelity is variable in real‑world practice.",
+      "Cost, training, and maintenance requirements must be considered."
+    ],
+    "takeaway": "Routine mechanical CPR with timed defibrillation does not improve OHCA survival; reserve the device for settings where manual CPR is inadequate.",
+    "authors_conclusion": "Routine implementation of a LUCAS‑based mechanical CPR plus timed defibrillation algorithm did not improve early survival or longer‑term favourable neurological outcomes compared with conventional manual CPR."
+  },
+  "outcomes": [
+    {
+      "name": "4‑hour survival",
+      "role": "primary",
+      "a": {
+        "events": 307,
+        "total": 1300,
+        "text": "307/1300 (23.6%)",
+        "pct": 23.6
+      },
+      "b": {
+        "events": 305,
+        "total": 1289,
+        "text": "305/1289 (23.7%)",
+        "pct": 23.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.05,
+        "ci": null,
+        "p": ">.99",
+        "text": "Risk difference −0.05% −3.3% to 3.2%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.998,
+        "ci": [
+          0.869,
+          1.146
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Return of spontaneous circulation",
+      "role": "secondary",
+      "a": {
+        "events": 460,
+        "total": 1300,
+        "text": "460/1300 (35.4%)",
+        "pct": 35.4
+      },
+      "b": {
+        "events": 446,
+        "total": 1289,
+        "text": "446/1289 (34.6%)",
+        "pct": 34.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.78,
+        "ci": null,
+        "p": ".68",
+        "text": "Risk difference 0.78% −2.9% to 4.5%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.023,
+        "ci": [
+          0.921,
+          1.136
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Arrival at ED with palpable pulse",
+      "role": "secondary",
+      "a": {
+        "events": 366,
+        "total": 1300,
+        "text": "366/1300 (28.2%)",
+        "pct": 28.2
+      },
+      "b": {
+        "events": 357,
+        "total": 1289,
+        "text": "357/1289 (27.7%)",
+        "pct": 27.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.46,
+        "ci": null,
+        "p": ".83",
+        "text": "Risk difference 0.46% −3.0% to 3.9%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.017,
+        "ci": [
+          0.898,
+          1.15
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival to hospital discharge",
+      "role": "secondary",
+      "a": {
+        "events": 117,
+        "total": 1300,
+        "text": "117/1300 (9.0%)",
+        "pct": 9.0
+      },
+      "b": {
+        "events": 118,
+        "total": 1289,
+        "text": "118/1289 (9.2%)",
+        "pct": 9.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.15,
+        "ci": null,
+        "p": ".89",
+        "text": "Risk difference −0.15% −2.4% to 2.1%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.983,
+        "ci": [
+          0.77,
+          1.255
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "6‑month survival",
+      "role": "secondary",
+      "a": {
+        "events": 111,
+        "total": 1300,
+        "text": "111/1300 (8.5%)",
+        "pct": 8.5
+      },
+      "b": {
+        "events": 104,
+        "total": 1289,
+        "text": "104/1289 (8.1%)",
+        "pct": 8.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.47,
+        "ci": null,
+        "p": ".67",
+        "text": "Risk difference 0.47% −1.7% to 2.6%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.058,
+        "ci": [
+          0.819,
+          1.367
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "6‑month survival with CPC 1–2 (favourable neurological outcome)",
+      "role": "secondary",
+      "a": {
+        "events": 110,
+        "total": 1300,
+        "text": "110/1300 (8.5%)",
+        "pct": 8.5
+      },
+      "b": {
+        "events": 98,
+        "total": 1289,
+        "text": "98/1289 (7.6%)",
+        "pct": 7.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.86,
+        "ci": null,
+        "p": ".43",
+        "text": "Risk difference 0.86% −1.2% to 3.0%"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.113,
+        "ci": [
+          0.857,
+          1.445
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "LINC was a large, well‑powered RCT with an objective primary outcome, but the open‑label bundle design and significant protocol deviations introduce moderate internal validity concerns; generalisability is limited to systems that would implement this specific algorithm.",
+    "internal_validity": "Overall internal validity is moderate: randomisation was robust and primary outcome objective, but the open‑label bundle design, substantial protocol deviations, and bidirectional crossover dilute treatment contrast and limit inference.",
+    "external_validity": "Generalisability is moderate: relevant to advanced prehospital systems considering routine deployment of this exact bundle, but not to all uses of mechanical CPR or to settings with very early defibrillation.",
+    "strengths": [
+      "Large pragmatic multicentre prehospital randomised trial (n=2589) across multiple EMS systems and countries.",
+      "Clinically meaningful endpoints, including 6-month survival and neurological outcome (CPC).",
+      "Prespecified sample size and interim plan; objective primary outcome with minimal missingness.",
+      "Device safety and implementation issues described (crossover, adherence, device-related adverse events), aiding real-world interpretation."
+    ],
+    "limitations": [
+      "Open-label delivery with potential performance bias; neurological outcome assessment may be susceptible to unblinded influences.",
+      "Intervention was a bundle (mechanical compressions + timed shocks without rhythm analysis + workflow changes), limiting attribution of effects specifically to mechanical compressions.",
+      "Substantial deviations and crossovers (73/51 not receiving allocated treatment; 64/46 crossovers) reduce treatment separation and potentially bias toward the null.",
+      "CPR quality measures were formally quantified in only a 10% sample, limiting inference about compression depth/rate and interruption patterns across the full cohort.",
+      "Comparator reflected 2005 guideline era; changes in modern ALS and post-resuscitation care may alter applicability."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Subsequent large pragmatic RCTs (e.g., PARAMEDIC, CIRC)",
+        "relation": "Reinforced the neutral effect of routine mechanical CPR on survival, consistent with LINC; collectively shifted practice towards selective use."
+      }
+    ],
+    "unresolved": [
+      "Does mechanical CPR improve outcomes when used selectively in settings where manual CPR is compromised (transport, cath lab, ECPR)?",
+      "What is the optimal defibrillation strategy during mechanical CPR (timing, rhythm checks)?",
+      "How can deployment delays be minimised to realise potential haemodynamic benefits?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=2589",
+      "Primary (4‑hour survival): 23.6% vs 23.7% (risk difference –0.05%, CI –3.3% to 3.2%, P>.99)",
+      "6‑month favourable neurological outcome: 8.5% vs 7.6% (risk difference 0.86%, P=.43)"
+    ],
+    "takeaway": "Routine mechanical CPR with timed defibrillation does not improve OHCA survival; reserve the device for settings where manual CPR is inadequate."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Out-of-hospital cardiac arrest outcomes depend on early defibrillation and high-quality chest compressions with minimal interruptions. Manual CPR quality is variable, deteriorates with fatigue, and is logistically challenging during transport. Mechanical CPR devices can provide consistent compressions and higher chest compression fraction.\n\n**Gap.** The clinical value and safety of a timed defibrillation strategy without rhythm confirmation were unknown. Whether a bundle of mechanical CPR plus a pause‑minimising defibrillation algorithm improves early survival and longer‑term outcomes had not been tested in a large RCT.\n\n**Hypothesis.** A prehospital bundle of LUCAS mechanical CPR combined with a timed defibrillation strategy would improve 4‑hour survival compared with conventional manual CPR, and any early survival benefit would translate into improved longer‑term favourable neurological outcome (CPC 1–2) at 6 months."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, individual patient randomised controlled trial (1:1), open‑label.\n\n**Setting:** 4 Swedish, 1 British, and 1 Dutch EMS systems; enrolment January 2008 to August 2012, follow‑up completed February 2013.\n\n**Inclusion**\n- Adults (≥18 years) with unexpected EMS‑treated out‑of‑hospital cardiac arrest\n\n**Exclusion**\n- Traumatic arrest (including hanging)\n- Known pregnancy\n- Body size too large or too small for LUCAS device\n- Defibrillated before study device arrival\n- Crew‑witnessed arrest with ROSC after immediate defibrillation\n\n**Intervention:** Manual compressions until LUCAS deployment, then mechanical compressions. 3‑minute cycles: first shock delivered at 90 s without rhythm analysis; after each cycle, rhythm analysis—if VF/VT, new 3‑minute cycle with shock at 90 s again (no pause). Standard ALS care otherwise.\n\n**Comparison:** Conventional manual CPR per 2005 European Resuscitation Council guidelines, with rhythm analysis and defibrillation during pauses. Standard ALS care; post‑resuscitation care per local protocols (hypothermia, PCI not randomised).\n\n**Blinding:** Open‑label (device and algorithm make blinding infeasible); primary outcome (4‑hour survival) is objective; neurological outcome assessment may be susceptible to unblinding.\n\n**Sample size & power:** Planned 2500 to detect a 6% absolute increase in 4‑hour survival (25% → 31%) with 90% power at a 2‑sided significance of 5% (final threshold P<0.048 after interim analysis).\n\n**Primary outcome:** 4‑hour survival\n\n**Secondary outcomes**\n- Return of spontaneous circulation (ROSC)\n- Arrival at Emergency Department with palpable pulse\n- Survival to hospital discharge\n- 6‑month survival\n- 6‑month survival with favourable neurological outcome (CPC 1–2)\n\n**Follow-up:** Outcomes recorded to hospital discharge, 1 month, and 6 months (Cerebral Performance Category)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary outcome (4‑hour survival) nearly identical: 23.6% vs 23.7% (risk difference –0.05%, CI –3.3% to 3.2%, P>.99).\n- No significant differences in any secondary outcome, including 6‑month survival (8.5% vs 8.1%) and favourable neurological outcome (8.5% vs 7.6%, risk difference 0.86%, P=.43).\n- Intervention altered CPR process (higher chest compression fraction, different defibrillation exposure) but also delayed first defibrillation, potentially offsetting benefits."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Serious adverse events related to study procedure/device: 7 in intervention, 3 in comparison (definitions and event‑level details limited).\n- Device‑related adverse events: 23 events per 1282 device uses (8 malfunctions required discontinuation, 15 managed while continuing compressions)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** 1:1 sealed opaque envelopes at the patient’s side; no manipulation reported.\n- **Blinding / performance bias:** Open‑label design; primary outcome (4‑hour survival) objective and resistant to bias, but neurological outcome assessment could be influenced.\n- **Attrition / ITT vs per‑protocol:** 4 withdrawals (4/2593); 2589 analysed (ITT). Post‑randomisation eligibility violations retained. Missing outcomes imputed as non‑survivors (conservative).\n- **Protocol adherence / crossover:** 73 intervention and 51 comparison patients did not receive allocated treatment. Crossovers: 64 from intervention to manual CPR, 46 from manual to mechanical CPR. In the mechanical group, 24% did not fully adhere to the defibrillation algorithm.\n- **Baseline balance:** Groups well matched (age ~69 years, witnessed arrest ~66%, bystander CPR ~56%, initial rhythms similar).\n- **Separation of intervention (process measures):** Chest compression fraction higher in intervention (0.84 vs 0.78 from 10% sample). Defibrillation exposure differed markedly: 0 shocks in 24% vs 54%; 1 shock in 38% vs 13%; 4–20 shocks in 16% vs 18%. Time to first defibrillation later in intervention (median 17 vs 15.5 min).\n- **Timing & “dose” of intervention:** Bundle required device deployment then timed shock (at 90 s), potentially delaying shock in patients with shockable rhythm. Combines potential benefits with potential harms.\n- **Statistical rigour:** Sample size target achieved (2589 analysed); prespecified primary threshold (P<0.048); conservative imputation for missing outcomes; risk difference with 95% CI reported.\n\n**Verdict:** Overall internal validity is moderate: randomisation was robust and primary outcome objective, but the open‑label bundle design, substantial protocol deviations, and bidirectional crossover dilute treatment contrast and limit inference."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Participants were typical high‑resource EMS OHCA patients. Key exclusions (early defibrillation, device‑size constraints) remove subsets with high baseline survival, limiting generalisability to those populations.\n- **Applicability / setting:** Tested a specific algorithm (timed shock without rhythm analysis) not used in all mechanical CPR implementations. Manual comparator reflected 2005 guidelines; contemporary practice may differ. Generalisable mainly to systems with training and device infrastructure.\n\n**Verdict:** Generalisability is moderate: relevant to advanced prehospital systems considering routine deployment of this exact bundle, but not to all uses of mechanical CPR or to settings with very early defibrillation."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic multicentre prehospital randomised trial (n=2589) across multiple EMS systems and countries.\n- Clinically meaningful endpoints, including 6-month survival and neurological outcome (CPC).\n- Prespecified sample size and interim plan; objective primary outcome with minimal missingness.\n- Device safety and implementation issues described (crossover, adherence, device-related adverse events), aiding real-world interpretation.\n\n**Limitations**\n- Open-label delivery with potential performance bias; neurological outcome assessment may be susceptible to unblinded influences.\n- Intervention was a bundle (mechanical compressions + timed shocks without rhythm analysis + workflow changes), limiting attribution of effects specifically to mechanical compressions.\n- Substantial deviations and crossovers (73/51 not receiving allocated treatment; 64/46 crossovers) reduce treatment separation and potentially bias toward the null.\n- CPR quality measures were formally quantified in only a 10% sample, limiting inference about compression depth/rate and interruption patterns across the full cohort.\n- Comparator reflected 2005 guideline era; changes in modern ALS and post-resuscitation care may alter applicability."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine implementation of a LUCAS‑based mechanical CPR plus timed defibrillation algorithm did not improve early survival or longer‑term favourable neurological outcomes compared with conventional manual CPR."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Timed defibrillation without rhythm confirmation:** First shock delivered at 90 s without prior rhythm check—led to unnecessary shocks in some patients and raised electrophysiological concerns about shock timing during the compression cycle.\n- **Neutral outcomes in subsequent routine mechanical CPR trials:** Later large pragmatic RCTs (using different devices/strategies) also reported no routine survival benefit, reinforcing that mechanical CPR does not universally improve mortality and supports selective use.\n- **Guideline shift away from routine mechanical CPR:** Modern international guidelines recommend against routine mechanical CPR deployment while endorsing selective use when high‑quality manual compressions are difficult or unsafe."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does mechanical CPR improve outcomes when used selectively in settings where manual CPR is compromised (transport, cath lab, ECPR)?\n- What is the optimal defibrillation strategy during mechanical CPR (timing, rhythm checks)?\n- How can deployment delays be minimised to realise potential haemodynamic benefits?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

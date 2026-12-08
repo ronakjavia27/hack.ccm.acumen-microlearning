@@ -1,0 +1,448 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "renal-dose-dopamine",
+  "acronym": "Low-Dose Dopamine in Early Renal Dysfunction (ANZICS CTG, 2000)",
+  "title": "Low-Dose Dopamine in Early Renal Dysfunction (ANZICS CTG, 2000)",
+  "year": 2000,
+  "citation": {
+    "text": "Bellomo R, Chapman M, Finfer S, Hickling K, Myburgh J; Australian and New Zealand Intensive Care Society Clinical Trials Group. Low-dose dopamine in patients with early renal dysfunction: a placebo-controlled randomised trial. Lancet. 2000;356:2139-2143.",
+    "journal": "Lancet",
+    "first_author": "",
+    "doi": "10.1016/s0140-6736(00)03495-4",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Renal & Electrolytes",
+    "system": "Nephrology",
+    "subtopic": "Acute Kidney Injury",
+    "tags": [
+      "low-dose dopamine",
+      "renal-dose dopamine",
+      "acute kidney injury",
+      "SIRS",
+      "critical care",
+      "RCT"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Renal"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Renal/Renal_Dose_Dopamine"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicentre, double-blind, placebo-controlled",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 328,
+    "evidence_level": "High-quality RCT",
+    "setting": "23 ICUs in Australia and New Zealand; enrolled March 1996 to April 1999.",
+    "follow_up": "To ICU discharge and hospital discharge."
+  },
+  "pico": {
+    "population": "Adults in ICU with ≥2 SIRS criteria and early renal dysfunction (oliguria or rising creatinine)",
+    "intervention": "Continuous IV dopamine 2 µg/kg/min",
+    "comparison": "Placebo infusion",
+    "outcome": "Peak serum creatinine during infusion (primary); renal replacement therapy, mortality, etc."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Low-dose dopamine",
+      "detail": "Continuous IV dopamine 2 µg/kg/min",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo infusion",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In ICU patients with SIRS and early renal dysfunction, low-dose dopamine (2 µg/kg/min) did not reduce peak serum creatinine, need for renal replacement therapy, or mortality compared with placebo.",
+    "bottom_line": "Does not change practice because it confirms lack of benefit; reinforces existing recommendations against use.",
+    "applies_to": "ICU patients with SIRS and early renal dysfunction (oliguria or rising creatinine) who are candidates for RRT.",
+    "does_not_mean": [
+      "Does not mean dopamine is harmful in all contexts, but no renal benefit was found."
+    ],
+    "caveats": [
+      "Not applicable to advanced AKI (creatinine >300 µmol/L) or transplant patients",
+      "Contemporary vasopressor practices may differ, but the negative result is consistent across settings"
+    ],
+    "takeaway": "Low-dose dopamine does not improve renal function or outcomes in ICU patients with early renal dysfunction; it should not be used for renal protection.",
+    "authors_conclusion": "Low-dose dopamine did not reduce peak creatinine, progression to severe creatinine thresholds, or need for RRT. Supports abandoning routine renal-dose dopamine as a renoprotective strategy."
+  },
+  "outcomes": [
+    {
+      "name": "Peak serum creatinine during infusion (µmol/L)",
+      "role": "primary",
+      "a": {
+        "text": "245 (144)"
+      },
+      "b": {
+        "text": "249 (147)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 4.0,
+        "ci": [
+          -28.0,
+          36.0
+        ],
+        "p": "0.93",
+        "text": "Mean difference 4 -28 to 36"
+      },
+      "note": "Primary endpoint",
+      "plot": null
+    },
+    {
+      "name": "Increase in serum creatinine from baseline (µmol/L)",
+      "role": "secondary",
+      "a": {
+        "text": "62 (107)"
+      },
+      "b": {
+        "text": "66 (108)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 4.0,
+        "ci": [
+          -21.0,
+          29.0
+        ],
+        "p": "0.82",
+        "text": "Mean difference 4 -21 to 29"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Renal replacement therapy",
+      "role": "secondary",
+      "a": {
+        "events": 35,
+        "total": 161,
+        "text": "35/161 (21.7%)",
+        "pct": 21.7
+      },
+      "b": {
+        "events": 40,
+        "total": 163,
+        "text": "40/163 (24.5%)",
+        "pct": 24.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -5.0,
+        "ci": [
+          -10.0,
+          20.0
+        ],
+        "p": "0.55",
+        "text": "Risk difference (patients) -5 -10 to 20"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.886,
+        "ci": [
+          0.595,
+          1.319
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Creatinine >300 µmol/L",
+      "role": "secondary",
+      "a": {
+        "events": 56,
+        "total": 161,
+        "text": "56/161 (34.8%)",
+        "pct": 34.8
+      },
+      "b": {
+        "events": 56,
+        "total": 163,
+        "text": "56/163 (34.4%)",
+        "pct": 34.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.0,
+        "ci": [
+          -16.0,
+          16.0
+        ],
+        "p": "0.92",
+        "text": "Risk difference (patients) 0 -16 to 16"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.012,
+        "ci": [
+          0.75,
+          1.366
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 69,
+        "total": 161,
+        "text": "69/161 (42.9%)",
+        "pct": 42.9
+      },
+      "b": {
+        "events": 66,
+        "total": 163,
+        "text": "66/163 (40.5%)",
+        "pct": 40.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.0,
+        "ci": null,
+        "p": "0.66",
+        "text": "Risk difference (patients) 3"
+      },
+      "note": "No CI reported",
+      "plot": {
+        "measure": "RR",
+        "value": 1.058,
+        "ci": [
+          0.818,
+          1.37
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Duration of mechanical ventilation (days)",
+      "role": "secondary",
+      "a": {
+        "text": "10 (13)"
+      },
+      "b": {
+        "text": "11 (14)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.0,
+        "ci": null,
+        "p": "0.63",
+        "text": "Mean difference -1"
+      },
+      "note": "No CI reported",
+      "plot": null
+    },
+    {
+      "name": "ICU length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "13 (14)"
+      },
+      "b": {
+        "text": "14 (15)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -1.0,
+        "ci": null,
+        "p": "0.67",
+        "text": "Mean difference -1"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Hospital length of stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "29 (27)"
+      },
+      "b": {
+        "text": "33 (30)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": -4.0,
+        "ci": null,
+        "p": "0.29",
+        "text": "Mean difference -4"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Cardiac arrhythmias",
+      "role": "safety",
+      "a": {
+        "events": 53,
+        "total": 161,
+        "text": "53/161 (32.9%)",
+        "pct": 32.9
+      },
+      "b": {
+        "events": 54,
+        "total": 163,
+        "text": "54/163 (33.1%)",
+        "pct": 33.1
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.0,
+        "ci": null,
+        "p": "",
+        "text": "Risk difference (patients) -1"
+      },
+      "note": "Study drug stopped for suspected arrhythmia in 7 vs 7 patients",
+      "plot": {
+        "measure": "RR",
+        "value": 0.994,
+        "ci": [
+          0.729,
+          1.355
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to renal recovery after stopping infusion",
+      "role": "secondary",
+      "a": {
+        "text": "Not reported"
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "Log-rank",
+        "value": null,
+        "ci": null,
+        "p": "0.88",
+        "text": "Log-rank P=0.88"
+      },
+      "note": "Kaplan–Meier curves overlapped",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "Well-conducted RCT with strong internal validity for biochemical endpoint, but limited power for clinical outcomes; no signal of benefit, supporting abandonment of renal-dose dopamine.",
+    "internal_validity": "Strong for primary biochemical endpoint; moderate for clinical endpoints due to limited power.",
+    "external_validity": "Broadly generalisable to adult ICU patients with SIRS and early renal dysfunction in high-resource settings, less applicable to advanced AKI or transplant populations.",
+    "strengths": [
+      "Pragmatic multicentre ICU design",
+      "Double-blind placebo control",
+      "High-risk population with high event rates",
+      "Objective primary endpoint with narrow confidence limits",
+      "Clinically important renal endpoints captured"
+    ],
+    "limitations": [
+      "Primary endpoint was a surrogate marker",
+      "Limited power for mortality and modest RRT differences",
+      "Modified intention-to-treat analysis (post-randomisation exclusions)",
+      "Background co-interventions not protocolised"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Whether dopamine-induced diuresis ever translates to renal protection in specific subgroups remains unresolved",
+      "Potential off-target harms of low-dose dopamine need further study"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=328",
+      "Peak creatinine 245 vs 249 µmol/L (P=0.93)",
+      "RRT 35 vs 40 patients (P=0.55)",
+      "Mortality 69/161 vs 66/163 (P=0.66)"
+    ],
+    "takeaway": "Low-dose dopamine does not improve renal function or outcomes in ICU patients with early renal dysfunction; it should not be used for renal protection."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Renal-dose dopamine (1–3 µg/kg/min) was widely used in critical care to increase renal blood flow, augment urine output, and prevent progression from early renal dysfunction to acute renal failure.\n\n**Gap.** No definitive blinded RCT had tested whether low-dose dopamine improved clinically important renal outcomes in the target population.\n\n**Hypothesis.** Low-dose dopamine would reduce biochemical worsening of renal function and improve renal outcomes and mortality."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, double-blind, placebo-controlled trial in 23 ICUs in Australia and New Zealand.\n\n**Setting:** 23 ICUs in Australia and New Zealand; enrolled March 1996 to April 1999.\n\n**Inclusion**\n- Adults with ≥2 SIRS criteria in prior 24 h\n- Early renal dysfunction: urine output <0.5 mL/kg/h for ≥4 h, or serum creatinine >150 µmol/L with no premorbid renal dysfunction, or rise in creatinine >80 µmol/L in <24 h without CK >5000 IU/L and without myoglobinaemia\n\n**Exclusion**\n- Age <18 years\n- Acute renal failure in prior 3 months\n- Previous renal transplant\n- Dopamine use at any dose during current ICU stay\n- Baseline creatinine >300 µmol/L\n- Inability to administer trial drug for ≥8 h\n- Unsuitability for renal replacement therapy\n\n**Intervention:** Continuous IV dopamine 2 µg/kg/min via central venous catheter, prepared off-ward, replaced every 24 h.\n\n**Comparison:** Identical placebo infusion with same procedures.\n\n**Blinding:** Double-blind; allocation concealed; study drug indistinguishable.\n\n**Sample size & power:** Planned 115 per group for 20% reduction in peak creatinine; increased to >300 after interim analyses; final 328 randomised, 324 analysed.\n\n**Primary outcome:** Peak serum creatinine during infusion.\n\n**Secondary outcomes**\n- Increase in serum creatinine from baseline\n- Renal replacement therapy\n- Creatinine >300 µmol/L\n- Hospital mortality\n- Duration of mechanical ventilation\n- ICU length of stay\n- Hospital length of stay\n- Cardiac arrhythmias\n- Time to renal recovery\n\n**Follow-up:** To ICU discharge and hospital discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Peak creatinine nearly identical: 245 vs 249 µmol/L (P=0.93)\n- No reduction in RRT: 35 vs 40 patients (P=0.55)\n- Mortality unchanged: 69/161 vs 66/163 (P=0.66)\n- No difference in renal recovery or other secondary outcomes"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Cardiac arrhythmias: 53 vs 54 patients; study drug stopped for suspected arrhythmia in 7 vs 7 patients.\n- No other safety concerns reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation concealment:** Allocation sequence held by independent pharmacist/nurse; drug preparation off-ward with identical infusions; concealment robust.\n- **Blinding & detection bias:** Double-blind; primary and secondary outcomes were objective laboratory values and hard clinical endpoints, reducing detection bias.\n- **Attrition & analysis population:** 4 patients excluded post-randomisation (2 per group), yielding 161 vs 163 analysed; symmetric attrition reduces but does not eliminate risk of bias.\n- **Protocol adherence & crossover:** Mean infusion duration similar (113 vs 125 h, P=0.45); study drug discontinuation for arrhythmia identical (7 vs 7); dopamine use during ICU stay was an exclusion criterion, minimising crossover.\n- **Baseline balance:** Groups well matched: APACHE II 18 vs 18, shock 93 vs 102, ventilation 138 vs 141, baseline creatinine 183 vs 182 µmol/L.\n- **Statistical power & precision:** Powered for surrogate primary endpoint; confidence intervals for renal markers narrow and centred near zero, supporting no clinically relevant effect; underpowered for mortality and modest RRT differences.\n\n**Verdict:** Strong for primary biochemical endpoint; moderate for clinical endpoints due to limited power."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** High-acuity ICU patients with SIRS and early renal dysfunction (many ventilated, in shock) reflect the population where renal-dose dopamine was used. Excluded advanced AKI (creatinine >300 µmol/L), recent ARF, transplant, and patients unsuitable for RRT.\n- **Applicability & setting:** 23 ICUs in Australia and New Zealand; generalisable to similar high-resource ICUs with RRT access. Less applicable to resource-limited settings or contemporary vasopressor practices.\n\n**Verdict:** Broadly generalisable to adult ICU patients with SIRS and early renal dysfunction in high-resource settings, less applicable to advanced AKI or transplant populations."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre ICU design\n- Double-blind placebo control\n- High-risk population with high event rates\n- Objective primary endpoint with narrow confidence limits\n- Clinically important renal endpoints captured\n\n**Limitations**\n- Primary endpoint was a surrogate marker\n- Limited power for mortality and modest RRT differences\n- Modified intention-to-treat analysis (post-randomisation exclusions)\n- Background co-interventions not protocolised"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Low-dose dopamine did not reduce peak creatinine, progression to severe creatinine thresholds, or need for RRT. Supports abandoning routine renal-dose dopamine as a renoprotective strategy."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Editorial commentary:** The accompanying Lancet editorial emphasised that the physiological narrative persisted despite accumulating negative data, and highlighted plausible off-target harms (endocrine, immune, regional perfusion).\n- **Meta-analysis confirmation:** A later meta-analysis concluded that low-dose dopamine may increase urine output but does not prevent renal dysfunction, RRT, or death.\n- **KDIGO guidance:** KDIGO recommends against low-dose dopamine for prevention or treatment of AKI.\n- **Surviving Sepsis Campaign:** SSC prioritises norepinephrine and de-emphasises dopamine; renal-dose dopamine not supported as renoprotective adjunct.\n- **Other populations:** Subsequent trials in acute heart failure with renal dysfunction also failed to show renal benefit, suggesting the negative signal is not confined to ICU SIRS cohorts."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Whether dopamine-induced diuresis ever translates to renal protection in specific subgroups remains unresolved\n- Potential off-target harms of low-dose dopamine need further study"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

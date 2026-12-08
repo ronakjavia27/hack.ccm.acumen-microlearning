@@ -1,0 +1,348 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "brochard-et-al-1995",
+  "acronym": "NIV for AECOPD",
+  "title": "Noninvasive Ventilation for Acute Exacerbations of Chronic Obstructive Pulmonary Disease",
+  "year": 1995,
+  "citation": {
+    "text": "Brochard L, Mancebo J, Wysocki M, Lofaso F, Conti G, Rauss A, Simonneau G, Benito S, Gasparetto A, Lemaire F, Isabey D, Harf A. Noninvasive ventilation for acute exacerbations of chronic obstructive pulmonary disease. N Engl J Med. 1995;333(13):817-822",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Laurent Brochard, M.D.",
+    "doi": "10.1056/nejm199509283331301",
+    "registration": "",
+    "funding": "French Ministry of Health and others."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Noninvasive Respiratory Support",
+    "tags": [
+      "noninvasive ventilation",
+      "COPD",
+      "acute exacerbation",
+      "respiratory acidosis",
+      "intubation",
+      "pressure support"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Oxygenation & Weaning"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "brochard-et-al-1995",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/NIV_for_AECOPD"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, parallel-group, unblinded",
+    "features": [
+      "multicentre"
+    ],
+    "n": 85,
+    "evidence_level": "High-quality RCT",
+    "setting": "ICUs in France, Italy, Spain; screened 275 admissions, enrolled 85.",
+    "follow_up": "In-hospital through discharge or death; spirometry and ABG within 3 months after discharge."
+  },
+  "pico": {
+    "population": "ICU patients with acute exacerbation of COPD and respiratory acidosis (pH <7.35, PaCO2 elevated) not requiring immediate intubation.",
+    "intervention": "Early face-mask pressure-support NIV (20 cm H2O, no PEEP, ≥6h/day) plus standard medical therapy.",
+    "comparison": "Standard medical therapy alone: oxygen via nasal prongs (max 5 L/min) to keep SpO2 >90%.",
+    "outcome": "Need for endotracheal intubation (primary); in-hospital mortality, complications, hospital length of stay."
+  },
+  "pico_question": "In adult patients with acute exacerbations of COPD and acute hypercapnic respiratory failure (Population), does the addition of noninvasive ventilation (NIV) to standard medical therapy (Intervention) compared to standard medical therapy alone (Comparison) reduce the need for endotracheal intubation (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "NIV",
+      "detail": "Early face-mask pressure-support NIV (20 cm H2O, no PEEP, ≥6h/day) plus standard medical therapy.",
+      "n": 43
+    },
+    {
+      "id": "b",
+      "label": "Standard therapy",
+      "detail": "Standard medical therapy alone: oxygen via nasal prongs (max 5 L/min) to keep SpO2 >90%.",
+      "n": 42
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In ICU patients with acute hypercapnic AECOPD, early NIV reduced intubation (26% vs 74%) and in-hospital mortality (9% vs 29%), establishing NIV as first-line ventilatory support.",
+    "bottom_line": "NIV is first-line ventilatory support for AECOPD with respiratory acidosis (pH <7.35) in patients who do not require immediate intubation, provided skilled delivery and close monitoring with clear failure criteria are in place.",
+    "applies_to": "ICU or high-acuity monitored settings with rapid escalation capability; patients with severe COPD exacerbation and hypercapnia, no other aetiology requiring immediate intubation.",
+    "does_not_mean": [
+      "NIV can be applied without careful patient selection; failure criteria are still needed, and patients with severe acidosis (pH <7.25) or alternative causes may still require invasive ventilation."
+    ],
+    "caveats": [
+      "Use of bilevel positive airway pressure (IPAP/EPAP) is now standard, not pressure support alone; oxygen targets should be 88–92%.",
+      "NIV should be initiated early, within 1 hour of meeting criteria, and patients reassessed frequently; if no improvement in pH, PaCO2, or respiratory rate within 1–2 hours, plan for escalation.",
+      "Staff training, appropriate interface, and ready availability of intubation are essential."
+    ],
+    "takeaway": "In ICU patients with AECOPD and severe respiratory acidosis, early NIV is the standard of care to avoid intubation and reduce mortality.",
+    "authors_conclusion": "In selected patients with AECOPD and acute hypercapnic respiratory acidosis, early NIV significantly reduces the need for intubation, complications, and hospital stay, and is associated with lower mortality."
+  },
+  "outcomes": [
+    {
+      "name": "Need for endotracheal intubation",
+      "role": "primary",
+      "a": {
+        "events": 11,
+        "total": 43,
+        "text": "11/43 (26%)",
+        "pct": 25.6
+      },
+      "b": {
+        "events": 31,
+        "total": 42,
+        "text": "31/42 (74%)",
+        "pct": 73.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Most intubations within 12 h (9/11 vs 23/31)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.347,
+        "ci": [
+          0.202,
+          0.595
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 4,
+        "total": 43,
+        "text": "4/43 (9%)",
+        "pct": 9.3
+      },
+      "b": {
+        "events": 12,
+        "total": 42,
+        "text": "12/42 (29%)",
+        "pct": 28.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Not significant after adjustment for intubation (Mantel–Haenszel)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.326,
+        "ci": [
+          0.114,
+          0.929
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Patients with ≥1 complication not present on admission",
+      "role": "safety",
+      "a": {
+        "events": 7,
+        "total": 43,
+        "text": "7/43 (16%)",
+        "pct": 16.3
+      },
+      "b": {
+        "events": 20,
+        "total": 42,
+        "text": "20/42 (48%)",
+        "pct": 47.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.001",
+        "text": ""
+      },
+      "note": "Total complications: 9 vs 23; complications leading to death: 4 vs 12",
+      "plot": {
+        "measure": "RR",
+        "value": 0.342,
+        "ci": [
+          0.162,
+          0.723
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Length of hospital stay (days)",
+      "role": "secondary",
+      "a": {
+        "text": "23 ± 17"
+      },
+      "b": {
+        "text": "35 ± 33"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Subgroup by intubation: no-intubation 17±9 vs 20±16; intubated 40±22 vs 41±36",
+      "plot": null
+    },
+    {
+      "name": "Facial-skin necrosis (interface complication)",
+      "role": "safety",
+      "a": {
+        "text": "1"
+      },
+      "b": {
+        "text": "0"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Reported among complications not present on admission; not associated with death",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "This is a landmark RCT demonstrating a large treatment effect of NIV on intubation in a highly selected AECOPD population, but unblinded design, small sample, and selection bias limit confidence in the effect size and generalisability to broader practice.",
+    "internal_validity": "Internal validity is moderate-to-strong given randomisation, baseline balance, protocolised intubation criteria, and large between-group separation, but limited by unblinded design, small sample, and lack of pre-specified power.",
+    "external_validity": "Generalisability is moderate: directly applicable to ICU patients with AECOPD and severe acidosis not requiring immediate intubation, but less so for mixed aetiologies, ward settings, or patients with immediate airway compromise.",
+    "strengths": [
+      "Multicentre randomised design in ICUs across three countries.",
+      "Clinically decisive primary endpoint (intubation) with protocolised criteria.",
+      "Rapid and substantial physiological improvement (CO2 clearance, pH) supporting mechanism.",
+      "Patient-centred secondary outcomes (mortality, complications, length of stay) captured."
+    ],
+    "limitations": [
+      "Unblinded intervention may influence discretionary outcomes (e.g., length of stay, complication recognition).",
+      "Small sample size (N=85) with no pre-specified power calculation.",
+      "Highly selected population (19% of screened admissions) potentially inflating effect size; control group event rate unusually high.",
+      "Ventilation strategy (pressure support without PEEP, liberal oxygen) differs from modern bilevel NIV and controlled oxygen protocols."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "Bott 1993",
+        "relation": "First randomised trial of nasal ventilation in acute ventilatory failure due to COPD, demonstrating feasibility; smaller sample, supported the concept."
+      },
+      {
+        "name": "Plant 2000",
+        "relation": "Large multicentre trial of NIV in AECOPD on general respiratory wards, extending the evidence to non-ICU settings and showing reduced intubation and mortality."
+      },
+      {
+        "name": "Osadnik 2017 (Cochrane)",
+        "relation": "Meta-analysis of 17 trials (N=1264) confirming NIV reduces mortality (RR 0.54) and intubation (RR 0.36) in acute hypercapnic AECOPD, providing the highest-level evidence supporting practice."
+      }
+    ],
+    "unresolved": [
+      "Optimal NIV settings (pressure support level, use of PEEP, oxygen targets) in contemporary practice.",
+      "Benefit of NIV in less severe acidosis (pH 7.30–7.35) or in patients with mixed aetiologies (e.g., pneumonia).",
+      "Strategies to improve adherence to early NIV and timely escalation when it fails, to reduce real-world mortality."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=85",
+      "Intubation: 26% vs 74% (P<0.001)",
+      "Mortality: 9% vs 29% (P=0.02)",
+      "PaCO2 at 1h: 55 vs 70 mmHg"
+    ],
+    "takeaway": "In ICU patients with AECOPD and severe respiratory acidosis, early NIV is the standard of care to avoid intubation and reduce mortality."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** AECOPD with hypercapnic acidosis often leads to intubation and invasive ventilation with risks of complications.\n\n**Gap.** Whether NIV could reduce intubation and improve outcomes in ICU patients with AECOPD was unclear.\n\n**Hypothesis.** Early NIV plus standard therapy would reduce the need for endotracheal intubation compared with standard therapy alone."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre RCT (5 ICUs, 3 countries) with parallel groups.\n\n**Setting:** ICUs in France, Italy, Spain; screened 275 admissions, enrolled 85.\n\n**Inclusion**\n- Known COPD (or high probability) with exacerbation <2 weeks\n- Respiratory acidosis with elevated bicarbonate\n- At least 2 of: respiratory rate >30/min, PaO2 <45 mmHg, pH <7.35 after 10 min room air\n\n**Exclusion**\n- Immediate intubation requirement (respiratory arrest, severe haemodynamic instability, mask intolerance, impaired consciousness, airway clearance issues, high aspiration risk)\n- Recent upper GI surgery\n- Respiratory rate <12\n- Prior intubation/tracheostomy\n- Sedative drugs within 12h\n- Non-hypercapnic CNS disorder\n- Cardiac arrest within 5 days\n- Cardiogenic pulmonary edema\n- Kyphoscoliosis/neuromuscular disease\n- Upper airway obstruction/asthma\n- Alternative cause (septic shock, MI, pneumothorax, PE, severe pneumonia, recent surgery/trauma)\n- Facial deformity\n- Refusal of intubation\n\n**Intervention:** Pressure-support ventilation via face mask, starting pressure support 20 cm H2O (adjusted for comfort), expiratory pressure at atmospheric (no PEEP), FiO2 to maintain SpO2>90%, delivered ≥6 h/day with up to 2 h spontaneous breathing, duration by clinical/ABG criteria.\n\n**Comparison:** Standard therapy: oxygen via nasal prongs (max 5 L/min) to SpO2>90%, plus protocolised medical therapy. Predefined intubation criteria applied after 1 h of assigned treatment; in NIV arm, a step of NIV resumption before intubation was allowed if criteria met.\n\n**Blinding:** Unblinded; no sham ventilation.\n\n**Sample size & power:** No pre-specified power calculation reported.\n\n**Primary outcome:** Need for endotracheal intubation.\n\n**Secondary outcomes**\n- In-hospital mortality\n- Proportion of patients with ≥1 complication not present on admission\n- Length of hospital stay\n- Facial-skin necrosis (interface complication)\n\n**Follow-up:** In-hospital through discharge or death; spirometry and ABG within 3 months after discharge."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Intubation: 11/43 (26%) with NIV vs 31/42 (74%) with standard therapy (P<0.001).\n- In-hospital mortality: 4/43 (9%) vs 12/42 (29%) (P=0.02), not significant after adjustment for intubation.\n- Fewer patients developed new complications (7/43, 16% vs 20/42, 48%; P=0.001) and shorter hospital stay (23±17 vs 35±33 days; P=0.02).\n- Physiological improvements at 1 h: PaCO2 55±9 vs 70±15 mmHg; pH 7.33±0.04 vs 7.27±0.06; respiratory rate 25±8 vs 33±7 breaths/min."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Intubation status (post-randomisation) – hospital length of stay | NIV no-intubation: 17±9 days | Standard no-intubation: 20±16 days | Not reported |  |  |  | NIV intubated: 40±22 vs standard intubated: 41±36 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Facial-skin necrosis: 1 event in NIV group.\n- Fewer patients with any new complication: 7/43 (16%) vs 20/42 (48%).\n- Complications leading to death: 4 vs 12."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Randomised via sealed envelopes; allocation concealment safeguards not reported.\n- **Blinding / performance bias:** Unblinded; intubation criteria were predefined to mitigate bias.\n- **Attrition / ITT vs per-protocol:** Post-randomisation exclusions not reported; 1-h physiological data missing for some due to early intubation (standard N=39, NIV N=42).\n- **Protocol adherence / crossover:** NIV delivery required ≥6 h/day; actual adherence not reported. Standard therapy oxygen limit 5 L/min.\n- **Baseline balance:** Groups similar: pH 7.28 vs 7.27, PaCO2 68 vs 69 mmHg, RR 35 vs 37, SAPS 11 vs 11.\n- **Outcome assessment:** Primary outcome (intubation) is objective and protocolised; complications were clinically assessed and not adjudicated independently.\n- **Statistical rigor:** Two-tailed P<0.05; no pre-specified power calculation; multiple outcomes tested.\n\n**Verdict:** Internal validity is moderate-to-strong given randomisation, baseline balance, protocolised intubation criteria, and large between-group separation, but limited by unblinded design, small sample, and lack of pre-specified power."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Highly selected: 85 of 275 screened enrolled; exclusions for immediate intubation and many alternate diagnoses. Enrolees had severe acidosis (pH ~7.27).\n- **Applicability / setting:** ICU setting with rapid intubation capacity; NIV settings (pressure support without PEEP, SpO2 >90%) differ from contemporary bilevel NIV and controlled oxygen targets.\n\n**Verdict:** Generalisability is moderate: directly applicable to ICU patients with AECOPD and severe acidosis not requiring immediate intubation, but less so for mixed aetiologies, ward settings, or patients with immediate airway compromise."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Multicentre randomised design in ICUs across three countries.\n- Clinically decisive primary endpoint (intubation) with protocolised criteria.\n- Rapid and substantial physiological improvement (CO2 clearance, pH) supporting mechanism.\n- Patient-centred secondary outcomes (mortality, complications, length of stay) captured.\n\n**Limitations**\n- Unblinded intervention may influence discretionary outcomes (e.g., length of stay, complication recognition).\n- Small sample size (N=85) with no pre-specified power calculation.\n- Highly selected population (19% of screened admissions) potentially inflating effect size; control group event rate unusually high.\n- Ventilation strategy (pressure support without PEEP, liberal oxygen) differs from modern bilevel NIV and controlled oxygen protocols."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In selected patients with AECOPD and acute hypercapnic respiratory acidosis, early NIV significantly reduces the need for intubation, complications, and hospital stay, and is associated with lower mortality."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Unblinded design with asymmetric escalation pathways:** The NIV arm included a step of NIV resumption before intubation when criteria were met after NIV withdrawal, which may have biased the intubation outcome.\n- **High control-group event rate:** The intubation rate in the standard therapy group (74%) and mortality (29%) were high, reflecting a severely ill population and era of care; effect size may not translate to modern practice with earlier diagnosis and medical management.\n- **Ventilation strategy:** Pressure support without PEEP and oxygen target >90% differ from contemporary bilevel NIV and controlled oxygen protocols; however, the core concept of unloading respiratory muscles remains valid.\n- **Evidence consolidation:** Subsequent trials and a Cochrane review (17 trials, N=1264) confirmed reduced mortality (RR 0.54) and intubation (RR 0.36) with NIV in acute hypercapnic AECOPD.\n- **Guideline translation:** BTS/ICS, ERS/ATS, and ISCCM guidelines all recommend NIV as first-line for AECOPD with pH ≤7.35 and PaCO2 >6.5 kPa, with careful patient selection and monitoring.\n- **Implementation gap:** Despite evidence, real-world uptake of NIV in AECOPD remains incomplete, with variations in patient selection, team training, and timely escalation, potentially attenuating effectiveness."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal NIV settings (pressure support level, use of PEEP, oxygen targets) in contemporary practice.\n- Benefit of NIV in less severe acidosis (pH 7.30–7.35) or in patients with mixed aetiologies (e.g., pneumonia).\n- Strategies to improve adherence to early NIV and timely escalation when it fails, to reduce real-world mortality."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

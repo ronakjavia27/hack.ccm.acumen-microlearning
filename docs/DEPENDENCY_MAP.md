@@ -87,6 +87,7 @@ Each row is a shared data shape. Change the producer and every consumer must be 
 | **Specialty colour map** bootstrap `colors` = `legacy.SPEC_COLORS` + `ESBICM_SPEC_COLORS`, then overridden by `redefined_ui._DISTINCT_COLORS` | `redefined_ui.redefined_bootstrap` | JS `color(s)` (dots in Topics/Cards tiles, pills, Today topic map, pearls); an unknown specialty falls back to `hashColor`; console and legacy views keep their own maps, so colours differ between portal and console by design |
 | **Feature flags list** | `portal.auth.FEATURE_FLAGS` (9, incl. `bookmarks`) | `redefined_bootstrap` features map, JS `D.features.*`, `dashboard/modules/accounts.FEATURE_FLAGS` (8, **no `bookmarks`**), admin Users UI |
 | **KV key schema** | `portal/auth`, `bookmarks`, `redefined_ui`, `webapp_google`, `dashboard/modules/{accounts,mcqs}` | each other (see ARCHITECTURE §5.2) |
+| **Unified trial id / row** `hackccm.trial/v1`; id = ESBICM slug (or `trials_curation` `id` map) else slugified condensed name; row `{id, acronym, title, year, area, system, subtopic, result, n, type, one_liner, kw, arms, pip, path, esbicm[], cond[], src[], check}` | `scripts/unify_trials.py` (`index_row`) | `load_unified_trial_index` / `find_unified_trial` (id, then `esbicm` aliases), `unified_trial_visible` (`src` × flags), `redefined_ui.UNIFIED_ROW_KEYS`, JS `trList`/`trRow`/`pip`, `openRef` (`condensed:` via `cond`), digest `trKey`, bookmarks `trial:<id>`. Renaming an id orphans `trial:` bookmarks unless the old slug stays in `esbicm`. |
 | **Static asset hash** | `redefined_ui` reads `portal_static/*` at import | `PAGE_HTML` `?v=` substitution; editing JS/CSS needs a restart/redeploy |
 
 ## 3. Feature → upstream / downstream
@@ -106,7 +107,7 @@ Each row is a shared data shape. Change the producer and every consumer must be 
 | **P-09 MCQs** | G-06/seeds/C-06, `_load_mcq_store`, progress (P-20), report endpoint | P-06, P-17 (wrong list), P-05, P-21, C-06 (reports), console MCQ counts in C-05 |
 | **P-10 Pearls** | G-03 Pass 2, G-05, `pearls.json`, IndexedDB cache | P-06 none; P-16 (`pearl:`), P-15, `pearl_of_day` in P-04/P-05, C-03, C-02 cascade |
 | **P-11/P-12 Guidelines/Papers** | G-03, `sent_summaries.json`, summary JSON files | P-06 (digest picks), P-15, P-16, P-19, G-06 (guideline MCQs), G-07 (links) |
-| **P-13/P-14 Trials** | external trial data (no in-repo producer), `ESBICM_INDEX_PATH`, `CONDENSED_TRIALS_DIR` | P-06 (digest), P-18 |
+| **P-13/P-14 Trials** | X-13 `scripts/unify_trials.py` ← external ESBICM + condensed trial data (no in-repo producer) + `trials_curation/`; `UNIFIED_TRIALS_INDEX_FILE` (fallback `ESBICM_INDEX_PATH`, `CONDENSED_TRIALS_DIR`) | P-04 bootstrap rows, P-06 (digest key `id`), P-16 (bookmarks `trial:`/`condensed:`), P-18 (palette) |
 | **P-15 Related** | G-07, `entity_catalog` (summaries + notes + decks) | Any entity id change (P-07/P-08/P-11/P-12) invalidates edges until re-linked |
 | **P-16 Saved** | P-01, KV bookmarks, `BOOKMARK_KINDS`, ref formats | P-21 (admin counts/reset) |
 | **P-20 Progress** | P-01, KV | P-05, P-06, P-07, P-08, P-09, P-17, P-21 |
@@ -140,3 +141,4 @@ Find the file you are changing → read which features/files you must re-check.
 | CLI flags of `flashcards.py` / `mcq_generator.py` / `theory_pearls.py` / `classify_theory.py` | `ingest_watcher.run` calls, `dashboard/modules/theory.py` job spawner |
 | `vercel.json` / import order in `webapp_redefined.py` | production routing, Google OAuth, every route copied into `redefined_ui.app` |
 | KV key names | portal auth/bookmarks/progress, console accounts/mcqs, `scripts/*`, any stored production data (needs migration) |
+| `scripts/unify_trials.py` record/row shape or `trials_curation/` ids | `portal/loaders` unified helpers, `/api/trial/{slug}`, `redefined_ui.UNIFIED_ROW_KEYS`, `redefined.js` (`trRow`, `renderTrial`, `visualAbstract`, `forest`, `appliesBlock`, `openRef`, digest), saved `trial:` bookmarks; rerun the converter and commit `output_files/trials/` |

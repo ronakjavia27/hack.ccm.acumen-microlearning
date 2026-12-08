@@ -1,0 +1,581 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "prepare-ii",
+  "acronym": "PREPARE II",
+  "title": "Fluid Bolus vs No Bolus Before ICU Intubation",
+  "year": 2022,
+  "citation": {
+    "text": "Russell DW, Casey JD, Gibbs KW, et al; PREPARE II Investigators and the Pragmatic Critical Care Research Group. Effect of fluid bolus administration on cardiovascular collapse among critically ill patients undergoing tracheal intubation: a randomized clinical trial. JAMA. 2022;328(3):270-279.",
+    "journal": "JAMA",
+    "first_author": "David W. Russell, M.D., M.P.H.",
+    "doi": "10.1001/jama.2022.9792",
+    "registration": "NCT03787732",
+    "funding": "The National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "tracheal intubation",
+      "fluid bolus",
+      "cardiovascular collapse",
+      "peri-intubation hypotension",
+      "positive pressure ventilation",
+      "vasopressor"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Airway & Procedures",
+        "General"
+      ],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "prepare-ii",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/PREPARE_II"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, parallel-group, unblinded, superiority",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 1065,
+    "evidence_level": "High-quality RCT",
+    "setting": "11 academic ICUs in the US.",
+    "follow_up": "Physiologic and collapse outcomes assessed from induction to 2 minutes (vasopressor/hypotension) and to 1 hour (cardiac arrest/death); additional physiologic data to 24 hours; clinical outcomes to ICU discharge and in-hospital day 28 (or discharge, whichever occurred first)."
+  },
+  "pico": {
+    "population": "Critically ill adults (≥18 years) undergoing ICU tracheal intubation with planned positive pressure ventilation between induction and laryngoscopy.",
+    "intervention": "500 mL isotonic crystalloid bolus initiated after randomization and before induction.",
+    "comparison": "No new fluid bolus initiated between randomization and 2 minutes after intubation.",
+    "outcome": "Cardiovascular collapse (composite of new/increased vasopressor or SBP <65 mm Hg between induction and 2 min, or cardiac arrest/death between induction and 1 hour)."
+  },
+  "pico_question": "In critically ill adult patients undergoing tracheal intubation (Population), does the administration of a preemptive intravenous fluid bolus (Intervention) compared to no preemptive fluid bolus (Comparison) reduce the incidence of cardiovascular collapse (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Fluid bolus",
+      "detail": "500 mL isotonic crystalloid bolus initiated after randomization and before induction.",
+      "n": 538
+    },
+    {
+      "id": "b",
+      "label": "No bolus",
+      "detail": "No new fluid bolus initiated between randomization and 2 minutes after intubation.",
+      "n": 527
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "A 500 mL crystalloid bolus before induction did not reduce cardiovascular collapse in ICU patients undergoing tracheal intubation with planned positive pressure ventilation.",
+    "bottom_line": "A routine 500 mL crystalloid bolus initiated before induction should not be expected to prevent peri-intubation cardiovascular collapse in ICU patients with planned positive pressure ventilation. The results support an approach prioritising readiness for vasopressors and careful induction strategy over universal prophylactic fluids.",
+    "applies_to": "ICU patients undergoing tracheal intubation with planned positive pressure ventilation where the treating clinician has equipoise about the need for a fluid bolus.",
+    "does_not_mean": [
+      "Fluid boluses are harmful or should be withheld in patients with a clear clinical indication for volume resuscitation prior to intubation."
+    ],
+    "caveats": [
+      "The median pre-induction volume was only 300 mL, so a strategy of ensuring a full 500 mL is infused before induction was not tested.",
+      "The primary outcome was driven by clinician-initiated vasopressors, not severe hypotension or cardiac arrest."
+    ],
+    "takeaway": "Do not routinely give a 500 mL fluid bolus solely to prevent cardiovascular collapse during ICU intubation; instead, focus on individualised haemodynamic optimisation and vasopressor readiness.",
+    "authors_conclusion": "Among critically ill adults undergoing tracheal intubation, administration of a 500 mL crystalloid fluid bolus did not significantly decrease the incidence of cardiovascular collapse compared with no fluid bolus."
+  },
+  "outcomes": [
+    {
+      "name": "Cardiovascular collapse",
+      "role": "primary",
+      "a": {
+        "events": 113,
+        "total": 538,
+        "text": "113/538 (21.0%)",
+        "pct": 21.0
+      },
+      "b": {
+        "events": 96,
+        "total": 527,
+        "text": "96/527 (18.2%)",
+        "pct": 18.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.8,
+        "ci": [
+          -2.2,
+          7.7
+        ],
+        "p": "0.25",
+        "text": "Absolute difference 2.8% -2.2 to 7.7"
+      },
+      "note": "Composite: new/increased vasopressor or SBP <65 mm Hg (induction to 2 min) OR cardiac arrest/death (induction to 1 h)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.153,
+        "ci": [
+          0.903,
+          1.472
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "New or increased vasopressor (composite component)",
+      "role": "secondary",
+      "a": {
+        "events": 111,
+        "total": 538,
+        "text": "111/538 (20.6%)",
+        "pct": 20.6
+      },
+      "b": {
+        "events": 93,
+        "total": 527,
+        "text": "93/527 (17.6%)",
+        "pct": 17.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 3.0,
+        "ci": [
+          -1.9,
+          7.9
+        ],
+        "p": "None",
+        "text": "Absolute difference 3.0% -1.9 to 7.9"
+      },
+      "note": "Between induction and 2 minutes; clinician-directed initiation/escalation",
+      "plot": {
+        "measure": "RR",
+        "value": 1.169,
+        "ci": [
+          0.912,
+          1.498
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "SBP <65 mm Hg (composite component)",
+      "role": "secondary",
+      "a": {
+        "events": 21,
+        "total": 535,
+        "text": "21/535 (3.9%)",
+        "pct": 3.9
+      },
+      "b": {
+        "events": 22,
+        "total": 524,
+        "text": "22/524 (4.2%)",
+        "pct": 4.2
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -0.3,
+        "ci": [
+          -2.8,
+          2.3
+        ],
+        "p": "None",
+        "text": "Absolute difference -0.3% -2.8 to 2.3"
+      },
+      "note": "Between induction and 2 minutes; denominators exclude missing SBP data",
+      "plot": {
+        "measure": "RR",
+        "value": 0.935,
+        "ci": [
+          0.52,
+          1.679
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrest (composite component)",
+      "role": "secondary",
+      "a": {
+        "events": 9,
+        "total": 538,
+        "text": "9/538 (1.7%)",
+        "pct": 1.7
+      },
+      "b": {
+        "events": 8,
+        "total": 527,
+        "text": "8/527 (1.5%)",
+        "pct": 1.5
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.2,
+        "ci": [
+          -1.3,
+          1.7
+        ],
+        "p": "None",
+        "text": "Absolute difference 0.2% -1.3 to 1.7"
+      },
+      "note": "Between induction and 1 hour",
+      "plot": {
+        "measure": "RR",
+        "value": 1.102,
+        "ci": [
+          0.428,
+          2.835
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death (composite component)",
+      "role": "secondary",
+      "a": {
+        "events": 4,
+        "total": 538,
+        "text": "4/538 (0.7%)",
+        "pct": 0.7
+      },
+      "b": {
+        "events": 3,
+        "total": 527,
+        "text": "3/527 (0.6%)",
+        "pct": 0.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 0.2,
+        "ci": [
+          -0.9,
+          1.2
+        ],
+        "p": "None",
+        "text": "Absolute difference 0.2% -0.9 to 1.2"
+      },
+      "note": "Between induction and 1 hour",
+      "plot": {
+        "measure": "RR",
+        "value": 1.306,
+        "ci": [
+          0.294,
+          5.808
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital death by day 28",
+      "role": "secondary",
+      "a": {
+        "events": 218,
+        "total": 538,
+        "text": "218/538 (40.5%)",
+        "pct": 40.5
+      },
+      "b": {
+        "events": 223,
+        "total": 527,
+        "text": "223/527 (42.3%)",
+        "pct": 42.3
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.8,
+        "ci": [
+          -7.9,
+          4.3
+        ],
+        "p": "0.55",
+        "text": "Absolute difference -1.8% -7.9 to 4.3"
+      },
+      "note": "Secondary clinical outcome",
+      "plot": {
+        "measure": "RR",
+        "value": 0.958,
+        "ci": [
+          0.83,
+          1.105
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "IV fluid volume from randomisation to induction (mL)",
+      "role": "secondary",
+      "a": {
+        "text": "300 (150–450)"
+      },
+      "b": {
+        "text": "0 (0–0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 300.0,
+        "ci": [
+          300.0,
+          400.0
+        ],
+        "p": "None",
+        "text": "Median difference 300 mL 300 to 400"
+      },
+      "note": "Process separation (majority did not receive the full 500 mL before induction)",
+      "plot": null
+    },
+    {
+      "name": "IV fluid volume from randomisation to 2 min after intubation (mL)",
+      "role": "secondary",
+      "a": {
+        "text": "500 (300–500)"
+      },
+      "b": {
+        "text": "0 (0–0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 500.0,
+        "ci": [
+          499.0,
+          500.0
+        ],
+        "p": "None",
+        "text": "Median difference 500 mL 499 to 500"
+      },
+      "note": "Strong process separation by the primary outcome window",
+      "plot": null
+    },
+    {
+      "name": "Lowest SBP (mm Hg)",
+      "role": "secondary",
+      "a": {
+        "text": "116 (93–139)"
+      },
+      "b": {
+        "text": "113 (95–134)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 3.0,
+        "ci": [
+          -3.0,
+          7.0
+        ],
+        "p": "None",
+        "text": "Median difference 3.0 -3.0 to 7.0"
+      },
+      "note": "Between induction and 2 minutes; SBP missing in 6 patients",
+      "plot": null
+    },
+    {
+      "name": "Change in SBP from induction to nadir (mm Hg)",
+      "role": "secondary",
+      "a": {
+        "text": "-7 (-26 to 0)"
+      },
+      "b": {
+        "text": "-9 (-27 to 0)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 2.0,
+        "ci": [
+          -2.0,
+          5.0
+        ],
+        "p": "None",
+        "text": "Median difference 2.0 -2.0 to 5.0"
+      },
+      "note": "Negative values indicate a fall in SBP",
+      "plot": null
+    },
+    {
+      "name": "Oxygen saturation <80%",
+      "role": "secondary",
+      "a": {
+        "events": 79,
+        "total": 531,
+        "text": "79/531 (14.9%)",
+        "pct": 14.9
+      },
+      "b": {
+        "events": 71,
+        "total": 518,
+        "text": "71/518 (13.7%)",
+        "pct": 13.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 1.2,
+        "ci": [
+          -3.3,
+          5.6
+        ],
+        "p": "None",
+        "text": "Absolute difference 1.2% -3.3 to 5.6"
+      },
+      "note": "Between induction and 2 minutes; denominators exclude missing saturation data",
+      "plot": {
+        "measure": "RR",
+        "value": 1.085,
+        "ci": [
+          0.807,
+          1.46
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Invasive mechanical ventilation–free days (through day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "14 (0–25)"
+      },
+      "b": {
+        "text": "12 (0–25)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": 2.0,
+        "ci": [
+          -10.0,
+          15.0
+        ],
+        "p": "None",
+        "text": "Median difference 2.0 -10.0 to 15.0"
+      },
+      "note": "Exploratory clinical outcome",
+      "plot": null
+    },
+    {
+      "name": "ICU-free days (through day 28)",
+      "role": "secondary",
+      "a": {
+        "text": "9 (0–22)"
+      },
+      "b": {
+        "text": "9 (0–22)"
+      },
+      "effect": {
+        "measure": "Median diff",
+        "value": -0.5,
+        "ci": [
+          -9.0,
+          9.5
+        ],
+        "p": "None",
+        "text": "Median difference -0.5 -9.0 to 9.5"
+      },
+      "note": "Exploratory clinical outcome",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted pragmatic trial with strong internal validity for its primary finding, though the unblinded, clinician-driven primary outcome component and incomplete pre-induction fluid delivery temper confidence in excluding a small benefit.",
+    "internal_validity": "Overall, internal validity appears moderate to strong, supported by randomisation, minimal attrition, and strong exposure separation; the main limitation is the unblinded, clinician-influenced vasopressor component of the primary composite and the incomplete delivery of the full bolus before induction in many patients.",
+    "external_validity": "External validity is moderate for adult academic ICU intubations with planned positive pressure ventilation and clinician equipoise about fluids, but is limited for patients at physiological extremes and for non-ICU or non-PPV intubation contexts.",
+    "strengths": [
+      "Large pragmatic multicentre RCT in a high-risk procedural window with minimal loss to follow-up.",
+      "Clear biological rationale and targeted enrolment of patients with planned positive pressure ventilation (97% received PPV between induction and laryngoscopy).",
+      "Strong separation in early fluid exposure (median 500 mL vs 0 by 2 minutes) and minimal crossover."
+    ],
+    "limitations": [
+      "Open-label design with a primary composite substantially influenced by clinician vasopressor decisions (susceptible to performance/detection bias).",
+      "Many patients received less than the full bolus before induction (median 300 mL pre-induction), potentially under-testing “pre-induction loading” as practised in some bundles.",
+      "Fixed-volume intervention without physiology-guided selection; exclusion of patients with mandated bolus or contraindication may reduce detectable benefit in the most fluid-responsive phenotypes.",
+      "Powered for a relatively large absolute risk reduction; confidence intervals do not exclude smaller effects."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "PrePARE",
+        "relation": "The earlier PrePARE trial found no overall benefit of a fluid bolus, but suggested possible effect modification among patients receiving positive pressure ventilation during the procedure, motivating this focused trial in that subgroup.",
+        "id": "prepare"
+      }
+    ],
+    "unresolved": [
+      "Would a physiology-guided fluid strategy (e.g., targeting preload dependence) be effective?",
+      "Is a prophylactic vasopressor strategy superior to a prophylactic fluid strategy?",
+      "Would ensuring the full 500 mL bolus is completed before induction change the outcome?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1065",
+      "Primary composite: 21.0% vs 18.2% (absolute difference 2.8%, 95% CI -2.2 to 7.7, P=0.25)",
+      "28-day mortality: 40.5% vs 42.3% (absolute difference -1.8%, P=0.55)"
+    ],
+    "takeaway": "Do not routinely give a 500 mL fluid bolus solely to prevent cardiovascular collapse during ICU intubation; instead, focus on individualised haemodynamic optimisation and vasopressor readiness."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Peri-intubation haemodynamic instability and hypoxaemia are common in the ICU. Induction-related vasodilation, blunting of sympathetic tone, and conversion to positive pressure ventilation can reduce venous return and cardiac output, providing physiologic rationale for pre-induction volume loading. Despite limited trial evidence, fluid boluses were commonly incorporated into intubation bundles.\n\n**Gap.** Randomised evidence before PREPARE II was sparse; the earlier PrePARE trial found no overall benefit of a fluid bolus, but suggested possible effect modification among patients receiving positive pressure ventilation during the procedure.\n\n**Hypothesis.** Prophylactic pre-induction fluid administration reduces cardiovascular collapse."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicentre, parallel-group, randomised, unblinded trial conducted in 11 academic ICUs in the US; allocation stratified by ICU/site; enrolment February 2019 to May 2021.\n\n**Setting:** 11 academic ICUs in the US.\n\n**Inclusion**\n- Age ≥18 years\n- Decision for tracheal intubation\n- Planned positive pressure ventilation between induction and laryngoscopy (bag-mask ventilation and/or noninvasive ventilation during the procedure)\n- Planned use of sedative induction medication (with or without neuromuscular blockade)\n\n**Exclusion**\n- Clinician judgement that a new fluid bolus was required (mandatory) or contraindicated for safe care\n- Intubation deemed too urgent to permit trial procedures\n- Pregnancy\n- Prisoner/incarceration status\n- Intubation without sedation\n- Planned intubation without positive pressure ventilation between induction and laryngoscopy\n\n**Intervention:** 500 mL isotonic crystalloid (type at clinician discretion) connected to existing IV/intraosseous access and started after randomisation and before induction. Infused rapidly by gravity and/or pressure bag; clinicians instructed not to delay induction solely to complete infusion; infusion could continue through the procedure until the 500 mL was delivered.\n\n**Comparison:** No new fluid bolus initiated between randomisation and 2 minutes after intubation (maintenance infusions already running could continue). Rescue bolus permitted if cardiovascular collapse developed, or if clinicians deemed a bolus mandatory for safe care.\n\n**Blinding:** Unblinded (open-label) due to the nature of the fluid intervention.\n\n**Sample size & power:** Initial planned sample size of 750 was calculated to detect an 8.75% absolute reduction in cardiovascular collapse (25.0% to 16.25%) with 80% power at two-sided α=0.05; a blinded sample-size re-estimation after the interim analysis increased enrolment to 1,065 to preserve power with a lower-than-anticipated event rate.\n\n**Primary outcome:** Cardiovascular collapse (composite of new/increased vasopressor or SBP <65 mm Hg between induction and 2 min, or cardiac arrest/death between induction and 1 hour).\n\n**Secondary outcomes**\n- In-hospital death by day 28\n- Invasive mechanical ventilation–free days (through day 28)\n- ICU-free days (through day 28)\n\n**Follow-up:** Physiologic and collapse outcomes assessed from induction to 2 minutes (vasopressor/hypotension) and to 1 hour (cardiac arrest/death); additional physiologic data to 24 hours; clinical outcomes to ICU discharge and in-hospital day 28 (or discharge, whichever occurred first)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- A 500 mL crystalloid bolus did not reduce cardiovascular collapse (21.0% vs 18.2%; absolute difference 2.8%; 95% CI -2.2 to 7.7; P=0.25).\n- The composite outcome was numerically higher in the bolus group, largely driven by vasopressor initiation/escalation rather than severe hypotension or arrest.\n- No signal of downstream clinical benefit or harm was observed in mortality or ICU/ventilator-free days."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No specific adverse events were reported beyond the components of the primary composite outcome."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Randomised 1:1 with stratification by ICU/site and variable block sizes; allocation concealment used sequentially numbered, opaque envelopes opened after eligibility confirmed. Envelope-based concealment reduces selection bias but remains more vulnerable than fully centralised allocation if local processes are imperfect.\n- **Blinding / performance bias:** Unblinded design; vasopressor initiation/escalation (20.6% vs 17.6%) is partly discretionary and could be influenced by clinicians’ perceptions of fluid status and trial assignment. Other composite components were objective (SBP threshold, cardiac arrest, death), but these were relatively infrequent (SBP <65 ~4%; cardiac arrest ~1.6%).\n- **Attrition / ITT vs per-protocol:** 1067 randomised; 2 excluded after randomisation because they were ineligible (incarcerated); 1065 included in the primary analysis. SBP data were missing for 6 patients for the SBP <65 component; all 6 met the composite outcome via other components.\n- **Protocol adherence / crossover:** High adherence: 535/538 (99.4%) in the fluid-bolus group received the assigned bolus; 521/527 (98.9%) in the no-bolus group received no bolus (crossovers: 3 vs 6). Target physiological context achieved: positive pressure ventilation between induction and laryngoscopy occurred in 526/538 (97.8%) vs 513/527 (97.3%).\n- **Baseline balance:** Groups were broadly similar: age 61 (50–70) vs 62 (50–70) years; APACHE II 20 (14–25) vs 18 (14–25); vasopressor use within 1 hour before enrolment 107/534 (20.0%) vs 102/525 (19.4%); sepsis or septic shock 312/538 (58.0%) vs 318/527 (60.3%). Baseline procedural physiology was similar: SBP at induction 128 (110–147) vs 126 (110–145) mm Hg; oxygen saturation at induction 99 (96–100) vs 99 (96–100) %.\n\n**Verdict:** Overall, internal validity appears moderate to strong, supported by randomisation, minimal attrition, and strong exposure separation; the main limitation is the unblinded, clinician-influenced vasopressor component of the primary composite and the incomplete delivery of the full bolus before induction in many patients."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Represents ICU intubations in academic centres with high uptake of modern supportive practices (high neuromuscular blocker use, frequent noninvasive ventilation/HFNC use around intubation). Clinician equipoise was required: patients in whom clinicians deemed a bolus mandatory or contraindicated were excluded, limiting applicability to extreme hypovolaemia or marked volume intolerance.\n- **Applicability / setting:** Intervention is highly feasible in most ICUs (500 mL crystalloid via existing access) and requires minimal additional resources. Findings apply specifically to intubations with planned positive pressure ventilation between induction and laryngoscopy; generalisability to ED, theatre, prehospital settings, or intubations without intra-procedural positive pressure ventilation is uncertain.\n\n**Verdict:** External validity is moderate for adult academic ICU intubations with planned positive pressure ventilation and clinician equipoise about fluids, but is limited for patients at physiological extremes and for non-ICU or non-PPV intubation contexts."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large pragmatic multicentre RCT in a high-risk procedural window with minimal loss to follow-up.\n- Clear biological rationale and targeted enrolment of patients with planned positive pressure ventilation (97% received PPV between induction and laryngoscopy).\n- Strong separation in early fluid exposure (median 500 mL vs 0 by 2 minutes) and minimal crossover.\n\n**Limitations**\n- Open-label design with a primary composite substantially influenced by clinician vasopressor decisions (susceptible to performance/detection bias).\n- Many patients received less than the full bolus before induction (median 300 mL pre-induction), potentially under-testing “pre-induction loading” as practised in some bundles.\n- Fixed-volume intervention without physiology-guided selection; exclusion of patients with mandated bolus or contraindication may reduce detectable benefit in the most fluid-responsive phenotypes.\n- Powered for a relatively large absolute risk reduction; confidence intervals do not exclude smaller effects."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among critically ill adults undergoing tracheal intubation, administration of a 500 mL crystalloid fluid bolus did not significantly decrease the incidence of cardiovascular collapse compared with no fluid bolus."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Composite endpoint sensitivity to clinician behaviour:** The primary outcome was dominated by “new or increased vasopressors” (~18–21%), raising concern that open-label clinician thresholds could meaningfully influence event classification and dilute an underlying physiological effect on true hypotension.\n- **Intervention timing versus intended mechanism:** The median pre-induction volume was 300 mL, so many patients did not receive the full 500 mL before induction; critique focused on whether PREPARE II tested “pre-induction loading” or “peri-induction fluid exposure”.\n- **Population selection and physiology mismatch:** Excluding patients where clinicians judged a bolus mandatory/contraindicated improves safety and equipoise but may preferentially remove patients most likely to benefit (clear hypovolaemia/preload dependence) or be harmed (overt volume intolerance), potentially attenuating effect size.\n- **Induction medication strategy as an interacting determinant:** Critique highlighted fixed dosing patterns (e.g., etomidate median 20 mg in both arms) and the broader issue that sedation depth and vasoplegia may overwhelm any modest haemodynamic effect of a 500 mL bolus, particularly in septic physiology.\n- **Investigator response:** The authors emphasised high protocol adherence, strong early fluid separation by 2 minutes, and that the sample-size re-estimation was performed blinded to preserve power; they also clarified that the enrolled cohort remained clinically high risk (~60% sepsis/septic shock; ~20% on vasopressors prior to enrolment).\n- **Guidelines after PREPARE II:** Subsequent Society of Critical Care Medicine guidance for rapid sequence intubation in critically ill adults emphasised individualised haemodynamic optimisation and does not endorse routine prophylactic fluid boluses for all patients, consistent with the PREPARE II findings.\n- **Subsequent syntheses:** Systematic reviews evaluating pre-intubation fluid infusion strategies have not demonstrated a consistent reduction in peri-intubation haemodynamic collapse with routine fixed-volume fluids, reinforcing the likelihood of strong treatment-effect heterogeneity and the need for targeted strategies."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Would a physiology-guided fluid strategy (e.g., targeting preload dependence) be effective?\n- Is a prophylactic vasopressor strategy superior to a prophylactic fluid strategy?\n- Would ensuring the full 500 mL bolus is completed before induction change the outcome?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

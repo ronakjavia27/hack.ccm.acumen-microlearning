@@ -1,0 +1,206 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "trics-iii",
+  "acronym": "TRICS-III",
+  "title": "Restrictive versus Liberal Red-Cell Transfusion for Cardiac Surgery",
+  "year": 2017,
+  "citation": {
+    "text": "Mazer CD, Whitlock RP, Fergusson DA, et al; for the TRICS Investigators and the Canadian Critical Care Trials Group. Restrictive versus Liberal Red-Cell Transfusion for Cardiac Surgery. N Engl J Med. 2017;377(22):2133-2144. doi:10.1056/NEJMoa1711818.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "C. David Mazer, M.D.",
+    "doi": "",
+    "registration": "",
+    "funding": "Canadian Institutes of Health Research and others."
+  },
+  "taxonomy": {
+    "area": "Hematology & Transfusion",
+    "system": "Hematology",
+    "subtopic": "",
+    "tags": [
+      "Blood Transfusion",
+      "Cardiac Surgery",
+      "Anemia",
+      "Hemoglobin",
+      "Transfusion Trigger",
+      "Red Blood"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Hematology & Transfusion",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "trics-iii",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre",
+      "non-inferiority"
+    ],
+    "n": 5243,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients undergoing cardiac surgery who are at moderate-to-high risk for death",
+    "intervention": "a restrictive red blood cell transfusion strategy",
+    "comparison": "non-inferior to a liberal transfusion strategy",
+    "outcome": "with respect to a composite outcome of all-cause mortality and major morbidity"
+  },
+  "pico_question": "In adult patients undergoing cardiac surgery who are at moderate-to-high risk for death (Population), is a restrictive red blood cell transfusion strategy (Intervention) non-inferior to a liberal transfusion strategy (Comparison) with respect to a composite outcome of all-cause mortality and major morbidity (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Restrictive transfusion",
+      "detail": "a restrictive red blood cell transfusion strategy",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Liberal transfusion",
+      "detail": "non-inferior to a liberal transfusion strategy",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In patients undergoing cardiac surgery, a restrictive strategy for red-cell transfusion was noninferior to a liberal strategy with respect to the composite outcome of all-cause mortality, myocardial infarction, stroke, or new-onset renal failure with dialysis at hospital discharge or 28 days, whichever came first.",
+    "bottom_line": "The TRICS-III trial was a landmark study that definitively extended the safety of a restrictive transfusion strategy to the high-risk cardiac surgery population. It provided strong evidence to counter the long-held belief that these patients required higher hemoglobin levels. This has reinforced restrictive transfusion as the standard of care for most patients, including those undergoing cardiac surgery. - Specific Recommendations:",
+    "applies_to": "For adult patients at moderate-to-high risk undergoing cardiac surgery.",
+    "does_not_mean": [
+      "This trial does not mean that the 7.5 g/dL trigger is an absolute rule. Clinical judgment is still required, especially in cases of massive hemorrhage or signs of inadequate oxygen delivery despite a hemoglobin >7.5 g/dL."
+    ],
+    "caveats": [
+      "Adopting a restrictive strategy requires a culture shift and clear institutional protocols but leads to significant savings in blood products and associated costs."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"In patients undergoing cardiac surgery, a restrictive strategy for red-cell transfusion was noninferior to a liberal strategy with respect to the composite outcome of death, myocardial infarction, stroke, or new-onset renal failure with dialysis, with fewer red-cell units transfused.\""
+  },
+  "outcomes": [
+    {
+      "name": "Composite death, MI, stroke or dialysis",
+      "role": "primary",
+      "a": {
+        "text": "11.4%"
+      },
+      "b": {
+        "text": "12.5%"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.9,
+        "ci": [
+          0.76,
+          1.07
+        ],
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "OR",
+        "value": 0.9,
+        "ci": [
+          0.76,
+          1.07
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** This was a very large, international, multicenter, randomized non-inferiority trial that provided a robust and definitive answer to a critical clinical question.",
+      "**Generalizability:** The inclusion of 74 centers worldwide and a large, diverse population of cardiac surgery patients increases the external validity of the findings.",
+      "**Patient-Centered Outcomes:** The primary outcome was a composite of important, patient-centered clinical events."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded, which could introduce performance bias.",
+      "**External Validity (Generalizability):** The results apply to moderate-to-high risk patients undergoing cardiac surgery and may not be generalizable to very low-risk or emergent/salvage cases.",
+      "**Other:** The event rate was lower than anticipated, but the large sample size still allowed for a definitive conclusion of non-inferiority."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Anemia is common after cardiac surgery, and transfusions are frequently given. The landmark TRICC trial had established the safety of a restrictive transfusion strategy in a general ICU population, but there was concern that patients with cardiac disease, particularly in the perioperative period, might require higher hemoglobin levels to maintain adequate myocardial oxygen delivery.\n- **Knowledge Gap:** The optimal transfusion strategy specifically for patients undergoing cardiac surgery was unknown. Previous trials in this population were small and inconclusive, leaving significant clinical equipoise.\n- **Proposed Hypothesis:** The authors hypothesized that a restrictive strategy of red-cell transfusion would be non-inferior to a liberal strategy in patients undergoing cardiac surgery."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A prospective, multicenter, international, randomized, non-inferiority trial.\n- **Setting:** 74 centers in 19 countries.\n- **Trial Period:** Enrollment from November 2014 to June 2017.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) undergoing cardiac surgery with cardiopulmonary bypass who had a EuroSCORE I of ≥6 (indicating moderate-to-high risk).\n  - **Exclusion Criteria:** Inability to receive blood products, ongoing bleeding, or preoperative use of an intra-aortic balloon pump.\n- **Intervention:** A restrictive transfusion strategy. RBCs were transfused if the hemoglobin concentration dropped below 7.5 g/dL intraoperatively or postoperatively in the ICU.\n- **Control:** A liberal transfusion strategy. RBCs were transfused if the hemoglobin dropped below 9.5 g/dL in the ICU or operating room, or below 8.5 g/dL on the ward.\n- **Management Common to Both Groups:** All other aspects of perioperative care were at the discretion of the local clinical team.\n- **Power and Sample Size:** The trial was designed as a non-inferiority study, requiring 4814 patients to have 90% power to exclude a 25% relative increase in the risk of the primary outcome with the restrictive strategy.\n- Outcomes:\n  - **Primary Outcome:** A composite of all-cause mortality, myocardial infarction, stroke, or new-onset renal failure requiring dialysis, assessed at hospital discharge or 28 days, whichever came first.\n  - **Secondary Outcomes:** Included the individual components of the primary outcome and duration of mechanical ventilation."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 5243 patients were randomized, with 4860 included in the final analysis (2430 in the restrictive group, 2430 in the liberal group). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** The primary composite outcome occurred in 11.4% of patients in the restrictive-strategy group and 12.5% of patients in the liberal-strategy group. The restrictive strategy was found to be non-inferior to the liberal strategy.\n- **Secondary Outcomes:** There were no significant differences between the groups for any of the individual components of the primary outcome, including mortality.\n- **Adverse Events:** The rates of adverse events were similar between the two groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** A modified intention-to-treat analysis was performed for the non-inferiority comparison.\n- **Statistical Tests Used:** The primary outcome was analyzed using a Cox proportional-hazards model.\n- **Primary Outcome Analysis:** The primary analysis tested whether the upper boundary of the confidence interval for the hazard ratio of the primary outcome in the restrictive group was less than the pre-specified non-inferiority margin of 1.25.\n- **Key Statistic(s) Reported:** Hazard Ratio (HR) for the primary composite outcome: 0.92 (95% CI, 0.76 to 1.11).\n- Interpretation of Key Statistic(s):\n  - **Hazard Ratio (HR):** § Formula: Conceptually, HR represents the instantaneous risk of the composite outcome in the intervention group relative to the control group. § Calculation: The paper reports the HR as 0.92. § Clinical Meaning: An HR of 0.92 means there was an 8% lower hazard of the primary outcome in the restrictive group compared to the liberal group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The reported 95% CI was 0.76 to 1.11. § Clinical Meaning: The upper bound of the 95% CI is 1.11. Because this value is less than the pre-specified non-inferiority margin of 1.25, the trial successfully demonstrated that the restrictive strategy was non-inferior to the liberal strategy.\n  - **P-value:** Not applicable for the primary non-inferiority analysis, but the p-value for superiority was 0.30.\n- Clinical Impact Measures:\n  - **Absolute Risk Reduction (ARR):** § Formula: ARR = (Risk in Control Group) - (Risk in Intervention Group). § Calculation: ARR = 12.5% - 11.4% = 1.1%. § Clinical Meaning: The restrictive strategy was associated with a non-significant 1.1% absolute reduction in the risk of the primary composite outcome.\n  - **Number Needed to Treat (NNT):** Not applicable, as the goal was to prove non-inferiority, not superiority.\n- **Subgroup Analyses:** The finding of non-inferiority was consistent across all pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** This was a very large, international, multicenter, randomized non-inferiority trial that provided a robust and definitive answer to a critical clinical question.\n- **Generalizability:** The inclusion of 74 centers worldwide and a large, diverse population of cardiac surgery patients increases the external validity of the findings.\n- **Patient-Centered Outcomes:** The primary outcome was a composite of important, patient-centered clinical events."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded, which could introduce performance bias.\n- **External Validity (Generalizability):** The results apply to moderate-to-high risk patients undergoing cardiac surgery and may not be generalizable to very low-risk or emergent/salvage cases.\n- **Other:** The event rate was lower than anticipated, but the large sample size still allowed for a definitive conclusion of non-inferiority."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"In patients undergoing cardiac surgery, a restrictive strategy for red-cell transfusion was noninferior to a liberal strategy with respect to the composite outcome of death, myocardial infarction, stroke, or new-onset renal failure with dialysis, with fewer red-cell units transfused.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** The TRICS-III trial was a landmark study that definitively extended the safety of a restrictive transfusion strategy to the high-risk cardiac surgery population. It provided strong evidence to counter the long-held belief that these patients required higher hemoglobin levels. This has reinforced restrictive transfusion as the standard of care for most patients, including those undergoing cardiac surgery.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients at moderate-to-high risk undergoing cardiac surgery.\n  - **Actionable Intervention:** Adopt a restrictive transfusion strategy, using a hemoglobin threshold of 7.5 g/dL as the trigger for transfusion in the perioperative period.\n  - **Expected Benefit:** No worse outcomes compared to a liberal strategy, with a significant reduction in the number of blood products used.\n- **What This Trial Does NOT Mean:** This trial does not mean that the 7.5 g/dL trigger is an absolute rule. Clinical judgment is still required, especially in cases of massive hemorrhage or signs of inadequate oxygen delivery despite a hemoglobin >7.5 g/dL.\n- **Implementation Caveats:** Adopting a restrictive strategy requires a culture shift and clear institutional protocols but leads to significant savings in blood products and associated costs."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** This trial was the definitive successor to the TRICC trial (1999), specifically addressing the cardiac patient population that was a key area of uncertainty after TRICC. It also built upon the smaller FOCUS trial (2011) in high-risk hip surgery patients.\n- **Influence on Subsequent Research:** TRICS-III has largely settled the debate for the majority of cardiac surgery patients. Future research is likely to focus on even more specific high-risk subgroups (e.g., patients with pre-existing severe LV dysfunction) or on the impact of other blood products."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** What is the optimal transfusion strategy in patients with acute coronary syndromes who do not undergo surgery?\n- **Future Directions:** Research continues to refine transfusion practices, with a focus on patient blood management strategies that aim to minimize anemia and bleeding in the first place, thereby reducing the need for any transfusion."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  }
+}

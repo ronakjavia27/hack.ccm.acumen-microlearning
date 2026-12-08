@@ -1,0 +1,455 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "cesar",
+  "acronym": "CESAR",
+  "title": "Referral for ECMO vs Conventional Management in Severe Adult Respiratory Failure",
+  "year": 2009,
+  "citation": {
+    "text": "Peek GJ, Mugford M, Tiruvoipati R, et al; CESAR trial collaboration. Efficacy and economic assessment of conventional ventilatory support versus extracorporeal membrane oxygenation for severe adult respiratory failure (CESAR): a multicentre randomised controlled trial. Lancet. 2009;374(9698):1351-1363.",
+    "journal": "The Lancet",
+    "first_author": "Giles J. Peek, M.D.",
+    "doi": "10.1016/s0140-6736(09)61069-2",
+    "registration": "",
+    "funding": "The UK National Institute for Health Research Health Technology Assessment programme."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "ECMO",
+    "tags": [
+      "ECMO",
+      "venovenous",
+      "respiratory failure",
+      "ARDS",
+      "lung-protective ventilation",
+      "retrieval",
+      "cost-effectiveness"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "ECMO & Advanced Ventilation Modes"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "cesar",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/CESAR"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicentre, pragmatic, unblinded",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 180,
+    "evidence_level": "High-quality RCT",
+    "setting": "UK NHS; multiple referring critical care units and one ECMO centre; enrolment July 2001–August 2006.",
+    "follow_up": "6 months after randomisation (or earlier discharge if after 6 months); lifetime cost-utility modelled"
+  },
+  "pico": {
+    "population": "Adults 18–65 years with severe but potentially reversible respiratory failure (Murray score ≥3.0 or uncompensated hypercapnia with pH<7.20), excluding those with >7 days of high-pressure/FiO2 ventilation or contraindications to anticoagulation",
+    "intervention": "Randomised referral/transfer to a single specialist ECMO centre with protocolised optimisation (lung-protective ventilation, diuresis, nutrition) and VV ECMO if persistent hypoxaemia/acidosis/haemodynamic instability",
+    "comparison": "Continued conventional management in the referring centre (low-volume low-pressure ventilation recommended but not enforced; no crossover to ECMO permitted)",
+    "outcome": "Death or severe disability (bed-bound and unable to wash/dress alone) at 6 months"
+  },
+  "pico_question": "In adult patients with severe but potentially reversible respiratory failure (Population), does a strategy of transferring the patient to a single expert ECMO center for consideration of ECMO (Intervention) compared to continued conventional management at the referring hospital (Comparison) improve the outcome of death or severe disability at 6 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Referral for ECMO",
+      "detail": "Randomised referral/transfer to a single specialist ECMO centre with protocolised optimisation (lung-protective ventilation, diuresis, nutrition) and VV ECMO if persistent hypoxaemia/acidosis/haemodynamic instability",
+      "n": 90
+    },
+    {
+      "id": "b",
+      "label": "Conventional management",
+      "detail": "Continued conventional management in the referring centre (low-volume low-pressure ventilation recommended but not enforced; no crossover to ECMO permitted)",
+      "n": 87
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Referral to a specialist ECMO centre for severe respiratory failure improved survival without severe disability at 6 months (37% vs 53%), although mortality alone was not significant and only 76% actually received ECMO.",
+    "bottom_line": "This trial supports establishing regionalised ECMO retrieval networks for selected severe respiratory failure patients; the benefit likely derives from the combination of specialist centre care, protocolised lung‑protective ventilation, and ECMO, rather than ECMO alone.",
+    "applies_to": "Adults 18–65 years with severe, potentially reversible respiratory failure (Murray score ≥3 or pH <7.20) and <7 days of high‑pressure/FiO2 ventilation, in systems with experienced ECMO centres and safe retrieval infrastructure.",
+    "does_not_mean": [
+      "Does not prove that ECMO independently improves mortality; much of the effect may be attributable to the ECMO centre’s expert management and higher rates of lung‑protective ventilation."
+    ],
+    "caveats": [
+      "Requires a coordinated retrieval service; transport deaths occurred (2 deaths in the trial).",
+      "Short‑term costs are substantially higher; economic acceptability depends on survivors’ long‑term quality of life.",
+      "Findings cannot be extrapolated to patients >65 years or with prolonged prior high‑intensity ventilation."
+    ],
+    "takeaway": "For selected severe respiratory failure, referral to a specialist ECMO centre improves survival without severe disability, likely due to combined centre expertise and ECMO rather than ECMO alone.",
+    "authors_conclusion": "Referral to a specialist ECMO centre for severe respiratory failure increases survival without severe disability at 6 months (63% vs 47%) and may be cost‑effective in the long term."
+  },
+  "outcomes": [
+    {
+      "name": "Primary composite (death or severe disability at 6 months)",
+      "role": "primary",
+      "a": {
+        "events": 33,
+        "total": 90,
+        "text": "33/90 (37%)",
+        "pct": 36.7
+      },
+      "b": {
+        "events": 46,
+        "total": 87,
+        "text": "46/87 (53%)",
+        "pct": 52.9
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.69,
+        "ci": [
+          0.05,
+          0.97
+        ],
+        "p": "0.03",
+        "text": "RR 0.69 0.05 to 0.97"
+      },
+      "note": "Primary outcome known for 177/180; sensitivity: if all 3 unknown were severely disabled, RR 0.67 (0.47–0.97), P=0.03; if none, RR 0.72 (0.51–1.01), P=0.051.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.693,
+        "ci": [
+          0.495,
+          0.971
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death ≤6 months or before discharge",
+      "role": "secondary",
+      "a": {
+        "events": 33,
+        "total": 90,
+        "text": "33/90 (37%)",
+        "pct": 36.7
+      },
+      "b": {
+        "events": 45,
+        "total": 90,
+        "text": "45/90 (50%)",
+        "pct": 50.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.73,
+        "ci": [
+          0.52,
+          1.03
+        ],
+        "p": "0.07",
+        "text": "RR 0.73 0.52 to 1.03"
+      },
+      "note": "Median time from randomisation to death: 15 (IQR 3–41) days ECMO vs 5 (2–14) days conventional.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.733,
+        "ci": [
+          0.521,
+          1.032
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe disability at 6 months (among known status)",
+      "role": "secondary",
+      "a": {
+        "text": "0"
+      },
+      "b": {
+        "text": "1"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "One patient in conventional group severely disabled; defined as confined to bed and unable to wash/dress.",
+      "plot": null
+    },
+    {
+      "name": "Critical care length of stay (days, median IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "24.0 (13.0–40.5)"
+      },
+      "b": {
+        "text": "13.0 (11.0–16.0)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "P<0.0001",
+      "plot": null
+    },
+    {
+      "name": "Hospital length of stay (days, median IQR)",
+      "role": "secondary",
+      "a": {
+        "text": "35.0 (15.6–74.0)"
+      },
+      "b": {
+        "text": "17.0 (4.8–45.3)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Low-volume low-pressure ventilation at any time after randomisation",
+      "role": "secondary",
+      "a": {
+        "events": 84,
+        "total": 90,
+        "text": "84/90 (93%)",
+        "pct": 93.3
+      },
+      "b": {
+        "events": 63,
+        "total": 90,
+        "text": "63/90 (70%)",
+        "pct": 70.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.0001",
+        "text": ""
+      },
+      "note": "Mean duration on strategy: 23.9 (SD 20.4) vs 15.0 (21.1) days, P<0.0001",
+      "plot": {
+        "measure": "RR",
+        "value": 1.333,
+        "ci": [
+          1.152,
+          1.543
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Serious adverse events",
+      "role": "safety",
+      "a": {
+        "text": "2 fatal events"
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Ambulance oxygen supply failure during transfer and vessel perforation during cannulation. An additional death during transfer (pulmonary haemorrhage) was not classified as a serious adverse event.",
+      "plot": null
+    },
+    {
+      "name": "6‑month mean healthcare cost per patient (2005 £, NHS perspective)",
+      "role": "secondary",
+      "a": {
+        "text": "£73,979"
+      },
+      "b": {
+        "text": "£33,435"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": [
+          24.0,
+          799.0
+        ],
+        "p": "",
+        "text": "Difference £40,544 £24,799 to £56,288"
+      },
+      "note": "Complete-case costing for 90 vs 87 patients.",
+      "plot": null
+    },
+    {
+      "name": "Cost per additional survivor without severe disability at 6 months (base‑case ICER)",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "ICER",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": "ICER £250,162"
+      },
+      "note": "Reported in trial economic analysis table.",
+      "plot": null
+    },
+    {
+      "name": "Modelled lifetime cost per QALY gained",
+      "role": "secondary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "ICER",
+        "value": null,
+        "ci": [
+          7.0,
+          622.0
+        ],
+        "p": "",
+        "text": "ICER £19,252 £7,622 to £59,200"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "CESAR provided pragmatic evidence that referral to an ECMO centre improves survival without severe disability, but the risk of confounding by centre effect, co‑interventions, and missing data limits confidence in attributing benefit solely to ECMO.",
+    "internal_validity": "Moderate—allocation concealment and ITT support credibility, but unblinded management, differential co‑interventions, missing disability data, and the pragmatic ‘referral strategy’ design limit attribution of benefit specifically to ECMO rather than to centre‑based care processes.",
+    "external_validity": "Findings generalise best to high‑resource systems able to deliver timely referral and safe retrieval to experienced ECMO centres for carefully selected, potentially reversible severe respiratory failure; extrapolation beyond these constraints (older age, longer prior ventilation, limited retrieval capacity) is uncertain.",
+    "strengths": [
+      "Pragmatic multicentre randomised evaluation of a complex service‑level intervention, incorporating real transport risks and system constraints.",
+      "Central telephone minimisation with random element; intention‑to‑treat analysis.",
+      "Primary outcome was patient‑centred (death or severe disability) with blinded follow‑up assessors.",
+      "Embedded economic evaluation (within‑trial costing and modelled lifetime cost‑utility) to support policy relevance."
+    ],
+    "limitations": [
+      "Tested a ‘referral to ECMO centre’ strategy, not ECMO per se; only 76% of the intervention arm received ECMO, and a single centre delivered the core ECMO care, confounding centre expertise with ECMO effect.",
+      "Unblinded management with significant differences in ventilation practice uptake (93% vs 70%) and adjunct therapies (steroids, MARS), introducing performance bias and confounding by co‑intervention.",
+      "Primary outcome statistical significance hinged on a composite whose disability component was rare (0 vs 1) and missing for 3 conventional‑group survivors; mortality alone not significant (P=0.07).",
+      "Substantial missingness for 6‑month quality‑of‑life assessment (52 vs 32), affecting precision of secondary QoL and economic endpoints."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "EOLIA (2018)",
+        "relation": "Subsequent RCT of early VV ECMO vs conventional ventilation for severe ARDS; ITT mortality not significant (35% vs 46%, P=0.09) but high crossover (28% of control received ECMO). Meta‑analyses combining CESAR and EOLIA support a survival benefit.",
+        "id": "eolia"
+      },
+      {
+        "name": "UK H1N1 ECMO referral (Noah et al., 2011)",
+        "relation": "Observational study during 2009 H1N1 pandemic showing lower mortality for patients referred to an ECMO centre, consistent with the centre‑strategy benefit seen in CESAR."
+      }
+    ],
+    "unresolved": [
+      "Does ECMO independently improve mortality, or is the benefit primarily from specialist centre care and protocolised ventilation?",
+      "What is the optimal timing and selection criteria (e.g., Murray score, pH, duration of pre‑existing ventilation) for ECMO referral in ARDS?",
+      "How do long‑term functional outcomes and cost‑effectiveness vary with age, comorbidities, and ECMO centre volume?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=180",
+      "Primary composite 37% vs 53% (RR 0.69, P=0.03)",
+      "Only 76% received ECMO",
+      "Modelled cost per QALY £19,252 (95% CI £7,622–59,200)"
+    ],
+    "takeaway": "For selected severe respiratory failure, referral to a specialist ECMO centre improves survival without severe disability, likely due to combined centre expertise and ECMO rather than ECMO alone."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Severe adult respiratory failure (including ARDS) carried high mortality despite best conventional ventilation; ventilator-induced lung injury recognised as iatrogenic. Modern ECMO offered gas exchange and lung rest, but earlier adult ECMO trials used outdated technology and different care standards. Neonatal ECMO had been successfully evaluated in a pragmatic referral-trial model in the UK.\n\n**Gap.** No RCT had evaluated a pragmatic ECMO referral strategy in adults using contemporary critical care and ECMO technology, nor assessed cost-effectiveness within a national health system.\n\n**Hypothesis.** Referral and transfer to a specialist ECMO centre, with protocolised management and ECMO when indicated, would improve survival without severe disability at 6 months compared with continued conventional management, while being economically justifiable."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, randomised controlled trial; single designated ECMO centre (Glenfield Hospital, Leicester) with many referring ICUs across the UK.\n\n**Setting:** UK NHS; multiple referring critical care units and one ECMO centre; enrolment July 2001–August 2006.\n\n**Inclusion**\n- Age 18–65 years\n- Severe but potentially reversible respiratory failure: Murray lung injury score ≥3.0 OR uncompensated hypercapnia with arterial pH <7.20 despite optimal conventional treatment\n- Consideration for inclusion at Murray score ≥2.5 if deterioration expected (acceleration criterion)\n\n**Exclusion**\n- High-pressure (PIP >30 cmH2O) or high FiO2 (>0.8) ventilation for >7 days (168 h)\n- Signs of intracranial bleeding\n- Other contraindication to limited heparinisation\n- Contraindication to continuation of active treatment\n\n**Intervention:** Referral/transfer to ECMO centre. Protocolised optimisation (lung-protective ventilation, diuresis, nutrition) for first 12 h; ECMO started if persistent hypoxaemia (FiO2 >0.9 to maintain SaO2 >90%) or acidosis (pH <7.20) or haemodynamic instability prevented optimisation. ECMO: predominantly venovenous, percutaneous cannulation, ‘lung rest’ settings (PIP 20–25 cmH2O, PEEP 10–15 cmH2O, rate 10/min, FiO2 0.3). Median ECMO duration 9.0 days (IQR 6.0–16.0). Transport by dedicated ECMO retrieval team (air or ground), not on ECMO.\n\n**Comparison:** Conventional management at the original centre, with a recommended (not enforced) low-volume low-pressure ventilation strategy (tidal volume 4–8 mL/kg, plateau pressure <30 cmH2O). Transfer to other non-ECMO centres allowed. Crossover to ECMO prohibited.\n\n**Blinding:** Unblinded treatment allocation; follow-up assessors blinded to group assignment.\n\n**Sample size & power:** Planned n=240 to detect a reduction in the primary composite from 73% to 55% (absolute 18%) with 80% power at two-sided α=0.05. Revised to n=180 after observed control event rate of 67% at n=63, recalculated to detect an approximate one-third reduction.\n\n**Primary outcome:** Death or severe disability at 6 months\n\n**Secondary outcomes**\n- All-cause death ≤6 months or before discharge\n- Severe disability at 6 months\n- Critical care length of stay\n- Hospital length of stay\n- Health-related quality of life (EQ‑5D)\n- Healthcare costs (NHS perspective, 2005 prices)\n- Modelled lifetime cost per QALY\n\n**Follow-up:** 6 months after randomisation (or earlier discharge if after 6 months); lifetime cost-utility modelled"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Primary composite (death/severe disability) favoured ECMO referral: 37% vs 53% (RR 0.69, 95% CI 0.05–0.97, P=0.03); severe disability was rare (0 vs 1) and disability status unknown for 3 conventional-group survivors.\n- Mortality alone was not significant: 37% vs 50% (RR 0.73, 95% CI 0.52–1.03, P=0.07).\n- Only 76% (68/90) of the referral arm received ECMO; 24% improved on protocolised conventional care or died before/during transfer.\n- Referral was associated with longer ICU stay (median 24 vs 13 days, P<0.0001) and higher 6‑month costs (mean difference £40,544).\n- Modelled lifetime cost per QALY gained was £19,252 (95% CI £7,622–59,200)."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Two fatal serious adverse events in the ECMO‑referral group: ambulance oxygen supply failure during transfer (n=1) and vessel perforation during cannulation (n=1).\n- One additional death during transfer (pulmonary haemorrhage) was not classified as a serious adverse event in the trial report.\n- No other major safety signals reported; transport risk was embedded in the intervention strategy."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central telephone minimisation with random element; minimisation factors included age, ventilation hours, diagnosis, organ failure, and centre type. Allocation concealed.\n- **Blinding / performance bias:** Clinicians unblinded; only 6‑month outcome assessors were blinded. Differential uptake of lung‑protective ventilation (93% vs 70%) and adjuncts (steroids 84% vs 64%, MARS 17% vs 0%) introduces a risk of co‑intervention bias.\n- **Attrition / ITT vs per‑protocol:** Primary outcome known for 177/180; 3 conventional‑group survivors had unknown disability status (sensitivity analyses provided). Detailed QoL assessments missing in many patients (52 vs 32 completed), reducing precision for secondary QoL/economic endpoints. ITT analysis was maintained for primary outcome.\n- **Protocol adherence / crossover:** No crossover to ECMO permitted. In ECMO‑referral arm, 76% (68/90) received ECMO; 24% did not due to clinical improvement (16) or death before/during transfer (5). Three deaths before transfer and two during transfer illustrate real‑world retrieval risk.\n- **Baseline balance:** Groups broadly similar: mean age ~40 years, Murray score 3.5 vs 3.4, median organ failures 2 vs 2, median IPPV hours before entry 35 vs 37. Some missing APACHE II data (37% vs 32%).\n- **Statistical rigour:** Primary endpoint met significance (P=0.03). Sample size revised mid‑trial (from 240 to 180) under independent data monitoring committee review based on observed control event rate—methodologically defensible but reduces power for mortality alone (P=0.07) and secondary outcomes.\n- **Outcome definition and assessment:** Severe disability defined using EQ‑5D (confined to bed, unable to wash/dress). Blinded assessors used for classification, supporting objectivity. However, missingness for disability and QoL data is a concern.\n\n**Verdict:** Moderate—allocation concealment and ITT support credibility, but unblinded management, differential co‑interventions, missing disability data, and the pragmatic ‘referral strategy’ design limit attribution of benefit specifically to ECMO rather than to centre‑based care processes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Included only adults 18–65 years with severe but potentially reversible respiratory failure and <7 days of high‑pressure/FiO2 ventilation. Findings may not apply to older patients, those with major comorbidities, prolonged prior ventilation, or contraindications to anticoagulation.\n- **Applicability / setting:** The strategy relied on a single high‑volume specialist ECMO centre with a dedicated retrieval team; generalisability depends on existence of regionalised ECMO networks capable of safe inter‑hospital transfer. Conventional management was not protocolised, which reflects real‑world heterogeneity but complicates extrapolation to units with consistently high adherence to lung‑protective ventilation and standardised ARDS algorithms.\n\n**Verdict:** Findings generalise best to high‑resource systems able to deliver timely referral and safe retrieval to experienced ECMO centres for carefully selected, potentially reversible severe respiratory failure; extrapolation beyond these constraints (older age, longer prior ventilation, limited retrieval capacity) is uncertain."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre randomised evaluation of a complex service‑level intervention, incorporating real transport risks and system constraints.\n- Central telephone minimisation with random element; intention‑to‑treat analysis.\n- Primary outcome was patient‑centred (death or severe disability) with blinded follow‑up assessors.\n- Embedded economic evaluation (within‑trial costing and modelled lifetime cost‑utility) to support policy relevance.\n\n**Limitations**\n- Tested a ‘referral to ECMO centre’ strategy, not ECMO per se; only 76% of the intervention arm received ECMO, and a single centre delivered the core ECMO care, confounding centre expertise with ECMO effect.\n- Unblinded management with significant differences in ventilation practice uptake (93% vs 70%) and adjunct therapies (steroids, MARS), introducing performance bias and confounding by co‑intervention.\n- Primary outcome statistical significance hinged on a composite whose disability component was rare (0 vs 1) and missing for 3 conventional‑group survivors; mortality alone not significant (P=0.07).\n- Substantial missingness for 6‑month quality‑of‑life assessment (52 vs 32), affecting precision of secondary QoL and economic endpoints."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Referral to a specialist ECMO centre for severe respiratory failure increases survival without severe disability at 6 months (63% vs 47%) and may be cost‑effective in the long term."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **What was randomised: referral vs actual ECMO:** The trial compared referral to a single ECMO centre, not ECMO vs no ECMO. 24% of the referral arm did not receive ECMO, so improved outcomes could reflect specialist‑centre processes and protocolised care as much as ECMO itself.\n- **Comparator care quality and separation:** Conventional management was not protocolised, and uptake of a ‘low‑volume low‑pressure’ strategy was lower (70% vs 93%), raising concern that part of the effect might be attributable to differential lung‑protective ventilation.\n- **Primary outcome interpretability:** Severe disability was rare (0 vs 1), making the composite predominantly a mortality signal. Disability status was unknown for 3 conventional‑group survivors, and the published confidence interval for the primary RR (0.05–0.97) may be typographically unusual; sensitivity analyses marginally altered P‑values.\n- **Short‑term mortality signal:** Mortality ≤6 months favoured referral (37% vs 50%) but did not reach statistical significance (P=0.07), highlighting limited power for a standalone mortality endpoint and the importance of subsequent trials.\n- **Subsequent RCT: EOLIA (2018):** EOLIA tested early VV ECMO for severe ARDS with protocolised conventional management and allowed crossover to ECMO (28% cross‑over). ITT 60‑day mortality was 35% vs 46% (RR 0.76, P=0.09), not significant; crossover complicates interpretation.\n- **Evidence syntheses:** Individual patient data meta‑analyses incorporating CESAR and EOLIA generally support a survival benefit for VV ECMO in severe ARDS in experienced centres, though residual uncertainty remains due to few RCTs and design heterogeneity.\n- **Observational signals in pandemics:** During the 2009 H1N1 pandemic, UK observational data associated referral to an ECMO centre with lower mortality, supporting a ‘centre strategy’ effect consistent with CESAR’s design.\n- **Guideline incorporation:** Modern ARDS and ECMO guidelines incorporate CESAR and later evidence, recommending consideration of VV ECMO as rescue therapy for severe ARDS in experienced centres, with attention to patient selection and transport logistics."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does ECMO independently improve mortality, or is the benefit primarily from specialist centre care and protocolised ventilation?\n- What is the optimal timing and selection criteria (e.g., Murray score, pH, duration of pre‑existing ventilation) for ECMO referral in ARDS?\n- How do long‑term functional outcomes and cost‑effectiveness vary with age, comorbidities, and ECMO centre volume?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "verdict.result",
+        "condensed": "Positive",
+        "esbicm": "Neutral"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

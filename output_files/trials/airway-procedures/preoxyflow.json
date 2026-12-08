@@ -1,0 +1,471 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "preoxyflow",
+  "acronym": "PREOXYFLOW",
+  "title": "HFNC vs Face Mask for Preoxygenation in Hypoxemic ICU Intubation",
+  "year": 2015,
+  "citation": {
+    "text": "Vourc’h M, Asfar P, Volteau C, Bachoumas K, Clavieras N, Egreteau PY, et al. High-flow nasal cannula oxygen during endotracheal intubation in hypoxemic patients: a randomized controlled clinical trial. Intensive Care Med. 2015;41(9):1538-1548.",
+    "journal": "Intensive Care Medicine",
+    "first_author": "",
+    "doi": "10.1007/s00134-015-3796-z",
+    "registration": "NCT01747109",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "HFNC",
+      "preoxygenation",
+      "apneic oxygenation",
+      "intubation",
+      "hypoxemia",
+      "airway management"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/PREOXYFLOW"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 119,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "Six French ICUs",
+    "follow_up": "Clinical outcomes to day 28; SOFA recorded through day 5."
+  },
+  "pico": {
+    "population": "ICU adults with acute hypoxemic respiratory failure (PaO2/FiO2 <300 mmHg, RR ≥30/min, requiring FiO2 ≥0.50 for SpO2 ≥90%)",
+    "intervention": "HFNC (Optiflow™) at 60 L/min, FiO2 1.0 for 4 min preoxygenation, left in place throughout laryngoscopy",
+    "comparison": "High FiO2 face mask at 15 L/min for 4 min preoxygenation, removed after induction for laryngoscopy",
+    "outcome": "Lowest SpO2 during the intubation procedure"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "High-flow preoxygenation",
+      "detail": "HFNC (Optiflow™) at 60 L/min, FiO2 1.0 for 4 min preoxygenation, left in place throughout laryngoscopy",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Face mask",
+      "detail": "High FiO2 face mask at 15 L/min for 4 min preoxygenation, removed after induction for laryngoscopy",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In hypoxemic ICU adults, HFNC used for preoxygenation and left in place during laryngoscopy did not improve the lowest SpO2 during intubation compared with a high FiO2 face mask.",
+    "bottom_line": "HFNC alone should not be relied upon to prevent severe hypoxemia during ICU intubation in patients with moderate-to-severe hypoxemic respiratory failure.",
+    "applies_to": "ICU patients with acute hypoxemic respiratory failure (PaO2/FiO2 <300 mmHg) undergoing intubation.",
+    "does_not_mean": [
+      "HFNC is harmful or has no role; it simply did not show superiority over a face mask for this specific endpoint in this population."
+    ],
+    "caveats": [
+      "Subsequent evidence suggests NIV or combination strategies (NIV + HFNC) may be more effective in severe hypoxemia.",
+      "Operator expertise and local airway management bundles should guide preoxygenation strategy."
+    ],
+    "takeaway": "HFNC alone for preoxygenation and apneic oxygenation does not prevent desaturation during intubation in hypoxemic ICU patients; consider NIV or combination strategies for severe hypoxemia.",
+    "authors_conclusion": "In hypoxemic ICU adults, HFNC used for preoxygenation and left in place during laryngoscopy did not improve the lowest SpO2 during intubation compared with a high FiO2 face mask."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: Lowest SpO2 during intubation procedure, median (IQR), %",
+      "role": "primary",
+      "a": {
+        "text": "91.5 (80–96)"
+      },
+      "b": {
+        "text": "89.5 (81–95)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.44",
+        "text": ""
+      },
+      "note": "One missing value in control group; sensitivity analysis with best-case imputation reported no difference.",
+      "plot": null
+    },
+    {
+      "name": "Severe desaturation during procedure (SpO2 <80%), n (%)",
+      "role": "secondary",
+      "a": {
+        "events": 16,
+        "total": 62,
+        "text": "16/62 (25.8)",
+        "pct": 25.8
+      },
+      "b": {
+        "events": 13,
+        "total": 57,
+        "text": "13/57 (22.8)",
+        "pct": 22.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.70",
+        "text": ""
+      },
+      "note": "Some episodes occurred after connection to ventilation.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.132,
+        "ci": [
+          0.598,
+          2.14
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiovascular collapse, n (%)",
+      "role": "secondary",
+      "a": {
+        "events": 24,
+        "total": 62,
+        "text": "24/62 (38.7)",
+        "pct": 38.7
+      },
+      "b": {
+        "events": 30,
+        "total": 57,
+        "text": "30/57 (52.6)",
+        "pct": 52.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.13",
+        "text": ""
+      },
+      "note": "Defined as SBP <80 mmHg, vasopressor initiation, or >30% increase.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.735,
+        "ci": [
+          0.494,
+          1.096
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "At least one complication (any severity), n (%)",
+      "role": "safety",
+      "a": {
+        "events": 36,
+        "total": 62,
+        "text": "36/62 (58.1)",
+        "pct": 58.1
+      },
+      "b": {
+        "events": 39,
+        "total": 57,
+        "text": "39/57 (68.4)",
+        "pct": 68.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.24",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.849,
+        "ci": [
+          0.644,
+          1.118
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "At least one severe complication, n (%)",
+      "role": "safety",
+      "a": {
+        "events": 36,
+        "total": 62,
+        "text": "36/62 (58.1)",
+        "pct": 58.1
+      },
+      "b": {
+        "events": 38,
+        "total": 57,
+        "text": "38/57 (66.6)",
+        "pct": 66.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.33",
+        "text": ""
+      },
+      "note": "Includes desaturation <80% and cardiovascular collapse.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.871,
+        "ci": [
+          0.658,
+          1.153
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Duration of mechanical ventilation, median (IQR), days",
+      "role": "secondary",
+      "a": {
+        "text": "6 (4–14)"
+      },
+      "b": {
+        "text": "10 (5–17)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Statistically significant secondary outcome; multiplicity adjustments not reported.",
+      "plot": null
+    },
+    {
+      "name": "Ventilator-free days (day 28), median (IQR), days",
+      "role": "secondary",
+      "a": {
+        "text": "14 (0–22)"
+      },
+      "b": {
+        "text": "5 (0–16)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.09",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "ICU length of stay, median (IQR), days",
+      "role": "secondary",
+      "a": {
+        "text": "10 (6–16)"
+      },
+      "b": {
+        "text": "13 (7–24)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.12",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "28-day mortality, n (%)",
+      "role": "secondary",
+      "a": {
+        "events": 22,
+        "total": 62,
+        "text": "22/62 (35.4)",
+        "pct": 35.5
+      },
+      "b": {
+        "events": 24,
+        "total": 57,
+        "text": "24/57 (42.1)",
+        "pct": 42.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.48",
+        "text": ""
+      },
+      "note": "Not powered for mortality.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.843,
+        "ci": [
+          0.536,
+          1.326
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrest during procedure/first hour, n (%)",
+      "role": "secondary",
+      "a": {
+        "events": 0,
+        "total": 62,
+        "text": "0/62 (0)",
+        "pct": 0.0
+      },
+      "b": {
+        "events": 1,
+        "total": 57,
+        "text": "1/57 (1.8)",
+        "pct": 1.8
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.48",
+        "text": ""
+      },
+      "note": "No deaths during intubation or within the first post-procedure hour; no device-related injury reported.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-designed pragmatic trial with an objective primary endpoint, but open-label design, post-randomisation exclusions, and baseline imbalances limit confidence in the null finding, particularly given the high complication rates in both groups.",
+    "internal_validity": "Moderate—randomisation was centralised and the primary outcome objective, but open-label delivery, post-randomisation exclusions, and baseline imbalances (notably urgency of intubation) may have biased estimates and reduced sensitivity to detect true effects.",
+    "external_validity": "Generally good for hypoxemic ICU intubations in resourced settings, but limited for settings where NIV is standard preoxygenation in severe hypoxemia or where immediate 'crash' intubations predominate.",
+    "strengths": [
+      "Pragmatic multicentre ICU randomised design",
+      "Objective primary endpoint (nadir SpO2)",
+      "Clear, protocolised oxygen delivery strategies with mechanistic separation (HFNC maintained during laryngoscopy vs mask removed)",
+      "Clinically relevant secondary outcomes"
+    ],
+    "limitations": [
+      "Open-label delivery",
+      "Modified ITT with post-randomisation exclusions",
+      "Comparator was high FiO2 face mask rather than NIV (potentially suboptimal in severe hypoxemia)",
+      "Baseline imbalances in urgency and airway difficulty predictors",
+      "Primary endpoint may not fully capture clinically meaningful 'time-below-threshold' hypoxemia burden"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "OPTINIV",
+        "relation": "Tested NIV preoxygenation combined with HFNC apneic oxygenation vs NIV alone, demonstrating improved oxygenation during intubation, supporting combination strategies."
+      },
+      {
+        "name": "FLORALI-2",
+        "relation": "Compared NIV preoxygenation to HFNC plus apneic oxygenation; found no overall difference but a benefit for NIV in the subgroup with PaO2/FiO2 ≤200 mmHg.",
+        "id": "florali2"
+      },
+      {
+        "name": "PREOXI",
+        "relation": "A multicentre ED/ICU trial that found lower hypoxemia incidence with NIV preoxygenation compared with an oxygen mask, strengthening the evidence for positive-pressure preoxygenation.",
+        "id": "preoxi"
+      }
+    ],
+    "unresolved": [
+      "What is the optimal preoxygenation strategy for patients with severe hypoxemia (PaO2/FiO2 <100 mmHg)?",
+      "Does the addition of HFNC to NIV preoxygenation provide incremental benefit over NIV alone in a broader ICU population?",
+      "What is the role of HFNC alone in patients with mild hypoxemia or for apneic oxygenation during elective intubations?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=119",
+      "Primary outcome: median nadir SpO2 91.5% vs 89.5% (p=0.44)",
+      "Severe desaturation (SpO2 <80%): 25.8% vs 22.8% (p=0.70)",
+      "Mechanical ventilation duration: 6 vs 10 days (p=0.02)"
+    ],
+    "takeaway": "HFNC alone for preoxygenation and apneic oxygenation does not prevent desaturation during intubation in hypoxemic ICU patients; consider NIV or combination strategies for severe hypoxemia."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Peri-intubation hypoxemia and hemodynamic collapse are frequent during ICU intubation. Conventional preoxygenation with a high FiO2 face mask is standard but offers no oxygen delivery during laryngoscopy once the mask is removed. HFNC can deliver heated, humidified oxygen at high flow rates and can remain in place during laryngoscopy (theoretical 'peroxygenation' / apneic oxygenation).\n\n**Gap.** Before PREOXYFLOW, ICU data supporting HFNC during intubation were mainly non-randomised and at risk of confounding, including a before–after study suggesting reduced desaturation in mild-to-moderate hypoxemia.\n\n**Hypothesis.** HFNC would increase nadir SpO2 during intubation by an absolute 6% compared with face mask preoxygenation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, randomised, open-label, controlled, parallel-group trial (six French ICUs)\n\n**Setting:** Six French ICUs\n\n**Inclusion**\n- Adults intubated for acute hypoxemic respiratory failure\n- PaO2/FiO2 <300 mmHg\n- Respiratory rate ≥30/min\n- Required FiO2 ≥0.50 to achieve SpO2 ≥90% within the hour before enrolment\n\n**Exclusion**\n- Not reported in full in the manuscript text extract; examples include scenarios incompatible with protocolised rapid sequence intubation or situations requiring immediate airway control\n\n**Intervention:** HFNC (Optiflow™) at 60 L/min, heated/humidified oxygen with FiO2 1.0 for 4 minutes preoxygenation. HFNC left in place throughout induction and laryngoscopy until connection to mechanical ventilation.\n\n**Comparison:** High FiO2 face mask preoxygenation at 15 L/min oxygen flow for 4 minutes. Mask removed after induction to permit laryngoscopy.\n\n**Blinding:** Open-label\n\n**Sample size & power:** Powered to detect a 6% absolute increase in nadir SpO2 (from 85% to 91%) with 80% power at a two-sided 5% alpha, assuming 2% attrition; required sample size 122, increased to 124 after early exclusions.\n\n**Primary outcome:** Lowest SpO2 during the intubation procedure\n\n**Secondary outcomes**\n- Severe desaturation during procedure (SpO2 <80%)\n- Cardiovascular collapse\n- At least one complication (any severity)\n- At least one severe complication\n- Duration of mechanical ventilation\n- Ventilator-free days (day 28)\n- ICU length of stay\n- 28-day mortality\n- Cardiac arrest during procedure/first hour\n\n**Follow-up:** Clinical outcomes to day 28; SOFA recorded through day 5."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- HFNC did not improve nadir SpO2 during intubation versus high FiO2 face mask (median 91.5% vs 89.5%; p=0.44).\n- Severe peri-intubation events were common in both groups: SpO2 <80% occurred in 25.8% (HFNC) vs 22.8% (mask) and cardiovascular collapse in 38.7% vs 52.6%.\n- A shorter duration of mechanical ventilation was observed with HFNC (median 6 vs 10 days; p=0.02), while other ICU outcomes were not significantly different."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No deaths during intubation or within the first post-procedure hour.\n- No device-related injury reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised, computer-generated randomisation (block size 4) stratified by centre; allocation via an online system (concealment likely, but detailed safeguards not reported).\n- **Blinding / performance bias:** Open-label design; operators knew allocation, and co-interventions around induction/airway technique were not protocolised. Primary endpoint (lowest SpO2) is objective but still susceptible to procedural differences.\n- **Attrition / ITT vs per-protocol:** 5/124 randomised patients were excluded from the analysis set (2 withdrew consent, 2 did not meet inclusion criteria, 1 improved before intubation), resulting in a modified ITT population of 119; this introduces potential attrition/selection bias.\n- **Protocol adherence / crossover:** 4-minute preoxygenation completed in 93.5% (HFNC) vs 94.7% (mask); failure to raise SpO2 to 90% during preoxygenation occurred in 6.5% vs 3.5% (p=0.49).\n- **Baseline balance:** Groups broadly similar for illness severity and oxygenation (SAPS II mean 54.5 vs 51.3; PaO2/FiO2 mean 120.2 vs 115.7 mmHg), but clinically important imbalances existed (age 64.9 vs 59.3 years; vasopressor support at inclusion 29% vs 19.3%; and 'real emergency' intubations 19.3% vs 50.8%).\n\n**Verdict:** Moderate—randomisation was centralised and the primary outcome objective, but open-label delivery, post-randomisation exclusions, and baseline imbalances (notably urgency of intubation) may have biased estimates and reduced sensitivity to detect true effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult ICU patients with acute hypoxemic respiratory failure (mean PaO2/FiO2 ~120 mmHg) reflect a common, high-risk real-world ICU intubation population.\n- **Applicability / setting:** HFNC is widely available in high-income ICUs and feasible to deploy rapidly; effect may differ where non-invasive ventilation is routinely used as the preoxygenation comparator in severe hypoxemia. Generalisability to crash intubations and non-RSI contexts may be limited.\n\n**Verdict:** Generally good for hypoxemic ICU intubations in resourced settings, but limited for settings where NIV is standard preoxygenation in severe hypoxemia or where immediate 'crash' intubations predominate."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre ICU randomised design\n- Objective primary endpoint (nadir SpO2)\n- Clear, protocolised oxygen delivery strategies with mechanistic separation (HFNC maintained during laryngoscopy vs mask removed)\n- Clinically relevant secondary outcomes\n\n**Limitations**\n- Open-label delivery\n- Modified ITT with post-randomisation exclusions\n- Comparator was high FiO2 face mask rather than NIV (potentially suboptimal in severe hypoxemia)\n- Baseline imbalances in urgency and airway difficulty predictors\n- Primary endpoint may not fully capture clinically meaningful 'time-below-threshold' hypoxemia burden"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In hypoxemic ICU adults, HFNC used for preoxygenation and left in place during laryngoscopy did not improve the lowest SpO2 during intubation compared with a high FiO2 face mask."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Comparator choice (mask vs NIV):** Editorial critique emphasised that HFNC generates limited PEEP and may be an inadequate standalone strategy in severe hypoxemia, arguing that NIV is a more biologically plausible comparator for maximising preoxygenation in shunt-dominant physiology.\n- **Signal versus noise in secondary outcomes:** The reduction in duration of mechanical ventilation (6 vs 10 days) occurred without statistically significant differences in ventilator-free days, ICU length of stay, or mortality, raising concern for chance findings amid multiple secondary comparisons.\n- **Non-randomised precursor evidence:** A before–after ICU study suggested HFNC might reduce desaturation in mild-to-moderate hypoxemia, but PREOXYFLOW did not reproduce a benefit in a more hypoxemic cohort with high baseline complication rates.\n- **Combination strategies (NIV + HFNC):** The blinded single-centre OPTINIV trial tested NIV preoxygenation combined with HFNC apneic oxygenation (vs NIV alone) and demonstrated improved oxygenation during intubation, supporting the concept that positive-pressure preoxygenation and apneic oxygenation may be complementary rather than competing approaches.\n- **NIV versus HFNC in hypoxemic respiratory failure:** In FLORALI-2, NIV preoxygenation did not reduce severe hypoxemia overall compared with HFNC plus apneic oxygenation, but a pre-specified subgroup with PaO2/FiO2 ≤200 mmHg showed less severe hypoxemia with NIV, reinforcing the likelihood of effect modification by baseline severity.\n- **Pragmatic contemporary evidence favouring NIV versus oxygen mask:** The multicentre PREOXI trial (ED/ICU) found lower hypoxemia incidence with NIV preoxygenation compared with an oxygen mask, updating the evidence base towards positive-pressure preoxygenation when feasible.\n- **Guideline synthesis:** Major airway management guidance for critically ill adults emphasises primacy of oxygenation and supports escalation to non-invasive respiratory support strategies (including NIV and HFNC) tailored to physiology and operator expertise.\n- **Evidence integration:** Recent comparative syntheses (including network meta-analysis) increasingly frame preoxygenation as a strategy bundle (positioning, positive pressure, apneic oxygenation, and post-induction ventilation decisions) with likely effect modification by baseline hypoxemia severity."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal preoxygenation strategy for patients with severe hypoxemia (PaO2/FiO2 <100 mmHg)?\n- Does the addition of HFNC to NIV preoxygenation provide incremental benefit over NIV alone in a broader ICU population?\n- What is the role of HFNC alone in patients with mild hypoxemia or for apneic oxygenation during elective intubations?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

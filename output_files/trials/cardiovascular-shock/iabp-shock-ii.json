@@ -1,0 +1,613 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "iabp-shock-ii",
+  "acronym": "IABP-SHOCK II",
+  "title": "Intraaortic Balloon Support for Myocardial Infarction with Cardiogenic Shock",
+  "year": 2012,
+  "citation": {
+    "text": "Thiele H, Zeymer U, Neumann FJ, Ferenc M, Olbrich HG, Hausleiter J, et al. Intraaortic balloon support for myocardial infarction with cardiogenic shock. N Engl J Med. 2012;367(14):1287-1296.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "Holger Thiele, M.D.",
+    "doi": "10.1056/nejmoa1208410",
+    "registration": "NCT00491036",
+    "funding": "German Research Foundation; German Cardiac Society; and others."
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Mechanical Circulatory Support",
+    "tags": [
+      "IABP",
+      "intra-aortic balloon pump",
+      "cardiogenic shock",
+      "myocardial infarction",
+      "mechanical circulatory support",
+      "PCI"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Cardiovascular Critical Care",
+        "General"
+      ],
+      "condensed": [
+        "Circulatory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "iabp-shock-ii",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/IABP-SHOCK_II"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, superiority",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 600,
+    "evidence_level": "High-quality RCT",
+    "setting": "37 centres in Germany, high-resource ICUs with rapid PCI access.",
+    "follow_up": "30 days for primary endpoint; longer-term follow-up reported in later publications (12 months, 6 years)."
+  },
+  "pico": {
+    "population": "Adults with STEMI or NSTEMI complicated by cardiogenic shock and planned early revascularisation (predominantly PCI)",
+    "intervention": "IABP inserted via femoral access before or immediately after revascularisation, continued until haemodynamic stabilisation (median 3 days)",
+    "comparison": "No planned IABP (standard care including early revascularisation, vasoactive support, ventilation; rescue IABP permitted)",
+    "outcome": "All-cause mortality at 30 days"
+  },
+  "pico_question": "In adult patients with acute myocardial infarction (AMI) complicated by cardiogenic shock (Population), does the addition of an intra-aortic balloon pump (IABP) to early revascularization (Intervention) compared to early revascularization alone (Comparison) reduce 30-day all-cause mortality (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "IABP",
+      "detail": "IABP inserted via femoral access before or immediately after revascularisation, continued until haemodynamic stabilisation (median 3 days)",
+      "n": 300
+    },
+    {
+      "id": "b",
+      "label": "No IABP",
+      "detail": "No planned IABP (standard care including early revascularisation, vasoactive support, ventilation; rescue IABP permitted)",
+      "n": 298
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Routine IABP does not reduce 30-day mortality in AMI-related cardiogenic shock treated with early revascularisation.",
+    "bottom_line": "Routine IABP should not be used in AMI-related cardiogenic shock; it does not reduce mortality.",
+    "applies_to": "Patients with AMI-related cardiogenic shock undergoing early revascularisation (PCI) in high-resource settings.",
+    "does_not_mean": [
+      "IABP is harmful; it may still have a role in mechanical complications or as a bridge to more advanced support."
+    ],
+    "caveats": [
+      "Reserve IABP for selected indications (e.g., mechanical complications, bridging) rather than routine use.",
+      "Consider more potent mechanical support strategies in refractory shock."
+    ],
+    "takeaway": "Routine IABP does not reduce 30-day mortality in AMI-related cardiogenic shock treated with early revascularisation.",
+    "authors_conclusion": "Routine IABP does not improve 30-day survival or process-of-care measures in AMI-related cardiogenic shock treated with early revascularisation, and should not be used routinely."
+  },
+  "outcomes": [
+    {
+      "name": "All-cause mortality at 30 days",
+      "role": "primary",
+      "a": {
+        "events": 119,
+        "total": 300,
+        "text": "119/300 (39.7%)",
+        "pct": 39.7
+      },
+      "b": {
+        "events": 123,
+        "total": 298,
+        "text": "123/298 (41.3%)",
+        "pct": 41.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.96,
+        "ci": [
+          0.79,
+          1.17
+        ],
+        "p": "0.69",
+        "text": "RR 0.96 0.79–1.17"
+      },
+      "note": "Primary analysis sample 598 (1 consent withdrawal, 1 lost to follow-up)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.961,
+        "ci": [
+          0.791,
+          1.167
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "All-cause mortality at 30 days (per-protocol)",
+      "role": "secondary",
+      "a": {
+        "events": 94,
+        "total": 251,
+        "text": "94/251 (37.5%)",
+        "pct": 37.5
+      },
+      "b": {
+        "events": 109,
+        "total": 263,
+        "text": "109/263 (41.4%)",
+        "pct": 41.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.91,
+        "ci": [
+          0.74,
+          1.11
+        ],
+        "p": "0.35",
+        "text": "RR 0.91 0.74–1.11"
+      },
+      "note": "Supportive analysis excluding crossovers/protocol deviations",
+      "plot": {
+        "measure": "RR",
+        "value": 0.904,
+        "ci": [
+          0.729,
+          1.12
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Reinfarction in hospital",
+      "role": "secondary",
+      "a": {
+        "events": 9,
+        "total": 300,
+        "text": "9/300 (3.0%)",
+        "pct": 3.0
+      },
+      "b": {
+        "events": 4,
+        "total": 298,
+        "text": "4/298 (1.3%)",
+        "pct": 1.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.24,
+        "ci": [
+          0.7,
+          7.18
+        ],
+        "p": "0.16",
+        "text": "RR 2.24 0.70–7.18"
+      },
+      "note": "Safety endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 2.235,
+        "ci": [
+          0.696,
+          7.179
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Stroke in hospital",
+      "role": "secondary",
+      "a": {
+        "events": 2,
+        "total": 300,
+        "text": "2/300 (0.7%)",
+        "pct": 0.7
+      },
+      "b": {
+        "events": 5,
+        "total": 298,
+        "text": "5/298 (1.7%)",
+        "pct": 1.7
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.4,
+        "ci": [
+          0.08,
+          2.03
+        ],
+        "p": "0.28",
+        "text": "RR 0.40 0.08–2.03"
+      },
+      "note": "Safety endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 0.397,
+        "ci": [
+          0.078,
+          2.032
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Life-threatening or severe bleeding in hospital (GUSTO)",
+      "role": "safety",
+      "a": {
+        "events": 10,
+        "total": 300,
+        "text": "10/300 (3.3%)",
+        "pct": 3.3
+      },
+      "b": {
+        "events": 13,
+        "total": 298,
+        "text": "13/298 (4.4%)",
+        "pct": 4.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.76,
+        "ci": [
+          0.34,
+          1.72
+        ],
+        "p": "0.51",
+        "text": "RR 0.76 0.34–1.72"
+      },
+      "note": "Safety endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 0.764,
+        "ci": [
+          0.34,
+          1.715
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Peripheral ischaemic complications requiring intervention",
+      "role": "safety",
+      "a": {
+        "events": 13,
+        "total": 300,
+        "text": "13/300 (4.3%)",
+        "pct": 4.3
+      },
+      "b": {
+        "events": 10,
+        "total": 298,
+        "text": "10/298 (3.4%)",
+        "pct": 3.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.29,
+        "ci": [
+          0.58,
+          2.9
+        ],
+        "p": "0.53",
+        "text": "RR 1.29 0.58–2.90"
+      },
+      "note": "Safety endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 1.291,
+        "ci": [
+          0.575,
+          2.899
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Sepsis in hospital",
+      "role": "secondary",
+      "a": {
+        "events": 47,
+        "total": 300,
+        "text": "47/300 (15.7%)",
+        "pct": 15.7
+      },
+      "b": {
+        "events": 61,
+        "total": 298,
+        "text": "61/298 (20.5%)",
+        "pct": 20.5
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.77,
+        "ci": [
+          0.54,
+          1.08
+        ],
+        "p": "0.15",
+        "text": "RR 0.77 0.54–1.08"
+      },
+      "note": "Safety/complication endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 0.765,
+        "ci": [
+          0.542,
+          1.081
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to haemodynamic stabilisation (days; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "3.0 (1.0–5.0)"
+      },
+      "b": {
+        "text": "3.0 (1.0–6.0)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.50",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Process-of-care endpoint",
+      "plot": null
+    },
+    {
+      "name": "Duration of catecholamine therapy (days; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "3.0 (2.0–5.0)"
+      },
+      "b": {
+        "text": "3.0 (2.0–5.0)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.81",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Process-of-care endpoint",
+      "plot": null
+    },
+    {
+      "name": "Duration of intensive care treatment (days; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "6.0 (3.0–12.0)"
+      },
+      "b": {
+        "text": "6.0 (3.0–13.0)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.34",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Process-of-care endpoint",
+      "plot": null
+    },
+    {
+      "name": "Mechanical ventilation required",
+      "role": "secondary",
+      "a": {
+        "events": 254,
+        "total": 299,
+        "text": "254/299 (85.0%)",
+        "pct": 84.9
+      },
+      "b": {
+        "events": 244,
+        "total": 299,
+        "text": "244/299 (81.6%)",
+        "pct": 81.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.26",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Process-of-care endpoint; denominators reflect available data",
+      "plot": {
+        "measure": "RR",
+        "value": 1.041,
+        "ci": [
+          0.969,
+          1.119
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Left ventricular assist device implantation",
+      "role": "secondary",
+      "a": {
+        "events": 10,
+        "total": 300,
+        "text": "10/300 (3.3%)",
+        "pct": 3.3
+      },
+      "b": {
+        "events": 23,
+        "total": 299,
+        "text": "23/299 (7.7%)",
+        "pct": 7.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Rescue mechanical support use differed between groups",
+      "plot": {
+        "measure": "RR",
+        "value": 0.433,
+        "ci": [
+          0.21,
+          0.895
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Renal replacement therapy",
+      "role": "secondary",
+      "a": {
+        "events": 62,
+        "total": 301,
+        "text": "62/301 (20.6%)",
+        "pct": 20.6
+      },
+      "b": {
+        "events": 47,
+        "total": 299,
+        "text": "47/299 (15.7%)",
+        "pct": 15.7
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.12",
+        "text": "N/A N/A N/A"
+      },
+      "note": "Organ support endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 1.31,
+        "ci": [
+          0.929,
+          1.848
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "IABP-SHOCK II is a well-conducted RCT with robust randomisation and near-complete follow-up, but open-label design and differential rescue therapy may dilute effect; overall moderate internal validity and good external validity for PCI-era AMI shock.",
+    "internal_validity": "Overall internal validity is moderate-to-strong: robust randomisation and follow-up with an objective primary endpoint, but open-label design, clinically driven crossovers (10% of controls), and differential rescue mechanical support introduce plausible dilution and co-intervention effects.",
+    "external_validity": "External validity is good for AMI-related cardiogenic shock managed with early PCI in advanced centres, but is limited for non-AMI shock, mechanical complications, late shock, prolonged arrest, and settings without timely revascularisation or access to escalation therapies.",
+    "strengths": [
+      "Large, contemporary randomised trial in a high-mortality population",
+      "Multicentre design with central randomisation",
+      "Objective primary endpoint with near-complete follow-up",
+      "High revascularisation rates reflecting modern care",
+      "Prespecified sequential monitoring and supportive analyses"
+    ],
+    "limitations": [
+      "Open-label design with clinically mandated crossovers and protocol deviations",
+      "Potential dilution by differential rescue mechanical support (higher LVAD use in controls)",
+      "Powered for a relatively large absolute mortality difference (smaller benefits/harm cannot be excluded)",
+      "Results pertain to IABP (modest haemodynamic augmentation) rather than more potent mechanical support strategies"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Is there a subgroup of AMI shock patients who benefit from IABP (e.g., based on timing, haemodynamic profile, or revascularisation completeness)?",
+      "What is the role of more potent mechanical circulatory support (microaxial pumps, VA-ECMO) in AMI shock, and how should they be selected?",
+      "Does timing of IABP insertion (before vs after PCI) influence outcomes in specific scenarios?",
+      "Can better risk stratification identify patients who might benefit from IABP as a bridge to recovery or advanced support?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=600",
+      "Primary outcome: 39.7% vs 41.3% (RR 0.96, 95% CI 0.79–1.17, P=0.69)",
+      "30-day mortality no difference"
+    ],
+    "takeaway": "Routine IABP does not reduce 30-day mortality in AMI-related cardiogenic shock treated with early revascularisation."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Cardiogenic shock complicating AMI carries persistently high early mortality despite contemporary revascularisation and intensive care.\n\n**Gap.** IABP was widely used as adjunctive support in AMI-related shock, but outcome benefit was uncertain and vascular/bleeding risks existed.\n\n**Hypothesis.** Routine IABP support reduces 30-day all-cause mortality compared with no planned IABP in patients with AMI complicated by cardiogenic shock undergoing early revascularisation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, multicentre, randomised, open-label, parallel-group controlled trial; 1:1 central internet-based randomisation stratified by centre; 37 centres in Germany; enrolment June 2009 to March 2012.\n\n**Setting:** 37 centres in Germany, high-resource ICUs with rapid PCI access.\n\n**Inclusion**\n- Adults (≥18 years) with STEMI or non-STEMI complicated by cardiogenic shock\n- Intention to pursue early revascularisation (predominantly PCI)\n- Cardiogenic shock defined as: systolic BP <90 mmHg for ≥30 min or catecholamine therapy to maintain systolic BP ≥90 mmHg, plus pulmonary congestion, plus signs of impaired organ perfusion (altered mental status, cold/clammy skin, oliguria <30 mL/h, or serum lactate >2.0 mmol/L)\n\n**Exclusion**\n- Shock duration >12 hours\n- Prolonged resuscitation (>30 minutes)\n- No intrinsic heart action\n- Mechanical causes of shock (e.g., acute severe mitral regurgitation, ventricular septal rupture)\n- Severe peripheral artery disease precluding IABP\n- Severe cerebral deficit\n- Age >90 years\n- Comorbidity with life expectancy <6 months\n- Shock of non-cardiac cause\n\n**Intervention:** IABP inserted via femoral access before or immediately after revascularisation, providing counterpulsation support (typically 1:1 ECG triggering) until sustained haemodynamic stabilisation; weaning by stepwise reduction of trigger ratio. Delivered IABP support duration: median 3.0 days (IQR 2.0–4.0; range 1–16 days) among those treated with IABP.\n\n**Comparison:** No planned IABP (standard care including early revascularisation, vasoactive support, ventilation and other organ support as required); IABP permitted as rescue (e.g., for mechanical complications or clinical deterioration).\n\n**Blinding:** Open-label to treating teams and participants; primary endpoint (mortality) objective; clinical endpoint adjudication committee blinded to treatment assignment.\n\n**Sample size & power:** Planned sample size 600 (300/group); powered (80%) to detect a 12 percentage-point absolute increase in 30-day survival (assumed 56% control vs 68% IABP) with overall type I error 0.05 and final analysis significance threshold 0.044.\n\n**Primary outcome:** All-cause mortality at 30 days\n\n**Secondary outcomes**\n- Reinfarction in hospital\n- Stroke in hospital\n- Life-threatening or severe bleeding (GUSTO) in hospital\n- Peripheral ischaemic complications requiring intervention\n- Sepsis in hospital\n- Time to haemodynamic stabilisation\n- Duration of catecholamine therapy\n- Duration of intensive care treatment\n- Mechanical ventilation requirement\n- Left ventricular assist device implantation\n- Renal replacement therapy\n\n**Follow-up:** 30 days for primary endpoint; longer-term follow-up reported in later publications (12 months, 6 years)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Routine IABP did not reduce 30-day mortality vs control (39.7% vs 41.3%; RR 0.96; 95% CI 0.79–1.17; P=0.69).\n- Key process-of-care measures (time to stabilisation, catecholamine duration, ICU stay, ventilation) were similar between groups despite substantial IABP exposure.\n- Major safety outcomes (stroke, severe bleeding, limb ischaemia) were not significantly different.\n- Subgroup analyses were broadly consistent; nominal interactions for prior MI and hypertension were likely chance findings."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Prior myocardial infarction | Not reported | Not reported | RR | 1.44 | 0.93–2.21 | 0.04 | Nominal interaction; IABP possibly harmful in this subgroup |\n| No prior myocardial infarction | Not reported | Not reported | RR | 0.86 | 0.69–1.07 | 0.04 | Reference subgroup for interaction |\n| Hypertension | Not reported | Not reported | RR | 1.06 | 0.84–1.34 | 0.05 | Nominal interaction |\n| No hypertension | Not reported | Not reported | RR | 0.67 | 0.45–1.01 | 0.05 | Reference subgroup for interaction |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Reinfarction: 3.0% IABP vs 1.3% control (RR 2.24, 95% CI 0.70–7.18, P=0.16)\n- Stroke: 0.7% vs 1.7% (RR 0.40, 95% CI 0.08–2.03, P=0.28)\n- Life-threatening/severe bleeding (GUSTO): 3.3% vs 4.4% (RR 0.76, 95% CI 0.34–1.72, P=0.51)\n- Peripheral ischaemic complications requiring intervention: 4.3% vs 3.4% (RR 1.29, 95% CI 0.58–2.90, P=0.53)\n- Sepsis: 15.7% vs 20.5% (RR 0.77, 95% CI 0.54–1.08, P=0.15)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central internet-based randomisation (1:1), stratified by centre; baseline characteristics closely balanced (age median 70 vs 69 years; LVEF median 35% vs 35%).\n- **Blinding / performance bias:** Open-label design; potential for differential co-interventions, but primary endpoint (mortality) is objective and endpoint adjudication committee was blinded.\n- **Attrition / ITT vs per-protocol:** Primary analysis included 598/600 (99.7%) due to one withdrawal of consent and one lost to follow-up; minimal attrition. Per-protocol analysis consistent with ITT.\n- **Protocol adherence / crossover:** IABP received by 95.7% of IABP group; 4.3% did not receive IABP. Crossover to IABP in 10.0% of controls. Delivered IABP duration median 3.0 days (IQR 2.0–4.0).\n- **Co-interventions & rescue therapy:** Revascularisation rates high (PCI 95.8%, CABG 3.7%). LVAD implantation more frequent in control group (7.7% vs 3.3%, P=0.02), potentially diluting treatment effect.\n- **Heterogeneity:** Multicentre (37 centres) increases generalisability; treatment effects directionally similar across most subgroups.\n- **Timing & dose:** IABP inserted before or immediately after PCI; median support 3 days. Mortality similar whether insertion before vs after revascularisation.\n- **Statistical rigour:** Prespecified sequential monitoring with conservative final alpha (0.044); near-complete primary endpoint dataset; supportive analyses did not change inference.\n\n**Verdict:** Overall internal validity is moderate-to-strong: robust randomisation and follow-up with an objective primary endpoint, but open-label design, clinically driven crossovers (10% of controls), and differential rescue mechanical support introduce plausible dilution and co-intervention effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Broad AMI-related cardiogenic shock population (STEMI and NSTEMI), typical age (~70 years), high pre-randomisation resuscitation rates (~43%). Exclusions (shock >12 h, prolonged resuscitation, mechanical complications, severe PVD, age >90) limit applicability to very late presenters, profound anoxic injury, or mechanical causes.\n- **Applicability / setting:** Highly applicable to high-resource systems with rapid PCI and intensive care. Extrapolation to settings without timely revascularisation or to contemporary practice dominated by more potent MCS (microaxial pumps, VA-ECMO) should be cautious.\n- **Intervention scope:** Findings apply to conventional IABP counterpulsation as routinely delivered in a modern PCI-era shock pathway; they do not directly address other mechanical support devices or non-AMI shock phenotypes.\n\n**Verdict:** External validity is good for AMI-related cardiogenic shock managed with early PCI in advanced centres, but is limited for non-AMI shock, mechanical complications, late shock, prolonged arrest, and settings without timely revascularisation or access to escalation therapies."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, contemporary randomised trial in a high-mortality population\n- Multicentre design with central randomisation\n- Objective primary endpoint with near-complete follow-up\n- High revascularisation rates reflecting modern care\n- Prespecified sequential monitoring and supportive analyses\n\n**Limitations**\n- Open-label design with clinically mandated crossovers and protocol deviations\n- Potential dilution by differential rescue mechanical support (higher LVAD use in controls)\n- Powered for a relatively large absolute mortality difference (smaller benefits/harm cannot be excluded)\n- Results pertain to IABP (modest haemodynamic augmentation) rather than more potent mechanical support strategies"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine IABP does not improve 30-day survival or process-of-care measures in AMI-related cardiogenic shock treated with early revascularisation, and should not be used routinely."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Mechanism–outcome mismatch:** IABP provides modest haemodynamic augmentation; in AMI shock treated with early PCI and vasoactive support, this degree of support may be insufficient to alter mortality despite physiological plausibility.\n- **Crossover and rescue therapy as diluters:** Control crossover to IABP (10%) and higher LVAD use in controls (7.7% vs 3.3%) could dilute a true treatment effect; however, per-protocol and adjusted analyses remained neutral, supporting a genuinely small/absent mortality benefit.\n- **Subgroup signals and multiplicity:** Nominal subgroup interactions (e.g., prior MI and hypertension) did not provide a coherent, practice-changing phenotype and are compatible with chance findings given multiple comparisons.\n- **Longer-term follow-up:** Subsequent publications at 12 months and at 6 years reported no survival advantage with routine IABP, reinforcing the early neutral result.\n- **Synthesis of evidence:** Systematic reviews and meta-analyses incorporating IABP-SHOCK II show no mortality reduction for IABP in AMI-related cardiogenic shock in the contemporary era, aligning with the trial’s conclusions.\n- **Guideline impact:** Major society guidance has moved away from routine IABP use in AMI-related cardiogenic shock, reflecting the evidence base consolidated by IABP-SHOCK II and subsequent syntheses/statements."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is there a subgroup of AMI shock patients who benefit from IABP (e.g., based on timing, haemodynamic profile, or revascularisation completeness)?\n- What is the role of more potent mechanical circulatory support (microaxial pumps, VA-ECMO) in AMI shock, and how should they be selected?\n- Does timing of IABP insertion (before vs after PCI) influence outcomes in specific scenarios?\n- Can better risk stratification identify patients who might benefit from IABP as a bridge to recovery or advanced support?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.type",
+        "esbicm": "Observational",
+        "resolved": "RCT"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

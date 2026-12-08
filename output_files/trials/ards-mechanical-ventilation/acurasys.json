@@ -1,0 +1,500 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "acurasys",
+  "acronym": "ACURASYS",
+  "title": "Neuromuscular Blockers in Early ARDS",
+  "year": 2010,
+  "citation": {
+    "text": "Papazian L, Forel JM, Gacouin A, et al. Neuromuscular blockers in early acute respiratory distress syndrome. N Engl J Med. 2010;363(12):1107-1116.",
+    "journal": "N Engl J Med",
+    "first_author": "Laurent Papazian, M.D., Ph.D.",
+    "doi": "10.1056/nejmoa1005372",
+    "registration": "",
+    "funding": "French Ministry of Health"
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "ARDS",
+    "tags": [
+      "cisatracurium",
+      "neuromuscular blockade",
+      "ARDS",
+      "lung-protective ventilation",
+      "barotrauma",
+      "ventilator-free days",
+      "ICU-acquired weakness"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Paralytics (Neuromuscular Blockade)"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "acurasys",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/ACURASYS"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicentre, double-blind, placebo-controlled, superiority",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 340,
+    "evidence_level": "High-quality RCT",
+    "setting": "20 French ICUs, mechanically ventilated ICU patients with early severe ARDS (enrolled within 48 hours of meeting ARDS criteria).",
+    "follow_up": "Primary outcome assessed to day 90; protocol planned longer-term follow-up to day 180 (including pulmonary function testing and functional/quality-of-life measures), not reported in main publication."
+  },
+  "pico": {
+    "population": "Adults with early severe ARDS (PaO2/FiO2 <150, PEEP ≥5 cmH2O, bilateral infiltrates, no left atrial hypertension) within 48 hours of meeting criteria, receiving lung-protective ventilation.",
+    "intervention": "Cisatracurium 15 mg IV bolus then 37.5 mg/hour infusion for 48 hours, with deep sedation (Ramsay 6).",
+    "comparison": "Placebo infusion for 48 hours, with same deep sedation and lung-protective ventilation.",
+    "outcome": "90-day in-hospital mortality (adjusted Cox regression)."
+  },
+  "pico_question": "In adult patients with severe ARDS (Population), does early administration of a 48- hour infusion of a neuromuscular blocking agent (NMBA) (Intervention) compared to placebo (Comparison) improve 90-day survival (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Cisatracurium 48 h",
+      "detail": "Cisatracurium 15 mg IV bolus then 37.5 mg/hour infusion for 48 hours, with deep sedation (Ramsay 6).",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Placebo infusion for 48 hours, with same deep sedation and lung-protective ventilation.",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In early severe ARDS, 48-hour cisatracurium reduced barotrauma and increased ventilator-free days, with an adjusted reduction in 90-day mortality (HR 0.68, 95% CI 0.48-0.98, P=0.04).",
+    "bottom_line": "In early severe ARDS with high risk of injurious patient effort, a time-limited (48-hour) cisatracurium infusion may be considered to reduce barotrauma and improve ventilator-free days, but routine use is not supported by subsequent evidence; individualised decision-making within a lung-protective bundle is recommended.",
+    "applies_to": "Patients with early, severe ARDS (PaO2/FiO2 <150) in ICUs capable of protocolised lung-protective ventilation and deep sedation, where dyssynchrony threatens ventilatory targets.",
+    "does_not_mean": [
+      "Routine paralysis for all ARDS patients; the benefit is not universal and may depend on sedation strategy and ARDS phenotype."
+    ],
+    "caveats": [
+      "Deep sedation is required during the infusion period, which may conflict with lighter-sedation goals",
+      "Neuromuscular monitoring was not used in the trial; individualised dosing may be considered",
+      "Subsequent trials (ROSE) found no mortality benefit with a lighter-sedation strategy, so sedation depth is a key effect modifier",
+      "ICU-acquired weakness risk should be monitored, though the trial did not show increased paresis in assessable survivors"
+    ],
+    "takeaway": "In early severe ARDS, a 48-hour cisatracurium infusion reduced barotrauma and increased ventilator-free days, with an adjusted mortality benefit, but subsequent evidence suggests benefit is context-dependent and routine use is not supported.",
+    "authors_conclusion": "A short, early cisatracurium infusion in severe ARDS was associated with fewer barotrauma events and more ventilator-free days, alongside an adjusted reduction in 90-day mortality."
+  },
+  "outcomes": [
+    {
+      "name": "90-day in-hospital mortality",
+      "role": "primary",
+      "a": {
+        "text": "31.6%"
+      },
+      "b": {
+        "text": "40.7%"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.68,
+        "ci": [
+          0.48,
+          0.98
+        ],
+        "p": "0.04",
+        "text": "HR 0.68 0.48 to 0.98"
+      },
+      "note": "Primary analysis: Cox model adjusted for baseline PaO2/FiO2, SAPS II, and plateau pressure. Unadjusted comparisons less definitive.",
+      "adjusted": true,
+      "plot": {
+        "measure": "HR",
+        "value": 0.68,
+        "ci": [
+          0.48,
+          0.98
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "28-day mortality",
+      "role": "secondary",
+      "a": {
+        "text": "23.7%"
+      },
+      "b": {
+        "text": "33.3%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.71,
+        "ci": [
+          0.51,
+          1.0
+        ],
+        "p": "0.05",
+        "text": "RR 0.71 0.51 to 1.00"
+      },
+      "note": "Absolute difference −9.6 percentage points",
+      "plot": {
+        "measure": "RR",
+        "value": 0.71,
+        "ci": [
+          0.51,
+          1.0
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "text": "29.4%"
+      },
+      "b": {
+        "text": "38.9%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.76,
+        "ci": [
+          0.56,
+          1.02
+        ],
+        "p": "0.06",
+        "text": "RR 0.76 0.56 to 1.02"
+      },
+      "note": "Not statistically significant at 0.05",
+      "plot": {
+        "measure": "RR",
+        "value": 0.76,
+        "ci": [
+          0.56,
+          1.02
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "text": "32.2%"
+      },
+      "b": {
+        "text": "41.4%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.78,
+        "ci": [
+          0.59,
+          1.03
+        ],
+        "p": "0.08",
+        "text": "RR 0.78 0.59 to 1.03"
+      },
+      "note": "Not statistically significant at 0.05",
+      "plot": {
+        "measure": "RR",
+        "value": 0.78,
+        "ci": [
+          0.59,
+          1.03
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Ventilator-free days (day 1-28)",
+      "role": "secondary",
+      "a": {
+        "text": "10.6 ± 9.7"
+      },
+      "b": {
+        "text": "8.5 ± 9.4"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.04",
+        "text": "mean difference not reported not reported"
+      },
+      "note": "Ventilator-free days scored as 0 after death",
+      "plot": null
+    },
+    {
+      "name": "Ventilator-free days (day 1-90)",
+      "role": "secondary",
+      "a": {
+        "text": "53.1 ± 35.8"
+      },
+      "b": {
+        "text": "44.6 ± 37.5"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": "mean difference not reported not reported"
+      },
+      "note": "Longer-horizon ventilator-free time (death scored 0)",
+      "plot": null
+    },
+    {
+      "name": "Days alive outside ICU (day 1-90)",
+      "role": "secondary",
+      "a": {
+        "text": "47.7 ± 33.5"
+      },
+      "b": {
+        "text": "39.5 ± 35.6"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": "mean difference not reported not reported"
+      },
+      "note": "Composite of survival and ICU length of stay",
+      "plot": null
+    },
+    {
+      "name": "Days without nonpulmonary organ failure (day 1-28)",
+      "role": "secondary",
+      "a": {
+        "text": "15.8 ± 9.9"
+      },
+      "b": {
+        "text": "12.2 ± 11.1"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.01",
+        "text": "mean difference not reported not reported"
+      },
+      "note": "Nonpulmonary components: cardiovascular, coagulation, hepatic, renal",
+      "plot": null
+    },
+    {
+      "name": "Barotrauma",
+      "role": "secondary",
+      "a": {
+        "text": "5.1%"
+      },
+      "b": {
+        "text": "11.7%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.43,
+        "ci": [
+          0.2,
+          0.93
+        ],
+        "p": "0.03",
+        "text": "RR 0.43 0.20 to 0.93"
+      },
+      "note": "Includes pneumothorax and other barotrauma events",
+      "plot": {
+        "measure": "RR",
+        "value": 0.43,
+        "ci": [
+          0.2,
+          0.93
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Pneumothorax",
+      "role": "secondary",
+      "a": {
+        "text": "4.0%"
+      },
+      "b": {
+        "text": "11.7%"
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.34,
+        "ci": [
+          0.15,
+          0.76
+        ],
+        "p": "0.01",
+        "text": "RR 0.34 0.15 to 0.76"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.34,
+        "ci": [
+          0.15,
+          0.76
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "ICU-acquired paresis at ICU discharge (patients without paresis)",
+      "role": "secondary",
+      "a": {
+        "events": 72,
+        "total": 112,
+        "text": "72/112 (64.3%)",
+        "pct": 64.3
+      },
+      "b": {
+        "events": 61,
+        "total": 89,
+        "text": "61/89 (68.5%)",
+        "pct": 68.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.51",
+        "text": "not reported not reported not reported"
+      },
+      "note": "Assessed only in cooperative patients (subset of cohort)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.938,
+        "ci": [
+          0.77,
+          1.142
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "ACURASYS demonstrated that a 48-hour cisatracurium infusion in early severe ARDS reduced barotrauma and increased ventilator-free days, with an adjusted reduction in 90-day mortality, but the mortality benefit was model-dependent and neuromuscular safety assessment was incomplete; subsequent evidence suggests benefit is context-dependent.",
+    "internal_validity": "Overall, internal validity is moderate: randomisation and blinding were strong and major outcomes were objective, but interpretation hinges on the adjusted primary analysis and neuromuscular safety was assessed in a non-random subset of survivors.",
+    "external_validity": "Generalisability is reasonable for early severe ARDS in similar ICU settings, but may be limited in milder ARDS, in units prioritising light sedation, or where co-interventions (e.g., early proning) are routinely deployed.",
+    "strengths": [
+      "Double-blind placebo-controlled design",
+      "Multicentre ICU trial",
+      "Protocolised lung-protective ventilation",
+      "Clinically important endpoints (90-day mortality, ventilator-free days, barotrauma)",
+      "Objective primary outcome"
+    ],
+    "limitations": [
+      "Modest sample size with lower-than-anticipated mortality (reduced power for the prespecified effect size)",
+      "Reliance on an adjusted primary model for statistical significance",
+      "Deep sedation mandated during the intervention window (limits applicability to lighter-sedation paradigms)",
+      "Neuromuscular weakness outcomes measured only in cooperative survivors rather than the full randomised cohort"
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "ROSE",
+        "relation": "A later, larger RCT comparing early continuous cisatracurium plus deep sedation versus a lighter-sedation usual-care strategy (with intermittent NMBA allowed) found no difference in 90-day mortality, challenging routine early paralysis and highlighting sedation strategy as a potential effect modifier.",
+        "id": "rose"
+      }
+    ],
+    "unresolved": [
+      "Does the benefit of early NMBA depend on sedation depth?",
+      "What is the true population-level neuromuscular safety signal?",
+      "Is the mortality benefit real or an artifact of adjustment?",
+      "How does early NMBA interact with prone positioning and other co-interventions?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=340 (177 vs 162 analysed)",
+      "Adjusted 90-day mortality HR 0.68 (95% CI 0.48-0.98, P=0.04)",
+      "Barotrauma 5.1% vs 11.7% (RR 0.43, P=0.03)",
+      "Ventilator-free days at day 28: 10.6 vs 8.5 (P=0.04)"
+    ],
+    "takeaway": "In early severe ARDS, a 48-hour cisatracurium infusion reduced barotrauma and increased ventilator-free days, with an adjusted mortality benefit, but subsequent evidence suggests benefit is context-dependent and routine use is not supported."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Early ARDS is characterised by severe hypoxaemia, high ventilatory demand, and prominent patient–ventilator dyssynchrony that can undermine lung-protective ventilation. Neuromuscular blocking agents (NMBAs) were commonly used to facilitate ventilation and reduce oxygen consumption, but their net effect on patient-important outcomes was uncertain. A key countervailing concern was ICU-acquired weakness/paresis, historically linked to prolonged paralysis and deep sedation.\n\n**Gap.** Whether a time-limited (48-hour) cisatracurium infusion, compared with placebo, reduces 90-day mortality and improves clinically relevant outcomes without increasing ICU-acquired paresis.\n\n**Hypothesis.** In patients with early, severe ARDS receiving protocolised lung-protective ventilation, a 48-hour cisatracurium infusion would reduce 90-day mortality and improve outcomes without increasing ICU-acquired paresis."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, double-blind, placebo-controlled, investigator-initiated trial in 20 French ICUs (enrolment March 2006 to March 2008); stratified randomisation (centre, age, and duration of mechanical ventilation) with concealed allocation and identical study-drug preparation. No interim analysis; trial completed as planned.\n\n**Setting:** 20 French ICUs, mechanically ventilated ICU patients with early severe ARDS (enrolled within 48 hours of meeting ARDS criteria).\n\n**Inclusion**\n- PaO2/FiO2 <150 with PEEP ≥5 cmH2O\n- bilateral pulmonary infiltrates\n- no clinical evidence of left atrial hypertension\n- lung-protective ventilation mandated\n\n**Exclusion**\n- pneumothorax at baseline\n- circumstances precluding protocolised ventilation/sedation\n- other pre-specified safety/feasibility exclusions\n\n**Intervention:** Cisatracurium besylate: 15 mg IV bolus then fixed-dose infusion 37.5 mg/hour for 48 hours (no peripheral nerve stimulator monitoring to preserve blinding). Deep sedation targeted during the infusion period (Ramsay sedation scale 6) with analgesia as required. Rescue bolus cisatracurium permitted (both groups) for unsafe ventilatory mechanics despite protocol measures.\n\n**Comparison:** Placebo infusion for 48 hours, with the same protocolised ventilation and deep sedation targets during the blinded infusion period. Rescue bolus cisatracurium permitted using the same criteria as the intervention group.\n\n**Blinding:** Double-blind (patients, treating clinicians, and outcome assessors/statisticians); neuromuscular monitoring was intentionally not used to limit unblinding risk.\n\n**Sample size & power:** 340 patients required to detect a 15% absolute reduction in 90-day mortality (from 50% to 35%) with 80% power at the 5% (two-sided) significance level.\n\n**Primary outcome:** 90-day in-hospital mortality (adjusted Cox regression).\n\n**Secondary outcomes**\n- 28-day mortality\n- ICU mortality\n- hospital mortality\n- ventilator-free days (day 1-28 and day 1-90)\n- days alive outside ICU (day 1-90)\n- days without nonpulmonary organ failure (day 1-28)\n- barotrauma\n- pneumothorax\n- ICU-acquired paresis at ICU discharge (assessed in cooperative patients)\n\n**Follow-up:** Primary outcome assessed to day 90; protocol planned longer-term follow-up to day 180 (including pulmonary function testing and functional/quality-of-life measures), not reported in main publication."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Adjusted 90-day mortality: 31.6% vs 40.7% (HR 0.68, 95% CI 0.48-0.98, P=0.04)\n- Barotrauma: 5.1% vs 11.7% (RR 0.43, 95% CI 0.20-0.93, P=0.03)\n- Ventilator-free days at day 28: 10.6 ± 9.7 vs 8.5 ± 9.4 (P=0.04)\n- No increase in ICU-acquired paresis among assessable survivors (64.3% vs 68.5% without paresis, P=0.51)"
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Baseline PaO2/FiO2 <120 | 30.8% | 44.6% | not reported | not reported | not reported | 0.04 | Tertile-based subgrouping from protocol |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Barotrauma: 5.1% vs 11.7% (RR 0.43, P=0.03)\n- Pneumothorax: 4.0% vs 11.7% (RR 0.34, P=0.01)\n- ICU-acquired paresis at ICU discharge (assessed in cooperative patients): 64.3% vs 68.5% without paresis (P=0.51)\n- No signal for increased ICU-acquired paresis among assessable survivors"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Centralised randomisation with concealed allocation and stratification (centre, age, prior duration of mechanical ventilation); low risk of selection bias.\n- **Blinding / performance bias:** Double-blind, placebo-controlled, identical infusions; clinical inference of assignment possible because paralysis suppresses spontaneous effort, but protocol-mandated deep sedation (Ramsay 6) in both groups mitigated risk. Neuromuscular monitoring intentionally not used to preserve blinding.\n- **Attrition / ITT vs per-protocol:** 340 randomised, 1 withdrew consent before receiving study drug; analysis population 177 vs 162. Follow-up for mortality to day 90 complete (objective endpoint).\n- **Protocol adherence / crossover:** Lung-protective ventilation delivered with close between-group similarity in key mechanics (tidal volume ~6.5 mL/kg PBW, plateau pressure ~24.5-25 cmH2O). Rescue cisatracurium boluses permitted in both arms; used more frequently in placebo arm early (10% vs 22%, P=0.004). Fixed-dose cisatracurium (37.5 mg/hour) without neuromuscular monitoring limited dose individualisation.\n- **Baseline balance:** Groups generally comparable (age, SAPS II), but baseline PaO2/FiO2 significantly lower in cisatracurium group (106 ± 36 vs 115 ± 41, P=0.03), favouring placebo. Intervention initiated early (within 48 hours of meeting eligibility).\n- **Co-interventions:** Use of prone positioning and inhaled nitric oxide for refractory hypoxaemia was similar between groups (detailed frequencies in supplementary appendix).\n- **Outcome assessment:** Mortality and barotrauma are objective outcomes; ICU-acquired paresis assessment required patient cooperation and therefore applied to a subset (112 vs 89 patients), introducing potential ascertainment/selection bias for neuromuscular outcomes.\n- **Statistical analysis:** Primary endpoint relied on an adjusted Cox model (covariates: baseline PaO2/FiO2, SAPS II, plateau pressure); while adjustment can increase precision, clinical interpretation depends on confidence that covariate selection and modelling were pre-specified and not data-driven.\n\n**Verdict:** Overall, internal validity is moderate: randomisation and blinding were strong and major outcomes were objective, but interpretation hinges on the adjusted primary analysis and neuromuscular safety was assessed in a non-random subset of survivors."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled patients had severe ARDS (PaO2/FiO2<150) in well-resourced ICUs, with protocolised lung-protective ventilation and deep sedation during the infusion period.\n- **Applicability / setting:** Findings are most directly applicable to patients with early, severe ARDS where dyssynchrony and ventilatory mechanics threaten lung-protective targets and where a short, protocolised NMBA course is feasible. Contemporary ARDS care emphasises lighter sedation, higher utilisation of prone positioning, and different ventilator management patterns, which may modify the risk–benefit balance.\n\n**Verdict:** Generalisability is reasonable for early severe ARDS in similar ICU settings, but may be limited in milder ARDS, in units prioritising light sedation, or where co-interventions (e.g., early proning) are routinely deployed."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Double-blind placebo-controlled design\n- Multicentre ICU trial\n- Protocolised lung-protective ventilation\n- Clinically important endpoints (90-day mortality, ventilator-free days, barotrauma)\n- Objective primary outcome\n\n**Limitations**\n- Modest sample size with lower-than-anticipated mortality (reduced power for the prespecified effect size)\n- Reliance on an adjusted primary model for statistical significance\n- Deep sedation mandated during the intervention window (limits applicability to lighter-sedation paradigms)\n- Neuromuscular weakness outcomes measured only in cooperative survivors rather than the full randomised cohort"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "A short, early cisatracurium infusion in severe ARDS was associated with fewer barotrauma events and more ventilator-free days, alongside an adjusted reduction in 90-day mortality."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Primary endpoint dependence on adjustment:** The headline mortality effect relied on the adjusted Cox model; unadjusted mortality comparisons were less definitive, prompting debate about the appropriate evidentiary weight of model-dependent “primary” results in RCTs.\n- **Deep sedation as a design feature and potential effect modifier:** Deep sedation was protocolised during the 48-hour blinded infusion, raising questions about whether any observed benefit reflects paralysis itself, the mitigation of injurious spontaneous effort, or the broader sedation–ventilation package.\n- **Neuromuscular safety ascertainment:** ICU-acquired paresis was assessed only in cooperative patients, which may under-detect weakness in patients who died early, were delirious, or had prolonged coma; this complicates inference about the true population-level neuromuscular safety signal.\n- **Editorial and correspondence debate:** Editorial commentary and NEJM letters focused on interpretation of mortality analyses and generalisability, reinforcing the central methodological debate around adjustment, sedation, and neuromuscular outcomes.\n- **Subsequent RCT evidence (ROSE):** A later, larger trial comparing early continuous cisatracurium plus deep sedation versus a lighter-sedation usual-care strategy found no difference in 90-day mortality, challenging routine early paralysis as a universal standard and highlighting sedation strategy as a plausible effect modifier.\n- **Updated meta-analytic synthesis:** Post-ROSE meta-analytic updates incorporate control-arm sedation depth as an explicit heterogeneity driver, and overall support a more conditional, phenotype- and practice-dependent interpretation of early NMBA use in ARDS.\n- **Guideline evolution:** Earlier professional society guidance conditionally supported short-course NMBA in selected severe ARDS; subsequent evidence has reinforced the need for individualised use within a broader lung-protective bundle, rather than automatic paralysis for all severe ARDS."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Does the benefit of early NMBA depend on sedation depth?\n- What is the true population-level neuromuscular safety signal?\n- Is the mortality benefit real or an artifact of adjustment?\n- How does early NMBA interact with prone positioning and other co-interventions?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

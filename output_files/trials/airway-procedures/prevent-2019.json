@@ -1,0 +1,459 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "prevent-2019",
+  "acronym": "PreVent",
+  "title": "Bag-Mask Ventilation during Tracheal Intubation of Critically Ill Adults",
+  "year": 2019,
+  "citation": {
+    "text": "Casey JD, Janz DR, Russell DW, Vonderhaar DJ, Joffe AM, Dischert KM, et al. Bag-mask ventilation during tracheal intubation of critically ill adults. N Engl J Med. 2019;380:811-821.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejmoa1812405",
+    "registration": "NCT03026322",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "bag-mask ventilation",
+      "tracheal intubation",
+      "rapid sequence intubation",
+      "peri-intubation hypoxemia",
+      "airway management"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/PreVent"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, parallel-group, open-label, superiority",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 401,
+    "evidence_level": "High-quality RCT",
+    "setting": "7 ICUs in the United States.",
+    "follow_up": "Primary and most secondary physiological outcomes measured from induction through 2 minutes post-intubation; radiographic outcomes assessed within 48 hours; clinical outcomes followed to hospital discharge and ventilator-free days to day 28."
+  },
+  "pico": {
+    "population": "Adults in an ICU undergoing tracheal intubation with planned induction medication, where clinicians had equipoise about bag-mask ventilation.",
+    "intervention": "Bag-mask ventilation between induction and laryngoscopy (oropharyngeal airway, two-handed mask seal, PEEP 5-10 cm H2O, rate 10/min, minimal tidal volume).",
+    "comparison": "No bag-mask ventilation between induction and laryngoscopy (apnoea strategy).",
+    "outcome": "Lowest oxygen saturation from induction to 2 minutes post-intubation."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Bag-mask ventilation",
+      "detail": "Bag-mask ventilation between induction and laryngoscopy (oropharyngeal airway, two-handed mask seal, PEEP 5-10 cm H2O, rate 10/min, minimal tidal volume).",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "No ventilation",
+      "detail": "No bag-mask ventilation between induction and laryngoscopy (apnoea strategy).",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In critically ill adults undergoing tracheal intubation, gentle bag-mask ventilation between induction and laryngoscopy increased the lowest oxygen saturation and reduced severe hypoxemia compared with no ventilation, without a detected increase in aspiration.",
+    "bottom_line": "For ICU intubations where aspiration risk is acceptable, a protocolised gentle bag-mask ventilation strategy between induction and laryngoscopy should be used to reduce severe hypoxaemia, challenging the traditional 'no ventilation' RSI dogma.",
+    "applies_to": "Critically ill adults undergoing tracheal intubation in an ICU with RSI-style induction, where clinicians have equipoise about mask ventilation and aspiration risk is not prohibitive.",
+    "does_not_mean": [
+      "Bag-mask ventilation is proven safe in all patients, including those at very high risk of aspiration (e.g., active haematemesis), who were excluded from the trial."
+    ],
+    "caveats": [
+      "Requires a controlled technique: oropharyngeal airway, two-handed mask seal, PEEP valve (5-10 cm H2O), low rate (10/min), and minimal tidal volume.",
+      "The benefit is on peri-procedural oxygenation, not mortality or ventilator-free days."
+    ],
+    "takeaway": "Gentle bag-mask ventilation between induction and laryngoscopy should replace the 'no ventilation' interval in standard ICU RSI to prevent severe hypoxaemia.",
+    "authors_conclusion": "Among critically ill adults undergoing tracheal intubation, bag-mask ventilation between induction and laryngoscopy resulted in higher oxygen saturations and a lower incidence of severe hypoxemia than no ventilation."
+  },
+  "outcomes": [
+    {
+      "name": "Lowest oxygen saturation",
+      "role": "primary",
+      "a": {
+        "text": "96% (IQR 87–99) (n=193)"
+      },
+      "b": {
+        "text": "93% (IQR 81–99) (n=197)"
+      },
+      "effect": {
+        "measure": "Adjusted MD",
+        "value": null,
+        "ci": [
+          2.5,
+          6.8
+        ],
+        "p": "0.01",
+        "text": "Adjusted MD +4.7 percentage points 2.5 to 6.8"
+      },
+      "note": "Primary comparison by rank-based testing.",
+      "plot": null
+    },
+    {
+      "name": "Severe hypoxaemia (SpO2 <80%)",
+      "role": "secondary",
+      "a": {
+        "events": 21,
+        "total": 193,
+        "text": "21/193 (10.9%)",
+        "pct": 10.9
+      },
+      "b": {
+        "events": 45,
+        "total": 197,
+        "text": "45/197 (22.8%)",
+        "pct": 22.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.48,
+        "ci": [
+          0.3,
+          0.77
+        ],
+        "p": "None",
+        "text": "RR 0.48 0.30 to 0.77"
+      },
+      "note": "Absolute reduction 11.9 percentage points.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.476,
+        "ci": [
+          0.295,
+          0.769
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hypoxaemia (SpO2 <90%)",
+      "role": "secondary",
+      "a": {
+        "events": 57,
+        "total": 193,
+        "text": "57/193 (29.5%)",
+        "pct": 29.5
+      },
+      "b": {
+        "events": 79,
+        "total": 197,
+        "text": "79/197 (40.1%)",
+        "pct": 40.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.74,
+        "ci": [
+          0.56,
+          0.97
+        ],
+        "p": "None",
+        "text": "RR 0.74 0.56 to 0.97"
+      },
+      "note": "None",
+      "plot": {
+        "measure": "RR",
+        "value": 0.736,
+        "ci": [
+          0.558,
+          0.971
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Profound hypoxaemia (SpO2 <70%)",
+      "role": "secondary",
+      "a": {
+        "events": 8,
+        "total": 193,
+        "text": "8/193 (4.1%)",
+        "pct": 4.1
+      },
+      "b": {
+        "events": 20,
+        "total": 197,
+        "text": "20/197 (10.2%)",
+        "pct": 10.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.41,
+        "ci": [
+          0.18,
+          0.9
+        ],
+        "p": "None",
+        "text": "RR 0.41 0.18 to 0.90"
+      },
+      "note": "None",
+      "plot": {
+        "measure": "RR",
+        "value": 0.408,
+        "ci": [
+          0.184,
+          0.905
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Aspiration (operator-reported)",
+      "role": "secondary",
+      "a": {
+        "events": 5,
+        "total": 199,
+        "text": "5/199 (2.5%)",
+        "pct": 2.5
+      },
+      "b": {
+        "events": 8,
+        "total": 202,
+        "text": "8/202 (4.0%)",
+        "pct": 4.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.63,
+        "ci": [
+          0.21,
+          1.91
+        ],
+        "p": "0.41",
+        "text": "RR 0.63 0.21 to 1.91"
+      },
+      "note": "Trial not powered to exclude modest harm.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.634,
+        "ci": [
+          0.211,
+          1.906
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "New radiographic opacity <48 h post-intubation",
+      "role": "secondary",
+      "a": {
+        "events": 30,
+        "total": 183,
+        "text": "30/183 (16.4%)",
+        "pct": 16.4
+      },
+      "b": {
+        "events": 28,
+        "total": 189,
+        "text": "28/189 (14.8%)",
+        "pct": 14.8
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.11,
+        "ci": [
+          0.7,
+          1.77
+        ],
+        "p": "0.73",
+        "text": "RR 1.11 0.70 to 1.77"
+      },
+      "note": "Non-specific surrogate.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.107,
+        "ci": [
+          0.689,
+          1.776
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 52,
+        "total": 196,
+        "text": "52/196 (26.5%)",
+        "pct": 26.5
+      },
+      "b": {
+        "events": 53,
+        "total": 201,
+        "text": "53/201 (26.4%)",
+        "pct": 26.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.0,
+        "ci": [
+          0.71,
+          1.41
+        ],
+        "p": "0.99",
+        "text": "RR 1.00 0.71 to 1.41"
+      },
+      "note": "Not powered for mortality.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.006,
+        "ci": [
+          0.725,
+          1.397
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days to day 28",
+      "role": "secondary",
+      "a": {
+        "text": "19 (IQR 0–25)"
+      },
+      "b": {
+        "text": "18 (IQR 0–25)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": [
+          -1.7,
+          2.9
+        ],
+        "p": "0.61",
+        "text": "MD +0.6 days −1.7 to 2.9"
+      },
+      "note": "None",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A well-conducted pragmatic RCT demonstrating a clear physiological benefit of gentle bag-mask ventilation on peri-intubation oxygenation, but open-label co-interventions and imprecise safety estimates for aspiration prevent definitive conclusions about the overall risk-benefit ratio.",
+    "internal_validity": "Internal validity is moderate-to-strong: randomisation and near-complete follow-up support causal inference for oxygenation outcomes, but open-label design, allocation-influenced co-interventions, and limited power/ascertainment for aspiration constrain certainty about harms.",
+    "external_validity": "Generalisability is moderate: results are highly applicable to typical ICU RSI intubations without prohibitive aspiration risk, but less certain for crash intubations, profoundly unstable patients, or those at very high aspiration risk.",
+    "strengths": [
+      "Pragmatic multicentre randomised design in the ICU environment (high clinical relevance).",
+      "Clear, protocolised description of the bag-mask technique (oxygen flow, PEEP, rate, airway adjuncts), enabling reproducibility.",
+      "Objective primary physiological endpoint with low missingness.",
+      "Clinically meaningful reduction in severe hypoxaemia (SpO2<80%)."
+    ],
+    "limitations": [
+      "Open-label design with plausible allocation-influenced co-interventions (notably preoxygenation modality and timing), potentially inflating or attenuating the measured effect.",
+      "Primary endpoint is a surrogate (lowest SpO2) rather than patient-centred outcomes; the trial was not powered for mortality or longer-term clinical benefit.",
+      "Aspiration and pulmonary harms were uncommon with wide confidence intervals; ascertainment relied on recognised events and non-specific radiographic surrogates.",
+      "Exclusion of patients at very high aspiration risk or those deemed unable to tolerate apnoea limits inference about safety in those populations."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "PREOXI",
+        "relation": "A later large trial of noninvasive ventilation for preoxygenation before ICU intubation demonstrated improved oxygenation outcomes, reinforcing the broader concept that active ventilatory support around induction can be beneficial.",
+        "id": "preoxi"
+      },
+      {
+        "name": "FLORALI-2",
+        "relation": "A contemporary network meta-analysis comparing peri-intubation oxygenation strategies supports the view that strategy selection (NIV, HFNC, facemask, combinations) meaningfully affects oxygenation endpoints, with the practical implication that 'no assistance' during critical windows is rarely optimal for hypoxaemia-prone patients.",
+        "id": "florali2"
+      }
+    ],
+    "unresolved": [
+      "What is the true risk of clinically significant aspiration with gentle bag-mask ventilation in a larger, more diverse population, including those at higher baseline risk?",
+      "Does the oxygenation benefit of bag-mask ventilation translate to improved patient-centred outcomes like mortality or length of stay?",
+      "What is the independent effect of bag-mask ventilation when preoxygenation strategy is standardised across groups?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=401",
+      "Lowest SpO2: 96% vs 93% (MD +4.7%)",
+      "Severe hypoxaemia (SpO2<80%): 10.9% vs 22.8% (RR 0.48)"
+    ],
+    "takeaway": "Gentle bag-mask ventilation between induction and laryngoscopy should replace the 'no ventilation' interval in standard ICU RSI to prevent severe hypoxaemia."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Peri-intubation hypoxaemia is common in ICU airway management and is strongly associated with peri-procedural cardiovascular collapse and subsequent morbidity. Classic rapid-sequence intubation (RSI) doctrine discouraged mask ventilation after induction to reduce gastric insufflation and aspiration risk.\n\n**Gap.** Critically ill adults often have reduced functional residual capacity, high shunt fraction, and poor preoxygenation efficiency, increasing desaturation risk. The trade-off between tolerating apnoea without ventilation (risking severe hypoxaemia) versus providing gentle bag-mask ventilation (risking aspiration) was unresolved with limited randomised evidence.\n\n**Hypothesis.** Bag-mask ventilation with a controlled technique would improve oxygenation during the peri-induction apnoeic window and not increase clinically important aspiration events."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicentre, parallel-group randomised trial; open-label.\n\n**Setting:** 7 ICUs in the United States.\n\n**Inclusion**\n- Adults in an ICU undergoing tracheal intubation with planned administration of induction medication.\n- Clinical equipoise regarding whether bag-mask ventilation between induction and laryngoscopy should be performed or withheld.\n\n**Exclusion**\n- Clinician judged bag-mask ventilation was required to prevent hypoxaemia.\n- Clinician judged bag-mask ventilation should not be provided because aspiration risk was unacceptably high (e.g., active emesis/haematemesis).\n- Insufficient time to enrol prior to induction.\n\n**Intervention:** Bag-mask ventilation starting after induction and continuing until laryngoscopy. Technique: oropharyngeal airway; two-handed mask seal with jaw-thrust/head-tilt–chin-lift; oxygen flow ≥15 L/min; PEEP valve set at 5–10 cm H2O; ventilation rate 10 breaths/min; smallest tidal volume to produce visible chest rise.\n\n**Comparison:** No bag-mask ventilation between induction and laryngoscopy. Therapeutic bag-mask ventilation was permitted for rescue (e.g., failed laryngoscopy or SpO2 <90%).\n\n**Blinding:** Unblinded allocation. Primary outcome was objective (pulse oximetry), but co-interventions could be influenced by knowledge of group assignment.\n\n**Sample size & power:** Planned 350 patients to detect a 5 percentage-point difference in lowest oxygen saturation (SD 14), with 90% power and two-sided alpha 0.05. An interim assessment found SD 15, increasing the target sample size to 400. Final enrolment: 401.\n\n**Primary outcome:** Lowest oxygen saturation from induction through 2 minutes post-intubation.\n\n**Secondary outcomes**\n- Severe hypoxaemia (SpO2 <80%)\n- Hypoxaemia (SpO2 <90%)\n- Profound hypoxaemia (SpO2 <70%)\n- Operator-reported aspiration\n- New radiographic opacity within 48 hours post-intubation\n- In-hospital mortality\n- Ventilator-free days to day 28\n\n**Follow-up:** Primary and most secondary physiological outcomes measured from induction through 2 minutes post-intubation; radiographic outcomes assessed within 48 hours; clinical outcomes followed to hospital discharge and ventilator-free days to day 28."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Bag-mask ventilation increased median lowest SpO2 from 93% to 96%.\n- Severe hypoxaemia (SpO2 <80%) was reduced from 22.8% to 10.9% (RR 0.48).\n- Aspiration was uncommon (2.5% vs 4.0%) with wide confidence intervals, meaning clinically important harm could not be excluded.\n- Clinical endpoints (ventilator-free days, in-hospital mortality) were not different."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Aspiration (operator-reported): 2.5% vs 4.0% (RR 0.63; 95% CI 0.21 to 1.91; P=0.41).\n- New radiographic opacity <48 h post-intubation: 16.4% vs 14.8% (RR 1.11; 95% CI 0.70 to 1.77; P=0.73)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Randomised, stratified by ICU; allocation concealment was operationally feasible up to enrolment, but blinding post-allocation was not feasible.\n- **Blinding / performance bias:** Open-label design creates risk of co-intervention differences; detection bias was mitigated for the primary outcome by its objective nature (pulse oximetry), but aspiration ascertainment relied on clinical recognition and was vulnerable to under-detection.\n- **Attrition / ITT vs per-protocol:** 401 patients randomised; lowest SpO2 missing for 11/401 (2.7%) (193 analysed in bag-mask group; 197 analysed in no-ventilation group for the primary outcome).\n- **Protocol adherence / crossover:** Excellent separation for the intended exposure between induction and laryngoscopy: bag-mask ventilation 198/199 (99.5%) vs 5/202 (2.5%). Contamination/rescue ventilation was clinically common later in the peri-intubation period: bag-mask ventilation between induction and intubation occurred in 198/199 (99.5%) vs 44/202 (21.8%).\n- **Baseline balance:** Oxygen saturation at induction was similar (median 99% [IQR 97–100] vs 99% [IQR 96–100]). Positive-pressure preoxygenation was more frequent in the bag-mask group (99/199 [49.7%] vs 47/202 [23.4%]), consistent with potential allocation-influenced co-intervention. The intervention arm had longer time from induction to laryngoscopy (median 98 s [IQR 65–135] vs 72 s [IQR 52–120]).\n\n**Verdict:** Internal validity is moderate-to-strong: randomisation and near-complete follow-up support causal inference for oxygenation outcomes, but open-label design, allocation-influenced co-interventions, and limited power/ascertainment for aspiration constrain certainty about harms."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Adult ICU cohort across seven ICUs in the United States; applicability is strongest to medical ICU intubations performed with RSI-style induction where clinicians are uncertain about whether to ventilate during the apnoeic window. Important exclusions: patients in whom clinicians believed ventilation was mandatory to avoid immediate hypoxaemia, and patients in whom ventilation was considered unsafe because of aspiration risk, were excluded; this limits generalisability precisely in the extremes of physiological and aspiration risk.\n- **Applicability / setting:** The protocolised two-handed mask seal, PEEP valve use, and airway adjunct (oropharyngeal airway) may not be routinely available or consistently performed in all ICUs, emergency departments, or resource-limited settings. Where skilled mask ventilation and PEEP are available, the intervention is highly scalable.\n\n**Verdict:** Generalisability is moderate: results are highly applicable to typical ICU RSI intubations without prohibitive aspiration risk, but less certain for crash intubations, profoundly unstable patients, or those at very high aspiration risk."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Pragmatic multicentre randomised design in the ICU environment (high clinical relevance).\n- Clear, protocolised description of the bag-mask technique (oxygen flow, PEEP, rate, airway adjuncts), enabling reproducibility.\n- Objective primary physiological endpoint with low missingness.\n- Clinically meaningful reduction in severe hypoxaemia (SpO2<80%).\n\n**Limitations**\n- Open-label design with plausible allocation-influenced co-interventions (notably preoxygenation modality and timing), potentially inflating or attenuating the measured effect.\n- Primary endpoint is a surrogate (lowest SpO2) rather than patient-centred outcomes; the trial was not powered for mortality or longer-term clinical benefit.\n- Aspiration and pulmonary harms were uncommon with wide confidence intervals; ascertainment relied on recognised events and non-specific radiographic surrogates.\n- Exclusion of patients at very high aspiration risk or those deemed unable to tolerate apnoea limits inference about safety in those populations."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among critically ill adults undergoing tracheal intubation, bag-mask ventilation between induction and laryngoscopy resulted in higher oxygen saturations and a lower incidence of severe hypoxemia than no ventilation."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Aspiration risk:** Aspiration events were uncommon (2.5% vs 4.0%) with wide confidence intervals (RR 0.63; 95% CI 0.21 to 1.91), leaving limited ability to exclude clinically important harm. Reliance on clinically recognised aspiration and non-specific radiographic opacities constrains inference about occult aspiration.\n- **Open-label co-interventions:** Clinicians provided positive-pressure preoxygenation more often in the bag-mask group (49.7% vs 23.4%), plausibly amplifying oxygen reserve before induction and contributing to outcome differences beyond 'between induction and laryngoscopy' ventilation alone.\n- **Endpoint hierarchy and clinical meaning:** Lowest SpO2 is a surrogate, but the consistent reduction across clinically consequential thresholds (SpO2<80%, <70%) supports relevance to peri-intubation safety, even if downstream patient-centred benefits were not demonstrated."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the true risk of clinically significant aspiration with gentle bag-mask ventilation in a larger, more diverse population, including those at higher baseline risk?\n- Does the oxygenation benefit of bag-mask ventilation translate to improved patient-centred outcomes like mortality or length of stay?\n- What is the independent effect of bag-mask ventilation when preoxygenation strategy is standardised across groups?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

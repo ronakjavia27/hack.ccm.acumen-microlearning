@@ -1,0 +1,464 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "isat",
+  "acronym": "ISAT",
+  "title": "International Subarachnoid Aneurysm Trial",
+  "year": 2002,
+  "citation": {
+    "text": "International Subarachnoid Aneurysm Trial (ISAT) Collaborative Group. International Subarachnoid Aneurysm Trial (ISAT) of neurosurgical clipping versus endovascular coiling in 2143 patients with ruptured intracranial aneurysms: a randomised trial. Lancet. 2002;360:1267-1274.",
+    "journal": "The Lancet",
+    "first_author": "Andrew Molyneux, on behalf of the ISAT collaborative group",
+    "doi": "10.1016/s0140-6736(02)11314-6",
+    "registration": "",
+    "funding": "UK Medical Research Council; and others."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Subarachnoid Hemorrhage",
+    "tags": [
+      "subarachnoid hemorrhage",
+      "endovascular coiling",
+      "neurosurgical clipping",
+      "aneurysm",
+      "randomized trial"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Other Neuro Critical Care Topics"
+      ],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "isat",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/ISAT"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, open-label",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 2143,
+    "evidence_level": "High-quality RCT",
+    "setting": "43 major neurosurgical centres (typically serving 1-3 million population per centre) in multiple countries.",
+    "follow_up": "Outcomes at 2 months and 1 year (index publication), with annual follow-up planned for at least 5 years."
+  },
+  "pico": {
+    "population": "Patients with ruptured intracranial aneurysms suitable for either endovascular coiling or neurosurgical clipping, predominantly good-grade (WFNS 1-2, 88%), small anterior circulation aneurysms (≤10 mm, 92-93%)",
+    "intervention": "Endovascular coiling policy with detachable platinum coils",
+    "comparison": "Neurosurgical clipping policy",
+    "outcome": "Death or dependency (mRS 3-6) at 1 year"
+  },
+  "pico_question": "In adult patients with a ruptured intracranial aneurysm deemed suitable for either treatment (Population), does a strategy of endovascular coiling (Intervention) compared to standard neurosurgical clipping (Comparison) improve the rate of survival free of significant disability at 1 year (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Endovascular coiling",
+      "detail": "Endovascular coiling policy with detachable platinum coils",
+      "n": 801
+    },
+    {
+      "id": "b",
+      "label": "Neurosurgical clipping",
+      "detail": "Neurosurgical clipping policy",
+      "n": 793
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In patients with ruptured intracranial aneurysms suitable for either treatment, endovascular coiling reduced 1-year death or dependency (mRS 3-6) from 30.6% to 23.7% (RR 0.77, 95% CI 0.66-0.91, P=0.0019), an absolute reduction of 6.9%.",
+    "bottom_line": "In patients with ruptured intracranial aneurysms suitable for both endovascular coiling and neurosurgical clipping, an endovascular-first policy reduces 1-year death or dependency by an absolute 6.9% (NNT ~14), with similar mortality but higher early rebleeding and retreatment rates.",
+    "applies_to": "Good-grade (WFNS 1-2) patients with small (≤10 mm) anterior circulation aneurysms in centres with 24/7 endovascular and neurosurgical expertise.",
+    "does_not_mean": [
+      "Endovascular coiling is superior for all ruptured aneurysms; clipping remains essential for aneurysms unsuitable for coiling (e.g., wide-neck, complex MCA bifurcation) and in settings where endovascular expertise is limited."
+    ],
+    "caveats": [
+      "Requires multidisciplinary neurovascular team assessment",
+      "Post-coiling surveillance imaging and prompt retreatment for incomplete occlusion",
+      "Sustained microsurgical capability for anatomically unsuitable lesions",
+      "Long-term durability data beyond 1 year needed"
+    ],
+    "takeaway": "For good-grade aSAH with small anterior circulation aneurysms suitable for both treatments, endovascular coiling improves 1-year functional outcome but requires surveillance for rebleeding and retreatment.",
+    "authors_conclusion": "For ruptured aneurysms suitable for either treatment, an endovascular-first policy improved 1-year disability-free survival (death/dependency 23.7% vs 30.6%)."
+  },
+  "outcomes": [
+    {
+      "name": "Primary outcome: death or dependency (mRS 3-6) at 1 year",
+      "role": "primary",
+      "a": {
+        "events": 190,
+        "total": 801,
+        "text": "190/801 (23.7%)",
+        "pct": 23.7
+      },
+      "b": {
+        "events": 243,
+        "total": 793,
+        "text": "243/793 (30.6%)",
+        "pct": 30.6
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.774,
+        "ci": [
+          0.658,
+          0.911
+        ],
+        "p": "0.0019",
+        "text": "RR 0.774 0.658 to 0.911"
+      },
+      "note": "Analysed in patients expected to have 1-year data (randomised before 1 Feb 2001); data available for 1594/1624 (98.2%).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.774,
+        "ci": [
+          0.658,
+          0.911
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Absolute risk reduction in death/dependency at 1 year",
+      "role": "secondary",
+      "a": {
+        "text": "6.9%"
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 6.9,
+        "ci": [
+          2.5,
+          11.3
+        ],
+        "p": "",
+        "text": "ARR 6.9% 2.5 to 11.3"
+      },
+      "note": "Relative risk reduction 22.6% (95% CI 8.9 to 34.2).",
+      "plot": {
+        "measure": "RR",
+        "value": 6.9,
+        "ci": [
+          2.5,
+          11.3
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Death or dependency (mRS 3-6) at 2 months",
+      "role": "secondary",
+      "a": {
+        "events": 244,
+        "total": 959,
+        "text": "244/959 (25.4%)",
+        "pct": 25.4
+      },
+      "b": {
+        "events": 345,
+        "total": 947,
+        "text": "345/947 (36.4%)",
+        "pct": 36.4
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 0.698,
+        "ci": [
+          0.609,
+          0.801
+        ],
+        "p": "<0.0001",
+        "text": "RR 0.698 0.609 to 0.801"
+      },
+      "note": "Analysed in patients expected to have 2-month data (randomised before 1 Dec 2001); data available for 1906/1918 (99.4%).",
+      "plot": {
+        "measure": "RR",
+        "value": 0.698,
+        "ci": [
+          0.609,
+          0.801
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Case fatality at 1 year",
+      "role": "secondary",
+      "a": {
+        "events": 65,
+        "total": 801,
+        "text": "65/801 (8.1%)",
+        "pct": 8.1
+      },
+      "b": {
+        "events": 80,
+        "total": 793,
+        "text": "80/793 (10.1%)",
+        "pct": 10.1
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": [
+          6.3,
+          10.2
+        ],
+        "p": "",
+        "text": "Endovascular 95% CI 6.3 to 10.2; Neurosurgery 95% CI 8.1 to 12.4"
+      },
+      "note": "Mortality difference not statistically significant.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.804,
+        "ci": [
+          0.589,
+          1.099
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Target aneurysm rebleeding after randomisation but before first procedure",
+      "role": "safety",
+      "a": {
+        "text": "14 (7 deaths)"
+      },
+      "b": {
+        "text": "23 (16 deaths)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Counts; numbers in parentheses are deaths.",
+      "plot": null
+    },
+    {
+      "name": "Target aneurysm rebleeding after procedure up to 30 days",
+      "role": "safety",
+      "a": {
+        "text": "20 (10 deaths)"
+      },
+      "b": {
+        "text": "6 (3 deaths)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Includes failures/incomplete occlusion and rebleeding after thrombolysis for procedural complications.",
+      "plot": null
+    },
+    {
+      "name": "Target aneurysm rebleeding 30 days to 1 year",
+      "role": "safety",
+      "a": {
+        "text": "6 (5 deaths)"
+      },
+      "b": {
+        "text": "4 (2 deaths)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Counts; numbers in parentheses are deaths.",
+      "plot": null
+    },
+    {
+      "name": "Target aneurysm rebleeding after 1 year (events accrued at time of report)",
+      "role": "safety",
+      "a": {
+        "text": "2 (0 deaths)"
+      },
+      "b": {
+        "text": "0"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Reported as 2 per 1276 patient-years vs 0 per 1081 patient-years.",
+      "plot": null
+    },
+    {
+      "name": "Further procedure on the target aneurysm during first year",
+      "role": "secondary",
+      "a": {
+        "text": "121 patients"
+      },
+      "b": {
+        "text": "33 patients"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Includes additional endovascular and/or neurosurgical procedures; clinical outcome incorporated into 1-year endpoint.",
+      "plot": null
+    },
+    {
+      "name": "Time from randomisation to first procedure",
+      "role": "secondary",
+      "a": {
+        "text": "Mean 1.1 days (IQR 0-1)"
+      },
+      "b": {
+        "text": "Mean 1.7 days (IQR 0-2)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.0001",
+        "text": ""
+      },
+      "note": "Difference reported as statistically significant.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "ISAT provides high-quality evidence that endovascular coiling improves 1-year functional outcome in selected patients with ruptured aneurysms, but the open-label design, early stopping, and highly selected population limit generalisability and may overestimate benefit.",
+    "internal_validity": "Overall internal validity is moderate-to-strong due to robust central randomisation, excellent follow-up, and clear outcome definitions, but tempered by open-label delivery, early stopping, and susceptibility of patient-reported functional outcomes to expectation and measurement effects.",
+    "external_validity": "Generalisability is high for patients resembling the ISAT cohort (good-grade aSAH with small anterior circulation aneurysms suitable for either modality in high-volume centres), but limited for posterior circulation aneurysms, complex middle cerebral aneurysms, and poor-grade presentations.",
+    "strengths": [
+      "Large, pragmatic randomised trial",
+      "Central randomisation with prognostic-factor minimisation",
+      "Clinically meaningful functional endpoint",
+      "Near-complete follow-up in analysed cohorts",
+      "Detailed capture and adjudication of rebleeding",
+      "Multicentre design across high-volume specialist units"
+    ],
+    "limitations": [
+      "Markedly selected population (only ~22% of assessed SAH patients randomised)",
+      "Open-label intervention",
+      "Early stopping at interim analysis",
+      "Time-truncated primary analysis (restricted to patients expected to have 1-year follow-up at time of reporting)",
+      "Evolving endovascular technology and peri-procedural practice during recruitment",
+      "Key secondary outcomes (e.g., neuropsychological and health-economic analyses) not fully reported in the index publication"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Long-term durability of coiling vs clipping beyond 1 year",
+      "Optimal management of wide-neck and complex aneurysms",
+      "Outcomes in poor-grade SAH and posterior circulation aneurysms",
+      "Impact of evolving endovascular technology (e.g., flow diverters, intrasaccular devices) on comparative effectiveness",
+      "Neuropsychological and quality-of-life outcomes"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=2143",
+      "1-year death/dependency: 23.7% coiling vs 30.6% clipping (ARR 6.9%, NNT ~14)",
+      "Mortality at 1 year: 8.1% vs 10.1% (NS)",
+      "Early rebleeding (≤30 days): 20 vs 6; retreatment within 1 year: 121 vs 33"
+    ],
+    "takeaway": "For good-grade aSAH with small anterior circulation aneurysms suitable for both treatments, endovascular coiling improves 1-year functional outcome but requires surveillance for rebleeding and retreatment."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Aneurysmal subarachnoid haemorrhage (aSAH) causes high early mortality and substantial long-term disability among survivors. Microsurgical clipping had been the established definitive treatment to prevent rebleeding, but it carries operative morbidity. Endovascular detachable coil embolisation emerged as a less invasive alternative, with rapidly increasing uptake, but comparative effectiveness and safety versus clipping were uncertain. Observational series were confounded by anatomical selection, clinical grade, centre expertise, and outcome ascertainment method.\n\n**Gap.** Whether a policy of endovascular coiling reduces death or dependency compared with neurosurgical clipping in patients with ruptured aneurysms suitable for both techniques.\n\n**Hypothesis.** Endovascular coiling would reduce 1-year death/dependency by 25% relative (from 24% to 19%)."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicentre, randomised clinical trial in 43 major neurosurgical centres internationally; central 24-hour telephone randomisation using minimisation for age, sex, WFNS grade, CT blood burden, aneurysm size/location; open-label treatment delivery; outcomes collected by validated postal questionnaire.\n\n**Setting:** 43 major neurosurgical centres (typically serving 1-3 million population per centre) in multiple countries.\n\n**Inclusion**\n- Definite SAH (CT or lumbar puncture) within 28 days\n- Intracranial aneurysm identified as responsible\n- Clinical state justifying treatment by either approach\n- Aneurysm anatomy judged by both neurosurgeon and interventional neuroradiologist to be suitable for either technique\n- Uncertainty regarding best treatment\n- Informed consent (or relative assent when permitted)\n\n**Exclusion**\n- SAH >28 days before randomisation\n- Patient unsuitable for one or both treatments\n- Refused consent\n- Concurrent enrolment in another randomised trial of SAH treatment\n\n**Intervention:** Endovascular treatment with detachable platinum coils (coil embolisation) of the target aneurysm. Operators required minimum experience of 30 aneurysm treatment procedures. Follow-up angiography required unless clinically contraindicated.\n\n**Comparison:** Craniotomy and microneurosurgical clipping of the target aneurysm neck (wrapping permitted when clipping not achieved). Accredited neurosurgeons with aneurysm surgery experience. Angiography requested but not mandatory.\n\n**Blinding:** Unblinded (procedural nature precluded masking); primary outcome obtained via validated postal questionnaire (patient or proxy) with standardised mapping to the modified Rankin Scale; rebleeding events adjudicated after review of clinical forms and imaging.\n\n**Sample size & power:** Planned sample size 2500 to detect a 25% relative reduction in 1-year death/dependency (from 24% to 19%) with 90% power at two-sided significance level 0.01; trial stopped early after interim analysis at 2143 patients.\n\n**Primary outcome:** Death or dependency (modified Rankin Scale 3-6) at 1 year.\n\n**Secondary outcomes**\n- Death or dependency at 2 months\n- Case fatality at 1 year\n- Target aneurysm rebleeding (pre-procedural, post-procedural up to 30 days, 30 days to 1 year, after 1 year)\n- Further procedure on target aneurysm within 1 year\n- Time from randomisation to first procedure\n\n**Follow-up:** Outcomes at 2 months and 1 year (index publication), with annual follow-up planned for at least 5 years."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- At 1 year, endovascular coiling reduced death/dependency from 30.6% to 23.7% (RR 0.77, 95% CI 0.66-0.91, P=0.0019), absolute reduction 6.9% (95% CI 2.5-11.3).\n- Mortality at 1 year was similar (8.1% vs 10.1%), so benefit was driven by reduced disability among survivors.\n- Coiling had higher early post-procedural rebleeding (20 vs 6 up to 30 days) and more retreatment within 1 year (121 vs 33).\n- Trial stopped early after interim analysis; 2143 patients randomised."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Target aneurysm rebleeding after procedure up to 30 days: 20 (10 deaths) in coiling vs 6 (3 deaths) in clipping.\n- Target aneurysm rebleeding 30 days to 1 year: 6 (5 deaths) vs 4 (2 deaths).\n- Further procedure on target aneurysm within 1 year: 121 vs 33.\n- Case fatality at 1 year: 8.1% vs 10.1% (not statistically significant).\n- No other major safety concerns reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central 24-hour telephone randomisation with minimisation for key prognostic factors; allocation concealment supported.\n- **Blinding / performance bias:** Unblinded; primary outcome obtained via postal questionnaire, reducing assessor variability but not eliminating expectation or reporting effects.\n- **Attrition / ITT vs per-protocol:** Outcome data completeness high: 2 months 99.4%, 1 year 98.2%; missing data balanced (12 vs 18).\n- **Protocol adherence / crossover:** 95.3% received allocated treatment as first procedure; crossovers: coiling→surgery 9, surgery→coiling 38.\n- **Baseline balance:** Groups closely matched: median age 52, WFNS 1-2 88%, anterior circulation 97%, aneurysm ≤10 mm 92-93%.\n\n**Verdict:** Overall internal validity is moderate-to-strong due to robust central randomisation, excellent follow-up, and clear outcome definitions, but tempered by open-label delivery, early stopping, and susceptibility of patient-reported functional outcomes to expectation and measurement effects."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Of 9559 SAH patients assessed, 2143 (22.4%) randomised; cohort predominantly good-grade (WFNS 1-2: 88%), small aneurysms (≤10 mm: 92-93%), anterior circulation (97%). Under-represented: posterior circulation (2.7%), MCA (14.1%), poor-grade (WFNS 4-5: ~4-5%).\n- **Applicability / setting:** Most applicable to high-volume centres with emergent endovascular and neurosurgical expertise; less applicable where coiling capacity limited or for aneurysms unsuitable for coiling (wide neck, complex bifurcation). Evolving technology may alter contemporary risk-benefit.\n\n**Verdict:** Generalisability is high for patients resembling the ISAT cohort (good-grade aSAH with small anterior circulation aneurysms suitable for either modality in high-volume centres), but limited for posterior circulation aneurysms, complex middle cerebral aneurysms, and poor-grade presentations."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic randomised trial\n- Central randomisation with prognostic-factor minimisation\n- Clinically meaningful functional endpoint\n- Near-complete follow-up in analysed cohorts\n- Detailed capture and adjudication of rebleeding\n- Multicentre design across high-volume specialist units\n\n**Limitations**\n- Markedly selected population (only ~22% of assessed SAH patients randomised)\n- Open-label intervention\n- Early stopping at interim analysis\n- Time-truncated primary analysis (restricted to patients expected to have 1-year follow-up at time of reporting)\n- Evolving endovascular technology and peri-procedural practice during recruitment\n- Key secondary outcomes (e.g., neuropsychological and health-economic analyses) not fully reported in the index publication"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "For ruptured aneurysms suitable for either treatment, an endovascular-first policy improved 1-year disability-free survival (death/dependency 23.7% vs 30.6%)."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Selection and generalisability:** The randomised cohort represented a highly selected subgroup of aSAH; results should be applied primarily to good-grade patients with small anterior circulation aneurysms suitable for either approach, and not extrapolated to all ruptured aneurysms.\n- **Outcome measurement and clinical meaning:** Between-group differences were concentrated around adjacent mRS strata (notably mRS2 vs mRS3) without a mortality difference, raising concerns about the discriminatory precision of postal questionnaires for moderate disability and the absence of broader functional and cognitive measures.\n- **Durability, retreatment, and late haemorrhage:** The trial demonstrated substantially higher retreatment after coiling and early post-procedural rebleeding events; longer follow-up publications subsequently addressed whether early functional benefit persists and how late rebleeding risks compare over years to decades.\n- **Interpretive debate:** Discussion continued regarding whether ISAT should be considered 'settling' the coiling-versus-clipping debate versus defining a narrower evidence-based indication.\n- **Subsequent syntheses:** Systematic reviews and meta-analyses (including Cochrane) broadly support a functional outcome advantage for endovascular coiling in eligible ruptured aneurysms, while emphasising retreatment/durability considerations and uncertainty for subgroups under-represented in ISAT.\n- **Guidelines:** Contemporary guideline recommendations generally support endovascular treatment when aneurysm anatomy is suitable, with neurosurgical clipping remaining essential for aneurysms less amenable to coiling and within multidisciplinary decision-making frameworks."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Long-term durability of coiling vs clipping beyond 1 year\n- Optimal management of wide-neck and complex aneurysms\n- Outcomes in poor-grade SAH and posterior circulation aneurysms\n- Impact of evolving endovascular technology (e.g., flow diverters, intrasaccular devices) on comparative effectiveness\n- Neuropsychological and quality-of-life outcomes"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "verdict.result",
+        "condensed": "Positive",
+        "esbicm": "Neutral"
+      },
+      {
+        "field": "design.n",
+        "condensed": 2143,
+        "esbicm": 2500
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

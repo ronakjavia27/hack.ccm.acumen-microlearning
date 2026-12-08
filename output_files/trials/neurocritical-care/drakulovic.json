@@ -1,0 +1,380 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "drakulovic",
+  "acronym": "Drakulovic",
+  "title": "Supine vs Semirecumbent Positioning and Nosocomial Pneumonia in Mechanically Ventilated Patients",
+  "year": 1999,
+  "citation": {
+    "text": "Drakulovic MB, Torres A, Bauer TT, Nicolas JM, Nogué S, Ferrer M. Supine body position as a risk factor for nosocomial pneumonia in mechanically ventilated patients: a randomised trial. Lancet. 1999;354(9193):1851-1858.",
+    "journal": "The Lancet",
+    "first_author": "Mitra B. Drakulovic, MD.",
+    "doi": "10.1016/s0140-6736(98)12251-1",
+    "registration": "Not applicable",
+    "funding": "Not specified."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Mechanical Ventilation",
+    "tags": [
+      "head-of-bed elevation",
+      "semirecumbent",
+      "supine",
+      "ventilator-associated pneumonia",
+      "VAP prevention",
+      "enteral nutrition",
+      "aspiration"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Other Neuro Critical Care Topics"
+      ],
+      "condensed": [
+        "Respiratory"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "drakulovic",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Respiratory/Drakulovic"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — single-center, parallel-group, unblinded, superiority",
+    "features": [
+      "single-centre",
+      "stopped early"
+    ],
+    "n": 86,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "6-bed respiratory ICU and 8-bed medical ICU at Hospital Clínic, University of Barcelona (Spain).",
+    "follow_up": "From randomisation until protocol termination (weaning trial, extubation, death, or >45-minute change of position), plus 72 hours thereafter."
+  },
+  "pico": {
+    "population": "Intubated, mechanically ventilated adult ICU patients in a medical/respiratory ICU",
+    "intervention": "Semirecumbent body position targeted at 45°",
+    "comparison": "Supine body position targeted at 0°",
+    "outcome": "Incidence of clinically suspected and microbiologically confirmed nosocomial pneumonia"
+  },
+  "pico_question": "In intubated and mechanically ventilated patients, does a semirecumbent body position (45° head elevation) compared to a supine (0°) position reduce the incidence of nosocomial pneumonia?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Semirecumbent 45°",
+      "detail": "Semirecumbent body position targeted at 45°",
+      "n": 39
+    },
+    {
+      "id": "b",
+      "label": "Supine",
+      "detail": "Supine body position targeted at 0°",
+      "n": 47
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In mechanically ventilated ICU patients, nursing at a 45° semirecumbent position reduced clinically suspected nosocomial pneumonia compared to a 0° supine position (8% vs 34%), with the greatest benefit in those receiving enteral nutrition.",
+    "bottom_line": "This trial established head-of-bed elevation as a core, evidence-based strategy for VAP prevention. Avoid sustained 0° supine positioning in invasively ventilated patients when clinically feasible.",
+    "applies_to": "Invasively ventilated medical/respiratory ICU patients, especially those receiving enteral nutrition.",
+    "does_not_mean": [
+      "A 45° angle is always achievable or necessary; the key principle is to avoid a flat supine position. The trial does not prove a mortality benefit."
+    ],
+    "caveats": [
+      "Sustained 45° is often difficult to maintain due to procedures, hemodynamic instability, and patient comfort.",
+      "The benefit is most pronounced in enterally fed patients, making this a high-priority group for strict adherence.",
+      "Modern practice often targets a more feasible ≥30° elevation."
+    ],
+    "takeaway": "Avoid nursing ventilated patients flat; elevating the head of the bed to 45° drastically cuts pneumonia risk, especially during tube feeds.",
+    "authors_conclusion": "Semirecumbent body position (45°) reduces the incidence of nosocomial pneumonia in mechanically ventilated patients compared to supine position (0°), particularly in those receiving enteral nutrition."
+  },
+  "outcomes": [
+    {
+      "name": "Clinically suspected nosocomial pneumonia",
+      "role": "primary",
+      "a": {
+        "events": 3,
+        "total": 39,
+        "text": "3/39 (8%)",
+        "pct": 7.7
+      },
+      "b": {
+        "events": 16,
+        "total": 47,
+        "text": "16/47 (34%)",
+        "pct": 34.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 26.0,
+        "ci": [
+          10.0,
+          42.0
+        ],
+        "p": "0.003",
+        "text": "Risk Difference 26% 10.0 to 42.0"
+      },
+      "note": "Primary outcome. Relative risk reduction 76%. Analysis excluded 4/90 post-randomisation.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.226,
+        "ci": [
+          0.071,
+          0.719
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Microbiologically confirmed nosocomial pneumonia",
+      "role": "secondary",
+      "a": {
+        "events": 2,
+        "total": 39,
+        "text": "2/39 (5%)",
+        "pct": 5.1
+      },
+      "b": {
+        "events": 11,
+        "total": 47,
+        "text": "11/47 (23%)",
+        "pct": 23.4
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 18.0,
+        "ci": [
+          4.2,
+          31.8
+        ],
+        "p": "0.018",
+        "text": "Risk Difference 18% 4.2 to 31.8"
+      },
+      "note": "Relative risk reduction 78%.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.219,
+        "ci": [
+          0.052,
+          0.93
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Incidence rate of clinically suspected pneumonia",
+      "role": "secondary",
+      "a": {
+        "events": 9,
+        "total": 1000,
+        "text": "10.9 / 1000 ventilator-days",
+        "pct": 0.9
+      },
+      "b": {
+        "events": 2,
+        "total": 1000,
+        "text": "41.2 / 1000 ventilator-days",
+        "pct": 0.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Log-rank P=0.018 for clinically suspected pneumonia.",
+      "plot": {
+        "measure": "RR",
+        "value": 4.5,
+        "ci": [
+          0.975,
+          20.775
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Incidence rate of microbiologically confirmed pneumonia",
+      "role": "secondary",
+      "a": {
+        "events": 3,
+        "total": 1000,
+        "text": "7.3 / 1000 ventilator-days",
+        "pct": 0.3
+      },
+      "b": {
+        "events": 4,
+        "total": 1000,
+        "text": "28.4 / 1000 ventilator-days",
+        "pct": 0.4
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Inferential statistics not reported for rate comparison.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.75,
+        "ci": [
+          0.168,
+          3.343
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ICU mortality",
+      "role": "secondary",
+      "a": {
+        "events": 7,
+        "total": 39,
+        "text": "7/39 (18%)",
+        "pct": 17.9
+      },
+      "b": {
+        "events": 13,
+        "total": 47,
+        "text": "13/47 (28%)",
+        "pct": 27.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 10.0,
+        "ci": [
+          -7.6,
+          27.6
+        ],
+        "p": "0.289",
+        "text": "Risk Difference 10% -7.6 to 27.6"
+      },
+      "note": "Kaplan–Meier survival comparison P=0.336.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.649,
+        "ci": [
+          0.287,
+          1.466
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "This is a landmark but methodologically limited trial. A large effect size is supported by a concordant objective secondary endpoint, but confidence in the precise magnitude of benefit is reduced by early stopping, unblinding, post-randomisation exclusions, and baseline imbalances.",
+    "internal_validity": "Internal validity is moderate: randomisation and concordant microbiologically confirmed outcomes support a real signal, but open-label design, early stopping, post-randomisation exclusions (all in the intervention arm), and unmeasured achieved angle introduce meaningful risk of bias and effect-size inflation.",
+    "external_validity": "External validity is moderate: the physiological rationale and direction of effect are broadly generalisable, but the magnitude of benefit is sensitive to what 'control' positioning looks like and whether 45° elevation is achievable in everyday practice.",
+    "strengths": [
+      "Clinically simple, low-cost intervention with clear mechanistic plausibility (aspiration prevention).",
+      "Randomised design with prespecified interim analysis and a parallel microbiologically confirmed endpoint supporting consistency of effect direction.",
+      "Reported interaction analysis highlighting enteral nutrition as a major effect modifier (important for bedside implementation)."
+    ],
+    "limitations": [
+      "Early stopping with a small analysed sample (86/182 planned) increases risk of exaggerated effect estimates.",
+      "Unblinded intervention and partially subjective primary endpoint with sampling triggered by clinical suspicion (detection bias risk).",
+      "Post-randomisation exclusions (4/90), including 3 protocol violations all in the intervention arm, compromising strict intention-to-treat inference.",
+      "Achieved backrest angle over time not quantified; degree of exposure separation is uncertain.",
+      "Single-centre design and control arm at 0° may overstate benefit relative to modern practice where some elevation is routine."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "What is the optimal, achievable head-of-bed angle that balances VAP prevention with feasibility and safety?",
+      "Does head-of-bed elevation provide benefit in contemporary ICUs where a 0° supine position is rarely used as a control?",
+      "What is the independent effect of head-of-bed elevation on patient-centered outcomes like mortality and duration of ventilation in a large, multicenter trial?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=86 (stopped early)",
+      "Clinically suspected pneumonia: 8% (45°) vs 34% (0°)",
+      "Microbiologically confirmed pneumonia: 5% (45°) vs 23% (0°)",
+      "Pneumonia in enterally fed patients: 9% (45°) vs 50% (0°)"
+    ],
+    "takeaway": "Avoid nursing ventilated patients flat; elevating the head of the bed to 45° drastically cuts pneumonia risk, especially during tube feeds."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Nosocomial pneumonia is a frequent, morbid complication of invasive mechanical ventilation, mechanistically linked to microaspiration of colonised oropharyngeal and/or gastric contents.\n\n**Gap.** Whether a simple, low-cost intervention like head-of-bed elevation could reduce the incidence of nosocomial pneumonia was unproven by a randomised trial.\n\n**Hypothesis.** Nursing invasively ventilated ICU patients at 45° (semirecumbent) reduces clinically suspected and microbiologically confirmed nosocomial pneumonia compared with 0° (supine) positioning."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, parallel-group, randomised controlled trial; investigator-initiated; unblinded; one planned interim analysis.\n\n**Setting:** 6-bed respiratory ICU and 8-bed medical ICU at Hospital Clínic, University of Barcelona (Spain).\n\n**Inclusion**\n- Consecutive intubated and mechanically ventilated ICU patients\n- Randomised after intubation or ICU admission\n- Informed consent from next-of-kin\n\n**Exclusion**\n- Abdominal surgery within previous 7 days\n- Neurosurgical intervention within previous 7 days\n- Shock refractory to vasoactive drugs or volume therapy\n- Previous endotracheal intubation within previous 30 days\n\n**Intervention:** Semirecumbent position targeted at 45° (backrest elevated); staff instructed to maintain position unless medically required to change.\n\n**Comparison:** Supine position targeted at 0°; otherwise identical ICU care and infection surveillance strategy.\n\n**Blinding:** Unblinded (nursing position not practically blindable).\n\n**Sample size & power:** Planned sample size 182 to detect a 50% relative reduction in clinically suspected nosocomial pneumonia (assumed 40% in the supine group) with 80% power at the 5% significance level.\n\n**Primary outcome:** Clinically suspected nosocomial pneumonia.\n\n**Secondary outcomes**\n- Microbiologically confirmed nosocomial pneumonia\n- ICU mortality\n\n**Follow-up:** From randomisation until protocol termination (weaning trial, extubation, death, or >45-minute change of position), plus 72 hours thereafter."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early at interim analysis (86 of 182 planned patients) due to a significant reduction in clinically suspected pneumonia in the semirecumbent group (P=0.003).\n- The primary outcome occurred in 8% (3/39) of the semirecumbent group vs 34% (16/47) of the supine group.\n- The benefit was most pronounced in patients receiving enteral nutrition (9% vs 50% pneumonia).\n- No significant difference in ICU mortality was observed (18% vs 28%, P=0.289)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction | note |\n|---|---|---|---|---|---|---|---|\n| Enteral nutrition + supine position (vs. enteral nutrition + semirecumbent) | 2/22 (9%) | 14/28 (50%) | OR | 10.6 | 3.3 to 34.5 | <0.001 | No-enteral strata: 0° 2/19 (10%) vs 45° 1/17 (6%). |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Trialists reported no observed adverse effects of semirecumbent positioning."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Computer-generated randomisation list; allocation implemented by an independent individual. Allocation concealment beyond this is not described in detail.\n- **Blinding / performance bias:** Unblinded positioning creates plausible performance bias (e.g., feeding interruptions, suctioning vigilance) and detection bias because the diagnostic pathway to 'microbiologically confirmed' pneumonia was triggered by clinical suspicion.\n- **Attrition / ITT vs per-protocol:** 4/90 (4.4%) excluded from analysis: 1 early death and 3 protocol violations due to reintubation, all in the semirecumbent arm. This is effectively a modified ITT analysis of 86 patients.\n- **Protocol adherence / crossover:** Position was checked daily, but continuous measurement of achieved backrest angle was not reported. Protocol termination occurred if body position was permanently changed for >45 minutes (7/86; 8%).\n- **Baseline balance:** Groups were broadly comparable but with potentially relevant imbalances favoring the semirecumbent group: lower APACHE II (21.3 vs 23.8), less fatal underlying disease (80% vs 94%), and less ranitidine use (41% vs 62%).\n\n**Verdict:** Internal validity is moderate: randomisation and concordant microbiologically confirmed outcomes support a real signal, but open-label design, early stopping, post-randomisation exclusions (all in the intervention arm), and unmeasured achieved angle introduce meaningful risk of bias and effect-size inflation."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Medical/respiratory ICU patients were included, but key exclusions (recent abdominal or neurosurgery; refractory shock; recent intubation) limit applicability to trauma, neurocritical care, and early postoperative populations.\n- **Applicability / setting:** The intervention is low-cost and implementable, but the comparator (0° supine) is less reflective of contemporary 'usual care' where some elevation is common. Sustained 45° is often difficult to maintain in routine practice.\n\n**Verdict:** External validity is moderate: the physiological rationale and direction of effect are broadly generalisable, but the magnitude of benefit is sensitive to what 'control' positioning looks like and whether 45° elevation is achievable in everyday practice."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Clinically simple, low-cost intervention with clear mechanistic plausibility (aspiration prevention).\n- Randomised design with prespecified interim analysis and a parallel microbiologically confirmed endpoint supporting consistency of effect direction.\n- Reported interaction analysis highlighting enteral nutrition as a major effect modifier (important for bedside implementation).\n\n**Limitations**\n- Early stopping with a small analysed sample (86/182 planned) increases risk of exaggerated effect estimates.\n- Unblinded intervention and partially subjective primary endpoint with sampling triggered by clinical suspicion (detection bias risk).\n- Post-randomisation exclusions (4/90), including 3 protocol violations all in the intervention arm, compromising strict intention-to-treat inference.\n- Achieved backrest angle over time not quantified; degree of exposure separation is uncertain.\n- Single-centre design and control arm at 0° may overstate benefit relative to modern practice where some elevation is routine."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Semirecumbent body position (45°) reduces the incidence of nosocomial pneumonia in mechanically ventilated patients compared to supine position (0°), particularly in those receiving enteral nutrition."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Baseline imbalances and early stopping:** An accompanying Lancet commentary highlighted that several baseline differences (e.g., severity/underlying disease and stress-ulcer prophylaxis patterns) could have biased results against the supine arm, and noted the inherent uncertainty in an early-stopped single-centre trial despite the striking effect size.\n- **Feasibility of maintaining 45°:** A later randomised study incorporating backrest-angle monitoring found that target semirecumbency was difficult to achieve and did not reproduce a clear reduction in VAP, reframing the question from 'does 45° work?' to 'what angle is achievable and effective in practice?'.\n- **Implementation and adherence as a core determinant:** Continuous monitoring work demonstrated that maintaining head-of-bed elevation ≥30° is not reliably achieved without systems support (visual cues/alerts), reinforcing that 'position' is a process-of-care variable rather than a one-off intervention.\n- **Competing risks (pressure injury, clinical constraints):** Observational work linked factors associated with semi-recumbent compliance and pressure ulcers during invasive mechanical ventilation, underscoring the need to integrate aspiration prevention with skin integrity and haemodynamic considerations rather than treat positioning as universally benign.\n- **Evidence grading remained cautious despite biological plausibility:** An evidence-based recommendation synthesising clinical data and feasibility considerations supported head elevation (often framed as ≥30°) but judged the strength of recommendation as cautious due to limited high-quality trial evidence and delivery challenges.\n- **Synthesis of the broader trial network:** A network meta-analysis of positioning strategies suggested reduced VAP with semirecumbent positioning compared with supine, but the evidence base is small and heterogeneous (definitions, achieved angles, and co-interventions), so precision of effect estimates is limited.\n- **Guideline translation:** Modern prevention guidance continues to recommend head-of-bed elevation (typically 30–45°) as part of a broader prevention strategy, shifting emphasis to reliable implementation and monitoring rather than assuming continuous 45° is achievable for all patients."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal, achievable head-of-bed angle that balances VAP prevention with feasibility and safety?\n- Does head-of-bed elevation provide benefit in contemporary ICUs where a 0° supine position is rarely used as a control?\n- What is the independent effect of head-of-bed elevation on patient-centered outcomes like mortality and duration of ventilation in a large, multicenter trial?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "verdict.result",
+        "condensed": "Positive",
+        "esbicm": "Neutral"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "keays",
+  "acronym": "Keays",
+  "title": "Intravenous Acetylcysteine in Paracetamol-induced Fulminant Hepatic Failure",
+  "year": 1991,
+  "citation": {
+    "text": "Keays R, Harrison PM, Wendon JA, Forbes A, Gove C, Alexander GJM, Williams R. Intravenous acetylcysteine in paracetamol induced fulminant hepatic failure: a prospective controlled trial. BMJ. 1991;303:1026-9.",
+    "journal": "BMJ",
+    "first_author": "",
+    "doi": "",
+    "registration": "Not applicable",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "GI & Liver",
+    "system": "Gastroenterology",
+    "subtopic": "N-Acetylcysteine — Late Administration",
+    "tags": [
+      "acetylcysteine",
+      "paracetamol overdose",
+      "fulminant hepatic failure",
+      "late administration",
+      "rescue therapy",
+      "haemodynamics",
+      "cerebral oedema"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Liver"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Liver/Keays"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — single-centre, prospective, controlled, open-label",
+    "features": [
+      "single-centre",
+      "open-label"
+    ],
+    "n": 50,
+    "evidence_level": "Moderate-quality RCT",
+    "setting": "Single specialist liver failure unit (Institute of Liver Studies, King’s College Hospital, London). All patients received conventional intensive liver care including pulmonary artery catheter, arterial line, colloid for filling pressures, dopamine for oliguria, RRT, intubation/ventilation for coma, mannitol for cerebral oedema, and inotropes for refractory hypotension.",
+    "follow_up": "Up to 21 days; no further deaths occurred after day 16."
+  },
+  "pico": {
+    "population": "50 consecutive patients aged 16–60 with fulminant hepatic failure after paracetamol overdose, not previously treated with acetylcysteine, admitted to a specialist liver failure unit.",
+    "intervention": "IV acetylcysteine: 150 mg/kg load over 15 min, then 50 mg/kg over 4 h, then 100 mg/kg over 16 h, then maintenance 150 mg/kg/24 h until recovery from encephalopathy or death.",
+    "comparison": "Equivalent volume of 5% dextrose (placebo) plus the same conventional intensive liver care (invasive monitoring, inotropes, RRT, mannitol).",
+    "outcome": "Survival to end of trial (censor at 21 days)."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Acetylcysteine",
+      "detail": "IV acetylcysteine: 150 mg/kg load over 15 min, then 50 mg/kg over 4 h, then 100 mg/kg over 16 h, then maintenance 150 mg/kg/24 h until recovery from encephalopathy or death.",
+      "n": 25
+    },
+    {
+      "id": "b",
+      "label": "Placebo (5% dextrose)",
+      "detail": "Equivalent volume of 5% dextrose (placebo) plus the same conventional intensive liver care (invasive monitoring, inotropes, RRT, mannitol).",
+      "n": 25
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In established paracetamol-induced fulminant hepatic failure, late IV acetylcysteine improved survival (48% vs 20%) and reduced major complications, despite no measurable hepatic synthetic improvement.",
+    "bottom_line": "Late IV NAC should be continued (or initiated) in patients with paracetamol-induced fulminant hepatic failure, as it likely improves survival and reduces life-threatening complications; its role extends beyond the traditional early antidote window.",
+    "applies_to": "Late-presenting paracetamol overdose patients with established encephalopathy and coagulopathy, especially in ICUs with advanced organ support capability.",
+    "does_not_mean": [
+      "That NAC accelerates hepatic synthetic recovery — the benefit appears extra-hepatic (haemodynamic, microcirculatory)."
+    ],
+    "caveats": [
+      "Dose and duration beyond the standard 20-hour regimen are extrapolated from this trial (maintenance 150 mg/kg/day).",
+      "NAC hypersensitivity may be less frequent in critically ill patients but should be monitored.",
+      "The trial’s small size and open-label nature means the magnitude of benefit may be overestimated."
+    ],
+    "takeaway": "In established paracetamol-induced fulminant hepatic failure, late IV acetylcysteine likely improves survival and haemodynamics without accelerating hepatic recovery — it is not just an early antidote.",
+    "authors_conclusion": "Intravenous acetylcysteine improves survival and reduces major complications in patients with established paracetamol-induced fulminant hepatic failure, despite no measurable improvement in conventional liver function indices."
+  },
+  "outcomes": [
+    {
+      "name": "Survival",
+      "role": "primary",
+      "a": {
+        "events": 12,
+        "total": 25,
+        "text": "12/25 (48%)",
+        "pct": 48.0
+      },
+      "b": {
+        "events": 5,
+        "total": 25,
+        "text": "5/25 (20%)",
+        "pct": 20.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 28.0,
+        "ci": null,
+        "p": "0.037",
+        "text": "ARD 28% 3% to 53%"
+      },
+      "note": "2 NAC-arm patients underwent liver transplantation and were analysed as non-survivors (assumed death).",
+      "plot": {
+        "measure": "RR",
+        "value": 2.4,
+        "ci": [
+          0.992,
+          5.808
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cerebral oedema (clinical signs)",
+      "role": "secondary",
+      "a": {
+        "events": 10,
+        "total": 25,
+        "text": "10/25 (40%)",
+        "pct": 40.0
+      },
+      "b": {
+        "events": 17,
+        "total": 25,
+        "text": "17/25 (68%)",
+        "pct": 68.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -28.0,
+        "ci": null,
+        "p": "0.047",
+        "text": "ARD −28% 2% to 54%"
+      },
+      "note": "Diagnosed by systemic hypertension + dilated pupils; treated with mannitol, hyperventilation, thiopentone.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.588,
+        "ci": [
+          0.339,
+          1.02
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hypotension requiring inotropes",
+      "role": "secondary",
+      "a": {
+        "events": 12,
+        "total": 25,
+        "text": "12/25 (48%)",
+        "pct": 48.0
+      },
+      "b": {
+        "events": 20,
+        "total": 25,
+        "text": "20/25 (80%)",
+        "pct": 80.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -32.0,
+        "ci": null,
+        "p": "0.018",
+        "text": "ARD −32% 7% to 57%"
+      },
+      "note": "Adrenaline or noradrenaline used for mean arterial pressure support.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.6,
+        "ci": [
+          0.382,
+          0.943
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Renal replacement therapy (any)",
+      "role": "secondary",
+      "a": {
+        "events": 10,
+        "total": 25,
+        "text": "10/25 (40%)",
+        "pct": 40.0
+      },
+      "b": {
+        "events": 15,
+        "total": 25,
+        "text": "15/25 (60%)",
+        "pct": 60.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -20.0,
+        "ci": null,
+        "p": "NS",
+        "text": "ARD −20% 7% higher to 47% lower"
+      },
+      "note": "By intermittent haemodialysis or continuous arteriovenous haemofiltration.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.667,
+        "ci": [
+          0.374,
+          1.187
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to death (non-survivors)",
+      "role": "secondary",
+      "a": {
+        "text": "Not reported separately"
+      },
+      "b": {
+        "text": "Not reported separately"
+      },
+      "effect": {
+        "measure": "Log-rank",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": "Log-rank χ²=2.4"
+      },
+      "note": "Time to death similar between groups.",
+      "plot": null
+    },
+    {
+      "name": "Prothrombin time at day 4 (s, median, range)",
+      "role": "secondary",
+      "a": {
+        "text": "28 (16–125)"
+      },
+      "b": {
+        "text": "46 (20–340)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": "None"
+      },
+      "note": "No significant difference on any day 1–4.",
+      "plot": null
+    },
+    {
+      "name": "Encephalopathy grade at day 4 (median, range)",
+      "role": "secondary",
+      "a": {
+        "text": "2 (0–4)"
+      },
+      "b": {
+        "text": "2 (0–4)"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": "None"
+      },
+      "note": "No significant difference on any day 1–4.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A small but well-conducted (for its era) open-label RCT showing a large absolute survival benefit of late NAC in paracetamol-induced fulminant hepatic failure; confidence in the effect size is limited by the small sample size, open-label design, and clinically adjudicated secondary endpoints.",
+    "internal_validity": "Moderate: randomisation and baseline balance support causal inference for survival, but open-label design, clinically adjudicated secondary outcomes, small sample size, and analytic handling of transplantation limit certainty and precision.",
+    "external_validity": "Moderate: findings generalisable to late-presenting paracetamol toxicity with established fulminant hepatic failure in advanced-care settings; generalisability to early-treated overdoses is limited.",
+    "strengths": [
+      "Prospective, randomised, controlled design in a highly selected high-mortality phenotype.",
+      "Pragmatic intervention using a readily available drug with a clear infusion strategy continued until recovery/death.",
+      "Consecutive enrolment minimises selection bias.",
+      "Primary endpoint (survival) is clinically meaningful and objective."
+    ],
+    "limitations": [
+      "Small, single-centre trial (n=50).",
+      "Unblinded intervention, with potential for performance and detection bias in secondary outcomes.",
+      "Cerebral oedema diagnosed clinically, not by ICP monitoring or imaging.",
+      "Limited detail on allocation concealment.",
+      "Multiple secondary outcomes with borderline p-values; no adjustment for multiplicity.",
+      "Two NAC-arm patients underwent transplantation and were analysed as deaths, which is conservative but not an observed counterfactual."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "NAC in non-paracetamol ALF (multi-centre RCT, no specific acronym given)",
+        "relation": "Demonstrated improved transplant-free survival with NAC in early coma grades, supporting the concept that NAC’s benefit may extend beyond antidotal glutathione repletion."
+      }
+    ],
+    "unresolved": [
+      "What is the optimal dose and duration of NAC in fulminant hepatic failure?",
+      "Does late NAC benefit all severities of encephalopathy equally?",
+      "Can the haemodynamic benefit be replicated in non-paracetamol aetiologies?",
+      "Is the survival benefit truly as large as 28% absolute, given the wide confidence interval and unblinded design?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=50 (25 per group), single-centre",
+      "Survival 48% vs 20%, ARD 28% (95% CI 3–53%)",
+      "Cerebral oedema 40% vs 68%, inotropes 48% vs 80%"
+    ],
+    "takeaway": "In established paracetamol-induced fulminant hepatic failure, late IV acetylcysteine likely improves survival and haemodynamics without accelerating hepatic recovery — it is not just an early antidote."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** N-acetylcysteine (NAC) was established as highly effective when given early after paracetamol overdose via glutathione repletion, but late initiation (>~15 hours) was widely viewed as ineffective for preventing severe liver injury.\n\n**Gap.** Retrospective data from the same centre suggested improved outcomes when NAC was started late (10–36 hours) despite no improvement in routine liver function tests, creating uncertainty about benefit in established fulminant hepatic failure.\n\n**Hypothesis.** Late intravenous NAC in patients with established paracetamol-induced fulminant hepatic failure would improve survival and reduce major complications compared to placebo."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, parallel-group, open-label, randomised controlled trial.\n\n**Setting:** Single specialist liver failure unit (Institute of Liver Studies, King’s College Hospital, London). All patients received conventional intensive liver care including pulmonary artery catheter, arterial line, colloid for filling pressures, dopamine for oliguria, RRT, intubation/ventilation for coma, mannitol for cerebral oedema, and inotropes for refractory hypotension.\n\n**Inclusion**\n- Consecutive patients aged 16–60 with fulminant hepatic failure after paracetamol overdose\n- No prior acetylcysteine administration\n\n**Exclusion**\n- Age outside 16–60 years\n- Prior acetylcysteine therapy\n\n**Intervention:** IV acetylcysteine: 150 mg/kg in 200 mL 5% dextrose over 15 min, then 50 mg/kg in 500 mL 5% dextrose over 4 h, then 100 mg/kg in 1 L 5% dextrose over 16 h. Maintenance infusion 150 mg/kg/24 h in 1 L 5% dextrose continued until recovery from encephalopathy or death.\n\n**Comparison:** Equivalent volume of 5% dextrose without acetylcysteine, plus same conventional intensive liver care.\n\n**Blinding:** Unblinded; NAC has a distinctive pungent aroma that prevents blinding.\n\n**Sample size & power:** Planned 25 per group to detect a 40% absolute survival difference with 90% power at α=0.05.\n\n**Primary outcome:** Survival (censored at 21 days).\n\n**Secondary outcomes**\n- Cerebral oedema (clinical signs)\n- Hypotension requiring inotropic support\n- Renal replacement therapy requirement\n- Prothrombin time trajectory (days 1–4)\n- Encephalopathy grade trajectory (days 1–4)\n\n**Follow-up:** Up to 21 days; no further deaths occurred after day 16."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Survival: 12/25 (48%) NAC vs 5/25 (20%) placebo; p=0.037, ARD 28% (95% CI 3–53%).\n- Cerebral oedema: 40% vs 68% (p=0.047); inotrope requirement: 48% vs 80% (p=0.018).\n- Prothrombin time and encephalopathy grade did not differ between groups through day 4.\n- No hypersensitivity reactions to acetylcysteine were observed."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- No hypersensitivity reactions to acetylcysteine reported.\n- No other adverse events attributed to NAC infusion."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Allocation by opening one of 50 identical sealed envelopes on admission; no details on sequential numbering or opaque safeguards.\n- **Baseline balance:** Groups well matched: age (33 vs 34 years), sex (M/F 12/13 vs 9/16), time from overdose to presentation (28 vs 32 h), admission to liver unit (53 vs 56 h), proportion with poor prognostic criteria (17/25 vs 18/25), day-4 prothrombin time rise criterion (13 vs 13).\n- **Blinding / performance bias:** Open-label by necessity; co-interventions protocolised, but unblinded care could influence thresholds for inotrope initiation and complication assessment.\n- **Detection bias:** Survival is objective; cerebral oedema defined only by clinical signs (hypertension, dilated pupils) without ICP monitoring or imaging, introducing potential ascertainment bias.\n- **Protocol adherence / crossover:** Treatment separation clear; NAC dosing followed standard early-overdose regimen then continued at 150 mg/kg/24 h until recovery/death; controls received dextrose. No crossover reported.\n- **Attrition / ITT vs per-protocol:** All 50 patients accounted for; 2 NAC-arm patients underwent liver transplantation and were analysed as deaths (conservative assumption, not observed outcome). Follow-up essentially complete to 21 days.\n- **Statistical rigour:** A priori power calculation targeted a very large 40% survival difference; small sample yields wide confidence intervals; multiple secondary outcomes without multiplicity adjustment.\n\n**Verdict:** Moderate: randomisation and baseline balance support causal inference for survival, but open-label design, clinically adjudicated secondary outcomes, small sample size, and analytic handling of transplantation limit certainty and precision."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Consecutive patients aged 16–60 with established fulminant hepatic failure, not previously NAC-treated; applicable to late presenters and settings where early NAC is not universal.\n- **Applicability / setting:** Tertiary liver failure unit with invasive haemodynamic monitoring and transplant capability; outcomes may differ in non-specialist centres. Modern practice routinely gives early NAC, so this trial’s niche is late presenters with established liver failure.\n\n**Verdict:** Moderate: findings generalisable to late-presenting paracetamol toxicity with established fulminant hepatic failure in advanced-care settings; generalisability to early-treated overdoses is limited."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Prospective, randomised, controlled design in a highly selected high-mortality phenotype.\n- Pragmatic intervention using a readily available drug with a clear infusion strategy continued until recovery/death.\n- Consecutive enrolment minimises selection bias.\n- Primary endpoint (survival) is clinically meaningful and objective.\n\n**Limitations**\n- Small, single-centre trial (n=50).\n- Unblinded intervention, with potential for performance and detection bias in secondary outcomes.\n- Cerebral oedema diagnosed clinically, not by ICP monitoring or imaging.\n- Limited detail on allocation concealment.\n- Multiple secondary outcomes with borderline p-values; no adjustment for multiplicity.\n- Two NAC-arm patients underwent transplantation and were analysed as deaths, which is conservative but not an observed counterfactual."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Intravenous acetylcysteine improves survival and reduces major complications in patients with established paracetamol-induced fulminant hepatic failure, despite no measurable improvement in conventional liver function indices."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Strength of evidence for late NAC in paracetamol ALF:** The Keays trial remains small, single-centre, and unblinded; replication in paracetamol-induced ALF is limited because early NAC has become near-universal.\n- **Guideline alignment:** Modern hepatology guidelines and position papers generally endorse NAC in paracetamol-associated acute liver failure (including late presenters), consistent with the trial’s premise.\n- **Evidence in non-paracetamol ALF:** Randomised evidence in non-paracetamol acute liver failure supports NAC as a late adjunct (improved transplant-free survival in early coma grades), suggesting broader biological plausibility.\n- **Systematic review limitations:** Systematic reviews highlight heterogeneity in populations, timing, and outcomes; high-grade randomised evidence in established fulminant hepatic failure remains sparse."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal dose and duration of NAC in fulminant hepatic failure?\n- Does late NAC benefit all severities of encephalopathy equally?\n- Can the haemodynamic benefit be replicated in non-paracetamol aetiologies?\n- Is the survival benefit truly as large as 28% absolute, given the wide confidence interval and unblinded design?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

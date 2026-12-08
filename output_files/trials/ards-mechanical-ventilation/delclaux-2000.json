@@ -1,0 +1,201 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "delclaux-2000",
+  "acronym": "Delclaux 2000 (CPAP)",
+  "title": "CPAP by face mask for acute hypoxaemic, nonhypercapnic respiratory insufficiency",
+  "year": 2000,
+  "citation": {
+    "text": "",
+    "journal": "JAMA",
+    "first_author": "Christophe Delclaux, M.D.",
+    "doi": "10.1001/jama.284.18.2352",
+    "registration": "",
+    "funding": "French Ministry of Health and others."
+  },
+  "taxonomy": {
+    "area": "ARDS & Mechanical Ventilation",
+    "system": "Pulmonology",
+    "subtopic": "Oxygenation & Weaning",
+    "tags": [
+      "Post-extubation Respiratory Failure",
+      "Noninvasive Ventilation (NIV)",
+      "Weaning",
+      "Reintubation"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "ARDS & Mechanical Ventilation",
+        "Oxygenation & Weaning"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "delclaux-et-al-2000-niv",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [],
+    "n": 123,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "ICU adults with PaO2/FiO2 ≤300 from bilateral pulmonary oedema (mostly acute lung injury)",
+    "intervention": "Oxygen plus CPAP by face mask",
+    "comparison": "Oxygen therapy alone",
+    "outcome": "Endotracheal intubation"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "CPAP + oxygen",
+      "detail": "Oxygen plus CPAP by face mask",
+      "n": 62
+    },
+    {
+      "id": "b",
+      "label": "Oxygen alone",
+      "detail": "Oxygen therapy alone",
+      "n": 61
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "Face-mask CPAP improved oxygenation at 1 hour but did not reduce intubation or mortality in acute hypoxaemic respiratory insufficiency, and caused more adverse events.",
+    "bottom_line": "Do not rely on CPAP to avoid intubation in hypoxaemic, nonhypercapnic respiratory failure from acute lung injury.",
+    "applies_to": "Adults with acute hypoxaemic, nonhypercapnic respiratory insufficiency, mostly acute lung injury.",
+    "does_not_mean": [
+      "It does not address CPAP for cardiogenic pulmonary oedema alone or NIV in hypercapnic COPD."
+    ],
+    "caveats": [],
+    "takeaway": "",
+    "authors_conclusion": ""
+  },
+  "outcomes": [
+    {
+      "name": "Endotracheal intubation",
+      "role": "primary",
+      "a": {
+        "text": "21/62 (34%)",
+        "events": 21,
+        "total": 62,
+        "pct": 33.9
+      },
+      "b": {
+        "text": "24/61 (39%)",
+        "events": 24,
+        "total": 61,
+        "pct": 39.3
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.53",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.861,
+        "ci": [
+          0.54,
+          1.373
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Hospital mortality",
+      "role": "secondary",
+      "a": {
+        "text": "19/62 (31%)",
+        "events": 19,
+        "total": 62,
+        "pct": 30.6
+      },
+      "b": {
+        "text": "18/61 (30%)",
+        "events": 18,
+        "total": 61,
+        "pct": 29.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.89",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.039,
+        "ci": [
+          0.606,
+          1.781
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Adverse events",
+      "role": "safety",
+      "a": {
+        "text": "18"
+      },
+      "b": {
+        "text": "6"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.01",
+        "text": ""
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [],
+    "limitations": []
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "summary",
+      "heading": "Summary (verified against PubMed)",
+      "md": "- **Design:** randomised, concealed, unblinded trial in 6 ICUs; 123 patients (62 CPAP, 61 oxygen alone).\n- **Primary result:** intubation 34% vs 39% (p=0.53); hospital mortality 31% vs 30% (p=0.89).\n- **Physiology:** PaO2/FiO2 higher with CPAP at 1 hour (203 vs 151 mmHg), with no later difference; more adverse events with CPAP (18 vs 6).\n- **Source:** Delclaux et al., JAMA 2000 (PubMed 11066186)."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "pubmed",
+    "pmid": "11066186",
+    "note": "Checked against the PubMed abstract; the source summary for this trial was wrong and has been replaced."
+  }
+}

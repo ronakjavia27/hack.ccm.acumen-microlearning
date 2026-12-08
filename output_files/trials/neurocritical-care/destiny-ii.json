@@ -1,0 +1,389 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "destiny-ii",
+  "acronym": "DESTINY II",
+  "title": "Decompressive Hemicraniectomy in Older Patients with Malignant MCA Infarction",
+  "year": 2014,
+  "citation": {
+    "text": "Jüttler E, Unterberg A, Woitzik J, et al. Hemicraniectomy in older patients with extensive middle-cerebral-artery stroke. N Engl J Med. 2014;370(12):1091-1100.",
+    "journal": "New England Journal of Medicine",
+    "first_author": "Eric Jüttler, M.D.",
+    "doi": "10.1056/nejmoa1311367",
+    "registration": "",
+    "funding": "German Research Foundation."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Acute Ischemic Stroke",
+    "tags": [
+      "decompressive hemicraniectomy",
+      "malignant MCA infarction",
+      "older adults",
+      "stroke",
+      "shared decision-making"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Ischemic & Hemorrhagic Stroke"
+      ],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "destiny-ii",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/DESTINY_II"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Randomised, controlled, open-label, multicentre superiority trial with sequential design and interim analyses",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 112,
+    "evidence_level": "High-quality RCT (early stopping reduces certainty)",
+    "setting": "Neurocritical care units at participating hospitals.",
+    "follow_up": "Primary outcome at 6 months (±14 days); key secondary outcomes at 12 months (±14 days)."
+  },
+  "pico": {
+    "population": "Adults aged ≥61 years with acute malignant MCA infarction (≥2/3 territory involvement, basal ganglia affected, NIHSS ≥20 dominant hemisphere or ≥15 non-dominant, and depressed consciousness)",
+    "intervention": "Early decompressive hemicraniectomy (large fronto-temporo-parietal craniectomy ≥12 cm diameter, dural opening, duraplasty) plus maximum conservative ICU care, within 48 hours of symptom onset",
+    "comparison": "Maximum conservative ICU care alone (protocolised neurocritical care) without early decompressive surgery",
+    "outcome": "Survival without severe disability (mRS 0–4) at 6 months"
+  },
+  "pico_question": "In older adult patients (>60 years) with malignant middle cerebral artery (MCA) territory infarction (Population), does early decompressive hemicraniectomy (Intervention) compared to standard medical care (Comparison) improve the rate of survival without severe disability at 6 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Hemicraniectomy",
+      "detail": "Early decompressive hemicraniectomy (large fronto-temporo-parietal craniectomy ≥12 cm diameter, dural opening, duraplasty) plus maximum conservative ICU care, within 48 hours of symptom onset",
+      "n": 49
+    },
+    {
+      "id": "b",
+      "label": "Conservative care",
+      "detail": "Maximum conservative ICU care alone (protocolised neurocritical care) without early decompressive surgery",
+      "n": 63
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "Early decompressive hemicraniectomy in patients ≥61 years with malignant MCA infarction improved 6-month survival without severe disability (mRS 0–4) compared to conservative care, driven by a marked reduction in mortality, though most additional survivors remained substantially dependent.",
+    "bottom_line": "Early decompressive hemicraniectomy should be offered to appropriately selected older adults (≥61 years, independent pre‑stroke, within 48 hours) after explicit shared decision‑making about the high likelihood of survival with significant dependency (commonly mRS 4–5).",
+    "applies_to": "Patients ≥61 years with acute malignant MCA infarction meeting trial inclusion criteria (severe deficit, large infarct, depressed consciousness) and managed in a centre with rapid neurosurgical access.",
+    "does_not_mean": [
+      "This does not mean that surgery restores independence; most additional survivors will require substantial assistance for daily activities, and many will be severely disabled."
+    ],
+    "caveats": [
+      "Requires a pre‑specified pathway for early recognition and urgent neurosurgical consultation.",
+      "The decision must be individualised based on patient/family values regarding acceptable disability.",
+      "Generalizability may be limited in low‑resource settings with limited rehabilitation services."
+    ],
+    "takeaway": "Early hemicraniectomy in older malignant MCA patients substantially lowers mortality but leaves most survivors with substantial dependency—shared decision‑making is fundamental.",
+    "authors_conclusion": "Early decompressive hemicraniectomy in patients ≥61 years with malignant MCA infarction improved survival without severe disability at 6 months, primarily by reducing mortality, with improved quality of life at 12 months; however, most survivors had substantial disability, highlighting the need for thorough counselling."
+  },
+  "outcomes": [
+    {
+      "name": "Survival without severe disability (mRS 0–4) at 6 months",
+      "role": "primary",
+      "a": {
+        "events": 20,
+        "total": 49,
+        "text": "20/49 (38.5%)",
+        "pct": 40.8
+      },
+      "b": {
+        "events": 10,
+        "total": 63,
+        "text": "10/63 (17.7%)",
+        "pct": 15.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 2.91,
+        "ci": [
+          1.06,
+          7.49
+        ],
+        "p": "0.039",
+        "text": "OR 2.91 1.06 to 7.49"
+      },
+      "note": "Primary analysis, bias‑corrected for sequential monitoring",
+      "plot": {
+        "measure": "RR",
+        "value": 2.571,
+        "ci": [
+          1.328,
+          4.98
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Death (mRS 6) at 6 months",
+      "role": "secondary",
+      "a": {
+        "events": 16,
+        "total": 49,
+        "text": "16/49 (32.7%)",
+        "pct": 32.7
+      },
+      "b": {
+        "events": 46,
+        "total": 63,
+        "text": "46/63 (73.0%)",
+        "pct": 73.0
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Survival advantage drove primary endpoint",
+      "plot": {
+        "measure": "RR",
+        "value": 0.447,
+        "ci": [
+          0.291,
+          0.687
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival at 12 months",
+      "role": "secondary",
+      "a": {
+        "events": 27,
+        "total": 47,
+        "text": "27/47 (57.4%)",
+        "pct": 57.4
+      },
+      "b": {
+        "events": 15,
+        "total": 62,
+        "text": "15/62 (24.2%)",
+        "pct": 24.2
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": [
+          42.2,
+          70.0
+        ],
+        "p": "<0.001",
+        "text": "Surgery 42.2 to 70.0; control 14.4 to 35.8"
+      },
+      "note": "Denominators reflect available 12‑month data",
+      "plot": {
+        "measure": "RR",
+        "value": 2.374,
+        "ci": [
+          1.433,
+          3.933
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "mRS 0–4 at 12 months",
+      "role": "secondary",
+      "a": {
+        "events": 27,
+        "total": 47,
+        "text": "27/47 (57.4%)",
+        "pct": 57.4
+      },
+      "b": {
+        "events": 15,
+        "total": 62,
+        "text": "15/62 (24.2%)",
+        "pct": 24.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 4.42,
+        "ci": [
+          1.75,
+          10.95
+        ],
+        "p": "0.001",
+        "text": "OR 4.42 1.75 to 10.95"
+      },
+      "note": "Secondary endpoint; most survivors still dependent",
+      "plot": {
+        "measure": "RR",
+        "value": 2.374,
+        "ci": [
+          1.433,
+          3.933
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "EQ‑5D index at 12 months (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "0.50 ± 0.31"
+      },
+      "b": {
+        "text": "0.26 ± 0.34"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.03",
+        "text": ""
+      },
+      "note": "Available‑case analysis (n=38 vs n=45)",
+      "plot": null
+    },
+    {
+      "name": "Depressive symptoms (HDRS) at 12 months (mean ± SD)",
+      "role": "secondary",
+      "a": {
+        "text": "9.2 ± 7.5"
+      },
+      "b": {
+        "text": "14.0 ± 7.8"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": ""
+      },
+      "note": "Available‑case analysis (n=37 vs n=45)",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "DESTINY II demonstrates a significant mortality benefit of early decompressive hemicraniectomy in older adults with malignant MCA infarction, but the disability profile among survivors (mostly mRS 4–5) mandates careful shared decision‑making; internal validity is moderate due to open‑label design and early stopping that may inflate the treatment effect.",
+    "internal_validity": "Moderate‑to‑strong: randomisation, high protocol adherence, and strong treatment separation support internal validity, but open‑label design, early stopping, and modest sample size limit certainty about the precise magnitude of benefit and the disability trade‑off.",
+    "external_validity": "Good for independent older adults with true malignant MCA infarction managed in neurocritical care systems capable of rapid surgery; limited for frail patients, delayed presenters, and health systems without consistent neurosurgical capacity.",
+    "strengths": [
+      "Addresses a major evidence gap in older adults, a group under‑represented in earlier decompressive surgery trials.",
+      "Clear physiological rationale with tight timing and high protocol adherence; strong separation between strategies.",
+      "Patient‑centred secondary outcomes (quality of life, mood) and retrospective consent data enrich clinical interpretation.",
+      "Sequential monitoring ethically appropriate for high‑risk surgery with high baseline mortality."
+    ],
+    "limitations": [
+      "Open‑label design; potential influence on co‑interventions and treatment limitation decisions.",
+      "Early stopping and modest sample size yield wide confidence intervals and potential overestimation of effect.",
+      "Primary endpoint uses an arbitrary disability threshold (mRS 0–4) that may not align with all patients’ values, especially with high rates of mRS 4–5 among survivors.",
+      "Missing data for some 12‑month outcomes and available‑case analyses for quality‑of‑life measures reduce precision."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "DESTINY I, DECIMAL, HAMLET",
+        "relation": "Earlier randomised trials in younger adults showed decompressive hemicraniectomy reduces mortality but with high rates of surviving dependency. DESTINY II extends this evidence to older patients (≥61 years)."
+      },
+      {
+        "name": "IPD meta‑analysis of decompressive hemicraniectomy RCTs",
+        "relation": "Subsequent pooled analysis incorporating DESTINY II confirmed a consistent mortality benefit with age‑dependent disability trade‑offs, reinforcing preference‑sensitive decision‑making."
+      }
+    ],
+    "unresolved": [
+      "Long‑term functional outcomes beyond 12 months remain uncertain.",
+      "Optimal patient selection criteria for surgery in older adults are not fully defined, particularly in the era of reperfusion therapies.",
+      "The effect of hemicraniectomy in patients also receiving thrombolysis or thrombectomy needs further study.",
+      "Cost‑effectiveness and impact on rehabilitation resource utilisation have not been fully assessed."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=112",
+      "Primary endpoint mRS 0–4: 38.5% vs 17.7% (OR 2.91)",
+      "6‑month mortality: 32.7% vs 73.0%",
+      "12‑month survival: 57.4% vs 24.2%",
+      "Most surgical survivors mRS 4 or 5; no mRS 0–2 at 6 months"
+    ],
+    "takeaway": "Early hemicraniectomy in older malignant MCA patients substantially lowers mortality but leaves most survivors with substantial dependency—shared decision‑making is fundamental."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Malignant MCA infarction causes rapidly progressive cerebral oedema with life-threatening mass effect and historically very high fatality under best medical management. Earlier randomised trials in younger adults showed decompressive hemicraniectomy reduces mortality, but most survivors remain moderately-to-severely disabled.\n\n**Gap.** Older patients constitute a large proportion of malignant MCA cases but were largely excluded from earlier trials, leaving major uncertainty about the benefit–harm balance, acceptable outcomes, and shared decision-making.\n\n**Hypothesis.** Early decompressive hemicraniectomy plus intensive care would increase survival without severe disability (mRS 0–4) at 6 months compared with intensive care alone in patients aged ≥61 years."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, randomised, controlled, open-label, multicentre trial (Germany); 1:1 allocation; sequential triangular design with pre-specified interim analyses and stopping boundary.\n\n**Setting:** Neurocritical care units at participating hospitals.\n\n**Inclusion**\n- Age ≥61 years\n- Acute unilateral MCA infarction involving ≥2/3 of the MCA territory (CT or MRI), including basal ganglia\n- Severe stroke: NIHSS ≥20 if dominant hemisphere; NIHSS ≥15 if non-dominant\n- Reduced level of consciousness (NIHSS item 1a ≥1)\n- Ability to start assigned treatment within 6 hours after randomisation and within 48 hours after symptom onset\n\n**Exclusion**\n- Pre-stroke disability (mRS >1)\n- Contraindication to surgery/anaesthesia or anticipated poor life expectancy due to severe comorbidity\n- Other causes of impaired consciousness or major competing neurological pathology (e.g., intracranial haemorrhage, tumour)\n- Known coagulopathy or ongoing anticoagulation not correctable within required timeframe\n\n**Intervention:** Early decompressive hemicraniectomy: large fronto-temporo-parietal craniectomy (typically ≥12 cm diameter), dural opening with duraplasty, bone flap removed for storage and later cranioplasty. Surgery as soon as possible after randomisation (target within 6 hours) and within 48 hours of symptom onset, plus maximum conservative ICU care.\n\n**Comparison:** Maximum conservative ICU care alone, including protocolised neurocritical care (airway/ventilation support as needed, haemodynamic targets, temperature and glucose management, osmotherapy/ICP-directed measures, and management of complications) with no planned hemicraniectomy (rescue surgery allowed only as protocol deviation).\n\n**Blinding:** Open-label treatment; outcome assessors were not part of acute care, but full blinding was not feasible (risk of performance/detection bias).\n\n**Sample size & power:** Planned maximum 160 patients; sequential triangular design, 90% power to detect an increase in primary endpoint from 8.6% (control) to 31.0% (surgery), two-sided alpha 5%. Trial stopped early for efficacy after 112 patients enrolled (including overrun).\n\n**Primary outcome:** Survival without severe disability (mRS 0–4) at 6 months.\n\n**Secondary outcomes**\n- Death (mRS 6) at 6 and 12 months\n- mRS distribution at 6 and 12 months\n- Health-related quality of life (EQ-5D) at 12 months\n- Depressive symptoms (HDRS) at 12 months\n- Serious adverse events\n- Retrospective consent at 12 months (would agree again to assigned treatment)\n\n**Follow-up:** Primary outcome at 6 months (±14 days); key secondary outcomes at 12 months (±14 days)."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Trial stopped early at the first planned interim analysis, after 112 patients randomised.\n- Primary endpoint (mRS 0–4 at 6 months): 38.5% surgery vs 17.7% control (OR 2.91, 95% CI 1.06 to 7.49, p=0.039; bias‑corrected for sequential monitoring).\n- Mortality at 6 months fell markedly: 32.7% vs 73.0% (p<0.001).\n- At 12 months survival remained higher (57.4% vs 24.2%), and mRS 0–4 was 57.4% vs 24.2% (OR 4.42, 95% CI 1.75 to 10.95, p=0.001).\n- Most surgical survivors had mRS 4 or 5; no patient in either group achieved mRS 0–2 at 6 months."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Total serious adverse events: 88 events in surgery group vs 84 in control group.\n- Infections and infestations more frequent in surgery group: 18 events vs 8.\n- Nervous system disorders (including malignant oedema/herniation) more frequent in control group: 23 events vs 46."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Central randomisation stratified by centre; sealed envelopes available as backup. Allocation concealment likely adequate up to assignment. Sequential monitoring increases risk of overestimation; trial used bias‑corrected estimates for primary endpoint.\n- **Blinding / performance bias:** Open‑label treatment; outcome assessors not part of acute care but full blinding infeasible. Co‑interventions (intensity of supportive care, limitation of therapy) could differ between groups.\n- **Attrition / ITT vs per-protocol:** Primary endpoint data available for full analysis set at 6 months. At 12 months, outcome denominators reduced (mRS available: 47/49 vs 62/63), introducing potential attrition bias for longer‑term endpoints.\n- **Protocol adherence / crossover:** Protocol compliance high: 48/49 (98.0%) received assigned surgery; 62/63 (98.4%) in conservative arm remained without early surgery. Crossovers rare (1 patient in each arm). Per‑protocol primary endpoint OR 3.61 (95% CI 1.20–9.80, p=0.024).\n- **Baseline balance:** Groups similar in age (median 70 vs 71 years), sex, pre‑stroke function, stroke severity (NIHSS median 18 vs 19), and imaging infarct extent.\n- **Heterogeneity:** Multicentre (Germany) with protocolised surgical standards and ICU care guidance; some variation remain possible.\n- **Timing:** Randomisation occurred early (median 25 hours from symptom onset in both groups). Time from randomisation to hemicraniectomy was short (median 1.3 hours; IQR 0.7–2.2), supporting biological plausibility for oedema prevention.\n- **Outcome assessment:** Primary endpoint (dichotomised mRS 0–4 vs 5–6) is clinically interpretable but embeds a value judgement about severe disability. Secondary patient‑centred measures (EQ‑5D, HDRS) enrich interpretation.\n- **Statistical rigour:** Sequential design appropriate for high‑mortality condition; early stopping can exaggerate effect sizes and widen confidence intervals. Confidence intervals were wide.\n\n**Verdict:** Moderate‑to‑strong: randomisation, high protocol adherence, and strong treatment separation support internal validity, but open‑label design, early stopping, and modest sample size limit certainty about the precise magnitude of benefit and the disability trade‑off."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Enrolled typical malignant MCA phenotype with very severe deficits and low pre‑morbid disability (mRS ≤1). Applies primarily to independent older adults who can undergo major neurosurgery within a narrow time window.\n- **Applicability / setting:** Generalises best to well‑resourced neurocritical care centres with rapid neurosurgical access and rehabilitation. Conducted largely before widespread modern thrombectomy; case‑mix may differ today. Excluded patients with pre‑stroke disability or major comorbidity; extrapolation limited.\n\n**Verdict:** Good for independent older adults with true malignant MCA infarction managed in neurocritical care systems capable of rapid surgery; limited for frail patients, delayed presenters, and health systems without consistent neurosurgical capacity."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Addresses a major evidence gap in older adults, a group under‑represented in earlier decompressive surgery trials.\n- Clear physiological rationale with tight timing and high protocol adherence; strong separation between strategies.\n- Patient‑centred secondary outcomes (quality of life, mood) and retrospective consent data enrich clinical interpretation.\n- Sequential monitoring ethically appropriate for high‑risk surgery with high baseline mortality.\n\n**Limitations**\n- Open‑label design; potential influence on co‑interventions and treatment limitation decisions.\n- Early stopping and modest sample size yield wide confidence intervals and potential overestimation of effect.\n- Primary endpoint uses an arbitrary disability threshold (mRS 0–4) that may not align with all patients’ values, especially with high rates of mRS 4–5 among survivors.\n- Missing data for some 12‑month outcomes and available‑case analyses for quality‑of‑life measures reduce precision."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Early decompressive hemicraniectomy in patients ≥61 years with malignant MCA infarction improved survival without severe disability at 6 months, primarily by reducing mortality, with improved quality of life at 12 months; however, most survivors had substantial disability, highlighting the need for thorough counselling."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Disability threshold and value judgements:** The pre‑specified primary outcome (mRS 0–4) treats mRS 5 as an unfavourable outcome, yet many surgical survivors were mRS 4–5; the clinical meaning of ‘benefit’ depends on patient values and acceptable dependency levels.\n- **Early stopping and effect‑size inflation:** Stopping at an interim analysis can inflate apparent benefit and increase uncertainty around the true treatment effect size, particularly for disability outcomes where confidence intervals were wide.\n- **Open‑label care and withdrawal/limitation decisions:** Differential expectations and treatment limitation practices could influence mortality and disability outcomes in unblinded surgical trials; this remains a critical interpretive lens for any surgery‑versus‑medical management study.\n- **Subsequent evidence base:** Individual patient data meta‑analysis of randomised trials (including older cohorts) supports a mortality benefit with outcome trade‑offs that vary by age and disability thresholds. European Stroke Organisation and AHA/ASA guidelines recommend decompressive surgery in carefully selected patients, emphasizing time‑sensitivity and shared decision‑making."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Long‑term functional outcomes beyond 12 months remain uncertain.\n- Optimal patient selection criteria for surgery in older adults are not fully defined, particularly in the era of reperfusion therapies.\n- The effect of hemicraniectomy in patients also receiving thrombolysis or thrombectomy needs further study.\n- Cost‑effectiveness and impact on rehabilitation resource utilisation have not been fully assessed."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.n",
+        "condensed": 112,
+        "esbicm": 160
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

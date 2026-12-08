@@ -1,0 +1,423 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "bickell",
+  "acronym": "BICKELL",
+  "title": "Immediate vs Delayed Fluid Resuscitation in Penetrating Torso Trauma",
+  "year": 1994,
+  "citation": {
+    "text": "Bickell WH, Wall MJ Jr, Pepe PE, Martin RR, Ginger VF, Allen MK, Mattox KL. Immediate versus delayed fluid resuscitation for hypotensive patients with penetrating torso injuries. N Engl J Med. 1994;331(17):1105-9.",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "",
+    "doi": "10.1056/nejm199410273311701",
+    "registration": "Not reported",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "Cardiovascular & Shock",
+    "system": "Cardiology",
+    "subtopic": "Resuscitation — Fluid Strategy & Permissive Hypotension",
+    "tags": [
+      "penetrating trauma",
+      "haemorrhagic shock",
+      "permissive hypotension",
+      "delayed resuscitation",
+      "crystalloid",
+      "prehospital"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Circulatory",
+        "Trauma"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Circulatory/BICKELL",
+      "Trauma/Bickell"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "Prospective, controlled, single-system prehospital-to-trauma-centre trial; alternate-day (quasi-randomised); unblinded",
+    "features": [],
+    "n": 598,
+    "evidence_level": "Moderate-quality quasi-RCT",
+    "setting": "City of Houston EMS system and Ben Taub General Hospital (Baylor College of Medicine) trauma care pathway (prehospital, emergency centre, operating theatre).",
+    "follow_up": "In-hospital to discharge"
+  },
+  "pico": {
+    "population": "Adults (≥16 years) with penetrating torso injury and prehospital systolic blood pressure <90 mm Hg, requiring operative intervention",
+    "intervention": "Delayed fluid resuscitation: no intravenous fluid bolus before operative intervention; IV access kept patent with minimal flush",
+    "comparison": "Immediate fluid resuscitation: rapid prehospital and emergency centre isotonic crystalloid infusion targeting systolic blood pressure >100 mm Hg",
+    "outcome": "Survival to hospital discharge"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Delayed fluid resuscitation",
+      "detail": "Delayed fluid resuscitation: no intravenous fluid bolus before operative intervention; IV access kept patent with minimal flush",
+      "n": 309
+    },
+    {
+      "id": "b",
+      "label": "Immediate fluid resuscitation",
+      "detail": "Immediate fluid resuscitation: rapid prehospital and emergency centre isotonic crystalloid infusion targeting systolic blood pressure >100 mm Hg",
+      "n": 289
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In hypotensive penetrating torso trauma, delaying preoperative crystalloid resuscitation until operative intervention improved survival to hospital discharge compared with immediate fluid aimed at normalising blood pressure.",
+    "bottom_line": "This trial reshaped trauma resuscitation by providing a clinically grounded rationale for permissive hypotension and avoidance of excessive crystalloid prior to haemostasis in penetrating torso trauma with rapid access to definitive haemorrhage control.",
+    "applies_to": "Hypotensive penetrating torso trauma in systems with short prehospital transport times and rapid access to operative intervention.",
+    "does_not_mean": [
+      "All trauma patients should have fluids withheld. This does not apply to patients with traumatic brain injury or those with prolonged transport times where permissive hypotension could be harmful."
+    ],
+    "caveats": [
+      "Contemporary permissive hypotension typically targets lower pressures (e.g., SBP ~80–90) in patients without TBI, suggesting the trial may demonstrate harm from over-resuscitation rather than harm from 'any fluid'.",
+      "Modern damage-control resuscitation prioritises early balanced blood products and haemostatic resuscitation over crystalloid, a strategy not tested in this trial."
+    ],
+    "takeaway": "In hypotensive penetrating torso trauma with rapid access to haemorrhage control, delaying preoperative crystalloid improves survival—a foundational principle for modern permissive hypotension strategies.",
+    "authors_conclusion": "Delayed preoperative fluid resuscitation improved survival to hospital discharge compared with immediate fluid resuscitation in hypotensive patients with penetrating torso injuries."
+  },
+  "outcomes": [
+    {
+      "name": "Survival to hospital discharge",
+      "role": "primary",
+      "a": {
+        "events": 193,
+        "total": 309,
+        "text": "193/309 (62%)",
+        "pct": 62.5
+      },
+      "b": {
+        "events": 203,
+        "total": 289,
+        "text": "203/289 (70%)",
+        "pct": 70.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.13,
+        "ci": null,
+        "p": "0.04",
+        "text": "RR 1.13"
+      },
+      "note": "Survival 95% CI 57–68% vs 65–75%",
+      "plot": {
+        "measure": "RR",
+        "value": 0.889,
+        "ci": [
+          0.793,
+          0.997
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Crystalloid before trauma-centre arrival (Ringer’s acetate; mL)",
+      "role": "secondary",
+      "a": {
+        "text": "870 ± 667"
+      },
+      "b": {
+        "text": "92 ± 309"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference +778"
+      },
+      "note": "Demonstrates strong prehospital protocol separation",
+      "plot": null
+    },
+    {
+      "name": "Crystalloid in trauma centre (Ringer’s acetate; mL)",
+      "role": "secondary",
+      "a": {
+        "text": "1608 ± 1201"
+      },
+      "b": {
+        "text": "283 ± 722"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference +1325"
+      },
+      "note": "Delayed group received small volumes despite 'no resuscitation' (contamination/rescue not fully described)",
+      "plot": null
+    },
+    {
+      "name": "Packed red cells in trauma centre (mL)",
+      "role": "secondary",
+      "a": {
+        "text": "133 ± 393"
+      },
+      "b": {
+        "text": "11 ± 88"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference +122"
+      },
+      "note": "Greater preoperative transfusion requirement in immediate group",
+      "plot": null
+    },
+    {
+      "name": "Systolic BP on trauma-centre arrival (mm Hg)",
+      "role": "secondary",
+      "a": {
+        "text": "79 ± 46"
+      },
+      "b": {
+        "text": "72 ± 43"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.02",
+        "text": "Mean difference +7"
+      },
+      "note": "Physiological effect of early fluid, without translating into improved survival",
+      "plot": null
+    },
+    {
+      "name": "Prothrombin time on trauma-centre arrival (sec)",
+      "role": "secondary",
+      "a": {
+        "text": "14.1 ± 1.6"
+      },
+      "b": {
+        "text": "11.4 ± 1.8"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": "Mean difference +2.7"
+      },
+      "note": "Pattern consistent with dilutional coagulopathy / haemostatic impairment at presentation",
+      "plot": null
+    },
+    {
+      "name": "Rate of intraoperative fluid administration (mL/min)",
+      "role": "secondary",
+      "a": {
+        "text": "117 ± 126"
+      },
+      "b": {
+        "text": "91 ± 80"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.008",
+        "text": "Mean difference +26"
+      },
+      "note": "Suggests more aggressive/urgent volume replacement intraoperatively in immediate group",
+      "plot": null
+    },
+    {
+      "name": "Length of hospital stay (days; operative survivors)",
+      "role": "secondary",
+      "a": {
+        "text": "14 ± 24"
+      },
+      "b": {
+        "text": "11 ± 19"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": null,
+        "ci": null,
+        "p": "0.006",
+        "text": "Mean difference +3"
+      },
+      "note": "Calculated among operative survivors (227 vs 238); ICU stay did not differ (8 ± 16 vs 7 ± 11; P=0.30)",
+      "plot": null
+    },
+    {
+      "name": "Patients with ≥1 postoperative complication (operative survivors)",
+      "role": "safety",
+      "a": {
+        "events": 69,
+        "total": 227,
+        "text": "69/227 (30%)",
+        "pct": 30.4
+      },
+      "b": {
+        "events": 55,
+        "total": 238,
+        "text": "55/238 (23%)",
+        "pct": 23.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.3,
+        "ci": null,
+        "p": "0.08",
+        "text": "RR 1.30"
+      },
+      "note": "95% CI 25–36% vs 18–29%",
+      "plot": {
+        "measure": "RR",
+        "value": 1.315,
+        "ci": [
+          0.97,
+          1.783
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Adult respiratory distress syndrome (operative survivors)",
+      "role": "secondary",
+      "a": {
+        "events": 8,
+        "total": 227,
+        "text": "8/227 (4%)",
+        "pct": 3.5
+      },
+      "b": {
+        "events": 3,
+        "total": 238,
+        "text": "3/238 (1%)",
+        "pct": 1.3
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 2.8,
+        "ci": null,
+        "p": "0.11",
+        "text": "RR 2.80"
+      },
+      "note": "95% CI 2–6% vs 0–3%",
+      "plot": {
+        "measure": "RR",
+        "value": 2.796,
+        "ci": [
+          0.751,
+          10.408
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "Moderate",
+    "summary": "A landmark but methodologically limited trial that provided high-profile clinical evidence supporting delayed/controlled resuscitation until haemostasis in penetrating torso haemorrhage, though the quasi-randomised design and era-specific fluid targets limit direct application to modern damage-control resuscitation.",
+    "internal_validity": "Moderate. The exposure separation and objective primary outcome support credibility, but alternate-day (non-concealed) assignment, lack of blinding, and analytic exclusions after screening increase susceptibility to bias and confounding.",
+    "external_validity": "Moderate. Highly applicable to short-transport penetrating torso haemorrhage in systems similar to the study setting, but generalisability is limited for blunt trauma, TBI, prolonged prehospital times, and contemporary blood-component resuscitation pathways.",
+    "strengths": [
+      "Clinically meaningful primary endpoint",
+      "Large cohort for a prehospital trauma trial",
+      "Pragmatic implementation across an entire EMS/trauma pathway",
+      "Strong protocol separation in preoperative fluid exposure",
+      "Physiologically coherent laboratory differences supportive of mechanism"
+    ],
+    "limitations": [
+      "Quasi-random (alternate-day) allocation without concealment",
+      "Unblinded delivery",
+      "Analytic exclusions after screening",
+      "Potential confounding by operational factors (e.g., scene time)",
+      "Single-city/single-centre context",
+      "Fluid strategy tested was 'near-zero' versus targeting SBP >100 mm Hg (not a modern 'controlled resuscitation' target)"
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "What is the optimal blood pressure target for permissive hypotension in penetrating trauma?",
+      "How does delayed crystalloid resuscitation compare to early balanced blood product resuscitation in modern trauma systems?",
+      "What is the safe duration of permissive hypotension before harm occurs from prolonged hypoperfusion?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=598",
+      "Survival to discharge: 70% (delayed) vs 62% (immediate), P=0.04",
+      "Prehospital crystalloid: 92 mL (delayed) vs 870 mL (immediate)",
+      "Arrival PT: 11.4 sec (delayed) vs 14.1 sec (immediate)"
+    ],
+    "takeaway": "In hypotensive penetrating torso trauma with rapid access to haemorrhage control, delaying preoperative crystalloid improves survival—a foundational principle for modern permissive hypotension strategies."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** In the early 1990s, standard trauma algorithms prioritised rapid restoration of 'normal' blood pressure with large-volume isotonic crystalloid before haemorrhage control in hypotensive trauma.\n\n**Gap.** Experimental and physiological work raised concern that raising arterial pressure before surgical control could exacerbate ongoing haemorrhage, dislodge early thrombus, and dilute coagulation factors, while prehospital infusion could prolong scene time.\n\n**Hypothesis.** In hypotensive patients with penetrating torso injury, delaying preoperative intravenous fluid resuscitation until operative intervention improves survival compared with immediate prehospital and emergency-centre fluid resuscitation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Prospective, controlled, single-system prehospital-to-trauma-centre trial; alternate-day (even/odd day of month) assignment (quasi-randomised); unblinded.\n\n**Setting:** City of Houston EMS system and Ben Taub General Hospital (Baylor College of Medicine) trauma care pathway (prehospital, emergency centre, operating theatre).\n\n**Inclusion**\n- Penetrating injury to the torso (chest/abdomen/neck or groin exploration as operative indications)\n- Prehospital systolic blood pressure <90 mm Hg (including 'no measurable blood pressure') at initial on-scene assessment\n- Age ≥16 years\n\n**Exclusion**\n- Revised Trauma Score (RTS) of 0 at the scene\n- Fatal gunshot wound to the head\n- Minor injuries not requiring operative intervention (excluded from analytic cohort)\n\n**Intervention:** Immediate-resuscitation group: standard paramedical protocol plus rapid infusion of isotonic crystalloid (Ringer’s acetate) in the prehospital setting and continued crystalloid infusion in the emergency centre for systolic blood pressure >100 mm Hg (plus packed red cells when necessary per standard criteria). Intraoperative management (both groups): once in theatre and under general anaesthesia, intravenous crystalloid and packed red cells were given as needed to maintain systolic arterial pressure ~100 mm Hg, haematocrit ≥25%, and urine output ≥50 mL/hour; hetastarch occasionally used as additional intravascular volume expander.\n\n**Comparison:** Delayed-resuscitation group: identical clinical pathway except no intravenous fluid bolus/resuscitation before operative intervention. Intravenous access was established prehospital; catheters were capped and flushed with 1–2 mL of 1% heparin in normal saline; any additional emergency-centre catheters were kept patent with Ringer’s acetate at 10 mL/hour (line patency rather than resuscitation). Intraoperative resuscitation targets were the same as the intervention group after arrival in theatre.\n\n**Blinding:** None (prehospital and in-hospital staff were necessarily aware of fluid strategy; primary outcome was objective).\n\n**Sample size & power:** A priori sample size planned at ~600 patients to detect a 10–15 percentage-point improvement in survival (assuming 35% mortality with standard preoperative fluid resuscitation), with two-sided α=0.05 and β=0.20 (80% power); one interim analysis used a stringent Haybittle–Peto boundary.\n\n**Primary outcome:** Survival to hospital discharge\n\n**Secondary outcomes**\n- Postoperative complications in operative survivors\n\n**Follow-up:** In-hospital to discharge"
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Delayed resuscitation improved survival to discharge: 70% vs 62% (P=0.04).\n- The intervention created large, clinically meaningful separation in preoperative crystalloid exposure (prehospital 870 vs 92 mL; trauma centre 1608 vs 283 mL; both P<0.001).\n- Immediate fluids increased systolic BP at arrival (79 vs 72 mm Hg; P=0.02) but were associated with markedly prolonged prothrombin time (14.1 vs 11.4 sec; P<0.001), supporting a plausible harm pathway."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Postoperative complication rate (operative survivors): 30% (immediate) vs 23% (delayed), P=0.08\n- Adult respiratory distress syndrome (operative survivors): 4% (immediate) vs 1% (delayed), P=0.11"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Assignment by even/odd day of month (alternate-day) was pragmatic but not truly random; allocation concealment was not possible, raising risk of selection and performance bias.\n- **Blinding / performance bias:** Unblinded delivery; prehospital and in-hospital staff were necessarily aware of fluid strategy.\n- **Attrition / ITT vs per-protocol:** 1069 consecutive hypotensive penetrating torso trauma patients were screened; 172 with RTS=0 and 299 with minor injuries not requiring operation were excluded from outcome analysis, leaving 598 analysed (309 immediate; 289 delayed). Exclusions after initial screening can introduce bias if exclusions differ by group. Analyses reported as intention-to-treat by assigned group.\n- **Protocol adherence / crossover:** Strong separation in the primary exposure (prehospital Ringer’s acetate 870 ± 667 mL vs 92 ± 309 mL; trauma-centre Ringer’s acetate 1608 ± 1201 vs 283 ± 722 mL). The delayed group still received non-trivial prehospital/trauma-centre fluid on average (92 mL and 283 mL respectively), implying some protocol leakage; the magnitude, indications, and timing of these deviations are not fully granular.\n- **Baseline balance:** Groups were broadly comparable (age 31 ± 11 vs 31 ± 10 years; male 88% vs 91%; SBP at scene 58 ± 35 vs 59 ± 34 mm Hg; Injury Severity Score 26 ± 14 in both; gunshot wounds 65% vs 67%).\n\n**Verdict:** Moderate. The exposure separation and objective primary outcome support credibility, but alternate-day (non-concealed) assignment, lack of blinding, and analytic exclusions after screening increase susceptibility to bias and confounding."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Predominantly young, male, urban penetrating trauma with short prehospital intervals (response ~8 minutes; transport ~12 minutes); applicability strongest to similar systems and injury patterns.\n- **Applicability / setting:** Findings may not translate to rural/prolonged transport settings where longer 'no fluid' intervals could be harmful, particularly if delays to haemorrhage control are substantial. The trial informs penetrating torso haemorrhage without emphasis on traumatic brain injury (TBI); permissive hypotension is typically inappropriate when cerebral perfusion is threatened. Conducted before modern damage-control resuscitation norms (early balanced blood products, tranexamic acid, widespread point-of-care coagulation testing, and prehospital blood components), limiting direct extrapolation to contemporary haemostatic strategies.\n\n**Verdict:** Moderate. Highly applicable to short-transport penetrating torso haemorrhage in systems similar to the study setting, but generalisability is limited for blunt trauma, TBI, prolonged prehospital times, and contemporary blood-component resuscitation pathways."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Clinically meaningful primary endpoint\n- Large cohort for a prehospital trauma trial\n- Pragmatic implementation across an entire EMS/trauma pathway\n- Strong protocol separation in preoperative fluid exposure\n- Physiologically coherent laboratory differences supportive of mechanism\n\n**Limitations**\n- Quasi-random (alternate-day) allocation without concealment\n- Unblinded delivery\n- Analytic exclusions after screening\n- Potential confounding by operational factors (e.g., scene time)\n- Single-city/single-centre context\n- Fluid strategy tested was 'near-zero' versus targeting SBP >100 mm Hg (not a modern 'controlled resuscitation' target)"
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Delayed preoperative fluid resuscitation improved survival to hospital discharge compared with immediate fluid resuscitation in hypotensive patients with penetrating torso injuries."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Design critique:** Alternate-day assignment without concealment and unblinded delivery create risk of systematic differences between groups (including operational behaviours); the modest absolute survival difference (8 percentage points) could be vulnerable to residual confounding even with similar baseline severity.\n- **Operational confounding:** The delayed group had a shorter scene interval (7 ± 6 vs 9 ± 8 minutes), so part of the observed benefit could plausibly relate to faster transport/earlier haemorrhage control rather than the fluid exposure alone.\n- **Mixed replication in subsequent trials:** Subsequent controlled/hypotensive resuscitation trials in haemorrhagic shock did not consistently reproduce a mortality benefit and often focused on different targets/settings (e.g., ED SBP 70 vs 100).\n- **Synthesis of evidence:** Meta-analysis of hypotensive resuscitation strategies suggests potential reductions in mortality and transfusion requirements, but heterogeneity of targets, injury patterns, and resuscitation era limits certainty and generalisability.\n- **Guideline incorporation with caveats:** Contemporary major-haemorrhage trauma guidelines/protocols broadly support avoiding excessive crystalloid and using permissive hypotension until haemorrhage control in patients without suspected TBI, embedding Bickell’s core principle while shifting focus towards balanced blood-component and haemostatic resuscitation."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- What is the optimal blood pressure target for permissive hypotension in penetrating trauma?\n- How does delayed crystalloid resuscitation compare to early balanced blood product resuscitation in modern trauma systems?\n- What is the safe duration of permissive hypotension before harm occurs from prolonged hypoperfusion?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

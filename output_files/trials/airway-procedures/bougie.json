@@ -1,0 +1,614 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "bougie",
+  "acronym": "BOUGIE",
+  "title": "Bougie vs Stylet for First-Attempt Intubation in Critically Ill Adults",
+  "year": 2021,
+  "citation": {
+    "text": "Driver BE, Semler MW, Self WH, et al. Effect of use of a bougie vs endotracheal tube with stylet on successful intubation on the first attempt among critically ill patients undergoing tracheal intubation: a randomized clinical trial. JAMA. 2021;326(24):2488-2497.",
+    "journal": "JAMA",
+    "first_author": "Brian E. Driver, M.D.",
+    "doi": "10.1001/jama.2021.22002",
+    "registration": "",
+    "funding": "United States National Heart, Lung, and Blood Institute (NHLBI)."
+  },
+  "taxonomy": {
+    "area": "Airway & Procedures",
+    "system": "Pulmonology",
+    "subtopic": "Airway Emergencies",
+    "tags": [
+      "bougie",
+      "stylet",
+      "tracheal intubation",
+      "first-pass success",
+      "airway management",
+      "critical care"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Airway & Procedures",
+        "General"
+      ],
+      "condensed": [
+        "Airway"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "bougie",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Airway/BOUGIE"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, pragmatic, parallel-group, unblinded, superiority",
+    "features": [
+      "multicentre",
+      "pragmatic"
+    ],
+    "n": 1102,
+    "evidence_level": "High-quality RCT",
+    "setting": "7 EDs and 8 ICUs in the US.",
+    "follow_up": "Primary outcome assessed during the intubation procedure; clinical outcomes reported through day 28 (censored at hospital discharge) and to hospital discharge for in-hospital outcomes."
+  },
+  "pico": {
+    "population": "Adults (≥18 years) undergoing emergency tracheal intubation in the ED or ICU with a planned direct or non-hyperangulated video laryngoscope",
+    "intervention": "Bougie-first strategy for the first attempt",
+    "comparison": "Stylet-first strategy for the first attempt",
+    "outcome": "Successful tracheal intubation on the first attempt"
+  },
+  "pico_question": "In critically ill adults undergoing tracheal intubation (Population), does the routine use of a bougie (Intervention) compared to an endotracheal tube with a stylet (Comparison) increase the rate of successful intubation on the first attempt (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Bougie first",
+      "detail": "Bougie-first strategy for the first attempt",
+      "n": 556
+    },
+    {
+      "id": "b",
+      "label": "Stylet first",
+      "detail": "Stylet-first strategy for the first attempt",
+      "n": 546
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In a broad ED/ICU population, a bougie-first strategy did not improve first-attempt intubation success compared with a styleted tube (80.4% vs 83.0%).",
+    "bottom_line": "Routine bougie-first is not supported for all-comers in ED/ICU emergency intubation. It does not improve first-pass success and may modestly prolong time to intubation.",
+    "applies_to": "Adults undergoing emergency intubation in ED/ICU with a non-hyperangulated laryngoscope, where operators are competent with both techniques.",
+    "does_not_mean": [
+      "Bougies are ineffective or should be abandoned. They remain a valuable rescue device and may be preferred in specific anatomical scenarios."
+    ],
+    "caveats": [
+      "Consider the modestly longer apnoea time (+12 seconds) and potential for increased hypoxaemia in patients with severe respiratory failure.",
+      "The exploratory mortality signal is hypothesis-generating and should not drive a change in practice without further evidence."
+    ],
+    "takeaway": "Routine bougie-first does not improve first-pass success in a broad ED/ICU population and may prolong apnoea time; reserve it as a selective or rescue strategy.",
+    "authors_conclusion": "Among critically ill adults undergoing tracheal intubation, use of a bougie did not result in a significantly higher incidence of successful intubation on the first attempt compared with use of an endotracheal tube with stylet."
+  },
+  "outcomes": [
+    {
+      "name": "Successful intubation on first attempt",
+      "role": "primary",
+      "a": {
+        "events": 447,
+        "total": 556,
+        "text": "447/556 (80.4%)",
+        "pct": 80.4
+      },
+      "b": {
+        "events": 453,
+        "total": 546,
+        "text": "453/546 (83.0%)",
+        "pct": 83.0
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -2.6,
+        "ci": [
+          -7.3,
+          2.2
+        ],
+        "p": "0.27",
+        "text": "Risk difference -2.6 percentage points -7.3 to 2.2"
+      },
+      "note": "Pragmatic, unadjusted primary analysis.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.969,
+        "ci": [
+          0.916,
+          1.025
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Primary outcome (adjusted analysis)",
+      "role": "primary",
+      "a": {
+        "text": "Not reported"
+      },
+      "b": {
+        "text": "Not reported"
+      },
+      "effect": {
+        "measure": "Adjusted OR",
+        "value": 0.88,
+        "ci": [
+          0.64,
+          1.22
+        ],
+        "p": "Not reported",
+        "text": "Adjusted OR 0.88 0.64 to 1.22"
+      },
+      "note": "Prespecified regression adjustment (supportive).",
+      "adjusted": true,
+      "plot": null
+    },
+    {
+      "name": "Sensitivity analysis: first attempt defined by single laryngoscope insertion",
+      "role": "secondary",
+      "a": {
+        "events": 487,
+        "total": 556,
+        "text": "487/556 (87.6%)",
+        "pct": 87.6
+      },
+      "b": {
+        "events": 484,
+        "total": 546,
+        "text": "484/546 (88.6%)",
+        "pct": 88.6
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -1.1,
+        "ci": [
+          -5.1,
+          2.9
+        ],
+        "p": "Not reported",
+        "text": "Risk difference -1.1 percentage points -5.1 to 2.9"
+      },
+      "note": "Addresses 'attempt definition' critique.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.988,
+        "ci": [
+          0.946,
+          1.032
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Severe hypoxaemia (SpO2<80%)",
+      "role": "secondary",
+      "a": {
+        "events": 58,
+        "total": 528,
+        "text": "58/528 (11.0%)",
+        "pct": 11.0
+      },
+      "b": {
+        "events": 46,
+        "total": 522,
+        "text": "46/522 (8.8%)",
+        "pct": 8.8
+      },
+      "effect": {
+        "measure": "RD",
+        "value": 2.2,
+        "ci": [
+          -1.6,
+          6.0
+        ],
+        "p": "Not reported",
+        "text": "Risk difference 2.2 percentage points -1.6 to 6.0"
+      },
+      "note": "Key secondary safety outcome (exploratory inference; no multiplicity adjustment).",
+      "plot": {
+        "measure": "RR",
+        "value": 1.247,
+        "ci": [
+          0.863,
+          1.8
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time from induction to intubation (seconds; median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "124 (81 to 187)"
+      },
+      "b": {
+        "text": "112 (74 to 177)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 12.0,
+        "ci": [
+          4.0,
+          20.0
+        ],
+        "p": "Not reported",
+        "text": "Difference in medians 12 seconds 4 to 20"
+      },
+      "note": "Key secondary process outcome.",
+      "plot": null
+    },
+    {
+      "name": "Cardiovascular collapse (exploratory)",
+      "role": "secondary",
+      "a": {
+        "events": 68,
+        "total": 556,
+        "text": "68/556 (12.2%)",
+        "pct": 12.2
+      },
+      "b": {
+        "events": 91,
+        "total": 546,
+        "text": "91/546 (16.7%)",
+        "pct": 16.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -4.4,
+        "ci": [
+          -8.8,
+          -0.1
+        ],
+        "p": "Not reported",
+        "text": "Risk difference -4.4 percentage points -8.8 to -0.1"
+      },
+      "note": "Composite definition per trial protocol; interpret as hypothesis-generating.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.734,
+        "ci": [
+          0.548,
+          0.982
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Cardiac arrest after induction (exploratory harm)",
+      "role": "secondary",
+      "a": {
+        "events": 9,
+        "total": 556,
+        "text": "9/556 (1.6%)",
+        "pct": 1.6
+      },
+      "b": {
+        "events": 14,
+        "total": 546,
+        "text": "14/546 (2.6%)",
+        "pct": 2.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Event counts only reported in main tables.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.631,
+        "ci": [
+          0.276,
+          1.446
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Oesophageal intubation (procedural harm)",
+      "role": "secondary",
+      "a": {
+        "events": 4,
+        "total": 544,
+        "text": "4/544 (0.7%)",
+        "pct": 0.7
+      },
+      "b": {
+        "events": 5,
+        "total": 540,
+        "text": "5/540 (0.9%)",
+        "pct": 0.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Very low event rates; trial not powered for rare harms.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.794,
+        "ci": [
+          0.214,
+          2.941
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Airway injury (procedural harm)",
+      "role": "secondary",
+      "a": {
+        "events": 4,
+        "total": 544,
+        "text": "4/544 (0.7%)",
+        "pct": 0.7
+      },
+      "b": {
+        "events": 3,
+        "total": 540,
+        "text": "3/540 (0.6%)",
+        "pct": 0.6
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Includes injury to airway structures noted during procedure.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.324,
+        "ci": [
+          0.298,
+          5.886
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Composite airway complications (procedural harm)",
+      "role": "safety",
+      "a": {
+        "events": 10,
+        "total": 544,
+        "text": "10/544 (1.8%)",
+        "pct": 1.8
+      },
+      "b": {
+        "events": 10,
+        "total": 540,
+        "text": "10/540 (1.8%)",
+        "pct": 1.9
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "Not reported",
+        "text": ""
+      },
+      "note": "Composite of aspiration, oesophageal intubation, airway injury.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.993,
+        "ci": [
+          0.417,
+          2.366
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Ventilator-free days to day 28 (median [IQR])",
+      "role": "secondary",
+      "a": {
+        "text": "0 (0 to 25)"
+      },
+      "b": {
+        "text": "0 (0 to 23)"
+      },
+      "effect": {
+        "measure": "MD",
+        "value": 0.0,
+        "ci": [
+          -1.0,
+          1.0
+        ],
+        "p": "Not reported",
+        "text": "Difference in medians 0 days -1 to 1"
+      },
+      "note": "Exploratory clinical outcome; interpret cautiously.",
+      "plot": null
+    },
+    {
+      "name": "Death prior to day 28 (censored at hospital discharge)",
+      "role": "secondary",
+      "a": {
+        "events": 152,
+        "total": 556,
+        "text": "152/556 (27.3%)",
+        "pct": 27.3
+      },
+      "b": {
+        "events": 184,
+        "total": 546,
+        "text": "184/546 (33.7%)",
+        "pct": 33.7
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -6.4,
+        "ci": [
+          -12.0,
+          -0.8
+        ],
+        "p": "Not reported",
+        "text": "Risk difference -6.4 percentage points -12.0 to -0.8"
+      },
+      "note": "Exploratory; not adjusted for multiplicity.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.811,
+        "ci": [
+          0.678,
+          0.971
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "In-hospital mortality",
+      "role": "secondary",
+      "a": {
+        "events": 141,
+        "total": 556,
+        "text": "141/556 (25.4%)",
+        "pct": 25.4
+      },
+      "b": {
+        "events": 163,
+        "total": 546,
+        "text": "163/546 (29.9%)",
+        "pct": 29.9
+      },
+      "effect": {
+        "measure": "RD",
+        "value": -4.5,
+        "ci": [
+          -9.8,
+          0.8
+        ],
+        "p": "Not reported",
+        "text": "Risk difference -4.5 percentage points -9.8 to 0.8"
+      },
+      "note": "Exploratory.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.849,
+        "ci": [
+          0.701,
+          1.029
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "A well-conducted pragmatic RCT with robust internal validity that convincingly demonstrates no benefit of a routine bougie-first strategy on first-pass success in a broad critical care population, though unblinding and exploratory outcome analyses warrant cautious interpretation.",
+    "internal_validity": "Overall, internal validity appears strong to moderate: randomisation and group balance were robust with excellent protocol separation, but pragmatic unblinding and potential variability in attempt/complication ascertainment introduce residual risk of measurement and performance bias.",
+    "external_validity": "Generalisability is moderate: applicable to many contemporary ED/ICU airway contexts with equipoise and non-hyperangulated laryngoscopy, but less applicable to crash intubations, hyperangulated video laryngoscopy workflows, or settings with markedly different operator experience and baseline success rates.",
+    "strengths": [
+      "Multicentre pragmatic design across ED and ICU.",
+      "Large sample size with high protocol adherence.",
+      "Clinically meaningful primary endpoint.",
+      "Prespecified analysis plan.",
+      "Sensitivity analysis addressing attempt definition."
+    ],
+    "limitations": [
+      "Unblinded operators and partial reliance on operator-report for procedural outcomes.",
+      "Exclusion of hyperangulated blades and crash intubations limits applicability.",
+      "Not powered for rare harms or for clinical outcomes such as mortality.",
+      "Secondary/exploratory outcomes not adjusted for multiplicity."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Is there a subgroup of patients (e.g., those with specific anatomical features) who benefit from a bougie-first strategy?",
+      "What is the mechanism for the exploratory signal of lower cardiovascular collapse and mortality with bougie use?",
+      "How do these results apply to settings with lower baseline first-pass success rates or different operator training?"
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=1102",
+      "First-pass success: 80.4% bougie vs 83.0% stylet (P=0.27)",
+      "Induction-to-intubation time: +12 seconds with bougie"
+    ],
+    "takeaway": "Routine bougie-first does not improve first-pass success in a broad ED/ICU population and may prolong apnoea time; reserve it as a selective or rescue strategy."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Emergency tracheal intubation in critically ill adults is high risk. First-pass success is targeted because repeated attempts are associated with escalating complications. Bougie-assisted intubation is widely used as a rescue adjunct and was increasingly adopted as a default first-pass strategy after a prior single-centre ED trial suggested improved first-pass success.\n\n**Gap.** It was unknown if a bougie-first strategy would improve first-pass success in a broad, multicentre critical care population (ED and ICU).\n\n**Hypothesis.** Initial use of a bougie (vs a styleted endotracheal tube) would increase successful tracheal intubation on the first attempt."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Multicentre, pragmatic, parallel-group, unblinded RCT; 1:1 allocation; stratified by site and location (ED vs ICU).\n\n**Setting:** 7 EDs and 8 ICUs in the US.\n\n**Inclusion**\n- Adults (≥18 years) undergoing tracheal intubation in participating EDs/ICUs.\n- Operator planned to use direct laryngoscopy or a non-hyperangulated video laryngoscope blade.\n- Operator clinically willing to use either strategy for the first attempt.\n\n**Exclusion**\n- Prisoner status.\n- Known pregnancy.\n- Prior enrolment.\n- Intubation already attempted.\n- Planned hyperangulated blade.\n- Clinician judged that trial procedures would cause unacceptable delay (e.g., immediate 'crash' intubation).\n- Clinician judged that only one device strategy was appropriate.\n\n**Intervention:** Bougie-first strategy for the first attempt: bougie inserted under laryngoscopy, then endotracheal tube advanced over bougie into the trachea. Subsequent attempts and rescue devices were at clinician discretion.\n\n**Comparison:** Stylet-first strategy for the first attempt: endotracheal tube preloaded with a stylet and advanced directly under laryngoscopy. Subsequent attempts and rescue devices were at clinician discretion (including crossover to bougie if desired).\n\n**Blinding:** Unblinded. Outcomes were defined a priori and assessed by observer report when available and operator report when not available.\n\n**Sample size & power:** Sample size of 1100 planned to detect a 6% absolute increase in first-attempt success (from 82% to 88%) with 90% power at a two-sided 5% alpha, allowing ~3% missing outcome data.\n\n**Primary outcome:** Successful tracheal intubation on the first attempt.\n\n**Secondary outcomes**\n- Severe hypoxaemia (SpO2<80%)\n- Time from induction to intubation\n- Cardiovascular collapse\n- Ventilator-free days to day 28\n- Death prior to day 28\n- In-hospital mortality\n\n**Follow-up:** Primary outcome assessed during the intubation procedure; clinical outcomes reported through day 28 (censored at hospital discharge) and to hospital discharge for in-hospital outcomes."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Bougie-first did not increase first-attempt success (80.4% vs 83.0%; P=0.27).\n- Induction-to-intubation time was longer with bougie (median 124 vs 112 seconds).\n- Exploratory outcomes showed lower cardiovascular collapse and lower day-28 mortality with bougie, but these were hypothesis-generating."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Severe hypoxaemia (SpO2<80%): 11.0% bougie vs 8.8% stylet (risk difference 2.2 percentage points; 95% CI -1.6 to 6.0).\n- Cardiovascular collapse: 12.2% bougie vs 16.7% stylet (risk difference -4.4 percentage points; 95% CI -8.8 to -0.1).\n- Cardiac arrest after induction: 1.6% bougie vs 2.6% stylet.\n- Oesophageal intubation: 0.7% bougie vs 0.9% stylet.\n- Airway injury: 0.7% bougie vs 0.6% stylet.\n- Composite airway complications: 1.8% bougie vs 1.8% stylet."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** 1:1 allocation by sequential, opaque envelopes; stratified by site and clinical location (ED vs ICU); variable block sizes; randomisation occurred after laryngoscope selection.\n- **Blinding / performance bias:** Unblinded operators; 'number of attempts' and procedural complications may be susceptible to reporting bias; outcomes were protocol-defined, and a sensitivity analysis addressed an alternative 'attempt' definition.\n- **Attrition / ITT vs per-protocol:** 1106 randomised; 4 excluded post-randomisation after discovery of prisoner status; 1102 included in the primary analysis; primary outcome available for all analysed participants.\n- **Protocol adherence / crossover:** High separation of assigned strategy: bougie used on first attempt in 98.4% of bougie group vs 2.3% in stylet group.\n- **Baseline balance:** Groups were well balanced (median age 58 years in both; women 41.4% vs 41.2%; ED location 62.9% vs 61.4%; medical ICU 30.4% vs 31.3%).\n\n**Verdict:** Overall, internal validity appears strong to moderate: randomisation and group balance were robust with excellent protocol separation, but pragmatic unblinding and potential variability in attempt/complication ascertainment introduce residual risk of measurement and performance bias."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical adult ED/ICU emergency intubations in a US multicentre network; high proportion of video laryngoscopy use reflects contemporary practice in well-resourced centres.\n- **Applicability / setting:** Findings likely generalise best to ED/ICU services using direct or non-hyperangulated video laryngoscopy where operators have baseline competence with both bougie and stylet strategies. External validity may be reduced where staffing, training, and laryngoscopy equipment differ materially, or in crash intubations and hyperangulated video laryngoscopy workflows.\n\n**Verdict:** Generalisability is moderate: applicable to many contemporary ED/ICU airway contexts with equipoise and non-hyperangulated laryngoscopy, but less applicable to crash intubations, hyperangulated video laryngoscopy workflows, or settings with markedly different operator experience and baseline success rates."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Multicentre pragmatic design across ED and ICU.\n- Large sample size with high protocol adherence.\n- Clinically meaningful primary endpoint.\n- Prespecified analysis plan.\n- Sensitivity analysis addressing attempt definition.\n\n**Limitations**\n- Unblinded operators and partial reliance on operator-report for procedural outcomes.\n- Exclusion of hyperangulated blades and crash intubations limits applicability.\n- Not powered for rare harms or for clinical outcomes such as mortality.\n- Secondary/exploratory outcomes not adjusted for multiplicity."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Among critically ill adults undergoing tracheal intubation, use of a bougie did not result in a significantly higher incidence of successful intubation on the first attempt compared with use of an endotracheal tube with stylet."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Discordance with prior RCT evidence:** An earlier single-centre ED RCT in 'difficult airway' emergency intubations reported improved first-pass success with bougie vs stylet, whereas BOUGIE did not. Plausible drivers include different case mix, baseline success rates, and operator workflow.\n- **Attempt definition and procedural mechanics:** Bougie-assisted intubation is a two-step manoeuvre, raising concern that 'first attempt' definitions could differentially penalise bougie workflows. The trial's sensitivity analysis using 'single laryngoscope insertion' showed similarly null results, mitigating but not eliminating this critique.\n- **Later meta-analytic synthesis:** A subsequent meta-analysis reported higher first-attempt success with bougie use overall (RR 1.11; 95% CI 1.01 to 1.22), but with heterogeneity across settings. BOUGIE materially influences the pooled estimate and emphasises that benefit is not uniform.\n- **Heterogeneity of treatment effect:** A post hoc machine-learning reanalysis of BOUGIE suggested clinically meaningful heterogeneity, underscoring the need for better phenotyping of 'anatomically' vs 'physiologically' difficult intubation.\n- **Where guidelines land:** ICU intubation guidance historically positions bougie as an adjunct/rescue tool. BOUGIE supports a more selective, context-dependent approach rather than a universal mandate."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Is there a subgroup of patients (e.g., those with specific anatomical features) who benefit from a bougie-first strategy?\n- What is the mechanism for the exploratory signal of lower cardiovascular collapse and mortality with bougie use?\n- How do these results apply to settings with lower baseline first-pass success rates or different operator training?"
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "citation.doi",
+        "condensed": "10.1001/jama.2021.22002",
+        "esbicm": "10.1001/jama.2018.6496"
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

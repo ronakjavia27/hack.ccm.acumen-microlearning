@@ -1,0 +1,406 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "coact",
+  "acronym": "COACT",
+  "title": "Coronary Angiography after Cardiac Arrest without ST-Segment Elevation",
+  "year": 2019,
+  "citation": {
+    "text": "Lemkes JS, Janssens GN, van der Hoeven NW, et al. Coronary angiography after cardiac arrest without ST-segment elevation. N Engl J Med. 2019;380:1397-1407.",
+    "journal": "N Engl J Med",
+    "first_author": "",
+    "doi": "10.1056/nejmoa1816897",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "General ICU",
+    "system": "Multisystem",
+    "subtopic": "Critical Illness Recovery",
+    "tags": [
+      "coronary angiography",
+      "cardiac arrest",
+      "post-resuscitation care",
+      "shockable rhythm",
+      "no ST elevation",
+      "immediate vs delayed angiography"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/COACT"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, open-label, parallel-group, strategy trial",
+    "features": [
+      "multicentre",
+      "open-label"
+    ],
+    "n": 552,
+    "evidence_level": "High-quality RCT",
+    "setting": "ICU-based post-resuscitation care with catheterisation laboratory access; patients managed with targeted temperature management.",
+    "follow_up": "90 days."
+  },
+  "pico": {
+    "population": "Adult comatose survivors of out-of-hospital cardiac arrest with initial shockable rhythm (VF/VT), sustained ROSC, no ST-segment elevation on post-ROSC ECG, and hemodynamically stable.",
+    "intervention": "Immediate coronary angiography strategy (as soon as possible, within 2 hours of randomization) with PCI if indicated.",
+    "comparison": "Delayed coronary angiography strategy (after neurological recovery, typically after ICU discharge; urgent angiography allowed for clinical deterioration).",
+    "outcome": "90-day survival (primary); 90-day survival with good neurological outcome (CPC 1-2); safety outcomes."
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Immediate angiography",
+      "detail": "Immediate coronary angiography strategy (as soon as possible, within 2 hours of randomization) with PCI if indicated.",
+      "n": 273
+    },
+    {
+      "id": "b",
+      "label": "Delayed angiography",
+      "detail": "Delayed coronary angiography strategy (after neurological recovery, typically after ICU discharge; urgent angiography allowed for clinical deterioration).",
+      "n": 265
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In comatose OHCA survivors with shockable rhythm and no ST elevation, immediate coronary angiography did not improve 90-day survival compared with delayed angiography.",
+    "bottom_line": "Does not change practice for stable patients; supports a delayed/selective angiography strategy rather than routine immediate cath lab activation.",
+    "applies_to": "Haemodynamically stable, comatose OHCA survivors with initial shockable rhythm and no ST elevation on post-ROSC ECG.",
+    "does_not_mean": [
+      "That coronary angiography is unnecessary; urgent angiography is still indicated for STEMI, shock, recurrent arrhythmias, or ischaemia."
+    ],
+    "caveats": [
+      "Immediate angiography may delay time to target temperature, so pathway decisions should balance post-arrest care priorities.",
+      "Low prevalence of acute thrombotic occlusion in this population suggests limited benefit from routine immediate PCI.",
+      "Subgroup interactions (age, known CAD) are hypothesis-generating and should not drive clinical decisions without prospective validation."
+    ],
+    "takeaway": "In stable comatose OHCA survivors with shockable rhythm and no ST elevation, immediate coronary angiography does not improve survival and may delay temperature management; a selective angiography approach is appropriate.",
+    "authors_conclusion": "Routine immediate coronary angiography is not supported for haemodynamically stable, comatose OHCA survivors with an initial shockable rhythm and no ST-segment elevation. Selective/triggered urgent angiography remains essential for patients with STEMI, cardiogenic shock, recurrent malignant arrhythmias, or recurrent ischaemia."
+  },
+  "outcomes": [
+    {
+      "name": "Survival at 90 days",
+      "role": "primary",
+      "a": {
+        "events": 176,
+        "total": 273,
+        "text": "176/273 (64.5%)",
+        "pct": 64.5
+      },
+      "b": {
+        "events": 178,
+        "total": 265,
+        "text": "178/265 (67.2%)",
+        "pct": 67.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.89,
+        "ci": [
+          0.62,
+          1.27
+        ],
+        "p": "0.51",
+        "text": "OR 0.89 0.62 to 1.27"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.96,
+        "ci": [
+          0.85,
+          1.084
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Survival at 90 days with good neurological outcome (CPC 1-2)",
+      "role": "secondary",
+      "a": {
+        "events": 171,
+        "total": 272,
+        "text": "171/272 (62.9%)",
+        "pct": 62.9
+      },
+      "b": {
+        "events": 170,
+        "total": 264,
+        "text": "170/264 (64.4%)",
+        "pct": 64.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.94,
+        "ci": [
+          0.66,
+          1.31
+        ],
+        "p": "0.71",
+        "text": "OR 0.94 0.66 to 1.31"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.976,
+        "ci": [
+          0.859,
+          1.11
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Major bleeding",
+      "role": "safety",
+      "a": {
+        "events": 7,
+        "total": 272,
+        "text": "7/272 (2.6%)",
+        "pct": 2.6
+      },
+      "b": {
+        "events": 10,
+        "total": 264,
+        "text": "10/264 (4.0%)",
+        "pct": 3.8
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.63,
+        "ci": [
+          0.22,
+          1.8
+        ],
+        "p": "0.38",
+        "text": "OR 0.63 0.22 to 1.80"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.679,
+        "ci": [
+          0.263,
+          1.758
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Need for renal replacement therapy",
+      "role": "secondary",
+      "a": {
+        "events": 8,
+        "total": 272,
+        "text": "8/272 (2.9%)",
+        "pct": 2.9
+      },
+      "b": {
+        "events": 11,
+        "total": 264,
+        "text": "11/264 (4.2%)",
+        "pct": 4.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.68,
+        "ci": [
+          0.27,
+          1.72
+        ],
+        "p": "0.41",
+        "text": "OR 0.68 0.27 to 1.72"
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 0.706,
+        "ci": [
+          0.288,
+          1.727
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to target temperature (hours)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 5.4 (IQR 4.0-6.7)"
+      },
+      "b": {
+        "text": "Median 4.7 (IQR 3.6-5.8)"
+      },
+      "effect": {
+        "measure": "Ratio of geometric means",
+        "value": 1.19,
+        "ci": [
+          1.04,
+          1.36
+        ],
+        "p": "0.01",
+        "text": "Ratio of geometric means 1.19 1.04 to 1.36"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Peak troponin level",
+      "role": "secondary",
+      "a": {
+        "text": "Median 1.2 (IQR 0.3-3.1)"
+      },
+      "b": {
+        "text": "Median 1.3 (IQR 0.4-3.4)"
+      },
+      "effect": {
+        "measure": "Ratio of geometric means",
+        "value": 0.76,
+        "ci": [
+          0.63,
+          0.92
+        ],
+        "p": "0.005",
+        "text": "Ratio of geometric means 0.76 0.63 to 0.92"
+      },
+      "note": "",
+      "plot": null
+    },
+    {
+      "name": "Duration of mechanical ventilation (days)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 4.0 (IQR 3.0-7.0)"
+      },
+      "b": {
+        "text": "Median 4.0 (IQR 3.0-6.0)"
+      },
+      "effect": {
+        "measure": "Ratio of geometric means",
+        "value": 0.96,
+        "ci": [
+          0.8,
+          1.14
+        ],
+        "p": "0.62",
+        "text": "Ratio of geometric means 0.96 0.80 to 1.14"
+      },
+      "note": "",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "COACT is a well-conducted, pragmatic RCT that convincingly demonstrates no survival benefit from routine immediate coronary angiography in stable, shockable-rhythm OHCA survivors without ST elevation, with moderate internal validity and moderate external validity; the low prevalence of acute thrombotic occlusion and modest delay in temperature management support a selective angiography approach.",
+    "internal_validity": "Moderate-to-strong internal validity given central randomisation, balanced baseline characteristics, and strong strategy separation; main limitations are open-label delivery and deferred-consent exclusions, with subgroup signals hypothesis-generating.",
+    "external_validity": "Moderate generalisability for stable, shockable-rhythm OHCA survivors without ST elevation in systems with catheterisation access and robust post-arrest ICU care, but limited for unstable patients, non-shockable arrests, and settings where immediate cath lab transfer competes with essential ICU therapies.",
+    "strengths": [
+      "Large, pragmatic, investigator-initiated multicentre randomised trial addressing a high-impact systems-of-care question.",
+      "Objective primary outcome (90-day survival) with near-complete ascertainment.",
+      "High adherence in the immediate group and clear separation in timing to angiography (median 0.8 vs 119.9 hours).",
+      "Contemporary co-interventions standardised across arms (high uptake of targeted temperature management)."
+    ],
+    "limitations": [
+      "Open-label strategy with potential for unblinded co-interventions and functional outcome assessment bias.",
+      "Deferred consent led to post-randomisation exclusions (14 patients), which can introduce bias if not balanced (here, exclusions were evenly distributed).",
+      "Delayed strategy included urgent angiography in a substantive minority (14%), and many delayed-group patients never underwent angiography (64.9% received angiography), reflecting strategy reality but complicating mechanistic inference.",
+      "Excluded key higher-risk phenotypes (STEMI, shock), limiting inference to haemodynamically stable arrests and potentially under-representing patients most likely to have an acute culprit.",
+      "Acute thrombotic occlusion rates were low, potentially limiting the theoretical benefit of routine immediate revascularisation in the enrolled population."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Optimal risk stratification to identify the minority with actionable acute coronary pathology (clinical, ECG, biomarkers, imaging, intracoronary imaging).",
+      "Prospective validation of subgroup interactions (age, known CAD) to determine if certain subgroups benefit from immediate angiography.",
+      "Role of intracoronary imaging to detect plaque disruption not visible on angiography."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=552 (538 analysed)",
+      "90-day survival: 64.5% vs 67.2% (OR 0.89, 95% CI 0.62-1.27)",
+      "Acute thrombotic occlusion: 3.4% vs 7.6% among those undergoing angiography",
+      "Time to target temperature delayed by 0.7 hours (median 5.4 vs 4.7 hours)"
+    ],
+    "takeaway": "In stable comatose OHCA survivors with shockable rhythm and no ST elevation, immediate coronary angiography does not improve survival and may delay temperature management; a selective angiography approach is appropriate."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** OHCA is frequently related to coronary disease, but post-ROSC ECG lacks ST-segment elevation in many patients. Acute coronary occlusion and unstable culprit lesions can exist without ST elevation, creating uncertainty about routine cath lab activation. Observational studies suggested benefit from early angiography but were vulnerable to selection bias and survivor bias.\n\n**Gap.** Whether immediate coronary angiography improves survival compared with a delayed/selective strategy in comatose OHCA survivors without ST elevation.\n\n**Hypothesis.** Immediate coronary angiography would improve 90-day survival compared with delayed angiography."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Investigator-initiated, multicentre, randomised, open-label, parallel-group strategy trial in 19 hospitals in the Netherlands.\n\n**Setting:** ICU-based post-resuscitation care with catheterisation laboratory access; patients managed with targeted temperature management.\n\n**Inclusion**\n- Adult OHCA\n- Initial shockable rhythm (VF/pulseless VT)\n- Sustained ROSC\n- Comatose (GCS <8)\n- No ST-segment elevation on post-ROSC ECG\n- Randomised within 4 hours after ROSC\n\n**Exclusion**\n- ST-segment elevation myocardial infarction\n- Haemodynamic instability/shock\n- Obvious non-coronary cause of arrest\n- Severe renal dysfunction\n- Pregnancy\n\n**Intervention:** Immediate coronary angiography strategy: angiography initiated as soon as possible and intended within 2 hours after randomisation; PCI and adjunctive antithrombotic therapy at discretion of interventional cardiologist.\n\n**Comparison:** Delayed coronary angiography strategy: angiography performed after neurological recovery (typically after ICU discharge); urgent angiography allowed for cardiogenic shock, recurrent life-threatening arrhythmias, or recurrent ischaemia during hospitalisation.\n\n**Blinding:** Unblinded (open-label); primary endpoint (90-day survival) is objective, but functional outcomes may be susceptible to unblinded assessment.\n\n**Sample size & power:** 552 patients required to detect a 13% absolute increase in survival (from 32% to 45%) with 85% power at 5% significance level (two-sided).\n\n**Primary outcome:** Survival at 90 days.\n\n**Secondary outcomes**\n- Survival at 90 days with good neurological outcome (CPC 1-2)\n- Major bleeding\n- Need for renal replacement therapy\n- Time to target temperature\n- Peak troponin level\n- Duration of mechanical ventilation\n- In-hospital outcomes including ICU discharge neurological status\n\n**Follow-up:** 90 days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- No improvement in 90-day survival (64.5% vs 67.2%; OR 0.89, 95% CI 0.62-1.27, P=0.51)\n- No improvement in 90-day survival with good neurological outcome (62.9% vs 64.4%; OR 0.94, 95% CI 0.66-1.31, P=0.71)\n- Immediate strategy delayed time to target temperature (median 5.4 vs 4.7 hours; ratio 1.19, P=0.01)\n- Acute thrombotic occlusion was uncommon (3.4% vs 7.6% among those undergoing angiography)"
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Age <70 years | OR 0.57 (0.34-0.97) | OR 1.62 (0.95-2.78) | OR | 0.57 vs 1.62 | 0.34-0.97 vs 0.95-2.78 | 0.007 |\n| Known coronary artery disease | OR 1.30 (0.73-2.32) | OR 0.69 (0.44-1.10) | OR | 1.30 vs 0.69 | 0.73-2.32 vs 0.44-1.10 | 0.009 |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Major bleeding: 2.6% vs 4.0% (OR 0.63, 95% CI 0.22-1.80)\n- Need for renal replacement therapy: 2.9% vs 4.2% (OR 0.68, 95% CI 0.27-1.72)\n- No significant difference in other adverse events reported."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Web-based randomisation with variable block sizes, stratified by centre; allocation concealment up to assignment.\n- **Blinding / performance bias:** Unblinded strategy; objective primary endpoint mitigates detection bias, but neurological outcomes (CPC) may be susceptible to unblinded assessment.\n- **Attrition / ITT vs per-protocol:** 552 randomised; 538 included in primary analysis after deferred consent exclusions (14 patients, evenly distributed). Primary analysis was intention-to-treat after deferred consent.\n- **Protocol adherence / crossover:** Angiography performed in 97.1% immediate vs 64.9% delayed; urgent angiography in 14.0% of delayed; crossover limited (immediate: 4.4% delayed/no angiography; delayed: 1.1% immediate angiography).\n- **Baseline balance:** Groups closely matched (age, sex, bystander CPR, time to ROSC, shock on admission).\n\n**Verdict:** Moderate-to-strong internal validity given central randomisation, balanced baseline characteristics, and strong strategy separation; main limitations are open-label delivery and deferred-consent exclusions, with subgroup signals hypothesis-generating."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Applies primarily to OHCA survivors with initial shockable rhythm who are comatose and haemodynamically stable without ST elevation; does not address non-shockable rhythms, STEMI, or shock.\n- **Applicability / setting:** Conducted in a high-resource national system with ready catheterisation laboratory access and standardised ICU post-arrest care (including targeted temperature management at 33°C); may not translate directly to all health systems.\n\n**Verdict:** Moderate generalisability for stable, shockable-rhythm OHCA survivors without ST elevation in systems with catheterisation access and robust post-arrest ICU care, but limited for unstable patients, non-shockable arrests, and settings where immediate cath lab transfer competes with essential ICU therapies."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, investigator-initiated multicentre randomised trial addressing a high-impact systems-of-care question.\n- Objective primary outcome (90-day survival) with near-complete ascertainment.\n- High adherence in the immediate group and clear separation in timing to angiography (median 0.8 vs 119.9 hours).\n- Contemporary co-interventions standardised across arms (high uptake of targeted temperature management).\n\n**Limitations**\n- Open-label strategy with potential for unblinded co-interventions and functional outcome assessment bias.\n- Deferred consent led to post-randomisation exclusions (14 patients), which can introduce bias if not balanced (here, exclusions were evenly distributed).\n- Delayed strategy included urgent angiography in a substantive minority (14%), and many delayed-group patients never underwent angiography (64.9% received angiography), reflecting strategy reality but complicating mechanistic inference.\n- Excluded key higher-risk phenotypes (STEMI, shock), limiting inference to haemodynamically stable arrests and potentially under-representing patients most likely to have an acute culprit.\n- Acute thrombotic occlusion rates were low, potentially limiting the theoretical benefit of routine immediate revascularisation in the enrolled population."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "Routine immediate coronary angiography is not supported for haemodynamically stable, comatose OHCA survivors with an initial shockable rhythm and no ST-segment elevation. Selective/triggered urgent angiography remains essential for patients with STEMI, cardiogenic shock, recurrent malignant arrhythmias, or recurrent ischaemia."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Editorial emphasis on patient selection over timing:** The accompanying editorial emphasised that the key question may be 'the right patients' rather than 'the right timing', noting the low prevalence of acute coronary occlusion and the importance of avoiding pathway decisions that compromise ICU stabilisation and targeted temperature management.\n- **Angiography may underestimate plaque disruption:** Published correspondence highlighted that angiography may underestimate plaque disruption without intracoronary imaging (OCT/IVUS), raising the possibility that some acute coronary pathology was not detectable with angiography alone; this critique challenges mechanistic inference but does not negate the strategy-level neutrality on survival.\n- **Rescue angiography in delayed group dilutes contrast:** Correspondence argued that early 'rescue' angiography in the delayed group (urgent angiography for deterioration) could dilute contrasts between strategies, while also reflecting real-world clinical safety-netting expected in any delayed approach.\n- **Alignment with subsequent trials and guidelines:** Subsequent randomised trials and meta-analyses in similar populations have largely aligned with COACT’s central message: a routine immediate angiography strategy does not improve survival in haemodynamically stable OHCA survivors without ST elevation; contemporary guideline updates generally support selective (trigger-based) angiography rather than default immediate cath lab activation."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal risk stratification to identify the minority with actionable acute coronary pathology (clinical, ECG, biomarkers, imaging, intracoronary imaging).\n- Prospective validation of subgroup interactions (age, known CAD) to determine if certain subgroups benefit from immediate angiography.\n- Role of intracoronary imaging to detect plaque disruption not visible on angiography."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

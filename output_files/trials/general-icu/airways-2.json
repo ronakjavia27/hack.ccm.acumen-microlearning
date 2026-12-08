@@ -1,0 +1,509 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "airways-2",
+  "acronym": "AIRWAYS-2",
+  "title": "Supraglottic Airway vs Tracheal Intubation in OHCA",
+  "year": 2018,
+  "citation": {
+    "text": "Benger JR, Kirby K, Black S, et al. Effect of a strategy of a supraglottic airway device vs tracheal intubation during out-of-hospital cardiac arrest on functional outcome: the AIRWAYS-2 randomized clinical trial. JAMA. 2018;320(8):779-791",
+    "journal": "JAMA",
+    "first_author": "",
+    "doi": "",
+    "registration": "",
+    "funding": ""
+  },
+  "taxonomy": {
+    "area": "General ICU",
+    "system": "Multisystem",
+    "subtopic": "ICU Quality Improvement",
+    "tags": [
+      "i-gel",
+      "supraglottic airway",
+      "tracheal intubation",
+      "out-of-hospital cardiac arrest",
+      "EMS",
+      "airway management",
+      "cluster randomised trial"
+    ],
+    "source_labels": {
+      "esbicm": [],
+      "condensed": [
+        "Airway",
+        "Resuscitation"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Resuscitation/AIRWAYS-2",
+      "Airway/AIRWAYS-2"
+    ]
+  },
+  "design": {
+    "type": "Cluster RCT",
+    "label": "Cluster RCT — pragmatic, open-label",
+    "features": [
+      "multicentre",
+      "open-label",
+      "pragmatic"
+    ],
+    "n": 9289,
+    "evidence_level": "High-quality RCT",
+    "setting": "UK ambulance services; OHCA attended by a participating study paramedic.",
+    "follow_up": "Primary at hospital discharge/30 days; survivors eligible for 3- and 6-month follow-up."
+  },
+  "pico": {
+    "population": "Adult non-traumatic OHCA attended by paramedics in UK ambulance services",
+    "intervention": "Initial supraglottic airway device (i-gel) strategy",
+    "comparison": "Initial tracheal intubation strategy",
+    "outcome": "Functional outcome (mRS 0–3) at hospital discharge or 30 days if still inpatient"
+  },
+  "pico_question": "",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Supraglottic airway (i-gel)",
+      "detail": "Initial supraglottic airway device (i-gel) strategy",
+      "n": 4882
+    },
+    {
+      "id": "b",
+      "label": "Intubation",
+      "detail": "Initial tracheal intubation strategy",
+      "n": 4407
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "In UK paramedic OHCA, i-gel-first vs tracheal intubation-first did not improve functional outcome (mRS 0–3 6.4% vs 6.8%, OR 0.92, P=0.33) despite higher ventilation success and ROSC.",
+    "bottom_line": "In UK paramedic OHCA, an i-gel-first strategy is a reasonable alternative to tracheal intubation-first, as it improves ventilation success and ROSC without compromising functional outcome, but it does not improve survival. The choice should be guided by system proficiency and CPR quality.",
+    "applies_to": "Paramedic-led EMS systems with similar airway governance and training.",
+    "does_not_mean": [
+      "That supraglottic airways are superior to intubation for all OHCA settings; the trial found no functional outcome difference."
+    ],
+    "caveats": [
+      "Airway vigilance is critical because i-gel had higher unintended airway loss after placement.",
+      "Training and equipment must support both strategies and rescue pathways.",
+      "Local context (TI success rates, CPR interruption patterns) may influence choice."
+    ],
+    "takeaway": "An i-gel strategy is a reasonable alternative to intubation in paramedic OHCA, but airway choice alone does not determine functional survival; prioritize system proficiency and CPR quality.",
+    "authors_conclusion": "i-gel-first strategy improved ventilation success and modestly increased ROSC but did not improve neurologically favourable survival at discharge/30 days; airway strategy alone is unlikely to be a dominant determinant of functional outcome in OHCA."
+  },
+  "outcomes": [
+    {
+      "name": "Primary: mRS 0–3 at hospital discharge/30 days",
+      "role": "primary",
+      "a": {
+        "events": 311,
+        "total": 4882,
+        "text": "311/4882 (6.4%)",
+        "pct": 6.4
+      },
+      "b": {
+        "events": 300,
+        "total": 4407,
+        "text": "300/4407 (6.8%)",
+        "pct": 6.8
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 0.92,
+        "ci": [
+          0.77,
+          1.09
+        ],
+        "p": "0.33",
+        "text": "OR 0.92 0.77–1.09"
+      },
+      "note": "Adjusted risk difference −0.6% (95% CI −1.6 to 0.4)",
+      "plot": {
+        "measure": "RR",
+        "value": 0.936,
+        "ci": [
+          0.803,
+          1.091
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Time to death",
+      "role": "secondary",
+      "a": {
+        "text": "Median 67 min (IQR 41–267); n=4871"
+      },
+      "b": {
+        "text": "Median 63 min (IQR 41–216); n=4400"
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 0.97,
+        "ci": [
+          0.93,
+          1.02
+        ],
+        "p": "0.22",
+        "text": "HR 0.97 0.93–1.02"
+      },
+      "note": "",
+      "plot": {
+        "measure": "HR",
+        "value": 0.97,
+        "ci": [
+          0.93,
+          1.02
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "72-hour survival",
+      "role": "secondary",
+      "a": {
+        "events": 664,
+        "total": 4872,
+        "text": "664/4872 (13.6%)",
+        "pct": 13.6
+      },
+      "b": {
+        "events": 575,
+        "total": 4395,
+        "text": "575/4395 (13.1%)",
+        "pct": 13.1
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.04,
+        "ci": [
+          0.92,
+          1.18
+        ],
+        "p": "0.54",
+        "text": "OR 1.04 0.92–1.18"
+      },
+      "note": "Adjusted risk difference 0.4% (95% CI −1.0 to 1.9)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.042,
+        "ci": [
+          0.939,
+          1.156
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Initial ventilation success (≤2 attempts at AAM)",
+      "role": "secondary",
+      "a": {
+        "events": 4255,
+        "total": 4868,
+        "text": "4255/4868 (87.4%)",
+        "pct": 87.4
+      },
+      "b": {
+        "events": 3473,
+        "total": 4397,
+        "text": "3473/4397 (79.0%)",
+        "pct": 79.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.92,
+        "ci": [
+          1.66,
+          2.22
+        ],
+        "p": "<0.001",
+        "text": "OR 1.92 1.66–2.22"
+      },
+      "note": "Adjusted risk difference 8.3% (95% CI 6.3 to 10.2)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.107,
+        "ci": [
+          1.086,
+          1.127
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Any unintended loss of a previously established airway (among those with ≥1 successful AAM)",
+      "role": "secondary",
+      "a": {
+        "events": 412,
+        "total": 3900,
+        "text": "412/3900 (10.6%)",
+        "pct": 10.6
+      },
+      "b": {
+        "events": 153,
+        "total": 3081,
+        "text": "153/3081 (5.0%)",
+        "pct": 5.0
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 2.29,
+        "ci": [
+          1.86,
+          2.82
+        ],
+        "p": "<0.001",
+        "text": "OR 2.29 1.86–2.82"
+      },
+      "note": "Adjusted risk difference 5.9% (95% CI 4.6 to 7.2)",
+      "plot": {
+        "measure": "RR",
+        "value": 2.127,
+        "ci": [
+          1.778,
+          2.545
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Regurgitation at any time",
+      "role": "secondary",
+      "a": {
+        "events": 1268,
+        "total": 4865,
+        "text": "1268/4865 (26.1%)",
+        "pct": 26.1
+      },
+      "b": {
+        "events": 1072,
+        "total": 4372,
+        "text": "1072/4372 (24.5%)",
+        "pct": 24.5
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.08,
+        "ci": [
+          0.96,
+          1.2
+        ],
+        "p": "0.21",
+        "text": "OR 1.08 0.96–1.20"
+      },
+      "note": "Adjusted risk difference 1.4% (95% CI −0.6 to 3.4)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.063,
+        "ci": [
+          0.991,
+          1.14
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Aspiration at any time",
+      "role": "secondary",
+      "a": {
+        "events": 729,
+        "total": 4824,
+        "text": "729/4824 (15.1%)",
+        "pct": 15.1
+      },
+      "b": {
+        "events": 647,
+        "total": 4337,
+        "text": "647/4337 (14.9%)",
+        "pct": 14.9
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.01,
+        "ci": [
+          0.88,
+          1.16
+        ],
+        "p": "0.84",
+        "text": "OR 1.01 0.88–1.16"
+      },
+      "note": "Adjusted risk difference 0.1% (95% CI −1.5 to 1.8)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.013,
+        "ci": [
+          0.919,
+          1.117
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "ROSC at arrival to ED or hospital",
+      "role": "secondary",
+      "a": {
+        "events": 1495,
+        "total": 4880,
+        "text": "1495/4880 (30.6%)",
+        "pct": 30.6
+      },
+      "b": {
+        "events": 1249,
+        "total": 4404,
+        "text": "1249/4404 (28.4%)",
+        "pct": 28.4
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.12,
+        "ci": [
+          1.02,
+          1.23
+        ],
+        "p": "0.02",
+        "text": "OR 1.12 1.02–1.23"
+      },
+      "note": "Adjusted risk difference 2.2% (95% CI 0.3 to 4.2)",
+      "plot": {
+        "measure": "RR",
+        "value": 1.08,
+        "ci": [
+          1.014,
+          1.151
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Chest compression fraction (subset, two ambulance trusts)",
+      "role": "secondary",
+      "a": {
+        "text": "Median 86% (IQR 81–91); n=34"
+      },
+      "b": {
+        "text": "Median 83% (IQR 74–89); n=32"
+      },
+      "effect": {
+        "measure": "GMR",
+        "value": 0.82,
+        "ci": [
+          0.62,
+          1.07
+        ],
+        "p": "0.14",
+        "text": "GMR 0.82 0.62–1.07"
+      },
+      "note": "Very small analysed subset (returned/usable compression cards)",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "AIRWAYS-2 is a well-conducted cluster RCT that provides moderate confidence in the finding of no significant difference in functional outcome between i-gel and TI strategies in UK paramedic OHCA, though crossover and unblinding may dilute any true effect. External validity is strong for similar EMS systems.",
+    "internal_validity": "Moderate-to-strong: randomisation and near-complete outcome ascertainment were robust, but unblinded delivery, pragmatic pre-arrival care, and substantial crossover likely diluted true between-strategy effect on functional outcomes.",
+    "external_validity": "Strong for UK paramedic OHCA care; more limited for EMS models with different TI proficiency or post-arrest pathways.",
+    "strengths": [
+      "Large, pragmatic, multicentre trial with paramedic-level randomisation aligned to real-world operational constraints.",
+      "Clinically meaningful primary endpoint (functional outcome) with near-complete ascertainment.",
+      "Prespecified clustered analyses with mixed-effects modelling and adjustment for stratification factors.",
+      "Rich process measures (ventilation success, airway loss, regurgitation/aspiration, ROSC timing) that help interpret null functional findings."
+    ],
+    "limitations": [
+      "Unblinded procedural delivery and pragmatic pre-arrival care (airway already in progress in ~30%) reduce controllability and potentially dilute between-group contrast.",
+      "Substantial crossover/contamination, particularly from TI allocation to SAD-first airway (623 received trial SAD first in the TI arm), complicating interpretation of “strategy” effects.",
+      "Lower-than-anticipated good-outcome event rate (6.4–6.8% vs planning centred on 9%) limits power for modest absolute effects.",
+      "Compression fraction assessment was limited to a very small analysed subset, constraining inference about interruption-mediated mechanisms."
+    ]
+  },
+  "context": {
+    "related": [
+      {
+        "name": "PART",
+        "relation": "Compared laryngeal tube vs TI in US EMS; showed improved 72-hour survival with supraglottic strategy, highlighting potential effect modification by provider skill and local airway governance.",
+        "id": "part"
+      },
+      {
+        "name": "CAAM",
+        "relation": "Compared bag-mask ventilation vs TI in OHCA; found no superiority of TI, supporting the finding that advanced airway first is not invariably superior when TI success and interruption patterns are unfavourable.",
+        "id": "caam"
+      }
+    ],
+    "unresolved": [
+      "Optimal airway strategy in physician-led EMS systems with high TI success rates.",
+      "Role of compression fraction and interruption in mediating airway strategy effects.",
+      "Long-term functional outcomes beyond 30 days."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "n=9289 (4882 i-gel, 4407 TI)",
+      "Primary mRS 0–3: 6.4% vs 6.8% (OR 0.92, 95% CI 0.77–1.09, P=0.33)",
+      "Initial ventilation success: 87.4% vs 79.0% (OR 1.92, P<0.001)",
+      "Unintended airway loss: 10.6% vs 5.0% (OR 2.29, P<0.001)"
+    ],
+    "takeaway": "An i-gel strategy is a reasonable alternative to intubation in paramedic OHCA, but airway choice alone does not determine functional survival; prioritize system proficiency and CPR quality."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Advanced airway management in OHCA aims to secure ventilation/oxygenation while minimising interruption to chest compressions; the optimal strategy in paramedic-led systems was uncertain. Endotracheal intubation is technically demanding, may require pauses, and success varies with operator experience. Supraglottic airway devices are easier and faster, but concerns about aspiration, inadequate ventilation, and displacement persisted. Observational comparisons were inconsistent and confounded.\n\n**Gap.** Optimal airway strategy in paramedic-led OHCA was unknown.\n\n**Hypothesis.** An initial i-gel strategy would improve functional outcome (mRS 0–3) compared to tracheal intubation."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Pragmatic, multicentre, cluster randomised clinical trial with paramedics as clusters; four English ambulance services; prehospital setting.\n\n**Setting:** UK ambulance services; OHCA attended by a participating study paramedic.\n\n**Inclusion**\n- Adult (≥18 years) non-traumatic OHCA where resuscitation was attempted and the study paramedic was first or second on scene and eligible to deliver AAM.\n\n**Exclusion**\n- Traumatic injury\n- Age <18 years\n- Not an OHCA / treated in hospital\n- Mouth opening <2 cm\n- Detained by His Majesty’s Prison Service\n- Resuscitation not commenced or not continued by ambulance staff\n- Study paramedic not first/second on scene or airway management already started\n\n**Intervention:** Allocated strategy: trial supraglottic airway device (i-gel) as initial AAM. Escalation/rescue: standard airway ladder permitted; other approaches as clinically indicated.\n\n**Comparison:** Allocated strategy: tracheal intubation as initial AAM. Technique support: two-person technique, bougie where appropriate; rescue with supraglottic devices permitted after unsuccessful attempts.\n\n**Blinding:** Unblinded (procedural intervention); primary outcome assessed via hospital status and mRS by assessors independent of prehospital allocation where feasible.\n\n**Sample size & power:** Planned sample size 9070 (4535 per group) to detect 2% absolute increase in good neurological outcome (mRS 0–3) from 8% to 10%, 90% power, α=0.05, ICC=0.005. Actual analysed: 9289 (4882 i-gel, 4407 TI).\n\n**Primary outcome:** Functional outcome (mRS 0–3) at hospital discharge or 30 days if still inpatient.\n\n**Secondary outcomes**\n- Time to death\n- 72-hour survival\n- Initial ventilation success (≤2 attempts)\n- Unintended loss of airway\n- Regurgitation\n- Aspiration\n- ROSC at ED/hospital arrival\n- Chest compression fraction\n\n**Follow-up:** Primary at hospital discharge/30 days; survivors eligible for 3- and 6-month follow-up."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- i-gel strategy improved initial ventilation success (87.4% vs 79.0%, OR 1.92, P<0.001) and ROSC (30.6% vs 28.4%, OR 1.12, P=0.02).\n- Primary outcome (mRS 0–3 at discharge/30 days) was similar: 6.4% vs 6.8% (OR 0.92, P=0.33).\n- Unintended airway loss was higher with i-gel (10.6% vs 5.0%, OR 2.29, P<0.001).\n- Regurgitation and aspiration rates were not significantly different."
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Regurgitation: 26.1% vs 24.5% (OR 1.08, 95% CI 0.96–1.20, P=0.21)\n- Aspiration: 15.1% vs 14.9% (OR 1.01, 95% CI 0.88–1.16, P=0.84)\n- Unintended loss of airway after successful AAM: 10.6% vs 5.0% (OR 2.29, 95% CI 1.86–2.82, P<0.001)"
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Paramedics randomised 1:1 via secure web-based system, varying block sizes (4–8), stratification by EMS organisation, paramedic experience, distance to usual destination hospital; allocation concealed at time of paramedic enrolment.\n- **Blinding / performance bias:** Unblinded providers; primary outcome anchored to mortality and mRS assessed at discharge, reducing bias.\n- **Attrition / ITT vs per-protocol:** Primary outcome analysis included 4407/4410 (TI) and 4882/4886 (SAD); minimal exclusions, mostly administrative, limiting attrition bias.\n- **Protocol adherence / crossover:** Substantial crossover: 623 in TI arm received SAD first; 116 in SAD arm received TI first. ~30% had airway management already in progress at paramedic arrival, diluting contrast.\n- **Baseline balance:** Age, witnessed arrest, presenting rhythm, bystander CPR well balanced.\n\n**Verdict:** Moderate-to-strong: randomisation and near-complete outcome ascertainment were robust, but unblinded delivery, pragmatic pre-arrival care, and substantial crossover likely diluted true between-strategy effect on functional outcomes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Large UK OHCA cohort; typical age and rhythm distributions; exclusions pragmatic. Applicable to paramedic-led systems.\n- **Applicability / setting:** Findings most applicable to UK-style paramedic EMS; uncertain for physician-led systems with higher TI success. i-gel strategy feasible, but local airway algorithms (attempt limits, videolaryngoscopy) can modify effects.\n\n**Verdict:** Strong for UK paramedic OHCA care; more limited for EMS models with different TI proficiency or post-arrest pathways."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Large, pragmatic, multicentre trial with paramedic-level randomisation aligned to real-world operational constraints.\n- Clinically meaningful primary endpoint (functional outcome) with near-complete ascertainment.\n- Prespecified clustered analyses with mixed-effects modelling and adjustment for stratification factors.\n- Rich process measures (ventilation success, airway loss, regurgitation/aspiration, ROSC timing) that help interpret null functional findings.\n\n**Limitations**\n- Unblinded procedural delivery and pragmatic pre-arrival care (airway already in progress in ~30%) reduce controllability and potentially dilute between-group contrast.\n- Substantial crossover/contamination, particularly from TI allocation to SAD-first airway (623 received trial SAD first in the TI arm), complicating interpretation of “strategy” effects.\n- Lower-than-anticipated good-outcome event rate (6.4–6.8% vs planning centred on 9%) limits power for modest absolute effects.\n- Compression fraction assessment was limited to a very small analysed subset, constraining inference about interruption-mediated mechanisms."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "i-gel-first strategy improved ventilation success and modestly increased ROSC but did not improve neurologically favourable survival at discharge/30 days; airway strategy alone is unlikely to be a dominant determinant of functional outcome in OHCA."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **Strategy vs device effect:** Cluster allocation to a strategy (rather than forced device delivery) improved pragmatic relevance but introduced dilution through crossover; TI arm had 623 SAD-first, SAD arm had 116 TI-first.\n- **Event rate and detectable effect:** Good neurological recovery occurred in 6.4–6.8%, lower than planning assumption of 9%, reducing power for smaller true effects.\n- **Comparison with PART:** PART trial (laryngeal tube vs TI) showed improved 72-hour survival with supraglottic strategy in a different EMS context, suggesting effect modification by provider skill.\n- **Bag-mask vs TI:** CAAM trial (bag-mask ventilation vs TI) found no superiority of TI, supporting the notion that 'advanced airway first' is not invariably superior.\n- **Synthesis evidence:** Systematic reviews and meta-analyses conclude that airway choice influences process measures more consistently than long-term neurological outcome, with substantial heterogeneity across EMS models.\n- **Guideline convergence:** Major guidelines after AIRWAYS-2 recommend matching airway approach to provider skill and minimising compression interruptions; SAD or TI acceptable if competently delivered."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal airway strategy in physician-led EMS systems with high TI success rates.\n- Role of compression fraction and interruption in mediating airway strategy effects.\n- Long-term functional outcomes beyond 30 days."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}

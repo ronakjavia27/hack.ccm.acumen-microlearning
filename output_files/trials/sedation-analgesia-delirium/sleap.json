@@ -1,0 +1,208 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "sleap",
+  "acronym": "SLEAP",
+  "title": "Daily Sedation Interruption in Mechanically Ventilated Critically Ill Patients Cared for With a Sedation Protocol: A Randomized Controlled Trial",
+  "year": 2012,
+  "citation": {
+    "text": "Mehta S, Burry L, Cook D, et al; for the SLEAP Investigators and the Canadian Critical Care Trials Group. Daily sedation interruption in mechanically ventilated critically ill patients cared for with a sedation protocol: a randomized controlled trial. JAMA. 2012;308(19):1985-1992. doi:10.1001/jama.2012.13872.",
+    "journal": "The Journal of the American Medical Association (JAMA)",
+    "first_author": "Sangeeta Mehta, M.D.",
+    "doi": "",
+    "registration": "",
+    "funding": "Canadian Institutes of Health Research."
+  },
+  "taxonomy": {
+    "area": "Sedation, Analgesia & Delirium",
+    "system": "Neurology",
+    "subtopic": "",
+    "tags": [
+      "Sedation",
+      "Daily Sedation Interruption",
+      "Spontaneous Awakening Trial",
+      "Mechanical"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Sedation, Analgesia & Delirium",
+        "General"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "sleap",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre"
+    ],
+    "n": 430,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "critically ill, mechanically ventilated adults managed with protocol-directed sedation",
+    "intervention": "the addition of daily sedation interruption",
+    "comparison": "protocol-directed sedation alone",
+    "outcome": "the time to successful extubation"
+  },
+  "pico_question": "In critically ill, mechanically ventilated adults managed with protocol-directed sedation (Population), does the addition of daily sedation interruption (Intervention) compared to protocol-directed sedation alone (Comparison) reduce the time to successful extubation (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Daily sedation interruption",
+      "detail": "the addition of daily sedation interruption",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Protocolised sedation",
+      "detail": "protocol-directed sedation alone",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "neutral",
+    "label": "Neutral",
+    "one_liner": "For mechanically ventilated adults managed with protocolized sedation, the addition of daily sedation interruption did not reduce the duration of mechanical ventilation or ICU stay.",
+    "bottom_line": "This was a landmark trial that provided crucial nuance to ICU sedation management. It demonstrated that if an ICU is already successfully using a protocol to achieve and maintain light levels of sedation, the addition of a mandatory daily interruption may not provide further benefit and could increase drug consumption and nursing workload. It shifted the focus from the specific method (DI) to the overall goal (achieving light sedation). - Specific Recommendations:",
+    "applies_to": "For mechanically ventilated adult patients receiving continuous sedation.",
+    "does_not_mean": [
+      "This trial does NOT mean that daily sedation interruption is ineffective. The original Kress et al. (2000) trial showed a clear benefit of DI compared to a strategy of no protocol and deep sedation. SLEAP's findings apply only when comparing DI to an already effective light sedation protocol."
+    ],
+    "caveats": [
+      "The key to good sedation practice is having a system to regularly assess and titrate sedation to the lightest possible level, whether through a protocol, daily interruptions, or both."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "\"For mechanically ventilated adults managed with protocolized sedation, the addition of daily sedation interruption did not reduce the duration of mechanical ventilation or ICU stay.\""
+  },
+  "outcomes": [
+    {
+      "name": "Time to successful extubation",
+      "role": "primary",
+      "a": {
+        "text": ""
+      },
+      "b": {
+        "text": ""
+      },
+      "effect": {
+        "measure": "HR",
+        "value": 1.08,
+        "ci": [
+          0.86,
+          1.35
+        ],
+        "p": "0.52",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "HR",
+        "value": 1.08,
+        "ci": [
+          0.86,
+          1.35
+        ],
+        "source": "reported"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** This was a large, multicenter randomized trial that addressed a highly relevant clinical question about combining two established \"best practices.\"",
+      "**Generalizability:** The inclusion of 16 diverse medical and surgical ICUs increases the external validity of the findings.",
+      "**Pragmatic Design:** The study was designed to reflect real-world practice without dedicated research nurses, which enhances its applicability."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded, which is a potential source of bias. There was some protocol non-adherence, with interruptions missed in the intervention group and some interruptions occurring in the control group, which would bias the results toward the null.",
+      "**External Validity (Generalizability):** The sedation strategy was primarily based on benzodiazepines, the use of which has declined in favor of agents like propofol and dexmedetomidine since the trial was conducted.",
+      "**Other:** The control group was managed with a high-quality sedation protocol targeting light sedation, which may have minimized the potential additional benefit of the daily interruption strategy."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Both nurse-driven protocolized sedation (PS) and daily sedation interruption (DI), also known as spontaneous awakening trials (SATs), were known as individual strategies to minimize over-sedation and shorten the duration of mechanical ventilation.\n- **Knowledge Gap:** It was unknown whether combining these two effective strategies would provide an additive benefit, or if one strategy was redundant in the presence of the other. Specifically, if a protocol already aims for light sedation, it was unclear if a daily \"hard stop\" of infusions was still necessary or beneficial.\n- **Proposed Hypothesis:** The authors hypothesized that combining protocolized sedation with daily interruption would result in a shorter duration of mechanical ventilation compared to protocolized sedation alone."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, randomized, unblinded, controlled trial.\n- **Setting:** 16 medical and surgical ICUs in Canada and the United States.\n- **Trial Period:** Enrollment from January 2008 to July 2011.\n- Population:\n  - **Inclusion Criteria:** Adult patients (≥18 years) expected to require mechanical ventilation for at least 48 hours and for whom a continuous sedative/opioid infusion was initiated.\n  - **Exclusion Criteria:** Admission after cardiac arrest, traumatic brain injury, ongoing neuromuscular blockade, or lack of commitment to aggressive treatment.\n- **Intervention:** Protocolized sedation (targeting a light level of sedation using a validated scale) plus a daily interruption of continuous opioid and benzodiazepine infusions.\n- **Control:** Protocolized sedation alone, targeting the same light level of sedation.\n- **Management Common to Both Groups:** Both groups were managed with a nurse-driven sedation protocol targeting a Sedation-Agitation Scale (SAS) score of 3-4 or a Richmond Agitation-Sedation Scale (RASS) score of -3 to 0. Sedation was primarily with benzodiazepines (midazolam or lorazepam) and opioids (fentanyl or morphine).\n- **Power and Sample Size:** The trial was powered to detect a 2-day difference in the median time to extubation, requiring 430 patients.\n- Outcomes:\n  - **Primary Outcome:** Time to successful extubation.\n  - **Secondary Outcomes:** Duration of ICU and hospital stay, doses of sedatives and opioids, incidence of delirium, unintentional device removal, and nurse workload."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 430 patients were randomized (214 to interruption, 209 to control). The groups were well-matched at baseline.\n- **Trial Status:** The trial was completed as planned.\n- **Primary Outcome:** There was no significant difference in the median time to successful extubation between the interruption and control groups (7 days vs 7 days; Hazard Ratio 1.08, 95% CI 0.86-1.35; P=.52).\n- **Secondary Outcomes:** There were no significant differences in ICU or hospital length of stay, or in the rates of delirium or unintentional endotracheal tube removal. The daily interruption group received significantly higher daily doses of midazolam and fentanyl and required more bolus doses. Nurse workload was rated as significantly higher in the interruption group.\n- **Adverse Events:** The rate of unintentional device removal was similar in both groups (4.7% vs 5.8%)."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** An intention-to-treat analysis was performed.\n- **Statistical Tests Used:** The primary outcome was analyzed using a Cox proportional-hazards model.\n- **Primary Outcome Analysis:** Time to successful extubation was compared between the two groups.\n- **Key Statistic(s) Reported:** Hazard Ratio for time to extubation: 1.08 (95% CI, 0.86 to 1.35; P=.52).\n- Interpretation of Key Statistic(s):\n  - **Hazard Ratio (HR):** An HR of 1.08 suggests a slight (8%) but non-significant increase in the rate of extubation in the interruption group.\n  - **Confidence Interval (CI):** The 95% CI broadly crosses 1.0 (from a 14% decrease to a 35% increase in the extubation rate), indicating no statistically significant difference.\n  - **P-value:** The p-value of 0.52 confirms the lack of a statistically significant difference between the strategies.\n- **Clinical Impact Measures:** Not applicable as no benefit was shown for the primary outcome.\n- **Subgroup Analyses:** No significant benefit was found in any pre-specified subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** This was a large, multicenter randomized trial that addressed a highly relevant clinical question about combining two established \"best practices.\"\n- **Generalizability:** The inclusion of 16 diverse medical and surgical ICUs increases the external validity of the findings.\n- **Pragmatic Design:** The study was designed to reflect real-world practice without dedicated research nurses, which enhances its applicability."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded, which is a potential source of bias. There was some protocol non-adherence, with interruptions missed in the intervention group and some interruptions occurring in the control group, which would bias the results toward the null.\n- **External Validity (Generalizability):** The sedation strategy was primarily based on benzodiazepines, the use of which has declined in favor of agents like propofol and dexmedetomidine since the trial was conducted.\n- **Other:** The control group was managed with a high-quality sedation protocol targeting light sedation, which may have minimized the potential additional benefit of the daily interruption strategy."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- \"For mechanically ventilated adults managed with protocolized sedation, the addition of daily sedation interruption did not reduce the duration of mechanical ventilation or ICU stay.\""
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This was a landmark trial that provided crucial nuance to ICU sedation management. It demonstrated that if an ICU is already successfully using a protocol to achieve and maintain light levels of sedation, the addition of a mandatory daily interruption may not provide further benefit and could increase drug consumption and nursing workload. It shifted the focus from the specific method (DI) to the overall goal (achieving light sedation).\n- Specific Recommendations:\n  - **Patient Selection:** For mechanically ventilated adult patients receiving continuous sedation.\n  - **Actionable Intervention:** The priority should be to implement a reliable system (like a nurse-driven protocol) to target a light level of sedation. Adding daily interruption to this may be redundant.\n  - **Expected Benefit:** No additional benefit in ventilation time or ICU stay was demonstrated by adding DI to an effective sedation protocol.\n- **What This Trial Does NOT Mean:** This trial does NOT mean that daily sedation interruption is ineffective. The original Kress et al. (2000) trial showed a clear benefit of DI compared to a strategy of no protocol and deep sedation. SLEAP's findings apply only when comparing DI to an already effective light sedation protocol.\n- **Implementation Caveats:** The key to good sedation practice is having a system to regularly assess and titrate sedation to the lightest possible level, whether through a protocol, daily interruptions, or both."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** This trial was a direct follow-up to the landmark study by Kress et al. (NEJM 2000), which established the benefit of daily interruption compared to usual (deep sedation) care. SLEAP asked the next logical question: is interruption still beneficial if \"usual care\" is now a high-quality protocol targeting light sedation?\n- **Influence on Subsequent Research:** The results of SLEAP have influenced sedation guidelines, emphasizing the overall goal of targeted light sedation. It helped solidify the components of the \"ABCDEF Bundle,\" where Spontaneous Awakening Trials (SATs) and Spontaneous Breathing Trials (SBTs) are paired, but underscores that the \"A\" (Assess, Prevent, and Manage Pain) and overall sedation titration are foundational."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** Would these results hold true for sedation strategies based primarily on propofol or dexmedetomidine instead of benzodiazepines?\n- **Future Directions:** Research continues to focus on optimizing sedation, including the use of newer agents, minimizing sedation entirely in some patients, and better integrating pain, agitation, and delirium management."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The question was highly relevant and pragmatic, testing whether two beneficial strategies had an additive effect.\n- **Methods:** The multicenter RCT design was robust. The choice of a strong comparator (protocolized light sedation) was a key feature and likely explains the neutral result.\n- **Results:** The trial had a clear negative finding for its primary outcome. The secondary findings of increased drug use and nursing workload in the interruption group are important for clinical practice.\n- **Conclusions and Applicability:** The authors' conclusion is well-supported. The trial is highly applicable and provides a crucial lesson: the benefit of an intervention (like DI) depends heavily on the quality of the control group's care. It suggests that achieving a state of light sedation is the key objective, and the specific method used to get there may be less important."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  }
+}

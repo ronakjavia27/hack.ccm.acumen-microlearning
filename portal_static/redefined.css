@@ -657,3 +657,90 @@ details.full summary{cursor:pointer;min-height:48px;display:flex;align-items:cen
 .dsh .plist .prow{align-items:flex-start;padding:10px 0;min-height:0;gap:12px;font-family:var(--sans)}
 .dsh .plist .prow>span:first-child{font:500 15px/1.4 var(--sans);min-width:0;overflow-wrap:anywhere}
 .dsh .plist .prow .mono{font-size:12px;white-space:nowrap;flex:none;padding-top:2px}
+
+/* ---------- Trials (hackccm.trial/v1): list pip, visual abstract, forest plot, applies/does-not-mean ---------- */
+.tr-row .t b{font-weight:600}
+.tr-title{color:var(--ink-2);font-weight:400}
+.tr-vs{margin-top:2px;font-size:14px;color:var(--ink)}
+.pip{position:relative;display:block;width:96px;height:20px;flex:none}
+.pip .track{position:absolute;left:0;right:0;top:9.5px;height:1px;background:var(--line)}
+.pip.none{opacity:0}
+.pip .one-line{position:absolute;left:50%;top:1px;bottom:1px;width:1px;background:var(--muted);opacity:.6}
+.pip .ci{position:absolute;top:9px;height:2px;border-radius:2px;background:var(--muted)}
+.pip .ci.sig,.pip .pt.sig{background:var(--accent)}
+.pip .pt.hollow.sig{background:var(--surface);border-color:var(--accent)}
+.pip .pt,.fp-pt{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--surface)}
+.pip .pt.hollow,.fp-pt.hollow{background:var(--surface);border:2px solid var(--ink)}
+.tr-sub{margin:-4px 0 12px;color:var(--ink-2);font-size:17px;line-height:1.4}
+.va.card{padding:20px;margin:0 0 20px;min-height:0;display:block;width:auto;max-height:none;box-shadow:var(--shadow)}
+.va-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin-bottom:12px;font-size:13px}
+.va-head .muted{font-family:var(--mono);font-size:12px}
+.va-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.va-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;min-width:0}
+.va-cell p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.va-wide{grid-column:1/-1}
+.va-k{font:500 12px/1 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.va-arms{display:flex;align-items:stretch;gap:8px;margin-top:8px}
+.va-arm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;border-left:4px solid var(--muted);background:var(--surface)}
+.va-arm.a{border-left-color:var(--accent)}
+.va-arm b{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.va-arm .mono{font-size:12px;color:var(--muted)}
+.va-vs{align-self:center;font:500 12px var(--mono);color:var(--muted)}
+.va-o{font-weight:500}
+.va-bars{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.va-bar{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr) 4rem;gap:10px;align-items:center;font-size:13.5px}
+.va-bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.va-track{height:12px;border-radius:4px;background:var(--bg-2);overflow:hidden}
+.va-track i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--muted)}
+.va-bar.a .va-track i{background:var(--accent)}
+.va-bv{text-align:right;font-size:13px}
+.va-txt{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:14px}
+.va-dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--muted);margin-right:6px;vertical-align:baseline}
+.va-dot.a{background:var(--accent)}
+.va-eff{margin:8px 0 0!important;font-size:13px!important;color:var(--ink-2)}
+.va-line{margin:14px 0 0;font-size:17px;line-height:1.45}
+.tr-sec{margin:0 0 20px}
+.tr-sec>.eyebrow{display:block;margin-bottom:8px}
+.tr-sec ul{margin:0;padding-left:20px;line-height:1.5}
+.tr-nums li{font-family:var(--mono);font-size:13.5px}
+.tr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tr-two h4{margin:8px 0 4px;font-size:14px}
+.tr-g{margin:0 0 20px}
+.tr-g>div{border-radius:var(--r-sm);padding:12px 14px;border:1px solid var(--line)}
+.tr-g .g-yes{background:var(--ok-soft);border-color:transparent}
+.tr-g .g-no{background:var(--warn-soft);border-color:transparent}
+.tr-g .g-yes .eyebrow{color:var(--ok)} .tr-g .g-no .eyebrow{color:var(--warn)}
+.tr-g p,.tr-g ul{margin:6px 0 0;font-size:14.5px;line-height:1.5}
+.fp-guide{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.fp-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(140px,1fr) minmax(0,10.5rem);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.fp-name{font-size:14px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.fp-arms{margin-top:4px;font-size:12px;color:var(--ink-2)}
+.fp-plot{position:relative;height:22px;background:linear-gradient(var(--line-2),var(--line-2)) no-repeat var(--one,50%) 0/1px 100%}
+.fp-plot.empty{background:none;display:flex;align-items:center;font-size:12px}
+.fp-ci{position:absolute;top:10px;height:2px;border-radius:2px;background:var(--muted)}
+.fp-ci.sig{background:var(--accent)}
+.fp-pt.sig{background:var(--accent)} .fp-pt.hollow.sig{background:var(--surface);border-color:var(--accent)}
+.fp-val{font-size:12.5px;line-height:1.35;text-align:right;overflow-wrap:anywhere}
+.fp-val>.mono:first-child{white-space:nowrap}
+.fp-axis,.fp-dir{border-bottom:0;padding:4px 0 0}
+.fp-axis .fp-plot,.fp-dir .fp-plot{background:none;height:16px}
+.fp-tick{position:absolute;transform:translateX(-50%);font:11px var(--mono);color:var(--muted)}
+.fp-tick.one{color:var(--ink);font-weight:600}
+.fp-dir span{position:absolute;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.fp-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;margin:10px 0 0}
+.fp-k{display:inline-flex;align-items:center;gap:6px}
+.fp-k .fp-pt{position:static;margin:0}
+.tr-prose{margin-top:8px}
+.tr-src{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:13.5px}
+.tr-src p{margin:6px 0}
+@media (max-width:700px){
+  .va-grid,.tr-two{grid-template-columns:minmax(0,1fr)}
+  .fp-row{grid-template-columns:minmax(0,1fr) minmax(0,9.5rem)}
+  .fp-row .fp-name{grid-column:1/-1}
+  .fp-row .fp-plot{grid-column:1;grid-row:2}
+  .fp-row .fp-val{grid-column:2;grid-row:2;font-size:12px}
+  .fp-axis .fp-plot,.fp-dir .fp-plot{grid-row:1}
+  .fp-dir span{font-size:10.5px}
+  .pip{width:64px}
+  .va-bar{grid-template-columns:minmax(0,6.5rem) minmax(0,1fr) 3.5rem}
+}

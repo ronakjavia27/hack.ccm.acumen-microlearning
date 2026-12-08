@@ -1,0 +1,214 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "decra",
+  "acronym": "DECRA",
+  "title": "Decompressive Craniectomy in Diffuse Traumatic Brain Injury",
+  "year": 2011,
+  "citation": {
+    "text": "Cooper DJ, Rosenfeld JV, Murray L, et al. Decompressive Craniectomy in Diffuse Traumatic Brain Injury. N Engl J Med. 2011;364(16):1493-1502. DOI: 10.1056/NEJMoa1102077",
+    "journal": "The New England Journal of Medicine",
+    "first_author": "D. James Cooper, M.D.",
+    "doi": "10.1056/nejmoa1102077",
+    "registration": "",
+    "funding": "National Health and Medical Research Council of Australia; Victorian Neurotrauma Initiative; and others."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Traumatic Brain Injury (TBI)",
+    "tags": [
+      "Traumatic Brain Injury (TBI)",
+      "Decompressive Craniectomy",
+      "Intracranial"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Traumatic Brain Injury (TBI)"
+      ],
+      "condensed": []
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "decra",
+    "esbicm_aliases": [],
+    "condensed": []
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT",
+    "features": [
+      "multicentre"
+    ],
+    "n": 210,
+    "evidence_level": "",
+    "setting": "",
+    "follow_up": ""
+  },
+  "pico": {
+    "population": "adult patients with severe diffuse traumatic brain injury and refractory intracranial hypertension",
+    "intervention": "early bifrontotemporoparietal decompressive craniectomy",
+    "comparison": "continued standard medical care",
+    "outcome": "functional outcomes at 6 months"
+  },
+  "pico_question": "In adult patients with severe diffuse traumatic brain injury and refractory intracranial hypertension (Population), does early bifrontotemporoparietal decompressive craniectomy (Intervention) compared to continued standard medical care (Comparison) improve functional outcomes at 6 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Decompressive craniectomy",
+      "detail": "early bifrontotemporoparietal decompressive craniectomy",
+      "n": 73
+    },
+    {
+      "id": "b",
+      "label": "Standard care",
+      "detail": "continued standard medical care",
+      "n": 82
+    }
+  ],
+  "verdict": {
+    "result": "harm",
+    "label": "Harm",
+    "one_liner": "Among patients with severe diffuse traumatic brain injury and refractory intracranial hypertension, early decompressive craniectomy decreased intracranial pressure and the length of stay in the ICU but was associated with more unfavorable outcomes.",
+    "bottom_line": "This trial was highly influential and challenged the widespread practice of performing early decompressive craniectomy. It raised the critical concern that while the surgery could save lives, it might be saving them to a state of severe disability that patients and families would not have chosen. - Specific Recommendations:",
+    "applies_to": "For adult patients with severe, diffuse TBI and refractory ICP.",
+    "does_not_mean": [
+      "This trial does NOT mean that decompressive craniectomy should never be performed; its findings are specific to early craniectomy in patients with diffuse injury."
+    ],
+    "caveats": [
+      "This trial highlights the critical lesson that improving a physiological number (ICP) does not always translate to improved patient-centered outcomes."
+    ],
+    "takeaway": "",
+    "authors_conclusion": "In patients with severe diffuse traumatic brain injury and refractory intracranial hypertension, early decompressive craniectomy decreased ICP and ICU stay but was associated with more unfavorable functional outcomes at 6 months."
+  },
+  "outcomes": [
+    {
+      "name": "Unfavourable outcome (extended GOS) at 6 months",
+      "role": "primary",
+      "a": {
+        "text": "51/73",
+        "events": 51,
+        "total": 73,
+        "pct": 69.9
+      },
+      "b": {
+        "text": "42/82",
+        "events": 42,
+        "total": 82,
+        "pct": 51.2
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 2.21,
+        "ci": [
+          1.14,
+          4.26
+        ],
+        "p": "0.03",
+        "text": ""
+      },
+      "note": "",
+      "plot": {
+        "measure": "RR",
+        "value": 1.364,
+        "ci": [
+          1.052,
+          1.768
+        ],
+        "source": "computed"
+      }
+    }
+  ],
+  "appraisal": {
+    "rating": "",
+    "summary": "",
+    "internal_validity": "",
+    "external_validity": "",
+    "strengths": [
+      "**Study Design and Conduct:** As a multicenter, randomized controlled trial, it provided the first high-quality evidence on this important clinical question, challenging existing dogma.",
+      "**Generalizability:** The inclusion of 15 centers across three countries increases the external validity, making the results more applicable to a broad range of clinical settings than a single-center trial.",
+      "**Statistical Power:** Although stopped early, the trial had a large enough sample size to detect a statistically significant difference in the primary outcome.",
+      "**Patient-Centered Outcomes:** The primary outcome of functional status at 6 months is a robust and highly relevant outcome for patients and families, moving beyond simple physiological markers like ICP."
+    ],
+    "limitations": [
+      "**Internal Validity (Bias):** The study was unblinded. The primary outcome (functional status) was assessed via a structured telephone interview, which can be subjective and prone to bias when the assessor is not blinded to the treatment allocation.",
+      "**External Validity (Generalizability):** The trial focused on early craniectomy for diffuse injury, so the results may not apply to patients with focal mass lesions or those who receive the surgery later in their course as a rescue therapy.",
+      "**Other:** The trial was stopped early, which can sometimes affect the precision of the results and potentially overestimate the magnitude of the observed effect (in this case, harm). The crossover rate was also notable, as some patients in the standard-care group ultimately received a craniectomy."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": []
+  },
+  "recall": {
+    "numbers": [],
+    "takeaway": ""
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background and Rationale",
+      "md": "- **Existing Knowledge:** Decompressive craniectomy, a surgical procedure where a large section of the skull is removed to allow the swollen brain to expand, was known to be a powerful method for lowering dangerously high intracranial pressure (ICP) after traumatic brain injury (TBI). However, it was a major operation with its own risks.\n- **Knowledge Gap:** Despite its effectiveness in lowering ICP, there was no high-quality evidence from randomized controlled trials to determine if this surgical intervention actually improved long-term, patient-centered outcomes like functional recovery, or if it simply saved patients who would then be left in a state of severe disability.\n- **Proposed Hypothesis:** The authors hypothesized that early decompressive craniectomy would lead to better functional outcomes (lower rates of death or severe disability) compared to standard medical care alone."
+    },
+    {
+      "key": "methods",
+      "heading": "Study Design and Methods",
+      "md": "- **Design:** A multicenter, prospective, randomized, controlled trial (used to test the effectiveness of interventions).\n- **Setting:** 15 tertiary care hospitals in Australia, New Zealand, and Saudi Arabia.\n- **Trial Period:** Enrollment ran from December 2002 to April 2010.\n- Population:\n  - **Inclusion Criteria:** Adult patients (15-59 years) with severe, diffuse (no large hematomas) traumatic brain injury and refractory elevated ICP (>20 mm Hg for more than 15 minutes within a 1-hour period) despite initial medical therapies.\n  - **Exclusion Criteria:** Included patients with mass lesions requiring surgery, fixed and dilated pupils, or cardiac arrest before hospital arrival.\n- **Intervention:** Patients in the surgical group underwent a large, early decompressive craniectomy in addition to ongoing standard medical care.\n- **Control:** Patients in the standard-care group continued to receive advanced medical management for elevated ICP (including sedation, neuromuscular blockade, and hyperosmolar therapy). Barbiturate coma was the next step if ICP remained elevated.\n- **Management Common to Both Groups:** All patients were managed according to Brain Trauma Foundation guidelines for severe TBI.\n- **Power and Sample Size:** The authors calculated that a sample size of 210 patients would be required to have 80% power to detect a 20% absolute difference in the rate of unfavorable outcomes. (Power is a study's ability to find a real difference between treatments if one truly exists; 80% is the standard accepted level for clinical trials).\n- Outcomes:\n  - **Primary Outcome:** Unfavorable functional outcome at 6 months, defined as a score of 1 to 4 on the Extended Glasgow Outcome Scale (death, vegetative state, or severe disability requiring assistance for daily living).\n  - **Secondary Outcomes:** Included mortality, control of ICP, and length of stay in the ICU."
+    },
+    {
+      "key": "results",
+      "heading": "Key Results",
+      "md": "- **Enrollment and Baseline:** 155 patients were randomized (73 to craniectomy and 82 to standard care). The groups were well-matched at baseline.\n- **Trial Status:** The trial was stopped early by the data monitoring committee because of concerns about the primary outcome results, despite having not reached the planned sample size.\n- **Primary Outcome:** Patients in the decompressive craniectomy group had a significantly higher rate of unfavorable outcomes at 6 months (defined as death, a vegetative state, or severe disability requiring assistance for daily living): 51 of 73 patients (70%) in the craniectomy group had an unfavorable outcome, compared with 42 of 82 patients (51%) in the standard-care group (p=0.03).\n- **Secondary Outcomes:** Decompressive craniectomy was more effective at lowering ICP and resulted in fewer days in the ICU. However, there was no significant difference in the mortality rate between the two groups.\n- **Adverse Events:** Adverse events were common in both groups, consistent with the severity of the injury. There were no significant differences in the rates of complications such as hypotension, coagulopathy, or pneumonia between the groups."
+    },
+    {
+      "key": "statistics",
+      "heading": "Medical Statistics",
+      "md": "- **Analysis Principle:** The trial was analyzed using an intention-to-treat principle.\n- **Statistical Tests Used:** The primary outcome was analyzed using a chi-square test.\n- **Primary Outcome Analysis:** The primary outcome was a comparison of the proportions of patients with an unfavorable outcome between the two groups.\n- **Key Statistic(s) Reported:** Odds Ratio (OR) for an unfavorable outcome: 2.21 (95% CI, 1.14 to 4.26; P-value: 0.02).\n- Interpretation of Key Statistic(s):\n  - **Odds Ratio (OR):** § Formula: Conceptually, OR = (Odds of Unfavorable Outcome in Intervention Group) / (Odds of Unfavorable Outcome in Control Group). § Calculation: The paper reports the adjusted result as 2.21. § Clinical Meaning: The OR of 2.21 means that the odds of having an unfavorable outcome (death or severe disability) were more than twice as high in the craniectomy group compared to the standard-care group.\n  - **Confidence Interval (CI):** § Formula: Conceptually, CI = (Point Estimate) ± (Margin of Error). § Calculation: The 95% CI was 1.14 to 4.26. § Clinical Meaning: Since this entire range is above the line of no effect (1.0), it confirms that the result is statistically significant. It suggests that craniectomy is associated with harm in this patient population.\n  - **P-value:** The p-value of 0.02 is below the 0.05 threshold, indicating the result is statistically significant (a result is conventionally considered statistically significant if the p-value is less than 0.05).\n- Clinical Impact Measures:\n  - **Absolute Risk Increase (ARI):** § Formula: ARI = (Risk in Intervention Group) - (Risk in Control Group) § Calculation: ARI = 70% - 51% = 19%. § Clinical Meaning: For every 100 patients treated with early craniectomy, about 19 additional patients had an unfavorable outcome.\n  - **Number Needed to Harm (NNH):** § Formula: NNH = 1 / ARI § Calculation: NNH = 1 / 0.19 = 5.3, which is rounded down to 5. § Clinical Meaning: You would only need to treat 5 patients with early craniectomy to cause one additional unfavorable outcome.\n- **Subgroup Analyses:** The results were consistent across subgroups."
+    },
+    {
+      "key": "strengths",
+      "heading": "Strengths of the Study",
+      "md": "- **Study Design and Conduct:** As a multicenter, randomized controlled trial, it provided the first high-quality evidence on this important clinical question, challenging existing dogma.\n- **Generalizability:** The inclusion of 15 centers across three countries increases the external validity, making the results more applicable to a broad range of clinical settings than a single-center trial.\n- **Statistical Power:** Although stopped early, the trial had a large enough sample size to detect a statistically significant difference in the primary outcome.\n- **Patient-Centered Outcomes:** The primary outcome of functional status at 6 months is a robust and highly relevant outcome for patients and families, moving beyond simple physiological markers like ICP."
+    },
+    {
+      "key": "limitations",
+      "heading": "Limitations and Weaknesses",
+      "md": "- **Internal Validity (Bias):** The study was unblinded. The primary outcome (functional status) was assessed via a structured telephone interview, which can be subjective and prone to bias when the assessor is not blinded to the treatment allocation.\n- **External Validity (Generalizability):** The trial focused on early craniectomy for diffuse injury, so the results may not apply to patients with focal mass lesions or those who receive the surgery later in their course as a rescue therapy.\n- **Other:** The trial was stopped early, which can sometimes affect the precision of the results and potentially overestimate the magnitude of the observed effect (in this case, harm). The crossover rate was also notable, as some patients in the standard-care group ultimately received a craniectomy."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Conclusion of the Authors",
+      "md": "- In patients with severe diffuse traumatic brain injury and refractory intracranial hypertension, early decompressive craniectomy decreased ICP and ICU stay but was associated with more unfavorable functional outcomes at 6 months."
+    },
+    {
+      "key": "summary",
+      "heading": "To Summarize",
+      "md": "- **Impact on Current Practice:** This trial was highly influential and challenged the widespread practice of performing early decompressive craniectomy. It raised the critical concern that while the surgery could save lives, it might be saving them to a state of severe disability that patients and families would not have chosen.\n- Specific Recommendations:\n  - **Patient Selection:** For adult patients with severe, diffuse TBI and refractory ICP.\n  - **Actionable Intervention:** The results argue against the routine use of early decompressive craniectomy in this specific population.\n  - **Expected Benefit:** The intervention was associated with harm (an NNH of 5 for unfavorable outcome).\n- **What This Trial Does NOT Mean:** This trial does NOT mean that decompressive craniectomy should never be performed; its findings are specific to early craniectomy in patients with diffuse injury.\n- **Implementation Caveats:** This trial highlights the critical lesson that improving a physiological number (ICP) does not always translate to improved patient-centered outcomes."
+    },
+    {
+      "key": "context",
+      "heading": "Context and Related Studies",
+      "md": "- **Building on Previous Evidence:** The DECRA trial (2011) was the first major RCT to challenge the assumption that lowering ICP with craniectomy would automatically lead to better patient outcomes.\n- **Influence on Subsequent Research:** The surprising and controversial results of DECRA directly led to the design of the subsequent RESCUEicp trial (2016). RESCUEicp studied a slightly different population (including patients with mass lesions) and used a different surgical technique, and ultimately found that craniectomy did reduce mortality, though a higher proportion of survivors were left with severe disability."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved Questions & Future Directions",
+      "md": "- **Unresolved Questions:** The DECRA trial did not answer whether a different type of craniectomy or performing the surgery later in the clinical course would be beneficial.\n- **Future Directions:** The conflicting results between DECRA and RESCUEicp have fueled an ongoing debate. Future research is focused on identifying which specific patients with TBI are most likely to benefit from this major surgery, and which are more likely to be harmed."
+    },
+    {
+      "key": "appraisal",
+      "heading": "Framework for Critical Appraisal",
+      "md": "- **Clinical Question:** The research question was highly relevant, addressing a common and high-stakes intervention for which there was no high-quality evidence.\n- **Methods:** The multicenter RCT design was appropriate. However, the lack of blinding for the outcome assessment is a significant limitation that could have introduced bias. The specific surgical technique and the timing of the intervention are also key factors that limit the generalizability of the findings to all forms of decompressive craniectomy.\n- **Results:** The primary outcome was statistically significant and showed a clinically important increase in harm (NNH of 5). This surprising result, showing that an intervention could lower a physiological number (ICP) but worsen patient-centered outcomes, was a major finding.\n- **Conclusions and Applicability:** The authors' conclusion is a fair reflection of their data. The trial was instrumental in forcing the neurocritical care community to re-evaluate the goals of ICP management, shifting the focus from simply lowering a number to improving long-term functional recovery."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "esbicm"
+    ],
+    "conflicts": [],
+    "curated": true,
+    "check": "reviewed",
+    "pmid": "",
+    "note": ""
+  }
+}

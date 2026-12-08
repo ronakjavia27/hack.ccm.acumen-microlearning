@@ -1,0 +1,509 @@
+{
+  "schema": "hackccm.trial/v1",
+  "id": "ninds",
+  "acronym": "NINDS rt-PA Stroke Study",
+  "title": "Tissue Plasminogen Activator for Acute Ischemic Stroke",
+  "year": 1995,
+  "citation": {
+    "text": "National Institute of Neurological Disorders and Stroke rt-PA Stroke Study Group. Tissue plasminogen activator for acute ischemic stroke. N Engl J Med. 1995;333(24):1581-1587",
+    "journal": "New England Journal of Medicine",
+    "first_author": "The National Institute of Neurological Disorders and Stroke (NINDS) rt-PA Stroke Study Group",
+    "doi": "10.1056/nejm199512143332401",
+    "registration": "",
+    "funding": "The National Institute of Neurological Disorders and Stroke (NINDS)."
+  },
+  "taxonomy": {
+    "area": "Neurocritical Care",
+    "system": "Neurology",
+    "subtopic": "Acute Ischemic Stroke",
+    "tags": [
+      "alteplase",
+      "thrombolysis",
+      "acute ischaemic stroke",
+      "tPA",
+      "disability outcomes",
+      "time to treatment"
+    ],
+    "source_labels": {
+      "esbicm": [
+        "Neurological Critical Care",
+        "Ischemic & Hemorrhagic Stroke"
+      ],
+      "condensed": [
+        "Neuro"
+      ]
+    }
+  },
+  "legacy": {
+    "esbicm_slug": "ninds",
+    "esbicm_aliases": [],
+    "condensed": [
+      "Neuro/NINDS_rt-PA_Stroke_Study",
+      "Neuro/VA_Status_Epilepticus_Study"
+    ]
+  },
+  "design": {
+    "type": "RCT",
+    "label": "RCT — multicenter, double-blind, placebo-controlled",
+    "features": [
+      "multicentre",
+      "double-blind",
+      "placebo-controlled"
+    ],
+    "n": 333,
+    "evidence_level": "High-quality RCT",
+    "setting": "Hospital-based acute stroke care with urgent CT and laboratory evaluation.",
+    "follow_up": "3 months (primary); safety CT at 24 h and 7–10 days."
+  },
+  "pico": {
+    "population": "Adults with acute ischaemic stroke, clearly defined time of onset, measurable neurologic deficit on NIHSS, baseline CT without intracranial haemorrhage, treatment start within 3 hours.",
+    "intervention": "Intravenous alteplase 0.9 mg/kg (max 90 mg), 10% as bolus, remainder infused over 60 minutes. No anticoagulants/antiplatelets for 24 h; blood pressure maintained within prespecified limits.",
+    "comparison": "Matching placebo, identical bolus/infusion schedule and post-treatment constraints (including 24 h antithrombotic avoidance, BP targets).",
+    "outcome": "Primary (Part 2): Global test across four 3-month disability measures (Barthel Index 95-100, mRS 0-1, Glasgow Outcome Scale 1, NIHSS 0-1)."
+  },
+  "pico_question": "In adult patients with acute ischemic stroke treated within 3 hours of symptom onset (Population), does treatment with intravenous recombinant tissue plasminogen activator (t-PA) (Intervention) compared to placebo (Comparison) improve the rate of favorable functional outcome at 3 months (Outcome)?",
+  "arms": [
+    {
+      "id": "a",
+      "label": "Alteplase",
+      "detail": "Intravenous alteplase 0.9 mg/kg (max 90 mg), 10% as bolus, remainder infused over 60 minutes. No anticoagulants/antiplatelets for 24 h; blood pressure maintained within prespecified limits.",
+      "n": null
+    },
+    {
+      "id": "b",
+      "label": "Placebo",
+      "detail": "Matching placebo, identical bolus/infusion schedule and post-treatment constraints (including 24 h antithrombotic avoidance, BP targets).",
+      "n": null
+    }
+  ],
+  "verdict": {
+    "result": "positive",
+    "label": "Positive",
+    "one_liner": "In adults with acute ischaemic stroke treated within 3 hours, intravenous alteplase improved 3-month disability outcomes across multiple scales (Part 2 global OR 1.7, 95% CI 1.2-2.6), with increased symptomatic ICH (6.4% vs 0.6%) but no mortality difference (17% vs 21%, p=0.30).",
+    "bottom_line": "This trial established intravenous alteplase as standard of care for acute ischemic stroke within 3 hours, shifting stroke care to a time-critical emergency model.",
+    "applies_to": "Patients with acute ischaemic stroke presenting within 3 hours, without major bleeding contraindications, in systems capable of rapid imaging, laboratory evaluation, and stroke expertise.",
+    "does_not_mean": [
+      "Alteplase does not reduce mortality; its benefit is in reducing disability. It does not obviate the need for endovascular therapy in large vessel occlusion."
+    ],
+    "caveats": [
+      "Strict adherence to eligibility criteria and blood pressure control is essential to minimise ICH risk.",
+      "Door-to-needle time should be minimised; protocols for rapid assessment and treatment must be in place.",
+      "Antiplatelet/anticoagulant avoidance for 24 hours post-thrombolysis is mandatory."
+    ],
+    "takeaway": "Alteplase within 3 hours of acute ischaemic stroke improves functional outcomes (disability) at 3 months, with an acceptable increase in symptomatic ICH and no mortality difference.",
+    "authors_conclusion": "In patients with acute ischaemic stroke treated within 3 hours, intravenous alteplase improved the chance of minimal or no disability at 3 months across multiple functional measures, at the cost of increased symptomatic intracerebral haemorrhage, without a significant effect on mortality."
+  },
+  "outcomes": [
+    {
+      "name": "Primary global disability statistic (Part 2, 0–180 min)",
+      "role": "primary",
+      "a": {
+        "text": "N=168"
+      },
+      "b": {
+        "text": "N=165"
+      },
+      "effect": {
+        "measure": "OR",
+        "value": 1.7,
+        "ci": [
+          1.2,
+          2.6
+        ],
+        "p": "0.008",
+        "text": "OR 1.7 1.2–2.6"
+      },
+      "note": "Global test across Barthel, mRS, GOS, NIHSS.",
+      "plot": {
+        "measure": "OR",
+        "value": 1.7,
+        "ci": [
+          1.2,
+          2.6
+        ],
+        "source": "reported"
+      }
+    },
+    {
+      "name": "Barthel Index 95–100 at 3 months (Part 2)",
+      "role": "secondary",
+      "a": {
+        "events": 84,
+        "total": 168,
+        "text": "84/168 (50%)",
+        "pct": 50.0
+      },
+      "b": {
+        "events": 63,
+        "total": 165,
+        "text": "63/165 (38%)",
+        "pct": 38.2
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.3,
+        "ci": [
+          1.0,
+          1.7
+        ],
+        "p": "0.026",
+        "text": "RR 1.3 1.0–1.7"
+      },
+      "note": "Also reported: OR 1.6, 95% CI 1.1–2.5.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.31,
+        "ci": [
+          1.024,
+          1.675
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "mRS 0–1 at 3 months (Part 2)",
+      "role": "secondary",
+      "a": {
+        "events": 65,
+        "total": 168,
+        "text": "65/168 (39%)",
+        "pct": 38.7
+      },
+      "b": {
+        "events": 43,
+        "total": 165,
+        "text": "43/165 (26%)",
+        "pct": 26.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.5,
+        "ci": [
+          1.1,
+          2.0
+        ],
+        "p": "0.019",
+        "text": "RR 1.5 1.1–2.0"
+      },
+      "note": "Also reported: OR 1.7, 95% CI 1.1–2.6.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.485,
+        "ci": [
+          1.078,
+          2.044
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Glasgow Outcome Scale 1 at 3 months (Part 2)",
+      "role": "secondary",
+      "a": {
+        "events": 74,
+        "total": 168,
+        "text": "74/168 (44%)",
+        "pct": 44.0
+      },
+      "b": {
+        "events": 53,
+        "total": 165,
+        "text": "53/165 (32%)",
+        "pct": 32.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.4,
+        "ci": [
+          1.0,
+          1.8
+        ],
+        "p": "0.025",
+        "text": "RR 1.4 1.0–1.8"
+      },
+      "note": "Also reported: OR 1.6, 95% CI 1.1–2.5.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.371,
+        "ci": [
+          1.037,
+          1.814
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "NIHSS 0–1 at 3 months (Part 2)",
+      "role": "secondary",
+      "a": {
+        "events": 52,
+        "total": 168,
+        "text": "52/168 (31%)",
+        "pct": 31.0
+      },
+      "b": {
+        "events": 33,
+        "total": 165,
+        "text": "33/165 (20%)",
+        "pct": 20.0
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.5,
+        "ci": [
+          1.0,
+          2.2
+        ],
+        "p": "0.033",
+        "text": "RR 1.5 1.0–2.2"
+      },
+      "note": "Also reported: OR 1.7, 95% CI 1.0–2.8.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.548,
+        "ci": [
+          1.059,
+          2.262
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Early neurologic improvement (combined 0–90 min)",
+      "role": "secondary",
+      "a": {
+        "events": 87,
+        "total": 157,
+        "text": "87/157 (55%)",
+        "pct": 55.4
+      },
+      "b": {
+        "events": 61,
+        "total": 145,
+        "text": "61/145 (42%)",
+        "pct": 42.1
+      },
+      "effect": {
+        "measure": "RR",
+        "value": 1.3,
+        "ci": [
+          1.0,
+          1.7
+        ],
+        "p": "0.02",
+        "text": "RR 1.3 1.0–1.7"
+      },
+      "note": "Improvement defined as ≥4-point NIHSS improvement or complete resolution.",
+      "plot": {
+        "measure": "RR",
+        "value": 1.317,
+        "ci": [
+          1.039,
+          1.67
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Symptomatic intracerebral haemorrhage within 36 h (overall)",
+      "role": "safety",
+      "a": {
+        "text": "6.4%"
+      },
+      "b": {
+        "text": "0.6%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "<0.001",
+        "text": ""
+      },
+      "note": "Part 1: 6% vs 0%; Part 2: 7% vs 1%.",
+      "plot": null
+    },
+    {
+      "name": "All-cause mortality at 90 days (combined parts)",
+      "role": "secondary",
+      "a": {
+        "events": 54,
+        "total": 312,
+        "text": "54/312 (17%)",
+        "pct": 17.3
+      },
+      "b": {
+        "events": 64,
+        "total": 312,
+        "text": "64/312 (21%)",
+        "pct": 20.5
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "0.30",
+        "text": ""
+      },
+      "note": "No significant difference.",
+      "plot": {
+        "measure": "RR",
+        "value": 0.844,
+        "ci": [
+          0.609,
+          1.169
+        ],
+        "source": "computed"
+      }
+    },
+    {
+      "name": "Minor external bleeding within 10 days",
+      "role": "safety",
+      "a": {
+        "text": "23%"
+      },
+      "b": {
+        "text": "3%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Most frequent non-intracranial bleeding difference.",
+      "plot": null
+    },
+    {
+      "name": "New ischaemic stroke during follow-up",
+      "role": "secondary",
+      "a": {
+        "text": "Part 1: 8%, Part 2: 4%"
+      },
+      "b": {
+        "text": "Part 1: 7%, Part 2: 4%"
+      },
+      "effect": {
+        "measure": "",
+        "value": null,
+        "ci": null,
+        "p": "",
+        "text": ""
+      },
+      "note": "Rates were similar between groups.",
+      "plot": null
+    }
+  ],
+  "appraisal": {
+    "rating": "High",
+    "summary": "This trial provides high-quality evidence that alteplase improves functional outcomes when given within 3 hours of acute ischemic stroke, with a manageable increase in symptomatic ICH. Internal validity is strong, though modest baseline imbalances and the two-part design reduce confidence slightly. External validity is limited to early presenters in organized stroke systems.",
+    "internal_validity": "Internal validity is strong given double-blinding, stratified randomisation, high protocol adherence, and minimal missing outcomes, although the two-part structure and modest baseline imbalances warrant attention when interpreting effect sizes.",
+    "external_validity": "External validity is moderate: results are highly applicable to patients meeting the strict early-presenter criteria in stroke-capable systems, but less generalisable to the broader stroke population who present later or fall outside trial eligibility constraints.",
+    "strengths": [
+      "Rigorous randomised double-blind design; multicentre enrolment.",
+      "Explicit time-to-treatment stratification (0–90 vs 91–180 min).",
+      "Standardised alteplase dosing with central blinded CT interpretation.",
+      "Clinically meaningful 3-month disability outcomes using multiple validated instruments.",
+      "Minimal missing outcome data with prespecified handling."
+    ],
+    "limitations": [
+      "Two-part design with different primary endpoints complicates overall interpretation.",
+      "Modest sample size by modern standards.",
+      "Strict eligibility and very-early treatment window limit generalisability.",
+      "Increased symptomatic intracerebral haemorrhage risk requires careful translation into real-world systems and governance."
+    ]
+  },
+  "context": {
+    "related": [],
+    "unresolved": [
+      "Optimal thrombolysis in extended time windows (3–4.5 hours) and wake-up strokes.",
+      "Balancing ICH risk with benefit in milder strokes or patients with extensive early ischaemic changes.",
+      "Integration with endovascular therapy in large vessel occlusion."
+    ]
+  },
+  "recall": {
+    "numbers": [
+      "Part 2 n=333",
+      "Global disability OR 1.7 (95% CI 1.2–2.6, p=0.008)",
+      "mRS 0–1: 39% vs 26%",
+      "Symptomatic ICH 6.4% vs 0.6%",
+      "90-day mortality 17% vs 21% (p=0.30)"
+    ],
+    "takeaway": "Alteplase within 3 hours of acute ischaemic stroke improves functional outcomes (disability) at 3 months, with an acceptable increase in symptomatic ICH and no mortality difference."
+  },
+  "sections": [
+    {
+      "key": "background",
+      "heading": "Background",
+      "md": "**What was known.** Acute ischaemic stroke was a leading cause of death and long-term disability with limited acute disease-modifying therapies available. Reperfusion with intravenous thrombolysis was biologically plausible but carried a feared trade-off of intracranial haemorrhage and early harm.\n\n**Gap.** Definitive evidence on whether very-early intravenous alteplase (rt‑PA) could improve neurologic and functional outcomes with an acceptable safety profile was lacking.\n\n**Hypothesis.** In adults with acute ischaemic stroke treated within 3 hours, intravenous alteplase improves neurologic recovery at 24 hours (Part 1) and functional outcomes at 3 months (Part 2) compared with placebo."
+    },
+    {
+      "key": "methods",
+      "heading": "Methods",
+      "md": "**Design:** Randomised, multicentre, double-blind, placebo-controlled trial; stratified by clinical centre and time from onset to start of treatment (0–90 vs 91–180 minutes); two sequential parts with different primary endpoints.\n\n**Setting:** Hospital-based acute stroke care with urgent CT and laboratory evaluation.\n\n**Inclusion**\n- Acute ischaemic stroke with clearly defined time of onset\n- Measurable neurologic deficit on the NIH Stroke Scale\n- Baseline CT without intracranial haemorrhage\n- Treatment start within 3 hours (0–180 minutes)\n\n**Exclusion**\n- Stroke or serious head trauma in prior 3 months\n- Major surgery in prior 14 days\n- Any history of intracranial haemorrhage\n- Rapidly improving or minor symptoms\n- Symptoms suggestive of subarachnoid haemorrhage\n- GI or urinary tract haemorrhage in prior 21 days\n- Arterial puncture at noncompressible site in prior 7 days\n- Seizure at onset\n- Systolic BP >185 mmHg or diastolic BP >110 mmHg (including if aggressive lowering required)\n- Anticoagulant use or heparin in prior 48 hours with elevated aPTT\n- Prothrombin time >15 seconds\n- Platelets <100,000/mm³\n- Glucose <50 mg/dL or >400 mg/dL\n\n**Intervention:** Intravenous alteplase (rt‑PA) 0.9 mg/kg (maximum 90 mg): 10% as initial bolus, remainder infused over 60 minutes. No anticoagulants or antiplatelet agents for 24 h after treatment; blood pressure maintained within prespecified limits.\n\n**Comparison:** Matching placebo administered using the same bolus/infusion schedule and the same post-treatment constraints (antithrombotic avoidance for 24 h, identical BP targets).\n\n**Blinding:** Double-blind (patients, treating teams, outcome assessors). CT scans interpreted centrally by a radiologist blinded to clinical information including treatment assignment.\n\n**Sample size & power:** Part 2 planned 320 patients (160 per group) to detect a 20 percentage point difference with 95% power at 5% significance; actual enrolment 333 (168 alteplase, 165 placebo).\n\n**Primary outcome:** Part 2: Global test across four 3-month disability measures (Barthel Index 95–100, mRS 0–1, Glasgow Outcome Scale 1, NIHSS 0–1). Part 1: early neurologic improvement (≥4-point NIHSS improvement or complete resolution) at 24 hours.\n\n**Secondary outcomes**\n- Individual disability scale endpoints at 3 months (Barthel, mRS, GOS, NIHSS)\n- Early neurologic improvement at 24 hours\n- All-cause mortality at 90 days\n- Symptomatic intracerebral haemorrhage within 36 hours\n- Minor external bleeding within 10 days\n- New ischaemic stroke during follow-up\n\n**Follow-up:** 3 months (primary); safety CT at 24 h and 7–10 days."
+    },
+    {
+      "key": "results",
+      "heading": "Key results",
+      "md": "- Alteplase improved 3-month disability across multiple scales (e.g., mRS 0–1: 39% vs 26% in Part 2).\n- Symptomatic ICH within 36 h was higher with alteplase (6.4% vs 0.6%; P<0.001); 90-day mortality not statistically different (17% vs 21%; P=0.30).\n- Efficacy present in both time strata (global OR 1.9 for 0–90 and 91–180 min)."
+    },
+    {
+      "key": "subgroups",
+      "heading": "Subgroups",
+      "md": "| subgroup | group a | group b | effect measure | effect value | ci 95 | p interaction |\n|---|---|---|---|---|---|---|\n| Onset-to-treatment 0–90 min – Global statistic at 3 months | N=157 | N=145 | OR | 1.9 | 1.2–2.9 |  |\n| Onset-to-treatment 91–180 min – Global statistic at 3 months | N=155 | N=167 | OR | 1.9 | 1.3–2.9 |  |"
+    },
+    {
+      "key": "safety",
+      "heading": "Safety",
+      "md": "- Symptomatic intracerebral haemorrhage within 36 hours: 6.4% (alteplase) vs 0.6% (placebo), P<0.001.\n- All-cause mortality at 90 days: 17% vs 21%, P=0.30 (not significant).\n- Minor external bleeding within 10 days: 23% vs 3%.\n- New ischaemic stroke during follow-up: similar rates between groups (Part 1: 8% vs 7%; Part 2: 4% vs 4%)."
+    },
+    {
+      "key": "internal_validity",
+      "heading": "Internal validity",
+      "md": "- **Randomisation & allocation:** Permuted-block randomisation (varying block size) stratified by centre and time-to-treatment (0–90 vs 91–180 min). Allocation concealment not detailed, but identical placebo and blinding reduce risk.\n- **Blinding / performance bias:** Double-blind; central blinded CT interpretation by a radiologist unaware of treatment. Clinical outcome assessors certified and not involved in initial treatment.\n- **Attrition / ITT vs per-protocol:** Minimal missing primary outcome data: Part 1 missing 1 of 291; Part 2 missing 7 of 1332 measures across 4 patients, handled prespecifically (later measurements or worst-score assignment). ITT analysis maintained.\n- **Protocol adherence / crossover:** High dose delivery: Part 1 full dose (±5%) in 90% (alteplase) vs 92% (placebo); Part 2 in 93% vs 93%. Crossover not reported.\n- **Baseline balance:** Overall similar stroke severity (median NIHSS 14 vs 14 in Part 1; 14 vs 15 in Part 2). Notable imbalances: weight in Part 1 (76 ± 15 kg vs 80 ± 18 kg), age in Part 2 (69 ± 12 vs 66 ± 13 years) – additional covariate adjustment performed when P<0.05.\n\n**Verdict:** Internal validity is strong given double-blinding, stratified randomisation, high protocol adherence, and minimal missing outcomes, although the two-part structure and modest baseline imbalances warrant attention when interpreting effect sizes."
+    },
+    {
+      "key": "external_validity",
+      "heading": "External validity",
+      "md": "- **Population representativeness:** Typical moderate-severity ischaemic strokes (median NIHSS 14–15) enrolled. Only patients presenting and treatable within 3 hours eligible; minor/rapidly improving strokes, recent bleeding risks, and uncontrolled hypertension excluded.\n- **Applicability / setting:** Findings translate best to systems with rapid prehospital recognition and streamlined in-hospital workflows (urgent CT, stroke expertise, BP control). Limited where onset-to-needle time routinely exceeds 3 hours or imaging/laboratory infrastructure is constrained.\n\n**Verdict:** External validity is moderate: results are highly applicable to patients meeting the strict early-presenter criteria in stroke-capable systems, but less generalisable to the broader stroke population who present later or fall outside trial eligibility constraints."
+    },
+    {
+      "key": "strengths_limitations",
+      "heading": "Strengths and limitations",
+      "md": "**Strengths**\n- Rigorous randomised double-blind design; multicentre enrolment.\n- Explicit time-to-treatment stratification (0–90 vs 91–180 min).\n- Standardised alteplase dosing with central blinded CT interpretation.\n- Clinically meaningful 3-month disability outcomes using multiple validated instruments.\n- Minimal missing outcome data with prespecified handling.\n\n**Limitations**\n- Two-part design with different primary endpoints complicates overall interpretation.\n- Modest sample size by modern standards.\n- Strict eligibility and very-early treatment window limit generalisability.\n- Increased symptomatic intracerebral haemorrhage risk requires careful translation into real-world systems and governance."
+    },
+    {
+      "key": "conclusion",
+      "heading": "Authors' conclusion",
+      "md": "In patients with acute ischaemic stroke treated within 3 hours, intravenous alteplase improved the chance of minimal or no disability at 3 months across multiple functional measures, at the cost of increased symptomatic intracerebral haemorrhage, without a significant effect on mortality."
+    },
+    {
+      "key": "controversies",
+      "heading": "Controversies",
+      "md": "- **System readiness and patient selection:** Accompanying editorial framed thrombolysis as crossing a clinical threshold while emphasising the necessity of system-level readiness and careful patient selection in view of haemorrhagic risk.\n- **Internal validity concerns:** Debate focused on whether chance baseline imbalances and the two-part structure could inflate apparent benefit; a formal reanalysis of the NINDS dataset reported that baseline imbalance did not account for the observed treatment effect and supported the trial’s primary conclusions.\n- **Time-to-treatment effect:** Subsequent pooled and individual-patient meta-analytic evidence reinforced a strong time-to-treatment relationship for intravenous alteplase, with greatest net benefit early and attenuation with delay, contextualising the NINDS ‘within 3 hours’ window as the high-yield part of a broader time-dependent effect spectrum.\n- **Real-world implementation challenges:** Implementation studies demonstrated that thrombolysis could be delivered in routine practice with acceptable haemorrhage rates, but also highlighted frequent protocol deviations and the importance of governance, audit, and time-based quality targets for safe scale-up.\n- **Guideline adoption:** Major contemporary guidelines incorporate the NINDS paradigm: intravenous alteplase is recommended for eligible patients treated within 3 hours, with additional selection criteria used for extended windows and special populations in later evidence syntheses."
+    },
+    {
+      "key": "unresolved",
+      "heading": "Unresolved questions",
+      "md": "- Optimal thrombolysis in extended time windows (3–4.5 hours) and wake-up strokes.\n- Balancing ICH risk with benefit in milder strokes or patients with extensive early ischaemic changes.\n- Integration with endovascular therapy in large vessel occlusion."
+    }
+  ],
+  "provenance": {
+    "sources": [
+      "condensed",
+      "esbicm"
+    ],
+    "conflicts": [
+      {
+        "field": "design.n",
+        "condensed": 333,
+        "esbicm": 624
+      }
+    ],
+    "curated": true,
+    "check": "source",
+    "pmid": "",
+    "note": ""
+  }
+}
