@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelvic Trauma in the ER and ICU</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🦴 Pelvic Trauma in the ER and ICU</h1>
+  <p>Classify, bind, find the bleeding source and choose packing, embolisation or a bridge</p>
+  <div class="chips"><span>Young-Burgess</span><span>Tile</span><span>Pelvic binder</span><span>E-FAST</span><span>Preperitoneal packing</span><span>Angio-embolisation</span><span>REBOA</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#class">2 Classification</a><a href="#first">3 First hour</a><a href="#algo">4 Pathway</a><a href="#control">5 Haemorrhage control</a><a href="#icu">6 ICU care</a><a href="#comp">7 Complications</a><a href="#evid">8 Evidence</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Why the pelvis kills</h2>
+<div class="call pearl"><b>In 30 seconds:</b> An unstable pelvic ring bleeds from fracture surfaces, the presacral venous plexus and branches of the internal iliac artery. Most of that bleeding is <b>venous or bony</b>, so a <b>binder, resuscitation with blood and early packing or external fixation</b> do more than embolisation alone. Always look for other sources first: <b>chest, abdomen (E-FAST), long bones and the floor</b>. In an unstable patient with a negative E-FAST, the pelvis is the likely source and the next step is binder, blood, tranexamic acid and a haemorrhage-control route chosen by what your hospital can deliver fast.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<ul>
+<li>Mortality is highest in patients who arrive in shock; associated head, chest and abdominal injuries add to it.</li>
+<li>The ICU role is resuscitation, correcting coagulopathy, monitoring for abdominal compartment syndrome, preventing thrombosis and infection, and bridging to definitive fixation.</li>
+</ul>
+</section>
+
+<section id="class">
+<h2><span class="num">2</span> Classification</h2>
+<p>Two systems are used together: <b>Young-Burgess</b> names the force, <b>Tile</b> names the stability.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Type</th><th>Mechanism</th><th>Stability</th><th>Key features</th></tr>
+<tr><td>APC I</td><td>Anteroposterior compression</td><td>Stable</td><td>Mild symphysis widening; posterior ligaments intact</td></tr>
+<tr><td>APC II</td><td>Anteroposterior compression</td><td>Rotationally unstable</td><td>Wider symphysis, anterior sacroiliac ligaments torn, posterior intact ("open book")</td></tr>
+<tr><td>APC III</td><td>Anteroposterior compression</td><td>Completely unstable</td><td>Complete sacroiliac disruption</td></tr>
+<tr><td>LC I</td><td>Lateral compression</td><td>Stable</td><td>Pubic rami fractures, sacral compression on the same side</td></tr>
+<tr><td>LC II</td><td>Lateral compression</td><td>Rotationally unstable</td><td>Rami fractures plus iliac wing (crescent) fracture</td></tr>
+<tr><td>LC III</td><td>Lateral compression</td><td>Completely unstable</td><td>LC injury on one side with an opposite open-book injury ("windswept pelvis")</td></tr>
+<tr><td>Vertical shear</td><td>Vertical force</td><td>Completely unstable</td><td>Vertical displacement, complete ligament disruption</td></tr>
+</table></div>
+<div class="grid g2">
+<div class="card teal"><h4>Tile</h4><ul><li><b>A:</b> stable, ring intact (iliac wing, avulsion)</li><li><b>B:</b> rotationally unstable, vertically stable (APC I-II, LC I-II)</li><li><b>C:</b> rotationally and vertically unstable (APC III, LC III, vertical shear)</li></ul></div>
+<div class="card orange"><h4>Why it matters</h4><ul><li>Open-book injuries enlarge the pelvic volume and respond to a binder.</li><li>Lateral compression injuries reduce volume; a binder helps less and over-tightening can displace fragments.</li><li>Type C patterns carry the highest bleeding and ICU needs.</li></ul></div>
+</div>
+</section>
+
+<section id="first">
+<h2><span class="num">3</span> The first hour</h2>
+<div class="steps">
+<div class="s"><b>Primary survey (ATLS)</b> Airway with cervical spine care, oxygen, two large-bore lines, quick neurological check, full exposure with warmth.</div>
+<div class="s"><b>Recognise a major pelvic bleed</b> Shock, a large base deficit or lactate, coagulopathy on first labs, rising transfusion need, or clinical instability, crepitus, leg-length discrepancy, flank or perineal bruising.</div>
+<div class="s"><b>Apply a pelvic binder early</b> For any suspected ring disruption from a high-energy mechanism with pain or instability, in stable and unstable patients alike. Bring the legs together with gentle internal rotation, then place the binder <b>over the greater trochanters, not the iliac crests</b>. Tension follows the device instructions. Record the time and recheck the legs' neurovascular status.</div>
+<div class="s"><b>Do not "spring" or repeatedly stress the pelvis</b> It dislodges clots. Log-roll only when needed.</div>
+<div class="s"><b>Reassess the binder</b> Leave it until haemorrhage is controlled or imaging excludes a significant injury; skin pressure injury grows with time, so review it within hours and keep the surgical team informed.</div>
+</div>
+</section>
+
+<section id="algo">
+<h2><span class="num">4</span> Diagnostic and decision pathway</h2>
+<h3>Unstable patient</h3>
+<div class="algo">
+  <div class="row"><div class="a"><b>1 · Bedside</b>AP pelvis film, E-FAST (chest, pericardium, abdomen).</div><div class="arr">→</div><div class="b"><b>Next</b>Positive E-FAST or peritoneal aspirate: control the abdomen first.</div></div>
+  <div class="row"><div class="a"><b>2 · Abdomen is the source</b>Laparotomy, with preperitoneal packing and external fixation if the pelvis is also bleeding.</div><div class="arr">→</div><div class="b"><b>Then</b>ICU, correct coagulopathy, plan fixation.</div></div>
+  <div class="row"><div class="a"><b>3 · E-FAST negative</b>Pelvis likely: binder on, massive transfusion protocol, tranexamic acid, warm and give calcium.</div><div class="arr">→</div><div class="b"><b>Choose route</b>Preperitoneal packing, angio-embolisation, or both, by local speed and skill.</div></div>
+  <div class="row"><div class="a"><b>4 · Peri-arrest</b>REBOA is a possible bridge only where a trained team and a protocol exist.</div><div class="arr">→</div><div class="b"><b>Note</b>See the UK-REBOA trial in section 8.</div></div>
+</div>
+<h3>Stable or responding patient</h3>
+<ul>
+<li>AP pelvis film, then <b>contrast CT of the abdomen and pelvis</b> for the fracture pattern, associated injuries and arterial extravasation (a "blush").</li>
+<li>Findings that point to angiography: arterial blush, a large pelvic haematoma, a major unstable pattern or older age with a major fracture. Haemodynamic status can change quickly, so a blush needs action even in a patient who looks stable.</li>
+<li>CT cystography or urethrography if the bladder or urethra is suspected.</li>
+</ul>
+</section>
+
+<section id="control">
+<h2><span class="num">5</span> Haemorrhage control options</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Binder and external fixation</h4><ul><li>The binder is the temporary measure.</li><li>Anterior frame or posterior C-clamp gives damage-control stability for rotationally unstable patterns.</li><li>Reduces pelvic volume and fracture-surface bleeding.</li></ul></div>
+<div class="card blue"><h4>Preperitoneal pelvic packing</h4><ul><li>Suprapubic incision, packs placed into the preperitoneal space.</li><li>Tamponades the venous plexus and fracture surfaces.</li><li>Useful when angiography is not immediately available or as an adjunct, usually with fixation.</li></ul></div>
+<div class="card purple"><h4>Angiography and embolisation</h4><ul><li>Controls <b>arterial</b> bleeding from internal iliac branches.</li><li>Selective embolisation is preferred over non-selective where possible.</li><li>Does not treat venous or bony bleeding; repeat angiography is sometimes needed.</li></ul></div>
+<div class="card red"><h4>REBOA (zone 3)</h4><ul><li>Balloon in the distal aorta, below the renal arteries, as a bridge to definitive control.</li><li>Occlusion time must be short, with the ischaemic and reperfusion costs in mind.</li><li>Needs an experienced operator; the randomised evidence does not show benefit (section 8).</li></ul></div>
+</div>
+</section>
+
+<section id="icu">
+<h2><span class="num">6</span> ICU management</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Admit to ICU when</h4><ul><li>Shock, acidosis or coagulopathy</li><li>Embolisation or surgery for bleeding</li><li>Unstable fracture patterns (LC II/III, APC II/III, vertical shear)</li><li>Associated head, chest, abdominal or long-bone injury</li><li>Large transfusion requirement, vasopressors or ventilation</li></ul></div>
+<div class="card orange"><h4>Resuscitation goals</h4><ul><li>Damage-control resuscitation with balanced blood products, not crystalloid</li><li>Permissive hypotension only while bleeding is uncontrolled and there is no brain injury</li><li>Early tranexamic acid, normal ionised calcium, active warming</li><li>Restrictive transfusion once bleeding stops; lactate and base deficit as perfusion markers</li></ul></div>
+<div class="card blue"><h4>Analgesia</h4><ul><li>Multimodal, with regional options such as fascia iliaca or femoral block for anterior injuries</li><li>Keep enough wakefulness to follow neurology</li></ul></div>
+<div class="card green"><h4>Thromboprophylaxis</h4><ul><li>Pelvic fractures carry a high thrombosis risk.</li><li>Mechanical prophylaxis at once; low-molecular-weight heparin as soon as bleeding is controlled, dosed for weight and kidney function.</li></ul></div>
+</div>
+<ul>
+<li><b>Open pelvic fractures</b> (wounds, perineum, rectum, vagina): antibiotics, debridement, and bowel or urinary diversion when injured.</li>
+<li><b>Timing of fixation:</b> damage-control external fixation early in unstable patients; definitive internal fixation once physiology and soft tissues allow, within days rather than weeks.</li>
+</ul>
+</section>
+
+<section id="comp">
+<h2><span class="num">7</span> Complications</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Complication</th><th>Cause</th><th>Prevention or response</th></tr>
+<tr><td>Haemorrhagic shock</td><td>Unstable pattern, delayed stabilisation</td><td>Binder, packing, embolisation, balanced transfusion</td></tr>
+<tr><td>Coagulopathy</td><td>Shock, dilution, hypothermia, acidosis</td><td>Balanced products, warming, calcium, fibrinogen (see the TIC page)</td></tr>
+<tr><td>Abdominal compartment syndrome</td><td>Retroperitoneal haematoma, massive resuscitation</td><td>Measure bladder pressure; decompress if needed</td></tr>
+<tr><td>Venous thromboembolism</td><td>Immobility, venous injury</td><td>Early prophylaxis</td></tr>
+<tr><td>Limb compartment syndrome</td><td>Associated fractures, reperfusion</td><td>Serial examination, fasciotomy</td></tr>
+<tr><td>Infection and sepsis</td><td>Open fracture, urinary or rectal injury</td><td>Antibiotics, debridement, diversion</td></tr>
+<tr><td>Late problems</td><td>Malunion, nerve injury, urethral stricture</td><td>Revision surgery, urology, pain and rehabilitation care</td></tr>
+</table></div>
+</section>
+
+<section id="evid">
+<h2><span class="num">8</span> Evidence</h2>
+<div class="trial"><span class="tag harm">Randomised trial</span><div class="t">UK-REBOA: emergency-department REBOA for exsanguinating trauma</div><div class="meta">Jansen et al. · JAMA 2023 · 90 patients, 16 UK trauma centres · Bayesian</div>
+<div class="row"><b>Result:</b> 90-day mortality was 54% with REBOA plus standard care versus 42% with standard care alone (odds ratio 1.58, 95% credible interval 0.72 to 3.52). Deaths from bleeding were more frequent in the REBOA arm.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> in this setting REBOA did not reduce mortality and may have increased it. Use it only in a trained programme.</div></div>
+<div class="trial"><span class="tag benefit">Randomised trial</span><div class="t">PROPPR: 1:1:1 versus 1:1:2 plasma, platelets and red cells</div><div class="meta">Holcomb et al. · JAMA 2015 · 680 patients, 12 North American centres</div>
+<div class="row"><b>Result:</b> mortality at 24 hours and 30 days did not differ significantly. Death from exsanguination was lower (9.2% versus 14.6%) and haemostasis more frequent (86% versus 78%) with 1:1:1, with no excess in the 23 prespecified complications.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<div class="take"><b>Take-home:</b> early balanced products are the standard for massive transfusion.</div></div>
+<div class="trial"><span class="tag benefit">Randomised trial</span><div class="t">CRASH-2: tranexamic acid in bleeding trauma</div><div class="meta">CRASH-2 collaborators · Lancet 2010 · 20,211 adults, 274 hospitals</div>
+<div class="row"><b>Result:</b> all-cause mortality 14.5% versus 16.0% (relative risk 0.91); death from bleeding 4.9% versus 5.7%. Regimen: 1 g over 10 minutes, then 1 g over 8 hours.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+<div class="take"><b>Take-home:</b> give tranexamic acid early and as part of resuscitation, not late.</div></div>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>"Aggressive fluid resuscitation."</b> The note's circulation step calls for aggressive fluids before blood. Current practice limits crystalloid and moves quickly to blood products; the note itself later endorses balanced resuscitation and permissive hypotension.</div>
+<div class="call warn"><b>REBOA presented as a standard option.</b> The note lists it for patients in extremis without qualification. The UK-REBOA randomised trial found no benefit and a signal toward harm, so it is described here as a bridge only for experienced centres.</div>
+<div class="call warn"><b>Unsourced figures.</b> Embolisation success rates, repeat-angiography rates, mortality percentages, transfusion thresholds, binder tension, REBOA time limit and the indomethacin prophylaxis advice were not confirmed against a source and are stated qualitatively or left out.</div>
+<div class="call warn"><b>Heparin doses.</b> Prophylactic doses vary by weight, kidney function and local trauma protocol; confirm with local protocol.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Binder on the greater trochanters, not the iliac crests.</li>
+<li>Negative E-FAST in an unstable patient shifts the suspicion to the pelvis and the limbs.</li>
+<li>Angiography handles arterial bleeding only; venous and bony bleeding needs packing and fixation.</li>
+<li>A CT blush needs action even if the patient looks stable.</li>
+<li>Blood products, not crystalloid; tranexamic acid early; keep calcium normal and the patient warm.</li>
+<li>Do not forget abdominal compartment syndrome, thrombosis and open-fracture infection in the ICU phase.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Trial reports and guidelines via PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1186/s13054-023-04327-7" target="_blank" rel="noopener noreferrer">Rossaint R et al. European guideline on management of major bleeding and coagulopathy following trauma, sixth edition, Crit Care 2023</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1001/jama.2023.20850" target="_blank" rel="noopener noreferrer">Jansen JO et al. UK-REBOA randomized clinical trial, JAMA 2023</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1001/jama.2015.12" target="_blank" rel="noopener noreferrer">Holcomb JB et al. PROPPR randomized clinical trial, JAMA 2015</a></li>
+<li id="ref-4"><a href="https://doi.org/10.1016/S0140-6736(10)60835-5" target="_blank" rel="noopener noreferrer">CRASH-2 collaborators. Tranexamic acid in trauma patients with significant haemorrhage, Lancet 2010</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Where does a pelvic binder sit?</summary><div class="a">Over the greater trochanters, not the iliac crests.</div></details>
+<details class="fc"><summary>Which pelvic bleeding is usually venous or bony?</summary><div class="a">Most of it; so angiography alone is not enough.</div></details>
+<details class="fc"><summary>Young-Burgess APC II?</summary><div class="a">Rotationally unstable open-book injury; anterior sacroiliac ligaments torn, posterior intact.</div></details>
+<details class="fc"><summary>Young-Burgess APC III?</summary><div class="a">Completely unstable; complete sacroiliac disruption.</div></details>
+<details class="fc"><summary>Lateral compression III?</summary><div class="a">"Windswept pelvis": LC injury on one side, open-book injury on the other.</div></details>
+<details class="fc"><summary>Which pattern is vertically unstable?</summary><div class="a">Vertical shear (and Tile type C generally).</div></details>
+<details class="fc"><summary>Tile type B?</summary><div class="a">Rotationally unstable, vertically stable.</div></details>
+<details class="fc"><summary>First bedside tests in an unstable patient?</summary><div class="a">AP pelvis film and E-FAST.</div></details>
+<details class="fc"><summary>Positive E-FAST in an unstable patient means?</summary><div class="a">Control the abdomen first, with pelvic packing or fixation as needed.</div></details>
+<details class="fc"><summary>Negative E-FAST and shock?</summary><div class="a">Suspect the pelvis (and limbs): binder, blood, tranexamic acid, then packing or embolisation.</div></details>
+<details class="fc"><summary>CT sign of arterial pelvic bleeding?</summary><div class="a">Contrast extravasation (blush); needs angiography even if the patient looks stable.</div></details>
+<details class="fc"><summary>What does embolisation not control?</summary><div class="a">Venous and bony bleeding.</div></details>
+<details class="fc"><summary>What is preperitoneal pelvic packing?</summary><div class="a">Suprapubic packing that tamponades venous and fracture-surface bleeding.</div></details>
+<details class="fc"><summary>REBOA zone 3?</summary><div class="a">Aorta below the renal arteries, above the bifurcation.</div></details>
+<details class="fc"><summary>UK-REBOA main finding?</summary><div class="a">No mortality benefit; 90-day mortality 54% versus 42%, with a probable increase.</div></details>
+<details class="fc"><summary>PROPPR compared what?</summary><div class="a">Plasma, platelets and red cells 1:1:1 versus 1:1:2 in massive transfusion.</div></details>
+<details class="fc"><summary>PROPPR outcome that differed?</summary><div class="a">Less death from exsanguination and more haemostasis with 1:1:1; overall mortality was not significantly different.</div></details>
+<details class="fc"><summary>CRASH-2 tranexamic acid regimen?</summary><div class="a">1 g over 10 minutes, then 1 g over 8 hours.</div></details>
+<details class="fc"><summary>CRASH-2 main result?</summary><div class="a">All-cause mortality 14.5% versus 16.0% (relative risk 0.91).</div></details>
+<details class="fc"><summary>Fluid strategy in pelvic haemorrhage?</summary><div class="a">Blood products, limited crystalloid, permissive hypotension if no brain injury.</div></details>
+<details class="fc"><summary>Abdominal complication to monitor in the ICU?</summary><div class="a">Abdominal compartment syndrome (bladder pressure).</div></details>
+<details class="fc"><summary>Thromboprophylaxis timing?</summary><div class="a">Mechanical at once; low-molecular-weight heparin once bleeding is controlled.</div></details>
+<details class="fc"><summary>Management of an open pelvic fracture?</summary><div class="a">Antibiotics, debridement, and bowel or urinary diversion if those organs are injured.</div></details>
+<details class="fc"><summary>When is definitive pelvic fixation done?</summary><div class="a">After physiological stabilisation, usually within days; damage-control fixation earlier.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: European trauma bleeding guideline, UK-REBOA, PROPPR and CRASH-2 reports, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

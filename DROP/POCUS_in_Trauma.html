@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point-of-Care Ultrasound in Trauma</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🔊 Point-of-Care Ultrasound in Trauma</h1>
+  <p>eFAST views, what a positive or negative scan means, and where ultrasound fits in the resuscitation</p>
+  <div class="chips"><span>eFAST</span><span>Free fluid</span><span>Pneumothorax</span><span>Tamponade</span><span>Shock assessment</span><span>Rule in, not rule out</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#efast">2 eFAST views</a><a href="#perf">3 Accuracy</a><a href="#shock">4 Shock</a><a href="#chest">5 Chest</a><a href="#other">6 Other uses</a><a href="#algo">7 Decisions</a><a href="#pit">8 Pitfalls</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Role in trauma</h2>
+<div class="call pearl"><b>In 30 seconds:</b> The <b>extended focused assessment with sonography for trauma (eFAST)</b> looks at the pericardium, the three abdominal windows and both pleural spaces within minutes, without radiation, during resuscitation. <b>A positive scan is actionable; a negative abdominal scan does not exclude injury.</b> In a stable patient a negative scan does not replace CT. The pooled sensitivity for blunt thoraco-abdominal injury is about 74% with specificity about 96%, so the scan rules injury in much better than out.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<ul>
+<li>Use it at the bedside during the primary survey as an adjunct, and repeat it when the patient changes.</li>
+<li>Accuracy depends on the operator, the patient and the injury.</li>
+</ul>
+</section>
+
+<section id="efast">
+<h2><span class="num">2</span> The eFAST views</h2>
+<div class="tw"><table class="wrap">
+<tr><th>View</th><th>Target</th><th>Finding</th></tr>
+<tr><td>Pericardial (subxiphoid or parasternal)</td><td>Pericardial space</td><td>Effusion, tamponade</td></tr>
+<tr><td>Right upper quadrant</td><td>Hepatorenal space (Morison pouch)</td><td>Free intraperitoneal fluid</td></tr>
+<tr><td>Left upper quadrant</td><td>Splenorenal space and subphrenic space</td><td>Free intraperitoneal fluid</td></tr>
+<tr><td>Suprapubic</td><td>Pelvis, behind the bladder</td><td>Free pelvic fluid</td></tr>
+<tr><td>Anterior chest, both sides</td><td>Pleural line</td><td>Absent lung sliding, lung point: pneumothorax</td></tr>
+<tr><td>Lateral and posterior chest, both sides</td><td>Costophrenic angle, above the diaphragm</td><td>Fluid in the pleural space: haemothorax</td></tr>
+</table></div>
+</section>
+
+<section id="perf">
+<h2><span class="num">3</span> How accurate is it?</h2>
+<div class="trial"><span class="tag mixed">Systematic review</span><div class="t">Point-of-care ultrasound for blunt thoraco-abdominal trauma</div><div class="meta">Stengel et al. · Cochrane Database Syst Rev 2018 · 34 studies, 8,635 participants</div>
+<div class="row"><b>Pooled:</b> sensitivity 0.74 (95% CI 0.65 to 0.81), specificity 0.96 (0.94 to 0.98). <b>Abdominal injury:</b> sensitivity 0.68, specificity 0.95. <b>Chest injury:</b> sensitivity 0.96, specificity 0.99, from fewer studies. <b>Children:</b> sensitivity 0.63; adults or mixed groups 0.78.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="row"><b>Per 1,000 patients</b> with a 28% prevalence of injury, the scan would miss 73 injured patients and wrongly suggest injury in 29.</div>
+<div class="take"><b>Take-home:</b> positive findings guide treatment; a negative abdominal scan has to be confirmed by CT or serial assessment, particularly in children.</div></div>
+</section>
+
+<section id="shock">
+<h2><span class="num">4</span> Shock assessment</h2>
+<p>A focused cardiac and vena cava view helps to sort the cause of shock when the mechanism is unclear.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Shock type</th><th>Typical ultrasound picture</th></tr>
+<tr><td>Haemorrhagic or hypovolaemic</td><td>Small, hyperdynamic left ventricle, small collapsing vena cava, possibly free fluid</td></tr>
+<tr><td>Tamponade</td><td>Pericardial effusion, right heart chamber collapse, dilated vena cava</td></tr>
+<tr><td>Tension pneumothorax</td><td>Absent lung sliding with a dilated vena cava and shock</td></tr>
+<tr><td>Cardiogenic (contusion, infarct)</td><td>Poor ventricular function, dilated vena cava, B-lines</td></tr>
+<tr><td>Massive pulmonary embolism</td><td>Dilated right ventricle, septal flattening</td></tr>
+<tr><td>Neurogenic or distributive</td><td>Hyperdynamic ventricle with normal or small cavity; look for bleeding as well</td></tr>
+</table></div>
+<p>The vena cava is a supporting sign only; ventilation and intra-abdominal pressure change it.</p>
+</section>
+
+<section id="chest">
+<h2><span class="num">5</span> Chest applications</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Pneumothorax</h4><ul><li>Absent lung sliding, absent B-lines, a lung point confirms the edge.</li><li>M-mode shows a "barcode" or stratosphere pattern instead of the seashore pattern.</li><li>More sensitive than a supine chest film.</li></ul></div>
+<div class="card blue"><h4>Haemothorax</h4><ul><li>Fluid above the diaphragm, with the spine sign visible.</li><li>Detects smaller collections than a supine film.</li><li>Volume estimates depend on the operator.</li></ul></div>
+<div class="card orange"><h4>Pulmonary contusion</h4><ul><li>Subpleural consolidation and B-lines in the injured zone.</li></ul></div>
+<div class="card purple"><h4>Tube and line checks</h4><ul><li>Confirm tracheal tube placement with lung sliding and diaphragm movement alongside capnography.</li><li>Guide chest drain site.</li></ul></div>
+</div>
+</section>
+
+<section id="other">
+<h2><span class="num">6</span> Other uses</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Airway and procedures</h4><ul><li>Locate the cricothyroid membrane and trachea before a surgical airway.</li><li>Real-time guidance for peripheral, central and arterial access; it raises first-attempt success in difficult access.</li><li>Guidance for pericardiocentesis, drain placement and nerve blocks for rib or limb fractures.</li></ul></div>
+<div class="card blue"><h4>Head and eye</h4><ul><li>Optic nerve sheath diameter is a bedside sign of raised intracranial pressure; cut-offs vary by device and population, so use it as a trend and screening aid.</li><li>Transcranial Doppler pulsatility index is a research and monitoring tool.</li><li>Avoid pressure on a suspected ruptured globe.</li></ul></div>
+<div class="card orange"><h4>Musculoskeletal and vascular</h4><ul><li>Rib, sternal and long-bone fractures can be found; specificity is high, sensitivity moderate.</li><li>Neck vascular and tracheal injury, deep venous thrombosis screening.</li></ul></div>
+<div class="card green"><h4>Transport</h4><ul><li>Feasible on the road and in the air.</li><li>Positive findings coordinate the receiving team; a negative scan should not lower the triage level.</li></ul></div>
+</div>
+</section>
+
+<section id="algo">
+<h2><span class="num">7</span> Decision pathways</h2>
+<div class="algo">
+  <div class="row"><div class="a"><b>Unstable blunt trauma</b>eFAST during the primary survey.</div><div class="arr">→</div><div class="b"><b>Positive abdomen</b>Operating room. <b>Positive chest or pericardium</b>: decompress, drain or open the pericardium.</div></div>
+  <div class="row"><div class="a"><b>Unstable, eFAST negative</b>Consider pelvis, long bones, retroperitoneum and non-bleeding causes.</div><div class="arr">→</div><div class="b"><b>Next</b>Pelvic film and binder, repeat eFAST, CT if the patient responds, peritoneal aspirate if unclear.</div></div>
+  <div class="row"><div class="a"><b>Stable blunt trauma</b>eFAST is a screening tool.</div><div class="arr">→</div><div class="b"><b>Next</b>Negative scan does not exclude injury; CT or serial examination.</div></div>
+  <div class="row"><div class="a"><b>Penetrating torso</b>eFAST for tamponade and haemothorax.</div><div class="arr">→</div><div class="b"><b>Next</b>A stable patient still needs CT or serial assessment.</div></div>
+</div>
+</section>
+
+<section id="pit">
+<h2><span class="num">8</span> Pitfalls and special groups</h2>
+<div class="grid g2">
+<div class="card red"><h4>Missed injuries</h4><ul><li>Small bleeds, solid organ injury without free fluid, retroperitoneal and pelvic bleeding</li><li>Hollow viscus, diaphragm, pancreas and duodenum</li><li>Subcutaneous emphysema and obesity limit images</li></ul></div>
+<div class="card orange"><h4>False positives</h4><ul><li>Ascites, a full bladder or a fat pad mistaken for fluid or effusion</li><li>Old pleural or pericardial fluid</li></ul></div>
+<div class="card blue"><h4>Children</h4><ul><li>Same protocol with a smaller probe; sensitivity is lower than in adults, so a negative scan needs follow-up.</li><li>Radiation avoidance is a benefit.</li></ul></div>
+<div class="card purple"><h4>Pregnancy and older adults</h4><ul><li>Safe in pregnancy; position the patient to avoid caval compression.</li><li>Older and anticoagulated patients can bleed late; repeat the scan.</li></ul></div>
+</div>
+<ul>
+<li><b>Training:</b> a structured curriculum with supervised scans and quality review against CT and surgical findings; requirements differ by society.</li>
+<li><b>Future:</b> handheld devices, remote guidance and computer-assisted interpretation are being studied.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Sensitivity.</b> The note states sensitivity of 85 to 95% for hemoperitoneum in blunt trauma and then quotes a meta-analysis at 79% and 98%. The Cochrane review of 34 studies gives a pooled sensitivity of 74% and specificity of 96%, with abdominal sensitivity about 68%. The 85 to 95% range is replaced.</div>
+<div class="call warn"><b>Pneumothorax figures.</b> The note's sensitivity and specificity ranges for pneumothorax could not be confirmed; the Cochrane chest estimate comes from few studies in mixed populations and is described that way.</div>
+<div class="call warn"><b>Pediatric sensitivity.</b> The note says sensitivity is higher in children. The review found the opposite: lower sensitivity in children.</div>
+<div class="call warn"><b>Other figures.</b> Scan time, vena cava collapsibility cut-off, optic nerve sheath cut-offs and the minimum number of training scans were not confirmed and are left out or stated qualitatively.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Positive eFAST in an unstable patient is a call to act; negative is not an all-clear.</li>
+<li>Look for the source in the pelvis, limbs and retroperitoneum when the scan is negative.</li>
+<li>Repeat the scan when the patient changes.</li>
+<li>Absent lung sliding in a shocked, ventilated patient is a pneumothorax until proved otherwise.</li>
+<li>Do not delay CT in a stable patient on the basis of a negative scan.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Cochrane review of point-of-care ultrasound in blunt trauma via PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1002/14651858.CD012669.pub2" target="_blank" rel="noopener noreferrer">Stengel D et al. Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database Syst Rev 2018</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What does eFAST examine?</summary><div class="a">Pericardium, right and left upper quadrants, pelvis, and both pleural spaces.</div></details>
+<details class="fc"><summary>Which view detects tamponade?</summary><div class="a">Pericardial (subxiphoid or parasternal).</div></details>
+<details class="fc"><summary>Right upper quadrant target?</summary><div class="a">Hepatorenal space (Morison pouch).</div></details>
+<details class="fc"><summary>Left upper quadrant target?</summary><div class="a">Splenorenal and subphrenic spaces.</div></details>
+<details class="fc"><summary>Pelvic view target?</summary><div class="a">Free fluid behind the bladder.</div></details>
+<details class="fc"><summary>Signs of pneumothorax?</summary><div class="a">Absent lung sliding and B-lines, with a lung point.</div></details>
+<details class="fc"><summary>Haemothorax view?</summary><div class="a">Costophrenic angle: fluid above the diaphragm.</div></details>
+<details class="fc"><summary>Pooled sensitivity and specificity of POCUS in blunt thoraco-abdominal trauma?</summary><div class="a">About 74% and 96% (Cochrane 2018).</div></details>
+<details class="fc"><summary>Abdominal sensitivity in the Cochrane review?</summary><div class="a">About 68%.</div></details>
+<details class="fc"><summary>Is POCUS more sensitive in children or adults?</summary><div class="a">Adults; paediatric sensitivity is lower (about 63%).</div></details>
+<details class="fc"><summary>What does a negative abdominal scan mean?</summary><div class="a">It does not exclude injury; confirm with CT or serial assessment.</div></details>
+<details class="fc"><summary>What does a positive scan in an unstable patient mean?</summary><div class="a">Act: laparotomy, drainage or pericardial decompression as indicated.</div></details>
+<details class="fc"><summary>Unstable with negative eFAST?</summary><div class="a">Look for pelvic, limb or retroperitoneal bleeding and other shock causes.</div></details>
+<details class="fc"><summary>Cardiac picture of haemorrhagic shock?</summary><div class="a">Small hyperdynamic ventricle and small collapsing vena cava.</div></details>
+<details class="fc"><summary>Cardiac picture of massive pulmonary embolism?</summary><div class="a">Dilated right ventricle with septal flattening.</div></details>
+<details class="fc"><summary>Is the vena cava reliable in trauma?</summary><div class="a">It is a supporting sign only; ventilation and abdominal pressure change it.</div></details>
+<details class="fc"><summary>Which injuries are poorly detected?</summary><div class="a">Hollow viscus, diaphragm, pancreas and duodenum, retroperitoneum, small bleeds.</div></details>
+<details class="fc"><summary>Common false positives?</summary><div class="a">Ascites, full bladder, pericardial fat pad.</div></details>
+<details class="fc"><summary>POCUS in transport: rule in or rule out?</summary><div class="a">Rule in; a negative scan should not lower triage.</div></details>
+<details class="fc"><summary>Does a negative scan replace CT in a stable patient?</summary><div class="a">No.</div></details>
+<details class="fc"><summary>Procedures POCUS can guide?</summary><div class="a">Vascular access, pericardiocentesis, chest drain, nerve blocks, cricothyroid location.</div></details>
+<details class="fc"><summary>Optic nerve sheath diameter use?</summary><div class="a">Bedside sign of raised intracranial pressure; use as a trend, cut-offs vary.</div></details>
+<details class="fc"><summary>POCUS in pregnancy?</summary><div class="a">Safe; position to avoid caval compression.</div></details>
+<details class="fc"><summary>Older anticoagulated patients?</summary><div class="a">Bleeds may be late; repeat the scan.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: Cochrane review of POCUS in blunt trauma, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
