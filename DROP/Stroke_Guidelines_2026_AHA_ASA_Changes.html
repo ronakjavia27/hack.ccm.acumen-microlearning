@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acute Ischaemic Stroke: 2026 AHA/ASA Guideline Changes</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🩺 Acute Ischaemic Stroke: 2026 AHA/ASA Guideline Changes</h1>
+  <p>Systems of care, tenecteplase, thrombectomy, blood pressure, antithrombotic timing, supportive care and post-reperfusion ICU management</p>
+  <div class="chips"><span>Tenecteplase</span><span>Large-core EVT</span><span>BP after EVT</span><span>Early DOAC</span><span>Paediatrics</span><span>Post-IVT care</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Headlines</a><a href="#systems">2 Systems</a><a href="#ivt">3 Thrombolysis</a><a href="#evt">4 Thrombectomy</a><a href="#bp">5 Blood pressure</a><a href="#antithrombotic">6 Antithrombotics</a><a href="#supportive">7 Supportive care</a><a href="#peds">8 Paediatric</a><a href="#postivt">9 Post-reperfusion care</a><a href="#corr">10 Corrections</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Headline changes</h2>
+<div class="call pearl"><b>In 30 seconds:</b> The 2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke (published in <i>Stroke</i>) replaces the 2018 guideline and its 2019 update.<sup class="cite"><a href="#ref-1">[1]</a></sup> Headline changes: <b>tenecteplase 0.25 mg/kg</b> is now an option equal to alteplase within 4.5 hours; <b>thrombectomy</b> eligibility widens to selected large-core strokes; <b>perfusion-selected thrombolysis</b> at 4.5 to 9 hours is supported for patients not eligible for thrombectomy; <b>mobile stroke units</b> are recommended where available; and the guideline gives the <b>first dedicated paediatric stroke recommendations</b>.<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<p>This page combines those confirmed headlines with trial evidence for the areas the source note covers (blood pressure after thrombectomy, timing of anticoagulation, supportive care). The full guideline text could not be retrieved while preparing this page, so <b>classes of recommendation and levels of evidence are not reproduced</b>: the source note's grades could not be matched to the guideline and some conflicted with each other. Read the grade for any recommendation in the guideline itself.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Area</th><th>Direction of change</th><th>Confirmed from</th></tr>
+<tr><td>Thrombolytic choice</td><td>Tenecteplase 0.25 mg/kg equal option with alteplase within 4.5 h</td><td>Guideline summaries</td></tr>
+<tr><td>Extended-window IVT</td><td>Perfusion-selected IVT at 4.5 to 9 h for patients ineligible for thrombectomy</td><td>Guideline summaries</td></tr>
+<tr><td>Thrombectomy</td><td>Extends to selected large cores (ASPECTS 0 to 2 within 6 h; ASPECTS 3 or more up to 24 h with advanced imaging)</td><td>Guideline summaries; large-core trials</td></tr>
+<tr><td>Prehospital</td><td>Mobile stroke units where available; direct transport to the closest thrombectomy-capable hospital when inter-hospital transfer works poorly</td><td>Guideline summaries</td></tr>
+<tr><td>BP after thrombectomy</td><td>Avoid intensive lowering to below 120 mmHg systolic</td><td>ENCHANTED2/MT</td></tr>
+<tr><td>AF-related stroke</td><td>Start DOAC earlier than the old 3 to 14 day habit</td><td>ELAN, OPTIMAS</td></tr>
+<tr><td>Paediatrics</td><td>First dedicated guidance; alteplase may be considered within 4.5 h for ages 28 days to 18 years with disabling deficits</td><td>Guideline summaries</td></tr>
+</table></div>
+</section>
+
+<section id="systems">
+<h2><span class="num">2</span> Prehospital care and systems</h2>
+<ul>
+<li><b>Mobile stroke units (MSUs)</b> are recommended where such programmes exist; they bring CT and thrombolysis to the patient and shorten time to treatment.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li><b>Destination:</b> the guideline favours direct transport to the closest thrombectomy-capable hospital when inter-hospital transfer is not well functioning. Where a coordinated system has fast transfers, local stroke centre first then transfer remains reasonable. The choice depends on the local system of care.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li><b>Stroke units</b> track door-to-needle time, door-to-puncture time, reperfusion rate and long-term outcome as quality measures.</li>
+</ul>
+</section>
+
+<section id="ivt">
+<h2><span class="num">3</span> Intravenous thrombolysis</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Tenecteplase</h4><ul><li>0.25 mg/kg (maximum 25 mg) as a single IV bolus, an option equal to alteplase 0.9 mg/kg within 4.5 hours.<sup class="cite"><a href="#ref-2">[2]</a></sup></li><li>The bolus is simpler for workflow, transfer and thrombectomy bridging.</li><li>Monitoring after tenecteplase follows the same post-thrombolysis schedule as alteplase.</li></ul></div>
+  <div class="card blue"><h4>Extended window</h4><ul><li>Wake-up or late-window stroke with an advanced-imaging mismatch (DWI-FLAIR or perfusion) can be treated.</li><li>Perfusion-selected IVT at 4.5 to 9 hours is supported for patients not eligible for thrombectomy.<sup class="cite"><a href="#ref-2">[2]</a></sup></li></ul></div>
+  <div class="card orange"><h4>Disabling versus non-disabling deficit</h4><ul><li>Decide on <b>disability</b>, not NIHSS alone: disabling aphasia or hemianopia can justify IVT despite a low NIHSS.</li><li>Non-disabling minor deficits (for example an isolated sensory syndrome) do not benefit from IVT; early DAPT is used instead.</li></ul></div>
+  <div class="card purple"><h4>Workflow</h4><ul><li>Do not delay clearly eligible patients within 4.5 hours for multimodal imaging.</li><li>Give IVT before thrombectomy when the patient is eligible; do not skip it to save time.</li><li>Pre-IVT blood pressure must be below 185/110 mmHg.</li></ul></div>
+</div>
+</section>
+
+<section id="evt">
+<h2><span class="num">4</span> Endovascular thrombectomy</h2>
+<ul>
+<li><b>Large core:</b> randomised trials (RESCUE-Japan LIMIT, ANGEL-ASPECT, SELECT2) showed benefit, with a pooled relative risk of 2.54 for functional independence in 1,010 patients and more symptomatic haemorrhage.<sup class="cite"><a href="#ref-4">[4]</a></sup> The 2026 guideline summaries describe eligibility extending to ASPECTS 0 to 2 within 6 hours and ASPECTS 3 or more in the extended window up to 24 hours with advanced imaging.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li><b>Basilar artery occlusion:</b> two randomised trials (ATTENTION and BAOCHE) showed benefit of thrombectomy within an extended window in selected patients; see the ASPECTS and PC-ASPECTS page for scoring.</li>
+<li><b>Medium and distal vessel occlusions:</b> randomised trials so far have not shown a benefit of routine thrombectomy, so use is reserved for trials or specialist selection.</li>
+<li><b>Pre-stroke disability:</b> selected patients with moderate pre-stroke disability can still be considered individually.</li>
+</ul>
+</section>
+
+<section id="bp">
+<h2><span class="num">5</span> Blood pressure</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Situation</th><th>Target or action</th></tr>
+<tr><td>Before IVT</td><td>Below 185/110 mmHg</td></tr>
+<tr><td>First 24 h after IVT</td><td>Keep below 180/105 mmHg</td></tr>
+<tr><td>After thrombectomy with reperfusion</td><td>Avoid intensive lowering to below 120 mmHg systolic. ENCHANTED2/MT used 140 to 180 mmHg as the less intensive comparator</td></tr>
+<tr><td>No reperfusion</td><td>Permissive hypertension; start treatment only for very high pressure (above about 220/120 mmHg per the usual AHA threshold); reduce by 10 to 15% in the first 24 hours</td></tr>
+</table></div>
+<div class="trial"><span class="tag harm">Harm signal</span><div class="t">ENCHANTED2/MT</div><div class="meta">Lancet 2022 · 816 patients after thrombectomy · systolic target below 120 versus 140 to 180 mmHg</div>
+<div class="row">407 patients received intensive and 409 less intensive control. Intensive lowering gave worse 3-month disability (shift analysis of the modified Rankin scale, common odds ratio 1.37), and the trial was stopped early on safety advice.<sup class="cite"><a href="#ref-5">[5]</a></sup></div>
+<div class="take"><b>Take-home:</b> do not push the systolic pressure below 120 mmHg after thrombectomy; reperfused penumbra with impaired autoregulation is vulnerable to hypoperfusion.</div></div>
+</section>
+
+<section id="antithrombotic">
+<h2><span class="num">6</span> Antiplatelet and anticoagulant timing</h2>
+<h3>Antiplatelets</h3>
+<p>After thrombolysis, hold antiplatelets for 24 hours, repeat CT, then start aspirin if there is no haemorrhage. For minor non-disabling stroke or high-risk TIA, short DAPT is used. The details, trials (POINT, CHANCE-2, THALES) and discharge regimens are on the antiplatelet page.</p>
+<h3>Anticoagulation after stroke with atrial fibrillation</h3>
+<div class="grid g2">
+  <div class="card green"><h4>ELAN</h4><p>2,013 patients; early start (within 48 h after minor or moderate stroke, day 6 to 7 after major stroke) versus later start depending on severity. The 30-day composite of recurrent ischaemic stroke, systemic embolism, major bleeding, symptomatic ICH or vascular death was 2.9% versus 4.1%, a difference that was not statistically significant. Recurrent ischaemic stroke was 1.4% versus 2.5%.<sup class="cite"><a href="#ref-6">[6]</a></sup></p></div>
+  <div class="card green"><h4>OPTIMAS</h4><p>3,621 analysed patients; early (within 4 days) versus delayed (7 to 14 days) DOAC. The 90-day primary outcome occurred in 3.3% of both groups (adjusted risk difference 0.000, 95% CI −0.011 to 0.012), meeting non-inferiority. Symptomatic ICH 0.6% versus 0.7%.<sup class="cite"><a href="#ref-7">[7]</a></sup></p></div>
+</div>
+<p>Together these trials do not support routine delay of the DOAC after stroke with atrial fibrillation. A practical severity-based approach is within about 48 hours for minor and moderate strokes and later (about 4 to 7 days) for large strokes, with the timing for large infarcts and haemorrhagic transformation individualised; follow your stroke team's protocol.</p>
+</section>
+
+<section id="supportive">
+<h2><span class="num">7</span> Supportive care</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Domain</th><th>Practice</th></tr>
+<tr><td>Glucose</td><td>Treat above 180 mg/dL, aiming for 140 to 180 mg/dL. Intensive insulin to 80 to 130 mg/dL (SHINE) did not improve outcome and caused more severe hypoglycaemia. Glucose below 60 mg/dL is a mimic and excludes IVT until corrected</td></tr>
+<tr><td>Temperature</td><td>Treat fever; keep normothermia and normoxia. Induced hypothermia is not recommended for outcome</td></tr>
+<tr><td>VTE prevention</td><td>Intermittent pneumatic compression for immobile patients (CLOTS 3). Graduated stockings alone (CLOTS 1) did not help and cause skin injury</td></tr>
+<tr><td>Swallowing and nutrition</td><td>Swallow screen before oral intake in every patient; nasogastric tube preferred early; nutrition screening on admission</td></tr>
+<tr><td>Mobilisation</td><td>Early gentle mobilisation after the first day is encouraged; very early, high-dose mobilisation within 24 hours (AVERT) lowered the chance of a favourable outcome</td></tr>
+<tr><td>Fluoxetine</td><td>No benefit for motor recovery in FOCUS, AFFINITY and EFFECTS, with more fractures</td></tr>
+<tr><td>Brain swelling</td><td>Decompressive hemicraniectomy reduces mortality in malignant MCA infarction, with the strongest evidence in patients aged 60 or under; in older patients survivors often live with severe disability, so goals of care are discussed first. IV glibenclamide (CHARM) did not improve functional outcome. Osmotic therapy is a bridge to surgery for acute herniation</td></tr>
+<tr><td>Seizure prophylaxis</td><td>Not recommended; treat seizures when they occur</td></tr>
+</table></div>
+</section>
+
+<section id="peds">
+<h2><span class="num">8</span> Paediatric acute ischaemic stroke</h2>
+<p>This is the first time the guideline contains dedicated paediatric recommendations.<sup class="cite"><a href="#ref-3">[3]</a></sup> Alteplase may be considered within 4.5 hours for children aged 28 days to 18 years with disabling deficits.<sup class="cite"><a href="#ref-2">[2]</a></sup> Thrombectomy guidance for children is also provided; the recommendations rely heavily on adult trial data and small paediatric series, so decisions are made with a paediatric stroke team. Confirm age and time limits in the guideline itself.</p>
+</section>
+
+<section id="postivt">
+<h2><span class="num">9</span> Post-reperfusion care in the ICU</h2>
+<div class="steps">
+  <div class="s"><b>First 24 hours</b>ICU or step-down monitoring. Neurological checks every 15 minutes for 2 hours, every 30 minutes for 6 hours, then hourly to 24 hours. Blood pressure at least every 15 minutes during the infusion and early hours; arterial line preferred if unstable.</div>
+  <div class="s"><b>Any deterioration</b>New deficit, falling GCS, pupil change or sudden BP rise: stop any infusion, urgent non-contrast CT, repeat CBC, PT/INR, aPTT and fibrinogen.</div>
+  <div class="s"><b>Symptomatic ICH after thrombolysis</b>Stop the lytic, send labs and crossmatch, CT; cryoprecipitate (10 units) aiming for fibrinogen at least 150 mg/dL; tranexamic acid 1000 mg IV over 10 minutes (or aminocaproic acid 4 to 5 g); neurosurgery and haematology input; head of bed 30 degrees and osmotic therapy if herniating.</div>
+  <div class="s"><b>Orolingual angioedema</b>Protect the airway and prepare to intubate; stop the lytic and hold ACE inhibitors; methylprednisolone 125 mg, diphenhydramine 50 mg and famotidine 20 mg IV; epinephrine if progressing; icatibant or C1-esterase inhibitor if refractory.</div>
+  <div class="s"><b>Day 1 onward</b>Repeat CT at 24 hours, start antithrombotics per mechanism, begin swallow screen, VTE prevention and early mobilisation.</div>
+</div>
+<div class="call info">Doses in the haemorrhage and angioedema steps follow the standard AHA post-thrombolysis tables as quoted in the source note; confirm with local protocol.</div>
+</section>
+
+<section id="corr">
+<h2><span class="num">10</span> Corrections and items left out</h2>
+<div class="call warn"><b>Blood pressure after thrombectomy.</b> The note says ENCHANTED2/MT lowered systolic pressure to below 140 mmHg. The trial's intensive target was <b>below 120 mmHg</b> versus 140 to 180 mmHg. The note also cites BEST-II as showing "no benefit"; that trial result could not be confirmed and is left out.<sup class="cite"><a href="#ref-5">[5]</a></sup></div>
+<div class="call warn"><b>ELAN design.</b> The note describes ELAN as showing non-inferiority against a delayed start of 14 days or more, and gives OPTIMAS the same role. In ELAN the later arm was timed by severity, and the 30-day composite difference was not statistically significant; OPTIMAS is the trial that formally met non-inferiority.<sup class="cite"><a href="#ref-6">[6]</a></sup><sup class="cite"><a href="#ref-7">[7]</a></sup></div>
+<div class="call warn"><b>Trial numbers the note got wrong or could not be confirmed.</b> ENCHANTED sample size, the AVERT odds ratio (0.59 looks like the lower confidence limit), the CLOTS 3 percentages, the DESTINY, DECIMAL and HAMLET mortality figures, the DESTINY II numbers and the CHARM sample size and endpoint (CHARM tested clinical outcome, not MRI swelling) did not match the sources checked and are not reproduced. Where a result matters it is given in words.</div>
+<div class="call warn"><b>Grades and COR labels.</b> The note's class of recommendation labels, including a tenecteplase 0.4 mg/kg "no benefit", argatroban or eptifibatide adjuncts, triple antiplatelet harm, and the ticagrelor grading (2a in one place and 2b in another), could not be confirmed from the guideline text and are left out.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">The 2026 AHA/ASA guideline, secondary guideline summaries and trial publications from PubMed, plus the user's source note; retrieved 2026-12-08. Classes of recommendation are not reproduced. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://ahajournals.org/doi/10.1161/STR.0000000000000513" target="_blank" rel="noopener noreferrer">2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke, AHA/ASA, Stroke 2026</a></li>
+<li id="ref-2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13786581/" target="_blank" rel="noopener noreferrer">What the 2026 AHA acute ischemic stroke guideline changes in emergency care, PMC</a></li>
+<li id="ref-3"><a href="https://newsroom.heart.org/news/new-guideline-expands-stroke-treatment-for-adults-offers-first-pediatric-stroke-guidance" target="_blank" rel="noopener noreferrer">New guideline expands stroke treatment for adults, offers first pediatric stroke guidance, American Heart Association newsroom</a></li>
+<li id="ref-4"><a href="https://link.springer.com/10.1007/s00062-023-01306-x" target="_blank" rel="noopener noreferrer">Thrombectomy for large ischaemic core stroke: meta-analysis of RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2, Clin Neuroradiol 2023</a></li>
+<li id="ref-5"><a href="https://pubmed.ncbi.nlm.nih.gov/36341753/" target="_blank" rel="noopener noreferrer">ENCHANTED2/MT: intensive blood pressure lowering after endovascular thrombectomy, Lancet 2022</a></li>
+<li id="ref-6"><a href="https://pubmed.ncbi.nlm.nih.gov/37222476/" target="_blank" rel="noopener noreferrer">Fischer U et al. Early versus Later Anticoagulation for Stroke with Atrial Fibrillation (ELAN), N Engl J Med 2023</a></li>
+<li id="ref-7"><a href="https://doi.org/10.1016/S0140-6736(24)02197-4" target="_blank" rel="noopener noreferrer">Werring DJ et al. Optimal timing of anticoagulation after acute ischaemic stroke with atrial fibrillation (OPTIMAS), Lancet 2024</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Which guideline did the 2026 AHA/ASA stroke guideline replace?</summary><div class="a">The 2018 acute ischaemic stroke guideline and its 2019 update.</div></details>
+<details class="fc"><summary>Tenecteplase dose in the 2026 guideline?</summary><div class="a">0.25 mg/kg (maximum 25 mg) single bolus, an option equal to alteplase within 4.5 hours.</div></details>
+<details class="fc"><summary>Alteplase dose?</summary><div class="a">0.9 mg/kg.</div></details>
+<details class="fc"><summary>Extended-window thrombolysis supported for which group?</summary><div class="a">Perfusion-selected patients at 4.5 to 9 hours who are not eligible for thrombectomy.</div></details>
+<details class="fc"><summary>Should IVT be given on NIHSS alone?</summary><div class="a">No; decide by disability, for example disabling aphasia or hemianopia can justify IVT.</div></details>
+<details class="fc"><summary>Non-disabling minor stroke: IVT or DAPT?</summary><div class="a">No benefit from IVT; early DAPT is used.</div></details>
+<details class="fc"><summary>Large-core thrombectomy trials?</summary><div class="a">RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2.</div></details>
+<details class="fc"><summary>Pooled large-core functional independence effect?</summary><div class="a">Relative risk 2.54 (95% CI 1.85 to 3.48) in 1,010 patients.</div></details>
+<details class="fc"><summary>Thrombectomy for ASPECTS 0 to 2?</summary><div class="a">Now considered in selected patients within 6 hours per guideline summaries.</div></details>
+<details class="fc"><summary>Prehospital: mobile stroke units?</summary><div class="a">Recommended where available.</div></details>
+<details class="fc"><summary>Pre-IVT blood pressure limit?</summary><div class="a">Below 185/110 mmHg.</div></details>
+<details class="fc"><summary>Post-IVT blood pressure limit?</summary><div class="a">Below 180/105 mmHg for 24 hours.</div></details>
+<details class="fc"><summary>ENCHANTED2/MT randomised how many and to what targets?</summary><div class="a">816 patients; systolic below 120 mmHg versus 140 to 180 mmHg after thrombectomy.</div></details>
+<details class="fc"><summary>ENCHANTED2/MT result?</summary><div class="a">Intensive lowering gave worse 3-month disability (common OR 1.37) and the trial was stopped early.</div></details>
+<details class="fc"><summary>Permissive hypertension without reperfusion?</summary><div class="a">Accept high pressure; treat only above about 220/120 mmHg, lowering by 10 to 15% in 24 hours.</div></details>
+<details class="fc"><summary>ELAN size and early start rule?</summary><div class="a">2,013 patients; start within 48 h after minor or moderate stroke, day 6 to 7 after major stroke.</div></details>
+<details class="fc"><summary>ELAN 30-day composite outcome?</summary><div class="a">2.9% with early versus 4.1% with later DOAC, not statistically significant.</div></details>
+<details class="fc"><summary>OPTIMAS: early and delayed timing?</summary><div class="a">Early within 4 days; delayed 7 to 14 days.</div></details>
+<details class="fc"><summary>OPTIMAS primary outcome?</summary><div class="a">3.3% in both groups at 90 days; non-inferior; symptomatic ICH 0.6% versus 0.7%.</div></details>
+<details class="fc"><summary>Glucose target in acute stroke?</summary><div class="a">140 to 180 mg/dL; treat above 180; avoid intensive 80 to 130 mg/dL targets (SHINE).</div></details>
+<details class="fc"><summary>Hypoglycaemia and IVT?</summary><div class="a">Glucose below 60 mg/dL is a stroke mimic and excludes IVT until corrected.</div></details>
+<details class="fc"><summary>VTE prevention method with evidence?</summary><div class="a">Intermittent pneumatic compression (CLOTS 3); stockings alone did not help (CLOTS 1).</div></details>
+<details class="fc"><summary>Very early high-dose mobilisation (AVERT)?</summary><div class="a">Within 24 hours it lowered the chance of a favourable outcome.</div></details>
+<details class="fc"><summary>Fluoxetine for motor recovery?</summary><div class="a">No benefit and more fractures (FOCUS, AFFINITY, EFFECTS).</div></details>
+<details class="fc"><summary>Neuro checks after thrombolysis?</summary><div class="a">Every 15 min for 2 h, every 30 min for 6 h, then hourly to 24 h.</div></details>
+<details class="fc"><summary>First steps for symptomatic ICH after thrombolysis?</summary><div class="a">Stop the infusion, labs, urgent CT, cryoprecipitate and tranexamic acid, neurosurgery and haematology.</div></details>
+<details class="fc"><summary>Paediatric thrombolysis in the 2026 guideline?</summary><div class="a">Alteplase may be considered within 4.5 h for ages 28 days to 18 years with disabling deficits.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: the 2026 AHA/ASA guideline and secondary summaries, trial publications from PubMed, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

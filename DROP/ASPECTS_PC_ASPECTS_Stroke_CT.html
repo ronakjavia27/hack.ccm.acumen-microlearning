@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASPECTS and PC-ASPECTS on Stroke CT</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🧠 ASPECTS and PC-ASPECTS on Stroke CT</h1>
+  <p>Scoring early ischaemic change, reperfusion triage, large-core thrombectomy and ICU use</p>
+  <div class="chips"><span>ASPECTS</span><span>PC-ASPECTS</span><span>Large core</span><span>Thrombectomy</span><span>ICU monitoring</span><span>Prognosis</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#aspects">2 ASPECTS</a><a href="#meaning">3 Reading the score</a><a href="#pc">4 PC-ASPECTS</a><a href="#compare">5 Compared</a><a href="#evt">6 Large-core EVT</a><a href="#icu">7 ICU use</a><a href="#pitfalls">8 Pitfalls</a><a href="#pearls">9 Pearls</a><a href="#sources">10 Sources</a><a href="#recall">11 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> <b>ASPECTS</b> (Alberta Stroke Program Early CT Score) is a 10-point score on the baseline non-contrast CT for <b>anterior-circulation (MCA territory)</b> stroke: start at 10 and subtract 1 for every region with early ischaemic change. <b>PC-ASPECTS</b> is the posterior-circulation equivalent: start at 10, subtract 1 for each thalamus, occipital lobe and cerebellar hemisphere involved and <b>2 each for the pons and the midbrain</b>. A lower score means a larger established core, a worse expected outcome and a higher risk of haemorrhagic transformation, but it is one input to treatment, never a stand-alone cut-off.</div>
+<p>Early ischaemic change on CT means focal hypoattenuation, loss of grey-white differentiation, and cortical swelling or sulcal effacement. The score is quick, needs no software and is easy to communicate between the ED, radiology, neurology and the ICU.</p>
+</section>
+
+<section id="aspects">
+<h2><span class="num">2</span> Scoring ASPECTS: the 10 MCA regions</h2>
+<p>ASPECTS is read on two axial slices: one at the level of the basal ganglia and thalamus, and one just above the ganglionic structures. A normal scan scores 10.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Slice level</th><th>Region</th><th>Abbreviation</th></tr>
+<tr><td rowspan="7">Basal ganglia level</td><td>Caudate nucleus</td><td>C</td></tr>
+<tr><td>Lentiform nucleus</td><td>L</td></tr>
+<tr><td>Internal capsule</td><td>IC</td></tr>
+<tr><td>Insular ribbon</td><td>I</td></tr>
+<tr><td>Anterior MCA cortex</td><td>M1</td></tr>
+<tr><td>Lateral MCA cortex at the insular level</td><td>M2</td></tr>
+<tr><td>Posterior MCA cortex</td><td>M3</td></tr>
+<tr><td rowspan="3">Supraganglionic level</td><td>Anterior MCA cortex above the basal ganglia</td><td>M4</td></tr>
+<tr><td>Lateral MCA cortex above the basal ganglia</td><td>M5</td></tr>
+<tr><td>Posterior MCA cortex above the basal ganglia</td><td>M6</td></tr>
+</table></div>
+<div class="call info"><b>Worked example:</b> early change in the insula, lentiform nucleus, M2 and M5 = 4 regions, so ASPECTS = 10 − 4 = <b>6</b>. Always record the side, the regions involved, the modality and the time of the scan, for example "ASPECTS 6 on baseline NCCT, left insula, lentiform, M2 and M5".</div>
+<div class="steps">
+  <div class="s"><b>Confirm the territory</b>The score applies to suspected anterior-circulation (ICA or MCA) stroke. Score the side of the deficit.</div>
+  <div class="s"><b>Look for acute change only</b>Hypoattenuation or loss of grey-white differentiation that fits acute ischaemia. Do not count old infarcts, leukoaraiosis or atrophy.</div>
+  <div class="s"><b>Count involved regions</b>One point off for each of the 10 regions, either slice.</div>
+  <div class="s"><b>Pair with CTA and perfusion</b>Occlusion site, collaterals and, where available, CT perfusion or MRI-DWI core volume refine the decision.</div>
+</div>
+</section>
+
+<section id="meaning">
+<h2><span class="num">3</span> What the number means</h2>
+<div class="tw"><table class="wrap">
+<tr><th>ASPECTS</th><th>General meaning</th></tr>
+<tr><td>10</td><td>No visible early ischaemic change</td></tr>
+<tr><td>8 to 9</td><td>Small infarct burden</td></tr>
+<tr><td>6 to 7</td><td>Moderate early ischaemic involvement</td></tr>
+<tr><td>0 to 5</td><td>Extensive change; large established core</td></tr>
+</table></div>
+<p>These bands are descriptive teaching categories. A lower score generally goes with a larger core, poorer functional prognosis and greater risk of haemorrhagic transformation, but ASPECTS is <b>not an absolute treatment cut-off</b>. Interpret it with time from onset, NIHSS, occlusion site, collateral status, perfusion or MRI core, pre-stroke function and the patient's wishes.</p>
+</section>
+
+<section id="pc">
+<h2><span class="num">4</span> PC-ASPECTS (posterior circulation)</h2>
+<p>PC-ASPECTS was designed for posterior-circulation stroke, particularly basilar artery occlusion and vertebrobasilar ischaemia. It starts at 10 and deducts points for ischaemic change in each of eight areas. The pons and midbrain count double because they carry consciousness, respiratory drive, eye movements and the corticospinal tracts.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Structure</th><th>Points deducted</th></tr>
+<tr><td>Left thalamus</td><td>1</td></tr>
+<tr><td>Right thalamus</td><td>1</td></tr>
+<tr><td>Left occipital lobe (PCA territory)</td><td>1</td></tr>
+<tr><td>Right occipital lobe (PCA territory)</td><td>1</td></tr>
+<tr><td>Left cerebellar hemisphere</td><td>1</td></tr>
+<tr><td>Right cerebellar hemisphere</td><td>1</td></tr>
+<tr><td>Pons</td><td><b>2</b></td></tr>
+<tr><td>Midbrain</td><td><b>2</b></td></tr>
+<tr><td><b>Maximum deduction</b></td><td><b>10</b></td></tr>
+</table></div>
+<div class="call info"><b>Worked example:</b> right cerebellar ischaemia (−1), left thalamic ischaemia (−1) and pontine ischaemia (−2) give PC-ASPECTS = 10 − 4 = <b>6</b>.</div>
+<div class="call warn"><b>A normal early posterior CT does not exclude brainstem infarction.</b> Beam-hardening artefact in the posterior fossa hides early change. In a patient with vertigo, diplopia, dysarthria, ataxia, quadriparesis, abnormal pupils, coma or unexplained respiratory failure, obtain CT angiography early and consider MRI-DWI. NIHSS also under-represents brainstem dysfunction, so do not rely on it alone.</div>
+<p>Randomised trials of thrombectomy for basilar artery occlusion (ATTENTION and BAOCHE) selected patients with clinical severity and imaging extent. PC-ASPECTS is used as a prognostic and selection aid, but the decision rests on CTA-proven occlusion, clinical status and local protocol. A low PC-ASPECTS with extensive bilateral brainstem involvement signals advanced infarction and a lower chance of meaningful recovery; the decision is still individual.</p>
+</section>
+
+<section id="compare">
+<h2><span class="num">5</span> ASPECTS compared with PC-ASPECTS</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Feature</th><th>ASPECTS</th><th>PC-ASPECTS</th></tr>
+<tr><td>Territory</td><td>Anterior circulation</td><td>Posterior circulation</td></tr>
+<tr><td>Typical setting</td><td>ICA or MCA large-vessel occlusion</td><td>Basilar or vertebrobasilar occlusion</td></tr>
+<tr><td>Starting score</td><td>10</td><td>10</td></tr>
+<tr><td>Scored areas</td><td>10 MCA regions on two slices</td><td>Thalami, occipital lobes, cerebellar hemispheres, pons, midbrain</td></tr>
+<tr><td>Weighting</td><td>1 point per region</td><td>Pons and midbrain 2 points each</td></tr>
+<tr><td>Modality</td><td>Usually non-contrast CT</td><td>Non-contrast CT; CTA source images can add information</td></tr>
+<tr><td>Main purpose</td><td>Core estimate, treatment suitability</td><td>Ischaemic burden and prognosis</td></tr>
+</table></div>
+</section>
+
+<section id="evt">
+<h2><span class="num">6</span> Low ASPECTS and thrombectomy</h2>
+<p>Early thrombectomy trials commonly required ASPECTS of about 6 or more, so patients with larger cores were excluded. More recent randomised trials in large-core stroke (RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2) changed that.<sup class="cite"><a href="#ref-1">[1]</a></sup> A pooled analysis of these three trials (1,010 patients) found thrombectomy raised functional independence (mRS 0 to 2) with a relative risk of 2.54 (95% CI 1.85 to 3.48) and independent walking (mRS 0 to 3) with a relative risk of 1.78 (95% CI 1.28 to 2.48). Symptomatic intracranial haemorrhage was more frequent with thrombectomy.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<div class="grid g2">
+  <div class="card green"><h4>What this means in practice</h4><ul><li>A low ASPECTS prompts individual review, not automatic exclusion.</li><li>Secondary summaries of the 2026 AHA/ASA acute ischaemic stroke guideline report that thrombectomy eligibility now extends to selected large-core patients, including ASPECTS 0 to 2 within 6 hours and ASPECTS 3 or more in the extended window up to 24 hours with advanced imaging.<sup class="cite"><a href="#ref-2">[2]</a></sup></li><li>Absolute functional independence is still lower than with small cores, but the treatment effect is present.</li></ul></div>
+  <div class="card orange"><h4>Modifiers that matter</h4><ul><li>Occlusion site and collaterals.</li><li>NIHSS and clinical-imaging mismatch.</li><li>Age and pre-stroke function.</li><li>Time last known well.</li><li>CT perfusion or MRI core volume.</li><li>Mass effect or haemorrhagic transformation.</li><li>Risk of futile recanalisation.</li></ul></div>
+</div>
+<div class="call info"><b>Where the detail lives:</b> the exact classes of recommendation and the age, NIHSS and time limits for each ASPECTS band are set out in the guideline tables. Use the published guideline and your stroke team's protocol for the individual decision.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+</section>
+
+<section id="icu">
+<h2><span class="num">7</span> Using the score in the ICU</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Triage</h4><ol><li>Non-contrast CT first to exclude haemorrhage.</li><li>Calculate ASPECTS for suspected anterior stroke, PC-ASPECTS for brainstem presentations.</li><li>CT angiography to find ICA, M1, M2 or basilar occlusion.</li><li>Add CT perfusion or MRI when onset time is unknown, the presentation is late or the CT score is unclear.</li></ol></div>
+  <div class="card blue"><h4>Prognosis</h4><ul><li>A single imaging score does not decide death or outcome.</li><li>Delay prognostication until sedation, hypoxaemia, hypotension, hypoglycaemia, fever, seizures and metabolic encephalopathy are corrected.</li><li>Serial neurological examination is worth more than one scan.</li><li>Use the score to communicate infarct burden to the family and team.</li></ul></div>
+</div>
+<h3>Monitoring after large infarction</h3>
+<ul>
+<li>Level of consciousness, pupils, new cranial-nerve deficits, respiratory pattern and airway reflexes.</li>
+<li>Blood pressure and cerebral perfusion; temperature, glucose, oxygenation and carbon dioxide.</li>
+<li>Cerebral oedema, hydrocephalus and haemorrhagic transformation after reperfusion therapy.</li>
+<li>Airway protection, aspiration and dysphagia; plan for ventilation and rehabilitation.</li>
+</ul>
+<div class="call pearl"><b>Surgery early:</b> in large MCA infarction, extensive early hypodensity or a falling score should trigger early neurosurgical discussion about decompressive hemicraniectomy in suitable patients. In cerebellar or brainstem infarction, deterioration may need urgent posterior-fossa decompression or treatment of obstructive hydrocephalus.</div>
+</section>
+
+<section id="pitfalls">
+<h2><span class="num">8</span> Pitfalls</h2>
+<ul>
+<li><b>ASPECTS is not NIHSS.</b> NIHSS can under-call posterior and brainstem stroke.</li>
+<li><b>Do not score chronic change</b> (old infarcts, leukoaraiosis, atrophy) or motion artefact as acute ischaemia.</li>
+<li><b>One low score is not an absolute contraindication</b> to thrombectomy.</li>
+<li><b>Posterior fossa CT can look normal early</b>; image the vessels.</li>
+<li><b>Confirm doubtful findings</b> with CTA, perfusion, MRI-DWI or an expert neuroradiology review.</li>
+<li><b>Decision support only:</b> never a substitute for clinical judgement.</li>
+</ul>
+</section>
+
+<section id="pearls">
+<h2><span class="num">9</span> Pearls</h2>
+<ul>
+<li>ASPECTS = 10 minus involved MCA regions; PC-ASPECTS = 10 minus weighted points, pons and midbrain count 2 each.</li>
+<li>In the ICU both scores serve rapid communication, reperfusion triage, monitoring intensity and structured, never isolated, prognosis.</li>
+<li>Large-core thrombectomy trials show benefit, so a low ASPECTS means "review", not "no".</li>
+<li>A normal posterior-fossa CT is not reassuring in a suggestive syndrome: get the vessels imaged.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">10</span> Sources</h2>
+<p class="small">Trial meta-analysis, the 2026 AHA/ASA guideline and secondary guideline summaries, plus the user's source note; retrieved 2026-12-08. Recommendation grades for each ASPECTS band are in the guideline itself. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://link.springer.com/10.1007/s00062-023-01306-x" target="_blank" rel="noopener noreferrer">Thrombectomy for large ischaemic core stroke: meta-analysis of RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2, Clin Neuroradiol 2023</a></li>
+<li id="ref-2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13786581/" target="_blank" rel="noopener noreferrer">What the 2026 AHA acute ischemic stroke guideline changes in emergency care, PMC</a></li>
+<li id="ref-3"><a href="https://ahajournals.org/doi/10.1161/STR.0000000000000513" target="_blank" rel="noopener noreferrer">2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke, AHA/ASA, Stroke 2026</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">11</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What does ASPECTS stand for?</summary><div class="a">Alberta Stroke Program Early CT Score.</div></details>
+<details class="fc"><summary>What is the ASPECTS range and what does a normal scan score?</summary><div class="a">0 to 10; a normal scan scores 10.</div></details>
+<details class="fc"><summary>How is ASPECTS calculated?</summary><div class="a">10 minus the number of MCA regions with early ischaemic change.</div></details>
+<details class="fc"><summary>Early ischaemic changes counted on CT?</summary><div class="a">Focal hypoattenuation, loss of grey-white differentiation, cortical swelling or sulcal effacement.</div></details>
+<details class="fc"><summary>Which territory does ASPECTS cover?</summary><div class="a">Anterior circulation, the MCA territory.</div></details>
+<details class="fc"><summary>Number of ASPECTS regions and the two slice levels?</summary><div class="a">10 regions; the basal ganglia level and the supraganglionic level.</div></details>
+<details class="fc"><summary>Regions at the basal ganglia level?</summary><div class="a">Caudate, lentiform nucleus, internal capsule, insular ribbon, M1, M2, M3.</div></details>
+<details class="fc"><summary>Regions at the supraganglionic level?</summary><div class="a">M4, M5 and M6.</div></details>
+<details class="fc"><summary>Insula, lentiform, M2 and M5 involved: ASPECTS?</summary><div class="a">10 − 4 = 6.</div></details>
+<details class="fc"><summary>Is ASPECTS an absolute treatment cut-off?</summary><div class="a">No; interpret it with time, NIHSS, occlusion, collaterals, perfusion or MRI core and pre-stroke function.</div></details>
+<details class="fc"><summary>What does PC-ASPECTS cover?</summary><div class="a">Posterior-circulation stroke, particularly basilar and vertebrobasilar occlusion.</div></details>
+<details class="fc"><summary>PC-ASPECTS points for each thalamus, occipital lobe and cerebellar hemisphere?</summary><div class="a">1 point each.</div></details>
+<details class="fc"><summary>PC-ASPECTS points for the pons and the midbrain?</summary><div class="a">2 points each.</div></details>
+<details class="fc"><summary>Why do the pons and midbrain count double?</summary><div class="a">They control consciousness, respiratory drive, eye movements and corticospinal pathways; damage risks coma or locked-in state.</div></details>
+<details class="fc"><summary>Right cerebellum, left thalamus and pons involved: PC-ASPECTS?</summary><div class="a">10 − (1 + 1 + 2) = 6.</div></details>
+<details class="fc"><summary>Maximum PC-ASPECTS deduction?</summary><div class="a">10 points in total.</div></details>
+<details class="fc"><summary>Why can early posterior CT look normal?</summary><div class="a">Beam-hardening artefact in the posterior fossa and subtle early change.</div></details>
+<details class="fc"><summary>Next imaging for a suggestive posterior syndrome?</summary><div class="a">CT angiography early, and MRI-DWI if needed.</div></details>
+<details class="fc"><summary>Large-core trials named in the pooled analysis?</summary><div class="a">RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2.</div></details>
+<details class="fc"><summary>Pooled functional independence effect of thrombectomy in large core?</summary><div class="a">Relative risk 2.54 (95% CI 1.85 to 3.48) in 1,010 patients.</div></details>
+<details class="fc"><summary>Pooled effect on independent walking (mRS 0 to 3)?</summary><div class="a">Relative risk 1.78 (95% CI 1.28 to 2.48).</div></details>
+<details class="fc"><summary>Main safety trade-off in large-core thrombectomy?</summary><div class="a">More symptomatic intracranial haemorrhage.</div></details>
+<details class="fc"><summary>Historical ASPECTS threshold in thrombectomy selection?</summary><div class="a">About 6 or more in the early trials.</div></details>
+<details class="fc"><summary>Should a single low ASPECTS block thrombectomy?</summary><div class="a">No; review it individually with modern large-core evidence.</div></details>
+<details class="fc"><summary>When should prognostication be delayed?</summary><div class="a">Until sedation, hypoxaemia, hypotension, hypoglycaemia, fever, seizures and metabolic encephalopathy are corrected.</div></details>
+<details class="fc"><summary>What should a declining ASPECTS in large MCA infarction trigger?</summary><div class="a">Early neurosurgical discussion about decompressive hemicraniectomy.</div></details>
+<details class="fc"><summary>How should ASPECTS be documented?</summary><div class="a">Score, side, regions, modality and time, for example "ASPECTS 6 on baseline NCCT, left insula, lentiform, M2, M5".</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: published trial meta-analysis, the 2026 AHA/ASA guideline and guideline summaries, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

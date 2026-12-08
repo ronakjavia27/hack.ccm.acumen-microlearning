@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antiplatelet Therapy After Stroke</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>💊 Antiplatelet Therapy After Stroke</h1>
+  <p>Acute aspirin, timing after thrombolysis and thrombectomy, dual antiplatelet therapy, CYP2C19 and discharge regimens</p>
+  <div class="chips"><span>Aspirin</span><span>DAPT</span><span>POINT</span><span>CHANCE-2</span><span>THALES</span><span>Post-IVT timing</span><span>Discharge</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#acute">2 Acute and post-IVT</a><a href="#dapt">3 DAPT evidence</a><a href="#regimens">4 Regimens</a><a href="#avoid">5 What to avoid</a><a href="#discharge">6 Discharge</a><a href="#special">7 Special groups</a><a href="#corr">8 Corrections</a><a href="#pearls">9 Pearls</a><a href="#sources">10 Sources</a><a href="#recall">11 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview: three phases</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Antiplatelet decisions after ischaemic stroke fall into three phases. <b>(1) Acute:</b> aspirin early for most patients without thrombolysis. <b>(2) After IVT or EVT:</b> hold antiplatelets for 24 hours, repeat the CT, then start. <b>(3) Early secondary prevention and discharge:</b> a short course of dual antiplatelet therapy (DAPT) for selected minor stroke or high-risk TIA, then single antiplatelet therapy (SAPT) long term; anticoagulation, not antiplatelets, when the cause is atrial fibrillation.</div>
+<p>The 2026 AHA/ASA acute ischaemic stroke guideline revisits all three phases.<sup class="cite"><a href="#ref-1">[1]</a></sup> The full text of its antiplatelet tables was not available when this page was prepared, so class and level of evidence labels are <b>not reproduced</b> here (the source note gave conflicting grades for the same recommendation). Use the guideline table for the grade; this page gives the trial evidence and practical sequence.</p>
+</section>
+
+<section id="acute">
+<h2><span class="num">2</span> Acute aspirin and timing after reperfusion</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Situation</th><th>Practice</th></tr>
+<tr><td>Non-cardioembolic ischaemic stroke or TIA, no thrombolysis</td><td>Aspirin within 24 to 48 hours of onset reduces death and dependency (IST and CAST trials). It is preferred over oral anticoagulation for non-cardioembolic stroke because bleeding risk is lower</td></tr>
+<tr><td>After IV thrombolysis</td><td>Hold antiplatelets for the first 24 hours. After 24 hours, repeat non-contrast CT; if there is no haemorrhage, start aspirin (the note uses 325 mg)</td></tr>
+<tr><td>After thrombectomy without IVT</td><td>Start aspirin after imaging confirms no haemorrhage. Most centres still repeat the CT at about 24 hours before starting</td></tr>
+<tr><td>A separate condition that needs antiplatelets urgently (for example acute coronary syndrome)</td><td>The 24-hour hold is a risk-balance decision, not an absolute ban. Use individual risk and benefit with cardiology and stroke teams</td></tr>
+</table></div>
+<div class="algo">
+  <div class="row"><div class="a"><b>0 to 24 h after IVT</b>No antiplatelet; neuro checks and BP per protocol.</div><div class="arr">→</div><div class="b"><b>At 24 h</b>Repeat non-contrast CT.</div></div>
+  <div class="row"><div class="a"><b>No haemorrhage</b></div><div class="arr">→</div><div class="b"><b>Start</b>Aspirin, then plan long-term regimen by stroke mechanism.</div></div>
+  <div class="row"><div class="a"><b>Haemorrhagic transformation</b></div><div class="arr">→</div><div class="b"><b>Do not start</b>Manage as ICH with neurosurgery and stroke team.</div></div>
+</div>
+</section>
+
+<section id="dapt">
+<h2><span class="num">3</span> Dual antiplatelet therapy: the trials</h2>
+<div class="trial"><span class="tag mixed">Benefit and bleeding</span><div class="t">POINT</div><div class="meta">Johnston et al. · N Engl J Med 2018 · 4,881 patients, 269 international sites</div>
+<div class="row"><b>Design:</b> minor ischaemic stroke or high-risk TIA; clopidogrel (600 mg load, then 75 mg daily) plus aspirin (50 to 325 mg) versus aspirin alone, with outcomes assessed at 90 days.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="row"><b>Result:</b> major ischaemic events 5.0% versus 6.5% (HR 0.75, 95% CI 0.59 to 0.95); major haemorrhage 0.9% versus 0.4% (HR 2.32, 95% CI 1.10 to 4.87). Most ischaemic events occurred in the first week. The trial was halted early at 84% of planned enrolment.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> DAPT prevents ischaemic events early but raises major bleeding; benefit is front-loaded, so the course is kept short.</div></div>
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">CHANCE-2</div><div class="meta">Ticagrelor plus aspirin versus clopidogrel plus aspirin · 6,412 patients with CYP2C19 loss-of-function alleles, 202 Chinese centres</div>
+<div class="row"><b>Result:</b> ticagrelor plus aspirin lowered recurrent stroke at 90 days compared with clopidogrel plus aspirin in carriers of CYP2C19 loss-of-function alleles. Participants had minor stroke or TIA (median NIHSS about 2), and about 98% were Han Chinese.</div>
+<div class="take"><b>Take-home:</b> clopidogrel is a prodrug activated by CYP2C19, so loss-of-function carriers get less effect. The data come from one population with very low stroke severity, so generalise with care.</div></div>
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">THALES</div><div class="meta">Ticagrelor plus aspirin versus aspirin · more than 11,000 patients with minor stroke or high-risk TIA</div>
+<div class="row"><b>Result:</b> ticagrelor plus aspirin reduced stroke or death at 30 days compared with aspirin, with the expected increase in bleeding.</div>
+<div class="take"><b>Take-home:</b> a 30-day ticagrelor-based DAPT course is an option for selected patients, accepting more bleeding.</div></div>
+<div class="trial"><span class="tag neutral">Pooled</span><div class="t">Network meta-analysis of five randomised trials</div><div class="meta">Lun et al. · JAMA Neurol 2022 · 22,098 patients, treatment started within 72 hours</div>
+<div class="row"><b>Result:</b> clopidogrel plus aspirin (HR 0.74, 95% CrI 0.65 to 0.84) and ticagrelor plus aspirin (HR 0.79, 95% CrI 0.68 to 0.91) were each superior to aspirin for recurrent stroke or death to 90 days. No significant difference between the two DAPT regimens (HR 0.94, 95% CrI 0.78 to 1.13). Both had more major haemorrhage than aspirin.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<div class="take"><b>Take-home:</b> either DAPT regimen beats aspirin alone; clopidogrel plus aspirin is the usual first choice, and ticagrelor is reserved for specific scenarios such as loss-of-function carriers.</div></div>
+</section>
+
+<section id="regimens">
+<h2><span class="num">4</span> DAPT regimens in practice</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Regimen</th><th>Who</th><th>Dose and duration</th><th>Evidence</th></tr>
+<tr><td>Clopidogrel plus aspirin</td><td>Minor non-cardioembolic ischaemic stroke (the note uses NIHSS 3 or less) or high-risk TIA, started early</td><td>Clopidogrel load 300 to 600 mg then 75 mg daily, plus aspirin; stop at <b>21 days</b> and continue one agent</td><td>CHANCE (21 days) and POINT (90-day follow-up)</td></tr>
+<tr><td>Ticagrelor plus aspirin</td><td>Selected high-risk minor stroke or TIA, for example symptomatic intracranial or extracranial atherosclerotic stenosis</td><td>Ticagrelor-based course of about <b>30 days</b>, then single therapy</td><td>THALES</td></tr>
+<tr><td>Ticagrelor plus aspirin</td><td>Known CYP2C19 loss-of-function carrier with minor stroke or TIA</td><td>Short DAPT course, then ticagrelor alone as in the trial protocol</td><td>CHANCE-2</td></tr>
+</table></div>
+<p>The note describes a wider NIHSS limit (up to 5) and a window of up to 72 hours for atherosclerotic stroke. The pooled analysis above used treatment within 72 hours.<sup class="cite"><a href="#ref-3">[3]</a></sup> The precise NIHSS and time limits in the 2026 guideline should be read from its recommendation table.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<div class="call warn"><b>Do not extend DAPT beyond the short course.</b> The bleeding risk persists while the benefit is front-loaded in the first weeks. Set a stop date at the time of prescribing.</div>
+</section>
+
+<section id="avoid">
+<h2><span class="num">5</span> What not to do</h2>
+<ul>
+<li><b>Cardioembolic stroke from atrial fibrillation:</b> use an oral anticoagulant, not DAPT. Do not add routine antiplatelets to an anticoagulant unless there is active coronary disease or a recent stent.</li>
+<li><b>Moderate to severe stroke:</b> single antiplatelet only; DAPT bleeding risk is excessive.</li>
+<li><b>Within 24 hours of IVT:</b> hold; start after the CT at 24 hours.</li>
+<li><b>Triple antiplatelet regimens</b> add bleeding without outcome benefit (as stated in the note).</li>
+<li><b>IV glycoprotein IIb/IIIa inhibitors</b> (abciximab, tirofiban) are not recommended in acute stroke; the abciximab trial was stopped early because of intracranial haemorrhage (as stated in the note).</li>
+<li><b>Prolonged DAPT</b> (beyond about 21 days with clopidogrel or about 30 days with ticagrelor).</li>
+</ul>
+</section>
+
+<section id="discharge">
+<h2><span class="num">6</span> Discharge antiplatelet by stroke mechanism</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Mechanism</th><th>Discharge regimen</th><th>Duration</th></tr>
+<tr><td>Non-cardioembolic, minor, completed short DAPT</td><td>SAPT: aspirin, clopidogrel or aspirin-dipyridamole</td><td>Long term</td></tr>
+<tr><td>Non-cardioembolic, moderate to severe (no DAPT)</td><td>SAPT: aspirin, or clopidogrel if aspirin-intolerant</td><td>Long term</td></tr>
+<tr><td>Atrial fibrillation</td><td>Anticoagulation (DOAC preferred); no routine antiplatelet</td><td>Long term</td></tr>
+<tr><td>Intracranial atherosclerosis</td><td>Short DAPT after the acute event, then single antiplatelet, with intensive risk-factor control (see below)</td><td>Per stroke team</td></tr>
+<tr><td>Cervical artery dissection</td><td>Antiplatelet or anticoagulant, both reasonable</td><td>At least 3 months, then individualise</td></tr>
+<tr><td>Embolic stroke of undetermined source</td><td>Aspirin; empirical DAPT not recommended; DOACs were no better than aspirin in NAVIGATE-ESUS and RE-SPECT ESUS</td><td>Long term</td></tr>
+<tr><td>Recent coronary stent and stroke</td><td>Anticoagulant plus antiplatelet (clopidogrel preferred over aspirin) per cardiology</td><td>Per cardiology</td></tr>
+</table></div>
+</section>
+
+<section id="special">
+<h2><span class="num">7</span> Special situations</h2>
+<div class="grid g2">
+  <div class="card blue"><h4>Stroke while on aspirin</h4><p>Increasing the aspirin dose or switching to another single agent has not been shown to help. If the patient is eligible (minor, non-cardioembolic), consider a short DAPT course; otherwise work up the mechanism (vessels, heart, rhythm, adherence).</p></div>
+  <div class="card purple"><h4>Intracranial atherosclerosis</h4><p>Medical therapy is first line. SAMMPRIS showed aggressive medical management, with aspirin plus clopidogrel for 90 days and strict risk-factor control, did better than stenting. Blood pressure below 130/80 mmHg and a statin to lower LDL are standard. Cilostazol is a separate option studied in other trials and used mainly in East Asian practice.</p></div>
+  <div class="card teal"><h4>Cervical artery dissection</h4><p>Antiplatelets and anticoagulants appear similar for the first 3 months; choose by bleeding risk, extent of stroke and intracranial extension, then review imaging.</p></div>
+  <div class="card orange"><h4>Pharmacogenomics</h4><p>CYP2C19 loss-of-function allele carriers respond less to clopidogrel. CHANCE-2 supports ticagrelor plus aspirin in this group. Genotyping access and turnaround time decide how often it is used; confirm with local protocol.</p></div>
+</div>
+</section>
+
+<section id="corr">
+<h2><span class="num">8</span> Corrections to the source note</h2>
+<div class="call warn"><b>POINT and the 21-day rule.</b> The note says POINT showed that DAPT beyond 21 days increases bleeding. POINT actually gave clopidogrel plus aspirin for 90 days and found a higher rate of major haemorrhage than aspirin alone (0.9% versus 0.4%); the 21-day course comes from CHANCE.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="call warn"><b>Conflicting grades.</b> The note grades ticagrelor plus aspirin as 2b in one table and 2a in the stroke-guideline note, and states different NIHSS and time limits for DAPT in different places. Grades are therefore left out here; read the guideline table.</div>
+<div class="call warn"><b>Ticagrelor versus aspirin.</b> The note says a THALES subgroup showed ticagrelor was not superior to aspirin as monotherapy in minor stroke and rates this a harm-class "no benefit" recommendation. THALES tested ticagrelor <i>plus</i> aspirin, so that attribution could not be matched to the trial and is not repeated.</div>
+<div class="call warn"><b>SAMMPRIS and cilostazol.</b> The note links aspirin plus cilostazol 200 mg twice daily to SAMMPRIS. SAMMPRIS did not test cilostazol (its medical arm used aspirin plus clopidogrel for 90 days), and the usual cilostazol dose is 100 mg twice daily. The pairing and dose are not carried over.</div>
+<div class="call warn"><b>THALES hazard ratio.</b> The note quotes a single hazard ratio for stroke or death; the trial result is reported here only in words (a reduction at 30 days with more bleeding) because the figure could not be confirmed from the sources retrieved.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">9</span> Pearls</h2>
+<ul>
+<li>Antiplatelet timing after IVT: hold 24 hours, repeat CT, then start. It is a risk balance, not an absolute ban.</li>
+<li>DAPT works early, so use it early and stop it on schedule (21 days with clopidogrel).</li>
+<li>Atrial fibrillation means anticoagulation, not DAPT, and no routine add-on antiplatelet.</li>
+<li>CYP2C19 loss-of-function carriers do better on ticagrelor plus aspirin than on clopidogrel plus aspirin.</li>
+<li>After a short DAPT course, continue one agent long term.</li>
+<li>Always set the stop date when starting DAPT.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">10</span> Sources</h2>
+<p class="small">Randomised trials and meta-analysis from PubMed, the 2026 AHA/ASA guideline and secondary trial summaries, plus the user's source note; retrieved 2026-12-08. Guideline recommendation grades are not reproduced. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://ahajournals.org/doi/10.1161/STR.0000000000000513" target="_blank" rel="noopener noreferrer">2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke, AHA/ASA, Stroke 2026</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1056/NEJMoa1800410" target="_blank" rel="noopener noreferrer">Johnston SC et al. Clopidogrel and Aspirin in Acute Ischemic Stroke and High-Risk TIA (POINT), N Engl J Med 2018</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1001/jamaneurol.2021.4514" target="_blank" rel="noopener noreferrer">Lun R et al. Ticagrelor vs clopidogrel in addition to aspirin in minor ischemic stroke and TIA: network meta-analysis, JAMA Neurol 2022</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">11</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Acute aspirin in non-thrombolysed ischaemic stroke: when?</summary><div class="a">Within 24 to 48 hours of onset (IST and CAST).</div></details>
+<details class="fc"><summary>Why prefer aspirin to oral anticoagulation in non-cardioembolic stroke?</summary><div class="a">Lower bleeding risk with benefit for recurrent stroke.</div></details>
+<details class="fc"><summary>Antiplatelets in the first 24 hours after IVT?</summary><div class="a">Hold them; repeat CT at 24 hours and start if no haemorrhage.</div></details>
+<details class="fc"><summary>Is the 24-hour hold absolute?</summary><div class="a">No; individual risk balance, for example if acute coronary syndrome needs antiplatelets.</div></details>
+<details class="fc"><summary>Aspirin after thrombectomy without IVT?</summary><div class="a">Start after imaging confirms no haemorrhage, usually a 24-hour CT.</div></details>
+<details class="fc"><summary>What is DAPT?</summary><div class="a">Dual antiplatelet therapy, usually aspirin plus clopidogrel or ticagrelor.</div></details>
+<details class="fc"><summary>POINT: patients and drugs?</summary><div class="a">4,881 patients with minor stroke or high-risk TIA; clopidogrel plus aspirin versus aspirin.</div></details>
+<details class="fc"><summary>POINT: clopidogrel loading dose?</summary><div class="a">600 mg on day 1, then 75 mg daily.</div></details>
+<details class="fc"><summary>POINT: major ischaemic events?</summary><div class="a">5.0% with DAPT versus 6.5% with aspirin (HR 0.75).</div></details>
+<details class="fc"><summary>POINT: major haemorrhage?</summary><div class="a">0.9% with DAPT versus 0.4% with aspirin (HR 2.32).</div></details>
+<details class="fc"><summary>POINT: follow-up duration?</summary><div class="a">90 days.</div></details>
+<details class="fc"><summary>When did most POINT events occur?</summary><div class="a">In the first week after the event.</div></details>
+<details class="fc"><summary>Standard clopidogrel plus aspirin course length?</summary><div class="a">21 days, then single antiplatelet therapy.</div></details>
+<details class="fc"><summary>Which trial supports the 21-day course?</summary><div class="a">CHANCE.</div></details>
+<details class="fc"><summary>CHANCE-2 population?</summary><div class="a">6,412 patients with minor stroke or TIA who carry CYP2C19 loss-of-function alleles.</div></details>
+<details class="fc"><summary>CHANCE-2 finding?</summary><div class="a">Ticagrelor plus aspirin lowered recurrent stroke at 90 days compared with clopidogrel plus aspirin.</div></details>
+<details class="fc"><summary>Why does CYP2C19 matter for clopidogrel?</summary><div class="a">Clopidogrel is a prodrug activated by CYP2C19; loss-of-function carriers form less active metabolite.</div></details>
+<details class="fc"><summary>THALES tested what?</summary><div class="a">Ticagrelor plus aspirin versus aspirin in more than 11,000 patients with minor stroke or high-risk TIA.</div></details>
+<details class="fc"><summary>THALES result?</summary><div class="a">Less stroke or death at 30 days, with more bleeding.</div></details>
+<details class="fc"><summary>Network meta-analysis: clopidogrel plus aspirin versus aspirin?</summary><div class="a">HR 0.74 (95% CrI 0.65 to 0.84) for recurrent stroke or death.</div></details>
+<details class="fc"><summary>Network meta-analysis: ticagrelor plus aspirin versus aspirin?</summary><div class="a">HR 0.79 (95% CrI 0.68 to 0.91).</div></details>
+<details class="fc"><summary>Network meta-analysis: ticagrelor DAPT versus clopidogrel DAPT?</summary><div class="a">No significant difference (HR 0.94, 95% CrI 0.78 to 1.13).</div></details>
+<details class="fc"><summary>Antithrombotic for stroke with atrial fibrillation?</summary><div class="a">An oral anticoagulant (DOAC preferred); not DAPT; no routine added antiplatelet.</div></details>
+<details class="fc"><summary>Moderate to severe stroke: DAPT or single agent?</summary><div class="a">Single antiplatelet only.</div></details>
+<details class="fc"><summary>Cervical artery dissection: duration of antithrombotic?</summary><div class="a">At least 3 months of an antiplatelet or anticoagulant, then individualise.</div></details>
+<details class="fc"><summary>Did SAMMPRIS test cilostazol?</summary><div class="a">No; its medical arm used aspirin plus clopidogrel for 90 days with risk-factor control.</div></details>
+<details class="fc"><summary>Embolic stroke of undetermined source: antithrombotic?</summary><div class="a">Aspirin; DOACs were no better in NAVIGATE-ESUS and RE-SPECT ESUS.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: randomised trials and a meta-analysis from PubMed, the 2026 AHA/ASA guideline, trial summaries, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
