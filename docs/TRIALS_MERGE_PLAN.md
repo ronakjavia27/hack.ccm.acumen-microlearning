@@ -10,7 +10,7 @@ Status: **proposal, awaiting approval** (2026-12-08). Phase 0 is done; nothing b
 | ESBICM (legacy) | `output_files/esbicm_trials/` (4.1 MB) | 228 indexed | `/api/trials`, `/api/trials/stats`, fallback view when the unified index is missing, `scripts/unify_trials.py` input |
 | Condensed (legacy) | `output_files/trials_database_condensed/` (4.9 MB) | 242 files | `/api/condensed-trials`, `/api/condensed-trial/{system}/{name}`, fallback view, `scripts/unify_trials.py` input |
 
-Verification level of the 326 unified records (`provenance.check`): **52 pubmed**, 89 reviewed, **185 source** (as converted). 123 condensed-only records are hidden unless the `condensed_trials` flag is on.
+Verification level of the 326 unified records (`provenance.check`): **227 pubmed**, 89 reviewed, **10 source** (after the Phase 1 step 1 PubMed pass of 2026-12-08; as converted it was 52 / 89 / 185). 123 condensed-only records are hidden unless the `condensed_trials` flag is on.
 
 ## Target
 
@@ -19,7 +19,7 @@ One store (`output_files/trials/`), one flag (`trials`), one set of routes, and 
 ## Phases
 
 **Phase 1: enrich and verify (no contract change, safe to ship any time)**
-1. PubMed-check the remaining 185 `source` records, area by area (sepsis done: 31 of 33; two could not be matched, see below). Each batch: DOI to PMID, compare primary outcome and key secondaries with the abstract, correct numbers and result labels, set `check: pubmed` with the PMID. Output: `trials_curation/30_pubmed_<area>.json`, then rerun the converter.
+1. **Done 2026-12-08:** PubMed-check of every `source` record, area by area (`trials_curation/30_*` to `41_*`); 10 could not be matched or have no abstract (DIABOLO, 3MG, CHASTER, FAST, Jones 2017, Besson 1995, IST, NASCIS III, ELAD, Keays 1991) and stay at `source`. Each batch: DOI to PMID, compare primary outcome and key secondaries with the abstract, correct numbers and result labels, set `check: pubmed` with the PMID. Output: `trials_curation/30_pubmed_<area>.json`, then rerun the converter.
 2. Fill gaps in every record: DOI (7 missing), PMID, registration id, arm sizes, outcome values where the source had none (e.g. CITRIS-ALI), `design.n` consistency.
 3. Resolve the unmatched: `jones-et-al-2017` (DOI does not resolve in PubMed) and `besson-et-al-1995` (an esmolol-in-sepsis RCT from 1995 could not be found; may be mislabelled, compare with Morelli 2013).
 4. Review the 123 condensed-only records before they are shown to everyone (see Phase 4).
