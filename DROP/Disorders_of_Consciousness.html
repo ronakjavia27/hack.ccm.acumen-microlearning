@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disorders of Consciousness: Features and Differences</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🧠 Disorders of Consciousness: Features and Differences</h1>
+  <p>Neurocritical care · coma, UWS/VS, MCS, covert consciousness, mimics, assessment and prognosis</p>
+  <div class="chips"><span>Two axes</span><span>Coma</span><span>UWS</span><span>MCS</span><span>Mimics</span><span>CRS-R</span><span>Prognosis</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#compare">2 Comparison</a><a href="#states">3 Each state</a><a href="#mimics">4 Mimics</a><a href="#assess">5 Assessment</a><a href="#cmd">6 Covert awareness</a><a href="#prog">7 Prognosis</a><a href="#pearls">8 Pearls</a><a href="#sources">9 Sources</a><a href="#recall">10 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Consciousness has two axes: wakefulness (arousal) and awareness. Coma has neither. Unresponsive wakefulness syndrome (UWS, formerly vegetative state) has wakefulness without awareness. Minimally conscious state (MCS) has fluctuating but reproducible signs of awareness. Locked-in syndrome and cognitive motor dissociation are conscious patients who look unresponsive. Brain death is not a disorder of consciousness: it is death. About 4 in 10 patients labelled unconscious are aware, so assess repeatedly with a standardised scale.</div>
+<p>Disorders of consciousness (DoC) are a spectrum from coma to partial awareness. They are separated by <b>wakefulness</b> (eye opening, sleep–wake cycles) and <b>awareness</b> (purposeful, reproducible behaviour, communication).<sup class="cite"><a href="#ref-1">[1]</a></sup> A <b>prolonged</b> disorder of consciousness is one lasting 28 days or more.</p>
+<div class="grid g3">
+  <div class="card red"><h4>Wakefulness</h4><p>Brainstem and thalamic arousal systems. Marked by eye opening and sleep–wake cycles.</p></div>
+  <div class="card purple"><h4>Awareness</h4><p>Thalamocortical networks. Marked by purposeful behaviour, command following and communication.</p></div>
+  <div class="card blue"><h4>Why it matters</h4><p>The label drives prognosis, family counselling, rehabilitation and decisions about life-sustaining treatment.</p></div>
+</div>
+</section>
+
+<section id="compare">
+<h2><span class="num">2</span> Master comparison</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Feature</th><th>Coma</th><th>UWS (vegetative state)</th><th>MCS</th><th>Emergence from MCS</th></tr>
+<tr><td>Wakefulness</td><td>Absent</td><td>Present</td><td>Present, fluctuating</td><td>Full</td></tr>
+<tr><td>Eye opening</td><td>Absent</td><td>Spontaneous or to stimulus</td><td>Present</td><td>Present</td></tr>
+<tr><td>Sleep–wake cycles</td><td>Absent</td><td>Present</td><td>Present</td><td>Normal</td></tr>
+<tr><td>Awareness</td><td>Absent</td><td>Absent</td><td>Present, minimal, fluctuating</td><td>Functional</td></tr>
+<tr><td>Movement</td><td>Reflex only</td><td>Reflex and automatic only</td><td>Purposeful, inconsistent</td><td>Purposeful, consistent</td></tr>
+<tr><td>Command following</td><td>Absent</td><td>Absent</td><td>Inconsistent (MCS+)</td><td>Consistent</td></tr>
+<tr><td>Visual pursuit</td><td>Absent</td><td>Brief fixation or startle</td><td>Sustained pursuit</td><td>Normal</td></tr>
+<tr><td>Response to pain</td><td>Absent or reflex posturing</td><td>Withdrawal only</td><td>Localisation</td><td>Normal</td></tr>
+<tr><td>Emotion</td><td>Absent</td><td>Reflex smile or cry without cause</td><td>Contingent smile or cry</td><td>Appropriate</td></tr>
+<tr><td>Communication</td><td>Absent</td><td>Absent</td><td>MCS−: none; MCS+: words, yes/no</td><td>Functional</td></tr>
+</table></div>
+</section>
+
+<section id="states">
+<h2><span class="num">3</span> Each state in detail</h2>
+<div class="tabs" data-tabs="doc">
+  <button class="on" data-tab="coma">Coma</button>
+  <button data-tab="uws">UWS</button>
+  <button data-tab="mcs">MCS</button>
+</div>
+<div class="panel on" data-panel="doc:coma"><h4 class="ptitle">Coma</h4>
+  <ul><li>Unconsciousness with eyes closed, no arousal to stimulation and no sleep–wake cycle; only reflex responses.</li>
+  <li>Cause: diffuse cortical or thalamocortical dysfunction, or loss of upper brainstem arousal tone.</li>
+  <li>Usually lasts days to weeks; most patients then evolve to UWS, MCS or death. GCS of 8 or less is the acute bedside threshold, not a definition.</li></ul>
+</div>
+<div class="panel" data-panel="doc:uws"><h4 class="ptitle">Unresponsive wakefulness syndrome (UWS)</h4>
+  <ul><li>Eyes open and sleep–wake cycles return, but there is no behavioural evidence of awareness.</li>
+  <li>Reflex movements only: startle, withdrawal from pain, brief fixation. Smiling or crying can occur without a cause.</li>
+  <li>Brainstem and hypothalamic arousal function is intact; thalamocortical networks are severely impaired.</li>
+  <li>"UWS" is preferred to "vegetative state" because it describes the behaviour without a pejorative image.</li>
+  <li>A DoC lasting 28 days or more is called prolonged or chronic. The older terms "persistent" (over 1 month) and "permanent" (over 3 months non-traumatic or 12 months traumatic) are being replaced by timed prognostic statements.</li></ul>
+</div>
+<div class="panel" data-panel="doc:mcs"><h4 class="ptitle">Minimally conscious state (MCS)</h4>
+  <ul><li>Reproducible, though inconsistent, purposeful behaviour: the key difference from UWS.</li>
+  <li><b>MCS−</b> (non-language awareness): sustained visual pursuit, localisation to noxious stimuli, reaching, object manipulation, contingent smiling or crying.</li>
+  <li><b>MCS+</b> (language-based awareness): command following, intelligible words, intentional yes/no communication.</li>
+  <li>Responsiveness fluctuates by the hour or day, so a single bedside exam can miss it.</li>
+  <li><b>Emergence from MCS</b> is defined by functional object use or consistent functional communication.</li></ul>
+</div>
+</section>
+
+<section id="mimics">
+<h2><span class="num">4</span> Conditions that mimic or border on DoC</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Condition</th><th>Key features</th><th>How it differs</th></tr>
+<tr><td>Locked-in syndrome</td><td>Quadriplegia and anarthria; vertical eye movements and blinking preserved</td><td>Fully aware; communicates with eyes. Usually basilar artery ventral pontine lesion</td></tr>
+<tr><td>Akinetic mutism</td><td>Little spontaneous movement or speech; eyes may track</td><td>Frontal or subcortical lesion; often overlaps MCS</td></tr>
+<tr><td>Cognitive motor dissociation (CMD)</td><td>Looks like coma, UWS or MCS−, but EEG or fMRI shows command following</td><td>Covert awareness without motor output</td></tr>
+<tr><td>Brain death</td><td>Irreversible loss of all brain function including brainstem; apnoea, no brainstem reflexes</td><td>Not a DoC; legal death</td></tr>
+<tr><td>Delirium</td><td>Acute fluctuating attention and awareness, hallucinations</td><td>Awareness altered but present; reversible</td></tr>
+</table></div>
+</section>
+
+<section id="assess">
+<h2><span class="num">5</span> Assessment tools</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Coma Recovery Scale-Revised (CRS-R)</h4><ul><li>Best-validated behavioural scale for prolonged DoC.</li><li>Six subscales: auditory, visual, motor, oromotor/verbal, communication, arousal.</li><li>Separates UWS from MCS better than the bedside exam alone.</li><li>Repeat assessments, because responsiveness fluctuates.</li></ul></div>
+  <div class="card blue"><h4>Glasgow Coma Scale</h4><ul><li>Acute tool for severity: eye, verbal and motor scores.</li><li>Not designed for chronic DoC.</li><li>GCS 8 or less is the usual acute coma threshold.</li></ul></div>
+</div>
+<div class="steps">
+  <div class="s"><b>Treat confounders first</b>Sedatives, seizures, metabolic derangement, hydrocephalus, infection, hypothyroidism and drug effects can all mask awareness.</div>
+  <div class="s"><b>Optimise arousal</b>Examine when the patient is as awake as possible; stop avoidable sedation.</div>
+  <div class="s"><b>Use the CRS-R repeatedly</b>Several assessments over days, especially in the first 3 months after injury, by someone trained.</div>
+  <div class="s"><b>Add technology when behaviour is absent</b>EEG, fMRI or PET to look for covert awareness (next section).</div>
+</div>
+<p>The 2018 AAN, ACRM and NIDILRR guideline recommends serial standardised assessment and notes that about 4 in 10 patients thought to be unconscious are aware.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+</section>
+
+<section id="cmd">
+<h2><span class="num">6</span> Covert consciousness: cognitive motor dissociation</h2>
+<div class="call info"><b>NEJM 2024.</b> In a six-centre prospective study of 353 adults with DoC, 241 showed no observable command following. Task-based fMRI or EEG detected command following in 60 of those 241 (25%): cognitive motor dissociation. It was linked to younger age, longer time since injury and traumatic brain injury. A negative fMRI or EEG test does not exclude CMD.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<ul><li>Consider fMRI or EEG paradigms (for example imagining playing tennis versus navigating) in prolonged unresponsive patients.</li><li>Combine behavioural scales with EEG, fMRI and PET: multimodal assessment gives the most accurate diagnosis.</li><li>Covert awareness changes prognosis and family counselling; it has not yet changed routine ICU practice.</li></ul>
+</section>
+
+<section id="prog">
+<h2><span class="num">7</span> Etiology and prognosis</h2>
+<div class="grid g2">
+  <div class="card orange"><h4>Common causes</h4><ul><li>Traumatic brain injury</li><li>Hypoxic-ischaemic injury after cardiac arrest</li><li>Stroke and intracranial haemorrhage</li><li>Metabolic or toxic encephalopathy</li></ul></div>
+  <div class="card green"><h4>Prognostic trends</h4><ul><li>Traumatic injury does better than non-traumatic.</li><li>MCS does better than UWS, and UWS better than coma.</li><li>Earlier emergence from MCS predicts better recovery.</li><li>Roughly half of traumatic MCS patients emerge within a year; fewer non-traumatic patients do.</li></ul></div>
+</div>
+<p class="small">Recovery rates are review-derived ranges. Amantadine has moderate evidence for hastening recovery when started 1–4 months after traumatic brain injury.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+</section>
+
+<section id="pearls">
+<h2><span class="num">8</span> Pearls and pitfalls</h2>
+<div class="grid g2">
+  <div class="call pearl"><b>Coma versus UWS:</b> eyes closed with no sleep–wake cycle is coma; eyes open with cycles but no purposeful behaviour is UWS.</div>
+  <div class="call pearl"><b>UWS versus MCS:</b> any reproducible purposeful behaviour (sustained visual pursuit, localisation to pain, command following) is MCS.</div>
+  <div class="call pearl"><b>MCS− versus MCS+:</b> MCS+ adds command following or intelligible speech.</div>
+  <div class="call pearl"><b>Locked-in:</b> blink or vertical eye movement to command; fully aware.</div>
+</div>
+<div class="call warn"><b>Do not diagnose on one examination.</b> Misdiagnosis is common because responses fluctuate and confounders are missed.</div>
+<div class="call warn"><b>Brain death is not a DoC.</b> It requires formal criteria including an apnoea test.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">9</span> Sources</h2>
+<p class="small">AAN/ACRM/NIDILRR 2018 guideline and the 2024 NEJM CMD study; other figures are review-derived. Confirm with local protocol. Retrieved 2026-12-08.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6139814" target="_blank" rel="noopener noreferrer">Giacino et al. Practice guideline update: disorders of consciousness, AAN/ACRM/NIDILRR, Neurology 2018</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1056/NEJMoa2400645" target="_blank" rel="noopener noreferrer">Bodien et al. Cognitive motor dissociation in disorders of consciousness, NEJM 2024</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">10</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Two dimensions of consciousness?</summary><div class="a">Wakefulness (arousal) and awareness.</div></details>
+<details class="fc"><summary>Coma: wakefulness and awareness?</summary><div class="a">Both absent; eyes closed with no sleep–wake cycle.</div></details>
+<details class="fc"><summary>UWS: wakefulness and awareness?</summary><div class="a">Wakefulness present, awareness absent.</div></details>
+<details class="fc"><summary>Why is UWS preferred to vegetative state?</summary><div class="a">It describes behaviour without a pejorative image.</div></details>
+<details class="fc"><summary>Behaviour allowed in UWS?</summary><div class="a">Reflex movements only: startle, withdrawal, brief fixation; reflex smiling or crying.</div></details>
+<details class="fc"><summary>Define prolonged DoC.</summary><div class="a">A disorder of consciousness lasting 28 days or more.</div></details>
+<details class="fc"><summary>Key difference between UWS and MCS?</summary><div class="a">MCS shows reproducible, though inconsistent, purposeful behaviour.</div></details>
+<details class="fc"><summary>Give two MCS− behaviours.</summary><div class="a">Sustained visual pursuit and localisation to noxious stimuli.</div></details>
+<details class="fc"><summary>What defines MCS+?</summary><div class="a">Command following, intelligible words or intentional yes/no communication.</div></details>
+<details class="fc"><summary>Definition of emergence from MCS?</summary><div class="a">Functional object use or consistent functional communication.</div></details>
+<details class="fc"><summary>Visual pursuit: UWS or MCS?</summary><div class="a">MCS.</div></details>
+<details class="fc"><summary>Localisation to pain versus withdrawal?</summary><div class="a">Localisation indicates MCS; withdrawal alone is reflex (UWS).</div></details>
+<details class="fc"><summary>Define locked-in syndrome.</summary><div class="a">Quadriplegia and anarthria with preserved awareness; vertical eye movements and blinking intact.</div></details>
+<details class="fc"><summary>What is akinetic mutism?</summary><div class="a">Marked reduction in spontaneous movement and speech with eye tracking, from frontal or subcortical dysfunction; often overlaps MCS.</div></details>
+<details class="fc"><summary>What is cognitive motor dissociation?</summary><div class="a">Covert consciousness: command following on EEG or fMRI without a behavioural response.</div></details>
+<details class="fc"><summary>CMD prevalence in the 2024 NEJM study?</summary><div class="a">60 of 241 behaviourally unresponsive patients (25%).</div></details>
+<details class="fc"><summary>Does a negative fMRI or EEG exclude CMD?</summary><div class="a">No.</div></details>
+<details class="fc"><summary>Is brain death a disorder of consciousness?</summary><div class="a">No; it is death, with loss of all brainstem function and apnoea.</div></details>
+<details class="fc"><summary>How does delirium differ from DoC?</summary><div class="a">Awareness is altered but present, fluctuating and reversible.</div></details>
+<details class="fc"><summary>Best behavioural scale for DoC?</summary><div class="a">Coma Recovery Scale-Revised (CRS-R).</div></details>
+<details class="fc"><summary>List the six CRS-R subscales.</summary><div class="a">Auditory, visual, motor, oromotor/verbal, communication, arousal.</div></details>
+<details class="fc"><summary>Why repeat DoC assessments?</summary><div class="a">Responsiveness fluctuates; about 4 in 10 patients thought unconscious are aware.</div></details>
+<details class="fc"><summary>Is GCS suitable for chronic DoC?</summary><div class="a">No; it is an acute severity tool.</div></details>
+<details class="fc"><summary>Confounders to exclude before labelling a DoC?</summary><div class="a">Sedatives, seizures, metabolic disturbance, hydrocephalus, infection, hypothyroidism.</div></details>
+<details class="fc"><summary>Which etiology recovers better: traumatic or non-traumatic?</summary><div class="a">Traumatic.</div></details>
+<details class="fc"><summary>Ranking of prognosis by state?</summary><div class="a">MCS better than UWS, UWS better than coma.</div></details>
+<details class="fc"><summary>Drug with moderate evidence after traumatic brain injury DoC?</summary><div class="a">Amantadine, started 1–4 months after injury, hastens recovery.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: AAN 2018 guideline, NEJM 2024 and review articles, retrieved 2026-12-08 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

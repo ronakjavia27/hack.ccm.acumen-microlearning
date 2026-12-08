@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differential Diagnosis of Colonic Distension in the ICU</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🎈 Differential Diagnosis of Colonic Distension in the ICU</h1>
+  <p>Critical care surgery · mechanical obstruction, Ogilvie syndrome, toxic megacolon, ischaemia, ileus</p>
+  <div class="chips"><span>Bedside approach</span><span>Differential</span><span>CT</span><span>Cecal diameter</span><span>Neostigmine</span><span>Surgical triggers</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#bedside">2 Bedside approach</a><a href="#ddx">3 Differential</a><a href="#workup">4 Work-up</a><a href="#mgmt">5 Management</a><a href="#acpo">6 Ogilvie</a><a href="#tm">7 Toxic megacolon</a><a href="#numbers">8 Numbers</a><a href="#pearls">9 Pearls</a><a href="#sources">10 Sources</a><a href="#recall">11 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> A distended colon in an ICU patient is mechanical until proved otherwise. Sort it with history, exam, abdominal X-ray and, if unclear, contrast CT: mechanical obstruction (colicky pain, absolute constipation, transition point), acute colonic pseudo-obstruction or Ogilvie syndrome (diffuse dilation, no transition point), toxic megacolon (colitis with systemic toxicity) and ischaemia (pain out of proportion, high lactate). Cecal diameter over 12 cm, peritonism or CT ischaemia signs need surgical input now.</div>
+<p>Colonic distension in critically ill patients can be life-threatening. The task is to separate mechanical obstruction, functional pseudo-obstruction and inflammatory, ischaemic or toxic causes, because treatment ranges from conservative care to urgent endoscopic or surgical decompression.</p>
+<div class="steps">
+  <div class="s"><b>Recognise</b>Progressive distension, absent flatus, pain, vomiting.</div>
+  <div class="s"><b>Review risk factors</b>Surgery, trauma, sepsis, drugs, electrolytes, immobility.</div>
+  <div class="s"><b>Examine</b>Peritonism, bowel sounds, systemic toxicity.</div>
+  <div class="s"><b>Image</b>X-ray first, CT with contrast if the cause is unclear.</div>
+  <div class="s"><b>Classify and act</b>Mechanical, functional, inflammatory or ischaemic.</div>
+</div>
+</section>
+
+<section id="bedside">
+<h2><span class="num">2</span> Bedside approach</h2>
+<div class="grid g2">
+  <div class="card orange"><h4>Risk factors in the ICU</h4><ul><li>Recent major surgery: orthopaedic, spinal, pelvic, cardiac.</li><li>Severe trauma, burns, sepsis, multi-organ failure.</li><li>Low K⁺, Mg²⁺ or phosphate.</li><li>Opioids, anticholinergics, sedatives, vasopressors, calcium channel blockers, antipsychotics, clonidine.</li><li>Immobility; spinal cord injury, stroke, Parkinson disease.</li><li>IBD, recent <i>C. difficile</i>, malignancy, prior radiation.</li></ul></div>
+  <div class="card teal"><h4>Examination</h4><ul><li>Progressive, tense, tympanic distension.</li><li>Colicky versus constant pain; pain out of proportion to the exam suggests ischaemia.</li><li>High-pitched tinkling sounds suggest obstruction; absent sounds suggest ileus or pseudo-obstruction.</li><li>No flatus or stool suggests complete obstruction.</li><li>Guarding, rigidity or rebound is a surgical emergency.</li><li>Fever, tachycardia, hypotension, rising lactate: sepsis, ischaemia or toxic megacolon.</li><li>Rectal exam: impaction, mass, blood.</li></ul></div>
+</div>
+</section>
+
+<section id="ddx">
+<h2><span class="num">3</span> Differential diagnosis</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Category</th><th>Typical causes</th><th>Key clues</th><th>Imaging hallmark</th></tr>
+<tr><td>Mechanical large bowel obstruction</td><td>Cancer (left-sided most common), diverticular stricture, volvulus, hernia, faecal impaction, radiation stricture, extrinsic compression</td><td>Colicky pain, absolute constipation, high-pitched sounds</td><td>Transition point, collapsed distal colon, mass, whirl sign, coffee-bean sign (sigmoid volvulus), bird's beak</td></tr>
+<tr><td>Acute colonic pseudo-obstruction (Ogilvie)</td><td>Post-operative, sepsis, opioids, electrolytes, immobility</td><td>Subacute distension, mild pain, reduced bowel sounds</td><td>Diffuse colonic dilation, often caecal, no transition point</td></tr>
+<tr><td>Toxic megacolon</td><td>Ulcerative colitis, Crohn disease, <i>C. difficile</i>, CMV, <i>Shigella</i>, <i>Salmonella</i>, <i>Campylobacter</i></td><td>Fever, tachycardia, leukocytosis, bloody diarrhoea, toxicity</td><td>Segmental or diffuse dilation, thumbprinting, loss of haustra, mucosal oedema</td></tr>
+<tr><td>Ischaemic colitis or mesenteric ischaemia</td><td>Shock and vasopressors, atrial fibrillation, atherosclerosis</td><td>Pain out of proportion, bloody stool, high lactate</td><td>Poor wall enhancement, pneumatosis, portal venous gas</td></tr>
+<tr><td>Generalised ileus</td><td>Post-operative, sepsis, drugs, electrolytes</td><td>Diffuse distension, quiet abdomen</td><td>Small and large bowel dilation, no cut-off</td></tr>
+<tr><td>Chronic intestinal pseudo-obstruction</td><td>Neuromuscular disease, paraneoplastic</td><td>Recurrent episodes, long history</td><td>Diffuse dilation</td></tr>
+</table></div>
+<div class="grid g2">
+  <div class="card purple"><h4>Also consider</h4><ul><li>Faecal impaction with secondary dilation.</li><li>Anastomotic oedema or stricture.</li><li>Intra-abdominal sepsis: perforation, abscess.</li><li>Abdominal compartment syndrome: tense abdomen with organ dysfunction.</li></ul></div>
+  <div class="card red"><h4>Closed-loop obstruction</h4><p>A competent ileocaecal valve traps gas in the colon. By Laplace's law the caecum, with the widest diameter and thinnest wall, perforates first. Manage aggressively.</p></div>
+</div>
+</section>
+
+<section id="workup">
+<h2><span class="num">4</span> Stepwise work-up</h2>
+<div class="grid g2">
+  <div class="card blue"><h4>Tier 1: immediately</h4><ul><li><b>Abdominal X-ray:</b> colonic dilation, cut-off, air-fluid levels, faecal loading, distal gas; measure the <b>caecal diameter</b>.</li><li>Labs: CBC, K, Mg, Ca, phosphate, renal function, LFTs, lactate, CRP, blood gas.</li><li>Drug review and rectal examination.</li></ul></div>
+  <div class="card green"><h4>Tier 2: unclear or unstable</h4><ul><li><b>CT abdomen and pelvis with IV contrast:</b> preferred; shows the transition point, mass, volvulus, ischaemia, pneumatosis and free air.</li><li>CT angiography if mesenteric ischaemia is suspected.</li></ul></div>
+</div>
+<div class="algo">
+  <div class="row"><div class="a"><b>Colicky pain, absolute constipation, cut-off on imaging</b></div><div class="arr">→</div><div class="b"><b>Mechanical obstruction</b>CT for level and cause; early surgical review.</div></div>
+  <div class="row"><div class="a"><b>Subacute distension, post-operative or septic, diffuse dilation</b></div><div class="arr">→</div><div class="b"><b>Ogilvie or ileus</b>Exclude mechanical obstruction (CT with contrast), then step-up care.</div></div>
+  <div class="row"><div class="a"><b>Colitis history, bloody diarrhoea, systemic toxicity</b></div><div class="arr">→</div><div class="b"><b>Toxic megacolon</b>Antibiotics, treat the cause, surgical consult.</div></div>
+  <div class="row"><div class="a"><b>Pain out of proportion, shock, high lactate</b></div><div class="arr">→</div><div class="b"><b>Ischaemia</b>CT angiography, heparin, vascular and general surgery.</div></div>
+</div>
+<div class="call warn"><b>Red flags for immediate surgical or interventional input:</b> peritonism, free air, caecal diameter over 12 cm or rapid enlargement, clinical deterioration (worsening pain, tachycardia, hypotension, rising lactate or WBC), CT signs of ischaemia (pneumatosis, portal venous gas, absent wall enhancement).</div>
+</section>
+
+<section id="mgmt">
+<h2><span class="num">5</span> General management for all causes</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Resuscitate and correct</h4><ul><li>Balanced crystalloid to euvolaemia; treat shock early.</li><li>Replace electrolytes: K above 4 mmol/L, Mg above 0.8 mmol/L, phosphate normal.</li><li>Nil by mouth; nasogastric tube if vomiting or marked proximal dilation; rectal tube to gravity.</li></ul></div>
+  <div class="card orange"><h4>Remove the drivers</h4><ul><li>Stop or reduce opioids, anticholinergics, calcium channel blockers, antipsychotics, clonidine and loperamide.</li><li>Lighten sedation; mobilise, sit out, limb physiotherapy.</li><li>Serial abdominal exam and daily or more frequent X-ray for caecal diameter, with lactate and labs.</li></ul></div>
+</div>
+<h3>Mechanical obstruction</h3>
+<ul><li>Fluids, nil by mouth, tubes as needed; broad-spectrum antibiotics if ischaemia, perforation or sepsis is possible; early surgical consult.</li>
+<li>Sigmoid volvulus: flexible sigmoidoscopic detorsion, often leaving a rectal tube; cecal volvulus: surgery (right hemicolectomy or detorsion with fixation).</li>
+<li>Selected malignant obstruction: stent as a bridge to surgery or palliation; surgery for perforation, ischaemia, strangulated hernia or failed endoscopy.</li></ul>
+<h3>Faecal impaction</h3>
+<ul><li>Manual disimpaction, enemas, then osmotic laxatives and stool softeners once safe; correct opioids and immobility.</li></ul>
+<h3>Ischaemia</h3>
+<ul><li>Resuscitate, give antibiotics, start heparin unless contraindicated (especially occlusive disease), obtain CT angiography, urgent vascular and general surgery review; laparotomy for peritonitis, perforation or necrosis.</li></ul>
+</section>
+
+<section id="acpo">
+<h2><span class="num">6</span> Acute colonic pseudo-obstruction (Ogilvie syndrome)</h2>
+<p>Massive colonic dilation with the picture of obstruction but no mechanical cause, attributed to autonomic imbalance with colonic atony. Pain is often milder than in mechanical obstruction unless complications develop.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<div class="steps">
+  <div class="s"><b>Conservative care (first line)</b>If there is no ischaemia or perforation, the patient is stable and the caecum is under about 12 cm (many use 9–10 cm): nil by mouth, fluids, electrolytes, stop offending drugs, tubes, mobilise, treat the underlying illness, X-ray every 12–24 h. Many cases resolve in 24–72 h.</div>
+  <div class="s"><b>Neostigmine</b>If there is no improvement after 24–72 h of optimal conservative care, or the caecum is 9–12 cm and increasing, and mechanical obstruction is excluded. Give 2 mg IV slowly over 3–5 minutes with continuous cardiac monitoring and atropine 0.5–1 mg at the bedside for bradycardia. Response comes within minutes to an hour with success in most selected patients; a second dose may be tried for partial response.</div>
+  <div class="s"><b>Endoscopic or surgical decompression</b>For caecum over 12 cm, neostigmine failure or contraindication, or deterioration. Colonoscopic decompression (with or without a tube), or tube caecostomy; segmental colectomy or Hartmann procedure if ischaemic, perforated or refractory.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+</div>
+<div class="call warn"><b>Neostigmine contraindications:</b> mechanical obstruction not excluded, active bronchospasm, severe bradycardia, hypotension, recent myocardial infarction, significant arrhythmia, uncorrected electrolytes, pregnancy.</div>
+<p class="small">Perforation risk rises with diameter: uncommon under 12 cm, about 7% at 12–14 cm, and up to about 23% beyond 14 cm in reviews.</p>
+</section>
+
+<section id="tm">
+<h2><span class="num">7</span> Toxic megacolon</h2>
+<div class="grid g2">
+  <div class="card red"><h4>Definition</h4><ul><li>Non-obstructive colonic dilation (usually transverse colon over 6 cm) with systemic toxicity in severe colitis.</li><li>Toxicity: fever, tachycardia, leukocytosis, anaemia, dehydration, electrolyte disturbance, hypotension or altered mental state.</li><li>Causes: IBD (ulcerative colitis more than Crohn), <i>C. difficile</i>, CMV, <i>Shigella</i>, <i>Salmonella</i>, <i>Campylobacter</i>, EHEC; ischaemic colitis less often.</li></ul></div>
+  <div class="card green"><h4>Medical management</h4><ul><li>Nil by mouth, IV fluids, electrolytes.</li><li>Broad-spectrum IV antibiotics covering gram-negatives and anaerobes.</li><li>IV corticosteroids for IBD (for example hydrocortisone 100 mg every 6–8 h); rescue therapy (ciclosporin, infliximab) with gastroenterology.</li><li><i>C. difficile</i>: oral vancomycin with or without fidaxomicin, and IV metronidazole in severe or complicated disease; avoid steroids for infectious colitis without IBD.</li><li>Avoid opioids, anticholinergics, antimotility drugs, barium enema and vigorous colonoscopy.</li></ul></div>
+</div>
+<div class="call info"><b>Surgery</b> (usually subtotal colectomy with end ileostomy) if there is no improvement in 24–72 h of maximal medical therapy, worsening dilation, perforation, massive bleeding or refractory shock.</div>
+</section>
+
+<section id="numbers">
+<h2><span class="num">8</span> Key numbers</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Parameter</th><th>Value and action</th></tr>
+<tr><td>Caecal diameter under 9–10 cm</td><td>Conservative care</td></tr>
+<tr><td>Caecal diameter 9–12 cm</td><td>Neostigmine if no improvement and no contraindication</td></tr>
+<tr><td>Caecal diameter over 12 cm</td><td>High perforation risk: endoscopic or surgical decompression</td></tr>
+<tr><td>Toxic megacolon</td><td>Colonic dilation (transverse colon over 6 cm) plus systemic toxicity</td></tr>
+<tr><td>Neostigmine</td><td>2 mg IV over 3–5 minutes, cardiac monitoring, atropine ready</td></tr>
+<tr><td>X-ray follow-up</td><td>Every 12–24 hours while dilated</td></tr>
+</table></div>
+<h3>Complications to expect</h3>
+<ul><li>Colonic ischaemia from raised intraluminal pressure, especially the caecum.</li><li>Perforation with peritonitis and sepsis.</li><li>Aspiration from vomiting.</li><li>Abdominal compartment syndrome with organ failure.</li><li>Prolonged ventilation and ICU stay.</li></ul>
+</section>
+
+<section id="pearls">
+<h2><span class="num">9</span> Pearls and pitfalls</h2>
+<div class="grid g2">
+  <div class="call pearl"><b>Always exclude mechanical obstruction</b> before neostigmine: CT with contrast is the test.</div>
+  <div class="call pearl"><b>Caecal diameter is the number to track</b> on every X-ray.</div>
+  <div class="call warn"><b>Pain out of proportion</b> means ischaemia until proved otherwise.</div>
+  <div class="call warn"><b>Do not give antimotility drugs or opioids</b> in toxic megacolon or pseudo-obstruction.</div>
+</div>
+<div class="call mnemo"><b>Memory aid for the order of work:</b> recognise, review drugs and electrolytes, examine, image, classify, act.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">10</span> Sources</h2>
+<p class="small">Reviews and the ASGE guideline on acute colonic pseudo-obstruction and volvulus. Diameter thresholds are review ranges, not guideline cut-offs. Confirm with local protocol. Retrieved 2026-12-08.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pubmed.ncbi.nlm.nih.gov/25770746/" target="_blank" rel="noopener noreferrer">Ogilvie&#x27;s syndrome: acute colonic pseudo-obstruction, review, PubMed 25770746</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1016/j.gie.2019.09.007" target="_blank" rel="noopener noreferrer">ASGE guideline on the role of endoscopy in the management of acute colonic pseudo-obstruction and colonic volvulus, Gastrointest Endosc 2020</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">11</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Three broad groups of colonic distension?</summary><div class="a">Mechanical obstruction, functional pseudo-obstruction, and inflammatory, ischaemic or toxic causes.</div></details>
+<details class="fc"><summary>First imaging test for colonic distension?</summary><div class="a">Abdominal X-ray, measuring the caecal diameter.</div></details>
+<details class="fc"><summary>Preferred imaging when the cause is unclear?</summary><div class="a">CT abdomen and pelvis with IV contrast.</div></details>
+<details class="fc"><summary>When is CT angiography added?</summary><div class="a">Suspected mesenteric ischaemia (pain out of proportion, high lactate).</div></details>
+<details class="fc"><summary>Clinical clues to mechanical obstruction?</summary><div class="a">Colicky pain, absolute constipation, high-pitched bowel sounds.</div></details>
+<details class="fc"><summary>Most common cause of large bowel obstruction in adults?</summary><div class="a">Left-sided colon cancer.</div></details>
+<details class="fc"><summary>Why does the caecum perforate first?</summary><div class="a">Laplace's law: widest diameter and thinnest wall.</div></details>
+<details class="fc"><summary>What makes an obstruction closed-loop?</summary><div class="a">A competent ileocaecal valve trapping gas in the colon.</div></details>
+<details class="fc"><summary>X-ray sign of sigmoid volvulus?</summary><div class="a">Coffee-bean sign.</div></details>
+<details class="fc"><summary>CT signs of volvulus and obstruction?</summary><div class="a">Whirl sign and bird's beak at a transition point.</div></details>
+<details class="fc"><summary>Define Ogilvie syndrome.</summary><div class="a">Massive colonic dilation with no mechanical cause, from autonomic imbalance and colonic atony.</div></details>
+<details class="fc"><summary>Imaging of Ogilvie syndrome?</summary><div class="a">Diffuse colonic dilation, often caecal, with no transition point.</div></details>
+<details class="fc"><summary>Typical ICU settings for Ogilvie syndrome?</summary><div class="a">Post-operative (orthopaedic, spinal, cardiac, pelvic), sepsis, electrolyte disorders, opioids and immobility.</div></details>
+<details class="fc"><summary>First-line management of Ogilvie syndrome?</summary><div class="a">Conservative: nil by mouth, electrolytes, stop offending drugs, tubes, mobilise, treat the cause, serial X-rays.</div></details>
+<details class="fc"><summary>When is neostigmine used in Ogilvie syndrome?</summary><div class="a">No improvement after 24–72 h of conservative care, or caecum 9–12 cm and rising, with mechanical obstruction excluded.</div></details>
+<details class="fc"><summary>Neostigmine dose and safety measures?</summary><div class="a">2 mg IV slowly over 3–5 minutes with cardiac monitoring and atropine at the bedside.</div></details>
+<details class="fc"><summary>Contraindications to neostigmine?</summary><div class="a">Mechanical obstruction, bronchospasm, severe bradycardia, hypotension, recent MI, arrhythmia, uncorrected electrolytes.</div></details>
+<details class="fc"><summary>Caecal diameter that calls for decompression?</summary><div class="a">Over 12 cm.</div></details>
+<details class="fc"><summary>Options if neostigmine fails?</summary><div class="a">Colonoscopic decompression, tube caecostomy, or colectomy if ischaemic or perforated.</div></details>
+<details class="fc"><summary>Define toxic megacolon.</summary><div class="a">Non-obstructive colonic dilation (transverse colon over 6 cm) with systemic toxicity in severe colitis.</div></details>
+<details class="fc"><summary>Common causes of toxic megacolon?</summary><div class="a">Ulcerative colitis, Crohn disease, C. difficile, CMV and bacterial colitis.</div></details>
+<details class="fc"><summary>Radiographic signs of toxic megacolon?</summary><div class="a">Dilation, thumbprinting, loss of haustra, mucosal oedema.</div></details>
+<details class="fc"><summary>Medical treatment of IBD toxic megacolon?</summary><div class="a">Nil by mouth, fluids, broad-spectrum antibiotics, IV corticosteroids and early surgical consult.</div></details>
+<details class="fc"><summary>Drugs to avoid in toxic megacolon?</summary><div class="a">Opioids, anticholinergics, antimotility agents.</div></details>
+<details class="fc"><summary>Indications for surgery in toxic megacolon?</summary><div class="a">No improvement in 24–72 h, worsening dilation, perforation, massive bleeding or refractory shock.</div></details>
+<details class="fc"><summary>Standard operation for toxic megacolon?</summary><div class="a">Subtotal colectomy with end ileostomy.</div></details>
+<details class="fc"><summary>Features of ischaemic colitis?</summary><div class="a">Pain out of proportion, bloody stool, lactic acidosis, in shock or atrial fibrillation.</div></details>
+<details class="fc"><summary>CT signs of bowel ischaemia?</summary><div class="a">Poor wall enhancement, pneumatosis, portal venous gas.</div></details>
+<details class="fc"><summary>Immediate treatment of mesenteric ischaemia?</summary><div class="a">Resuscitation, antibiotics, heparin, CT angiography and urgent surgical review.</div></details>
+<details class="fc"><summary>Electrolyte targets in colonic distension?</summary><div class="a">K above 4 mmol/L, Mg above 0.8 mmol/L, phosphate normal.</div></details>
+<details class="fc"><summary>How often should X-rays be repeated while dilated?</summary><div class="a">Every 12–24 hours.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: ASGE guideline and review articles, retrieved 2026-12-08 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
