@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Therapeutic Plasma Exchange in the ICU — modalities, ASFA indications and safety</title>
+<title>Therapeutic Plasma Exchange (TPE) in the ICU</title>
 <style>
 :root{
   --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
@@ -158,148 +158,243 @@ details.fc .a::before{content:"A";display:inline-block;background:var(--green);c
 html[data-embedded] .hc-theme-toggle{display:none}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
 </style>
 </head>
 <body>
 <header class="hero">
   <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
-  <h1>🔁 Therapeutic Plasma Exchange in the ICU</h1>
-  <p>Critical care · mechanism, modalities, ASFA indications, replacement fluids, complications</p>
-  <div class="chips"><span>Mechanism</span><span>Modalities</span><span>ASFA categories</span><span>Replacement fluid</span><span>Complications</span></div>
+  <h1>🔁 Therapeutic Plasma Exchange (TPE) in the ICU</h1>
+  <p>Mechanism, modalities, ASFA indications, replacement fluids, dosing, complications and evidence</p>
+  <div class="chips"><span>TTP</span><span>GBS</span><span>Myasthenic crisis</span><span>ALF</span><span>ANCA / anti-GBM</span><span>Citrate</span><span>PEXIVAS</span></div>
 </header>
 <nav class="toc"><div class="inner">
-  <a href="#mech">1 Mechanism</a><a href="#mod">2 Modalities</a><a href="#ind">3 Indications</a><a href="#fluid">4 Fluids and dosing</a><a href="#safe">5 Safety</a><a href="#evid">6 Evidence</a><a href="#recall">7 Flashcards</a>
+  <a href="#overview">1 Overview</a><a href="#modalities">2 Modalities</a><a href="#indications">3 Indications</a><a href="#fluids">4 Replacement</a><a href="#dosing">5 Dosing</a><a href="#safety">6 Safety</a><a href="#evidence">7 Evidence</a><a href="#corr">8 Corrections</a><a href="#pearls">9 Pearls</a><a href="#sources">10 Sources</a><a href="#recall">11 Flashcards</a>
 </div></nav>
 <main>
 
-<section id="mech">
-<h2><span class="num">1</span> Definition and mechanism</h2>
-<p><b>Therapeutic plasma exchange (PLEX or TPE)</b> removes the patient's plasma extracorporeally and replaces it with donor plasma or albumin.</p>
-<div class="grid g2">
-  <div class="card red"><h4>Removes</h4><ul><li>Autoantibodies, immune complexes</li><li>Cytokines, complement</li><li>Toxins and abnormal proteins (e.g. IgM in macroglobulinemia)</li><li>Free hemoglobin, ultra-large vWF multimers</li></ul></div>
-  <div class="card green"><h4>Replaces</h4><ul><li>Coagulation factors, albumin</li><li>ADAMTS13 (in TTP), depending on replacement fluid</li></ul></div>
-</div>
-<h3>Dose per session</h3>
-<div class="formula">Exchange volume = 1–1.5 × total plasma volume (TPV)</div>
-<div class="formula">TPV ≈ 40–45 mL/kg   (≈ 65 mL/kg × (1 − Hct))</div>
-<div class="call warn"><b>Correction:</b> the repository note writes TPV as 40 mL/kg × (1 − Hct), which double-counts the hematocrit. Plasma volume is about 40–45 mL/kg, or about 65 mL/kg of blood volume × (1 − Hct). Example: 70 kg, Hct 0.40 gives about 2.7–2.8 L.</div>
+<section id="overview">
+<h2><span class="num">1</span> Overview and mechanism</h2>
+<div class="call pearl"><b>In 30 seconds:</b> TPE removes the patient's plasma and replaces it with donor plasma or albumin to clear pathogenic substances (autoantibodies, immune complexes, cytokines, complement, toxins, abnormal proteins such as IgM, free haemoglobin, ultra-large von Willebrand multimers) and, with plasma, to replace missing factors such as ADAMTS13. A session exchanges about <b>1 to 1.5 times the plasma volume</b>. Strongest ICU indications: <b>TTP, Guillain-Barré syndrome, myasthenic crisis, hyperviscosity</b> and <b>high-volume exchange in acute liver failure</b>. Routine use in sepsis is not recommended.</div>
+<ul>
+<li><b>Plasma volume estimate:</b> about 70 mL/kg of blood volume × (1 − haematocrit), which is roughly 40 mL/kg at a normal haematocrit.</li>
+<li>The American Society for Apheresis (ASFA) ninth-edition guidelines (2023) contain 91 fact sheets and 166 graded, categorised indications.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
+</ul>
 </section>
 
-<section id="mod">
+<section id="modalities">
 <h2><span class="num">2</span> Modalities</h2>
 <div class="tw"><table class="wrap">
 <tr><th>Modality</th><th>Principle</th><th>Pros</th><th>Cons</th><th>ICU use</th></tr>
-<tr><td>Centrifugal</td><td>Cells and plasma separated by density; plasma removed, cells returned</td><td>Efficient for large volumes; suits cellular disorders (RBC exchange in sickle cell); less anticoagulant</td><td>Needs apheresis machine; more hemodynamic shifts; costly</td><td>TTP, sickle crisis, high immunoglobulin load</td></tr>
-<tr><td>Membrane filtration</td><td>Plasma filtered across a membrane, as in dialysis</td><td>Runs on CRRT machines; better hemodynamic tolerance; widely available</td><td>Lower clearance of very large molecules; membrane clogging</td><td>Sepsis, ALF or ACLF, vasculitis, cytokine storm</td></tr>
-<tr><td>Selective adsorption</td><td>Column removes IgG or IgM</td><td>Selective; no plasma replacement; less transfusion risk</td><td>Limited availability; expensive</td><td>Refractory autoimmune disease, transplant rejection</td></tr>
+<tr><td>Centrifugal</td><td>Blood separated by density; plasma removed, cells returned</td><td>Efficient for large volumes; suits cellular disorders (red-cell exchange); less anticoagulant</td><td>Needs an apheresis machine; larger haemodynamic shifts; cost</td><td>TTP, sickle cell crisis, neurological indications, high immunoglobulin load</td></tr>
+<tr><td>Membrane filtration</td><td>Plasma filtered across a membrane, as in dialysis</td><td>Runs on many CRRT platforms; better haemodynamic tolerance; widely available</td><td>Lower clearance of very large molecules; membrane clogging</td><td>Liver failure, vasculitis, cytokine storm settings</td></tr>
+<tr><td>Selective adsorption</td><td>Columns remove IgG or IgM specifically</td><td>Selective; no plasma replacement; less transfusion risk</td><td>Limited availability; expensive</td><td>Refractory autoimmune disease, transplant rejection, some neuro-immune disorders</td></tr>
 </table></div>
-<div class="call info"><b>Note:</b> most ICUs use membrane PLEX on the CRRT platform; centrifugal PLEX via the apheresis unit is used for TTP, sickle cell and neurological indications.</div>
 </section>
 
-<section id="ind">
-<h2><span class="num">3</span> Indications (ASFA classification)</h2>
-<p>ASFA categories: I first-line, II second-line or adjunct, III individualised decision, IV not effective. The repository note groups items loosely; the ASFA 2023 category is added where it differs.</p>
+<section id="indications">
+<h2><span class="num">3</span> Indications in the ICU (ASFA categories)</h2>
+<p>ASFA categories: I = first-line therapy (alone or with other treatment); II = second-line; III = optimal role not established, individualise; IV = not effective or harmful. The category for some diseases depends on the presentation, so check the current ASFA table for the exact indication.</p>
 <div class="tw"><table class="wrap">
-<tr><th>Category</th><th>Conditions</th><th>Notes</th></tr>
-<tr class="grp"><td colspan="3">Category I: first-line</td></tr>
-<tr><td>TTP</td><td>Removes anti-ADAMTS13 antibody, replaces ADAMTS13</td><td>Daily until platelets normal and hemolysis resolved</td></tr>
-<tr><td>Guillain–Barré syndrome</td><td>Faster recovery, fewer ventilator days</td><td></td></tr>
-<tr><td>Myasthenic crisis</td><td>Severe bulbar or respiratory involvement; pre-op</td><td></td></tr>
-<tr><td>Hyperviscosity</td><td>E.g. Waldenström with IgM spike</td><td></td></tr>
-<tr><td>Acute liver failure</td><td>High-volume PLEX; bridge to transplant</td><td>Low-volume also reported with fewer complications</td></tr>
-<tr><td>ANCA vasculitis with DAH; anti-GBM disease</td><td>Severe pulmonary hemorrhage or renal involvement</td><td>Note groups these as Category II; ASFA lists DAH and dialysis-independent anti-GBM as I</td></tr>
-<tr class="grp"><td colspan="3">Category II: second-line or adjunct</td></tr>
-<tr><td>ANCA with severe RPGN</td><td>Creatinine ≥300 µmol/L or rapid decline</td><td>PEXIVAS: no overall mortality benefit</td></tr>
-<tr><td>NMO or steroid-refractory demyelination</td><td>Rescue for steroid-unresponsive relapse</td><td></td></tr>
-<tr><td>Catastrophic antiphospholipid syndrome</td><td></td><td></td></tr>
-<tr><td>Sickle cell, severe crisis with multiorgan failure</td><td>May avoid ECMO in selected cases</td><td>Note: grade 2B</td></tr>
-<tr class="grp"><td colspan="3">Category III–IV: rescue or experimental</td></tr>
-<tr><td>Septic shock with multiorgan failure</td><td>Observational data suggest benefit; RCTs mixed</td><td>Not for routine use</td></tr>
-<tr><td>ACLF</td><td>Meta-analysis: better 30-day, 90-day, 1-year survival</td><td>ASFA Category III</td></tr>
-<tr><td>Cytokine storm (HLH, severe SIRS)</td><td></td><td></td></tr>
+<tr><th>Condition</th><th>Role and key points</th></tr>
+<tr><td>Thrombotic thrombocytopenic purpura (TTP)</td><td>Category I. Removes anti-ADAMTS13 antibodies and replaces ADAMTS13; start at once on suspicion (thrombocytopenia, haemolytic anaemia and organ ischaemia), do not wait for the ADAMTS13 result; daily until platelets recover and haemolysis settles</td></tr>
+<tr><td>Guillain-Barré syndrome</td><td>Category I; faster recovery, fewer ventilator days</td></tr>
+<tr><td>Myasthenic crisis, severe myasthenia gravis</td><td>Category I for acute crisis or pre-operative optimisation</td></tr>
+<tr><td>Hyperviscosity (for example Waldenström macroglobulinaemia)</td><td>Category I</td></tr>
+<tr><td>Acute liver failure</td><td>High-volume TPE is category I (grade 1A); standard-volume TPE is category III in the 2023 table. Use FFP as replacement; may support survival with the native liver or bridge to transplant<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td>ANCA vasculitis</td><td>Category depends on the presentation: diffuse alveolar haemorrhage and rapidly progressive glomerulonephritis are the settings still considered; see PEXIVAS below</td></tr>
+<tr><td>Anti-GBM disease (Goodpasture)</td><td>Established role, especially with pulmonary haemorrhage or severe renal involvement</td></tr>
+<tr><td>NMOSD or steroid-refractory demyelinating relapse, catastrophic antiphospholipid syndrome, sickle cell crisis with multi-organ failure</td><td>Second-line or individualised rescue</td></tr>
+<tr><td>Sepsis with multi-organ failure</td><td>Category III (grade 2B): not routine; trials or selected cytokine-storm and thrombocytopenia-associated multi-organ failure only<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td>Acute-on-chronic liver failure, HLH, severe SIRS</td><td>Emerging or individualised; not first-line</td></tr>
 </table></div>
-<div class="call pearl"><b>Pearl:</b> TTP: thrombocytopenia plus microangiopathic hemolysis plus organ ischemia means start PLEX immediately. Do not wait for the ADAMTS13 level.</div>
 </section>
 
-<section id="fluid">
-<h2><span class="num">4</span> Replacement fluid and regimen</h2>
+<section id="fluids">
+<h2><span class="num">4</span> Replacement fluids</h2>
 <div class="tw"><table class="wrap">
-<tr><th>Fluid</th><th>Contains</th><th>Use</th></tr>
-<tr><td>Fresh frozen plasma</td><td>Coagulation factors, ADAMTS13, complement</td><td>TTP (FFP or cryo-poor plasma), coagulopathy, ALF, bleeding risk</td></tr>
-<tr><td>5% albumin with saline</td><td>No coagulation factors</td><td>Most autoimmune and neurological indications</td></tr>
-<tr><td>Albumin plus plasma</td><td>Tailored</td><td>Vasculitis, ALF, complex cases</td></tr>
+<tr><th>Fluid</th><th>Contents</th><th>Use</th></tr>
+<tr><td>Fresh frozen plasma (or cryo-poor plasma)</td><td>Coagulation factors, ADAMTS13, complement</td><td>TTP (mandatory), coagulopathy, liver failure, bleeding risk, daily exchange in diffuse alveolar haemorrhage</td></tr>
+<tr><td>5% albumin with saline</td><td>No clotting factors</td><td>Most autoimmune and neurological indications</td></tr>
+<tr><td>Albumin and plasma mix</td><td>Tailored</td><td>Vasculitis, liver failure, complex cases</td></tr>
 </table></div>
-<div class="tw"><table class="wrap">
-<tr><th>Condition</th><th>Frequency and duration</th></tr>
-<tr><td>TTP</td><td>Daily until platelets &gt;150 × 10⁹/L for 2 days, LDH falling, no new schistocytes</td></tr>
-<tr><td>Severe DAH, anti-GBM</td><td>Daily until controlled</td></tr>
-<tr><td>GBS</td><td>5 exchanges, alternate days over 1–2 weeks</td></tr>
-<tr><td>Myasthenia</td><td>3–5 sessions</td></tr>
-<tr><td>ALF or ACLF</td><td>Protocol dependent, often 3–5 sessions</td></tr>
-</table></div>
-<div class="call info"><b>Added:</b> in TTP PLEX is combined with corticosteroids, rituximab and, where available, caplacizumab (HERCULES, NEJM 2019: faster platelet normalisation).</div>
+<p>In liver failure, low-volume exchange with FFP reduces the risk of transfusion-related lung injury and volume overload.</p>
 </section>
 
-<section id="safe">
-<h2><span class="num">5</span> Contraindications and complications</h2>
+<section id="dosing">
+<h2><span class="num">5</span> Dose and schedule</h2>
+<ul>
+<li><b>Volume:</b> 1 to 1.5 plasma volumes per session.</li>
+<li><b>Frequency:</b> daily in TTP, severe pulmonary haemorrhage and anti-GBM disease until control; alternate days in Guillain-Barré syndrome, myasthenia and vasculitis.</li>
+<li><b>Duration:</b> TTP until platelets are above 150 × 10⁹/L for 2 days, LDH falling and no new schistocytes; Guillain-Barré syndrome about 5 exchanges over 1 to 2 weeks; myasthenia 3 to 5 sessions; liver failure by protocol (often 3 to 5 sessions).</li>
+</ul>
+</section>
+
+<section id="safety">
+<h2><span class="num">6</span> Cautions and complications</h2>
 <div class="grid g2">
-  <div class="card red"><h4>Cautions</h4><ul><li>Uncontrolled hemodynamic instability</li><li>Active uncontrolled sepsis (especially in ALF protocols)</li><li>Severe coagulopathy with active bleeding (careful FFP replacement)</li><li>Recent GI bleed; platelets &lt;20 × 10⁹/L without cover; no adequate access</li><li>Pregnancy is not a contraindication</li></ul></div>
-  <div class="card orange"><h4>Complications</h4><ul><li>Access: infection, thrombosis, bleeding, arterial puncture</li><li>Transfusion: TRALI, TACO, allergic reactions</li><li>Metabolic: citrate toxicity with hypocalcemia, hypokalemia, hypomagnesemia</li><li>Immunologic: loss of protective antibodies, infection</li><li>Hypotension during exchange</li></ul></div>
+  <div class="card red"><h4>Cautions</h4><ul><li>Uncontrolled haemodynamic instability and uncontrolled sepsis (relative; some indications such as TTP still proceed with care).</li><li>Severe coagulopathy with active bleeding (use plasma replacement carefully).</li><li>Recent GI bleed, severe thrombocytopenia without cover, inadequate vascular access.</li><li>Pregnancy is not a contraindication.</li><li>Hold ACE inhibitors for 24 to 48 hours before albumin exchange (risk of bradykinin-type reactions).</li></ul></div>
+  <div class="card orange"><h4>Complications</h4><ul><li><b>Access:</b> infection, thrombosis, bleeding.</li><li><b>Transfusion-related:</b> TRALI, TACO, allergic or anaphylactoid reactions to plasma.</li><li><b>Metabolic:</b> citrate toxicity with hypocalcaemia (perioral tingling, tetany, QT prolongation), hypokalaemia, hypomagnesaemia.</li><li><b>Immunologic:</b> loss of protective immunoglobulins and higher infection risk.</li><li><b>Haemodynamic:</b> hypotension during exchange.</li></ul></div>
 </div>
-<div class="call warn"><b>Pitfall:</b> citrate toxicity (perioral tingling, QT prolongation, tetany). Give IV calcium gluconate during PLEX and monitor Ca²⁺, K⁺, Mg²⁺, coagulation and hemodynamics.</div>
+<p>Monitor calcium, potassium, magnesium, coagulation tests, haemodynamics and signs of TRALI or TACO. Give IV calcium during exchange if citrate toxicity develops.</p>
 </section>
 
-<section id="evid">
-<h2><span class="num">6</span> Evidence</h2>
-<div class="grid g2">
-  <div class="trial"><span class="tag neutral">Neutral</span><div class="t">PEXIVAS</div><div class="meta">Walsh et al. · NEJM 2020 · severe ANCA vasculitis</div><div class="row">PLEX did not reduce death or ESKD; more serious infections at 1 year.</div><div class="take">Still considered for severe DAH or rapidly progressive renal failure in KDIGO 2024.</div></div>
-  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">ALF and ACLF meta-analyses</div><div class="meta">2023–2025 (repository note)</div><div class="row">Mortality RR about 0.70 at 30 days, 0.81 at 90 days, 0.85 at 1 year.</div><div class="take">Early PLEX improves native liver survival in ALF (INR ≥4 or encephalopathy).</div></div>
-  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">GBS and myasthenic crisis</div><div class="meta">Classic trials</div><div class="row">Faster recovery, less ventilation, better function.</div><div class="take">PLEX or IVIG are equivalent choices in GBS.</div></div>
-</div>
-<div class="call pearl"><b>Pearl:</b> Sepsis: avoid routine PLEX; consider only in trials or selected cytokine storm or TAMOF cases.</div>
+<section id="evidence">
+<h2><span class="num">7</span> Evidence</h2>
+<div class="trial"><span class="tag neutral">Neutral</span><div class="t">PEXIVAS</div><div class="meta">Walsh et al. · N Engl J Med 2020 · severe ANCA-associated vasculitis (eGFR below 50 or diffuse pulmonary haemorrhage), 2 × 2 factorial</div>
+<div class="row"><b>Plasma exchange:</b> seven exchanges within 14 days versus none. Death or end-stage kidney disease: 100 of 352 (28.4%) versus 109 of 352 (31.0%), hazard ratio 0.86 (95% CI 0.65 to 1.13; p = 0.27). Results were similar in subgroups.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="row"><b>Glucocorticoids:</b> a reduced-dose regimen was non-inferior to standard dose and had fewer serious infections at 1 year (incidence rate ratio 0.69).<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> routine TPE added to immunosuppression does not improve death or end-stage kidney disease; it is still considered in selected severe pulmonary haemorrhage or rapidly progressive disease, and a reduced steroid dose is safe.</div></div>
+<ul>
+<li><b>Liver failure:</b> ASFA grades high-volume TPE as category I (grade 1A) in acute liver failure.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
+<li><b>Guillain-Barré syndrome and myasthenic crisis:</b> TPE speeds recovery and reduces ventilator dependence in established practice, with intravenous immunoglobulin as an alternative.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">8</span> Corrections to the source note</h2>
+<div class="call warn"><b>PEXIVAS and infection.</b> The note says PEXIVAS found increased serious infections with plasma exchange. In PEXIVAS the infection difference was between the two <i>steroid</i> doses (fewer infections with reduced-dose steroids), not an excess caused by plasma exchange.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="call warn"><b>Plasma volume formula.</b> The note gives "40 mL/kg × (1 − haematocrit)". Blood volume is about 70 mL/kg, so plasma volume is about 70 mL/kg × (1 − haematocrit); that equals roughly 40 mL/kg at a normal haematocrit. Using 40 mL/kg and then multiplying by (1 − haematocrit) would underestimate the volume.</div>
+<div class="call warn"><b>Categories and meta-analysis figures.</b> The note lists acute-on-chronic liver failure and some vasculitis indications as category II and quotes pooled relative risks (about 0.70, 0.81 and 0.85) for liver failure. The 2023 table lists high-volume exchange in acute liver failure as category I and standard-volume exchange as category III, the category for ANCA vasculitis depends on the presentation, and the pooled risks could not be matched to a source, so they are left out.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">9</span> Pearls</h2>
+<ul>
+<li>Thrombocytopenia plus microangiopathic haemolysis plus organ ischaemia: start TPE and send ADAMTS13 first; do not wait for the result.</li>
+<li>TTP needs plasma (or cryo-poor plasma) as replacement.</li>
+<li>Acute liver failure: high-volume TPE with FFP; ICU CRRT machines can often run membrane exchange.</li>
+<li>PEXIVAS: no overall benefit of TPE in ANCA vasculitis; reduced-dose steroids are safe.</li>
+<li>Sepsis: avoid routine TPE.</li>
+<li>Citrate load: watch calcium, give IV calcium early if tingling or QT prolongation.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">10</span> Sources</h2>
+<p class="small">ASFA ninth-edition guideline, the PEXIVAS trial from PubMed and the user's source note; retrieved 2026-12-08. Categories change with each edition. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1002/jca.22043" target="_blank" rel="noopener noreferrer">Guidelines on the Use of Therapeutic Apheresis in Clinical Practice, ASFA ninth special issue, J Clin Apher 2023</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1056/NEJMoa1803537" target="_blank" rel="noopener noreferrer">Walsh M et al. Plasma Exchange and Glucocorticoids in Severe ANCA-Associated Vasculitis (PEXIVAS), N Engl J Med 2020</a></li>
+</ol>
 </section>
 
 <section id="recall">
-<h2><span class="num">7</span> Flashcards — tap to reveal</h2>
+<h2><span class="num">11</span> Flashcards — tap to reveal</h2>
 <div class="fcbar">
   <button class="btn" onclick="toggleAll(true)">Show all answers</button>
   <button class="btn" onclick="toggleAll(false)">Hide all</button>
   <button class="btn" onclick="shuffleCards()">Shuffle</button>
 </div>
 <div class="grid g2" id="fcgrid">
-<details class="fc"><summary>What is therapeutic plasma exchange?</summary><div class="a">Extracorporeal removal of plasma with replacement by donor plasma or albumin.</div></details>
-<details class="fc"><summary>What does PLEX remove?</summary><div class="a">Autoantibodies, immune complexes, cytokines, complement, toxins, abnormal proteins, free hemoglobin, ultra-large vWF multimers.</div></details>
-<details class="fc"><summary>Dose of one PLEX session?</summary><div class="a">1–1.5 × total plasma volume.</div></details>
-<details class="fc"><summary>Approximate plasma volume?</summary><div class="a">About 40–45 mL/kg (or about 65 mL/kg of blood volume × (1 − Hct)).</div></details>
-<details class="fc"><summary>Advantage of centrifugal PLEX?</summary><div class="a">Efficient large-volume exchange; suits cellular disorders; less anticoagulant.</div></details>
-<details class="fc"><summary>Advantage of membrane PLEX?</summary><div class="a">Runs on CRRT machines; better hemodynamic tolerance; widely available.</div></details>
-<details class="fc"><summary>Limit of membrane PLEX?</summary><div class="a">Lower clearance of very large molecules; membrane clogging.</div></details>
-<details class="fc"><summary>What is immunoadsorption?</summary><div class="a">Column removal of IgG or IgM without plasma replacement.</div></details>
-<details class="fc"><summary>Why PLEX in TTP?</summary><div class="a">Removes anti-ADAMTS13 antibody and replaces ADAMTS13.</div></details>
-<details class="fc"><summary>When to start PLEX in suspected TTP?</summary><div class="a">Immediately; do not wait for the ADAMTS13 level.</div></details>
-<details class="fc"><summary>Replacement fluid in TTP?</summary><div class="a">FFP (or cryo-poor plasma).</div></details>
-<details class="fc"><summary>End point of PLEX in TTP?</summary><div class="a">Platelets &gt;150 × 10⁹/L for 2 days, LDH down, no new schistocytes.</div></details>
-<details class="fc"><summary>Which neuromuscular emergencies are Category I?</summary><div class="a">Guillain–Barré syndrome and myasthenic crisis.</div></details>
-<details class="fc"><summary>Number of exchanges in GBS?</summary><div class="a">5 over 1–2 weeks.</div></details>
-<details class="fc"><summary>Sessions for myasthenic crisis?</summary><div class="a">3–5.</div></details>
-<details class="fc"><summary>Hyperviscosity example?</summary><div class="a">Waldenström macroglobulinemia with IgM spike.</div></details>
-<details class="fc"><summary>PLEX role in acute liver failure?</summary><div class="a">High-volume PLEX as first-line or bridge; improves native liver survival.</div></details>
-<details class="fc"><summary>Replacement fluid in ALF?</summary><div class="a">FFP for factor replacement.</div></details>
-<details class="fc"><summary>PEXIVAS result?</summary><div class="a">No reduction in death or ESKD with PLEX in ANCA vasculitis; more serious infections.</div></details>
-<details class="fc"><summary>When is PLEX still considered in ANCA vasculitis?</summary><div class="a">Severe DAH or rapidly progressive renal failure.</div></details>
-<details class="fc"><summary>ACLF meta-analysis mortality RRs?</summary><div class="a">About 0.70 (30 d), 0.81 (90 d), 0.85 (1 y).</div></details>
-<details class="fc"><summary>Role of PLEX in septic shock?</summary><div class="a">Not routine; observational benefit, RCTs mixed; selected TAMOF or cytokine storm only.</div></details>
-<details class="fc"><summary>Metabolic complications of PLEX?</summary><div class="a">Citrate hypocalcemia, hypokalemia, hypomagnesemia.</div></details>
-<details class="fc"><summary>Signs of citrate toxicity?</summary><div class="a">Perioral tingling, QT prolongation, tetany; treat with IV calcium.</div></details>
-<details class="fc"><summary>Transfusion complications?</summary><div class="a">TRALI, TACO, allergic reactions.</div></details>
-<details class="fc"><summary>Immunological complication?</summary><div class="a">Loss of protective antibodies, raising infection risk.</div></details>
-<details class="fc"><summary>Is pregnancy a contraindication?</summary><div class="a">No.</div></details>
-<details class="fc"><summary>Main cautions for starting PLEX?</summary><div class="a">Uncontrolled shock, active uncontrolled sepsis, severe coagulopathy with bleeding, no access.</div></details>
+<details class="fc"><summary>What does TPE do?</summary><div class="a">Removes patient plasma and replaces it with donor plasma or albumin to clear pathogenic substances.</div></details>
+<details class="fc"><summary>Substances removed by TPE?</summary><div class="a">Autoantibodies, immune complexes, cytokines, complement, toxins, abnormal proteins, free haemoglobin, ultra-large vWF multimers.</div></details>
+<details class="fc"><summary>Usual exchange volume per session?</summary><div class="a">1 to 1.5 times the plasma volume.</div></details>
+<details class="fc"><summary>Plasma volume estimate?</summary><div class="a">About 70 mL/kg × (1 − haematocrit), roughly 40 mL/kg at normal haematocrit.</div></details>
+<details class="fc"><summary>Centrifugal TPE: best uses?</summary><div class="a">TTP, sickle cell crisis, neurological indications and large exchanges.</div></details>
+<details class="fc"><summary>Membrane TPE: advantage?</summary><div class="a">Runs on many CRRT platforms and is better tolerated haemodynamically.</div></details>
+<details class="fc"><summary>Immunoadsorption advantage?</summary><div class="a">Selective IgG or IgM removal without plasma replacement.</div></details>
+<details class="fc"><summary>What does ASFA category I mean?</summary><div class="a">First-line therapy, alone or with other treatment.</div></details>
+<details class="fc"><summary>ASFA category III?</summary><div class="a">Optimal role not established; individualise.</div></details>
+<details class="fc"><summary>Number of indications in ASFA ninth edition?</summary><div class="a">166 graded indications in 91 fact sheets.</div></details>
+<details class="fc"><summary>TTP: when to start TPE?</summary><div class="a">Immediately on suspicion; do not wait for the ADAMTS13 level.</div></details>
+<details class="fc"><summary>Replacement fluid in TTP?</summary><div class="a">Plasma (FFP or cryo-poor plasma) to supply ADAMTS13.</div></details>
+<details class="fc"><summary>TTP end-point for stopping exchanges?</summary><div class="a">Platelets above 150 × 10⁹/L for 2 days, LDH falling and no new schistocytes.</div></details>
+<details class="fc"><summary>Typical Guillain-Barré TPE schedule?</summary><div class="a">About 5 exchanges over 1 to 2 weeks.</div></details>
+<details class="fc"><summary>Typical myasthenia TPE course?</summary><div class="a">3 to 5 sessions.</div></details>
+<details class="fc"><summary>Acute liver failure: which TPE is category I?</summary><div class="a">High-volume TPE (grade 1A); standard-volume TPE is category III.</div></details>
+<details class="fc"><summary>Sepsis with multi-organ failure: ASFA category?</summary><div class="a">Category III (grade 2B); not routine.</div></details>
+<details class="fc"><summary>PEXIVAS plasma exchange regimen?</summary><div class="a">Seven exchanges within 14 days.</div></details>
+<details class="fc"><summary>PEXIVAS primary outcome with plasma exchange?</summary><div class="a">Death or ESKD 28.4% versus 31.0% (HR 0.86, 95% CI 0.65 to 1.13); no significant benefit.</div></details>
+<details class="fc"><summary>PEXIVAS steroid finding?</summary><div class="a">Reduced-dose steroids were non-inferior with fewer serious infections at 1 year (IRR 0.69).</div></details>
+<details class="fc"><summary>Which complications relate to citrate?</summary><div class="a">Hypocalcaemia with tingling, tetany and QT prolongation; also hypokalaemia and hypomagnesaemia.</div></details>
+<details class="fc"><summary>Transfusion-related complications of TPE?</summary><div class="a">TRALI, TACO and allergic or anaphylactoid reactions.</div></details>
+<details class="fc"><summary>Why hold ACE inhibitors before albumin exchange?</summary><div class="a">Risk of bradykinin-type reactions; hold for 24 to 48 hours.</div></details>
+<details class="fc"><summary>Is pregnancy a contraindication to TPE?</summary><div class="a">No.</div></details>
+<details class="fc"><summary>Daily versus alternate-day exchange?</summary><div class="a">Daily for TTP, severe pulmonary haemorrhage and anti-GBM disease; alternate days for Guillain-Barré, myasthenia and vasculitis.</div></details>
 </div>
 </section>
 
 </main>
-<footer>Sources: repository theory note; ASFA guidelines 2023; PEXIVAS (NEJM 2020); HERCULES (NEJM 2019) · Educational summary, verify against current local protocols.</footer>
+<footer>Sources: ASFA ninth edition, PEXIVAS trial, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
 
 <script>
 (function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
@@ -312,6 +407,9 @@ addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark
 <script>
 function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
 function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
 </script>
 </body>
 </html>

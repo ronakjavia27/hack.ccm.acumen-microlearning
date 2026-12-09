@@ -115,7 +115,302 @@
       "origin": "seed",
       "status": "published",
       "created_at": "2026-12-02T00:00:00"
+    },
+    {
+      "id": "e5a154e7-dae8-4220-ab34-0afc33fe0be6",
+      "stem": "A 65-year-old man with ARDS is ventilated with INTELLiVENT-ASV. Which parameters does the clinician set directly on this mode?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Peak pressure and inspiratory time values"
+        },
+        {
+          "key": "B",
+          "text": "Target ranges for end-tidal CO₂ and saturation"
+        },
+        {
+          "key": "C",
+          "text": "Tidal volume and respiratory rate limits"
+        },
+        {
+          "key": "D",
+          "text": "Minute ventilation and driving pressure"
+        }
+      ],
+      "answer": "B",
+      "explanation": "In INTELLiVENT-ASV the clinician enters the patient (sex, height, lung condition) and sets target ranges for end-tidal CO₂ and oxygen saturation; the ventilator then adjusts rate, tidal volume, inspiratory time, PEEP and FiO₂. Tidal volume and rate are outputs of the closed loop, not clinician-set targets, although lung-protective limits on volume and pressure are applied by the device.",
+      "difficulty": "medium",
+      "tags": [
+        "closed-loop ventilation",
+        "ventilator settings",
+        "ARDS"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:58:05",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+        "title": "Closed-Loop Adaptive Ventilation"
+      }
+    },
+    {
+      "id": "e6407827-b665-4613-86b1-be75ff64c6ab",
+      "stem": "In INTELLiVENT-ASV, which variable does the ventilation controller directly target?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arterial PaCO₂"
+        },
+        {
+          "key": "B",
+          "text": "Minute ventilation"
+        },
+        {
+          "key": "C",
+          "text": "End-tidal CO₂"
+        },
+        {
+          "key": "D",
+          "text": "Tidal volume"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The CO₂ controller targets end-tidal CO₂ and adjusts the minute ventilation target, from which rate and tidal volume are chosen using the minimal-work-of-breathing principle and the measured respiratory time constant. Minute ventilation is the intermediate variable the controller manipulates, not the target itself, and arterial PaCO₂ is only checked afterwards with a blood gas.",
+      "difficulty": "easy",
+      "tags": [
+        "closed-loop ventilation",
+        "capnography"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:58:05",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+        "title": "Closed-Loop Adaptive Ventilation"
+      }
+    },
+    {
+      "id": "5dd2a0de-9e8e-4ef6-8ff8-eec6347be286",
+      "stem": "A patient on INTELLiVENT-ASV becomes hypoxaemic. Which adjustments does the oxygenation controller make?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FiO₂ and PEEP together"
+        },
+        {
+          "key": "B",
+          "text": "FiO₂ alone, titrated stepwise"
+        },
+        {
+          "key": "C",
+          "text": "Rate and tidal volume only"
+        },
+        {
+          "key": "D",
+          "text": "PEEP alone, titrated stepwise"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The oxygenation controller targets pulse oximetry saturation and adjusts FiO₂ and PEEP together, guided by the saturation response, working to avoid both hypoxaemia and hyperoxaemia. Changing FiO₂ alone is what a conventional clinician does; the closed loop moves both variables, while rate and tidal volume belong to the CO₂ controller.",
+      "difficulty": "easy",
+      "tags": [
+        "closed-loop ventilation",
+        "oxygenation",
+        "PEEP"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:58:05",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+        "title": "Closed-Loop Adaptive Ventilation"
+      }
+    },
+    {
+      "id": "8c5251c3-642b-43ee-aa9c-0b1add8f63ca",
+      "stem": "A man with chronic hypercapnic COPD is started on INTELLiVENT-ASV. Which target approach is appropriate for his condition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Normal end-tidal CO₂ and standard saturation"
+        },
+        {
+          "key": "B",
+          "text": "Lower end-tidal CO₂ and higher saturation"
+        },
+        {
+          "key": "C",
+          "text": "Normal end-tidal CO₂ and lower saturation"
+        },
+        {
+          "key": "D",
+          "text": "Higher end-tidal CO₂ and lower saturation"
+        }
+      ],
+      "answer": "D",
+      "explanation": "For chronic hypercapnia the source advises accepting a higher baseline CO₂ and using a lower saturation target than in normal lungs. Normal end-tidal CO₂ with a standard saturation range is the approach for normal lungs or post-cardiac surgery, and would push this patient below his usual CO₂ set point.",
+      "difficulty": "medium",
+      "tags": [
+        "COPD",
+        "ventilator targets",
+        "hypercapnia"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:58:05",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+        "title": "Closed-Loop Adaptive Ventilation"
+      }
+    },
+    {
+      "id": "4c4aa296-e853-414f-8169-c17a72c2d852",
+      "stem": "In the randomised trial by Bialais et al. (2016) comparing INTELLiVENT-ASV with conventional ventilation over 48 hours, which finding was reported?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shorter time to extubation and lower mortality"
+        },
+        {
+          "key": "B",
+          "text": "Better oxygenation and fewer organ failures"
+        },
+        {
+          "key": "C",
+          "text": "Fewer manual adjustments, more variable PEEP"
+        },
+        {
+          "key": "D",
+          "text": "Higher tidal volumes and lower respiratory rate"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Median ventilation parameters were similar except PEEP and end-tidal CO₂, but the closed-loop mode needed fewer manual adjustments and delivered more variable PEEP and inspiratory pressure with safe ventilation. Mortality and extubation time were not outcomes of this short 80-patient physiological study, which was not powered for patient-centred endpoints.",
+      "difficulty": "medium",
+      "tags": [
+        "closed-loop ventilation",
+        "clinical trials",
+        "evidence"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:58:05",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+        "title": "Closed-Loop Adaptive Ventilation"
+      }
+    },
+    {
+      "id": "40196f30-f7e2-44c8-9974-785f31235967",
+      "stem": "According to the 2021 systematic review of 10 randomised trials (Botta et al.), what has been shown for INTELLiVENT-ASV compared with conventional modes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shorter duration of mechanical ventilation"
+        },
+        {
+          "key": "B",
+          "text": "Lower ICU mortality and fewer complications"
+        },
+        {
+          "key": "C",
+          "text": "As safe as conventional modes, no advantage"
+        },
+        {
+          "key": "D",
+          "text": "Fewer ventilator days and better survival"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The review concluded the mode is effective for titrating tidal volume, airway pressure and oxygen and is as safe as conventional modes, but no superiority in duration of ventilation or other patient-centred outcomes had been shown. Shorter ventilation and better survival are precisely the outcomes the review found unproven, so the mode should be chosen for consistency and workload, not outcome benefit.",
+      "difficulty": "medium",
+      "tags": [
+        "closed-loop ventilation",
+        "evidence",
+        "systematic review"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:58:05",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+        "title": "Closed-Loop Adaptive Ventilation"
+      }
+    },
+    {
+      "id": "9c654019-2459-456b-891e-74001c2de810",
+      "stem": "A patient with severe ARDS and high dead space is ventilated with INTELLiVENT-ASV. Why must the end-tidal CO₂ be checked against arterial blood gases?",
+      "options": [
+        {
+          "key": "A",
+          "text": "End-tidal CO₂ may differ from arterial CO₂"
+        },
+        {
+          "key": "B",
+          "text": "Pulse oximetry is unreliable in severe ARDS"
+        },
+        {
+          "key": "C",
+          "text": "The capnogram signal drifts with high PEEP"
+        },
+        {
+          "key": "D",
+          "text": "EtCO₂ is falsely low only during weaning"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The controllers depend on reliable signals, and end-tidal CO₂ can differ from arterial CO₂, especially with high dead space, so a blood gas is needed to confirm the target reflects reality. Signal drift with PEEP is not the stated mechanism; the issue is the physiological gradient between end-tidal and arterial CO₂, which makes the CO₂ controller act on a misleading value.",
+      "difficulty": "medium",
+      "tags": [
+        "capnography",
+        "dead space",
+        "monitoring"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:58:05",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+        "title": "Closed-Loop Adaptive Ventilation"
+      }
+    },
+    {
+      "id": "5063b165-2e2d-4c24-b96a-a4d14a2b820a",
+      "stem": "Which best describes the Quick Wean function of INTELLiVENT-ASV?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Extubates automatically when criteria are met"
+        },
+        {
+          "key": "B",
+          "text": "Lowers PEEP only, keeping the rate fixed"
+        },
+        {
+          "key": "C",
+          "text": "Switches to pressure support and holds it"
+        },
+        {
+          "key": "D",
+          "text": "Reduces support and can run breathing trials"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Quick Wean is an automated weaning function that reduces pressure support, screens readiness and can run automated spontaneous breathing trials. It does not extubate the patient automatically, and it does not simply hold a fixed level of pressure support, since progressive reduction of support is the point of the protocol.",
+      "difficulty": "easy",
+      "tags": [
+        "weaning",
+        "closed-loop ventilation",
+        "spontaneous breathing trial"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:58:05",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+        "title": "Closed-Loop Adaptive Ventilation"
+      }
     }
   ],
-  "updated_at": "2026-12-02T00:00:00"
+  "updated_at": "2026-12-09T13:58:05"
 }

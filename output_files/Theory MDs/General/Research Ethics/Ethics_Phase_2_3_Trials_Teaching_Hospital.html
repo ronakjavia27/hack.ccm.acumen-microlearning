@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethics of Phase 2 and Phase 3 Trials in a Teaching Hospital</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>⚖️ Ethics of Phase 2 and Phase 3 Trials in a Teaching Hospital</h1>
+  <p>Research ethics · critical care trials · India and international frameworks</p>
+  <div class="chips"><span>Four principles</span><span>Phase 2</span><span>Phase 3</span><span>Teaching hospital</span><span>ICU consent</span><span>Safeguards</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#principles">2 Principles</a><a href="#frameworks">3 Frameworks</a><a href="#phase2">4 Phase 2</a><a href="#phase3">5 Phase 3</a><a href="#teaching">6 Teaching centre</a><a href="#icu">7 ICU trials</a><a href="#safeguards">8 Safeguards</a><a href="#pearls">9 Pearls</a><a href="#sources">10 Sources</a><a href="#recall">11 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Every trial must respect autonomy (informed, voluntary consent), beneficence, non-maleficence and justice. Phase 2 tests preliminary efficacy and safety in patients, so benefit is possible but unproven. Phase 3 compares the intervention with standard care or placebo in large, often multicentre trials, so the main issues are control-arm choice, equipoise, interim monitoring and stopping rules. A teaching hospital adds role conflict (the treating doctor is also the investigator), trainee involvement, vulnerable patients and institutional pressure to publish. The answer is independent ethics review, a separate and high-quality consent process, a data safety monitoring board, trained staff, prospective registration and full reporting.</div>
+<p>This page is an educational summary of research ethics for clinicians. It does not replace the protocol, the ethics committee decision or the current regulations, so confirm with local protocol.</p>
+</section>
+
+<section id="principles">
+<h2><span class="num">2</span> The four principles and where they show up</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Principle</th><th>Meaning</th><th>Trial design element</th></tr>
+<tr><td>Autonomy</td><td>Respect for persons: informed, voluntary, revocable consent</td><td>Consent form and process, right to withdraw without loss of care, surrogate rules</td></tr>
+<tr><td>Beneficence</td><td>Maximise benefit to participants and society</td><td>Scientific validity, risk-benefit review, post-trial access</td></tr>
+<tr><td>Non-maleficence</td><td>Minimise risk and avoid unnecessary harm</td><td>Dose-escalation rules, stopping rules, monitoring of adverse events, safety committee</td></tr>
+<tr><td>Justice</td><td>Fair selection and fair sharing of burdens and benefits</td><td>Eligibility, recruitment of vulnerable groups, compensation, benefit to the community studied</td></tr>
+</table></div>
+</section>
+
+<section id="frameworks">
+<h2><span class="num">3</span> Frameworks you should know</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Declaration of Helsinki</h4><p>World Medical Association statement of ethical principles for medical research involving human participants. Revised in October 2024 at the 75th WMA General Assembly. The revision kept the rule that new interventions are tested against the best proven intervention, with placebo or no intervention limited to defined circumstances, and strengthened the provisions on post-trial access, vulnerable groups and community engagement.<sup class="cite"><a href="#ref-1">[1]</a></sup></p></div>
+  <div class="card blue"><h4>Other documents</h4><ul><li>CIOMS International Ethical Guidelines for health-related research (2016).</li><li>ICH Good Clinical Practice (E6).</li><li>In India: ICMR National Ethical Guidelines for biomedical and health research (2017) and the New Drugs and Clinical Trials Rules, 2019, which require ethics committee approval, prospective registration in the national trial registry and compensation for trial-related injury.</li></ul></div>
+</div>
+<p class="small">Check the current revision of each document before quoting a clause number.</p>
+</section>
+
+<section id="phase2">
+<h2><span class="num">4</span> Phase 2 trials</h2>
+<p>Phase 2 trials estimate preliminary efficacy and further characterise safety in patients with the target condition, usually dozens to a few hundred participants.</p>
+<div class="grid g2">
+  <div class="card orange"><h4>Risk-benefit</h4><p>Participants accept real risk for knowledge that may not help them. Some may benefit, but efficacy is not yet shown, so the information given must not overstate it.</p></div>
+  <div class="card purple"><h4>Therapeutic misconception</h4><p>Patients may believe that the study is individualised treatment. The risk is higher when the treating doctor is also the investigator. Say plainly that the aim is research and that randomisation, not the patient's need, decides the assignment.</p></div>
+  <div class="card red"><h4>Weak or unreplicated signals</h4><p>A small phase 2 signal can drive a large phase 3 programme. Poorly justified go decisions expose more people to risk; failing programmes should be stopped. Publishing negative phase 2 results prevents repeated exposure.</p></div>
+  <div class="card green"><h4>Dose-finding and adaptive designs</h4><p>Escalation and de-escalation rules must be pre-specified and monitored, and safety takes priority over speed of signal detection.</p></div>
+</div>
+</section>
+
+<section id="phase3">
+<h2><span class="num">5</span> Phase 3 trials</h2>
+<p>Phase 3 trials are large randomised comparisons, often multicentre, that test efficacy and safety against standard care or placebo.</p>
+<div class="steps">
+  <div class="s"><b>Control arm</b>A placebo is acceptable only when it is scientifically necessary, no proven effective therapy is withheld, risks are minimised and participants are told exactly what they may be missing. Otherwise use the best proven treatment as the comparator.</div>
+  <div class="s"><b>Equipoise</b>There must be genuine doubt in the expert community about which arm is better when the trial starts. If interim data settle that doubt, the trial must be modified or stopped.</div>
+  <div class="s"><b>Interim analysis and stopping rules</b>Planned looks for benefit, harm or futility, by an independent committee, protect participants from prolonged exposure to an inferior or harmful arm.</div>
+  <div class="s"><b>Generalisability and protection</b>Diverse samples improve external validity, so consent must account for language, literacy and culture.</div>
+  <div class="s"><b>Post-trial access</b>If the intervention proves beneficial, the protocol should state how participants can continue it. The 2024 Helsinki revision keeps the requirement that access be arranged for participants who still need an intervention found to be beneficial and reasonably safe, and recognises that researchers or sponsors can provide it.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+</div>
+</section>
+
+<section id="teaching">
+<h2><span class="num">6</span> What a teaching hospital adds</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Issue</th><th>Risk</th><th>Response</th></tr>
+<tr><td>Dual role: clinician and investigator</td><td>Patients and trainees feel participation is expected or recommended by the team</td><td>Separate clinical care from research; consent taken by a person not directly responsible for the patient where possible; say that refusal changes nothing</td></tr>
+<tr><td>Trainee involvement</td><td>Residents and fellows recruit, consent and collect data under hierarchy pressure</td><td>Training in research ethics and Good Clinical Practice before involvement; supervision; protection against coercion of the trainee as well as the patient</td></tr>
+<tr><td>Vulnerable populations</td><td>ICU patients, those lacking capacity and socio-economically disadvantaged patients are over-represented</td><td>Capacity assessment, robust surrogate consent, no undue inducement, extra review by the ethics committee</td></tr>
+<tr><td>Institutional incentives</td><td>Publications, grants and reputation can outweigh participant welfare</td><td>The rights, safety and well-being of participants prevail; conflicts declared; independent monitoring</td></tr>
+<tr><td>Continuing access</td><td>The hospital may be the only local source of the intervention</td><td>The protocol states post-trial access in advance</td></tr>
+</table></div>
+</section>
+
+<section id="icu">
+<h2><span class="num">7</span> Critical care trials</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Consent when the patient cannot give it</h4><p>In septic shock, ARDS or AKI trials with a narrow enrolment window, the patient lacks capacity. Use surrogate consent, or deferred or emergency consent where national law and the ethics committee allow it, with a clear plan to obtain the patient's own consent when capacity returns.</p></div>
+  <div class="card blue"><h4>Standard-of-care drift</h4><p>Background ICU practice changes during long trials. The protocol should say how changes are handled without harming participants or damaging trial integrity.</p></div>
+  <div class="card purple"><h4>Endpoints</h4><p>Use outcomes that matter to patients, such as mortality, organ-support-free days and longer-term function, rather than convenient surrogate measures.</p></div>
+  <div class="card orange"><h4>Worked example</h4><p>The ANDROMEDA-SHOCK-2 trial (capillary refill time guided resuscitation, see the hemodynamic coherence page) randomised about 1500 patients in 86 ICUs with a hierarchical composite outcome that combined mortality, duration of vital support and hospital stay.<sup class="cite"><a href="#ref-2">[2]</a></sup></p></div>
+</div>
+</section>
+
+<section id="safeguards">
+<h2><span class="num">8</span> Practical safeguards</h2>
+<div class="steps">
+  <div class="s"><b>Independent ethics committee</b>Reviews risk-benefit, control arm, consent documents, interim analysis and unblinding plans, and approves amendments.</div>
+  <div class="s"><b>Quality of consent</b>Plain language; states randomisation, possible placebo, alternatives to participation and the right to withdraw without effect on care. Check understanding.</div>
+  <div class="s"><b>Data safety monitoring board</b>Independent group that reviews unblinded interim data and recommends continuing, changing or stopping.</div>
+  <div class="s"><b>Training and audit</b>Good Clinical Practice and ethics training for all investigators and trainees; audit consent and adverse-event reporting.</div>
+  <div class="s"><b>Transparency</b>Register the trial prospectively and publish all results, positive and negative.</div>
+</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">9</span> Pearls</h2>
+<ul>
+<li>Phase 2: preliminary efficacy and safety. Beware of therapeutic misconception.</li>
+<li>Phase 3: control arm, equipoise, interim monitoring and stopping rules are the exam themes.</li>
+<li>Equipoise applies at the start; the data safety monitoring board protects participants when it is lost.</li>
+<li>In a teaching hospital, separate the treating role from the research role and protect trainees from pressure as well as patients.</li>
+<li>ICU consent usually needs a surrogate or a deferred model, authorised by law and by the ethics committee.</li>
+<li>Prospective registration and publication of all results are ethical duties, not options.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">10</span> Sources</h2>
+<p class="small">Standard frameworks and recent trial summaries, retrieved 2026-12-08. The detailed clauses of Indian regulations and the Declaration of Helsinki should be read in the current documents. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://www.wma.net/?p=23537" target="_blank" rel="noopener noreferrer">Declaration of Helsinki, revision adopted by the 75th WMA General Assembly, October 2024, background and revision process</a></li>
+<li id="ref-2"><a href="https://criticalcarereviews.com/foundational-trials/andromeda-shock-2" target="_blank" rel="noopener noreferrer">Personalized Hemodynamic Resuscitation Targeting Capillary Refill Time in Early Septic Shock (ANDROMEDA-SHOCK-2), JAMA 2025, summary</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">11</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Four core ethical principles in research?</summary><div class="a">Autonomy, beneficence, non-maleficence and justice.</div></details>
+<details class="fc"><summary>Which trial element maps to autonomy?</summary><div class="a">Informed, voluntary consent with the right to withdraw.</div></details>
+<details class="fc"><summary>Which trial element maps to non-maleficence?</summary><div class="a">Stopping rules, safety monitoring and pre-specified dose-escalation rules.</div></details>
+<details class="fc"><summary>Which principle governs participant selection?</summary><div class="a">Justice: fair selection and a fair share of burdens and benefits.</div></details>
+<details class="fc"><summary>Aim of a phase 2 trial?</summary><div class="a">Preliminary efficacy and further safety data in patients with the target disease.</div></details>
+<details class="fc"><summary>Aim of a phase 3 trial?</summary><div class="a">Definitive comparison of efficacy and safety against standard care or placebo.</div></details>
+<details class="fc"><summary>What is therapeutic misconception?</summary><div class="a">Believing that a research study is personalised treatment; risk is higher when the treating doctor is the investigator.</div></details>
+<details class="fc"><summary>When is a placebo acceptable?</summary><div class="a">When scientifically necessary, no proven effective therapy is withheld, risks are minimised and participants are told what is withheld.</div></details>
+<details class="fc"><summary>What is equipoise?</summary><div class="a">Genuine doubt among experts about which arm is better when the trial starts.</div></details>
+<details class="fc"><summary>What must happen if interim data end equipoise?</summary><div class="a">The trial is modified or stopped on the recommendation of the monitoring board.</div></details>
+<details class="fc"><summary>Role of the data safety monitoring board?</summary><div class="a">Independent review of unblinded interim data; recommends continuing, modifying or stopping.</div></details>
+<details class="fc"><summary>Reasons for interim stopping?</summary><div class="a">Efficacy, harm or futility.</div></details>
+<details class="fc"><summary>Who reviews trial ethics before the start?</summary><div class="a">An independent ethics committee or institutional review board.</div></details>
+<details class="fc"><summary>Which year was the latest Declaration of Helsinki revision?</summary><div class="a">October 2024, at the 75th WMA General Assembly.</div></details>
+<details class="fc"><summary>Helsinki post-trial provision?</summary><div class="a">Access must be arranged for participants who still need an intervention found beneficial and reasonably safe.</div></details>
+<details class="fc"><summary>Indian national ethics guideline year?</summary><div class="a">ICMR National Ethical Guidelines, 2017.</div></details>
+<details class="fc"><summary>Indian regulation that covers new drug trials?</summary><div class="a">New Drugs and Clinical Trials Rules, 2019.</div></details>
+<details class="fc"><summary>Main ethical risk of the clinician-investigator role?</summary><div class="a">Patients feel participation is expected; separate care from research and use independent consent.</div></details>
+<details class="fc"><summary>Why train residents before they recruit?</summary><div class="a">They may be pressured by hierarchy and must recognise coercion and undue influence.</div></details>
+<details class="fc"><summary>Which patients are over-represented in a teaching ICU?</summary><div class="a">Critically ill patients lacking capacity and the socio-economically disadvantaged.</div></details>
+<details class="fc"><summary>Consent in an emergency ICU trial?</summary><div class="a">Surrogate or deferred consent where law and ethics committee allow, with consent from the patient when capacity returns.</div></details>
+<details class="fc"><summary>What is standard-of-care drift?</summary><div class="a">Background practice changes during a long trial; the protocol must say how to handle it.</div></details>
+<details class="fc"><summary>Preferred endpoints in ICU trials?</summary><div class="a">Mortality, organ-support-free days and long-term function, not convenient surrogates.</div></details>
+<details class="fc"><summary>Transparency duties?</summary><div class="a">Register prospectively and publish all results, positive and negative.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: World Medical Association and trial summaries. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

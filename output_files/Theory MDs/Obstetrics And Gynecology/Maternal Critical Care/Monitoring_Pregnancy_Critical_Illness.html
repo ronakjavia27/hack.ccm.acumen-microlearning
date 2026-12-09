@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring the Critically Ill Pregnant Patient</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🤰 Monitoring the Critically Ill Pregnant Patient</h1>
+  <p>Pregnancy physiology that changes the numbers, maternal and fetal monitoring, and condition-specific priorities</p>
+  <div class="chips"><span>Physiology</span><span>PaCO₂ 28–32</span><span>Aortocaval compression</span><span>Fetal monitoring</span><span>MEOWS</span><span>Magnesium</span><span>Postpartum</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#physio">2 Physiology</a><a href="#maternal">3 Maternal</a><a href="#haemo">4 Haemodynamic</a><a href="#resp">5 Respiratory</a><a href="#fetal">6 Fetal</a><a href="#labs">7 Labs and imaging</a><a href="#special">8 Scenarios</a><a href="#transport">9 Transport and postpartum</a><a href="#corr">10 Corrections</a><a href="#pearls">11 Pearls</a><a href="#sources">12 Sources</a><a href="#recall">13 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> monitor the mother with the right pregnancy reference ranges, and use the fetus as an additional vital sign once it is viable. Key changes: <b>blood volume up, shock masked, FRC down (rapid desaturation), PaCO₂ lower (28–32 mmHg), creatinine lower (a "normal" value may be AKI), aortocaval compression after about 20 weeks (left uterine displacement)</b>. Maternal welfare comes first: do not withhold imaging, drugs or procedures the mother needs because of the fetus. Involve obstetrics, neonatology and anaesthesia early.</div>
+</section>
+
+<section id="physio">
+<h2><span class="num">2</span> Physiological changes that alter monitoring</h2>
+<div class="tw"><table class="wrap">
+<tr><th>System</th><th>Change in pregnancy</th><th>Implication</th></tr>
+<tr><td>Blood volume</td><td>Increases by about 35 to 55%</td><td>Significant bleeding may occur before blood pressure falls</td></tr>
+<tr><td>Cardiac output and heart rate</td><td>Cardiac output up 30 to 50%; heart rate up about 10 to 20 beats per minute</td><td>Mild tachycardia is physiological; a falling output signals decompensation</td></tr>
+<tr><td>Vascular resistance and BP</td><td>Systemic resistance down; BP lower in the first two trimesters</td><td>Baseline BP and vasopressor needs differ</td></tr>
+<tr><td>Colloid oncotic pressure</td><td>Lower</td><td>Pulmonary oedema occurs more easily with fluid loading</td></tr>
+<tr><td>Aortocaval compression</td><td>From about 20 weeks in the supine position</td><td>Keep a left lateral tilt or manual left uterine displacement</td></tr>
+<tr><td>Functional residual capacity</td><td>Down about 20 to 25%</td><td>Rapid desaturation in apnoea; pre-oxygenate well</td></tr>
+<tr><td>Minute ventilation</td><td>Up 40 to 50%; oxygen consumption up</td><td>Chronic respiratory alkalosis; PaCO₂ about 28 to 32 mmHg</td></tr>
+<tr><td>Bicarbonate</td><td>Down to about 18 to 21 mEq/L</td><td>Interpret base deficit against this baseline</td></tr>
+<tr><td>GFR and creatinine</td><td>GFR up about 50%; creatinine about 0.4 to 0.7 mg/dL</td><td>A creatinine in the "normal" adult range may mean AKI</td></tr>
+<tr><td>Haemoglobin and platelets</td><td>Haemoglobin down (haemodilution); platelets slightly lower</td><td>Mild thrombocytopenia may be physiological</td></tr>
+<tr><td>Clotting factors</td><td>Raised</td><td>Hypercoagulable; high VTE risk</td></tr>
+<tr><td>Gut</td><td>Lower oesophageal sphincter tone, slower gastric emptying</td><td>Treat as a full stomach for airway management</td></tr>
+</table></div>
+</section>
+
+<section id="maternal">
+<h2><span class="num">3</span> General maternal monitoring</h2>
+<ul>
+<li><b>Frequency:</b> continuous or at least hourly in critical illness, more often when unstable.</li>
+<li><b>ECG and pulse oximetry</b> continuous; respiratory rate rises about 15% at baseline, so watch for fatigue.</li>
+<li><b>Temperature:</b> maternal fever harms the fetus; treat with antipyretics and cooling.</li>
+<li><b>Neurological:</b> AVPU or GCS; reflexes, clonus and visual symptoms in pre-eclampsia.</li>
+<li><b>Urine output:</b> catheter and hourly measurement; target at least 0.5 mL/kg/hour; also guides magnesium clearance.</li>
+<li><b>Early warning:</b> the Modified Early Obstetric Warning Score (MEOWS) is designed for pregnancy; general ICU scores such as APACHE II and SOFA were derived in non-obstetric patients and may mis-estimate risk.</li>
+<li><b>Sepsis:</b> may present atypically because mild leucocytosis and tachycardia are expected.</li>
+</ul>
+</section>
+
+<section id="haemo">
+<h2><span class="num">4</span> Haemodynamic monitoring</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Arterial line</h4><p>For instability, severe pre-eclampsia or hypertensive emergency, vasopressor titration and frequent gases. Avoid hypotension; placental perfusion depends on maternal pressure.</p></div>
+<div class="card blue"><h4>Central venous access</h4><p>Internal jugular preferred. For vasopressors and access. Filling-pressure values (CVP, wedge) are poor predictors of volume status in pregnancy as in other critical illness.</p></div>
+<div class="card orange"><h4>Pulmonary artery catheter</h4><p>Reserved for selected cardiopulmonary decompensation, right ventricular failure or complex volume shifts; seldom needed.</p></div>
+<div class="card green"><h4>Echocardiography and non-invasive output</h4><p>First choice for volume and function assessment, especially in peripartum cardiomyopathy and severe pre-eclampsia with organ dysfunction. IVC views can be misleading in the gravid uterus.</p></div>
+</div>
+<p>Lactate is interpreted as in non-pregnant patients; the base deficit and bicarbonate must be read against the pregnancy baseline.</p>
+</section>
+
+<section id="resp">
+<h2><span class="num">5</span> Respiratory targets</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Parameter</th><th>Target</th><th>Reason</th></tr>
+<tr><td>PaO₂</td><td>At least 70 mmHg (about 9 kPa)</td><td>Fetal oxygen transfer depends on the maternal gradient</td></tr>
+<tr><td>SpO₂</td><td>Traditionally 95% or higher; some centres propose 92 to 96% in acute respiratory failure with reassuring fetal status<sup class="cite"><a href="#ref-1">[1]</a></sup></td><td>Confirm with local protocol</td></tr>
+<tr><td>PaCO₂</td><td>About 28 to 32 mmHg (4.0 to 4.5 kPa)</td><td>A "normal" 40 mmHg is already hypercapnia in pregnancy; avoid severe or prolonged hypercapnia</td></tr>
+<tr><td>Plateau pressure</td><td>Lung-protective limits as usual; chest wall compliance is lower in pregnancy, so interpret in context</td><td>Avoid lung injury while maintaining oxygenation</td></tr>
+</table></div>
+<ul>
+<li>Pre-oxygenate for intubation; anticipate a difficult airway from mucosal oedema; treat as a full stomach.</li>
+<li>Use a conservative fluid strategy in ARDS and cardiac disease; oncotic pressure is low.</li>
+</ul>
+</section>
+
+<section id="fetal">
+<h2><span class="num">6</span> Fetal monitoring</h2>
+<div class="call info"><b>Principles:</b> maternal resuscitation is fetal resuscitation. Fetal heart rate tracing reflects placental perfusion and maternal cardiorespiratory status; use it as an extra vital sign once the fetus is viable. Do not deliver for a fetal tracing before the mother is optimised, unless obstetric and maternal teams agree.</div>
+<div class="tw"><table class="wrap">
+<tr><th>Situation</th><th>Approach</th></tr>
+<tr><td>Previable</td><td>Confirm fetal heart activity periodically; management follows maternal needs</td></tr>
+<tr><td>Viable and mother stable</td><td>Intermittent monitoring, at least daily, per obstetric advice</td></tr>
+<tr><td>Viable and mother unstable, ventilated or on ECMO, or around procedures and birth</td><td>Continuous electronic fetal monitoring with obstetric and nursing presence</td></tr>
+<tr><td>Other surveillance</td><td>Non-stress test, biophysical profile, growth scans and umbilical Doppler as indicated</td></tr>
+</table></div>
+<p>The gestational age at which monitoring and delivery for fetal reasons are offered depends on local neonatal capability (commonly around 23 to 24 weeks); agree it with obstetrics and neonatology.</p>
+<div class="steps">
+  <div class="s"><b>Abnormal tracing: reassess the mother</b>Blood pressure, oxygenation, acid-base, aortocaval compression, bleeding.</div>
+  <div class="s"><b>Intrauterine resuscitation</b>Left lateral position, oxygen, fluids if appropriate, treat hypotension, stop uterotonics if contracting.</div>
+  <div class="s"><b>Decide jointly</b>If it persists despite optimisation, consider delivery according to gestational age and maternal stability.</div>
+</div>
+</section>
+
+<section id="labs">
+<h2><span class="num">7</span> Laboratory and imaging</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Test</th><th>Frequency and reason</th></tr>
+<tr><td>Full blood count</td><td>Daily or more often with bleeding; physiological anaemia and mild thrombocytopenia</td></tr>
+<tr><td>Coagulation (PT, aPTT, fibrinogen)</td><td>Daily or with bleeding; DIC risk in sepsis, abruption, amniotic fluid embolism</td></tr>
+<tr><td>Creatinine, electrolytes</td><td>Daily; use pregnancy baseline</td></tr>
+<tr><td>Liver tests, LDH</td><td>Daily in pre-eclampsia or HELLP</td></tr>
+<tr><td>Blood gases and lactate</td><td>As indicated; lactate every 4 to 6 hours in shock</td></tr>
+<tr><td>Magnesium level</td><td>While on magnesium sulfate, with reflexes, respiratory rate and urine output</td></tr>
+</table></div>
+<ul>
+<li><b>Imaging:</b> do not withhold CT, CT pulmonary angiography or chest X-ray needed for the mother; fetal dose from head and chest CT is very low. Use ultrasound and MRI where they answer the question equally well.</li>
+</ul>
+</section>
+
+<section id="special">
+<h2><span class="num">8</span> Scenario priorities</h2>
+<div class="grid g2">
+<div class="card red"><h4>Pre-eclampsia, eclampsia</h4><ul><li>BP frequently (invasive if unstable); treat severe hypertension promptly</li><li>Reflexes, clonus, headache, visual change</li><li>Hourly urine; magnesium level and toxicity signs on infusion</li><li>Daily blood count, creatinine, liver tests, LDH for HELLP</li></ul></div>
+<div class="card orange"><h4>Peripartum cardiomyopathy</h4><ul><li>Continuous ECG; invasive BP if on inotropes</li><li>Echocardiography or non-invasive cardiac output</li><li>Daily weight and strict fluid balance</li><li>Early signs of pulmonary oedema</li></ul></div>
+<div class="card blue"><h4>Sepsis</h4><ul><li>Hourly vitals; lactate until clearing</li><li>Hourly urine; coagulation daily or more often</li><li>Continuous fetal monitoring if viable and the mother is unstable</li></ul></div>
+<div class="card purple"><h4>ARDS</h4><ul><li>Frequent gases; PaO₂ at least 70 mmHg; avoid permissive hypercapnia</li><li>Conservative fluids</li><li>Continuous fetal monitoring if viable</li></ul></div>
+</div>
+</section>
+
+<section id="transport">
+<h2><span class="num">9</span> Transport and postpartum</h2>
+<ul>
+<li><b>Transport minimum:</b> continuous ECG and pulse oximetry, regular BP, heart rate, respiratory rate and temperature, an arterial line if unstable, a portable fetal monitor if viable and feasible, left uterine displacement.</li>
+<li><b>Postpartum:</b> the first 24 to 48 hours carry high decompensation risk from autotransfusion of uterine blood and mobilised extravascular fluid. Check vitals at least every 4 hours (more often in pre-eclampsia or cardiac disease), watch for pulmonary oedema, keep strict fluid balance, and use continuous or frequent oximetry in high-risk patients.</li>
+<li>Check for postpartum haemorrhage; more than 500 mL blood loss is abnormal, and coagulopathy can develop quickly.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">10</span> Corrections to the source note</h2>
+<div class="call warn"><b>CVP claim.</b> The note says CVP is "spuriously elevated after 24 to 26 weeks because of aortocaval compression". This mechanism is not established; filling pressures are simply poor guides to volume status, so the page recommends echocardiography without that explanation.</div>
+<div class="call warn"><b>Oxygen saturation.</b> The note gives SpO₂ above 92% as an institutional figure. Sources differ: many obstetric references use 95% or higher; some centres propose 92 to 96%. Both are shown.</div>
+<div class="call warn"><b>Plateau pressure.</b> The note calls a plateau pressure under 30 mmHg a "lower threshold than non-pregnant"; the usual limit is also 30 mmHg. The page says to interpret against reduced chest wall compliance instead.</div>
+<div class="call warn"><b>Unsourced numbers.</b> "Up to 30 to 35% blood loss before hypotension", "MAP below 65 reduces placental perfusion" and the PCWP and SvO₂ targets for pregnancy were not confirmed and are not given as targets; vital-sign tables from the note are not reproduced.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">11</span> Pearls</h2>
+<ul>
+<li>Do not apply non-pregnant ranges for BP, heart rate, PaCO₂, creatinine or bicarbonate.</li>
+<li>Shock is masked: a large bleed can occur before blood pressure falls.</li>
+<li>Pregnant patients desaturate fast: pre-oxygenate, treat as a full stomach, expect a difficult airway.</li>
+<li>PaCO₂ of 40 mmHg is high in late pregnancy.</li>
+<li>After about 20 weeks, tilt left or displace the uterus manually.</li>
+<li>The fetus is an extra vital sign; the mother comes first.</li>
+<li>Postpartum days 1 to 2 are a high-risk window for pulmonary oedema and haemorrhage.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">12</span> Sources</h2>
+<p class="small">A maternal-fetal medicine oxygen-target resource and the user's source note; the physiology and monitoring approach follow standard obstetric critical care teaching; retrieved 2026-12-08. Confirm with local protocol and obstetric advice.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://wexnermedical.osu.edu/departments/innovations/obgyn/oxygen-saturation" target="_blank" rel="noopener noreferrer">Oxygen saturation targets in pregnancy, maternal-fetal medicine resource, Ohio State University Wexner Medical Center</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">13</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>By how much does blood volume rise in pregnancy?</summary><div class="a">About 35 to 55%.</div></details>
+<details class="fc"><summary>Why is shock masked in pregnancy?</summary><div class="a">Larger blood volume allows large loss before BP falls.</div></details>
+<details class="fc"><summary>Cardiac output change in pregnancy?</summary><div class="a">Up about 30 to 50%.</div></details>
+<details class="fc"><summary>From what gestation does aortocaval compression matter?</summary><div class="a">About 20 weeks.</div></details>
+<details class="fc"><summary>How to relieve aortocaval compression?</summary><div class="a">Left lateral tilt or manual left uterine displacement.</div></details>
+<details class="fc"><summary>FRC change in pregnancy?</summary><div class="a">Down about 20 to 25%, so desaturation is rapid.</div></details>
+<details class="fc"><summary>Normal PaCO₂ in pregnancy?</summary><div class="a">About 28 to 32 mmHg (4.0 to 4.5 kPa).</div></details>
+<details class="fc"><summary>Normal bicarbonate in pregnancy?</summary><div class="a">About 18 to 21 mEq/L.</div></details>
+<details class="fc"><summary>Typical pregnancy creatinine?</summary><div class="a">About 0.4 to 0.7 mg/dL; a normal adult value may signal AKI.</div></details>
+<details class="fc"><summary>Maternal PaO₂ target for fetal oxygenation?</summary><div class="a">At least 70 mmHg (about 9 kPa).</div></details>
+<details class="fc"><summary>Traditional SpO₂ target in pregnancy?</summary><div class="a">95% or higher; some centres propose 92 to 96%.</div></details>
+<details class="fc"><summary>Airway risk in pregnancy?</summary><div class="a">Full stomach, mucosal oedema and rapid desaturation.</div></details>
+<details class="fc"><summary>Urine output target?</summary><div class="a">At least 0.5 mL/kg/hour.</div></details>
+<details class="fc"><summary>Which early warning score is pregnancy-specific?</summary><div class="a">MEOWS (Modified Early Obstetric Warning Score).</div></details>
+<details class="fc"><summary>Best bedside tool for volume status in pregnancy?</summary><div class="a">Echocardiography.</div></details>
+<details class="fc"><summary>When is fetal monitoring added?</summary><div class="a">Once the fetus is viable, as an additional vital sign; continuous if the mother is unstable.</div></details>
+<details class="fc"><summary>First response to an abnormal fetal tracing?</summary><div class="a">Reassess and resuscitate the mother: position, oxygen, BP, bleeding.</div></details>
+<details class="fc"><summary>Should imaging needed for the mother be withheld for fetal reasons?</summary><div class="a">No; benefits outweigh the small fetal dose of head or chest CT.</div></details>
+<details class="fc"><summary>Monitoring on magnesium sulfate?</summary><div class="a">Reflexes, respiratory rate, urine output and levels.</div></details>
+<details class="fc"><summary>High-risk window postpartum?</summary><div class="a">The first 24 to 48 hours (autotransfusion and fluid shifts).</div></details>
+<details class="fc"><summary>Why interpret APACHE II and SOFA cautiously in pregnancy?</summary><div class="a">They were derived in non-obstetric patients.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: obstetric critical care teaching, maternal-fetal medicine resource, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

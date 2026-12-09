@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous EEG (cEEG) Monitoring in the ICU</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>〰️ Continuous EEG (cEEG) Monitoring in the ICU</h1>
+  <p>Why, when and how long: nonconvulsive seizures, refractory status epilepticus, cardiac arrest, brain injury and the 2HELPS2B risk score</p>
+  <div class="chips"><span>NCSE</span><span>Indications</span><span>Duration</span><span>2HELPS2B</span><span>qEEG</span><span>Limits</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#why">2 Why cEEG</a><a href="#indications">3 Indications</a><a href="#duration">4 Duration</a><a href="#score">5 2HELPS2B</a><a href="#reading">6 Patterns</a><a href="#practical">7 Practical</a><a href="#limits">8 Limits</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> cEEG records brain electrical activity over hours to days, usually with video, to detect <b>nonconvulsive seizures</b>, titrate anaesthetic infusions in <b>refractory status epilepticus</b>, follow encephalopathy and ischaemia, and support prognosis. Most ICU seizures are electrographic only, so they are invisible at the bedside, especially in coma or under sedation or paralysis. Use cEEG when mental status is unexplained or fluctuating, in comatose patients after seizures or brain injury, in refractory status epilepticus, and in patients whose clinical signs are masked. Comatose patients need longer recordings than awake ones.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<p>The American Clinical Neurophysiology Society (ACNS) published consensus statements on cEEG in critically ill adults and children, covering indications (part I) and personnel, technical specification and practice (part II).<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+</section>
+
+<section id="why">
+<h2><span class="num">2</span> Why cEEG is needed</h2>
+<ul>
+<li>In a landmark series of 570 consecutive patients monitored with cEEG, electrographic seizures were found in <b>19%</b> (110 patients), and nearly all of them (92%) were <b>nonconvulsive</b>, with no obvious clinical signs.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
+<li>Risk factors for seizures in that series: coma, age under 18 years, a history of epilepsy and convulsive seizures before monitoring.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
+<li>Nonconvulsive seizures and nonconvulsive status epilepticus (NCSE) are especially common after cardiac arrest, traumatic brain injury, intracerebral or subarachnoid haemorrhage, sepsis-associated encephalopathy and metabolic encephalopathy.</li>
+<li>cEEG gives real-time, high temporal resolution cortical monitoring in patients who cannot be examined.</li>
+</ul>
+</section>
+
+<section id="indications">
+<h2><span class="num">3</span> Indications</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Group</th><th>Examples</th></tr>
+<tr><td>Core indications</td><td>Unexplained or fluctuating altered consciousness; persistent coma or poor recovery after a convulsive seizure or sedation hold; suspected nonconvulsive seizures or NCSE; recent convulsive status epilepticus</td></tr>
+<tr><td>Refractory status epilepticus</td><td>Needed to titrate midazolam, propofol or pentobarbital to seizure suppression or burst suppression. The ESICM neurointensive care section recommends urgent cEEG within 60 minutes in refractory status epilepticus (strong recommendation, low-quality evidence)<sup class="cite"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td>Coma without a clear primary brain cause</td><td>Sepsis, renal or hepatic failure, metabolic derangements</td></tr>
+<tr><td>High-risk acute brain injury</td><td>Traumatic brain injury (especially severe or contusional), intracerebral haemorrhage, aneurysmal subarachnoid haemorrhage, ischaemic stroke with unexplained deterioration, CNS infection, tumour or recent neurosurgery</td></tr>
+<tr><td>After cardiac arrest</td><td>Persistent coma: detect NCSE and aid prognosis (background reactivity, suppression, status epilepticus); continue through cooling and for a period after rewarming</td></tr>
+<tr><td>Clinical signs masked</td><td>Neuromuscular blockade, deep sedation, ECMO, paralysis for severe ARDS</td></tr>
+<tr><td>Paroxysmal events</td><td>Myoclonus, posturing, eye deviation, autonomic spells</td></tr>
+<tr><td>Sedation depth</td><td>Titrate to avoid over-sedation or unintended burst suppression</td></tr>
+<tr><td>Ischaemia</td><td>Delayed cerebral ischaemia after subarachnoid haemorrhage (EEG slowing or loss of variability); during carotid clamping or endovascular procedures</td></tr>
+<tr><td>Prognosis and brain death</td><td>Suppressed background, absent reactivity and status epilepticus predict poor outcome. Electrocerebral silence supports brain death determination where local law accepts it</td></tr>
+</table></div>
+</section>
+
+<section id="duration">
+<h2><span class="num">4</span> How long to record</h2>
+<p>Most seizures in <b>non-comatose</b> patients appear in the first 24 hours. In <b>comatose</b> patients longer recordings are needed: in the 570-patient series, 20% of comatose patients had their first seizure only after more than 24 hours of monitoring, compared with 5% of non-comatose patients (odds ratio 4.5).<sup class="cite"><a href="#ref-1">[1]</a></sup> Comatose patients are therefore commonly monitored for 48 hours or more, and for longer if the EEG shows concerning patterns. Local protocol sets the exact duration.</p>
+</section>
+
+<section id="score">
+<h2><span class="num">5</span> 2HELPS2B: the seizure-risk score</h2>
+<p>2HELPS2B combines clinical history and EEG findings into a simple score that estimates seizure probability in acutely ill patients undergoing cEEG. It was derived from 5,427 cEEG sessions in 4,772 patients (recordings of more than 6 hours), with an area under the curve of 0.819 and a mean calibration error of 2.7%.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+<div class="tw"><table class="wrap">
+<tr><th>Item</th><th>Points</th></tr>
+<tr><td>Brief (ictal) rhythmic discharges (B(I)RDs)</td><td>2</td></tr>
+<tr><td>Lateralised periodic discharges, lateralised rhythmic delta activity or bilateral independent periodic discharges</td><td>1</td></tr>
+<tr><td>Prior seizure</td><td>1</td></tr>
+<tr><td>Sporadic epileptiform discharges</td><td>1</td></tr>
+<tr><td>Frequency greater than 2.0 Hz for any periodic or rhythmic pattern</td><td>1</td></tr>
+<tr><td>"Plus" features (superimposed rhythmic, sharp or fast activity)</td><td>1</td></tr>
+</table></div>
+<div class="tw"><table class="wrap">
+<tr><th>Score</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6 to 7</th></tr>
+<tr><td>Seizure risk</td><td>5%</td><td>12%</td><td>27%</td><td>50%</td><td>73%</td><td>88%</td><td>above 95%</td></tr>
+</table></div>
+<p>The authors describe it as a quick tool to aid clinical judgement of seizure risk in critically ill patients; it supports, and does not replace, the decision on how long to monitor and whether to treat.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+</section>
+
+<section id="reading">
+<h2><span class="num">6</span> Patterns and quantitative EEG</h2>
+<ul>
+<li><b>Periodic and rhythmic patterns</b> (lateralised periodic discharges LPDs, generalised periodic discharges GPDs, lateralised rhythmic delta activity) sit on the ictal-interictal continuum. They can be ictal or interictal and need expert interpretation with clinical correlation. ACNS standardised terminology is used for reporting, and the Salzburg criteria for NCSE.<sup class="cite"><a href="#ref-5">[5]</a></sup></li>
+<li><b>Quantitative EEG (qEEG)</b> trends (amplitude-integrated EEG, spectrograms, seizure detectors) let non-neurophysiologists screen long recordings and spot events, but they do not replace raw EEG review.</li>
+<li>Background frequency, continuity and reactivity grade the severity of encephalopathy and help prognosis.</li>
+</ul>
+</section>
+
+<section id="practical">
+<h2><span class="num">7</span> Practical points in the ICU</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Set-up</h4><ul><li>Digital systems record many channels with video, continuous storage and trend displays, and allow remote (tele-EEG) review.</li><li>Quick-apply caps and some dry electrode systems cut set-up time.</li><li>Needs trained technologists or ICU staff for electrode care and a neurophysiologist or trained intensivist with qEEG for interpretation.</li></ul></div>
+  <div class="card orange"><h4>Artefacts</h4><ul><li>Ventilators, infusion pumps, ECMO, CRRT and other electrical equipment.</li><li>Movement, shivering, nursing care.</li><li>Electrode contact and skin breakdown over long recordings.</li><li>Clinical correlation and video help separate artefact from real events.</li></ul></div>
+</div>
+<div class="call info"><b>Use in practice:</b> a cEEG finding is a treatment trigger only when it fits the clinical picture. Treat clear electrographic seizures and NCSE per local status epilepticus protocol; interpret borderline periodic patterns with a neurophysiologist.</div>
+</section>
+
+<section id="limits">
+<h2><span class="num">8</span> Limits and challenges</h2>
+<ul>
+<li><b>Interpretation:</b> artefacts, subtle ictal versus interictal patterns, and a lack of agreed criteria for NCSE in deep coma.</li>
+<li><b>Resources:</b> equipment, software, storage, staff time for set-up, review and reporting; shortage of EEG-trained staff. In a 2024 review, about one third of screened ICU patients met guideline criteria for cEEG, yet many did not receive it.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
+<li><b>Evidence:</b> many recommendations rest on observational data and expert consensus. Outcome benefit of cEEG-guided treatment beyond detecting seizures is still being defined, and there is a risk of over-treating patterns of unclear significance.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Prevalence.</b> The note states NCSE occurs in 8 to 37% of ICU patients, without a source. The best-documented figure available is 19% of 570 monitored patients with electrographic seizures, nearly all nonconvulsive.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="call warn"><b>Technical specifics.</b> The note defines cEEG as 16 or more channels for more than 12 hours, with 8 or more channels in neonates, and quotes 24 to 72 hours as the needed duration. The ACNS consensus statements are the source for technical standards; the page keeps duration to the evidence above (24 hours in non-comatose, longer in comatose patients).<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="call warn"><b>Items added.</b> The 2HELPS2B score and the ESICM recommendation for urgent cEEG in refractory status epilepticus were not in the note and are added from the published sources.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Most ICU seizures are nonconvulsive: cEEG is the only way to see them.</li>
+<li>Start cEEG promptly for refractory status epilepticus and for coma that does not recover after a convulsion.</li>
+<li>Coma means a longer recording (the first seizure may appear after more than 24 hours).</li>
+<li>2HELPS2B converts EEG patterns and history into a seizure risk from 5% to above 95%.</li>
+<li>Treat the clinical picture with the EEG, not the pattern alone.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Consensus statements, cohort and score derivation studies from PubMed and review articles, plus the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pubmed.ncbi.nlm.nih.gov/15159471/" target="_blank" rel="noopener noreferrer">Claassen J et al. Detection of electrographic seizures with continuous EEG monitoring in critically ill patients, Neurology 2004</a></li>
+<li id="ref-2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4434600" target="_blank" rel="noopener noreferrer">American Clinical Neurophysiology Society consensus statement on continuous EEG in critically ill adults and children, parts I and II, 2015</a></li>
+<li id="ref-3"><a href="https://link.springer.com/article/10.1186/s13054-024-04986-0" target="_blank" rel="noopener noreferrer">Continuous EEG in the ICU, review citing ESICM neurointensive care recommendations, Crit Care 2024</a></li>
+<li id="ref-4"><a href="https://doi.org/10.1001/jamaneurol.2017.2459" target="_blank" rel="noopener noreferrer">Struck AF et al. Association of an EEG-based risk score with seizure probability in hospitalized patients (2HELPS2B), JAMA Neurol 2017</a></li>
+<li id="ref-5"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11251356/" target="_blank" rel="noopener noreferrer">Utility and rationale for continuous EEG monitoring: a primer for the general intensivist, Crit Care 2024</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What does cEEG detect that bedside examination misses?</summary><div class="a">Nonconvulsive seizures and nonconvulsive status epilepticus.</div></details>
+<details class="fc"><summary>Seizure yield in a classic cEEG series?</summary><div class="a">19% of 570 monitored patients.</div></details>
+<details class="fc"><summary>Share of those seizures that were nonconvulsive?</summary><div class="a">92%.</div></details>
+<details class="fc"><summary>Risk factors for electrographic seizures in that series?</summary><div class="a">Coma, age under 18, prior epilepsy and prior convulsive seizures.</div></details>
+<details class="fc"><summary>Seizures found only after 24 hours: comatose versus non-comatose?</summary><div class="a">20% versus 5% (odds ratio 4.5).</div></details>
+<details class="fc"><summary>Typical cEEG duration in non-comatose patients?</summary><div class="a">About 24 hours, when most seizures appear.</div></details>
+<details class="fc"><summary>Typical cEEG duration in comatose patients?</summary><div class="a">48 hours or more; longer if concerning patterns persist.</div></details>
+<details class="fc"><summary>ESICM timing for cEEG in refractory status epilepticus?</summary><div class="a">Urgent, within 60 minutes (strong recommendation, low-quality evidence).</div></details>
+<details class="fc"><summary>Why is cEEG used in refractory status epilepticus?</summary><div class="a">To titrate anaesthetic infusions to seizure or burst suppression.</div></details>
+<details class="fc"><summary>Which anaesthetic infusions are titrated by cEEG?</summary><div class="a">Midazolam, propofol and pentobarbital.</div></details>
+<details class="fc"><summary>cEEG after cardiac arrest is used for?</summary><div class="a">Detecting NCSE and prognosis (background reactivity, suppression, status epilepticus).</div></details>
+<details class="fc"><summary>Which clinical situations mask seizures?</summary><div class="a">Neuromuscular blockade, deep sedation, ECMO and paralysis for ARDS.</div></details>
+<details class="fc"><summary>cEEG finding in delayed cerebral ischaemia after SAH?</summary><div class="a">EEG slowing or loss of variability.</div></details>
+<details class="fc"><summary>EEG patterns that predict poor outcome after arrest?</summary><div class="a">Suppressed background, absent reactivity and status epilepticus.</div></details>
+<details class="fc"><summary>Where do LPDs and GPDs sit?</summary><div class="a">On the ictal-interictal continuum; need expert interpretation.</div></details>
+<details class="fc"><summary>What does qEEG add?</summary><div class="a">Trend displays and seizure detectors that screen long recordings; they do not replace raw review.</div></details>
+<details class="fc"><summary>Common artefact sources?</summary><div class="a">Ventilators, pumps, ECMO, CRRT, movement, shivering and nursing care.</div></details>
+<details class="fc"><summary>What is 2HELPS2B?</summary><div class="a">A seizure-risk score from EEG findings and history in critically ill patients.</div></details>
+<details class="fc"><summary>2HELPS2B: item worth 2 points?</summary><div class="a">Brief (ictal) rhythmic discharges (B(I)RDs).</div></details>
+<details class="fc"><summary>2HELPS2B: 1-point items?</summary><div class="a">LPD, LRDA or BIPD; prior seizure; sporadic epileptiform discharges; frequency above 2.0 Hz; plus features.</div></details>
+<details class="fc"><summary>2HELPS2B risk for scores 0, 1, 2?</summary><div class="a">5%, 12% and 27%.</div></details>
+<details class="fc"><summary>2HELPS2B risk for scores 3, 4, 5?</summary><div class="a">50%, 73% and 88%.</div></details>
+<details class="fc"><summary>2HELPS2B risk for scores 6 to 7?</summary><div class="a">Above 95%.</div></details>
+<details class="fc"><summary>2HELPS2B derivation data?</summary><div class="a">5,427 cEEGs in 4,772 patients; AUC 0.819; recordings over 6 hours.</div></details>
+<details class="fc"><summary>Two parts of the ACNS cEEG consensus?</summary><div class="a">Part I indications; part II personnel, technical specification and practice.</div></details>
+<details class="fc"><summary>Main limits of cEEG?</summary><div class="a">Artefacts, expertise and cost, and low-quality evidence for outcome benefit.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: ACNS consensus statements, cohort and score studies from PubMed, review articles, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

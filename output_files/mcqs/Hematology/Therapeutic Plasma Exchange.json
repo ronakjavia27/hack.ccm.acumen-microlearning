@@ -3,36 +3,264 @@
   "subtopic": "Therapeutic Plasma Exchange",
   "questions": [
     {
-      "id": "e007f1aa-dd7a-44ad-a119-99c8a0e9c4b1",
-      "stem": "What is the recommended replacement fluid for therapeutic plasma exchange in TTP?",
+      "id": "800af703-0acb-4bea-9cf2-f4ac29b27bc5",
+      "stem": "A 45-year-old woman presents with thrombocytopenia, microangiopathic haemolytic anaemia and renal ischaemia. ADAMTS13 testing has been sent but results are pending. Therapeutic plasma exchange is started immediately. Which replacement fluid is mandatory in this condition?",
       "options": [
         {
           "key": "A",
-          "text": "Platelet-rich plasma"
+          "text": "Normal saline alone"
         },
         {
           "key": "B",
-          "text": "5% albumin with saline"
+          "text": "Cryoprecipitate only"
         },
         {
           "key": "C",
-          "text": "Crystalloids alone"
+          "text": "5% albumin in saline"
         },
         {
           "key": "D",
+          "text": "Hydroxyethyl starch"
+        },
+        {
+          "key": "E",
           "text": "Fresh frozen plasma"
         }
       ],
-      "answer": "D",
-      "explanation": "Fresh frozen plasma (FFP) is used in TTP because it contains ADAMTS13 and coagulation factors. Albumin is not sufficient as it lacks these components.",
+      "answer": "E",
+      "explanation": "TTP requires plasma (fresh frozen plasma or cryo-poor plasma) as the replacement fluid because it supplies ADAMTS13 as well as removing anti-ADAMTS13 antibodies. Albumin contains no clotting factors or ADAMTS13 and is reserved for most autoimmune and neurological indications, so it would be the wrong choice here.",
       "difficulty": "easy",
       "tags": [
         "TTP",
         "replacement fluid",
+        "ADAMTS13"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:33:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
+        "title": "Therapeutic Plasma Exchange in Critical Care"
+      }
+    },
+    {
+      "id": "faa722c4-b205-49ca-a983-cdf002a9f502",
+      "stem": "You are calculating the exchange volume for a first therapeutic plasma exchange session. Which formula best estimates the patient's plasma volume?",
+      "options": [
+        {
+          "key": "A",
+          "text": "70 mL/kg × (1 − haematocrit)"
+        },
+        {
+          "key": "B",
+          "text": "40 mL/kg × haematocrit"
+        },
+        {
+          "key": "C",
+          "text": "70 mL/kg × haematocrit"
+        },
+        {
+          "key": "D",
+          "text": "40 mL/kg × (1 − haematocrit)"
+        },
+        {
+          "key": "E",
+          "text": "100 mL/kg × (1 − haematocrit)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Blood volume is about 70 mL/kg, so plasma volume is about 70 mL/kg × (1 − haematocrit), which equals roughly 40 mL/kg at a normal haematocrit. Using 40 mL/kg and then multiplying by (1 − haematocrit) would underestimate the volume, as the source note explicitly corrects.",
+      "difficulty": "medium",
+      "tags": [
+        "dosing",
+        "plasma volume"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:33:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
+        "title": "Therapeutic Plasma Exchange in Critical Care"
+      }
+    },
+    {
+      "id": "84563deb-4bb3-48b5-9505-51472d9cde9e",
+      "stem": "A 60-year-old man with septic shock and multi-organ failure is referred for therapeutic plasma exchange. According to the ASFA ninth-edition guidelines, what is the category for TPE in sepsis with multi-organ failure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Category I, first-line"
+        },
+        {
+          "key": "B",
+          "text": "Category IV, harmful"
+        },
+        {
+          "key": "C",
+          "text": "Category III, not routine"
+        },
+        {
+          "key": "D",
+          "text": "Category II, second-line"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sepsis with multi-organ failure is ASFA category III (grade 2B): the optimal role is not established and it is not recommended routinely, being reserved for trials or selected cytokine-storm and thrombocytopenia-associated multi-organ failure. Category I denotes first-line therapy, which applies to TTP, Guillain-Barré syndrome, myasthenic crisis and hyperviscosity, not sepsis.",
+      "difficulty": "medium",
+      "tags": [
+        "sepsis",
+        "ASFA categories"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:33:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
+        "title": "Therapeutic Plasma Exchange in Critical Care"
+      }
+    },
+    {
+      "id": "a93f7b1d-eb4e-4518-881b-73b42312e8f5",
+      "stem": "In the PEXIVAS trial of plasma exchange in severe ANCA-associated vasculitis, what were the rates of the primary outcome (death or end-stage kidney disease) with plasma exchange versus no plasma exchange?",
+      "options": [
+        {
+          "key": "A",
+          "text": "28.4% versus 31.0%"
+        },
+        {
+          "key": "B",
+          "text": "18.4% versus 21.0%"
+        },
+        {
+          "key": "C",
+          "text": "28.4% versus 41.0%"
+        },
+        {
+          "key": "D",
+          "text": "38.4% versus 41.0%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "PEXIVAS randomised seven exchanges within 14 days versus none and found death or end-stage kidney disease in 100 of 352 (28.4%) versus 109 of 352 (31.0%), hazard ratio 0.86 (95% CI 0.65 to 1.13; p = 0.27). Routine TPE added to immunosuppression therefore did not improve the primary outcome, though it may still be considered in selected severe pulmonary haemorrhage or rapidly progressive disease.",
+      "difficulty": "hard",
+      "tags": [
+        "PEXIVAS",
+        "ANCA vasculitis",
+        "evidence"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:33:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
+        "title": "Therapeutic Plasma Exchange in Critical Care"
+      }
+    },
+    {
+      "id": "9b7d8fc4-3a92-4c6d-a3c9-28b5c425cedb",
+      "stem": "During a plasma exchange session, a patient develops perioral tingling, tetany and QT prolongation on the monitor. What is the most appropriate immediate treatment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intravenous magnesium"
+        },
+        {
+          "key": "B",
+          "text": "Intravenous calcium"
+        },
+        {
+          "key": "C",
+          "text": "Intravenous bicarbonate"
+        },
+        {
+          "key": "D",
+          "text": "Intravenous potassium"
+        }
+      ],
+      "answer": "B",
+      "explanation": "These features indicate citrate toxicity with hypocalcaemia, and the source advises giving IV calcium during the exchange if citrate toxicity develops. Potassium and magnesium are also monitored and may fall with TPE, but they do not cause this acute tingling and tetany syndrome.",
+      "difficulty": "easy",
+      "tags": [
+        "citrate toxicity",
+        "complications",
+        "hypocalcaemia"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:33:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
+        "title": "Therapeutic Plasma Exchange in Critical Care"
+      }
+    },
+    {
+      "id": "dbe253d0-f204-4f22-9278-a63ef64d7bdf",
+      "stem": "A patient scheduled for plasma exchange with albumin replacement takes an ACE inhibitor. Why should the ACE inhibitor be held for 24 to 48 hours before the procedure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Citrate accumulation"
+        },
+        {
+          "key": "B",
+          "text": "Bradykinin-type reactions"
+        },
+        {
+          "key": "C",
+          "text": "Anaphylaxis to albumin"
+        },
+        {
+          "key": "D",
+          "text": "Rebound hypertension"
+        }
+      ],
+      "answer": "B",
+      "explanation": "ACE inhibitors are held for 24 to 48 hours before albumin exchange because of the risk of bradykinin-type reactions. Citrate accumulation is a separate metabolic complication managed by monitoring calcium and giving IV calcium, not by stopping ACE inhibitors.",
+      "difficulty": "medium",
+      "tags": [
+        "ACE inhibitors",
+        "cautions",
+        "pre-procedure"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:33:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
+        "title": "Therapeutic Plasma Exchange in Critical Care"
+      }
+    },
+    {
+      "id": "6479174d-8e6c-4520-aeb9-1804980f6807",
+      "stem": "A patient with acute liver failure is being considered for therapeutic plasma exchange. Which approach is ASFA category I (grade 1A) in this setting?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High-volume TPE with FFP"
+        },
+        {
+          "key": "B",
+          "text": "Membrane TPE without plasma"
+        },
+        {
+          "key": "C",
+          "text": "Low-volume TPE with albumin"
+        },
+        {
+          "key": "D",
+          "text": "Standard-volume TPE with FFP"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The 2023 ASFA table lists high-volume TPE as category I (grade 1A) in acute liver failure, using FFP as the replacement fluid, and it may support survival with the native liver or bridge to transplant. Standard-volume TPE is only category III in the same table, so it is not the first-line approach.",
+      "difficulty": "medium",
+      "tags": [
+        "acute liver failure",
+        "ASFA categories",
         "FFP"
       ],
       "status": "published",
-      "created_at": "2026-12-07T14:29:45",
+      "created_at": "2026-12-09T14:33:26",
       "source": {
         "kind": "theory",
         "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
@@ -40,221 +268,35 @@
       }
     },
     {
-      "id": "1ed249f7-3e32-42b7-85f8-bbdc745dce61",
-      "stem": "A 60-year-old man with Guillain-Barré syndrome is planned for therapeutic plasma exchange. How many exchanges are typically required?",
+      "id": "f32dc594-b30d-4e1b-8c42-577f75fdc474",
+      "stem": "A patient with TTP is undergoing daily plasma exchange. Which set of criteria indicates that exchanges can be stopped?",
       "options": [
         {
           "key": "A",
-          "text": "5 exchanges"
+          "text": "Platelets above 100 for 2 days"
         },
         {
           "key": "B",
-          "text": "3 exchanges"
+          "text": "Platelets above 150 for 2 days"
         },
         {
           "key": "C",
-          "text": "7 exchanges"
+          "text": "Platelets above 150 for 5 days"
         },
         {
           "key": "D",
-          "text": "10 exchanges"
+          "text": "Schistocytes below 1% for 2 days"
         }
       ],
-      "answer": "A",
-      "explanation": "GBS typically requires 5 exchanges over 1–2 weeks. More sessions are not proven to be beneficial and may increase complications.",
-      "difficulty": "easy",
-      "tags": [
-        "GBS",
-        "PLEX",
-        "neurology"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T14:29:45",
-      "source": {
-        "kind": "theory",
-        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
-        "title": "Therapeutic Plasma Exchange in Critical Care"
-      }
-    },
-    {
-      "id": "12ce2549-ae09-46b5-8926-8dc174c48df5",
-      "stem": "What is the approximate plasma volume used to calculate the exchange volume for a single PLEX session?",
-      "options": [
-        {
-          "key": "A",
-          "text": "40–45 mL/kg"
-        },
-        {
-          "key": "B",
-          "text": "20–25 mL/kg"
-        },
-        {
-          "key": "C",
-          "text": "80–85 mL/kg"
-        },
-        {
-          "key": "D",
-          "text": "60–65 mL/kg"
-        }
-      ],
-      "answer": "A",
-      "explanation": "The total plasma volume (TPV) is approximately 40–45 mL/kg. This is used to calculate the exchange volume (1–1.5 × TPV).",
-      "difficulty": "easy",
-      "tags": [
-        "PLEX",
-        "plasma volume",
-        "dosing"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T14:29:45",
-      "source": {
-        "kind": "theory",
-        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
-        "title": "Therapeutic Plasma Exchange in Critical Care"
-      }
-    },
-    {
-      "id": "172bd8ac-22d3-419e-b0c1-5b1e411b987e",
-      "stem": "Which modality of PLEX is most suitable for a patient with TTP in the ICU?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Centrifugal"
-        },
-        {
-          "key": "B",
-          "text": "Hemodialysis"
-        },
-        {
-          "key": "C",
-          "text": "Selective adsorption"
-        },
-        {
-          "key": "D",
-          "text": "Membrane filtration"
-        }
-      ],
-      "answer": "A",
-      "explanation": "Centrifugal PLEX is preferred for TTP as it efficiently removes large molecules like anti-ADAMTS13 antibodies. Membrane filtration is less effective for very large molecules.",
-      "difficulty": "medium",
-      "tags": [
-        "PLEX",
-        "TTP",
-        "modality"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T14:29:45",
-      "source": {
-        "kind": "theory",
-        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
-        "title": "Therapeutic Plasma Exchange in Critical Care"
-      }
-    },
-    {
-      "id": "a6b5fb87-72cf-4cdc-bd1a-cdde0ad1fea5",
-      "stem": "Which of the following is a Category I indication for therapeutic plasma exchange according to ASFA guidelines?",
-      "options": [
-        {
-          "key": "A",
-          "text": "ANCA vasculitis"
-        },
-        {
-          "key": "B",
-          "text": "Catastrophic APS"
-        },
-        {
-          "key": "C",
-          "text": "Myasthenia crisis"
-        },
-        {
-          "key": "D",
-          "text": "Septic shock"
-        }
-      ],
-      "answer": "C",
-      "explanation": "Myasthenic crisis is a Category I (first-line) indication for PLEX. ANCA vasculitis with severe RPGN and catastrophic APS are Category II, while septic shock is Category III–IV.",
-      "difficulty": "medium",
-      "tags": [
-        "ASFA",
-        "PLEX",
-        "indications"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T14:30:05",
-      "source": {
-        "kind": "theory",
-        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
-        "title": "Therapeutic Plasma Exchange in Critical Care"
-      }
-    },
-    {
-      "id": "6ab85017-20c6-4b51-a8b9-6a058d7fc343",
-      "stem": "A patient develops perioral tingling and QT prolongation during PLEX. What is the most likely cause?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Allergy"
-        },
-        {
-          "key": "B",
-          "text": "TRALI"
-        },
-        {
-          "key": "C",
-          "text": "Citrate"
-        },
-        {
-          "key": "D",
-          "text": "Low K+"
-        }
-      ],
-      "answer": "C",
-      "explanation": "Citrate toxicity from anticoagulation during PLEX causes hypocalcemia, leading to perioral tingling and QT prolongation. TRALI and allergic reactions present differently.",
-      "difficulty": "medium",
-      "tags": [
-        "PLEX",
-        "complications",
-        "citrate"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T14:30:05",
-      "source": {
-        "kind": "theory",
-        "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
-        "title": "Therapeutic Plasma Exchange in Critical Care"
-      }
-    },
-    {
-      "id": "700ccde0-cff4-4dce-a619-78dc618d5932",
-      "stem": "What is the primary endpoint for discontinuing PLEX in TTP?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Coombs negative"
-        },
-        {
-          "key": "B",
-          "text": "ADAMTS13 normal"
-        },
-        {
-          "key": "C",
-          "text": "Platelets >150"
-        },
-        {
-          "key": "D",
-          "text": "Renal recovery"
-        }
-      ],
-      "answer": "C",
-      "explanation": "PLEX in TTP is continued until platelets are >150 × 10⁹/L for 2 days, LDH is falling, and no new schistocytes are seen. ADAMTS13 levels are not used for decision-making.",
+      "answer": "B",
+      "explanation": "The end-point for stopping exchanges in TTP is platelets above 150 × 10⁹/L for 2 days, LDH falling and no new schistocytes. A platelet threshold of 100 × 10⁹/L is lower than the stated target and would risk stopping treatment prematurely.",
       "difficulty": "medium",
       "tags": [
         "TTP",
-        "PLEX",
-        "endpoint"
+        "treatment end-point"
       ],
       "status": "published",
-      "created_at": "2026-12-07T14:30:05",
+      "created_at": "2026-12-09T14:33:26",
       "source": {
         "kind": "theory",
         "ref": "Hematology/Therapeutic Plasma Exchange/Therapeutic_Plasma_Exchange_ICU.md",
@@ -262,5 +304,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-07T14:30:05"
+  "updated_at": "2026-12-09T14:33:26"
 }

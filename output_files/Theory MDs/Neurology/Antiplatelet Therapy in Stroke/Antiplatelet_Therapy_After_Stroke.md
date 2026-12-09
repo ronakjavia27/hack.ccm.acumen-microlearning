@@ -2,216 +2,244 @@
 
 # Antiplatelet Therapy After Stroke
 
-Stroke neurology · acute aspirin, post-IVT/EVT timing, DAPT protocols, discharge by etiology
+Acute aspirin, timing after thrombolysis and thrombectomy, dual antiplatelet therapy, CYP2C19 and discharge regimens
 
-## Acute antiplatelet therapy
+## Overview: three phases
 
-The repository note summarises a 2026 AHA/ASA stroke guideline update that splits antiplatelet therapy into three phases: acute administration, timing after IVT or EVT, and discharge secondary prevention. It broadens DAPT eligibility, adds a pharmacogenomic option and lists several agents as harmful.
+**In 30 seconds:** Antiplatelet decisions after ischaemic stroke fall into three phases. **(1) Acute:** aspirin early for most patients without thrombolysis. **(2) After IVT or EVT:** hold antiplatelets for 24 hours, repeat the CT, then start. **(3) Early secondary prevention and discharge:** a short course of dual antiplatelet therapy (DAPT) for selected minor stroke or high-risk TIA, then single antiplatelet therapy (SAPT) long term; anticoagulation, not antiplatelets, when the cause is atrial fibrillation.
 
-**Verify:** class and level of evidence (COR/LOE) are quoted from the repository note. Check them against the published guideline before using them for protocols or exams.
+The 2026 AHA/ASA acute ischaemic stroke guideline revisits all three phases.[1] The full text of its antiplatelet tables was not available when this page was prepared, so class and level of evidence labels are **not reproduced** here (the source note gave conflicting grades for the same recommendation). Use the guideline table for the grade; this page gives the trial evidence and practical sequence.
 
-### Patients not given IVT
+## Acute aspirin and timing after reperfusion
 
-| Recommendation | COR / LOE | Detail |
-| --- | --- | --- |
-| Aspirin within 48 h of onset | 1 / A | Reduces death and dependency (IST, CAST). |
-| Aspirin preferred over oral anticoagulation in noncardioembolic AIS or TIA | 1 / A | Lower bleeding, fewer recurrent strokes. |
-| Individualise agent choice | 1 / C-EO | Risk profile, cost, tolerance, relative efficacy. |
-
-### After IVT or EVT
-
-| Timing | Action | Note |
-| --- | --- | --- |
-| First 24 h after IVT | Hold all antiplatelets (COR 2b, LOE B-NR: risk uncertain) | Consider only if a concomitant condition (e.g. ACS) gives substantial benefit. |
-| After 24 h post-IVT | Repeat CT; if no hemorrhage start aspirin 325 mg | Excludes hemorrhagic transformation. |
-| After 24 h post-EVT without IVT | Start aspirin after imaging confirms no hemorrhage | Lower ICH risk, but imaging confirmation is still required. |
-| 24–48 h, minor stroke (NIHSS ≤5), noncardioembolic, no IVT | Consider DAPT | Prevents early recurrence. |
-
-**Pearl:** The 24-hour hold is a statement of uncertainty (COR 2b), not an absolute prohibition. Individualise when something like ACS demands antiplatelets.
-
-## Agents and combinations classed as harmful
-
-| Agent | COR / LOE | Reason |
-| --- | --- | --- |
-| IV abciximab | 3 Harm / B-R | More bleeding; AbESTT-II stopped early. |
-| IV tirofiban | 3 Harm / B-R (as per note) | Efficacy not established; hemorrhagic risk. |
-| Triple therapy (aspirin + clopidogrel + dipyridamole) | 3 Harm / B-R | More bleeding, no outcome benefit. |
-| Routine antiplatelet added to OAC in AF (no active CAD or stent) | 3 Harm / B-NR | Bleeding outweighs benefit. |
-| Ticagrelor instead of aspirin in minor stroke (NIHSS ≤3) | 3 No benefit / B-R | THALES: no superiority over aspirin alone. |
-
-## Dual antiplatelet therapy protocols
-
-### A: Clopidogrel + aspirin
-
-Standard
-
-NIHSS ≤3 (≤5 if LAA) · Start ≤24 h (24–72 h if LAA) · 21 days then SAPT
-
-- Load clopidogrel 300–600 mg plus aspirin 300–325 mg.
-- COR 1 / A for NIHSS ≤3 within 24 h.
-- Extended window for LAA: COR 2a / B-R (new vs 2018).
-- Trials: CHANCE, CHANCE-2, POINT.
-
-### B: Ticagrelor + aspirin
-
-Selected indications
-
-NIHSS ≤5, ABCD2 ≥6 or ≥50% stenosis · Start ≤24 h · 30 days then SAPT
-
-- COR 2b / B-R.
-- THALES: HR 0.83 for stroke or death.
-
-### C: CYP2C19 loss-of-function
-
-Pharmacogenomic-guided
-
-NIHSS ≤3, ABCD2 ≥4 · Start ≤24 h · Ticagrelor + aspirin 21 days, then ticagrelor alone
-
-- COR 2b / B-R.
-- Clopidogrel is a prodrug needing CYP2C19; LOF carriers get less active drug.
-- CHANCE-2: ticagrelor beat clopidogrel in LOF carriers.
-
-### 2026 vs 2018 clopidogrel DAPT
-
-| Parameter | 2026 (per note) | 2018 |
-| --- | --- | --- |
-| NIHSS | ≤3, or ≤5 with LAA | ≤3 only |
-| Window | ≤24 h; 24–72 h if LAA | ≤24 h only |
-| Loading | Clopidogrel 300–600 mg + aspirin 300–325 mg | Clopidogrel 300 mg + aspirin 75–300 mg |
-| Duration | 21 days then SAPT | 21 days then SAPT |
-
-**Source check:** The 21-day duration comes from CHANCE; POINT gave clopidogrel + aspirin for 90 days, showed fewer ischemic events but more major hemorrhage, and most of the extra bleeding was early. Time limits beyond 21–30 days are guideline-level advice, not a single-trial threshold.
-
-## When not to use DAPT
-
-| Scenario | Instead |
+| Situation | Practice |
 | --- | --- |
-| Cardioembolic stroke (AF) | Oral anticoagulation (DOAC preferred) |
-| NIHSS >5 | SAPT only; excess bleeding with DAPT |
-| Within 24 h of IVT | Hold, start after 24 h CT clearance |
-| Clopidogrel-based DAPT >21 days | Step down to SAPT |
-| Ticagrelor-based DAPT >30 days | Step down to SAPT |
+| Non-cardioembolic ischaemic stroke or TIA, no thrombolysis | Aspirin within 24 to 48 hours of onset reduces death and dependency (IST and CAST trials). It is preferred over oral anticoagulation for non-cardioembolic stroke because bleeding risk is lower |
+| After IV thrombolysis | Hold antiplatelets for the first 24 hours. After 24 hours, repeat non-contrast CT; if there is no haemorrhage, start aspirin (the note uses 325 mg) |
+| After thrombectomy without IVT | Start aspirin after imaging confirms no haemorrhage. Most centres still repeat the CT at about 24 hours before starting |
+| A separate condition that needs antiplatelets urgently (for example acute coronary syndrome) | The 24-hour hold is a risk-balance decision, not an absolute ban. Use individual risk and benefit with cardiology and stroke teams |
 
-## Discharge regimen by etiology
+**0 to 24 h after IVT**No antiplatelet; neuro checks and BP per protocol.
 
-| Etiology | Regimen | Duration / COR |
+→
+
+**At 24 h**Repeat non-contrast CT.
+
+**No haemorrhage**
+
+→
+
+**Start**Aspirin, then plan long-term regimen by stroke mechanism.
+
+**Haemorrhagic transformation**
+
+→
+
+**Do not start**Manage as ICH with neurosurgery and stroke team.
+
+## Dual antiplatelet therapy: the trials
+
+**[Benefit and bleeding]**
+
+**POINT**
+
+Johnston et al. · N Engl J Med 2018 · 4,881 patients, 269 international sites
+
+**Design:** minor ischaemic stroke or high-risk TIA; clopidogrel (600 mg load, then 75 mg daily) plus aspirin (50 to 325 mg) versus aspirin alone, with outcomes assessed at 90 days.[2]
+
+**Result:** major ischaemic events 5.0% versus 6.5% (HR 0.75, 95% CI 0.59 to 0.95); major haemorrhage 0.9% versus 0.4% (HR 2.32, 95% CI 1.10 to 4.87). Most ischaemic events occurred in the first week. The trial was halted early at 84% of planned enrolment.[2]
+
+**Take-home:** DAPT prevents ischaemic events early but raises major bleeding; benefit is front-loaded, so the course is kept short.
+
+**[Benefit]**
+
+**CHANCE-2**
+
+Ticagrelor plus aspirin versus clopidogrel plus aspirin · 6,412 patients with CYP2C19 loss-of-function alleles, 202 Chinese centres
+
+**Result:** ticagrelor plus aspirin lowered recurrent stroke at 90 days compared with clopidogrel plus aspirin in carriers of CYP2C19 loss-of-function alleles. Participants had minor stroke or TIA (median NIHSS about 2), and about 98% were Han Chinese.
+
+**Take-home:** clopidogrel is a prodrug activated by CYP2C19, so loss-of-function carriers get less effect. The data come from one population with very low stroke severity, so generalise with care.
+
+**[Benefit]**
+
+**THALES**
+
+Ticagrelor plus aspirin versus aspirin · more than 11,000 patients with minor stroke or high-risk TIA
+
+**Result:** ticagrelor plus aspirin reduced stroke or death at 30 days compared with aspirin, with the expected increase in bleeding.
+
+**Take-home:** a 30-day ticagrelor-based DAPT course is an option for selected patients, accepting more bleeding.
+
+**[Pooled]**
+
+**Network meta-analysis of five randomised trials**
+
+Lun et al. · JAMA Neurol 2022 · 22,098 patients, treatment started within 72 hours
+
+**Result:** clopidogrel plus aspirin (HR 0.74, 95% CrI 0.65 to 0.84) and ticagrelor plus aspirin (HR 0.79, 95% CrI 0.68 to 0.91) were each superior to aspirin for recurrent stroke or death to 90 days. No significant difference between the two DAPT regimens (HR 0.94, 95% CrI 0.78 to 1.13). Both had more major haemorrhage than aspirin.[3]
+
+**Take-home:** either DAPT regimen beats aspirin alone; clopidogrel plus aspirin is the usual first choice, and ticagrelor is reserved for specific scenarios such as loss-of-function carriers.
+
+## DAPT regimens in practice
+
+| Regimen | Who | Dose and duration | Evidence |
+| --- | --- | --- | --- |
+| Clopidogrel plus aspirin | Minor non-cardioembolic ischaemic stroke (the note uses NIHSS 3 or less) or high-risk TIA, started early | Clopidogrel load 300 to 600 mg then 75 mg daily, plus aspirin; stop at **21 days** and continue one agent | CHANCE (21 days) and POINT (90-day follow-up) |
+| Ticagrelor plus aspirin | Selected high-risk minor stroke or TIA, for example symptomatic intracranial or extracranial atherosclerotic stenosis | Ticagrelor-based course of about **30 days**, then single therapy | THALES |
+| Ticagrelor plus aspirin | Known CYP2C19 loss-of-function carrier with minor stroke or TIA | Short DAPT course, then ticagrelor alone as in the trial protocol | CHANCE-2 |
+
+The note describes a wider NIHSS limit (up to 5) and a window of up to 72 hours for atherosclerotic stroke. The pooled analysis above used treatment within 72 hours.[3] The precise NIHSS and time limits in the 2026 guideline should be read from its recommendation table.[1]
+
+**Do not extend DAPT beyond the short course.** The bleeding risk persists while the benefit is front-loaded in the first weeks. Set a stop date at the time of prescribing.
+
+## What not to do
+
+- **Cardioembolic stroke from atrial fibrillation:** use an oral anticoagulant, not DAPT. Do not add routine antiplatelets to an anticoagulant unless there is active coronary disease or a recent stent.
+- **Moderate to severe stroke:** single antiplatelet only; DAPT bleeding risk is excessive.
+- **Within 24 hours of IVT:** hold; start after the CT at 24 hours.
+- **Triple antiplatelet regimens** add bleeding without outcome benefit (as stated in the note).
+- **IV glycoprotein IIb/IIIa inhibitors** (abciximab, tirofiban) are not recommended in acute stroke; the abciximab trial was stopped early because of intracranial haemorrhage (as stated in the note).
+- **Prolonged DAPT** (beyond about 21 days with clopidogrel or about 30 days with ticagrelor).
+
+## Discharge antiplatelet by stroke mechanism
+
+| Mechanism | Discharge regimen | Duration |
 | --- | --- | --- |
-| Noncardioembolic, minor (after 21-day DAPT) | SAPT: aspirin, clopidogrel or aspirin-dipyridamole | Long term; COR 1 / A |
-| Noncardioembolic, moderate to severe | Aspirin 325 mg (clopidogrel 75 mg if aspirin-intolerant) | Long term; COR 1 / A |
-| Cardioembolic (AF) | DOAC alone; no routine antiplatelet | Long term; adding antiplatelet is COR 3 Harm |
-| Intracranial atherosclerosis | Aspirin + cilostazol per note (see check below) | Long term; SAMMPRIS favoured medical therapy over stenting |
-| Cervical dissection | Antiplatelet or anticoagulant | At least 3 months; COR 2a / B-R |
-| Cryptogenic / ESUS | Aspirin; no empirical DAPT | Long term; NAVIGATE-ESUS and RE-SPECT-ESUS: DOAC no better |
-| Recent coronary stent | OAC + antiplatelet (clopidogrel preferred) | Per cardiology |
+| Non-cardioembolic, minor, completed short DAPT | SAPT: aspirin, clopidogrel or aspirin-dipyridamole | Long term |
+| Non-cardioembolic, moderate to severe (no DAPT) | SAPT: aspirin, or clopidogrel if aspirin-intolerant | Long term |
+| Atrial fibrillation | Anticoagulation (DOAC preferred); no routine antiplatelet | Long term |
+| Intracranial atherosclerosis | Short DAPT after the acute event, then single antiplatelet, with intensive risk-factor control (see below) | Per stroke team |
+| Cervical artery dissection | Antiplatelet or anticoagulant, both reasonable | At least 3 months, then individualise |
+| Embolic stroke of undetermined source | Aspirin; empirical DAPT not recommended; DOACs were no better than aspirin in NAVIGATE-ESUS and RE-SPECT ESUS | Long term |
+| Recent coronary stent and stroke | Anticoagulant plus antiplatelet (clopidogrel preferred over aspirin) per cardiology | Per cardiology |
 
-**Verify:** the note lists cilostazol 200 mg BID. Cilostazol is usually dosed 100 mg BID, and the SAMMPRIS medical arm was aspirin 325 mg plus clopidogrel 75 mg for 90 days with intensive risk-factor control. Confirm before prescribing.
+## Special situations
 
-## Special situations and pearls
+### Stroke while on aspirin
 
-### Already on aspirin at onset
-
-- Increasing the dose or switching agent: COR 3 No benefit.
-- Practice: DAPT if eligible (minor, noncardioembolic), or switch to clopidogrel if aspirin failure suspected.
+Increasing the aspirin dose or switching to another single agent has not been shown to help. If the patient is eligible (minor, non-cardioembolic), consider a short DAPT course; otherwise work up the mechanism (vessels, heart, rhythm, adherence).
 
 ### Intracranial atherosclerosis
 
-- Medical therapy first; stenting not first-line (SAMMPRIS: higher peri-procedural morbidity).
-- BP <130/80 mmHg and statin to LDL <70 mg/dL.
+Medical therapy is first line. SAMMPRIS showed aggressive medical management, with aspirin plus clopidogrel for 90 days and strict risk-factor control, did better than stenting. Blood pressure below 130/80 mmHg and a statin to lower LDL are standard. Cilostazol is a separate option studied in other trials and used mainly in East Asian practice.
 
-**Pearl:** CYP2C19 loss-of-function carriers do better on ticagrelor + aspirin than clopidogrel + aspirin (CHANCE-2).
+### Cervical artery dissection
 
-**Pearl:** Never add antiplatelets to OAC in AF unless there is active CAD or a recent stent.
+Antiplatelets and anticoagulants appear similar for the first 3 months; choose by bleeding risk, extent of stroke and intracranial extension, then review imaging.
 
-**Mnemonic:** DAPT clocks: Clopidogrel 21, Ticagrelor 30, window 24 h (72 h in LAA).
+### Pharmacogenomics
+
+CYP2C19 loss-of-function allele carriers respond less to clopidogrel. CHANCE-2 supports ticagrelor plus aspirin in this group. Genotyping access and turnaround time decide how often it is used; confirm with local protocol.
+
+## Corrections to the source note
+
+**POINT and the 21-day rule.** The note says POINT showed that DAPT beyond 21 days increases bleeding. POINT actually gave clopidogrel plus aspirin for 90 days and found a higher rate of major haemorrhage than aspirin alone (0.9% versus 0.4%); the 21-day course comes from CHANCE.[2]
+
+**Conflicting grades.** The note grades ticagrelor plus aspirin as 2b in one table and 2a in the stroke-guideline note, and states different NIHSS and time limits for DAPT in different places. Grades are therefore left out here; read the guideline table.
+
+**Ticagrelor versus aspirin.** The note says a THALES subgroup showed ticagrelor was not superior to aspirin as monotherapy in minor stroke and rates this a harm-class "no benefit" recommendation. THALES tested ticagrelor *plus* aspirin, so that attribution could not be matched to the trial and is not repeated.
+
+**SAMMPRIS and cilostazol.** The note links aspirin plus cilostazol 200 mg twice daily to SAMMPRIS. SAMMPRIS did not test cilostazol (its medical arm used aspirin plus clopidogrel for 90 days), and the usual cilostazol dose is 100 mg twice daily. The pairing and dose are not carried over.
+
+**THALES hazard ratio.** The note quotes a single hazard ratio for stroke or death; the trial result is reported here only in words (a reduction at 30 days with more bleeding) because the figure could not be confirmed from the sources retrieved.
+
+## Pearls
+
+- Antiplatelet timing after IVT: hold 24 hours, repeat CT, then start. It is a risk balance, not an absolute ban.
+- DAPT works early, so use it early and stop it on schedule (21 days with clopidogrel).
+- Atrial fibrillation means anticoagulation, not DAPT, and no routine add-on antiplatelet.
+- CYP2C19 loss-of-function carriers do better on ticagrelor plus aspirin than on clopidogrel plus aspirin.
+- After a short DAPT course, continue one agent long term.
+- Always set the stop date when starting DAPT.
+
+## Sources
+
+Randomised trials and meta-analysis from PubMed, the 2026 AHA/ASA guideline and secondary trial summaries, plus the user's source note; retrieved 2026-12-08. Guideline recommendation grades are not reproduced. Confirm with local protocol.
+
+1. [2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke, AHA/ASA, Stroke 2026](https://ahajournals.org/doi/10.1161/STR.0000000000000513)
+2. [Johnston SC et al. Clopidogrel and Aspirin in Acute Ischemic Stroke and High-Risk TIA (POINT), N Engl J Med 2018](https://doi.org/10.1056/NEJMoa1800410)
+3. [Lun R et al. Ticagrelor vs clopidogrel in addition to aspirin in minor ischemic stroke and TIA: network meta-analysis, JAMA Neurol 2022](https://doi.org/10.1001/jamaneurol.2021.4514)
 
 ## Flashcards — tap to reveal
 
-**Q:** When should aspirin start in acute stroke without IVT?
-**A:** Within 48 h of onset (COR 1, LOE A).
+**Q:** Acute aspirin in non-thrombolysed ischaemic stroke: when?
+**A:** Within 24 to 48 hours of onset (IST and CAST).
 
-**Q:** Trials behind early aspirin benefit?
-**A:** IST and CAST.
+**Q:** Why prefer aspirin to oral anticoagulation in non-cardioembolic stroke?
+**A:** Lower bleeding risk with benefit for recurrent stroke.
 
-**Q:** Aspirin or anticoagulant for noncardioembolic AIS or TIA?
-**A:** Aspirin (COR 1, A).
+**Q:** Antiplatelets in the first 24 hours after IVT?
+**A:** Hold them; repeat CT at 24 hours and start if no haemorrhage.
 
-**Q:** Antiplatelets in the first 24 h after IVT?
-**A:** Hold; risk uncertain (COR 2b).
+**Q:** Is the 24-hour hold absolute?
+**A:** No; individual risk balance, for example if acute coronary syndrome needs antiplatelets.
 
-**Q:** When to start aspirin after IVT?
-**A:** After 24 h, once repeat CT shows no hemorrhage; aspirin 325 mg.
+**Q:** Aspirin after thrombectomy without IVT?
+**A:** Start after imaging confirms no haemorrhage, usually a 24-hour CT.
 
-**Q:** Is the 24 h post-IVT hold absolute?
-**A:** No; it is an uncertainty designation, e.g. ACS may justify antiplatelets.
+**Q:** What is DAPT?
+**A:** Dual antiplatelet therapy, usually aspirin plus clopidogrel or ticagrelor.
 
-**Q:** EVT without IVT: antiplatelet timing?
-**A:** After 24 h imaging confirms no hemorrhage.
+**Q:** POINT: patients and drugs?
+**A:** 4,881 patients with minor stroke or high-risk TIA; clopidogrel plus aspirin versus aspirin.
 
-**Q:** Which IV antiplatelet was stopped early for harm in AbESTT-II?
-**A:** Abciximab.
+**Q:** POINT: clopidogrel loading dose?
+**A:** 600 mg on day 1, then 75 mg daily.
 
-**Q:** Is triple antiplatelet therapy recommended?
-**A:** No, COR 3 Harm.
+**Q:** POINT: major ischaemic events?
+**A:** 5.0% with DAPT versus 6.5% with aspirin (HR 0.75).
 
-**Q:** Add routine antiplatelet to OAC in AF?
-**A:** No, COR 3 Harm, unless active CAD or recent stent.
+**Q:** POINT: major haemorrhage?
+**A:** 0.9% with DAPT versus 0.4% with aspirin (HR 2.32).
 
-**Q:** Ticagrelor monotherapy vs aspirin in NIHSS ≤3?
-**A:** No benefit (THALES), COR 3 No benefit.
+**Q:** POINT: follow-up duration?
+**A:** 90 days.
 
-**Q:** DAPT A: NIHSS and window?
-**A:** NIHSS ≤3 within 24 h; NIHSS ≤5 and 24–72 h if LAA.
+**Q:** When did most POINT events occur?
+**A:** In the first week after the event.
 
-**Q:** DAPT A loading doses?
-**A:** Clopidogrel 300–600 mg + aspirin 300–325 mg.
+**Q:** Standard clopidogrel plus aspirin course length?
+**A:** 21 days, then single antiplatelet therapy.
 
-**Q:** Duration of clopidogrel + aspirin?
-**A:** 21 days, then single antiplatelet.
+**Q:** Which trial supports the 21-day course?
+**A:** CHANCE.
 
-**Q:** Duration of ticagrelor + aspirin?
-**A:** 30 days, then single antiplatelet.
+**Q:** CHANCE-2 population?
+**A:** 6,412 patients with minor stroke or TIA who carry CYP2C19 loss-of-function alleles.
 
-**Q:** DAPT B eligibility?
-**A:** NIHSS ≤5, ABCD2 ≥6 or symptomatic ≥50% stenosis; within 24 h.
+**Q:** CHANCE-2 finding?
+**A:** Ticagrelor plus aspirin lowered recurrent stroke at 90 days compared with clopidogrel plus aspirin.
 
-**Q:** THALES hazard ratio for stroke or death?
-**A:** 0.83.
+**Q:** Why does CYP2C19 matter for clopidogrel?
+**A:** Clopidogrel is a prodrug activated by CYP2C19; loss-of-function carriers form less active metabolite.
 
-**Q:** DAPT C: who qualifies?
-**A:** NIHSS ≤3, ABCD2 ≥4, within 24 h, CYP2C19 loss-of-function carrier.
+**Q:** THALES tested what?
+**A:** Ticagrelor plus aspirin versus aspirin in more than 11,000 patients with minor stroke or high-risk TIA.
 
-**Q:** DAPT C regimen?
-**A:** Ticagrelor + aspirin for 21 days, then ticagrelor alone.
+**Q:** THALES result?
+**A:** Less stroke or death at 30 days, with more bleeding.
 
-**Q:** Why does clopidogrel fail in CYP2C19 LOF?
-**A:** It is a prodrug needing CYP2C19; less active metabolite forms.
+**Q:** Network meta-analysis: clopidogrel plus aspirin versus aspirin?
+**A:** HR 0.74 (95% CrI 0.65 to 0.84) for recurrent stroke or death.
 
-**Q:** Trial for ticagrelor vs clopidogrel in LOF carriers?
-**A:** CHANCE-2.
+**Q:** Network meta-analysis: ticagrelor plus aspirin versus aspirin?
+**A:** HR 0.79 (95% CrI 0.68 to 0.91).
 
-**Q:** DAPT in AF stroke?
-**A:** No; use OAC (DOAC preferred).
+**Q:** Network meta-analysis: ticagrelor DAPT versus clopidogrel DAPT?
+**A:** No significant difference (HR 0.94, 95% CrI 0.78 to 1.13).
 
-**Q:** DAPT in NIHSS >5?
-**A:** No; SAPT only.
+**Q:** Antithrombotic for stroke with atrial fibrillation?
+**A:** An oral anticoagulant (DOAC preferred); not DAPT; no routine added antiplatelet.
 
-**Q:** Discharge regimen after 21-day DAPT for minor stroke?
-**A:** Single antiplatelet: aspirin, clopidogrel or aspirin-dipyridamole, long term.
+**Q:** Moderate to severe stroke: DAPT or single agent?
+**A:** Single antiplatelet only.
 
-**Q:** Discharge in moderate to severe noncardioembolic stroke?
-**A:** Aspirin 325 mg, or clopidogrel 75 mg if aspirin-intolerant.
+**Q:** Cervical artery dissection: duration of antithrombotic?
+**A:** At least 3 months of an antiplatelet or anticoagulant, then individualise.
 
-**Q:** Duration of antithrombotics in cervical dissection?
-**A:** At least 3 months (antiplatelet or anticoagulant), COR 2a.
+**Q:** Did SAMMPRIS test cilostazol?
+**A:** No; its medical arm used aspirin plus clopidogrel for 90 days with risk-factor control.
 
-**Q:** Treatment in ESUS?
-**A:** Aspirin; DOACs no better (NAVIGATE-ESUS, RE-SPECT-ESUS).
-
-**Q:** Stenting for intracranial stenosis first-line?
-**A:** No; SAMMPRIS showed higher peri-procedural morbidity.
-
-**Q:** BP and LDL targets in intracranial atherosclerosis?
-**A:** BP <130/80 mmHg; LDL <70 mg/dL.
-
-**Q:** Patient already on aspirin: increase the dose?
-**A:** No proven benefit (COR 3 No benefit).
+**Q:** Embolic stroke of undetermined source: antithrombotic?
+**A:** Aspirin; DOACs were no better in NAVIGATE-ESUS and RE-SPECT ESUS.

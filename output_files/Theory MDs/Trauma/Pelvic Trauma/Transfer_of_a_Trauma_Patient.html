@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer of a Trauma Patient</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🚑 Transfer of a Trauma Patient</h1>
+  <p>When to move, how to stabilise first, who goes, what to carry and how to hand over</p>
+  <div class="chips"><span>Inter-hospital transfer</span><span>Stabilise before moving</span><span>Team and equipment</span><span>ABC-SBAR</span><span>Ground or air</span><span>TBI and SCI targets</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#when">2 When to transfer</a><a href="#stab">3 Stabilise first</a><a href="#team">4 Team and kit</a><a href="#hand">5 Communication</a><a href="#mode">6 Transport mode</a><a href="#during">7 During transfer</a><a href="#special">8 Special cases</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Principles</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Move an injured patient when their needs exceed what the local hospital can offer, and move them <b>only after resuscitation has stabilised what can be stabilised</b>. Do not delay a transfer for tests that will not change what the receiving centre does, and do not send an unstable patient unless the receiving centre can deliver definitive intervention sooner. The ingredients of a safe transfer are a <b>secured airway, controlled bleeding, a trained team, checked equipment, a senior-to-senior call and a structured handover</b>.</div>
+<ul>
+<li>Most harm in transfers comes from preventable events: tube displacement, lost lines, equipment or oxygen failure, hypothermia and hypotension.</li>
+<li>A checklist, rehearsed teams and clear documentation are the main protection.</li>
+</ul>
+</section>
+
+<section id="when">
+<h2><span class="num">2</span> Indications for transfer</h2>
+<div class="grid g2">
+<div class="card red"><h4>Clinical</h4><ul><li><b>Head and spine:</b> severe brain injury, depressed skull fracture, penetrating head injury, spinal cord injury</li><li><b>Chest:</b> flail chest, pulmonary contusion with hypoxia, massive haemothorax, tamponade</li><li><b>Abdomen and pelvis:</b> unstable abdominal injury, unstable pelvic fracture</li><li><b>Limbs:</b> vascular injury, compartment syndrome, amputation, open fractures</li><li><b>Multisystem:</b> high injury severity, several long-bone fractures, burns with trauma</li></ul></div>
+<div class="card orange"><h4>Resource-based</h4><ul><li>No trauma, neurosurgical or orthopaedic cover</li><li>No intensive care bed or monitoring</li><li>No CT, angiography or interventional radiology</li><li>Damage-control surgery not available locally</li><li>Comorbid factors such as anticoagulation, pregnancy or extreme age</li></ul></div>
+</div>
+</section>
+
+<section id="stab">
+<h2><span class="num">3</span> Stabilise before departure</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Airway</h4><ul><li>Secure a definitive airway before leaving if it is likely to be needed; intubating in a moving vehicle is hazardous.</li><li>Confirm tube position clinically and with <b>waveform capnography</b>; secure it firmly.</li><li>Keep the cervical spine protected.</li></ul></div>
+<div class="card blue"><h4>Breathing</h4><ul><li>Decompress a pneumothorax or haemothorax before transfer; chest drains secured on a one-way system.</li><li>Transport ventilator with pressure monitoring and a disconnect alarm; backup bag-valve mask.</li><li>Normal oxygenation, no hyperoxia in brain injury; normocapnia (35 to 40 mmHg) in brain injury.</li></ul></div>
+<div class="card red"><h4>Circulation</h4><ul><li>Two large-bore lines or central access, all secured.</li><li>Blood products packed for the journey if bleeding; control haemorrhage, with a binder for pelvic injury.</li><li>Vasoactive drugs prepared; arterial line preferred but not worth delaying departure.</li><li>Tranexamic acid early in major bleeding.<sup class="cite"><a href="#ref-1">[1]</a></sup></li></ul></div>
+<div class="card purple"><h4>Disability</h4><ul><li>Record the GCS and pupils before leaving and repeat during the journey.</li><li>Sedation and analgesia adequate to prevent coughing, agitation and rises in intracranial pressure.</li><li>Secure any drain or monitor.</li></ul></div>
+<div class="card green"><h4>Exposure and environment</h4><ul><li>Immobilise the spine, pelvis and long bones.</li><li>Prevent hypothermia with blankets, warmed fluids and a warm cabin.</li><li>Urinary catheter and gastric tube in place; all tubes and lines secured.</li></ul></div>
+</div>
+</section>
+
+<section id="team">
+<h2><span class="num">4</span> Team and equipment</h2>
+<div class="grid g2">
+<div class="card blue"><h4>Personnel</h4><ul><li>At least two trained escorts for a critically ill patient, plus the driver or crew.</li><li>One escort with senior airway and resuscitation skills.</li><li>Training in trauma resuscitation and transfer medicine.</li></ul></div>
+<div class="card teal"><h4>Airway and breathing kit</h4><ul><li>Charged transport ventilator, bag-valve mask with a PEEP valve</li><li>Portable suction, spare tubes, bougie, video laryngoscope if available</li><li>Capnography and pulse oximetry</li></ul></div>
+<div class="card orange"><h4>Circulation and monitoring</h4><ul><li>Several infusion pumps, pressure transducers, labelled drugs</li><li>ECG, oxygen saturation, end-tidal carbon dioxide, blood pressure, temperature</li><li>Defibrillator with pacing</li></ul></div>
+<div class="card purple"><h4>Drugs and documents</h4><ul><li>Sedatives, analgesics, muscle relaxants, vasopressors, anticonvulsants, emergency drugs</li><li>Notes, imaging, laboratory results, blood group and cross-match, consent and the transfer checklist</li></ul></div>
+</div>
+</section>
+
+<section id="hand">
+<h2><span class="num">5</span> Communication and handover</h2>
+<div class="steps">
+<div class="s"><b>Senior-to-senior call</b> Between referring and receiving clinicians. Confirm the bed, the operating room, specialist cover and the mode of transport.</div>
+<div class="s"><b>Situation</b> Age, mechanism, current state in one line: for example, "35-year-old, road traffic collision, GCS 7, intubated, suspected intracranial bleed and pelvic fracture".</div>
+<div class="s"><b>Background</b> Mechanism and time of injury, prehospital care, comorbidities and medicines, especially anticoagulants.</div>
+<div class="s"><b>Assessment</b> Current vital signs, GCS and pupils, injuries found, and interventions (chest drains, fluids, blood products, drugs).</div>
+<div class="s"><b>Recommendation</b> What is needed on arrival, such as CT, neurosurgical and orthopaedic review, with the expected arrival time.</div>
+<div class="s"><b>Also convey</b> Allergies, blood group, tetanus status, time-critical windows and family contact details.</div>
+</div>
+<p>Pairing an ABC physiological review with the SBAR structure keeps the handover short and complete.</p>
+</section>
+
+<section id="mode">
+<h2><span class="num">6</span> Ground or air</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Factor</th><th>Ground ambulance</th><th>Helicopter or fixed-wing</th></tr>
+<tr><td>Speed and distance</td><td>Suits short and moderate distances; subject to traffic</td><td>Faster over long distances; limited by weather and landing sites</td></tr>
+<tr><td>Space</td><td>More room for interventions</td><td>Limited space, noise and vibration</td></tr>
+<tr><td>Physiology</td><td>Minimal effects</td><td>Altitude effects: gas expansion (pneumothorax, air-filled cuffs, bowel gas) and lower inspired oxygen pressure</td></tr>
+<tr><td>Cost</td><td>Lower</td><td>Higher</td></tr>
+</table></div>
+<p>Choose by urgency, stability, time saved, weather, interventions needed on the way and local resources. Decompress or drain a pneumothorax before any flight.</p>
+</section>
+
+<section id="during">
+<h2><span class="num">7</span> During the transfer</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Monitor</h4><ul><li>Continuously: ECG, oxygen saturation, end-tidal carbon dioxide, blood pressure (arterial where placed), temperature</li><li>At intervals: GCS, pupils, limb perfusion, urine output</li><li>Document vital signs, drugs and any interventions</li></ul></div>
+<div class="card red"><h4>Common adverse events</h4><ul><li>Airway: displaced or blocked tube, accidental extubation</li><li>Breathing: hypoxia, hypercapnia, ventilator failure, enlarging pneumothorax</li><li>Circulation: hypotension, arrhythmia, lost line, transfusion reaction</li><li>Neurological: rise in intracranial pressure, seizure, agitation</li><li>Equipment: battery or oxygen failure, pump malfunction; hypothermia</li></ul></div>
+</div>
+<ul>
+<li><b>Prevention:</b> a pre-departure checklist, oxygen for the journey plus a reserve for delays, battery backup for every device, secured lines and tube holders, and an experienced team.</li>
+</ul>
+</section>
+
+<section id="special">
+<h2><span class="num">8</span> Special cases</h2>
+<div class="grid g2">
+<div class="card red"><h4>Traumatic brain injury</h4><ul><li>Avoid hypotension and hypoxia: both worsen secondary injury.</li><li>Normocapnia, head elevation if the spine is cleared, careful handling of any external drain.</li></ul></div>
+<div class="card blue"><h4>Spinal cord injury</h4><ul><li>Strict immobilisation (collar, vacuum mattress).</li><li>Maintain mean arterial pressure in the guideline range, with vasopressor if needed.<sup class="cite"><a href="#ref-2">[2]</a></sup></li></ul></div>
+<div class="card teal"><h4>Chest injury</h4><ul><li>Drains secured and on underwater seal or a one-way valve.</li><li>Watch for tension pneumothorax once positive pressure ventilation starts.</li></ul></div>
+<div class="card orange"><h4>Abdomen and pelvis</h4><ul><li>Pelvic binder in place for unstable fractures.</li><li>Balanced blood products and tranexamic acid for major bleeding; avoid large crystalloid volumes.<sup class="cite"><a href="#ref-1">[1]</a></sup></li></ul></div>
+</div>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Numeric targets.</b> The note gives fixed distance thresholds for ground versus air, systolic and mean pressure targets in brain injury, a 15-minute observation schedule, and an oxygen reserve percentage. These could not be confirmed against a guideline here, so they are described qualitatively; use the thresholds in your regional transfer guideline.</div>
+<div class="call warn"><b>Spinal cord injury pressure target.</b> The note gives a mean pressure above 85 mmHg. The 2024 guideline suggests a range of 75 to 80 up to 90 to 95 mmHg for 3 to 7 days.</div>
+<div class="call warn"><b>Steroids.</b> "NASCIS criteria controversial" is kept in spirit, but high-dose methylprednisolone is not part of routine care.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Stabilise, then move; do not delay for tests that will not change the plan.</li>
+<li>Definitive airway before departure, confirmed with capnography.</li>
+<li>Pack for the worst case: oxygen with reserve, spare batteries, spare airway kit.</li>
+<li>Senior call first, structured handover on arrival.</li>
+<li>Prevent hypothermia and hypotension throughout.</li>
+<li>Document everything, including times.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">European trauma bleeding guideline and AO Spine and Praxis spinal cord injury guideline summary via PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1186/s13054-023-04327-7" target="_blank" rel="noopener noreferrer">Rossaint R et al. European guideline on management of major bleeding and coagulopathy following trauma, sixth edition, Crit Care 2023</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1177/21925682231189928" target="_blank" rel="noopener noreferrer">Kwon BK et al. AO Spine/Praxis clinical practice guidelines for acute spinal cord injury: an introduction, Global Spine J 2024</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>When is transfer indicated?</summary><div class="a">When the patient's needs exceed local resources.</div></details>
+<details class="fc"><summary>When not to transfer an unstable patient?</summary><div class="a">Unless the receiving centre can deliver definitive intervention sooner.</div></details>
+<details class="fc"><summary>Resource-based reasons to transfer?</summary><div class="a">No trauma, neurosurgical or orthopaedic cover; no ICU, CT, angiography or damage-control surgery.</div></details>
+<details class="fc"><summary>Where should the airway be secured?</summary><div class="a">Before departure; intubating in transit is hazardous.</div></details>
+<details class="fc"><summary>How to confirm tube position?</summary><div class="a">Clinically and with waveform capnography.</div></details>
+<details class="fc"><summary>Which chest problems are treated before transfer?</summary><div class="a">Pneumothorax or haemothorax, by drainage.</div></details>
+<details class="fc"><summary>Required ventilator features?</summary><div class="a">Pressure monitoring, minute volume and a disconnect alarm.</div></details>
+<details class="fc"><summary>CO₂ target in brain injury transfer?</summary><div class="a">Normocapnia, 35 to 40 mmHg.</div></details>
+<details class="fc"><summary>Venous access before transfer?</summary><div class="a">Two large-bore lines or central access, all secured.</div></details>
+<details class="fc"><summary>Is arterial line placement worth a delay?</summary><div class="a">No; it is preferred but must not delay departure.</div></details>
+<details class="fc"><summary>Tranexamic acid in a bleeding patient?</summary><div class="a">Give early; the guideline advises within 3 hours of injury.</div></details>
+<details class="fc"><summary>Minimum escort team?</summary><div class="a">At least two trained escorts, one senior with airway skills.</div></details>
+<details class="fc"><summary>What does ABC-SBAR combine?</summary><div class="a">A physiological ABC review with Situation, Background, Assessment, Recommendation.</div></details>
+<details class="fc"><summary>First communication step?</summary><div class="a">Senior-to-senior call confirming bed, theatre and specialist cover.</div></details>
+<details class="fc"><summary>What goes in the Background of SBAR?</summary><div class="a">Mechanism, time of injury, prehospital care, comorbidities, medicines including anticoagulants.</div></details>
+<details class="fc"><summary>What else to convey at handover?</summary><div class="a">Allergies, blood group, tetanus status, time-critical windows, family contact.</div></details>
+<details class="fc"><summary>Altitude effects of air transport?</summary><div class="a">Gas expansion (pneumothorax, cuffs, bowel) and lower inspired oxygen pressure.</div></details>
+<details class="fc"><summary>Ground versus air: space?</summary><div class="a">Ground has more room; air is cramped, noisy and vibrating.</div></details>
+<details class="fc"><summary>Continuous monitoring in transit?</summary><div class="a">ECG, oxygen saturation, end-tidal CO₂, blood pressure, temperature.</div></details>
+<details class="fc"><summary>Common airway events?</summary><div class="a">Tube displacement, obstruction, accidental extubation.</div></details>
+<details class="fc"><summary>Equipment failures to prevent?</summary><div class="a">Battery, oxygen and pump failure; carry spares and a reserve.</div></details>
+<details class="fc"><summary>Brain injury transfer priorities?</summary><div class="a">Avoid hypotension and hypoxia; normocapnia; careful drain handling.</div></details>
+<details class="fc"><summary>Spinal cord injury transfer priorities?</summary><div class="a">Strict immobilisation and mean arterial pressure kept in the guideline range.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: European trauma bleeding guideline, AO Spine and Praxis guideline summary, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

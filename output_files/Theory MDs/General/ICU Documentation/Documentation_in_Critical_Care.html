@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation in Critical Care</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>📝 Documentation in Critical Care</h1>
+  <p>Purpose, principles, what to record, handover formats, legal rules and the pitfalls of Indian ICUs</p>
+  <div class="chips"><span>SOAP</span><span>ISBAR</span><span>FAST HUGS BID</span><span>Consent</span><span>NABH</span><span>Incident reports</span><span>EOLC notes</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#principles">2 Principles</a><a href="#what">3 What to record</a><a href="#practice">4 Best practice</a><a href="#handover">5 Handover</a><a href="#legal">6 Legal rules</a><a href="#india">7 Indian ICUs</a><a href="#pitfalls">8 Pitfalls</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Purpose of ICU documentation</h2>
+<div class="call pearl"><b>In 30 seconds:</b> the ICU record is a clinical tool, a communication medium and a legal document. It should show <b>what was found, what was decided and why, what was done and how the patient responded</b>, entered promptly, signed, timed and readable. If it was not recorded, you cannot show it was done. Good records support safe handover, audit, research, billing and defence of care.</div>
+<div class="grid g2">
+<div class="card teal"><h4>Clinical care</h4><p>Continuity across shifts and teams, a real-time picture, response to treatment, no duplication or omission.</p></div>
+<div class="card blue"><h4>Communication</h4><p>Primary channel among doctors, nurses, pharmacists and therapists; supports structured handover.</p></div>
+<div class="card orange"><h4>Legal and regulatory</h4><p>Evidence in complaints, audits and claims; compliance with hospital and accreditation standards.</p></div>
+<div class="card purple"><h4>Quality, research and administration</h4><p>Audit data, outcome analysis, resource use, billing and reporting.</p></div>
+</div>
+</section>
+
+<section id="principles">
+<h2><span class="num">2</span> Core principles</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Principle</th><th>In practice</th></tr>
+<tr><td>Accurate</td><td>Factual, objective, no speculation</td></tr>
+<tr><td>Complete</td><td>Assessments, interventions and responses; no blank spaces</td></tr>
+<tr><td>Concise and clear</td><td>Brief, unambiguous, legible handwriting or well-structured electronic entries</td></tr>
+<tr><td>Timely and sequential</td><td>Made at the time, in order, with date and time on every entry</td></tr>
+<tr><td>Authenticated</td><td>Signed with name, role and registration number as required</td></tr>
+<tr><td>Standardised</td><td>Approved abbreviations and terminology only</td></tr>
+<tr><td>Confidential</td><td>Patient identifiers protected; access controlled</td></tr>
+</table></div>
+</section>
+
+<section id="what">
+<h2><span class="num">3</span> What to record</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Domain</th><th>Key items</th></tr>
+<tr><td>Identification</td><td>Name, ID number and date of birth on every page; admission date, time and source</td></tr>
+<tr><td>History and examination</td><td>Presenting complaint, past history, drugs, allergies, baseline function; systematic examination on admission and daily</td></tr>
+<tr><td>Assessment</td><td>Diagnoses (working and definitive), a problem list updated daily, severity scores (for example SOFA, APACHE II, GCS)</td></tr>
+<tr><td>Investigations</td><td>Tests ordered with reason, results with interpretation, trends such as lactate, creatinine and gases</td></tr>
+<tr><td>Treatment</td><td>Drug, dose, route, frequency, indication, start and stop times; procedures with consent and complications; ventilator settings; fluids, nutrition, glucose control</td></tr>
+<tr><td>Monitoring and response</td><td>Vital signs, haemodynamic parameters, response to interventions such as vasopressor titration</td></tr>
+<tr><td>Communication</td><td>Goals of care, code status, advance directives; family meetings with who attended, what was said and what was decided</td></tr>
+<tr><td>Handover and transfer</td><td>Structured handover, medication reconciliation, discharge summary with follow-up plan</td></tr>
+<tr><td>Complications and events</td><td>Factual, non-judgemental account, immediate actions, outcome, incident report</td></tr>
+</table></div>
+</section>
+
+<section id="practice">
+<h2><span class="num">4</span> Best practice with examples</h2>
+<div class="grid g2">
+<div class="card green"><h4>Record in real time</h4><p>Avoid charting from memory at the end of the shift. Use structured templates so detail is not lost.</p></div>
+<div class="card green"><h4>Use measurable language</h4><p>Weak: "patient seems better". Better: "BP improved from 85/50 to 110/70 mmHg after 500 mL crystalloid."</p></div>
+<div class="card green"><h4>Record the reasoning</h4><p>"Started norepinephrine for persistent hypotension (MAP below 65 mmHg) after 30 mL/kg fluid."</p></div>
+<div class="card green"><h4>Document procedures fully</h4><p>Consent, indication, operator, sterile technique, complications, post-procedure check. Example: "Right IJ central line under ultrasound with full barrier precautions; no complication; chest X-ray confirmed tip position."</p></div>
+</div>
+<ul>
+<li><b>Severity scores:</b> calculate and record daily with the raw values visible, so trends can justify escalation or de-escalation.</li>
+<li><b>Medication records:</b> indication, dose, route, frequency, start and stop times; document every change with a reason.</li>
+<li><b>Review before signing:</b> check completeness and consistency with nursing charts and medication records.</li>
+</ul>
+</section>
+
+<section id="handover">
+<h2><span class="num">5</span> Progress notes and handover formats</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Format</th><th>Parts</th><th>Use</th></tr>
+<tr><td>SOAP</td><td>Subjective, Objective, Assessment, Plan</td><td>Daily progress note</td></tr>
+<tr><td>ISBAR</td><td>Introduction, Situation, Background, Assessment, Recommendation</td><td>Handover and escalation calls. A 2024 systematic review reported better interprofessional communication and quality of information transfer when it was used.<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td>FAST HUGS BID</td><td>Feeding, Analgesia, Sedation, Thromboprophylaxis, Head-up, Ulcer prophylaxis, Glucose control, Spontaneous breathing trial, Bowel care, Indwelling catheter removal, De-escalation of antibiotics</td><td>Daily ICU checklist on rounds; it is a prompt for care, not a handover format</td></tr>
+</table></div>
+</section>
+
+<section id="legal">
+<h2><span class="num">6</span> Key legal points</h2>
+<div class="steps">
+  <div class="s"><b>Every entry dated, timed and signed</b>The first entry in a record should include a printed name, role and registration number.</div>
+  <div class="s"><b>Patient identifiers on every page</b>Misfiled pages attribute data to the wrong patient.</div>
+  <div class="s"><b>No blank spaces</b>Strike through unused space so nothing can be added later.</div>
+  <div class="s"><b>Corrections</b>Single line through the error, with date, time and signature. Never erase, overwrite or use correction fluid. In electronic systems, amend with an audit trail.</div>
+  <div class="s"><b>Consent</b>Procedure-specific, with risks discussed, signed and dated. Document verbal consent where written is not possible and who witnessed.</div>
+  <div class="s"><b>End-of-life decisions</b>Record the rationale, who took part in the discussion and the plan for comfort care.</div>
+</div>
+</section>
+
+<section id="india">
+<h2><span class="num">7</span> Challenges in Indian ICUs</h2>
+<div class="grid g2">
+<div class="card red"><h4>Systems</h4><ul><li>Paper charts remain common, especially in smaller and government hospitals</li><li>Hybrid paper and electronic systems cause duplication</li><li>One physical file limits simultaneous access; files travel to billing or records</li></ul></div>
+<div class="card orange"><h4>Data and workload</h4><ul><li>Manual transcription of vitals, ventilator settings and infusion rates</li><li>Emergency drugs given but not charted</li><li>High nurse-to-patient ratios and limited training in medicolegal documentation</li></ul></div>
+<div class="card blue"><h4>Language and culture</h4><ul><li>Documentation in English while families speak regional languages</li><li>Family-centred decision-making with multiple relatives; discussions often unrecorded</li><li>Spiritual care rarely recorded</li></ul></div>
+<div class="card purple"><h4>Regulatory and legal</h4><ul><li>Accreditation (for example NABH) expects complete, timed and authenticated records, consent, severity scores and medication reconciliation</li><li>Consumer forums review records when complaints arise</li><li>End-of-life care documentation is often avoided because the legal position is unclear</li></ul></div>
+</div>
+<p>Common accreditation findings: missing daily severity scores, incomplete consent for bedside procedures, no family meeting logs, and no medication reconciliation at admission and discharge. Check the current standard of your accrediting body.</p>
+</section>
+
+<section id="pitfalls">
+<h2><span class="num">8</span> Pitfalls and how to avoid them</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Pitfall</th><th>Consequence</th><th>Fix</th></tr>
+<tr><td>Illegible handwriting</td><td>Misread doses and orders</td><td>Print key items; use electronic orders</td></tr>
+<tr><td>No time or signature</td><td>Cannot show who did what and when</td><td>Sign and time every entry</td></tr>
+<tr><td>Retrospective charting from memory</td><td>Inaccurate or incomplete record</td><td>Chart at the bedside</td></tr>
+<tr><td>Copy-paste of templates</td><td>Stale data drives decisions</td><td>Update each entry; review before signing</td></tr>
+<tr><td>Blank spaces</td><td>Risk of later insertion</td><td>Strike through unused space</td></tr>
+<tr><td>Local abbreviations</td><td>Confusion and error</td><td>Approved abbreviation list</td></tr>
+<tr><td>Misfiled sheets</td><td>Data attributed to the wrong patient</td><td>Identifiers on every page</td></tr>
+<tr><td>Missing admission, progress or procedure notes</td><td>Gaps in reasoning and consent</td><td>Mandatory template fields</td></tr>
+<tr><td>Missing incident reports</td><td>No learning, legal exposure</td><td>Report events factually and on time</td></tr>
+<tr><td>Electronic alert fatigue and auto-population errors</td><td>Missed critical alerts; wrong values</td><td>Tune alerts; check imported values</td></tr>
+</table></div>
+<div class="grid g2">
+<div class="card green"><h4>Do</h4><ul><li>Record in real time with structured templates</li><li>Sign, date and time every entry</li><li>Document consent and family meetings</li><li>Calculate daily severity scores</li><li>Use standard abbreviations</li><li>Correct with a single line and signature</li></ul></div>
+<div class="card red"><h4>Do not</h4><ul><li>Chart from memory at the end of the shift</li><li>Leave entries unsigned or undated</li><li>Erase, overwrite or use correction fluid</li><li>Rely on verbal communication alone for family discussions</li><li>Invent local shorthand</li><li>Skip medication reconciliation</li></ul></div>
+</div>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>FAST HUGS BID.</b> The note lists it as a handover format. It is a daily ICU care checklist, used on rounds to prompt feeding, analgesia, sedation and the other items; ISBAR is the handover format.</div>
+<div class="call warn"><b>Statistics removed.</b> The figures "30 to 50% of nursing time is documentation", "40 to 60% of emergency medications never charted" and the 1:4 to 1:6 nurse ratios were not backed by a source here and are not quoted. The note's statements about the specific content of NABH 5th-edition requirements and court judgments are described generally; check the current standard text.</div>
+<div class="call warn"><b>Mnemonic.</b> The note's ACCURATE acronym is not used; the principles are listed in plain words.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Document as you go, not as you remember.</li>
+<li>Record the reason for a decision, not only the action.</li>
+<li>Write for the night team, the auditor and the court.</li>
+<li>Daily severity scores guide decisions, not only research.</li>
+<li>Defensive over-documentation is not quality documentation; clarity matters more than volume.</li>
+<li>Undocumented end-of-life discussions leave both family and clinician exposed.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">A PubMed systematic review on ISBAR handover and the user's source note; retrieved 2026-12-08. Local hospital policy and regulator requirements apply. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.4103/ijnmr.ijnmr_24_23" target="_blank" rel="noopener noreferrer">Lazzari C. Implementing verbal and electronic handover using the ISBAR framework: a systematic review, Iran J Nurs Midwifery Res 2024</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Three roles of the ICU record?</summary><div class="a">Clinical tool, communication medium and legal document.</div></details>
+<details class="fc"><summary>What does SOAP stand for?</summary><div class="a">Subjective, Objective, Assessment, Plan.</div></details>
+<details class="fc"><summary>What does ISBAR stand for?</summary><div class="a">Introduction, Situation, Background, Assessment, Recommendation.</div></details>
+<details class="fc"><summary>What is FAST HUGS BID?</summary><div class="a">A daily ICU care checklist, not a handover format.</div></details>
+<details class="fc"><summary>How is an error corrected on paper?</summary><div class="a">Single line through it, with date, time and signature; never erase.</div></details>
+<details class="fc"><summary>What must be on every page?</summary><div class="a">Patient name, ID number and date of birth.</div></details>
+<details class="fc"><summary>What must every entry carry?</summary><div class="a">Date, time and signature.</div></details>
+<details class="fc"><summary>What to do with blank spaces?</summary><div class="a">Strike through so nothing can be added later.</div></details>
+<details class="fc"><summary>Why avoid retrospective charting?</summary><div class="a">Inaccurate, incomplete or fabricated data.</div></details>
+<details class="fc"><summary>Example of objective language?</summary><div class="a">"BP improved from 85/50 to 110/70 mmHg after 500 mL crystalloid", not "seems better".</div></details>
+<details class="fc"><summary>What should a procedure note contain?</summary><div class="a">Consent, indication, technique, complications, post-procedure check.</div></details>
+<details class="fc"><summary>What should a family meeting note contain?</summary><div class="a">Participants, key points, decisions and goals of care.</div></details>
+<details class="fc"><summary>Why is copy-paste risky?</summary><div class="a">Outdated information persists and drives decisions.</div></details>
+<details class="fc"><summary>Which severity scores are commonly recorded daily?</summary><div class="a">SOFA, APACHE II and GCS.</div></details>
+<details class="fc"><summary>Medication entry must include?</summary><div class="a">Indication, dose, route, frequency, start and stop times.</div></details>
+<details class="fc"><summary>Common accreditation non-conformities?</summary><div class="a">Missing severity scores, incomplete consent, no family meeting logs, no medication reconciliation.</div></details>
+<details class="fc"><summary>How should an incident be written up?</summary><div class="a">Factually and non-judgementally, with actions taken and outcome, and reported per policy.</div></details>
+<details class="fc"><summary>What is defensive documentation?</summary><div class="a">Over-documenting for fear of liability; it does not equal quality documentation.</div></details>
+<details class="fc"><summary>Who should read the ICU record, per the "write for your audience" rule?</summary><div class="a">The night team, auditors and, if needed, lawyers.</div></details>
+<details class="fc"><summary>What should the first entry in a record include?</summary><div class="a">Printed name, role and registration number.</div></details>
+<details class="fc"><summary>Why is a documented family meeting important?</summary><div class="a">Verbal communication alone cannot be shown later; the note records participants, discussion and decisions.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: PubMed review on ISBAR handover, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

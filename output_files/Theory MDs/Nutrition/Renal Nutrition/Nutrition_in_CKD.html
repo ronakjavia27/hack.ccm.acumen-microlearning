@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrition in Chronic Kidney Disease</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🥗 Nutrition in Chronic Kidney Disease</h1>
+  <p>Energy, protein, sodium, potassium, phosphorus, fluid, vitamins, protein-energy wasting and special groups</p>
+  <div class="chips"><span>Protein</span><span>Sodium</span><span>Potassium</span><span>Phosphorus</span><span>Vitamins</span><span>Dialysis</span><span>Wasting</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Goals</a><a href="#energy">2 Energy</a><a href="#protein">3 Protein</a><a href="#minerals">4 Sodium, K, P</a><a href="#fluid">5 Fluid</a><a href="#vitamins">6 Micronutrients</a><a href="#special">7 Special groups</a><a href="#table">8 Quick table</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Definition and goals</h2>
+<div class="call pearl"><b>In 30 seconds:</b> CKD is abnormal kidney structure or function for more than 3 months. Nutrition aims to slow progression, prevent <b>protein-energy wasting</b>, control potassium, phosphate, acidosis and fluid, and lower cardiovascular risk. Key numbers: <b>protein about 0.55 to 0.8 g/kg/day in non-dialysis CKD stages 3 to 5 (not restricted in children)</b>, <b>1.0 to 1.2 g/kg/day on dialysis</b>, <b>sodium below 2 g/day</b>, phosphorus from additives avoided, vitamin A not supplemented, water-soluble vitamins supplemented on dialysis. Favour plant foods, and individualise for the frail and the elderly.</div>
+<p>The KDOQI 2020 nutrition guideline covers six areas: nutritional assessment, medical nutrition therapy, protein and energy intake, supplementation, micronutrients and electrolytes.<sup class="cite"><a href="#ref-1">[1]</a></sup> Numbers differ between KDOQI, KDIGO and national guidance, so use them as ranges and set targets with a renal dietitian.</p>
+</section>
+
+<section id="energy">
+<h2><span class="num">2</span> Energy</h2>
+<ul>
+<li>KDOQI 2020 suggests about 25 to 35 kcal/kg/day for stable non-dialysis CKD and dialysis patients, adjusted for age, sex, activity and body composition. Older sources use 30 to 35 kcal/kg/day.</li>
+<li>Peritoneal dialysis: count the glucose absorbed from the dialysate in the energy total.</li>
+<li>Diabetic CKD: individualise and avoid excess calories.</li>
+<li>Inadequate energy makes the body break down muscle protein and worsens wasting.</li>
+<li>Typical mix: carbohydrate about 55 to 60%, fat 30 to 35%, protein according to stage.</li>
+</ul>
+</section>
+
+<section id="protein">
+<h2><span class="num">3</span> Protein</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Group</th><th>Protein intake</th><th>Comment</th></tr>
+<tr><td>CKD stages 1 to 2</td><td>About 0.8 to 1.0 g/kg/day</td><td>Usual intake; avoid very high protein (above about 1.3 g/kg/day) where progression risk is high</td></tr>
+<tr><td>CKD stages 3 to 5, not on dialysis, no diabetes</td><td>KDOQI 2020: 0.55 to 0.6 g/kg/day for metabolically stable adults. KDIGO 2012: 0.8 g/kg/day when GFR is below 30</td><td>Supervised by a dietitian; protein quality matters</td></tr>
+<tr><td>Diabetic CKD</td><td>0.6 to 0.8 g/kg/day (KDOQI 2020)</td><td>Watch glycaemia and wasting</td></tr>
+<tr><td>Very low protein (selected patients)</td><td>0.3 to 0.4 g/kg/day with ketoacid or amino-acid supplements</td><td>Metabolically stable, supervised</td></tr>
+<tr><td>Haemodialysis and peritoneal dialysis</td><td>1.0 to 1.2 g/kg/day (KDOQI 2020)</td><td>Dialysis losses raise needs</td></tr>
+<tr><td>Children</td><td>Do not restrict; age-specific recommended intake</td><td>Risk of growth failure</td></tr>
+<tr><td>Older or frail</td><td>May need about 1.0 to 1.2 g/kg/day</td><td>Prevents sarcopenia; avoid overly strict diets</td></tr>
+</table></div>
+<p><b>Quality:</b> at least half of the protein should be high biological value (egg, milk, meat, fish, soy). KDIGO suggests that people with CKD eat more plant-based than animal-based foods, which lowers acid and phosphate load and improves cardiovascular and metabolic risk; check potassium in advanced CKD.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+</section>
+
+<section id="minerals">
+<h2><span class="num">4</span> Sodium, potassium and phosphorus</h2>
+<div class="grid g2">
+  <div class="card blue"><h4>Sodium</h4><ul><li>Limit to below 2 g sodium (about 5 g salt, 90 mmol) per day per KDIGO; KDOQI 2020 advises less than 2.3 g (100 mmol) per day.<sup class="cite"><a href="#ref-2">[2]</a></sup></li><li>Benefits: lower blood pressure and albuminuria, less fluid retention, lower cardiovascular risk.</li><li>Avoid ultra-processed foods (hidden sodium) and potassium-based salt substitutes in advanced CKD.</li></ul></div>
+  <div class="card orange"><h4>Potassium</h4><ul><li>CKD 1 to 3 with normal potassium: encourage fruit and vegetables.</li><li>CKD 4 to 5 or hyperkalaemia: restrict high-potassium foods according to blood levels.</li><li>Dialysis: usually about 2 to 3 g/day, adjusted to pre-dialysis potassium.</li><li>Limit bananas, oranges, dried fruit, potatoes, tomatoes, spinach, coconut water, salt substitutes (KCl). Leaching vegetables (peel, chop, soak, boil in a large volume and discard the water) lowers potassium.</li></ul></div>
+  <div class="card purple"><h4>Phosphorus</h4><ul><li>About 800 to 1,000 mg/day in CKD 3 to 5 and dialysis, plus binders as needed.</li><li>Absorption: plant phosphorus (30 to 50%) is lower than animal phosphorus, and inorganic additive phosphate in processed food is almost completely absorbed. Avoid additives.</li><li>Limit dairy, organ meats, egg yolk, nuts, seeds, colas and processed meats.</li><li>Binders: calcium-based, or non-calcium (sevelamer, lanthanum); avoid aluminium-containing binders.</li></ul></div>
+</div>
+</section>
+
+<section id="fluid">
+<h2><span class="num">5</span> Fluid</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Situation</th><th>Advice</th></tr>
+<tr><td>CKD 1 to 3 without oedema</td><td>Normal intake</td></tr>
+<tr><td>CKD 4 to 5 with oliguria or oedema</td><td>About urine output plus 500 to 750 mL per day</td></tr>
+<tr><td>Haemodialysis</td><td>Limit inter-dialytic weight gain (commonly under 2 to 3 kg, or under about 4% of dry weight)</td></tr>
+<tr><td>Peritoneal dialysis</td><td>More liberal because removal is continuous; individualise</td></tr>
+</table></div>
+<p>Signs of overload: oedema, hypertension, breathlessness, raised JVP, crackles.</p>
+</section>
+
+<section id="vitamins">
+<h2><span class="num">6</span> Vitamins and trace elements</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Nutrient</th><th>Status in CKD</th><th>Advice</th></tr>
+<tr><td>B-complex vitamins, folate</td><td>Lost in dialysis; poor intake</td><td>Renal multivitamin on dialysis; supplement B12 and folate if low</td></tr>
+<tr><td>Vitamin C</td><td>Risk of deficiency</td><td>About 60 to 100 mg/day; avoid above 200 mg/day (oxalate accumulation)</td></tr>
+<tr><td>Vitamin A</td><td>Accumulates</td><td>Do not supplement routinely (toxicity)</td></tr>
+<tr><td>Vitamin D</td><td>Deficiency very common</td><td>Correct low 25(OH)D with cholecalciferol or ergocalciferol</td></tr>
+<tr><td>Vitamin E, K</td><td>No routine need</td><td>No routine supplementation</td></tr>
+<tr><td>Iron</td><td>Deficiency common (anaemia of CKD)</td><td>Oral or IV per anaemia guidance</td></tr>
+<tr><td>Zinc</td><td>May be low</td><td>Supplement if deficient (taste change, poor wound healing)</td></tr>
+<tr><td>Selenium, copper, chromium</td><td>Variable or adequate</td><td>No routine supplementation; avoid excess</td></tr>
+</table></div>
+</section>
+
+<section id="special">
+<h2><span class="num">7</span> Special situations</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Protein-energy wasting (PEW)</h4><ul><li>Defined by abnormalities in at least 3 of 4 domains: biochemical (for example low albumin), low body mass, reduced muscle mass, and low protein or energy intake.</li><li>Management: raise energy (oral supplements), raise protein within stage-appropriate limits, treat inflammation, acidosis and depression, consider anabolic agents in selected cases.</li></ul></div>
+  <div class="card blue"><h4>Diabetic CKD</h4><ul><li>Carbohydrate about 45 to 60% of energy with low glycaemic index and high fibre.</li><li>Avoid refined sugars and sugar-sweetened drinks.</li><li>Protein about 0.6 to 0.8 g/kg/day; sodium below 2 g/day.</li></ul></div>
+</div>
+<div class="call info"><b>Worked example (CKD stage 4, 60 kg, not on dialysis):</b> energy 25 to 35 kcal/kg = 1,500 to 2,100 kcal/day; protein 0.8 g/kg = 48 g/day (or 0.55 to 0.6 g/kg = 33 to 36 g/day if on a KDOQI-style low-protein diet with close supervision); sodium below 2 g; phosphorus 800 to 1,000 mg; fluid urine output plus 500 mL (urine 800 mL gives about 1,300 mL); restrict potassium only if the level is above about 5.0 mmol/L.</div>
+</section>
+
+<section id="table">
+<h2><span class="num">8</span> Quick reference by stage</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Item</th><th>CKD 1 to 2</th><th>CKD 3 to 5, no dialysis</th><th>Haemodialysis</th><th>Peritoneal dialysis</th></tr>
+<tr><td>Energy</td><td>25 to 35 kcal/kg</td><td>25 to 35 kcal/kg</td><td>25 to 35 kcal/kg</td><td>25 to 35 kcal/kg (include dialysate glucose)</td></tr>
+<tr><td>Protein</td><td>0.8 to 1.0 g/kg</td><td>0.55 to 0.8 g/kg</td><td>1.0 to 1.2 g/kg</td><td>1.0 to 1.2 g/kg</td></tr>
+<tr><td>Sodium</td><td>Below 2 g</td><td>Below 2 g</td><td>Below 2 g</td><td>Below 2 g</td></tr>
+<tr><td>Potassium</td><td>Normal diet</td><td>Restrict if high</td><td>About 2 to 3 g, individualise</td><td>Often more liberal</td></tr>
+<tr><td>Phosphorus</td><td>800 to 1,000 mg</td><td>800 to 1,000 mg</td><td>800 to 1,000 mg plus binders</td><td>800 to 1,000 mg plus binders</td></tr>
+<tr><td>Vitamins</td><td>Normal</td><td>Vitamin D if low</td><td>Renal multivitamin</td><td>Renal multivitamin</td></tr>
+</table></div>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Protein for non-dialysis CKD.</b> The note gives 0.6 to 0.8 g/kg/day and attributes 0.8 g/kg to KDIGO 2024. KDOQI 2020 recommends 0.55 to 0.6 g/kg/day for metabolically stable adults without diabetes and 0.6 to 0.8 for diabetic CKD; the 0.8 g/kg/day for GFR below 30 is the KDIGO 2012 figure. The 2024 KDIGO wording should be read in the guideline itself.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="call warn"><b>Peritoneal dialysis protein.</b> The note gives 1.2 to 1.3 g/kg/day. KDOQI 2020 recommends 1.0 to 1.2 g/kg/day for both haemodialysis and peritoneal dialysis.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="call warn"><b>Energy and diet plan.</b> The note's 35 kcal/kg for under-60s and its sample foods (for example protein grams for dal, egg white and milk) could not be matched to a source. The page uses the KDOQI range of 25 to 35 kcal/kg and shows only the arithmetic.</div>
+<div class="call warn"><b>Mnemonics and PEW list.</b> The note's "CKD DIET" and vitamin acronyms are not carried over (plain memory aids are used). The PEW list is simplified to the four domains used in the consensus definition.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Non-dialysis CKD protein: about 0.8 g/kg or lower with supervision; on dialysis raise to 1.0 to 1.2 g/kg.</li>
+<li>Children are not protein-restricted.</li>
+<li>Sodium below 2 g/day helps blood pressure and albuminuria.</li>
+<li>Additive phosphate is the worst source: avoid processed food.</li>
+<li>Potassium is restricted by lab value, not by stage alone.</li>
+<li>No vitamin A; supplement water-soluble vitamins on dialysis.</li>
+<li>Plant-based diets help, with potassium checked in advanced CKD.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">KDOQI 2020 nutrition guideline, KDIGO CKD guidance and the user's source note; retrieved 2026-12-08. Targets differ between guidelines. Confirm with local protocol and a renal dietitian.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1053/j.ajkd.2020.05.006" target="_blank" rel="noopener noreferrer">KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update, Am J Kidney Dis 2020</a></li>
+<li id="ref-2"><a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf" target="_blank" rel="noopener noreferrer">KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Definition of CKD?</summary><div class="a">Abnormal kidney structure or function lasting more than 3 months.</div></details>
+<details class="fc"><summary>Main goals of nutrition in CKD?</summary><div class="a">Slow progression, prevent protein-energy wasting, control metabolic complications and lower cardiovascular risk.</div></details>
+<details class="fc"><summary>KDOQI 2020 energy range?</summary><div class="a">About 25 to 35 kcal/kg/day.</div></details>
+<details class="fc"><summary>KDOQI 2020 protein, non-diabetic non-dialysis CKD?</summary><div class="a">0.55 to 0.6 g/kg/day for metabolically stable adults.</div></details>
+<details class="fc"><summary>KDOQI 2020 protein, diabetic CKD?</summary><div class="a">0.6 to 0.8 g/kg/day.</div></details>
+<details class="fc"><summary>KDIGO 2012 protein when GFR is below 30?</summary><div class="a">0.8 g/kg/day.</div></details>
+<details class="fc"><summary>Protein on haemodialysis or peritoneal dialysis (KDOQI)?</summary><div class="a">1.0 to 1.2 g/kg/day.</div></details>
+<details class="fc"><summary>Protein in children with CKD?</summary><div class="a">Do not restrict; use age-specific intake.</div></details>
+<details class="fc"><summary>Protein goal in frail elderly CKD?</summary><div class="a">About 1.0 to 1.2 g/kg/day to prevent sarcopenia.</div></details>
+<details class="fc"><summary>Share of protein that should be high biological value?</summary><div class="a">At least half.</div></details>
+<details class="fc"><summary>Why favour plant protein in CKD?</summary><div class="a">Lower acid and phosphate load, more fibre and better cardiovascular risk; watch potassium in advanced CKD.</div></details>
+<details class="fc"><summary>Sodium target in CKD?</summary><div class="a">Below 2 g/day (about 5 g salt); KDOQI 2020 allows up to 2.3 g.</div></details>
+<details class="fc"><summary>When to restrict potassium?</summary><div class="a">With hyperkalaemia or advanced CKD, guided by blood levels.</div></details>
+<details class="fc"><summary>How to reduce potassium in vegetables?</summary><div class="a">Peel, chop, soak, boil in a large volume of water and discard the water.</div></details>
+<details class="fc"><summary>Phosphorus intake target?</summary><div class="a">About 800 to 1,000 mg/day.</div></details>
+<details class="fc"><summary>Which phosphorus source is absorbed most?</summary><div class="a">Inorganic additive phosphate in processed food (almost completely absorbed).</div></details>
+<details class="fc"><summary>Plant phosphorus absorption?</summary><div class="a">About 30 to 50%.</div></details>
+<details class="fc"><summary>Binders to avoid?</summary><div class="a">Aluminium-containing binders.</div></details>
+<details class="fc"><summary>Fluid advice for oliguric CKD 4 to 5?</summary><div class="a">About urine output plus 500 to 750 mL per day.</div></details>
+<details class="fc"><summary>Inter-dialytic weight gain goal?</summary><div class="a">Commonly under 2 to 3 kg or about 4% of dry weight.</div></details>
+<details class="fc"><summary>Vitamin A in CKD?</summary><div class="a">Accumulates; do not supplement routinely.</div></details>
+<details class="fc"><summary>Vitamin C limit in CKD?</summary><div class="a">About 60 to 100 mg/day; avoid above 200 mg/day (oxalate).</div></details>
+<details class="fc"><summary>Vitamins to supplement on dialysis?</summary><div class="a">Water-soluble B-complex and vitamin C (renal multivitamin).</div></details>
+<details class="fc"><summary>Vitamin D in CKD?</summary><div class="a">Deficiency is common; correct low 25(OH)D with cholecalciferol or ergocalciferol.</div></details>
+<details class="fc"><summary>Diagnostic domains of protein-energy wasting?</summary><div class="a">Biochemical, low body mass, reduced muscle mass and low protein or energy intake; abnormalities in at least 3 of 4.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: KDOQI 2020, KDIGO CKD guidance, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

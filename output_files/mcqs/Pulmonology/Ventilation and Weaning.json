@@ -1,0 +1,300 @@
+{
+  "system": "Pulmonology",
+  "subtopic": "Ventilation and Weaning",
+  "questions": [
+    {
+      "id": "fdaf0505-17df-413d-83ea-04bf7e36333b",
+      "stem": "A 58-year-old man with acute hypoxaemic respiratory failure is switched to NAVA for persistent patient-ventilator asynchrony. Which variable determines the pressure delivered at each moment in this mode?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Airway occlusion pressure at 100 ms"
+        },
+        {
+          "key": "B",
+          "text": "End-tidal CO2 and tidal volume"
+        },
+        {
+          "key": "C",
+          "text": "Electrical activity of the diaphragm"
+        },
+        {
+          "key": "D",
+          "text": "Respiratory rate and minute volume"
+        }
+      ],
+      "answer": "C",
+      "explanation": "NAVA delivers pressure in proportion to the electrical activity of the diaphragm (EAdi): airway pressure = NAVA level × EAdi + PEEP, so the patient's own neural drive sets timing and depth. Airway occlusion pressure at 100 ms is P0.1, a separate bedside measure of respiratory drive, and end-tidal CO2 with tidal volume are the signals used by SmartCare/PS, not NAVA.",
+      "difficulty": "easy",
+      "tags": [
+        "NAVA",
+        "EAdi",
+        "mechanical ventilation"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:08:47",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilation and Weaning/NAVA_P01_SmartCare_Advanced_Ventilation.md",
+        "title": "Neural-Assisted Ventilation and Automated Weaning"
+      }
+    },
+    {
+      "id": "75c64033-8245-4143-b1c9-9d2567587b29",
+      "stem": "A patient on NAVA has a peak EAdi of 20 µV with marked distress, accessory muscle use and large respiratory effort. What is the most appropriate adjustment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise the NAVA level"
+        },
+        {
+          "key": "B",
+          "text": "Deepen sedation and observe"
+        },
+        {
+          "key": "C",
+          "text": "Keep the level unchanged"
+        },
+        {
+          "key": "D",
+          "text": "Lower the NAVA level"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A peak EAdi above about 15 µV with distress or large effort indicates under-assist, so the NAVA level should be raised to give more ventilator work for the same neural signal. Lowering the level would leave even more work to the patient; a very low EAdi (below about 5 µV) with large tidal volumes would instead indicate over-assist.",
+      "difficulty": "medium",
+      "tags": [
+        "NAVA",
+        "titration",
+        "EAdi"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:08:47",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilation and Weaning/NAVA_P01_SmartCare_Advanced_Ventilation.md",
+        "title": "Neural-Assisted Ventilation and Automated Weaning"
+      }
+    },
+    {
+      "id": "d8544131-1d1e-4eda-b6d2-d1b1f5e7a258",
+      "stem": "A patient with a high cervical spinal cord injury and no phrenic nerve function is considered for NAVA. Why is this mode unsuitable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acute hypoxaemic respiratory failure"
+        },
+        {
+          "key": "B",
+          "text": "COPD with severe asynchrony"
+        },
+        {
+          "key": "C",
+          "text": "Post-extubation non-invasive support"
+        },
+        {
+          "key": "D",
+          "text": "Phrenic nerve injury with no EAdi"
+        }
+      ],
+      "answer": "D",
+      "explanation": "NAVA needs intact neural drive and a working phrenic pathway; with phrenic nerve injury or diaphragm paralysis there is no usable EAdi signal, so no assist is delivered. COPD with asynchrony, acute hypoxaemic respiratory failure and post-extubation non-invasive NAVA are among the indications often discussed.",
+      "difficulty": "medium",
+      "tags": [
+        "NAVA",
+        "contraindications",
+        "phrenic nerve"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:08:47",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilation and Weaning/NAVA_P01_SmartCare_Advanced_Ventilation.md",
+        "title": "Neural-Assisted Ventilation and Automated Weaning"
+      }
+    },
+    {
+      "id": "abca617b-b359-487a-b028-6a16f621331a",
+      "stem": "Which statement best defines the timing of the P0.1 measurement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "100 ms after an occluded effort begins"
+        },
+        {
+          "key": "B",
+          "text": "At end-expiration during pressure support"
+        },
+        {
+          "key": "C",
+          "text": "At the peak of a spontaneous breath"
+        },
+        {
+          "key": "D",
+          "text": "200 ms after an occluded effort begins"
+        }
+      ],
+      "answer": "A",
+      "explanation": "P0.1 is the negative airway pressure generated 100 ms after the start of an inspiratory effort against a briefly occluded airway. The occlusion occurs so early that the patient cannot react to it and flow has not yet changed lung volume, so the value reflects the output of the respiratory centres.",
+      "difficulty": "easy",
+      "tags": [
+        "P0.1",
+        "respiratory drive"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:08:47",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilation and Weaning/NAVA_P01_SmartCare_Advanced_Ventilation.md",
+        "title": "Neural-Assisted Ventilation and Automated Weaning"
+      }
+    },
+    {
+      "id": "aca3e8f8-fbf2-41aa-bfe5-ba273ccc4a1e",
+      "stem": "A spontaneously breathing patient on pressure support has a P0.1 of 5.5 cmH2O together with tachypnoea and distress. How should this be interpreted?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consistent with muscle weakness"
+        },
+        {
+          "key": "B",
+          "text": "High drive, likely under-assist"
+        },
+        {
+          "key": "C",
+          "text": "Normal drive, no action needed"
+        },
+        {
+          "key": "D",
+          "text": "Low drive, likely over-assist"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A P0.1 above 3.5 cmH2O suggests high inspiratory effort (sensitivity 92%, specificity 89% in one study), consistent with strong drive from load, pain, anxiety, acidosis or too little assist. A value of 1.0 cmH2O or less would instead suggest low effort, and muscle weakness or hyperinflation can make the pressure fall smaller than the true drive.",
+      "difficulty": "medium",
+      "tags": [
+        "P0.1",
+        "respiratory drive",
+        "weaning"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:08:47",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilation and Weaning/NAVA_P01_SmartCare_Advanced_Ventilation.md",
+        "title": "Neural-Assisted Ventilation and Automated Weaning"
+      }
+    },
+    {
+      "id": "542df569-358a-438c-b851-b5d450e88ff2",
+      "stem": "What is the reference P0.1 value in healthy subjects at rest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 6.0 to 9.0 cmH2O"
+        },
+        {
+          "key": "B",
+          "text": "About 0.5 to 1.5 cmH2O"
+        },
+        {
+          "key": "C",
+          "text": "About 2.5 to 5.0 cmH2O"
+        },
+        {
+          "key": "D",
+          "text": "About 3.5 to 6.0 cmH2O"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Healthy subjects at rest have a P0.1 of about 0.5 to 1.5 cmH2O, whereas stable non-intubated COPD patients run higher at about 2.5 to 5.0 cmH2O because of higher baseline drive. During assisted ventilation, values above 3.5 cmH2O flag high inspiratory effort.",
+      "difficulty": "easy",
+      "tags": [
+        "P0.1",
+        "reference values"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:08:47",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilation and Weaning/NAVA_P01_SmartCare_Advanced_Ventilation.md",
+        "title": "Neural-Assisted Ventilation and Automated Weaning"
+      }
+    },
+    {
+      "id": "b28af82c-c2ba-48d4-bcf3-d4f9cf46900c",
+      "stem": "Which three signals does SmartCare/PS read to classify the patient's ventilatory state and adjust pressure support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Respiratory rate, tidal volume, end-tidal CO2"
+        },
+        {
+          "key": "B",
+          "text": "Compliance, resistance and auto-PEEP"
+        },
+        {
+          "key": "C",
+          "text": "Peak pressure, PEEP and oxygen saturation"
+        },
+        {
+          "key": "D",
+          "text": "Diaphragm EAdi, P0.1 and tidal volume"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Every few minutes SmartCare/PS reads respiratory rate, tidal volume and end-tidal CO2 and moves pressure support up or down to keep the patient inside a zone of respiratory comfort. EAdi is the NAVA signal and P0.1 is a separate bedside measure of drive, not inputs to SmartCare.",
+      "difficulty": "easy",
+      "tags": [
+        "SmartCare",
+        "automated weaning"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:08:47",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilation and Weaning/NAVA_P01_SmartCare_Advanced_Ventilation.md",
+        "title": "Neural-Assisted Ventilation and Automated Weaning"
+      }
+    },
+    {
+      "id": "1b87661b-6f02-43ac-8a5b-5c9b692b2a83",
+      "stem": "In the Cochrane review of automated versus non-automated weaning, in which population was weaning duration NOT shortened?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Patients with COPD"
+        },
+        {
+          "key": "B",
+          "text": "Mixed ICU populations"
+        },
+        {
+          "key": "C",
+          "text": "Surgical ICU populations"
+        },
+        {
+          "key": "D",
+          "text": "Medical ICU populations"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Weaning time fell in mixed or medical ICU populations (42%, 95% CI 10% to 63%) and with SmartCare/PS (28%, 95% CI 7% to 49%), but not in surgical populations or with other systems. There was no strong evidence of an effect on mortality, reintubation or self-extubation.",
+      "difficulty": "hard",
+      "tags": [
+        "SmartCare",
+        "weaning",
+        "evidence"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:08:47",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilation and Weaning/NAVA_P01_SmartCare_Advanced_Ventilation.md",
+        "title": "Neural-Assisted Ventilation and Automated Weaning"
+      }
+    }
+  ],
+  "updated_at": "2026-12-09T14:08:47"
+}

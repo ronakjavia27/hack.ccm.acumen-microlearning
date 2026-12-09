@@ -1,0 +1,307 @@
+{
+  "system": "Pulmonology",
+  "subtopic": "Ventilatory Modes",
+  "questions": [
+    {
+      "id": "787c3704-18e9-4815-ac30-e1d1c7dba166",
+      "stem": "A 58-year-old man with ARDS is switched from pressure support to NAVA. Which signal initiates each breath in this mode?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A fixed time interval"
+        },
+        {
+          "key": "B",
+          "text": "A change in oesophageal pressure"
+        },
+        {
+          "key": "C",
+          "text": "A rise in the EAdi signal"
+        },
+        {
+          "key": "D",
+          "text": "A fall in airway pressure"
+        },
+        {
+          "key": "E",
+          "text": "A set drop in inspiratory flow"
+        }
+      ],
+      "answer": "C",
+      "explanation": "NAVA triggers on a rise in the electrical activity of the diaphragm (EAdi) recorded by the oesophageal electrode catheter, so the breath starts before any airflow or pressure change. Pressure or flow triggering, as used in pressure support, is detected only after the diaphragm has already begun to contract, which is the trigger delay NAVA is designed to avoid.",
+      "difficulty": "easy",
+      "tags": [
+        "NAVA",
+        "EAdi",
+        "trigger"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:07:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilatory Modes/NAVA_Neural_Triggering_EAdi.md",
+        "title": "Neurally Adjusted Ventilatory Assist Overview"
+      }
+    },
+    {
+      "id": "d344a019-bdfc-42f2-a51a-96a0c67a6835",
+      "stem": "In NAVA, how is the airway pressure delivered during inspiration determined?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A fixed pressure set by the clinician"
+        },
+        {
+          "key": "B",
+          "text": "Peak EAdi multiplied by tidal volume"
+        },
+        {
+          "key": "C",
+          "text": "NAVA level multiplied by EAdi"
+        },
+        {
+          "key": "D",
+          "text": "EAdi added to the set NAVA level"
+        },
+        {
+          "key": "E",
+          "text": "NAVA level divided by the EAdi"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Pressure above PEEP equals the NAVA level (cm H₂O per µV) multiplied by the instantaneous EAdi, updated continuously through inspiration, so peak pressure reflects peak EAdi. Dividing by EAdi would invert the intended proportionality and give less support as neural drive rises.",
+      "difficulty": "medium",
+      "tags": [
+        "NAVA",
+        "pressure equation"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:07:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilatory Modes/NAVA_Neural_Triggering_EAdi.md",
+        "title": "Neurally Adjusted Ventilatory Assist Overview"
+      }
+    },
+    {
+      "id": "0f055a34-b3e7-4b77-85b3-1857bdc4ebb4",
+      "stem": "On the commonly used NAVA platform, a breath is cycled off when the EAdi falls to what fraction of its peak?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About 70% of peak EAdi"
+        },
+        {
+          "key": "B",
+          "text": "About 90% of peak EAdi"
+        },
+        {
+          "key": "C",
+          "text": "About 25% of peak EAdi"
+        },
+        {
+          "key": "D",
+          "text": "About 40% of peak EAdi"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The breath ends when EAdi falls to a set fraction of its peak, by default about 70%, so the patient determines inspiratory time neurally rather than by fixed flow or time criteria. The other fractions are not the default cycle-off setting described in the source.",
+      "difficulty": "easy",
+      "tags": [
+        "NAVA",
+        "cycling"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:07:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilatory Modes/NAVA_Neural_Triggering_EAdi.md",
+        "title": "Neurally Adjusted Ventilatory Assist Overview"
+      }
+    },
+    {
+      "id": "420fb4c1-9eac-4311-8e9f-1a65cbb33eba",
+      "stem": "A sedated patient on NAVA has a flat EAdi trace and no triggered breaths despite an adequate NAVA level. Which is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Retained secretions in the airway"
+        },
+        {
+          "key": "B",
+          "text": "Deep sedation with neuromuscular block"
+        },
+        {
+          "key": "C",
+          "text": "Cardiac artefact from the catheter"
+        },
+        {
+          "key": "D",
+          "text": "A NAVA level that is set too high"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Absent or poor EAdi points to deep sedation, neuromuscular block, central apnoea, catheter malposition or fault, or severe diaphragm/phrenic dysfunction; backup ventilation is needed until a reliable signal returns. Cardiac artefact produces QRS-like spikes on the trace rather than a flat signal, so repositioning would not be the answer here.",
+      "difficulty": "medium",
+      "tags": [
+        "NAVA",
+        "troubleshooting",
+        "EAdi"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:07:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilatory Modes/NAVA_Neural_Triggering_EAdi.md",
+        "title": "Neurally Adjusted Ventilatory Assist Overview"
+      }
+    },
+    {
+      "id": "5955f217-58f9-4e99-aceb-5a3b1b662faa",
+      "stem": "A patient on NAVA appears comfortable and tidal volumes are acceptable, but the EAdi trace is nearly flat. How should this be interpreted?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The NAVA level is too low"
+        },
+        {
+          "key": "B",
+          "text": "The NAVA level is too high"
+        },
+        {
+          "key": "C",
+          "text": "The catheter is in the stomach"
+        },
+        {
+          "key": "D",
+          "text": "The patient is being under-assisted"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Too high a NAVA level over-assists, lowering EAdi and leaving the diaphragm inactive, whereas too low a level leaves a high EAdi with distress, fatigue and high work of breathing. The titration goal is a comfortable pattern with acceptable tidal volume and EAdi that is reduced but not abolished.",
+      "difficulty": "medium",
+      "tags": [
+        "NAVA",
+        "titration"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:07:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilatory Modes/NAVA_Neural_Triggering_EAdi.md",
+        "title": "Neurally Adjusted Ventilatory Assist Overview"
+      }
+    },
+    {
+      "id": "a4d35872-e3cb-4d57-a018-b7ceba9decae",
+      "stem": "Which patient is the best candidate for NAVA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deeply sedated patient needing paralysis"
+        },
+        {
+          "key": "B",
+          "text": "Spontaneous drive with severe asynchrony"
+        },
+        {
+          "key": "C",
+          "text": "Established phrenic nerve injury"
+        },
+        {
+          "key": "D",
+          "text": "Apnoeic patient with a cervical cord injury"
+        }
+      ],
+      "answer": "B",
+      "explanation": "NAVA suits patients with spontaneous respiratory drive and asynchrony or high work of breathing, including non-invasive ventilation and children. Apnoea, deep sedation, paralysis and phrenic nerve injury are unsuitable because the mode requires intact drive and an intact phrenic nerve to diaphragm pathway.",
+      "difficulty": "easy",
+      "tags": [
+        "NAVA",
+        "patient selection"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:07:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilatory Modes/NAVA_Neural_Triggering_EAdi.md",
+        "title": "Neurally Adjusted Ventilatory Assist Overview"
+      }
+    },
+    {
+      "id": "99a0c48c-3665-48bd-ba4c-dd37a2aa9520",
+      "stem": "QRS-like spikes appear on the EAdi trace of a patient on NAVA. What is the most appropriate first action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deepen sedation and recheck the trace"
+        },
+        {
+          "key": "B",
+          "text": "Increase the NAVA level in small steps"
+        },
+        {
+          "key": "C",
+          "text": "Switch to pressure support ventilation"
+        },
+        {
+          "key": "D",
+          "text": "Reposition the EAdi catheter slightly"
+        }
+      ],
+      "answer": "D",
+      "explanation": "QRS-like spikes indicate cardiac artefact, usually from a catheter lying close to the heart; the catheter should be moved slightly and the positioning and filtering functions used. Changing the NAVA level does not address artefact, since the problem is signal quality rather than gain.",
+      "difficulty": "medium",
+      "tags": [
+        "NAVA",
+        "artefact",
+        "troubleshooting"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:07:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilatory Modes/NAVA_Neural_Triggering_EAdi.md",
+        "title": "Neurally Adjusted Ventilatory Assist Overview"
+      }
+    },
+    {
+      "id": "40a33d0d-f77b-4fc8-9dc8-384915dc5ffd",
+      "stem": "In the Pettenuzzo meta-analysis of NAVA versus pressure support, which outcome was significantly improved?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reduced the asynchrony index"
+        },
+        {
+          "key": "B",
+          "text": "Reduced hospital mortality"
+        },
+        {
+          "key": "C",
+          "text": "Increased ventilator-free days"
+        },
+        {
+          "key": "D",
+          "text": "Shortened duration of ventilation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Across 26 studies (522 patients), NAVA reduced the asynchrony index (mean difference −8.12 points) and severe asynchrony (odds ratio 0.42), but clinical outcome effects were not established. Mortality and ventilator-free day benefits are not demonstrated by this analysis, so those distractors overstate the evidence.",
+      "difficulty": "hard",
+      "tags": [
+        "NAVA",
+        "evidence",
+        "asynchrony"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:07:26",
+      "source": {
+        "kind": "theory",
+        "ref": "Pulmonology/Ventilatory Modes/NAVA_Neural_Triggering_EAdi.md",
+        "title": "Neurally Adjusted Ventilatory Assist Overview"
+      }
+    }
+  ],
+  "updated_at": "2026-12-09T14:07:26"
+}

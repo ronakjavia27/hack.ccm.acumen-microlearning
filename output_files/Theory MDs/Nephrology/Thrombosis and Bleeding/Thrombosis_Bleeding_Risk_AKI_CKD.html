@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thrombosis and Bleeding Risk in AKI and CKD</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🩸 Thrombosis and Bleeding Risk in AKI and CKD</h1>
+  <p>Nephrology · haemostasis · critical care anticoagulation</p>
+  <div class="chips"><span>Prothrombotic drivers</span><span>Bleeding drivers</span><span>Risk factors</span><span>Uraemic bleeding</span><span>ICU drugs</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#thrombo">2 Prothrombotic</a><a href="#bleed">3 Bleeding</a><a href="#risk">4 Risk factors</a><a href="#strat">5 Stratification</a><a href="#uremic">6 Uraemic bleeding</a><a href="#drugs">7 Drugs</a><a href="#icu">8 ICU approach</a><a href="#pearls">9 Pearls</a><a href="#sources">10 Sources</a><a href="#recall">11 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Patients with acute kidney injury (AKI) and chronic kidney disease (CKD) carry two risks at once. They have more venous thromboembolism (endothelial dysfunction, high factor VIII, fibrinogen and von Willebrand factor, impaired fibrinolysis, proteinuria, dialysis catheters) and more bleeding (uraemic platelet dysfunction, anaemia, drug accumulation, repeated procedures). Which risk dominates depends on kidney function, albuminuria, dialysis exposure, comorbidity and drugs. Kidney failure is a reason to dose and choose anticoagulants carefully, not a reason to withhold prophylaxis.</div>
+<p>Use this page together with the pages on AKI, CRRT anticoagulation and critical care nutrition. Numbers below are from cohort studies and are risk estimates, not thresholds for treatment. Confirm with local protocol.</p>
+</section>
+
+<section id="thrombo">
+<h2><span class="num">2</span> Prothrombotic drivers</h2>
+<div class="grid g2">
+  <div class="card red"><h4>Endothelium</h4><p>Less nitric oxide, more endothelin-1, and glycocalyx damage give a proadhesive, procoagulant surface.</p></div>
+  <div class="card purple"><h4>Coagulation and fibrinolysis</h4><p>Raised fibrinogen, factor VIII and von Willebrand factor from chronic inflammation; raised plasminogen activator inhibitor-1 impairs fibrinolysis.</p></div>
+  <div class="card orange"><h4>Platelets</h4><p>Defective on testing, but they can be hyperreactive from uraemic toxins, shear stress and inflammation.</p></div>
+  <div class="card blue"><h4>Flow and extracorporeal</h4><p>Volume shifts and haemoconcentration; dialysis membranes and central venous catheters activate coagulation and provide a nidus.</p></div>
+</div>
+<p><b>Proteinuria and nephrotic syndrome:</b> urinary loss of antithrombin and other proteins with hypoalbuminaemia gives a strong thrombotic tendency, including renal vein thrombosis. Membranous nephropathy is the classic high-risk lesion.</p>
+</section>
+
+<section id="bleed">
+<h2><span class="num">3</span> Bleeding drivers</h2>
+<ul>
+<li><b>Platelet dysfunction:</b> uraemic toxins reduce adhesion and aggregation; altered nitric oxide and prostacyclin, and abnormal von Willebrand factor function, add to it.</li>
+<li><b>Anaemia:</b> fewer red cells push platelets less to the vessel wall, so primary haemostasis worsens.</li>
+<li><b>Drug accumulation:</b> reduced renal clearance raises exposure to low-molecular-weight heparin, some DOACs and some antiplatelet drugs.</li>
+<li><b>Procedures:</b> vascular access, dialysis cannulation, catheters and biopsies.</li>
+<li><b>Heparin during dialysis</b> and in the extracorporeal circuit.</li>
+</ul>
+</section>
+
+<section id="risk">
+<h2><span class="num">4</span> Risk factors with the best data</h2>
+<div class="trial"><span class="tag mixed">Cohort data</span><div class="t">Venous thromboembolism rises as eGFR falls</div><div class="meta">LITE pooled analysis of two US cohorts; and a separate prospective analysis</div><div class="row">Compared with normal kidney function, the relative risk of venous thromboembolism was 1.28 (95% CI 1.02 to 1.59) with mildly reduced function and 2.09 with stage 3 to 4 CKD (age-, sex-, race-adjusted), and 1.71 (95% CI 1.18 to 2.49) for stage 3 to 4 CKD after adjustment for cardiovascular risk factors.<sup class="cite"><a href="#ref-1">[1]</a></sup> A separate analysis using cystatin C found hazard ratios of 1.40 and 1.94 for mild and stage 3 to 4 CKD, falling to 1.26 and 1.60 after further adjustment, and did not find an association with creatinine-based eGFR.<sup class="cite"><a href="#ref-2">[2]</a></sup></div><div class="take">The gradient is modest and depends on how kidney function is measured. Do not combine figures from the two studies.</div></div>
+<div class="call warn"><b>Correction to the source note:</b> the note gives venous thromboembolism multipliers of about 2.5 times (eGFR 30 to 60) and 5.5 times (eGFR below 30), comorbidity odds ratios (for example recent surgery 14.0, malignancy 5.8, lupus 3.06), a 3.5-fold bleeding risk with eGFR below 45 and albuminuria, an adjusted hazard of 1.90 for AKI with oral anticoagulants, and a hazard of 3.96 for anticoagulant plus antiplatelet therapy. None of those could be matched to a source and they are not used. The directions of effect are right: lower eGFR, albuminuria, surgery, malignancy, heart failure, atrial fibrillation and lupus raise thrombosis risk, and low eGFR with albuminuria, anaemia, prior bleeding and combined antithrombotic therapy raise bleeding risk.</div>
+<div class="grid g2">
+  <div class="card teal"><h4>Thrombosis risk factors</h4><ul><li>Lower eGFR; AKI episode.</li><li>Proteinuria, nephrotic syndrome, low albumin.</li><li>Malignancy, recent surgery, heart failure, atrial fibrillation, lupus.</li><li>Haemodialysis, central venous catheters.</li><li>Sepsis and active inflammation; older age; some prothrombotic genotypes.</li></ul></div>
+  <div class="card orange"><h4>Bleeding risk factors</h4><ul><li>Advanced CKD, especially with albuminuria.</li><li>Uraemia and anaemia.</li><li>Anticoagulant plus antiplatelet therapy; NSAIDs and SSRIs.</li><li>Prior gastrointestinal bleeding, peptic ulcer, uncontrolled hypertension.</li><li>Frequent invasive procedures, heparin during dialysis.</li></ul></div>
+</div>
+</section>
+
+<section id="strat">
+<h2><span class="num">5</span> Stratifying the patient</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Domain</th><th>Thrombosis predominant</th><th>Bleeding predominant</th></tr>
+<tr><td>Kidney function</td><td>Mild to moderate CKD; early CKD with proteinuria; AKI</td><td>Advanced CKD, especially with albuminuria</td></tr>
+<tr><td>Proteinuria</td><td>Nephrotic-range proteinuria, low albumin</td><td>Albuminuria with low eGFR</td></tr>
+<tr><td>Comorbidity</td><td>Atrial fibrillation, heart failure, malignancy, lupus, recent surgery</td><td>Prior gastrointestinal bleeding, peptic ulcer, uncontrolled hypertension</td></tr>
+<tr><td>Drugs</td><td>No antithrombotic; overcorrection of anaemia with erythropoietin-stimulating agents</td><td>Anticoagulant with or without antiplatelet, NSAID, SSRI</td></tr>
+<tr><td>Dialysis</td><td>Catheter, membrane activating coagulation</td><td>Repeated cannulation, heparin exposure, uraemic bleeding</td></tr>
+<tr><td>Laboratory</td><td>High fibrinogen, factor VIII, von Willebrand factor, plasminogen activator inhibitor-1; low albumin</td><td>Prolonged bleeding time, poor platelet function, anaemia, high urea</td></tr>
+</table></div>
+<p>Scores that include renal function, such as HAS-BLED for anticoagulated atrial fibrillation, support the discussion but do not give a treatment threshold. Reassess at each change in kidney function or drug list.</p>
+</section>
+
+<section id="uremic">
+<h2><span class="num">6</span> Uraemic bleeding</h2>
+<p>Uraemic bleeding is mainly platelet dysfunction, with anaemia and abnormal von Willebrand factor function contributing. Treatment steps, in the order usually applied:</p>
+<div class="steps">
+  <div class="s"><b>1. Dialysis</b>Improves the bleeding time in about two thirds of patients; optimise clearance and use heparin-free or minimal-heparin sessions if bleeding.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+  <div class="s"><b>2. Correct anaemia</b>Keep haematocrit above about 30% with red cell transfusion if acutely bleeding, or an erythropoiesis-stimulating agent in the longer term.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+  <div class="s"><b>3. Desmopressin</b>0.3 µg/kg intravenously, usually repeated once after 12 hours; effect is short and tachyphylaxis develops after about two doses.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+  <div class="s"><b>4. Cryoprecipitate</b>For life-threatening bleeding that does not respond to desmopressin and transfusion.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+  <div class="s"><b>5. Other options</b>Conjugated oestrogens (0.6 mg/kg daily for 5 days) have a delayed and longer effect but add thrombotic risk. Doses come from secondary reviews and handbooks; confirm with local protocol.</div>
+</div>
+</section>
+
+<section id="drugs">
+<h2><span class="num">7</span> Anticoagulant choice in kidney disease</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Drug</th><th>Kidney issue</th><th>Practical point</th></tr>
+<tr><td>Unfractionated heparin</td><td>Cleared mainly by non-renal routes</td><td>Often preferred for prophylaxis and therapy when eGFR is very low; monitor aPTT or anti-Xa</td></tr>
+<tr><td>Enoxaparin and other low-molecular-weight heparins</td><td>Renal clearance; accumulate at low creatinine clearance</td><td>Reduce dose at creatinine clearance below 30 mL/min (prophylaxis 30 mg once daily for enoxaparin) or switch to unfractionated heparin; consider anti-Xa monitoring</td></tr>
+<tr><td>Fondaparinux</td><td>Almost entirely renal</td><td>Avoid in severe renal impairment</td></tr>
+<tr><td>DOACs</td><td>Renal fraction differs by agent</td><td>Use the agent-specific dose table and product information for each eGFR band; check at every change in function</td></tr>
+<tr><td>Warfarin</td><td>Usable; narrow window</td><td>Close INR monitoring; many drug interactions</td></tr>
+<tr><td>Antiplatelets</td><td>Add bleeding risk</td><td>Avoid combination with anticoagulant unless there is a clear indication such as recent stent</td></tr>
+</table></div>
+<p class="small">Agent-specific renal thresholds change with product updates; confirm with local protocol and the current product information.</p>
+</section>
+
+<section id="icu">
+<h2><span class="num">8</span> ICU approach</h2>
+<div class="steps">
+  <div class="s"><b>1. Assume risk</b>Treat AKI as an independent risk for deep vein thrombosis and pulmonary embolism; prescribe pharmacological prophylaxis unless there is active bleeding or severe coagulopathy, and use mechanical prophylaxis when drugs are contraindicated.</div>
+  <div class="s"><b>2. Pick the drug</b>Adjust for creatinine clearance, as in the table. Review daily as kidney function changes.</div>
+  <div class="s"><b>3. Minimise bleeding</b>Gastric protection for high-risk patients, blood pressure control, stop non-essential NSAIDs, SSRIs and antiplatelet combinations.</div>
+  <div class="s"><b>4. Plan the circuit</b>Choose circuit anticoagulation for dialysis or CRRT by bleeding risk (see the CRRT anticoagulation page); catheter care to prevent infection and thrombosis.</div>
+  <div class="s"><b>5. Treat uraemic bleeding</b>Use the steps in section 6 and review whether anticoagulants must continue.</div>
+</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">9</span> Pearls</h2>
+<ul>
+<li>Kidney disease raises both clotting and bleeding risk; the dominant one depends on the patient.</li>
+<li>AKI is an independent venous thromboembolism risk. Do not omit prophylaxis only because of kidney failure.</li>
+<li>Low eGFR with albuminuria carries the highest bleeding risk; reassess every antithrombotic.</li>
+<li>Uraemic bleeding is platelet dysfunction: dialysis, anaemia correction, desmopressin, cryoprecipitate for life-threatening bleeding.</li>
+<li>Choose unfractionated heparin or a renally adjusted regimen; enoxaparin accumulates at low clearance.</li>
+<li>Anticoagulant plus antiplatelet in kidney disease needs a clear indication and the shortest duration.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">10</span> Sources</h2>
+<p class="small">Cohort studies and clinical summaries, retrieved 2026-12-08. Relative risks are cohort estimates, not treatment thresholds. Desmopressin and cryoprecipitate details come from review and handbook summaries. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2391038" target="_blank" rel="noopener noreferrer">Chronic kidney disease increases risk for venous thromboembolism, J Am Soc Nephrol 2008 (LITE analysis)</a></li>
+<li id="ref-2"><a href="https://pubmed.ncbi.nlm.nih.gov/20353958/" target="_blank" rel="noopener noreferrer">Chronic kidney disease and venous thromboembolism: a prospective study, Nephrol Dial Transplant 2010</a></li>
+<li id="ref-3"><a href="https://pubmed.ncbi.nlm.nih.gov/17322926/" target="_blank" rel="noopener noreferrer">Evidence-based treatment recommendations for uremic bleeding, Nat Clin Pract Nephrol 2007</a></li>
+<li id="ref-4"><a href="https://hospitalhandbook.ucsf.edu/content/15-uremic-bleeding" target="_blank" rel="noopener noreferrer">Uremic bleeding, UCSF Hospital Handbook</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">11</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Why do AKI and CKD increase both clotting and bleeding?</summary><div class="a">Endothelial dysfunction and high procoagulant factors drive clotting; uraemic platelet dysfunction, anaemia and drug accumulation drive bleeding.</div></details>
+<details class="fc"><summary>Which coagulation proteins are raised in CKD?</summary><div class="a">Fibrinogen, factor VIII and von Willebrand factor, with raised plasminogen activator inhibitor-1.</div></details>
+<details class="fc"><summary>Why can platelets be both defective and hyperreactive in CKD?</summary><div class="a">Uraemic toxins impair adhesion and aggregation, while inflammation and shear stress can activate them.</div></details>
+<details class="fc"><summary>Dialysis-related thrombotic factors?</summary><div class="a">Membranes that activate coagulation and central venous catheters.</div></details>
+<details class="fc"><summary>Which kidney lesion is classically linked with venous thrombosis?</summary><div class="a">Nephrotic syndrome, especially membranous nephropathy.</div></details>
+<details class="fc"><summary>Relative risk of venous thromboembolism with stage 3 to 4 CKD in the LITE analysis?</summary><div class="a">2.09 (age-, sex-, race-adjusted) and 1.71 after adjustment for cardiovascular risk factors.</div></details>
+<details class="fc"><summary>Relative risk with mildly reduced kidney function in the same analysis?</summary><div class="a">1.28 (95% CI 1.02 to 1.59).</div></details>
+<details class="fc"><summary>Caveat about creatinine-based eGFR in the cystatin C analysis?</summary><div class="a">Creatinine-based eGFR was not associated with venous thromboembolism there, so the measure matters.</div></details>
+<details class="fc"><summary>Is AKI an independent thrombosis risk?</summary><div class="a">Yes; treat AKI patients as high risk and give prophylaxis unless bleeding or severe coagulopathy.</div></details>
+<details class="fc"><summary>Which combination raises bleeding risk most?</summary><div class="a">Anticoagulant plus antiplatelet therapy, especially at low eGFR with albuminuria.</div></details>
+<details class="fc"><summary>Cause of uraemic bleeding?</summary><div class="a">Mainly platelet dysfunction, with anaemia and abnormal von Willebrand factor function.</div></details>
+<details class="fc"><summary>Effect of dialysis on uraemic bleeding time?</summary><div class="a">Improves it in about two thirds of patients.</div></details>
+<details class="fc"><summary>Haematocrit target for platelet function?</summary><div class="a">Above about 30%, by transfusion if bleeding or by erythropoiesis-stimulating agent.</div></details>
+<details class="fc"><summary>Desmopressin dose in uraemic bleeding?</summary><div class="a">0.3 µg/kg intravenously, repeated once after 12 hours; tachyphylaxis after about two doses.</div></details>
+<details class="fc"><summary>When is cryoprecipitate used in uraemic bleeding?</summary><div class="a">For life-threatening bleeding not controlled by desmopressin and transfusion.</div></details>
+<details class="fc"><summary>Downside of conjugated oestrogens for uraemic bleeding?</summary><div class="a">Delayed effect and added thrombotic risk.</div></details>
+<details class="fc"><summary>Preferred heparin when eGFR is very low?</summary><div class="a">Unfractionated heparin, which is not mainly renally cleared.</div></details>
+<details class="fc"><summary>Prophylactic enoxaparin dose at creatinine clearance below 30 mL/min?</summary><div class="a">30 mg once daily.</div></details>
+<details class="fc"><summary>Which anticoagulant is avoided in severe renal impairment?</summary><div class="a">Fondaparinux, which is almost entirely renally cleared.</div></details>
+<details class="fc"><summary>DOAC use in CKD?</summary><div class="a">Use the agent-specific dose table by eGFR band and recheck whenever kidney function changes.</div></details>
+<details class="fc"><summary>Warfarin in CKD?</summary><div class="a">Usable, with close INR monitoring because of a narrow window and interactions.</div></details>
+<details class="fc"><summary>Bleeding-risk drugs to stop if not essential?</summary><div class="a">NSAIDs, SSRIs and unnecessary antiplatelet combinations.</div></details>
+<details class="fc"><summary>Score that includes renal function for bleeding risk?</summary><div class="a">HAS-BLED, used to support the discussion, not as a treatment threshold.</div></details>
+<details class="fc"><summary>Prophylaxis when drugs are contraindicated?</summary><div class="a">Mechanical prophylaxis.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: cohort studies and clinical reviews. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

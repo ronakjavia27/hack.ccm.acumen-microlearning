@@ -1,292 +1,237 @@
 <!-- generated from ASPECTS_PC_ASPECTS_Stroke_CT.html; edit the HTML, not this file -->
 
-# ASPECTS and PC-ASPECTS
+# ASPECTS and PC-ASPECTS on Stroke CT
 
-Neurocritical care · early CT scoring of ischemic stroke, reperfusion triage and ICU use
+Scoring early ischaemic change, reperfusion triage, large-core thrombectomy and ICU use
 
-## Concept
+## Overview
 
-**ASPECTS** (Alberta Stroke Program Early CT Score) is a 10-point semiquantitative score on baseline non-contrast CT (NCCT) for **acute anterior-circulation, usually MCA-territory, ischemic stroke**. A normal scan scores 10; one point is subtracted for each of 10 predefined regions with early ischemic change. It was described by Barber et al. (Lancet 2000).
+**In 30 seconds:** **ASPECTS** (Alberta Stroke Program Early CT Score) is a 10-point score on the baseline non-contrast CT for **anterior-circulation (MCA territory)** stroke: start at 10 and subtract 1 for every region with early ischaemic change. **PC-ASPECTS** is the posterior-circulation equivalent: start at 10, subtract 1 for each thalamus, occipital lobe and cerebellar hemisphere involved and **2 each for the pons and the midbrain**. A lower score means a larger established core, a worse expected outcome and a higher risk of haemorrhagic transformation, but it is one input to treatment, never a stand-alone cut-off.
 
-`ASPECTS = 10 − number of involved regions`
+Early ischaemic change on CT means focal hypoattenuation, loss of grey-white differentiation, and cortical swelling or sulcal effacement. The score is quick, needs no software and is easy to communicate between the ED, radiology, neurology and the ICU.
 
-Early ischemic change on CT means any of:
+## Scoring ASPECTS: the 10 MCA regions
 
-- Focal hypoattenuation (hypodensity)
-- Loss of grey–white matter differentiation (e.g. insular ribbon, lentiform nucleus)
-- Cortical swelling or sulcal effacement
+ASPECTS is read on two axial slices: one at the level of the basal ganglia and thalamus, and one just above the ganglionic structures. A normal scan scores 10.
 
-**Note:** ASPECTS is a decision-support tool for infarct burden. It is never an isolated treatment cut-off: integrate time from onset, NIHSS, occlusion site, collaterals, perfusion or MRI core and premorbid function.
-
-## ASPECTS: regions and interpretation
-
-### Two axial levels
-
-Score at two levels: the **basal ganglia level** (C, L, IC, I, M1, M2, M3) and the **supraganglionic level** just above the ganglionic structures (M4, M5, M6).
-
-| Region | Abbrev. | Axial level |
+| Slice level | Region | Abbreviation |
 | --- | --- | --- |
-| Caudate nucleus | C | Basal ganglia |
-| Lentiform nucleus | L | Basal ganglia |
-| Internal capsule | IC | Basal ganglia |
-| Insular ribbon | I | Basal ganglia |
-| Anterior MCA cortex | M1 | Basal ganglia |
-| Lateral MCA cortex at insular level | M2 | Basal ganglia |
-| Posterior MCA cortex | M3 | Basal ganglia |
-| Anterior MCA cortex above basal ganglia | M4 | Supraganglionic |
-| Lateral MCA cortex above basal ganglia | M5 | Supraganglionic |
-| Posterior MCA cortex above basal ganglia | M6 | Supraganglionic |
+| Basal ganglia level | Caudate nucleus | C |
+| Lentiform nucleus | L |  |
+| Internal capsule | IC |  |
+| Insular ribbon | I |  |
+| Anterior MCA cortex | M1 |  |
+| Lateral MCA cortex at the insular level | M2 |  |
+| Posterior MCA cortex | M3 |  |
+| Supraganglionic level | Anterior MCA cortex above the basal ganglia | M4 |
+| Lateral MCA cortex above the basal ganglia | M5 |  |
+| Posterior MCA cortex above the basal ganglia | M6 |  |
 
-**Memory aid:** 4 deep structures (C, L, IC, I) plus 6 cortical MCA zones (M1–M6) = 10 regions.
+**Worked example:** early change in the insula, lentiform nucleus, M2 and M5 = 4 regions, so ASPECTS = 10 − 4 = **6**. Always record the side, the regions involved, the modality and the time of the scan, for example "ASPECTS 6 on baseline NCCT, left insula, lentiform, M2 and M5".
 
-**Worked example.** Early change in insula, lentiform nucleus, M2 and M5 gives 10 − 4 = **6**.
+**Confirm the territory**The score applies to suspected anterior-circulation (ICA or MCA) stroke. Score the side of the deficit.
 
-### Interpretation
+**Look for acute change only**Hypoattenuation or loss of grey-white differentiation that fits acute ischaemia. Do not count old infarcts, leukoaraiosis or atrophy.
+
+**Count involved regions**One point off for each of the 10 regions, either slice.
+
+**Pair with CTA and perfusion**Occlusion site, collaterals and, where available, CT perfusion or MRI-DWI core volume refine the decision.
+
+## What the number means
 
 | ASPECTS | General meaning |
 | --- | --- |
-| 10 | No visible early ischemic change |
-| 8–9 | Small infarct burden |
-| 6–7 | Moderate early ischemic involvement |
-| 0–5 | Extensive ischemic change, large infarct burden |
+| 10 | No visible early ischaemic change |
+| 8 to 9 | Small infarct burden |
+| 6 to 7 | Moderate early ischaemic involvement |
+| 0 to 5 | Extensive change; large established core |
 
-A lower score generally signals a larger established core, poorer functional prognosis and higher risk of hemorrhagic transformation. In the original work, ASPECTS ≤7 predicted functional dependence and symptomatic intracerebral hemorrhage after thrombolysis. It is **not** an absolute treatment cut-off.
+These bands are descriptive teaching categories. A lower score generally goes with a larger core, poorer functional prognosis and greater risk of haemorrhagic transformation, but ASPECTS is **not an absolute treatment cut-off**. Interpret it with time from onset, NIHSS, occlusion site, collateral status, perfusion or MRI core, pre-stroke function and the patient's wishes.
 
 ## PC-ASPECTS (posterior circulation)
 
-A 10-point score for early ischemic change in posterior-circulation stroke, mainly basilar artery occlusion and vertebrobasilar ischemia (Puetz et al. 2008). Start at 10 and subtract weighted points.
+PC-ASPECTS was designed for posterior-circulation stroke, particularly basilar artery occlusion and vertebrobasilar ischaemia. It starts at 10 and deducts points for ischaemic change in each of eight areas. The pons and midbrain count double because they carry consciousness, respiratory drive, eye movements and the corticospinal tracts.
 
 | Structure | Points deducted |
 | --- | --- |
 | Left thalamus | 1 |
 | Right thalamus | 1 |
-| Left occipital lobe | 1 |
-| Right occipital lobe | 1 |
+| Left occipital lobe (PCA territory) | 1 |
+| Right occipital lobe (PCA territory) | 1 |
 | Left cerebellar hemisphere | 1 |
 | Right cerebellar hemisphere | 1 |
-| Pons | 2 |
-| Midbrain | 2 |
-| Maximum deduction | 10 |
+| Pons | **2** |
+| Midbrain | **2** |
+| **Maximum deduction** | **10** |
 
-`PC-ASPECTS = 10 − weighted points for involved regions`
+**Worked example:** right cerebellar ischaemia (−1), left thalamic ischaemia (−1) and pontine ischaemia (−2) give PC-ASPECTS = 10 − 4 = **6**.
 
-Pons and midbrain carry 2 points each because they hold the pathways for consciousness, respiratory drive, ocular motor function and corticospinal tracts, and their involvement predicts coma or locked-in syndrome.
+**A normal early posterior CT does not exclude brainstem infarction.** Beam-hardening artefact in the posterior fossa hides early change. In a patient with vertigo, diplopia, dysarthria, ataxia, quadriparesis, abnormal pupils, coma or unexplained respiratory failure, obtain CT angiography early and consider MRI-DWI. NIHSS also under-represents brainstem dysfunction, so do not rely on it alone.
 
-**Worked example.** Right cerebellum (−1), left thalamus (−1), pons (−2): 10 − 4 = **6**.
+Randomised trials of thrombectomy for basilar artery occlusion (ATTENTION and BAOCHE) selected patients with clinical severity and imaging extent. PC-ASPECTS is used as a prognostic and selection aid, but the decision rests on CTA-proven occlusion, clinical status and local protocol. A low PC-ASPECTS with extensive bilateral brainstem involvement signals advanced infarction and a lower chance of meaningful recovery; the decision is still individual.
 
-**Pitfall:** The posterior fossa suffers beam-hardening artifact, so early brainstem ischemia is often invisible on NCCT. A normal early scan does not exclude it; obtain CTA early, and consider MRI-DWI.
-
-## ASPECTS versus PC-ASPECTS
+## ASPECTS compared with PC-ASPECTS
 
 | Feature | ASPECTS | PC-ASPECTS |
 | --- | --- | --- |
-| Territory | Anterior circulation (MCA) | Posterior circulation |
-| Typical setting | ICA or M1 large-vessel occlusion | Basilar or vertebrobasilar occlusion |
-| Imaging | Baseline NCCT (also CTA-source images, DWI-MRI) | NCCT; CTA-source images can add information |
-| Start score | 10 | 10 |
-| Scored regions | 10 MCA regions | Thalami, occipital lobes, cerebellar hemispheres, pons, midbrain |
-| Weighting | 1 point per region | Pons and midbrain = 2 points each |
-| Main purpose | Estimate core and treatment suitability | Estimate ischemic burden and prognosis |
+| Territory | Anterior circulation | Posterior circulation |
+| Typical setting | ICA or MCA large-vessel occlusion | Basilar or vertebrobasilar occlusion |
+| Starting score | 10 | 10 |
+| Scored areas | 10 MCA regions on two slices | Thalami, occipital lobes, cerebellar hemispheres, pons, midbrain |
+| Weighting | 1 point per region | Pons and midbrain 2 points each |
+| Modality | Usually non-contrast CT | Non-contrast CT; CTA source images can add information |
+| Main purpose | Core estimate, treatment suitability | Ischaemic burden and prognosis |
 
-## Evidence: low ASPECTS and thrombectomy
+## Low ASPECTS and thrombectomy
 
-Early thrombectomy trials (e.g. HERMES pooled trials, ESCAPE) selected patients with ASPECTS ≥6, and the 2019 AHA/ASA guideline tied the strongest recommendation to ASPECTS ≥6. Large-core trials in 2022–2024 enrolled ASPECTS 3–5 or large cores and shifted practice.
+Early thrombectomy trials commonly required ASPECTS of about 6 or more, so patients with larger cores were excluded. More recent randomised trials in large-core stroke (RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2) changed that.[1] A pooled analysis of these three trials (1,010 patients) found thrombectomy raised functional independence (mRS 0 to 2) with a relative risk of 2.54 (95% CI 1.85 to 3.48) and independent walking (mRS 0 to 3) with a relative risk of 1.78 (95% CI 1.28 to 2.48). Symptomatic intracranial haemorrhage was more frequent with thrombectomy.[1]
 
-**[Benefit]**
+### What this means in practice
 
-**RESCUE-Japan LIMIT**
+- A low ASPECTS prompts individual review, not automatic exclusion.
+- Secondary summaries of the 2026 AHA/ASA acute ischaemic stroke guideline report that thrombectomy eligibility now extends to selected large-core patients, including ASPECTS 0 to 2 within 6 hours and ASPECTS 3 or more in the extended window up to 24 hours with advanced imaging.[2]
+- Absolute functional independence is still lower than with small cores, but the treatment effect is present.
 
-Yoshimura et al. · NEJM 2022 · ASPECTS 3–5, ICA or M1 occlusion
+### Modifiers that matter
 
-Thrombectomy plus medical care vs medical care alone.
+- Occlusion site and collaterals.
+- NIHSS and clinical-imaging mismatch.
+- Age and pre-stroke function.
+- Time last known well.
+- CT perfusion or MRI core volume.
+- Mass effect or haemorrhagic transformation.
+- Risk of futile recanalisation.
 
-mRS 0–3 at 90 days: 31.0% vs 12.7%. More intracranial hemorrhage with thrombectomy.
+**Where the detail lives:** the exact classes of recommendation and the age, NIHSS and time limits for each ASPECTS band are set out in the guideline tables. Use the published guideline and your stroke team's protocol for the individual decision.[3]
 
-First RCT to show benefit at ASPECTS 3–5.
+## Using the score in the ICU
 
-**[Benefit]**
+### Triage
 
-**SELECT2**
+1. Non-contrast CT first to exclude haemorrhage.
+2. Calculate ASPECTS for suspected anterior stroke, PC-ASPECTS for brainstem presentations.
+3. CT angiography to find ICA, M1, M2 or basilar occlusion.
+4. Add CT perfusion or MRI when onset time is unknown, the presentation is late or the CT score is unclear.
 
-Sarraj et al. · NEJM 2023 · ASPECTS 3–5 or core ≥50 mL on imaging
+### Prognosis
 
-Thrombectomy vs medical management.
+- A single imaging score does not decide death or outcome.
+- Delay prognostication until sedation, hypoxaemia, hypotension, hypoglycaemia, fever, seizures and metabolic encephalopathy are corrected.
+- Serial neurological examination is worth more than one scan.
+- Use the score to communicate infarct burden to the family and team.
 
-Better 90-day mRS distribution (generalised OR about 1.5).
+### Monitoring after large infarction
 
-Benefit with large core, with more hemorrhage.
+- Level of consciousness, pupils, new cranial-nerve deficits, respiratory pattern and airway reflexes.
+- Blood pressure and cerebral perfusion; temperature, glucose, oxygenation and carbon dioxide.
+- Cerebral oedema, hydrocephalus and haemorrhagic transformation after reperfusion therapy.
+- Airway protection, aspiration and dysphagia; plan for ventilation and rehabilitation.
 
-**[Benefit]**
+**Surgery early:** in large MCA infarction, extensive early hypodensity or a falling score should trigger early neurosurgical discussion about decompressive hemicraniectomy in suitable patients. In cerebellar or brainstem infarction, deterioration may need urgent posterior-fossa decompression or treatment of obstructive hydrocephalus.
 
-**ANGEL-ASPECT**
+## Pitfalls
 
-Huo et al. · NEJM 2023 · ASPECTS 3–5 or large core on perfusion
-
-Thrombectomy vs medical management in China.
-
-Better 90-day mRS distribution (common OR about 1.4).
-
-Consistent with SELECT2.
-
-**[Benefit]**
-
-**LASTE**
-
-Bendszus et al. · NEJM 2024 · large core, ASPECTS ≤5
-
-Thrombectomy vs medical care.
-
-Better mRS shift (OR about 1.6) and lower mortality at 90 days (about 36% vs 56%).
-
-Also reduces mortality in the very large core group.
-
-**[Benefit]**
-
-**ATTENTION and BAOCHE**
-
-Tao et al. and Jovin et al. · NEJM 2022 · basilar occlusion, mainly NIHSS ≥6 / ≥10, PC-ASPECTS ≥6
-
-Thrombectomy vs best medical care.
-
-Good outcome (mRS 0–3) about 46% vs about 23%, with more symptomatic hemorrhage.
-
-Supports thrombectomy in basilar occlusion when PC-ASPECTS is 6 or more.
-
-**Verify:** trial effect sizes above are quoted from memory of the published abstracts; confirm exact figures before teaching or citing.
-
-**Pearl:** A low ASPECTS should prompt individualised review, not automatic nihilism. Selected patients with ASPECTS 3–5 and good collaterals now benefit from thrombectomy.
-
-## ICU use
-
-### 1. Triage workflow
-
-1. NCCT to exclude hemorrhage.
-2. Score ASPECTS (anterior) or PC-ASPECTS (posterior).
-3. CTA for ICA, M1, M2 or basilar occlusion.
-4. CT perfusion or MRI if onset is unknown, late, or the CT score is unclear.
-
-Posterior clues: vertigo, diplopia, dysarthria, ataxia, quadriparesis, abnormal pupils, coma, unexplained respiratory failure.
-
-### 2. Reperfusion decisions
-
-**Modifiers**
-
-- Site of occlusion, NIHSS, clinical–radiological mismatch
-- Age and premorbid function
-- Time last known well
-- Collaterals and core volume (CTP or DWI)
-- Mass effect or hemorrhagic transformation
-
-### 3. Prognostication
-
-- Helps anticipate edema, malignant MCA infarction, brainstem swelling and herniation.
-- Also anticipates airway need, aspiration risk, rehab complexity.
-- Serial neurological examination matters more than one score.
-- Delay prognostication until sedation, seizures, hypoxemia, hypotension, hypoglycemia, fever and metabolic causes are corrected.
-
-### 4. Monitoring intensity
-
-- Consciousness and pupils; new cranial nerve deficits
-- Respiratory pattern and airway reflexes
-- Blood pressure and cerebral perfusion
-- Temperature, glucose, oxygenation, CO2
-- Edema, hydrocephalus, hemorrhagic transformation
-
-**Surgery:** a falling ASPECTS or extensive early hypodensity in large MCA infarction should trigger early neurosurgical discussion about decompressive hemicraniectomy. Cerebellar or brainstem deterioration may need posterior-fossa decompression or treatment of obstructive hydrocephalus.
-
-## Practical pitfalls
-
-- **ASPECTS is not NIHSS.** NIHSS underestimates posterior-circulation stroke and brainstem dysfunction.
-- **Do not score chronic change.** Old infarcts, leukoaraiosis, atrophy and motion artifact reduce reliability.
+- **ASPECTS is not NIHSS.** NIHSS can under-call posterior and brainstem stroke.
+- **Do not score chronic change** (old infarcts, leukoaraiosis, atrophy) or motion artefact as acute ischaemia.
 - **One low score is not an absolute contraindication** to thrombectomy.
-- **Normal early posterior CT is not reassuring.**
-- **Confirm doubtful findings** with CTA, CT perfusion, MRI-DWI or expert neuroradiology review.
-- **Document** side, regions, modality and time, e.g. “ASPECTS 6 on baseline NCCT, left insula, caudate, M2 and M5.”
+- **Posterior fossa CT can look normal early**; image the vessels.
+- **Confirm doubtful findings** with CTA, perfusion, MRI-DWI or an expert neuroradiology review.
+- **Decision support only:** never a substitute for clinical judgement.
 
-**Pearl:** ASPECTS estimates anterior infarct burden, PC-ASPECTS does the same for the posterior circulation with pons and midbrain weighted double. Use both for rapid communication, reperfusion triage and monitoring intensity, never as the sole basis for prognosis.
+## Pearls
+
+- ASPECTS = 10 minus involved MCA regions; PC-ASPECTS = 10 minus weighted points, pons and midbrain count 2 each.
+- In the ICU both scores serve rapid communication, reperfusion triage, monitoring intensity and structured, never isolated, prognosis.
+- Large-core thrombectomy trials show benefit, so a low ASPECTS means "review", not "no".
+- A normal posterior-fossa CT is not reassuring in a suggestive syndrome: get the vessels imaged.
+
+## Sources
+
+Trial meta-analysis, the 2026 AHA/ASA guideline and secondary guideline summaries, plus the user's source note; retrieved 2026-12-08. Recommendation grades for each ASPECTS band are in the guideline itself. Confirm with local protocol.
+
+1. [Thrombectomy for large ischaemic core stroke: meta-analysis of RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2, Clin Neuroradiol 2023](https://link.springer.com/10.1007/s00062-023-01306-x)
+2. [What the 2026 AHA acute ischemic stroke guideline changes in emergency care, PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13786581/)
+3. [2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke, AHA/ASA, Stroke 2026](https://ahajournals.org/doi/10.1161/STR.0000000000000513)
 
 ## Flashcards — tap to reveal
 
 **Q:** What does ASPECTS stand for?
 **A:** Alberta Stroke Program Early CT Score.
 
-**Q:** On which scan and territory is ASPECTS scored?
-**A:** Baseline non-contrast CT, acute anterior-circulation (MCA-territory) ischemic stroke.
+**Q:** What is the ASPECTS range and what does a normal scan score?
+**A:** 0 to 10; a normal scan scores 10.
 
 **Q:** How is ASPECTS calculated?
-**A:** 10 minus the number of the 10 MCA regions showing early ischemic change.
+**A:** 10 minus the number of MCA regions with early ischaemic change.
 
-**Q:** Which CT signs count as early ischemic change?
-**A:** Focal hypoattenuation, loss of grey–white differentiation, cortical swelling or sulcal effacement.
+**Q:** Early ischaemic changes counted on CT?
+**A:** Focal hypoattenuation, loss of grey-white differentiation, cortical swelling or sulcal effacement.
 
-**Q:** Which regions are scored at the basal ganglia level?
-**A:** Caudate (C), lentiform (L), internal capsule (IC), insula (I), M1, M2, M3.
+**Q:** Which territory does ASPECTS cover?
+**A:** Anterior circulation, the MCA territory.
 
-**Q:** Which regions are scored at the supraganglionic level?
+**Q:** Number of ASPECTS regions and the two slice levels?
+**A:** 10 regions; the basal ganglia level and the supraganglionic level.
+
+**Q:** Regions at the basal ganglia level?
+**A:** Caudate, lentiform nucleus, internal capsule, insular ribbon, M1, M2, M3.
+
+**Q:** Regions at the supraganglionic level?
 **A:** M4, M5 and M6.
 
-**Q:** What ASPECTS does a normal CT score?
-**A:** 10.
-
-**Q:** Early change in insula, lentiform, M2 and M5: ASPECTS?
+**Q:** Insula, lentiform, M2 and M5 involved: ASPECTS?
 **A:** 10 − 4 = 6.
 
-**Q:** What ASPECTS range suggests extensive ischemic change?
-**A:** 0–5.
-
-**Q:** What ASPECTS range suggests a small infarct burden?
-**A:** 8–9.
-
 **Q:** Is ASPECTS an absolute treatment cut-off?
-**A:** No. It is interpreted with time, NIHSS, occlusion site, collaterals, perfusion or MRI core and premorbid function.
+**A:** No; interpret it with time, NIHSS, occlusion, collaterals, perfusion or MRI core and pre-stroke function.
 
-**Q:** What ASPECTS threshold did early thrombectomy trials commonly use?
-**A:** 6 or more.
+**Q:** What does PC-ASPECTS cover?
+**A:** Posterior-circulation stroke, particularly basilar and vertebrobasilar occlusion.
 
-**Q:** Which ASPECTS range did RESCUE-Japan LIMIT, SELECT2 and ANGEL-ASPECT study?
-**A:** Large cores, with ASPECTS 3–5 (SELECT2 and ANGEL-ASPECT also allowed large core volumes on perfusion or MRI).
+**Q:** PC-ASPECTS points for each thalamus, occipital lobe and cerebellar hemisphere?
+**A:** 1 point each.
 
-**Q:** RESCUE-Japan LIMIT: mRS 0–3 at 90 days?
-**A:** 31.0% with thrombectomy vs 12.7% with medical care.
+**Q:** PC-ASPECTS points for the pons and the midbrain?
+**A:** 2 points each.
 
-**Q:** What is a recurring downside of thrombectomy in large-core stroke?
-**A:** More intracranial hemorrhage.
+**Q:** Why do the pons and midbrain count double?
+**A:** They control consciousness, respiratory drive, eye movements and corticospinal pathways; damage risks coma or locked-in state.
 
-**Q:** What does PC-ASPECTS stand for?
-**A:** Posterior Circulation Alberta Stroke Program Early CT Score.
-
-**Q:** Which PC-ASPECTS structures cost 2 points each?
-**A:** Pons and midbrain.
-
-**Q:** Which PC-ASPECTS structures cost 1 point each?
-**A:** Left and right thalamus, occipital lobe and cerebellar hemisphere.
-
-**Q:** Why are pons and midbrain double weighted?
-**A:** They control consciousness, respiratory drive, ocular movement and corticospinal pathways; damage predicts coma or locked-in syndrome.
-
-**Q:** Right cerebellum, left thalamus and pons infarcted: PC-ASPECTS?
+**Q:** Right cerebellum, left thalamus and pons involved: PC-ASPECTS?
 **A:** 10 − (1 + 1 + 2) = 6.
 
-**Q:** PC-ASPECTS threshold used in ATTENTION and BAOCHE for basilar thrombectomy?
-**A:** 6 or more.
+**Q:** Maximum PC-ASPECTS deduction?
+**A:** 10 points in total.
 
-**Q:** Why can early posterior-fossa CT mislead?
-**A:** Beam-hardening artifact hides early ischemia; a normal CT does not exclude brainstem infarction. Get CTA, consider MRI-DWI.
+**Q:** Why can early posterior CT look normal?
+**A:** Beam-hardening artefact in the posterior fossa and subtle early change.
 
-**Q:** Which scan identifies the occlusion after NCCT?
-**A:** CT angiography (ICA, M1, M2 or basilar).
+**Q:** Next imaging for a suggestive posterior syndrome?
+**A:** CT angiography early, and MRI-DWI if needed.
 
-**Q:** When to add CT perfusion or MRI?
-**A:** Unknown or late onset, or an uncertain CT score.
+**Q:** Large-core trials named in the pooled analysis?
+**A:** RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2.
 
-**Q:** Which surgery should be discussed early in large MCA infarction?
-**A:** Decompressive hemicraniectomy.
+**Q:** Pooled functional independence effect of thrombectomy in large core?
+**A:** Relative risk 2.54 (95% CI 1.85 to 3.48) in 1,010 patients.
 
-**Q:** When should ICU prognostication after stroke be done?
-**A:** After confounders (sedation, seizures, hypoxemia, hypotension, hypoglycemia, fever, metabolic encephalopathy) are corrected.
+**Q:** Pooled effect on independent walking (mRS 0 to 3)?
+**A:** Relative risk 1.78 (95% CI 1.28 to 2.48).
 
-**Q:** Which chronic findings can falsely lower ASPECTS?
-**A:** Old infarcts, leukoaraiosis, atrophy, motion artifact.
+**Q:** Main safety trade-off in large-core thrombectomy?
+**A:** More symptomatic intracranial haemorrhage.
 
-**Q:** How should an ASPECTS report be documented?
-**A:** Score, side, regions involved, imaging modality and time.
+**Q:** Historical ASPECTS threshold in thrombectomy selection?
+**A:** About 6 or more in the early trials.
+
+**Q:** Should a single low ASPECTS block thrombectomy?
+**A:** No; review it individually with modern large-core evidence.
+
+**Q:** When should prognostication be delayed?
+**A:** Until sedation, hypoxaemia, hypotension, hypoglycaemia, fever, seizures and metabolic encephalopathy are corrected.
+
+**Q:** What should a declining ASPECTS in large MCA infarction trigger?
+**A:** Early neurosurgical discussion about decompressive hemicraniectomy.
+
+**Q:** How should ASPECTS be documented?
+**A:** Score, side, regions, modality and time, for example "ASPECTS 6 on baseline NCCT, left insula, lentiform, M2, M5".

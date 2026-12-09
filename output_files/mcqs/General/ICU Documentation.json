@@ -115,7 +115,306 @@
       "origin": "seed",
       "status": "published",
       "created_at": "2026-12-02T00:00:00"
+    },
+    {
+      "id": "32436ea6-27b1-45ad-952e-fc5d41a01189",
+      "stem": "A resident notices that a drug dose written on the paper ICU chart is wrong. What is the correct way to amend the entry?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Overwrite the error with a single thick marker line"
+        },
+        {
+          "key": "B",
+          "text": "Single line through it, with date, time and signature"
+        },
+        {
+          "key": "C",
+          "text": "Use correction fluid, then initial and date the change"
+        },
+        {
+          "key": "D",
+          "text": "Erase the error and rewrite the entry neatly"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The source states corrections should be made with a single line through the error, with date, time and signature, and never by erasing, overwriting or using correction fluid. Erasing or using correction fluid destroys the original record and is explicitly prohibited; electronic systems should instead be amended with an audit trail.",
+      "difficulty": "easy",
+      "tags": [
+        "legal documentation",
+        "corrections",
+        "medical records"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:53:14",
+      "source": {
+        "kind": "theory",
+        "ref": "General/ICU Documentation/Documentation_in_Critical_Care.md",
+        "title": "ICU Documentation Principles and Legal Requirements"
+      }
+    },
+    {
+      "id": "12e263ea-40a7-4559-acb1-05fe84a5a9f3",
+      "stem": "Which identifiers must appear on every page of the ICU record?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Date of admission and the treating team name"
+        },
+        {
+          "key": "B",
+          "text": "Patient name and hospital admission number"
+        },
+        {
+          "key": "C",
+          "text": "Patient name, ID number and date of birth"
+        },
+        {
+          "key": "D",
+          "text": "Attending consultant name and unit bed number"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The source requires name, ID number and date of birth on every page, because misfiled pages attribute data to the wrong patient. Bed or team details do not uniquely identify the patient and would not prevent a sheet being filed in the wrong record.",
+      "difficulty": "easy",
+      "tags": [
+        "patient identification",
+        "legal documentation"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:53:14",
+      "source": {
+        "kind": "theory",
+        "ref": "General/ICU Documentation/Documentation_in_Critical_Care.md",
+        "title": "ICU Documentation Principles and Legal Requirements"
+      }
+    },
+    {
+      "id": "ab290685-1636-43e3-ad01-908607d51824",
+      "stem": "Which set of components correctly describes the ISBAR handover format?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Introduction, Situation, Background, Assessment, Recommendation"
+        },
+        {
+          "key": "B",
+          "text": "Introduction, Summary, Background, Assessment, Recommendation"
+        },
+        {
+          "key": "C",
+          "text": "Identification, Situation, Background, Assessment, Recommendation"
+        },
+        {
+          "key": "D",
+          "text": "Introduction, Situation, Baseline, Assessment, Recommendation"
+        },
+        {
+          "key": "E",
+          "text": "Introduction, Situation, Background, Action, Recommendation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "ISBAR stands for Introduction, Situation, Background, Assessment, Recommendation, and a 2024 systematic review reported better interprofessional communication and information transfer with its use. 'Identification' and 'Summary' are plausible but incorrect expansions of the 'I' and 'S'.",
+      "difficulty": "easy",
+      "tags": [
+        "handover",
+        "ISBAR",
+        "communication"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:53:14",
+      "source": {
+        "kind": "theory",
+        "ref": "General/ICU Documentation/Documentation_in_Critical_Care.md",
+        "title": "ICU Documentation Principles and Legal Requirements"
+      }
+    },
+    {
+      "id": "436689cb-45c8-47bf-8b6a-cefc2accfeb0",
+      "stem": "On ICU rounds the team uses FAST HUGS BID. How is this best described?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A structured handover format for shift change"
+        },
+        {
+          "key": "B",
+          "text": "A scoring system for ICU severity of illness"
+        },
+        {
+          "key": "C",
+          "text": "A checklist for safe medication reconciliation"
+        },
+        {
+          "key": "D",
+          "text": "A daily ICU care checklist used on rounds"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The source explicitly corrects the common misconception: FAST HUGS BID is a daily ICU care checklist used on rounds to prompt feeding, analgesia, sedation and the other items, and it is not a handover format. ISBAR, not FAST HUGS BID, is the handover and escalation tool.",
+      "difficulty": "medium",
+      "tags": [
+        "checklist",
+        "documentation principles",
+        "handover"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:53:14",
+      "source": {
+        "kind": "theory",
+        "ref": "General/ICU Documentation/Documentation_in_Critical_Care.md",
+        "title": "ICU Documentation Principles and Legal Requirements"
+      }
+    },
+    {
+      "id": "9724d9b0-af1e-4a8d-ad0f-1bc6e8c36717",
+      "stem": "A nurse writes 'patient seems better' in the progress note of a patient who had been hypotensive. Which replacement entry best meets documentation standards?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vitals stable, continue current management plan"
+        },
+        {
+          "key": "B",
+          "text": "Patient appears clinically better than yesterday"
+        },
+        {
+          "key": "C",
+          "text": "Patient looks improved and more comfortable now"
+        },
+        {
+          "key": "D",
+          "text": "BP improved from 85/50 to 110/70 mmHg after fluid"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The source contrasts the weak phrase 'patient seems better' with measurable language such as 'BP improved from 85/50 to 110/70 mmHg after 500 mL crystalloid'. The other options remain subjective or vague and do not record the finding, the intervention or the response.",
+      "difficulty": "medium",
+      "tags": [
+        "progress notes",
+        "objective language",
+        "quality"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:53:14",
+      "source": {
+        "kind": "theory",
+        "ref": "General/ICU Documentation/Documentation_in_Critical_Care.md",
+        "title": "ICU Documentation Principles and Legal Requirements"
+      }
+    },
+    {
+      "id": "f69077f2-17d6-4261-8c81-45cc697b2340",
+      "stem": "A right internal jugular central line is inserted at 02:00. Which documentation set best meets the required standard for the procedure note?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consent, indication, technique, complications, post-check"
+        },
+        {
+          "key": "B",
+          "text": "Consent, indication, operator, complications, outcome"
+        },
+        {
+          "key": "C",
+          "text": "Consent, operator, sterile technique, complications"
+        },
+        {
+          "key": "D",
+          "text": "Indication, technique, duration, blood loss, outcome"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The source states a procedure note should document consent, indication, operator, sterile technique, complications and post-procedure check, exemplified by a line note recording ultrasound and full barrier precautions with chest X-ray confirming tip position. Options omitting consent or the post-procedure check are incomplete.",
+      "difficulty": "medium",
+      "tags": [
+        "procedures",
+        "consent",
+        "legal documentation"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:53:14",
+      "source": {
+        "kind": "theory",
+        "ref": "General/ICU Documentation/Documentation_in_Critical_Care.md",
+        "title": "ICU Documentation Principles and Legal Requirements"
+      }
+    },
+    {
+      "id": "179bdf76-e90f-47d1-b2f7-520069f7f7e4",
+      "stem": "A resident routinely completes all progress notes from memory at the end of a 12-hour shift. What is the most appropriate corrective practice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chart at the bedside in real time using templates"
+        },
+        {
+          "key": "B",
+          "text": "Ask the nurse to write the medical entries instead"
+        },
+        {
+          "key": "C",
+          "text": "Reconstruct the shift from nursing charts later"
+        },
+        {
+          "key": "D",
+          "text": "Use a standard template and sign it at end of shift"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The source advises documenting as you go, not as you remember, using structured templates so detail is not lost; retrospective charting from memory produces inaccurate or incomplete records. Signing a template at the end of the shift still leaves the content reconstructed from memory rather than recorded at the time.",
+      "difficulty": "medium",
+      "tags": [
+        "timeliness",
+        "pitfalls",
+        "progress notes"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:53:14",
+      "source": {
+        "kind": "theory",
+        "ref": "General/ICU Documentation/Documentation_in_Critical_Care.md",
+        "title": "ICU Documentation Principles and Legal Requirements"
+      }
+    },
+    {
+      "id": "0bf01472-78f0-4579-8984-225a3073f4c4",
+      "stem": "After a family meeting in a 78-year-old with septic shock, the family agrees to a comfort-care plan. What should the note of this discussion contain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The names of relatives who were present at the bedside"
+        },
+        {
+          "key": "B",
+          "text": "Participants, discussion, decisions and goals of care"
+        },
+        {
+          "key": "C",
+          "text": "A summary of the prognosis given by the intensivist"
+        },
+        {
+          "key": "D",
+          "text": "Only the final code status and the date it changed"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The source requires family meeting notes to record who attended, what was said and what was decided, including goals of care and code status, because verbal communication alone cannot be shown later. Recording only a code status or a list of attendees omits the rationale and decisions that end-of-life documentation must capture.",
+      "difficulty": "hard",
+      "tags": [
+        "end-of-life care",
+        "family meetings",
+        "legal documentation"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:53:14",
+      "source": {
+        "kind": "theory",
+        "ref": "General/ICU Documentation/Documentation_in_Critical_Care.md",
+        "title": "ICU Documentation Principles and Legal Requirements"
+      }
     }
   ],
-  "updated_at": "2026-12-02T00:00:00"
+  "updated_at": "2026-12-09T13:53:14"
 }

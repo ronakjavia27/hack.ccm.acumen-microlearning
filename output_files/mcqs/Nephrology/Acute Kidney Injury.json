@@ -3,71 +3,35 @@
   "subtopic": "Acute Kidney Injury",
   "questions": [
     {
-      "id": "ef96b2b6-42c5-416f-8bb9-7aa0d0cf731a",
-      "stem": "A 65-year-old patient in the ICU has a urine output of 0.4 mL/kg/h for 7 hours. What is the next step?",
+      "id": "d9d2c5de-ded6-47f9-91bd-62d4bcf12995",
+      "stem": "A 62-year-old ICU patient's creatinine rises from 90 to 122 µmol/L over 36 hours. Which KDIGO criterion does this satisfy?",
       "options": [
         {
           "key": "A",
-          "text": "Activate the AKI care bundle"
+          "text": "Rise of 26.5 µmol/L within 7 days"
         },
         {
           "key": "B",
-          "text": "Administer furosemide"
+          "text": "Rise of 26.5 µmol/L within 48 hours"
         },
         {
           "key": "C",
-          "text": "Wait for creatinine results"
+          "text": "1.5 times baseline within 7 days"
         },
         {
           "key": "D",
-          "text": "Increase IV fluids empirically"
+          "text": "Urine output below 0.5 mL/kg/h for 6 h"
         }
       ],
-      "answer": "A",
-      "explanation": "The KDIGO urine output criterion for AKI is <0.5 mL/kg/h for ≥6 h. The bundle should be triggered on oliguria without waiting for creatinine. Increasing fluids or diuretics without assessment is inappropriate.",
-      "difficulty": "medium",
-      "tags": [
-        "AKI diagnosis",
-        "urine output"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T13:48:57",
-      "source": {
-        "kind": "theory",
-        "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
-        "title": "Acute Kidney Injury Care Bundle in ICU"
-      }
-    },
-    {
-      "id": "6a883df5-250b-4669-9872-869be6b98386",
-      "stem": "Which creatinine change meets KDIGO stage 1 AKI criteria?",
-      "options": [
-        {
-          "key": "A",
-          "text": "3.2× baseline in 3 days"
-        },
-        {
-          "key": "B",
-          "text": "Drop of 20 µmol/L in 48 hours"
-        },
-        {
-          "key": "C",
-          "text": "Rise of 30 µmol/L in 24 hours"
-        },
-        {
-          "key": "D",
-          "text": "1.7× baseline in 5 days"
-        }
-      ],
-      "answer": "D",
-      "explanation": "KDIGO stage 1 requires creatinine ≥1.5–1.9× baseline within 7 days. A 30 µmol/L rise would qualify if within 48h (not 24h). 3.2× baseline is stage 3.",
+      "answer": "B",
+      "explanation": "A creatinine rise of 26.5 µmol/L (0.3 mg/dL) or more within 48 hours is a KDIGO diagnostic criterion, and this patient rose 32 µmol/L over 36 hours. The 1.5-times-baseline criterion also applies within 7 days but is not met here (122/90 = 1.36), and the urine output criterion requires documented oliguria for at least 6 hours.",
       "difficulty": "easy",
       "tags": [
-        "AKI staging",
-        "creatinine"
+        "KDIGO staging",
+        "AKI definition"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:48:57",
+      "created_at": "2026-12-09T13:22:31",
       "source": {
         "kind": "theory",
         "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
@@ -75,35 +39,35 @@
       }
     },
     {
-      "id": "d209fc04-6e24-430d-a189-27ca049ac67d",
-      "stem": "A septic AKI patient remains hypotensive after 2L crystalloid. What is the next hemodynamic intervention?",
+      "id": "0ce3da73-47c0-4bd5-b64f-5c2f5bfc3ed2",
+      "stem": "A ventilated ICU patient has passed 0.3 mL/kg/h of urine for the last 7 hours. Creatinine is unchanged since admission. What is the most appropriate action?",
       "options": [
         {
           "key": "A",
-          "text": "Administer hydrocortisone"
+          "text": "Await a rise in serum creatinine"
         },
         {
           "key": "B",
-          "text": "Initiate CRRT"
+          "text": "Activate the AKI care bundle now"
         },
         {
           "key": "C",
-          "text": "Start norepinephrine"
+          "text": "Give a 500 mL crystalloid bolus"
         },
         {
           "key": "D",
-          "text": "Give another 1L bolus"
+          "text": "Repeat creatinine in 24 hours"
         }
       ],
-      "answer": "C",
-      "explanation": "Early vasopressors are indicated for fluid-refractory hypotension to maintain renal perfusion (target MAP ≥65 mmHg). Further fluids risk overload without addressing vasodilation. CRRT is premature without RRT indications.",
+      "answer": "B",
+      "explanation": "In ICU, oliguria often appears before creatinine rises, so the bundle is triggered on urine output below 0.5 mL/kg/h for 6 hours or more, which this patient meets at 7 hours. Waiting for a creatinine rise delays first-hour actions, and a fluid bolus is only indicated once volume status assessment shows hypovolaemia.",
       "difficulty": "medium",
       "tags": [
-        "sepsis",
-        "vasopressors"
+        "bundle trigger",
+        "oliguria"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:48:57",
+      "created_at": "2026-12-09T13:22:31",
       "source": {
         "kind": "theory",
         "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
@@ -111,143 +75,71 @@
       }
     },
     {
-      "id": "2e8a59d9-a9c0-49a2-b23c-78906893a1a1",
-      "stem": "Which drug should be stopped in a patient with AKI and lactate 4.5 mmol/L?",
+      "id": "c1e24015-eef7-4c13-b953-19553124d1d6",
+      "stem": "A patient with AKI and pulmonary oedema remains hypoxaemic despite diuretics and requires norepinephrine for hypotension. What is the preferred management?",
       "options": [
         {
           "key": "A",
-          "text": "Pantoprazole"
+          "text": "Liberal crystalloid resuscitation"
         },
         {
           "key": "B",
+          "text": "Early CRRT rather than prolonged diuresis"
+        },
+        {
+          "key": "C",
+          "text": "Escalating loop diuretic therapy"
+        },
+        {
+          "key": "D",
+          "text": "Fluid restriction alone and observe"
+        }
+      ],
+      "answer": "B",
+      "explanation": "For hypervolaemia or pulmonary oedema the bundle advises fluid restriction and a loop diuretic if not anuric, but early CRRT rather than prolonged diuretic trials when the patient is unstable. Escalating diuretics in a vasopressor-dependent patient delays definitive volume removal, and further crystalloid worsens the overload.",
+      "difficulty": "hard",
+      "tags": [
+        "fluid overload",
+        "RRT timing"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:22:31",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "d06549b9-6fbf-4eb1-9219-fd705f623ce9",
+      "stem": "A patient with AKI has an eGFR of 22 mL/min/1.73 m² and a raised lactate. Which drug should be stopped rather than dose-adjusted?",
+      "options": [
+        {
+          "key": "A",
           "text": "Metformin"
         },
         {
-          "key": "C",
-          "text": "Aspirin"
-        },
-        {
-          "key": "D",
-          "text": "Atorvastatin"
-        }
-      ],
-      "answer": "B",
-      "explanation": "Metformin should be held in AKI with raised lactate due to lactic acidosis risk. The others lack strong AKI contraindications.",
-      "difficulty": "easy",
-      "tags": [
-        "nephrotoxins",
-        "medication review"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T13:48:57",
-      "source": {
-        "kind": "theory",
-        "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
-        "title": "Acute Kidney Injury Care Bundle in ICU"
-      }
-    },
-    {
-      "id": "4204bc43-8762-4128-b930-9577814c086d",
-      "stem": "What is the first imaging study for AKI with fever and flank pain?",
-      "options": [
-        {
-          "key": "A",
-          "text": "MRI abdomen"
-        },
-        {
           "key": "B",
-          "text": "Renal ultrasound"
+          "text": "Meropenem"
         },
         {
           "key": "C",
-          "text": "Chest X-ray"
+          "text": "Vancomycin"
         },
         {
           "key": "D",
-          "text": "CT KUB"
-        }
-      ],
-      "answer": "B",
-      "explanation": "Renal ultrasound is first-line for suspected obstruction or urosepsis. CT KUB is reserved for inconclusive ultrasound or stone suspicion.",
-      "difficulty": "medium",
-      "tags": [
-        "obstruction",
-        "imaging"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T13:48:57",
-      "source": {
-        "kind": "theory",
-        "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
-        "title": "Acute Kidney Injury Care Bundle in ICU"
-      }
-    },
-    {
-      "id": "2242cde8-80e4-45ef-aa81-f3c7c5dd7452",
-      "stem": "Which trial showed no mortality benefit with accelerated RRT initiation?",
-      "options": [
-        {
-          "key": "A",
-          "text": "STARRT-AKI"
-        },
-        {
-          "key": "B",
-          "text": "ELAIN"
-        },
-        {
-          "key": "C",
-          "text": "SMART"
-        },
-        {
-          "key": "D",
-          "text": "PrevAKI"
+          "text": "Enoxaparin"
         }
       ],
       "answer": "A",
-      "explanation": "STARRT-AKI found no difference in 90-day mortality (43.9% vs 43.7%) with accelerated RRT. ELAIN reported benefit but was single-center.",
-      "difficulty": "hard",
-      "tags": [
-        "RRT timing",
-        "trials"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T13:48:57",
-      "source": {
-        "kind": "theory",
-        "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
-        "title": "Acute Kidney Injury Care Bundle in ICU"
-      }
-    },
-    {
-      "id": "d7d29baa-ca2f-4283-bd5b-e5d5f898421d",
-      "stem": "A patient with AKI stage 3 and pH 7.15 requires:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Oral sodium bicarbonate"
-        },
-        {
-          "key": "B",
-          "text": "Urgent nephrology referral"
-        },
-        {
-          "key": "C",
-          "text": "Repeat blood gas in 6 hours"
-        },
-        {
-          "key": "D",
-          "text": "IV normal saline bolus"
-        }
-      ],
-      "answer": "B",
-      "explanation": "Stage 3 AKI mandates same-day nephrology review. Severe acidosis (pH <7.2) with AKI may need RRT, not just bicarbonate or observation.",
+      "explanation": "Metformin should be held when eGFR is below 30 mL/min/1.73 m², lactate is raised, or the patient is unstable. Renally cleared drugs such as vancomycin, meropenem and enoxaparin are instead dose-adjusted with drug-level or exposure monitoring, ideally with pharmacy input.",
       "difficulty": "medium",
       "tags": [
-        "acidosis",
-        "referral"
+        "nephrotoxins",
+        "drug review"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:48:57",
+      "created_at": "2026-12-09T13:22:31",
       "source": {
         "kind": "theory",
         "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
@@ -255,41 +147,445 @@
       }
     },
     {
-      "id": "a5eacaed-3418-4c6b-ac2d-727c3447ef02",
-      "stem": "What is the ICU glucose target for AKI patients?",
+      "id": "657c3c9d-29fe-4a55-bbfb-5d4599106c74",
+      "stem": "In the single-centre PrevAKI trial of cardiac surgery patients with urinary [TIMP-2]·[IGFBP7] above 0.3, what did the KDIGO bundle achieve?",
       "options": [
         {
           "key": "A",
-          "text": "80–110 mg/dL"
+          "text": "No change in AKI incidence"
         },
         {
           "key": "B",
-          "text": "180–220 mg/dL"
+          "text": "Lower 90-day mortality"
         },
         {
           "key": "C",
-          "text": "140–180 mg/dL"
+          "text": "Less AKI within 72 hours"
         },
         {
           "key": "D",
-          "text": "No specific target"
+          "text": "Shorter ICU length of stay"
         }
       ],
       "answer": "C",
-      "explanation": "Target 140–180 mg/dL avoids both hyperglycemia harm and hypoglycemia risk. Tight control (80–110) increases mortality in critical care.",
-      "difficulty": "easy",
+      "explanation": "PrevAKI showed AKI within 72 hours in 55.1% versus 71.7% with the bundle (absolute risk reduction 16.6%), and moderate-to-severe AKI was also reduced. Other secondary outcomes, including mortality and length of stay, were not changed, so the signal is on AKI incidence and severity.",
+      "difficulty": "medium",
       "tags": [
-        "glucose",
-        "critical care"
+        "PrevAKI",
+        "bundle evidence"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:48:57",
+      "created_at": "2026-12-09T13:22:31",
       "source": {
         "kind": "theory",
         "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
         "title": "Acute Kidney Injury Care Bundle in ICU"
       }
+    },
+    {
+      "id": "9f6ed8f6-b3ad-4ed5-b0b3-50760d626d92",
+      "stem": "A stable ICU patient with stage 3 AKI has creatinine 480 µmol/L, potassium 5.1 mmol/L, pH 7.38, no fluid overload and preserved urine output. What is the most appropriate RRT strategy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start RRT to prevent uraemic complications"
+        },
+        {
+          "key": "B",
+          "text": "Defer RRT; no clinical trigger present"
+        },
+        {
+          "key": "C",
+          "text": "Start RRT immediately for the creatinine"
+        },
+        {
+          "key": "D",
+          "text": "Start pre-emptive CRRT before instability"
+        }
+      ],
+      "answer": "B",
+      "explanation": "KDIGO advises deciding on RRT by clinical context rather than arbitrary urea or creatinine thresholds, and trials of accelerated versus standard timing showed no survival benefit. This patient has no refractory hyperkalaemia, severe acidosis, fluid overload or uraemic complication, so pre-emptive dialysis is discouraged.",
+      "difficulty": "hard",
+      "tags": [
+        "RRT triggers",
+        "KDIGO"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:22:31",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "61b9ebde-f5ba-401c-8826-80b4a456189c",
+      "stem": "Which of the following patients with AKI should be referred to nephrology the same day?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AKI in a kidney transplant recipient"
+        },
+        {
+          "key": "B",
+          "text": "AKI with a raised CRP and fever"
+        },
+        {
+          "key": "C",
+          "text": "Stage 1 AKI after contrast exposure"
+        },
+        {
+          "key": "D",
+          "text": "Stage 2 AKI with good urine output"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Same-day (within 12 hours) nephrology referral covers all stage 3 AKI, suspected glomerulonephritis or vasculitis, rapidly worsening function, likely dialysis and any AKI in a kidney transplant recipient. Stage 1 or 2 AKI without red flags needs senior review rather than urgent nephrology input.",
+      "difficulty": "medium",
+      "tags": [
+        "referral criteria",
+        "transplant"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:22:31",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "c7704df1-188f-4968-9479-2a7f5824391f",
+      "stem": "A patient with AKI, fever and flank pain has suspected obstructed urosepsis. When should renal tract ultrasound be performed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only if creatinine keeps rising"
+        },
+        {
+          "key": "B",
+          "text": "Immediately, before any delay"
+        },
+        {
+          "key": "C",
+          "text": "Within 48 hours of admission"
+        },
+        {
+          "key": "D",
+          "text": "Within 24 hours of admission"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Ultrasound is immediate when urosepsis with obstruction or a high suspicion of post-renal AKI is present, because an infected obstructed kidney needs urgent decompression (nephrostomy or stent). Otherwise imaging is performed within 24 hours if the cause is unclear or there is no improvement.",
+      "difficulty": "easy",
+      "tags": [
+        "imaging",
+        "obstruction"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:22:31",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "d2592061-aef9-48f0-b6f5-586625de09d3",
+      "stem": "A 62-year-old ICU patient with sepsis has a baseline creatinine of 1.0 mg/dL. Which finding meets the KDIGO definition of AKI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Creatinine ≥1.2 × baseline within 7 days"
+        },
+        {
+          "key": "B",
+          "text": "Creatinine rise ≥0.3 mg/dL within 48 h"
+        },
+        {
+          "key": "C",
+          "text": "Creatinine rise ≥0.5 mg/dL within 24 h"
+        },
+        {
+          "key": "D",
+          "text": "Urine output <0.5 mL/kg/h for 12 h"
+        }
+      ],
+      "answer": "B",
+      "explanation": "KDIGO defines AKI as a creatinine rise ≥0.3 mg/dL (26.5 µmol/L) within 48 h, or creatinine ≥1.5 × baseline within 7 days, or urine output <0.5 mL/kg/h for 6 h. A 0.5 mg/dL rise over 24 h is not a KDIGO criterion, and a 1.2 × baseline rise falls below the 1.5 × threshold.",
+      "difficulty": "easy",
+      "tags": [
+        "KDIGO definition",
+        "creatinine",
+        "urine output"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:24:50",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Pathophysiology_Biomarkers_Prevention.md",
+        "title": "Acute Kidney Injury Pathophysiology, Biomarkers, and Prevention"
+      }
+    },
+    {
+      "id": "0f25e39f-a4a0-4c1b-85cd-b373e5dd8dcd",
+      "stem": "A septic patient is normotensive after resuscitation but develops oliguria and a rising creatinine. Which mechanism best explains sepsis-associated AKI at normal systemic pressure?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Afferent arteriolar dilation with high Pgc"
+        },
+        {
+          "key": "B",
+          "text": "Global renal hypoperfusion from low output"
+        },
+        {
+          "key": "C",
+          "text": "Heterogeneous microvascular flow and shunting"
+        },
+        {
+          "key": "D",
+          "text": "Diffuse microthrombi with normal perfusion"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The source states sepsis does not simply cause global hypoperfusion: there is heterogeneous microvascular flow with some areas over-perfused and others ischemic, plus endothelial activation, microthrombi and impaired autoregulation, producing functional shunting and regional hypoxia despite normal systemic pressure. Global hypoperfusion from low cardiac output is the classic but incomplete explanation and does not account for injury at normal pressure.",
+      "difficulty": "medium",
+      "tags": [
+        "sepsis-AKI",
+        "microcirculation",
+        "pathophysiology"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:24:50",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Pathophysiology_Biomarkers_Prevention.md",
+        "title": "Acute Kidney Injury Pathophysiology, Biomarkers, and Prevention"
+      }
+    },
+    {
+      "id": "7fec4349-7ca0-4a7c-9908-d8b362fa3062",
+      "stem": "A high-risk post-cardiac-surgery patient has urinary [TIMP-2]·[IGFBP7] measured on ICU admission. What does this biomarker detect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Glomerular filtration rate fall from baseline"
+        },
+        {
+          "key": "B",
+          "text": "Endothelial activation and glycocalyx shedding"
+        },
+        {
+          "key": "C",
+          "text": "Tubular stress with G1 cell-cycle arrest"
+        },
+        {
+          "key": "D",
+          "text": "Proximal tubular cell necrosis and apoptosis"
+        }
+      ],
+      "answer": "C",
+      "explanation": "[TIMP-2]·[IGFBP7] are urinary markers of tubular stress causing G1 cell-cycle arrest (TIMP-2 distal, IGFBP7 proximal), cleared to predict stage 2–3 AKI within 12 h, with cut-offs of 0.3 (increased risk) and 2.0 (high risk) (ng/mL)²/1000. It signals stress rather than established necrosis or apoptosis, and it is not a GFR marker like creatinine or cystatin C.",
+      "difficulty": "medium",
+      "tags": [
+        "TIMP-2/IGFBP7",
+        "biomarkers",
+        "cell-cycle arrest"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:24:50",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Pathophysiology_Biomarkers_Prevention.md",
+        "title": "Acute Kidney Injury Pathophysiology, Biomarkers, and Prevention"
+      }
+    },
+    {
+      "id": "4e2c4e26-af81-42f1-acec-aed27f613f56",
+      "stem": "Which statement about NGAL as an AKI biomarker is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Urine marker unaffected by inflammation"
+        },
+        {
+          "key": "B",
+          "text": "Falls early and predicts renal recovery"
+        },
+        {
+          "key": "C",
+          "text": "Rises within 24–48 h, specific for AKI"
+        },
+        {
+          "key": "D",
+          "text": "Rises within 2–6 h, but elevated in CKD"
+        }
+      ],
+      "answer": "D",
+      "explanation": "NGAL (plasma or urine) rises within 2–6 h, earlier than creatinine, and is useful after cardiac surgery, sepsis and contrast, but it is raised in systemic inflammation, infection, CKD and malignancy. The 24–48 h lag belongs to creatinine, and NGAL is not specific because inflammation and malignancy distort it.",
+      "difficulty": "medium",
+      "tags": [
+        "NGAL",
+        "biomarkers",
+        "kinetics"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:24:50",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Pathophysiology_Biomarkers_Prevention.md",
+        "title": "Acute Kidney Injury Pathophysiology, Biomarkers, and Prevention"
+      }
+    },
+    {
+      "id": "b8417809-df58-4efe-a30b-a059f516e306",
+      "stem": "In BigpAK-2, biomarker-selected major-surgery patients received a KDIGO-based preventive bundle. What was the rate of moderate or severe AKI at 72 h?",
+      "options": [
+        {
+          "key": "A",
+          "text": "14.4% vs 22.3%, OR 0.57"
+        },
+        {
+          "key": "B",
+          "text": "14.4% vs 22.3%, OR 2.30"
+        },
+        {
+          "key": "C",
+          "text": "30.1% vs 28.9%, OR 0.94"
+        },
+        {
+          "key": "D",
+          "text": "22.3% vs 14.4%, OR 1.75"
+        }
+      ],
+      "answer": "A",
+      "explanation": "BigpAK-2 (Lancet 2025, 34 centres, 8 European countries) randomised patients with urinary [TIMP-2]·[IGFBP7] ≥0.3 plus a risk factor to a KDIGO-based bundle versus usual care: moderate or severe AKI within 72 h was 14.4% vs 22.3% (OR 0.57; NNT about 12). Reversing the arms (22.3% vs 14.4%) misrepresents the direction of benefit; the trial was funded by the assay manufacturer.",
+      "difficulty": "easy",
+      "tags": [
+        "BigpAK-2",
+        "prevention bundle",
+        "landmark trial"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:24:50",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Pathophysiology_Biomarkers_Prevention.md",
+        "title": "Acute Kidney Injury Pathophysiology, Biomarkers, and Prevention"
+      }
+    },
+    {
+      "id": "a98cf311-c2d6-4b5a-ab1a-36fb6a4d8997",
+      "stem": "A resuscitated septic shock patient is now fluid overloaded with rising intra-abdominal pressure. Which fluid strategy best protects the kidney?",
+      "options": [
+        {
+          "key": "A",
+          "text": "High-chloride saline with fluid overload"
+        },
+        {
+          "key": "B",
+          "text": "Persistent hypovolemia with low MAP"
+        },
+        {
+          "key": "C",
+          "text": "Balanced crystalloid, then de-resuscitation"
+        },
+        {
+          "key": "D",
+          "text": "Liberal fluid loading to raise urine output"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The source advises rapid correction of hypovolemia with balanced crystalloids (Plasma-Lyte, Ringer lactate) rather than high-chloride fluids, avoiding both persistent hypovolemia and fluid overload, then a conservative phase with de-resuscitation using diuretics or RRT if overloaded. Liberal loading to chase urine output worsens venous congestion, interstitial edema and raised intra-abdominal pressure, all of which reduce renal perfusion.",
+      "difficulty": "medium",
+      "tags": [
+        "fluid strategy",
+        "venous congestion",
+        "prevention"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:24:50",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Pathophysiology_Biomarkers_Prevention.md",
+        "title": "Acute Kidney Injury Pathophysiology, Biomarkers, and Prevention"
+      }
+    },
+    {
+      "id": "d8de31a4-6274-4586-889b-2ac203e811d5",
+      "stem": "Which nephrotoxin combination should be avoided in ICU patients when alternatives exist?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vancomycin plus liposomal amphotericin B"
+        },
+        {
+          "key": "B",
+          "text": "Norepinephrine plus isotonic saline"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone plus balanced crystalloid"
+        },
+        {
+          "key": "D",
+          "text": "Vancomycin plus piperacillin-tazobactam"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Nephrotoxin stewardship in the source specifically flags avoiding vancomycin plus piperacillin-tazobactam when alternatives exist, alongside once-daily short-course aminoglycosides, liposomal amphotericin B, and avoiding NSAIDs and ACEi/ARB when unstable. Liposomal amphotericin B is the safer formulation, so pairing it with vancomycin is not the flagged combination.",
+      "difficulty": "easy",
+      "tags": [
+        "nephrotoxins",
+        "stewardship",
+        "prevention"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:24:50",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Pathophysiology_Biomarkers_Prevention.md",
+        "title": "Acute Kidney Injury Pathophysiology, Biomarkers, and Prevention"
+      }
+    },
+    {
+      "id": "38a1d098-77b8-46e5-a28e-e710eb56ffcb",
+      "stem": "A patient with CKD and diabetes needs a contrast-enhanced CT. Which prevention strategy is supported for contrast-associated AKI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IV sodium bicarbonate plus NAC routinely"
+        },
+        {
+          "key": "B",
+          "text": "IV isotonic saline 1 mL/kg/h for 6–12 h"
+        },
+        {
+          "key": "C",
+          "text": "High-dose iso-osmolar contrast agent"
+        },
+        {
+          "key": "D",
+          "text": "Withhold all fluids before the procedure"
+        }
+      ],
+      "answer": "B",
+      "explanation": "The source recommends the lowest feasible dose of iso- or low-osmolar contrast with IV isotonic saline before and after, for example 1 mL/kg/h for 6–12 h, while avoiding other nephrotoxins. Sodium bicarbonate and N-acetylcysteine have mixed evidence and are not universally recommended, and dehydration is itself a listed risk factor, so withholding fluids is harmful.",
+      "difficulty": "medium",
+      "tags": [
+        "contrast-AKI",
+        "hydration",
+        "prevention"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:24:50",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/Acute Kidney Injury/AKI_Pathophysiology_Biomarkers_Prevention.md",
+        "title": "Acute Kidney Injury Pathophysiology, Biomarkers, and Prevention"
+      }
     }
   ],
-  "updated_at": "2026-12-07T13:48:57"
+  "updated_at": "2026-12-09T13:24:50"
 }

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVA: Neural Triggering and the EAdi Signal</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🧠 NAVA: Neural Triggering and the EAdi Signal</h1>
+  <p>How neurally adjusted ventilatory assist works, how to set it up and read EAdi, how to troubleshoot, and what the trials show</p>
+  <div class="chips"><span>EAdi catheter</span><span>Neural trigger and cycle</span><span>NAVA level</span><span>Synchrony</span><span>Troubleshooting</span><span>Evidence</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#why">2 Rationale</a><a href="#signal">3 Signal and pressure</a><a href="#start">4 Starting</a><a href="#read">5 Reading EAdi</a><a href="#trouble">6 Troubleshooting</a><a href="#proscons">7 Pros and cons</a><a href="#evid">8 Evidence</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> NAVA is a <b>proportional, patient-triggered, patient-cycled</b> mode. A special nasogastric catheter records the <b>electrical activity of the diaphragm (EAdi)</b>. The ventilator starts a breath when EAdi rises, delivers airway pressure proportional to EAdi through the breath, and cycles off when EAdi falls. The patient controls rate, inspiratory time and tidal volume through neural drive. It <b>improves synchrony</b>, but randomised trials have not shown a clear clinical advantage over pressure support, so use it as a tool for asynchrony problems rather than a routine mode.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<ul>
+<li>It needs an intact respiratory drive and an intact phrenic nerve to diaphragm pathway.</li>
+<li>It does not replace a lung-protective strategy: PEEP, tidal volume limits and overall targets still apply.</li>
+<li>This page is the focused NAVA topic; the companion page on NAVA, P0.1 and SmartCare covers the three together.</li>
+</ul>
+</section>
+
+<section id="why">
+<h2><span class="num">2</span> Why NAVA: the physiological rationale</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Normal breathing</h4><p>Respiratory centres drive the phrenic nerve and the diaphragm contracts, giving negative intrathoracic pressure and airflow. Neural output sets when to breathe, how hard and for how long.</p></div>
+<div class="card red"><h4>Problem with conventional modes</h4><ul>
+<li>Trigger delay: pressure or flow changes are detected after the diaphragm has started to contract.</li>
+<li>Cycle mismatch: fixed flow or time criteria may not match the neural end of inspiration.</li>
+<li>Fixed pressure support can over- or under-assist as demand changes.</li>
+<li>Leaks and intrinsic PEEP disturb triggering and cycling.</li>
+</ul></div>
+</div>
+<div class="call info"><b>What NAVA changes.</b> The control signal is the neural drive itself, so triggering and cycling follow the diaphragm, and support rises and falls with neural output breath by breath. The aim is better neuro-mechanical coupling and avoidance of both over-assistance and under-assistance, both of which can harm the diaphragm.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+</section>
+
+<section id="signal">
+<h2><span class="num">3</span> The signal and how pressure is generated</h2>
+<div class="steps">
+<div class="s"><b>Catheter</b> A nasogastric or orogastric tube with an array of electrodes near the tip, positioned at the level of the diaphragm in the oesophagus.</div>
+<div class="s"><b>Detection</b> The electrodes record diaphragm muscle activity in microvolts. Signal processing locates the diaphragm along the array, subtracts signals above and below it (which have opposite phase) and filters out interference, leaving the EAdi trace.</div>
+<div class="s"><b>Trigger</b> A rise in EAdi triggers the breath, before airflow or pressure change.</div>
+<div class="s"><b>Support</b> Airway pressure above PEEP equals the <b>NAVA level</b> multiplied by the EAdi at that moment, updated continuously through inspiration.</div>
+<div class="s"><b>Cycle</b> The breath ends when EAdi falls to a set fraction of its peak, by default about 70% on the commonly used platform.</div>
+</div>
+<div class="call pearl"><b>Key relationship:</b> <b>pressure above PEEP = NAVA level (cm H₂O per µV) × EAdi</b>. A higher neural drive gives more pressure; the same NAVA level keeps the same proportionality between drive and support. Peak pressure above PEEP reflects peak EAdi for that breath.</div>
+</section>
+
+<section id="start">
+<h2><span class="num">4</span> Starting and titrating</h2>
+<div class="grid g2">
+<div class="card green"><h4>Prerequisites</h4><ul>
+<li>Spontaneous respiratory drive: not apnoeic, not deeply sedated, not paralysed.</li>
+<li>Intact phrenic nerve and diaphragm.</li>
+<li>A NAVA-capable ventilator and an EAdi catheter.</li>
+<li>Cautions as for any nasogastric tube, such as oesophageal pathology or bleeding risk.</li>
+</ul></div>
+<div class="card blue"><h4>Catheter placement</h4><ul>
+<li>Insert like a nasogastric tube and confirm it is in the stomach by the usual methods.</li>
+<li>Use the ventilator positioning display: aim for a clear EAdi signal with minimal cardiac (QRS) interference.</li>
+<li>Check position on X-ray when the signal or tube position is in doubt.</li>
+</ul></div>
+</div>
+<div class="steps">
+<div class="s"><b>Set the basics</b> Mode NAVA, PEEP and FiO₂ by your lung-protective strategy, a backup rate or pressure-controlled backup for apnoea or signal loss, and an upper pressure limit alarm.</div>
+<div class="s"><b>Choose a starting NAVA level</b> Follow your unit protocol and the manufacturer's guidance. Adjust the level in small steps while watching the response.</div>
+<div class="s"><b>Titrate to the goal</b> Comfortable breathing pattern, acceptable tidal volume, stable gases, and EAdi that is reduced but not abolished. Too low a level leaves a high EAdi, fatigue and distress; too high a level lowers EAdi and leaves the diaphragm inactive.</div>
+<div class="s"><b>Reassess</b> Review EAdi peaks, respiratory rate, tidal volume, accessory muscle use, comfort and blood gases whenever the clinical picture changes.</div>
+</div>
+</section>
+
+<section id="read">
+<h2><span class="num">5</span> Reading the EAdi waveform</h2>
+<div class="tw"><table class="wrap">
+<thead><tr><th>Feature</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><b>Baseline</b></td><td>Near zero at end-expiration</td></tr>
+<tr><td><b>Peak</b></td><td>Neural inspiratory drive for that breath</td></tr>
+<tr><td><b>Smooth phasic bursts</b></td><td>Good signal</td></tr>
+<tr><td><b>Noisy, erratic or constantly high</b></td><td>Artefact, poor catheter position or very high drive</td></tr>
+<tr><td><b>Rising trend</b></td><td>Increasing drive: pain, anxiety, hypoxaemia, acidosis or increased load</td></tr>
+<tr><td><b>Falling trend</b></td><td>Improving condition, over-assistance or sedation</td></tr>
+</tbody></table></div>
+<p>EAdi can also be used as a <b>respiratory drive monitor</b> when the patient is on another mode, as long as the catheter is in place.</p>
+</section>
+
+<section id="trouble">
+<h2><span class="num">6</span> Troubleshooting</h2>
+<div class="grid g2">
+<div class="card orange"><h4>No or poor EAdi</h4><ul>
+<li>Causes: catheter too high or low, faulty catheter, deep sedation, neuromuscular block, central apnoea, severe diaphragm dysfunction or phrenic injury.</li>
+<li>Actions: reposition with the positioning tool, lighten sedation if excessive, confirm spontaneous effort, replace the catheter if faulty, use backup ventilation while there is no reliable signal.</li>
+</ul></div>
+<div class="card purple"><h4>Cardiac artefact</h4><ul>
+<li>QRS-like spikes on the trace, usually a catheter close to the heart.</li>
+<li>Move the catheter slightly and use the positioning and filtering functions.</li>
+</ul></div>
+<div class="card red"><h4>Asynchrony despite NAVA</h4><ul>
+<li>Check secretions, bronchospasm, a kinked tube, a NAVA level that is too low or too high, pain and agitation.</li>
+<li>Optimise the level, treat the cause, and consider another mode if severe.</li>
+</ul></div>
+<div class="card blue"><h4>High EAdi with distress</h4><ul>
+<li>High neural drive: hypoxaemia, hypercapnia, acidosis, pain, anxiety, a stiff or obstructed lung.</li>
+<li>Treat the cause first; reassess the NAVA level or the whole strategy.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="proscons">
+<h2><span class="num">7</span> Advantages, limits and comparison</h2>
+<div class="tw"><table class="wrap">
+<thead><tr><th>Feature</th><th>Conventional (pressure support, SIMV)</th><th>NAVA</th></tr></thead>
+<tbody>
+<tr><td>Trigger</td><td>Pressure or flow</td><td>EAdi</td></tr>
+<tr><td>Cycle-off</td><td>Flow, time or pressure criteria</td><td>EAdi falling to a set fraction of its peak</td></tr>
+<tr><td>Support pattern</td><td>Fixed level or limited proportionality</td><td>Continuously proportional to EAdi</td></tr>
+<tr><td>Leaks</td><td>Impair triggering and cycling</td><td>Less affected</td></tr>
+<tr><td>Intrinsic PEEP</td><td>Can delay or fail triggering</td><td>Triggering less affected</td></tr>
+<tr><td>Breathing variability</td><td>Often reduced</td><td>Preserved</td></tr>
+<tr><td>Hardware</td><td>Standard</td><td>EAdi catheter and NAVA ventilator</td></tr>
+<tr><td>Best suited for</td><td>Most patients</td><td>Spontaneous drive with asynchrony, high work of breathing, non-invasive ventilation, children</td></tr>
+</tbody></table></div>
+<div class="grid g2">
+<div class="card green"><h4>Advantages</h4><ul><li>Better patient–ventilator synchrony.</li><li>Support matched to demand breath by breath.</li><li>Less influenced by leaks and intrinsic PEEP.</li><li>Plausible protection against over-unloading of the diaphragm.</li></ul></div>
+<div class="card red"><h4>Limits</h4><ul><li>Needs drive and an intact phrenic pathway.</li><li>Special catheter and ventilator, with training and cost.</li><li>Signal artefact or loss may force a fall-back mode.</li><li>Outcome benefit is not established.</li></ul></div>
+</div>
+</section>
+
+<section id="evid">
+<h2><span class="num">8</span> Evidence</h2>
+<div class="trial"><span class="tag benefit">Synchrony</span><div class="t">NAVA versus pressure support: asynchrony</div><div class="meta">Pettenuzzo et al. · Crit Care Med 2019 · 26 studies (522 patients), 16 in the meta-analysis</div>
+<div class="row"><b>Result:</b> NAVA reduced the asynchrony index (mean difference −8.12 points; very low-quality evidence) and severe asynchrony (index above 10%; odds ratio 0.42; moderate-quality evidence). Clinical outcome effects were not established.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="take"><b>Take-home:</b> NAVA improves synchrony.</div></div>
+<div class="trial"><span class="tag mixed">Weaning</span><div class="t">NAVA as a weaning mode</div><div class="meta">Yuan et al. · Crit Care 2021 · 7 randomised or crossover studies, 693 patients</div>
+<div class="row"><b>Result:</b> weaning success was higher with NAVA than with other partial support modes (odds ratio 1.93). NAVA was also associated with shorter ventilation, lower hospital mortality (odds ratio 0.58) and more ventilator-free days. The authors present these as suggestive findings for difficult-to-wean patients.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+<div class="take"><b>Take-home:</b> pooled small trials point to benefit; large definitive confirmation is still lacking.</div></div>
+<div class="trial"><span class="tag mixed">Randomised trial</span><div class="t">NAVA in acute respiratory failure</div><div class="meta">Kacmarek et al. · Intensive Care Med 2020 · 306 patients</div>
+<div class="row"><b>Result:</b> median ventilator-free days at day 28 were 22 with NAVA against 18 with conventional ventilation; hospital deaths 25.5% against 30.7%.<sup class="cite"><a href="#ref-5">[5]</a></sup></div>
+<div class="take"><b>Take-home:</b> signal of benefit against a conventional control.</div></div>
+<div class="trial"><span class="tag neutral">Randomised trial</span><div class="t">NAVA versus pressure support in early weaning</div><div class="meta">Demoule et al. · Crit Care 2016</div>
+<div class="row"><b>Result:</b> ventilator-free days were not significantly different (median 21 against 17, p = 0.12), and stay and mortality did not differ.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> against pressure support, a clear clinical advantage is not shown.</div></div>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Outcome evidence.</b> The note says no mortality or ventilator-free day benefit is proven in adults. Newer randomised data and a 2021 meta-analysis of weaning trials show signals of benefit (ventilator-free days, weaning success, hospital mortality), mostly from small trials and against mixed comparators. The page states both the signal and its limits.</div>
+<div class="call warn"><b>Pressure formula.</b> The note writes pressure as the NAVA level times the peak-minus-minimum EAdi for the breath. In operation, pressure is updated continuously from the instantaneous EAdi, so peak pressure reflects peak EAdi. The page uses that form.</div>
+<div class="call warn"><b>Numbers not reproduced.</b> The suggested starting NAVA level of 1 to 2 cm H₂O per µV and titration steps of 0.2 to 0.5, the 9-electrode catheter and 16 ms sampling were not matched to a source here and are replaced by "follow the unit protocol and manufacturer guidance".</div>
+<div class="call warn"><b>"Independent of" claims.</b> The note says triggering is independent of leaks, circuit mechanics and intrinsic PEEP. The page says "less affected", since signal quality, catheter position and mechanics still matter. The claim that NAVA reduces sedation requirements is not supported here and is omitted.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>NAVA responds to neural output, not to airway mechanics.</li>
+<li>Pressure above PEEP = NAVA level × EAdi.</li>
+<li>Best candidate: spontaneous drive with asynchrony or high work of breathing.</li>
+<li>No EAdi: think deep sedation, paralysis, apnoea or a catheter problem.</li>
+<li>Aim for reduced but present EAdi: not high with distress, not near zero.</li>
+<li>Use the EAdi trend as a drive monitor.</li>
+<li>Lung protection still depends on PEEP and tidal volume limits.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Published trial and meta-analysis abstracts via PubMed and the journals, and the user's source note; retrieved 2026-12-08. Confirm with local protocol and the ventilator manual.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1097/CCM.0000000000003719" target="_blank" rel="noopener noreferrer">Pettenuzzo T et al. Effect of NAVA on patient-ventilator interaction in mechanically ventilated adults: systematic review and meta-analysis, Crit Care Med 2019</a></li>
+<li id="ref-2"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4798043/" target="_blank" rel="noopener noreferrer">Demoule A et al. Comparison of NAVA and pressure support during the early phase of weaning from mechanical ventilation: randomised controlled study, Crit Care 2016</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1038/71012" target="_blank" rel="noopener noreferrer">Sinderby C et al. Neural control of mechanical ventilation in respiratory failure, Nat Med 1999</a></li>
+<li id="ref-4"><a href="https://doi.org/10.1186/s13054-021-03644-z" target="_blank" rel="noopener noreferrer">Yuan X et al. NAVA as a weaning mode for adults with invasive mechanical ventilation: systematic review and meta-analysis, Crit Care 2021</a></li>
+<li id="ref-5"><a href="https://link.springer.com/content/pdf/10.1007/s00134-020-06181-5.pdf" target="_blank" rel="noopener noreferrer">Kacmarek RM et al. Neurally adjusted ventilatory assist in acute respiratory failure: a randomized controlled trial, Intensive Care Med 2020</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What does NAVA stand for?</summary><div class="a">Neurally adjusted ventilatory assist.</div></details>
+<details class="fc"><summary>What signal drives NAVA?</summary><div class="a">Electrical activity of the diaphragm (EAdi), recorded by a catheter in the oesophagus.</div></details>
+<details class="fc"><summary>How is a NAVA breath triggered?</summary><div class="a">By a rise in EAdi, before flow or pressure changes.</div></details>
+<details class="fc"><summary>How is a NAVA breath cycled off?</summary><div class="a">When EAdi falls to a set fraction of its peak, by default about 70%.</div></details>
+<details class="fc"><summary>What is the NAVA pressure equation?</summary><div class="a">Pressure above PEEP = NAVA level (cm H₂O per µV) × EAdi.</div></details>
+<details class="fc"><summary>What does the patient control in NAVA?</summary><div class="a">Respiratory rate, inspiratory time, tidal volume (via neural effort) and flow pattern.</div></details>
+<details class="fc"><summary>What is the NAVA level?</summary><div class="a">The gain, in cm H₂O per µV, set by the clinician.</div></details>
+<details class="fc"><summary>Why is NAVA called proportional?</summary><div class="a">Pressure follows EAdi throughout inspiration, not only at its start.</div></details>
+<details class="fc"><summary>Main prerequisite for NAVA?</summary><div class="a">Intact respiratory drive and an intact phrenic nerve to diaphragm pathway.</div></details>
+<details class="fc"><summary>Who is not suitable for NAVA?</summary><div class="a">Apnoeic, deeply sedated or paralysed patients, or those with severe diaphragm or phrenic nerve dysfunction.</div></details>
+<details class="fc"><summary>How is the catheter positioned?</summary><div class="a">Inserted like a nasogastric tube, then adjusted using the ventilator positioning display for a clear EAdi with minimal cardiac artefact.</div></details>
+<details class="fc"><summary>What backup should be set?</summary><div class="a">A backup rate or pressure-controlled ventilation for apnoea or signal loss, plus an upper pressure limit.</div></details>
+<details class="fc"><summary>What happens if the NAVA level is too low?</summary><div class="a">High EAdi, high work of breathing, fatigue and distress.</div></details>
+<details class="fc"><summary>What happens if the NAVA level is too high?</summary><div class="a">Over-assistance with low EAdi and an inactive diaphragm.</div></details>
+<details class="fc"><summary>Goal of titration?</summary><div class="a">Comfortable pattern and acceptable tidal volume with EAdi reduced but not abolished.</div></details>
+<details class="fc"><summary>What should EAdi be at end-expiration?</summary><div class="a">Near zero.</div></details>
+<details class="fc"><summary>What does a rising EAdi trend suggest?</summary><div class="a">Increasing drive: pain, anxiety, hypoxaemia, acidosis or increased load.</div></details>
+<details class="fc"><summary>What does QRS-like spiking on the EAdi trace mean?</summary><div class="a">Cardiac artefact from a catheter close to the heart; reposition it.</div></details>
+<details class="fc"><summary>Causes of no or poor EAdi?</summary><div class="a">Catheter malposition or fault, deep sedation, neuromuscular block, central apnoea, diaphragm dysfunction or phrenic injury.</div></details>
+<details class="fc"><summary>What if there is asynchrony despite NAVA?</summary><div class="a">Check secretions, bronchospasm, kinked tube, wrong NAVA level, pain and agitation; treat the cause and consider another mode.</div></details>
+<details class="fc"><summary>NAVA versus pressure support: asynchrony meta-analysis result?</summary><div class="a">Lower asynchrony index (mean difference −8.12) and less severe asynchrony (odds ratio 0.42).</div></details>
+<details class="fc"><summary>NAVA weaning meta-analysis: weaning success?</summary><div class="a">Odds ratio 1.93 versus other partial support modes (7 studies, 693 patients).</div></details>
+<details class="fc"><summary>Kacmarek 2020: ventilator-free days?</summary><div class="a">Median 22 with NAVA against 18 with conventional ventilation (306 patients).</div></details>
+<details class="fc"><summary>Demoule 2016: NAVA versus pressure support in early weaning?</summary><div class="a">No significant difference in ventilator-free days (21 against 17, p = 0.12).</div></details>
+<details class="fc"><summary>Does NAVA replace lung-protective ventilation?</summary><div class="a">No; PEEP, tidal volume limits and the overall strategy still apply.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: published meta-analysis and trial abstracts via PubMed, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

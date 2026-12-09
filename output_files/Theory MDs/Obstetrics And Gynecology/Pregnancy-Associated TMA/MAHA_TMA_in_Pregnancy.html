@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microangiopathic Anaemia and TMA in Pregnancy</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🩸 Microangiopathic Anaemia and TMA in Pregnancy</h1>
+  <p>Telling pre-eclampsia, HELLP, AFLP, TTP, aHUS and DIC apart, and what to do first</p>
+  <div class="chips"><span>MAHA</span><span>Schistocytes</span><span>HELLP</span><span>AFLP</span><span>TTP and ADAMTS13</span><span>aHUS</span><span>Plasma exchange</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#causes">2 Causes</a><a href="#compare">3 Differentiation</a><a href="#work">4 Work-up</a><a href="#algo">5 Algorithm</a><a href="#mgmt">6 Management</a><a href="#prog">7 Prognosis</a><a href="#corr">8 Corrections</a><a href="#pearls">9 Pearls</a><a href="#sources">10 Sources</a><a href="#recall">11 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Definitions and core idea</h2>
+<div class="call pearl"><b>In 30 seconds:</b> <b>MAHA</b> is haemolysis from red-cell fragmentation in small vessels (schistocytes, high LDH, low haptoglobin, raised indirect bilirubin, reticulocytosis, negative DAT). <b>TMA</b> is MAHA plus thrombocytopenia plus organ injury. In pregnancy the commonest cause is <b>pre-eclampsia or HELLP</b>, but you must not miss <b>TTP</b> (ADAMTS13 deficiency), <b>complement-mediated aHUS</b>, <b>AFLP</b> (a mimic) and <b>DIC</b>. Send ADAMTS13 early; <b>start plasma exchange without waiting if TTP is likely</b>; and if MAHA and low platelets do not improve 48 to 72 hours after delivery, reconsider TTP or aHUS.</div>
+<ul>
+<li>Pregnancy-related TMA: pre-eclampsia with severe features (after 20 weeks) and HELLP.</li>
+<li>Primary TMA: TTP (acquired autoimmune or congenital) and complement-mediated aHUS.</li>
+<li>Mimics and others: AFLP, DIC, catastrophic antiphospholipid syndrome and lupus, mechanical haemolysis (for example a prosthetic valve).</li>
+</ul>
+</section>
+
+<section id="causes">
+<h2><span class="num">2</span> Clinical clues</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Typical TMA features</h4><ul><li>Fatigue, pallor, headache, visual change</li><li>Epigastric or right upper quadrant pain, vomiting</li><li>Oliguria, oedema, confusion, seizures</li><li>Jaundice, petechiae or purpura</li></ul></div>
+<div class="card red"><h4>Red flags for a primary TMA</h4><ul><li>Severe thrombocytopenia (platelets well below 50 × 10⁹/L) with little hypertension or proteinuria</li><li>Neurological features out of proportion (TTP) or renal failure out of proportion (aHUS)</li><li>Worsening or no improvement after delivery</li></ul></div>
+</div>
+</section>
+
+<section id="compare">
+<h2><span class="num">3</span> Differentiating the conditions</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Feature</th><th>Severe pre-eclampsia</th><th>HELLP</th><th>AFLP</th><th>TTP</th><th>aHUS (complement)</th></tr>
+<tr><td>Timing</td><td>After 20 weeks</td><td>Late third trimester or postpartum</td><td>Third trimester</td><td>Any trimester or postpartum</td><td>Often postpartum</td></tr>
+<tr><td>Hypertension and proteinuria</td><td>Prominent</td><td>Common</td><td>May be absent</td><td>Often mild or absent</td><td>Often mild or absent</td></tr>
+<tr><td>Haemolysis</td><td>Variable</td><td>Prominent</td><td>Possible</td><td>Prominent</td><td>Prominent</td></tr>
+<tr><td>Platelets</td><td>Mild to moderate fall</td><td>Low</td><td>Variable</td><td>Often severe fall</td><td>Variable, can be severe</td></tr>
+<tr><td>Liver enzymes</td><td>Mild to moderate rise</td><td>Raised</td><td>Very high with liver failure</td><td>Normal or mild</td><td>Normal or mild</td></tr>
+<tr><td>Kidney</td><td>Variable</td><td>Variable</td><td>Variable</td><td>Mild to moderate</td><td>Prominent AKI, oliguria</td></tr>
+<tr><td>Coagulation</td><td>Usually normal</td><td>Usually normal</td><td>Prolonged PT and aPTT, low fibrinogen, hypoglycaemia</td><td>Usually normal</td><td>Usually normal</td></tr>
+<tr><td>Key test</td><td>BP, protein-creatinine ratio</td><td>As pre-eclampsia plus haemolysis markers</td><td>Glucose, ammonia, coagulation</td><td>ADAMTS13 activity (below 10% supports TTP)</td><td>Complement work-up; diagnosis of exclusion</td></tr>
+<tr><td>Definitive therapy</td><td>BP control and delivery</td><td>Delivery and support</td><td>Delivery and ICU support</td><td>Plasma exchange and immunosuppression</td><td>Complement inhibition (eculizumab or ravulizumab)</td></tr>
+</table></div>
+</section>
+
+<section id="work">
+<h2><span class="num">4</span> Investigations</h2>
+<div class="grid g2">
+<div class="card blue"><h4>All suspected TMA</h4><ul><li>Blood count, blood film for schistocytes</li><li>LDH, haptoglobin, bilirubin, reticulocytes, DAT</li><li>Creatinine, electrolytes, urine protein-creatinine ratio</li><li>AST, ALT, bilirubin, albumin, glucose</li><li>PT, aPTT, fibrinogen, D-dimer</li><li>Uric acid in pre-eclampsia or HELLP</li></ul></div>
+<div class="card purple"><h4>To separate the causes</h4><ul><li>ADAMTS13 activity and inhibitor, sent urgently</li><li>Complement studies and genetics (C3, C4, factor H and others) where available</li><li>Antiphospholipid antibodies, ANA, anti-dsDNA</li><li>Shiga toxin testing, HIV, hepatitis as indicated</li><li>Ammonia, glucose, coagulation for AFLP</li><li>Fetal monitoring and growth scan; renal ultrasound for AKI; neuroimaging for focal signs</li></ul></div>
+</div>
+<p>ISTH guidance on TTP diagnosis stresses ADAMTS13 testing in the right clinical context and use of a pretest probability score such as PLASMIC or the French score; where results are delayed, treatment is started on clinical grounds.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+</section>
+
+<section id="algo">
+<h2><span class="num">5</span> Practical diagnostic algorithm</h2>
+<div class="algo">
+  <div class="row"><div class="a"><b>1 · Confirm TMA</b>MAHA, thrombocytopenia and organ injury.</div><div class="arr">→</div><div class="b"><b>Next</b>Check pre-eclampsia or HELLP criteria.</div></div>
+  <div class="row"><div class="a"><b>2 · Classic pre-eclampsia or HELLP (after 20 weeks)</b>Treat, deliver when indicated, watch recovery.</div><div class="arr">→</div><div class="b"><b>If not improving by 48 to 72 h after delivery</b>Escalate work-up.</div></div>
+  <div class="row"><div class="a"><b>3 · Coagulation and metabolic screen</b>Prolonged clotting, low fibrinogen, low glucose, high ammonia suggest DIC or AFLP.</div><div class="arr">→</div><div class="b"><b>Then</b>Treat cause; deliver for AFLP.</div></div>
+  <div class="row"><div class="a"><b>4 · Send ADAMTS13</b>If TTP is likely (severe thrombocytopenia, neurological signs, any trimester) start plasma exchange while waiting.</div><div class="arr">→</div><div class="b"><b>If activity is low</b>Confirm TTP.</div></div>
+  <div class="row"><div class="a"><b>5 · ADAMTS13 normal or only reduced, kidney-predominant, especially postpartum</b>Consider aHUS; exclude Shiga-toxin HUS and other causes.</div><div class="arr">→</div><div class="b"><b>Then</b>Involve nephrology and haematology; consider complement inhibition.</div></div>
+</div>
+</section>
+
+<section id="mgmt">
+<h2><span class="num">6</span> Management</h2>
+<div class="grid g2">
+<div class="card green"><h4>Supportive care for all</h4><ul><li>ICU or high-dependency care with obstetrics, haematology, nephrology</li><li>Treat severe hypertension per pre-eclampsia protocol (labetalol, hydralazine or nifedipine)</li><li>Magnesium sulfate for severe pre-eclampsia, HELLP or eclampsia</li><li>Red cells for symptomatic anaemia</li><li>Avoid platelet transfusion unless life-threatening bleeding or an urgent procedure, particularly in TTP</li><li>Avoid nephrotoxins; maintain euvolaemia</li><li>Timing of delivery by maternal condition and gestation</li></ul></div>
+<div class="card orange"><h4>Pre-eclampsia, HELLP</h4><ul><li>Delivery is definitive when maternal or fetal indications are met</li><li>Supportive care and monitoring; labs usually improve within days after birth</li></ul></div>
+<div class="card red"><h4>AFLP</h4><ul><li>Urgent delivery</li><li>Treat hypoglycaemia, coagulopathy and encephalopathy; renal support if needed</li></ul></div>
+<div class="card purple"><h4>DIC</h4><ul><li>Treat the cause (haemorrhage, sepsis, abruption, amniotic fluid embolism)</li><li>Replace blood products guided by laboratory results and bleeding</li></ul></div>
+</div>
+<h3>TTP</h3>
+<ul>
+<li><b>Plasma exchange:</b> start at once on suspicion; do not wait for ADAMTS13. A daily exchange of about 40 to 60 mL/kg (roughly 1 to 1.5 plasma volumes) continues until platelets recover and LDH falls. See the Therapeutic Plasma Exchange page.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li><b>Corticosteroids</b> are added (strong ISTH recommendation); <b>rituximab and caplacizumab</b> are conditional recommendations for immune TTP.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li><b>Pregnancy-specific:</b> ISTH suggests prophylactic plasma exchange in pregnancy for asymptomatic immune TTP with low ADAMTS13, and prophylactic plasma infusion in pregnancy for congenital TTP.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li>Rituximab and caplacizumab in pregnancy are specialist decisions with haematology and obstetric input.</li>
+</ul>
+<h3>Complement-mediated aHUS</h3>
+<ul>
+<li>Exclude TTP (ADAMTS13) and STEC-HUS first.</li>
+<li>Complement inhibitor (eculizumab or ravulizumab) early when the diagnosis is strongly suspected, especially with progressive postpartum AKI; give meningococcal vaccination if time permits, otherwise antibiotic prophylaxis.</li>
+<li>Dialysis, blood pressure control and transfusion as needed.</li>
+</ul>
+</section>
+
+<section id="prog">
+<h2><span class="num">7</span> Prognosis and follow-up</h2>
+<ul>
+<li><b>Pre-eclampsia, HELLP:</b> usually resolves after delivery; recurrence risk in later pregnancies and higher long-term cardiovascular and kidney risk.</li>
+<li><b>TTP:</b> untreated TTP is often fatal; with plasma exchange survival is high. Relapse can occur in later pregnancies, so monitor ADAMTS13 and plan care before conception.</li>
+<li><b>aHUS:</b> risk of end-stage kidney disease without complement blockade; relapse is possible in later pregnancies, so offer pre-conception counselling.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">8</span> Corrections to the source note</h2>
+<div class="call warn"><b>Survival figures.</b> The note says TTP survival is above 80 to 90% with plasma exchange. This could not be confirmed against a source here and is stated qualitatively.</div>
+<div class="call warn"><b>Caplacizumab and rituximab.</b> The note lists them as adjuncts. In the 2020 ISTH treatment guideline, corticosteroids are a strong recommendation and rituximab and caplacizumab conditional; their use in pregnancy needs specialist input.</div>
+<div class="call warn"><b>Platelet thresholds.</b> "Platelets below 30 to 50 × 10⁹/L" as a red flag is given as a range of concern, not a diagnostic cut-off.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">9</span> Pearls</h2>
+<ul>
+<li>MAHA plus thrombocytopenia after 20 weeks is pre-eclampsia or HELLP until proved otherwise, but do not anchor if platelets, neurology or kidney injury are out of proportion.</li>
+<li>Schistocytes plus raised LDH plus a negative DAT is the TMA signal.</li>
+<li>Low ADAMTS13 means TTP; start plasma exchange without waiting for the result.</li>
+<li>A TMA that is not improving by 48 to 72 hours after delivery needs TTP and aHUS excluded.</li>
+<li>AFLP: low glucose, coagulopathy, liver failure in late pregnancy; deliver.</li>
+<li>Do not transfuse platelets in TTP unless bleeding is life-threatening.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">10</span> Sources</h2>
+<p class="small">ISTH 2020 guidelines on TTP diagnosis and treatment (PubMed) and the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1111/jth.15006" target="_blank" rel="noopener noreferrer">Zheng XL et al. ISTH guidelines for the diagnosis of thrombotic thrombocytopenic purpura, J Thromb Haemost 2020</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1111/jth.15010" target="_blank" rel="noopener noreferrer">Zheng XL et al. ISTH guidelines for treatment of thrombotic thrombocytopenic purpura, J Thromb Haemost 2020</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">11</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Define MAHA.</summary><div class="a">Haemolysis from red-cell fragmentation in small vessels, with schistocytes.</div></details>
+<details class="fc"><summary>Define TMA.</summary><div class="a">MAHA plus thrombocytopenia plus organ injury.</div></details>
+<details class="fc"><summary>Typical haemolysis markers in MAHA?</summary><div class="a">High LDH, low haptoglobin, indirect hyperbilirubinaemia, reticulocytosis, negative DAT, schistocytes.</div></details>
+<details class="fc"><summary>Commonest TMA in pregnancy?</summary><div class="a">Pre-eclampsia or HELLP.</div></details>
+<details class="fc"><summary>HELLP stands for?</summary><div class="a">Haemolysis, Elevated Liver enzymes, Low Platelets.</div></details>
+<details class="fc"><summary>Which TMA mimics are liver-predominant?</summary><div class="a">AFLP (also HELLP).</div></details>
+<details class="fc"><summary>AFLP clues?</summary><div class="a">Hypoglycaemia, coagulopathy and liver failure in late third trimester; deliver.</div></details>
+<details class="fc"><summary>TTP is caused by?</summary><div class="a">Severe ADAMTS13 deficiency (autoimmune or congenital).</div></details>
+<details class="fc"><summary>ADAMTS13 activity supporting TTP?</summary><div class="a">Below 10%.</div></details>
+<details class="fc"><summary>Should plasma exchange wait for ADAMTS13 results?</summary><div class="a">No; start on clinical suspicion.</div></details>
+<details class="fc"><summary>ISTH strong recommendation for iTTP?</summary><div class="a">Add corticosteroids to therapeutic plasma exchange.</div></details>
+<details class="fc"><summary>ISTH conditional recommendations for iTTP?</summary><div class="a">Rituximab and caplacizumab.</div></details>
+<details class="fc"><summary>ISTH advice for asymptomatic iTTP with low ADAMTS13 in pregnancy?</summary><div class="a">Prophylactic plasma exchange.</div></details>
+<details class="fc"><summary>ISTH advice for congenital TTP in pregnancy?</summary><div class="a">Prophylactic plasma infusion.</div></details>
+<details class="fc"><summary>aHUS key features?</summary><div class="a">Postpartum, prominent AKI, complement dysregulation; diagnosis of exclusion.</div></details>
+<details class="fc"><summary>Treatment of complement-mediated aHUS?</summary><div class="a">Eculizumab or ravulizumab plus supportive care.</div></details>
+<details class="fc"><summary>Vaccination before eculizumab?</summary><div class="a">Meningococcal vaccine, or antibiotic prophylaxis if there is no time.</div></details>
+<details class="fc"><summary>48 to 72 hour postpartum rule?</summary><div class="a">TMA not improving by then should prompt a search for TTP or aHUS.</div></details>
+<details class="fc"><summary>Platelet transfusion in TTP?</summary><div class="a">Avoid unless life-threatening bleeding or an urgent procedure.</div></details>
+<details class="fc"><summary>DAT in MAHA from TMA?</summary><div class="a">Usually negative.</div></details>
+<details class="fc"><summary>Seizure prophylaxis in severe pre-eclampsia or HELLP?</summary><div class="a">Magnesium sulfate.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: ISTH TTP guidelines, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

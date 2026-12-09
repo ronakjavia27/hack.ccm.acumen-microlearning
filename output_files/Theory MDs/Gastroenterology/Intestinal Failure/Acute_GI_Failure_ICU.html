@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acute Gastrointestinal Failure in the ICU — AGI grading, GIF score and management</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🫃 Acute Gastrointestinal Failure in the ICU</h1>
+  <p>Critical care · definitions, AGI grading, GIF score, diagnosis, nutrition, prokinetics and complications</p>
+  <div class="chips"><span>Definitions</span><span>AGI I–IV</span><span>GIF score</span><span>Feeding intolerance</span><span>Management</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#class">2 Classification</a><a href="#patho">3 Pathogenesis</a><a href="#dx">4 Diagnosis</a><a href="#score">5 Scores</a><a href="#ddx">6 Differential</a><a href="#mgmt">7 Management</a><a href="#prog">8 Outcomes</a><a href="#sources">9 Sources</a><a href="#recall">10 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> GI failure is gut dysfunction severe enough that nutrients, water or electrolytes cannot be absorbed adequately; it is part of MODS, has no validated biomarker, and is graded clinically. Feeding intolerance (not reaching 20 kcal/kg/day enterally within 72 h) plus intra-abdominal hypertension defines GIF score 3 and predicts death. Treatment is supportive: resuscitate, treat sepsis, correct electrolytes, feed early, use prokinetics, monitor IAP.</div>
+<p>Acute gastrointestinal (GI) failure is malfunction of the gut in critically ill patients, caused by the acute illness, that reduces function below the minimum needed to absorb macronutrients, water and electrolytes, so intravenous supplementation is required. It is common, under-recognised and independently linked to higher ICU mortality, longer ventilation and longer stay.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<div class="grid g2">
+  <div class="card teal"><h4>Intestinal failure (ESPEN)</h4><ul><li>Gut function below the minimum for absorption, so IV supplementation is needed to maintain health or growth.</li><li>First described by Fleming and Remington, 1981.</li></ul></div>
+  <div class="card blue"><h4>Intestinal insufficiency</h4><ul><li>Reduced absorption that does not yet need IV supplementation.</li></ul></div>
+</div>
+<div class="call info"><b>Feeding intolerance:</b> inability to reach 20 kcal/kg/day by the enteral route within 72 h of feeding attempts, or enteral feeding stopped for any clinical reason. It is the clinical surrogate for GI dysfunction.</div>
+</section>
+
+<section id="class">
+<h2><span class="num">2</span> Classification</h2>
+<h3>AGI grading (ESICM)</h3>
+<div class="tw"><table class="wrap">
+<tr><th>Grade</th><th>Term</th><th>Meaning</th></tr>
+<tr><td>AGI I</td><td>Increased risk</td><td>Self-limiting dysfunction; no intervention beyond IV fluids</td></tr>
+<tr><td>AGI II</td><td>GI dysfunction</td><td>Needs interventions (prokinetics, feeding changes)</td></tr>
+<tr><td>AGI III</td><td>GI failure</td><td>Function cannot be restored with current interventions</td></tr>
+<tr><td>AGI IV</td><td>GI failure, dramatic</td><td>Immediately life-threatening: massive bleeding, abdominal compartment syndrome</td></tr>
+</table></div>
+<h3>Functional classification (ESPEN)</h3>
+<div class="tw"><table class="wrap">
+<tr><th>Type</th><th>Description</th><th>Example</th></tr>
+<tr><td>I</td><td>Acute, short-term, usually self-limiting</td><td>Postoperative ileus</td></tr>
+<tr><td>II</td><td>Prolonged acute, metabolically unstable; weeks to months of multidisciplinary care</td><td>Anastomotic leak, enterocutaneous fistula, mesenteric ischemia</td></tr>
+<tr><td>III</td><td>Chronic, metabolically stable; months to years of IV supplementation</td><td>Short bowel syndrome</td></tr>
+</table></div>
+<p><b>Pathophysiological types:</b> short bowel, intestinal fistula, dysmotility, mechanical obstruction, extensive small-bowel mucosal disease.</p>
+<div class="grid g2">
+  <div class="card red"><h4>Primary (direct injury)</h4><ul><li>Mesenteric ischemia or infarction</li><li>Bowel resection, anastomotic leak</li><li>Peritonitis, severe pancreatitis</li><li>IBD flare, volvulus, obstruction</li></ul></div>
+  <div class="card orange"><h4>Secondary (systemic)</h4><ul><li>Shock of any type, SIRS, MODS</li><li>Major trauma, burns</li><li>Non-GI major surgery</li></ul></div>
+</div>
+<div class="call warn"><b>Contributing factors:</b> opioids, anticholinergics, vasopressors (α effects reduce splanchnic flow), hypokalemia, hypomagnesemia, hypocalcemia, acidosis, hyperglycemia, sepsis, raised ICP, high PEEP, capillary leak with bowel edema and raised IAP, immobility.</div>
+</section>
+
+<section id="patho">
+<h2><span class="num">3</span> Pathogenesis: the vicious cycle</h2>
+<p>The gut digests and absorbs, forms a mucosal barrier, holds immune tissue (GALT) and carries a bacterial reservoir. Failure of any one function can trigger acute GI failure.</p>
+<div class="steps">
+  <div class="s"><b>Insult</b>Hypoperfusion, ischemia, inflammation or direct injury.</div>
+  <div class="s"><b>Barrier loss</b>Higher permeability, lower transepithelial resistance.</div>
+  <div class="s"><b>Translocation</b>Bacteria and endotoxin reach portal blood and mesenteric lymph.</div>
+  <div class="s"><b>Amplification</b>Cytokines, SIRS, MODS, then worse perfusion: the cycle repeats.</div>
+</div>
+<ul><li>Ischemia-reperfusion damages enterocytes and tight junctions.</li><li>Motility falls: sympathetic tone rises, antral contractions fall; ghrelin falls, PYY and CCK rise.</li><li>Dysbiosis: overgrowth and loss of diversity.</li><li>Bowel edema raises IAP, which compresses splanchnic vessels and worsens ischemia.</li></ul>
+<div class="call pearl"><b>Pearl:</b> the gut is both a target and a motor of MODS.</div>
+</section>
+
+<section id="dx">
+<h2><span class="num">4</span> Diagnosis</h2>
+<div class="call warn"><b>Trap:</b> there is no universally accepted diagnostic criterion and GI failure is not part of SOFA. Diagnosis combines symptoms, feeding tolerance, IAP, imaging and sometimes biomarkers.</div>
+<ul><li><b>Symptoms:</b> vomiting or regurgitation, high gastric residual volume (GRV), distension, absent bowel sounds, diarrhea, GI bleeding, ileus. No single symptom predicts death; the number of concurrent symptoms does.</li><li><b>GRV:</b> a high GRV predicts delayed gastric emptying but can occur without intestinal dysfunction. The ESICM 2017 enteral nutrition guideline lists gastric aspirate above 500 mL per 6 h as a reason to delay enteral feeding; older practice used 250 mL.<sup class="cite"><a href="#ref-2">[2]</a></sup> Feeding intolerance occurs in about 30% of ventilated patients staying 72 h or more.</li><li><b>IAP</b> by bladder pressure: IAH is sustained IAP ≥12 mmHg; abdominal compartment syndrome is IAP above 20 mmHg with new organ dysfunction (the source writes ≥20). IAH alone was not independently linked to mortality; IAH plus feeding intolerance (GIF) predicts death.</li></ul>
+<div class="tw"><table class="wrap">
+<tr><th>Biomarker</th><th>Finding</th><th>Limit</th></tr>
+<tr><td>I-FABP</td><td>Raised in mesenteric ischemia</td><td>Non-specific in critical illness</td></tr>
+<tr><td>D-lactate</td><td>Raised with mucosal permeability</td><td>Also high in acute abdomen without ischemia</td></tr>
+<tr><td>Citrulline</td><td>Low in small-bowel dysfunction (IN-PANCIA)</td><td>Confounded by renal and hepatic disease</td></tr>
+<tr><td>Diamine oxidase</td><td>Proposed mucosal damage marker</td><td>Overlapping values; not validated</td></tr>
+<tr><td>Glutamine</td><td>Low in small-bowel dysfunction</td><td>Non-specific</td></tr>
+</table></div>
+<p><b>Imaging:</b> bedside ultrasound (gastric emptying, bowel diameter and wall, peristalsis, Doppler); CT for sepsis source, ischemia, obstruction and collections.</p>
+</section>
+
+<section id="score">
+<h2><span class="num">5</span> Scores</h2>
+<div class="tw"><table class="wrap">
+<tr><th>GIF score</th><th>Criteria</th></tr>
+<tr><td>0</td><td>Normal GI function</td></tr>
+<tr><td>1</td><td>Feeding intolerance: GRV above 500 mL/24 h, or 20 kcal/kg/day not reached enterally within 72 h</td></tr>
+<tr><td>2</td><td>IAH (IAP ≥12 mmHg)</td></tr>
+<tr><td>3</td><td>Feeding intolerance plus IAH: GI failure</td></tr>
+<tr><td>4</td><td>Abdominal compartment syndrome plus feeding intolerance</td></tr>
+</table></div>
+<ul><li>GIF ≥3 sharply raises ICU mortality; mean GIF over the first 3 ICU days has strong prognostic value.</li><li>SOFA plus GIF predicted ICU mortality better than SOFA alone (AUC 0.92 vs 0.89); GIF is an independent predictor (OR 1.49, 95% CI 1.28–1.74).</li><li>Symptom-count approach: 3 or more of 6 symptoms in one day (GRV above 500 mL, absent bowel sounds, regurgitation, distension, GI hemorrhage, ileus) predicted 90-day mortality and about a 3-fold higher risk of death.</li><li>GIDS (gastrointestinal dysfunction score): adding it to SOFA modestly improved 28-day mortality discrimination, mainly with pre-existing digestive disease.</li></ul>
+</section>
+
+<section id="ddx">
+<h2><span class="num">6</span> Differential diagnosis</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Condition</th><th>Distinguishing features</th></tr>
+<tr><td>Postoperative ileus</td><td>Self-limiting (about 2–3 days); type I</td></tr>
+<tr><td>Mechanical obstruction</td><td>Dilated loops with a transition point; needs surgery</td></tr>
+<tr><td>Ogilvie syndrome</td><td>Massive cecal dilation without obstruction; responds to neostigmine</td></tr>
+<tr><td>C. difficile colitis</td><td>Diarrhea, leukocytosis, positive toxin</td></tr>
+<tr><td>Mesenteric ischemia</td><td>Pain out of proportion; high lactate and I-FABP; pneumatosis or portal gas on CT</td></tr>
+<tr><td>Severe acute pancreatitis</td><td>High lipase; ileus and IAH</td></tr>
+<tr><td>Intra-abdominal sepsis</td><td>Fever, leukocytosis, collection on imaging</td></tr>
+<tr><td>Drug-induced dysmotility</td><td>Opioid or anticholinergic; resolves on adjustment</td></tr>
+<tr><td>Electrolyte-induced ileus</td><td>Low K⁺ or Mg²⁺; corrects with replacement</td></tr>
+</table></div>
+</section>
+
+<section id="mgmt">
+<h2><span class="num">7</span> Management</h2>
+<p>No specific protocol has been shown to improve GI function or mortality; care is supportive and multidisciplinary.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<div class="tabs" data-tabs="gm">
+  <button class="on" data-tab="stab">Stabilise</button>
+  <button data-tab="nut">Nutrition</button>
+  <button data-tab="pro">Prokinetics</button>
+  <button data-tab="iah">IAH and etiology</button>
+</div>
+<div class="panel on" data-panel="gm:stab"><h4 class="ptitle">Stabilise</h4>
+  <ul><li>Restore perfusion with fluids and vasopressors; prefer norepinephrine and avoid excess α-adrenergic dosing.</li><li>Correct K⁺, Mg²⁺, Ca²⁺, phosphate.</li><li>Avoid hyperglycemia, which impairs motility.</li><li>Treat sepsis with source control and targeted antibiotics.</li><li>Avoid fluid overload: capillary leak causes bowel edema and IAH.</li><li>Minimise opioids; multimodal analgesia; epidural analgesia improves motility after surgery; early mobilisation.</li></ul></div>
+<div class="panel" data-panel="gm:nut"><h4 class="ptitle">Nutrition</h4>
+  <div class="tw"><table class="wrap"><tr><th>Route</th><th>When</th></tr>
+  <tr><td>Oral</td><td>Best if tolerated</td></tr>
+  <tr><td>Gastric enteral</td><td>Preferred route; protects mucosa, microbiome, immunity</td></tr>
+  <tr><td>Post-pyloric</td><td>High aspiration risk or gastric intolerance</td></tr>
+  <tr><td>Parenteral</td><td>Enteral route fails to reach 20 kcal/kg/day within 72 h or must stop</td></tr>
+  <tr><td>Combined</td><td>Enteral alone insufficient; avoid overfeeding</td></tr></table></div>
+  <ul><li>Start early enteral nutrition within 24–48 h when hemodynamically stable; ESICM 2017 favours early enteral over early parenteral nutrition.<sup class="cite"><a href="#ref-2">[2]</a></sup></li><li>Avoid full targets at once; the best early calorie and protein targets are not established.</li><li>Parenteral complications: cholestasis, catheter-related infection, metabolic derangement.</li></ul></div>
+<div class="panel" data-panel="gm:pro"><h4 class="ptitle">Prokinetics</h4>
+  <div class="tw"><table class="wrap"><tr><th>Drug</th><th>Role</th></tr>
+  <tr><td>Erythromycin (IV, motilin agonist)</td><td>Often first-line prokinetic; the note lists 200 mg IV q12h or 250 mg NG q12h</td></tr>
+  <tr><td>Metoclopramide</td><td>10 mg IV q6–8h; dopamine antagonist</td></tr>
+  <tr><td>Both together</td><td>Longer lasting effect than either alone</td></tr>
+  <tr><td>Neostigmine</td><td>Colonic pseudo-obstruction (Ogilvie): typical 2 mg IV over 3–5 min with cardiac monitoring and atropine to hand; contraindicated in mechanical obstruction, bradycardia or bronchospasm</td></tr></table></div>
+  <p>Evidence is for feeding tolerance, not mortality. Prokinetics and post-pyloric feeding are used in a protocol for gastric retention.<sup class="cite"><a href="#ref-2">[2]</a></sup> PEG and lactulose are suggested to prevent GI paralysis on limited evidence.</p></div>
+<div class="panel" data-panel="gm:iah"><h4 class="ptitle">IAH and etiology-specific care</h4>
+  <ul><li><b>IAH:</b> NG or rectal decompression, drain ascites, avoid overload, neuromuscular blockade in severe ACS, laparostomy for refractory ACS. Treating IAH alone has not been shown to improve GI dysfunction or outcome.</li><li><b>Short bowel:</b> dietary change, PPIs, octreotide, teduglutide (GLP-2 analogue), surgery if needed.</li><li><b>Fistula:</b> bowel rest and parenteral nutrition while unstable; fistuloclysis or enteroclysis when stable; defer surgical closure.</li><li><b>Obstruction:</b> correct fluids and electrolytes, then surgery.</li><li><b>Mucosal disease:</b> by cause (celiac: gluten-free; Crohn disease: immunosuppression).</li><li><b>Peritonitis:</b> source control; resection with stoma rather than primary anastomosis; defer reconstruction until nutritionally stable.</li><li><b>Line infection:</b> hand hygiene, chlorhexidine, full barrier, avoid femoral site; taurolidine locks cut infection without more occlusion (meta-analysis of 6 RCTs); ethanol locks raise occlusion.</li><li><b>IFALD:</b> below 5% in adults; use enteral intake, cyclic parenteral nutrition, limit lipids, fish-oil or MCT-LCT mixes, prevent sepsis.</li><li><b>Aspiration:</b> head up, early mobilisation, respiratory physiotherapy.</li></ul></div>
+</section>
+
+<section id="prog">
+<h2><span class="num">8</span> Complications and outcomes</h2>
+<ul><li>Bacterial translocation, SIRS and MODS</li><li>Abdominal compartment syndrome with renal, respiratory and cardiovascular failure</li><li>Catheter-related bloodstream infection, IFALD, malnutrition</li><li>Aspiration pneumonia, prolonged ventilation and ICU stay</li><li>Electrolyte and acid-base disturbance from GI losses; later PTSD and depression</li></ul>
+<div class="tw"><table class="wrap">
+<tr><th>Study</th><th>Finding</th></tr>
+<tr><td>Reintam 2008</td><td>GIF score derived; SOFA plus GIF AUC 0.92 vs 0.89</td></tr>
+<tr><td>Reintam 2013</td><td>3 or more GI symptoms predicted worse outcome</td></tr>
+<tr><td>Krag 2015 (SUP-ICU)</td><td>Clinically important GI bleeding in about 2.6% of ICU patients</td></tr>
+<tr><td>Mentec 2001</td><td>High GRV linked to nosocomial pneumonia and longer stay</td></tr>
+<tr><td>IN-PANCIA</td><td>Low citrulline and glutamine with small-bowel dysfunction</td></tr>
+</table></div>
+<div class="call pearl"><b>Pearl:</b> no RCT has shown a specific protocol that improves GI function or mortality in acute intestinal failure; evidence is observational and consensus-based.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">9</span> Sources</h2>
+<p class="small">Content from the repository note, with ESICM 2017 enteral nutrition and ESPEN intestinal failure frameworks. Confirm with local protocol. Retrieved 2026-12-07.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://www.espen.org/guidelines-home/espen-guidelines" target="_blank" rel="noopener noreferrer">ESPEN guideline on chronic intestinal failure and acute intestinal failure frameworks, Clin Nutr</a></li>
+<li id="ref-2"><a href="https://link.springer.com/article/10.1007/s00134-016-4665-0" target="_blank" rel="noopener noreferrer">Early enteral nutrition in critically ill patients: ESICM clinical practice guidelines, Intensive Care Med 2017</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">10</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Define intestinal failure (ESPEN).</summary><div class="a">Gut function below the minimum for absorption of macronutrients, water and electrolytes, so IV supplementation is needed.</div></details>
+<details class="fc"><summary>What is intestinal insufficiency?</summary><div class="a">Reduced absorption that does not yet need IV supplementation.</div></details>
+<details class="fc"><summary>Define feeding intolerance.</summary><div class="a">Inability to reach 20 kcal/kg/day enterally within 72 h, or enteral feeding stopped for a clinical reason.</div></details>
+<details class="fc"><summary>AGI grade I?</summary><div class="a">Increased risk: self-limiting dysfunction needing no intervention beyond fluids.</div></details>
+<details class="fc"><summary>AGI grade II?</summary><div class="a">GI dysfunction needing interventions such as prokinetics.</div></details>
+<details class="fc"><summary>AGI grade III?</summary><div class="a">GI failure: function cannot be restored with current interventions.</div></details>
+<details class="fc"><summary>AGI grade IV?</summary><div class="a">Dramatic, life-threatening GI failure, e.g. massive bleeding or abdominal compartment syndrome.</div></details>
+<details class="fc"><summary>ESPEN type I intestinal failure?</summary><div class="a">Acute, short-term, self-limiting, e.g. postoperative ileus.</div></details>
+<details class="fc"><summary>ESPEN type II?</summary><div class="a">Prolonged acute and metabolically unstable, e.g. fistula or leak.</div></details>
+<details class="fc"><summary>ESPEN type III?</summary><div class="a">Chronic, metabolically stable, needing IV supplementation for months to years, e.g. short bowel.</div></details>
+<details class="fc"><summary>Four gut functions?</summary><div class="a">Digestion and absorption, mucosal barrier, immunity (GALT), bacterial reservoir.</div></details>
+<details class="fc"><summary>Steps of the vicious cycle?</summary><div class="a">Insult, barrier loss, translocation, systemic inflammation and MODS, worse hypoperfusion.</div></details>
+<details class="fc"><summary>Why is the gut called the motor of MODS?</summary><div class="a">Translocation and inflammatory spillover amplify distant organ failure.</div></details>
+<details class="fc"><summary>Is GI failure part of SOFA?</summary><div class="a">No; there is no universally accepted diagnostic criterion.</div></details>
+<details class="fc"><summary>GRV threshold in ESICM 2017 for delaying EN?</summary><div class="a">Gastric aspirate above 500 mL per 6 h.</div></details>
+<details class="fc"><summary>Define IAH and abdominal compartment syndrome.</summary><div class="a">IAH: sustained IAP ≥12 mmHg. ACS: IAP above 20 mmHg with new organ dysfunction.</div></details>
+<details class="fc"><summary>GIF score 3 means?</summary><div class="a">Feeding intolerance plus IAH: GI failure.</div></details>
+<details class="fc"><summary>GIF score 4 means?</summary><div class="a">Abdominal compartment syndrome plus feeding intolerance.</div></details>
+<details class="fc"><summary>SOFA plus GIF AUC for ICU mortality?</summary><div class="a">0.92, versus 0.89 for SOFA alone.</div></details>
+<details class="fc"><summary>Odds ratio of GIF for ICU mortality?</summary><div class="a">1.49 (95% CI 1.28–1.74).</div></details>
+<details class="fc"><summary>Symptom-count definition of GIF?</summary><div class="a">3 or more of 6 symptoms in one day: GRV above 500 mL, absent bowel sounds, regurgitation, distension, GI hemorrhage, ileus.</div></details>
+<details class="fc"><summary>Biomarker low in small-bowel dysfunction (IN-PANCIA)?</summary><div class="a">Citrulline (and glutamine).</div></details>
+<details class="fc"><summary>Preferred route of nutrition in AGI?</summary><div class="a">Gastric enteral nutrition, early; post-pyloric if gastric intolerance or high aspiration risk.</div></details>
+<details class="fc"><summary>When is parenteral nutrition added?</summary><div class="a">When enteral nutrition cannot reach 20 kcal/kg/day within 72 h or must stop.</div></details>
+<details class="fc"><summary>Prokinetic options?</summary><div class="a">Erythromycin, metoclopramide, or both; neostigmine for Ogilvie syndrome.</div></details>
+<details class="fc"><summary>Neostigmine contraindications?</summary><div class="a">Mechanical obstruction, bradycardia, bronchospasm.</div></details>
+<details class="fc"><summary>Does treating IAH alone improve GI outcomes?</summary><div class="a">No benefit has been shown.</div></details>
+<details class="fc"><summary>Which central line lock reduces infection without more occlusion?</summary><div class="a">Taurolidine.</div></details>
+<details class="fc"><summary>How common is IFALD in adults?</summary><div class="a">Below 5%.</div></details>
+<details class="fc"><summary>Evidence base for management of acute GI failure?</summary><div class="a">Observational and consensus; no RCT-proven protocol.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: ESICM 2017 enteral nutrition guideline, ESPEN intestinal failure framework, Reintam Blaser GIF studies; retrieved 2026-12-07 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

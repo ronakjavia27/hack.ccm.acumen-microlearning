@@ -2,255 +2,215 @@
 
 # Intra-abdominal Hypertension and Abdominal Compartment Syndrome
 
-Critical care · WSACS definitions, bladder pressure measurement, stepwise management
+WSACS definitions, bladder pressure measurement, organ effects, medical steps and decompressive laparotomy
 
 ## Definitions and grading
 
-**Intra-abdominal hypertension (IAH)** is sustained or repeated pathological elevation of intra-abdominal pressure (IAP) **≥12 mmHg**. Normal IAP in critically ill adults is about **5–7 mmHg**; higher values may be seen in obesity or pregnancy without pathology.
+**In 30 seconds:** **IAH** is a sustained or repeated intra-abdominal pressure (IAP) of **12 mmHg or more**. **ACS** is a sustained IAP **above 20 mmHg** (with or without an abdominal perfusion pressure below 60 mmHg) **with new organ dysfunction**. IAH is a pressure diagnosis; ACS needs pressure plus organ failure. Measure **bladder pressure** in at-risk patients, protect **abdominal perfusion pressure (MAP − IAP)**, treat the cause and the physiology step by step, and decompress surgically if organ failure persists despite medical measures.[1]
 
-**Abdominal compartment syndrome (ACS)** is sustained IAP **>20 mmHg** (with or without APP <60 mmHg) associated with **new-onset organ dysfunction or failure**. IAH is a pressure diagnosis; ACS needs pressure plus organ dysfunction.
-
-| Grade (WSACS) | IAP (mmHg) |
+| Grade | IAP (mmHg) |
 | --- | --- |
-| Normal | 5–7 |
-| Grade I | 12–15 |
-| Grade II | 16–20 |
-| Grade III | 21–25 |
-| Grade IV | >25 |
+| Normal in critically ill adults | About 5 to 7 |
+| Grade I | 12 to 15 |
+| Grade II | 16 to 20 |
+| Grade III | 21 to 25 |
+| Grade IV | Above 25 |
 
-### ACS types (WSACS)
-
-### Primary
-
-Intra-abdominal or pelvic origin
-
-- Trauma, pancreatitis, ruptured aneurysm, post-laparotomy
-
-### Secondary
-
-Extra-abdominal origin
-
-- Sepsis, burns, massive fluid resuscitation
-
-### Recurrent (tertiary)
-
-After treatment of primary or secondary ACS
-
-- Returns after surgical or medical therapy
-
-**Units:** 1 mmHg = 1.36 cmH2O. Measure in mmHg.
+The 2013 update of the World Society of the Abdominal Compartment Syndrome (WSACS) consensus defined these terms and added definitions of the open abdomen, lateralisation of the abdominal wall, polycompartment syndrome and abdominal compliance.[1] Values up to about 12 mmHg can be seen in obesity or pregnancy without necessarily being harmful.
 
 ## Causes and risk factors
 
-IAH arises from increased intra-abdominal contents, reduced abdominal wall compliance, or capillary leak with visceral edema.
+### More abdominal content
 
-### Abdominal
+- Ileus, obstruction, gastric distension
+- Ascites, haemoperitoneum, abscess, pancreatitis
+- Retroperitoneal haemorrhage
 
-- Trauma and hemorrhage, pancreatitis, peritonitis
-- Bowel obstruction or ileus, abscess, ascites
-- Abdominal packing, tight closure after laparotomy
+### Less abdominal wall compliance
 
-### Systemic and critical illness
+- Tight closure after laparotomy, packing
+- Burns with eschar, pain and muscle tone, prone position, high body mass index
+- Elevated head of bed raises IAP
 
-- Sepsis, burns, massive fluid resuscitation
-- Coagulopathy, acidosis, hypothermia
-- Mechanical ventilation with high PEEP
+### Capillary leak and large resuscitation
+
+- Sepsis, septic shock, burns
+- Massive transfusion, coagulopathy, acidosis, hypothermia
+- Large positive fluid balance
 
 ### Patient factors
 
-- Obesity, pregnancy, ascites, chronic liver disease
+- Obesity, pregnancy, chronic liver disease with ascites
+- High PEEP or other raised intrathoracic pressure
 
-### High-risk ICU scenarios
+High-risk ICU settings: septic shock with large-volume resuscitation, major abdominal or pelvic trauma, post-laparotomy with temporary closure, severe acute pancreatitis, burns and massive transfusion.
 
-- Septic shock with large-volume resuscitation
-- Major trauma, retroperitoneal hemorrhage
-- Post-op surgery with temporary closure
-- Acute pancreatitis with third-spacing
-- Massive transfusion
+## Pathophysiology: effects on organs
 
-**Pearl:** The 4 “Ds” of ACS: damage control surgery, distension, drain fluid, decompress. Large-volume crystalloid is the commonest modifiable driver (“resuscitation-induced” secondary ACS).
-
-## Pathophysiology
-
-| System | Effects |
+| System | Effect |
 | --- | --- |
-| Cardiovascular | IVC compression lowers venous return, preload and cardiac output. Raised intrathoracic pressure inflates CVP and PAOP (may falsely suggest volume overload). Tachycardia, vasoconstriction, then hypotension. |
-| Respiratory | Cephalad diaphragm shift: lower compliance, higher peak and plateau pressures, basal atelectasis, V/Q mismatch, hypercapnia, hypoxemia, weaning difficulty. |
-| Renal | Renal vein and parenchymal compression plus low perfusion: oliguria or anuria. RAAS and ADH activation adds sodium and water retention. |
-| GI and hepatic | Splanchnic hypoperfusion: gut ischemia, bacterial translocation, ileus. Portal compression: hepatic dysfunction, lactic acidosis. |
-| CNS | Raised intrathoracic pressure impedes cerebral venous drainage; lower cerebral perfusion pressure, important in traumatic brain injury. |
+| Cardiovascular | Inferior vena cava compression lowers venous return and cardiac output. Intrathoracic pressure transmitted upward raises CVP and PAOP, which can falsely suggest volume overload; filling pressures mislead, so use dynamic or echo-based assessment |
+| Respiratory | Diaphragm pushed up: lower compliance, higher peak and plateau pressures, basal atelectasis, hypoxaemia, hypercapnia, difficult weaning |
+| Renal | Lower renal perfusion pressure and compression of vein and parenchyma cause oliguria; renin and ADH activation add to fluid retention |
+| Gut and liver | Reduced splanchnic flow causes ileus, mucosal ischaemia, translocation and lactate rise; hepatic dysfunction |
+| Brain | Higher intrathoracic and venous pressure raise ICP and lower cerebral perfusion pressure |
 
-### Perfusion pressures
+**Abdominal perfusion pressure (APP) = MAP − IAP.** An APP of at least 60 mmHg is the usual target in the literature, but the 2013 WSACS update made no recommendation on routine APP-guided resuscitation.[1]
 
-`APP = MAP − IAP (target ≥60 mmHg)`
+## Diagnosis
 
-`Filtration gradient (renal) = MAP − 2 × IAP`
+**Think of IAH**Unexplained oliguria, rising airway pressures, escalating vasopressors, rising lactate, tense abdomen or feeding intolerance. Examination is unreliable in sedated or paralysed patients.
 
-APP is more physiologically relevant than MAP alone in IAH; keeping APP ≥60 mmHg is associated with better survival. The filtration gradient is added background from the WSACS literature.
+**Measure bladder pressure**Patient supine, abdominal muscles relaxed, transducer zeroed at the mid-axillary line, end-expiration, no more than 25 mL sterile saline instilled into the bladder, read after about 30 to 60 seconds.
 
-## Diagnosis and measurement
+**Repeat**Every 4 to 6 hours while at risk and the pressure is raised; the 2013 WSACS recommendation is to measure IAP in at-risk patients and to protocolise monitoring.[1]
 
-IAH is often clinically silent until organ dysfunction develops. In sedated or paralysed patients the abdominal exam is unreliable, so IAP measurement is essential in at-risk patients.
+**Classify**IAH grade I to IV; ACS if pressure above 20 mmHg with new organ dysfunction.
 
-### Bedside clues
+- **Other monitoring:** urine output, lactate, base deficit, gas exchange, ventilator pressures, daily weight and fluid balance, echo or cardiac output monitoring in severe IAH.
+- **Differential diagnosis:** cardiogenic shock, tension pneumothorax, tamponade, severe ARDS, primary renal failure and vasodilatory sepsis can look similar; a raised bladder pressure supports IAH or ACS.
 
-- Tense, distended abdomen, increased girth
-- Rising ventilator pressures, worsening oxygenation
-- Oliguria despite adequate fluids
-- Unexplained hypotension or rising vasopressor need
-- Rising lactate, metabolic acidosis
-- Feed intolerance, high gastric residuals
+## Management
 
-### Bladder pressure (gold standard)
+**Step 1 · Evacuate contents**Nasogastric and rectal tubes, prokinetics, enemas, stop enteral feed if the gut is not working, consider colonic decompression.
 
-- Foley catheter with ≤25 mL sterile saline in the bladder
-- Patient supine, transducer zeroed at the mid-axillary line
-- Read at end-expiration
-- Repeat every 4–6 h in patients with ≥2 risk factors
+→
 
-### Additional monitoring
+**Recheck IAP**Within hours; if falling, continue.
 
-- APP (MAP − IAP), urine output, lactate, base deficit
-- Daily weight and cumulative fluid balance
-- Gastric residual volumes
-- Echocardiography or cardiac output monitoring in severe IAH (CVP and PAOP mislead)
+**Step 2 · Remove fluid and masses**Percutaneous drainage of ascites, abscess or haemoperitoneum.
 
-### Differential diagnosis
+→
 
-Cardiogenic shock, tension pneumothorax, cardiac tamponade, severe ARDS, primary AKI, sepsis-induced vasodilation. An elevated bladder pressure confirms IAH or ACS.
+**Recheck IAP**
 
-**Pitfall:** Do not treat a high CVP or PAOP in IAH as hypervolemia and push diuretics early; the filling pressures are inflated by intrathoracic transmission.
+**Step 3 · Improve wall compliance**Analgesia and sedation, short course of neuromuscular blockade, remove tight dressings, position flat or tilted rather than head-up when practical.
 
-## Management: stepwise
+→
 
-Recognise early with serial IAP, treat the underlying cause, optimise APP, then escalate. Go to surgery if medical therapy fails.
+**Recheck IAP**
 
-| Step | Measures |
-| --- | --- |
-| 1 Evacuate lumen contents | Nasogastric and rectal tubes, prokinetics, enemas, colonoscopic decompression in selected cases. |
-| 2 Evacuate abdominal fluid | Percutaneous drainage of ascites, abscess or hemoperitoneum under image guidance. |
-| 3 Improve wall compliance | Analgesia and sedation; neuromuscular blockade in severe cases; loosen binders and dressings; avoid Trendelenburg, use reverse Trendelenburg or semi-recumbent if tolerated. |
-| 4 Optimise fluids | Avoid excess crystalloid; albumin in selected cases; diuretics or renal replacement ultrafiltration once stable; aim for negative balance post-resuscitation. |
-| 5 Support perfusion | Norepinephrine to hold MAP and APP ≥60 mmHg. |
-| 6 Ventilation | Lung-protective strategy; accept higher plateau pressures if necessary (interpret with raised pleural pressure); prone positioning is difficult, watch IAP. |
+**Step 4 · Fluids and perfusion**Avoid a positive balance after initial resuscitation; consider diuretics or ultrafiltration once stable; vasopressors to hold MAP and APP.
 
-### Decompressive laparotomy
+→
 
-### Indications
+**Recheck IAP**
 
-- ACS with organ dysfunction refractory to medical therapy
-- IAP >20–25 mmHg with worsening physiology despite maximal medical care
-- Deterioration: rising lactate, oliguria, escalating vasopressors
+**Step 5 · Surgery**Decompressive laparotomy for overt ACS with refractory organ dysfunction.
 
-### Procedure and risks
+→
 
-- Midline laparotomy, temporary closure (vacuum-assisted, Bogota bag, Wittmann patch), staged closure after edema resolves
-- Risks: enteric fistula, infection, evisceration, loss of domain, hernia
-- Mortality is high if decompression is delayed
+**Afterwards**Temporary closure; staged fascial closure.
 
-**Pearl:** Medical management first, but do not wait too long: rising IAP with new organ failure and refractory shock should prompt early surgical review.
+- **Treat the cause:** control sepsis, relieve obstruction, stop bleeding, drain ascites.
+- **Ventilation:** lung-protective settings; do not assume plateau pressure reflects lung stress alone, because chest wall compliance is reduced; prone positioning is possible but IAP needs monitoring.
+- **WSACS 2013 grading:** decompressive laparotomy for overt ACS and protocolised monitoring and avoidance of sustained IAH are recommendations; medical therapies, percutaneous drainage, body position and avoiding positive fluid balance are suggestions; no recommendation could be made on diuretics, renal replacement therapy, albumin or APP-guided care.[1]
+- **After laparotomy:** temporary abdominal closure with negative pressure therapy, with attempts at fascial closure in the same hospital stay; risks include enteric fistula, infection, evisceration and later hernia.
 
-## Complications and outcome
+**Timing matters.** Delay in decompressing refractory ACS is associated with worse outcomes in observational data.
 
-- Multiple organ dysfunction syndrome; AKI requiring RRT; prolonged ventilation
-- Splanchnic ischemia, bacterial translocation, sepsis
-- Post-decompression hernia and fistula
-- ICU prevalence: IAH **30–50%**, ACS **5–15%** (source figures)
-- Mortality rises with higher IAP grade and delayed decompression
+## Evidence and prognosis
 
-**Pearl:** Think IAH in any ICU patient with unexplained oliguria, rising ventilator pressures or hypotension despite resuscitation.
+**[Guideline]**
+
+**WSACS consensus definitions and guidelines 2013**
+
+Kirkpatrick et al. · Intensive Care Med 2013 · modified Delphi and GRADE
+
+**Quality of evidence:** the authors concluded that IAH and ACS are common and often associated with poor outcomes, but the overall quality of evidence for recommendations was generally low.[1]
+
+**Take-home:** definitions, monitoring and decompression for overt ACS are the firm points; much else is suggestion level and calls for trials.
+
+- Complications: multiple organ dysfunction, AKI requiring RRT, prolonged ventilation, gut ischaemia, abdominal wall complications after decompression.
+- Mortality rises with higher IAP and delayed recognition or decompression.
+
+## Corrections to the source note
+
+**ACS definition.** The note defines ACS as pressure above 20 mmHg with new organ dysfunction; the WSACS wording also allows for a low abdominal perfusion pressure with it. The note's text is otherwise consistent with the consensus.
+
+**APP target.** The note says an APP of at least 60 mmHg "is associated with improved survival" and lists APP monitoring as standard. In the 2013 WSACS guideline no recommendation was possible on APP-guided management; the target is stated here as the usual target from observational literature.
+
+**Prevalence figures.** IAH prevalence of 30 to 50% and ACS prevalence of 5 to 15% could not be confirmed against a primary source and are omitted.
+
+**Medical therapies.** The note presents diuretics, albumin and neuromuscular blockade as part of the stepwise plan. WSACS found insufficient evidence for diuretics and albumin and made suggestions for the other measures; they are shown here as options to be used with judgement.
+
+## Pearls
+
+- IAH is 12 mmHg or more; ACS is above 20 mmHg plus new organ failure.
+- Bladder pressure is the standard measure; keep the technique constant.
+- APP = MAP − IAP; do not rely on MAP alone.
+- CVP and wedge pressure can be falsely high in IAH.
+- Think IAH in any patient with oliguria, high airway pressure and escalating vasopressors after large resuscitation.
+- Medical measures first, then decompressive laparotomy for refractory ACS.
+- Avoid ongoing positive fluid balance once resuscitated.
+
+## Sources
+
+WSACS 2013 consensus definitions and guidelines from PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol.
+
+1. [Kirkpatrick AW et al. Intra-abdominal hypertension and the abdominal compartment syndrome: updated consensus definitions and clinical practice guidelines from the WSACS, Intensive Care Med 2013](https://doi.org/10.1007/s00134-013-2906-z)
 
 ## Flashcards — tap to reveal
 
-**Q:** Define intra-abdominal hypertension.
-**A:** Sustained or repeated IAP ≥12 mmHg.
+**Q:** Define IAH.
+**A:** Sustained or repeated IAP of 12 mmHg or more.
 
-**Q:** Define abdominal compartment syndrome.
-**A:** Sustained IAP >20 mmHg with new organ dysfunction.
+**Q:** Define ACS.
+**A:** Sustained IAP above 20 mmHg with new organ dysfunction.
 
 **Q:** Normal IAP in critically ill adults?
-**A:** About 5–7 mmHg.
+**A:** About 5 to 7 mmHg.
 
-**Q:** IAP range of WSACS grade I?
-**A:** 12–15 mmHg.
+**Q:** WSACS grade I IAP range?
+**A:** 12 to 15 mmHg.
 
-**Q:** IAP range of WSACS grade II?
-**A:** 16–20 mmHg.
+**Q:** WSACS grade II IAP range?
+**A:** 16 to 20 mmHg.
 
-**Q:** IAP range of WSACS grade III?
-**A:** 21–25 mmHg.
+**Q:** WSACS grade III IAP range?
+**A:** 21 to 25 mmHg.
 
-**Q:** IAP range of WSACS grade IV?
-**A:** >25 mmHg.
+**Q:** WSACS grade IV?
+**A:** Above 25 mmHg.
 
-**Q:** IAH is a pressure diagnosis; what does ACS add?
-**A:** New organ dysfunction.
+**Q:** How is APP calculated?
+**A:** MAP minus IAP.
 
-**Q:** Distinguish primary from secondary ACS.
-**A:** Primary: intra-abdominal or pelvic origin. Secondary: extra-abdominal origin (e.g. sepsis, burns, fluids).
+**Q:** Usual APP target?
+**A:** At least 60 mmHg (no WSACS recommendation on APP-guided care).
 
-**Q:** What is recurrent ACS?
-**A:** ACS that returns after treatment of primary or secondary ACS.
-
-**Q:** Three mechanisms producing IAH?
-**A:** Increased abdominal contents, reduced abdominal wall compliance, capillary leak with visceral edema.
-
-**Q:** Cardiovascular effect of high IAP?
-**A:** IVC compression, lower venous return, preload and cardiac output.
-
-**Q:** Why can CVP and PAOP mislead in IAH?
-**A:** Raised intrathoracic pressure inflates them, falsely suggesting volume overload.
-
-**Q:** Respiratory effects of IAH?
-**A:** Diaphragm pushed cephalad: lower compliance, higher peak and plateau pressures, atelectasis, hypoxemia, hypercapnia.
-
-**Q:** Renal effects of IAH?
-**A:** Renal vein and parenchymal compression with low perfusion: oliguria or anuria, plus RAAS and ADH activation.
-
-**Q:** Gut effects of IAH?
-**A:** Splanchnic hypoperfusion: ischemia, bacterial translocation, ileus.
-
-**Q:** Formula for abdominal perfusion pressure?
-**A:** APP = MAP − IAP.
-
-**Q:** APP target?
-**A:** ≥60 mmHg.
-
-**Q:** Gold-standard IAP measurement?
-**A:** Bladder pressure via Foley catheter.
-
-**Q:** Bladder-pressure technique details?
-**A:** ≤25 mL sterile saline, supine, transducer zeroed at mid-axillary line, end-expiration.
+**Q:** Standard method of IAP measurement?
+**A:** Bladder pressure: supine, zero at mid-axillary line, end-expiration, 25 mL saline or less.
 
 **Q:** How often to measure IAP in at-risk patients?
-**A:** Every 4–6 h with ≥2 risk factors for IAH or ACS.
+**A:** Every 4 to 6 hours.
 
-**Q:** Why is the abdominal exam unreliable?
-**A:** Sedated or paralysed patients; IAH is often clinically silent.
+**Q:** Why can CVP and PAOP mislead in IAH?
+**A:** Raised intrathoracic pressure falsely elevates them.
 
-**Q:** Early bedside clues to IAH?
-**A:** Tense abdomen, rising airway pressures, oliguria, hypotension, rising lactate, feed intolerance.
+**Q:** Renal effect of IAH?
+**A:** Oliguria from lower perfusion pressure and compression, with RAAS and ADH activation.
 
-**Q:** First-line medical steps in IAH?
-**A:** Decompress lumen, drain fluid, improve wall compliance, optimise fluids, support APP.
+**Q:** Respiratory effect of IAH?
+**A:** Diaphragm pushed up: lower compliance, higher airway pressures, hypoxaemia and hypercapnia.
 
-**Q:** Which positioning should be avoided?
-**A:** Trendelenburg; use reverse Trendelenburg or semi-recumbent if tolerated.
+**Q:** First-line medical steps for IAH?
+**A:** Decompress gut, drain fluid, improve wall compliance, avoid positive fluid balance, support APP.
 
-**Q:** Role of neuromuscular blockade?
-**A:** Reduces abdominal wall tone in severe cases to lower IAP.
-
-**Q:** Which vasopressor maintains APP?
-**A:** Norepinephrine.
+**Q:** Which position raises IAP?
+**A:** Head-of-bed elevation.
 
 **Q:** Indication for decompressive laparotomy?
-**A:** ACS with organ dysfunction refractory to medical therapy, IAP >20–25 mmHg with worsening physiology.
+**A:** Overt ACS with organ dysfunction refractory to medical therapy.
 
-**Q:** Temporary closure options after decompression?
-**A:** Vacuum-assisted closure, Bogota bag, Wittmann patch.
+**Q:** Closure after decompression?
+**A:** Temporary closure (for example negative pressure), then staged fascial closure.
 
-**Q:** Risks of open abdomen?
-**A:** Enteric fistula, infection, evisceration, loss of domain, hernia.
+**Q:** WSACS 2013 conclusion on the evidence base?
+**A:** IAH and ACS are common with poor outcomes, but the quality of evidence was generally low.
 
-**Q:** ICU prevalence of IAH and ACS?
-**A:** IAH 30–50%, ACS 5–15%.
+**Q:** Which drugs or measures are suggested rather than recommended by WSACS 2013?
+**A:** Medical therapies, percutaneous drainage, body position and avoiding a positive fluid balance (suggestions); no recommendation on diuretics, RRT or albumin.
+
+**Q:** Risks after decompressive laparotomy?
+**A:** Enteric fistula, infection, evisceration and later hernia.

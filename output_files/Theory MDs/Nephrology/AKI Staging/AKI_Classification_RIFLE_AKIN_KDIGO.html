@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKI Classification Systems — RIFLE, AKIN and KDIGO</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>📊 AKI Classification Systems: RIFLE, AKIN and KDIGO</h1>
+  <p>Critical care nephrology · criteria, staging, sensitivity, pitfalls and a practical ICU algorithm</p>
+  <div class="chips"><span>Evolution 2004–2012</span><span>Side-by-side criteria</span><span>Why KDIGO</span><span>Pitfalls</span><span>Algorithm</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#criteria">2 Criteria</a><a href="#diff">3 Differences</a><a href="#icu">4 ICU use</a><a href="#pit">5 Pitfalls</a><a href="#algo">6 Algorithm</a><a href="#prog">7 Prognosis</a><a href="#sources">8 Sources</a><a href="#recall">9 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview and history</h2>
+<div class="call pearl"><b>In 30 seconds:</b> RIFLE (2004) gave the first AKI definition; AKIN (2007) added a 48 h window and dropped GFR criteria; KDIGO (2012) merged both, is the most sensitive, and is the ICU standard. Stage by the worst of creatinine or urine output.</div>
+<div class="tw"><table class="wrap">
+<tr><th>System</th><th>Year</th><th>Body</th><th>Key innovation</th></tr>
+<tr><td>RIFLE</td><td>2004</td><td>Acute Dialysis Quality Initiative (ADQI)</td><td>First standardised definition; 5 grades</td></tr>
+<tr><td>AKIN</td><td>2007</td><td>Acute Kidney Injury Network</td><td>Modified RIFLE; 48 h window for a small rise; dropped GFR criteria</td></tr>
+<tr><td>KDIGO</td><td>2012</td><td>Kidney Disease: Improving Global Outcomes</td><td>Merged RIFLE and AKIN; most sensitive; guideline standard<sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+</table></div>
+<div class="call mnemo"><b>Mnemonic:</b> RIFLE = Risk, Injury, Failure, Loss, End-stage kidney disease.</div>
+</section>
+
+<section id="criteria">
+<h2><span class="num">2</span> Diagnostic criteria and staging</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Item</th><th>RIFLE</th><th>AKIN</th><th>KDIGO</th></tr>
+<tr><td>Creatinine</td><td>≥1.5× baseline, or GFR fall &gt;25%</td><td>Rise ≥0.3 mg/dL (26.5 µmol/L) or ≥1.5× baseline</td><td>Rise ≥0.3 mg/dL within 48 h, or ≥1.5× baseline within 7 days</td></tr>
+<tr><td>Urine output</td><td>&lt;0.5 mL/kg/h for 6 h</td><td>&lt;0.5 mL/kg/h for 6 h</td><td>&lt;0.5 mL/kg/h for 6 h</td></tr>
+<tr><td>Time window</td><td>1–7 days, sustained &gt;24 h</td><td>48 h</td><td>48 h (0.3 mg/dL) or 7 days (1.5×)</td></tr>
+<tr><td>Baseline</td><td>Known or presumed within 7 days</td><td>Known or presumed</td><td>Known or presumed within 7 days</td></tr>
+<tr><td>GFR criteria</td><td>Yes</td><td>No</td><td>No</td></tr>
+</table></div>
+<h3>Staging side by side</h3>
+<div class="tw"><table class="wrap">
+<tr><th>Severity</th><th>RIFLE / AKIN / KDIGO</th><th>Creatinine</th><th>Urine output</th></tr>
+<tr><td>Mild</td><td>Risk / Stage 1 / Stage 1</td><td>1.5–1.9× baseline, or rise ≥0.3 mg/dL</td><td>&lt;0.5 mL/kg/h for 6–12 h</td></tr>
+<tr><td>Moderate</td><td>Injury / Stage 2 / Stage 2</td><td>2.0–2.9× baseline</td><td>&lt;0.5 mL/kg/h for ≥12 h</td></tr>
+<tr><td>Severe</td><td>Failure / Stage 3 / Stage 3</td><td>≥3× baseline, or ≥4.0 mg/dL, or RRT started</td><td>&lt;0.3 mL/kg/h for ≥24 h, or anuria for 12 h</td></tr>
+<tr><td>Outcome</td><td>Loss: persistent AKI &gt;4 weeks</td><td>No equivalent</td><td>No equivalent</td></tr>
+<tr><td>Outcome</td><td>ESKD: &gt;3 months</td><td>No equivalent</td><td>No equivalent</td></tr>
+</table></div>
+<ul><li>KDIGO stage 3 in patients under 18 years also includes eGFR below 35 mL/min/1.73 m².</li><li>RIFLE has two outcome classes, Loss and ESKD, that AKIN and KDIGO do not.</li></ul>
+</section>
+
+<section id="diff">
+<h2><span class="num">3</span> Key differences</h2>
+<div class="tw"><table>
+<tr><th>Feature</th><th>RIFLE</th><th>AKIN</th><th>KDIGO</th></tr>
+<tr><td>Sensitivity</td><td>Lowest</td><td>Intermediate</td><td>Highest</td></tr>
+<tr><td>Outcome classes</td><td>Loss, ESKD</td><td>None</td><td>None</td></tr>
+<tr><td>Stages</td><td>Risk, Injury, Failure</td><td>1, 2, 3</td><td>1, 2, 3</td></tr>
+<tr><td>ICU mortality prediction</td><td>Good</td><td>Good</td><td>Best (slightly)</td></tr>
+<tr><td>ICU role</td><td>Historical</td><td>Historical</td><td>Current standard</td></tr>
+</table></div>
+<div class="call mnemo"><b>Mnemonic:</b> KDIGO = AKIN + RIFLE + better time windows.</div>
+</section>
+
+<section id="icu">
+<h2><span class="num">4</span> Why KDIGO is preferred in the ICU</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Evidence for KDIGO</h4><ul><li>Identifies about 5–10% more AKI than AKIN and about 15–20% more than RIFLE.</li><li>Patients picked up by KDIGO but missed by RIFLE or AKIN had about 4-fold higher odds of in-hospital death.</li><li>Urine output criteria detect AKI about 11 h earlier than creatinine alone.</li><li>Endorsed by KDIGO and major critical care societies as the ICU standard.</li></ul></div>
+  <div class="card blue"><h4>Clinical applications</h4><ul><li>Screening: daily creatinine and hourly urine output in ICU patients.</li><li>Staging: severity, RRT planning and prognosis.</li><li>Research: standard trial endpoint.</li><li>Quality: AKI incidence and stage mix for benchmarking.</li></ul></div>
+</div>
+</section>
+
+<section id="pit">
+<h2><span class="num">5</span> Pitfalls</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Pitfall</th><th>Explanation</th><th>Solution</th></tr>
+<tr><td>Unknown baseline creatinine</td><td>Many ICU patients lack a recent value</td><td>Back-calculate with the MDRD equation assuming eGFR 75 mL/min/1.73 m²; document the assumption</td></tr>
+<tr><td>Fluid overload</td><td>Dilutes creatinine and masks AKI</td><td>Use urine output and clinical context; cystatin C if available</td></tr>
+<tr><td>Oliguria missed</td><td>Urine not measured hourly; catheter problems</td><td>Hourly charting; bladder scan if anuric</td></tr>
+<tr><td>Delayed creatinine rise</td><td>Lags actual GFR fall by 24–48 h</td><td>Use urine output; consider NGAL or TIMP-2·IGFBP7</td></tr>
+<tr><td>Non-renal creatinine rise</td><td>Rhabdomyolysis, trimethoprim, cimetidine, ketoacidosis</td><td>Check CK and drug history</td></tr>
+<tr><td>AKI on CKD</td><td>Misclassified</td><td>Apply KDIGO to the acute change from baseline</td></tr>
+<tr><td>Children</td><td>Adult criteria fit poorly</td><td>Use pRIFLE or KDIGO paediatric modifications</td></tr>
+</table></div>
+<div class="tw"><table class="wrap">
+<tr><th>System</th><th>Specific limitation</th></tr>
+<tr><td>RIFLE</td><td>Less sensitive, misses early AKI; GFR criteria impractical in the ICU</td></tr>
+<tr><td>AKIN</td><td>48 h window misses slowly rising creatinine; no outcome classes</td></tr>
+<tr><td>KDIGO</td><td>Still creatinine-dependent; urine output underused; no validated routine biomarker</td></tr>
+</table></div>
+<div class="call warn"><b>Pitfall:</b> a positive fluid balance above about 10% of body weight can mask AKI severity.</div>
+</section>
+
+<section id="algo">
+<h2><span class="num">6</span> Practical ICU algorithm</h2>
+<div class="steps">
+  <div class="s"><b>Identify risk</b>Sepsis, shock, nephrotoxins, surgery.</div>
+  <div class="s"><b>Baseline</b>Known or estimated creatinine.</div>
+  <div class="s"><b>Monitor</b>Creatinine daily, urine output hourly.</div>
+  <div class="s"><b>Apply KDIGO</b>Rise ≥0.3 mg/dL in 48 h, ≥1.5× in 7 days, or urine &lt;0.5 mL/kg/h for 6 h means stage 1 AKI.</div>
+</div>
+<div class="algo">
+  <div class="row"><div class="a"><b>Stage</b>By the worst criterion, creatinine or urine output (not the average).</div><div class="arr">→</div><div class="b"><b>Act</b>Look for reversible causes and start the KDIGO bundle: hemodynamics, nephrotoxin avoidance, renal drug dosing.</div></div>
+  <div class="row"><div class="a"><b>Stage 3 with complications</b>Hyperkalemia, acidosis, volume overload, uremia</div><div class="arr">→</div><div class="b"><b>RRT</b>Decide by life-threatening complications, not by stage alone.</div></div>
+</div>
+</section>
+
+<section id="prog">
+<h2><span class="num">7</span> Prognostic value</h2>
+<ul><li>All three systems predict ICU and hospital mortality (AUROC about 0.72–0.76).</li><li>KDIGO discriminates slightly better, notably in cirrhosis, type 1 cardiorenal syndrome and sepsis-associated AKI.</li><li>Stage 3 carries about 3–5 times the mortality of stage 1.</li></ul>
+<div class="call pearl"><b>Pearl:</b> urine output is the early warning system; do not wait for creatinine to rise.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">8</span> Sources</h2>
+<p class="small">Criteria from the RIFLE (ADQI 2004), AKIN (2007) and KDIGO (2012) publications; sensitivity and prognostic figures from the repository note's cited comparisons. Confirm with local protocol. Retrieved 2026-12-07.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://kdigo.org/guidelines/acute-kidney-injury/" target="_blank" rel="noopener noreferrer">KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney Int Suppl 2012</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">9</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What do the letters of RIFLE stand for?</summary><div class="a">Risk, Injury, Failure, Loss, End-stage kidney disease.</div></details>
+<details class="fc"><summary>Who published RIFLE and when?</summary><div class="a">ADQI, 2004.</div></details>
+<details class="fc"><summary>What did AKIN change from RIFLE?</summary><div class="a">Added a 48 h window for a small creatinine rise and removed GFR criteria (2007).</div></details>
+<details class="fc"><summary>What is KDIGO 2012?</summary><div class="a">A merge of RIFLE and AKIN; the most sensitive and current standard.</div></details>
+<details class="fc"><summary>KDIGO creatinine criteria?</summary><div class="a">Rise ≥0.3 mg/dL within 48 h, or ≥1.5× baseline within 7 days.</div></details>
+<details class="fc"><summary>AKIN creatinine criteria?</summary><div class="a">Rise ≥0.3 mg/dL (within 48 h) or ≥1.5× baseline.</div></details>
+<details class="fc"><summary>RIFLE creatinine criteria?</summary><div class="a">≥1.5× baseline or GFR fall &gt;25%.</div></details>
+<details class="fc"><summary>Urine output criterion common to all three?</summary><div class="a">&lt;0.5 mL/kg/h for 6 h.</div></details>
+<details class="fc"><summary>Which system uses GFR criteria?</summary><div class="a">RIFLE.</div></details>
+<details class="fc"><summary>RIFLE Loss and ESKD definitions?</summary><div class="a">Loss: persistent AKI more than 4 weeks. ESKD: more than 3 months.</div></details>
+<details class="fc"><summary>KDIGO stage 1 creatinine and urine output?</summary><div class="a">1.5–1.9× baseline or rise ≥0.3 mg/dL; &lt;0.5 mL/kg/h for 6–12 h.</div></details>
+<details class="fc"><summary>KDIGO stage 2 criteria?</summary><div class="a">2.0–2.9× baseline; &lt;0.5 mL/kg/h for ≥12 h.</div></details>
+<details class="fc"><summary>KDIGO stage 3 criteria?</summary><div class="a">≥3× baseline, ≥4.0 mg/dL, RRT started; &lt;0.3 mL/kg/h for ≥24 h or anuria for 12 h.</div></details>
+<details class="fc"><summary>KDIGO stage 3 in children?</summary><div class="a">Also eGFR below 35 mL/min/1.73 m².</div></details>
+<details class="fc"><summary>Which system is the most sensitive?</summary><div class="a">KDIGO, then AKIN, then RIFLE.</div></details>
+<details class="fc"><summary>How many more cases does KDIGO find?</summary><div class="a">About 5–10% more than AKIN and 15–20% more than RIFLE.</div></details>
+<details class="fc"><summary>Mortality in KDIGO-only cases?</summary><div class="a">About 4-fold higher odds of in-hospital death.</div></details>
+<details class="fc"><summary>How much earlier do urine output criteria detect AKI?</summary><div class="a">About 11 h earlier than creatinine.</div></details>
+<details class="fc"><summary>How to estimate an unknown baseline creatinine?</summary><div class="a">Back-calculate with MDRD assuming eGFR 75 mL/min/1.73 m²; document the assumption.</div></details>
+<details class="fc"><summary>How does fluid overload mask AKI?</summary><div class="a">It dilutes creatinine; use urine output and clinical context.</div></details>
+<details class="fc"><summary>Non-renal causes of creatinine rise?</summary><div class="a">Rhabdomyolysis, trimethoprim, cimetidine, ketoacidosis.</div></details>
+<details class="fc"><summary>How is AKI on CKD staged?</summary><div class="a">By the acute change from baseline using KDIGO.</div></details>
+<details class="fc"><summary>Which paediatric tool exists?</summary><div class="a">pRIFLE, or KDIGO paediatric modifications.</div></details>
+<details class="fc"><summary>Which criterion decides the stage?</summary><div class="a">The worst of creatinine or urine output.</div></details>
+<details class="fc"><summary>AUROC of the three systems for mortality?</summary><div class="a">About 0.72–0.76.</div></details>
+<details class="fc"><summary>Where is KDIGO slightly better for prognosis?</summary><div class="a">Cirrhosis, type 1 cardiorenal syndrome and sepsis-associated AKI.</div></details>
+<details class="fc"><summary>Mortality of stage 3 vs stage 1?</summary><div class="a">About 3–5 times higher.</div></details>
+<details class="fc"><summary>Is RRT decided by stage?</summary><div class="a">No; by life-threatening complications such as hyperkalemia, acidosis, overload and uremia.</div></details>
+<details class="fc"><summary>Limitation of AKIN?</summary><div class="a">The 48 h window misses slow creatinine rises; no outcome classes.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: RIFLE (ADQI 2004), AKIN (2007), KDIGO AKI guideline 2012, repository note; retrieved 2026-12-07 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

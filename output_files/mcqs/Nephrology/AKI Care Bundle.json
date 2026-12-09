@@ -115,7 +115,295 @@
       "origin": "seed",
       "status": "published",
       "created_at": "2026-12-02T00:00:00"
+    },
+    {
+      "id": "8c26542c-d4c2-43e7-af8d-ce78e89c1cd3",
+      "stem": "A 62-year-old ICU patient has serum creatinine rise from 88 to 121 µmol/L within 48 hours. Which KDIGO criterion confirms AKI?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rise ≥354 µmol/L or RRT started"
+        },
+        {
+          "key": "B",
+          "text": "Rise ≥1.5× baseline in 7 days"
+        },
+        {
+          "key": "C",
+          "text": "Rise ≥26.5 µmol/L in 48 h"
+        },
+        {
+          "key": "D",
+          "text": "Urine output <0.5 mL/kg/h for 6 h"
+        }
+      ],
+      "answer": "C",
+      "explanation": "KDIGO defines AKI as a creatinine rise ≥26.5 µmol/L within 48 h, a rise ≥1.5× baseline within 7 days, or urine output <0.5 mL/kg/h for ≥6 h. The 354 µmol/L threshold is a stage 3 staging criterion, not the definition of AKI.",
+      "difficulty": "easy",
+      "tags": [
+        "AKI definition",
+        "KDIGO criteria"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:52:46",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "7a544a84-932d-4c1e-9b01-41e0b87e8e19",
+      "stem": "In ICU, which finding most often triggers the AKI care bundle before creatinine changes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "New proteinuria on dipstick"
+        },
+        {
+          "key": "B",
+          "text": "Rising serum creatinine trend"
+        },
+        {
+          "key": "C",
+          "text": "Oliguria on hourly urine output"
+        },
+        {
+          "key": "D",
+          "text": "Bladder distension on palpation"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The source notes that in ICU, urine output often triggers the bundle before creatinine changes, and oliguria is often the earliest sign. Bladder distension prompts a bladder scan but is not the primary bundle trigger.",
+      "difficulty": "medium",
+      "tags": [
+        "bundle trigger",
+        "oliguria"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:52:46",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "1a1e2b3d-bd6a-4be7-989f-ac78fd06f098",
+      "stem": "A patient triggers the AKI care bundle. Which action is recommended within the first hour regarding bladder assessment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bladder scan if retention suspected"
+        },
+        {
+          "key": "B",
+          "text": "Routine catheterization for all AKI"
+        },
+        {
+          "key": "C",
+          "text": "Palpate bladder only if distended"
+        },
+        {
+          "key": "D",
+          "text": "Catheterize only if critical or retention"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The first-hour bundle includes bladder palpation ± scan, with catheterization only if critical or retention is confirmed; routine catheters should be avoided. A bladder scan is indicated if retention is suspected, not routine catheterization for all AKI.",
+      "difficulty": "medium",
+      "tags": [
+        "bladder scan",
+        "catheterization"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:52:46",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "14c1acc1-1aaa-4e4b-bbb2-9d60927feb10",
+      "stem": "Which medication should be held in AKI if eGFR is <30 mL/min/1.73 m² or lactate is elevated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Metformin"
+        },
+        {
+          "key": "B",
+          "text": "Paracetamol"
+        },
+        {
+          "key": "C",
+          "text": "Furosemide"
+        },
+        {
+          "key": "D",
+          "text": "Amlodipine"
+        }
+      ],
+      "answer": "A",
+      "explanation": "The bundle says to hold metformin if eGFR <30 mL/min/1.73 m² or lactate is elevated/unstable. Furosemide may be used for overload, and amlodipine/paracetamol are not the specified drugs to hold.",
+      "difficulty": "easy",
+      "tags": [
+        "nephrotoxins",
+        "medication review"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:52:46",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "c11953d8-5192-433c-ac77-f008f35b2c09",
+      "stem": "A hypervolemic AKI patient with pulmonary edema is not anuric. Which management is recommended?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conservative fluids until shock resolved"
+        },
+        {
+          "key": "B",
+          "text": "Rapid crystalloid bolus then reassess"
+        },
+        {
+          "key": "C",
+          "text": "Fluid restriction and loop diuretics"
+        },
+        {
+          "key": "D",
+          "text": "Early CRRT for refractory overload"
+        }
+      ],
+      "answer": "C",
+      "explanation": "For hypervolemia or pulmonary edema, the bundle recommends fluid restriction (often 1–1.5 L/24 h) and loop diuretics if not anuric and no contraindication. A rapid crystalloid bolus is for hypovolemia/hypotension, not hypervolemic pulmonary edema.",
+      "difficulty": "medium",
+      "tags": [
+        "fluid management",
+        "pulmonary edema"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:52:46",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "89b7bed4-e57d-418a-bdff-5f6361c4c48f",
+      "stem": "Which finding is an accepted trigger for urgent RRT in AKI despite optimal medical therapy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Creatinine >354 µmol/L without symptoms"
+        },
+        {
+          "key": "B",
+          "text": "Mild metabolic acidosis with pH 7.30"
+        },
+        {
+          "key": "C",
+          "text": "Refractory hyperkalemia with ECG changes"
+        },
+        {
+          "key": "D",
+          "text": "Anuria for 6 hours with stable labs"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Accepted RRT triggers include refractory hyperkalemia (e.g., K⁺ >6.5 mmol/L with ECG changes or recurrent), severe acidosis pH <7.1–7.2, fluid overload, uremic complications, and anuria/oliguria with rapid rise. KDIGO says consider RRT based on clinical context, not arbitrary creatinine/BUN thresholds.",
+      "difficulty": "hard",
+      "tags": [
+        "RRT triggers",
+        "hyperkalemia"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:52:46",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "04cdb849-7075-4e88-986a-0756fffb7dc4",
+      "stem": "Which patient with AKI should be referred urgently to nephrology same day or within 12 hours?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recurrent AKI in advanced CKD"
+        },
+        {
+          "key": "B",
+          "text": "Stable CKD with no AKI episode"
+        },
+        {
+          "key": "C",
+          "text": "All patients with AKI stage 3"
+        },
+        {
+          "key": "D",
+          "text": "AKI stage 1 with full recovery"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Many bundles recommend urgent same-day/within-12-h nephrology referral for all AKI stage 3, plus suspected GN/vasculitis, rapid worsening, need for dialysis, transplant AKI, or unexplained AKI with proteinuria/hematuria. Recurrent AKI or AKI on advanced CKD is a 'consider referral' scenario, not the urgent stage 3 criterion.",
+      "difficulty": "medium",
+      "tags": [
+        "nephrology referral",
+        "AKI stage 3"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:52:46",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
+    },
+    {
+      "id": "49db6b4e-6612-4a52-8017-51f2f6b740df",
+      "stem": "Which ICU strategy helps avoid 'fluid creep' after initial AKI resuscitation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continued large-volume crystalloid boluses"
+        },
+        {
+          "key": "B",
+          "text": "Early norepinephrine for fluid-refractory shock"
+        },
+        {
+          "key": "C",
+          "text": "Diuretics for all patients with oliguria"
+        },
+        {
+          "key": "D",
+          "text": "Conservative fluid strategy after shock"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The source warns against 'fluid creep': after initial resuscitation, switch to a conservative fluid strategy because cumulative positive balance is associated with worse outcomes. Continued large-volume boluses worsen balance; diuretics are not indicated for all oliguric patients.",
+      "difficulty": "hard",
+      "tags": [
+        "fluid creep",
+        "conservative fluids"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T14:52:46",
+      "source": {
+        "kind": "theory",
+        "ref": "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md",
+        "title": "Acute Kidney Injury Care Bundle in ICU"
+      }
     }
   ],
-  "updated_at": "2026-12-02T00:00:00"
+  "updated_at": "2026-12-09T14:52:46"
 }

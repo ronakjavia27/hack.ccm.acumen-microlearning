@@ -117,36 +117,36 @@
       "created_at": "2026-12-02T00:00:00"
     },
     {
-      "id": "6d98e30b-30d1-4472-93a5-f5d607be09c6",
-      "stem": "A 65-year-old patient presents with acute left MCA stroke. CT shows hypodensity in the left insular ribbon, lentiform nucleus, and M2 region. What is the ASPECTS?",
+      "id": "6dc92834-5293-4432-90b6-256db66b3cd1",
+      "stem": "A 68-year-old man with left MCA territory syndrome has a baseline non-contrast CT showing early ischaemic change in the insula, lentiform nucleus, M2 and M5. What is his ASPECTS?",
       "options": [
         {
           "key": "A",
-          "text": "6"
+          "text": "ASPECTS 4"
         },
         {
           "key": "B",
-          "text": "8"
+          "text": "ASPECTS 7"
         },
         {
           "key": "C",
-          "text": "9"
+          "text": "ASPECTS 8"
         },
         {
           "key": "D",
-          "text": "7"
+          "text": "ASPECTS 6"
         }
       ],
       "answer": "D",
-      "explanation": "The ASPECTS is calculated as 10 minus the number of involved regions. Here, 3 regions are affected (insula, lentiform, M2), so 10 - 3 = 7. The other options are incorrect as they do not match this calculation.",
-      "difficulty": "medium",
+      "explanation": "ASPECTS starts at 10 and subtracts 1 for each MCA region with early ischaemic change; four involved regions (insula, lentiform, M2, M5) give 10 − 4 = 6, exactly the worked example in the source. ASPECTS 4 would require six involved regions and ASPECTS 8 only two.",
+      "difficulty": "easy",
       "tags": [
         "ASPECTS",
-        "stroke",
-        "imaging"
+        "ischemic stroke",
+        "CT imaging"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:52:13",
+      "created_at": "2026-12-09T13:29:45",
       "source": {
         "kind": "theory",
         "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
@@ -154,36 +154,36 @@
       }
     },
     {
-      "id": "89ddbdf2-8d6d-4cfa-be95-559f13e4a65d",
-      "stem": "In PC-ASPECTS, how many points are deducted for early ischemic changes in the pons?",
+      "id": "76552542-80c6-4818-a2e4-4856096ea798",
+      "stem": "On PC-ASPECTS, which structures are each weighted at 2 points because they carry consciousness, respiratory drive, eye movements and the corticospinal tracts?",
       "options": [
         {
           "key": "A",
-          "text": "2"
+          "text": "Both occipital lobes"
         },
         {
           "key": "B",
-          "text": "1"
+          "text": "Cerebellar hemispheres"
         },
         {
           "key": "C",
-          "text": "0"
+          "text": "Pons and midbrain"
         },
         {
           "key": "D",
-          "text": "3"
+          "text": "Thalami bilaterally"
         }
       ],
-      "answer": "A",
-      "explanation": "The pons is weighted double in PC-ASPECTS, so 2 points are deducted for involvement. This reflects its critical role in consciousness and motor pathways.",
+      "answer": "C",
+      "explanation": "PC-ASPECTS deducts 1 point for each thalamus, occipital lobe and cerebellar hemisphere but 2 points each for the pons and midbrain. Each thalamus is worth only 1 point, as are the occipital lobes and cerebellar hemispheres.",
       "difficulty": "easy",
       "tags": [
         "PC-ASPECTS",
         "posterior circulation",
-        "stroke"
+        "scoring"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:52:13",
+      "created_at": "2026-12-09T13:29:45",
       "source": {
         "kind": "theory",
         "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
@@ -191,36 +191,36 @@
       }
     },
     {
-      "id": "c53589d4-e699-40a6-83eb-4ad3d1e6b44c",
-      "stem": "A patient with basilar artery occlusion has ischemic changes in the right thalamus and left cerebellar hemisphere. What is the PC-ASPECTS?",
+      "id": "e3aecb71-a542-438a-867e-d0b89c4c1e61",
+      "stem": "A patient with basilar artery occlusion has early ischaemic change in the right cerebellar hemisphere, the left thalamus and the pons. What is the PC-ASPECTS?",
       "options": [
         {
           "key": "A",
-          "text": "8"
+          "text": "PC-ASPECTS 6"
         },
         {
           "key": "B",
-          "text": "7"
+          "text": "PC-ASPECTS 4"
         },
         {
           "key": "C",
-          "text": "6"
+          "text": "PC-ASPECTS 7"
         },
         {
           "key": "D",
-          "text": "9"
+          "text": "PC-ASPECTS 8"
         }
       ],
       "answer": "A",
-      "explanation": "PC-ASPECTS starts at 10, and 1 point is deducted for each of the two affected regions (right thalamus and left cerebellum). Thus, 10 - 2 = 8.",
+      "explanation": "PC-ASPECTS starts at 10 and deducts 1 for the right cerebellum, 1 for the left thalamus and 2 for the pons: 10 − 4 = 6, the source's worked example. A score of 8 would count the pons as a single point, which it is not.",
       "difficulty": "medium",
       "tags": [
         "PC-ASPECTS",
         "basilar occlusion",
-        "imaging"
+        "scoring"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:52:13",
+      "created_at": "2026-12-09T13:29:45",
       "source": {
         "kind": "theory",
         "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
@@ -228,147 +228,36 @@
       }
     },
     {
-      "id": "3da86021-b933-4fc4-bb07-274c3d5ff485",
-      "stem": "What is the primary purpose of ASPECTS in acute stroke management?",
+      "id": "31bf71e2-7b9c-4944-acca-4ec92486b835",
+      "stem": "Which MCA regions are assessed on the supraganglionic slice when calculating ASPECTS?",
       "options": [
         {
           "key": "A",
-          "text": "Diagnose hemorrhage"
+          "text": "Insula, internal capsule"
         },
         {
           "key": "B",
-          "text": "Measure collateral flow"
+          "text": "Caudate and lentiform"
         },
         {
           "key": "C",
-          "text": "Assess blood pressure"
+          "text": "M4, M5 and M6 regions"
         },
         {
           "key": "D",
-          "text": "Estimate infarct burden"
-        }
-      ],
-      "answer": "D",
-      "explanation": "ASPECTS estimates infarct burden on baseline CT to guide reperfusion decisions. It does not diagnose hemorrhage, measure collaterals, or assess blood pressure.",
-      "difficulty": "easy",
-      "tags": [
-        "ASPECTS",
-        "stroke",
-        "triage"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T13:52:13",
-      "source": {
-        "kind": "theory",
-        "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
-        "title": "ASPECTS and PC-ASPECTS CT Scoring for Acute Stroke"
-      }
-    },
-    {
-      "id": "bfc39c33-0329-4da0-b770-1c68031b614c",
-      "stem": "Which of the following is NOT a feature of early ischemic change on CT for ASPECTS scoring?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Swelling"
-        },
-        {
-          "key": "B",
-          "text": "Hypoattenuation"
-        },
-        {
-          "key": "C",
-          "text": "Edema"
-        },
-        {
-          "key": "D",
-          "text": "Grey-white loss"
+          "text": "M1, M2 and M3 regions"
         }
       ],
       "answer": "C",
-      "explanation": "Early ischemic changes include focal hypoattenuation, loss of grey-white differentiation, and cortical swelling. Vasogenic edema is not part of the ASPECTS criteria and typically occurs later.",
-      "difficulty": "easy",
-      "tags": [
-        "ASPECTS",
-        "ischemic change",
-        "CT"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T13:52:33",
-      "source": {
-        "kind": "theory",
-        "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
-        "title": "ASPECTS and PC-ASPECTS CT Scoring for Acute Stroke"
-      }
-    },
-    {
-      "id": "c2f11068-29ed-4c2a-8500-b1fc1d19f89b",
-      "stem": "Which trial demonstrated benefit of thrombectomy in patients with ASPECTS 3-5?",
-      "options": [
-        {
-          "key": "A",
-          "text": "MR CLEAN"
-        },
-        {
-          "key": "B",
-          "text": "HERMES"
-        },
-        {
-          "key": "C",
-          "text": "RESCUE-Japan"
-        },
-        {
-          "key": "D",
-          "text": "ESCAPE"
-        }
-      ],
-      "answer": "C",
-      "explanation": "RESCUE-Japan LIMIT showed thrombectomy benefit in ASPECTS 3-5 (31% vs 12.7% mRS 0-3). ESCAPE and HERMES used ASPECTS ≥6, and MR CLEAN did not focus on low ASPECTS.",
-      "difficulty": "hard",
-      "tags": [
-        "thrombectomy",
-        "ASPECTS",
-        "trials"
-      ],
-      "status": "published",
-      "created_at": "2026-12-07T13:52:33",
-      "source": {
-        "kind": "theory",
-        "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
-        "title": "ASPECTS and PC-ASPECTS CT Scoring for Acute Stroke"
-      }
-    },
-    {
-      "id": "2fdcc333-b8cc-4d36-9939-7afbe4bae966",
-      "stem": "Which ASPECTS region is NOT located at the basal ganglia level?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Caudate"
-        },
-        {
-          "key": "B",
-          "text": "M4"
-        },
-        {
-          "key": "C",
-          "text": "Lentiform"
-        },
-        {
-          "key": "D",
-          "text": "Insula"
-        }
-      ],
-      "answer": "B",
-      "explanation": "M4 is scored at the supraganglionic level, above the basal ganglia. The caudate, lentiform nucleus, and insular ribbon are all basal ganglia-level regions.",
+      "explanation": "ASPECTS is read on two axial slices, and M4, M5 and M6 are the three regions above the basal ganglia. The caudate and lentiform, insula, internal capsule and M1–M3 all sit at the basal ganglia level.",
       "difficulty": "medium",
       "tags": [
         "ASPECTS",
-        "neuroanatomy",
-        "imaging"
+        "CT imaging",
+        "anatomy"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:52:33",
+      "created_at": "2026-12-09T13:29:45",
       "source": {
         "kind": "theory",
         "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
@@ -376,36 +265,147 @@
       }
     },
     {
-      "id": "dde27036-83d2-4087-ae2e-d76fed0f53b8",
-      "stem": "Which of the following is a pitfall of PC-ASPECTS in posterior circulation stroke?",
+      "id": "02afa468-63ee-4e54-b5db-c52e00fdbfc5",
+      "stem": "In a pooled analysis of RESCUE-Japan LIMIT, ANGEL-ASPECT and SELECT2 (1,010 patients), what relative risk for functional independence (mRS 0–2) did thrombectomy achieve in large-core stroke?",
       "options": [
         {
           "key": "A",
-          "text": "MRI needed"
+          "text": "Relative risk 1.28"
         },
         {
           "key": "B",
-          "text": "Thalamus scoring"
+          "text": "Relative risk 1.78"
         },
         {
           "key": "C",
-          "text": "Beam artifacts"
+          "text": "Relative risk 3.48"
         },
         {
           "key": "D",
-          "text": "Volume errors"
+          "text": "Relative risk 2.54"
         }
       ],
-      "answer": "C",
-      "explanation": "Beam-hardening artifact in the posterior fossa can hide early brainstem ischemia on CT, making PC-ASPECTS less reliable. MRI (DWI) may be needed if clinical suspicion persists.",
+      "answer": "D",
+      "explanation": "The pooled analysis found thrombectomy raised functional independence with a relative risk of 2.54 (95% CI 1.85–3.48); 1.78 was the relative risk for independent walking (mRS 0–3) and 1.85 and 3.48 are the confidence limits. Symptomatic intracranial haemorrhage was more frequent with thrombectomy.",
       "difficulty": "hard",
       "tags": [
-        "PC-ASPECTS",
-        "pitfalls",
-        "posterior fossa"
+        "large-core thrombectomy",
+        "landmark trials",
+        "ASPECTS"
       ],
       "status": "published",
-      "created_at": "2026-12-07T13:52:33",
+      "created_at": "2026-12-09T13:29:45",
+      "source": {
+        "kind": "theory",
+        "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
+        "title": "ASPECTS and PC-ASPECTS CT Scoring for Acute Stroke"
+      }
+    },
+    {
+      "id": "3d8417f8-7ef0-4fd6-b950-80ad43252468",
+      "stem": "A patient with vertigo, diplopia, dysarthria and ataxia has a normal non-contrast CT of the posterior fossa. What is the most appropriate next imaging step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure and observe"
+        },
+        {
+          "key": "B",
+          "text": "Obtain CT angiography"
+        },
+        {
+          "key": "C",
+          "text": "Give intravenous thrombolysis"
+        },
+        {
+          "key": "D",
+          "text": "Repeat non-contrast CT"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A normal early posterior CT does not exclude brainstem infarction because of beam-hardening artefact, so the source advises obtaining CT angiography early and considering MRI-DWI. Simply repeating the non-contrast CT or observing would delay identification of a basilar occlusion, and NIHSS under-represents brainstem dysfunction.",
+      "difficulty": "medium",
+      "tags": [
+        "posterior circulation",
+        "CT angiography",
+        "pitfalls"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:29:45",
+      "source": {
+        "kind": "theory",
+        "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
+        "title": "ASPECTS and PC-ASPECTS CT Scoring for Acute Stroke"
+      }
+    },
+    {
+      "id": "4fc694b1-c839-4e3a-ab0a-aa95219ec412",
+      "stem": "Which of the following findings should NOT be counted as acute ischaemic change when scoring ASPECTS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Focal hypoattenuation"
+        },
+        {
+          "key": "B",
+          "text": "Loss of grey-white border"
+        },
+        {
+          "key": "C",
+          "text": "Cortical sulcal effacement"
+        },
+        {
+          "key": "D",
+          "text": "Old infarcts and atrophy"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The source states that chronic change — old infarcts, leukoaraiosis and atrophy — must not be scored as acute ischaemia. Loss of grey-white differentiation, focal hypoattenuation and cortical swelling or sulcal effacement are the recognised acute early ischaemic changes to count.",
+      "difficulty": "easy",
+      "tags": [
+        "ASPECTS",
+        "pitfalls",
+        "CT imaging"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:29:45",
+      "source": {
+        "kind": "theory",
+        "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
+        "title": "ASPECTS and PC-ASPECTS CT Scoring for Acute Stroke"
+      }
+    },
+    {
+      "id": "bb458851-c155-4222-9c48-ae37f641834e",
+      "stem": "In a large MCA infarction, extensive early hypodensity or a falling ASPECTS on serial imaging should most directly prompt which action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immediate intravenous thrombolysis"
+        },
+        {
+          "key": "B",
+          "text": "Start therapeutic hypothermia"
+        },
+        {
+          "key": "C",
+          "text": "Repeat CT after 24 hours"
+        },
+        {
+          "key": "D",
+          "text": "Urgent neurosurgical discussion"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The source advises that in large MCA infarction extensive early hypodensity or a falling score should trigger early neurosurgical discussion about decompressive hemicraniectomy in suitable patients. Deferring imaging for 24 hours or starting hypothermia is not described, and thrombolysis is time- and eligibility-dependent rather than the answer to a falling score.",
+      "difficulty": "medium",
+      "tags": [
+        "decompressive hemicraniectomy",
+        "ASPECTS",
+        "ICU management"
+      ],
+      "status": "published",
+      "created_at": "2026-12-09T13:29:45",
       "source": {
         "kind": "theory",
         "ref": "Neurology/Stroke Imaging/ASPECTS_PC_ASPECTS_Stroke_CT.md",
@@ -413,5 +413,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-07T13:52:33"
+  "updated_at": "2026-12-09T13:29:45"
 }

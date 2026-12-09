@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSF Examination in Meningitis and Encephalitis</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🧫 CSF Examination in Meningitis and Encephalitis</h1>
+  <p>Critical care · opening pressure, cells, protein, glucose, lactate, microbiology</p>
+  <div class="chips"><span>Normal CSF</span><span>Master table</span><span>Bacterial</span><span>Viral and HSV</span><span>TB and fungal</span><span>Pitfalls</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#lp">2 Doing the LP</a><a href="#table">3 Master table</a><a href="#algo">4 Interpretation</a><a href="#types">5 By cause</a><a href="#pitfalls">6 Pitfalls</a><a href="#pearls">7 Pearls</a><a href="#sources">8 Sources</a><a href="#recall">9 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Bacterial meningitis gives a cloudy CSF with hundreds to thousands of neutrophils, protein above 100 mg/dL, glucose below 40 mg/dL (ratio below 0.4) and a CSF lactate above 3.5 mmol/L. Viral meningitis gives a clear CSF with lymphocytes, normal glucose and mildly raised protein. TB and fungal meningitis give lymphocytes with very high protein and low glucose. HSV encephalitis gives lymphocytes, normal glucose and sometimes red cells; HSV PCR confirms it. Never delay antibiotics or aciclovir for the lumbar puncture.</div>
+<p>CSF analysis is the cornerstone of the work-up of suspected CNS infection. Opening pressure, appearance, cell count and differential, protein, glucose with the paired serum glucose, lactate and targeted microbiology together separate bacterial, viral, tuberculous, fungal and other causes.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<div class="grid g2">
+  <div class="card teal"><h4>Normal adult CSF</h4><ul><li>Opening pressure 6–20 cmH₂O (60–200 mmH₂O)</li><li>Clear, colourless</li><li>WBC 0–5 cells/µL, all mononuclear</li><li>Protein 15–45 mg/dL (under 0.45 g/L)</li><li>Glucose 45–80 mg/dL (2.6–4.5 mmol/L); CSF:serum ratio about 0.6 or higher</li><li>Lactate below about 2 mmol/L; no organisms</li></ul></div>
+  <div class="card orange"><h4>Four questions the CSF answers</h4><ol><li>Is there pleocytosis, and is it neutrophilic or lymphocytic?</li><li>Is glucose consumed (bacteria, TB, fungi)?</li><li>Is protein markedly raised (blood–CSF barrier damage)?</li><li>Which organism-specific test should be sent?</li></ol></div>
+</div>
+</section>
+
+<section id="lp">
+<h2><span class="num">2</span> Doing the lumbar puncture safely</h2>
+<div class="steps">
+  <div class="s"><b>Do not delay treatment</b>Blood cultures, then empiric antibiotics within 1 hour in suspected bacterial meningitis; start aciclovir if encephalitis is possible. Dexamethasone (10 mg every 6 h for 4 days) is started before or with the first antibiotic dose in suspected bacterial meningitis, and stopped if the cause is not bacterial or is Listeria.</div>
+  <div class="s"><b>Image first only when indicated</b>Immunocompromise, known CNS disease, new seizure, papilloedema, depressed consciousness or focal deficit. Treat first, then scan, then puncture.</div>
+  <div class="s"><b>Measure the opening pressure</b>Patient lying on the side with legs extended; essential for cryptococcal and TB meningitis.</div>
+  <div class="s"><b>Collect adequate volume</b>Tube 1 chemistry, tube 2 microbiology, tube 3 cell count, tube 4 cell count or PCR and special tests. TB and fungal culture need a large volume (about 6 mL or more for TB).</div>
+  <div class="s"><b>Send a paired serum glucose</b>Drawn at the same time, to calculate the CSF:serum ratio.</div>
+</div>
+</section>
+
+<section id="table">
+<h2><span class="num">3</span> Master comparison</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Parameter</th><th>Bacterial</th><th>Viral (aseptic)</th><th>TB</th><th>Fungal (cryptococcal)</th><th>HSV encephalitis</th></tr>
+<tr><td>Opening pressure</td><td>Raised (often above 200–300 mmH₂O)</td><td>Normal or mildly raised</td><td>Raised</td><td>Often markedly raised</td><td>Normal or raised</td></tr>
+<tr><td>Appearance</td><td>Turbid, purulent</td><td>Clear or slightly cloudy</td><td>Cloudy or viscous; may form a web on standing</td><td>Clear or cloudy</td><td>Clear; may be bloody or xanthochromic</td></tr>
+<tr><td>WBC (cells/µL)</td><td>100–10,000 (typically 300–2,000)</td><td>10–1,000</td><td>50–1,000 (often 100–500)</td><td>25–1,000; may be very low in HIV</td><td>20–500</td></tr>
+<tr><td>Predominant cell</td><td>Neutrophils (over 80%)</td><td>Lymphocytes (neutrophils may lead in the first 24–48 h)</td><td>Lymphocytes; mixed early</td><td>Lymphocytes</td><td>Lymphocytes; red cells may be present</td></tr>
+<tr><td>Protein (mg/dL)</td><td>100–500, markedly raised</td><td>50–200, mildly raised</td><td>100–500 or higher; often very high</td><td>Raised (25–500)</td><td>Normal to raised, usually under 100</td></tr>
+<tr><td>Glucose</td><td>Low (under 40 mg/dL)</td><td>Normal</td><td>Low (under 40–50% of serum)</td><td>Low or normal</td><td>Normal</td></tr>
+<tr><td>CSF:serum glucose</td><td>Under 0.4</td><td>Normal (0.4–1.0)</td><td>Under 0.4 or so</td><td>Often under 0.5</td><td>Normal</td></tr>
+<tr><td>Lactate</td><td>Above 3.5 mmol/L</td><td>Normal to mildly raised</td><td>Raised</td><td>Normal to mildly raised</td><td>Variable</td></tr>
+<tr><td>Microbiology</td><td>Gram stain positive in 60–90% if no prior antibiotics; culture; multiplex PCR</td><td>Culture sterile; viral PCR panel (enterovirus, HSV, VZV)</td><td>Xpert MTB/RIF Ultra, culture; AFB smear insensitive</td><td>Cryptococcal antigen (best test), fungal culture; India ink is insensitive</td><td>HSV PCR (more than 95% sensitive)</td></tr>
+</table></div>
+<p class="small">Ranges are typical textbook and review values, not guideline cut-offs. The CSF lactate cutoff of 3.5 mmol/L comes from a single-centre adult cohort.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+</section>
+
+<section id="algo">
+<h2><span class="num">4</span> Interpretation pathway</h2>
+<div class="algo">
+  <div class="row"><div class="a"><b>Neutrophilic pleocytosis, glucose below 40 mg/dL (ratio below 0.4), protein above 100 mg/dL, lactate above 3.5 mmol/L, turbid</b></div><div class="arr">→</div><div class="b"><b>Bacterial meningitis</b>Treat now; Gram stain, culture, PCR; dexamethasone; check serum PCT and look for sepsis.</div></div>
+  <div class="row"><div class="a"><b>Lymphocytes, clear, normal glucose, mild protein rise</b></div><div class="arr">→</div><div class="b"><b>Viral meningitis or encephalitis</b>Viral PCR panel; HSV PCR if altered mentation or focal signs; give aciclovir until HSV is excluded.</div></div>
+  <div class="row"><div class="a"><b>Lymphocytes or mixed, very high protein, low glucose, high pressure, subacute course</b></div><div class="arr">→</div><div class="b"><b>TB or fungal meningitis</b>Large-volume CSF for Xpert Ultra, culture and cryptococcal antigen; treat early on clinical grounds in a high-risk patient.</div></div>
+  <div class="row"><div class="a"><b>Lymphocytes with red cells, temporal lobe signs on MRI or EEG</b></div><div class="arr">→</div><div class="b"><b>HSV encephalitis</b>Aciclovir 10 mg/kg IV every 8 h (adjust for renal function); HSV PCR; repeat PCR after 3–7 days if the first is negative and suspicion remains.</div></div>
+  <div class="row"><div class="a"><b>Mild pleocytosis or normal CSF, psychiatric features, seizures, movement disorder</b></div><div class="arr">→</div><div class="b"><b>Autoimmune encephalitis</b>Send CSF and serum neuronal antibodies and oligoclonal bands; exclude infection first.</div></div>
+</div>
+</section>
+
+<section id="types">
+<h2><span class="num">5</span> Each cause in more detail</h2>
+<div class="tabs" data-tabs="cs">
+  <button class="on" data-tab="bact">Bacterial</button>
+  <button data-tab="vir">Viral and HSV</button>
+  <button data-tab="tb">Tuberculous</button>
+  <button data-tab="fun">Fungal</button>
+</div>
+<div class="panel on" data-panel="cs:bact"><h4 class="ptitle">Acute bacterial meningitis</h4>
+  <ul><li>Turbid CSF with a neutrophilic pleocytosis over 80%, high protein and consumed glucose.</li>
+  <li>CSF lactate above 3.5 mmol/L separated bacterial from viral meningitis best in one adult cohort; it is especially useful when the Gram stain is negative or antibiotics were already given.</li>
+  <li>Gram stain is positive in 60–90% before antibiotics; direct examination is uninformative in a substantial minority.</li>
+  <li>Partially treated disease: lower cell counts, a lymphocytic shift and sterile culture, but glucose usually stays low and PCR may still be positive.</li>
+  <li>Opening pressure is often markedly raised.</li></ul>
+</div>
+<div class="panel" data-panel="cs:vir"><h4 class="ptitle">Viral meningitis and HSV encephalitis</h4>
+  <ul><li>Viral meningitis: clear fluid, lymphocytes, normal glucose, mild protein rise, sterile culture, viral PCR panel.</li>
+  <li>Early viral meningitis (first 24–48 h) can show neutrophils and mimic bacterial disease; repeat the puncture or rely on PCR and lactate.</li>
+  <li>HSV encephalitis: lymphocytic pleocytosis of 20–500 cells/µL, normal glucose, protein usually under 100 mg/dL, red cells in some patients from haemorrhagic necrosis.</li>
+  <li>HSV PCR sensitivity exceeds 95%, but it can be falsely negative in the first 72 h of illness; IDSA advice is to repeat after 3–7 days when suspicion is high while continuing aciclovir.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
+  <li>MRI shows temporal lobe hyperintensity; EEG shows temporal slowing or periodic discharges.</li></ul>
+</div>
+<div class="panel" data-panel="cs:tb"><h4 class="ptitle">Tuberculous meningitis</h4>
+  <ul><li>Subacute course with a lymphocytic (early mixed) pleocytosis, very high protein, low glucose and raised pressure.</li>
+  <li>AFB smear is insensitive. Xpert MTB/RIF Ultra detected 39 of 51 probable or definite cases in an HIV-positive Ugandan cohort (negative predictive value 93%), better than standard Xpert, but a negative result does not exclude TB meningitis.<sup class="cite"><a href="#ref-4">[4]</a></sup></li>
+  <li>Send as large a volume as possible (about 6 mL or more) for Xpert Ultra and culture; repeat the puncture if the first sample is negative and suspicion remains.</li>
+  <li>Treat on clinical grounds in a high-risk patient rather than waiting for confirmation.</li></ul>
+</div>
+<div class="panel" data-panel="cs:fun"><h4 class="ptitle">Fungal (cryptococcal) meningitis</h4>
+  <ul><li>Typically in immunocompromised patients, especially advanced HIV.</li>
+  <li>The cell count can be very low despite a heavy organism burden, so a normal cell count does not exclude it.</li>
+  <li>CSF cryptococcal antigen (lateral flow or latex) is the key test; India ink is insensitive. Add fungal culture.</li>
+  <li>Opening pressure is often markedly raised; repeated therapeutic lumbar puncture is part of treatment when pressure is high.</li></ul>
+</div>
+</section>
+
+<section id="pitfalls">
+<h2><span class="num">6</span> Pitfalls</h2>
+<div class="grid g2">
+  <div class="call warn"><b>Delaying treatment for imaging or the puncture.</b> Give antibiotics and aciclovir first when the puncture is delayed.</div>
+  <div class="call warn"><b>Traumatic tap.</b> Blood adds white cells and protein; compare the first and last tubes and the clinical picture before interpreting a mild abnormality.</div>
+  <div class="call warn"><b>Prior antibiotics.</b> Gram stain and culture yield fall within hours; rely on cell count, glucose, lactate and PCR.</div>
+  <div class="call warn"><b>Single negative PCR too early.</b> HSV PCR can be negative in the first 72 h; repeat it.</div>
+  <div class="call warn"><b>Normal cells in cryptococcosis.</b> Immunocompromised patients may have a bland CSF; send the cryptococcal antigen anyway.</div>
+  <div class="call warn"><b>Elevated lactate from other causes.</b> Seizures, stroke and a bloody tap can raise CSF lactate.</div>
+</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">7</span> Pearls</h2>
+<div class="call pearl"><b>Cells, glucose, protein, lactate:</b> bacteria consume glucose and raise lactate and neutrophils; viruses leave glucose alone.</div>
+<div class="call pearl"><b>Very high protein with low glucose and lymphocytes</b> means TB or fungal until proved otherwise.</div>
+<div class="call pearl"><b>HSV encephalitis:</b> the CSF is only mildly abnormal and sometimes bloody; the diagnosis rests on PCR plus MRI, and treatment starts before the result.</div>
+<div class="call info"><b>Memory aid:</b> think of CSF glucose as a bacterial appetite meter, protein as barrier damage and lactate as bacterial or tissue anaerobic metabolism.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">8</span> Sources</h2>
+<p class="small">German S2k guideline abridged version, a single-centre CSF lactate cohort, a TB meningitis Xpert Ultra validation study and IDSA-cited HSV PCR guidance. Textbook ranges for cell counts, protein and glucose are review-derived. Confirm with local protocol. Retrieved 2026-12-07.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://link.springer.com/10.1186/s42466-023-00264-6" target="_blank" rel="noopener noreferrer">Ambulant erworbene bakterielle Meningoenzephalitis, S2k guideline (abridged), Neurological Research and Practice 2023</a></li>
+<li id="ref-2"><a href="https://link.springer.com/doi/10.1007/s10096-015-2450-6" target="_blank" rel="noopener noreferrer">CSF lactate for accurate diagnosis of community-acquired bacterial meningitis, Eur J Clin Microbiol Infect Dis 2015</a></li>
+<li id="ref-3"><a href="https://pubmed.ncbi.nlm.nih.gov/33868561/" target="_blank" rel="noopener noreferrer">Twice negative PCR in a patient with HSV-1 encephalitis (repeat PCR after 3-7 days per IDSA), Cureus 2021</a></li>
+<li id="ref-4"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7045085/" target="_blank" rel="noopener noreferrer">Xpert MTB/RIF Ultra for the diagnosis of HIV-associated tuberculous meningitis: a prospective validation study, Clin Infect Dis 2020</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">9</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Normal adult CSF opening pressure?</summary><div class="a">6–20 cmH₂O (60–200 mmH₂O).</div></details>
+<details class="fc"><summary>Normal CSF white cell count?</summary><div class="a">0–5 cells/µL, all mononuclear.</div></details>
+<details class="fc"><summary>Normal CSF protein?</summary><div class="a">15–45 mg/dL.</div></details>
+<details class="fc"><summary>Normal CSF glucose and ratio?</summary><div class="a">45–80 mg/dL (2.6–4.5 mmol/L); CSF:serum ratio about 0.6 or higher.</div></details>
+<details class="fc"><summary>Typical CSF in acute bacterial meningitis?</summary><div class="a">Turbid, neutrophils over 80%, protein above 100 mg/dL, glucose under 40 mg/dL, raised lactate.</div></details>
+<details class="fc"><summary>CSF:serum glucose ratio in bacterial meningitis?</summary><div class="a">Under 0.4.</div></details>
+<details class="fc"><summary>CSF lactate cutoff favouring bacterial over viral meningitis?</summary><div class="a">Above 3.5 mmol/L (single-centre adult cohort).</div></details>
+<details class="fc"><summary>Gram stain yield in bacterial meningitis?</summary><div class="a">About 60–90% before antibiotics.</div></details>
+<details class="fc"><summary>When is CT needed before lumbar puncture?</summary><div class="a">Immunocompromise, known CNS disease, new seizure, papilloedema, depressed consciousness or focal deficit.</div></details>
+<details class="fc"><summary>Should antibiotics wait for the lumbar puncture?</summary><div class="a">No; give them within 1 hour after blood cultures.</div></details>
+<details class="fc"><summary>Dexamethasone dose and timing in suspected bacterial meningitis?</summary><div class="a">10 mg every 6 h for 4 days, started before or with the first antibiotic dose.</div></details>
+<details class="fc"><summary>Typical CSF in viral meningitis?</summary><div class="a">Clear, lymphocytes 10–1,000/µL, normal glucose, protein 50–200 mg/dL.</div></details>
+<details class="fc"><summary>Why can early viral meningitis mimic bacterial?</summary><div class="a">Neutrophils can predominate in the first 24–48 h.</div></details>
+<details class="fc"><summary>Typical CSF in tuberculous meningitis?</summary><div class="a">Lymphocytes 50–1,000/µL, very high protein, low glucose, raised pressure.</div></details>
+<details class="fc"><summary>CSF volume advised for TB testing?</summary><div class="a">As large as possible, about 6 mL or more.</div></details>
+<details class="fc"><summary>Can Xpert Ultra exclude TB meningitis?</summary><div class="a">No; negative predictive value is about 93% in one cohort, so a negative result does not rule it out.</div></details>
+<details class="fc"><summary>Best CSF test for cryptococcal meningitis?</summary><div class="a">Cryptococcal antigen; India ink is insensitive.</div></details>
+<details class="fc"><summary>Why can cryptococcal CSF look bland?</summary><div class="a">Immunocompromised patients may mount little pleocytosis despite a heavy organism load.</div></details>
+<details class="fc"><summary>Treatment for raised pressure in cryptococcal meningitis?</summary><div class="a">Repeated therapeutic lumbar puncture.</div></details>
+<details class="fc"><summary>Typical CSF in HSV encephalitis?</summary><div class="a">Lymphocytes 20–500/µL, normal glucose, protein usually under 100 mg/dL, red cells in some.</div></details>
+<details class="fc"><summary>Diagnostic test for HSV encephalitis?</summary><div class="a">CSF HSV PCR (sensitivity above 95%).</div></details>
+<details class="fc"><summary>What if the first HSV PCR is negative within 72 h?</summary><div class="a">Repeat after 3–7 days if suspicion remains, and continue aciclovir.</div></details>
+<details class="fc"><summary>Aciclovir dose for HSV encephalitis?</summary><div class="a">10 mg/kg IV every 8 h, adjusted for renal function.</div></details>
+<details class="fc"><summary>MRI finding in HSV encephalitis?</summary><div class="a">Temporal lobe hyperintensity.</div></details>
+<details class="fc"><summary>Effect of prior antibiotics on CSF?</summary><div class="a">Lower cell count and sterile culture, but glucose usually stays low and PCR can still be positive.</div></details>
+<details class="fc"><summary>Which tests for suspected autoimmune encephalitis?</summary><div class="a">CSF and serum neuronal antibodies and CSF oligoclonal bands, after excluding infection.</div></details>
+<details class="fc"><summary>Effect of a traumatic tap on CSF results?</summary><div class="a">Adds white cells and protein; compare first and last tubes.</div></details>
+<details class="fc"><summary>Which glucose findings separate viral from bacterial meningitis?</summary><div class="a">Normal glucose in viral; low glucose (ratio under 0.4) in bacterial.</div></details>
+<details class="fc"><summary>Opening pressure in bacterial, TB and fungal meningitis?</summary><div class="a">Often raised, markedly so in cryptococcal meningitis.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: guideline, cohort studies and review articles, retrieved 2026-12-07 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

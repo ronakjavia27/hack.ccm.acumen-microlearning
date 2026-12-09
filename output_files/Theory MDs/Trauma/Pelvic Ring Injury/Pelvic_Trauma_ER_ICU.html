@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Management of Pelvic Trauma in ER and ICU — classification, resuscitation, haemorrhage control</title>
+<title>Pelvic Trauma in the ER and ICU</title>
 <style>
 :root{
   --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
@@ -242,519 +242,190 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
 <body>
 <header class="hero">
   <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
-  <h1>Management of Pelvic Trauma in ER and ICU</h1>
-  <p>DrNB / DM CCM · pelvic ring injury: classification, resuscitation, binder, haemorrhage control, ICU care</p>
-  <div class="chips"><span>Young-Burgess + WSES</span><span>Binder</span><span>E-FAST / DPA</span><span>PPP vs angioembolisation</span><span>REBOA evidence</span><span>ICU bundle + VTE</span></div>
+  <h1>🦴 Pelvic Trauma in the ER and ICU</h1>
+  <p>Classify, bind, find the bleeding source and choose packing, embolisation or a bridge</p>
+  <div class="chips"><span>Young-Burgess</span><span>Tile</span><span>Pelvic binder</span><span>E-FAST</span><span>Preperitoneal packing</span><span>Angio-embolisation</span><span>REBOA</span></div>
 </header>
-
 <nav class="toc"><div class="inner">
-  <a href="#overview">1 Overview</a>
-  <a href="#classification">2 Anatomy &amp; classification</a>
-  <a href="#resus">3 Resuscitation</a>
-  <a href="#binder">4 Binder</a>
-  <a href="#algorithm">5 Diagnostic algorithm</a>
-  <a href="#control">6 Haemorrhage control</a>
-  <a href="#evidence">7 Evidence</a>
-  <a href="#icu">8 ICU</a>
-  <a href="#complications">9 Complications &amp; fixation</a>
-  <a href="#prognosis">10 Prognosis &amp; pearls</a>
-  <a href="#sources">11 Sources</a>
-  <a href="#recall">12 Flashcards</a>
+  <a href="#overview">1 Overview</a><a href="#class">2 Classification</a><a href="#first">3 First hour</a><a href="#algo">4 Pathway</a><a href="#control">5 Haemorrhage control</a><a href="#icu">6 ICU care</a><a href="#comp">7 Complications</a><a href="#evid">8 Evidence</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
 </div></nav>
-
 <main>
 
 <section id="overview">
-<h2><span class="num">1</span> Overview</h2>
-<p>Pelvic ring injury is about 3% of skeletal injuries, yet 10-15% of patients arrive in shock and roughly one-third die (recent reports about 32%); 44.7% of deaths occur on the day of trauma.<sup class="cite"><a href="#ref-1">[1]</a></sup> Outcome depends on <b>early recognition, rapid haemorrhage control and a 24/7 multidisciplinary team</b> (trauma surgery, orthopaedics, interventional radiology, anaesthesia/ICU, urology).<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
-
-<div class="call pearl"><b>In 30 seconds</b>
+<h2><span class="num">1</span> Why the pelvis kills</h2>
+<div class="call pearl"><b>In 30 seconds:</b> An unstable pelvic ring bleeds from fracture surfaces, the presacral venous plexus and branches of the internal iliac artery. Most of that bleeding is <b>venous or bony</b>, so a <b>binder, resuscitation with blood and early packing or external fixation</b> do more than embolisation alone. Always look for other sources first: <b>chest, abdomen (E-FAST), long bones and the floor</b>. In an unstable patient with a negative E-FAST, the pelvis is the likely source and the next step is binder, blood, tranexamic acid and a haemorrhage-control route chosen by what your hospital can deliver fast.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
 <ul>
-<li>Suspect a pelvic injury, then apply a binder <b>at the greater trochanters</b>, early.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
-<li>Unstable patient: AP pelvis X-ray + E-FAST (or DPA). Positive = laparotomy; negative = isolated pelvic bleeding, so binder + MTP + TXA, then angioembolisation <i>or</i> preperitoneal packing.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-<li>Most pelvic bleeding is <b>venous</b> (80-90% of retroperitoneal bleeding); angioembolisation only fixes the arterial 10-20%.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li>CT contrast blush = angiography, whatever the haemodynamics.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li>REBOA has lost ground: UK-REBOA RCT showed a harm signal, and EAST 2025 found higher mortality in the pelvic-fracture subgroup.<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup></li>
-<li>Start VTE prophylaxis within 24 h once bleeding is controlled.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-</ul></div>
-
-<div class="grid g3">
-  <div class="card teal">
-    <h4>ER priorities</h4>
-    <ul><li>Binder, then E-FAST, AP pelvis</li><li>Two large-bore IVs, early balanced blood products</li><li>TXA 1 g if within 3 h of injury</li><li>Decide: laparotomy vs IR vs packing</li></ul>
-  </div>
-  <div class="card blue">
-    <h4>ICU priorities</h4>
-    <ul><li>Lactate / base-deficit clearance, normothermia, Ca²⁺</li><li>Watch for re-bleeding and abdominal compartment syndrome</li><li>Binder to external fixation, not left on for days</li><li>VTE prophylaxis, open-fracture and GU/rectal care</li></ul>
-  </div>
-  <div class="card purple">
-    <h4>Live controversies</h4>
-    <ul><li>PPP first or angioembolisation first?</li><li>Role of REBOA (zone 3)</li><li>Binder in lateral compression patterns</li><li>Timing of definitive fixation</li></ul>
-  </div>
-</div>
+<li>Mortality is highest in patients who arrive in shock; associated head, chest and abdominal injuries add to it.</li>
+<li>The ICU role is resuscitation, correcting coagulopathy, monitoring for abdominal compartment syndrome, preventing thrombosis and infection, and bridging to definitive fixation.</li>
+</ul>
 </section>
 
-<section id="classification">
-<h2><span class="num">2</span> Anatomy and classification</h2>
-
-<h3>Where the blood comes from</h3>
-<ul>
-<li><b>Venous</b> (fracture surfaces, pelvic venous plexuses): 80-90% of retroperitoneal bleeding in the WSES review; arterial 10-20%.<sup class="cite"><a href="#ref-1">[1]</a></sup> A pelvic binder source puts it at up to 85% venous.<sup class="cite"><a href="#ref-6">[6]</a></sup></li>
-<li><b>Arterial</b> (internal iliac branches: superior gluteal, obturator, internal pudendal): the internal pudendal and inferior gluteal arteries run close to the sacral venous plexus and the ischial spine, so a displaced fracture can tear both.<sup class="cite"><a href="#ref-6">[6]</a></sup></li>
-<li>The pelvic cavity can hold the entire circulating volume; a binder works by reducing pelvic volume and raising intrapelvic pressure to promote clot.<sup class="cite"><a href="#ref-6">[6]</a></sup></li>
-<li>Nuance: the WTA algorithm notes a study in which more than 70% of <i>unstable</i> patients had arterial bleeding at angiography. Overall bleeding is venous, but the patients who stay unstable often have an arterial source.<sup class="cite"><a href="#ref-7">[7]</a></sup></li>
-<li>Abdominal injury accompanies pelvic fracture in 16-55%, so intraperitoneal bleeding must always be excluded.<sup class="cite"><a href="#ref-7">[7]</a></sup></li>
-</ul>
-
-<h3>Young-Burgess (mechanism-based)</h3>
+<section id="class">
+<h2><span class="num">2</span> Classification</h2>
+<p>Two systems are used together: <b>Young-Burgess</b> names the force, <b>Tile</b> names the stability.</p>
 <div class="tw"><table class="wrap">
-  <tr><th>Type</th><th>Mechanism</th><th>Stability</th><th>Key features</th></tr>
-  <tr><td>APC I</td><td>Anteroposterior compression</td><td>Stable</td><td>Pubic diastasis &lt;2.5 cm</td></tr>
-  <tr><td>APC II</td><td>AP compression</td><td>Rotationally unstable, vertically stable</td><td>Diastasis &gt;2.5 cm; anterior SI joint disrupted; posterior SI ligaments intact ("open book")</td></tr>
-  <tr><td>APC III</td><td>AP compression</td><td>Unstable</td><td>Complete hemipelvis separation without vertical displacement; anterior and posterior SI ligaments disrupted</td></tr>
-  <tr><td>LC I</td><td>Lateral compression</td><td>Stable</td><td>Oblique pubic rami fracture + ipsilateral sacral ala compression fracture</td></tr>
-  <tr><td>LC II</td><td>Lateral compression</td><td>Rotationally unstable, vertically stable</td><td>Rami fracture + posterior fracture/dislocation of ipsilateral iliac wing (crescent fracture)</td></tr>
-  <tr><td>LC III</td><td>Lateral compression</td><td>Unstable</td><td>Ipsilateral LC + contralateral AP compression ("windswept pelvis")</td></tr>
-  <tr><td>VS</td><td>Vertical shear</td><td>Unstable</td><td>Vertical displacement of hemipelvis; most unstable, high association with visceral injury</td></tr>
-  <tr><td>CM</td><td>Combined mechanism</td><td>Depends on components</td><td>Complex mix of APC, LC and/or VS</td></tr>
+<tr><th>Type</th><th>Mechanism</th><th>Stability</th><th>Key features</th></tr>
+<tr><td>APC I</td><td>Anteroposterior compression</td><td>Stable</td><td>Mild symphysis widening; posterior ligaments intact</td></tr>
+<tr><td>APC II</td><td>Anteroposterior compression</td><td>Rotationally unstable</td><td>Wider symphysis, anterior sacroiliac ligaments torn, posterior intact ("open book")</td></tr>
+<tr><td>APC III</td><td>Anteroposterior compression</td><td>Completely unstable</td><td>Complete sacroiliac disruption</td></tr>
+<tr><td>LC I</td><td>Lateral compression</td><td>Stable</td><td>Pubic rami fractures, sacral compression on the same side</td></tr>
+<tr><td>LC II</td><td>Lateral compression</td><td>Rotationally unstable</td><td>Rami fractures plus iliac wing (crescent) fracture</td></tr>
+<tr><td>LC III</td><td>Lateral compression</td><td>Completely unstable</td><td>LC injury on one side with an opposite open-book injury ("windswept pelvis")</td></tr>
+<tr><td>Vertical shear</td><td>Vertical force</td><td>Completely unstable</td><td>Vertical displacement, complete ligament disruption</td></tr>
 </table></div>
-<p class="small">Young-Burgess definitions: Radiopaedia.<sup class="cite"><a href="#ref-8">[8]</a></sup></p>
-
-<h3>WSES classification (physiology + anatomy)</h3>
-<div class="tw"><table class="wrap">
-  <tr><th>Grade</th><th>Pattern</th><th>Haemodynamics / mechanics</th><th>First-line management</th></tr>
-  <tr><td>I (minor)</td><td>APC I, LC I</td><td>Stable / stable</td><td>Non-operative</td></tr>
-  <tr><td>II (moderate)</td><td>APC II-III, LC II-III</td><td>Haemodynamically stable, mechanically unstable</td><td>Binder; angioembolisation if CT blush; then anterior external fixation</td></tr>
-  <tr><td>III (moderate)</td><td>VS or combined mechanism</td><td>Haemodynamically stable, mechanically unstable</td><td>Binder; ± angioembolisation; then C-clamp</td></tr>
-  <tr><td>IV (severe)</td><td>Any pattern</td><td>Haemodynamically unstable, whatever the mechanics</td><td>Binder, preperitoneal packing, ± mechanical fixation, ± REBOA, ± angioembolisation</td></tr>
-</table></div>
-<p class="small">WSES 2017.<sup class="cite"><a href="#ref-1">[1]</a></sup> Tile classification (A stable; B rotationally unstable, vertically stable; C rotationally and vertically unstable) overlaps with Young-Burgess rather than mapping to it one-to-one.</p>
-
-<div class="call info"><b>Definitions used in the WSES guideline:</b> haemodynamically <i>stable</i> = BP &gt;90 mmHg and HR &lt;100 after fluids. <i>Unstable</i> = SBP &lt;90 on admission, or &gt;90 but needing boluses/transfusion/pressors, or base deficit &gt;6 mmol/L, or shock index &gt;1, or ≥4-6 units PRBC in 24 h.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
-</section>
-
-<section id="resus">
-<h2><span class="num">3</span> Initial assessment and resuscitation</h2>
-
-<div class="steps">
-  <div class="s"><b>Binder</b>Any suspected pelvic ring injury: apply at the greater trochanters.</div>
-  <div class="s"><b>Look</b>AP pelvis X-ray + E-FAST (± DPA) at the bedside.</div>
-  <div class="s"><b>Resuscitate</b>Two large-bore IVs, MTP early, TXA if within 3 h.</div>
-  <div class="s"><b>Decide</b>Laparotomy, angioembolisation or packing, by FAST/DPA and CT.</div>
-</div>
-
-<h3>Primary survey (ATLS order)</h3>
-<ul>
-<li><b>A</b>irway with cervical spine protection. <b>B</b>reathing: high-flow O₂, then titrate to SpO₂ 94-98%.</li>
-<li><b>C</b>irculation: two large-bore IVs (14-16G); <b>limit crystalloid and move early to balanced blood products</b>; one published algorithm has used 1:1:1 PRBC:plasma:platelets since 1999.<sup class="cite"><a href="#ref-9">[9]</a></sup> Permissive hypotension is reasonable if there is no brain injury.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-<li><b>D</b>isability (GCS), <b>E</b>xposure with warmth.</li>
-<li>Avoid repeated pelvic "springing" once injury is identified.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-</ul>
-
-<h3>Recognising significant pelvic haemorrhage</h3>
-<ul>
-<li>SBP &lt;90 mmHg, HR &gt;110 bpm; lactate &gt;4 mmol/L, base deficit &gt;6.</li>
-<li>Lactate and base deficit are sensitive early markers; haemoglobin and haematocrit are <b>not</b> early markers.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li>Pelvic instability, crepitus, leg-length discrepancy, perineal/scrotal haematoma, blood at the meatus (retrograde urethrogram before catheter).<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li>Coagulopathy on first labs; &gt;2 units PRBC in the first hour.</li>
-</ul>
-
-<h3>Tranexamic acid</h3>
 <div class="grid g2">
-  <div class="card teal">
-    <h4>Pelvic-trauma guidance</h4>
-    <div class="kv"><span>1 g IV</span><span>within 3 h of injury</span></div>
-    <p>Give TXA 1 g IV within 3 hours if EMS has not already given the first dose.<sup class="cite"><a href="#ref-3">[3]</a></sup> The CRASH-2 regimen was 1 g over 10 min then 1 g over 8 h.<sup class="cite"><a href="#ref-10">[10]</a></sup> One institutional protocol uses a single 2 g dose over 10 min;<sup class="cite"><a href="#ref-11">[11]</a></sup> confirm with local protocol.</p>
-  </div>
-  <div class="card orange">
-    <h4>Why the 3-hour cut-off</h4>
-    <ul>
-      <li>Given 1-3 h after injury: deaths from bleeding 4.8% vs 6.1% (RR 0.79).<sup class="cite"><a href="#ref-10">[10]</a></sup></li>
-      <li>Given after 3 h: deaths from bleeding 4.4% vs 3.1% (RR 1.44), a signal of harm.<sup class="cite"><a href="#ref-12">[12]</a></sup></li>
-    </ul>
-  </div>
+<div class="card teal"><h4>Tile</h4><ul><li><b>A:</b> stable, ring intact (iliac wing, avulsion)</li><li><b>B:</b> rotationally unstable, vertically stable (APC I-II, LC I-II)</li><li><b>C:</b> rotationally and vertically unstable (APC III, LC III, vertical shear)</li></ul></div>
+<div class="card orange"><h4>Why it matters</h4><ul><li>Open-book injuries enlarge the pelvic volume and respond to a binder.</li><li>Lateral compression injuries reduce volume; a binder helps less and over-tightening can displace fragments.</li><li>Type C patterns carry the highest bleeding and ICU needs.</li></ul></div>
 </div>
 </section>
 
-<section id="binder">
-<h2><span class="num">4</span> Pelvic stabilisation: the binder</h2>
-<p>A circumferential binder temporarily stabilises the ring, reduces volume and supports tamponade. It does <b>not</b> control arterial bleeding, so a patient who does not improve needs the next step.<sup class="cite"><a href="#ref-2">[2]</a></sup> Low threshold: a binder is appropriate for any trauma patient with haemodynamic instability and pelvic pain, or a mechanism suspicious for significant pelvic injury.<sup class="cite"><a href="#ref-6">[6]</a></sup></p>
-
-<div class="tabs" data-tabs="binder">
-  <button class="on" data-tab="tech">Technique</button>
-  <button data-tab="pit">Pitfalls</button>
-  <button data-tab="rem">Duration and removal</button>
-</div>
-
-<div class="panel on" data-panel="binder:tech">
-<h4 class="ptitle">Technique</h4>
+<section id="first">
+<h2><span class="num">3</span> The first hour</h2>
 <div class="steps">
-  <div class="s"><b>Position</b>Supine; knees, ankles and toes together with the legs internally rotated.</div>
-  <div class="s"><b>Slide under</b>Log-roll or lift minimally and slide the binder beneath.</div>
-  <div class="s"><b>Centre</b>Midpoint over the greater trochanters, not the iliac crests.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
-  <div class="s"><b>Tension and record</b>Tighten per the device's instructions; note the time; neurovascular check; repeat pelvic film.</div>
-</div>
-<ul>
-<li>If the trochanters are hard to palpate, estimate them as medial to the wrists (arms by the sides) and lateral to the top of the pubic symphysis.<sup class="cite"><a href="#ref-13">[13]</a></sup></li>
-<li>A folded sheet crossed over the symphysis and clamped is an acceptable substitute.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
-<li>Sequence: apply the binder <i>before</i> intubation, as the paediatric trauma guideline specifies.<sup class="cite"><a href="#ref-14">[14]</a></sup></li>
-</ul>
-<div class="call warn"><b>Tension:</b> tighten to the device's own endpoint. Bench testing started from 150 N and judged a binder on holding ≥130 N after 2 h: SAM Pelvic Sling II and T-POD met that standard, whereas Prometheus and improvised binders mostly did not.<sup class="cite"><a href="#ref-15">[15]</a></sup><sup class="cite"><a href="#ref-16">[16]</a></sup> Follow the manufacturer's instructions.</div>
-</div>
-
-<div class="panel" data-panel="binder:pit">
-<h4 class="ptitle">Pitfalls</h4>
-<ul>
-<li><b>Too high (over the iliac crests):</b> ineffective, and may worsen the injury.<sup class="cite"><a href="#ref-17">[17]</a></sup></li>
-<li><b>Lateral compression patterns:</b> some studies suggest a binder may do more harm than good because of the fracture pattern.<sup class="cite"><a href="#ref-6">[6]</a></sup></li>
-<li><b>Skin and soft tissue:</b> pressure above 9.3 kPa for 2-3 h damages tissue; pressure at the trochanters and sacrum is higher on a spine board and in higher-BMI patients, and falls after transfer to a bed.<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-19">[19]</a></sup></li>
-<li><b>Hidden injuries:</b> a normal film does not exclude injury; image after the binder is on, and look for perineal/GU injury.</li>
-</ul>
-</div>
-
-<div class="panel" data-panel="binder:rem">
-<h4 class="ptitle">Duration and removal</h4>
-<ul>
-<li>WSES: remove as soon as physiologically justified and replace with external fixation; do not keep beyond 24-48 h.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li>Reassess within 6 h of application. Remove only when other life threats are addressed, IV access is adequate, the patient is euvolaemic or blood is available, imaging is reassuring and surgical services are present.</li>
-<li>If a binder slips, treat it as a re-bleeding risk and reassess haemodynamics at once.</li>
-</ul>
+<div class="s"><b>Primary survey (ATLS)</b> Airway with cervical spine care, oxygen, two large-bore lines, quick neurological check, full exposure with warmth.</div>
+<div class="s"><b>Recognise a major pelvic bleed</b> Shock, a large base deficit or lactate, coagulopathy on first labs, rising transfusion need, or clinical instability, crepitus, leg-length discrepancy, flank or perineal bruising.</div>
+<div class="s"><b>Apply a pelvic binder early</b> For any suspected ring disruption from a high-energy mechanism with pain or instability, in stable and unstable patients alike. Bring the legs together with gentle internal rotation, then place the binder <b>over the greater trochanters, not the iliac crests</b>. Tension follows the device instructions. Record the time and recheck the legs' neurovascular status.</div>
+<div class="s"><b>Do not "spring" or repeatedly stress the pelvis</b> It dislodges clots. Log-roll only when needed.</div>
+<div class="s"><b>Reassess the binder</b> Leave it until haemorrhage is controlled or imaging excludes a significant injury; skin pressure injury grows with time, so review it within hours and keep the surgical team informed.</div>
 </div>
 </section>
 
-<section id="algorithm">
-<h2><span class="num">5</span> Diagnostic algorithm</h2>
-
-<h3>Haemodynamically UNSTABLE</h3>
+<section id="algo">
+<h2><span class="num">4</span> Diagnostic and decision pathway</h2>
+<h3>Unstable patient</h3>
 <div class="algo">
-  <div class="row"><div class="a"><b>1 · Bedside screen</b>AP pelvis X-ray; E-FAST (haemothorax, pneumothorax, free peritoneal fluid)</div><div class="arr">→</div><div class="b"><b>Action</b>Normal pelvic film makes the pelvis unlikely as the cause of shock. Treat chest and extremity sources first.</div></div>
-  <div class="row"><div class="a"><b>2 · E-FAST negative</b>Confirm with diagnostic peritoneal aspiration (DPA)</div><div class="arr">→</div><div class="b"><b>Action</b>FAST/DPA is not sensitive enough to exclude pelvic bleeding but is adequate to exclude the need for laparotomy.<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
-  <div class="row"><div class="a"><b>3 · FAST or DPA positive</b>Intraperitoneal blood</div><div class="arr">→</div><div class="b"><b>Action</b>Laparotomy (hybrid OR if available) with external fixation and preperitoneal packing.<sup class="cite"><a href="#ref-3">[3]</a></sup></div></div>
-  <div class="row"><div class="a"><b>4 · Both negative</b>Isolated pelvic haemorrhage suspected</div><div class="arr">→</div><div class="b"><b>Action</b>Binder on, activate MTP, send TEG/ROTEM, TXA 1 g if &lt;3 h; then angioembolisation or packing, depending on what is fastest locally.<sup class="cite"><a href="#ref-3">[3]</a></sup></div></div>
-  <div class="row"><div class="a"><b>5 · In extremis</b>Peri-arrest despite the above</div><div class="arr">→</div><div class="b"><b>Action</b>Zone 3 REBOA is a bridge only, and the evidence is now cautionary (section 7). Zone 1 if FAST positive; contraindicated with suspected cardiac, aortic or major chest bleeding.<sup class="cite"><a href="#ref-20">[20]</a></sup></div></div>
+  <div class="row"><div class="a"><b>1 · Bedside</b>AP pelvis film, E-FAST (chest, pericardium, abdomen).</div><div class="arr">→</div><div class="b"><b>Next</b>Positive E-FAST or peritoneal aspirate: control the abdomen first.</div></div>
+  <div class="row"><div class="a"><b>2 · Abdomen is the source</b>Laparotomy, with preperitoneal packing and external fixation if the pelvis is also bleeding.</div><div class="arr">→</div><div class="b"><b>Then</b>ICU, correct coagulopathy, plan fixation.</div></div>
+  <div class="row"><div class="a"><b>3 · E-FAST negative</b>Pelvis likely: binder on, massive transfusion protocol, tranexamic acid, warm and give calcium.</div><div class="arr">→</div><div class="b"><b>Choose route</b>Preperitoneal packing, angio-embolisation, or both, by local speed and skill.</div></div>
+  <div class="row"><div class="a"><b>4 · Peri-arrest</b>REBOA is a possible bridge only where a trained team and a protocol exist.</div><div class="arr">→</div><div class="b"><b>Note</b>See the UK-REBOA trial in section 8.</div></div>
 </div>
-
-<h3>Haemodynamically STABLE</h3>
-<div class="algo">
-  <div class="row"><div class="a"><b>1 · Screen</b>AP pelvis X-ray (sensitivity 50-68%, specificity 98%)</div><div class="arr">→</div><div class="b"><b>Action</b>Binder if the pattern suggests bleeding; early orthopaedic consult.<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
-  <div class="row"><div class="a"><b>2 · Definitive imaging</b>Multiphasic contrast CT abdomen-pelvis</div><div class="arr">→</div><div class="b"><b>Action</b>CT detects blush with 98% accuracy, but a negative CT does not exclude bleeding. Add CT cystography if bladder injury is suspected.<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
-  <div class="row"><div class="a"><b>3 · CT triggers for angiography</b>Blush; haematoma ≥500 cm³; major pattern; age ≥60 with a major pattern</div><div class="arr">→</div><div class="b"><b>Action</b>Angiography/embolisation irrespective of current haemodynamics.<sup class="cite"><a href="#ref-3">[3]</a></sup></div></div>
-</div>
-
-<div class="widget">
-  <div class="wh"><b>Unstable-pelvis pathway explorer</b><span class="pill amber">teaching model</span></div>
-  <p class="small">Pick the situation. The answer follows the algorithm above (WSES/Texas/EAST sources); it is a revision aid, not a protocol.</p>
-  <div class="grp"><div class="small"><b>Haemodynamics</b></div>
-  <div class="pchips" data-g="h"><button class="on" data-v="u">Unstable</button><button data-v="s">Stable / responder</button></div></div>
-  <div class="grp" id="gf"><div class="small"><b>E-FAST / DPA</b></div>
-  <div class="pchips" data-g="f"><button class="on" data-v="p">Positive</button><button data-v="n">Negative</button></div></div>
-  <div class="grp" id="gc" hidden><div class="small"><b>CT blush or haematoma ≥500 cm³</b></div>
-  <div class="pchips" data-g="c"><button class="on" data-v="y">Yes</button><button data-v="n">No</button></div></div>
-  <div class="call info" id="pwout" aria-live="polite"></div>
-</div>
-
-<div class="call pearl"><b>Pearl:</b> E-FAST plus DPA decides <i>laparotomy versus pelvic-specific control</i>. Do not send an unstable patient to CT without ruling out a faster, bedside route to haemorrhage control.</div>
+<h3>Stable or responding patient</h3>
+<ul>
+<li>AP pelvis film, then <b>contrast CT of the abdomen and pelvis</b> for the fracture pattern, associated injuries and arterial extravasation (a "blush").</li>
+<li>Findings that point to angiography: arterial blush, a large pelvic haematoma, a major unstable pattern or older age with a major fracture. Haemodynamic status can change quickly, so a blush needs action even in a patient who looks stable.</li>
+<li>CT cystography or urethrography if the bladder or urethra is suspected.</li>
+</ul>
 </section>
 
 <section id="control">
-<h2><span class="num">6</span> Haemorrhage control strategies</h2>
-
-<div class="tw"><table class="wrap">
-  <tr><th>Modality</th><th>Controls</th><th>Strengths</th><th>Limits</th></tr>
-  <tr><td>Binder</td><td>Venous + bone-surface bleeding by volume reduction</td><td>Immediate, non-invasive</td><td>No effect on arterial bleeding; skin risk; wrong position common</td></tr>
-  <tr><td>Preperitoneal packing (PPP)</td><td>Venous plexus and fracture surfaces</td><td>Fast: mean time to OR 60 min vs 131 min for angioembolisation in one meta-analysis<sup class="cite"><a href="#ref-21">[21]</a></sup></td><td>Needs stabilisation; re-look at 48-72 h; infection risk</td></tr>
-  <tr><td>Angioembolisation (AE)</td><td>Arterial bleeding</td><td>Selective embolisation preferred (lower complication rate)<sup class="cite"><a href="#ref-3">[3]</a></sup></td><td>Only arterial; delays while IR mobilises</td></tr>
-  <tr><td>REBOA zone 3</td><td>Inflow to pelvis</td><td>Bridge to definitive control</td><td>Ischaemia and reperfusion injury; weak or adverse evidence</td></tr>
-  <tr><td>External fixator / C-clamp</td><td>Mechanical stability</td><td>Adjunct that supports packing<sup class="cite"><a href="#ref-1">[1]</a></sup></td><td>C-clamp contraindicated in some patterns (below)</td></tr>
-</table></div>
-
+<h2><span class="num">5</span> Haemorrhage control options</h2>
 <div class="grid g2">
-  <div class="card teal">
-    <h4>Preperitoneal pelvic packing</h4>
-    <div class="kv"><span>Suprapubic incision</span><span>3-4 laparotomy packs</span><span>Re-look 48-72 h</span></div>
-    <ul>
-      <li>WSES: effective early control (1B); always consider in unstable patients, especially when angiography is not available (1C); pair with stabilisation.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-      <li>Angioembolisation is still needed after PPP in 13-20% in WSES, and in about 27% (94 of 347) in the meta-analysis.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup></li>
-    </ul>
-  </div>
-  <div class="card blue">
-    <h4>Angiography and embolisation</h4>
-    <ul>
-      <li><b>Indications:</b> CT blush; significant haemorrhage; haemodynamic instability once non-pelvic sources are excluded; age ≥60 with a major pattern.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-      <li>Targets internal iliac branches (superior gluteal, obturator, internal pudendal).</li>
-      <li>One centre that cut median time to angioembolisation to under 90 min reported lower in-hospital mortality than published US benchmarks.<sup class="cite"><a href="#ref-22">[22]</a></sup></li>
-      <li>EAST data: technical success 90-100%; clinical success 84-100%; repeat angiography needed in 4.6-24.3%.</li>
-    </ul>
-  </div>
-  <div class="card purple">
-    <h4>REBOA</h4>
-    <ul>
-      <li>Zone 3 is the preferred position for pelvic bleeding (WSES, grade 2B); avoid zone 2; partial or intermittent occlusion shortens ischaemic time.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-      <li>Zone 1 if FAST positive, zone 3 if negative in one trauma-centre protocol.<sup class="cite"><a href="#ref-20">[20]</a></sup></li>
-      <li>Limit occlusion to about 60 min; confirm with local protocol.</li>
-    </ul>
-  </div>
-  <div class="card orange">
-    <h4>External fixation / C-clamp</h4>
-    <ul>
-      <li>Anterior frames for APC/LC II-III; C-clamp for vertical shear.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-      <li><b>C-clamp is contraindicated</b> in comminuted or transforaminal sacral fractures, iliac wing fractures and LC-type injuries.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-      <li>Use as damage control before definitive internal fixation.</li>
-    </ul>
-  </div>
-</div>
-
-<div class="call warn"><b>Pitfall:</b> do not expect embolisation to stop a venous bleed. If the patient remains unstable after angiography, the likely sources are venous or fracture-surface bleeding that needs packing and mechanical stabilisation.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
-</section>
-
-<section id="evidence">
-<h2><span class="num">7</span> Evidence</h2>
-<p>There is no randomised comparison of packing versus embolisation; the data below are mostly retrospective. Guidelines from EAST, WTA and WSES recommend angioembolisation after the other key interventions.<sup class="cite"><a href="#ref-9">[9]</a></sup></p>
-<div class="grid g2">
-  <div class="trial"><span class="tag harm">Harm signal</span><div class="t">UK-REBOA</div><div class="meta">Jansen et al. · JAMA / NIHR HTA 2024 · n=90, 16 UK major trauma centres</div>
-    <div class="row">REBOA + standard care (n=46) vs standard care (n=44) for exsanguinating torso haemorrhage in the ED.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
-    <div class="row">90-day mortality 54% vs 42% (OR 1.58, 95% CrI 0.72-3.52; 86.9% probability of increased odds of death).<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
-    <div class="take">Not specific to pelvic fracture, but REBOA is described as potentially harmful.</div></div>
-
-  <div class="trial"><span class="tag harm">Pelvic subgroup</span><div class="t">EAST REBOA guideline</div><div class="meta">Harfouche et al. · Trauma Surg Acute Care Open 2025 · 31 studies</div>
-    <div class="row">Unstable subdiaphragmatic bleeding: no significant mortality difference (OR 0.86, 95% CI 0.37-2.04).<sup class="cite"><a href="#ref-5">[5]</a></sup></div>
-    <div class="row">Pelvic-fracture subgroup: higher mortality with REBOA (OR 2.15, 95% CI 1.35-3.42); evidence very low.<sup class="cite"><a href="#ref-5">[5]</a></sup></div>
-    <div class="take">Observational data with heavy confounding; the signal argues for restraint.</div></div>
-
-  <div class="trial"><span class="tag mixed">Mixed</span><div class="t">PPP vs angioembolisation</div><div class="meta">Systematic review and meta-analysis · J Trauma Acute Care Surg 2022 · 18 studies, 579 patients</div>
-    <div class="row">Pooled inpatient mortality 23% (PPP, n=402) vs 32% (AE, n=177), p=0.001; time to OR 60 vs 131 min.<sup class="cite"><a href="#ref-21">[21]</a></sup></div>
-    <div class="row">The AE group was younger (about 40 vs 51 y); the PPP group had higher ISS (41 vs 36). Authors say a direct comparison is not scientifically sound.<sup class="cite"><a href="#ref-21">[21]</a></sup></div>
-    <div class="take">Hypothesis-generating only; the choice depends on speed of access.</div></div>
-
-  <div class="trial"><span class="tag mixed">Mixed</span><div class="t">TQIP nationwide cohort</div><div class="meta">Retrospective · TQIP 2017 data</div>
-    <div class="row">Among patients given early transfusion plus at least one invasive pelvic control intervention, more than 1 in 3 died.<sup class="cite"><a href="#ref-23">[23]</a></sup></div>
-    <div class="row">Only angioembolisation alone was associated with lower mortality.<sup class="cite"><a href="#ref-24">[24]</a></sup></div>
-    <div class="take">Mortality remains high despite every available tool.</div></div>
-
-  <div class="trial"><span class="tag benefit">Benefit</span><div class="t">CRASH-2</div><div class="meta">CRASH-2 collaborators · Health Technol Assess 2013 · n≈20,000</div>
-    <div class="row">TXA within 3 h reduced bleeding deaths; given 1-3 h, RR 0.79 (95% CI 0.64-0.97).<sup class="cite"><a href="#ref-10">[10]</a></sup></div>
-    <div class="row">After 3 h, bleeding deaths were higher with TXA (RR 1.44).<sup class="cite"><a href="#ref-12">[12]</a></sup></div>
-    <div class="take">Give early, not late.</div></div>
-
-  <div class="trial"><span class="tag neutral">Cohort</span><div class="t">ATLS pathway in unstable pelvic fractures</div><div class="meta">Orthopedics 2012 · 48 consecutive patients</div>
-    <div class="row">An ATLS-plus-angiography approach had unacceptably high mortality compared with more specific strategies using transfusion and early mechanical control.<sup class="cite"><a href="#ref-25">[25]</a></sup></div>
-    <div class="take">Small retrospective series, but it motivated pelvis-specific algorithms.</div></div>
+<div class="card teal"><h4>Binder and external fixation</h4><ul><li>The binder is the temporary measure.</li><li>Anterior frame or posterior C-clamp gives damage-control stability for rotationally unstable patterns.</li><li>Reduces pelvic volume and fracture-surface bleeding.</li></ul></div>
+<div class="card blue"><h4>Preperitoneal pelvic packing</h4><ul><li>Suprapubic incision, packs placed into the preperitoneal space.</li><li>Tamponades the venous plexus and fracture surfaces.</li><li>Useful when angiography is not immediately available or as an adjunct, usually with fixation.</li></ul></div>
+<div class="card purple"><h4>Angiography and embolisation</h4><ul><li>Controls <b>arterial</b> bleeding from internal iliac branches.</li><li>Selective embolisation is preferred over non-selective where possible.</li><li>Does not treat venous or bony bleeding; repeat angiography is sometimes needed.</li></ul></div>
+<div class="card red"><h4>REBOA (zone 3)</h4><ul><li>Balloon in the distal aorta, below the renal arteries, as a bridge to definitive control.</li><li>Occlusion time must be short, with the ischaemic and reperfusion costs in mind.</li><li>Needs an experienced operator; the randomised evidence does not show benefit (section 8).</li></ul></div>
 </div>
 </section>
 
 <section id="icu">
-<h2><span class="num">8</span> ICU management</h2>
-
-<h3>Admission criteria</h3>
-<ul>
-<li>Haemodynamic instability, metabolic acidosis or coagulopathy.</li>
-<li>Need for IR or surgical haemorrhage control; unstable patterns (LC II/III, APC II/III, VS).</li>
-<li>Associated major injury (TBI, thoracic, abdominal, long-bone); massive transfusion (&gt;4 units PRBC in 24 h); ongoing vasopressors or ventilation.</li>
-</ul>
-
-<h3>Resuscitation targets</h3>
-<div class="tw"><table class="wrap">
-  <tr><th>Parameter</th><th>Target</th></tr>
-  <tr><td>SBP</td><td>90-100 mmHg (permissive hypotension if no TBI)</td></tr>
-  <tr><td>MAP</td><td>≥65 mmHg</td></tr>
-  <tr><td>Urine output</td><td>≥0.5 mL/kg/h</td></tr>
-  <tr><td>Lactate</td><td>Clearance &gt;10% per 2 h; base deficit normalising</td></tr>
-  <tr><td>Haemoglobin</td><td>7-9 g/dL (restrictive unless ongoing haemorrhage)</td></tr>
-  <tr><td>Temperature</td><td>&gt;36 °C</td></tr>
-</table></div>
-<p class="small">Targets: confirm with local protocol.</p>
-
+<h2><span class="num">6</span> ICU management</h2>
 <div class="grid g2">
-  <div class="card teal">
-    <h4>Massive transfusion</h4>
-    <ul>
-      <li>Balanced ratio PRBC:FFP:platelets 1:1:1 or 2:1:1.</li>
-      <li>TXA early; calcium replacement for citrate; keep warm.</li>
-      <li>TEG/ROTEM-guided where available.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-      <li>Monitor bladder pressure for abdominal compartment syndrome (massive transfusion, retroperitoneal haematoma).</li>
-    </ul>
-  </div>
-  <div class="card blue">
-    <h4>Pain</h4>
-    <ul>
-      <li>Multimodal: opioid + paracetamol + regional (fascia iliaca or femoral block for anterior ring injury).</li>
-      <li>Avoid heavy sedation that masks neurological change.</li>
-      <li>Epidural analgesia for stable patients after fixation.</li>
-    </ul>
-  </div>
+<div class="card teal"><h4>Admit to ICU when</h4><ul><li>Shock, acidosis or coagulopathy</li><li>Embolisation or surgery for bleeding</li><li>Unstable fracture patterns (LC II/III, APC II/III, vertical shear)</li><li>Associated head, chest, abdominal or long-bone injury</li><li>Large transfusion requirement, vasopressors or ventilation</li></ul></div>
+<div class="card orange"><h4>Resuscitation goals</h4><ul><li>Damage-control resuscitation with balanced blood products, not crystalloid</li><li>Permissive hypotension only while bleeding is uncontrolled and there is no brain injury</li><li>Early tranexamic acid, normal ionised calcium, active warming</li><li>Restrictive transfusion once bleeding stops; lactate and base deficit as perfusion markers</li></ul></div>
+<div class="card blue"><h4>Analgesia</h4><ul><li>Multimodal, with regional options such as fascia iliaca or femoral block for anterior injuries</li><li>Keep enough wakefulness to follow neurology</li></ul></div>
+<div class="card green"><h4>Thromboprophylaxis</h4><ul><li>Pelvic fractures carry a high thrombosis risk.</li><li>Mechanical prophylaxis at once; low-molecular-weight heparin as soon as bleeding is controlled, dosed for weight and kidney function.</li></ul></div>
 </div>
-
-<h3>VTE prophylaxis</h3>
-<div class="grid g2">
-  <div class="card orange">
-    <h4>Why it matters</h4>
-    <ul>
-      <li>About 34% of pelvic fracture patients develop a proximal DVT, and about 12% of those a PE.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-      <li>VTE risk rises sharply if prophylaxis is delayed beyond 72-96 h.<sup class="cite"><a href="#ref-26">[26]</a></sup></li>
-    </ul>
-  </div>
-  <div class="card green">
-    <h4>Timing and agent</h4>
-    <ul>
-      <li>Start LMWH or low-dose heparin within 24 h once bleeding is controlled or haemodynamics are stable; SCDs if chemoprophylaxis is contraindicated.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-      <li>Early LMWH (within 24 h) was safe in non-operatively managed pelvic fracture.<sup class="cite"><a href="#ref-27">[27]</a></sup></li>
-      <li>Example protocol: enoxaparin 30 mg SC every 12 h within 24 h of admission, adjusted for weight and anti-Xa per local protocol.<sup class="cite"><a href="#ref-28">[28]</a></sup></li>
-    </ul>
-  </div>
-</div>
-
-<h3>Infection and open fractures</h3>
 <ul>
-<li>Open pelvic fracture mortality approaches 50%.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-<li>Open fractures: broad-spectrum antibiotics (for example cefazolin + gentamicin + metronidazole, or a carbapenem), early debridement, faecal diversion for rectal/perineal injury, urinary diversion for urethral or bladder injury; watch for pelvic abscess, osteomyelitis and sepsis.</li>
-<li>Ano-rectal injury occurs in 18-64% of high-grade pelvic injuries.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
+<li><b>Open pelvic fractures</b> (wounds, perineum, rectum, vagina): antibiotics, debridement, and bowel or urinary diversion when injured.</li>
+<li><b>Timing of fixation:</b> damage-control external fixation early in unstable patients; definitive internal fixation once physiology and soft tissues allow, within days rather than weeks.</li>
 </ul>
 </section>
 
-<section id="complications">
-<h2><span class="num">9</span> Complications and definitive fixation</h2>
-<h3>Early (under 72 h)</h3>
+<section id="comp">
+<h2><span class="num">7</span> Complications</h2>
 <div class="tw"><table class="wrap">
-  <tr><th>Complication</th><th>Risk factors</th><th>Prevention / management</th></tr>
-  <tr><td>Haemorrhagic shock</td><td>Unstable pattern, delayed stabilisation</td><td>Early binder, packing, angioembolisation, MTP</td></tr>
-  <tr><td>Coagulopathy</td><td>Massive transfusion, hypothermia, acidosis</td><td>Balanced resuscitation, warming, calcium</td></tr>
-  <tr><td>Abdominal compartment syndrome</td><td>Massive transfusion, retroperitoneal haematoma</td><td>Bladder pressure; decompressive laparotomy if needed</td></tr>
-  <tr><td>DVT / PE</td><td>Immobility, venous injury</td><td>Early chemoprophylaxis, SCDs</td></tr>
-  <tr><td>Lower-limb compartment syndrome</td><td>Associated long-bone fracture, reperfusion</td><td>Serial neurovascular exams; fasciotomy</td></tr>
-  <tr><td>Sepsis</td><td>Open fracture, GU or rectal injury</td><td>Antibiotics, debridement, source control</td></tr>
+<tr><th>Complication</th><th>Cause</th><th>Prevention or response</th></tr>
+<tr><td>Haemorrhagic shock</td><td>Unstable pattern, delayed stabilisation</td><td>Binder, packing, embolisation, balanced transfusion</td></tr>
+<tr><td>Coagulopathy</td><td>Shock, dilution, hypothermia, acidosis</td><td>Balanced products, warming, calcium, fibrinogen (see the TIC page)</td></tr>
+<tr><td>Abdominal compartment syndrome</td><td>Retroperitoneal haematoma, massive resuscitation</td><td>Measure bladder pressure; decompress if needed</td></tr>
+<tr><td>Venous thromboembolism</td><td>Immobility, venous injury</td><td>Early prophylaxis</td></tr>
+<tr><td>Limb compartment syndrome</td><td>Associated fractures, reperfusion</td><td>Serial examination, fasciotomy</td></tr>
+<tr><td>Infection and sepsis</td><td>Open fracture, urinary or rectal injury</td><td>Antibiotics, debridement, diversion</td></tr>
+<tr><td>Late problems</td><td>Malunion, nerve injury, urethral stricture</td><td>Revision surgery, urology, pain and rehabilitation care</td></tr>
 </table></div>
-
-<h3>Late</h3>
-<ul>
-<li>Non-union or malunion needing revision fixation; chronic pelvic pain; gait disturbance or limb-length discrepancy.</li>
-<li>Sexual dysfunction (pudendal and cavernous nerve injury); urinary incontinence or stricture.</li>
-<li>Heterotopic ossification (indomethacin prophylaxis after surgery).</li>
-</ul>
-
-<h3>Definitive orthopaedic management</h3>
-<div class="algo">
-  <div class="row"><div class="a"><b>Unstable or coagulopathic</b>Not yet fit for definitive surgery</div><div class="arr">→</div><div class="b"><b>Action</b>Resuscitate first; damage-control external fixation within the first 24 h.<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
-  <div class="row"><div class="a"><b>Stable or borderline</b></div><div class="arr">→</div><div class="b"><b>Action</b>Definitive fixation within 24 h (WSES, grade 2A).<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
-  <div class="row"><div class="a"><b>Deranged polytrauma</b></div><div class="arr">→</div><div class="b"><b>Action</b>Postpone until after day 4 (WSES, grade 2A); in practice 3-7 days after stabilisation, since fixation beyond 2 weeks raises complications.<sup class="cite"><a href="#ref-1">[1]</a></sup></div></div>
-</div>
-<ul>
-<li>Pubic symphysis diastasis &gt;2.5 cm is the usual indication for plating.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li><b>Anterior ring:</b> plate/screws via Pfannenstiel or ilioinguinal approach. <b>Posterior ring:</b> percutaneous SI screws, posterior plating, or triangular osteosynthesis for vertical instability.</li>
-</ul>
 </section>
 
-<section id="prognosis">
-<h2><span class="num">10</span> Prognosis and pearls</h2>
-<div class="grid g2">
-  <div class="card red">
-    <h4>Mortality figures</h4>
-    <ul>
-      <li>Overall about one-third in shocked patients (WSES, about 32% recently).<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-      <li>Patients reaching hospital: 7.6-19%; open pelvic fracture: approaches 50%.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-      <li>Unstable pelvic fractures: as high as 40% in one survey.<sup class="cite"><a href="#ref-29">[29]</a></sup></li>
-      <li>Thoracoabdominal injury accompanies up to 80% of high-grade injuries.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-    </ul>
-  </div>
-  <div class="card purple">
-    <h4>Mortality predictors</h4>
-    <ul><li>Age &gt;60, ISS &gt;25, base deficit &gt;10</li><li>&gt;10 units PRBC in 24 h</li><li>Open fracture; intracranial haemorrhage</li></ul>
-  </div>
-</div>
+<section id="evid">
+<h2><span class="num">8</span> Evidence</h2>
+<div class="trial"><span class="tag harm">Randomised trial</span><div class="t">UK-REBOA: emergency-department REBOA for exsanguinating trauma</div><div class="meta">Jansen et al. · JAMA 2023 · 90 patients, 16 UK trauma centres · Bayesian</div>
+<div class="row"><b>Result:</b> 90-day mortality was 54% with REBOA plus standard care versus 42% with standard care alone (odds ratio 1.58, 95% credible interval 0.72 to 3.52). Deaths from bleeding were more frequent in the REBOA arm.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> in this setting REBOA did not reduce mortality and may have increased it. Use it only in a trained programme.</div></div>
+<div class="trial"><span class="tag benefit">Randomised trial</span><div class="t">PROPPR: 1:1:1 versus 1:1:2 plasma, platelets and red cells</div><div class="meta">Holcomb et al. · JAMA 2015 · 680 patients, 12 North American centres</div>
+<div class="row"><b>Result:</b> mortality at 24 hours and 30 days did not differ significantly. Death from exsanguination was lower (9.2% versus 14.6%) and haemostasis more frequent (86% versus 78%) with 1:1:1, with no excess in the 23 prespecified complications.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<div class="take"><b>Take-home:</b> early balanced products are the standard for massive transfusion.</div></div>
+<div class="trial"><span class="tag benefit">Randomised trial</span><div class="t">CRASH-2: tranexamic acid in bleeding trauma</div><div class="meta">CRASH-2 collaborators · Lancet 2010 · 20,211 adults, 274 hospitals</div>
+<div class="row"><b>Result:</b> all-cause mortality 14.5% versus 16.0% (relative risk 0.91); death from bleeding 4.9% versus 5.7%. Regimen: 1 g over 10 minutes, then 1 g over 8 hours.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+<div class="take"><b>Take-home:</b> give tranexamic acid early and as part of resuscitation, not late.</div></div>
+</section>
 
-<h3>Topic pearls</h3>
-<ul class="oneliner">
-<li><b>Binder over the greater trochanters</b>, not the iliac crests: the commonest error.<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
-<li><b>E-FAST + DPA</b> separate laparotomy from pelvic-specific haemorrhage control.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
-<li><b>Angiography stops arterial bleeding only</b>; venous bleeding needs packing and fixation.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li><b>CT blush means angiography</b> regardless of haemodynamics.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li><b>C-clamp is wrong</b> for sacral comminution, iliac wing fractures and LC injuries.<sup class="cite"><a href="#ref-1">[1]</a></sup></li>
-<li><b>TXA only within 3 hours.</b><sup class="cite"><a href="#ref-12">[12]</a></sup></li>
-<li><b>VTE prophylaxis within 24 h</b> of bleeding control.<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>"Aggressive fluid resuscitation."</b> The note's circulation step calls for aggressive fluids before blood. Current practice limits crystalloid and moves quickly to blood products; the note itself later endorses balanced resuscitation and permissive hypotension.</div>
+<div class="call warn"><b>REBOA presented as a standard option.</b> The note lists it for patients in extremis without qualification. The UK-REBOA randomised trial found no benefit and a signal toward harm, so it is described here as a bridge only for experienced centres.</div>
+<div class="call warn"><b>Unsourced figures.</b> Embolisation success rates, repeat-angiography rates, mortality percentages, transfusion thresholds, binder tension, REBOA time limit and the indomethacin prophylaxis advice were not confirmed against a source and are stated qualitatively or left out.</div>
+<div class="call warn"><b>Heparin doses.</b> Prophylactic doses vary by weight, kidney function and local trauma protocol; confirm with local protocol.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>Binder on the greater trochanters, not the iliac crests.</li>
+<li>Negative E-FAST in an unstable patient shifts the suspicion to the pelvis and the limbs.</li>
+<li>Angiography handles arterial bleeding only; venous and bony bleeding needs packing and fixation.</li>
+<li>A CT blush needs action even if the patient looks stable.</li>
+<li>Blood products, not crystalloid; tranexamic acid early; keep calcium normal and the patient warm.</li>
+<li>Do not forget abdominal compartment syndrome, thrombosis and open-fracture infection in the ICU phase.</li>
 </ul>
 </section>
 
 <section id="sources">
 <h2><span class="num">11</span> Sources</h2>
-<p class="small">Guidelines, trials and institutional protocols, retrieved 7 December 2026.</p>
+<p class="small">Trial reports and guidelines via PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
 <ol class="refs" id="refList">
-<li id="ref-1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5241998" target="_blank" rel="noopener noreferrer">Coccolini F et al. Pelvic trauma: WSES classification and guidelines. World J Emerg Surg 2017</a></li>
-<li id="ref-2"><a href="https://aci.health.nsw.gov.au/ecat/appendices/pelvic-binder" target="_blank" rel="noopener noreferrer">NSW ACI ECAT. Pelvic binder (appendix), Dec 2023</a></li>
-<li id="ref-3"><a href="https://www.dshs.texas.gov/sites/default/files/emstraumasystems/GETAC/PDF/TS-BPG-PelvicFractures2019.pdf" target="_blank" rel="noopener noreferrer">Texas GETAC. Best practice guideline: pelvic fractures, 2019</a></li>
-<li id="ref-4"><a href="https://jamanetwork.com/journals/jama/fullarticle/2810757" target="_blank" rel="noopener noreferrer">Jansen JO et al. Emergency department REBOA in trauma patients with exsanguinating haemorrhage: the UK-REBOA randomized clinical trial. JAMA</a></li>
-<li id="ref-5"><a href="https://pubmed.ncbi.nlm.nih.gov/40166770/" target="_blank" rel="noopener noreferrer">Harfouche MN et al. REBOA in surgical and trauma patients: systematic review, meta-analysis and EAST practice management guideline. Trauma Surg Acute Care Open 2025</a></li>
-<li id="ref-6"><a href="https://www.ncbi.nlm.nih.gov/books/NBK598968/" target="_blank" rel="noopener noreferrer">StatPearls. EMS pelvic binders (updated 2024)</a></li>
-<li id="ref-7"><a href="https://westerntrauma.org//docs/WTACriticalDecisionsPelvicFractureWithHemodynamicInstability.pdf" target="_blank" rel="noopener noreferrer">Davis JW et al. Western Trauma Association critical decisions in trauma: management of pelvic fracture with hemodynamic instability. J Trauma 2008</a></li>
-<li id="ref-8"><a href="https://radiopaedia.org/articles/young-and-burgess-classification-of-pelvic-ring-fractures" target="_blank" rel="noopener noreferrer">Radiopaedia. Young and Burgess classification of pelvic ring fractures</a></li>
-<li id="ref-9"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8892196" target="_blank" rel="noopener noreferrer">Biffl WL. Control of pelvic fracture-related hemorrhage. Surgery Open Science 2022</a></li>
-<li id="ref-10"><a href="https://pubmed.ncbi.nlm.nih.gov/23477634/" target="_blank" rel="noopener noreferrer">CRASH-2 trial: randomised controlled trial and economic evaluation of tranexamic acid in bleeding trauma patients. Health Technol Assess 2013</a></li>
-<li id="ref-11"><a href="https://med.uth.edu/surgery/trauma-manual/tranexamic-acid/" target="_blank" rel="noopener noreferrer">UTHealth Houston trauma manual: tranexamic acid guideline (reviewed 08/2024)</a></li>
-<li id="ref-12"><a href="https://ncbi.nlm.nih.gov/books/n/ukhta1710" target="_blank" rel="noopener noreferrer">CRASH-2 HTA report: treatment after 3 hours (NCBI Bookshelf)</a></li>
-<li id="ref-13"><a href="https://litfl.com/pelvic-binders-instructions/" target="_blank" rel="noopener noreferrer">LITFL. Pelvic binders: procedure and instructions</a></li>
-<li id="ref-14"><a href="https://rch.org.au/clinicalguide/guideline_index/Trauma_-_Pelvic_injury" target="_blank" rel="noopener noreferrer">Royal Children&#x27;s Hospital Melbourne. Trauma: pelvic injury (clinical guideline)</a></li>
-<li id="ref-15"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12015040/" target="_blank" rel="noopener noreferrer">Mechanical assessment of proprietary and improvised pelvic binders for use in the prehospital environment (150 N target, 2-h hold)</a></li>
-<li id="ref-16"><a href="https://katalog.lib.cas.cz/KNAV/EdsRecord/cmedm,37541678" target="_blank" rel="noopener noreferrer">Pelvic binder tension over 2 hours: proprietary vs improvised binders (abstract record, 130 N metric)</a></li>
-<li id="ref-17"><a href="https://www.rch.org.au/clinicalguide/guideline_index/Trauma_–_Early_management_of_pelvic_injuries_in_children" target="_blank" rel="noopener noreferrer">Royal Children&#x27;s Hospital Melbourne. Early management of pelvic injuries in children</a></li>
-<li id="ref-18"><a href="https://repub.eur.nl/pub/21259" target="_blank" rel="noopener noreferrer">Randomised clinical trial comparing pressure characteristics of pelvic circumferential compression devices in healthy volunteers. Injury 2011</a></li>
-<li id="ref-19"><a href="https://discovery.dundee.ac.uk/en/publications/0eb5f1c2-0e07-473f-b643-b9edb27fcbe0" target="_blank" rel="noopener noreferrer">Pressure exerted by SAM Sling and T-POD at four locations in healthy volunteers (Univ. of Dundee)</a></li>
-<li id="ref-20"><a href="https://wvumedicine.org/criticalcare/wp-content/uploads/sites/31/2024/01/adth-2023-Pelvic-fractures.pdf" target="_blank" rel="noopener noreferrer">WVU Medicine. Pelvic fracture management guideline, revised 9/2023</a></li>
-<li id="ref-21"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9038232" target="_blank" rel="noopener noreferrer">Preperitoneal packing versus angioembolization for initial management of hemodynamically unstable pelvic fracture: systematic review and meta-analysis. J Trauma Acute Care Surg 2022</a></li>
-<li id="ref-22"><a href="https://tsaco.bmj.com/node/137461" target="_blank" rel="noopener noreferrer">Time to angioembolization in pelvic fracture with shock: single-centre quality-improvement study. Trauma Surg Acute Care Open</a></li>
-<li id="ref-23"><a href="https://pubmed.ncbi.nlm.nih.gov/36449300/" target="_blank" rel="noopener noreferrer">Pattern of pelvic packing, angioembolization and zone 3 REBOA and mortality in severe pelvic fracture (PubMed 36449300)</a></li>
-<li id="ref-24"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9713682" target="_blank" rel="noopener noreferrer">Nationwide TQIP cohort: hemorrhage control interventions in severe pelvic fracture</a></li>
-<li id="ref-25"><a href="https://pubmed.ncbi.nlm.nih.gov/22385440/" target="_blank" rel="noopener noreferrer">Hemodynamically unstable pelvic fracture management by ATLS guidelines results in high mortality. Orthopedics 2012</a></li>
-<li id="ref-26"><a href="https://med.uth.edu/surgery/venous-thromboembolism-prophylaxis/" target="_blank" rel="noopener noreferrer">UTHealth Houston surgery guideline: venous thromboembolism prophylaxis (reviewed 03/2024)</a></li>
-<li id="ref-27"><a href="https://experts.arizona.edu/en/publications/early-thromboprophylaxis-with-low-molecular-weight-heparin-is-saf/" target="_blank" rel="noopener noreferrer">Early thromboprophylaxis with low-molecular-weight heparin is safe in patients with pelvic fracture managed nonoperatively</a></li>
-<li id="ref-28"><a href="https://www.vumc.org/trauma-and-scc/sites/default/files/public_files/Protocols/Trauma%20VTE%20Prophylaxis%20Guidelines%202020.pdf" target="_blank" rel="noopener noreferrer">Vanderbilt trauma VTE prophylaxis guideline (2020)</a></li>
-<li id="ref-29"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6894122" target="_blank" rel="noopener noreferrer">Orthopaedic surgeon and IR availability and treatment sequence for unstable pelvic fractures: survey of US level I trauma centres</a></li>
+<li id="ref-1"><a href="https://doi.org/10.1186/s13054-023-04327-7" target="_blank" rel="noopener noreferrer">Rossaint R et al. European guideline on management of major bleeding and coagulopathy following trauma, sixth edition, Crit Care 2023</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1001/jama.2023.20850" target="_blank" rel="noopener noreferrer">Jansen JO et al. UK-REBOA randomized clinical trial, JAMA 2023</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1001/jama.2015.12" target="_blank" rel="noopener noreferrer">Holcomb JB et al. PROPPR randomized clinical trial, JAMA 2015</a></li>
+<li id="ref-4"><a href="https://doi.org/10.1016/S0140-6736(10)60835-5" target="_blank" rel="noopener noreferrer">CRASH-2 collaborators. Tranexamic acid in trauma patients with significant haemorrhage, Lancet 2010</a></li>
 </ol>
 </section>
 
 <section id="recall">
-<h2><span class="num">12</span> Flashcards: tap to reveal</h2>
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
 <div class="fcbar">
   <button class="btn" onclick="toggleAll(true)">Show all answers</button>
   <button class="btn" onclick="toggleAll(false)">Hide all</button>
   <button class="btn" onclick="shuffleCards()">Shuffle</button>
 </div>
 <div class="grid g2" id="fcgrid">
-<details class="fc"><summary>Where should a pelvic binder be centred?</summary><div class="a">Over the greater trochanters, not the iliac crests.</div></details>
-<details class="fc"><summary>What proportion of retroperitoneal pelvic bleeding is venous (WSES)?</summary><div class="a">80-90% venous; 10-20% arterial.</div></details>
-<details class="fc"><summary>Can angioembolisation control venous pelvic bleeding?</summary><div class="a">No. It controls arterial bleeding only; venous bleeding needs packing and mechanical stabilisation.</div></details>
-<details class="fc"><summary>Young-Burgess APC I: stability and key finding?</summary><div class="a">Stable; pubic diastasis &lt;2.5 cm.</div></details>
-<details class="fc"><summary>Young-Burgess APC II: key finding?</summary><div class="a">Diastasis &gt;2.5 cm with anterior SI disruption; posterior SI ligaments intact (open book); rotationally unstable.</div></details>
-<details class="fc"><summary>Young-Burgess APC III: key finding?</summary><div class="a">Anterior and posterior SI ligaments disrupted; complete hemipelvis separation without vertical displacement.</div></details>
-<details class="fc"><summary>Young-Burgess LC I?</summary><div class="a">Stable: pubic rami fracture plus ipsilateral sacral ala compression fracture.</div></details>
-<details class="fc"><summary>Young-Burgess LC II?</summary><div class="a">Rami fracture plus ipsilateral iliac wing (crescent) fracture; rotationally unstable.</div></details>
-<details class="fc"><summary>Young-Burgess LC III?</summary><div class="a">Ipsilateral LC plus contralateral AP compression ("windswept pelvis").</div></details>
-<details class="fc"><summary>Which Young-Burgess pattern is the most unstable with the highest visceral-injury association?</summary><div class="a">Vertical shear.</div></details>
-<details class="fc"><summary>WSES definition of haemodynamic stability?</summary><div class="a">BP &gt;90 mmHg and HR &lt;100 after fluids.</div></details>
-<details class="fc"><summary>WSES grade IV pelvic trauma?</summary><div class="a">Haemodynamically unstable, whatever the mechanical pattern: binder, PPP, ± fixation, ± REBOA, ± angioembolisation.</div></details>
-<details class="fc"><summary>Unstable patient, E-FAST or DPA positive: next step?</summary><div class="a">Laparotomy with preperitoneal packing and external fixation.</div></details>
-<details class="fc"><summary>Unstable patient, E-FAST and DPA negative: next steps?</summary><div class="a">Binder, MTP, TXA 1 g if within 3 h, then angioembolisation or packing by local capability.</div></details>
-<details class="fc"><summary>Is FAST sensitive enough to exclude pelvic bleeding?</summary><div class="a">No, but it is adequate to exclude the need for laparotomy in an unstable patient.</div></details>
-<details class="fc"><summary>CT findings that trigger angiography?</summary><div class="a">Contrast blush, haematoma ≥500 cm³, major pattern, age ≥60 with a major pattern.</div></details>
-<details class="fc"><summary>Sensitivity and specificity of AP pelvis X-ray for pelvic fracture?</summary><div class="a">Sensitivity 50-68%; specificity 98%.</div></details>
-<details class="fc"><summary>When must TXA be given in trauma bleeding?</summary><div class="a">Within 3 hours of injury; after 3 h, bleeding deaths were higher (RR 1.44).</div></details>
-<details class="fc"><summary>CRASH-2 TXA regimen?</summary><div class="a">1 g over 10 min, then 1 g over 8 h.</div></details>
-<details class="fc"><summary>Skin pressure above which tissue damage occurs after 2-3 h under a binder?</summary><div class="a">9.3 kPa.</div></details>
-<details class="fc"><summary>WSES advice on binder duration?</summary><div class="a">Replace with external fixation as soon as justified; do not keep beyond 24-48 h.</div></details>
-<details class="fc"><summary>When is a C-clamp contraindicated?</summary><div class="a">Comminuted or transforaminal sacral fracture, iliac wing fracture, and LC-type injuries.</div></details>
-<details class="fc"><summary>Preferred REBOA zone for pelvic bleeding (WSES)?</summary><div class="a">Zone 3 (infrarenal aorta); avoid zone 2.</div></details>
-<details class="fc"><summary>UK-REBOA 90-day mortality?</summary><div class="a">54% with REBOA vs 42% with standard care (OR 1.58).</div></details>
-<details class="fc"><summary>EAST 2025 REBOA pelvic-fracture subgroup?</summary><div class="a">Higher mortality with REBOA, OR 2.15 (95% CI 1.35-3.42); very low-quality evidence.</div></details>
-<details class="fc"><summary>PPP vs AE pooled inpatient mortality and its caveat?</summary><div class="a">23% vs 32%, but confounded: the groups differed in age and ISS, and the authors call direct comparison unsound.</div></details>
-<details class="fc"><summary>How often is angioembolisation still needed after PPP?</summary><div class="a">13-20% (WSES); about 27% in the meta-analysis.</div></details>
-<details class="fc"><summary>When should packs be revised after PPP?</summary><div class="a">Within 48-72 hours.</div></details>
-<details class="fc"><summary>VTE prophylaxis timing in pelvic fracture?</summary><div class="a">Within 24 h once bleeding is controlled; SCDs if chemoprophylaxis is contraindicated.</div></details>
-<details class="fc"><summary>Proximal DVT rate in pelvic fracture, and PE among them?</summary><div class="a">About 34% develop proximal DVT; about 12% of those develop PE.</div></details>
-<details class="fc"><summary>Definitive fixation timing (WSES)?</summary><div class="a">Stable or borderline: within 24 h. Deranged polytrauma: after day 4.</div></details>
-<details class="fc"><summary>Which lab markers are early indicators of pelvic haemorrhage?</summary><div class="a">Lactate and base deficit; haemoglobin and haematocrit are not early markers.</div></details>
-<details class="fc"><summary>Mortality of open pelvic fracture?</summary><div class="a">Approaches 50%.</div></details>
+<details class="fc"><summary>Where does a pelvic binder sit?</summary><div class="a">Over the greater trochanters, not the iliac crests.</div></details>
+<details class="fc"><summary>Which pelvic bleeding is usually venous or bony?</summary><div class="a">Most of it; so angiography alone is not enough.</div></details>
+<details class="fc"><summary>Young-Burgess APC II?</summary><div class="a">Rotationally unstable open-book injury; anterior sacroiliac ligaments torn, posterior intact.</div></details>
+<details class="fc"><summary>Young-Burgess APC III?</summary><div class="a">Completely unstable; complete sacroiliac disruption.</div></details>
+<details class="fc"><summary>Lateral compression III?</summary><div class="a">"Windswept pelvis": LC injury on one side, open-book injury on the other.</div></details>
+<details class="fc"><summary>Which pattern is vertically unstable?</summary><div class="a">Vertical shear (and Tile type C generally).</div></details>
+<details class="fc"><summary>Tile type B?</summary><div class="a">Rotationally unstable, vertically stable.</div></details>
+<details class="fc"><summary>First bedside tests in an unstable patient?</summary><div class="a">AP pelvis film and E-FAST.</div></details>
+<details class="fc"><summary>Positive E-FAST in an unstable patient means?</summary><div class="a">Control the abdomen first, with pelvic packing or fixation as needed.</div></details>
+<details class="fc"><summary>Negative E-FAST and shock?</summary><div class="a">Suspect the pelvis (and limbs): binder, blood, tranexamic acid, then packing or embolisation.</div></details>
+<details class="fc"><summary>CT sign of arterial pelvic bleeding?</summary><div class="a">Contrast extravasation (blush); needs angiography even if the patient looks stable.</div></details>
+<details class="fc"><summary>What does embolisation not control?</summary><div class="a">Venous and bony bleeding.</div></details>
+<details class="fc"><summary>What is preperitoneal pelvic packing?</summary><div class="a">Suprapubic packing that tamponades venous and fracture-surface bleeding.</div></details>
+<details class="fc"><summary>REBOA zone 3?</summary><div class="a">Aorta below the renal arteries, above the bifurcation.</div></details>
+<details class="fc"><summary>UK-REBOA main finding?</summary><div class="a">No mortality benefit; 90-day mortality 54% versus 42%, with a probable increase.</div></details>
+<details class="fc"><summary>PROPPR compared what?</summary><div class="a">Plasma, platelets and red cells 1:1:1 versus 1:1:2 in massive transfusion.</div></details>
+<details class="fc"><summary>PROPPR outcome that differed?</summary><div class="a">Less death from exsanguination and more haemostasis with 1:1:1; overall mortality was not significantly different.</div></details>
+<details class="fc"><summary>CRASH-2 tranexamic acid regimen?</summary><div class="a">1 g over 10 minutes, then 1 g over 8 hours.</div></details>
+<details class="fc"><summary>CRASH-2 main result?</summary><div class="a">All-cause mortality 14.5% versus 16.0% (relative risk 0.91).</div></details>
+<details class="fc"><summary>Fluid strategy in pelvic haemorrhage?</summary><div class="a">Blood products, limited crystalloid, permissive hypotension if no brain injury.</div></details>
+<details class="fc"><summary>Abdominal complication to monitor in the ICU?</summary><div class="a">Abdominal compartment syndrome (bladder pressure).</div></details>
+<details class="fc"><summary>Thromboprophylaxis timing?</summary><div class="a">Mechanical at once; low-molecular-weight heparin once bleeding is controlled.</div></details>
+<details class="fc"><summary>Management of an open pelvic fracture?</summary><div class="a">Antibiotics, debridement, and bowel or urinary diversion if those organs are injured.</div></details>
+<details class="fc"><summary>When is definitive pelvic fixation done?</summary><div class="a">After physiological stabilisation, usually within days; damage-control fixation earlier.</div></details>
 </div>
 </section>
 
 </main>
-<footer>Sources: WSES 2017 guideline, Texas GETAC 2019, EAST 2025 REBOA guideline, UK-REBOA RCT, CRASH-2 and institutional protocols; retrieved 7 December 2026. Educational summary, confirm with local protocol.</footer>
+<footer>Sources: European trauma bleeding guideline, UK-REBOA, PROPPR and CRASH-2 reports, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
 
 <script>
 (function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
@@ -770,17 +441,6 @@ function shuffleCards(){const g=document.getElementById('fcgrid');const items=[.
 </script>
 <script>
 (function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
-</script>
-<script>
-(function(){var w=document.querySelector('.widget .pchips[data-g="h"]');if(!w)return;var root=w.closest('.widget'),st={h:'u',f:'p',c:'y'};
-var T={
-up:['Unstable + FAST/DPA positive','Laparotomy (hybrid OR if available) with preperitoneal packing and external fixation; keep the binder on; MTP, TXA 1 g if under 3 h. Zone 1 REBOA only where local protocol allows.'],
-un:['Unstable + FAST/DPA negative','Isolated pelvic or retroperitoneal bleeding is likely once chest and extremity sources are excluded. Binder, MTP, TEG/ROTEM, TXA 1 g if under 3 h, then angioembolisation or preperitoneal packing, whichever is quicker locally, plus external fixation. Zone 3 REBOA only in extremis as a bridge; recent trial and guideline data argue for restraint.'],
-sy:['Stable + CT blush or haematoma 500 cm3 or more','Angioembolisation irrespective of current haemodynamics, especially with age 60 or over or a major pattern. Binder; fixation by pattern; ICU monitoring.'],
-sn:['Stable + no blush','Binder if the pattern suggests bleeding; orthopaedic consult; serial vitals and lactate; ICU or step-down. A negative CT does not exclude bleeding, so re-assess if the patient deteriorates.']};
-function show(){var k=st.h==='u'?'u'+st.f:'s'+st.c;root.querySelector('#gf').hidden=st.h!=='u';root.querySelector('#gc').hidden=st.h!=='s';
-var o=root.querySelector('#pwout');o.innerHTML='';var b=document.createElement('b');b.textContent=T[k][0]+': ';o.appendChild(b);o.appendChild(document.createTextNode(T[k][1]))}
-root.querySelectorAll('.pchips').forEach(function(g){g.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===btn)});st[g.dataset.g]=btn.dataset.v;show()})})});show()})();
 </script>
 </body>
 </html>

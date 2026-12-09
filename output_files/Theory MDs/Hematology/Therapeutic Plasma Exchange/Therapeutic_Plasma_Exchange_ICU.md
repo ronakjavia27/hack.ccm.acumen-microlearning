@@ -1,105 +1,76 @@
 <!-- generated from Therapeutic_Plasma_Exchange_ICU.html; edit the HTML, not this file -->
 
-# Therapeutic Plasma Exchange in the ICU
+# Therapeutic Plasma Exchange (TPE) in the ICU
 
-Critical care · mechanism, modalities, ASFA indications, replacement fluids, complications
+Mechanism, modalities, ASFA indications, replacement fluids, dosing, complications and evidence
 
-## Definition and mechanism
+## Overview and mechanism
 
-**Therapeutic plasma exchange (PLEX or TPE)** removes the patient's plasma extracorporeally and replaces it with donor plasma or albumin.
+**In 30 seconds:** TPE removes the patient's plasma and replaces it with donor plasma or albumin to clear pathogenic substances (autoantibodies, immune complexes, cytokines, complement, toxins, abnormal proteins such as IgM, free haemoglobin, ultra-large von Willebrand multimers) and, with plasma, to replace missing factors such as ADAMTS13. A session exchanges about **1 to 1.5 times the plasma volume**. Strongest ICU indications: **TTP, Guillain-Barré syndrome, myasthenic crisis, hyperviscosity** and **high-volume exchange in acute liver failure**. Routine use in sepsis is not recommended.
 
-### Removes
-
-- Autoantibodies, immune complexes
-- Cytokines, complement
-- Toxins and abnormal proteins (e.g. IgM in macroglobulinemia)
-- Free hemoglobin, ultra-large vWF multimers
-
-### Replaces
-
-- Coagulation factors, albumin
-- ADAMTS13 (in TTP), depending on replacement fluid
-
-### Dose per session
-
-`Exchange volume = 1–1.5 × total plasma volume (TPV)`
-
-`TPV ≈ 40–45 mL/kg (≈ 65 mL/kg × (1 − Hct))`
-
-**Correction:** the repository note writes TPV as 40 mL/kg × (1 − Hct), which double-counts the hematocrit. Plasma volume is about 40–45 mL/kg, or about 65 mL/kg of blood volume × (1 − Hct). Example: 70 kg, Hct 0.40 gives about 2.7–2.8 L.
+- **Plasma volume estimate:** about 70 mL/kg of blood volume × (1 − haematocrit), which is roughly 40 mL/kg at a normal haematocrit.
+- The American Society for Apheresis (ASFA) ninth-edition guidelines (2023) contain 91 fact sheets and 166 graded, categorised indications.[1]
 
 ## Modalities
 
 | Modality | Principle | Pros | Cons | ICU use |
 | --- | --- | --- | --- | --- |
-| Centrifugal | Cells and plasma separated by density; plasma removed, cells returned | Efficient for large volumes; suits cellular disorders (RBC exchange in sickle cell); less anticoagulant | Needs apheresis machine; more hemodynamic shifts; costly | TTP, sickle crisis, high immunoglobulin load |
-| Membrane filtration | Plasma filtered across a membrane, as in dialysis | Runs on CRRT machines; better hemodynamic tolerance; widely available | Lower clearance of very large molecules; membrane clogging | Sepsis, ALF or ACLF, vasculitis, cytokine storm |
-| Selective adsorption | Column removes IgG or IgM | Selective; no plasma replacement; less transfusion risk | Limited availability; expensive | Refractory autoimmune disease, transplant rejection |
+| Centrifugal | Blood separated by density; plasma removed, cells returned | Efficient for large volumes; suits cellular disorders (red-cell exchange); less anticoagulant | Needs an apheresis machine; larger haemodynamic shifts; cost | TTP, sickle cell crisis, neurological indications, high immunoglobulin load |
+| Membrane filtration | Plasma filtered across a membrane, as in dialysis | Runs on many CRRT platforms; better haemodynamic tolerance; widely available | Lower clearance of very large molecules; membrane clogging | Liver failure, vasculitis, cytokine storm settings |
+| Selective adsorption | Columns remove IgG or IgM specifically | Selective; no plasma replacement; less transfusion risk | Limited availability; expensive | Refractory autoimmune disease, transplant rejection, some neuro-immune disorders |
 
-**Note:** most ICUs use membrane PLEX on the CRRT platform; centrifugal PLEX via the apheresis unit is used for TTP, sickle cell and neurological indications.
+## Indications in the ICU (ASFA categories)
 
-## Indications (ASFA classification)
+ASFA categories: I = first-line therapy (alone or with other treatment); II = second-line; III = optimal role not established, individualise; IV = not effective or harmful. The category for some diseases depends on the presentation, so check the current ASFA table for the exact indication.
 
-ASFA categories: I first-line, II second-line or adjunct, III individualised decision, IV not effective. The repository note groups items loosely; the ASFA 2023 category is added where it differs.
-
-| Category | Conditions | Notes |
-| --- | --- | --- |
-| **Category I: first-line** |  |  |
-| TTP | Removes anti-ADAMTS13 antibody, replaces ADAMTS13 | Daily until platelets normal and hemolysis resolved |
-| Guillain–Barré syndrome | Faster recovery, fewer ventilator days |  |
-| Myasthenic crisis | Severe bulbar or respiratory involvement; pre-op |  |
-| Hyperviscosity | E.g. Waldenström with IgM spike |  |
-| Acute liver failure | High-volume PLEX; bridge to transplant | Low-volume also reported with fewer complications |
-| ANCA vasculitis with DAH; anti-GBM disease | Severe pulmonary hemorrhage or renal involvement | Note groups these as Category II; ASFA lists DAH and dialysis-independent anti-GBM as I |
-| **Category II: second-line or adjunct** |  |  |
-| ANCA with severe RPGN | Creatinine ≥300 µmol/L or rapid decline | PEXIVAS: no overall mortality benefit |
-| NMO or steroid-refractory demyelination | Rescue for steroid-unresponsive relapse |  |
-| Catastrophic antiphospholipid syndrome |  |  |
-| Sickle cell, severe crisis with multiorgan failure | May avoid ECMO in selected cases | Note: grade 2B |
-| **Category III–IV: rescue or experimental** |  |  |
-| Septic shock with multiorgan failure | Observational data suggest benefit; RCTs mixed | Not for routine use |
-| ACLF | Meta-analysis: better 30-day, 90-day, 1-year survival | ASFA Category III |
-| Cytokine storm (HLH, severe SIRS) |  |  |
-
-**Pearl:** TTP: thrombocytopenia plus microangiopathic hemolysis plus organ ischemia means start PLEX immediately. Do not wait for the ADAMTS13 level.
-
-## Replacement fluid and regimen
-
-| Fluid | Contains | Use |
-| --- | --- | --- |
-| Fresh frozen plasma | Coagulation factors, ADAMTS13, complement | TTP (FFP or cryo-poor plasma), coagulopathy, ALF, bleeding risk |
-| 5% albumin with saline | No coagulation factors | Most autoimmune and neurological indications |
-| Albumin plus plasma | Tailored | Vasculitis, ALF, complex cases |
-
-| Condition | Frequency and duration |
+| Condition | Role and key points |
 | --- | --- |
-| TTP | Daily until platelets >150 × 10⁹/L for 2 days, LDH falling, no new schistocytes |
-| Severe DAH, anti-GBM | Daily until controlled |
-| GBS | 5 exchanges, alternate days over 1–2 weeks |
-| Myasthenia | 3–5 sessions |
-| ALF or ACLF | Protocol dependent, often 3–5 sessions |
+| Thrombotic thrombocytopenic purpura (TTP) | Category I. Removes anti-ADAMTS13 antibodies and replaces ADAMTS13; start at once on suspicion (thrombocytopenia, haemolytic anaemia and organ ischaemia), do not wait for the ADAMTS13 result; daily until platelets recover and haemolysis settles |
+| Guillain-Barré syndrome | Category I; faster recovery, fewer ventilator days |
+| Myasthenic crisis, severe myasthenia gravis | Category I for acute crisis or pre-operative optimisation |
+| Hyperviscosity (for example Waldenström macroglobulinaemia) | Category I |
+| Acute liver failure | High-volume TPE is category I (grade 1A); standard-volume TPE is category III in the 2023 table. Use FFP as replacement; may support survival with the native liver or bridge to transplant[1] |
+| ANCA vasculitis | Category depends on the presentation: diffuse alveolar haemorrhage and rapidly progressive glomerulonephritis are the settings still considered; see PEXIVAS below |
+| Anti-GBM disease (Goodpasture) | Established role, especially with pulmonary haemorrhage or severe renal involvement |
+| NMOSD or steroid-refractory demyelinating relapse, catastrophic antiphospholipid syndrome, sickle cell crisis with multi-organ failure | Second-line or individualised rescue |
+| Sepsis with multi-organ failure | Category III (grade 2B): not routine; trials or selected cytokine-storm and thrombocytopenia-associated multi-organ failure only[1] |
+| Acute-on-chronic liver failure, HLH, severe SIRS | Emerging or individualised; not first-line |
 
-**Added:** in TTP PLEX is combined with corticosteroids, rituximab and, where available, caplacizumab (HERCULES, NEJM 2019: faster platelet normalisation).
+## Replacement fluids
 
-## Contraindications and complications
+| Fluid | Contents | Use |
+| --- | --- | --- |
+| Fresh frozen plasma (or cryo-poor plasma) | Coagulation factors, ADAMTS13, complement | TTP (mandatory), coagulopathy, liver failure, bleeding risk, daily exchange in diffuse alveolar haemorrhage |
+| 5% albumin with saline | No clotting factors | Most autoimmune and neurological indications |
+| Albumin and plasma mix | Tailored | Vasculitis, liver failure, complex cases |
+
+In liver failure, low-volume exchange with FFP reduces the risk of transfusion-related lung injury and volume overload.
+
+## Dose and schedule
+
+- **Volume:** 1 to 1.5 plasma volumes per session.
+- **Frequency:** daily in TTP, severe pulmonary haemorrhage and anti-GBM disease until control; alternate days in Guillain-Barré syndrome, myasthenia and vasculitis.
+- **Duration:** TTP until platelets are above 150 × 10⁹/L for 2 days, LDH falling and no new schistocytes; Guillain-Barré syndrome about 5 exchanges over 1 to 2 weeks; myasthenia 3 to 5 sessions; liver failure by protocol (often 3 to 5 sessions).
+
+## Cautions and complications
 
 ### Cautions
 
-- Uncontrolled hemodynamic instability
-- Active uncontrolled sepsis (especially in ALF protocols)
-- Severe coagulopathy with active bleeding (careful FFP replacement)
-- Recent GI bleed; platelets <20 × 10⁹/L without cover; no adequate access
-- Pregnancy is not a contraindication
+- Uncontrolled haemodynamic instability and uncontrolled sepsis (relative; some indications such as TTP still proceed with care).
+- Severe coagulopathy with active bleeding (use plasma replacement carefully).
+- Recent GI bleed, severe thrombocytopenia without cover, inadequate vascular access.
+- Pregnancy is not a contraindication.
+- Hold ACE inhibitors for 24 to 48 hours before albumin exchange (risk of bradykinin-type reactions).
 
 ### Complications
 
-- Access: infection, thrombosis, bleeding, arterial puncture
-- Transfusion: TRALI, TACO, allergic reactions
-- Metabolic: citrate toxicity with hypocalcemia, hypokalemia, hypomagnesemia
-- Immunologic: loss of protective antibodies, infection
-- Hypotension during exchange
+- **Access:** infection, thrombosis, bleeding.
+- **Transfusion-related:** TRALI, TACO, allergic or anaphylactoid reactions to plasma.
+- **Metabolic:** citrate toxicity with hypocalcaemia (perioral tingling, tetany, QT prolongation), hypokalaemia, hypomagnesaemia.
+- **Immunologic:** loss of protective immunoglobulins and higher infection risk.
+- **Haemodynamic:** hypotension during exchange.
 
-**Pitfall:** citrate toxicity (perioral tingling, QT prolongation, tetany). Give IV calcium gluconate during PLEX and monitor Ca²⁺, K⁺, Mg²⁺, coagulation and hemodynamics.
+Monitor calcium, potassium, magnesium, coagulation tests, haemodynamics and signs of TRALI or TACO. Give IV calcium during exchange if citrate toxicity develops.
 
 ## Evidence
 
@@ -107,116 +78,114 @@ ASFA categories: I first-line, II second-line or adjunct, III individualised dec
 
 **PEXIVAS**
 
-Walsh et al. · NEJM 2020 · severe ANCA vasculitis
+Walsh et al. · N Engl J Med 2020 · severe ANCA-associated vasculitis (eGFR below 50 or diffuse pulmonary haemorrhage), 2 × 2 factorial
 
-PLEX did not reduce death or ESKD; more serious infections at 1 year.
+**Plasma exchange:** seven exchanges within 14 days versus none. Death or end-stage kidney disease: 100 of 352 (28.4%) versus 109 of 352 (31.0%), hazard ratio 0.86 (95% CI 0.65 to 1.13; p = 0.27). Results were similar in subgroups.[2]
 
-Still considered for severe DAH or rapidly progressive renal failure in KDIGO 2024.
+**Glucocorticoids:** a reduced-dose regimen was non-inferior to standard dose and had fewer serious infections at 1 year (incidence rate ratio 0.69).[2]
 
-**[Benefit]**
+**Take-home:** routine TPE added to immunosuppression does not improve death or end-stage kidney disease; it is still considered in selected severe pulmonary haemorrhage or rapidly progressive disease, and a reduced steroid dose is safe.
 
-**ALF and ACLF meta-analyses**
+- **Liver failure:** ASFA grades high-volume TPE as category I (grade 1A) in acute liver failure.[1]
+- **Guillain-Barré syndrome and myasthenic crisis:** TPE speeds recovery and reduces ventilator dependence in established practice, with intravenous immunoglobulin as an alternative.
 
-2023–2025 (repository note)
+## Corrections to the source note
 
-Mortality RR about 0.70 at 30 days, 0.81 at 90 days, 0.85 at 1 year.
+**PEXIVAS and infection.** The note says PEXIVAS found increased serious infections with plasma exchange. In PEXIVAS the infection difference was between the two *steroid* doses (fewer infections with reduced-dose steroids), not an excess caused by plasma exchange.[2]
 
-Early PLEX improves native liver survival in ALF (INR ≥4 or encephalopathy).
+**Plasma volume formula.** The note gives "40 mL/kg × (1 − haematocrit)". Blood volume is about 70 mL/kg, so plasma volume is about 70 mL/kg × (1 − haematocrit); that equals roughly 40 mL/kg at a normal haematocrit. Using 40 mL/kg and then multiplying by (1 − haematocrit) would underestimate the volume.
 
-**[Benefit]**
+**Categories and meta-analysis figures.** The note lists acute-on-chronic liver failure and some vasculitis indications as category II and quotes pooled relative risks (about 0.70, 0.81 and 0.85) for liver failure. The 2023 table lists high-volume exchange in acute liver failure as category I and standard-volume exchange as category III, the category for ANCA vasculitis depends on the presentation, and the pooled risks could not be matched to a source, so they are left out.
 
-**GBS and myasthenic crisis**
+## Pearls
 
-Classic trials
+- Thrombocytopenia plus microangiopathic haemolysis plus organ ischaemia: start TPE and send ADAMTS13 first; do not wait for the result.
+- TTP needs plasma (or cryo-poor plasma) as replacement.
+- Acute liver failure: high-volume TPE with FFP; ICU CRRT machines can often run membrane exchange.
+- PEXIVAS: no overall benefit of TPE in ANCA vasculitis; reduced-dose steroids are safe.
+- Sepsis: avoid routine TPE.
+- Citrate load: watch calcium, give IV calcium early if tingling or QT prolongation.
 
-Faster recovery, less ventilation, better function.
+## Sources
 
-PLEX or IVIG are equivalent choices in GBS.
+ASFA ninth-edition guideline, the PEXIVAS trial from PubMed and the user's source note; retrieved 2026-12-08. Categories change with each edition. Confirm with local protocol.
 
-**Pearl:** Sepsis: avoid routine PLEX; consider only in trials or selected cytokine storm or TAMOF cases.
+1. [Guidelines on the Use of Therapeutic Apheresis in Clinical Practice, ASFA ninth special issue, J Clin Apher 2023](https://doi.org/10.1002/jca.22043)
+2. [Walsh M et al. Plasma Exchange and Glucocorticoids in Severe ANCA-Associated Vasculitis (PEXIVAS), N Engl J Med 2020](https://doi.org/10.1056/NEJMoa1803537)
 
 ## Flashcards — tap to reveal
 
-**Q:** What is therapeutic plasma exchange?
-**A:** Extracorporeal removal of plasma with replacement by donor plasma or albumin.
+**Q:** What does TPE do?
+**A:** Removes patient plasma and replaces it with donor plasma or albumin to clear pathogenic substances.
 
-**Q:** What does PLEX remove?
-**A:** Autoantibodies, immune complexes, cytokines, complement, toxins, abnormal proteins, free hemoglobin, ultra-large vWF multimers.
+**Q:** Substances removed by TPE?
+**A:** Autoantibodies, immune complexes, cytokines, complement, toxins, abnormal proteins, free haemoglobin, ultra-large vWF multimers.
 
-**Q:** Dose of one PLEX session?
-**A:** 1–1.5 × total plasma volume.
+**Q:** Usual exchange volume per session?
+**A:** 1 to 1.5 times the plasma volume.
 
-**Q:** Approximate plasma volume?
-**A:** About 40–45 mL/kg (or about 65 mL/kg of blood volume × (1 − Hct)).
+**Q:** Plasma volume estimate?
+**A:** About 70 mL/kg × (1 − haematocrit), roughly 40 mL/kg at normal haematocrit.
 
-**Q:** Advantage of centrifugal PLEX?
-**A:** Efficient large-volume exchange; suits cellular disorders; less anticoagulant.
+**Q:** Centrifugal TPE: best uses?
+**A:** TTP, sickle cell crisis, neurological indications and large exchanges.
 
-**Q:** Advantage of membrane PLEX?
-**A:** Runs on CRRT machines; better hemodynamic tolerance; widely available.
+**Q:** Membrane TPE: advantage?
+**A:** Runs on many CRRT platforms and is better tolerated haemodynamically.
 
-**Q:** Limit of membrane PLEX?
-**A:** Lower clearance of very large molecules; membrane clogging.
+**Q:** Immunoadsorption advantage?
+**A:** Selective IgG or IgM removal without plasma replacement.
 
-**Q:** What is immunoadsorption?
-**A:** Column removal of IgG or IgM without plasma replacement.
+**Q:** What does ASFA category I mean?
+**A:** First-line therapy, alone or with other treatment.
 
-**Q:** Why PLEX in TTP?
-**A:** Removes anti-ADAMTS13 antibody and replaces ADAMTS13.
+**Q:** ASFA category III?
+**A:** Optimal role not established; individualise.
 
-**Q:** When to start PLEX in suspected TTP?
-**A:** Immediately; do not wait for the ADAMTS13 level.
+**Q:** Number of indications in ASFA ninth edition?
+**A:** 166 graded indications in 91 fact sheets.
+
+**Q:** TTP: when to start TPE?
+**A:** Immediately on suspicion; do not wait for the ADAMTS13 level.
 
 **Q:** Replacement fluid in TTP?
-**A:** FFP (or cryo-poor plasma).
+**A:** Plasma (FFP or cryo-poor plasma) to supply ADAMTS13.
 
-**Q:** End point of PLEX in TTP?
-**A:** Platelets >150 × 10⁹/L for 2 days, LDH down, no new schistocytes.
+**Q:** TTP end-point for stopping exchanges?
+**A:** Platelets above 150 × 10⁹/L for 2 days, LDH falling and no new schistocytes.
 
-**Q:** Which neuromuscular emergencies are Category I?
-**A:** Guillain–Barré syndrome and myasthenic crisis.
+**Q:** Typical Guillain-Barré TPE schedule?
+**A:** About 5 exchanges over 1 to 2 weeks.
 
-**Q:** Number of exchanges in GBS?
-**A:** 5 over 1–2 weeks.
+**Q:** Typical myasthenia TPE course?
+**A:** 3 to 5 sessions.
 
-**Q:** Sessions for myasthenic crisis?
-**A:** 3–5.
+**Q:** Acute liver failure: which TPE is category I?
+**A:** High-volume TPE (grade 1A); standard-volume TPE is category III.
 
-**Q:** Hyperviscosity example?
-**A:** Waldenström macroglobulinemia with IgM spike.
+**Q:** Sepsis with multi-organ failure: ASFA category?
+**A:** Category III (grade 2B); not routine.
 
-**Q:** PLEX role in acute liver failure?
-**A:** High-volume PLEX as first-line or bridge; improves native liver survival.
+**Q:** PEXIVAS plasma exchange regimen?
+**A:** Seven exchanges within 14 days.
 
-**Q:** Replacement fluid in ALF?
-**A:** FFP for factor replacement.
+**Q:** PEXIVAS primary outcome with plasma exchange?
+**A:** Death or ESKD 28.4% versus 31.0% (HR 0.86, 95% CI 0.65 to 1.13); no significant benefit.
 
-**Q:** PEXIVAS result?
-**A:** No reduction in death or ESKD with PLEX in ANCA vasculitis; more serious infections.
+**Q:** PEXIVAS steroid finding?
+**A:** Reduced-dose steroids were non-inferior with fewer serious infections at 1 year (IRR 0.69).
 
-**Q:** When is PLEX still considered in ANCA vasculitis?
-**A:** Severe DAH or rapidly progressive renal failure.
+**Q:** Which complications relate to citrate?
+**A:** Hypocalcaemia with tingling, tetany and QT prolongation; also hypokalaemia and hypomagnesaemia.
 
-**Q:** ACLF meta-analysis mortality RRs?
-**A:** About 0.70 (30 d), 0.81 (90 d), 0.85 (1 y).
+**Q:** Transfusion-related complications of TPE?
+**A:** TRALI, TACO and allergic or anaphylactoid reactions.
 
-**Q:** Role of PLEX in septic shock?
-**A:** Not routine; observational benefit, RCTs mixed; selected TAMOF or cytokine storm only.
+**Q:** Why hold ACE inhibitors before albumin exchange?
+**A:** Risk of bradykinin-type reactions; hold for 24 to 48 hours.
 
-**Q:** Metabolic complications of PLEX?
-**A:** Citrate hypocalcemia, hypokalemia, hypomagnesemia.
-
-**Q:** Signs of citrate toxicity?
-**A:** Perioral tingling, QT prolongation, tetany; treat with IV calcium.
-
-**Q:** Transfusion complications?
-**A:** TRALI, TACO, allergic reactions.
-
-**Q:** Immunological complication?
-**A:** Loss of protective antibodies, raising infection risk.
-
-**Q:** Is pregnancy a contraindication?
+**Q:** Is pregnancy a contraindication to TPE?
 **A:** No.
 
-**Q:** Main cautions for starting PLEX?
-**A:** Uncontrolled shock, active uncontrolled sepsis, severe coagulopathy with bleeding, no access.
+**Q:** Daily versus alternate-day exchange?
+**A:** Daily for TTP, severe pulmonary haemorrhage and anti-GBM disease; alternate days for Guillain-Barré, myasthenia and vasculitis.

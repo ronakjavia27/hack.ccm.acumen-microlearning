@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Circulatory Support in Critical Care</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>⚙️ Mechanical Circulatory Support in Critical Care</h1>
+  <p>IABP, Impella, TandemHeart, VA-ECMO and durable LVAD: who gets what, and what the trials show</p>
+  <div class="chips"><span>Cardiogenic shock</span><span>SCAI stages</span><span>IABP</span><span>Impella</span><span>VA-ECMO</span><span>LV unloading</span><span>Durable LVAD</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#types">2 Device types</a><a href="#when">3 Indications and timing</a><a href="#select">4 Device selection</a><a href="#contra">5 Contraindications</a><a href="#comp">6 Complications</a><a href="#evid">7 Evidence</a><a href="#lvad">8 Durable support</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> What mechanical support does</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Mechanical circulatory support (MCS) takes over part or all of the heart's pumping when drugs fail. The devices differ in <b>how much flow they give, whether they unload the left ventricle, whether they support the right ventricle or the lungs, and what they cost in bleeding and vascular injury</b>. Choose by the failing chamber, the severity, the planned destination (recovery, transplant or durable device, or neither) and the anatomy, especially the aortic valve. In acute myocardial infarction with cardiogenic shock, the randomised evidence now favours <b>one</b> device strategy for selected patients (a microaxial pump) and does <b>not</b> support routine IABP or routine early ECMO.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<ul>
+<li>Cardiogenic shock is hypotension with signs of poor organ perfusion (oliguria, raised lactate, cool peripheries, altered mentation) and a low cardiac output state despite adequate filling.</li>
+<li>Always ask three questions: is the cause reversible, is there a destination if it is not, and is the patient fit for the device?</li>
+</ul>
+</section>
+
+<section id="types">
+<h2><span class="num">2</span> Device types</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Device</th><th>How it works</th><th>Flow support</th><th>LV unloading</th><th>Other support</th></tr>
+<tr><td>Intra-aortic balloon pump</td><td>Counterpulsation: inflates in diastole, deflates before systole</td><td>Small increase</td><td>Mild reduction in afterload</td><td>Needs some native output and rhythm; anticoagulation optional</td></tr>
+<tr><td>Impella (microaxial pump)</td><td>Axial pump moves blood from the left ventricle to the aorta</td><td>Low to high by model</td><td>Strong (volume and pressure)</td><td>Needs an intact aortic valve; anticoagulation required. Right-sided versions support the right ventricle.</td></tr>
+<tr><td>TandemHeart</td><td>Centrifugal pump from the left atrium to a femoral artery</td><td>Moderate to high</td><td>Strong (volume)</td><td>Needs a transseptal puncture; anticoagulation required</td></tr>
+<tr><td>VA-ECMO</td><td>Venous drainage, oxygenation, arterial return</td><td>High; full support possible</td><td>None; can raise LV afterload</td><td>Supports right heart and lungs; anticoagulation required</td></tr>
+<tr><td>Durable LVAD</td><td>Implanted continuous-flow pump from LV to aorta</td><td>High</td><td>Complete</td><td>Months to years; needs right heart function</td></tr>
+</table></div>
+<p>Temporary devices bridge hours to weeks. Durable devices (LVAD, total artificial heart) bridge to transplant, to candidacy, or serve as destination therapy.</p>
+</section>
+
+<section id="when">
+<h2><span class="num">3</span> Indications and timing</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Temporary support</h4><ul><li>Cardiogenic shock from infarction, myocarditis, drug toxicity or peripartum cardiomyopathy</li><li>Post-cardiotomy shock</li><li>Support during high-risk PCI or electrical-storm ablation</li><li>Bridge to recovery, decision, durable device or transplant</li><li>Extracorporeal CPR in selected arrests</li></ul></div>
+<div class="card blue"><h4>Durable support</h4><ul><li>Advanced (stage D) heart failure despite maximal therapy</li><li>Inotrope dependence, repeated admissions, intolerance of neurohormonal drugs</li><li>End-organ dysfunction from low output</li><li>Bridge to transplant or candidacy, or destination therapy</li></ul></div>
+</div>
+<ul>
+<li><b>SCAI shock stages</b> describe severity: A at risk, B beginning, C classic, D deteriorating, E extremis. They guide escalation but do not dictate a single device.</li>
+<li><b>Timing:</b> support helps most before irreversible organ injury develops, so reassess response to fluids, inotropes and vasopressors within hours, and escalate or decide on a destination early.</li>
+<li><b>INTERMACS profiles</b> grade advanced heart failure for durable support: profile 1 (critical shock, emergency), 2 (declining on inotropes, urgent), 3 (stable on inotropes, elective), 4 to 7 (ambulatory, planned).</li>
+</ul>
+</section>
+
+<section id="select">
+<h2><span class="num">4</span> Choosing a device</h2>
+<div class="steps">
+<div class="s"><b>Which ventricle is failing?</b> Left only: IABP, Impella, TandemHeart. Right only: right-sided percutaneous pump or RVAD. Both, or lungs as well: VA-ECMO or a biventricular device.</div>
+<div class="s"><b>How severe is the shock?</b> Mild: IABP or low-flow pump. Moderate to severe: higher-flow pump. Extreme or arrest: VA-ECMO, often with a way to unload the left ventricle.</div>
+<div class="s"><b>What is the goal and duration?</b> Recovery within about two weeks: temporary device. Transplant or long-term: plan a durable device.</div>
+<div class="s"><b>Check anatomy</b> Significant aortic regurgitation, aortic disease, a mechanical aortic valve, left ventricular thrombus and severe peripheral vascular disease change which devices are safe and which access route to use.</div>
+<div class="s"><b>Plan LV unloading when using VA-ECMO</b> ECMO raises afterload; if the ventricle distends or the aortic valve stays shut, add an unloading step (IABP, Impella, atrial septostomy or surgical vent).</div>
+</div>
+<div class="tw"><table class="wrap">
+<tr><th>Scenario</th><th>Usual devices</th><th>Why</th></tr>
+<tr><td>Infarction with cardiogenic shock</td><td>Microaxial pump in selected patients; IABP or VA-ECMO as selected rescue</td><td>See the trials in section 7</td></tr>
+<tr><td>Post-cardiotomy shock</td><td>VA-ECMO, centrifugal ventricular assist devices</td><td>Rapid biventricular support</td></tr>
+<tr><td>Right ventricular failure (massive pulmonary embolism, post-LVAD)</td><td>Right-sided percutaneous pump, RVAD, VA-ECMO</td><td>Direct right ventricular support</td></tr>
+<tr><td>Extracorporeal CPR</td><td>VA-ECMO</td><td>Full cardiopulmonary support during arrest</td></tr>
+<tr><td>Biventricular failure with no recovery</td><td>Biventricular assist device or total artificial heart</td><td>Replaces both pumps</td></tr>
+</table></div>
+</section>
+
+<section id="contra">
+<h2><span class="num">5</span> Contraindications and cautions</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Device</th><th>Main contraindications</th><th>Cautions</th></tr>
+<tr><td>IABP</td><td>Severe aortic regurgitation, aortic dissection or aneurysm</td><td>Severe peripheral vascular disease, sepsis</td></tr>
+<tr><td>Impella</td><td>Left ventricular thrombus, mechanical aortic valve, severe aortic stenosis or regurgitation</td><td>Peripheral vascular disease, bleeding risk</td></tr>
+<tr><td>TandemHeart</td><td>Ventricular septal defect, significant aortic regurgitation</td><td>Atrial thrombus, bleeding risk</td></tr>
+<tr><td>VA-ECMO</td><td>Unwitnessed or prolonged arrest without perfusion, irreversible organ failure with no destination</td><td>Age, obesity, bleeding risk, aortic regurgitation</td></tr>
+<tr><td>Durable LVAD</td><td>Irreversible organ failure, severe right heart failure, inability to manage the device</td><td>Frailty, nutrition, social support</td></tr>
+</table></div>
+<p>Active infection, severe bleeding risk and poor prognosis from non-cardiac disease weigh against any device and are individual decisions with the heart team.</p>
+</section>
+
+<section id="comp">
+<h2><span class="num">6</span> Complications</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Device</th><th>Typical problems</th></tr>
+<tr><td>IABP</td><td>Low platelets, limb ischaemia, aortic injury, infection, malposition</td></tr>
+<tr><td>Impella</td><td>Haemolysis, pump migration, aortic valve or ventricular injury, bleeding, vascular injury, kidney injury</td></tr>
+<tr><td>TandemHeart</td><td>Tamponade from the transseptal puncture, thromboembolism, air embolism, bleeding</td></tr>
+<tr><td>VA-ECMO</td><td>Left ventricular distension, differential hypoxaemia (Harlequin syndrome), bleeding, thrombosis, stroke, limb ischaemia, infection</td></tr>
+<tr><td>Durable LVAD</td><td>Bleeding, stroke, pump thrombosis, driveline infection, right heart failure, aortic regurgitation</td></tr>
+</table></div>
+</section>
+
+<section id="evid">
+<h2><span class="num">7</span> Evidence in infarct-related cardiogenic shock</h2>
+<div class="trial"><span class="tag benefit">Randomised trial</span><div class="t">DanGer Shock: microaxial pump (Impella CP) versus standard care</div><div class="meta">Møller et al. · NEJM 2024 · 355 analysed patients with STEMI and cardiogenic shock</div>
+<div class="row"><b>Result:</b> death from any cause at 180 days was 45.8% with the pump versus 58.5% with standard care (hazard ratio 0.74, 95% CI 0.55 to 0.99). Composite device-related complications (severe bleeding, limb ischaemia, haemolysis, device failure, worsened aortic regurgitation) occurred in 24.0% versus 6.2%, and renal replacement was used in 41.9% versus 26.7%.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+<div class="take"><b>Take-home:</b> a survival benefit in selected patients, bought with more complications; patient selection and team expertise matter.</div></div>
+<div class="trial"><span class="tag neutral">Randomised trial</span><div class="t">ECLS-SHOCK: early VA-ECMO versus medical care</div><div class="meta">Thiele et al. · NEJM 2023 · 417 patients, planned early revascularisation</div>
+<div class="row"><b>Result:</b> 30-day death 47.8% versus 49.0% (relative risk 0.98, 95% CI 0.80 to 1.19). Moderate or severe bleeding 23.4% versus 9.6%; peripheral vascular complications needing intervention 11.0% versus 3.8%.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> routine early ECMO in infarct shock did not lower mortality and caused more bleeding and limb problems; use it as rescue in selected patients, not by default.</div></div>
+<div class="trial"><span class="tag neutral">Randomised trial</span><div class="t">IABP-SHOCK II: IABP added to early revascularisation</div><div class="meta">Thiele et al. · NEJM 2012</div>
+<div class="row"><b>Result:</b> no reduction in 30-day mortality with routine IABP.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<div class="take"><b>Take-home:</b> the balloon pump does not improve survival as a routine; it is still used for selected haemodynamic reasons, such as mechanical complications of infarction.</div></div>
+</section>
+
+<section id="lvad">
+<h2><span class="num">8</span> Durable support</h2>
+<ul>
+<li><b>Goals:</b> bridge to transplant, bridge to candidacy (improve organ function or other barriers), or destination therapy for patients who will not be transplanted.</li>
+<li><b>Selection:</b> advanced heart failure despite therapy, inotrope dependence, repeated hospitalisation, low exercise capacity, and no prohibitive end-organ, right-heart or psychosocial barrier.</li>
+<li><b>ICU issues:</b> right heart failure after implantation, bleeding, stroke, pump thrombosis, driveline infection and arrhythmias.</li>
+</ul>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>ECMO versus IABP and "early MCS improves outcomes".</b> The note cites meta-analyses with a number needed to treat of 13 for ECMO and advises early insertion for infarct shock, preferably before PCI. The randomised ECLS-SHOCK trial found no mortality benefit from early ECMO and more bleeding. Device recommendations are now trial-specific.</div>
+<div class="call warn"><b>Impella.</b> The note says DanGer Shock showed a "long-term survival benefit" without the cost. The same trial reported much higher rates of bleeding, limb and renal complications, so the benefit applies to selected patients and teams.</div>
+<div class="call warn"><b>"Absolute contraindications for all devices."</b> Infection, malignancy, non-adherence and psychiatric disease are not absolute for temporary support. They are individual risk factors, and the list is reframed as device-specific contraindications plus patient-level cautions.</div>
+<div class="call warn"><b>SCAI stage to device mapping.</b> The note presents fixed device assignments per stage. SCAI describes severity and escalation, not a fixed device for each stage.</div>
+<div class="call warn"><b>Figures not carried over.</b> Maximum flow ranges, cardiac index and wedge pressure thresholds, peak oxygen uptake cut-offs and the exact guideline years were not confirmed against sources and are described qualitatively. The IMPRESS comparison of Impella and IABP is not cited here.</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>IABP is contraindicated in significant aortic regurgitation and aortic dissection.</li>
+<li>Impella needs a competent native aortic valve and no left ventricular thrombus.</li>
+<li>VA-ECMO does not unload the left ventricle; watch for distension and plan venting.</li>
+<li>Routine early ECMO and routine IABP have not reduced mortality in infarct shock.</li>
+<li>A microaxial pump reduced 180-day mortality in selected patients, with more complications.</li>
+<li>Decide the destination (recovery, transplant, durable device or palliation) before or soon after starting.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">DanGer Shock and ECLS-SHOCK trial reports via PubMed; IABP-SHOCK II from the original trial report (result stated from the published conclusion); and the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1056/NEJMoa2312572" target="_blank" rel="noopener noreferrer">Møller JE et al. Microaxial flow pump or standard care in infarct-related cardiogenic shock (DanGer Shock), N Engl J Med 2024</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1056/NEJMoa2307227" target="_blank" rel="noopener noreferrer">Thiele H et al. Extracorporeal life support in infarct-related cardiogenic shock (ECLS-SHOCK), N Engl J Med 2023</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1056/NEJMoa1208410" target="_blank" rel="noopener noreferrer">Thiele H et al. Intraaortic balloon support for myocardial infarction with cardiogenic shock (IABP-SHOCK II), N Engl J Med 2012</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What is cardiogenic shock?</summary><div class="a">Low-output hypotension with poor organ perfusion despite adequate filling.</div></details>
+<details class="fc"><summary>How does an IABP work?</summary><div class="a">Counterpulsation: inflates in diastole, deflates before systole, lowering afterload.</div></details>
+<details class="fc"><summary>IABP contraindications?</summary><div class="a">Significant aortic regurgitation and aortic dissection or aneurysm.</div></details>
+<details class="fc"><summary>How does Impella work?</summary><div class="a">Axial pump moving blood from the left ventricle to the aorta, unloading the ventricle.</div></details>
+<details class="fc"><summary>Impella contraindications?</summary><div class="a">LV thrombus, mechanical aortic valve, severe aortic stenosis or regurgitation.</div></details>
+<details class="fc"><summary>TandemHeart route?</summary><div class="a">Left atrium to a femoral artery, via transseptal puncture.</div></details>
+<details class="fc"><summary>Does VA-ECMO unload the LV?</summary><div class="a">No; it can raise afterload and distend the left ventricle.</div></details>
+<details class="fc"><summary>Ways to unload the LV on ECMO?</summary><div class="a">IABP, Impella, atrial septostomy, surgical vent.</div></details>
+<details class="fc"><summary>What is Harlequin syndrome?</summary><div class="a">Differential hypoxaemia: upper body deoxygenated by native lung output while the lower body receives ECMO blood.</div></details>
+<details class="fc"><summary>SCAI stages in order?</summary><div class="a">A at risk, B beginning, C classic, D deteriorating, E extremis.</div></details>
+<details class="fc"><summary>INTERMACS profile 1?</summary><div class="a">Critical cardiogenic shock; emergency implant.</div></details>
+<details class="fc"><summary>Durable LVAD goals?</summary><div class="a">Bridge to transplant, bridge to candidacy, destination therapy.</div></details>
+<details class="fc"><summary>Which device supports the lungs as well?</summary><div class="a">VA-ECMO.</div></details>
+<details class="fc"><summary>Right ventricular support options?</summary><div class="a">Right-sided percutaneous pump, RVAD, VA-ECMO.</div></details>
+<details class="fc"><summary>DanGer Shock result?</summary><div class="a">180-day mortality 45.8% versus 58.5% with Impella CP (hazard ratio 0.74).</div></details>
+<details class="fc"><summary>DanGer Shock safety signal?</summary><div class="a">Complications 24.0% versus 6.2%; renal replacement 41.9% versus 26.7%.</div></details>
+<details class="fc"><summary>ECLS-SHOCK result?</summary><div class="a">No difference in 30-day mortality (47.8% versus 49.0%); more bleeding with ECMO.</div></details>
+<details class="fc"><summary>IABP-SHOCK II conclusion?</summary><div class="a">No 30-day mortality benefit from routine IABP.</div></details>
+<details class="fc"><summary>Typical Impella complications?</summary><div class="a">Haemolysis, bleeding, vascular and valve injury, kidney injury.</div></details>
+<details class="fc"><summary>Typical LVAD complications?</summary><div class="a">Bleeding, stroke, pump thrombosis, driveline infection, right heart failure.</div></details>
+<details class="fc"><summary>Post-cardiotomy shock device?</summary><div class="a">VA-ECMO or centrifugal ventricular assist devices.</div></details>
+<details class="fc"><summary>First questions before any device?</summary><div class="a">Is the cause reversible, is there a destination, and is the patient fit for the device?</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: DanGer Shock, ECLS-SHOCK, IABP-SHOCK II trial reports, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

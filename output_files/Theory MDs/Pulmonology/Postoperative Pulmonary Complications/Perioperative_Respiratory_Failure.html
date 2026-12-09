@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perioperative Respiratory Failure and Complications</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>🫁 Perioperative Respiratory Failure and Complications</h1>
+  <p>Definitions, risk stratification, lung-protective prevention, escalation of support and what the trials show</p>
+  <div class="chips"><span>PPC composite</span><span>ARISCAT</span><span>Atelectasis</span><span>Protective ventilation</span><span>CPAP and NIV</span><span>Red flags</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#defs">2 Definitions</a><a href="#risk">3 Risk</a><a href="#dx">4 Diagnosis</a><a href="#prev">5 Prevention</a><a href="#mgmt">6 Management</a><a href="#special">7 Special groups</a><a href="#evid">8 Evidence</a><a href="#corr">9 Corrections</a><a href="#pearls">10 Pearls</a><a href="#sources">11 Sources</a><a href="#recall">12 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> postoperative pulmonary complications (PPCs) are common and they matter: in the ARISCAT cohort about <b>5% of surgical patients</b> had at least one, and <b>30-day mortality was 19.5% with a PPC against 0.5% without</b>.<sup class="cite"><a href="#ref-1">[1]</a></sup> <b>Atelectasis</b> is the earliest and commonest lesion. Prevention rests on risk stratification, <b>low tidal volume ventilation</b>, complete reversal of neuromuscular block, good analgesia, early mobilisation and <b>CPAP or NIV in selected high-risk patients</b>. Established failure is managed by escalating support (oxygen, then CPAP or NIV, then intubation) while treating the cause.</div>
+<ul>
+<li>Postoperative respiratory failure is the most serious end of the PPC spectrum: impaired gas exchange that needs escalated respiratory support after surgery.</li>
+<li>The cause is usually multifactorial: patient reserve, the operation, anaesthetic and ventilatory factors, and postoperative factors such as pain and immobility.</li>
+</ul>
+</section>
+
+<section id="defs">
+<h2><span class="num">2</span> Definitions and the PPC composite</h2>
+<div class="grid g2">
+<div class="card red"><h4>Postoperative respiratory failure</h4><ul>
+<li>Need for ventilation for a prolonged period after surgery (commonly more than 48 hours).</li>
+<li>Reintubation, or new non-invasive or invasive ventilation after extubation.</li>
+<li>Hypoxaemia: PaO₂ below 8 kPa (60 mmHg) on room air, PaO₂:FiO₂ below 40 kPa (300 mmHg), or low SpO₂ needing supplemental oxygen.</li>
+<li>Hypercapnic failure: PaCO₂ above 8 kPa (60 mmHg) with acidosis.</li>
+</ul></div>
+<div class="card blue"><h4>PPC composite (ARISCAT outcome list)</h4><ul>
+<li>Respiratory infection.</li>
+<li>Respiratory failure.</li>
+<li>Bronchospasm.</li>
+<li>Atelectasis.</li>
+<li>Pleural effusion.</li>
+<li>Pneumothorax.</li>
+<li>Aspiration pneumonitis.</li>
+</ul><p class="small">The source note adds ARDS and pulmonary embolism as individual severe outcomes. Studies differ in how they define the composite, so compare rates only between studies that use the same definition.<sup class="cite"><a href="#ref-1">[1]</a></sup></p></div>
+</div>
+<div class="call info"><b>Why the definition matters.</b> A trial that counts "any atelectasis on imaging" reports far higher PPC rates than one that counts only infection and failure. Read the outcome definition before comparing numbers.</div>
+</section>
+
+<section id="risk">
+<h2><span class="num">3</span> Pathophysiology and risk stratification</h2>
+<div class="tw"><table class="wrap">
+<thead><tr><th>Domain</th><th>Contributors</th></tr></thead>
+<tbody>
+<tr><td><b>Patient</b></td><td>COPD, OSA, obesity, heart failure, smoking, older age, frailty, poor functional status, anaemia, low baseline SpO₂, recent respiratory infection</td></tr>
+<tr><td><b>Surgery</b></td><td>Upper abdominal or intrathoracic site, long duration, emergency operation, blood loss and transfusion</td></tr>
+<tr><td><b>Anaesthesia and ventilation</b></td><td>Loss of functional residual capacity and atelectasis, high FiO₂, impaired mucociliary clearance, residual neuromuscular block, opioid or sedative hypoventilation</td></tr>
+<tr><td><b>Postoperative</b></td><td>Pain with splinting and shallow breaths, immobility, aspiration, fluid overload and pulmonary oedema</td></tr>
+</tbody></table></div>
+<p><b>Atelectasis</b> appears in most patients under general anaesthesia, is the earliest PPC, and drives hypoxaemia and secondary infection.</p>
+<div class="call pearl"><b>ARISCAT.</b> The index was built from 2,464 patients in 59 hospitals. It has <b>seven objective factors</b>: low preoperative SpO₂, respiratory infection in the previous month, age, preoperative anaemia, upper abdominal or intrathoracic surgery, duration of at least 2 hours, and emergency surgery. The area under the curve was 0.90 in the development sample and 0.88 in the validation sample.<sup class="cite"><a href="#ref-1">[1]</a></sup> Use it to decide the level of postoperative monitoring and which patients get preventive measures; the point weights are in the original paper.</div>
+</section>
+
+<section id="dx">
+<h2><span class="num">4</span> Diagnosis and differential</h2>
+<div class="grid g2">
+<div class="card teal"><h4>Presentation</h4><ul>
+<li>Rising oxygen requirement or low SpO₂.</li>
+<li>Tachypnoea, accessory muscle use, paradoxical breathing.</li>
+<li>Somnolence, headache, acidosis when hypercapnic.</li>
+<li>Fever and purulent sputum when infective; wheeze or crackles on examination.</li>
+</ul></div>
+<div class="card purple"><h4>Work-up</h4><ul>
+<li>Arterial blood gas and PaO₂:FiO₂.</li>
+<li>Chest X-ray, CT if needed.</li>
+<li>Blood count and cultures if infection is suspected.</li>
+<li>Bedside ultrasound: consolidation, effusion, pneumothorax, diaphragm.</li>
+<li>Exclude mimics: pulmonary embolism, myocardial ischaemia, TRALI, anaphylaxis.</li>
+</ul></div>
+</div>
+<div class="tw"><table class="wrap">
+<thead><tr><th>Cause</th><th>Key clues</th></tr></thead>
+<tbody>
+<tr><td><b>Atelectasis</b></td><td>Early hypoxaemia, basal crackles, volume loss on imaging</td></tr>
+<tr><td><b>Pneumonia</b></td><td>Fever, purulent sputum, new infiltrate, raised white count</td></tr>
+<tr><td><b>Aspiration</b></td><td>Witnessed event; chemical injury then possible secondary infection</td></tr>
+<tr><td><b>Pulmonary oedema</b></td><td>Bilateral infiltrates; raised JVP or BNP if cardiogenic; timing with transfusion in TRALI or TACO</td></tr>
+<tr><td><b>ARDS</b></td><td>Known trigger, bilateral opacities, non-cardiogenic</td></tr>
+<tr><td><b>Bronchospasm</b></td><td>Expiratory wheeze, rising peak pressures</td></tr>
+<tr><td><b>Pneumothorax</b></td><td>Sudden hypoxaemia, unilateral absent breath sounds, ultrasound or X-ray</td></tr>
+<tr><td><b>Pulmonary embolism</b></td><td>Sudden hypoxaemia, tachycardia, pleuritic pain, CT angiography</td></tr>
+<tr><td><b>Residual neuromuscular block</b></td><td>Hypoventilation, weak cough, high CO₂</td></tr>
+<tr><td><b>Mechanical (thoracic surgery)</b></td><td>Air leak, persistent collapse, bronchopleural fistula, lung torsion</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="prev">
+<h2><span class="num">5</span> Prevention</h2>
+<div class="steps">
+<div class="s"><b>Before surgery</b> Treat active respiratory infection, optimise COPD, asthma and OSA (continue inhalers and home CPAP), correct anaemia, stop smoking as early as possible, consider prehabilitation. Stratify with ARISCAT and plan the monitoring level.</div>
+<div class="s"><b>During surgery</b> Use <b>low tidal volume</b> ventilation with PEEP, avoid unnecessary high FiO₂, minimise neuromuscular blocker, confirm complete reversal with quantitative monitoring, and avoid fluid overload.<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<div class="s"><b>After surgery</b> Multimodal analgesia (regional where feasible) so the patient can breathe deeply and cough, early mobilisation, and CPAP or NIV for selected high-risk patients. Continue home CPAP in OSA.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+</div>
+<div class="call warn"><b>High PEEP with recruitment is not the answer.</b> In PROVHILO, high PEEP (12 cm H₂O) with recruitment manoeuvres did not reduce PPCs and caused more hypotension and vasoactive drug use. The authors recommend low tidal volume with low PEEP and no routine recruitment.<sup class="cite"><a href="#ref-5">[5]</a></sup> The individual patient data meta-analysis found the benefit tracks tidal volume, not PEEP level.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+</section>
+
+<section id="mgmt">
+<h2><span class="num">6</span> Management of established failure</h2>
+<div class="algo">
+<div class="row"><div class="a">Mild to moderate hypoxaemia</div><div class="arr">→</div><div class="b">Oxygen titrated to a target, avoid hyperoxia; analgesia, positioning, physiotherapy, bronchodilators if wheeze</div></div>
+<div class="row"><div class="a">Persistent hypoxaemia or work of breathing</div><div class="arr">→</div><div class="b">CPAP, NIV or high-flow nasal oxygen if no contraindication</div></div>
+<div class="row"><div class="a">Fatigue, acidosis, altered consciousness, instability, cannot protect airway, or failure of the above</div><div class="arr">→</div><div class="b">Intubate and ventilate with lung-protective settings</div></div>
+</div>
+<div class="grid g2">
+<div class="card green"><h4>Treat the cause</h4><ul>
+<li><b>Atelectasis:</b> physiotherapy, positioning, recruitment by CPAP or NIV; bronchoscopy for lobar collapse from a mucus plug.</li>
+<li><b>Pneumonia:</b> antibiotics per local antibiogram.</li>
+<li><b>Pulmonary oedema:</b> diuresis, fluid restriction, treat cardiac dysfunction.</li>
+<li><b>ARDS:</b> lung-protective ventilation, conservative fluids, prone positioning if severe.</li>
+</ul></div>
+<div class="card orange"><h4>More causes</h4><ul>
+<li><b>Pneumothorax:</b> decompression and chest drain.</li>
+<li><b>Residual block:</b> ventilate until recovery; give reversal as indicated.</li>
+<li><b>Mechanical complication:</b> bronchopleural fistula or lung torsion needs urgent surgical or interventional review.</li>
+</ul></div>
+</div>
+<div class="call info"><b>NIV helps in the right patient.</b> After abdominal surgery, patients with hypoxaemic respiratory failure treated with NIV needed reintubation less often than with standard oxygen (33.1% against 45.5%) and had fewer hospital-acquired infections.<sup class="cite"><a href="#ref-6">[6]</a></sup> Watch closely: delay in intubating a failing NIV patient is harmful.</div>
+</section>
+
+<section id="special">
+<h2><span class="num">7</span> Special groups and red flags</h2>
+<div class="grid g2">
+<div class="card red"><h4>After thoracic surgery</h4><p>Sudden hypoxaemia: think pneumothorax, bronchopleural fistula, lung torsion or persistent air leak. Image early and involve the surgeon.</p></div>
+<div class="card blue"><h4>Obesity and OSA</h4><p>High risk of hypoventilation and atelectasis. Use CPAP or NIV early, limit opioids and sedatives, and sit the patient up.</p></div>
+<div class="card purple"><h4>Older and frail</h4><p>Reduced reserve and worse outcomes. Prioritise protective ventilation, analgesia that preserves cough, and early mobilisation.</p></div>
+<div class="card orange"><h4>Prognosis</h4><p>PPCs raise short-term mortality sharply and lengthen recovery; survivors have longer stays and more readmissions.<sup class="cite"><a href="#ref-1">[1]</a></sup></p></div>
+</div>
+</section>
+
+<section id="evid">
+<h2><span class="num">8</span> Evidence</h2>
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">IMPROVE: lung-protective ventilation in major abdominal surgery</div><div class="meta">Futier et al. · N Engl J Med 2013 · 400 patients at intermediate to high risk</div>
+<div class="row"><b>Result:</b> a composite of major pulmonary and extrapulmonary complications within 7 days occurred in <b>10.5% with protective ventilation against 27.5% with non-protective</b> (RR 0.40). Noninvasive ventilation or intubation for respiratory failure was needed in 5.0% against 17.0%. Hospital stay was 2.45 days shorter.<sup class="cite"><a href="#ref-2">[2]</a></sup></div>
+<div class="take"><b>Take-home:</b> in higher-risk abdominal surgery, protective ventilation changes outcomes.</div></div>
+<div class="trial"><span class="tag neutral">No effect</span><div class="t">PROVHILO: high versus low PEEP</div><div class="meta">Hemmes et al. · Lancet 2014 · 900 patients, tidal volume 8 mL/kg in both arms</div>
+<div class="row"><b>Result:</b> PPCs occurred in 40% with high PEEP and recruitment against 39% with low PEEP (RR 1.01). The high PEEP group had more intraoperative hypotension and used more vasoactive drugs.<sup class="cite"><a href="#ref-5">[5]</a></sup></div>
+<div class="take"><b>Take-home:</b> do not use high PEEP with routine recruitment to prevent PPCs.</div></div>
+<div class="trial"><span class="tag benefit">Meta-analysis</span><div class="t">Protective versus conventional ventilation, individual patient data</div><div class="meta">Serpa Neto et al. · Anesthesiology 2015 · 15 trials, 2,127 patients</div>
+<div class="row"><b>Result:</b> PPCs 8.7% with protective against 14.7% with conventional ventilation (adjusted RR 0.64). Low tidal volume with high PEEP against low tidal volume with low PEEP: 8.9% against 12% (adjusted RR 0.93, not significant). Tidal volume showed a dose-response link with PPC; PEEP did not.<sup class="cite"><a href="#ref-3">[3]</a></sup></div>
+<div class="take"><b>Take-home:</b> the benefit comes from lower tidal volume.</div></div>
+<div class="trial"><span class="tag benefit">Benefit</span><div class="t">NIVAS: NIV for hypoxaemic failure after abdominal surgery</div><div class="meta">Jaber et al. · JAMA 2016 · 293 patients in 20 ICUs</div>
+<div class="row"><b>Result:</b> reintubation within 7 days in 33.1% with NIV against 45.5% with standard oxygen (absolute difference −12.4%). Hospital-acquired infection 31.4% against 49.2%. 90-day mortality 14.9% against 21.5%, not statistically significant.<sup class="cite"><a href="#ref-6">[6]</a></sup></div>
+<div class="take"><b>Take-home:</b> NIV reduces reintubation in this population; no proven survival gain.</div></div>
+<div class="trial"><span class="tag mixed">Mixed</span><div class="t">Postoperative respiratory and mobilisation interventions after abdominal surgery</div><div class="meta">Kokotovic et al. · Eur J Trauma Emerg Surg 2021 · 25 studies, 2,068 patients</div>
+<div class="row"><b>Result:</b> expiratory resistance modalities (CPAP, EPAP, BiPAP, NIV) reduced PPCs (OR 0.42), driven largely by CPAP, but trial sequential analysis showed the required information size was not reached. Assisted inspiratory flow, patient-operated devices such as spirometry, and breathing exercises did not reduce PPCs.<sup class="cite"><a href="#ref-4">[4]</a></sup></div>
+<div class="take"><b>Take-home:</b> CPAP is promising; incentive spirometry alone is not supported.</div></div>
+</section>
+
+<section id="corr">
+<h2><span class="num">9</span> Corrections to the source note</h2>
+<div class="call warn"><b>Mortality figures.</b> The note quotes about 25% 30-day mortality for respiratory failure, 14 to 30% for PPCs against 0.2 to 3% without, and a 10-fold rise. These could not be matched to a source here. The page uses the ARISCAT cohort figures (19.5% against 0.5%) instead, and drops the incidence percentages for general and thoracic surgery.</div>
+<div class="call warn"><b>"Low tidal volumes without recruitment" as a risk factor.</b> The note lists this as a cause of failure. PROVHILO and the individual patient data analysis show the opposite: low tidal volume protects, and routine recruitment with high PEEP does not help and costs haemodynamic stability.</div>
+<div class="call warn"><b>Incentive spirometry.</b> The note lists it as prevention. A 2021 meta-analysis of abdominal surgery found no reduction in PPCs from spirometry or breathing exercises.</div>
+<div class="call warn"><b>High-flow nasal oxygen.</b> The note groups it with CPAP and NIV as reducing PPCs and reintubation. The evidence retrieved for this page supports CPAP and NIV; high-flow nasal oxygen is kept as a reasonable option for oxygenation, without a claimed outcome benefit.</div>
+<div class="call warn"><b>Details left out.</b> Pressure-controlled versus volume-controlled superiority, a fixed 4 weeks of smoking cessation, and the specific 4 to 6 mL/kg ARDS range were not confirmed here and are replaced by general statements and "confirm with local protocol".</div>
+</section>
+
+<section id="pearls">
+<h2><span class="num">10</span> Pearls</h2>
+<ul>
+<li>PPCs are common, and a patient with one has a much higher 30-day mortality.</li>
+<li>Atelectasis comes first; it drives hypoxaemia and infection.</li>
+<li>Risk stratify with ARISCAT: seven objective factors, excellent discrimination.</li>
+<li>Protective ventilation means low tidal volume; high PEEP with routine recruitment adds hypotension, not protection.</li>
+<li>Confirm full neuromuscular recovery before extubation.</li>
+<li>NIV or CPAP can prevent reintubation in the right patient; escalate early if it fails.</li>
+<li>After thoracic surgery, sudden hypoxaemia means pneumothorax, fistula or torsion until proved otherwise.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2><span class="num">11</span> Sources</h2>
+<p class="small">Published cohort, trial and meta-analysis abstracts via PubMed, and the user's source note; retrieved 2026-12-08. Confirm with local protocol.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://doi.org/10.1097/ALN.0b013e3181fc6e0a" target="_blank" rel="noopener noreferrer">Canet J et al. Prediction of postoperative pulmonary complications in a population-based surgical cohort (ARISCAT), Anesthesiology 2010</a></li>
+<li id="ref-2"><a href="https://doi.org/10.1056/NEJMoa1301082" target="_blank" rel="noopener noreferrer">Futier E et al. A trial of intraoperative low-tidal-volume ventilation in abdominal surgery (IMPROVE), N Engl J Med 2013</a></li>
+<li id="ref-3"><a href="https://doi.org/10.1097/ALN.0000000000000706" target="_blank" rel="noopener noreferrer">Serpa Neto A et al. Protective versus conventional ventilation for surgery: systematic review and individual patient data meta-analysis, Anesthesiology 2015</a></li>
+<li id="ref-4"><a href="https://doi.org/10.1007/s00068-020-01522-x" target="_blank" rel="noopener noreferrer">Kokotovic D et al. Postoperative respiratory and mobilization interventions after abdominal surgery: systematic review and meta-analysis, Eur J Trauma Emerg Surg 2021</a></li>
+<li id="ref-5"><a href="https://doi.org/10.1016/S0140-6736(14)60416-5" target="_blank" rel="noopener noreferrer">Hemmes SNT et al. High versus low PEEP during general anaesthesia for open abdominal surgery (PROVHILO), Lancet 2014</a></li>
+<li id="ref-6"><a href="https://doi.org/10.1001/jama.2016.2706" target="_blank" rel="noopener noreferrer">Jaber S et al. Effect of noninvasive ventilation on tracheal reintubation after abdominal surgery (NIVAS), JAMA 2016</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">12</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>What is the earliest and commonest postoperative pulmonary complication?</summary><div class="a">Atelectasis.</div></details>
+<details class="fc"><summary>List the PPC outcomes in the ARISCAT composite.</summary><div class="a">Respiratory infection, respiratory failure, bronchospasm, atelectasis, pleural effusion, pneumothorax, aspiration pneumonitis.</div></details>
+<details class="fc"><summary>What PPC rate and 30-day mortality did ARISCAT report?</summary><div class="a">About 5% had a PPC. 30-day mortality was 19.5% with a PPC against 0.5% without.</div></details>
+<details class="fc"><summary>How many factors are in the ARISCAT index?</summary><div class="a">Seven.</div></details>
+<details class="fc"><summary>Name the seven ARISCAT factors.</summary><div class="a">Low preoperative SpO₂, respiratory infection in the past month, age, preoperative anaemia, upper abdominal or intrathoracic surgery, duration of at least 2 hours, emergency surgery.</div></details>
+<details class="fc"><summary>What was the ARISCAT discrimination?</summary><div class="a">AUC 0.90 in development and 0.88 in validation samples.</div></details>
+<details class="fc"><summary>Which surgical sites carry the highest PPC risk?</summary><div class="a">Upper abdominal and intrathoracic.</div></details>
+<details class="fc"><summary>Common hypoxaemia definitions for postoperative respiratory failure?</summary><div class="a">PaO₂ below 8 kPa (60 mmHg) on room air, PaO₂:FiO₂ below 40 kPa (300 mmHg), or low SpO₂ needing supplemental oxygen.</div></details>
+<details class="fc"><summary>Hypercapnic failure threshold in the note?</summary><div class="a">PaCO₂ above 8 kPa (60 mmHg) with acidosis.</div></details>
+<details class="fc"><summary>Which intraoperative ventilation change reduces PPCs?</summary><div class="a">Lower tidal volume.</div></details>
+<details class="fc"><summary>IMPROVE result?</summary><div class="a">Major complications 10.5% with protective against 27.5% with non-protective ventilation (RR 0.40) in major abdominal surgery.</div></details>
+<details class="fc"><summary>IMPROVE: respiratory failure needing NIV or intubation?</summary><div class="a">5.0% with protective ventilation against 17.0% with non-protective.</div></details>
+<details class="fc"><summary>PROVHILO compared what?</summary><div class="a">PEEP 12 cm H₂O with recruitment against PEEP 2 cm H₂O or less without recruitment, in open abdominal surgery with tidal volume 8 mL/kg.</div></details>
+<details class="fc"><summary>PROVHILO PPC rates?</summary><div class="a">40% against 39% (RR 1.01): no benefit from high PEEP and recruitment.</div></details>
+<details class="fc"><summary>What did high PEEP with recruitment cause in PROVHILO?</summary><div class="a">More intraoperative hypotension and more vasoactive drug use.</div></details>
+<details class="fc"><summary>What did the individual patient data meta-analysis find?</summary><div class="a">Protective ventilation 8.7% PPC against 14.7% (adjusted RR 0.64); benefit tracked tidal volume, not PEEP.</div></details>
+<details class="fc"><summary>NIVAS: reintubation with NIV against standard oxygen?</summary><div class="a">33.1% against 45.5% within 7 days after abdominal surgery.</div></details>
+<details class="fc"><summary>NIVAS: effect on infections and mortality?</summary><div class="a">Fewer hospital-acquired infections (31.4% against 49.2%); 90-day mortality 14.9% against 21.5%, not significant.</div></details>
+<details class="fc"><summary>Which postoperative respiratory intervention showed an effect in the abdominal surgery meta-analysis?</summary><div class="a">Expiratory resistance modalities (CPAP, EPAP, BiPAP, NIV), OR 0.42, driven largely by CPAP, but information size was not reached.</div></details>
+<details class="fc"><summary>Does incentive spirometry prevent PPCs after abdominal surgery?</summary><div class="a">Not shown: patient-operated devices and breathing exercises did not reduce PPCs.</div></details>
+<details class="fc"><summary>Escalation ladder for postoperative respiratory failure?</summary><div class="a">Oxygen, then CPAP or NIV (or high-flow nasal oxygen), then intubation for fatigue, acidosis, altered consciousness, instability or failure.</div></details>
+<details class="fc"><summary>Treatment of lobar collapse from a mucus plug?</summary><div class="a">Physiotherapy and positioning; bronchoscopy for the lobar collapse.</div></details>
+<details class="fc"><summary>Sudden hypoxaemia after thoracic surgery: what to consider?</summary><div class="a">Pneumothorax, bronchopleural fistula, lung torsion, persistent air leak.</div></details>
+<details class="fc"><summary>Which respiratory-failure mimics should be excluded?</summary><div class="a">Pulmonary embolism, myocardial ischaemia, TRALI, anaphylaxis.</div></details>
+<details class="fc"><summary>Key clue for residual neuromuscular block?</summary><div class="a">Hypoventilation, weak cough and high CO₂ soon after surgery.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: ARISCAT, IMPROVE, PROVHILO, NIVAS and meta-analysis abstracts via PubMed, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>

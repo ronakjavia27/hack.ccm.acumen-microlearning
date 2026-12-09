@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approach to Toxidromes in the ER and ICU</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5a6675; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+  --teal:#0d6e6e; --teal-l:#e3f3f2;
+  --blue:#1f5fbf; --blue-l:#e8f0fc;
+  --purple:#6a3fb5; --purple-l:#f1ebfb;
+  --orange:#c25e00; --orange-l:#fff1e3;
+  --green:#1d7a3a; --green-l:#e6f5ea;
+  --red:#b42318; --red-l:#fdecea;
+  --amber:#8a6100; --amber-l:#fff7d6;
+  --grey-l:#eef1f4;
+  --on-accent:#fff; --pearl-line:#e0a800; --th:#0d6e6e; --th-ink:#fff; --th-first:#0b5a5a;
+  --zebra:#fafbfc; --plasma:#fff8dc; --neutral-bg:#e9edf2; --neutral-ink:#44505e;
+  --formula-bg:#0f2a2e; --formula-ink:#e8fffb; --hl:#ffe58a; --toc-shadow:rgba(0,0,0,.04);
+  --hero-a:#0b4f5c; --hero-b:#0d6e6e; --hero-c:#1f8a7a;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e6ebf1; --muted:#9aa7b5; --line:#2c3744; --bg:#0f141a; --card:#171e26;
+  --teal:#4fc3c3; --teal-l:#12302f;
+  --blue:#6ea8ff; --blue-l:#14243d;
+  --purple:#b394f0; --purple-l:#241a3a;
+  --orange:#ffa14d; --orange-l:#36210e;
+  --green:#5fd18a; --green-l:#12301c;
+  --red:#ff7b6e; --red-l:#3a1815;
+  --amber:#f0c14d; --amber-l:#342a0c;
+  --grey-l:#212a34;
+  --on-accent:#06201f; --pearl-line:#f0c14d; --th:#0f4a4a; --th-ink:#e8fffb; --th-first:#0b3b3b;
+  --zebra:#1a222b; --plasma:#3a3210; --neutral-bg:#27313c; --neutral-ink:#c3ccd6;
+  --formula-bg:#0a1a1d; --formula-ink:#c9f7ef; --hl:#6b5400; --toc-shadow:rgba(0,0,0,.4);
+  --hero-a:#08323b; --hero-b:#0a4a4a; --hero-c:#13574f;
+  color-scheme:dark;
+}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+header.hero{position:relative;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c));color:#fff;padding:28px 18px 22px}
+header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;opacity:.92;font-size:14px}
+header.hero .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+header.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;font-size:12px}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 4px var(--toc-shadow)}
+nav.toc .inner{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.toc .inner::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--teal);background:var(--teal-l);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+section{margin-top:26px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal);display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--teal);color:var(--on-accent);border-radius:6px;font-size:13px;padding:2px 8px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--muted)}
+b.hl,.hl{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.formula{white-space:normal}}
+.card,.trial{min-width:0}
+@media (min-width:761px) and (max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h4{margin:0 0 6px;font-size:16px}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.card.blue{border-top:4px solid var(--blue)}
+.card.purple{border-top:4px solid var(--purple)}
+.card.orange{border-top:4px solid var(--orange)}
+.card.teal{border-top:4px solid var(--teal)}
+.card.green{border-top:4px solid var(--green)}
+.card.red{border-top:4px solid var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.kv span{font-size:12px;background:var(--grey-l);border-radius:6px;padding:2px 7px;font-weight:600}
+.lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.lbl.ind{color:var(--green)} .lbl.ci{color:var(--red)} .lbl.use{color:var(--blue)}
+
+/* callouts */
+.call{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;border-left:5px solid}
+.pearl{background:var(--amber-l);border-color:var(--pearl-line)}
+.warn{background:var(--red-l);border-color:var(--red)}
+.mnemo{background:var(--purple-l);border-color:var(--purple)}
+.info{background:var(--blue-l);border-color:var(--blue)}
+.call b:first-child{display:inline-block;margin-right:4px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--th);color:var(--th-ink);font-weight:600;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:var(--card);font-weight:700}
+th:first-child{z-index:2;background:var(--th-first)}
+tr:nth-child(even) td{background:var(--zebra)}
+tr:nth-child(even) td:first-child{background:var(--zebra)}
+tr.plasma td{background:var(--plasma)!important;font-weight:700}
+tr.grp td{background:var(--teal-l)!important;color:var(--teal);font-weight:800;text-align:left;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+table.wrap td,table.wrap th{white-space:normal;text-align:left}
+table.wrap{min-width:600px}
+
+/* trials */
+.trial{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;position:relative}
+.trial .t{font-weight:800;font-size:15.5px}
+.trial .meta{font-size:12px;color:var(--muted);margin:1px 0 6px}
+.trial .row{font-size:13.5px;margin:3px 0}
+.trial .take{margin-top:6px;font-size:13.5px;background:var(--grey-l);border-radius:7px;padding:5px 8px}
+.tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.tag.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.tag.harm{background:var(--red-l);color:var(--red)}
+.tag.benefit{background:var(--green-l);color:var(--green)}
+.tag.mixed{background:var(--amber-l);color:var(--amber)}
+
+/* flashcards */
+details.fc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+details.fc summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;font-size:14px}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary::before{content:"Q";display:inline-block;background:var(--teal);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+details.fc[open] summary{border-bottom:1px dashed var(--line);background:var(--teal-l)}
+details.fc .a{padding:9px 12px;font-size:14px}
+details.fc .a::before{content:"A";display:inline-block;background:var(--green);color:var(--on-accent);border-radius:5px;font-size:11px;padding:1px 6px;margin-right:8px}
+.fcbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:700;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--teal-l)}
+
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--formula-bg);color:var(--formula-ink);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--grey-l);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.dist{font-size:13px}
+.dist .r{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:6px 0}
+@media (max-width:500px){.dist .r{grid-template-columns:110px 1fr 58px}}
+.oneliner li{margin:5px 0}
+.hc-theme-toggle{position:absolute;top:10px;right:10px;z-index:30;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer}
+html[data-embedded] .hc-theme-toggle{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{.hc-theme-toggle{display:none}nav.toc{display:none}details.fc{break-inside:avoid}details.fc .a{display:block}.card,.trial{break-inside:avoid}body{background:#fff;color:#000}}
+
+/* ===== hackccm-theory-html extras (variables only, no hex) ===== */
+header.hero svg.ecg{display:block;width:100%;height:34px;margin-top:10px;fill:none;stroke:currentColor;stroke-width:1.8;opacity:.75}
+.cite{font-size:11px;line-height:1;margin-left:1px}
+.cite a{color:var(--teal);text-decoration:none;font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--grey-l);color:var(--muted);vertical-align:middle;margin:0 6px 4px 0;text-transform:uppercase;letter-spacing:.3px}
+.pill.teal{background:var(--teal-l);color:var(--teal)}.pill.blue{background:var(--blue-l);color:var(--blue)}.pill.purple{background:var(--purple-l);color:var(--purple)}
+.pill.amber{background:var(--amber-l);color:var(--amber)}.pill.red{background:var(--red-l);color:var(--red)}.pill.green{background:var(--green-l);color:var(--green)}
+.call p{margin:4px 0 0}.call ul{margin:4px 0 0}
+.call.pearl > b:first-child{display:block;margin-bottom:2px}
+ol.refs{font-size:13px;padding-left:24px}ol.refs li{margin:5px 0;overflow-wrap:anywhere}ol.refs a{color:var(--blue)}
+li:target{background:var(--hl)}
+h3 + .card{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.tabs button,.pchips button{min-height:40px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on,.pchips button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.ptitle{margin:6px 0 4px;font-size:14px;color:var(--teal)}
+.widget{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+.widget .wh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.widget .wh b{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 6px;font-size:13.5px;color:var(--muted)}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.toggles input{accent-color:var(--teal);width:18px;height:18px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+svg.tem{width:100%;min-width:620px;height:auto;display:block;background:var(--grey-l);border:1px solid var(--line);border-radius:10px}
+svg.tem text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--muted);font-size:11px}
+svg.tem .lbl{fill:var(--ink);font-size:11.5px;font-weight:700;text-transform:none;letter-spacing:0;margin:0}
+svg.tem .gl{stroke:var(--line);stroke-width:1}
+svg.tem .ghost{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+svg.tem .cur{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linejoin:round}
+svg.tem .area{fill:var(--teal);opacity:.16}
+svg.tem .fib{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:6 3}
+svg.tem .fibarea{fill:var(--amber);opacity:.14}
+svg.tem .mk{stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
+svg.tem .alpha{stroke:var(--purple);stroke-width:1.6}
+.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}
+.readout div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.readout small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.readout b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.readout b.up{color:var(--amber)}.readout b.dn{color:var(--red)}.readout b.ok{color:var(--green)}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.explain div{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+.explain h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal)}
+.bigtime{font-size:26px;font-weight:800;color:var(--teal);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tl .dev{background:var(--grey-l);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tl h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tl .item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px;opacity:.38;transition:opacity .2s}
+.tl .item:last-child{border-bottom:0}
+.tl .item.on{opacity:1}.tl .item.var{opacity:.8}
+.tl .item .at{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tl .item.var .at{color:var(--amber)}
+.tlbar{position:relative;height:14px;border-radius:99px;background:var(--grey-l);border:1px solid var(--line);margin:6px 0 2px;overflow:hidden}
+.tlbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.algo{display:grid;gap:10px;margin:12px 0}
+.algo .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);align-items:stretch;gap:8px}
+.algo .a,.algo .b{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);font-size:14px;min-width:0}
+.algo .a{border-left:4px solid var(--blue)}.algo .b{border-left:4px solid var(--teal)}
+.algo .arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.algo .a b,.algo .b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.algo .a b{color:var(--blue)}.algo .b b{color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:16px 0 12px}
+.steps .s{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;counter-increment:s;position:relative;font-size:14px;min-width:0}
+.steps .s::before{content:counter(s);position:absolute;top:-10px;left:10px;background:var(--teal);color:var(--on-accent);font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.steps .s b{display:block;margin-top:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain,.tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .algo .row{grid-template-columns:minmax(0,1fr)}
+  .algo .arr{transform:rotate(90deg);height:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>
+  <h1>☠️ Approach to Toxidromes in the ER and ICU</h1>
+  <p>Emergency and critical care · bedside syndromes, antidotes, decontamination, enhanced elimination</p>
+  <div class="chips"><span>Resuscitate first</span><span>Six-compartment exam</span><span>Seven toxidromes</span><span>Antidotes</span><span>Dialysis triggers</span></div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#overview">1 Overview</a><a href="#resus">2 Resuscitation</a><a href="#exam">3 Bedside exam</a><a href="#syndromes">4 Toxidromes</a><a href="#ddx">5 Distinctions</a><a href="#ix">6 Investigations</a><a href="#decon">7 Decontamination</a><a href="#elim">8 Elimination</a><a href="#antidotes">9 Antidotes</a><a href="#icu">10 ICU and special groups</a><a href="#pearls">11 Pearls</a><a href="#sources">12 Sources</a><a href="#recall">13 Flashcards</a>
+</div></nav>
+<main>
+
+<section id="overview">
+<h2><span class="num">1</span> Overview</h2>
+<div class="call pearl"><b>In 30 seconds:</b> Resuscitate first and check glucose. Then read pupils, skin, secretions, bowel sounds, tone and reflexes together. Dry and hot is anticholinergic; wet with small pupils is cholinergic; sweaty with big pupils is sympathomimetic; slow breathing with pinpoint pupils is opioid; clonus is serotonin syndrome; rigidity with hyporeflexia is NMS; a quiet coma with normal pupils is sedative-hypnotic. Every deliberate overdose needs paracetamol and salicylate levels and an ECG.</div>
+<p>A toxidrome is a recognisable clinical syndrome produced by a class of poisons with a shared mechanism. Naming it early starts the right antidote, decontamination and investigations while history and levels catch up.</p>
+<div class="grid g3">
+  <div class="card teal"><h4>1. Resuscitation precedes diagnosis</h4><p>Secure airway, breathing and circulation and check glucose before naming a syndrome.</p></div>
+  <div class="card blue"><h4>2. Constellation, not single signs</h4><p>Miosis occurs in opioid and pontine lesions; tachycardia in several toxidromes.</p></div>
+  <div class="card purple"><h4>3. A hypothesis generator</h4><p>The syndrome directs antidote and tests; history, levels and ECG confirm the agent. Reassess serially because syndromes evolve.</p></div>
+</div>
+<p><b>Suspect poisoning</b> in unexplained coma or delirium, respiratory depression, shock or severe hypertension, first seizure, unexplained hyperthermia, found-down patients and polypharmacy overdose.</p>
+</section>
+
+<section id="resus">
+<h2><span class="num">2</span> Resuscitation (ABCDE)</h2>
+<div class="grid g2">
+  <div class="card red"><h4>Airway and breathing</h4><ul><li>Intubate early in deeply comatose patients, before any charcoal.</li><li>Respiratory rate under 12 or falling SpO₂ with miosis: naloxone 400 mcg IV every 2–3 minutes, titrated to adequate ventilation, not to full wakefulness (800 mcg IM if no IV).</li><li>Long-acting opioids (methadone, sustained-release oxycodone, fentanyl patches) need a naloxone infusion at about two-thirds of the effective bolus dose per hour.</li></ul></div>
+  <div class="card orange"><h4>Circulation</h4><ul><li>IV fluids for vasodilated hypotension.</li><li>QRS over 100–120 ms in suspected tricyclic overdose: sodium bicarbonate 1–2 mmol/kg IV, target pH 7.45–7.55.</li><li>Avoid class Ia and Ic antiarrhythmics in sodium-channel blocker toxicity.</li></ul></div>
+  <div class="card green"><h4>Disability</h4><ul><li>Capillary glucose in every altered or seizing patient.</li><li>Seizures: benzodiazepines (for example diazepam 10 mg or lorazepam 4 mg IV).</li><li>Hyperthermia: active cooling and benzodiazepines; antipyretics do not work.</li></ul></div>
+  <div class="card purple"><h4>Exposure</h4><ul><li>Needle marks, patches, pill fragments, trauma.</li><li>Skin temperature and moisture.</li><li>Odours: bitter almonds (cyanide), garlic (arsenic, organophosphates), acetone.</li></ul></div>
+</div>
+</section>
+
+<section id="exam">
+<h2><span class="num">3</span> The six-compartment bedside exam</h2>
+<p>Takes under a minute; repeat it.</p>
+<div class="tw"><table class="wrap">
+<tr><th>Compartment</th><th>Assess</th><th>Key discriminator</th></tr>
+<tr><td>Vital signs</td><td>Temperature, HR, BP, RR, SpO₂</td><td>Hyperthermia, hypo- or hypertension, brady- or tachypnoea</td></tr>
+<tr><td>Pupils</td><td>Size, reactivity, nystagmus</td><td>Miosis: opioid, cholinergic, pontine. Mydriasis: sympathomimetic, anticholinergic, serotonin</td></tr>
+<tr><td>Secretions</td><td>Saliva, tears, bronchorrhoea, sweat</td><td>Excess: cholinergic or sympathomimetic (sweat). Dry: anticholinergic</td></tr>
+<tr><td>Skin</td><td>Temperature and moisture</td><td>Hot and dry: anticholinergic. Hot and sweaty: sympathomimetic or serotonin</td></tr>
+<tr><td>Bowel sounds</td><td>Hyper- or hypoactive</td><td>Hyperactive: cholinergic. Absent: anticholinergic or opioid</td></tr>
+<tr><td>Neuromuscular</td><td>Tone, reflexes, inducible clonus</td><td>Clonus: serotonin syndrome. Lead-pipe rigidity: NMS</td></tr>
+</table></div>
+</section>
+
+<section id="syndromes">
+<h2><span class="num">4</span> The seven classic toxidromes</h2>
+<div class="tabs" data-tabs="tox">
+  <button class="on" data-tab="ach">Anticholinergic</button>
+  <button data-tab="chol">Cholinergic</button>
+  <button data-tab="symp">Sympathomimetic</button>
+  <button data-tab="opi">Opioid</button>
+  <button data-tab="sed">Sedative</button>
+  <button data-tab="ser">Serotonin</button>
+  <button data-tab="nms">NMS</button>
+</div>
+<div class="panel on" data-panel="tox:ach"><h4 class="ptitle">Anticholinergic</h4>
+  <p><b>Mechanism:</b> muscarinic blockade. <b>Agents:</b> tricyclics, antihistamines (diphenhydramine, promethazine), atropine, hyoscine, antiparkinsonian drugs, nightshade and jimsonweed.</p>
+  <div class="tw"><table class="wrap"><tr><th>Feature</th><th>Finding</th></tr>
+  <tr><td>Temperature</td><td>Hyperthermia with anhidrosis</td></tr>
+  <tr><td>Skin</td><td>Dry and flushed</td></tr>
+  <tr><td>Pupils</td><td>Mydriasis with cycloplegia (blurred near vision)</td></tr>
+  <tr><td>Mental state</td><td>Agitated delirium, hallucinations</td></tr>
+  <tr><td>Other</td><td>Dry mouth, urinary retention, absent bowel sounds, tachycardia</td></tr></table></div>
+  <p><b>Treat:</b> benzodiazepines for agitation and seizures, active cooling. Physostigmine only in selected pure cases without QRS widening or co-ingestion of tricyclics. Classic memory aid: hot as a hare, dry as a bone, red as a beet, blind as a bat, mad as a hatter.</p>
+</div>
+<div class="panel" data-panel="tox:chol"><h4 class="ptitle">Cholinergic</h4>
+  <p><b>Mechanism:</b> acetylcholinesterase inhibition. <b>Agents:</b> organophosphate and carbamate pesticides, nerve agents (sarin, VX), some mushrooms.</p>
+  <ul><li><b>Muscarinic ("wet"):</b> salivation, lacrimation, urination, defecation, GI distress, emesis, miosis, bradycardia, bronchorrhoea, bronchospasm, sweating. Bronchorrhoea, bronchospasm and bradycardia are the immediate threats.</li>
+  <li><b>Nicotinic:</b> fasciculations, weakness, then flaccid paralysis and respiratory failure.</li>
+  <li><b>CNS:</b> agitation, seizures, coma.</li></ul>
+  <div class="steps">
+    <div class="s"><b>Protect staff and decontaminate</b>Remove clothing, wash skin.</div>
+    <div class="s"><b>Atropine to dry the chest</b>Start with 2 mg IV, double every 5 minutes until chest secretions dry; titrate to a clear chest rather than to pupil size, then run an infusion at about 10–20% of the loading dose per hour.</div>
+    <div class="s"><b>Benzodiazepines</b>For seizures and agitation.</div>
+    <div class="s"><b>Airway</b>Rocuronium for intubation; avoid succinylcholine (prolonged paralysis).</div>
+    <div class="s"><b>Pralidoxime</b>Often given early (30 mg/kg IV over 15 minutes) before the enzyme ages, but the randomised evidence for benefit is weak: a trial found no survival gain. Follow local protocol.<sup class="cite"><a href="#ref-1">[1]</a></sup></div>
+  </div>
+</div>
+<div class="panel" data-panel="tox:symp"><h4 class="ptitle">Sympathomimetic</h4>
+  <p><b>Mechanism:</b> adrenergic excess. <b>Agents:</b> cocaine, amphetamines, methamphetamine, MDMA, pseudoephedrine, caffeine, theophylline.</p>
+  <ul><li>Hypertension, tachycardia, hyperthermia, agitation, tremor, psychosis, seizures.</li><li>Mydriasis with preserved accommodation; sweating; piloerection; brisk reflexes.</li><li>Dangers: hypertensive emergency, tachyarrhythmia, rhabdomyolysis, DIC, intracranial haemorrhage, aortic dissection.</li></ul>
+  <p><b>Treat:</b> benzodiazepines first for agitation, tachycardia, hypertension and seizures; active cooling. For persistent severe hypertension add a vasodilator such as phentolamine or glyceryl trinitrate. Avoid beta-blockers alone in cocaine toxicity because of unopposed alpha stimulation.</p>
+</div>
+<div class="panel" data-panel="tox:opi"><h4 class="ptitle">Opioid</h4>
+  <p><b>Agents:</b> heroin, morphine, oxycodone, fentanyl, methadone, tramadol, codeine.</p>
+  <ol><li>CNS depression.</li><li>Respiratory depression (most specific sign).</li><li>Miosis (pinpoint pupils).</li></ol>
+  <ul><li>Also hypotension, bradycardia, hypothermia; skin, secretions and bowel sounds are otherwise normal or reduced.</li><li>Severe hypoxia can dilate pupils, and co-ingested stimulants can mask the picture.</li><li>Naloxone titrated to ventilation; infusion for long-acting opioids; watch for re-narcotisation, especially with methadone.</li></ul>
+</div>
+<div class="panel" data-panel="tox:sed"><h4 class="ptitle">Sedative-hypnotic</h4>
+  <p><b>Mechanism:</b> GABA-A potentiation. <b>Agents:</b> benzodiazepines, barbiturates, zolpidem, zopiclone, ethanol, GHB.</p>
+  <ul><li>Ataxia, slurred speech, descending consciousness.</li><li><b>Normal pupils, vital signs and reflexes</b> until massive overdose: the clue is the absence of autonomic signs in a comatose patient.</li><li>Supportive care. Flumazenil 200 mcg IV only for isolated iatrogenic benzodiazepine oversedation; contraindicated in unknown or mixed overdose and in chronic users because it can precipitate refractory seizures.</li></ul>
+</div>
+<div class="panel" data-panel="tox:ser"><h4 class="ptitle">Serotonin syndrome</h4>
+  <p><b>Mechanism:</b> excess serotonergic activity, usually an SSRI plus another serotonergic agent (tramadol, linezolid, MAOI, pethidine, dextromethorphan, St John's wort, MDMA).</p>
+  <ul><li><b>Clonus</b> (spontaneous, inducible or ocular) is the most specific sign, with lower-limb hyperreflexia.</li><li>Agitation, diaphoresis, mydriasis, tachycardia, hypertension, tremor; severe cases have temperature above 38.5 °C and rigidity.</li><li>Onset within hours of a dose change or new drug.</li></ul>
+  <p><b>Treat:</b> stop all serotonergic drugs, benzodiazepines, active cooling, and cyproheptadine (12 mg orally or by tube, then 2 mg every 2 hours until response, maximum 32 mg/day). Severe hyperthermia needs paralysis and intubation.</p>
+</div>
+<div class="panel" data-panel="tox:nms"><h4 class="ptitle">Neuroleptic malignant syndrome</h4>
+  <p><b>Mechanism:</b> dopamine D2 blockade. <b>Agents:</b> haloperidol, olanzapine, risperidone, clozapine, metoclopramide.</p>
+  <ul><li>Lead-pipe rigidity, hyperthermia, altered mental state, autonomic instability.</li><li>Onset over days to weeks after starting or increasing the drug.</li><li>Hyporeflexia and no clonus; raised CK, leukocytosis, transaminitis.</li></ul>
+  <p><b>Treat:</b> stop the drug, benzodiazepines, cooling, fluids; bromocriptine or dantrolene in severe cases; watch for rhabdomyolysis and renal failure.</p>
+</div>
+</section>
+
+<section id="ddx">
+<h2><span class="num">5</span> Telling them apart</h2>
+<div class="algo">
+  <div class="row"><div class="a"><b>Hot, dry, agitated</b></div><div class="arr">→</div><div class="b"><b>Anticholinergic</b>Dry skin, urinary retention, ileus, mydriasis; no clonus.</div></div>
+  <div class="row"><div class="a"><b>Hot, sweaty, agitated</b></div><div class="arr">→</div><div class="b"><b>Sympathomimetic</b>Diaphoresis, piloerection, mydriasis with preserved accommodation; no clonus.</div></div>
+  <div class="row"><div class="a"><b>Hot, agitated, hyperreflexic</b></div><div class="arr">→</div><div class="b"><b>Serotonin syndrome</b>Clonus, rapid onset after a serotonergic drug.</div></div>
+  <div class="row"><div class="a"><b>Hot, rigid, stuporous</b></div><div class="arr">→</div><div class="b"><b>NMS</b>Lead-pipe rigidity, hyporeflexia, high CK, onset over days to weeks.</div></div>
+  <div class="row"><div class="a"><b>Comatose with pinpoint pupils</b></div><div class="arr">→</div><div class="b"><b>Opioid</b> if slow breathing and naloxone-responsive; <b>pontine haemorrhage or clonidine</b> if not.</div></div>
+</div>
+<p><b>Non-toxic mimics:</b> hypoglycaemia, sepsis or encephalitis, thyrotoxic crisis, heat stroke, post-ictal state, structural brain lesion.</p>
+</section>
+
+<section id="ix">
+<h2><span class="num">6</span> Investigations</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>Immediate</h4><ul><li>Capillary glucose.</li><li>12-lead ECG: tricyclic QRS widening and a terminal R wave over 3 mm in aVR; QT prolongation (antipsychotics, methadone); brady- and tachyarrhythmias (beta-blockers, calcium channel blockers, digoxin).</li><li>Blood gas with lactate, anion gap and osmolar gap: a high anion gap with a high osmolar gap suggests a toxic alcohol; respiratory alkalosis with metabolic acidosis suggests early salicylate poisoning.</li></ul></div>
+  <div class="card orange"><h4>Targeted</h4><ul><li><b>Paracetamol level at 4 hours</b> and a salicylate level in every deliberate self-poisoning.</li><li>Other levels by suspicion: lithium, iron, digoxin, valproate, theophylline, toxic alcohols.</li><li>Renal function, electrolytes, liver enzymes, CK; β-hCG in women of reproductive age.</li><li>Qualitative urine drug screen: slow and insensitive, rarely changes acute management.</li></ul></div>
+</div>
+</section>
+
+<section id="decon">
+<h2><span class="num">7</span> Decontamination</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Method</th><th>Use</th><th>Cautions</th></tr>
+<tr><td>Activated charcoal</td><td>50–100 g (1 g/kg in children) within about 1 hour of a potentially dangerous ingestion; not routine</td><td>Unprotected airway, caustics, hydrocarbons, alcohols, metals (lithium, iron), ileus. It does not bind these poisons</td></tr>
+<tr><td>Multiple-dose charcoal</td><td>50 g every 4 hours for carbamazepine, dapsone, phenobarbital, quinine, theophylline</td><td>Airway protection; bowel obstruction</td></tr>
+<tr><td>Whole bowel irrigation</td><td>Polyethylene glycol 1–2 L/hour via NG tube until the effluent is clear: iron, sustained-release drugs, body packers</td><td>Ileus, obstruction, perforation, haematemesis, unprotected airway</td></tr>
+<tr><td>Gastric lavage</td><td>Only within 1 hour of a life-threatening ingestion, with a protected airway</td><td>Perforation, aspiration. Not routine</td></tr>
+<tr><td>Ipecac</td><td>Not recommended</td><td>—</td></tr>
+</table></div>
+</section>
+
+<section id="elim">
+<h2><span class="num">8</span> Enhanced elimination</h2>
+<div class="grid g2">
+  <div class="card red"><h4>Extracorporeal treatment (EXTRIP triggers)</h4><ul><li><b>Salicylate:</b> concentration above 7.2 mmol/L (100 mg/dL), or above 6.5 mmol/L (90 mg/dL) with impaired kidney function, altered mental status, new hypoxia needing oxygen or pH of 7.20 or less.<sup class="cite"><a href="#ref-2">[2]</a></sup></li><li><b>Lithium:</b> level above 4.0 mEq/L with impaired kidney function, or decreased consciousness, seizures or life-threatening arrhythmia at any level; suggested above 5.0 mEq/L or with significant confusion.</li><li>Toxic alcohols, metformin with severe acidosis, valproate and theophylline when severe.</li></ul></div>
+  <div class="card blue"><h4>Who dialyses well</h4><ul><li>Low molecular weight.</li><li>Small volume of distribution.</li><li>Low protein binding and water soluble.</li><li>Traditional recall list for dialysable poisons: INH, salicylates, theophylline, uraemia, methanol, barbiturates, lithium, ethylene glycol.</li></ul></div>
+</div>
+<p><b>Urine alkalinisation:</b> IV sodium bicarbonate to a urine pH of at least 7.5 enhances salicylate excretion in moderate poisoning. ECMO is reserved for refractory circulatory failure, for example calcium channel blocker or beta-blocker overdose.</p>
+</section>
+
+<section id="antidotes">
+<h2><span class="num">9</span> Antidotes</h2>
+<div class="tw"><table class="wrap">
+<tr><th>Toxin</th><th>Antidote</th><th>Regimen</th><th>Notes</th></tr>
+<tr><td>Opioids</td><td>Naloxone</td><td>400 mcg IV every 2–3 min; infusion for long-acting</td><td>Titrate to ventilation</td></tr>
+<tr><td>Paracetamol</td><td>N-acetylcysteine</td><td>21-hour regimen: 150 mg/kg over 1 h, 50 mg/kg over 4 h, 100 mg/kg over 16 h</td><td>Use the 4-hour nomogram. A shorter 12-hour regimen caused fewer anaphylactoid reactions in the SNAP trial.<sup class="cite"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td>Toxic alcohols</td><td>Fomepizole</td><td>15 mg/kg, then 10 mg/kg every 12 h × 4, then 15 mg/kg every 12 h</td><td>Ethanol if fomepizole is unavailable; dialysis for severe cases</td></tr>
+<tr><td>Tricyclic cardiotoxicity</td><td>Sodium bicarbonate</td><td>1–2 mmol/kg IV; pH 7.45–7.55</td><td>QRS over 100 ms or ventricular arrhythmia</td></tr>
+<tr><td>Benzodiazepines</td><td>Flumazenil</td><td>200 mcg IV</td><td>Isolated iatrogenic oversedation only</td></tr>
+<tr><td>Digoxin</td><td>Digoxin Fab</td><td>5–10 vials empirically in arrest or life-threatening arrhythmia</td><td>Otherwise calculate from level or dose</td></tr>
+<tr><td>Organophosphates</td><td>Atropine (± pralidoxime)</td><td>Atropine 2 mg, double every 5 min until the chest is dry</td><td>Titrate to secretions, not pupils</td></tr>
+<tr><td>Serotonin syndrome</td><td>Cyproheptadine</td><td>12 mg load, then 2 mg every 2 h (max 32 mg/day)</td><td>Plus benzodiazepines and cooling</td></tr>
+<tr><td>Malignant hyperthermia, severe NMS</td><td>Dantrolene</td><td>2.5 mg/kg IV</td><td>Bromocriptine is an alternative for NMS</td></tr>
+<tr><td>Calcium channel blockers</td><td>Calcium, high-dose insulin, glucagon</td><td>Calcium chloride 10–20 mL; insulin 1 U/kg bolus with dextrose, then infusion; glucagon 5–10 mg</td><td>Vasopressors; ECMO if refractory</td></tr>
+<tr><td>Beta-blockers</td><td>Glucagon, high-dose insulin</td><td>Glucagon 5–10 mg; insulin as above</td><td>Refractory shock</td></tr>
+<tr><td>Isoniazid</td><td>Pyridoxine</td><td>Gram for gram of ingested isoniazid, or 5 g if unknown</td><td>Seizures resistant to benzodiazepines</td></tr>
+<tr><td>Cyanide</td><td>Hydroxocobalamin</td><td>5 g IV</td><td>Nitrites are unsafe in smoke inhalation with carbon monoxide; sodium thiosulfate is an adjunct</td></tr>
+<tr><td>Iron</td><td>Desferrioxamine</td><td>15 mg/kg/h IV</td><td>Shock, acidosis or coma</td></tr>
+</table></div>
+<p class="small">Doses are examples from reviews; confirm with local protocol and the poison centre.</p>
+</section>
+
+<section id="icu">
+<h2><span class="num">10</span> ICU care and special groups</h2>
+<div class="grid g2">
+  <div class="card teal"><h4>ICU triggers and monitoring</h4><ul><li>Intubation, shock, severe arrhythmia, severe hyperthermia needing paralysis, continuous antidote infusions, haemodialysis.</li><li>Continuous ECG; serial toxidrome reassessment; temperature; CK for rhabdomyolysis; acid–base and potassium.</li></ul></div>
+  <div class="card orange"><h4>Children</h4><ul><li>Weight-based dosing: charcoal 1 g/kg, naloxone 100 mcg/kg.</li><li>Low threshold to intubate before charcoal; small ingestions can be fatal.</li></ul></div>
+  <div class="card purple"><h4>Pregnancy</h4><ul><li>Treat the mother first; N-acetylcysteine and charcoal are safe, the paracetamol nomogram applies, and flumazenil is avoided.</li></ul></div>
+  <div class="card red"><h4>Body packers and stuffers</h4><ul><li>Asymptomatic: whole bowel irrigation and observation.</li><li>Symptomatic or obstructed: surgical consultation.</li></ul></div>
+</div>
+<p>Older and polypharmacy patients show attenuated or mixed syndromes, and chronic toxicity (methadone, lithium in dehydration) builds over days.</p>
+</section>
+
+<section id="pearls">
+<h2><span class="num">11</span> Pearls and pitfalls</h2>
+<div class="grid g2">
+  <div class="call warn"><b>Flumazenil in unknown overdose</b> can precipitate refractory seizures.</div>
+  <div class="call warn"><b>Charcoal after 1 hour or to an unprotected airway</b> is ineffective or harmful.</div>
+  <div class="call warn"><b>A normal early paracetamol level</b> drawn before 4 hours means nothing; repeat at 4 hours.</div>
+  <div class="call warn"><b>Under-dosing atropine</b> in organophosphate poisoning leaves bronchorrhoea.</div>
+  <div class="call warn"><b>Antipyretics</b> do not treat toxic hyperthermia; cool actively and sedate.</div>
+  <div class="call warn"><b>Antiarrhythmics</b> worsen tricyclic cardiotoxicity; give bicarbonate.</div>
+</div>
+<div class="call pearl"><b>Clonus means serotonin syndrome; rigidity means NMS; dry means anticholinergic; sweaty means sympathomimetic.</b></div>
+<div class="call pearl"><b>Dialysis triggers matter:</b> know the salicylate and lithium thresholds and call nephrology early.</div>
+</section>
+
+<section id="sources">
+<h2><span class="num">12</span> Sources</h2>
+<p class="small">EXTRIP workgroup recommendations, randomised trials and toxicology reviews. Antidote doses are review-derived values; confirm with local protocol and the poison information centre. Retrieved 2026-12-08.</p>
+<ol class="refs" id="refList">
+<li id="ref-1"><a href="https://pubmed.ncbi.nlm.nih.gov/19564902/" target="_blank" rel="noopener noreferrer">Eddleston et al. Pralidoxime in acute organophosphorus insecticide poisoning: a randomised controlled trial, PLoS Med 2009</a></li>
+<li id="ref-2"><a href="https://www.pubmed.gov/25986310/" target="_blank" rel="noopener noreferrer">Juurlink et al. Extracorporeal treatment for salicylate poisoning: EXTRIP workgroup recommendations, Ann Emerg Med 2015</a></li>
+<li id="ref-3"><a href="https://pubmed.ncbi.nlm.nih.gov/24290406/" target="_blank" rel="noopener noreferrer">Bateman et al. SNAP 12-hour acetylcysteine regimen for paracetamol overdose, Lancet 2014 and cohort follow-up, EClinicalMedicine 2019</a></li>
+</ol>
+</section>
+
+<section id="recall">
+<h2><span class="num">13</span> Flashcards — tap to reveal</h2>
+<div class="fcbar">
+  <button class="btn" onclick="toggleAll(true)">Show all answers</button>
+  <button class="btn" onclick="toggleAll(false)">Hide all</button>
+  <button class="btn" onclick="shuffleCards()">Shuffle</button>
+</div>
+<div class="grid g2" id="fcgrid">
+<details class="fc"><summary>Three principles of the toxidrome approach?</summary><div class="a">Resuscitation precedes diagnosis; constellation not single signs; toxidrome is a hypothesis generator.</div></details>
+<details class="fc"><summary>First test in every altered or seizing patient?</summary><div class="a">Capillary glucose.</div></details>
+<details class="fc"><summary>Naloxone starting dose and endpoint?</summary><div class="a">400 mcg IV every 2–3 minutes, titrated to adequate ventilation, not full wakefulness.</div></details>
+<details class="fc"><summary>Naloxone infusion rate for long-acting opioids?</summary><div class="a">About two-thirds of the effective bolus dose per hour.</div></details>
+<details class="fc"><summary>Six compartments of the toxidrome exam?</summary><div class="a">Vital signs, pupils, secretions, skin, bowel sounds, neuromuscular findings.</div></details>
+<details class="fc"><summary>Hot, dry, flushed, mydriasis, urinary retention?</summary><div class="a">Anticholinergic toxidrome.</div></details>
+<details class="fc"><summary>Treatment of anticholinergic agitation?</summary><div class="a">Benzodiazepines and cooling; physostigmine only in selected pure cases.</div></details>
+<details class="fc"><summary>Mechanism of the cholinergic toxidrome?</summary><div class="a">Acetylcholinesterase inhibition.</div></details>
+<details class="fc"><summary>Immediate life threats in organophosphate poisoning?</summary><div class="a">Bradycardia, bronchorrhoea and bronchospasm.</div></details>
+<details class="fc"><summary>Nicotinic features of organophosphate poisoning?</summary><div class="a">Fasciculations, weakness, flaccid paralysis.</div></details>
+<details class="fc"><summary>Atropine strategy in organophosphate poisoning?</summary><div class="a">2 mg IV, double every 5 minutes until chest secretions dry, then infusion at about 10–20% of the loading dose per hour.</div></details>
+<details class="fc"><summary>Is atropine titrated to pupils?</summary><div class="a">No; titrate to dry chest secretions. Pupil recovery lags.</div></details>
+<details class="fc"><summary>Evidence for pralidoxime?</summary><div class="a">Weak; a randomised trial found no survival benefit.</div></details>
+<details class="fc"><summary>Muscle relaxant to avoid in organophosphate poisoning?</summary><div class="a">Succinylcholine (prolonged paralysis); use rocuronium.</div></details>
+<details class="fc"><summary>Hot, sweaty, mydriasis, piloerection, hypertension?</summary><div class="a">Sympathomimetic toxidrome.</div></details>
+<details class="fc"><summary>First-line treatment of sympathomimetic toxicity?</summary><div class="a">Benzodiazepines, with active cooling.</div></details>
+<details class="fc"><summary>Why avoid beta-blockers alone in cocaine toxicity?</summary><div class="a">Unopposed alpha stimulation worsens hypertension.</div></details>
+<details class="fc"><summary>Opioid triad?</summary><div class="a">CNS depression, respiratory depression (most specific) and miosis.</div></details>
+<details class="fc"><summary>Pupils in the sedative-hypnotic toxidrome?</summary><div class="a">Normal; vital signs and reflexes are also normal.</div></details>
+<details class="fc"><summary>When may flumazenil be used?</summary><div class="a">Only for isolated iatrogenic benzodiazepine oversedation; never in unknown or mixed overdose or chronic users.</div></details>
+<details class="fc"><summary>Most specific sign of serotonin syndrome?</summary><div class="a">Clonus (inducible, spontaneous or ocular) with lower-limb hyperreflexia.</div></details>
+<details class="fc"><summary>Cyproheptadine regimen?</summary><div class="a">12 mg load, then 2 mg every 2 hours until response; maximum 32 mg/day.</div></details>
+<details class="fc"><summary>NMS versus serotonin syndrome: tone, reflexes, onset?</summary><div class="a">NMS: lead-pipe rigidity, hyporeflexia, onset over days to weeks. Serotonin: clonus, hyperreflexia, onset within hours.</div></details>
+<details class="fc"><summary>Drugs for severe NMS?</summary><div class="a">Bromocriptine or dantrolene, plus cooling and benzodiazepines.</div></details>
+<details class="fc"><summary>Treatment of tricyclic QRS widening?</summary><div class="a">Sodium bicarbonate 1–2 mmol/kg IV, target pH 7.45–7.55.</div></details>
+<details class="fc"><summary>Levels required in every deliberate overdose?</summary><div class="a">Paracetamol at 4 hours and salicylate.</div></details>
+<details class="fc"><summary>High anion gap plus high osmolar gap?</summary><div class="a">Toxic alcohol poisoning (methanol, ethylene glycol).</div></details>
+<details class="fc"><summary>Charcoal dose and time limit?</summary><div class="a">50–100 g within about 1 hour; not routine.</div></details>
+<details class="fc"><summary>Which poisons does charcoal not bind?</summary><div class="a">Lithium, iron, metals, alcohols, hydrocarbons, caustics.</div></details>
+<details class="fc"><summary>Dialysis triggers for salicylate (EXTRIP)?</summary><div class="a">Level above 7.2 mmol/L (100 mg/dL), or above 6.5 mmol/L with kidney impairment, altered mental status, hypoxia or pH 7.20 or less.</div></details>
+<details class="fc"><summary>Lithium dialysis trigger (EXTRIP)?</summary><div class="a">Above 4.0 mEq/L with impaired kidney function, or decreased consciousness, seizures or life-threatening arrhythmia at any level.</div></details>
+<details class="fc"><summary>Fomepizole regimen?</summary><div class="a">15 mg/kg, then 10 mg/kg every 12 hours four times, then 15 mg/kg every 12 hours.</div></details>
+<details class="fc"><summary>Antidote for isoniazid seizures?</summary><div class="a">Pyridoxine, gram for gram of ingested isoniazid or 5 g if unknown.</div></details>
+</div>
+</section>
+
+</main>
+<footer>Sources: EXTRIP recommendations, randomised trials and toxicology reviews, retrieved 2026-12-08 · Educational summary, confirm with local protocol.</footer>
+
+<script>
+(function(){var d=document.documentElement,b=document.querySelector('.hc-theme-toggle');
+function set(t){d.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'Light':'Dark'}
+try{if(window.parent!==window)d.setAttribute('data-embedded','')}catch(e){d.setAttribute('data-embedded','')}
+if(!d.getAttribute('data-theme'))set(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');else if(b)b.textContent=d.getAttribute('data-theme')==='dark'?'Light':'Dark';
+if(b)b.addEventListener('click',function(){set(d.getAttribute('data-theme')==='dark'?'light':'dark')});
+addEventListener('message',function(e){var t=e.data&&e.data.hcTheme;if(t==='dark'||t==='light')set(t)})})();
+</script>
+<script>
+function toggleAll(open){document.querySelectorAll('details.fc').forEach(d=>d.open=open);}
+function shuffleCards(){const g=document.getElementById('fcgrid');const items=[...g.children];for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}items.forEach(el=>{el.open=false;g.appendChild(el);});}
+</script>
+<script>
+(function(){document.querySelectorAll('[data-tabs]').forEach(function(g){var id=g.dataset.tabs;g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('[data-panel^="'+id+':"]').forEach(function(p){p.classList.toggle('on',p.dataset.panel===id+':'+b.dataset.tab)})})})})})();
+</script>
+</body>
+</html>
