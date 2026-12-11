@@ -344,6 +344,10 @@ NOTE-BUNDLE LIBRARY (Phase 1; not wired into the portal or ingester yet; dev che
   python scripts/migrate/roundtrip_corpus.py --keep        # html -> topic.md -> html for all topics (needs bs4)
   node scripts/migrate/pixel_corpus.js migration_work/roundtrip   # 402 screenshot pairs must be byte-identical
   KV_LOCAL=1 python scripts/migrate/parity_check.py        # new item rules vs the existing validators
+  KV_LOCAL=1 python scripts/migrate/build_seeds.py         # Phase 3: seed bundle for every note -> migration_work/seeds (git-ignored; needs bs4)
+  KV_LOCAL=1 python scripts/migrate/build_seeds.py --verify   # Gate G3 (ids, validator, DOM, words/heads, taxonomy); then
+  node scripts/migrate/pixel_corpus.js migration_work/seeds_pixel   # 402 pairs byte-identical
+  KV_LOCAL=1 python scripts/migrate/build_seeds.py --report   # relink candidates + duplicate pairs (nothing is attached automatically)
   Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: NOTE_BUNDLES_DIR (default <repo>/note_bundles).
 
 NOTE-BUNDLE CHAT SKILL (Phase 2)

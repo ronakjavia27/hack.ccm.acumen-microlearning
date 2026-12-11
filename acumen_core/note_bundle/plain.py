@@ -8,6 +8,7 @@ Shape follows acumen_core/html_to_md.py: `# title`, subtitle, `## section`, `###
 lists, GFM tables, `**Q:** / **A:**` pairs for the in-page flashcards, citations as `[N]`.
 """
 
+import html as _html
 import re
 
 from .parse import parse_attrs, _split_row
@@ -28,9 +29,45 @@ def _tab_label(line):
     return m.group(1) if m else ""
 
 
+_TAGS = re.compile(r"<[^>]*>")
+
+
+def _plain_raw(s, out, st):
+    """Text of a raw `::: html` block (migration-only widgets and ASCII flow charts): tags stripped, script/style
+    skipped, a <pre> block emitted as a fenced block so its line breaks survive."""
+    low = s.lower()
+    if st["skip"]:
+        if "</%s" % st["skip"] in low:
+            st["skip"] = None
+        return
+    for tag in ("script", "style"):
+        if "<%s" % tag in low and "</%s" % tag not in low:
+            st["skip"] = tag
+            return
+    if "<pre" in low and "</pre" not in low:
+        st["pre"] = True
+        out.append("```")
+    if st["pre"]:
+        t = _html.unescape(_TAGS.sub("", s))
+        if t.strip():
+            out.append(t.rstrip())
+        if "</pre" in low:
+            st["pre"] = False
+            out.append("```")
+        return
+    if "<pre" in low:                                       # whole block on one line
+        out += ["```", _html.unescape(_TAGS.sub("", s)).strip(), "```"]
+        return
+    t = _html.unescape(_TAGS.sub(" ", s))
+    t = re.sub(r"\s+", " ", t).strip()
+    if t and not low.startswith(("<script", "<style")):
+        out.append(t)
+
+
 def _plain_lines(lines):
     out = []
     stack = []
+    raw = {"skip": None, "pre": False}
     for ln in lines:
         s = ln.rstrip()
         if not s.strip():
@@ -50,7 +87,10 @@ def _plain_lines(lines):
                     out += ["", "**%s**" % lab, ""]
             continue
         top = stack[-1] if stack else ""
-        if top in ("flashcards", "html"):
+        if top == "flashcards":
+            continue
+        if top == "html":
+            _plain_raw(s, out, raw)
             continue
         if re.match(r"^\{: .*\}$", s):
             continue

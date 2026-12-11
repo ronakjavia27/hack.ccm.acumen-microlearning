@@ -195,6 +195,7 @@ Validation includes a trial render, so a bundle that validates always renders.
 | `python scripts/migrate/roundtrip_corpus.py [--keep]` | html to topic.md to html for every interactive topic; DOM compare and idempotency (needs bs4) |
 | `node scripts/migrate/pixel_corpus.js migration_work/roundtrip` | 6 screenshots x 2 renders per topic, byte-compared (needs the `roundtrip_corpus.py --keep` artifacts) |
 | `python scripts/build_skill_validator.py [--check] [--zip]` | regenerate the chat skill's single-file `validate_bundle.py` and `dialect.md` from this package and this document; `--zip` writes `dist/hackccm-note-bundle.zip` for claude.ai |
+| `KV_LOCAL=1 python scripts/migrate/build_seeds.py [--verify\|--report]` | Phase 3: seed bundles for every portal note into `migration_work/seeds` (git-ignored); `--verify` is Gate G3; `--report` lists relink candidates and duplicate pairs |
 | `KV_LOCAL=1 python scripts/migrate/parity_check.py` | new item rules vs `flashcard_engine.problem` and `mcq_quality` on every existing item |
 
 ## 10. Measured results (Phase 1)

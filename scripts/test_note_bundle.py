@@ -827,6 +827,85 @@ def skill_validator_is_current():
     assert cur == b.build(), "validate_bundle.py is stale: run python scripts/build_skill_validator.py"
 
 
+def _md_to_hcm():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("md_to_hcm", os.path.join(ROOT, "scripts", "migrate", "md_to_hcm.py"))
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+_LEGACY_MD = """![x]
+
+<img src="https://example.invalid/logo.png" style="height:64px"/>
+
+## Septic Cardiomyopathy (SICM)
+
+Septic cardiomyopathy is a reversible, acute cardiac dysfunction in sepsis. [^1_1][^1_2] It carries a high mortality. [^1_9]
+
+***
+
+## 1. Diagnosis
+
+| Test | Finding |
+|---|---|
+| Echo | Low EF {x} |
+| Troponin | Raised | extra | cell |
+| BNP |
+
+- Check lactate
+  - repeat in 2 h
+1. First step
+2. Second step
+
+> **Note:** local protocol applies.
+
+```text
+Shock
+  |
+  v
+Echo
+```
+
+<span style="display:none">[^1_9]</span>
+
+<div align="center">⁂</div>
+
+[^1_1]: https://example.org/a
+[^1_2]: https://example.org/b(c)
+"""
+
+
+@test
+def md_to_hcm_converts_a_legacy_note_cleanly():
+    m = _md_to_hcm()
+    topic_md, st = m.to_topic(_LEGACY_MD, "septic-cardiomyopathy", "Septic Cardiomyopathy", "Sepsis", "Sepsis-Induced Cardiac Dysfunction", "2026-01-01", uid="abcd2345")
+    items = json.dumps({"_bundle": "septic-cardiomyopathy", "uid": "abcd2345", "rev": 0, "dialect": 1, "cards": [], "mcqs": [], "pearls": []})
+    rep = validate.validate_bundle(topic_md, items, mode="migrate")
+    assert not [e for e in rep.errors if not e.code.endswith("COUNT") and e.code != "E-THIN"], [(e.code, e.msg) for e in rep.errors]
+    assert st["fences"] == 1 and st["quotes"] == 1 and st["nested_items"] == 1 and st["refs"] == 2
+    assert st["cites_dropped"] == 1                                   # [^1_9] has no definition: dropped, never invented
+    assert "[^1]" in topic_md and "[^2]" in topic_md and "1_" not in topic_md.split("---")[2].split("::: refs")[0]
+    assert "example.invalid" not in topic_md and "display:none" not in topic_md and "⁂" not in topic_md
+    assert "- ↳ repeat in 2 h" in topic_md and "https://example.org/b%28c%29" in topic_md
+    assert "Raised \\| extra \\| cell" in topic_md and topic_md.count("| --- |") == 1       # ragged rows normalised to the header width
+    html = render.render_page(parse.parse_topic(topic_md), None, allow_raw=True, with_template=False)
+    assert "<pre" in html and "Shock" in html
+    chat = validate.validate_bundle(topic_md, items, mode="chat")
+    assert "E-RAW" in chat.codes(), "raw <pre> must stay forbidden in chat mode"
+
+
+@test
+def plain_keeps_text_of_raw_blocks_but_not_scripts():
+    m = _md_to_hcm()
+    topic_md, _ = m.to_topic(_LEGACY_MD, "septic-cardiomyopathy", "Septic Cardiomyopathy", "Sepsis", "X Y", "2026-01-01")
+    pm = plain.to_plain(parse.parse_topic(topic_md), None)
+    assert "```" in pm and "Shock" in pm and "Echo" in pm and "<pre" not in pm
+    raw = topic_md.replace("::: html", "::: html\n<script>var secret = 1;</script>\n<style>.a{}</style>\n<p>Visible text</p>", 1)
+    pm2 = plain.to_plain(parse.parse_topic(raw), None)
+    assert "secret" not in pm2 and ".a{}" not in pm2 and "Visible text" in pm2
+
+
 @test
 def skill_dialect_reference_is_current():
     import importlib.util
