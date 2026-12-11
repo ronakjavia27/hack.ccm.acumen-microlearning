@@ -545,8 +545,11 @@ def toc_label(title, line=0):
     return t.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
 
 
-def render_page(topic, items=None, allow_raw=False):
-    """Full HTML document for a parsed Topic (+ optional parsed Items). Raises RenderError."""
+def render_page(topic, items=None, allow_raw=False, with_template=True):
+    """Full HTML document for a parsed Topic (+ optional parsed Items). Raises RenderError.
+
+    with_template=False skips reading the CSS/JS template files (used by the validator's trial render, so the
+    single-file chat validator needs no template folder). Serving always uses the default True."""
     fm = topic.fm
     ctx = Ctx(items.cards if items is not None else [], allow_raw)
     toc, sec_html = [], []
@@ -557,8 +560,11 @@ def render_page(topic, items=None, allow_raw=False):
         sec_html.append('<section id="%s">\n<h2><span class="num">%d</span> %s</h2>\n%s\n</section>'
                         % (_html.escape(s.id, quote=True), k, inline_html(s.title, s.line), render_blocks(s.lines, s.line + 1, ctx)))
     tv = fm.get("template", spec.DEFAULT_TEMPLATE)
-    css = _read_tpl("topic.css" if tv == "v2" else "topic.%s.css" % tv)
-    scripts = "\n".join("<script>\n%s</script>" % _read_tpl("script%d.js" % i) for i in (1, 2, 3))
+    if with_template:
+        css = _read_tpl("topic.css" if tv == "v2" else "topic.%s.css" % tv)
+        scripts = "\n".join("<script>\n%s</script>" % _read_tpl("script%d.js" % i) for i in (1, 2, 3))
+    else:
+        css, scripts = "", ""
     chips = "".join("<span>%s</span>" % inline_html(c, 0) for c in fm.get("chips", []))
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s</title>\n<style>\n%s</style>\n</head>\n<body>\n'

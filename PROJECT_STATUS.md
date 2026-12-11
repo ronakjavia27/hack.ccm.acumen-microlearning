@@ -29,7 +29,7 @@ Created: `docs/ARCHITECTURE.md`, `docs/FEATURES.md`, `docs/DEPENDENCY_MAP.md`, `
 | 6 | Reconcile `AGENTS.md` / `FILE_INDEX.txt` / `HOW_TO_RUN.txt` with reality (R12) | Lists ~6 scripts that do not exist | Mark trial scripts as "external/not in repo" or restore them |
 | 7 | Make theory-note id unique (use `rel`) (R7) | Progress/bookmarks collide on duplicate file names | Needs a progress-key migration plan |
 | 8 | Delete `data/auth_kv.json` from git (R5) | Stale test sessions/hashes tracked | Confirm nobody uses it |
-| 9 | Note-bundle migration (HTML + sidecar + generated items -> one bundle per note) | Editing an HTML orphans its cards/MCQs/pearls; double storage; static pages | **In progress, owner-approved phase by phase.** Phase 0 (golden snapshot, inventory) and Phase 1 (`acumen_core/note_bundle/`, library only, not wired) are done. Next: Phase 2 skill, Phase 3 seed bundles. Open decisions Q1-Q7 (incl. the 8 extension-less legacy notes) are in the plan. See `docs/NOTE_BUNDLE_SPEC.md` and the CHANGELOG |
+| 9 | Note-bundle migration (HTML + sidecar + generated items -> one bundle per note) | Editing an HTML orphans its cards/MCQs/pearls; double storage; static pages | **In progress, owner-approved phase by phase.** Phase 0 (golden snapshot, inventory) and Phase 1 (`acumen_core/note_bundle/`, library only, not wired) and Phase 2 (chat skill `.claude/skills/hackccm-note-bundle/`, validator, 2 worked examples) are done in code; **Gate G2 is pending the owner** (author one new topic in chat with the uploaded zip; both validators must agree). Next: Phase 3 seed bundles. Open decisions Q1-Q7 (incl. the 8 extension-less legacy notes) are in the plan. See `docs/NOTE_BUNDLE_SPEC.md` and the CHANGELOG |
 
 ## Architectural risks
 

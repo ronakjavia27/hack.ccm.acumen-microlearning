@@ -31,10 +31,13 @@ _ITEM_QUALITY = ("E-CARD-FRONT", "E-CARD-BACK", "E-CARD-DUP", "E-CARD-COUNT", "E
                  "E-EVIDENCE", "E-NUM", "E-TAXON")
 
 _vocab = None
+VOCAB_OVERRIDE = None          # the generated single-file validator (chat skill) injects the vocabulary here
 
 
 def _vocabulary():
     global _vocab
+    if VOCAB_OVERRIDE is not None:
+        return VOCAB_OVERRIDE
     if _vocab is None:
         path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "subtopics.json")
         try:
@@ -158,7 +161,7 @@ def validate_bundle(topic_text, items_text, mode="chat", store=None, config=None
     if not all(k in topic.fm and isinstance(topic.fm[k], (str, list)) for k in spec.FRONTMATTER_REQUIRED):
         return rep                                       # E-FM already reported; the page cannot be rendered
     try:
-        page = render.render_page(topic, items, allow_raw=allow_raw)
+        page = render.render_page(topic, items, allow_raw=allow_raw, with_template=False)
     except RenderError as ex:
         iss.append(Issue(ex.code, ex.msg, "topic.md", ex.line))
     if allow_raw and page is not None:
@@ -340,8 +343,13 @@ def _check_items(rep, items, section_ids, units, tnums, page_directive, system, 
                 add("E-MCQ-DUP", "mcqs %r and %r have the same stem" % (stems[ns], q["key"]), "items.json")
             stems.setdefault(ns, q["key"])
         _evidence(q, "mcqs", sec, units, add)
+        if "calc" in q and not isinstance(q["calc"], bool):
+            bad("E-ITEM", "mcqs %r: calc must be true or false" % q["key"])
         for n in sorted(parse.numbers_in(texts[ai]) - tnums):
-            add("E-NUM", "mcq %r: number %s in the correct option does not appear in the topic" % (q["key"], n), "items.json")
+            if q.get("calc") is True:        # declared calculation question: the correct option is computed, so it cannot be quoted
+                iss.append(Issue("W-NUM", "mcq %r: computed answer %s is not in the topic (calc=true; show the working in the explanation)" % (q["key"], n), "items.json"))
+            else:
+                add("E-NUM", "mcq %r: number %s in the correct option does not appear in the topic (if it is computed from numbers in the stem, set \"calc\": true and show the working in the explanation)" % (q["key"], n), "items.json")
         for n in sorted(parse.numbers_in(" ".join(t for j, t in enumerate(texts) if j != ai) + " " + (expl or "")) - tnums):
             iss.append(Issue("W-NUM", "mcq %r: number %s (explanation/distractor) does not appear in the topic" % (q["key"], n), "items.json"))
     if len(items.mcqs) < cfg.get("mcq_min", spec.MCQ_MIN):

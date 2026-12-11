@@ -123,7 +123,12 @@ def mutate_items(fn):
     return topic, json.dumps(d, ensure_ascii=False)
 
 
+CASES = []                      # (topic, items, mode) pairs seen by expect(); replayed against the skill's generated validator
+
+
 def expect(code, topic, items, mode="chat", store=None, **kw):
+    if store is None and not kw:
+        CASES.append((topic, items, mode))
     rep = validate.validate_bundle(topic, items, mode=mode, store=store, **kw)
     assert code in codes(rep), "expected %s, got errors %s\n%s" % (code, sorted(codes(rep)), rep.render()[:1500])
     return rep
@@ -504,6 +509,20 @@ def neg_num_card():
 
 
 @test
+def calc_flag_downgrades_computed_answer():
+    def f(d):
+        q = d["mcqs"][0]
+        ai = "ABCD".index(q["answer"])
+        q["options"][ai]["text"] = q["options"][ai]["text"][:-5] + " 4242"
+    t, i = mutate_items(f)
+    assert "E-NUM" in codes(validate.validate_bundle(t, i))
+    d = json.loads(i)
+    d["mcqs"][0]["calc"] = True
+    rep = validate.validate_bundle(t, json.dumps(d))
+    assert "E-NUM" not in codes(rep) and any(w.code == "W-NUM" for w in rep.warnings), rep.render()
+
+
+@test
 def neg_num_pearl():
     expect("E-NUM", *mutate_items(lambda d: d["pearls"][0].__setitem__("text", d["pearls"][0]["text"] + " Also 4242 something.")))
 
@@ -785,6 +804,85 @@ def every_code_has_a_negative_test():
     skip = {"W-NORMALISED", "W-NO-CITES", "W-CONCEPT-SHARE", "W-MCQ-ANSWER-SPREAD", "W-NEW", "W-DROP", "W-TAXON", "W-NUM"}
     missing = [c for c in spec.CODES if c not in skip and ('"%s"' % c) not in src]
     assert not missing, "error codes without a test: %s" % missing
+
+
+# ----------------------------------------------------------------------------- chat skill's generated validator
+
+def _load_generated():
+    import importlib.util
+    path = os.path.join(ROOT, ".claude", "skills", "hackccm-note-bundle", "validate_bundle.py")
+    sp = importlib.util.spec_from_file_location("validate_bundle_generated", path)
+    mod = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(mod)
+    return mod._load()
+
+
+@test
+def skill_validator_is_current():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("build_skill_validator", os.path.join(ROOT, "scripts", "build_skill_validator.py"))
+    b = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(b)
+    cur = open(b.OUT, encoding="utf-8", newline="").read()
+    assert cur == b.build(), "validate_bundle.py is stale: run python scripts/build_skill_validator.py"
+
+
+@test
+def skill_dialect_reference_is_current():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("build_skill_validator", os.path.join(ROOT, "scripts", "build_skill_validator.py"))
+    b = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(b)
+    cur = open(b.DIALECT_OUT, encoding="utf-8", newline="").read()
+    assert cur == b.build_dialect(), "dialect.md is stale: run python scripts/build_skill_validator.py"
+
+
+@test
+def skill_has_required_files_and_frontmatter():
+    sk = os.path.join(ROOT, ".claude", "skills", "hackccm-note-bundle")
+    for f in ("SKILL.md", "dialect.md", "validate_bundle.py", "examples/abga-in-icu/topic.md", "examples/abga-in-icu/items.json",
+              "examples/mechanical-circulatory-support-icu/topic.md", "examples/mechanical-circulatory-support-icu/items.json"):
+        assert os.path.exists(os.path.join(sk, f)), f
+    head = open(os.path.join(sk, "SKILL.md"), encoding="utf-8").read().split("---")
+    assert head[0] == "" and "name: hackccm-note-bundle" in head[1] and "description:" in head[1]
+    text = open(os.path.join(sk, "SKILL.md"), encoding="utf-8").read()
+    for ref in ("validate_bundle.py", "dialect.md", "examples/abga-in-icu/", "examples/mechanical-circulatory-support-icu/"):
+        assert ref in text, "SKILL.md does not mention " + ref
+
+
+@test
+def skill_examples_validate_clean_in_both_validators():
+    pkg = _load_generated()
+    sk = os.path.join(ROOT, ".claude", "skills", "hackccm-note-bundle", "examples")
+    names = sorted(os.listdir(sk))
+    assert len(names) >= 2, names
+    for n in names:
+        topic = open(os.path.join(sk, n, "topic.md"), encoding="utf-8", newline="").read()
+        items = open(os.path.join(sk, n, "items.json"), encoding="utf-8", newline="").read()
+        a = validate.validate_bundle(topic, items, mode="chat")
+        b = pkg.validate.validate_bundle(topic, items, mode="chat")
+        assert a.ok and not a.errors, (n, [e.code for e in a.errors])
+        assert a.as_dict() == b.as_dict(), n
+        assert b"\r" not in topic.encode() and topic.startswith("<!-- hcm-bundle: %s | uid: - | rev: 0 | dialect: 1 -->" % n), n
+        d = json.loads(items)
+        assert d["_bundle"] == n and d["uid"] is None and d["rev"] == 0
+        for kind in ("cards", "mcqs", "pearls"):
+            assert d[kind] and all(x["id"] is None for x in d[kind]), (n, kind)
+
+
+@test
+def zz_skill_validator_matches_repo_on_every_case():
+    pkg = _load_generated()
+    assert len(CASES) > 40, "expected the negative fixtures to have been recorded (run the whole suite)"
+    good = good_files()
+    todo = [(good[0], good[1], "chat")] + CASES
+    bad = []
+    for topic, items, mode in todo:
+        a = validate.validate_bundle(topic, items, mode=mode).as_dict()
+        b = pkg.validate.validate_bundle(topic, items, mode=mode).as_dict()
+        if a != b:
+            bad.append((a["errors"][:2], b["errors"][:2]))
+    assert not bad, "generated validator disagrees with the repo on %d of %d cases, e.g. %r" % (len(bad), len(todo), bad[0])
 
 
 def main():

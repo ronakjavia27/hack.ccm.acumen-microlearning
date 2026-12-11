@@ -107,7 +107,7 @@ Inline: `**bold**`, `*italic*`, `` `code` ``, `[text](https://...)`, `[^N]` cita
 * **MCQs.** 4-5 options keyed `A`, `B`, ...; every wrong option within 10 characters (either way) of the right one; no "all/none of the above"; `status` is `null`, `draft`, `published` or `rejected`.
 * **Pearls.** 15-500 characters.
 * **Evidence** (MCQs and pearls): a verbatim 20-300 character quote that is contained in **one** text unit (paragraph, list item, callout, table cell, table row joined with ` | `, directive line) of the item's `section`. Comparison is after NFKC normalisation, whitespace collapse, dash/quote folding and removal of markdown markers and citations.
-* **Numbers.** Every number (two or more characters, or containing a decimal point) in a card back, a pearl or an MCQ's correct option must also appear in the topic text (`E-NUM`). In explanations and distractors this is only a warning (`W-NUM`), because derived and foil numbers are legitimate.
+* **Numbers.** Every number (two or more characters, or containing a decimal point) in a card back, a pearl or an MCQ's correct option must also appear in the topic text (`E-NUM`). In explanations and distractors this is only a warning (`W-NUM`), because derived and foil numbers are legitimate. A calculation question whose correct option is computed (e.g. an expected PaCO2 from the Winter formula) declares `"calc": true` on the MCQ; the check then warns instead of rejecting, and the explanation must show the working.
 
 ## 5. Limits
 
@@ -194,6 +194,7 @@ Validation includes a trial render, so a bundle that validates always renders.
 | `python scripts/test_note_bundle.py` | plain-assert tests: one good fixture, one negative fixture per error code, store atomicity, doc drift |
 | `python scripts/migrate/roundtrip_corpus.py [--keep]` | html to topic.md to html for every interactive topic; DOM compare and idempotency (needs bs4) |
 | `node scripts/migrate/pixel_corpus.js migration_work/roundtrip` | 6 screenshots x 2 renders per topic, byte-compared (needs the `roundtrip_corpus.py --keep` artifacts) |
+| `python scripts/build_skill_validator.py [--check] [--zip]` | regenerate the chat skill's single-file `validate_bundle.py` and `dialect.md` from this package and this document; `--zip` writes `dist/hackccm-note-bundle.zip` for claude.ai |
 | `KV_LOCAL=1 python scripts/migrate/parity_check.py` | new item rules vs `flashcard_engine.problem` and `mcq_quality` on every existing item |
 
 ## 10. Measured results (Phase 1)
