@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-11 — Note-bundle migration, Phase 0: golden snapshot + item inventory (no behaviour change)
+- **Type:** infra
+- **Features:** none changed (read-only tooling around the theory read path, G-01 ingest, console theory)
+- **Summary:** Dev-only safety net before the HTML/bundle storage migration. `scripts/golden_snapshot.py` freezes every response the SPA reads (bootstrap, all 78 notes incl. HTML bodies, 719 MCQs, 4,893-pearl pack, related links, print route, 220 store-file hashes) and byte-compares two snapshots; `scripts/inventory_items.py` maps every card/MCQ/Theory pearl to its note. Both refuse to touch production KV (`KV_LOCAL=1` enforced and backend asserted local), call no LLM and write only to git-ignored `migration_work/`. Local tag `pre-note-bundles` marks the baseline commit (not pushed).
+- **Files:** `scripts/golden_snapshot.py`, `scripts/inventory_items.py`, `.gitignore` (`migration_work/`)
+- **Dependencies checked:** read-only consumers of `portal/loaders.py::load_theory_notes`, `/api/redefined/{bootstrap,note,mcqs,related,pearls/all}`, `/export/print`, `acumen_core/config.PEARLS_JSON`; no producer touched, no data file written.
+- **Verification:** two snapshots on the same data: 165 files, 0 differences; negative control (one appended byte) is detected. Inventory totals = 78 notes / 2,204 cards / 719 MCQs / 4,893 pearls; `git status` clean apart from the new scripts (`local_kv.json`, `migration_work/` ignored). Not testable here: Vercel runtime, Google OAuth, production KV.
+- **Docs updated:** `docs/CHANGELOG.md`, `AGENTS.md`, `FILE_INDEX.txt`, `HOW_TO_RUN.txt`
+- **Follow-ups:** the portal serves **78** notes, not 68: 65 html+md pairs, 2 html without sidecar (`TEG_vs_ROTEM`, `Transcranial_Doppler_ICU`), 3 md-only, and **8 extension-less legacy files** with truncated names (each has 3 seed MCQs, no cards or pearls). Tied items: 2,051 cards, 545 MCQs, 1,626 Theory pearls; dangling: 153 cards (122 + 31 manual), 174 MCQs (6 are folder-move drift: AMR, ABGA), 25 pearls. Phases 1+ must account for the 8 extension-less notes.
+
 ## 2026-12-08 — 60 interactive HTML theory topics added to DROP (watcher input)
 - **Type:** data
 - **Features:** G-01 (ingest watcher input only; no code change)

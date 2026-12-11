@@ -28,6 +28,8 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `generate_preview.py` | Preview generation helper |
 | `scrape_foundational_trials.py` | Web-scrapes trial data |
 | `scripts/unify_trials.py` | **In repo.** Deterministic converter (no LLM): ESBICM + condensed trial JSON + `trials_curation/*.json` → unified `hackccm.trial/v1` store in `output_files/trials/` (served by the portal Trials view) |
+| `scripts/golden_snapshot.py` | **Dev-only, read-only.** Freezes every read-path response the SPA depends on (bootstrap, all notes incl. html, MCQs, pearls pack, related, print route, store hashes) to git-ignored `migration_work/golden/<label>/` using `TestClient` + `KV_LOCAL=1`; `--compare A B` byte-diffs two snapshots. Safety net for the note-bundle migration |
+| `scripts/inventory_items.py` | **Dev-only, read-only.** Maps every card / MCQ / Theory pearl to the theory note it belongs to today (join keys `source_file`, `source.ref`, `file_name` = note `rel`) and lists dangling items → git-ignored `migration_work/inventory.json` |
 | `backfill_markdown.py` | Backfill markdown rendering for old summaries |
 
 ### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)

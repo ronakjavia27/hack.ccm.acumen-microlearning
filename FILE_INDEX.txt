@@ -304,6 +304,16 @@ scripts/unify_trials.py
     index row carries `status` (verified/reviewed/draft) derived from provenance.check.
   - Usage: python scripts/unify_trials.py [--dry-run] [--validate] [--digest esbicm|arms|conflicts]
 
+scripts/golden_snapshot.py, scripts/inventory_items.py
+  - Purpose: Dev-only safety net for the note-bundle migration (no LLM, no network, KV_LOCAL=1 enforced).
+    golden_snapshot.py freezes everything the portal serves (bootstrap, every note, MCQs, pearls pack,
+    related links, print route, store hashes) into migration_work/golden/<label>/ and byte-compares
+    two snapshots. inventory_items.py maps each card/MCQ/pearl to its theory note and lists the
+    dangling ones -> migration_work/inventory.json. migration_work/ is git-ignored.
+  - Usage: KV_LOCAL=1 python scripts/golden_snapshot.py --label before
+           python scripts/golden_snapshot.py --compare before after
+           KV_LOCAL=1 python scripts/inventory_items.py [--check]
+
 trials_curation/ (00_merge.json, 10_arms.json, 20_esbicm.json)
   - Purpose: Hand-reviewed curation for the trial converter: merges, exclusions
     (with reasons), duplicates, id/DOI fixes, field patches, PubMed-checked rewrites.

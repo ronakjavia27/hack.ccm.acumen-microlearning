@@ -329,6 +329,17 @@ TRIALS (unified store for the portal Trials view)
   output_files/trials/. A push to main redeploys production.
 
 ================================================================
+MIGRATION SAFETY NET (dev-only, read-only, no LLM; KV_LOCAL=1 is mandatory)
+================================================================
+  pip install -r requirements.txt httpx      # portal deps + TestClient transport
+  KV_LOCAL=1 python scripts/golden_snapshot.py --label before     # freeze what the portal serves
+  KV_LOCAL=1 python scripts/golden_snapshot.py --label before2    # run twice: must be identical
+  python scripts/golden_snapshot.py --compare before before2      # exit 0 = byte-identical
+  KV_LOCAL=1 python scripts/inventory_items.py --check            # note/card/MCQ/pearl map; exit 1 if totals drift
+  Output goes to migration_work/ (git-ignored). Bootstrap pearl_of_day depends on the UTC date and is
+  recorded separately, so compare snapshots taken on the same data.
+
+================================================================
 Each script has a CONFIGURATION section at the top (after imports)
 where you can change settings like:
   - Folder paths         (which directories to watch)
