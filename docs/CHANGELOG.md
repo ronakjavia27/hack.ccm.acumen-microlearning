@@ -18,6 +18,19 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-11 — Note-bundle migration, Phase 4 (pilot): owner decisions applied to the seeds, enrichment tooling, 7 notes enriched (dev output only)
+- **Type:** infra / migration tooling and data (writes only to git-ignored `migration_work/`; no portal, ingester or console change; no LLM pipeline run, the edits are made by Claude Code in this session)
+- **Features:** none changed. New dev tool `scripts/migrate/enrich.py` and `scripts/migrate/migration_decisions.json`; `build_seeds.py` and `seed_gate.py` extended
+- **Summary:** (1) Owner decisions on Phase 3 applied: the 352 dangling items (153 cards, 174 MCQs, 25 pearls) are dropped (`drop_dangling`; deletion from the legacy stores is deferred to cutover); the old note of 6 same-topic pairs is retired: it gets no bundle, its id/rel become `meta.legacy.aliases` of the survivor, and its cards/MCQs/pearls are appended to the survivor as `seed: "carryover"` candidates. The seed set is therefore 72 bundles (the Phase 3 entry's 78 is superseded). (2) `enrich.py` bookkeeping around enrichment: `prepare` (copy seed, auto-pick evidence with an IDF ranker, write `work.md`), `apply` (a patch of `set`/`drop`/`new`, drop reasons limited to duplicate, unsupported-by-note, factual-error, thin), `check` (topic.md frozen, migrate-mode validation with item-quality findings as failures, no seed id lost or invented, every evidence verbatim in its section, concept share), `approve`, `status`, `table`. (3) Pilot: biomarkers-of-sepsis and teg-vs-rotem (dry run), acls-2025-changes, septic-cardiomyopathy-in-sepsis, hyperosmolar-therapy-tbi, aki-care-bundle-icu, pelvic-trauma-er-icu, all `ok`.
+- **Rules kept:** `topic.md` frozen; every seed `id` and `key` kept; new items `id: null`; every MCQ and pearl has `section` and verbatim `evidence`; numbers must appear in the topic (`calc: true` only for computed answers); legacy items carrying numbers or claims the frozen note deliberately removed (for example the pelvic note's unsourced WSES figures) are dropped as `unsupported-by-note`, not kept.
+- **Deliberate relaxations (owner to confirm):** the concept-share rule (at least 25%) is measured over non-authored deck cards only, because authored `**Q:**/**A:**` pairs are kept as written; page-card text is never edited (it is part of the rendered DOM), so thin page cards are set `deck: false` and replaced by new deck cards.
+- **Files:** `scripts/migrate/{enrich.py,migration_decisions.json,build_seeds.py,seed_gate.py}`
+- **Dependencies checked:** `enrich.py` imports `acumen_core.note_bundle` read-only and nothing imports it; `build_seeds.py`/`seed_gate.py` consumers are only the dev gates. Production code untouched.
+- **Verification:** see the completion report in the session: test suite, `--verify` (Gate G3 on 72 bundles) and `enrich.py check` per note.
+- **Docs updated:** `docs/CHANGELOG.md`, `docs/DEPENDENCY_MAP.md`, `docs/NOTE_BUNDLE_SPEC.md`, `PROJECT_STATUS.md`, `AGENTS.md`, `FILE_INDEX.txt`, `HOW_TO_RUN.txt`
+- **Follow-ups:** owner approval of the pilot before the remaining notes; Phase 5 must map progress/bookmarks of retired note ids to the survivor via `meta.legacy.aliases`; Gate G2 still pending.
+- **Rollback:** delete `migration_work/enriched` and revert the two scripts (nothing else touched).
+
 ## 2026-12-11 — Note-bundle migration, Phase 3: deterministic seed bundles for all 78 notes (dev output only, not the real store)
 - **Type:** infra / migration tooling (writes only to git-ignored `migration_work/`; no portal, ingester or console change)
 - **Features:** none changed. New dev tools `scripts/migrate/{build_seeds,md_to_hcm,seed_gate}.py`

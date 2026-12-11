@@ -324,7 +324,7 @@ scripts/build_skill_validator.py
   - Purpose: regenerate the skill's validate_bundle.py + dialect.md; guarded by tests (stale = test failure).
   - Usage: python scripts/build_skill_validator.py [--check] [--zip]     (zip -> dist/hackccm-note-bundle.zip, git-ignored)
 
-scripts/migrate/ (html_to_hcm.py, md_to_hcm.py, build_seeds.py, seed_gate.py, dom_compare.py, roundtrip_corpus.py, pixel_corpus.js, parity_check.py)
+scripts/migrate/ (html_to_hcm.py, md_to_hcm.py, build_seeds.py, seed_gate.py, enrich.py, migration_decisions.json, dom_compare.py, roundtrip_corpus.py, pixel_corpus.js, parity_check.py)
   - Purpose: Dev-only migration tooling (needs beautifulsoup4; pixel_corpus.js needs Node Playwright).
     Round-trip proof html -> topic.md -> html for every interactive topic (DOM + pixel), validator parity
     with flashcard_engine / mcq_quality. Writes only to git-ignored migration_work/.
@@ -332,6 +332,7 @@ scripts/migrate/ (html_to_hcm.py, md_to_hcm.py, build_seeds.py, seed_gate.py, do
            node scripts/migrate/pixel_corpus.js migration_work/roundtrip
            KV_LOCAL=1 python scripts/migrate/parity_check.py
            KV_LOCAL=1 python scripts/migrate/build_seeds.py [--verify|--report]   # Phase 3 seeds -> migration_work/seeds (git-ignored); --verify = Gate G3
+           KV_LOCAL=1 python scripts/migrate/enrich.py prepare|apply|check|approve|status|table   # Phase 4 enrichment bookkeeping (no LLM) -> migration_work/enriched (git-ignored)
 
 scripts/golden_snapshot.py, scripts/inventory_items.py
   - Purpose: Dev-only safety net for the note-bundle migration (no LLM, no network, KV_LOCAL=1 enforced).

@@ -348,6 +348,10 @@ NOTE-BUNDLE LIBRARY (Phase 1; not wired into the portal or ingester yet; dev che
   KV_LOCAL=1 python scripts/migrate/build_seeds.py --verify   # Gate G3 (ids, validator, DOM, words/heads, taxonomy); then
   node scripts/migrate/pixel_corpus.js migration_work/seeds_pixel   # 402 pairs byte-identical
   KV_LOCAL=1 python scripts/migrate/build_seeds.py --report   # relink candidates + duplicate pairs (nothing is attached automatically)
+  Phase 4 (enrichment of seed bundles; Claude Code makes the edits, the script only prepares/applies/checks, no LLM call):
+  KV_LOCAL=1 python scripts/migrate/enrich.py prepare SLUG   # copy seed -> migration_work/enriched/SLUG, auto-pick evidence, write work.md
+  KV_LOCAL=1 python scripts/migrate/enrich.py apply SLUG patch.json   # {set:{key:{fields}}, drop:{key:reason}, new:{cards,mcqs,pearls}}; runs check after
+  KV_LOCAL=1 python scripts/migrate/enrich.py check SLUG | approve SLUG | status | table
   Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: NOTE_BUNDLES_DIR (default <repo>/note_bundles).
 
 NOTE-BUNDLE CHAT SKILL (Phase 2)

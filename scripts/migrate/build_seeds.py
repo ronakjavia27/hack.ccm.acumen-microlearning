@@ -42,6 +42,15 @@ TOK = re.compile(r"[a-z0-9]+")
 STOP = set("the a an of and or to in on for with is are be by as at from that this it its into than then when what which how why does do not no can should".split())
 
 
+DECISIONS = os.path.join(HERE, "migration_decisions.json")
+
+
+def decisions():
+    """owner decisions (Phase 3 sign-off): {retire: {old rel: surviving rel}, drop_dangling: bool}"""
+    d = json.load(open(DECISIONS, encoding="utf-8"))
+    return {"retire": d.get("retire", {}), "drop_dangling": bool(d.get("drop_dangling"))}
+
+
 def _need_local():
     if os.environ.get("KV_LOCAL") != "1":
         sys.exit("refusing to run without KV_LOCAL=1 (this tool must never touch production KV)")
@@ -120,7 +129,7 @@ def infer_tier(card, validate):
     return validate.infer_tier({"back": b})
 
 
-def build_items(slug, uid, note, inv_note, stores, page_cards, topic, parse, validate):
+def build_items(slug, uid, note, inv_note, stores, page_cards, topic, parse, validate, carry=()):
     sec = Sectioner(topic, parse)
     used = {"c": set(), "q": set(), "p": set()}
     deck = []
@@ -149,15 +158,29 @@ def build_items(slug, uid, note, inv_note, stores, page_cards, topic, parse, val
                             "tier": "authored", "section": sec.guess(pc["front"] + " " + pc["back"])[0], "page": True, "deck": False,
                             "seed": True})
     cards = ordered + [d for d in deck if id(d) not in taken]
+    carried = []
+    for from_rel, cinv in carry:                                  # items of a retired duplicate note: candidates, not yet kept
+        for ref in cinv["cards"]:
+            c = stores["cards"][ref["id"]]
+            d = {"key": item_key("c-", c["front"], used["c"]), "id": c["id"], "front": c["front"], "back": c["back"],
+                 "tier": infer_tier(c, validate), "section": sec.guess(c["front"] + " " + c["back"])[0], "deck": True,
+                 "seed": "carryover",
+                 "legacy": {"deck": ref["deck"], "source": c.get("source"), "status": c.get("status"), "slug": c.get("slug"), "from": from_rel}}
+            if c.get("tags"):
+                d["tags"] = c["tags"]
+            cards.append(d)
+        carried.append((from_rel, cinv))
     mcqs = []
-    for ref in inv_note["mcqs"]:
+    for ref, frm in [(r, None) for r in inv_note["mcqs"]] + [(r, fr) for fr, ci in carried for r in ci["mcqs"]]:
         q = stores["mcqs"][ref["id"]]
         st = q.get("status")
         sid, weak = sec.guess(q["stem"] + " " + q.get("explanation", ""), force=True)
         d = {"key": item_key("q-", q["stem"], used["q"]), "id": q["id"], "stem": q["stem"], "options": q["options"],
              "answer": q["answer"], "explanation": q.get("explanation", ""), "difficulty": q.get("difficulty") or "medium",
-             "section": sid, "seed": "weak-section" if weak else True,
+             "section": sid, "seed": "carryover" if frm else ("weak-section" if weak else True),
              "legacy": {"status": st, "source": q.get("source"), "origin": q.get("origin"), "created_at": q.get("created_at")}}
+        if frm:
+            d["legacy"]["from"] = frm
         if st in ("draft", "published", "rejected"):
             d["status"] = st
         if q.get("pearl"):
@@ -166,11 +189,14 @@ def build_items(slug, uid, note, inv_note, stores, page_cards, topic, parse, val
             d["tags"] = q["tags"]
         mcqs.append(d)
     pearls = []
-    for ref in inv_note["pearls"]:
+    for ref, frm in [(r, None) for r in inv_note["pearls"]] + [(r, fr) for fr, ci in carried for r in ci["pearls"]]:
         p = stores["pearls"][ref["id"]]
         sid, weak = sec.guess(p["pearl"], force=True)
-        pearls.append({"key": item_key("p-", p["pearl"], used["p"]), "id": str(p["id"]), "text": p["pearl"],
-                       "topic": p.get("topic") or "", "section": sid, "seed": "weak-section" if weak else True})
+        d = {"key": item_key("p-", p["pearl"], used["p"]), "id": str(p["id"]), "text": p["pearl"],
+             "topic": p.get("topic") or "", "section": sid, "seed": "carryover" if frm else ("weak-section" if weak else True)}
+        if frm:
+            d["legacy"] = {"from": frm}
+        pearls.append(d)
     return {"_bundle": slug, "uid": uid, "rev": 0, "dialect": 1, "cards": cards, "mcqs": mcqs, "pearls": pearls}
 
 
@@ -201,12 +227,20 @@ def build(out, only=""):
     stores = load_stores()
     st = Store(out)
     existing = {m.get("legacy", {}).get("rel"): m["uid"] for m in st.scan()}
+    dec = decisions()
+    retired = dec["retire"]
+    by_survivor = collections.defaultdict(list)
+    for old_rel, new_rel in retired.items():
+        by_survivor[new_rel].append(old_rel)
+    note_by_rel = {n["rel"].replace("\\", "/"): n for n in notes}
     taken, rows, problems = set(), [], []
     summary = collections.Counter()
     for note in sorted(notes, key=lambda n: n["rel"]):
         rel = note["rel"].replace("\\", "/")
         slug = note_slug(note, taken)
         if only and only.lower() not in rel.lower():
+            continue
+        if rel in retired:                                  # owner decision: retired duplicate, carried into its survivor
             continue
         uid = existing.get(rel) or st.new_uid()
         inv_note = inv[rel]
@@ -220,13 +254,15 @@ def build(out, only=""):
             page_cards = []
             shape = "md" if os.path.splitext(note["id"])[1] else "md-extensionless"
         topic = parse.parse_topic(topic_md)
-        items = build_items(slug, uid, note, inv_note, stores, page_cards, topic, parse, validate)
+        carry = [(r, inv[r]) for r in by_survivor.get(rel, [])]
+        items = build_items(slug, uid, note, inv_note, stores, page_cards, topic, parse, validate, carry)
         items_text = json.dumps(items, ensure_ascii=False, indent=1) + "\n"
         rep = validate.validate_bundle(topic_md, items_text, mode="migrate")
         errs = [e for e in rep.errors]
         meta = {"uid": uid, "slug": slug, "rev": 0, "title": note["title"], "system": note["system"], "subtopic": note["subtopic"],
                 "date_added": note["date_added"], "seed": True, "shape": shape,
-                "legacy": {"id": note["id"], "rel": rel, "html_rel": note.get("html_rel") or "", "fmt": note["fmt"]}}
+                "legacy": {"id": note["id"], "rel": rel, "html_rel": note.get("html_rel") or "", "fmt": note["fmt"],
+                           "aliases": [{"id": note_by_rel[r]["id"], "rel": r} for r in by_survivor.get(rel, [])]}}
         tpl = re.search(r'(?m)^template: "(v\d|CUSTOM-CSS)"', topic_md)
         meta["template"] = tpl.group(1) if tpl else "v2"
         if errs:
@@ -240,6 +276,7 @@ def build(out, only=""):
                      "fallbacks": len(stats.get("fallbacks", [])) if isinstance(stats.get("fallbacks"), list) else 0})
     os.makedirs(os.path.join(WORK, "seeds_report"), exist_ok=True)
     json.dump(rows, open(os.path.join(WORK, "seeds_report", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("retired (no bundle, aliased to survivor): %d" % len(retired))
     print("built %d bundle(s) into %s: %s" % (len(rows) - len(problems), os.path.relpath(out, ROOT), dict(summary)))
     for rel, e in problems:
         print("  NOT WRITTEN", rel, e)

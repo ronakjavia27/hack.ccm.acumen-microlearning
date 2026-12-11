@@ -43,9 +43,19 @@ def verify(out):
     os.makedirs(pix, exist_ok=True)
     fails, rows = [], []
     seen = {"cards": collections.Counter(), "mcqs": collections.Counter(), "pearls": collections.Counter()}
+    import build_seeds
+    dec = build_seeds.decisions()
+    retired = dec["retire"]
+    carried_to = collections.defaultdict(list)
+    for old_rel, new_rel in retired.items():
+        carried_to[new_rel].append(old_rel)
     by_rel = {m["legacy"]["rel"]: m for m in metas}
-    if set(by_rel) != set(inv):
-        fails.append("bundle set != portal note set: missing %s extra %s" % (sorted(set(inv) - set(by_rel))[:3], sorted(set(by_rel) - set(inv))[:3]))
+    for old_rel, new_rel in retired.items():
+        al = [a["rel"] for a in by_rel.get(new_rel, {}).get("legacy", {}).get("aliases", [])]
+        if old_rel not in al:
+            fails.append("%s: retired note is not an alias of %s" % (old_rel, new_rel))
+    if set(by_rel) != set(inv) - set(retired):
+        fails.append("bundle set != portal notes minus retired: missing %s extra %s" % (sorted(set(inv) - set(retired) - set(by_rel))[:3], sorted(set(by_rel) - set(inv))[:3]))
     for rel, m in sorted(by_rel.items()):
         b = st.load(m["uid"])
         topic = parse.parse_topic(b["topic"])
@@ -59,7 +69,7 @@ def verify(out):
         # ---- 2. ids
         for kind, invk in (("cards", "cards"), ("mcqs", "mcqs"), ("pearls", "pearls")):
             have = [x["id"] for x in b["items"][kind] if x.get("id")]
-            want = [x["id"] for x in inv[rel][invk]]
+            want = [x["id"] for x in inv[rel][invk]] + [x["id"] for r in carried_to.get(rel, []) for x in inv[r][invk]]
             for i in have:
                 seen[kind][i] += 1
             if sorted(have) != sorted(want):
@@ -106,7 +116,7 @@ def verify(out):
         d = [i for i, c in seen[kind].items() if c > 1]
         if d:
             fails.append("%s ids used by more than one bundle: %s" % (kind, d[:3]))
-    tied = {k: sum(len(v[k]) for v in inv.values()) for k in ("cards", "mcqs", "pearls")}
+    tied = {k: sum(len(v[k]) for v in inv.values()) for k in ("cards", "mcqs", "pearls")}      # incl. retired notes: they are carried over
     got = {k: sum(seen[k].values()) for k in seen}
     if got != tied:
         fails.append("total tied ids %s != inventory %s" % (got, tied))
@@ -186,7 +196,13 @@ def report(out):
                               "same_taxonomy": same, "candidate": m["legacy"]["rel"] if (m and tier != "none") else None,
                               "text": text[:140]})
     json.dump(res, open(os.path.join(WORK, "seeds_report", "relink.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("relink matcher (NOTHING attached or dropped; for your sign-off):")
+    drop = {k: [d["id"] for d in inv_all["dangling"][k]] for k in ("cards", "mcqs", "pearls")}
+    if build_seeds.decisions()["drop_dangling"]:
+        json.dump({"_about": "owner decision (Phase 3 sign-off): these belong to no current note and are NOT migrated. They stay in the legacy stores "
+                             "until the cutover, where deleting them needs a go-ahead of its own.", **drop},
+                  open(os.path.join(WORK, "seeds_report", "drop_dangling.json"), "w", encoding="utf-8"), indent=1)
+        print("dropped by owner decision (not migrated, deleted from legacy stores only at cutover): %s" % {k: len(v) for k, v in drop.items()})
+    print("relink matcher (informational; nothing is attached):")
     for kind in res:
         print("  %-6s dangling %3d: high %3d, medium %3d, none %3d" % (kind, len(res[kind]), tiers[(kind, "high")], tiers[(kind, "medium")], tiers[(kind, "none")]))
     # ---- duplicate pairs and md-only notes (Q4 / Q7)

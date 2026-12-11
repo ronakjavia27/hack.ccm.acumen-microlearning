@@ -1,0 +1,12 @@
+{
+ "_about": "Owner decisions for the note-bundle migration (Phase 3 sign-off). `retire`: legacy note rel -> surviving note rel; the retired note gets no bundle, its id/rel become aliases of the survivor, and its items are carried over as candidates ('seed': 'carryover') that Phase 4 keeps only if needed (otherwise dropped as duplicate). `drop_dangling`: cards/MCQs/pearls that belong to no current note are not migrated (deleted from the legacy stores only at cutover).",
+ "retire": {
+  "General/Acid-Base and Oxygenation/ABGA in ICU_ Diagnostic Utilities, Normal Values &.md": "General/Acid-Base Interpretation/ABGA_in_ICU.md",
+  "Hematology/Viscoelastic Testing/Contrast and compare TEG and ROTEM and it's modes": "Hematology/Viscoelastic Testing/TEG_vs_ROTEM.html",
+  "Infectious Diseases/Antimicrobial Resistance Management/AMR-Gram-Negative-ICU-Management.md": "Infectious Diseases/Resistant Gram-Negative Infections/AMR_Gram_Negative_ICU_Management.md",
+  "Nephrology/AKI Care Bundle/AKI Care Bundle — Structured Elaboration for ICU P.md": "Nephrology/Acute Kidney Injury/AKI_Care_Bundle_ICU.md",
+  "Neurology/ICP Management/Hyperosmolar Therapy in TBI_ Mannitol vs Hypertoni": "Neurology/ICP Management/Hyperosmolar_Therapy_TBI.md",
+  "Neurology/Transcranial Doppler/Transcranial Doppler (TCD) in the ICU – Exam‑Style": "Neurology/Transcranial Doppler/Transcranial_Doppler_ICU.html"
+ },
+ "drop_dangling": true
+}
