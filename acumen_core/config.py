@@ -127,6 +127,9 @@ FLASHCARDS_INPUT_DIR = os.path.join(PROJECT_DIR, "flashcards_input")  # ONLY inp
 FLASHCARDS_LEDGER_FILE = os.path.join(PROJECT_DIR, "flashcards_ledger.json")
 FLASHCARDS_INDEX_FILE = os.path.join(OUTPUT_DIR, "flashcards_index.json")   # derived master index
 THEORY_MDS_DIR = os.path.join(OUTPUT_DIR, "Theory MDs")                     # theory notes rendered by portal
+# Note bundles (acumen_core/note_bundle): one folder per note = topic.md + items.json + meta.json + history.jsonl.
+# Top level on purpose: output_files/ is walked for *.json by eight scanners (see docs/DEPENDENCY_MAP.md).
+NOTE_BUNDLES_DIR = os.getenv("NOTE_BUNDLES_DIR") or os.path.join(PROJECT_DIR, "note_bundles")
 THEORY_BOOKS_DIR = os.path.join(THEORY_MDS_DIR, "BOOKS")                     # chaptered "book" notes live here (excluded from classification)
 THEORY_BOOKS_FOLDER = "BOOKS"                                                # reserved subfolder name for chaptered books
 THEORY_PROCESSED_DIR = os.getenv("THEORY_PROCESSED_DIR", "C:/RONAK/AI Projects/ACUMEN/THEORY/processed")  # theory notes for flashcards.py theory

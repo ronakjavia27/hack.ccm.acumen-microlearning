@@ -304,6 +304,24 @@ scripts/unify_trials.py
     index row carries `status` (verified/reviewed/draft) derived from provenance.check.
   - Usage: python scripts/unify_trials.py [--dry-run] [--validate] [--digest esbicm|arms|conflicts]
 
+acumen_core/note_bundle/ (spec.py, parse.py, render.py, plain.py, validate.py, store.py, template/)
+  - Purpose: Note-bundle library (Phase 1; NOT wired into the portal, ingester or console yet). One note =
+    topic.md (HCM-Markdown) + items.json (cards, MCQs, pearls). Stdlib only. Contract: docs/NOTE_BUNDLE_SPEC.md.
+    validate_bundle() includes a trial render, so "validates" implies "renders and is safe to serve".
+  - Usage: python scripts/test_note_bundle.py
+
+scripts/test_note_bundle.py
+  - Purpose: Plain-assert tests (no pytest): good fixture, one negative fixture per error code, store
+    atomicity (simulated crash keeps the previous version), spec-doc drift check.
+
+scripts/migrate/ (html_to_hcm.py, dom_compare.py, roundtrip_corpus.py, pixel_corpus.js, parity_check.py)
+  - Purpose: Dev-only migration tooling (needs beautifulsoup4; pixel_corpus.js needs Node Playwright).
+    Round-trip proof html -> topic.md -> html for every interactive topic (DOM + pixel), validator parity
+    with flashcard_engine / mcq_quality. Writes only to git-ignored migration_work/.
+  - Usage: python scripts/migrate/roundtrip_corpus.py --keep
+           node scripts/migrate/pixel_corpus.js migration_work/roundtrip
+           KV_LOCAL=1 python scripts/migrate/parity_check.py
+
 scripts/golden_snapshot.py, scripts/inventory_items.py
   - Purpose: Dev-only safety net for the note-bundle migration (no LLM, no network, KV_LOCAL=1 enforced).
     golden_snapshot.py freezes everything the portal serves (bootstrap, every note, MCQs, pearls pack,

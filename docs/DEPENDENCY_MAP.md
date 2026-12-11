@@ -61,6 +61,8 @@ flowchart TD
 - `ingest_watcher.py` calls the other pipelines as **subprocesses**, so their CLI flags (`--file`, `--root`, `--source`, `--llm`, `--force`) are a hidden API. Changing a flag breaks ingest without any import error.
 - `dashboard/modules/theory.py` also spawns `flashcard_engine.py` (since 2026-12-08; was `flashcards.py theory`) and `mcq_generator.py` as subprocesses (same hidden API).
 
+**`acumen_core/note_bundle/` (added 2026-12-11, Phase 1 of the note-bundle migration):** stdlib-only package (`spec`, `parse`, `render`, `plain`, `validate`, `store`, `template/`). **No importer yet**: the portal, `ingest_watcher.py` and the console do not call it; the only edit outside the package is the `config.NOTE_BUNDLES_DIR` constant. Dev-only converters and checks in `scripts/migrate/` (need bs4/Playwright) import it, never the reverse. Contract: `docs/NOTE_BUNDLE_SPEC.md`. Its card rules deliberately mirror `flashcard_engine.front_problem/back_problem` and its MCQ rule mirrors `acumen_core.mcq_quality`; `scripts/migrate/parity_check.py` proves they agree (2,204/2,204 cards, 719/719 MCQs), so changing one of those rule sets means re-running the parity check.
+
 ## 2. Data-contract dependencies (the real coupling)
 
 Each row is a shared data shape. Change the producer and every consumer must be re-checked.
@@ -132,6 +134,8 @@ Find the file you are changing → read which features/files you must re-check.
 | `redefined.js` progress fields (`e,i,d,r,l,n,c,a,t,p,r`) | `redefined_ui._clean_progress`, `PROGRESS_LIMITS`, `redefined_admin_user`, `admin/user/progress`, digest, pending |
 | `redefined.js` `bump`/`hist` event shape or `_history_merge` rules | `daySheet`, `HKIND`, admin Users view, `/api/redefined/history`, `redefined_progress_patch` caps |
 | `acumen_core/html_to_md.py` output shape or `html_topic_check` rules | `ingest_watcher` place step, sidecar consumers (classify, flashcards, pearls, MCQs, linking, print, search), skill `hackccm-html-topic/contract.md`, `scripts/validate_topic_html.py`; `bs4` is pipeline-only (`requirements-pipeline.txt`), not in the portal `requirements.txt` |
+| `acumen_core/note_bundle/*` (spec, render, template/) | `scripts/test_note_bundle.py`, `scripts/migrate/roundtrip_corpus.py` + `pixel_corpus.js` (DOM/pixel gate), `docs/NOTE_BUNDLE_SPEC.md` (a test checks every error code is documented); once wired (later phases): portal loaders, ingester, console |
+| `flashcard_engine.py` card rules or `acumen_core/mcq_quality.py` | `acumen_core/note_bundle/validate.py` (mirrored rules), `scripts/migrate/parity_check.py` |
 | `hcBridge` / frame message protocol in `redefined.js` | `mountHtmlTopic`, `buildFrameToc`, `openTableView`, theme sync, `contract.md` ("What the portal does to the page"), the IV Fluids topic |
 | `acumen_core/flashcards.py` store layout | `load_flashcard_decks`, `dashboard/modules/flashcards.py`, `linking.deck_entities`, `classify_theory`, `flashcards.py`, `flashcards_index.json` |
 | `acumen_core/config.py` path constants | every pipeline, `portal/settings`, console, `.vercelignore` allow-list, `WEB_APP_FILES` (syncer) |

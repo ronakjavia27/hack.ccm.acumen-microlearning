@@ -339,6 +339,13 @@ MIGRATION SAFETY NET (dev-only, read-only, no LLM; KV_LOCAL=1 is mandatory)
   Output goes to migration_work/ (git-ignored). Bootstrap pearl_of_day depends on the UTC date and is
   recorded separately, so compare snapshots taken on the same data.
 
+NOTE-BUNDLE LIBRARY (Phase 1; not wired into the portal or ingester yet; dev checks only)
+  python scripts/test_note_bundle.py                       # 83 tests, stdlib only (also runs in an empty venv)
+  python scripts/migrate/roundtrip_corpus.py --keep        # html -> topic.md -> html for all topics (needs bs4)
+  node scripts/migrate/pixel_corpus.js migration_work/roundtrip   # 402 screenshot pairs must be byte-identical
+  KV_LOCAL=1 python scripts/migrate/parity_check.py        # new item rules vs the existing validators
+  Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: NOTE_BUNDLES_DIR (default <repo>/note_bundles).
+
 ================================================================
 Each script has a CONFIGURATION section at the top (after imports)
 where you can change settings like:

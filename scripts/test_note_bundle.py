@@ -1,0 +1,809 @@
+#!/usr/bin/env python3
+"""Plain-assert tests for acumen_core/note_bundle (no pytest needed, stdlib only).
+
+    python scripts/test_note_bundle.py            # run everything, exit 1 on the first failure summary
+    python scripts/test_note_bundle.py -k stale   # run tests whose name contains 'stale'
+
+Structure: one GOOD fixture (built in code from a fact table so the evidence quotes are verbatim) and one
+NEGATIVE test per error code: mutate the good fixture so exactly that rule breaks, then require that the
+validator rejects it with that code (and, for the all-or-nothing store tests, that nothing was written).
+"""
+import copy
+import json
+import os
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from acumen_core.note_bundle import parse, plain, render, spec, validate  # noqa: E402
+
+# ----------------------------------------------------------------------------- fixture
+
+FACTS = [  # (key, section, sentence, question, answer-text, number-bearing option, pearl)
+    ("ph", "values", "Normal arterial pH lies between 7.35 and 7.45 in healthy adults.",
+     "What is the normal arterial pH range in healthy adults?", "Between 7.35 and 7.45, as measured on an arterial sample."),
+    ("co2", "values", "Normal arterial carbon dioxide tension is 35 to 45 mmHg at sea level.",
+     "What is the normal arterial carbon dioxide tension at sea level?", "Roughly 35 to 45 mmHg when measured on an arterial sample at sea level."),
+    ("hco3", "values", "Normal serum bicarbonate is 22 to 26 mEq/L in a stable adult.",
+     "What is the normal serum bicarbonate concentration in a stable adult?", "About 22 to 26 mEq/L, reflecting the metabolic component of acid-base balance."),
+    ("pao2", "values", "Normal arterial oxygen tension on room air is 75 to 100 mmHg.",
+     "What is the normal arterial oxygen tension on room air?", "Between 75 and 100 mmHg while breathing room air at rest."),
+    ("lact", "values", "Normal lactate is below 2 mmol/L in the absence of hypoperfusion.",
+     "Which lactate level is considered normal without hypoperfusion?", "Below 2 mmol/L, a marker that rises with hypoperfusion or impaired clearance."),
+    ("gap", "values", "The anion gap is normally 8 to 12 mEq/L at an albumin of 4 g/dL.",
+     "What is the normal anion gap at an albumin of 4 g/dL?", "Roughly 8 to 12 mEq/L, and it must be corrected when albumin is low."),
+    ("be", "values", "Base excess normally ranges from minus 2 to plus 2 mEq/L.",
+     "What is the normal range of base excess in adults?", "From minus 2 to plus 2 mEq/L, reflecting the metabolic deviation from normal."),
+    ("sat", "values", "Normal oxygen saturation is 95 to 100 percent on room air.",
+     "What oxygen saturation is normal on room air?", "Between 95 and 100 percent when the patient breathes room air."),
+    ("step1", "steps", "Step one is to read the pH first and decide between acidemia and alkalemia.",
+     "Which value should be read first when interpreting a blood gas?", "The pH, because it tells you whether the patient is acidemic or alkalemic."),
+    ("step2", "steps", "Step two is to find the primary process by comparing the direction of PaCO2 and bicarbonate with the pH.",
+     "How is the primary acid-base process identified?", "By comparing the direction of PaCO2 and bicarbonate with the pH to see which one explains it."),
+    ("step3", "steps", "Step three is to test compensation using the expected formula for that disorder.",
+     "What is done after the primary process is identified?", "Test compensation with the expected formula for that specific disorder."),
+    ("winter", "steps", "Winter formula predicts expected PaCO2 as 1.5 times bicarbonate plus 8, give or take 2.",
+     "Which formula predicts the expected PaCO2 in metabolic acidosis?", "Winter formula: expected PaCO2 equals 1.5 times bicarbonate plus 8, give or take 2."),
+    ("mixed", "mixed", "A value outside the expected compensation range means a second acid-base disorder is present.",
+     "What does a value outside the expected compensation indicate?", "A second, coexisting acid-base disorder rather than a simple compensated one."),
+    ("delta", "mixed", "A delta ratio between 1 and 2 suggests a pure high anion gap metabolic acidosis.",
+     "What does a delta ratio between 1 and 2 suggest?", "A pure high anion gap metabolic acidosis without another metabolic process."),
+    ("alb", "mixed", "Each 1 g/dL fall in albumin lowers the anion gap by about 2.5 mEq/L, so correct it.",
+     "Why is the anion gap corrected for albumin?", "Each 1 g/dL fall in albumin lowers the gap by about 2.5 mEq/L and hides acidosis."),
+    ("bicarb", "mixed", "Bicarbonate therapy is considered only in severe acidemia with a pH below 7.1.",
+     "When is bicarbonate therapy usually considered?", "Only in severe acidemia, typically when the pH falls below 7.1."),
+]
+SECTIONS = {"values": "Normal values", "steps": "Stepwise interpretation", "mixed": "Mixed disorders"}
+
+
+def good_files(slug="acid-base-test", uid=None, rev=0, system="Pulmonology", subtopic=None):
+    voc = json.load(open(os.path.join(ROOT, "acumen_core", "subtopics.json"), encoding="utf-8"))
+    subtopic = subtopic or voc[system][0]
+    body = []
+    for sid, title in SECTIONS.items():
+        body.append("## %s {#%s}\n" % (title, sid))
+        for k, s, sentence, *_ in FACTS:
+            if s == sid:
+                body.append(sentence + "[^1]\n")
+        if sid == "steps":
+            body.append("> [!pearl] Read the pH first, then the primary process, then compensation.\n")
+        if sid == "values":
+            body.append("| Parameter | Normal |\n| --- | --- |\n| ! pH | 7.35 to 7.45 |\n| PaCO2 | 35 to 45 mmHg |\n")
+    body.append("## References {#refs}\n\n::: refs\n1. Example reference for the test fixture.\n:::\n")
+    body.append("## Flashcards {#recall}\n\n::: flashcards from=items\n:::\n")
+    topic = "\n".join([
+        parse.make_header(slug, uid, rev), "---",
+        'title: "Acid base test note"', 'h1: "Acid-base test note"', 'subtitle: "A synthetic fixture used by the tests"',
+        'system: %s' % json.dumps(system), 'subtopic: %s' % json.dumps(subtopic),
+        'chips: ["Fixture", "Acid-base"]', 'footer: "Test fixture, not clinical advice."', "---", ""] + body)
+    cards, mcqs, pearls = [], [], []
+    for n, (key, sec, sentence, q, a) in enumerate(FACTS):
+        cards.append({"key": "c-" + key, "id": None, "front": q, "back": a, "tier": "recall", "section": sec, "page": n < 4})
+    for n, (key, sec, sentence, q, a) in enumerate(FACTS[:8]):
+        right = a[:60]
+        opts = [right] + ["A different statement number %d about unrelated physiology" % (i + 1) for i in range(3)]
+        opts = [o.ljust(len(right))[:len(right)] if len(o) < len(right) else o[:len(right)] for o in opts]
+        order = [(n + i) % 4 for i in range(4)]
+        shuffled = [opts[i] for i in order]
+        mcqs.append({"key": "q-" + key, "id": None, "stem": q.replace("?", " in this note?"),
+                     "options": [{"key": "ABCD"[i], "text": t} for i, t in enumerate(shuffled)], "answer": "ABCD"[order.index(0)],
+                     "explanation": sentence + " This is the stated normal reference range.", "section": sec, "difficulty": "easy",
+                     "evidence": sentence[:80]})
+    for key, sec, sentence, *_ in FACTS[:10]:
+        pearls.append({"key": "p-" + key, "id": None, "text": sentence, "section": sec, "evidence": sentence[:80]})
+    # concept-tier share >= 25%
+    for c in cards[:6]:
+        c["tier"] = "concept"
+        c["back"] = (c["back"] + " ") * 6
+        c["back"] = c["back"][:260]
+    items = {"_bundle": slug, "uid": uid, "rev": rev, "dialect": 1, "cards": cards, "mcqs": mcqs, "pearls": pearls}
+    return topic, json.dumps(items, ensure_ascii=False, indent=1)
+
+
+# ----------------------------------------------------------------------------- tiny harness
+
+TESTS = []
+
+
+def test(fn):
+    TESTS.append(fn)
+    return fn
+
+
+def codes(rep):
+    return {i.code for i in rep.errors}
+
+
+def mutate_items(fn):
+    topic, items = good_files()
+    d = json.loads(items)
+    fn(d)
+    return topic, json.dumps(d, ensure_ascii=False)
+
+
+def expect(code, topic, items, mode="chat", store=None, **kw):
+    rep = validate.validate_bundle(topic, items, mode=mode, store=store, **kw)
+    assert code in codes(rep), "expected %s, got errors %s\n%s" % (code, sorted(codes(rep)), rep.render()[:1500])
+    return rep
+
+
+@test
+def good_fixture_is_clean():
+    topic, items = good_files()
+    rep = validate.validate_bundle(topic, items)
+    assert rep.ok, rep.render()
+    assert not rep.errors
+
+
+@test
+def good_fixture_renders_and_plain():
+    topic, items = good_files()
+    rep = validate.validate_bundle(topic, items)
+    html = render.render_page(rep.topic, rep.items)
+    assert html.count('<details class="fc">') == 4 and "<section id=\"values\">" in html
+    pm = plain.to_plain(rep.topic, rep.items)
+    assert pm.startswith("# Acid-base test note") and "**Q:**" in pm
+
+
+@test
+def render_is_deterministic():
+    topic, items = good_files()
+    rep = validate.validate_bundle(topic, items)
+    assert render.render_page(rep.topic, rep.items) == render.render_page(rep.topic, rep.items)
+
+
+# ----------------------------------------------------------------------------- negative fixtures (structure)
+
+@test
+def neg_hdr_missing():
+    t, i = good_files()
+    expect("E-HDR", t.split("\n", 1)[1], i)
+
+
+@test
+def neg_hdr_mismatch():
+    t, i = good_files()
+    d = json.loads(i)
+    d["rev"] = 3
+    expect("E-HDR", t, json.dumps(d))
+
+
+@test
+def neg_items_first_keys():
+    t, i = good_files()
+    d = json.loads(i)
+    expect("E-HDR", t, json.dumps({"cards": d["cards"], **{k: d[k] for k in ("_bundle", "uid", "rev", "dialect")}}))
+
+
+@test
+def neg_dialect():
+    t, i = good_files()
+    expect("E-DIALECT", t.replace("dialect: 1", "dialect: 2", 1), i.replace('"dialect": 1', '"dialect": 2'))
+
+
+@test
+def neg_json():
+    t, i = good_files()
+    expect("E-JSON", t, i[:-5])
+
+
+@test
+def neg_frontmatter_bad_json():
+    t, i = good_files()
+    expect("E-FM", t.replace('title: "Acid base test note"', "title: Acid base test note"), i)
+
+
+@test
+def neg_frontmatter_missing_key():
+    t, i = good_files()
+    expect("E-FM", t.replace('footer: "Test fixture, not clinical advice."\n', ""), i)
+
+
+@test
+def neg_slug():
+    t, i = good_files(slug="Bad Slug!")
+    expect("E-SLUG", t, i)
+
+
+@test
+def neg_section_dup():
+    t, i = good_files()
+    expect("E-SECTION-DUP", t.replace("{#steps}", "{#values}"), i)
+
+
+@test
+def neg_section_id():
+    t, i = good_files()
+    expect("E-SECTION-ID", t.replace(" {#steps}", ""), i)
+
+
+@test
+def neg_directive_unknown():
+    t, i = good_files()
+    expect("E-DIRECTIVE", t.replace("::: refs", "::: bogus"), i)
+
+
+@test
+def neg_directive_unclosed():
+    t, i = good_files()
+    expect("E-DIRECTIVE", t.replace("1. Example reference for the test fixture.\n:::", "1. Example reference for the test fixture."), i)
+
+
+@test
+def neg_table_ragged():
+    t, i = good_files()
+    expect("E-TABLE", t.replace("| ! pH | 7.35 to 7.45 |", "| ! pH |"), i)
+
+
+@test
+def neg_table_separator():
+    t, i = good_files()
+    expect("E-TABLE", t.replace("| --- | --- |", "| a | b |"), i)
+
+
+@test
+def neg_inline_unbalanced():
+    t, i = good_files()
+    expect("E-INLINE", t.replace("Step one is", "Step **one is"), i)
+
+
+@test
+def neg_url_js():
+    t, i = good_files()
+    expect("E-URL", t.replace("Step one is", "[x](javascript:alert(1)) Step one is"), i)
+
+
+@test
+def neg_url_relative():
+    t, i = good_files()
+    expect("E-URL", t.replace("Step one is", "[x](other.html) Step one is"), i)
+
+
+@test
+def neg_attr_event_handler():
+    t, i = good_files()
+    expect("E-ATTR", t.replace("> [!pearl] Read the pH first, then the primary process, then compensation.",
+                                '> [!pearl] Read the pH first, then the primary process, then compensation.\n{: onclick="x()"}'), i)
+
+
+@test
+def neg_attr_style_url():
+    t, i = good_files()
+    expect("E-ATTR", t.replace("> [!pearl] Read", '> [!pearl] Read').replace(
+        "Read the pH first, then the primary process, then compensation.",
+        'Read the pH first, then the primary process, then compensation.\n{: style="background:url(http://x/y.png)"}'), i)
+
+
+@test
+def neg_raw_in_chat_mode():
+    t, i = good_files()
+    expect("E-RAW", t.replace("## References {#refs}", "## Extra {#extra}\n\n::: html\n<p>hi</p>\n:::\n\n## References {#refs}"), i)
+
+
+@test
+def neg_size_topic():
+    t, i = good_files()
+    expect("E-SIZE", t + "\n" + ("x" * (spec.MAX_TOPIC_BYTES + 10)), i)
+
+
+@test
+def neg_size_items():
+    t, i = good_files()
+    d = json.loads(i)
+    d["cards"][0]["tags"] = ["x" * (spec.MAX_ITEMS_BYTES + 10)]
+    expect("E-SIZE", t, json.dumps(d))
+
+
+@test
+def neg_taxon_system():
+    t, i = good_files()
+    expect("E-TAXON", t.replace('system: "Pulmonology"', 'system: "Astrology"'), i)
+
+
+@test
+def neg_taxon_subtopic():
+    t, i = good_files()
+    d = t.split("\n")
+    d = [("subtopic: \"Not A Real Subtopic\"" if x.startswith("subtopic:") else x) for x in d]
+    expect("E-TAXON", "\n".join(d).replace('"Not A Real Subtopic"', '"bad/name"'), i)
+
+
+@test
+def warn_taxon_new_subtopic_is_only_a_warning():
+    t, i = good_files()
+    d = [("subtopic: \"A Brand New Subtopic\"" if x.startswith("subtopic:") else x) for x in t.split("\n")]
+    rep = validate.validate_bundle("\n".join(d), i)
+    assert rep.ok and any(w.code == "W-TAXON" for w in rep.warnings), rep.render()
+
+
+@test
+def neg_thin():
+    t, i = good_files()
+    expect("E-THIN", t[:t.index("## Stepwise interpretation")] + "## References {#refs}\n\n::: refs\n1. x\n:::\n", i)
+
+
+@test
+def neg_cite_dangling():
+    t, i = good_files()
+    expect("E-CITE", t.replace("Step one is", "Step one[^7] is"), i)
+
+
+# ----------------------------------------------------------------------------- negative fixtures (items)
+
+@test
+def neg_item_not_object():
+    expect("E-ITEM", *mutate_items(lambda d: d["cards"].append("x")))
+
+
+@test
+def neg_item_missing_field():
+    expect("E-ITEM", *mutate_items(lambda d: d["mcqs"][0].pop("stem")))
+
+
+@test
+def neg_key_dup():
+    expect("E-KEY-DUP", *mutate_items(lambda d: d["pearls"][1].__setitem__("key", d["pearls"][0]["key"])))
+
+
+@test
+def neg_section_unknown():
+    expect("E-SECTION", *mutate_items(lambda d: d["pearls"][0].__setitem__("section", "nope")))
+
+
+@test
+def neg_card_front():
+    expect("E-CARD-FRONT", *mutate_items(lambda d: d["cards"][8].__setitem__("front", "Normal pH")))
+
+
+@test
+def neg_card_back_short():
+    expect("E-CARD-BACK", *mutate_items(lambda d: d["cards"][8].__setitem__("back", "7.35")))
+
+
+@test
+def neg_card_back_table():
+    expect("E-CARD-BACK", *mutate_items(lambda d: d["cards"][8].__setitem__("back", "| a | b |\n| 1 | 2 |\n| 3 | 4 | and then some more words")))
+
+
+@test
+def neg_card_back_repeats_question():
+    expect("E-CARD-BACK", *mutate_items(lambda d: d["cards"][8].__setitem__("back", d["cards"][8]["front"] + " yes it is that")))
+
+
+@test
+def neg_card_subtopic_invalid():
+    expect("E-CARD-SUBTOPIC", *mutate_items(lambda d: d["cards"][8].__setitem__("subtopic", "bad/deck:name")))
+
+
+@test
+def neg_card_dup():
+    expect("E-CARD-DUP", *mutate_items(lambda d: d["cards"][9].__setitem__("front", d["cards"][8]["front"])))
+
+
+@test
+def neg_card_count():
+    expect("E-CARD-COUNT", *mutate_items(lambda d: d.__setitem__("cards", d["cards"][:10])))
+
+
+@test
+def neg_card_page_missing_directive():
+    t, i = good_files()
+    expect("E-CARD-PAGE", t.replace("::: flashcards from=items\n:::", "Cards are in the deck."), i)
+
+
+@test
+def neg_card_page_no_cards():
+    def f(d):
+        for c in d["cards"]:
+            c["page"] = False
+    expect("E-CARD-PAGE", *mutate_items(f))
+
+
+@test
+def neg_mcq_opts_count():
+    expect("E-MCQ-OPTS", *mutate_items(lambda d: d["mcqs"][0].__setitem__("options", d["mcqs"][0]["options"][:3])))
+
+
+@test
+def neg_mcq_answer_not_option():
+    expect("E-MCQ-OPTS", *mutate_items(lambda d: d["mcqs"][0].__setitem__("answer", "Z")))
+
+
+@test
+def neg_mcq_option_length_11():
+    def f(d):
+        q = d["mcqs"][0]
+        ai = "ABCD".index(q["answer"])
+        w = (ai + 1) % 4
+        q["options"][w]["text"] = q["options"][ai]["text"] + "x" * 11
+    expect("E-MCQ-LEN", *mutate_items(f))
+
+
+@test
+def mcq_option_length_10_is_fine():
+    def f(d):
+        q = d["mcqs"][0]
+        ai = "ABCD".index(q["answer"])
+        q["options"][(ai + 1) % 4]["text"] = q["options"][ai]["text"] + "x" * 10
+    t, i = mutate_items(f)
+    assert "E-MCQ-LEN" not in codes(validate.validate_bundle(t, i))
+
+
+@test
+def neg_mcq_nota():
+    def f(d):
+        q = d["mcqs"][0]
+        ai = "ABCD".index(q["answer"])
+        q["options"][(ai + 1) % 4]["text"] = "None of the above".ljust(len(q["options"][ai]["text"]), ".")
+    expect("E-MCQ-NOTA", *mutate_items(f))
+
+
+@test
+def neg_mcq_expl():
+    expect("E-MCQ-EXPL", *mutate_items(lambda d: d["mcqs"][0].__setitem__("explanation", "Because.")))
+
+
+@test
+def neg_mcq_dup():
+    expect("E-MCQ-DUP", *mutate_items(lambda d: d["mcqs"][1].__setitem__("stem", d["mcqs"][0]["stem"])))
+
+
+@test
+def neg_mcq_count():
+    expect("E-MCQ-COUNT", *mutate_items(lambda d: d.__setitem__("mcqs", d["mcqs"][:3])))
+
+
+@test
+def neg_pearl_len():
+    expect("E-PEARL-LEN", *mutate_items(lambda d: d["pearls"][0].__setitem__("text", "Too short")))
+
+
+@test
+def neg_pearl_dup():
+    expect("E-PEARL-DUP", *mutate_items(lambda d: d["pearls"][1].__setitem__("text", d["pearls"][0]["text"])))
+
+
+@test
+def neg_pearl_count():
+    expect("E-PEARL-COUNT", *mutate_items(lambda d: d.__setitem__("pearls", d["pearls"][:4])))
+
+
+@test
+def neg_evidence_missing():
+    expect("E-EVIDENCE", *mutate_items(lambda d: d["pearls"][0].pop("evidence")))
+
+
+@test
+def neg_evidence_too_short():
+    expect("E-EVIDENCE", *mutate_items(lambda d: d["pearls"][0].__setitem__("evidence", "pH")))
+
+
+@test
+def neg_evidence_not_in_topic():
+    expect("E-EVIDENCE", *mutate_items(lambda d: d["pearls"][0].__setitem__("evidence", "This sentence never appears in the topic text at all.")))
+
+
+@test
+def neg_evidence_wrong_section():
+    expect("E-EVIDENCE", *mutate_items(lambda d: d["pearls"][0].__setitem__("section", "steps")))
+
+
+@test
+def evidence_survives_markup_and_case_of_whitespace():
+    def f(d):
+        d["pearls"][0]["evidence"] = "Normal   arterial pH lies   between 7.35 and 7.45"
+    t, i = mutate_items(f)
+    assert "E-EVIDENCE" not in codes(validate.validate_bundle(t, i))
+
+
+@test
+def neg_num_card():
+    expect("E-NUM", *mutate_items(lambda d: d["cards"][8].__setitem__("back", d["cards"][8]["back"] + " Typically 777 units.")))
+
+
+@test
+def neg_num_pearl():
+    expect("E-NUM", *mutate_items(lambda d: d["pearls"][0].__setitem__("text", d["pearls"][0]["text"] + " Also 4242 something.")))
+
+
+@test
+def warn_num_in_explanation_is_only_warning():
+    t, i = mutate_items(lambda d: d["mcqs"][0].__setitem__("explanation", d["mcqs"][0]["explanation"] + " Foil value 9191."))
+    rep = validate.validate_bundle(t, i)
+    assert "E-NUM" not in codes(rep) and any(w.code == "W-NUM" for w in rep.warnings)
+
+
+@test
+def normalisation_bom_crlf():
+    t, i = good_files()
+    rep = validate.validate_bundle("﻿" + t.replace("\n", "\r\n"), "﻿" + i.replace("\n", "\r\n"))
+    assert rep.ok, rep.render()
+    assert any(w.code == "W-NORMALISED" for w in rep.warnings)
+
+
+# ----------------------------------------------------------------------------- store-relative (E-STALE, E-UID, churn, rename)
+
+class FakeStore:
+    def __init__(self, uid, slug, rev, items):
+        self.uid, self.slug, self.rev, self.items = uid, slug, rev, items
+
+    def find_by_slug(self, slug):
+        return self.uid if slug == self.slug else None
+
+    def load(self, uid):
+        return {"meta": {"slug": self.slug, "rev": self.rev}, "items": self.items} if uid == self.uid else None
+
+
+def stored_items(with_ids=True):
+    _, i = good_files()
+    d = json.loads(i)
+    n = 0
+    for kind in ("cards", "mcqs", "pearls"):
+        for it in d[kind]:
+            n += 1
+            it["id"] = "id%d" % n if with_ids else None
+    return d
+
+
+@test
+def neg_slug_taken_for_new_note():
+    t, i = good_files()
+    expect("E-SLUG", t, i, mode="ingest", store=FakeStore("abcd2345", "acid-base-test", 1, stored_items()))
+
+
+@test
+def neg_uid_unknown():
+    t, i = good_files(uid="zzzzzzzz", rev=1)
+    expect("E-UID-UNKNOWN", t, i, mode="ingest", store=FakeStore("abcd2345", "acid-base-test", 1, stored_items()))
+
+
+@test
+def neg_stale_rev():
+    t, i = good_files(uid="abcd2345", rev=1)
+    expect("E-STALE", t, i, mode="ingest", store=FakeStore("abcd2345", "acid-base-test", 2, stored_items()))
+
+
+@test
+def update_with_matching_rev_is_ok():
+    st = stored_items()
+    t, _ = good_files(uid="abcd2345", rev=2)
+    st2 = copy.deepcopy(st)
+    st2["uid"], st2["rev"] = "abcd2345", 2
+    rep = validate.validate_bundle(t, json.dumps(st2), mode="ingest", store=FakeStore("abcd2345", "acid-base-test", 2, st))
+    assert rep.ok, rep.render()
+
+
+@test
+def neg_key_rename():
+    st = stored_items()
+    t, _ = good_files(uid="abcd2345", rev=2)
+    new = copy.deepcopy(st)
+    new["uid"], new["rev"] = "abcd2345", 2
+    new["pearls"][0]["key"] = "p-renamed"
+    expect("E-KEY-RENAME", t, json.dumps(new), mode="ingest", store=FakeStore("abcd2345", "acid-base-test", 2, st))
+
+
+@test
+def neg_unknown_item_id():
+    st = stored_items()
+    t, _ = good_files(uid="abcd2345", rev=2)
+    new = copy.deepcopy(st)
+    new["uid"], new["rev"] = "abcd2345", 2
+    new["pearls"][0]["id"] = "not-mine"
+    expect("E-ITEM", t, json.dumps(new), mode="ingest", store=FakeStore("abcd2345", "acid-base-test", 2, st))
+
+
+@test
+def neg_churn():
+    st = stored_items()
+    t, _ = good_files(uid="abcd2345", rev=2)
+    new = copy.deepcopy(st)
+    new["uid"], new["rev"] = "abcd2345", 2
+    new["pearls"] = new["pearls"][:5]                       # 5 of 10 pearls dropped = 50% > 30%
+    new["pearls"] += [dict(new["pearls"][0], key="p-extra-%d" % n, id=None, text="Extra pearl number %d with a long enough sentence to count." % n) for n in range(0)]
+    rep = validate.validate_bundle(t, json.dumps(new), mode="ingest", store=FakeStore("abcd2345", "acid-base-test", 2, st))
+    assert "E-CHURN" in codes(rep), rep.render()
+    rep2 = validate.validate_bundle(t, json.dumps(new), mode="ingest", store=FakeStore("abcd2345", "acid-base-test", 2, st), allow_churn=0.9)
+    assert "E-CHURN" not in codes(rep2)
+
+
+# ----------------------------------------------------------------------------- mode behaviour
+
+@test
+def migrate_mode_downgrades_item_quality():
+    t, i = mutate_items(lambda d: d["cards"][8].__setitem__("back", "7.35"))
+    rep = validate.validate_bundle(t, i, mode="migrate")
+    assert rep.ok and any(w.code == "E-CARD-BACK" for w in rep.warnings), rep.render()
+
+
+@test
+def migrate_mode_allows_contract_clean_raw():
+    t, i = good_files()
+    t2 = t.replace("## References {#refs}", "## Extra {#extra}\n\n::: html\n<p>hi</p>\n:::\n\n## References {#refs}")
+    rep = validate.validate_bundle(t2, i, mode="migrate")
+    assert rep.ok, rep.render()
+
+
+@test
+def migrate_mode_rejects_raw_with_external_resource():
+    t, i = good_files()
+    t2 = t.replace("## References {#refs}", "## Extra {#extra}\n\n::: html\n<script src=\"http://x/y.js\"></script>\n:::\n\n## References {#refs}")
+    expect("E-RAW", t2, i, mode="migrate")
+
+
+@test
+def migrate_mode_never_downgrades_structure():
+    t, i = good_files()
+    expect("E-DIRECTIVE", t.replace("::: refs", "::: bogus"), i, mode="migrate")
+
+
+# ----------------------------------------------------------------------------- store
+
+def _meta(uid, slug="acid-base-test", rev=0):
+    return {"uid": uid, "slug": slug, "rev": rev, "title": "T", "system": "Pulmonology", "subtopic": "x", "legacy": None}
+
+
+@test
+def store_roundtrip_and_history():
+    from acumen_core.note_bundle import store as st
+    with tempfile.TemporaryDirectory() as tmp:
+        s = st.Store(tmp)
+        uid = s.new_uid()
+        assert len(uid) == spec.UID_LEN and set(uid) <= set(spec.UID_ALPHABET)
+        t, i = good_files(uid=uid)
+        d = json.loads(i)
+        m = s.write(uid, _meta(uid), t, d, "create")
+        assert s.find_by_slug("acid-base-test") == uid and s.exists(uid)
+        b = s.load(uid)
+        assert b["topic"] == t and b["items"]["_bundle"] == "acid-base-test" and b["meta"]["counts"]["mcqs"] == 8
+        assert m["topic_sha"] == st.sha256_text(t)
+        m2 = s.write(uid, dict(m, rev=1), t, d, "update", "second")
+        h = s.history(uid)
+        assert [x["action"] for x in h] == ["create", "update"] and h[1]["rev"] == 1 and h[1]["note"] == "second"
+        assert m2["created_at"] == m["created_at"]
+        assert not [x for x in os.listdir(tmp) if x.startswith(".")], "temp/old folders must not remain"
+
+
+@test
+def store_scan_cache_invalidates():
+    from acumen_core.note_bundle import store as st
+    with tempfile.TemporaryDirectory() as tmp:
+        s = st.Store(tmp)
+        t, i = good_files(uid="abcd2345")
+        s.write("abcd2345", _meta("abcd2345"), t, json.loads(i), "create")
+        assert [m["slug"] for m in s.scan()] == ["acid-base-test"]
+        t2, i2 = good_files(slug="other-note", uid="efgh6789")
+        s.write("efgh6789", _meta("efgh6789", "other-note"), t2, json.loads(i2), "create")
+        assert sorted(m["slug"] for m in s.scan()) == ["acid-base-test", "other-note"]
+        assert st.Store(tmp).find_by_slug("other-note") == "efgh6789"
+
+
+@test
+def store_failed_swap_keeps_previous_version():
+    from acumen_core.note_bundle import store as st
+    with tempfile.TemporaryDirectory() as tmp:
+        s = st.Store(tmp)
+        t, i = good_files(uid="abcd2345")
+        d = json.loads(i)
+        s.write("abcd2345", _meta("abcd2345"), t, d, "create")
+        real = os.rename
+        calls = {"n": 0}
+
+        def flaky(a, b):
+            calls["n"] += 1
+            if calls["n"] == 2:                      # 1st: old -> .old-, 2nd: .tmp- -> final  (fail here)
+                raise OSError("simulated crash")
+            return real(a, b)
+        os.rename = flaky
+        try:
+            try:
+                s.write("abcd2345", _meta("abcd2345", rev=1), t + "\nCHANGED", d, "update")
+                raise AssertionError("write should have failed")
+            except OSError:
+                pass
+        finally:
+            os.rename = real
+        b = s.load("abcd2345")
+        assert b is not None and b["topic"] == t and b["meta"]["rev"] == 0, "previous version must survive a failed swap"
+
+
+@test
+def store_uid_unique_and_cleanup():
+    from acumen_core.note_bundle import store as st
+    with tempfile.TemporaryDirectory() as tmp:
+        s = st.Store(tmp)
+        seen = {s.new_uid() for _ in range(200)}
+        assert len(seen) == 200
+        os.makedirs(os.path.join(tmp, ".tmp-x-1"))
+        os.utime(os.path.join(tmp, ".tmp-x-1"), (1, 1))
+        assert s.cleanup_stale() == 1
+
+
+@test
+def spec_doc_lists_every_code_and_limit():
+    doc = open(os.path.join(ROOT, "docs", "NOTE_BUNDLE_SPEC.md"), encoding="utf-8").read()
+    missing = [c for c in spec.CODES if "`%s`" % c not in doc]
+    assert not missing, "codes missing from docs/NOTE_BUNDLE_SPEC.md: %s" % missing
+    for d in spec.DIRECTIVES:
+        assert "::: %s" % d in doc, "directive %s undocumented" % d
+
+
+XSS = ['<script>alert(1)</script>', '"><img src=x onerror=alert(1)>', "'><svg onload=alert(1)>", "javascript:alert(1)",
+       '</style><script>alert(1)</script>', '<iframe src="http://evil/"></iframe>']
+
+
+@test
+def hostile_text_never_becomes_markup():
+    """Every authoring surface that accepts free text: payload must come out escaped, never as a tag."""
+    for x in XSS:
+        t, i = good_files()
+        d = json.loads(i)
+        t = t.replace('title: "Acid base test note"', 'title: %s' % json.dumps(x)).replace('h1: "Acid-base test note"', 'h1: %s' % json.dumps(x))
+        t = t.replace('chips: ["Fixture", "Acid-base"]', 'chips: [%s]' % json.dumps(x)).replace('footer: "Test fixture, not clinical advice."', 'footer: %s' % json.dumps(x))
+        t = t.replace("Step one is", x + " Step one is").replace("## Normal values {#values}", "## %s {#values}" % x)
+        t = t.replace("| ! pH | 7.35 to 7.45 |", "| ! %s | 7.35 to 7.45 |" % x.replace("|", ""))
+        d["cards"][0]["front"] = x + " What is it?"
+        d["cards"][0]["back"] = x
+        rep = validate.validate_bundle(t, json.dumps(d))
+        try:
+            html = render.render_page(rep.topic, rep.items)
+        except parse.RenderError:
+            continue                                     # refused outright is also safe
+        body = html.split("<body>", 1)[1]
+        assert body.count("<script>") == 3, "payload %r produced an extra <script>" % x
+        for bad in ("<img src=x", "<svg onload", "<iframe", "onerror=alert(1)>", "</style><script>"):
+            assert bad not in body, "payload %r leaked %r" % (x, bad)
+        assert 'onerror=alert' not in body.replace("&quot;", '"').split("<script>")[0] or "&gt;" in body
+
+
+@test
+def hostile_attribute_surfaces_are_refused_or_escaped():
+    t, i = good_files()
+    for ln in ('{: onmouseover="x()"}', '{: srcdoc="<script>x</script>"}', '{: href="javascript:x"}', '{: style="x:expression(alert(1))"}',
+               '{: class="a" id="b"}', '{: .ok #bad"id}'):
+        t2 = t.replace("> [!pearl] Read the pH first, then the primary process, then compensation.",
+                       "> [!pearl] Read the pH first, then the primary process, then compensation.\n" + ln)
+        rep = validate.validate_bundle(t2, i)
+        assert not rep.ok, "attribute line %r was accepted" % ln
+
+
+@test
+def section_id_is_escaped_even_if_invalid():
+    t, i = good_files()
+    rep = validate.validate_bundle(t.replace("{#steps}", '{#a"b}'), i)
+    assert not rep.ok and codes(rep) & {"E-SECTION-ID", "E-ATTR"}, rep.render()
+    rep = validate.validate_bundle(t.replace("{#steps}", "{#Bad_Id}"), i)
+    assert "E-SECTION-ID" in codes(rep), rep.render()
+
+
+@test
+def every_code_has_a_negative_test():
+    names = " ".join(fn.__name__ for fn in TESTS)
+    src = open(__file__, encoding="utf-8").read()
+    skip = {"W-NORMALISED", "W-NO-CITES", "W-CONCEPT-SHARE", "W-MCQ-ANSWER-SPREAD", "W-NEW", "W-DROP", "W-TAXON", "W-NUM"}
+    missing = [c for c in spec.CODES if c not in skip and ('"%s"' % c) not in src]
+    assert not missing, "error codes without a test: %s" % missing
+
+
+def main():
+    only = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "-k" else ""
+    failed = []
+    run = 0
+    for fn in TESTS:
+        if only and only not in fn.__name__:
+            continue
+        run += 1
+        try:
+            fn()
+        except Exception as ex:                                       # noqa: BLE001
+            failed.append((fn.__name__, "%s: %s" % (type(ex).__name__, str(ex)[:900])))
+    print("%d tests, %d failed" % (run, len(failed)))
+    for n, m in failed:
+        print("FAIL", n, "\n   ", m.replace("\n", "\n    "))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
