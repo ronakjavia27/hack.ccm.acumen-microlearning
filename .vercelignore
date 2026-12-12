@@ -1,5 +1,5 @@
 # Keep the Vercel bundle small. The portal only reads: *.py at root, acumen_core/,
-# output_files/, pearls.json, sent_summaries.json, article_types.txt, subtopic_mapping.json, note_bundles/ (kept: NOTE_BUNDLES=1).
+# output_files/, pearls.json, sent_summaries.json, article_types.txt, subtopic_mapping.json, note_bundles/ (kept: NOTE_BUNDLES=1). archived_stuff/ is the 2026-12-12 archive of the migrated notes and is never deployed.
 .git
 .env
 local_kv.json
@@ -13,6 +13,7 @@ dashboard/
 trials_database/
 trials_curation/
 archive/
+archived_stuff/
 output_files/trials/_report.json
 flashcards_input/
 *.log
