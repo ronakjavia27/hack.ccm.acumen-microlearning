@@ -339,8 +339,8 @@ MIGRATION SAFETY NET (dev-only, read-only, no LLM; KV_LOCAL=1 is mandatory)
   Output goes to migration_work/ (git-ignored). Bootstrap pearl_of_day depends on the UTC date and is
   recorded separately, so compare snapshots taken on the same data.
 
-NOTE-BUNDLE LIBRARY (Phase 1; not wired into the portal or ingester yet; dev checks only)
-  python scripts/test_note_bundle.py                       # 89 tests, stdlib only (also runs in an empty venv)
+NOTE-BUNDLE LIBRARY (Phase 5: the portal reads bundles only when NOTE_BUNDLES=1; ingester not wired yet; dev checks)
+  python scripts/test_note_bundle.py                       # 92 tests, stdlib only (also runs in an empty venv)
   python scripts/migrate/roundtrip_corpus.py --keep        # html -> topic.md -> html for all topics (needs bs4)
   node scripts/migrate/pixel_corpus.js migration_work/roundtrip   # 402 screenshot pairs must be byte-identical
   KV_LOCAL=1 python scripts/migrate/parity_check.py        # new item rules vs the existing validators
@@ -352,7 +352,10 @@ NOTE-BUNDLE LIBRARY (Phase 1; not wired into the portal or ingester yet; dev che
   KV_LOCAL=1 python scripts/migrate/enrich.py prepare SLUG   # copy seed -> migration_work/enriched/SLUG, auto-pick evidence, write work.md
   KV_LOCAL=1 python scripts/migrate/enrich.py apply SLUG patch.json   # {set:{key:{fields}}, drop:{key:reason}, new:{cards,mcqs,pearls}}; runs check after
   KV_LOCAL=1 python scripts/migrate/enrich.py check SLUG | approve SLUG | status | table
-  Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: NOTE_BUNDLES_DIR (default <repo>/note_bundles).
+  Phase 5 (portal read path; needs a golden baseline from before the change):
+  KV_LOCAL=1 python scripts/golden_snapshot.py --label X   # NOTE_BUNDLES=0 must equal the baseline; then NOTE_BUNDLES=1 NOTE_BUNDLES_DIR=migration_work/seeds with another label
+  python scripts/migrate/bundle_golden_diff.py FLAG0_LABEL FLAG1_LABEL   # DOM-identical pages, identical MCQ/pearl payloads, retired notes listed
+  Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: NOTE_BUNDLES=1 (portal reads bundles; Vercel only, never on the pipeline PC), NOTE_BUNDLES_DIR (default <repo>/note_bundles).
 
 NOTE-BUNDLE CHAT SKILL (Phase 2)
   python scripts/build_skill_validator.py --check          # exit 1 if the skill's validator / dialect.md are stale

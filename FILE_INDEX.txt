@@ -305,10 +305,18 @@ scripts/unify_trials.py
   - Usage: python scripts/unify_trials.py [--dry-run] [--validate] [--digest esbicm|arms|conflicts]
 
 acumen_core/note_bundle/ (spec.py, parse.py, render.py, plain.py, validate.py, store.py, template/)
-  - Purpose: Note-bundle library (Phase 1; NOT wired into the portal, ingester or console yet). One note =
+  - Purpose: Note-bundle library (Phase 5: read.py feeds the portal when NOTE_BUNDLES=1, default 0; ingester and console not wired yet). One note =
     topic.md (HCM-Markdown) + items.json (cards, MCQs, pearls). Stdlib only. Contract: docs/NOTE_BUNDLE_SPEC.md.
     validate_bundle() includes a trial render, so "validates" implies "renders and is safe to serve".
-  - Usage: python scripts/test_note_bundle.py
+  - Usage: python portal/bundles.py + acumen_core/note_bundle/read.py
+  - Purpose: Phase 5 read path, inert unless NOTE_BUNDLES=1: bundle rows join load_theory_notes, request-time page render (cached),
+    retired note ids/progress/bookmarks mapped to the surviving note at read time. Usage: NOTE_BUNDLES=1 NOTE_BUNDLES_DIR=<dir> uvicorn webapp_redefined:app
+
+scripts/migrate/bundle_golden_diff.py
+  - Purpose: dev-only Phase 5 gate: compares a NOTE_BUNDLES=0 and a NOTE_BUNDLES=1 golden snapshot (scripts/golden_snapshot.py).
+  - Usage: python scripts/migrate/bundle_golden_diff.py FLAG0_LABEL FLAG1_LABEL
+
+scripts/test_note_bundle.py
 
 scripts/test_note_bundle.py
   - Purpose: Plain-assert tests (no pytest): good fixture, one negative fixture per error code, store

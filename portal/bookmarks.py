@@ -20,7 +20,8 @@ async def api_bookmarks_list(request: Request):
     if not user:
         raise HTTPException(status_code=401, detail="Login required")
     _require_feature(user, "bookmarks")
-    return _user_data(user["email"], "bookmarks")
+    from portal import bundles
+    return bundles.remap_bookmarks(_user_data(user["email"], "bookmarks"))
 
 @router.post("/api/bookmarks")
 async def api_bookmarks_add(request: Request, body: dict):

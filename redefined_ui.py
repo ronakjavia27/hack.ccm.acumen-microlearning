@@ -232,7 +232,7 @@ def _load_mcq_store():
                 continue
             system, subtopic = d.get("system", "General"), d.get("subtopic", "General")
             for q in d.get("questions") or []:
-                if not isinstance(q, dict) or not q.get("id") or q.get("status") == "rejected":
+                if not isinstance(q, dict) or not q.get("id") or q.get("status") in ("rejected", "draft"):
                     continue
                 q = dict(q)
                 q["system"], q["subtopic"] = system, subtopic
@@ -388,8 +388,14 @@ async def redefined_bootstrap(request: Request):
 async def redefined_note(request: Request, id: str):
     user = _user_or_401(request)
     _require(user, "theory")
+    id = legacy.bundles.alias_map().get(id, id)      # a note retired into a bundle resolves to its survivor
     for n in legacy.load_theory_notes():
         if n.get("id") == id or n.get("rel") == id:
+            if n.get("uid") and n.get("fmt") == "html":
+                page = legacy.bundles.page_html(n)
+                if page is not None:
+                    return dict(n, html=page)
+                return JSONResponse(status_code=500, content={"error": "Note could not be rendered"})
             if n.get("fmt") == "html" and n.get("html_rel"):
                 try:
                     with open(os.path.join(_THEORY_BASE, n["html_rel"]), "r", encoding="utf-8", errors="replace") as f:
@@ -576,7 +582,7 @@ def _clean_progress(d):
 @app.get("/api/redefined/progress")
 async def redefined_progress_get(request: Request):
     user = _user_or_401(request)
-    return _clean_progress(legacy._user_data(user["email"], PROGRESS_KEY))
+    return legacy.bundles.remap_progress(_clean_progress(legacy._user_data(user["email"], PROGRESS_KEY)))
 
 
 @app.patch("/api/redefined/progress")

@@ -950,6 +950,58 @@ def skill_examples_validate_clean_in_both_validators():
 
 
 @test
+def read_path_rows_aliases_and_flag():
+    """Phase 5: portal row shape, legacy id/rel/alias mapping, retired rels, render cache, flag kill-switch."""
+    from acumen_core.note_bundle import read as rd, store as st
+    from portal import bundles
+    with tempfile.TemporaryDirectory() as tmp:
+        s = st.Store(tmp)
+        t, i = good_files(uid="abcd2345")
+        meta = dict(_meta("abcd2345"), title="Acid-Base", date_added="2026-01-02", shape="html", seed=True,
+                    legacy={"id": "Acid_Base.md", "rel": "Pulmonology/x/Acid_Base.md",
+                            "aliases": [{"id": "Old.md", "rel": "Pulmonology/x/Old.md"}]})
+        s.write("abcd2345", meta, t, json.loads(i), "create")
+        rows = rd.rows(os.path.abspath(tmp))
+        assert len(rows) == 1
+        r = rows[0]
+        assert r["id"] == "Acid_Base.md" and r["rel"] == "Pulmonology/x/Acid_Base.md" and r["fmt"] == "html" and r["uid"] == "abcd2345"
+        assert r["date_added"] == "2026-01-02" and r["system"] == "Pulmonology" and r["md"].strip() and r["html_rel"] == ""
+        assert set(r) >= {"id", "title", "md", "system", "subtopic", "rel", "date_added", "fmt", "html_rel"}
+        am = rd.aliases(os.path.abspath(tmp))
+        assert am["Old.md"] == "Acid_Base.md" and am["Pulmonology/x/Old.md"] == "Acid_Base.md"
+        assert rd.retired_rels(os.path.abspath(tmp)) >= {"Pulmonology/x/Acid_Base.md", "Pulmonology/x/Old.md"}
+        h = rd.render_html("abcd2345", os.path.abspath(tmp))
+        assert h and h.lstrip().lower().startswith("<!doctype html") and rd.render_html("abcd2345", os.path.abspath(tmp)) is h
+        assert rd.render_html("zzzzzzzz", os.path.abspath(tmp)) is None
+        # flag off: loader output is returned untouched; flag on: bundle replaces + hides retired file notes
+        file_notes = [{"id": "Old.md", "rel": "Pulmonology/x/Old.md", "title": "Old", "system": "Pulmonology", "subtopic": "x"},
+                      {"id": "Other.md", "rel": "A/b/Other.md", "title": "Other", "system": "A", "subtopic": "b"}]
+        old_env = {k: os.environ.get(k) for k in ("NOTE_BUNDLES", "NOTE_BUNDLES_DIR")}
+        from acumen_core import config
+        old_dir = config.NOTE_BUNDLES_DIR
+        try:
+            os.environ["NOTE_BUNDLES_DIR"] = tmp
+            os.environ.pop("NOTE_BUNDLES", None)
+            config.NOTE_BUNDLES_DIR = tmp
+            assert bundles.merge_notes(file_notes) is file_notes and bundles.alias_map() == {}
+            assert bundles.remap_progress({"notes": {"Old.md": {"p": 50}}}) == {"notes": {"Old.md": {"p": 50}}}
+            os.environ["NOTE_BUNDLES"] = "1"
+            merged = bundles.merge_notes(file_notes)
+            assert [n["id"] for n in merged] == ["Other.md", "Acid_Base.md"] or {n["id"] for n in merged} == {"Other.md", "Acid_Base.md"}
+            prog = bundles.remap_progress({"notes": {"Old.md": {"p": 90, "r": "2026-01-01"}, "Acid_Base.md": {"p": 20}}, "last": {"note": "Old.md"}})
+            assert prog["notes"]["Acid_Base.md"] == {"p": 90, "r": "2026-01-01"} and prog["last"]["note"] == "Acid_Base.md"
+            bm = bundles.remap_bookmarks({"items": {"note:Old.md": {"ref": "note:Old.md", "kind": "note"}}, "folders": {}})
+            assert list(bm["items"]) == ["note:Acid_Base.md"] and bm["items"]["note:Acid_Base.md"]["ref"] == "note:Acid_Base.md"
+        finally:
+            config.NOTE_BUNDLES_DIR = old_dir
+            for k, v in old_env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+
+@test
 def zz_skill_validator_matches_repo_on_every_case():
     pkg = _load_generated()
     assert len(CASES) > 40, "expected the negative fixtures to have been recorded (run the whole suite)"

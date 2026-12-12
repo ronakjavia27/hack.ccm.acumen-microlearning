@@ -130,6 +130,13 @@ THEORY_MDS_DIR = os.path.join(OUTPUT_DIR, "Theory MDs")                     # th
 # Note bundles (acumen_core/note_bundle): one folder per note = topic.md + items.json + meta.json + history.jsonl.
 # Top level on purpose: output_files/ is walked for *.json by eight scanners (see docs/DEPENDENCY_MAP.md).
 NOTE_BUNDLES_DIR = os.getenv("NOTE_BUNDLES_DIR") or os.path.join(PROJECT_DIR, "note_bundles")
+
+
+def note_bundles_enabled():
+    """NOTE_BUNDLES=1 makes the portal read note_bundles/ (default 0 = file notes only, byte-identical to before).
+    Read at call time so a Vercel env change or a test toggle takes effect without a reimport."""
+    return os.getenv("NOTE_BUNDLES", "0").strip().lower() in ("1", "true", "yes", "on")
+
 THEORY_BOOKS_DIR = os.path.join(THEORY_MDS_DIR, "BOOKS")                     # chaptered "book" notes live here (excluded from classification)
 THEORY_BOOKS_FOLDER = "BOOKS"                                                # reserved subfolder name for chaptered books
 THEORY_PROCESSED_DIR = os.getenv("THEORY_PROCESSED_DIR", "C:/RONAK/AI Projects/ACUMEN/THEORY/processed")  # theory notes for flashcards.py theory

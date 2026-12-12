@@ -23,7 +23,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import HTMLResponse
 
 from portal import auth as _auth, bookmarks as _bookmarks, content as _content
-from portal import loaders as _loaders, render as _render, settings as _settings
+from portal import bundles as bundles, loaders as _loaders, render as _render, settings as _settings
 
 # Re-export every module-level name (underscored helpers included) so existing
 # `revamped_webapp.X` lookups keep working after the split.

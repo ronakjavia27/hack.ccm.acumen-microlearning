@@ -147,12 +147,40 @@ def summaries_entities():
     return out
 
 
+def _bundle_theory_entities(skip_rels):
+    """Note bundles as theory entities (NOTE_BUNDLES=1 only): a bundle replaces the file note with its rel and
+    stands in for the notes retired into it. Same entity shape as the file walk."""
+    from .config import NOTE_BUNDLES_DIR, note_bundles_enabled
+    from .note_bundle import read as _read
+    if not note_bundles_enabled():
+        return [], set()
+    root = os.path.abspath(NOTE_BUNDLES_DIR)
+    out = []
+    for r in _read.rows(root):
+        body = re.sub(r"^\s*#{1,6}\s+.+?$", "", r["md"], flags=re.M)
+        out.append({
+            "id": theory_id(r["rel"]), "kind": "theory", "system": r["system"], "type": "Theory",
+            "subtopic": r["subtopic"], "title": r["title"], "file_name": r["rel"],
+            "excerpt": (body or r["md"]).strip()[:4000],
+        })
+    return out, set(_read.retired_rels(root)) | {e["file_name"] for e in out}
+
+
 def theory_entities():
     """Theory notes under output_files/Theory MDs/{System}/{Subtopic}/.
 
     The reserved BOOKS/ subfolder (chaptered books) is skipped — books are
-    excluded from cross-linking.
+    excluded from cross-linking. With NOTE_BUNDLES=1 the note bundles are added (and the file notes they
+    replace or retire are dropped).
     """
+    bundle_ents, skip = _bundle_theory_entities(None)
+    out = _theory_file_entities()
+    if bundle_ents:
+        out = [e for e in out if e["file_name"] not in skip] + bundle_ents
+    return out
+
+
+def _theory_file_entities():
     if not os.path.isdir(THEORY_MDS_DIR):
         return []
     out = []

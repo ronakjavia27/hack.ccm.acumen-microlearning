@@ -263,8 +263,15 @@ def _html_to_text(html):
     return re.sub(r"\s+", " ", p.title).strip(), text
 
 
-@_cached_loader(dirs=lambda: [_THEORY_DIR])
 def load_theory_notes():
+    """Theory notes as the portal serves them: the file notes (below), plus the note bundles when NOTE_BUNDLES=1
+    (portal/bundles.py). With the flag off this returns the cached file notes object itself, so nothing differs."""
+    from portal import bundles
+    return bundles.merge_notes(_load_theory_notes_files())
+
+
+@_cached_loader(dirs=lambda: [_THEORY_DIR])
+def _load_theory_notes_files():
     """Load Theory Topics: every file under output_files/Theory MDs/ (any
     extension) rendered as markdown by the portal. Notes are organized into
     {Specialty}/{Subtopic}/ subfolders (see classify_theory.py); a sidecar

@@ -8,7 +8,7 @@ from fastapi import Request, Response, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from portal.auth import _get_session_user, _require_feature, _user_has_feature
-from portal.loaders import find_unified_trial, load_pearls, load_unified_trial, unified_trial_visible
+from portal.loaders import find_unified_trial, load_pearls, load_theory_notes, load_unified_trial, unified_trial_visible
 from portal.render import extract_metadata, extract_search_text, format_new_schema_as_markdown, render_printable
 from portal.settings import OUTPUT_DIR
 
@@ -87,8 +87,15 @@ async def export_print(request: Request, kind: str = "paper", file_name: str = "
     try:
         if kind == "note":
             note = None
+            from portal import bundles
+            if bundles.enabled():              # NOTE_BUNDLES=1: bundle notes, incl. ids of notes retired into one
+                fid = bundles.alias_map().get(file_name, file_name)
+                for n in load_theory_notes():
+                    if n.get("uid") and (n.get("id") == fid or n.get("rel") == fid):
+                        note = {"md": n["md"]}
+                        break
             base = os.path.join(OUTPUT_DIR, "Theory MDs")
-            if os.path.isdir(base):
+            if not note and os.path.isdir(base):
                 for root, dirs, files in os.walk(base):
                     if file_name in files:
                         try:
