@@ -18,6 +18,12 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-12 — Note-bundle migration: Phase 9 plan (docs only) + Vercel preview flag
+- **Type:** docs / infra; no code or data change
+- **Summary:** `docs/NOTE_BUNDLE_PHASE9_PLAN.md`: plan to retire the legacy theory path (legacy files, legacy ingest, per-note engines, Console Theory view, the `NOTE_BUNDLES` flag) after a stable production period; gates G9a-G9d, rollback, risks, open questions. Infra: Vercel env var `NOTE_BUNDLES=1` created for the **Preview** target and the git branch `ccr-d556b394-aeenxw` only (production and other previews unchanged, still off); it takes effect on the next deployment of that branch.
+- **Docs updated:** `docs/CHANGELOG.md`, `PROJECT_STATUS.md`
+- **Follow-ups:** owner reviews the preview, then decides the push to `main` and the production flag; Phase 9 needs its own go-ahead after the stable period.
+
 ## 2026-12-12 — Note-bundle migration, Phase 8 (data cutover, LOCAL commit only): 72 bundles in `note_bundles/`, projected onto the real stores, 352 dangling items dropped
 - **Type:** data (production-affecting on push to `main`); **not pushed, `NOTE_BUNDLES` still off everywhere**
 - **Features:** X-14, X-15, X-16, P-07/P-09/P-10 data; C-13 data. Owner decisions applied: ship the 72 **seed** bundles only (the 22 enriched notes wait for review), run the real projection locally and commit, drop the 352 dangling items, remove the Solid_Organ_Trauma widget block
