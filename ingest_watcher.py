@@ -28,6 +28,12 @@ Usage:
     python ingest_watcher.py status          # provider/models, pending drops, failures, blocked files
     python ingest_watcher.py once --file notes.md   # one file (name or path in the drop folder)
 
+    Note bundles (INGEST_MODE=bundle|both, default both): drop <slug>.topic.md + <slug>.items.json (the pair the
+    hackccm-note-bundle chat skill writes). They are validated (acumen_core.note_bundle.validate, ingest mode),
+    stored in note_bundles/<uid>/, and their cards/MCQs/pearls are projected into the existing stores. No LLM, no
+    preflight, no linker (unless INGEST_LINK=1). A bad pair is rejected with <slug>.reject.txt next to it; nothing
+    is written. --allow-churn accepts an update that drops many items.
+
     --dry-run        print the plan, run nothing
     --no-push        process but do not git push (also: INGEST_AUTO_PUSH=0)
     --llm openrouter|gemini   provider for EVERY step incl. classification (default: PIPELINE_LLM in .env)
@@ -152,7 +158,7 @@ def md_name(name):
 
 def is_candidate(name):
     n = name.lower()
-    if not n.endswith((".md",) + HTML_EXT):
+    if not n.endswith((".md",) + HTML_EXT) or n.endswith(".topic.md"):    # *.topic.md belongs to the bundle path
         return False
     if name.startswith(("~$", ".", ".~lock")) or n.endswith((".tmp", ".crdownload")):
         return False
@@ -162,11 +168,21 @@ def is_candidate(name):
 _warned_dupes = set()
 
 
+def legacy_enabled():
+    return cfg.INGEST_MODE in ("legacy", "both")
+
+
+def bundles_enabled():
+    return cfg.INGEST_MODE in ("bundle", "both")
+
+
 def scan_drop_folder():
     """{abs path: (size, mtime)} for every candidate .md in DROP_FOLDER (recursive).
     Notes are keyed by file name, so a second file with the same name in another
     subfolder is ignored (with a one-time warning)."""
     found, names = {}, {}
+    if not legacy_enabled():
+        return found
     for root, dirs, files in os.walk(cfg.DROP_FOLDER):
         dirs[:] = sorted(d for d in dirs if not d.startswith("."))
         for fn in sorted(files):
@@ -427,6 +443,185 @@ def link_catalog(args):
 
 
 # ---------------------------------------------------------------------------
+# note bundles (<slug>.topic.md + <slug>.items.json) - logic in acumen_core.note_bundle.ingest
+# ---------------------------------------------------------------------------
+
+def _bundle_ing():
+    from acumen_core.note_bundle import ingest as ing
+    return ing
+
+
+def _bundle_store():
+    from acumen_core.note_bundle.store import Store
+    return Store(cfg.NOTE_BUNDLES_DIR)
+
+
+def _bundle_targets():
+    from acumen_core.note_bundle import project
+    return project.real_targets()
+
+
+def bundle_files(ent):
+    return [ent[k] for k in ("topic", "items") if ent.get(k)] + list(ent.get("dupes") or [])
+
+
+def bundle_shas(ent):
+    return {k: sha256_file(ent[k]) for k in ("topic", "items") if ent.get(k)}
+
+
+def bundle_done(entry):
+    return all(entry.get("steps", {}).get(s) == "ok" for s in ("validate", "write", "project"))
+
+
+def pending_bundles(ledger, force=False):
+    """Bundle pairs that need work: new/changed content, or an unfinished (not rejected, not blocked) earlier run."""
+    if not bundles_enabled():
+        return []
+    out = []
+    for slug, ent in sorted(_bundle_ing().scan(cfg.DROP_FOLDER).items()):
+        e = ledger.get("bundle:" + slug, {})
+        changed = e.get("files") != bundle_shas(ent)
+        if force or changed or (not bundle_done(e) and not is_blocked(e) and not e.get("rejected")):
+            out.append(ent)
+    return out
+
+
+def process_bundle(ent, args, ledger):
+    """One pair through validate -> write -> project. Returns "ok", "failed", "wait" or "skip"."""
+    ing = _bundle_ing()
+    slug = ent["slug"]
+    key = "bundle:" + slug
+    shas = bundle_shas(ent)
+    entry = ledger.get(key, {})
+    changed = entry.get("files") != shas
+    if changed:
+        entry = {"files": shas, "steps": {}, "first_seen": entry.get("first_seen") or datetime.now().isoformat(timespec="seconds")}
+        if ledger.get(key, {}).get("published") and ledger[key].get("files") == shas:
+            entry["published"] = ledger[key]["published"]
+    if not args.force and not changed:
+        if entry.get("rejected"):
+            return "skip"
+        if is_blocked(entry):
+            log(f"[!] Skipping {slug}: {entry['blocked']}")
+            return "skip"
+        if bundle_done(entry):
+            return "skip"
+    log(f"[>] bundle {slug}")
+    allow = 1.0 if getattr(args, "allow_churn", False) else None
+    try:
+        out = ing.ingest_pair(ent, _bundle_store(), _bundle_targets(), dry_run=args.dry_run, allow_churn=allow)
+    except Exception as e:                     # bundle may be written but not projected: the next run completes it
+        entry.setdefault("steps", {})["project"] = "failed"
+        note_failure(entry, "project", str(e))
+        entry["updated"] = datetime.now().isoformat(timespec="seconds")
+        ledger[key] = entry
+        save_ledger(ledger)
+        write_error(slug, "ingest_bundle", str(e)[:500], action="log_only")
+        log(f"    [X] bundle {slug}: unexpected error: {e}")
+        return "failed"
+    if out.action == "wait":
+        now = time.time()
+        entry["waiting_since"] = entry.get("waiting_since") or now
+        if now - entry["waiting_since"] >= cfg.INGEST_PAIR_WAIT and not entry.get("wait_logged"):
+            entry["wait_logged"] = True
+            log(f"[!] {slug}: {out.message} (more than {cfg.INGEST_PAIR_WAIT}s). Drop the missing file, or the exported pair for an update.")
+        ledger[key] = entry
+        if not args.dry_run:
+            save_ledger(ledger)
+        return "wait"
+    if out.action == "reject":
+        text = ing.reject_report(slug, out.report, [out.message] if not out.report else None)
+        qdir = os.path.join(PROJECT_DIR, "quarantine", datetime.now().strftime("%Y-%m-%d"), "errors")
+        if not args.dry_run:
+            rp = ing.write_reject(ent, text, qdir)
+            entry["steps"] = {"validate": "failed"}
+            entry["rejected"] = True
+            entry["last_error"] = out.message[:500]
+            entry["updated"] = datetime.now().isoformat(timespec="seconds")
+            ledger[key] = entry
+            save_ledger(ledger)
+            write_error(slug, "ingest_bundle", ("rejected: " + out.message)[:500], action="log_only")
+        log(f"    [X] bundle {slug} rejected: {out.message[:200]}")
+        log(f"        see {slug}.reject.txt next to the dropped file; paste it into the chat and drop the corrected pair")
+        return "failed"
+    if args.dry_run:
+        c = out.plan.counts() if out.plan else {}
+        log(f"    [o] would {out.action} {slug} -> {c}")
+        return "ok"
+    entry["steps"] = {"validate": "ok", "write": "ok", "project": "ok"}
+    entry.update({"uid": out.uid, "rev": out.rev, "action": out.action, "updated": datetime.now().isoformat(timespec="seconds")})
+    for k in ("last_error", "blocked", "attempts", "rejected", "waiting_since", "wait_logged", "retry_after"):
+        entry.pop(k, None)
+    ledger[key] = entry
+    save_ledger(ledger)
+    ing.clear_reject(ent)
+    c = out.plan.counts() if out.plan else {}
+    held = len(out.plan.conflicts) if out.plan else 0
+    log(f"[OK] bundle {slug} -> {out.uid} rev {out.rev} ({out.action}) {c}" + (f"  [!] {held} item(s) held: edited in the console, see the plan" if held else ""))
+    if out.message and out.action in ("noop", "reproject"):
+        log(f"    {out.message}", args, always=False)
+    return "ok"
+
+
+def process_bundle_batch(ents, args, ledger):
+    done, failed, waiting = [], [], []
+    for ent in ents:
+        try:
+            r = process_bundle(ent, args, ledger)
+        except Exception as e:
+            log(f"[X] bundle {ent['slug']}: unexpected error: {e}")
+            write_error(ent["slug"], "ingest_bundle", str(e), action="log_only")
+            r = "failed"
+        (done if r == "ok" else failed if r == "failed" else waiting if r == "wait" else []).append(ent)
+    if done and cfg.INGEST_LINK and not args.dry_run:
+        link_catalog(args)
+    return done, failed, waiting
+
+
+def _bundle_delete_blocker(ent, entry):
+    """Why the dropped pair must NOT be deleted yet (None = safe: stored, committed, pushed, files unchanged)."""
+    if not bundle_done(entry) or is_blocked(entry) or entry.get("rejected"):
+        return "not fully ingested"
+    if entry.get("files") != bundle_shas(ent):
+        return "files changed since they were ingested"
+    uid = entry.get("uid")
+    if not uid or not os.path.isdir(os.path.join(cfg.NOTE_BUNDLES_DIR, uid)):
+        return "bundle folder not found"
+    rel = os.path.relpath(os.path.join(cfg.NOTE_BUNDLES_DIR, uid), PROJECT_DIR).replace("\\", "/")
+    if git("ls-files", "--error-unmatch", "--", rel + "/meta.json").returncode != 0:
+        return f"{rel} is not tracked by git"
+    if git("diff", "--quiet", "HEAD", "--", rel).returncode != 0:
+        return f"{rel} has uncommitted changes"
+    if unpushed_count() != 0:
+        return "commits not pushed yet"
+    return None
+
+
+def delete_published_bundles(ents, ledger, args):
+    if not cfg.INGEST_DELETE_SOURCE or args.dry_run:
+        return 0
+    n = 0
+    for ent in ents:
+        key = "bundle:" + ent["slug"]
+        entry = ledger.get(key, {})
+        why = _bundle_delete_blocker(ent, entry)
+        if why:
+            log(f"[~] Kept in drop folder: {ent['slug']} ({why})")
+            continue
+        for p in bundle_files(ent):
+            try:
+                os.remove(p)
+            except OSError as e:
+                log(f"[!] Could not delete {os.path.basename(p)} from the drop folder: {e}")
+        entry["published"] = True
+        ledger[key] = entry
+        save_ledger(ledger)
+        log(f"[OK] Removed from drop folder (published): {ent['slug']}")
+        n += 1
+    return n
+
+
+# ---------------------------------------------------------------------------
 # push
 # ---------------------------------------------------------------------------
 
@@ -437,6 +632,7 @@ def publish_paths():
         os.path.join(cfg.OUTPUT_DIR, "mcqs"), cfg.RELATED_LINKS_FILE, cfg.PEARLS_JSON,
         cfg.FLASHCARDS_LEDGER_FILE, os.path.join(PROJECT_DIR, "mcq_ledger.json"),
         cfg.THEORY_PEARLS_LEDGER_FILE, cfg.LINKS_LEDGER_FILE,
+        cfg.NOTE_BUNDLES_DIR,
     ]
     return [os.path.relpath(p, PROJECT_DIR).replace("\\", "/") for p in cands if os.path.exists(p)]
 
@@ -548,8 +744,8 @@ def delete_published_sources(paths, ledger, args):
 
 def run_preflight(args):
     """Fail fast on missing/invalid keys for the chosen provider. Returns True when ready."""
-    if args.dry_run or args.no_preflight:
-        return True
+    if args.dry_run or args.no_preflight or not legacy_enabled():
+        return True                          # bundle-only mode never calls an LLM
     prof = lp.profile(args.llm)
     print(f"Provider: {args.llm}")
     for t in lp.PIPELINE_TASKS:
@@ -606,27 +802,39 @@ def process_batch(files, args, ledger):
 
 
 def cmd_once(args):
-    if not require_drop_folder() or not run_preflight(args) or not acquire_lock():
+    if not require_drop_folder() or not acquire_lock():
         return 1
     try:
         ledger = load_ledger()
+        bundles = []
         if args.file:
             p = args.file if os.path.isfile(args.file) else os.path.join(cfg.DROP_FOLDER, args.file)
             if not os.path.isfile(p):
                 print(f"[X] File not found: {args.file}")
                 return 1
-            files = [p]
+            if _bundle_ing().is_bundle_file(os.path.basename(p)):
+                files = []
+                bundles = [e for e in _bundle_ing().scan(cfg.DROP_FOLDER).values() if os.path.abspath(p) in [os.path.abspath(x) for x in bundle_files(e)]]
+            else:
+                files = [p]
         else:
             files = pending_files(ledger, args.force)
-        if not files:
+            bundles = pending_bundles(ledger, args.force)
+        if not files and not bundles:
             log("[~] Nothing to do.")
             return 0
-        processed, failed = process_batch(files, args, ledger)
-        if processed and want_push(args):
-            if push(args, processed):
+        if files and not run_preflight(args):        # only legacy notes call an LLM
+            return 1
+        processed, failed = process_batch(files, args, ledger) if files else ([], [])
+        bdone, bfailed, bwait = process_bundle_batch(bundles, args, ledger)
+        if processed or bdone:
+            if want_push(args) and push(args, processed + ["bundle:" + e["slug"] for e in bdone]):
                 delete_published_sources([p for p in files if os.path.basename(p) in processed], ledger, args)
-        log(f"Done: {len(processed)} ok, {len(failed)} failed.")
-        return 1 if failed else 0
+                delete_published_bundles(bdone, ledger, args)
+        for e in bwait:
+            log(f"[~] {e['slug']}: waiting for the partner file (nothing was ingested)")
+        log(f"Done: {len(processed) + len(bdone)} ok, {len(failed) + len(bfailed)} failed" + (f", {len(bwait)} waiting." if bwait else "."))
+        return 1 if (failed or bfailed) else 0
     finally:
         release_lock()
 
@@ -658,6 +866,8 @@ def cmd_watch(args):
     ledger = load_ledger()
     stable = {}                 # path -> (signature, first time seen with that signature)
     batch_names, batch_paths, last_activity = [], {}, None
+    batch_bundles = {}          # slug -> pair, processed this batch (dropped files deleted after the push)
+    bstable = {}                # slug -> (signature, first time seen with that signature)
     try:
         while True:
             now = time.time()
@@ -692,11 +902,43 @@ def cmd_watch(args):
                     n = os.path.basename(p)
                     if n in failed:
                         ledger.setdefault(n, {})["retry_after"] = time.time() + 600
-            elif (batch_names and last_activity and want_push(args)
-                  and now - last_activity >= cfg.INGEST_QUIET_SECONDS):
+            if bundles_enabled():
+                bready = []
+                pairs = _bundle_ing().scan(cfg.DROP_FOLDER)
+                for slug, ent in pairs.items():
+                    sig = _bundle_ing().pair_signature(ent)
+                    if bstable.get(slug, (None, 0))[0] != sig:
+                        bstable[slug] = (sig, now)
+                        continue
+                    if now - bstable[slug][1] < cfg.FILE_STABILITY_WAIT:
+                        continue
+                    e = ledger.get("bundle:" + slug, {})
+                    changed = e.get("files") != bundle_shas(ent)
+                    if (changed or (not bundle_done(e) and not is_blocked(e) and not e.get("rejected"))) and e.get("retry_after", 0) <= now:
+                        bready.append(ent)
+                for slug in list(bstable):
+                    if slug not in pairs:
+                        bstable.pop(slug)
+                if not batch_bundles and not batch_names:       # identical re-drop of a published pair: clean up
+                    stale = [ent for slug, ent in pairs.items() if ledger.get("bundle:" + slug, {}).get("published")
+                             and ledger["bundle:" + slug].get("files") == bundle_shas(ent)]
+                    if stale:
+                        delete_published_bundles(stale, ledger, args)
+                if bready:
+                    bdone, bfailed, bwait = process_bundle_batch(bready, args, ledger)
+                    for ent in bdone:
+                        batch_names.append("bundle:" + ent["slug"])
+                        batch_bundles[ent["slug"]] = ent
+                    for ent in bfailed:
+                        ledger.setdefault("bundle:" + ent["slug"], {})["retry_after"] = time.time() + 600
+                    if bdone:
+                        last_activity = time.time()
+            if (not ready and batch_names and last_activity and want_push(args)
+                    and now - last_activity >= cfg.INGEST_QUIET_SECONDS):
                 if push(args, batch_names):
                     delete_published_sources(list(batch_paths.values()), ledger, args)
-                    batch_names, batch_paths, last_activity = [], {}, None
+                    delete_published_bundles(list(batch_bundles.values()), ledger, args)
+                    batch_names, batch_paths, batch_bundles, last_activity = [], {}, {}, None
                 else:
                     last_activity = time.time()     # retry after another quiet window
             wake.wait(timeout=cfg.POLL_INTERVAL)
@@ -706,6 +948,7 @@ def cmd_watch(args):
         if batch_names and want_push(args):
             if push(args, batch_names):
                 delete_published_sources(list(batch_paths.values()), ledger, args)
+                delete_published_bundles(list(batch_bundles.values()), ledger, args)
         return 0
     finally:
         if obs:
@@ -718,8 +961,8 @@ def cmd_retry(args):
     ledger = load_ledger()
     n = 0
     for e in ledger.values():
-        if e.get("blocked") or e.get("attempts"):
-            for k in ("blocked", "attempts", "retry_after"):
+        if e.get("blocked") or e.get("attempts") or e.get("rejected"):
+            for k in ("blocked", "attempts", "retry_after", "rejected"):
                 e.pop(k, None)
             n += 1
     save_ledger(ledger)
@@ -736,6 +979,22 @@ def cmd_status(args):
         print(f"Pending drops: {len(pend)}")
         for p in pend:
             print(f"  - {os.path.basename(p)}")
+    bl = {n: e for n, e in ledger.items() if n.startswith("bundle:")}
+    ledger = {n: e for n, e in ledger.items() if not n.startswith("bundle:")}
+    print(f"Mode: INGEST_MODE={cfg.INGEST_MODE}  bundles in store: {len(_bundle_store().scan())}")
+    if bundles_enabled() and cfg.DROP_FOLDER and os.path.isdir(cfg.DROP_FOLDER):
+        pairs = _bundle_ing().scan(cfg.DROP_FOLDER)
+        pend = pending_bundles(load_ledger())
+        print(f"Bundle drops: {len(pairs)} pair(s) in the folder, {len(pend)} pending")
+        for slug, ent in sorted(pairs.items()):
+            e = bl.get("bundle:" + slug, {})
+            note = ("REJECTED: " + e.get("last_error", "")[:100] if e.get("rejected") else "waiting for partner" if not (ent["topic"] and ent["items"]) and not e.get("steps") else "done" if bundle_done(e) else "pending")
+            print(f"  - {slug}: {note}")
+        bad_b = {n: e for n, e in bl.items() if not bundle_done(e) and not e.get("rejected")}
+        for n, e in sorted(bad_b.items()):
+            print(f"  ! {n}: {e.get('last_error', 'incomplete')}")
+            if e.get("blocked"):
+                print(f"      BLOCKED: {e['blocked']}")
     ok = [n for n, e in ledger.items() if all(e.get("steps", {}).get(s) == "ok" for s in STEPS)]
     bad = {n: e for n, e in ledger.items() if n not in ok}
     print(f"Ledger: {len(ok)} complete, {len(bad)} incomplete")
@@ -760,6 +1019,7 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--llm", choices=["openrouter", "gemini"], default=None,
                     help="provider for the WHOLE pipeline (default: PIPELINE_LLM from .env)")
+    ap.add_argument("--allow-churn", action="store_true", help="(bundles) accept an update that drops more than 30%% of a note's items")
     ap.add_argument("--no-preflight", action="store_true", help="skip the startup key check")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()

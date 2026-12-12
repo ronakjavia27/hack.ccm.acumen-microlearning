@@ -85,7 +85,7 @@ def process(rel, path, args, ledger):
     # Replace any previous pearls for this note, then append the new ones.
     import generator  # lazy: heavy module, only needed for the shared appender
     rows = load_json_safe(PEARLS_JSON, [])
-    kept = [r for r in rows if r.get("file_name") != rel]
+    kept = [r for r in rows if r.get("file_name") != rel or r.get("bundle_uid")]   # pearls owned by a note bundle are never replaced
     removed = len(rows) - len(kept)
     if removed:
         save_json_atomic(PEARLS_JSON, kept)

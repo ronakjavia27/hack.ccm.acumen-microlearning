@@ -88,6 +88,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | X-12 | Skill to author HTML topics | `.claude/skills/hackccm-html-topic/` (`SKILL.md`, `contract.md`, `template.html`) |
 | X-13 | Unified trial converter: ESBICM + condensed + curation → `hackccm.trial/v1` store (`--dry-run`, `--validate`, `--digest esbicm|arms|conflicts`; raw inputs live in `archive/trials_raw/`; idempotent, deterministic, no LLM) | `scripts/unify_trials.py`, `trials_curation/*.json` (`merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`) |
 | X-14 | Note bundles in the portal (flag `NOTE_BUNDLES`, default 0): bundle rows join the theory notes, pages rendered at request time, retired note ids/progress/bookmarks aliased to the survivor | `acumen_core/note_bundle/read.py`, `portal/bundles.py`, `portal/loaders.load_theory_notes` |
+| X-15 | Note-bundle projection and ingest: a dropped `<slug>.topic.md` + `<slug>.items.json` pair is validated, stored in `note_bundles/<uid>/` and its cards/MCQs/pearls projected into the flashcard, MCQ and pearl stores (`INGEST_MODE`, default both; console-edit protection, idempotent) | `acumen_core/note_bundle/{project,ingest}.py`, `ingest_watcher.py` |
 
 ## E. Documented but **not present** in the repo
 

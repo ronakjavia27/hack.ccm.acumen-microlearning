@@ -339,9 +339,9 @@ def process(src, args, ledger):
     store = load_store(src["system"], src["subtopic"])
     # Replace this source's previous questions (re-generation on change / --force).
     old_ids = set(prev.get("ids") or [])
-    # Hand-seeded questions (origin == "seed") are never replaced.
+    # Hand-seeded questions (origin == "seed") and questions owned by a note bundle (bundle_uid) are never replaced.
     store["questions"] = [q for q in store["questions"]
-                          if q.get("id") not in old_ids or q.get("origin") == "seed"]
+                          if q.get("id") not in old_ids or q.get("origin") == "seed" or q.get("bundle_uid")]
     seen = {norm_stem(q.get("stem", "")) for q in store["questions"]}
 
     made = []

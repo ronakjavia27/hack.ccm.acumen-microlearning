@@ -355,7 +355,13 @@ NOTE-BUNDLE LIBRARY (Phase 5: the portal reads bundles only when NOTE_BUNDLES=1;
   Phase 5 (portal read path; needs a golden baseline from before the change):
   KV_LOCAL=1 python scripts/golden_snapshot.py --label X   # NOTE_BUNDLES=0 must equal the baseline; then NOTE_BUNDLES=1 NOTE_BUNDLES_DIR=migration_work/seeds with another label
   python scripts/migrate/bundle_golden_diff.py FLAG0_LABEL FLAG1_LABEL   # DOM-identical pages, identical MCQ/pearl payloads, retired notes listed
-  Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: NOTE_BUNDLES=1 (portal reads bundles; Vercel only, never on the pipeline PC), NOTE_BUNDLES_DIR (default <repo>/note_bundles).
+  Phase 6 (ingest of bundle pairs; all dev checks use copies / a separate git worktree and never touch the real stores):
+  python scripts/migrate/project_check.py                  # invariance: seeds projected onto COPIES of the stores change only additive fields; idempotent; scenarios
+  python scripts/migrate/project_check.py --bundles migration_work/enriched_store --no-strict   # report what the enriched notes would add/change
+  python scripts/migrate/ingest_sandbox.py                 # 32 ingest scenarios on a throw-away store
+  python scripts/migrate/ingest_e2e.py                     # the real ingest_watcher.py in a temp git worktree (once/status/retry/watch, --no-push)
+  Real use: drop <slug>.topic.md + <slug>.items.json into DROP_FOLDER, python ingest_watcher.py once [--allow-churn] (INGEST_MODE=bundle needs no API key); a rejected pair gets <slug>.reject.txt beside it.
+  Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: INGEST_MODE (legacy|bundle|both), INGEST_PAIR_WAIT, INGEST_LINK, NOTE_BUNDLES=1 (portal reads bundles; Vercel only, never on the pipeline PC), NOTE_BUNDLES_DIR (default <repo>/note_bundles).
 
 NOTE-BUNDLE CHAT SKILL (Phase 2)
   python scripts/build_skill_validator.py --check          # exit 1 if the skill's validator / dialect.md are stale

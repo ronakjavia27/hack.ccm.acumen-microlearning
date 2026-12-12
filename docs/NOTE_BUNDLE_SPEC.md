@@ -1,6 +1,6 @@
 # Note bundle spec — dialect 1
 
-**Status: Phase 5 (portal read path behind `NOTE_BUNDLES`, default off).** `acumen_core/note_bundle/` is tested; the portal reads bundles only when `NOTE_BUNDLES=1` (`read.py`, `portal/bundles.py`); the ingester and the console do not use it yet, and nothing in production sets the flag. Migration phases: see the "Note-bundle migration" entries in `docs/CHANGELOG.md`.
+**Status: Phase 6 (ingester bundle mode and projection; portal read path behind `NOTE_BUNDLES`, default off).** `acumen_core/note_bundle/` is tested; the portal reads bundles only when `NOTE_BUNDLES=1` (`read.py`, `portal/bundles.py`); the ingester (`INGEST_MODE`, `acumen_core/note_bundle/{ingest,project}.py`) writes bundles and projects their items; the console does not use it yet, and nothing in production sets the flag. Migration phases: see the "Note-bundle migration" entries in `docs/CHANGELOG.md`.
 
 A **note bundle** is one note stored as two authored files plus two generated ones:
 

@@ -152,6 +152,10 @@ INGEST_QUIET_SECONDS = int(os.getenv("INGEST_QUIET_SECONDS", "60"))         # qu
 INGEST_AUTO_PUSH = os.getenv("INGEST_AUTO_PUSH", "1").strip().lower() not in ("0", "false", "no", "off")
 INGEST_DELETE_SOURCE = os.getenv("INGEST_DELETE_SOURCE", "1").strip().lower() not in ("0", "false", "no", "off")  # delete the dropped file once its note is pushed
 INGEST_HEARTBEAT_SECONDS = int(os.getenv("INGEST_HEARTBEAT_SECONDS", "30"))   # progress line while a step runs
+# Note bundles (Phase 6). legacy = only the old .md/.html path; bundle = only <slug>.topic.md + <slug>.items.json pairs; both = either.
+INGEST_MODE = (os.getenv("INGEST_MODE", "both").strip().lower() if os.getenv("INGEST_MODE", "both").strip().lower() in ("legacy", "bundle", "both") else "both")
+INGEST_PAIR_WAIT = int(os.getenv("INGEST_PAIR_WAIT", "600"))                  # seconds a lone bundle file waits for its partner before one warning
+INGEST_LINK = os.getenv("INGEST_LINK", "0").strip().lower() in ("1", "true", "yes", "on")   # run the LLM linker after a bundle batch (default off: no LLM for bundles)
 THEORY_PEARLS_LEDGER_FILE = os.path.join(PROJECT_DIR, "theory_pearls_ledger.json")  # sha256 per theory note -> pearls extracted
 
 # THEORY folder abbreviations -> canonical subtopic-vocab system(s)
