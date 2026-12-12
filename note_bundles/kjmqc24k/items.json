@@ -1,0 +1,1194 @@
+{
+ "_bundle": "intellivent-asv-closed-loop-ventilation",
+ "uid": "kjmqc24k",
+ "rev": 0,
+ "dialect": 1,
+ "cards": [
+  {
+   "key": "c-what-is-intellivent-asv",
+   "id": null,
+   "front": "What is INTELLiVENT-ASV?",
+   "back": "A fully closed-loop mode, based on adaptive support ventilation, that adjusts ventilation and oxygenation automatically.",
+   "tier": "authored",
+   "section": "overview",
+   "page": true,
+   "deck": false,
+   "seed": true
+  },
+  {
+   "key": "c-what-does-the-clinician-set",
+   "id": "39d0b6e8-e63c-4078-99c6-e4b8a01b73ea",
+   "front": "What does the clinician set?",
+   "back": "Patient type and target ranges for end-tidal CO₂ and oxygen saturation.",
+   "tier": "recall",
+   "section": "overview",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-does-the-clinician-set"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-what-does-the-ventilator-adjust",
+   "id": "60e4e20a-cfaa-4253-8470-928313eb5ddf",
+   "front": "What does the ventilator adjust?",
+   "back": "Rate, tidal volume, inspiratory time, PEEP and FiO₂.",
+   "tier": "recall",
+   "section": "compare",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-does-the-ventilator-adjust"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-which-parameter-does-the-co-controller-target",
+   "id": "9c96887e-ba3e-4f64-bb20-aed702c1ed7a",
+   "front": "Which parameter does the CO₂ controller target?",
+   "back": "End-tidal CO₂.",
+   "tier": "recall",
+   "section": "ctrl",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "which-parameter-does-the-co-controller-target"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-what-does-the-oxygenation-controller-adjust",
+   "id": "3b6f3493-212b-4444-a480-7d9da1928d4b",
+   "front": "What does the oxygenation controller adjust?",
+   "back": "FiO₂ and PEEP, guided by saturation.",
+   "tier": "recall",
+   "section": "ctrl",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-does-the-oxygenation-controller-adjust"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-principle-behind-rate-and-tidal-volume-selection",
+   "id": "ab144784-b4c8-4efc-9272-d7bcb919e9f6",
+   "front": "Principle behind rate and tidal volume selection?",
+   "back": "Minimal work of breathing, using the respiratory time constant.",
+   "tier": "recall",
+   "section": "ctrl",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "principle-behind-rate-and-tidal-volume-selection"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-patient-information-entered-at-the-start",
+   "id": "1338d66d-3863-492a-96f1-9615d1fb7b1e",
+   "front": "Patient information entered at the start?",
+   "back": "Sex, height (for ideal body weight) and lung condition.",
+   "tier": "recall",
+   "section": "setup",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "patient-information-entered-at-the-start"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-mode-change-needed-between-passive-and-active-br",
+   "id": "b6bd014d-4d5e-4e3d-8b07-1f7da88e3b69",
+   "front": "Mode change needed between passive and active breathing?",
+   "back": "No; the mode adapts automatically.",
+   "tier": "recall",
+   "section": null,
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "mode-change-needed-between-passive-and-active-breathing"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-what-is-quick-wean",
+   "id": "5e15da15-06d5-4eea-8819-8e6fcd679e42",
+   "front": "What is Quick Wean?",
+   "back": "An automated weaning function that reduces support, screens readiness and can run spontaneous breathing trials.",
+   "tier": "recall",
+   "section": "feat",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-is-quick-wean"
+   },
+   "tags": [
+    "Mechanical Ventilation",
+    "Weaning & Liberation from Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-lung-protection-parameters-monitored",
+   "id": null,
+   "front": "Lung-protection parameters monitored?",
+   "back": "Tidal volume, pressures, driving pressure and mechanical power.",
+   "tier": "authored",
+   "section": "ctrl",
+   "page": true,
+   "deck": false,
+   "seed": true
+  },
+  {
+   "key": "c-dynamic-lung-display-shows",
+   "id": "81704e24-c33c-4b7c-9156-04d4da78b436",
+   "front": "Dynamic Lung display shows?",
+   "back": "Real-time compliance and resistance.",
+   "tier": "recall",
+   "section": "ctrl",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "dynamic-lung-display-shows"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-asv-versus-intellivent-asv",
+   "id": null,
+   "front": "ASV versus INTELLiVENT-ASV?",
+   "back": "ASV closes the loop on ventilation only; INTELLiVENT also controls oxygenation and can run weaning.",
+   "tier": "authored",
+   "section": "compare",
+   "page": true,
+   "deck": false,
+   "seed": true
+  },
+  {
+   "key": "c-target-for-chronic-hypercapnia",
+   "id": "c3c71d55-ba46-4d8a-9a52-2726bbc60594",
+   "front": "Target for chronic hypercapnia?",
+   "back": "A higher end-tidal CO₂ and lower saturation range than normal.",
+   "tier": "recall",
+   "section": "targets",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "target-for-chronic-hypercapnia"
+   },
+   "tags": [
+    "Mechanical Ventilation",
+    "COPD"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-target-for-brain-injury",
+   "id": "5ad68411-23b8-4574-b930-aebb825535e9",
+   "front": "Target for brain injury?",
+   "back": "Avoid hypercapnia and hypoxaemia.",
+   "tier": "recall",
+   "section": "targets",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "target-for-brain-injury"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-main-practical-benefit-shown-in-trials",
+   "id": "0c248c1a-11f5-4da7-8fc2-7cc416580d94",
+   "front": "Main practical benefit shown in trials?",
+   "back": "Fewer manual adjustments with safe ventilation.",
+   "tier": "recall",
+   "section": "evid",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "main-practical-benefit-shown-in-trials"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-bialais-2016-conclusion",
+   "id": null,
+   "front": "Bialais 2016 conclusion?",
+   "back": "Less manual intervention, more variable PEEP and pressure, safe and effective ventilation.",
+   "tier": "authored",
+   "section": "evid",
+   "page": true,
+   "deck": false,
+   "seed": true
+  },
+  {
+   "key": "c-systematic-review-2021-conclusion",
+   "id": "32a89660-c5dd-4265-973c-3440e06f399f",
+   "front": "Systematic review 2021 conclusion?",
+   "back": "As safe as conventional modes; no superiority for ventilation duration or other patient outcomes.",
+   "tier": "recall",
+   "section": "evid",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "systematic-review-2021-conclusion"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-why-check-a-blood-gas-with-this-mode",
+   "id": "4aaa655d-a6df-4370-a361-a62f06b94206",
+   "front": "Why check a blood gas with this mode?",
+   "back": "End-tidal CO₂ may not match arterial CO₂, especially with high dead space.",
+   "tier": "recall",
+   "section": "limits",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "why-check-a-blood-gas-with-this-mode"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-signal-dependence",
+   "id": null,
+   "front": "Signal dependence?",
+   "back": "Needs reliable end-tidal CO₂ and pulse oximetry.",
+   "tier": "authored",
+   "section": "limits",
+   "page": true,
+   "deck": false,
+   "seed": true
+  },
+  {
+   "key": "c-can-controllers-be-switched-off",
+   "id": "69be5a71-00a0-4aa8-896e-d680d1378009",
+   "front": "Can controllers be switched off?",
+   "back": "Yes; each can be set to manual.",
+   "tier": "recall",
+   "section": null,
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "can-controllers-be-switched-off"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-is-it-proven-to-shorten-ventilation",
+   "id": "d18fe2fa-40b1-485f-8a62-78174392ede5",
+   "front": "Is it proven to shorten ventilation?",
+   "back": "No.",
+   "tier": "recall",
+   "section": "pearls",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "is-it-proven-to-shorten-ventilation"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-what-does-positive-ii-test",
+   "id": "2458ad60-e8bd-4137-a700-412bdf7ec055",
+   "front": "What does POSITiVE II test?",
+   "back": "Whether the mode improves quality of ventilation after cardiac surgery.",
+   "tier": "recall",
+   "section": "evid",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-does-positive-ii-test"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ],
+   "page": true
+  },
+  {
+   "key": "c-how-does-intellivent-asv-differ-from-asv-and-con",
+   "id": "2166a6cb-5711-425e-935b-e23abb9e88b2",
+   "front": "How does INTELLiVENT-ASV differ from ASV and conventional pressure control or support in what it closes and adjusts?",
+   "back": "**Why/Mechanism:** It closes both ventilation and oxygenation loops, whereas ASV closes only minute ventilation and conventional modes close none.\n**Action:** It adjusts rate, tidal volume, inspiratory time, PEEP and FiO₂ automatically; ASV adjusts rate, tidal volume and inspiratory time; conventional modes are set by the clinician.\n**Key numbers:** Targets are end-tidal CO₂ and saturation ranges for INTELLiVENT-ASV, percentage of minute ventilation for ASV, and pressures, volumes and rate for conventional modes.\n**Pitfall:** No mode changes are needed for assist and wean with INTELLiVENT-ASV or ASV, but conventional modes require switching.",
+   "tier": "concept",
+   "section": "compare",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "how-does-intellivent-asv-differ-from-asv-and-conventional-pressure-control-or-support-in-what-it-closes-and-adjusts"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ]
+  },
+  {
+   "key": "c-how-do-the-ventilation-and-oxygenation-controlle",
+   "id": "3cbad5e9-542d-4864-97fd-6934ad5e643c",
+   "front": "How do the ventilation and oxygenation controllers in INTELLiVENT-ASV work, and what limits protect the lung?",
+   "back": "**Why/Mechanism:** The CO₂ controller targets end-tidal CO₂ and adjusts minute ventilation, then picks respiratory rate and tidal volume from the minimal-work-of-breathing principle and measured respiratory time constant. The oxygenation controller targets pulse oximetry saturation and adjusts FiO₂ and PEEP together guided by the saturation response.\n**Action:** Both controllers work to avoid hypoxaemia and hyperoxaemia, and lung-protective limits on tidal volume and pressure are applied.\n**Pitfall:** The controllers depend on reliable signals; a poor end-tidal CO₂ or pulse oximeter signal gives poor control.",
+   "tier": "concept",
+   "section": "ctrl",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "how-do-the-ventilation-and-oxygenation-controllers-in-intellivent-asv-work-and-what-limits-protect-the-lung"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ]
+  },
+  {
+   "key": "c-what-lung-protective-variables-does-intellivent",
+   "id": "952d343e-17bd-4774-8f9d-11671fb1a2df",
+   "front": "What lung-protective variables does INTELLiVENT-ASV monitor, and when would you use manual override?",
+   "back": "**Why/Mechanism:** It monitors driving pressure and mechanical power and shows compliance and resistance on a Dynamic Lung graphic to help the clinician.\n**Action:** Any controller can be set to manual, for example if a sensor is unreliable.\n**Pitfall:** The clinician still sets the overall approach, for example in ARDS; the mode does not replace clinical judgment.",
+   "tier": "concept",
+   "section": "ctrl",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-lung-protective-variables-does-intellivent-asv-monitor-and-when-would-you-use-manual-override"
+   },
+   "tags": [
+    "Mechanical Ventilation",
+    "ARDS"
+   ]
+  },
+  {
+   "key": "c-how-do-you-set-up-intellivent-asv-and-choose-tar",
+   "id": "2414a612-7834-4979-9938-6dc38aabfc22",
+   "front": "How do you set up INTELLiVENT-ASV and choose targets for different lung conditions?",
+   "back": "**Action:** Enter sex and height to give ideal body weight, choose the lung condition (normal lung, ARDS, chronic hypercapnia, brain injury), set end-tidal CO₂ and oxygen saturation target ranges appropriate to the condition, then start ventilation.\n**Why/Mechanism:** Targets follow physiology, not a fixed table; for ARDS use normal or permissive hypercapnia within limits and a lower accepted saturation with attention to PEEP and driving pressure; for chronic hypercapnia accept a higher baseline CO₂ and lower saturation target; for brain injury avoid hypercapnia and hypoxaemia.\n**Pitfall:** Check end-tidal CO₂ against arterial CO₂ with a blood gas and confirm pulse oximeter signal reliability.",
+   "tier": "concept",
+   "section": "setup",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "how-do-you-set-up-intellivent-asv-and-choose-targets-for-different-lung-conditions"
+   },
+   "tags": [
+    "Mechanical Ventilation",
+    "ARDS",
+    "COPD"
+   ]
+  },
+  {
+   "key": "c-what-features-of-intellivent-asv-support-the-tra",
+   "id": "b459c65d-1a20-48aa-8a2d-e1f4331679f5",
+   "front": "What features of INTELLiVENT-ASV support the transition from controlled to supported breathing and weaning?",
+   "back": "**Why/Mechanism:** It detects spontaneous breaths and shifts from controlled to supported breathing automatically, so one mode can cover the course from intubation to weaning without switching modes.\n**Action:** Quick Wean reduces pressure support, screens for readiness, and can run automated spontaneous breathing trials.\n**Key numbers:** Visual decision support includes a cockpit of targets versus actual values, trend graphs, and a Dynamic Lung display.\n**Pitfall:** Staff still need to understand closed-loop logic and the limits set for each patient type.",
+   "tier": "concept",
+   "section": "feat",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-features-of-intellivent-asv-support-the-transition-from-controlled-to-supported-breathing-and-weaning"
+   },
+   "tags": [
+    "Mechanical Ventilation",
+    "Weaning & Liberation from Ventilation"
+   ]
+  },
+  {
+   "key": "c-what-does-the-randomised-evidence-show-for-intel",
+   "id": "fc4790a5-4d27-49f1-903a-ab9bddaed00b",
+   "front": "What does the randomised evidence show for INTELLiVENT-ASV, and what are its main limitations?",
+   "back": "**Why/Mechanism:** Bialais 2016 randomised 80 patients expected to ventilate more than 48 h and found similar median ventilation parameters except PEEP and end-tidal CO₂, fewer manual adjustments, more variable PEEP and inspiratory pressure, and safe ventilation, but peak pressure was more often outside the optimal range. Botta 2021 systematic review of 10 randomised trials found it as safe as conventional modes but no superiority in duration of ventilation or patient-centred outcomes.\n**Action:** Use it for consistency and workload, not expecting shorter ventilation or better survival; POSITiVE II is testing quality of ventilation in post-cardiac-surgery patients.\n**Pitfall:** It depends on reliable end-tidal CO₂ and pulse oximetry; end-tidal CO₂ can differ from arterial CO₂ especially with high dead space, so check blood gases.",
+   "tier": "concept",
+   "section": "evid",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-does-the-randomised-evidence-show-for-intellivent-asv-and-what-are-its-main-limitations"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ]
+  },
+  {
+   "key": "c-how-does-intellivent-asv-divide-ventilator-contr",
+   "id": "6f9f4283-a86b-4021-893e-c95d8ee8a985",
+   "front": "How does INTELLiVENT-ASV divide ventilator control between the clinician and the machine?",
+   "back": "**Mechanism:** It is a fully closed-loop mode built on adaptive support ventilation that adjusts ventilation and oxygenation automatically.\n**Clinician sets:** patient type plus target ranges for end-tidal CO₂ and oxygen saturation.\n**Machine adjusts:** rate, tidal volume, inspiratory time, PEEP and FiO₂.\n**Two controllers:** the CO₂ controller targets end-tidal CO₂; the oxygenation controller adjusts FiO₂ and PEEP guided by saturation.\n**Action:** at start, enter sex, height (for ideal body weight) and lung condition.",
+   "tier": "concept",
+   "section": "overview",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "how-does-intellivent-asv-divide-ventilator-control-between-the-clinician-and-the-machine"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ]
+  },
+  {
+   "key": "c-why-does-intellivent-asv-select-respiratory-rate",
+   "id": "383c25c0-0c94-4a66-a336-b0194e7f1b7c",
+   "front": "Why does INTELLiVENT-ASV select respiratory rate and tidal volume the way it does?",
+   "back": "**Mechanism:** The mode picks rate and tidal volume according to the principle of minimal work of breathing, using the respiratory time constant.\n**Why it matters:** Because the target is least work rather than a fixed set rate or volume, the ventilator re-derives the breathing pattern itself as the patient's mechanics change.\n**Pitfall:** The derived pattern is not itself proof of lung protection, so tidal volume, pressures, driving pressure and mechanical power remain parameters to monitor.",
+   "tier": "concept",
+   "section": null,
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "why-does-intellivent-asv-select-respiratory-rate-and-tidal-volume-the-way-it-does"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ]
+  },
+  {
+   "key": "c-what-happens-when-a-patient-moves-from-passive-t",
+   "id": "7d686e80-80a1-4779-918f-cfb662b7cf7a",
+   "front": "What happens when a patient moves from passive to active breathing on INTELLiVENT-ASV, and how does Quick Wean fit in?",
+   "back": "**Action:** No mode change is needed between passive and active breathing; the mode adapts automatically.\n**Quick Wean:** an automated weaning function that reduces support, screens readiness and can run spontaneous breathing trials.\n**Why it matters:** Because the loop closes on both ventilation and oxygenation, the same mode can carry the patient from full support through weaning rather than requiring manual switching.",
+   "tier": "concept",
+   "section": null,
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "what-happens-when-a-patient-moves-from-passive-to-active-breathing-on-intellivent-asv-and-how-does-quick-wean-fit-in"
+   },
+   "tags": [
+    "Mechanical Ventilation",
+    "Weaning & Liberation from Ventilation"
+   ]
+  },
+  {
+   "key": "c-why-should-you-check-a-blood-gas-in-a-patient-ve",
+   "id": "40ea4959-4744-4fb0-a970-1252c5dea8e5",
+   "front": "Why should you check a blood gas in a patient ventilated with INTELLiVENT-ASV, and what does the mode depend on?",
+   "back": "**Pitfall:** End-tidal CO₂ may not match arterial CO₂, especially with high dead space, so the CO₂ controller's target may not reflect true ventilation.\n**Signal dependence:** The mode needs reliable end-tidal CO₂ and pulse oximetry to function.\n**Action:** Each controller can be switched off and set to manual if the signal is unreliable.",
+   "tier": "concept",
+   "section": null,
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "why-should-you-check-a-blood-gas-in-a-patient-ventilated-with-intellivent-asv-and-what-does-the-mode-depend-on"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ]
+  },
+  {
+   "key": "c-how-does-intellivent-asv-differ-from-asv-and-wha",
+   "id": "559c94e9-78ce-47d6-b724-f7201e89de1b",
+   "front": "How does INTELLiVENT-ASV differ from ASV, and what does the trial evidence show?",
+   "back": "**Compare:** ASV closes the loop on ventilation only; INTELLiVENT also controls oxygenation and can run weaning.\n**Evidence:** Bialais 2016 found less manual intervention with more variable PEEP and pressure, with safe and effective ventilation; a 2021 systematic review found it as safe as conventional modes but with no superiority for ventilation duration or other patient outcomes.\n**Pitfall:** It is not proven to shorten ventilation; POSITiVE II is testing whether it improves quality of ventilation after cardiac surgery.",
+   "tier": "concept",
+   "section": "evid",
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "how-does-intellivent-asv-differ-from-asv-and-what-does-the-trial-evidence-show"
+   },
+   "tags": [
+    "Mechanical Ventilation",
+    "Weaning & Liberation from Ventilation"
+   ]
+  },
+  {
+   "key": "c-how-should-targets-and-lung-protection-monitorin",
+   "id": "dfb60f6b-40ca-4f14-ab76-aa2ae38cdeb4",
+   "front": "How should targets and lung-protection monitoring be set for a patient on INTELLiVENT-ASV?",
+   "back": "**Action:** For chronic hypercapnia, set a higher end-tidal CO₂ and a lower saturation range than normal; for brain injury, target avoiding hypercapnia and hypoxaemia.\n**Monitoring:** Tidal volume, pressures, driving pressure and mechanical power are the lung-protection parameters to watch.\n**Dynamic Lung:** displays real-time compliance and resistance.\n**Why it matters:** The main practical benefit shown in trials is fewer manual adjustments with safe ventilation, so safety rests on checking these displayed parameters rather than on the loop alone.",
+   "tier": "concept",
+   "section": null,
+   "deck": true,
+   "seed": true,
+   "legacy": {
+    "deck": "output_files/flashcards/Pulmonology/mechanical-ventilation.json",
+    "source": "engine",
+    "status": "active",
+    "slug": "how-should-targets-and-lung-protection-monitoring-be-set-for-a-patient-on-intellivent-asv"
+   },
+   "tags": [
+    "Mechanical Ventilation"
+   ]
+  }
+ ],
+ "mcqs": [
+  {
+   "key": "q-a-65-year-old-man-with-ards-is-ventilated-with-i",
+   "id": "e5a154e7-dae8-4220-ab34-0afc33fe0be6",
+   "stem": "A 65-year-old man with ARDS is ventilated with INTELLiVENT-ASV. Which parameters does the clinician set directly on this mode?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Peak pressure and inspiratory time values"
+    },
+    {
+     "key": "B",
+     "text": "Target ranges for end-tidal CO₂ and saturation"
+    },
+    {
+     "key": "C",
+     "text": "Tidal volume and respiratory rate limits"
+    },
+    {
+     "key": "D",
+     "text": "Minute ventilation and driving pressure"
+    }
+   ],
+   "answer": "B",
+   "explanation": "In INTELLiVENT-ASV the clinician enters the patient (sex, height, lung condition) and sets target ranges for end-tidal CO₂ and oxygen saturation; the ventilator then adjusts rate, tidal volume, inspiratory time, PEEP and FiO₂. Tidal volume and rate are outputs of the closed loop, not clinician-set targets, although lung-protective limits on volume and pressure are applied by the device.",
+   "difficulty": "medium",
+   "section": "overview",
+   "seed": "weak-section",
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+     "title": "Closed-Loop Adaptive Ventilation"
+    },
+    "origin": null,
+    "created_at": "2026-12-09T13:58:05"
+   },
+   "status": "published",
+   "tags": [
+    "closed-loop ventilation",
+    "ventilator settings",
+    "ARDS"
+   ]
+  },
+  {
+   "key": "q-in-intellivent-asv-which-variable-does-the-venti",
+   "id": "e6407827-b665-4613-86b1-be75ff64c6ab",
+   "stem": "In INTELLiVENT-ASV, which variable does the ventilation controller directly target?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Arterial PaCO₂"
+    },
+    {
+     "key": "B",
+     "text": "Minute ventilation"
+    },
+    {
+     "key": "C",
+     "text": "End-tidal CO₂"
+    },
+    {
+     "key": "D",
+     "text": "Tidal volume"
+    }
+   ],
+   "answer": "C",
+   "explanation": "The CO₂ controller targets end-tidal CO₂ and adjusts the minute ventilation target, from which rate and tidal volume are chosen using the minimal-work-of-breathing principle and the measured respiratory time constant. Minute ventilation is the intermediate variable the controller manipulates, not the target itself, and arterial PaCO₂ is only checked afterwards with a blood gas.",
+   "difficulty": "easy",
+   "section": "ctrl",
+   "seed": true,
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+     "title": "Closed-Loop Adaptive Ventilation"
+    },
+    "origin": null,
+    "created_at": "2026-12-09T13:58:05"
+   },
+   "status": "published",
+   "tags": [
+    "closed-loop ventilation",
+    "capnography"
+   ]
+  },
+  {
+   "key": "q-a-patient-on-intellivent-asv-becomes-hypoxaemic",
+   "id": "5dd2a0de-9e8e-4ef6-8ff8-eec6347be286",
+   "stem": "A patient on INTELLiVENT-ASV becomes hypoxaemic. Which adjustments does the oxygenation controller make?",
+   "options": [
+    {
+     "key": "A",
+     "text": "FiO₂ and PEEP together"
+    },
+    {
+     "key": "B",
+     "text": "FiO₂ alone, titrated stepwise"
+    },
+    {
+     "key": "C",
+     "text": "Rate and tidal volume only"
+    },
+    {
+     "key": "D",
+     "text": "PEEP alone, titrated stepwise"
+    }
+   ],
+   "answer": "A",
+   "explanation": "The oxygenation controller targets pulse oximetry saturation and adjusts FiO₂ and PEEP together, guided by the saturation response, working to avoid both hypoxaemia and hyperoxaemia. Changing FiO₂ alone is what a conventional clinician does; the closed loop moves both variables, while rate and tidal volume belong to the CO₂ controller.",
+   "difficulty": "easy",
+   "section": "ctrl",
+   "seed": true,
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+     "title": "Closed-Loop Adaptive Ventilation"
+    },
+    "origin": null,
+    "created_at": "2026-12-09T13:58:05"
+   },
+   "status": "published",
+   "tags": [
+    "closed-loop ventilation",
+    "oxygenation",
+    "PEEP"
+   ]
+  },
+  {
+   "key": "q-a-man-with-chronic-hypercapnic-copd-is-started-o",
+   "id": "8c5251c3-642b-43ee-aa9c-0b1add8f63ca",
+   "stem": "A man with chronic hypercapnic COPD is started on INTELLiVENT-ASV. Which target approach is appropriate for his condition?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Normal end-tidal CO₂ and standard saturation"
+    },
+    {
+     "key": "B",
+     "text": "Lower end-tidal CO₂ and higher saturation"
+    },
+    {
+     "key": "C",
+     "text": "Normal end-tidal CO₂ and lower saturation"
+    },
+    {
+     "key": "D",
+     "text": "Higher end-tidal CO₂ and lower saturation"
+    }
+   ],
+   "answer": "D",
+   "explanation": "For chronic hypercapnia the source advises accepting a higher baseline CO₂ and using a lower saturation target than in normal lungs. Normal end-tidal CO₂ with a standard saturation range is the approach for normal lungs or post-cardiac surgery, and would push this patient below his usual CO₂ set point.",
+   "difficulty": "medium",
+   "section": "targets",
+   "seed": true,
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+     "title": "Closed-Loop Adaptive Ventilation"
+    },
+    "origin": null,
+    "created_at": "2026-12-09T13:58:05"
+   },
+   "status": "published",
+   "tags": [
+    "COPD",
+    "ventilator targets",
+    "hypercapnia"
+   ]
+  },
+  {
+   "key": "q-in-the-randomised-trial-by-bialais-et-al-2016-co",
+   "id": "4c4aa296-e853-414f-8169-c17a72c2d852",
+   "stem": "In the randomised trial by Bialais et al. (2016) comparing INTELLiVENT-ASV with conventional ventilation over 48 hours, which finding was reported?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Shorter time to extubation and lower mortality"
+    },
+    {
+     "key": "B",
+     "text": "Better oxygenation and fewer organ failures"
+    },
+    {
+     "key": "C",
+     "text": "Fewer manual adjustments, more variable PEEP"
+    },
+    {
+     "key": "D",
+     "text": "Higher tidal volumes and lower respiratory rate"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Median ventilation parameters were similar except PEEP and end-tidal CO₂, but the closed-loop mode needed fewer manual adjustments and delivered more variable PEEP and inspiratory pressure with safe ventilation. Mortality and extubation time were not outcomes of this short 80-patient physiological study, which was not powered for patient-centred endpoints.",
+   "difficulty": "medium",
+   "section": "evid",
+   "seed": true,
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+     "title": "Closed-Loop Adaptive Ventilation"
+    },
+    "origin": null,
+    "created_at": "2026-12-09T13:58:05"
+   },
+   "status": "published",
+   "tags": [
+    "closed-loop ventilation",
+    "clinical trials",
+    "evidence"
+   ]
+  },
+  {
+   "key": "q-according-to-the-2021-systematic-review-of-10-ra",
+   "id": "40196f30-f7e2-44c8-9974-785f31235967",
+   "stem": "According to the 2021 systematic review of 10 randomised trials (Botta et al.), what has been shown for INTELLiVENT-ASV compared with conventional modes?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Shorter duration of mechanical ventilation"
+    },
+    {
+     "key": "B",
+     "text": "Lower ICU mortality and fewer complications"
+    },
+    {
+     "key": "C",
+     "text": "As safe as conventional modes, no advantage"
+    },
+    {
+     "key": "D",
+     "text": "Fewer ventilator days and better survival"
+    }
+   ],
+   "answer": "C",
+   "explanation": "The review concluded the mode is effective for titrating tidal volume, airway pressure and oxygen and is as safe as conventional modes, but no superiority in duration of ventilation or other patient-centred outcomes had been shown. Shorter ventilation and better survival are precisely the outcomes the review found unproven, so the mode should be chosen for consistency and workload, not outcome benefit.",
+   "difficulty": "medium",
+   "section": "evid",
+   "seed": true,
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+     "title": "Closed-Loop Adaptive Ventilation"
+    },
+    "origin": null,
+    "created_at": "2026-12-09T13:58:05"
+   },
+   "status": "published",
+   "tags": [
+    "closed-loop ventilation",
+    "evidence",
+    "systematic review"
+   ]
+  },
+  {
+   "key": "q-a-patient-with-severe-ards-and-high-dead-space-i",
+   "id": "9c654019-2459-456b-891e-74001c2de810",
+   "stem": "A patient with severe ARDS and high dead space is ventilated with INTELLiVENT-ASV. Why must the end-tidal CO₂ be checked against arterial blood gases?",
+   "options": [
+    {
+     "key": "A",
+     "text": "End-tidal CO₂ may differ from arterial CO₂"
+    },
+    {
+     "key": "B",
+     "text": "Pulse oximetry is unreliable in severe ARDS"
+    },
+    {
+     "key": "C",
+     "text": "The capnogram signal drifts with high PEEP"
+    },
+    {
+     "key": "D",
+     "text": "EtCO₂ is falsely low only during weaning"
+    }
+   ],
+   "answer": "A",
+   "explanation": "The controllers depend on reliable signals, and end-tidal CO₂ can differ from arterial CO₂, especially with high dead space, so a blood gas is needed to confirm the target reflects reality. Signal drift with PEEP is not the stated mechanism; the issue is the physiological gradient between end-tidal and arterial CO₂, which makes the CO₂ controller act on a misleading value.",
+   "difficulty": "medium",
+   "section": "setup",
+   "seed": "weak-section",
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+     "title": "Closed-Loop Adaptive Ventilation"
+    },
+    "origin": null,
+    "created_at": "2026-12-09T13:58:05"
+   },
+   "status": "published",
+   "tags": [
+    "capnography",
+    "dead space",
+    "monitoring"
+   ]
+  },
+  {
+   "key": "q-which-best-describes-the-quick-wean-function-of",
+   "id": "5063b165-2e2d-4c24-b96a-a4d14a2b820a",
+   "stem": "Which best describes the Quick Wean function of INTELLiVENT-ASV?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Extubates automatically when criteria are met"
+    },
+    {
+     "key": "B",
+     "text": "Lowers PEEP only, keeping the rate fixed"
+    },
+    {
+     "key": "C",
+     "text": "Switches to pressure support and holds it"
+    },
+    {
+     "key": "D",
+     "text": "Reduces support and can run breathing trials"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Quick Wean is an automated weaning function that reduces pressure support, screens readiness and can run automated spontaneous breathing trials. It does not extubate the patient automatically, and it does not simply hold a fixed level of pressure support, since progressive reduction of support is the point of the protocol.",
+   "difficulty": "easy",
+   "section": "feat",
+   "seed": "weak-section",
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
+     "title": "Closed-Loop Adaptive Ventilation"
+    },
+    "origin": null,
+    "created_at": "2026-12-09T13:58:05"
+   },
+   "status": "published",
+   "tags": [
+    "weaning",
+    "closed-loop ventilation",
+    "spontaneous breathing trial"
+   ]
+  }
+ ],
+ "pearls": [
+  {
+   "key": "p-intellivent-asv-is-a-fully-closed-loop-mode-buil",
+   "id": "4171",
+   "text": "INTELLiVENT-ASV is a fully closed-loop mode built on adaptive support ventilation: the clinician sets target ranges for end-tidal CO2 and SpO2, and the ventilator adjusts respiratory rate, tidal volume, PEEP, and FiO2 breath by breath within safety limits.",
+   "topic": "closed-loop ventilation, INTELLiVENT-ASV, targets",
+   "section": "overview",
+   "seed": true
+  },
+  {
+   "key": "p-in-a-2016-randomized-trial-of-80-patients-expect",
+   "id": "4172",
+   "text": "In a 2016 randomized trial of 80 patients expected to require >48 h of ventilation, INTELLiVENT-ASV required fewer manual adjustments and maintained safe tidal volume, rate, SpO2, and EtCO2 versus conventional ventilation, but peak pressure was more often outside the optimal range.",
+   "topic": "evidence, manual adjustments, peak pressure",
+   "section": "evid",
+   "seed": true
+  },
+  {
+   "key": "p-a-2021-systematic-review-of-10-randomized-trials",
+   "id": "4173",
+   "text": "A 2021 systematic review of 10 randomized trials found INTELLiVENT-ASV as safe as conventional modes for titrating tidal volume, airway pressure, and oxygen, but it did not show superiority in duration of ventilation or other patient-centered outcomes.",
+   "topic": "evidence, outcomes, systematic review",
+   "section": "evid",
+   "seed": true
+  },
+  {
+   "key": "p-use-intellivent-asv-for-consistency-and-reduced",
+   "id": "4174",
+   "text": "Use INTELLiVENT-ASV for consistency and reduced workload, not with the expectation of shorter ventilation or better survival based on current RCT evidence.",
+   "topic": "clinical use, outcomes",
+   "section": "evid",
+   "seed": true
+  },
+  {
+   "key": "p-because-the-co2-controller-targets-end-tidal-co2",
+   "id": "4175",
+   "text": "Because the CO2 controller targets end-tidal CO2, confirm EtCO2 against arterial blood gas, especially with high dead space, where EtCO2 can diverge from PaCO2.",
+   "topic": "capnography, dead space, blood gas",
+   "section": "limits",
+   "seed": true
+  },
+  {
+   "key": "p-if-the-pulse-oximetry-or-capnography-signal-is-u",
+   "id": "4176",
+   "text": "If the pulse oximetry or capnography signal is unreliable, switch the affected controller to manual; a poor signal produces poor closed-loop control.",
+   "topic": "manual override, signal reliability",
+   "section": "limits",
+   "seed": true
+  },
+  {
+   "key": "p-in-ards-set-the-co2-target-to-normal-or-permissi",
+   "id": "4177",
+   "text": "In ARDS, set the CO2 target to normal or permissive hypercapnia within limits and accept a lower SpO2 target while monitoring PEEP and driving pressure; the clinician still sets the overall lung-protective strategy.",
+   "topic": "ARDS, permissive hypercapnia, driving pressure",
+   "section": "targets",
+   "seed": true
+  },
+  {
+   "key": "p-in-chronic-hypercapnia-such-as-copd-accept-a-hig",
+   "id": "4178",
+   "text": "In chronic hypercapnia such as COPD, accept a higher baseline CO2 and use a lower SpO2 target rather than forcing normocapnia.",
+   "topic": "COPD, chronic hypercapnia, oxygen target",
+   "section": "targets",
+   "seed": true
+  },
+  {
+   "key": "p-in-brain-injury-avoid-hypercapnia-and-target-nor",
+   "id": "4179",
+   "text": "In brain injury, avoid hypercapnia and target normocapnia while avoiding hypoxemia.",
+   "topic": "brain injury, normocapnia, oxygenation",
+   "section": "targets",
+   "seed": true
+  },
+  {
+   "key": "p-the-weaning-function-can-lower-support-screen-re",
+   "id": "4180",
+   "text": "The weaning function can lower support, screen readiness, and run automated spontaneous breathing trials, allowing one closed-loop mode to cover intubation through weaning without switching between pressure control and pressure support.",
+   "topic": "weaning, SBT, mode transitions",
+   "section": "overview",
+   "seed": true
+  },
+  {
+   "key": "p-intellivent-asv-monitors-driving-pressure-and-me",
+   "id": "4181",
+   "text": "INTELLiVENT-ASV monitors driving pressure and mechanical power and applies lung-protective limits on tidal volume and pressure, but the clinician must set the overall approach, for example in ARDS.",
+   "topic": "lung protection, driving pressure, mechanical power",
+   "section": "ctrl",
+   "seed": true
+  },
+  {
+   "key": "p-intellivent-asv-is-a-fully-closed-loop-mode-base",
+   "id": "4182",
+   "text": "INTELLiVENT-ASV is a fully closed-loop mode based on adaptive support ventilation that automatically adjusts respiratory rate, tidal volume, inspiratory time, PEEP, and FiO2; the clinician sets patient type and target ranges for end-tidal CO2 and SpO2.",
+   "topic": "closed-loop ventilation, INTELLiVENT-ASV",
+   "section": "overview",
+   "seed": true
+  },
+  {
+   "key": "p-in-intellivent-asv-the-co2-controller-targets-en",
+   "id": "4183",
+   "text": "In INTELLiVENT-ASV, the CO2 controller targets end-tidal CO2 and the oxygenation controller adjusts FiO2 and PEEP guided by SpO2; either controller can be switched to manual if its signal is unreliable.",
+   "topic": "ventilation targets, controllers",
+   "section": "ctrl",
+   "seed": true
+  },
+  {
+   "key": "p-no-mode-change-is-required-between-passive-and-a",
+   "id": "4184",
+   "text": "No mode change is required between passive and active breathing with INTELLiVENT-ASV because the mode adapts automatically, unlike modes that require switching during weaning.",
+   "topic": "mode transitions, weaning",
+   "section": "overview",
+   "seed": "weak-section"
+  },
+  {
+   "key": "p-quick-wean-is-an-automated-intellivent-asv-funct",
+   "id": "4185",
+   "text": "Quick Wean is an automated INTELLiVENT-ASV function that reduces support, screens readiness, and can run spontaneous breathing trials.",
+   "topic": "weaning, SBT",
+   "section": "feat",
+   "seed": true
+  },
+  {
+   "key": "p-for-chronic-hypercapnia-set-a-higher-end-tidal-c",
+   "id": "4186",
+   "text": "For chronic hypercapnia, set a higher end-tidal CO2 target and a lower SpO2 range than normal; for brain injury, avoid hypercapnia and hypoxaemia.",
+   "topic": "hypercapnia, brain injury, targets",
+   "section": "targets",
+   "seed": true
+  },
+  {
+   "key": "p-check-a-blood-gas-when-using-etco2-guided-intell",
+   "id": "4187",
+   "text": "Check a blood gas when using EtCO2-guided INTELLiVENT-ASV because end-tidal CO2 may not match arterial CO2, especially with high dead space.",
+   "topic": "blood gas, dead space, EtCO2",
+   "section": "limits",
+   "seed": true
+  },
+  {
+   "key": "p-intellivent-asv-requires-reliable-end-tidal-co2",
+   "id": "4188",
+   "text": "INTELLiVENT-ASV requires reliable end-tidal CO2 and pulse oximetry signals; if either is unreliable, switch the corresponding controller to manual.",
+   "topic": "signal reliability, safety",
+   "section": "ctrl",
+   "seed": true
+  },
+  {
+   "key": "p-the-bialais-2016-rct-found-intellivent-asv-reduc",
+   "id": "4189",
+   "text": "The Bialais 2016 RCT found INTELLiVENT-ASV reduced manual interventions and produced more variable PEEP and pressure while maintaining safe and effective ventilation.",
+   "topic": "RCT, manual adjustments",
+   "section": "evid",
+   "seed": true
+  },
+  {
+   "key": "p-a-2021-systematic-review-concluded-intellivent-a",
+   "id": "4190",
+   "text": "A 2021 systematic review concluded INTELLiVENT-ASV is as safe as conventional modes but has no demonstrated superiority for ventilation duration or other patient outcomes.",
+   "topic": "systematic review, outcomes",
+   "section": "evid",
+   "seed": true
+  },
+  {
+   "key": "p-intellivent-asv-is-not-proven-to-shorten-ventila",
+   "id": "4191",
+   "text": "INTELLiVENT-ASV is not proven to shorten ventilation; use it for closed-loop control and fewer manual adjustments, not as a strategy with proven outcome benefit.",
+   "topic": "outcomes, ventilation duration",
+   "section": "evid",
+   "seed": true
+  },
+  {
+   "key": "p-asv-closes-the-loop-on-ventilation-only-whereas",
+   "id": "4192",
+   "text": "ASV closes the loop on ventilation only, whereas INTELLiVENT-ASV also controls oxygenation and can run automated weaning.",
+   "topic": "ASV, closed-loop",
+   "section": "compare",
+   "seed": true
+  },
+  {
+   "key": "p-positive-ii-is-testing-whether-intellivent-asv-i",
+   "id": "4193",
+   "text": "POSITiVE II is testing whether INTELLiVENT-ASV improves quality of ventilation after cardiac surgery; results are pending.",
+   "topic": "POSITiVE II, cardiac surgery",
+   "section": "evid",
+   "seed": true
+  },
+  {
+   "key": "p-intellivent-asv-monitors-lung-protective-paramet",
+   "id": "4194",
+   "text": "INTELLiVENT-ASV monitors lung-protective parameters including tidal volume, pressures, driving pressure, and mechanical power, and the Dynamic Lung display shows real-time compliance and resistance.",
+   "topic": "lung protection, monitoring",
+   "section": "ctrl",
+   "seed": true
+  },
+  {
+   "key": "p-rate-and-tidal-volume-selection-in-intellivent-a",
+   "id": "4195",
+   "text": "Rate and tidal volume selection in INTELLiVENT-ASV aim for minimal work of breathing using the respiratory time constant.",
+   "topic": "work of breathing, time constant",
+   "section": "ctrl",
+   "seed": true
+  }
+ ]
+}

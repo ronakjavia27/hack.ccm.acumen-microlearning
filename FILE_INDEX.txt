@@ -317,6 +317,10 @@ acumen_core/note_bundle/project.py + ingest.py
     ingest.py: one dropped <slug>.topic.md + <slug>.items.json pair -> validate -> write note_bundles/<uid>/ -> project. Driven by ingest_watcher.py (INGEST_MODE).
   - Usage: python scripts/migrate/project_check.py ; python scripts/migrate/ingest_sandbox.py ; python scripts/migrate/ingest_e2e.py
 
+scripts/migrate/cutover.py
+  - Purpose: dev-only Phase 8 one-time cutover: copies the approved bundles into note_bundles/, removes the Solid_Organ_Trauma widget block, projects onto the real stores, drops the dangling legacy items. Dry run on copies by default; --apply writes.
+  - Usage: python scripts/migrate/cutover.py --bundles migration_work/seeds [--apply]
+
 scripts/migrate/bundle_golden_diff.py
   - Purpose: dev-only Phase 5 gate: compares a NOTE_BUNDLES=0 and a NOTE_BUNDLES=1 golden snapshot (scripts/golden_snapshot.py).
   - Usage: python scripts/migrate/bundle_golden_diff.py FLAG0_LABEL FLAG1_LABEL

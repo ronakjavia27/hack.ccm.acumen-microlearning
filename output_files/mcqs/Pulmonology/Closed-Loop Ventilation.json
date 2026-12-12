@@ -3,120 +3,6 @@
   "subtopic": "Closed-Loop Ventilation",
   "questions": [
     {
-      "id": "6825357a-080d-5302-83cc-30a7c2d4bbcb",
-      "stem": "In INTELLiVENT-ASV, how does the Oxygen controller respond to hypoxemia?",
-      "options": [
-        {
-          "key": "A",
-          "text": "It raises PEEP first, then increases FiO₂ afterwards"
-        },
-        {
-          "key": "B",
-          "text": "It adjusts only the respiratory rate and tidal volume"
-        },
-        {
-          "key": "C",
-          "text": "It switches the patient to controlled ventilation"
-        },
-        {
-          "key": "D",
-          "text": "It adjusts FiO₂ first, then raises PEEP above FiO₂ 0.6"
-        }
-      ],
-      "answer": "D",
-      "explanation": "INTELLiVENT-ASV has three controllers. The MinVol controller targets PetCO₂ by adjusting rate and tidal volume. The Oxygen controller targets SpO₂ by first adjusting FiO₂, then raising PEEP once FiO₂ exceeds 0.6, and it prevents hyperoxia above the upper SpO₂ limit. The PEEP controller works for lung protection using driving pressure, mechanical power and lung mechanics. The clinician therefore sets PetCO₂ and SpO₂ target ranges, not tidal volume or rate.",
-      "pearl": "INTELLiVENT-ASV: set PetCO₂ and SpO₂ targets; the machine moves FiO₂ first, then PEEP.",
-      "difficulty": "medium",
-      "tags": [
-        "INTELLiVENT-ASV",
-        "closed-loop"
-      ],
-      "source": {
-        "kind": "theory",
-        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT-ASV_ Exam-Oriented Notes.md",
-        "title": "INTELLiVENT‑ASV Closed‑Loop Ventilation Overview"
-      },
-      "origin": "seed",
-      "status": "published",
-      "created_at": "2026-12-02T00:00:00"
-    },
-    {
-      "id": "81a8ddb0-4b87-5800-9e2c-10068ddb9324",
-      "stem": "Which target setting is appropriate for a patient with COPD and chronic hypercapnia on INTELLiVENT-ASV?",
-      "options": [
-        {
-          "key": "A",
-          "text": "PetCO₂ 45–55 mmHg, SpO₂ 88–92%"
-        },
-        {
-          "key": "B",
-          "text": "PetCO₂ 35–45 mmHg, SpO₂ 92–96%"
-        },
-        {
-          "key": "C",
-          "text": "PetCO₂ 30–35 mmHg, SpO₂ 94–98%"
-        },
-        {
-          "key": "D",
-          "text": "PetCO₂ 20–25 mmHg, SpO₂ above 98%"
-        }
-      ],
-      "answer": "A",
-      "explanation": "The clinician selects the lung condition and then the target ranges. For COPD or chronic hypercapnia the machine is allowed higher CO₂ and lower oxygen saturation, with PetCO₂ 45 to 55 mmHg and SpO₂ 88 to 92%. Normal lungs use PetCO₂ 35 to 45 and SpO₂ 92 to 96%, ARDS uses SpO₂ 88 to 95%, and brain injury uses a lower PetCO₂ of 30 to 35 with SpO₂ 94 to 98% to avoid hypercapnia.",
-      "pearl": "COPD: allow PetCO₂ 45–55 and SpO₂ 88–92%; brain injury: keep PetCO₂ 30–35.",
-      "difficulty": "medium",
-      "tags": [
-        "INTELLiVENT-ASV",
-        "targets"
-      ],
-      "source": {
-        "kind": "theory",
-        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT-ASV_ Exam-Oriented Notes.md",
-        "title": "INTELLiVENT‑ASV Closed‑Loop Ventilation Overview"
-      },
-      "origin": "seed",
-      "status": "published",
-      "created_at": "2026-12-02T00:00:00"
-    },
-    {
-      "id": "c8a26000-fa9e-59b1-9125-601a9232d2d5",
-      "stem": "What does randomized trial evidence show about INTELLiVENT-ASV compared with conventional ventilation modes?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Shorter ventilation duration in every setting studied"
-        },
-        {
-          "key": "B",
-          "text": "Significantly lower mortality in ARDS patients overall"
-        },
-        {
-          "key": "C",
-          "text": "Safe and effective; no shorter ventilation or lower mortality"
-        },
-        {
-          "key": "D",
-          "text": "Higher complication rates but better weaning outcomes"
-        }
-      ],
-      "answer": "C",
-      "explanation": "A 2021 systematic review of 10 randomized trials found INTELLiVENT-ASV as safe as conventional modes and effective for lung-protective tidal volumes and oxygenation control. It showed no superiority for weaning time, ventilation duration or mortality. Its practical advantages are fewer manual adjustments and consistent automated protection through driving pressure and mechanical power limits. It is built on adaptive support ventilation, can be used from intubation to extubation, and is not available in the United States.",
-      "pearl": "INTELLiVENT-ASV cuts workload and keeps ventilation safe, but has no proven outcome advantage.",
-      "difficulty": "easy",
-      "tags": [
-        "INTELLiVENT-ASV",
-        "evidence"
-      ],
-      "source": {
-        "kind": "theory",
-        "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT-ASV_ Exam-Oriented Notes.md",
-        "title": "INTELLiVENT‑ASV Closed‑Loop Ventilation Overview"
-      },
-      "origin": "seed",
-      "status": "published",
-      "created_at": "2026-12-02T00:00:00"
-    },
-    {
       "id": "e5a154e7-dae8-4220-ab34-0afc33fe0be6",
       "stem": "A 65-year-old man with ARDS is ventilated with INTELLiVENT-ASV. Which parameters does the clinician set directly on this mode?",
       "options": [
@@ -151,7 +37,10 @@
         "kind": "theory",
         "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
         "title": "Closed-Loop Adaptive Ventilation"
-      }
+      },
+      "bundle_uid": "kjmqc24k",
+      "key": "q-a-65-year-old-man-with-ards-is-ventilated-with-i",
+      "bundle_sha": "000474be3fc0b88e"
     },
     {
       "id": "e6407827-b665-4613-86b1-be75ff64c6ab",
@@ -187,7 +76,10 @@
         "kind": "theory",
         "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
         "title": "Closed-Loop Adaptive Ventilation"
-      }
+      },
+      "bundle_uid": "kjmqc24k",
+      "key": "q-in-intellivent-asv-which-variable-does-the-venti",
+      "bundle_sha": "3795b1d399bd66c4"
     },
     {
       "id": "5dd2a0de-9e8e-4ef6-8ff8-eec6347be286",
@@ -224,7 +116,10 @@
         "kind": "theory",
         "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
         "title": "Closed-Loop Adaptive Ventilation"
-      }
+      },
+      "bundle_uid": "kjmqc24k",
+      "key": "q-a-patient-on-intellivent-asv-becomes-hypoxaemic",
+      "bundle_sha": "17b2f31e5d00ed7a"
     },
     {
       "id": "8c5251c3-642b-43ee-aa9c-0b1add8f63ca",
@@ -261,7 +156,10 @@
         "kind": "theory",
         "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
         "title": "Closed-Loop Adaptive Ventilation"
-      }
+      },
+      "bundle_uid": "kjmqc24k",
+      "key": "q-a-man-with-chronic-hypercapnic-copd-is-started-o",
+      "bundle_sha": "5c450bd98d842651"
     },
     {
       "id": "4c4aa296-e853-414f-8169-c17a72c2d852",
@@ -298,7 +196,10 @@
         "kind": "theory",
         "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
         "title": "Closed-Loop Adaptive Ventilation"
-      }
+      },
+      "bundle_uid": "kjmqc24k",
+      "key": "q-in-the-randomised-trial-by-bialais-et-al-2016-co",
+      "bundle_sha": "f67578d7b8aa7eda"
     },
     {
       "id": "40196f30-f7e2-44c8-9974-785f31235967",
@@ -335,7 +236,10 @@
         "kind": "theory",
         "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
         "title": "Closed-Loop Adaptive Ventilation"
-      }
+      },
+      "bundle_uid": "kjmqc24k",
+      "key": "q-according-to-the-2021-systematic-review-of-10-ra",
+      "bundle_sha": "496d54a5beedac62"
     },
     {
       "id": "9c654019-2459-456b-891e-74001c2de810",
@@ -372,7 +276,10 @@
         "kind": "theory",
         "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
         "title": "Closed-Loop Adaptive Ventilation"
-      }
+      },
+      "bundle_uid": "kjmqc24k",
+      "key": "q-a-patient-with-severe-ards-and-high-dead-space-i",
+      "bundle_sha": "68c4f2be906522a4"
     },
     {
       "id": "5063b165-2e2d-4c24-b96a-a4d14a2b820a",
@@ -409,8 +316,11 @@
         "kind": "theory",
         "ref": "Pulmonology/Closed-Loop Ventilation/INTELLiVENT_ASV_Closed_Loop_Ventilation.md",
         "title": "Closed-Loop Adaptive Ventilation"
-      }
+      },
+      "bundle_uid": "kjmqc24k",
+      "key": "q-which-best-describes-the-quick-wean-function-of",
+      "bundle_sha": "a8aa1d2a67c8747b"
     }
   ],
-  "updated_at": "2026-12-09T13:58:05"
+  "updated_at": "2026-12-12T05:49:13"
 }

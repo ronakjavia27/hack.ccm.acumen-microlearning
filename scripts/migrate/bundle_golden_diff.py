@@ -27,6 +27,9 @@ G = os.path.join(ROOT, "migration_work", "golden")
 # inline script is not carried by the dialect; the widget moves to the static calculators page and the block is
 # removed from the bundle at cutover.
 KNOWN_SCRIPT_LOSS = {"Solid_Organ_Trauma.md"}
+# Phase 8 cutover (owner decision): the class-finder widget block is removed from this bundle, so its DOM differs by design
+KNOWN_WIDGET_REMOVED = {"Solid_Organ_Trauma.md"}
+_EMOJI = re.compile("[\u2600-\u27bf\U0001f300-\U0001faff\ufe0f]")
 HARD = ("id", "rel", "title", "system", "subtopic", "fmt", "date_added")
 
 
@@ -70,6 +73,20 @@ def load(label, name):
         return json.load(f)
 
 
+def _print_body_equivalent(ta, tb, tol):
+    """The print page embeds the note markdown (`var RAW`). A bundle note prints its own plain text instead of the old
+    html_to_md sidecar: equivalent when the `## ` headings are identical and the word counts are within `tol`."""
+    def raw(b):
+        m = re.search(r'var RAW = (".*?");\n', b.decode("utf-8", "replace"), re.S)
+        return json.loads(m.group(1)) if m else None
+    ra, rb = raw(ta), raw(tb)
+    if ra is None or rb is None:
+        return False
+    heads = lambda t: [l.strip() for l in _EMOJI.sub("", t).split("\n") if l.startswith("## ")]
+    wa, wb = len(ra.split()), len(rb.split())
+    return heads(ra) == heads(rb) and abs(wa - wb) <= tol * max(wa, wb)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("a")
@@ -106,7 +123,10 @@ def main():
             continue
         if pa.get("fmt") == "html" and pb.get("fmt") == "html":
             if dom_sig(pa.get("html")) != dom_sig(pb.get("html")):
-                bad.append("note DOM differs: %s" % i)
+                if i in KNOWN_WIDGET_REMOVED:
+                    infos.append("DOM differs by design (widget block removed at cutover): %s" % i)
+                else:
+                    bad.append("note DOM differs: %s" % i)
                 continue
             sa, sb = scripts(pa.get("html")), scripts(pb.get("html"))
             lost = [x for x in sa if x not in sb]
@@ -131,8 +151,19 @@ def main():
     gone = set(retired)
     for fn in sorted(os.listdir(os.path.join(G, a.a, "print"))):
         pb_ = os.path.join(G, a.b, "print", fn)
-        if os.path.exists(pb_) and open(os.path.join(G, a.a, "print", fn), "rb").read() != open(pb_, "rb").read():
-            bad.append("print/%s differs" % fn)
+        if os.path.exists(pb_):
+            ta = open(os.path.join(G, a.a, "print", fn), "rb").read()
+            tb = open(pb_, "rb").read()
+            if ta != tb:
+                # the bundle keeps the emoji of the page h1 in the print title; html_to_md had stripped it from the old sidecar
+                sa, sb = _EMOJI.sub("", ta.decode("utf-8", "replace")).replace("<title> ", "<title>"), _EMOJI.sub("", tb.decode("utf-8", "replace")).replace("<title> ", "<title>")
+                sa, sb = sa.replace("<span> ", "<span>").replace("<h1> ", "<h1>"), sb.replace("<span> ", "<span>").replace("<h1> ", "<h1>")
+                if sa == sb:
+                    infos.append("print title carries the h1 emoji: %s" % fn)
+                elif _print_body_equivalent(ta, tb, a.words_tol):
+                    infos.append("print text comes from the bundle (same sections, words within tolerance): %s" % fn)
+                else:
+                    bad.append("print/%s differs" % fn)
     for fn in sorted(os.listdir(os.path.join(G, a.a, "related"))):
         pb_ = os.path.join(G, a.b, "related", fn)
         if not os.path.exists(pb_):

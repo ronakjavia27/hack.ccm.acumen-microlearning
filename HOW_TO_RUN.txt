@@ -364,6 +364,7 @@ NOTE-BUNDLE LIBRARY (Phase 5: the portal reads bundles only when NOTE_BUNDLES=1;
   KV_LOCAL=1 python scripts/migrate/console_check.py       # console routes + owned-item guards (50 checks)
   python scripts/migrate/console_roundtrip.py              # G7: export pair -> edit -> drop -> ingest -> portal shows it -> progress unchanged
   Console: python dashboard_app.py -> http://localhost:8878/console -> Bundles (edit topic/items, Check, Preview, Stores, History, Export files; Save & push commits the bundle + store files).
+  Phase 8 (one-time cutover; already applied locally 2026-12-12): python scripts/migrate/cutover.py --bundles migration_work/seeds   # dry run; add --apply to write. Rollback: git reset --hard pre-cutover. After the push, set NOTE_BUNDLES=1 in Vercel.
   Real use: drop <slug>.topic.md + <slug>.items.json into DROP_FOLDER, python ingest_watcher.py once [--allow-churn] (INGEST_MODE=bundle needs no API key); a rejected pair gets <slug>.reject.txt beside it.
   Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: INGEST_MODE (legacy|bundle|both), INGEST_PAIR_WAIT, INGEST_LINK, NOTE_BUNDLES=1 (portal reads bundles; Vercel only, never on the pipeline PC), NOTE_BUNDLES_DIR (default <repo>/note_bundles).
 

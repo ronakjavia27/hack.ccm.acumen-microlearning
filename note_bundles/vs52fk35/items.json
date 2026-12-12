@@ -1,0 +1,142 @@
+{
+ "_bundle": "patient-ventilator-asynchrony-diagnosis-and-management",
+ "uid": "vs52fk35",
+ "rev": 0,
+ "dialect": 1,
+ "cards": [],
+ "mcqs": [
+  {
+   "key": "q-a-patient-with-severe-copd-on-assist-control-ven",
+   "id": "bcaf7922-f398-54f9-b8a1-e08fa13c6f8d",
+   "stem": "A patient with severe COPD on assist-control ventilation has frequent ineffective inspiratory efforts, and waveform analysis suggests significant intrinsic PEEP. Which is the most appropriate response?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Reduce the trigger sensitivity to make triggering harder"
+    },
+    {
+     "key": "B",
+     "text": "External PEEP at ~70–80% of PEEPi, plus longer expiration"
+    },
+    {
+     "key": "C",
+     "text": "Deepen sedation immediately to reduce the effort"
+    },
+    {
+     "key": "D",
+     "text": "Increase the respiratory rate to 30 breaths per minute"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Ineffective effort is the most common asynchrony, and in obstructive disease it reflects intrinsic PEEP that the patient must overcome before triggering the ventilator. Applying external PEEP around 70 to 80% of the measured intrinsic PEEP lowers the trigger threshold. Expiratory time should be increased by lowering the respiratory rate or tidal volume, and trigger sensitivity should be made easier, not harder. Over-sedation should be reduced, since deeper sedation lowers drive and worsens missed triggers.",
+   "difficulty": "medium",
+   "section": "s-7-management-principles",
+   "seed": true,
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Patient Ventilator Asynchrony/Patient–Ventilator Asynchrony (PVA)_ Diagnosis and",
+     "title": "Patient–Ventilator Asynchrony: Diagnosis and Management"
+    },
+    "origin": "seed",
+    "created_at": "2026-12-02T00:00:00"
+   },
+   "status": "published",
+   "pearl": "COPD + missed triggers = high PEEPi: add external PEEP ≈70–80% of PEEPi and give more expiratory time.",
+   "tags": [
+    "asynchrony",
+    "COPD"
+   ]
+  },
+  {
+   "key": "q-an-ards-patient-on-low-tidal-volume-ventilation",
+   "id": "1007301c-66aa-57b0-ba85-34f1f9a6dbe1",
+   "stem": "An ARDS patient on low tidal volume ventilation shows breath stacking, with two ventilator breaths for each neural effort. What should be tried before deepening sedation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Raise tidal volume (≤8 mL/kg IBW), lengthen inspiratory time"
+    },
+    {
+     "key": "B",
+     "text": "Decrease the inspiratory time and lower the rate further"
+    },
+    {
+     "key": "C",
+     "text": "Switch off the alarms and simply observe the patient"
+    },
+    {
+     "key": "D",
+     "text": "Reduce the tidal volume further to protect the lung"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Double triggering occurs when a high neural drive or short ventilator inspiratory time causes the patient's effort to outlast the delivered breath, so a second breath is triggered. In ARDS with low compliance and low tidal volume, drive is often high. The first steps are to raise tidal volume slightly, up to 8 mL/kg IBW if lung-protective limits allow, lengthen the inspiratory time or lower the flow-cycling percentage in pressure support, and adjust the rate. Deeper sedation or paralysis is reserved for persistent, dangerous cases.",
+   "difficulty": "hard",
+   "section": "s-7-management-principles",
+   "seed": true,
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Patient Ventilator Asynchrony/Patient–Ventilator Asynchrony (PVA)_ Diagnosis and",
+     "title": "Patient–Ventilator Asynchrony: Diagnosis and Management"
+    },
+    "origin": "seed",
+    "created_at": "2026-12-02T00:00:00"
+   },
+   "status": "published",
+   "pearl": "Double triggering in ARDS: fix tidal volume, inspiratory time and cycling first; sedation is the adjunct, not the first fix.",
+   "tags": [
+    "asynchrony",
+    "ARDS"
+   ]
+  },
+  {
+   "key": "q-during-a-2-minute-observation-of-80-breaths-a-cl",
+   "id": "92a93335-23bb-5d6e-b973-9c717369ddfb",
+   "stem": "During a 2-minute observation of 80 breaths, a clinician counts 10 ineffective efforts and 6 double-triggered breaths. What is the asynchrony index, and what does it mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7.5%, below the significance threshold"
+    },
+    {
+     "key": "B",
+     "text": "12.5%, counting only ineffective efforts"
+    },
+    {
+     "key": "C",
+     "text": "20%, clinically significant (above 10%)"
+    },
+    {
+     "key": "D",
+     "text": "2.5%, a negligible rate of asynchrony"
+    }
+   ],
+   "answer": "C",
+   "explanation": "The asynchrony index is the number of asynchronous breaths divided by total breaths, multiplied by 100. Here there are 10 + 6 = 16 asynchronous breaths out of 80, which gives 20%. A value above 10% is considered clinically significant and has been associated with longer mechanical ventilation, more tracheostomies and, in some studies, higher mortality. The ineffective trigger index alone would be 12.5%. Clusters of more than 30 ineffective efforts in 3 minutes also predict worse outcomes.",
+   "difficulty": "medium",
+   "section": "s-5-quantification-asynchrony-index-ai",
+   "seed": true,
+   "legacy": {
+    "status": "published",
+    "source": {
+     "kind": "theory",
+     "ref": "Pulmonology/Patient Ventilator Asynchrony/Patient–Ventilator Asynchrony (PVA)_ Diagnosis and",
+     "title": "Patient–Ventilator Asynchrony: Diagnosis and Management"
+    },
+    "origin": "seed",
+    "created_at": "2026-12-02T00:00:00"
+   },
+   "status": "published",
+   "pearl": "Asynchrony index = asynchronous breaths ÷ total breaths × 100; above 10% matters.",
+   "tags": [
+    "asynchrony",
+    "asynchrony index"
+   ]
+  }
+ ],
+ "pearls": []
+}
