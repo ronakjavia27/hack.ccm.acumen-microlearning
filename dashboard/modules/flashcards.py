@@ -200,11 +200,21 @@ def _rewrite_md_card(md_abs: Path, subtopic: str, back: str, front: str = "") ->
     return True
 
 
+def _refuse_owned_deck(r: Dict[str, Any]) -> None:
+    """A deck holding bundle-owned cards cannot be moved or deleted from here (the projection would put them back)."""
+    from .bundles import refuse_if_owned
+    for c in r["_raw"].get("cards", []):
+        refuse_if_owned(c)
+
+
 def update_item(item_id: str, fields: Dict[str, Any]) -> Dict[str, Any]:
     rows = _walk()
     r = _find(rows, item_id)
     if r is None:
         raise ItemNotFound(f"flashcards {item_id}")
+    if ("specialty" in fields and str(fields["specialty"]).strip() != r["specialty"]) or \
+            ("title" in fields and str(fields["title"]).strip() != r["title"]):
+        _refuse_owned_deck(r)                          # preserve / discard stays allowed
 
     dirty = False
     affected: List[Path] = []
@@ -274,6 +284,7 @@ def delete_item(item_id: str) -> Dict[str, Any]:
     r = _find(rows, item_id)
     if r is None:
         raise ItemNotFound(f"flashcards {item_id}")
+    _refuse_owned_deck(r)
     cards = r["_raw"].get("cards", [])
     has_md = any(c.get("source") == "md" for c in cards)
     path = fc.subtopic_file_path(r["specialty"], r["_subtopic"])
@@ -311,6 +322,10 @@ def bulk_set_status(ids: List[str], status: str) -> Dict[str, Any]:
 
 
 def bulk_delete(ids: List[str]) -> Dict[str, Any]:
+    for deck_id in ids:                                # refuse the whole request before anything is deleted
+        r = _find(_walk(), deck_id)
+        if r is not None:
+            _refuse_owned_deck(r)
     deleted = 0
     for deck_id in ids:
         try:

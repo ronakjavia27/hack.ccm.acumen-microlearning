@@ -118,6 +118,7 @@ def _notes(with_md: bool = False) -> List[Dict[str, Any]]:
         return out
     meta = _meta()
     cov = _coverage()
+    brels = _bundle_rels()
     for root, dirs, fnames in os.walk(THEORY_DIR):
         dirs[:] = sorted(d for d in dirs if not d.startswith("."))
         for fn in sorted(fnames):
@@ -148,8 +149,35 @@ def _notes(with_md: bool = False) -> List[Dict[str, Any]]:
             }
             if with_md:
                 item["md"] = text
+            if rel_s in brels:
+                item["bundle_uid"] = brels[rel_s]
             out.append(item)
     return out
+
+
+# ---------------------------------------------------------------- bundles
+def _bundle_rels() -> Dict[str, str]:
+    """{legacy rel (own or alias): bundle uid} for every note bundle (empty when there are none)."""
+    out: Dict[str, str] = {}
+    try:
+        from . import bundles as _b
+        for m in _b._store().scan():
+            leg = m.get("legacy") or {}
+            if leg.get("rel"):
+                out[leg["rel"]] = m["uid"]
+            for a in leg.get("aliases") or []:
+                if isinstance(a, dict) and a.get("rel"):
+                    out.setdefault(a["rel"], m["uid"])
+    except Exception:                                  # noqa: BLE001 - the Theory list must load without bundles
+        return {}
+    return out
+
+
+def _refuse_bundled(item_id: str, what: str) -> None:
+    uid = _bundle_rels().get(item_id)
+    if uid:
+        raise ValueError(f"{item_id} now lives in note bundle {uid}: {what} it in Console \u2192 Bundles. "
+                         "The file note is retired and is not what the portal shows once bundles are on.")
 
 
 # ---------------------------------------------------------------- CRUD
@@ -180,6 +208,7 @@ def _safe(name: str) -> str:
 
 
 def update_item(item_id: str, fields: Dict[str, Any]) -> Dict[str, Any]:
+    _refuse_bundled(item_id, "edit")
     cur = get_item(item_id)
     path = _resolve(item_id)
     paths: List[str] = []
@@ -244,6 +273,7 @@ def update_item(item_id: str, fields: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def delete_item(item_id: str) -> Dict[str, Any]:
+    _refuse_bundled(item_id, "retire")
     path = _resolve(item_id)
     meta = _meta()
     sib = _sibling_html(path)
@@ -264,6 +294,8 @@ def delete_item(item_id: str) -> Dict[str, Any]:
 
 
 def bulk_delete(ids: List[str]) -> Dict[str, Any]:
+    for i in ids:
+        _refuse_bundled(i, "retire")                   # refuse the whole request before anything is deleted
     n, paths = 0, []
     for i in ids:
         try:
@@ -287,6 +319,7 @@ def start_generate(ids: List[str], what: List[str], per_source: int = 8,
         raise ValueError("ids and what (flashcards|mcqs) required")
     for i in ids:
         _resolve(i)  # 404 early
+        _refuse_bundled(i, "regenerate")             # a bundle's cards / MCQs come from its items.json, not the engines
     with _LOCK:
         if any(j["status"] == "running" for j in JOBS.values()):
             raise RuntimeError("a generation job is already running")

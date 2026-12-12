@@ -9,7 +9,8 @@ const coverMatch = (r, v) => ({
   'No flashcards': !r.fc_count, 'No MCQs': !r.mcq_count, 'No flashcards or MCQs': !r.fc_count && !r.mcq_count,
   'Has flashcards': r.fc_count > 0, 'Has MCQs': r.mcq_count > 0,
 }[v]);
-const covChips = (r) => `${r.fc_count ? `<span class="pill published">▤ ${r.fc_count}</span>` : '<span class="pill draft">no cards</span>'}${r.mcq_count ? `<span class="pill published">✓ ${r.mcq_count}</span>` : '<span class="pill draft">no MCQs</span>'}`;
+const bundleChip = (r) => r.bundle_uid ? `<span class="pill info" title="Edit in Console → Bundles">bundle ${esc(r.bundle_uid)}</span>` : '';
+const covChips = (r) => `${bundleChip(r)}${r.fc_count ? `<span class="pill published">▤ ${r.fc_count}</span>` : '<span class="pill draft">no cards</span>'}${r.mcq_count ? `<span class="pill published">✓ ${r.mcq_count}</span>` : '<span class="pill draft">no MCQs</span>'}`;
 const val = (root, id) => { const el = $('#' + id, root); return el ? el.value : undefined; };
 
 export function theory(el) {
@@ -37,7 +38,8 @@ async function openNote(row, reload) {
   await loadSubtopics();
   sh.body.innerHTML = `
     <div class="meta" style="margin-bottom:12px">${covChips(n)}<span class="small muted">subtopic deck: ${n.fc_subtopic} cards · ${n.mcq_subtopic} MCQs</span></div>
-    <button class="btn primary" id="n_gen" style="width:100%;margin-bottom:14px">Generate flashcards / MCQs from this note…</button>
+    ${n.bundle_uid ? `<div class="card" style="margin-bottom:14px"><b>This note now lives in bundle <code>${esc(n.bundle_uid)}</code>.</b><p class="small muted" style="margin:6px 0 10px">The file note is retired: edit its topic, flashcards, MCQs and pearls in Bundles. Editing, deleting and generating are switched off here.</p><button class="btn primary" id="n_open_b">Open in Bundles</button></div>`
+    : `<button class="btn primary" id="n_gen" style="width:100%;margin-bottom:14px">Generate flashcards / MCQs from this note…</button>`}
     <label class="f"><span>Title</span><input type="text" id="f_title" value="${esc(n.title)}"></label>
     <div class="row2"><label class="f"><span>System</span><select id="f_system">${selectOptions(SYSTEMS, n.system)}</select></label>
     <label class="f"><span>Subtopic (changing moves the file)</span><select id="f_subtopic">${selectOptions(subtopicsFor(n.system), n.subtopic, '—')}</select></label></div>
@@ -45,10 +47,12 @@ async function openNote(row, reload) {
     <div id="n_edit">${toolbar('f_md')}<textarea id="f_md" rows="22" spellcheck="false" style="font-family:var(--mono);font-size:13px">${esc(n.md)}</textarea></div>
     <div id="n_prev" class="hide card" style="line-height:1.65"></div>
     <p class="small muted">File: <code>${esc(n.id)}</code> · ${n.words} words</p>`;
-  sh.foot.innerHTML = `<button class="btn" data-act="save">Save</button><button class="btn primary" data-act="savepush">Save &amp; push</button><span class="spacer"></span><button class="btn bad" data-act="delete">Delete</button>`;
+  sh.foot.innerHTML = n.bundle_uid ? '' : `<button class="btn" data-act="save">Save</button><button class="btn primary" data-act="savepush">Save &amp; push</button><span class="spacer"></span><button class="btn bad" data-act="delete">Delete</button>`;
   const sysEl = $('#f_system', sh.body), subEl = $('#f_subtopic', sh.body);
   sysEl.addEventListener('change', () => { subEl.innerHTML = selectOptions(subtopicsFor(sysEl.value), '', '—'); });
-  $('#n_gen', sh.body).onclick = () => openGenerate([n.id]);
+  if (n.bundle_uid) $$('input, select, textarea', sh.body).forEach(x => { x.disabled = true; });
+  if (n.bundle_uid) { $('#n_open_b', sh.body).onclick = () => { closeSheet(); location.hash = '#/bundles'; toast('Search for ' + n.bundle_uid + ' in Bundles.'); }; }
+  else $('#n_gen', sh.body).onclick = () => openGenerate([n.id]);
   $('#n_tabs', sh.body).onclick = async (e) => {
     const t = e.target.dataset.t; if (!t) return;
     $$('#n_tabs button', sh.body).forEach(b => b.classList.toggle('on', b === e.target));

@@ -94,6 +94,8 @@ label.f>span{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;t
 .scrim.show{opacity:1;pointer-events:auto}
 .sheet{position:fixed;top:0;right:0;bottom:0;width:min(640px,100vw);z-index:61;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .25s var(--ease)}
 .sheet.show{transform:none}
+.sheet.wide{width:min(980px,100vw)}
+#b_tabs button{flex:1 0 auto;padding:0 14px}
 .sheet header{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:calc(12px + var(--safe-t));border-bottom:1px solid var(--line)}
 .sheet header h2{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sheet .body{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}

@@ -54,6 +54,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | C-10 | Audit log | `/audit` | `storage.audit_tail`, `.console_edits.log` |
 | C-11 | Optional token gate | `CONSOLE_TOKEN` | `dashboard.app.require_token` |
 | C-12 | Generic CRUD routes `/{kind}`, `/{kind}/{id:path}`, bulk-status/bulk-delete | catch-alls declared **last** | `dashboard/app.py` |
+| C-13 | Bundles console: list/edit topic + items, check, server-side preview, projection dry run / re-project, history, export pair; owned-item guards in the pearls / flashcards / MCQ / theory editors | `/bundles`, `/bundles/{uid}`, `/bundles/{uid}/{preview,export,project}` | `dashboard/modules/bundles.py`, `js/views/bundles.js` |
 
 ## C. Content pipelines (CLI)
 
@@ -89,6 +90,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | X-13 | Unified trial converter: ESBICM + condensed + curation → `hackccm.trial/v1` store (`--dry-run`, `--validate`, `--digest esbicm|arms|conflicts`; raw inputs live in `archive/trials_raw/`; idempotent, deterministic, no LLM) | `scripts/unify_trials.py`, `trials_curation/*.json` (`merge`, `group_alias`, `exclude`, `duplicate`, `id`, `doi`, `patch`) |
 | X-14 | Note bundles in the portal (flag `NOTE_BUNDLES`, default 0): bundle rows join the theory notes, pages rendered at request time, retired note ids/progress/bookmarks aliased to the survivor | `acumen_core/note_bundle/read.py`, `portal/bundles.py`, `portal/loaders.load_theory_notes` |
 | X-15 | Note-bundle projection and ingest: a dropped `<slug>.topic.md` + `<slug>.items.json` pair is validated, stored in `note_bundles/<uid>/` and its cards/MCQs/pearls projected into the flashcard, MCQ and pearl stores (`INGEST_MODE`, default both; console-edit protection, idempotent) | `acumen_core/note_bundle/{project,ingest}.py`, `ingest_watcher.py` |
+| X-16 | Console edits of a note bundle go through `ingest.ingest_texts` (same validation + projection as the watcher; stale-rev check; migrated bundles validate in migrate mode) | `acumen_core/note_bundle/ingest.py` (`ingest_texts`, `validation_mode`), `dashboard/modules/bundles.py` |
 
 ## E. Documented but **not present** in the repo
 

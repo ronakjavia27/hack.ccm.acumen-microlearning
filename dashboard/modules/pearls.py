@@ -114,6 +114,9 @@ def update_item(item_id: str, fields: Dict[str, Any]) -> Dict[str, Any]:
         if k not in EDITABLE_FIELDS:
             continue
         if str(new.get(k, "")) != str(v):
+            if k != "visibility":
+                from .bundles import refuse_if_owned    # hiding stays allowed; content is edited in the bundle
+                refuse_if_owned(old)
             new[k] = v
             dirty = True
 
@@ -148,6 +151,8 @@ def delete_item(item_id: str) -> Dict[str, Any]:
     if target_idx is None:
         raise ItemNotFound(f"pearl {item_id}")
 
+    from .bundles import refuse_if_owned
+    refuse_if_owned(rows[target_idx])
     removed = rows.pop(target_idx)
     _save(rows)
 
@@ -163,6 +168,10 @@ def delete_item(item_id: str) -> Dict[str, Any]:
 def bulk_delete(ids: List[str]) -> Dict[str, Any]:
     rows = _load()
     id_set = {str(i) for i in ids}
+    from .bundles import refuse_if_owned
+    for r in rows:
+        if str(r.get("id")) in id_set:
+            refuse_if_owned(r)                           # nothing is deleted when any selected pearl belongs to a bundle
     before = len(rows)
     rows = [r for r in rows if str(r.get("id")) not in id_set]
     deleted = before - len(rows)

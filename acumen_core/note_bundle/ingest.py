@@ -221,7 +221,24 @@ def ingest_pair(ent, store, targets, dry_run=False, allow_churn=False, config=No
     else:
         topic_text, items_text = _read_text(tp), _read_text(ip)
         kind_hint = None
+    return ingest_texts(slug, topic_text, items_text, store, targets, kind_hint=kind_hint, dry_run=dry_run,
+                        allow_churn=allow_churn, config=config)
 
+
+def validation_mode(topic_text, store):
+    """"migrate" for an edit of a bundle that was migrated from an old note (`meta.seed`): its legacy items were
+    never held to the item-quality rules, so those findings stay warnings; everything else is "ingest" (strict)."""
+    h = parse.parse_header(topic_text.split("\n", 1)[0])
+    if h and h["uid"]:
+        stored = store.load(h["uid"])
+        if stored and stored["meta"].get("seed"):
+            return "migrate"
+    return "ingest"
+
+
+def ingest_texts(slug, topic_text, items_text, store, targets, kind_hint=None, dry_run=False, allow_churn=False, config=None):
+    """The file-free core of `ingest_pair` (the console calls it with the texts it edited): normalised texts in,
+    Outcome out; the same validation, decision, write and projection."""
     # an identical re-drop of a note that is already in the store (header uid "-"): nothing to do except making sure
     # the projection is complete (crash recovery); never an E-SLUG error
     h0 = parse.parse_header(topic_text.split("\n", 1)[0])
@@ -235,7 +252,8 @@ def ingest_pair(ent, store, targets, dry_run=False, allow_churn=False, config=No
         if same:
             return _noop(slug, uid0, st0, store, targets, dry_run)
 
-    rep = validate.validate_bundle(topic_text, items_text, mode="ingest", store=store, config=config, allow_churn=allow_churn or None)
+    rep = validate.validate_bundle(topic_text, items_text, mode=validation_mode(topic_text, store), store=store, config=config,
+                                   allow_churn=allow_churn or None)
     if not rep.ok:
         return Outcome("reject", slug, report=rep, message="; ".join(rep.codes()))
     hdr = rep.topic.header

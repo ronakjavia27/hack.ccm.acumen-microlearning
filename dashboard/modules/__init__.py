@@ -84,3 +84,5 @@ def bootstrap() -> None:
     register(pearls_spec)
     register(theory_spec)
     register(flashcards_spec)
+    from .bundles import SPEC as bundles_spec
+    register(bundles_spec)

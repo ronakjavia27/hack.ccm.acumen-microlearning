@@ -4,6 +4,7 @@ import { store, load, pushAll, renderPush } from './store.js';
 import { overview } from './views/overview.js';
 import { summaries, pearls, flashcards } from './views/content.js';
 import { theory } from './views/theory.js';
+import { bundles } from './views/bundles.js';
 import { mcqs, badge } from './views/mcqs.js';
 import { accounts, backups, audit, maintenance } from './views/system.js';
 
@@ -14,13 +15,14 @@ const VIEWS = {
   pearls: { label: 'Pearls', ic: '◆', group: 'Content', fn: pearls },
   flashcards: { label: 'Flashcards', ic: '▤', group: 'Content', fn: flashcards },
   theory: { label: 'Theory', ic: '☰', group: 'Content', fn: theory },
+  bundles: { label: 'Bundles', ic: '❖', group: 'Content', fn: bundles },
   accounts: { label: 'Accounts', ic: '☺', group: 'System', fn: accounts },
   backups: { label: 'Backups', ic: '⇩', group: 'System', fn: backups },
   audit: { label: 'Audit log', ic: '≡', group: 'System', fn: audit },
   maintenance: { label: 'Maintenance', ic: '⚙', group: 'System', fn: maintenance },
 };
 const TABS = [['overview', 'Home'], ['mcqs', 'Review'], ['content', 'Content'], ['more', 'More']];
-const CONTENT = ['summaries', 'pearls', 'flashcards', 'theory'];
+const CONTENT = ['summaries', 'pearls', 'flashcards', 'theory', 'bundles'];
 
 export function go(name) { location.hash = '#/' + name; }
 

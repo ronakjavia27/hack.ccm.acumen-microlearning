@@ -181,6 +181,42 @@ async def api_theory_generate_status(job_id: str):
         raise HTTPException(404, "job not found")
 
 
+# ---- note bundles: preview / export / project (fixed routes, before the generic /api/{kind}/{id}) ----
+def _bundle_call(fn, *a, **kw):
+    try:
+        return fn(*a, **kw)
+    except ItemNotFound as e:
+        raise HTTPException(404, str(e))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.post("/api/bundles/{uid}/preview", dependencies=[Depends(require_token)])
+async def api_bundle_preview(uid: str, body: Dict[str, Any]):
+    """Validate + render a draft topic/items (nothing is stored)."""
+    from .modules import bundles as m
+    return _bundle_call(m.preview, uid, body)
+
+
+@router.get("/api/bundles/{uid}/export", dependencies=[Depends(require_token)])
+async def api_bundle_export(uid: str):
+    """The two files as they would be dropped for an edit (headers filled)."""
+    from .modules import bundles as m
+    return _bundle_call(m.export_pair, uid)
+
+
+@router.post("/api/bundles/{uid}/project", dependencies=[Depends(require_token)])
+async def api_bundle_project(uid: str, body: Dict[str, Any]):
+    """Re-project a stored bundle into the stores (dry_run defaults to true)."""
+    from .modules import bundles as m
+    LOCKS.acquire("bundles", uid)
+    try:
+        return _bundle_call(m.project_now, uid, dry_run=body.get("dry_run", True) is not False,
+                            allow_churn=bool(body.get("allow_churn")))
+    finally:
+        LOCKS.release("bundles", uid)
+
+
 # =========================================================================
 # Fixed-name API endpoints (MUST come before /api/{kind})
 # =========================================================================
@@ -389,6 +425,11 @@ async def api_flashcard_regenerate(item_id: str, body: Dict[str, Any]):
     card = fc.find_card(card_id)
     if card is None:
         raise HTTPException(404, f"card {card_id} not found")
+    from .modules.bundles import refuse_if_owned
+    try:
+        refuse_if_owned(card)                       # a bundle-owned card is edited in Console -> Bundles
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     revised = _regenerate_card(card, edit_comment)
     if not revised:
         raise HTTPException(400, "regeneration failed")
@@ -423,6 +464,12 @@ async def api_flashcard_reclassify(item_id: str, body: Dict[str, Any]):
         raise HTTPException(404, f"flashcards/{item_id} not found")
     new_system = (body.get("system") or "").strip() or deck["_system"]
     new_subtopic = (body.get("subtopic") or "").strip() or deck["_subtopic"]
+    from .modules.bundles import refuse_if_owned
+    try:
+        for c in deck["_raw"].get("cards", []):
+            refuse_if_owned(c)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     from acumen_core import flashcards as fc
     moved = 0
     for c in deck["_raw"].get("cards", []):
@@ -501,7 +548,10 @@ async def api_bulk_delete(kind: str, body: Dict[str, Any]):
     ids = body.get("ids", [])
     if not ids:
         raise HTTPException(400, "ids required")
-    result = spec.bulk_delete_fn(ids)
+    try:
+        result = spec.bulk_delete_fn(ids)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     audit(kind, "bulk", f"bulk delete {len(ids)} items")
     return result
 
@@ -518,6 +568,8 @@ async def api_delete(kind: str, item_id: str):
         result = spec.delete_fn(item_id)
         audit(kind, item_id, "delete")
         return result
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     except ItemNotFound:
         raise HTTPException(404, f"{kind}/{item_id} not found")
     finally:

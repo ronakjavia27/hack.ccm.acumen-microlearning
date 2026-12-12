@@ -414,7 +414,17 @@ redefined_ui.py / webapp_redefined.py
 
 dashboard/modules/mcqs.py
   - Purpose: Console MCQs section: list (reported first), edit, reject/restore,
-    dismiss reports (reports read from the shared KV).
+    dismiss reports (reports read from the shared KV). Content edits of a bundle-owned MCQ are refused.
+
+dashboard/modules/bundles.py
+  - Purpose: Phase 7. Console module for note bundles (note_bundles/<uid>/): list, get, update
+    (rev check -> ingest.ingest_texts), preview, export pair, project; refuse_if_owned guard used by
+    the pearls / flashcards / MCQ / theory editors. View: dashboard/static/js/views/bundles.js.
+
+scripts/migrate/console_check.py, scripts/migrate/console_roundtrip.py
+  - Purpose: dev-only Phase 7 checks on temp stores (TestClient on dashboard_app / webapp_redefined):
+    routes + guards (50 checks) and the G7 round trip export -> edit -> drop -> ingest -> portal -> progress.
+  - Usage: KV_LOCAL=1 python scripts/migrate/console_check.py ; python scripts/migrate/console_roundtrip.py
 
 ================================================================================
   END OF INDEX

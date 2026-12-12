@@ -102,6 +102,9 @@ def update_item(qid: str, fields: Dict[str, Any]) -> Dict[str, Any]:
     for k, v in fields.items():
         if k not in EDITABLE:
             continue
+        if k != "status" and q.get(k) != v:
+            from .bundles import refuse_if_owned    # reject / restore stays allowed; content is edited in the bundle
+            refuse_if_owned(q)
         if k == "status" and v not in STATUSES:
             raise ValueError(f"invalid status {v!r}")
         if k == "answer" and v not in [o.get("key") for o in q.get("options", [])]:
