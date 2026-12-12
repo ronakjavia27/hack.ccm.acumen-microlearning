@@ -339,6 +339,11 @@ MIGRATION SAFETY NET (dev-only, read-only, no LLM; KV_LOCAL=1 is mandatory)
   Output goes to migration_work/ (git-ignored). Bootstrap pearl_of_day depends on the UTC date and is
   recorded separately, so compare snapshots taken on the same data.
 
+AUTHORING NEW NOTES (since the 2026-12-12 archive the library starts empty; archived_stuff/ holds the old content)
+  1. In Claude chat with the hackccm-note-bundle skill (python scripts/build_skill_validator.py --zip -> upload dist/hackccm-note-bundle.zip): write <slug>.topic.md + <slug>.items.json; the skill runs the validator.
+  2. Drop both files in DROP_FOLDER (outside the repo); python ingest_watcher.py (INGEST_MODE=bundle) validates, writes note_bundles/<uid>/, projects cards/MCQs/pearls.
+  3. Rejected by E-CARD-MEGA / E-META? Split the card / remove the 'source note' wording and re-drop.
+
 NOTE-BUNDLE LIBRARY (Phase 5: the portal reads bundles only when NOTE_BUNDLES=1; ingester not wired yet; dev checks)
   python scripts/test_note_bundle.py                       # 92 tests, stdlib only (also runs in an empty venv)
   python scripts/migrate/roundtrip_corpus.py --keep        # html -> topic.md -> html for all topics (needs bs4)

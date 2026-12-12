@@ -18,6 +18,15 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-12 — Archive of the migrated notes (archived_stuff/)
+- **Type:** data / infra
+- **Summary:** Owner decision: instead of repairing the 72 migrated notes, archive them and author new notes with the skill. `scripts/archive_content.py --apply` moved with `git mv` (history kept) `note_bundles/` (72 bundles), `DROP/` (legacy HTML sources), `output_files/{Theory MDs,flashcards,mcqs,flashcards_index.json,related_links.json}` and the ledgers `flashcards_ledger.json`, `mcq_ledger.json`, `theory_pearls_ledger.json`, `links_ledger.json` into `archived_stuff/`, split the 1,626 bundle-owned pearls out of `pearls.json` into `archived_stuff/pearls_bundle_owned.json` (3,242 guideline/paper pearls stay) and recreated `note_bundles/` empty (`.gitkeep`). Kept: guideline/paper summaries (284 articles), trials (326), calculators. `.vercelignore` excludes `archived_stuff/`. Local tag `pre-archive`. Branch only: **not merged to `main`, production unchanged.**
+- **Files:** `archived_stuff/**`, `pearls.json`, `note_bundles/.gitkeep`, `.vercelignore`, `scripts/archive_content.py`, docs
+- **Dependencies checked:** no code references the repo `DROP/`; portal/console/watcher read the stores through `acumen_core.config` paths and tolerate missing dirs (tested); `project.py` recreates `output_files/{flashcards,mcqs}` on first ingest (tested via `ingest_e2e`)
+- **Verification:** `test_note_bundle` 95/95; `ingest_sandbox` 32/32; `ingest_e2e` 27/27 (worktree of the archive commit); `console_check` 50/50; `console_roundtrip` 14/14; portal bootstrap flag 0/1: notes 0, decks 0, MCQs 0, articles 284, pearls 3,242, trials 326; first-note test in a worktree: the skill's ABGA example ingests (25 cards, 8 MCQs, 12 pearls) and the portal then serves 1 note, 1 deck, 8 MCQs, 3,254 pearls and the note page (200). Earlier isolated experiment: Playwright 430 px no page errors on the empty library. Not tested: production, empty-state wording in a browser after the final commit, Today digest and related links with no notes, the print route, learner-state behaviour (progress/bookmarks on archived ids stop resolving).
+- **Docs updated:** `docs/NOTE_BUNDLE_ARCHIVE_PLAN.md`, `docs/CHANGELOG.md`, `PROJECT_STATUS.md`, `AGENTS.md`, `FILE_INDEX.txt`, `HOW_TO_RUN.txt`
+- **Follow-ups:** merge to `main` only when enough new notes exist; production `NOTE_BUNDLES=1` is then needed for the new notes to render from bundles; rebuild/upload the skill zip; `docs/DEPENDENCY_MAP.md` rows that mention the migrated stores still describe the pre-archive layout (stores are empty until new notes are ingested)
+
 ## 2026-12-12 — Skill and validator: reject mega-cards and editorial meta-text; archive plan
 - **Type:** feature (validator rules + skill) / docs
 - **Features:** note-bundle library, chat skill (see NOTE_BUNDLE_SPEC)

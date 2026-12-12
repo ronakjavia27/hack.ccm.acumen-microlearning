@@ -317,6 +317,12 @@ acumen_core/note_bundle/project.py + ingest.py
     ingest.py: one dropped <slug>.topic.md + <slug>.items.json pair -> validate -> write note_bundles/<uid>/ -> project. Driven by ingest_watcher.py (INGEST_MODE).
   - Usage: python scripts/migrate/project_check.py ; python scripts/migrate/ingest_sandbox.py ; python scripts/migrate/ingest_e2e.py
 
+scripts/archive_content.py
+  - Purpose: one-time archive of the migrated notes and their projected stores into archived_stuff/ (docs/NOTE_BUNDLE_ARCHIVE_PLAN.md); applied 2026-12-12.
+  - Usage: python scripts/archive_content.py [--apply]     (dry run by default; refuses on a dirty tree or when archived_stuff/ exists)
+
+archived_stuff/  (committed archive of the 72 migrated notes + legacy pipeline files; not deployed, not read by code)
+
 scripts/migrate/cutover.py
   - Purpose: dev-only Phase 8 one-time cutover: copies the approved bundles into note_bundles/, removes the Solid_Organ_Trauma widget block, projects onto the real stores, drops the dangling legacy items. Dry run on copies by default; --apply writes.
   - Usage: python scripts/migrate/cutover.py --bundles migration_work/seeds [--apply]

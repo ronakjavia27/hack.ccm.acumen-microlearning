@@ -1,6 +1,6 @@
 # Archive-and-author plan (replaces the cleanup/regeneration plan and most of Phase 9)
 
-Status: **PLAN. Nothing has been moved.** Needs the owner's answers in section 7, then approval of the exact move list.
+Status: **APPLIED on branch `ccr-d556b394-aeenxw` (commit `df97916`, local tag `pre-archive`); NOT on `main`.** The owner approved the archive with the recommended defaults of section 7 (scope: stream 1 + 1b only; `archived_stuff/` committed in the repo; hold the merge to `main` until there are enough new notes). Deviation from section 6A.4: `scripts/migrate/` stays in place because tests load `md_to_hcm.py` and the core checks (`ingest_sandbox`, `ingest_e2e`, `console_check`, `console_roundtrip`) live there; the seed-only scripts (`cutover.py`, `enrich.py`, `build_seeds.py`, `bundle_golden_diff.py`...) are historical and `cutover.py` refuses to run now (it requires `note_bundles/` to be absent).
 Supersedes: `docs/NOTE_BUNDLE_CONTENT_QUALITY_PLAN.md` (bulk cleanup + regeneration) and the legacy-retirement steps of `docs/NOTE_BUNDLE_PHASE9_PLAN.md` (kept for reference).
 
 ## 1. Decision
