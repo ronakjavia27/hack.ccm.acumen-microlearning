@@ -18,6 +18,12 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-12 — Note-bundle content quality plan (docs only)
+- **Type:** docs; no code or data change
+- **Summary:** `docs/NOTE_BUNDLE_CONTENT_QUALITY_PLAN.md`: plan to (A) remove editorial "source note" meta-text from the 72 bundles, (B) raise flashcard/MCQ/pearl quality in reviewed waves, (C) stop the chat skill reproducing the defects. Based on read-only audits and a 3-bundle scratch pilot; no `note_bundles/` content changed. Awaiting owner approval.
+- **Docs updated:** `docs/CHANGELOG.md`
+- **Follow-ups:** owner decisions listed in the plan (section 5); Track A should precede production `NOTE_BUNDLES=1`.
+
 ## 2026-12-12 — Note-bundle migration: Phase 9 plan (docs only) + Vercel preview flag
 - **Type:** docs / infra; no code or data change
 - **Summary:** `docs/NOTE_BUNDLE_PHASE9_PLAN.md`: plan to retire the legacy theory path (legacy files, legacy ingest, per-note engines, Console Theory view, the `NOTE_BUNDLES` flag) after a stable production period; gates G9a-G9d, rollback, risks, open questions. Infra: Vercel env var `NOTE_BUNDLES=1` created for the **Preview** target and the git branch `ccr-d556b394-aeenxw` only (production and other previews unchanged, still off); it takes effect on the next deployment of that branch.
