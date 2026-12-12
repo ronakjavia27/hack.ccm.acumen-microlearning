@@ -90,9 +90,11 @@ Inline: `**bold**`, `*italic*`, `` `code` ``, `[text](https://...)`, `[^N]` cita
  "pearls": [{"key": "p-winter", "id": null, "text": "...", "topic": "...", "section": "comp", "evidence": "verbatim quote"}]}
 ```
 
-* **Cards.** `tier`: `recall` (30-400 chars), `concept` (200-1,200 chars, at least two fragments) or `authored` (a Q/A pair kept as the author wrote it, up to 900 chars). `page: true` shows the card in the page's flashcard grid; `deck: false` keeps a card on the page only (it is not projected into the decks). The two flags exist because today the page's Q/A pairs and the deck cards overlap but are different sets (measured: 1,736 page pairs vs 2,021 deck cards, only 1,353 with the same front); this lets the migration change neither the page nor the decks. `subtopic` (optional) selects the deck file; default is the note's subtopic.
+* **Cards.** `tier`: `recall` (30-400 chars), `concept` (150-700 chars, at least two fragments, fewer than 3 `**Label:**` segments) or `authored` (a Q/A pair kept as the author wrote it, up to 900 chars). `page: true` shows the card in the page's flashcard grid; `deck: false` keeps a card on the page only (it is not projected into the decks). The two flags exist because today the page's Q/A pairs and the deck cards overlap but are different sets (measured: 1,736 page pairs vs 2,021 deck cards, only 1,353 with the same front); this lets the migration change neither the page nor the decks. `subtopic` (optional) selects the deck file; default is the note's subtopic.
 * **MCQs.** 4-5 options keyed `A`, `B`, ...; every wrong option within 10 characters (either way) of the right one; no "all/none of the above"; `status` is `null`, `draft`, `published` or `rejected`.
 * **Pearls.** 15-500 characters.
+* **Card craft.** One fact or one reasoning step per card, so a card tests one thing. The front names its subject and is answerable without seeing the note. The back gives the answer first and then the why in a sentence or two; a concept back may end with one `**Pitfall:**` line, but a back with three or more `**Label:**` segments (Why / Action / Key numbers / Pitfall) is a template-filled mega-card and is rejected (`E-CARD-MEGA`): split it into several cards. Do not restate the same fact in several cards.
+* **No meta-text.** Write the fact itself. Wording that refers to "the source note", "the note says…", "Correction to the source note" or "The source states…" is rejected in the topic and in every item text (`E-META`); put a clinical caveat as a plain `> [!warn]` statement and keep sources in the footer and refs.
 * **Evidence** (MCQs and pearls): a verbatim 20-300 character quote that is contained in **one** text unit (paragraph, list item, callout, table cell, table row joined with ` | `, directive line) of the item's `section`. Comparison is after NFKC normalisation, whitespace collapse, dash/quote folding and removal of markdown markers and citations.
 * **Numbers.** Every number (two or more characters, or containing a decimal point) in a card back, a pearl or an MCQ's correct option must also appear in the topic text (`E-NUM`). In explanations and distractors this is only a warning (`W-NUM`), because derived and foil numbers are legitimate. A calculation question whose correct option is computed (e.g. an expected PaCO2 from the Winter formula) declares `"calc": true` on the MCQ; the check then warns instead of rejecting, and the explanation must show the working.
 
@@ -143,6 +145,8 @@ The measured reality: only 14 of the 78 existing notes use a system and subtopic
 | `E-CARD-COUNT` | E | number of deck cards outside the allowed range |
 | `E-CARD-PAGE` | E | `::: flashcards from=items` needs at least one card with page=true (and vice versa) |
 | `W-CONCEPT-SHARE` | W | less than 25% concept-tier cards |
+| `E-CARD-MEGA` | E | card back has 3+ **Label:** segments (template-filled mega-card): one fact or one reasoning step per card, answer first |
+| `E-META` | E | editorial meta-text ("source note", "the note says", "Correction to the source note", "The source states"): write the fact itself |
 | `E-MCQ-OPTS` | E | options: 4-5 unique, answer must be one of the keys |
 | `E-MCQ-LEN` | E | a wrong option is more than 10 characters longer/shorter than the right one |
 | `E-MCQ-NOTA` | E | 'all/none of the above' option |
@@ -150,6 +154,7 @@ The measured reality: only 14 of the 78 existing notes use a system and subtopic
 | `E-MCQ-DUP` | E | duplicate stem |
 | `E-MCQ-COUNT` | E | too few MCQs |
 | `W-MCQ-ANSWER-SPREAD` | W | answer letters are badly unbalanced |
+| `W-MCQ-LENGTH-TELL` | W | the correct option is the longest in more than half of the MCQs |
 | `E-PEARL-LEN` | E | pearl length |
 | `E-PEARL-DUP` | E | duplicate pearl |
 | `E-PEARL-COUNT` | E | too few pearls |

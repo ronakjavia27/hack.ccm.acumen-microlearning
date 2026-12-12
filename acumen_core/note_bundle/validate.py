@@ -25,10 +25,12 @@ from .parse import Issue, RenderError
 
 _NOTA = re.compile(r"\b(all|none)\s+of\s+the\s+(above|these)\b|\bboth\s+[a-e]\s+and\s+[a-e]\b|\ball\s+the\s+above\b|\b[a-e]\s+and\s+[a-e]\s+(only|above)\b", re.I)
 _TOKEN = re.compile(r"[a-z0-9]+")
+_LABEL = re.compile(r"\*\*[^*\n]{2,40}?(?::\*\*|\*\*:)")
+_META = re.compile("|".join(spec.META_PATTERNS), re.I)
 
 _ITEM_QUALITY = ("E-CARD-FRONT", "E-CARD-BACK", "E-CARD-DUP", "E-CARD-COUNT", "E-CARD-SUBTOPIC", "E-MCQ-OPTS", "E-MCQ-LEN",
                  "E-MCQ-NOTA", "E-MCQ-EXPL", "E-MCQ-DUP", "E-MCQ-COUNT", "E-PEARL-LEN", "E-PEARL-DUP", "E-PEARL-COUNT",
-                 "E-EVIDENCE", "E-NUM", "E-TAXON")
+                 "E-EVIDENCE", "E-NUM", "E-TAXON", "E-CARD-MEGA", "E-META")
 
 _vocab = None
 VOCAB_OVERRIDE = None          # the generated single-file validator (chat skill) injects the vocabulary here
@@ -312,6 +314,7 @@ def _check_items(rep, items, section_ids, units, tnums, page_directive, system, 
     # ---------------- MCQs
     stems = {}
     answers = []
+    longest = []
     for i, q in enumerate(items.mcqs):
         if not common("mcqs", i, q):
             continue
@@ -335,6 +338,7 @@ def _check_items(rep, items, section_ids, units, tnums, page_directive, system, 
             continue
         ai = okeys.index(q["answer"])
         answers.append(q["answer"])
+        longest.append(len(texts[ai]) > max([len(t) for j, t in enumerate(texts) if j != ai] or [0]))
         if expl is not None and len(expl.strip()) < spec.MCQ_EXPL_MIN:
             add("E-MCQ-EXPL", "mcq %r: explanation shorter than %d characters" % (q["key"], spec.MCQ_EXPL_MIN), "items.json")
         if stem is not None:
@@ -352,6 +356,8 @@ def _check_items(rep, items, section_ids, units, tnums, page_directive, system, 
                 add("E-NUM", "mcq %r: number %s in the correct option does not appear in the topic (if it is computed from numbers in the stem, set \"calc\": true and show the working in the explanation)" % (q["key"], n), "items.json")
         for n in sorted(parse.numbers_in(" ".join(t for j, t in enumerate(texts) if j != ai) + " " + (expl or "")) - tnums):
             iss.append(Issue("W-NUM", "mcq %r: number %s (explanation/distractor) does not appear in the topic" % (q["key"], n), "items.json"))
+    if len(longest) >= 6 and sum(longest) / float(len(longest)) > spec.MCQ_LENGTH_TELL_MAX:
+        iss.append(Issue("W-MCQ-LENGTH-TELL", "the correct option is the longest in %d of %d MCQs; lengthen distractors or shorten the answer" % (sum(longest), len(longest)), "items.json"))
     if len(items.mcqs) < cfg.get("mcq_min", spec.MCQ_MIN):
         add("E-MCQ-COUNT", "%d MCQs; need at least %d" % (len(items.mcqs), cfg.get("mcq_min", spec.MCQ_MIN)), "items.json")
     if len(answers) >= 8:
@@ -379,6 +385,9 @@ def _check_items(rep, items, section_ids, units, tnums, page_directive, system, 
             add("E-NUM", "pearl %r: number %s does not appear in the topic" % (p["key"], n), "items.json")
     if len(items.pearls) < cfg.get("pearl_min", spec.PEARL_MIN):
         add("E-PEARL-COUNT", "%d pearls; need at least %d" % (len(items.pearls), cfg.get("pearl_min", spec.PEARL_MIN)), "items.json")
+
+    # ---------------- editorial meta-text (topic and every learner-visible item text)
+    _meta_check(rep.topic_text or "", items, add)
 
 
 _WORDS = re.compile(r"[A-Za-z0-9\u00C0-\u024F%\u00b5.<>\u2265\u2264\u00b1/-]+")
@@ -463,6 +472,30 @@ def mcq_option_problems(options, answer):
     return out
 
 
+def _meta_check(topic_text, items, add):
+    """E-META: wording that refers to 'the source note' / 'the note' as another document. Item keys and legacy slugs are not text."""
+    hits = []
+    for n, line in enumerate(topic_text.split("\n"), 1):
+        m = _META.search(line)
+        if m and n > 1:
+            hits.append(("topic.md", n, m.group(0)))
+    for kind, fields in (("cards", ("front", "back")), ("mcqs", ("stem", "explanation")), ("pearls", ("text",))):
+        for d in getattr(items, kind, None) or []:
+            if not isinstance(d, dict):
+                continue
+            vals = [(f, d.get(f)) for f in fields]
+            if kind == "mcqs":
+                vals += [("option", o.get("text")) for o in (d.get("options") or []) if isinstance(o, dict)]
+            for f, v in vals:
+                m = _META.search(v) if isinstance(v, str) else None
+                if m:
+                    hits.append(("items.json", 0, "%s %r %s: %s" % (kind, d.get("key"), f, m.group(0))))
+    for file, line, what in hits[:20]:
+        add("E-META", "editorial meta-text %s (write the fact itself; do not refer to a source note)" % (what if line == 0 else "%r" % what), file, line)
+    if len(hits) > 20:
+        add("E-META", "... and %d more" % (len(hits) - 20), "")
+
+
 def _card_rules(c, front, back, tnums, add):
     k = c["key"]
     p = card_front_problem(front)
@@ -471,6 +504,8 @@ def _card_rules(c, front, back, tnums, add):
     p = card_back_problem({"front": front, "back": back, "tier": c.get("tier")})
     if p:
         add("E-CARD-BACK", "card %r: %s" % (k, p), "items.json")
+    if c.get("tier") != "authored" and len(_LABEL.findall(back)) >= spec.CARD_MEGA_LABELS:
+        add("E-CARD-MEGA", "card %r: %d **Label:** segments in one back; make it one fact or one reasoning step, answer first, then the why in a sentence or two (split the rest into other cards)" % (k, len(_LABEL.findall(back))), "items.json")
     for n in sorted(parse.numbers_in(back) - tnums):
         add("E-NUM", "card %r: number %s does not appear in the topic" % (k, n), "items.json")
 

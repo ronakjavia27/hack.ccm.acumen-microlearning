@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-12 — Skill and validator: reject mega-cards and editorial meta-text; archive plan
+- **Type:** feature (validator rules + skill) / docs
+- **Features:** note-bundle library, chat skill (see NOTE_BUNDLE_SPEC)
+- **Summary:** New validator codes `E-CARD-MEGA` (card back with 3+ `**Label:**` segments), `E-META` ("source note", "the note says…", "Correction to the source note", "The source states…" in the topic or any item text) and warning `W-MCQ-LENGTH-TELL`; concept card back range 150-700 chars (was 200-1,200). `E-CARD-MEGA`/`E-META` are warnings in migrate mode, so the 72 migrated bundles still validate (72/72). The skill's two examples contained both defects and were rewritten (mechanical-circulatory-support loses its "Corrections to the source note" section, 2 corr cards dropped, one card replaced, deck 17 -> 16); `SKILL.md` gained rules 6-7 plus card/MCQ/pearl craft guidance; `dialect.md` and `validate_bundle.py` regenerated. `scripts/migrate/ingest_e2e.py` now starts from an empty `note_bundles/` (it had broken at the Phase 8 cutover). New plan `docs/NOTE_BUNDLE_ARCHIVE_PLAN.md` (archive old content, author new notes with the skill); the quality and Phase 9 plans are marked superseded. No bundle content, store, portal or console code changed.
+- **Files:** `acumen_core/note_bundle/{spec,validate}.py`, `.claude/skills/hackccm-note-bundle/**`, `docs/NOTE_BUNDLE_SPEC.md`, `scripts/test_note_bundle.py`, `scripts/migrate/ingest_e2e.py`, docs
+- **Dependencies checked:** ingest/console/watcher call `validate_bundle` (the new E-codes apply to new notes and edits of non-seed bundles; seeds use migrate mode); `scripts/build_skill_validator.py` embeds the validator (regenerated, `--check` ok)
+- **Verification:** `test_note_bundle.py` 95/95; `ingest_sandbox` 32/32; `ingest_e2e` 27/27; `console_check` 50/50; `console_roundtrip` 14/14; 72/72 seeds ok in migrate mode; both examples ok in chat mode; archive experiment in an isolated worktree (portal flag 0/1, console, watcher, Playwright 430 px: no errors on an empty library). Not tested: production, the claude.ai skill upload, the empty-state copy review.
+- **Docs updated:** `docs/NOTE_BUNDLE_SPEC.md`, `docs/CHANGELOG.md`, `docs/NOTE_BUNDLE_ARCHIVE_PLAN.md` (new), `docs/NOTE_BUNDLE_CONTENT_QUALITY_PLAN.md`, `docs/NOTE_BUNDLE_PHASE9_PLAN.md`, `PROJECT_STATUS.md`
+- **Follow-ups:** re-upload the skill zip to claude.ai; the DROP test note must be re-authored (it fails `E-CARD-MEGA`); owner answers in the archive plan section 7.
+
 ## 2026-12-12 — Note-bundle content quality plan (docs only)
 - **Type:** docs; no code or data change
 - **Summary:** `docs/NOTE_BUNDLE_CONTENT_QUALITY_PLAN.md`: plan to (A) remove editorial "source note" meta-text from the 72 bundles, (B) raise flashcard/MCQ/pearl quality in reviewed waves, (C) stop the chat skill reproducing the defects. Based on read-only audits and a 3-bundle scratch pilot; no `note_bundles/` content changed. Awaiting owner approval.

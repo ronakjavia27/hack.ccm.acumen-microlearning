@@ -383,6 +383,38 @@ def neg_card_subtopic_invalid():
 
 
 @test
+def neg_card_mega():
+    mega = "Mechanism first, then more detail on why it matters at the bedside for this patient.\n**Key numbers:** values.\n**Action:** do the thing.\n**Pitfall:** avoid the trap."
+    expect("E-CARD-MEGA", *mutate_items(lambda d: d["cards"][8].update({"back": mega, "tier": "concept"})))
+
+
+@test
+def neg_meta_text_in_topic_and_items():
+    topic, items = good_files()
+    eol = topic.index("\n", topic.index("\n## ") + 1)
+    t2 = topic[:eol + 1] + "\n> [!warn] **Correction to the source note:** the note says something else.\n" + topic[eol + 1:]
+    expect("E-META", t2, items)
+    expect("E-META", *mutate_items(lambda d: d["mcqs"][0].__setitem__("explanation", "The source states that this is right, because the numbers say so clearly.")))
+    expect("E-META", *mutate_items(lambda d: d["cards"][8].__setitem__("front", "How do the trials change the source note's advice on this?")))
+    rep = validate.validate_bundle(topic, items, mode="chat")
+    assert "E-META" not in codes(rep), "the good example must not trip E-META"
+    rep = validate.validate_bundle(t2, items, mode="migrate")
+    assert rep.ok and "E-META" not in [i.code for i in rep.issues if i.sev == "E"], "migrate mode downgrades E-META to a warning"
+
+
+@test
+def neg_mcq_length_tell():
+    def longest(d):
+        for q in d["mcqs"]:
+            ans = q["answer"]
+            for o in q["options"]:
+                if o["key"] == ans:
+                    o["text"] = o["text"] + " (the longest option by a few words)"
+    rep = validate.validate_bundle(*mutate_items(longest), mode="migrate")
+    assert "W-MCQ-LENGTH-TELL" in [i.code for i in rep.issues], "expected W-MCQ-LENGTH-TELL"
+
+
+@test
 def neg_card_dup():
     expect("E-CARD-DUP", *mutate_items(lambda d: d["cards"][9].__setitem__("front", d["cards"][8]["front"])))
 

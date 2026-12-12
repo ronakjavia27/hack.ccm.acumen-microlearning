@@ -1,5 +1,7 @@
 # Note bundles — Phase 9 plan: retire the legacy theory path
 
+> **Note (2026-12-12):** superseded in large part by `docs/NOTE_BUNDLE_ARCHIVE_PLAN.md`: the legacy files are archived out of the live paths instead of being deleted after a soak period.
+
 **Status: PLAN ONLY, nothing here is implemented or approved.** Written 2026-12-12 after Phase 8 (data cutover, pushed to the working branch, `NOTE_BUNDLES` on for that branch's Vercel preview only). Phase 9 starts only after the owner has (1) seen the preview, (2) pushed to `main` and switched production to `NOTE_BUNDLES=1`, and (3) a stable period has passed (criteria below). Each step needs its own go-ahead.
 
 ## 1. Why Phase 9 exists, and why it must wait

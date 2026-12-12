@@ -32,7 +32,20 @@ PEARL_MIN = 8
 CARD_FRONT_MAX = 200
 CARD_FRONT_MIN_WORDS = 4
 CARD_FRONT_MIN_WORDS_IMPERATIVE = 3
-CARD_BACK = {"recall": (30, 400), "concept": (200, 1200)}
+CARD_BACK = {"recall": (30, 400), "concept": (150, 700)}
+CARD_MEGA_LABELS = 3                     # a back with this many **Label:** segments is a template-filled mega-card (E-CARD-MEGA)
+MCQ_LENGTH_TELL_MAX = 0.5                # warn when the correct option is the strictly longest in more than this share of MCQs
+# editorial meta-text: wording that talks about "the source note" / "the note" as if the learner had seen another document
+META_PATTERNS = (
+    r"\b(?:user'?s?|the)\s+source\s+note\b",
+    r"\bsource\s+notes?\b",
+    r"\bcorrections?\s+to\s+the\s+(?:source\s+)?note\b",
+    r"\bthe\s+(?:source\s+)?note\s+(?:says|states|gives|lists|uses|claims|describes|mentions|reports|quotes|groups|grades|cites|presents|advises)\b",
+    r"\b(?:per|as\s+stated\s+in|according\s+to)\s+the\s+(?:source\s+)?note\b",
+    r"\b(?:the|this)\s+source\s+(?:states|says|reports|describes|recommends|specifies|lists|notes|gives|defines)\b",
+    r"\bcould\s+not\s+be\s+(?:matched|confirmed)\s+(?:to|against|with)\s+a\s+source\b",
+    r"\bnot\s+confirmed\s+against\s+(?:a\s+)?sources?\b",
+)
 CARD_BACK_MIN_WORDS = 5
 CARD_DUP_JACCARD = 0.8
 CONCEPT_SHARE_MIN = 0.25
@@ -97,6 +110,8 @@ CODES = {
     "E-CARD-COUNT": ("E", "number of deck cards outside the allowed range"),
     "E-CARD-PAGE": ("E", "`::: flashcards from=items` needs at least one card with page=true (and vice versa)"),
     "W-CONCEPT-SHARE": ("W", "less than 25% concept-tier cards"),
+    "E-CARD-MEGA": ("E", "card back has 3+ **Label:** segments (template-filled mega-card): one fact or one reasoning step per card, answer first"),
+    "E-META": ("E", "editorial meta-text (\"source note\", \"the note says\", \"Correction to the source note\", \"The source states\"): write the fact itself"),
     # MCQs
     "E-MCQ-OPTS": ("E", "options: 4-5 unique, answer must be one of the keys"),
     "E-MCQ-LEN": ("E", "a wrong option is more than 10 characters longer/shorter than the right one"),
@@ -105,6 +120,7 @@ CODES = {
     "E-MCQ-DUP": ("E", "duplicate stem"),
     "E-MCQ-COUNT": ("E", "too few MCQs"),
     "W-MCQ-ANSWER-SPREAD": ("W", "answer letters are badly unbalanced"),
+    "W-MCQ-LENGTH-TELL": ("W", "the correct option is the longest in more than half of the MCQs"),
     # pearls
     "E-PEARL-LEN": ("E", "pearl length"),
     "E-PEARL-DUP": ("E", "duplicate pearl"),

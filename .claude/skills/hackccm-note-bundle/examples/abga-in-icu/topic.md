@@ -197,7 +197,7 @@ Urine anion gap positive. Treat with alkali; potassium citrate or bicarbonate is
 2. **Hold bicarbonate** until K⁺ is at least 3.3 mEq/L unless pH is below about 6.9–7.0: it drives potassium into cells.
 3. **Replace magnesium** (Mg²⁺ below 0.75 mmol/L); refractory hypokalemia needs it.
 4. **Isotonic crystalloid** to restore perfusion; balanced fluids avoid extra hyperchloremia.
-5. **DKA:** start potassium before insulin when K⁺ is low; insulin is held until K⁺ is at least 3.3 mEq/L per the source note, and the 2024 consensus report gives the full protocol.[^3]
+5. **DKA:** start potassium before insulin when K⁺ is low; insulin is held until K⁺ is at least 3.3 mEq/L, and the 2024 consensus report gives the full protocol.[^3]
 
 | Cause | Salt | Notes |
 | --- | --- | --- |

@@ -6,7 +6,7 @@ subtitle: "IABP, Impella, TandemHeart, VA-ECMO and durable LVAD: who gets what, 
 system: "Cardiology"
 subtopic: "Mechanical Circulatory Support"
 chips: ["Cardiogenic shock", "SCAI stages", "IABP", "Impella", "VA-ECMO", "LV unloading", "Durable LVAD"]
-footer: "Sources: DanGer Shock, ECLS-SHOCK, IABP-SHOCK II trial reports, user source note. Retrieved 2026-12-08. · Educational summary, confirm with local protocol."
+footer: "Sources: DanGer Shock, ECLS-SHOCK, IABP-SHOCK II trial reports. Retrieved 2026-12-08. · Educational summary, confirm with local protocol."
 ---
 
 ## What mechanical support does {#overview toc="Overview"}
@@ -127,18 +127,6 @@ take: **Take-home:** the balloon pump does not improve survival as a routine; it
 - **Selection:** advanced heart failure despite therapy, inotrope dependence, repeated hospitalisation, low exercise capacity, and no prohibitive end-organ, right-heart or psychosocial barrier.
 - **ICU issues:** right heart failure after implantation, bleeding, stroke, pump thrombosis, driveline infection and arrhythmias.
 
-## Corrections to the source note {#corr toc="Corrections"}
-
-> [!warn] **ECMO versus IABP and "early MCS improves outcomes".** The note cites meta-analyses with a number needed to treat of 13 for ECMO and advises early insertion for infarct shock, preferably before PCI. The randomised ECLS-SHOCK trial found no mortality benefit from early ECMO and more bleeding. Device recommendations are now trial-specific.
-
-> [!warn] **Impella.** The note says DanGer Shock showed a "long-term survival benefit" without the cost. The same trial reported much higher rates of bleeding, limb and renal complications, so the benefit applies to selected patients and teams.
-
-> [!warn] **"Absolute contraindications for all devices."** Infection, malignancy, non-adherence and psychiatric disease are not absolute for temporary support. They are individual risk factors, and the list is reframed as device-specific contraindications plus patient-level cautions.
-
-> [!warn] **SCAI stage to device mapping.** The note presents fixed device assignments per stage. SCAI describes severity and escalation, not a fixed device for each stage.
-
-> [!warn] **Figures not carried over.** Maximum flow ranges, cardiac index and wedge pressure thresholds, peak oxygen uptake cut-offs and the exact guideline years were not confirmed against sources and are described qualitatively. The IMPRESS comparison of Impella and IABP is not cited here.
-
 ## Pearls {#pearls}
 
 - IABP is contraindicated in significant aortic regurgitation and aortic dissection.
@@ -150,7 +138,7 @@ take: **Take-home:** the balloon pump does not improve survival as a routine; it
 
 ## Sources {#sources}
 
-DanGer Shock and ECLS-SHOCK trial reports via PubMed; IABP-SHOCK II from the original trial report (result stated from the published conclusion); and the user's source note; retrieved 2026-12-08. Confirm with local protocol.
+DanGer Shock and ECLS-SHOCK trial reports via PubMed; IABP-SHOCK II from the original trial report (result stated from the published conclusion); retrieved 2026-12-08. Confirm with local protocol.
 {: .small}
 
 ::: refs

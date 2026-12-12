@@ -1,6 +1,6 @@
 # Note-bundle content quality plan (editorial meta-text + item quality)
 
-Status: **PLAN ONLY. Nothing in `note_bundles/` has been changed.** Needs owner approval (data/content regeneration, >3 files).
+Status: **SUPERSEDED by `docs/NOTE_BUNDLE_ARCHIVE_PLAN.md` (the owner chose to archive the old content and author new notes with the skill instead of repairing it); kept for its measurements and rubric.** Original status: PLAN ONLY. Nothing in `note_bundles/` has been changed.** Needs owner approval (data/content regeneration, >3 files).
 Written after the Vercel preview review. Sources: three read-only audits, kept outside the repo in
 `/tmp/claude-0/s/678175233701/scratchpad/p10/{cleanup,quality,pipeline}/` (REPORT.md / QUALITY_REPORT.md / PIPELINE_REPORT.md; scripts alongside).
 

@@ -62,6 +62,7 @@ def main():
             if os.path.isfile(src):
                 os.makedirs(os.path.dirname(os.path.join(wt, rel)), exist_ok=True)
                 shutil.copy2(src, os.path.join(wt, rel))
+        shutil.rmtree(os.path.join(wt, "note_bundles"), ignore_errors=True)   # since the Phase 8 cutover the repo ships 72 bundles; these checks need an empty bundle store
         env = dict(os.environ, DROP_FOLDER=drop, INGEST_MODE="both", KV_LOCAL="1", PYTHONIOENCODING="utf-8",
                    INGEST_AUTO_PUSH="0", GIT_TERMINAL_PROMPT="0")
         env.pop("NOTE_BUNDLES_DIR", None)
