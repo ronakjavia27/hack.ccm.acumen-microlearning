@@ -225,6 +225,11 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
   .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
   .explain,.tl{grid-template-columns:minmax(0,1fr)}
 }
+@media (max-width:900px){
+  /* the tag pill sits in its own row above the trial title instead of overlapping it (the tag line can come before or after the title) */
+  .trial{padding-top:40px}
+  .tag{top:10px;left:13px;right:auto}
+}
 @media (max-width:560px){
   .steps{grid-template-columns:minmax(0,1fr)}
   .algo .row{grid-template-columns:minmax(0,1fr)}

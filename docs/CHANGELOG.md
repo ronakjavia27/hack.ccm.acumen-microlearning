@@ -18,6 +18,12 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-12 — Fix: trial-card tag pill overlapped the title on mobile
+- **Type:** fix (note page template CSS, v2)
+- **Summary:** In `acumen_core/note_bundle/template/topic.css` the `.tag` pill of a `::: trial` card was absolutely positioned top-right and overlapped long titles on narrow screens. Up to 900 px wide it now sits in its own row above the title (`.trial{padding-top:40px}`, `.tag{left:13px;right:auto;top:10px}`); wider screens are unchanged. Template v1 (`topic.v1.css`, the pre-bundle portal look) is untouched.
+- **Verification:** Playwright on the rendered septic-shock note: 5 trial cards, title/tag overlap measured with text line boxes: 5/5 at 390 px before, 0/5 at 390, 430, 700, 800, 900, 1000 and 1280 px after; screenshot checked at 390 px; `test_note_bundle` 95/95, `console_check` 50/50. Not tested: real devices, dark mode.
+- **Docs updated:** `docs/CHANGELOG.md`
+
 ## 2026-12-12 — Archive of the migrated notes (archived_stuff/)
 - **Type:** data / infra
 - **Summary:** Owner decision: instead of repairing the 72 migrated notes, archive them and author new notes with the skill. `scripts/archive_content.py --apply` moved with `git mv` (history kept) `note_bundles/` (72 bundles), `DROP/` (legacy HTML sources), `output_files/{Theory MDs,flashcards,mcqs,flashcards_index.json,related_links.json}` and the ledgers `flashcards_ledger.json`, `mcq_ledger.json`, `theory_pearls_ledger.json`, `links_ledger.json` into `archived_stuff/`, split the 1,626 bundle-owned pearls out of `pearls.json` into `archived_stuff/pearls_bundle_owned.json` (3,242 guideline/paper pearls stay) and recreated `note_bundles/` empty (`.gitkeep`). Kept: guideline/paper summaries (284 articles), trials (326), calculators. `.vercelignore` excludes `archived_stuff/`. Local tag `pre-archive`. Branch only: **not merged to `main`, production unchanged.**
