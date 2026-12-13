@@ -12,7 +12,7 @@ A clinical-microlearning platform for critical care. Three cooperating programs 
 |---|---|---|---|
 | **Learner portal** | `webapp_redefined.py` → `app` (FastAPI) | Vercel (prod), uvicorn (local) | Serves the SPA and JSON APIs. Read-only over repo content; writes only to the KV store. |
 | **Admin console** | `dashboard_app.py` → `/console` (port 8878) | Author's PC (optionally Tailscale) | CRUD over content files, MCQ triage, accounts, git push, backups. |
-| **Content pipelines** | `ingest_watcher.py`, `generator.py`, `mcq_generator.py`, `flashcards.py`, `theory_pearls.py`, `acumen_core/linker.py`, `syncer.py` | Author's PC | LLM-generate content into JSON/markdown files, then `git push` to `main`. |
+| **Content pipelines** | `ingest_watcher.py`, `generator.py`, `mcq_generator.py`, `flashcards.py`, `theory_pearls.py`, `acumen_core/linker.py` | Author's PC | LLM-generate content into JSON/markdown files, then `git push` to `main`. |
 
 **Note bundles (Phase 5, flag `NOTE_BUNDLES`, default off):** with the flag on, the portal also reads `note_bundles/<uid>/` (`topic.md` + `items.json`): `portal/bundles.py` merges bundle rows into `load_theory_notes`, `/api/redefined/note` renders the page at request time (`acumen_core/note_bundle/read.py`), and a retired note id resolves to its survivor; with the flag off the portal is unchanged. Contract: `docs/NOTE_BUNDLE_SPEC.md`. **Ingest (Phase 6):** `ingest_watcher.py` also takes bundle pairs (`INGEST_MODE`, default both): validate, write `note_bundles/<uid>/`, project the items into the flashcard, MCQ and pearl stores, push `note_bundles/` with the other outputs; no LLM on this path. **Data (Phase 8, committed locally, not deployed):** the repo now holds the 72 migrated notes as `note_bundles/<uid>/` and the flashcard / MCQ / pearl items they own are stamped with `bundle_uid`; legacy theory files remain until Phase 9; the portal reads bundles only when `NOTE_BUNDLES=1`. **Console (Phase 7):** the Bundles view (`dashboard/modules/bundles.py`, `js/views/bundles.js`) lists bundles, edits topic/items (check, server-side preview, projection dry run, history, export of the pair) and saves through the same `ingest.ingest_texts` core as the watcher (stale-`rev` check, no write on a rejected edit); bundle-owned cards, MCQs and pearls are refused by the other console editors, and a file note replaced by a bundle is read-only in Theory.
 
@@ -151,8 +151,7 @@ Hard rules that exist because of how this is wired:
 | Google Gemini | `acumen_core/llm.py`, `ocr.py` | `PRIMARY/BACKUP_GEMINI_API_KEY`, `GEMINI_*_MODEL` |
 | Google Identity | `webapp_google.py` | `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`; hard-coded `PRODUCTION_DOMAIN = hackccm.vercel.app` |
 | Upstash Redis REST | `acumen_core/kv.py` | `KV_REST_API_URL`/`KV_URL`, `KV_REST_API_TOKEN`/`KV_TOKEN`, `KV_LOCAL=1` forces file |
-| Gmail SMTP + Google Sheets subscribers | `syncer.py` | credentials hard-coded in source (R1) |
-| GitHub / Vercel | `ingest_watcher.py`, console `PushWorker`, `syncer.py` | git remote `origin`; Vercel auto-deploys `main` |
+| GitHub / Vercel | `ingest_watcher.py`, console `PushWorker` | git remote `origin`; Vercel auto-deploys `main` |
 | Tesseract / poppler | `acumen_core/ocr.py` | system packages |
 
 ## 9. Concurrency and locking **(verified)**

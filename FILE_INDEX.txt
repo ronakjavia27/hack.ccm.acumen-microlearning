@@ -291,21 +291,12 @@ acumen_core/note_bundle/ (spec.py, parse.py, render.py, plain.py, validate.py, s
 acumen_core/note_bundle/project.py + ingest.py
   - Purpose: Phase 6. project.py: bundle items -> flashcards/mcqs/pearls stores (claim by id, console-edit hold, idempotent, --dry-run style plan).
     ingest.py: one dropped <slug>.topic.md + <slug>.items.json pair -> validate -> write note_bundles/<uid>/ -> project. Driven by ingest_watcher.py (INGEST_MODE).
-  - Usage: python scripts/migrate/project_check.py ; python scripts/migrate/ingest_sandbox.py ; python scripts/migrate/ingest_e2e.py
 
 scripts/archive_content.py
   - Purpose: one-time archive of the migrated notes and their projected stores into archived_stuff/ (docs/NOTE_BUNDLE_ARCHIVE_PLAN.md); applied 2026-12-12.
   - Usage: python scripts/archive_content.py [--apply]     (dry run by default; refuses on a dirty tree or when archived_stuff/ exists)
 
 archived_stuff/  (committed archive of the 72 migrated notes + legacy pipeline files; not deployed, not read by code)
-
-scripts/migrate/cutover.py
-  - Purpose: dev-only Phase 8 one-time cutover: copies the approved bundles into note_bundles/, removes the Solid_Organ_Trauma widget block, projects onto the real stores, drops the dangling legacy items. Dry run on copies by default; --apply writes.
-  - Usage: python scripts/migrate/cutover.py --bundles migration_work/seeds [--apply]
-
-scripts/migrate/bundle_golden_diff.py
-  - Purpose: dev-only Phase 5 gate: compares a NOTE_BUNDLES=0 and a NOTE_BUNDLES=1 golden snapshot (scripts/golden_snapshot.py).
-  - Usage: python scripts/migrate/bundle_golden_diff.py FLAG0_LABEL FLAG1_LABEL
 
 scripts/test_note_bundle.py
 
@@ -322,16 +313,6 @@ scripts/test_note_bundle.py
 scripts/build_skill_validator.py
   - Purpose: regenerate the skill's validate_bundle.py + dialect.md; guarded by tests (stale = test failure).
   - Usage: python scripts/build_skill_validator.py [--check] [--zip]     (zip -> dist/hackccm-note-bundle.zip, git-ignored)
-
-scripts/migrate/ (html_to_hcm.py, md_to_hcm.py, build_seeds.py, seed_gate.py, enrich.py, migration_decisions.json, dom_compare.py, roundtrip_corpus.py, pixel_corpus.js, parity_check.py)
-  - Purpose: Dev-only migration tooling (needs beautifulsoup4; pixel_corpus.js needs Node Playwright).
-    Round-trip proof html -> topic.md -> html for every interactive topic (DOM + pixel), validator parity
-    with flashcard_engine / mcq_quality. Writes only to git-ignored migration_work/.
-  - Usage: python scripts/migrate/roundtrip_corpus.py --keep
-           node scripts/migrate/pixel_corpus.js migration_work/roundtrip
-           KV_LOCAL=1 python scripts/migrate/parity_check.py
-           KV_LOCAL=1 python scripts/migrate/build_seeds.py [--verify|--report]   # Phase 3 seeds -> migration_work/seeds (git-ignored); --verify = Gate G3
-           KV_LOCAL=1 python scripts/migrate/enrich.py prepare|apply|check|approve|status|table   # Phase 4 enrichment bookkeeping (no LLM) -> migration_work/enriched (git-ignored)
 
 scripts/golden_snapshot.py, scripts/inventory_items.py
   - Purpose: Dev-only safety net for the note-bundle migration (no LLM, no network, KV_LOCAL=1 enforced).
@@ -406,11 +387,6 @@ dashboard/modules/bundles.py
   - Purpose: Phase 7. Console module for note bundles (note_bundles/<uid>/): list, get, update
     (rev check -> ingest.ingest_texts), preview, export pair, project; refuse_if_owned guard used by
     the pearls / flashcards / MCQ / theory editors. View: dashboard/static/js/views/bundles.js.
-
-scripts/migrate/console_check.py, scripts/migrate/console_roundtrip.py
-  - Purpose: dev-only Phase 7 checks on temp stores (TestClient on dashboard_app / webapp_redefined):
-    routes + guards (50 checks) and the G7 round trip export -> edit -> drop -> ingest -> portal -> progress.
-  - Usage: KV_LOCAL=1 python scripts/migrate/console_check.py ; python scripts/migrate/console_roundtrip.py
 
 ================================================================================
   END OF INDEX

@@ -17,7 +17,7 @@ PROJECT_DIR = _PROJECT_DIR
 BASE_INPUT_DIR = os.path.join(PROJECT_DIR, "input_pdfs")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "output_files")
 PORTAL_STATIC_DIR = os.path.join(PROJECT_DIR, "portal_static")   # portal page CSS/JS served at /assets/
-# Files that make up the deployed portal (relative to PROJECT_DIR); syncer.py --mode web stages only these.
+# Files that make up the deployed portal (relative to PROJECT_DIR); formerly staged by the removed syncer.py --mode web; currently unused.
 WEB_APP_FILES = [
     "webapp_redefined.py", "webapp_google.py", "redefined_ui.py", "revamped_webapp.py",
     "portal", "portal_static", "vercel.json", ".vercelignore", "requirements.txt",

@@ -45,6 +45,6 @@ A change is **meaningful** unless it is a typo, comment, or pure style tweak wit
 - SM-2, scoring, streak and digest logic live only in `portal_static/redefined.js`.
 
 ## Safety
-- Never print, copy or commit secrets (a hard-coded SMTP credential already exists in `syncer.py`; do not spread it). Never contact production KV from local runs (`KV_LOCAL=1`).
+- Never print, copy or commit secrets (a hard-coded SMTP credential from the removed `syncer.py` still sits in git history; do not spread it). Never contact production KV from local runs (`KV_LOCAL=1`).
 - Do not push, open PRs, or run LLM-calling pipelines without explicit user approval.
 - Do not delete existing documentation without stating why.

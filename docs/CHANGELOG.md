@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-13 — Repo cleanup, part 2: syncer.py and scripts/migrate/
+- **Type:** refactor / docs (no portal, pipeline or data-contract behaviour change)
+- **Features:** G-09 (Syncer) retired
+- **Summary:** Removed `syncer.py` (git sync, email dispatch, subscriber sync; the only file holding the hard-coded SMTP credential) and all of `scripts/migrate/` (note-bundle migration tooling for Phases 3-8: converters, seed/enrich/cutover, round-trip and parity checks, ingest and console sandboxes, `migration_decisions.json`). The migration was superseded by the 2026-12-12 archive. `scripts/test_note_bundle.py` loaded `migrate/md_to_hcm.py` in two tests: `md_to_hcm_converts_a_legacy_note_cleanly` was dropped with its converter, `plain_keeps_text_of_raw_blocks_but_not_scripts` was kept and rebuilt on the `good_files()` fixture. **The Gmail app password is still in git history; rotating it at Google is still required (R1).**
+- **Files:** deletions as listed; `scripts/test_note_bundle.py`; `acumen_core/config.py` and `ingest_watcher.py` (comments only); `CLAUDE.md`, `AGENTS.md`, `FILE_INDEX.txt`, `HOW_TO_RUN.txt`, `PROJECT_STATUS.md`, `docs/{ARCHITECTURE,FEATURES,DEPENDENCY_MAP,NOTE_BUNDLE_SPEC}.md`
+- **Dependencies checked:** grep for `syncer` and every `scripts/migrate` module name across code, skills and docs: no importer in production code (`ingest_watcher.py` only mentioned `syncer.git_sync` in a docstring; it pushes with its own git calls); `WEB_APP_FILES` in `config.py` is now unused (left in place); only `test_note_bundle.py` loaded a migrate module.
+- **Verification:** see part 1 checks re-run after the change (portal responses byte-identical to the pre-cleanup baseline, all `.py` compile, pipeline/console imports, `test_note_bundle.py`, `unify_trials.py --validate`). Not tested: nothing else depended on the removed files.
+- **Docs updated:** CLAUDE.md, AGENTS, FILE_INDEX, HOW_TO_RUN, ARCHITECTURE, FEATURES, DEPENDENCY_MAP, NOTE_BUNDLE_SPEC, PROJECT_STATUS (pending #1, R1)
+- **Follow-ups:** rotate the Gmail app password (R1); `scripts/archive_content.py`, `golden_snapshot.py`, `inventory_items.py` are also one-time/dev-only and could go next; `WEB_APP_FILES` and the email-related `config.py` constants are dead
+
 ## 2026-12-13 — Repo cleanup: legacy scripts, stale logs, dead artifacts
 - **Type:** refactor / infra / docs (no portal, pipeline or data-contract behaviour change)
 - **Features:** G-08 (Maintainer) and G-10 (Markdown backfill) retired; no P-/C- features touched

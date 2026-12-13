@@ -57,7 +57,6 @@ DROP-FOLDER PIPELINE (theory notes -> flashcards, pearls, MCQs -> production)
 THE PDF-PIPELINE SCRIPTS
 -----------------
   generator.py    Ingests PDFs, creates summaries + pearls (daily use)
-  syncer.py       Syncs to git, sends emails (periodic sync)
 
 ================================================================
 1. GENERATOR.PY - PDF INGESTION PIPELINE
@@ -137,45 +136,12 @@ EXAMPLES:
   --status` for a quick dashboard of pending PDFs, missing pearls and errors.
 
 ================================================================
-3. SYNCER.PY - CLOUD SYNC & EMAIL DISPATCH
+3. (REMOVED 2026-12-13) syncer.py
 ================================================================
 
-WHAT IT DOES:
-  - Syncs output files to git (with automatic backup tags)
-  - Sends email digests to subscribers
-  - Syncs subscriber list from Google Forms/Sheets
-
-NOTE:
-  Subtopics are now AUTO-ASSIGNED at generation time (Pass 1.5 in generator.py).
-  The old manual subtopic_mapper.py / bulk_subtopic_classifier.py were retired
-  and quarantined. (maintainer.py --subtopics, which synced an existing
-  subtopic_mapping.json into the data files, was removed 2026-12-13.)
-
-MODES:
-  (no args)    Same as --mode all (git sync)
-  --mode all           Git add -A, commit, push (DEFAULT)
-  --mode data          Git all files EXCEPT web app files
-  --mode web           Git ONLY web app files (WEB_APP_FILES in acumen_core/config.py)
-  --mode pearls        Git ONLY pearls.json + sent_summaries.json
-  --mode email         Send pending emails to subscribers
-  --mode subscribers   Sync Google Sheets -> emails.csv
-  --mode full          subscribers -> email -> git all (sequential)
-  --verify             Pre-flight health check before syncing
-  --dry-run            Preview only
-  --verbose            Detailed logging
-
-COMMON COMMANDS:
-  python syncer.py                              # Git sync (default)
-  python syncer.py --mode all --verify          # Check + git sync
-  python syncer.py --mode data                  # Sync data files only
-  python syncer.py --mode pearls                # Sync pearls only
-  python syncer.py --mode email                 # Send pending emails
-  python syncer.py --mode subscribers           # Sync subscriber list
-  python syncer.py --mode full                  # Everything sequentially
-  python syncer.py --dry-run                    # Preview without changes
-
-NOTE: Each git push creates a local backup tag named backup-YYYYMMDD-HHMMSS
-      so you can always recover the previous state.
+  The git-sync / email-dispatch / subscriber-sync script was removed (it is in
+  git history: `git log --diff-filter=D -- syncer.py`). Publishing is done by
+  ingest_watcher.py (batched push) and the console Save & push.
 
 ================================================================
 FILE & FOLDER STRUCTURE
@@ -187,14 +153,12 @@ ai-microlearning/
     guidelines/             Place clinical guidelines here
   output_files/             Generated JSON summaries and pearls
   generator.py              Main PDF ingestion script
-  syncer.py                 Cloud sync and email dispatch script
   .env                      API keys (copy from .env.example)
   .env.example              Template for API keys
   sent_summaries.json       Tracker of all processed files
   pearls.json               All extracted clinical pearls
   generator.log             Log file for generator runs
   master_error_list_YYYY-MM.txt   Monthly error log (auto-created)
-  emails.csv                Local subscriber list (auto-synced)
 
 =============================================================
 ACUMEN =  DASHBOARD
@@ -311,31 +275,11 @@ AUTHORING NEW NOTES (since the 2026-12-12 archive the library starts empty; arch
   3. Rejected by E-CARD-MEGA / E-META? Split the card / remove the 'source note' wording and re-drop.
 
 NOTE-BUNDLE LIBRARY (Phase 5: the portal reads bundles only when NOTE_BUNDLES=1; ingester not wired yet; dev checks)
-  python scripts/test_note_bundle.py                       # 92 tests, stdlib only (also runs in an empty venv)
-  python scripts/migrate/roundtrip_corpus.py --keep        # html -> topic.md -> html for all topics (needs bs4)
-  node scripts/migrate/pixel_corpus.js migration_work/roundtrip   # 402 screenshot pairs must be byte-identical
-  KV_LOCAL=1 python scripts/migrate/parity_check.py        # new item rules vs the existing validators
-  KV_LOCAL=1 python scripts/migrate/build_seeds.py         # Phase 3: seed bundle for every note -> migration_work/seeds (git-ignored; needs bs4)
-  KV_LOCAL=1 python scripts/migrate/build_seeds.py --verify   # Gate G3 (ids, validator, DOM, words/heads, taxonomy); then
-  node scripts/migrate/pixel_corpus.js migration_work/seeds_pixel   # 402 pairs byte-identical
-  KV_LOCAL=1 python scripts/migrate/build_seeds.py --report   # relink candidates + duplicate pairs (nothing is attached automatically)
-  Phase 4 (enrichment of seed bundles; Claude Code makes the edits, the script only prepares/applies/checks, no LLM call):
-  KV_LOCAL=1 python scripts/migrate/enrich.py prepare SLUG   # copy seed -> migration_work/enriched/SLUG, auto-pick evidence, write work.md
-  KV_LOCAL=1 python scripts/migrate/enrich.py apply SLUG patch.json   # {set:{key:{fields}}, drop:{key:reason}, new:{cards,mcqs,pearls}}; runs check after
-  KV_LOCAL=1 python scripts/migrate/enrich.py check SLUG | approve SLUG | status | table
+  python scripts/test_note_bundle.py                       # stdlib only (also runs in an empty venv)
+  (The Phase 3-8 migration tooling in scripts/migrate/ was removed 2026-12-13; see git history.)
   Phase 5 (portal read path; needs a golden baseline from before the change):
   KV_LOCAL=1 python scripts/golden_snapshot.py --label X   # NOTE_BUNDLES=0 must equal the baseline; then NOTE_BUNDLES=1 NOTE_BUNDLES_DIR=migration_work/seeds with another label
-  python scripts/migrate/bundle_golden_diff.py FLAG0_LABEL FLAG1_LABEL   # DOM-identical pages, identical MCQ/pearl payloads, retired notes listed
-  Phase 6 (ingest of bundle pairs; all dev checks use copies / a separate git worktree and never touch the real stores):
-  python scripts/migrate/project_check.py                  # invariance: seeds projected onto COPIES of the stores change only additive fields; idempotent; scenarios
-  python scripts/migrate/project_check.py --bundles migration_work/enriched_store --no-strict   # report what the enriched notes would add/change
-  python scripts/migrate/ingest_sandbox.py                 # 32 ingest scenarios on a throw-away store
-  python scripts/migrate/ingest_e2e.py                     # the real ingest_watcher.py in a temp git worktree (once/status/retry/watch, --no-push)
-  Phase 7 (console Bundles view; temp stores only, nothing is written to the repo):
-  KV_LOCAL=1 python scripts/migrate/console_check.py       # console routes + owned-item guards (50 checks)
-  python scripts/migrate/console_roundtrip.py              # G7: export pair -> edit -> drop -> ingest -> portal shows it -> progress unchanged
   Console: python dashboard_app.py -> http://localhost:8878/console -> Bundles (edit topic/items, Check, Preview, Stores, History, Export files; Save & push commits the bundle + store files).
-  Phase 8 (one-time cutover; already applied locally 2026-12-12): python scripts/migrate/cutover.py --bundles migration_work/seeds   # dry run; add --apply to write. Rollback: git reset --hard pre-cutover. After the push, set NOTE_BUNDLES=1 in Vercel.
   Real use: drop <slug>.topic.md + <slug>.items.json into DROP_FOLDER, python ingest_watcher.py once [--allow-churn] (INGEST_MODE=bundle needs no API key); a rejected pair gets <slug>.reject.txt beside it.
   Contract: docs/NOTE_BUNDLE_SPEC.md. Optional env: INGEST_MODE (legacy|bundle|both), INGEST_PAIR_WAIT, INGEST_LINK, NOTE_BUNDLES=1 (portal reads bundles; Vercel only, never on the pipeline PC), NOTE_BUNDLES_DIR (default <repo>/note_bundles).
 

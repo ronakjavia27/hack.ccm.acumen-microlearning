@@ -18,7 +18,6 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `mcq_generator.py` | Builds single-best-answer MCQs from theory notes + guidelines into `output_files/mcqs/` (validated, options shuffled, sha256 ledger) |
 | `dashboard_app.py` | Admin console at `/console` (port 8878) — wraps `dashboard/` |
 | `generator.py` | PDF ingestion pipeline (Pass 1: summaries, Pass 2: pearls) |
-| `syncer.py` | Git sync, email dispatch, subscriber sync |
 | `flashcards.py` | Single script for ALL flashcard work: generate (md decks + raw files), watch, theory notes, tag, fronts, status |
 | `esbicm_parser.py` | Parses ESBICM trial PDF (~400 trials) into structured JSON |
 | `condense_trials.py` | Condenses scraped trial JSON into hack.CCM schema |
@@ -34,7 +33,6 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `archived_stuff/` | 2026-12-12 archive of the migrated notes (`note_bundles/`, legacy theory notes, projected decks/MCQs, `DROP/*.html`, four legacy ledgers, `pearls_bundle_owned.json`). Not deployed (`.vercelignore`), not read by any code; restore with `git mv` or by reverting commit `df97916`. |
 | `scripts/archive_content.py` | One-time archive script (dry run by default; `--apply` needs a clean tree and no `archived_stuff/`); already applied. |
 | `scripts/build_skill_validator.py` | Regenerates the skill's `validate_bundle.py` (embeds the 5 `note_bundle` modules) and `dialect.md`; `--check` fails if stale, `--zip` writes git-ignored `dist/hackccm-note-bundle.zip`. Re-run after any change to those modules |
-| `scripts/migrate/` | **Dev-only (bs4/Playwright), never imported by production:** `html_to_hcm.py` (HTML topic -> topic.md + page cards), `dom_compare.py`, `roundtrip_corpus.py` (html -> topic.md -> html DOM + idempotency over every topic), `pixel_corpus.js` (6 screenshots x 2 renders per topic, byte-compared), `parity_check.py` (new item rules vs `flashcard_engine.problem` / `mcq_quality`); Phase 3: `md_to_hcm.py` (legacy plain-md note -> topic.md), `build_seeds.py` (seed bundles for all 78 notes into git-ignored `migration_work/seeds`, `--verify` = Gate G3, `--report` = relink/duplicate-pair reports), `seed_gate.py`; Phase 3 decisions in `migration_decisions.json` (6 same-topic old notes retired and aliased to their survivor, their items carried over as `carryover` candidates; the 352 dangling items are dropped at cutover), so the seed set is 72 bundles, not 78; Phase 4: `enrich.py` (no LLM: `prepare`/`apply`/`check`/`approve`/`status`/`table` around the edits Claude Code makes, output in git-ignored `migration_work/enriched/<slug>/`); Phase 6: `project_check.py` (invariance on copies of the stores), `ingest_sandbox.py` (library scenarios), `ingest_e2e.py` (real watcher in a separate git worktree); Phase 5: `bundle_golden_diff.py` (compares a flag-0 and a flag-1 golden snapshot: DOM-identical pages, identical MCQ/pearl payloads, retired notes listed) |
 | `scripts/golden_snapshot.py` | **Dev-only, read-only.** Freezes every read-path response the SPA depends on (bootstrap, all notes incl. html, MCQs, pearls pack, related, print route, store hashes) to git-ignored `migration_work/golden/<label>/` using `TestClient` + `KV_LOCAL=1`; `--compare A B` byte-diffs two snapshots. Safety net for the note-bundle migration |
 | `scripts/inventory_items.py` | **Dev-only, read-only.** Maps every card / MCQ / Theory pearl to the theory note it belongs to today (join keys `source_file`, `source.ref`, `file_name` = note `rel`) and lists dangling items → git-ignored `migration_work/inventory.json` |
 
@@ -121,7 +119,6 @@ quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 | `ingest_ledger.json` | Drop-folder pipeline state: sha256 + per-step status (place/classify/flashcards/pearls/mcqs) per dropped file (git-ignored, with `ingest.log`, `ingest.lock`) |
 | `theory_pearls_ledger.json` | sha256 per theory note → pearls extracted (skip unchanged) |
 | `generator.log` | Audit log for each generator run (git-ignored, recreated by `generator.py`) |
-| `emails.csv` | Synced subscriber list (from Google Sheets) |
 | `.console_edits.log` | Dashboard edit audit trail |
 
 ## Running
@@ -231,26 +228,6 @@ Gemini-profile calls for flashcards/fronts/mcqs/classify go through Gemini's Ope
 - `OCR_ENABLED_DEFAULT = False`
 - `QUARANTINE_AFTER_PROCESS = True`
 - `PEARLS_ENABLED = True`
-
-### `syncer.py` — Git & Email
-```
---mode all              Git add -A, commit, push (default)
---mode data             Git all except web app files
---mode web              Git web app files only (`WEB_APP_FILES` in acumen_core/config.py: portal code, portal/, portal_static/, vercel.json, .vercelignore, requirements.txt)
---mode pearls           Git pearls.json + sent_summaries.json
---mode email            Dispatch pending emails
---mode subscribers      Sync Google Sheets → emails.csv
---mode full             subscribers → email → all (sequential)
---verify                Pre-flight health check before sync
---dry-run               Preview only, no changes
---verbose               Detailed logging
-```
-
-**Email:**
-- SMTP: Gmail (hardcoded user/pass in `syncer.py`)
-- Subscribers from `emails.csv` (synced from Google Sheets)
-- Reads `sent_summaries.xlsx` column `email_pushed` to find pending articles
-- Supports interactive selection or `--send-all`
 
 ### `flashcards.py` — Single Flashcard Script (generate, watch, theory, tag, fronts, status)
 ```
