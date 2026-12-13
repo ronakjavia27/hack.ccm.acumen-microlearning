@@ -607,7 +607,8 @@ details.full summary{cursor:pointer;min-height:48px;display:flex;align-items:cen
 /* interactive HTML topic: sandboxed frame; the page inside carries its own light/dark scheme */
 .prose.htmlnote{max-width:none;font-family:var(--sans);font-size:inherit;line-height:normal;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
 .htmlframe{display:block;width:100%;border:0}
-@media (max-width:640px){.prose.htmlnote{border-radius:12px}}
+/* phones: the topic frame runs edge to edge (the note has its own padding), so text keeps the width it would lose to the portal border and page padding */
+@media (max-width:640px){.prose.htmlnote{margin-inline:-16px;border-inline-width:0;border-radius:0}}
 
 /* full-screen table viewer (HTML topics) */
 .tblv{position:fixed;inset:0;z-index:80;display:flex;background:var(--bg)}

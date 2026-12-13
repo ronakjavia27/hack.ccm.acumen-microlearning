@@ -232,6 +232,13 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
 }
 @media (max-width:560px){
   .steps{grid-template-columns:minmax(0,1fr)}
-  .algo .row{grid-template-columns:minmax(0,1fr)}
-  .algo .arr{transform:rotate(90deg);height:18px}
+  /* one card per rule: the condition is the card's header strip, the action sits under it; no separate arrow block,
+     and the gap between rules (14px) is larger than anything inside a rule so each rule reads as one unit */
+  .algo{gap:14px}
+  .algo .row{display:block;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;background:var(--card);overflow:hidden}
+  .algo .arr{display:none}
+  .algo .a,.algo .b{border:0;border-radius:0;background:none;padding:8px 12px}
+  .algo .a{background:var(--blue-l);border-bottom:1px solid var(--line)}
+  .algo .a b,.algo .b b{text-transform:none;letter-spacing:0;font-size:14px;margin-bottom:0}
+  .algo .b b{margin-bottom:2px}
 }

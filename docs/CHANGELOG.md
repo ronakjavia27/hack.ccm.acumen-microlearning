@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-13 — Phone layout: one card per algorithm rule, full-bleed topic frame
+- **Type:** fix (note page template CSS v2 + portal CSS)
+- **Features:** P-24 (note frame); note page template v2 (`::: algo`)
+- **Summary:** On phones (up to 560 px) each `::: algo` rule was three stacked blocks (condition card, a lone arrow, action card) with the same gap inside a rule as between rules, so rules did not read as units and the blue/teal cards just alternated. Each rule is now one card: the condition is a soft-blue header strip, the action sits under it, the arrow block is gone, labels are sentence case, and rules are 14 px apart. Separately, up to 640 px the portal's note frame (`.prose.htmlnote`) runs edge to edge (negative side margin, no side border, no radius) so text keeps about 60 px of width. Laptop and tablet layouts, and template v1, are unchanged.
+- **Files:** `acumen_core/note_bundle/template/topic.css` (`@media (max-width:560px)` block), `portal_static/redefined.css` (`.prose.htmlnote` at 640 px)
+- **Dependencies checked:** pages are rendered at read time from `topic.css` (`render.py`), so every v2 note picks the change up on deploy; `scripts/migrate/html_to_hcm.py` compares CSS text only when migrating old pages; no markup, id, KV or API change.
+- **Verification:** Playwright on the rendered DKA note at 454 px (light, dark): 6 algo blocks, frame left 0 and width equal to the viewport, no horizontal overflow, no page errors; 1440 px and 700 px layouts checked unchanged; `test_note_bundle` 95/95. Not tested: real devices, the other algo-using notes, the print route.
+- **Docs updated:** this file
+- **Follow-ups:** the portal title block and the note's own hero still repeat the title on phones, and the portal top bar stays pinned while reading (options 1 and 3 from the review, not applied)
+
 ## YYYY-MM-DD — <short title>
 - **Type:** feature | fix | refactor | data | infra | docs | security
 - **Features:** P-xx, C-xx, G-xx (IDs from FEATURES.md)
