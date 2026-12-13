@@ -42,7 +42,6 @@ flowchart TD
   dapp[dashboard_app] --> d_app
 
   gen[generator] --> config & errors & linker & llm & markdown & ocr & schema & subtopics_config & tracking & vocabulary
-  maint[maintainer] --> config & errors & llm & markdown & schema & tracking & vocabulary
   fcs[flashcards.py] --> config & llm & flashcards_core
   ctheory[classify_theory] --> config & flashcards_core
   tpearls[theory_pearls] --> config & llm & tracking
@@ -83,7 +82,7 @@ Each row is a shared data shape. Change the producer and every consumer must be 
 | **Bookmark `ref`** `kind:identifier` | JS `bmBtn/pearlSave/…` | `portal/bookmarks.py` (`BOOKMARK_KINDS`), `openRef`, `savedRow`, admin summary |
 | **Deck id** `System/Subtopic` | `acumen_core.flashcards` store layout | `load_flashcard_decks`, `linking.deck_entities` (`deck:<id>`), console reclassify |
 | **Pearl row** `{id, pearl, system, subtopic, source_paper, type, doi, file_name, …}` | `generator` Pass 2, `theory_pearls`, console | `load_pearls`, `_PEARL_KEYS`, IndexedDB cache (`pearl_ver`), `pearlArticle` (matches `file_name` stem to article), `pearlNote` (system+subtopic → note), `cascade_apply` (by `file_name`) |
-| **Summary ledger entry** (`sent_summaries.json`) `{file_name, system, subtopic, type, title, …}` | `generator`, `maintainer`, console | `_articles()` (id = array index), `load_pearls` system backfill, `_find_summary_json`, `linking.summaries_entities`, `mcq_generator.guideline_sources` |
+| **Summary ledger entry** (`sent_summaries.json`) `{file_name, system, subtopic, type, title, …}` | `generator`, console | `_articles()` (id = array index), `load_pearls` system backfill, `_find_summary_json`, `linking.summaries_entities`, `mcq_generator.guideline_sources` |
 | **System/Subtopic vocabulary** | `subtopics.json` | `classify_theory`, `flashcards` tag, `llm.classify_subtopic`, `vocabulary`, console subtopics API; folder names must match or notes/decks/MCQs fragment |
 | **Related-link id** `theory:<rel>` / `paper:<file>` / `deck:<System/Subtopic>` | `linking.entity_catalog` | `load_related_links`, `/api/redefined/related`, JS `openRef` |
 | **Specialty colour map** bootstrap `colors` = `legacy.SPEC_COLORS` + `ESBICM_SPEC_COLORS`, then overridden by `redefined_ui._DISTINCT_COLORS` | `redefined_ui.redefined_bootstrap` | JS `color(s)` (dots in Topics/Cards tiles, pills, Today topic map, pearls); an unknown specialty falls back to `hashColor`; console and legacy views keep their own maps, so colours differ between portal and console by design |
@@ -119,7 +118,7 @@ Each row is a shared data shape. Change the producer and every consumer must be 
 | **C-06 MCQ triage** | KV `mcqreport:*`, MCQ files, `mcq_quality` | P-09 (rejected hidden after push) |
 | **C-08 Push** | git state of the author's checkout | Production content; can collide with G-01 pushes |
 | **G-01 Ingest** | G-02, G-04, G-05, G-06, G-07 (subprocess CLIs), git | P-07, P-08, P-09, P-10, P-15, production deploy |
-| **G-03 Generator** | `llm`, `schema`, `ocr`, `vocabulary`, `tracking`, G-07 | P-10, P-11, P-12, P-15, C-02, G-06 (guideline MCQs), `maintainer` |
+| **G-03 Generator** | `llm`, `schema`, `ocr`, `vocabulary`, `tracking`, G-07 | P-10, P-11, P-12, P-15, C-02, G-06 (guideline MCQs) |
 | **G-06 MCQ generator** | `revamped_webapp.load_theory_notes`, `llm`, `mcq_quality` | P-09, P-17, C-06 |
 | **G-07 Linker** | `linking.entity_catalog` ← summaries + notes + decks | P-15 |
 
@@ -129,7 +128,7 @@ Find the file you are changing → read which features/files you must re-check.
 
 | If you change… | Re-check |
 |---|---|
-| `portal/auth.py` (flags, session, user shape) | `redefined_ui._has_feature`, `webapp_google`, `dashboard/modules/accounts.py`, `redefined.js` `D.features`, admin Users UI, `scripts/test_auth.py` |
+| `portal/auth.py` (flags, session, user shape) | `redefined_ui._has_feature`, `webapp_google`, `dashboard/modules/accounts.py`, `redefined.js` `D.features`, admin Users UI |
 | `portal/loaders.py` return shapes | `redefined_ui` (`_articles`, `_note_index`, `_pearl_pack`, bootstrap), `mcq_generator.theory_sources`, `linking`, JS consumers |
 | `redefined_ui.py` bootstrap keys | `redefined.js` (`D.*`), console never reads them |
 | `redefined.js` progress fields (`e,i,d,r,l,n,c,a,t,p,r`) | `redefined_ui._clean_progress`, `PROGRESS_LIMITS`, `redefined_admin_user`, `admin/user/progress`, digest, pending |
@@ -141,7 +140,7 @@ Find the file you are changing → read which features/files you must re-check.
 | `hcBridge` / frame message protocol in `redefined.js` | `mountHtmlTopic`, `buildFrameToc`, `openTableView`, theme sync, `contract.md` ("What the portal does to the page"), the IV Fluids topic |
 | `acumen_core/flashcards.py` store layout | `load_flashcard_decks`, `dashboard/modules/flashcards.py`, `linking.deck_entities`, `classify_theory`, `flashcards.py`, `flashcards_index.json` |
 | `acumen_core/config.py` path constants | every pipeline, `portal/settings`, console, `.vercelignore` allow-list, `WEB_APP_FILES` (syncer) |
-| `acumen_core/llm.py` signatures | `generator`, `maintainer`, `flashcards.py`, `classify_theory`, `theory_pearls`, `mcq_generator`, `linking`, console regenerate |
+| `acumen_core/llm.py` signatures | `generator`, `flashcards.py`, `classify_theory`, `theory_pearls`, `mcq_generator`, `linking`, console regenerate |
 | MCQ schema or `mcq_quality` | `mcq_generator.validate`, `dashboard/modules/mcqs.EDITABLE`, `_mcq_index`, JS MCQ views, 201 seeded questions |
 | Taxonomy (`subtopics.json`, folder names) | notes, flashcard files, MCQ files, pearls `system/subtopic`, `decksFor`, console theory move, cascade, linker |
 | CLI flags of `flashcard_engine.py` (`--file --force --llm --gemini --dry-run --audit`) / `flashcards.py` / `mcq_generator.py` / `theory_pearls.py` / `classify_theory.py` | `ingest_watcher.run` calls, `dashboard/modules/theory.py` job spawner |

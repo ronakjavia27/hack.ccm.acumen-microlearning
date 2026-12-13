@@ -19,11 +19,6 @@ pearls.json
     (reclassifies systems), web apps for display
   - Size: ~11,000+ pearls
 
-pearls_processed.json
-  - Purpose: Tracks which source JSON files (by ID/slug) have already had
-    their pearls extracted into pearls.json. Prevents duplicate extraction.
-  - Structure: { "paper_id": { "timestamp": "...", "mode": "local|api", "count": N } }
-
 pearls - Copy.json / pearls - Copy.csv
   - Purpose: Manual backups of pearls.json and its CSV export, created
     before bulk operations (e.g., system reclassification).
@@ -67,25 +62,12 @@ format_progress.json
   - Purpose: Progress tracker for json_summary_updater.py. Marks files as
     "skipped_well_formatted" or "reformatted" to avoid re-processing.
 
-format_updates_log.txt
-  - Purpose: Append-only log of all reformatting actions by
-    json_summary_updater.py. Each line is a JSON entry.
-
 ================================================================================
 CONFIGURATION FILES
 ================================================================================
 
-package.json
-  - Purpose: Node.js config. Tailwind CSS deps for the web frontend.
-
-package-lock.json
-  - Purpose: Auto-generated Node.js lockfile.
-
 vercel.json
   - Purpose: Vercel deployment config. Routes all traffic to webapp_google.py (wraps revamped_webapp.py).
-
-Dockerfile
-  - Purpose: Docker image definition for containerized deployment.
 
 requirements.txt
   - Purpose: Python pip dependencies for the project.
@@ -200,12 +182,6 @@ migrate_pearls_to_json.py
   - Purpose: One-time migration script — reads pearls.csv and writes it
     as pearls.json using atomic file writes (tmp + replace).
   - Usage: python migrate_pearls_to_json.py
-
-backfill_markdown.py
-  - Purpose: Scans all JSONs in output_files/ and applies markdown
-    formatting (bold numbers, units, keywords) to any saved before the
-    enrichment pipeline. Has optional dry-run and verbose modes.
-  - Usage: python backfill_markdown.py
 
 ================================================================================
 PYTHON SCRIPTS — Content Reformatting

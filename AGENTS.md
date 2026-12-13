@@ -18,12 +18,10 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `mcq_generator.py` | Builds single-best-answer MCQs from theory notes + guidelines into `output_files/mcqs/` (validated, options shuffled, sha256 ledger) |
 | `dashboard_app.py` | Admin console at `/console` (port 8878) — wraps `dashboard/` |
 | `generator.py` | PDF ingestion pipeline (Pass 1: summaries, Pass 2: pearls) |
-| `maintainer.py` | Health checks, schema validation, repairs, error reports |
 | `syncer.py` | Git sync, email dispatch, subscriber sync |
 | `flashcards.py` | Single script for ALL flashcard work: generate (md decks + raw files), watch, theory notes, tag, fronts, status |
 | `esbicm_parser.py` | Parses ESBICM trial PDF (~400 trials) into structured JSON |
 | `condense_trials.py` | Condenses scraped trial JSON into hack.CCM schema |
-| `backfill_markdown.py` | Backfill markdown for existing summaries |
 | `build_trials_organsystem.py` | Build trials by organ system index |
 | `generate_preview.py` | Preview generation helper |
 | `scrape_foundational_trials.py` | Web-scrapes trial data |
@@ -39,7 +37,6 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `scripts/migrate/` | **Dev-only (bs4/Playwright), never imported by production:** `html_to_hcm.py` (HTML topic -> topic.md + page cards), `dom_compare.py`, `roundtrip_corpus.py` (html -> topic.md -> html DOM + idempotency over every topic), `pixel_corpus.js` (6 screenshots x 2 renders per topic, byte-compared), `parity_check.py` (new item rules vs `flashcard_engine.problem` / `mcq_quality`); Phase 3: `md_to_hcm.py` (legacy plain-md note -> topic.md), `build_seeds.py` (seed bundles for all 78 notes into git-ignored `migration_work/seeds`, `--verify` = Gate G3, `--report` = relink/duplicate-pair reports), `seed_gate.py`; Phase 3 decisions in `migration_decisions.json` (6 same-topic old notes retired and aliased to their survivor, their items carried over as `carryover` candidates; the 352 dangling items are dropped at cutover), so the seed set is 72 bundles, not 78; Phase 4: `enrich.py` (no LLM: `prepare`/`apply`/`check`/`approve`/`status`/`table` around the edits Claude Code makes, output in git-ignored `migration_work/enriched/<slug>/`); Phase 6: `project_check.py` (invariance on copies of the stores), `ingest_sandbox.py` (library scenarios), `ingest_e2e.py` (real watcher in a separate git worktree); Phase 5: `bundle_golden_diff.py` (compares a flag-0 and a flag-1 golden snapshot: DOM-identical pages, identical MCQ/pearl payloads, retired notes listed) |
 | `scripts/golden_snapshot.py` | **Dev-only, read-only.** Freezes every read-path response the SPA depends on (bootstrap, all notes incl. html, MCQs, pearls pack, related, print route, store hashes) to git-ignored `migration_work/golden/<label>/` using `TestClient` + `KV_LOCAL=1`; `--compare A B` byte-diffs two snapshots. Safety net for the note-bundle migration |
 | `scripts/inventory_items.py` | **Dev-only, read-only.** Maps every card / MCQ / Theory pearl to the theory note it belongs to today (join keys `source_file`, `source.ref`, `file_name` = note `rel`) and lists dangling items → git-ignored `migration_work/inventory.json` |
-| `backfill_markdown.py` | Backfill markdown rendering for old summaries |
 
 ### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
 | File | Purpose |
@@ -105,7 +102,7 @@ output_files/
   mcqs/{System}/{Subtopic}.json             — MCQ store (from mcq_generator.py; questions with options/answer/explanation/source, status published|rejected (auto-published; legacy draft/approved still shown); override dir with MCQ_DIR)
   Theory MDs/                               — Theory Topics notes (any extension; markdown, first `# ` line = title)
 
-backups/                                    — Full repo snapshots
+backups/                                    — Console "Backup" snapshots (git-ignored; created on demand by dashboard/backup.py)
 quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 ```
 
@@ -118,15 +115,12 @@ quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 | `pearls.json` | All extracted clinical pearls (~2000+) |
 | `pearls_processed.xlsx` | Pearl extraction tracker (which files have pearls) |
 | `subtopic_mapping.json` | Registry of completed subtopic assignments (auto-filled by generator Pass 1.5) |
-| `pearl_updater_progress.json` | Batch pearl operation progress |
-| `health_report.json` | Auto-generated health report |
-| `health_report.md` | Markdown version of health report |
 | `master_error_list_YYYY-MM.txt` | Monthly error logs (JSONL format, auto-rotated) |
 | `flashcards_ledger.json` | Flashcard generator progress (sha256 per input file → deck/md paths) |
 | `mcq_ledger.json` | MCQ generator progress (sha256 per source → question ids + store path) |
 | `ingest_ledger.json` | Drop-folder pipeline state: sha256 + per-step status (place/classify/flashcards/pearls/mcqs) per dropped file (git-ignored, with `ingest.log`, `ingest.lock`) |
 | `theory_pearls_ledger.json` | sha256 per theory note → pearls extracted (skip unchanged) |
-| `generator.log` | Audit log for each generator run |
+| `generator.log` | Audit log for each generator run (git-ignored, recreated by `generator.py`) |
 | `emails.csv` | Synced subscriber list (from Google Sheets) |
 | `.console_edits.log` | Dashboard edit audit trail |
 
@@ -137,7 +131,6 @@ pip install -r requirements-pipeline.txt
 cp .env.example .env   # fill in API keys
 
 python generator.py                    # Watch mode (default: openrouter)
-python maintainer.py                   # Health report
 python dashboard_app.py                # Admin console → http://localhost:8878/console
 python redefined_ui.py                # (no __main__) run: uvicorn redefined_ui:app --port 8000
 # Local: uvicorn redefined_ui:app --port 8000 (old inline UI removed from revamped_webapp)
@@ -238,30 +231,6 @@ Gemini-profile calls for flashcards/fronts/mcqs/classify go through Gemini's Ope
 - `OCR_ENABLED_DEFAULT = False`
 - `QUARANTINE_AFTER_PROCESS = True`
 - `PEARLS_ENABLED = True`
-
-### `maintainer.py` — Health & Repairs
-```
---reconcile             Sync disk ↔ sent_summaries.json
---validate              Schema-check all JSONs
---repair                Auto-fix safe issues
---reclassify            Fix pearl systems from summaries
---reprocess-pearls      Re-run Pass 2 for failed/missing pearls
---error-priority        Show prioritized error list
---auto-fix              Run reconcile + validate + repair + reprocess-pearls + health report
---full-scan             Include all monthly error logs
---dry-run               Preview only, no writes
---verbose               Detailed per-file logging
---report-only           Health report only, no fixes
---reset-pearls FILE     Remove & re-extract pearls for a specific JSON file
---subtopics             Sync subtopic_mapping.json → sent_summaries.json & pearls.json
---since YYYY-MM-DD      Filter errors/reports since a date
-```
-
-**Key Config:**
-- `USE_DIRECTORY_AS_GROUND_TRUTH = True` — system/type from folder path overrides JSON
-- `AUTO_NORMALIZE_SPECIALTIES = True`
-- `REPEATED_FAILURE_THRESHOLD = 3`
-- `REPROCESS_PEARL_MAX = 50`
 
 ### `syncer.py` — Git & Email
 ```
@@ -446,7 +415,7 @@ PDF in input_pdfs/
         ├─ Write subtopic into summary JSON + sent_summaries.json
         └─ Append to subtopic_mapping.json (cumulative registry)
             │
-            ▼ Pass 2 (generator.py or maintainer.py)
+            ▼ Pass 2 (generator.py)
             ├─ Build markdown from JSON
             ├─ LLM pearl extraction (openai/gpt-oss-20b)
             └─ Append to pearls.json

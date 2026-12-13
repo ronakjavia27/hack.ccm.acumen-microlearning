@@ -54,3 +54,18 @@ migration_work/
 
 # generated skill zip for claude.ai upload
 dist/
+
+# Runtime logs / generated reports (cleanup 2026-12-13): recreated by the pipelines, never committed
+generator.log
+linker.log
+linker_run*.log
+format_updates_log.txt
+health_report.json
+health_report.md
+*_progress.json
+
+# Console backups (dashboard/backup.py writes full snapshots here; history already holds them)
+backups/
+
+# Generated knowledge graph output
+graphify-out/

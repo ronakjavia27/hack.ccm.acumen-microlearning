@@ -36,7 +36,7 @@ For each contract in `docs/DEPENDENCY_MAP.md` §2, confirm producer output match
 - Ledger consistency: ledger entries whose outputs are missing; outputs with no ledger entry (expected for `origin:"seed"`).
 - Routes the SPA calls (`grep -o "/api/[a-z/-]*" portal_static/redefined.js`) all exist in the app (`TestClient` route table), and bootstrap keys read by `D.*` in JS exist in `redefined_bootstrap`.
 - Import-order and route-copy rules (`webapp_google` before `redefined_ui`).
-- Files referenced in `config.py`, `Dockerfile`, `vercel.json`, `.vercelignore` that do not exist (`ls`).
+- Files referenced in `config.py`, `vercel.json`, `.vercelignore` that do not exist (`ls`).
 Use `KV_LOCAL=1` and `TestClient(webapp_redefined.app)` for live checks; never contact production KV.
 
 ## Check 3 — Inconsistent calculations

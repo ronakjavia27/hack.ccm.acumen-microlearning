@@ -12,7 +12,7 @@ A clinical-microlearning platform for critical care. Three cooperating programs 
 |---|---|---|---|
 | **Learner portal** | `webapp_redefined.py` → `app` (FastAPI) | Vercel (prod), uvicorn (local) | Serves the SPA and JSON APIs. Read-only over repo content; writes only to the KV store. |
 | **Admin console** | `dashboard_app.py` → `/console` (port 8878) | Author's PC (optionally Tailscale) | CRUD over content files, MCQ triage, accounts, git push, backups. |
-| **Content pipelines** | `ingest_watcher.py`, `generator.py`, `mcq_generator.py`, `flashcards.py`, `theory_pearls.py`, `acumen_core/linker.py`, `maintainer.py`, `syncer.py` | Author's PC | LLM-generate content into JSON/markdown files, then `git push` to `main`. |
+| **Content pipelines** | `ingest_watcher.py`, `generator.py`, `mcq_generator.py`, `flashcards.py`, `theory_pearls.py`, `acumen_core/linker.py`, `syncer.py` | Author's PC | LLM-generate content into JSON/markdown files, then `git push` to `main`. |
 
 **Note bundles (Phase 5, flag `NOTE_BUNDLES`, default off):** with the flag on, the portal also reads `note_bundles/<uid>/` (`topic.md` + `items.json`): `portal/bundles.py` merges bundle rows into `load_theory_notes`, `/api/redefined/note` renders the page at request time (`acumen_core/note_bundle/read.py`), and a retired note id resolves to its survivor; with the flag off the portal is unchanged. Contract: `docs/NOTE_BUNDLE_SPEC.md`. **Ingest (Phase 6):** `ingest_watcher.py` also takes bundle pairs (`INGEST_MODE`, default both): validate, write `note_bundles/<uid>/`, project the items into the flashcard, MCQ and pearl stores, push `note_bundles/` with the other outputs; no LLM on this path. **Data (Phase 8, committed locally, not deployed):** the repo now holds the 72 migrated notes as `note_bundles/<uid>/` and the flashcard / MCQ / pearl items they own are stamped with `bundle_uid`; legacy theory files remain until Phase 9; the portal reads bundles only when `NOTE_BUNDLES=1`. **Console (Phase 7):** the Bundles view (`dashboard/modules/bundles.py`, `js/views/bundles.js`) lists bundles, edits topic/items (check, server-side preview, projection dry run, history, export of the pair) and saves through the same `ingest.ingest_texts` core as the watcher (stale-`rev` check, no write on a rejected edit); bundle-owned cards, MCQs and pearls are refused by the other console editors, and a file note replaced by a bundle is read-only in Theory.
 
@@ -26,7 +26,6 @@ A clinical-microlearning platform for critical care. Three cooperating programs 
 - **LLMs:** OpenRouter (default) and Google Gemini via `acumen_core/llm.py`; OpenAI-compatible direct calls via `execute_openai_compat`.
 - **Storage:** JSON files in git; Upstash REST KV (`acumen_core/kv.py`) with a local-file fallback.
 - **Hosting:** Vercel `@vercel/python` (`vercel.json` routes everything to `webapp_redefined.py`). `requirements.txt` is the slim portal set; `requirements-pipeline.txt` is the full set.
-- **Node:** `package.json` lists tailwind/puppeteer/@vercel/analytics; **no code in the repo imports them** (see risk R9).
 
 ## 3. Runtime topology
 
@@ -94,8 +93,8 @@ Hard rules that exist because of how this is wired:
 | `output_files/Theory MDs/{System}/{Subtopic}/Name.html` beside generated `Name.md` (interactive topic) | `ingest_watcher` (contract check `html_topic_check`, sidecar `html_to_md`); author skill `hackccm-html-topic` | `load_theory_notes` pairs them (`fmt:"html"`, `html_rel`); `/api/redefined/note` returns the HTML; SPA shows it in a sandboxed iframe | The `.md` sidecar is generated and never hand-edited; it feeds classify, flashcards, pearls, MCQs, linker, search and print. Table Expand viewer is portal-only (no server part). |
 | `output_files/flashcards/{System}/{Subtopic}.json` + `flashcards_index.json` | `flashcards.py`, `acumen_core.flashcards`, console | `load_flashcard_decks` (via `fc.load_flashcards_index`/`load_subtopic_file`) | Deck id = `System/Subtopic`; cards have UUID ids. |
 | `output_files/mcqs/{System}/{Subtopic}.json` | `mcq_generator.py`, console MCQ editor, hand-seeded | `redefined_ui._load_mcq_store` | `status: rejected` hidden; `origin: seed` preserved by generator. |
-| `pearls.json` | `generator.py` (Pass 2), `theory_pearls.py`, console, `maintainer.py` | `load_pearls` | Backfills `system` from `sent_summaries.json`. |
-| `sent_summaries.json` | `generator.py`, `maintainer.py`, console | `load_approved_ledger` → `_articles()` | Article `id` in the bootstrap = **array index**. |
+| `pearls.json` | `generator.py` (Pass 2), `theory_pearls.py`, console | `load_pearls` | Backfills `system` from `sent_summaries.json`. |
+| `sent_summaries.json` | `generator.py`, console | `load_approved_ledger` → `_articles()` | Article `id` in the bootstrap = **array index**. |
 | `output_files/{System}/{Type}/*.json` | `generator.py` Pass 1 | `/api/summary`, `/api/search`, `/api/redefined/guideline` | `_find_summary_json` falls back to a full `os.walk`. |
 | `archive/trials_raw/esbicm_trials/esbicm_trials_index.json` + per-trial JSON (archived raw input; index `file_path` is relative to `archive/trials_raw/`; not deployed, `.vercelignore`) | external parser (**script not in repo**) | `scripts/unify_trials.py` only | |
 | `archive/trials_raw/trials_database_condensed/{System}/*.json` (archived raw input; not deployed, `.vercelignore`) | external condenser (**script not in repo**) | `scripts/unify_trials.py` only | |
@@ -117,7 +116,6 @@ Hard rules that exist because of how this is wired:
 | `mcqreport:{qid}:{userhash}` | `POST /api/redefined/mcqs/report` | one open report per user per question |
 | `admin:audit` | `redefined_ui._admin_audit` | last 200 admin edits |
 
-`data/auth_kv.json` is a stale committed dump of test accounts (see R5).
 
 ## 6. Request lifecycle (portal) **(verified)**
 
@@ -143,7 +141,7 @@ Hard rules that exist because of how this is wired:
 | **MCQ quality gate** | `acumen_core/mcq_quality.py` (±10-char option length) | options → issues | Used by generator and console; also described in `AGENTS.md` |
 | **Related-links ranking** | `portal.loaders.load_related_links`, `acumen_core.linking.candidate_shortlist`/`llm_pick_edges` | edges+weights → merged index | `redefined_related` sorts by weight, limit ≤40 |
 | **Content signature / idempotency** | sha256 ledgers in each pipeline | file text → skip/regenerate | each pipeline has its own ledger implementation |
-| **Cascade reclassification** | `dashboard/cascade.py` | summary system/subtopic change → pearls with same `file_name` | `maintainer.py --reclassify` does the same job in bulk |
+| **Cascade reclassification** | `dashboard/cascade.py` | summary system/subtopic change → pearls with same `file_name` | (the bulk `maintainer.py --reclassify` was removed 2026-12-13) |
 
 ## 8. External integrations
 
@@ -155,7 +153,7 @@ Hard rules that exist because of how this is wired:
 | Upstash Redis REST | `acumen_core/kv.py` | `KV_REST_API_URL`/`KV_URL`, `KV_REST_API_TOKEN`/`KV_TOKEN`, `KV_LOCAL=1` forces file |
 | Gmail SMTP + Google Sheets subscribers | `syncer.py` | credentials hard-coded in source (R1) |
 | GitHub / Vercel | `ingest_watcher.py`, console `PushWorker`, `syncer.py` | git remote `origin`; Vercel auto-deploys `main` |
-| Tesseract / poppler | `acumen_core/ocr.py`, `Dockerfile` | system packages |
+| Tesseract / poppler | `acumen_core/ocr.py` | system packages |
 
 ## 9. Concurrency and locking **(verified)**
 
@@ -169,8 +167,8 @@ Hard rules that exist because of how this is wired:
 
 - **Build:** none. Vercel installs `requirements.txt`; `.vercelignore` strips pipeline/console/data folders from the bundle.
 - **Deploy:** push to `main` ⇒ Vercel redeploy. Pipelines and the console are the normal pushers.
-- **Tests:** **none automated.** `scripts/test_auth.py` is a manual diagnostic that re-implements hashing inline and does not import the portal's auth code. No CI (`.github/` absent). Verification today = import the app and exercise endpoints (see CLAUDE.md "Verification").
-- **Container:** `Dockerfile` is stale (R2).
+- **Tests:** **none automated.** No CI (`.github/` absent). Verification today = import the app and exercise endpoints (see CLAUDE.md "Verification").
+- **Container:** none (the stale `Dockerfile` was removed 2026-12-13, R2).
 
 ## 11. Architectural risks
 
