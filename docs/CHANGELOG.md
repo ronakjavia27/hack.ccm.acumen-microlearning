@@ -18,6 +18,14 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-13 — Repo cleanup, part 5: unused `together` dependency, stale `.vercelignore` entries
+- **Type:** infra / docs (no behaviour change)
+- **Summary:** Removed `together` from `requirements-pipeline.txt` (no code imports it or calls its API; `flashcards.py` only accepts `--llm openrouter|gemini`) and the `--together` documentation in `AGENTS.md`. Pruned 8 `.vercelignore` lines that point at files removed earlier in this cleanup (`graphify-out/`, `data/`, `health_report.json`, `format_updates_log.txt`, `package.json`, `package-lock.json`, `pnpm-lock.yaml`, `Dockerfile`); the protective patterns (`.env`, `node_modules`, `backups/`, `*.log`, `*_ledger.json`, …) stay.
+- **Files:** `requirements-pipeline.txt`, `.vercelignore`, `AGENTS.md`
+- **Dependencies checked:** grep for `import together`, `from together`, `Together(`, `api.together` outside archives: none; the Vercel portal installs `requirements.txt` (never listed `together`), and the pruned paths no longer exist, so the deployed bundle is unchanged.
+- **Verification:** portal responses vs baseline, compile, imports, test suite (see below)
+- **Follow-ups:** none
+
 ## 2026-12-13 — Repo cleanup, part 4: unused `acumen_core/config.py` constants
 - **Type:** refactor (no behaviour change)
 - **Summary:** Removed 15 constants nothing reads: `WEB_APP_FILES`, `ERROR_LOG_FILE`, `FORMAT_LOG_FILE`, `CONDENSATION_GEMINI_API_KEY`, `THEORY_BOOKS_DIR`, `CONDENSATION_PROGRESS_FILE`, `CONDENSATION_PROMPT_FILE`, `TRIALS_DATABASE_DIR`, `TEMPERATURE_CONDENSATION`, `MAX_TOKENS_CONDENSATION`, `SYSTEM_TO_SPECIALTY`, `CONDENSATION_MODELS`, `GEMINI_CONDENSATION_MODEL`, `CONDENSATION_TENCENT_MODEL`, `PEARLS_JSON_FIELDS` (its only user was a dead import in `generator.py`, also removed). The condenser script they served is not in the repo. Matching unused env vars dropped from `.env.example` (`CONDENSATION_GEMINI_API_KEY`, `GEMINI_CONDENSATION_MODEL`, `CONDENSATION_TENCENT_MODEL`).

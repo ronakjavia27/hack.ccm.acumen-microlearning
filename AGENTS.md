@@ -244,8 +244,8 @@ python flashcards.py --as-is --file CVS/deck.md   # verbatim '==='-separated mar
 --max N         Cap at N files (0 = unlimited)
 --no-tag        Skip LLM subtopic tagging
 --no-fronts     Skip front-question generation (raw sources)
---llm NAME      Provider for convert/tag: openrouter|together|gemini (default: openrouter)
---openrouter | --together | --gemini   Explicit provider flags (same as --llm)
+--llm NAME      Provider for convert/tag: openrouter|gemini (default: openrouter)
+--openrouter | --gemini   Explicit provider flags (same as --llm)
 --api-key KEY   Override API key -> direct OpenAI-compatible call (convert + tag + fronts)
 --model NAME    Override model name (with --api-key, uses --base-url endpoint)
 --base-url URL  Override endpoint (default: https://openrouter.ai/api/v1)
@@ -415,7 +415,7 @@ PDF in input_pdfs/
 
 ## Dependencies (requirements-pipeline.txt = full; requirements.txt = slim Vercel portal: fastapi, requests, python-dotenv, openpyxl)
 ```
-pypdf, together, openai, python-dotenv, openpyxl, google-genai,
+pypdf, openai, python-dotenv, openpyxl, google-genai,
 PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4
 ```
 
