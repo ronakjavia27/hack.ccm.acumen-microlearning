@@ -46,7 +46,7 @@ Compare each engine in `docs/ARCHITECTURE.md` §7 across its implementations:
 - Feature gating: `portal/auth._user_has_feature` vs `redefined_ui._has_feature` vs `dashboard/modules/accounts.py` (flag lists, defaults).
 - Digest/pearl-of-day selection schemes; progress key caps (`PROGRESS_LIMITS`) vs client assumptions.
 - Taxonomy rule: `portal/loaders.load_theory_notes` vs `dashboard/modules/theory.py`.
-- Any constant duplicated (grep the literal): option-length tolerance, limits, specialty lists (`SYSTEM_TO_SPECIALTY`, `THEORY_SPEC_TO_CANONICAL`, `subtopics.json` keys, CLAUDE/AGENTS lists).
+- Any constant duplicated (grep the literal): option-length tolerance, limits, specialty lists (`THEORY_SPEC_TO_CANONICAL`, `subtopics.json` keys, CLAUDE/AGENTS lists).
 Where behaviour differs, show both snippets and state which one users actually see.
 
 ## Check 4 — Duplicated business logic

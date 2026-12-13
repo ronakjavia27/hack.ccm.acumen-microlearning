@@ -48,7 +48,7 @@ Routers are attached by appending `router.routes` to `app.router.routes` (not `i
 ### Core Library: `acumen_core/`
 | File | Purpose |
 |------|---------|
-| `config.py` | Central config: paths, API keys, model names, extraction params, `SYSTEM_TO_SPECIALTY` mapping, `CONDENSATION_MODELS` |
+| `config.py` | Central config: paths, API keys, model names, extraction params |
 | `schema.py` | `EXTRACTION_SYSTEM_PROMPT`, ARTICLE/GUIDELINE JSON schemas, field validation sets (`ARTICLE_REQUIRED_FIELDS`, `VALID_SPECIALTY_VALUES`, etc.) |
 | `llm_profiles.py` | **Provider profiles**: `PIPELINE_LLM=openrouter|gemini` + one model per task (`summary, pearls, flashcards, fronts, mcqs, classify, linking, subtopic`). `model_for(task)`, `profile()`, `llm_call(task, …)` (OpenRouter chat API, or Gemini's OpenAI-compatible endpoint with primary→backup key failover), `preflight()` (key check + one tiny live call), `is_auth_or_quota_error()` |
 | `llm.py` | LLM client abstraction — OpenRouter + Gemini. Functions: `call_chat_api`, `call_gemini_api`, `call_openrouter_api`, `execute_with_fallback`, `execute_with_gemini`, `execute_pearl_extraction`, `classify_subtopic`, `chunk_text`, `merge_chunks_programmatically` |

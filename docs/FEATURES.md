@@ -83,7 +83,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | X-06 | Subtopic vocabulary | `acumen_core/subtopics.json`, `subtopics_config.py`, `vocabulary.py` |
 | X-07 | Loader cache | `portal/loaders._cached_loader` |
 | X-08 | MCQ option-length gate | `acumen_core/mcq_quality.py` |
-| X-09 | Taxonomy (System → Subtopic) shared by notes, decks, MCQs, pearls | folder names + `subtopics.json` + `SYSTEM_TO_SPECIALTY` / `THEORY_SPEC_TO_CANONICAL` |
+| X-09 | Taxonomy (System → Subtopic) shared by notes, decks, MCQs, pearls | folder names + `subtopics.json` + `THEORY_SPEC_TO_CANONICAL` |
 | X-10 | HTML to Markdown sidecar converter (deterministic, bs4; CLI `--file/--out/--all`) | `acumen_core/html_to_md.py` |
 | X-11 | HTML topic contract validator (max 400 KB, no external resources/iframes/forms/fetch, needs `<title>`, `<h2>`, `[data-theme="dark"]`) | `acumen_core/html_topic_check.py`, `scripts/validate_topic_html.py` |
 | X-12 | Skill to author HTML topics | `.claude/skills/hackccm-html-topic/` (`SKILL.md`, `contract.md`, `template.html`) |

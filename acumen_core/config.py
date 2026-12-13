@@ -17,11 +17,6 @@ PROJECT_DIR = _PROJECT_DIR
 BASE_INPUT_DIR = os.path.join(PROJECT_DIR, "input_pdfs")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "output_files")
 PORTAL_STATIC_DIR = os.path.join(PROJECT_DIR, "portal_static")   # portal page CSS/JS served at /assets/
-# Files that make up the deployed portal (relative to PROJECT_DIR); formerly staged by the removed syncer.py --mode web; currently unused.
-WEB_APP_FILES = [
-    "webapp_redefined.py", "webapp_google.py", "redefined_ui.py", "revamped_webapp.py",
-    "portal", "portal_static", "vercel.json", ".vercelignore", "requirements.txt",
-]
 QUARANTINE_BASE = os.path.join(PROJECT_DIR, "quarantine")
 
 SUB_DIRS = {
@@ -40,8 +35,6 @@ PEARLS_JSON = os.path.join(PROJECT_DIR, "pearls.json")
 PEARLS_TRACKER = os.path.join(PROJECT_DIR, "pearls_processed.xlsx")
 SPECIALTIES_FILE = os.path.join(PROJECT_DIR, "specialties.txt")
 ARTICLE_TYPES_FILE = os.path.join(PROJECT_DIR, "article_types.txt")
-ERROR_LOG_FILE = os.path.join(PROJECT_DIR, "error_logs.txt")
-FORMAT_LOG_FILE = os.path.join(PROJECT_DIR, "format_updates_log.txt")
 
 # =====================================================================
 # SUBTOPIC FILES
@@ -75,7 +68,6 @@ def get_all_error_list_paths():
 # =====================================================================
 PRIMARY_GEMINI_API_KEY = os.getenv("PRIMARY_GEMINI_API_KEY")
 BACKUP_GEMINI_API_KEY = os.getenv("BACKUP_GEMINI_API_KEY")
-CONDENSATION_GEMINI_API_KEY = os.getenv("CONDENSATION_GEMINI_API_KEY")
 
 
 # =====================================================================
@@ -137,7 +129,6 @@ def note_bundles_enabled():
     Read at call time so a Vercel env change or a test toggle takes effect without a reimport."""
     return os.getenv("NOTE_BUNDLES", "0").strip().lower() in ("1", "true", "yes", "on")
 
-THEORY_BOOKS_DIR = os.path.join(THEORY_MDS_DIR, "BOOKS")                     # chaptered "book" notes live here (excluded from classification)
 THEORY_BOOKS_FOLDER = "BOOKS"                                                # reserved subfolder name for chaptered books
 THEORY_PROCESSED_DIR = os.getenv("THEORY_PROCESSED_DIR", "C:/RONAK/AI Projects/ACUMEN/THEORY/processed")  # theory notes for flashcards.py theory
 
@@ -207,7 +198,7 @@ TEMPERATURE_QUESTION = 0.2
 MAX_TOKENS_QUESTION = 256
 
 # =====================================================================
-# TRIAL CONDENSATION
+# TRIALS (raw converter inputs + unified store)
 # =====================================================================
 # Raw ESBICM + condensed trial sets (converter input only). Archived outside output_files/ since
 # 2026-12-08: the unified store (UNIFIED_TRIALS_DIR) is canonical and is edited only through trials_curation/.
@@ -219,11 +210,6 @@ ESBICM_TRIALS_DIR = os.path.join(TRIALS_RAW_DIR, "esbicm_trials")
 UNIFIED_TRIALS_DIR = os.path.join(OUTPUT_DIR, "trials")
 UNIFIED_TRIALS_INDEX_FILE = os.path.join(UNIFIED_TRIALS_DIR, "trials_index.json")
 TRIALS_CURATION_DIR = os.path.join(PROJECT_DIR, "trials_curation")
-CONDENSATION_PROGRESS_FILE = os.path.join(PROJECT_DIR, "trial_condensation_progress.json")
-CONDENSATION_PROMPT_FILE = os.path.join(PROJECT_DIR, "trial_condensation_prompt.md")
-TRIALS_DATABASE_DIR = os.path.join(PROJECT_DIR, "trials_database")
-TEMPERATURE_CONDENSATION = 0.1
-MAX_TOKENS_CONDENSATION = 16384
 
 # =====================================================================
 # CROSS-LINKING (linking.py / linker.py)
@@ -246,33 +232,6 @@ RELATED_REASON_LABELS = [
     "practice deck",
     "shared concept",
 ]
-
-SYSTEM_TO_SPECIALTY = {
-    "Neuro": "Neurology",
-    "Circulatory": "Cardiology",
-    "Resuscitation": "Multisystem",
-    "Airway": "Pulmonology",
-    "Respiratory": "Pulmonology",
-    "Gastrointestinal": "Gastroenterology",
-    "Nutrition": "Nutrition",
-    "Liver": "Hepatology",
-    "Renal": "Nephrology",
-    "Haematology": "Hematology",
-    "Sepsis": "Sepsis",
-    "Trauma": "Trauma",
-    "Endocrine": "Endocrinology",
-    "Miscellaneous": "Other",
-}
-
-# Model aliases for condense_trials.py --model flag
-CONDENSATION_MODELS = {
-    "deepseek": os.getenv("CONDENSATION_DEEPSEEK_MODEL", "") or OPENROUTER_SUMMARY_MODEL,  # OpenRouter
-    "tencent": os.getenv("CONDENSATION_TENCENT_MODEL", "tencent/hy3:free"),               # OpenRouter
-    "gemini": os.getenv("GEMINI_CONDENSATION_MODEL", "gemini-3.6-flash"),                 # Gemini API
-}
-
-GEMINI_CONDENSATION_MODEL = os.getenv("GEMINI_CONDENSATION_MODEL", "gemini-3.6-flash")
-CONDENSATION_TENCENT_MODEL = os.getenv("CONDENSATION_TENCENT_MODEL", "tencent/hy3:free")
 
 # Subtopic assignment/classification model (auto Pass 1.5 in generator.py)
 # OpenRouter path uses the cheap gpt-oss; Gemini path uses a flash-lite model.
@@ -312,11 +271,6 @@ LINKING_LLM_MODEL = os.getenv("LINKING_LLM_MODEL") or SUBTOPIC_LLM_MODEL
 # Cross-linking Gemini model: env override, else the subtopic flash-lite model.
 # Used when the linker runs with the Gemini provider (G/O prompt).
 GEMINI_LINKING_MODEL = os.getenv("GEMINI_LINKING_MODEL") or GEMINI_SUBTOPIC_MODEL
-
-PEARLS_JSON_FIELDS = [
-    "id", "timestamp", "source_paper", "doi",
-    "author", "system", "type", "pearl", "remarks", "file_name", "topic", "subtopic"
-]
 
 # =====================================================================
 # EXCEL HEADERS

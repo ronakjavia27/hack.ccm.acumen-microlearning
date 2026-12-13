@@ -18,6 +18,14 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-13 — Repo cleanup, part 4: unused `acumen_core/config.py` constants
+- **Type:** refactor (no behaviour change)
+- **Summary:** Removed 15 constants nothing reads: `WEB_APP_FILES`, `ERROR_LOG_FILE`, `FORMAT_LOG_FILE`, `CONDENSATION_GEMINI_API_KEY`, `THEORY_BOOKS_DIR`, `CONDENSATION_PROGRESS_FILE`, `CONDENSATION_PROMPT_FILE`, `TRIALS_DATABASE_DIR`, `TEMPERATURE_CONDENSATION`, `MAX_TOKENS_CONDENSATION`, `SYSTEM_TO_SPECIALTY`, `CONDENSATION_MODELS`, `GEMINI_CONDENSATION_MODEL`, `CONDENSATION_TENCENT_MODEL`, `PEARLS_JSON_FIELDS` (its only user was a dead import in `generator.py`, also removed). The condenser script they served is not in the repo. Matching unused env vars dropped from `.env.example` (`CONDENSATION_GEMINI_API_KEY`, `GEMINI_CONDENSATION_MODEL`, `CONDENSATION_TENCENT_MODEL`).
+- **Files:** `acumen_core/config.py`, `generator.py` (import), `.env.example`, `AGENTS.md`, `docs/FEATURES.md`, `.claude/skills/{architecture-audit,feature-change}/SKILL.md`
+- **Dependencies checked:** identifier scan (word match) of every constant across `*.py/*.js/*.html/*.json` outside archives: zero references for each removed name; no `from config import *` anywhere.
+- **Verification:** see below (portal responses vs baseline, compile, imports, tests)
+- **Follow-ups:** a few other config imports are dead in their modules (`FLASHCARDS_DIR`, `FLASHCARDS_LEDGER_FILE` in `flashcards.py`; `FLASHCARDS_DIR` in `acumen_core/linking.py`; `BASE_INPUT_DIR`, `EXCEL_TRACKER_FILE`, `JSON_TRACKER_FILE` in `generator.py`; `JSON_TRACKER_FILE`, `OUTPUT_DIR`, `PEARLS_JSON` in `portal/settings.py`); left alone, they are imports, not config constants
+
 ## 2026-12-13 — Repo cleanup, part 3: one-time and migration-safety scripts
 - **Type:** refactor / docs (no portal, pipeline or data-contract behaviour change)
 - **Summary:** Removed `scripts/archive_content.py` (one-time archive, already applied 2026-12-12), `scripts/golden_snapshot.py` (byte-level snapshot/compare of everything the portal serves) and `scripts/inventory_items.py` (card/MCQ/pearl-to-note map). Both dev scripts were the safety net of the note-bundle migration, which the archive superseded. For regression checks use the CLAUDE.md approach (import `webapp_redefined` with `KV_LOCAL=1`, hit endpoints with `TestClient`); a byte-identical baseline can be rebuilt ad hoc or restored from git history.
