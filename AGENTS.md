@@ -31,10 +31,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `scripts/test_note_bundle.py` | Plain-assert test suite for the package (good fixture + one negative fixture per error code + store atomicity + spec-doc drift + skill drift + skill examples); `python scripts/test_note_bundle.py [-k name]` |
 | `.claude/skills/hackccm-note-bundle/` | Claude-chat skill that authors a note bundle (`SKILL.md`, generated `dialect.md`, generated single-file `validate_bundle.py`, `examples/`). Enforces `E-CARD-MEGA` / `E-META` (no mega-cards, no "source note" wording). Not wired into the pipeline; the owner uploads `dist/hackccm-note-bundle.zip` to claude.ai |
 | `archived_stuff/` | 2026-12-12 archive of the migrated notes (`note_bundles/`, legacy theory notes, projected decks/MCQs, `DROP/*.html`, four legacy ledgers, `pearls_bundle_owned.json`). Not deployed (`.vercelignore`), not read by any code; restore with `git mv` or by reverting commit `df97916`. |
-| `scripts/archive_content.py` | One-time archive script (dry run by default; `--apply` needs a clean tree and no `archived_stuff/`); already applied. |
 | `scripts/build_skill_validator.py` | Regenerates the skill's `validate_bundle.py` (embeds the 5 `note_bundle` modules) and `dialect.md`; `--check` fails if stale, `--zip` writes git-ignored `dist/hackccm-note-bundle.zip`. Re-run after any change to those modules |
-| `scripts/golden_snapshot.py` | **Dev-only, read-only.** Freezes every read-path response the SPA depends on (bootstrap, all notes incl. html, MCQs, pearls pack, related, print route, store hashes) to git-ignored `migration_work/golden/<label>/` using `TestClient` + `KV_LOCAL=1`; `--compare A B` byte-diffs two snapshots. Safety net for the note-bundle migration |
-| `scripts/inventory_items.py` | **Dev-only, read-only.** Maps every card / MCQ / Theory pearl to the theory note it belongs to today (join keys `source_file`, `source.ref`, `file_name` = note `rel`) and lists dangling items → git-ignored `migration_work/inventory.json` |
 
 ### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
 | File | Purpose |

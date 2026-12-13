@@ -18,6 +18,14 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-13 — Repo cleanup, part 3: one-time and migration-safety scripts
+- **Type:** refactor / docs (no portal, pipeline or data-contract behaviour change)
+- **Summary:** Removed `scripts/archive_content.py` (one-time archive, already applied 2026-12-12), `scripts/golden_snapshot.py` (byte-level snapshot/compare of everything the portal serves) and `scripts/inventory_items.py` (card/MCQ/pearl-to-note map). Both dev scripts were the safety net of the note-bundle migration, which the archive superseded. For regression checks use the CLAUDE.md approach (import `webapp_redefined` with `KV_LOCAL=1`, hit endpoints with `TestClient`); a byte-identical baseline can be rebuilt ad hoc or restored from git history.
+- **Files:** the three scripts; `AGENTS.md`, `FILE_INDEX.txt`, `HOW_TO_RUN.txt` (migration safety-net section), `PROJECT_STATUS.md`, `docs/DEPENDENCY_MAP.md`
+- **Dependencies checked:** grep for the three names: no importer in code, skills or tests; only docs and `.gitignore` (`migration_work/`, left in place, harmless)
+- **Verification:** portal responses byte-identical to the pre-cleanup baseline, all `.py` compile, `test_note_bundle.py`, `unify_trials.py --validate`
+- **Docs updated:** as listed
+
 ## 2026-12-13 — Repo cleanup, part 2: syncer.py and scripts/migrate/
 - **Type:** refactor / docs (no portal, pipeline or data-contract behaviour change)
 - **Features:** G-09 (Syncer) retired
