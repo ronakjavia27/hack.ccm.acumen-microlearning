@@ -13,6 +13,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `webapp_redefined.py` | **Vercel entrypoint** (see `vercel.json`) — imports `webapp_google` first (Google OAuth routes + landing), then `redefined_ui`; `app = redefined_ui.app` |
 | `webapp_google.py` | Wraps `revamped_webapp` and adds the Google OAuth landing page + `/api/auth/google*` routes (imported by `webapp_redefined.py`) |
 | `flashcard_engine.py` | **Flashcard engine** for one note (independent of MCQs/pearls): authored Q/A pairs kept as written; whole-note LLM generation in two tiers (`recall` one-sentence fact, `concept` Mechanism/Key numbers/Action/Pitfall; `data.tier`); validator rejects bare fronts, one-word/thin answers, repeated question, tables, near-duplicates, <25% concept; thin authored decks get extra concept cards; `--force --llm --gemini --dry-run --audit` (audit lists broken and thin notes). Used by `ingest_watcher.py` and the console Theory Generate button |
+| `syncer.py` | **Laptop <-> cloud git sync** (pull/push/sync/status): handles cloud-side deletions and overwrite errors on download, rejects or asks before a destructive upload (see CLI reference below) |
 | `ingest_watcher.py` | **Drop-folder pipeline** (also accepts interactive `.html` topics: validated, converted to a `.md` sidecar, both stored together): watches `DROP_FOLDER` (.env) for `.md` theory notes → place+classify → flashcards → pearls → MCQs → linker → one batched git push (see section below) |
 | `theory_pearls.py` | Pearls from classified theory notes into `pearls.json` (type `Theory`, `file_name` = note rel path; replaces on content change) |
 | `mcq_generator.py` | Builds single-best-answer MCQs from theory notes + guidelines into `output_files/mcqs/` (validated, options shuffled, sha256 ledger) |
@@ -225,6 +226,24 @@ Gemini-profile calls for flashcards/fronts/mcqs/classify go through Gemini's Ope
 - `OCR_ENABLED_DEFAULT = False`
 - `QUARANTINE_AFTER_PROCESS = True`
 - `PEARLS_ENABLED = True`
+
+### `syncer.py` — Laptop <-> cloud git sync (stdlib only, Windows/macOS/Linux)
+```
+python syncer.py status                  # position vs the cloud (read-only)
+python syncer.py pull                    # download (alias: down)
+python syncer.py push -m "msg"           # upload   (alias: up)
+python syncer.py sync                    # pull, then push
+
+--repo PATH        repository folder (default: folder of syncer.py)     --remote NAME   (default origin)
+--branch NAME      remote branch to sync with (default: current branch name; a different name forces merge)
+--dry-run          show the plan, change nothing                        --yes           auto-confirm (never pulls newer cloud changes by itself)
+pull:  --merge (merge instead of rebase)   --cloud-wins (take the cloud side of conflicting hunks)
+push:  --pull-first   --no-commit   --allow-main   --max-deletions N (25)   --allow-mass-delete   --skip-secret-scan
+--ignore-watcher   do not stop for a running ingest_watcher.py (ingest.lock)
+```
+Exit codes: 0 ok, 1 error, 2 refused for safety, 3 conflicts need you. Never force-pushes. Everything it moves aside is copied to `.sync_backup/<timestamp>/` (git-ignored, not deployed).
+**Pull** handles automatically: stale `index.lock`; local edits (stashed incl. untracked, re-applied); cloud-added file that exists locally untracked/ignored (identical copy dropped, different copy backed up, cloud wins); cloud-deleted file you modified (your copy backed up, deletion wins); cloud-deleted file that is gitignored now (local copy kept); stash-pop conflicts (cloud version wins, yours backed up, stash kept); diverged local commits that conflict (rebase aborted, nothing changed, files listed, exit 3).
+**Push** refuses (exit 2): cloud branch has newer commits (shows files changed on both sides and deletions; asks to pull first on a terminal, `--pull-first` does it, `--yes` never does); more than `--max-deletions` tracked deletions; pushing to `main`/`master`; secret-looking files (`.env`, keys, `local_kv.json`) or lines (API keys, hard-coded mail password); files over 90 MB; a running `ingest_watcher.py`. Deleting any tracked file asks first. Tests: `python scripts/test_syncer.py` (27 scenarios on throw-away repos, no network).
 
 ### `flashcards.py` — Single Flashcard Script (generate, watch, theory, tag, fronts, status)
 ```

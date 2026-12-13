@@ -50,6 +50,7 @@ flowchart TD
   mcqg -. lazy: load_theory_notes .-> revamped
   iw[ingest_watcher] --> errors & linker & tracking
   iw -. subprocess .-> ctheory & fcs & tpearls & mcqg
+  syncer[syncer - git only, stdlib] -.-> ilock[ingest.lock]
 ```
 
 **Surprising edges (verified):**

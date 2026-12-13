@@ -68,7 +68,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | G-06 | MCQ generator | `python mcq_generator.py [status]` | theory notes + guideline summaries → `output_files/mcqs/` | `mcq_ledger.json`; keeps `origin:"seed"` |
 | G-07 | Cross-linker | `python acumen_core/linker.py` | all entities → `related_links.json` | `links_ledger.json`, `linker.lock` |
 | G-08 | ~~Maintainer~~ **removed 2026-12-13** | (was `python maintainer.py`) | git history only | – |
-| G-09 | ~~Syncer~~ **removed 2026-12-13** | (was `python syncer.py --mode …`) | git history only | – |
+| G-09 | Syncer (**rewritten 2026-12-13**; the old email/git-sync script was removed) | `python syncer.py status\|pull\|push\|sync` | laptop <-> cloud branch git sync; backups in `.sync_backup/` | git only; reads `ingest.lock` |
 | G-10 | ~~Markdown backfill~~ **removed 2026-12-13** | (was `python backfill_markdown.py`; imported the non-existent `master_app_together`, so it could not run) | git history only | – |
 
 ## D. Cross-cutting capabilities

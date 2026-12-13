@@ -294,6 +294,14 @@ acumen_core/note_bundle/project.py + ingest.py
 
 archived_stuff/  (committed archive of the 72 migrated notes + legacy pipeline files; not deployed, not read by code)
 
+syncer.py
+  - Purpose: laptop <-> cloud git sync (pull/push/sync/status), stdlib only. Auto-handles cloud deletions, overwrite errors, stale index.lock, stash conflicts; rejects or asks before a destructive upload (cloud newer, deletions, main/master, secrets).
+  - Usage: python syncer.py status | pull | push -m "msg" | sync   [--dry-run] [--yes] [--pull-first]
+
+scripts/test_syncer.py
+  - Purpose: 27 plain-assert scenarios for syncer.py on throw-away repos (bare origin + cloud clone + laptop clone), no network.
+  - Usage: python scripts/test_syncer.py [-k name]
+
 scripts/test_note_bundle.py
 
 scripts/test_note_bundle.py

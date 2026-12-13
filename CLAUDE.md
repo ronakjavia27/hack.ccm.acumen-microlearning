@@ -11,6 +11,7 @@ python ingest_watcher.py          # drop-folder pipeline (DROP_FOLDER in .env): 
 python dashboard_app.py           # admin console http://localhost:8878/console
 uvicorn webapp_redefined:app --port 8000   # portal as in production (redefined UI + Google OAuth)
 python generator.py               # PDF pipeline (summaries + pearls)
+python syncer.py status|pull|push # laptop <-> cloud branch git sync (safe: backups, rejects destructive uploads)
 python mcq_generator.py           # MCQs for new/changed theory notes + guidelines
 ```
 

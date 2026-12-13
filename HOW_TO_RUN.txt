@@ -54,9 +54,10 @@ DROP-FOLDER PIPELINE (theory notes -> flashcards, pearls, MCQs -> production)
   (or NSSM: nssm install hackccm-ingest python ingest_watcher.py). Needs the
   repo's git credentials to be able to push non-interactively.
 
-THE PDF-PIPELINE SCRIPTS
+THE SCRIPTS
 -----------------
   generator.py    Ingests PDFs, creates summaries + pearls (daily use)
+  syncer.py       Syncs the laptop with the cloud branch: pull / push / sync / status
 
 ================================================================
 1. GENERATOR.PY - PDF INGESTION PIPELINE
@@ -136,12 +137,37 @@ EXAMPLES:
   --status` for a quick dashboard of pending PDFs, missing pearls and errors.
 
 ================================================================
-3. (REMOVED 2026-12-13) syncer.py
+3. SYNCER.PY - SYNC THE LAPTOP WITH THE CLOUD BRANCH (git)
 ================================================================
 
-  The git-sync / email-dispatch / subscriber-sync script was removed (it is in
-  git history: `git log --diff-filter=D -- syncer.py`). Publishing is done by
-  ingest_watcher.py (batched push) and the console Save & push.
+  Use it after Claude changed things in the cloud (download) and before/after you
+  work on the laptop (upload). It never force-pushes and keeps copies of anything
+  it moves aside in .sync_backup/<timestamp>/ (git-ignored).
+
+    python syncer.py status      # where am I vs the cloud?
+    python syncer.py pull        # DOWNLOAD (alias down); --dry-run to preview
+    python syncer.py push -m "what I did"    # UPLOAD (alias up)
+    python syncer.py sync        # pull, then push
+
+  DOWNLOAD fixes by itself: stale .git/index.lock; your uncommitted edits (stashed,
+  re-applied); files Claude deleted in the cloud (removed; if you had edited them,
+  your copy is saved in .sync_backup/; if they are gitignored now, your copy is
+  kept); files Claude added that already exist on your laptop untracked ("would be
+  overwritten" error: identical copy dropped, different copy saved); edits that
+  collide with a cloud edit (cloud version wins, yours saved). If your own unpushed
+  commits conflict with the cloud it stops without changing anything and lists the
+  files (retry: pull --merge, or pull --cloud-wins).
+
+  UPLOAD is rejected (exit 2) when the cloud branch is newer than your copy: it shows
+  what changed there (files on both sides, deletions) and, in a terminal, asks whether
+  to pull first. --pull-first does that without asking; --yes never does.
+  It also asks before deleting tracked files (more than 25 needs --allow-mass-delete),
+  refuses main/master (a push to main redeploys production; --allow-main to override),
+  secret-looking files/lines, files over 90 MB, and a running ingest_watcher.py.
+
+  Options: --dry-run, --branch NAME, --remote NAME, --yes, --ignore-watcher (python syncer.py -h).
+  Exit codes: 0 ok, 1 error, 2 refused for safety, 3 conflicts need you.
+  Test: python scripts/test_syncer.py   (27 scenarios, throw-away repos, no network)
 
 ================================================================
 FILE & FOLDER STRUCTURE
