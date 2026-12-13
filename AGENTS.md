@@ -13,17 +13,15 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `webapp_redefined.py` | **Vercel entrypoint** (see `vercel.json`) — imports `webapp_google` first (Google OAuth routes + landing), then `redefined_ui`; `app = redefined_ui.app` |
 | `webapp_google.py` | Wraps `revamped_webapp` and adds the Google OAuth landing page + `/api/auth/google*` routes (imported by `webapp_redefined.py`) |
 | `flashcard_engine.py` | **Flashcard engine** for one note (independent of MCQs/pearls): authored Q/A pairs kept as written; whole-note LLM generation in two tiers (`recall` one-sentence fact, `concept` Mechanism/Key numbers/Action/Pitfall; `data.tier`); validator rejects bare fronts, one-word/thin answers, repeated question, tables, near-duplicates, <25% concept; thin authored decks get extra concept cards; `--force --llm --gemini --dry-run --audit` (audit lists broken and thin notes). Used by `ingest_watcher.py` and the console Theory Generate button |
+| `syncer.py` | **Laptop <-> cloud git sync** (pull/push/sync/status): handles cloud-side deletions and overwrite errors on download, rejects or asks before a destructive upload (see CLI reference below) |
 | `ingest_watcher.py` | **Drop-folder pipeline** (also accepts interactive `.html` topics: validated, converted to a `.md` sidecar, both stored together): watches `DROP_FOLDER` (.env) for `.md` theory notes → place+classify → flashcards → pearls → MCQs → linker → one batched git push (see section below) |
 | `theory_pearls.py` | Pearls from classified theory notes into `pearls.json` (type `Theory`, `file_name` = note rel path; replaces on content change) |
 | `mcq_generator.py` | Builds single-best-answer MCQs from theory notes + guidelines into `output_files/mcqs/` (validated, options shuffled, sha256 ledger) |
 | `dashboard_app.py` | Admin console at `/console` (port 8878) — wraps `dashboard/` |
 | `generator.py` | PDF ingestion pipeline (Pass 1: summaries, Pass 2: pearls) |
-| `maintainer.py` | Health checks, schema validation, repairs, error reports |
-| `syncer.py` | Git sync, email dispatch, subscriber sync |
 | `flashcards.py` | Single script for ALL flashcard work: generate (md decks + raw files), watch, theory notes, tag, fronts, status |
 | `esbicm_parser.py` | Parses ESBICM trial PDF (~400 trials) into structured JSON |
 | `condense_trials.py` | Condenses scraped trial JSON into hack.CCM schema |
-| `backfill_markdown.py` | Backfill markdown for existing summaries |
 | `build_trials_organsystem.py` | Build trials by organ system index |
 | `generate_preview.py` | Preview generation helper |
 | `scrape_foundational_trials.py` | Web-scrapes trial data |
@@ -34,12 +32,7 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `scripts/test_note_bundle.py` | Plain-assert test suite for the package (good fixture + one negative fixture per error code + store atomicity + spec-doc drift + skill drift + skill examples); `python scripts/test_note_bundle.py [-k name]` |
 | `.claude/skills/hackccm-note-bundle/` | Claude-chat skill that authors a note bundle (`SKILL.md`, generated `dialect.md`, generated single-file `validate_bundle.py`, `examples/`). Enforces `E-CARD-MEGA` / `E-META` (no mega-cards, no "source note" wording). Not wired into the pipeline; the owner uploads `dist/hackccm-note-bundle.zip` to claude.ai |
 | `archived_stuff/` | 2026-12-12 archive of the migrated notes (`note_bundles/`, legacy theory notes, projected decks/MCQs, `DROP/*.html`, four legacy ledgers, `pearls_bundle_owned.json`). Not deployed (`.vercelignore`), not read by any code; restore with `git mv` or by reverting commit `df97916`. |
-| `scripts/archive_content.py` | One-time archive script (dry run by default; `--apply` needs a clean tree and no `archived_stuff/`); already applied. |
 | `scripts/build_skill_validator.py` | Regenerates the skill's `validate_bundle.py` (embeds the 5 `note_bundle` modules) and `dialect.md`; `--check` fails if stale, `--zip` writes git-ignored `dist/hackccm-note-bundle.zip`. Re-run after any change to those modules |
-| `scripts/migrate/` | **Dev-only (bs4/Playwright), never imported by production:** `html_to_hcm.py` (HTML topic -> topic.md + page cards), `dom_compare.py`, `roundtrip_corpus.py` (html -> topic.md -> html DOM + idempotency over every topic), `pixel_corpus.js` (6 screenshots x 2 renders per topic, byte-compared), `parity_check.py` (new item rules vs `flashcard_engine.problem` / `mcq_quality`); Phase 3: `md_to_hcm.py` (legacy plain-md note -> topic.md), `build_seeds.py` (seed bundles for all 78 notes into git-ignored `migration_work/seeds`, `--verify` = Gate G3, `--report` = relink/duplicate-pair reports), `seed_gate.py`; Phase 3 decisions in `migration_decisions.json` (6 same-topic old notes retired and aliased to their survivor, their items carried over as `carryover` candidates; the 352 dangling items are dropped at cutover), so the seed set is 72 bundles, not 78; Phase 4: `enrich.py` (no LLM: `prepare`/`apply`/`check`/`approve`/`status`/`table` around the edits Claude Code makes, output in git-ignored `migration_work/enriched/<slug>/`); Phase 6: `project_check.py` (invariance on copies of the stores), `ingest_sandbox.py` (library scenarios), `ingest_e2e.py` (real watcher in a separate git worktree); Phase 5: `bundle_golden_diff.py` (compares a flag-0 and a flag-1 golden snapshot: DOM-identical pages, identical MCQ/pearl payloads, retired notes listed) |
-| `scripts/golden_snapshot.py` | **Dev-only, read-only.** Freezes every read-path response the SPA depends on (bootstrap, all notes incl. html, MCQs, pearls pack, related, print route, store hashes) to git-ignored `migration_work/golden/<label>/` using `TestClient` + `KV_LOCAL=1`; `--compare A B` byte-diffs two snapshots. Safety net for the note-bundle migration |
-| `scripts/inventory_items.py` | **Dev-only, read-only.** Maps every card / MCQ / Theory pearl to the theory note it belongs to today (join keys `source_file`, `source.ref`, `file_name` = note `rel`) and lists dangling items → git-ignored `migration_work/inventory.json` |
-| `backfill_markdown.py` | Backfill markdown rendering for old summaries |
 
 ### Portal backend: `portal/` (re-exported by `revamped_webapp.py`)
 | File | Purpose |
@@ -56,7 +49,7 @@ Routers are attached by appending `router.routes` to `app.router.routes` (not `i
 ### Core Library: `acumen_core/`
 | File | Purpose |
 |------|---------|
-| `config.py` | Central config: paths, API keys, model names, extraction params, `SYSTEM_TO_SPECIALTY` mapping, `CONDENSATION_MODELS` |
+| `config.py` | Central config: paths, API keys, model names, extraction params |
 | `schema.py` | `EXTRACTION_SYSTEM_PROMPT`, ARTICLE/GUIDELINE JSON schemas, field validation sets (`ARTICLE_REQUIRED_FIELDS`, `VALID_SPECIALTY_VALUES`, etc.) |
 | `llm_profiles.py` | **Provider profiles**: `PIPELINE_LLM=openrouter|gemini` + one model per task (`summary, pearls, flashcards, fronts, mcqs, classify, linking, subtopic`). `model_for(task)`, `profile()`, `llm_call(task, …)` (OpenRouter chat API, or Gemini's OpenAI-compatible endpoint with primary→backup key failover), `preflight()` (key check + one tiny live call), `is_auth_or_quota_error()` |
 | `llm.py` | LLM client abstraction — OpenRouter + Gemini. Functions: `call_chat_api`, `call_gemini_api`, `call_openrouter_api`, `execute_with_fallback`, `execute_with_gemini`, `execute_pearl_extraction`, `classify_subtopic`, `chunk_text`, `merge_chunks_programmatically` |
@@ -105,7 +98,7 @@ output_files/
   mcqs/{System}/{Subtopic}.json             — MCQ store (from mcq_generator.py; questions with options/answer/explanation/source, status published|rejected (auto-published; legacy draft/approved still shown); override dir with MCQ_DIR)
   Theory MDs/                               — Theory Topics notes (any extension; markdown, first `# ` line = title)
 
-backups/                                    — Full repo snapshots
+backups/                                    — Console "Backup" snapshots (git-ignored; created on demand by dashboard/backup.py)
 quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 ```
 
@@ -118,16 +111,12 @@ quarantine/{date}/{category|errors}/        — Processed/failed PDFs
 | `pearls.json` | All extracted clinical pearls (~2000+) |
 | `pearls_processed.xlsx` | Pearl extraction tracker (which files have pearls) |
 | `subtopic_mapping.json` | Registry of completed subtopic assignments (auto-filled by generator Pass 1.5) |
-| `pearl_updater_progress.json` | Batch pearl operation progress |
-| `health_report.json` | Auto-generated health report |
-| `health_report.md` | Markdown version of health report |
 | `master_error_list_YYYY-MM.txt` | Monthly error logs (JSONL format, auto-rotated) |
 | `flashcards_ledger.json` | Flashcard generator progress (sha256 per input file → deck/md paths) |
 | `mcq_ledger.json` | MCQ generator progress (sha256 per source → question ids + store path) |
 | `ingest_ledger.json` | Drop-folder pipeline state: sha256 + per-step status (place/classify/flashcards/pearls/mcqs) per dropped file (git-ignored, with `ingest.log`, `ingest.lock`) |
 | `theory_pearls_ledger.json` | sha256 per theory note → pearls extracted (skip unchanged) |
-| `generator.log` | Audit log for each generator run |
-| `emails.csv` | Synced subscriber list (from Google Sheets) |
+| `generator.log` | Audit log for each generator run (git-ignored, recreated by `generator.py`) |
 | `.console_edits.log` | Dashboard edit audit trail |
 
 ## Running
@@ -137,7 +126,6 @@ pip install -r requirements-pipeline.txt
 cp .env.example .env   # fill in API keys
 
 python generator.py                    # Watch mode (default: openrouter)
-python maintainer.py                   # Health report
 python dashboard_app.py                # Admin console → http://localhost:8878/console
 python redefined_ui.py                # (no __main__) run: uvicorn redefined_ui:app --port 8000
 # Local: uvicorn redefined_ui:app --port 8000 (old inline UI removed from revamped_webapp)
@@ -239,49 +227,23 @@ Gemini-profile calls for flashcards/fronts/mcqs/classify go through Gemini's Ope
 - `QUARANTINE_AFTER_PROCESS = True`
 - `PEARLS_ENABLED = True`
 
-### `maintainer.py` — Health & Repairs
+### `syncer.py` — Laptop <-> cloud git sync (stdlib only, Windows/macOS/Linux)
 ```
---reconcile             Sync disk ↔ sent_summaries.json
---validate              Schema-check all JSONs
---repair                Auto-fix safe issues
---reclassify            Fix pearl systems from summaries
---reprocess-pearls      Re-run Pass 2 for failed/missing pearls
---error-priority        Show prioritized error list
---auto-fix              Run reconcile + validate + repair + reprocess-pearls + health report
---full-scan             Include all monthly error logs
---dry-run               Preview only, no writes
---verbose               Detailed per-file logging
---report-only           Health report only, no fixes
---reset-pearls FILE     Remove & re-extract pearls for a specific JSON file
---subtopics             Sync subtopic_mapping.json → sent_summaries.json & pearls.json
---since YYYY-MM-DD      Filter errors/reports since a date
-```
+python syncer.py status                  # position vs the cloud (read-only)
+python syncer.py pull                    # download (alias: down)
+python syncer.py push -m "msg"           # upload   (alias: up)
+python syncer.py sync                    # pull, then push
 
-**Key Config:**
-- `USE_DIRECTORY_AS_GROUND_TRUTH = True` — system/type from folder path overrides JSON
-- `AUTO_NORMALIZE_SPECIALTIES = True`
-- `REPEATED_FAILURE_THRESHOLD = 3`
-- `REPROCESS_PEARL_MAX = 50`
-
-### `syncer.py` — Git & Email
+--repo PATH        repository folder (default: folder of syncer.py)     --remote NAME   (default origin)
+--branch NAME      remote branch to sync with (default: current branch name; a different name forces merge)
+--dry-run          show the plan, change nothing                        --yes           auto-confirm (never pulls newer cloud changes by itself)
+pull:  --merge (merge instead of rebase)   --cloud-wins (take the cloud side of conflicting hunks)
+push:  --pull-first   --no-commit   --allow-main   --max-deletions N (25)   --allow-mass-delete   --skip-secret-scan
+--ignore-watcher   do not stop for a running ingest_watcher.py (ingest.lock)
 ```
---mode all              Git add -A, commit, push (default)
---mode data             Git all except web app files
---mode web              Git web app files only (`WEB_APP_FILES` in acumen_core/config.py: portal code, portal/, portal_static/, vercel.json, .vercelignore, requirements.txt)
---mode pearls           Git pearls.json + sent_summaries.json
---mode email            Dispatch pending emails
---mode subscribers      Sync Google Sheets → emails.csv
---mode full             subscribers → email → all (sequential)
---verify                Pre-flight health check before sync
---dry-run               Preview only, no changes
---verbose               Detailed logging
-```
-
-**Email:**
-- SMTP: Gmail (hardcoded user/pass in `syncer.py`)
-- Subscribers from `emails.csv` (synced from Google Sheets)
-- Reads `sent_summaries.xlsx` column `email_pushed` to find pending articles
-- Supports interactive selection or `--send-all`
+Exit codes: 0 ok, 1 error, 2 refused for safety, 3 conflicts need you. Never force-pushes. Everything it moves aside is copied to `.sync_backup/<timestamp>/` (git-ignored, not deployed).
+**Pull** handles automatically: stale `index.lock`; local edits (stashed incl. untracked, re-applied); cloud-added file that exists locally untracked/ignored (identical copy dropped, different copy backed up, cloud wins); cloud-deleted file you modified (your copy backed up, deletion wins); cloud-deleted file that is gitignored now (local copy kept); stash-pop conflicts (cloud version wins, yours backed up, stash kept); diverged local commits that conflict (rebase aborted, nothing changed, files listed, exit 3).
+**Push** refuses (exit 2): cloud branch has newer commits (shows files changed on both sides and deletions; asks to pull first on a terminal, `--pull-first` does it, `--yes` never does); more than `--max-deletions` tracked deletions; pushing to `main`/`master`; secret-looking files (`.env`, keys, `local_kv.json`) or lines (API keys, hard-coded mail password); files over 90 MB; a running `ingest_watcher.py`. Deleting any tracked file asks first. Tests: `python scripts/test_syncer.py` (27 scenarios on throw-away repos, no network).
 
 ### `flashcards.py` — Single Flashcard Script (generate, watch, theory, tag, fronts, status)
 ```
@@ -301,8 +263,8 @@ python flashcards.py --as-is --file CVS/deck.md   # verbatim '==='-separated mar
 --max N         Cap at N files (0 = unlimited)
 --no-tag        Skip LLM subtopic tagging
 --no-fronts     Skip front-question generation (raw sources)
---llm NAME      Provider for convert/tag: openrouter|together|gemini (default: openrouter)
---openrouter | --together | --gemini   Explicit provider flags (same as --llm)
+--llm NAME      Provider for convert/tag: openrouter|gemini (default: openrouter)
+--openrouter | --gemini   Explicit provider flags (same as --llm)
 --api-key KEY   Override API key -> direct OpenAI-compatible call (convert + tag + fronts)
 --model NAME    Override model name (with --api-key, uses --base-url endpoint)
 --base-url URL  Override endpoint (default: https://openrouter.ai/api/v1)
@@ -446,7 +408,7 @@ PDF in input_pdfs/
         ├─ Write subtopic into summary JSON + sent_summaries.json
         └─ Append to subtopic_mapping.json (cumulative registry)
             │
-            ▼ Pass 2 (generator.py or maintainer.py)
+            ▼ Pass 2 (generator.py)
             ├─ Build markdown from JSON
             ├─ LLM pearl extraction (openai/gpt-oss-20b)
             └─ Append to pearls.json
@@ -472,7 +434,7 @@ PDF in input_pdfs/
 
 ## Dependencies (requirements-pipeline.txt = full; requirements.txt = slim Vercel portal: fastapi, requests, python-dotenv, openpyxl)
 ```
-pypdf, together, openai, python-dotenv, openpyxl, google-genai,
+pypdf, openai, python-dotenv, openpyxl, google-genai,
 PyMuPDF, pdf2image, pytesseract, fastapi, uvicorn, requests, beautifulsoup4
 ```
 

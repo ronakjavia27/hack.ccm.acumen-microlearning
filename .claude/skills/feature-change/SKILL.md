@@ -31,7 +31,7 @@ Restate the change in 1-3 sentences: what the user sees/does differently, and wh
 - Do not invent dependencies: list only what you saw in code, and mark anything unconfirmed as "unverified".
 
 ## 4. Identify all affected features and files
-Produce two lists: **directly modified** and **indirectly affected** (needs re-test or follow-up edit). Include docs, data files, ledgers, `.vercelignore`/`WEB_APP_FILES` if files are added.
+Produce two lists: **directly modified** and **indirectly affected** (needs re-test or follow-up edit). Include docs, data files, ledgers, `.vercelignore` if files are added.
 
 ## 5. Impact assessment
 Write a short table:

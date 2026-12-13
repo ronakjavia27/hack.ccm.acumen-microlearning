@@ -67,9 +67,9 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | G-05 | Theory pearls | `python theory_pearls.py` | theory notes → `pearls.json` | `theory_pearls_ledger.json` |
 | G-06 | MCQ generator | `python mcq_generator.py [status]` | theory notes + guideline summaries → `output_files/mcqs/` | `mcq_ledger.json`; keeps `origin:"seed"` |
 | G-07 | Cross-linker | `python acumen_core/linker.py` | all entities → `related_links.json` | `links_ledger.json`, `linker.lock` |
-| G-08 | Maintainer | `python maintainer.py` | reconcile / validate / repair / reclassify / health report | – |
-| G-09 | Syncer | `python syncer.py --mode …` | git add/commit/push; email dispatch; subscriber sync | `sent_summaries.xlsx` `email_pushed` |
-| G-10 | Markdown backfill | `python backfill_markdown.py` | summaries → add `clinical_summary_markdown` | – |
+| G-08 | ~~Maintainer~~ **removed 2026-12-13** | (was `python maintainer.py`) | git history only | – |
+| G-09 | Syncer (**rewritten 2026-12-13**; the old email/git-sync script was removed) | `python syncer.py status\|pull\|push\|sync` | laptop <-> cloud branch git sync; backups in `.sync_backup/` | git only; reads `ingest.lock` |
+| G-10 | ~~Markdown backfill~~ **removed 2026-12-13** | (was `python backfill_markdown.py`; imported the non-existent `master_app_together`, so it could not run) | git history only | – |
 
 ## D. Cross-cutting capabilities
 
@@ -83,7 +83,7 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 | X-06 | Subtopic vocabulary | `acumen_core/subtopics.json`, `subtopics_config.py`, `vocabulary.py` |
 | X-07 | Loader cache | `portal/loaders._cached_loader` |
 | X-08 | MCQ option-length gate | `acumen_core/mcq_quality.py` |
-| X-09 | Taxonomy (System → Subtopic) shared by notes, decks, MCQs, pearls | folder names + `subtopics.json` + `SYSTEM_TO_SPECIALTY` / `THEORY_SPEC_TO_CANONICAL` |
+| X-09 | Taxonomy (System → Subtopic) shared by notes, decks, MCQs, pearls | folder names + `subtopics.json` + `THEORY_SPEC_TO_CANONICAL` |
 | X-10 | HTML to Markdown sidecar converter (deterministic, bs4; CLI `--file/--out/--all`) | `acumen_core/html_to_md.py` |
 | X-11 | HTML topic contract validator (max 400 KB, no external resources/iframes/forms/fetch, needs `<title>`, `<h2>`, `[data-theme="dark"]`) | `acumen_core/html_topic_check.py`, `scripts/validate_topic_html.py` |
 | X-12 | Skill to author HTML topics | `.claude/skills/hackccm-html-topic/` (`SKILL.md`, `contract.md`, `template.html`) |
@@ -96,4 +96,4 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 
 `AGENTS.md`/`FILE_INDEX.txt` still describe these; the files do not exist (verified with `ls`). The two source trial sets therefore have no in-repo producer; since 2026-12-08 `scripts/unify_trials.py` (X-13) derives the portal's unified trial store from them.
 
-`esbicm_parser.py`, `condense_trials.py`, `build_trials_organsystem.py`, `generate_preview.py`, `scrape_foundational_trials.py`, `master_app.py` (referenced by `Dockerfile`), `trial_condensation_prompt.md` (referenced by `config.py`), `specialties.txt`, plus the legacy files listed in `FILE_INDEX.txt` (`main_app.py`, `web_app.py`, …).
+`esbicm_parser.py`, `condense_trials.py`, `build_trials_organsystem.py`, `generate_preview.py`, `scrape_foundational_trials.py`, `master_app.py` (was referenced by the removed `Dockerfile`), `trial_condensation_prompt.md` (referenced by `config.py`), `specialties.txt`, plus the legacy files listed in `FILE_INDEX.txt` (`main_app.py`, `web_app.py`, …).

@@ -36,7 +36,7 @@ For each contract in `docs/DEPENDENCY_MAP.md` §2, confirm producer output match
 - Ledger consistency: ledger entries whose outputs are missing; outputs with no ledger entry (expected for `origin:"seed"`).
 - Routes the SPA calls (`grep -o "/api/[a-z/-]*" portal_static/redefined.js`) all exist in the app (`TestClient` route table), and bootstrap keys read by `D.*` in JS exist in `redefined_bootstrap`.
 - Import-order and route-copy rules (`webapp_google` before `redefined_ui`).
-- Files referenced in `config.py`, `Dockerfile`, `vercel.json`, `.vercelignore` that do not exist (`ls`).
+- Files referenced in `config.py`, `vercel.json`, `.vercelignore` that do not exist (`ls`).
 Use `KV_LOCAL=1` and `TestClient(webapp_redefined.app)` for live checks; never contact production KV.
 
 ## Check 3 — Inconsistent calculations
@@ -46,7 +46,7 @@ Compare each engine in `docs/ARCHITECTURE.md` §7 across its implementations:
 - Feature gating: `portal/auth._user_has_feature` vs `redefined_ui._has_feature` vs `dashboard/modules/accounts.py` (flag lists, defaults).
 - Digest/pearl-of-day selection schemes; progress key caps (`PROGRESS_LIMITS`) vs client assumptions.
 - Taxonomy rule: `portal/loaders.load_theory_notes` vs `dashboard/modules/theory.py`.
-- Any constant duplicated (grep the literal): option-length tolerance, limits, specialty lists (`SYSTEM_TO_SPECIALTY`, `THEORY_SPEC_TO_CANONICAL`, `subtopics.json` keys, CLAUDE/AGENTS lists).
+- Any constant duplicated (grep the literal): option-length tolerance, limits, specialty lists (`THEORY_SPEC_TO_CANONICAL`, `subtopics.json` keys, CLAUDE/AGENTS lists).
 Where behaviour differs, show both snippets and state which one users actually see.
 
 ## Check 4 — Duplicated business logic

@@ -14,7 +14,7 @@ is stable, then runs, one file at a time:
     4. pearls    theory_pearls.py                              -> pearls.json
     5. mcqs      mcq_generator.py                              (auto-published)
     6. link      acumen_core.linker (incremental)
-    7. push      ONE batched git push (syncer.git_sync mode=data) after a quiet window
+    7. push      ONE batched git push (explicit git add allowlist, see publish step) after a quiet window
 
 Every step is idempotent (hash ledgers in the underlying scripts + ingest_ledger.json),
 so re-saving an unchanged file is a no-op and an edited file updates in place.
