@@ -13,7 +13,7 @@ Files in this skill:
 |---|---|
 | `validate_bundle.py` | the exact validator the ingester runs. Run it, read its output, fix, run again. Never edit it. |
 | `dialect.md` | grammar reference: header lines, frontmatter, sections, directives, tables, item rules, error codes. Read it before writing. |
-| `examples/abga-in-icu/` | a calculation-heavy note (formulas, tabs, algorithm rows, `calc` MCQs). Copy its shape. |
+| `examples/abga-in-icu/` | a calculation-heavy note (formulas, tabs, algorithm rows, `calc` MCQs) with one `::: figure` (a four-step flow). Copy its shape. |
 | `examples/mechanical-circulatory-support-icu/` | a comparison/trial-heavy note (device table, trial cards, contraindication table). |
 
 ## Rules that matter most
@@ -25,7 +25,7 @@ Files in this skill:
 5. **Authors write `"id": null`** on every item and never rename a `key` once delivered.
 6. **Write the fact, never the paperwork.** The page must never mention "the source note", "the note says", "Correction to the source note", "could not be matched to a source" or "The source states…" (the validator rejects it: `E-META`). If the user's material is wrong or unverifiable, fix the sentence or leave the figure out, and tell the user in your reply, not on the page. A real clinical caveat is a plain `> [!warn]` statement.
 7. **One fact per card.** No template-filled mega-cards (`**Why:** … **Action:** … **Key numbers:** … **Pitfall:** …`): a back with three or more `**Label:**` segments is rejected (`E-CARD-MEGA`). Split the content into separate cards and do not restate the same fact in several cards or pearls.
-8. **No raw HTML** (`::: html` is rejected in chat). No external images, scripts, iframes or forms. Calculators are out of scope; write the formula with `::: formula`.
+8. **No raw HTML** (`::: html` is rejected in chat). No external images, scripts, iframes or forms. Calculators and interactive widgets are out of scope (the portal has its own Calculators overlay); write the formula with `::: formula`. A diagram goes in a `::: figure` block (see "Figures" below), never as HTML.
 
 ## Workflow: a new note
 
@@ -48,6 +48,27 @@ The user exports the note from the console ("Export for edit") and gives you the
 2. Edit `items.json` in place. Keep every existing `key` and `id`. Add new items with `"id": null` and a new unique `key`. Remove an item by deleting it (removing more than 30 percent of an item kind is rejected unless the user confirms churn).
 3. Re-check every `evidence` quote whose section text you changed.
 4. Validate. A stale `rev` (`E-STALE`) is raised by the ingester, not by this validator: it means someone edited the note after the export, so ask the user for a fresh export.
+
+## Figures (diagrams)
+
+Use a figure when a picture teaches faster than a paragraph: a mechanism or pathway, a decision flowchart, a time-course. One idea per figure; at most 8 per note; never decorative. Put it in the section it illustrates, after the text it supports, as:
+
+```
+::: figure dka-flow alt="Flowchart: DKA management from fluids to transition to SC insulin"
+Figure 2. DKA management sequence.[^3]
+<svg viewBox="0 0 420 606"> ... </svg>
+:::
+```
+
+Rules (the validator enforces them: `E-FIG`, `E-FIG-COLOUR`, `E-FIG-ALT`, `E-FIG-SIZE`; `W-FIG-SMALLTEXT`, `W-FIG-CAPTION`):
+
+* **Canvas.** `viewBox="0 0 420 H"` (width about 420; H up to about 3 times the width, flowcharts 400-650). No `width`/`height`, no `font-family`, no `xmlns` needed. The portal scales it to the page and offers a full-screen button on phones, so design for a 390 px wide phone.
+* **Text.** `font-size` 11-13 (never below 10), `font-weight` 400 or 700, `text-anchor="middle"` centred in its box, at most about 30 characters per line and 12 words per label; break longer labels over several `<text>` lines (about 16 units apart). Every label is a fact from the note, not new content: numbers you draw must be numbers that are in the topic text.
+* **Colours: palette only.** Write `fill`/`stroke` as `var(--token)`. Tokens: `ink muted line bg card teal teal-l blue blue-l purple purple-l orange orange-l green green-l red red-l amber amber-l grey-l`. Convention: boxes `fill="var(--blue-l)" stroke="var(--blue)"` (neutral step), `teal` (check/decision), `green` (target/safe), `orange` (caution), `red` (danger/stop), `purple` (drug/insulin), text `var(--ink)` or the box's accent, connectors `var(--muted)`. Light fills (`-l`) with the same hue's solid stroke and text work in light and dark mode. Never a literal colour such as `#ff0000` or `red`.
+* **Elements.** `svg g defs marker path rect circle ellipse line polyline polygon text tspan title desc` only. No `script`, `style`, `image`, `foreignObject`, `use`, `a`, `href`, animation, gradients, filters or `on*` attributes. Arrowheads: one `<marker>` in `<defs>` and `marker-end="url(#id)"` on the path (ids are namespaced per figure automatically).
+* **Size.** Under 40 KB and 4000 elements; use short path data, round coordinates to whole numbers.
+* **Caption and alt.** The line before `<svg` is the caption (inline markdown, `[^N]` citations allowed, starts "Figure N."). `alt="..."` (3-200 characters, no quotes or braces) says what the figure shows, for screen readers. The figure's text is not topic text: items may quote the caption but not the drawing, so keep every fact a card or MCQ needs in the section prose too.
+* **Pasting an existing SVG.** Paste the `<svg>` into the block and fix what the validator names, usually a colour outside the palette (a hex equal to a palette colour is converted for you; `font-family`, `class` and `xmlns` are dropped) or a forbidden element. In the repo, `python scripts/figure_import.py file.html` does this conversion and writes the blocks.
 
 ## Reading validator output
 

@@ -68,14 +68,19 @@ def _plain_lines(lines):
     out = []
     stack = []
     raw = {"skip": None, "pre": False}
+    in_svg = False
     for ln in lines:
         s = ln.rstrip()
         if not s.strip():
             out.append("")
             continue
         if s.strip() == ":::":
+            in_svg = False
             if stack:
                 stack.pop()
+            continue
+        if stack and stack[-1] == "figure" and (in_svg or s.lstrip().startswith("<svg")):
+            in_svg = True
             continue
         m = _FENCE.match(s)
         if m and s.startswith("::: "):

@@ -242,3 +242,11 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
   .algo .a b,.algo .b b{text-transform:none;letter-spacing:0;font-size:14px;margin-bottom:0}
   .algo .b b{margin-bottom:2px}
 }
+/* figures (::: figure): static SVG diagrams drawn in palette colours, so they follow light/dark; the portal adds a full-screen button (.hc-figfs) */
+.fig{position:relative;margin:14px auto;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px}
+.fig.wide{max-width:none}
+.fig .figsvg svg{display:block;width:100%;height:auto;font-family:inherit}
+.fig figcaption{margin:8px 2px 0;font-size:13px;color:var(--muted);line-height:1.45}
+.grid>.fig{margin:0;max-width:none}
+@media print{.fig{break-inside:avoid}.hc-figfs{display:none}}
+@media (max-width:560px){.fig{max-width:none;padding:8px 6px 6px}}

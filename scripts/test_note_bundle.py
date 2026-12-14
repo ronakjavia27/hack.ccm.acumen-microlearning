@@ -402,6 +402,143 @@ def neg_meta_text_in_topic_and_items():
     assert rep.ok and "E-META" not in [i.code for i in rep.issues if i.sev == "E"], "migrate mode downgrades E-META to a warning"
 
 
+def _fig(body, head='fig-a alt="A small test diagram"', caption="Figure 1. A small test diagram."):
+    return "::: figure %s\n%s\n%s\n:::\n" % (head, caption, body) if caption else "::: figure %s\n%s\n:::\n" % (head, body)
+
+
+GOOD_SVG = ('<svg viewBox="0 0 420 200"><defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
+            '<path d="M0,0 L8,4 L0,8 z" fill="#5a6675"/></marker></defs>'
+            '<rect x="10" y="10" width="180" height="60" rx="8" fill="#e3f3f2" stroke="#0d6e6e" stroke-width="1.5"/>'
+            '<text x="100" y="45" font-size="13" font-weight="700" fill="#0d6e6e" text-anchor="middle">Node alpha</text>'
+            '<path d="M190,40 L260,40" stroke="#5a6675" stroke-width="2" fill="none" marker-end="url(#m)"/></svg>')
+
+
+def _with_fig(svg_text=GOOD_SVG, **kw):
+    topic, items = good_files()
+    eol = topic.index("\n", topic.index("\n## ") + 1)
+    return topic[:eol + 1] + "\n" + _fig(svg_text, **kw) + topic[eol + 1:], items
+
+
+@test
+def figure_good_renders_safe_and_themed():
+    t, it = _with_fig()
+    rep = validate.validate_bundle(t, it, mode="chat")
+    assert rep.ok and not [i for i in rep.issues if i.code.startswith(("E-FIG", "W-FIG"))], rep.render()
+    assert rep.stats.get("figures") == 1
+    page = render.render_page(parse.parse_topic(t), parse.parse_items(it), with_template=False)
+    assert '<figure class="fig" id="fig-fig-a">' in page and "<figcaption>Figure 1. A small test diagram.</figcaption>" in page
+    assert 'fill="var(--teal-l)"' in page and 'stroke="var(--teal)"' in page and "#0d6e6e" not in page, "hex palette colours become tokens"
+    assert 'id="fig-a-m"' in page and 'marker-end="url(#fig-a-m)"' in page, "ids are namespaced per figure"
+    assert render.render_page(parse.parse_topic(t), parse.parse_items(it), with_template=False) == page, "deterministic"
+    topic = parse.parse_topic(t)
+    units = [u for s in topic.sections for u in parse.text_units(s.lines)]
+    assert any("small test diagram" in u for u in units) and not any("Node alpha" in u for u in units), "caption and alt are text, svg text is not"
+    assert "Node alpha" not in plain.to_plain(topic, None) and "A small test diagram." in plain.to_plain(topic, None)
+
+
+@test
+def neg_figure_forbidden_svg():
+    bad = {
+        "script": GOOD_SVG.replace("</svg>", "<script>alert(1)</script></svg>"),
+        "onload": GOOD_SVG.replace("<svg ", '<svg onload="alert(1)" '),
+        "foreignObject": GOOD_SVG.replace("</svg>", "<foreignObject><div/></foreignObject></svg>"),
+        "image": GOOD_SVG.replace("</svg>", '<image href="https://x.test/a.png"/></svg>'),
+        "style element": GOOD_SVG.replace("</svg>", "<style>*{fill:red}</style></svg>"),
+        "href": GOOD_SVG.replace("</svg>", '<a href="javascript:alert(1)"><text x="1" y="1">x</text></a></svg>'),
+        "xlink": GOOD_SVG.replace("<rect ", '<rect xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#m" '),
+        "external url": GOOD_SVG.replace('marker-end="url(#m)"', 'marker-end="url(https://x.test/a.svg#m)"'),
+        "doctype": '<!DOCTYPE svg [<!ENTITY a "b">]>' + GOOD_SVG,
+        "unbalanced": GOOD_SVG.replace("</svg>", ""),
+        "duplicate id": GOOD_SVG.replace("</svg>", '<rect id="m" width="1" height="1"/></svg>'),
+        "no viewBox": GOOD_SVG.replace('viewBox="0 0 420 200"', ""),
+        "bad attr": GOOD_SVG.replace("<rect ", '<rect data-x="1" '),
+        "nested svg": GOOD_SVG.replace("</svg>", "<svg viewBox='0 0 1 1'/></svg>"),
+        "missing marker": GOOD_SVG.replace('url(#m)', 'url(#nope)'),
+    }
+    for name, svg_text in bad.items():
+        t, it = _with_fig(svg_text)
+        rep = validate.validate_bundle(t, it, mode="chat")
+        assert not rep.ok and any(c.startswith("E-FIG") for c in codes(rep)), "%s must be rejected, got %s" % (name, sorted(codes(rep)))
+    t, it = _with_fig(bad["script"])
+    expect("E-FIG", t, it)
+    t, it = _with_fig(bad["script"])
+    assert validate.validate_bundle(t, it, mode="migrate").ok is False, "migrate mode does not relax figure safety"
+
+
+@test
+def neg_figure_colour():
+    t, it = _with_fig(GOOD_SVG.replace('fill="#e3f3f2"', 'fill="#ff00ff"'))
+    expect("E-FIG-COLOUR", t, it)
+    t, it = _with_fig(GOOD_SVG.replace('fill="#e3f3f2"', 'fill="red"'))
+    expect("E-FIG-COLOUR", t, it)
+    t, it = _with_fig(GOOD_SVG.replace('fill="#e3f3f2"', 'style="fill:var(--nope)"'))
+    expect("E-FIG-COLOUR", t, it)
+    t, it = _with_fig(GOOD_SVG.replace('fill="#e3f3f2"', 'style="fill:var(--teal-l);font-family:serif"'))
+    assert validate.validate_bundle(t, it, mode="chat").ok, "palette tokens in style are fine; font-family is dropped"
+
+
+@test
+def neg_figure_alt_and_head():
+    t, it = _with_fig(head="fig-a")
+    expect("E-FIG-ALT", t, it)
+    t, it = _with_fig(head='fig-a alt="x"')
+    expect("E-FIG-ALT", t, it)
+    t, it = _with_fig(head='Fig_A alt="A small test diagram"')
+    expect("E-FIG", t, it)
+    t, it = _with_fig(head='fig-a alt="A small test diagram" {.x}')
+    expect("E-FIG", t, it)
+    topic, items = good_files()
+    eol = topic.index("\n", topic.index("\n## ") + 1)
+    t = topic[:eol + 1] + "\n" + _fig(GOOD_SVG) + "\n" + _fig(GOOD_SVG) + topic[eol + 1:]
+    expect("E-FIG", t, items)                                   # duplicate figure id
+    t = topic[:eol + 1] + "\n::: figure fig-b alt=\"A diagram without a body\"\nCaption only.\n:::\n" + topic[eol + 1:]
+    expect("E-FIG", t, items)
+
+
+@test
+def neg_figure_size():
+    big = GOOD_SVG.replace("</svg>", "".join('<rect x="%d" y="1" width="1" height="1"/>' % i for i in range(1000)) + "</svg>")
+    assert len(big) > 40000
+    t, it = _with_fig(big)
+    expect("E-FIG-SIZE", t, it)
+    t, it = _with_fig(GOOD_SVG.replace("0 0 420 200", "0 0 100 50"))
+    expect("E-FIG-SIZE", t, it)                                 # viewBox too narrow
+    t, it = _with_fig(GOOD_SVG.replace("0 0 420 200", "0 0 400 1500"))
+    expect("E-FIG-SIZE", t, it)                                 # too tall
+    topic, items = good_files()
+    eol = topic.index("\n", topic.index("\n## ") + 1)
+    many = "\n".join(_fig(GOOD_SVG, head='fig-%s alt="A small test diagram"' % "abcdefghij"[k]) for k in range(9))
+    expect("E-FIG-SIZE", topic[:eol + 1] + "\n" + many + topic[eol + 1:], items)
+
+
+@test
+def warn_figure_text_and_caption():
+    t, it = _with_fig(GOOD_SVG.replace('font-size="13"', 'font-size="8"'))
+    rep = validate.validate_bundle(t, it, mode="chat")
+    assert rep.ok and "W-FIG-SMALLTEXT" in [i.code for i in rep.issues], rep.render()
+    t, it = _with_fig(caption="")
+    rep = validate.validate_bundle(t, it, mode="chat")
+    assert rep.ok and "W-FIG-CAPTION" in [i.code for i in rep.issues], rep.render()
+
+
+@test
+def figure_import_script_round_trip():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("figure_import", os.path.join(ROOT, "scripts", "figure_import.py"))
+    fi = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(fi)
+    html = ('<html><body><div class="card"><h2>1 \u00b7 Pathogenesis</h2>%s</div><h2>2 \u00b7 Bad</h2>%s</body></html>'
+            % (GOOD_SVG.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial" aria-label="Pathogenesis sketch" '),
+               GOOD_SVG.replace("</svg>", "<script>1</script></svg>")))
+    out = fi.import_figures(html)
+    assert len(out) == 2 and out[0][0] and out[1][0] is None and "E-FIG" in out[1][1], out
+    assert out[0][0].startswith('::: figure pathogenesis alt="Pathogenesis sketch"\nFigure 1. Pathogenesis.\n<svg')
+    t, it = good_files()
+    eol = t.index("\n", t.index("\n## ") + 1)
+    rep = validate.validate_bundle(t[:eol + 1] + "\n" + out[0][0] + t[eol + 1:], it, mode="chat")
+    assert rep.ok, rep.render()
+
+
 @test
 def neg_mcq_length_tell():
     def longest(d):

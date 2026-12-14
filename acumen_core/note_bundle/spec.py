@@ -66,7 +66,7 @@ QUESTION_WORDS = ("what", "which", "how", "when", "why", "who", "where", "does",
 
 # ---------------------------------------------------------------- markup
 DIRECTIVES = ("grid", "card", "steps", "algo", "formula", "trial", "refs", "tabs", "tab", "kv", "dist",
-              "div", "flashcards", "html")
+              "div", "flashcards", "html", "figure")
 CALLOUTS = ("pearl", "warn", "info", "mnemo")
 # Attribute names an author may put in a `{: ...}` line or a section/table spec. Anything else is E-ATTR.
 ATTR_ALLOW = ("style", "tw-style", "title", "colspan", "toc", "lang")
@@ -94,6 +94,12 @@ CODES = {
     "E-ATTR": ("E", "attribute not in the allow-list"),
     "E-RAW": ("E", "raw `::: html` block not allowed here"),
     "E-SIZE": ("E", "file larger than the limit"),
+    "E-FIG": ("E", "`::: figure` block malformed, or its SVG uses a forbidden element/attribute/URL (script, style, image, href, on*, ...)"),
+    "E-FIG-COLOUR": ("E", "figure colour is not a palette token (use var(--teal), var(--red-l), ... or a hex that equals a light-theme token)"),
+    "E-FIG-ALT": ("E", "figure needs alt=\"...\" (3-200 characters) describing what it shows"),
+    "E-FIG-SIZE": ("E", "figure too large (40 KB, 4000 elements, 8 per note) or its viewBox is outside 200-1200 wide / 3:1 tall"),
+    "W-FIG-SMALLTEXT": ("W", "figure text renders below 9 px on a 390 px wide phone: raise font-size or shorten labels"),
+    "W-FIG-CAPTION": ("W", "figure has no caption line before the <svg>"),
     "W-NORMALISED": ("W", "BOM / CRLF / NUL normalised"),
     # taxonomy
     "E-TAXON": ("E", "system is not a known system, or subtopic is not a safe folder/file name"),

@@ -70,13 +70,30 @@ Inline: `**bold**`, `*italic*`, `` `code` ``, `[text](https://...)`, `[^N]` cita
 | `::: refs` | one reference per line | numbered references (`[^N]` links here) |
 | `::: tabs <group>` containing `::: tab <key> [on] "Label"` ... `:::` | blocks | tab bar + panels |
 | `::: flashcards from=items` | empty | in-page flashcards = the cards with `"page": true`, in `items.json` order, plus the button bar |
+| `::: figure <id> [wide] alt="..."` | caption line(s), then one `<svg>...</svg>` | a static diagram: `<figure class="fig">` with the sanitised SVG and a `<figcaption>`; see Figures below |
 | `::: html` | raw HTML | **only** allowed in migration mode and only if it passes the HTML contract (no external resources, forms, iframes, network calls). Forbidden in chat-authored bundles (`E-RAW`). Used by one existing calculator widget until calculators move to a static page. |
+
+### Figures (`::: figure`)
+
+```
+::: figure dka-flow wide alt="Flowchart of the first 24 hours of DKA management"
+Figure 2. DKA management sequence.[^3]
+<svg viewBox="0 0 420 606"> ... </svg>
+:::
+```
+
+* **One static diagram per block**, anywhere a block may go (section, `::: tab`, `::: grid`). The head is `::: figure <id> [wide|narrow] alt="..."`: `<id>` lowercase letters, digits, hyphens (2-31 chars, unique in the note, at most 8 figures per note); `alt` is required (3-200 characters, no quotes or braces) and becomes the figure's accessible name. Lines before the first `<svg` are the caption (one inline-markdown paragraph, so `[^N]` citations work; it and `alt` are text units that items may quote as evidence). The SVG's own text is not topic text: it does not count towards words, evidence or sidecar text. Nothing may follow `</svg>`.
+* **The SVG is parsed and re-serialised, never passed through.** Elements: `svg g defs marker path rect circle ellipse line polyline polygon text tspan title desc`. Attributes: geometry (`viewBox x y x1 y1 x2 y2 cx cy r rx ry width height d points transform`), paint (`fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule`), text (`font-size font-weight font-style text-anchor dominant-baseline`), `marker-start/mid/end`, marker geometry, `id`. `style="..."` is read into the same properties; `font-family`, `class`, `xmlns` and root `width`/`height` are dropped. Anything else is `E-FIG`: `<script>`, `<style>`, `<image>`, `<foreignObject>`, `<use>`, `<a>`, animation, gradients/filters, `href`/`xlink`, `on*`, `<!DOCTYPE>`/entities, nested `<svg>`, and `url()` other than `url(#marker-id)` of a marker in the same figure.
+* **Palette colours only** (`E-FIG-COLOUR`): `fill`/`stroke` may be `none`, `currentColor`, `var(--token)` (tokens: ink muted line bg card teal teal-l blue blue-l purple purple-l orange orange-l green green-l red red-l amber amber-l grey-l) or a hex that equals a light-theme token (rewritten to `var(--token)`, which is what makes the figure follow dark mode). Any other colour is rejected.
+* **Size and shape** (`E-FIG-SIZE`): at most 40 KB and 4000 elements per figure; `viewBox` required, 200 to 1200 wide (design for about 420 so text stays readable on a phone) and at most 3:1 tall. `W-FIG-SMALLTEXT` warns when text would render below 9 px on a 390 px wide phone; `W-FIG-CAPTION` warns when there is no caption.
+* **Portal:** the figure is a card (560 px wide; `wide` = full width) and, inside the portal's note frame, gets a "Full screen" button (and tap on the figure) that opens it in the full-screen viewer used for tables. Print/sidecar text carries the caption only.
+* Write figures by hand in chat (the validator is the gate) or convert an existing SVG/HTML file with `python scripts/figure_import.py <file>`.
 
 ### Safety rules (enforced by the renderer, so "validated" implies "safe to serve")
 
 * Attribute names allowed in `{: ... }`, section specs and row specs: `style`, `tw-style`, `title`, `colspan`, `toc`, `lang`. `style` values are plain `prop: value;` declarations (no `url()`, `expression`, braces or quotes). No event handlers (`E-ATTR`).
 * Link targets: `http://`, `https://`, `mailto:` or `#anchor` only (`E-URL`).
-* Raw HTML only as described above.
+* Raw HTML only as described above. Figures only as sanitised above (the figure safety rules also apply in migration mode).
 
 ## 4. `items.json`
 
@@ -132,6 +149,12 @@ The measured reality: only 14 of the 78 existing notes use a system and subtopic
 | `E-ATTR` | E | attribute not in the allow-list |
 | `E-RAW` | E | raw `::: html` block not allowed here |
 | `E-SIZE` | E | file larger than the limit |
+| `E-FIG` | E | `::: figure` block malformed, or its SVG uses a forbidden element/attribute/URL (script, style, image, href, on*, ...) |
+| `E-FIG-COLOUR` | E | figure colour is not a palette token (use var(--teal), var(--red-l), ... or a hex that equals a light-theme token) |
+| `E-FIG-ALT` | E | figure needs alt="..." (3-200 characters) describing what it shows |
+| `E-FIG-SIZE` | E | figure too large (40 KB, 4000 elements, 8 per note) or its viewBox is outside 200-1200 wide / 3:1 tall |
+| `W-FIG-SMALLTEXT` | W | figure text renders below 9 px on a 390 px wide phone: raise font-size or shorten labels |
+| `W-FIG-CAPTION` | W | figure has no caption line before the <svg> |
 | `W-NORMALISED` | W | BOM / CRLF / NUL normalised |
 | `E-TAXON` | E | system is not a known system, or subtopic is not a safe folder/file name |
 | `W-TAXON` | W | subtopic is not in acumen_core/subtopics.json: a new folder/deck will be created |

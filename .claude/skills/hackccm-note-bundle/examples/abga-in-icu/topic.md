@@ -60,6 +60,28 @@ Laboratory ranges differ slightly; use your lab's reference intervals.
 - **Anion gap**Calculate in metabolic acidosis; correct for albumin; then the delta ratio.
 :::
 
+::: figure abg-method alt="Four-step method for reading a blood gas: pH, primary process, compensation, anion gap"
+Figure 1. The four steps in order.
+<svg viewBox="0 0 420 290">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/></marker></defs>
+<rect x="20" y="12" width="380" height="52" rx="9" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="1.5"/>
+<text x="210" y="33" font-size="13" font-weight="700" fill="var(--blue)" text-anchor="middle">1  pH</text>
+<text x="210" y="51" font-size="11" fill="var(--ink)" text-anchor="middle">acidemia below 7.35, alkalemia above 7.45</text>
+<path d="M210,64 L210,82" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="20" y="82" width="380" height="52" rx="9" fill="var(--teal-l)" stroke="var(--teal)" stroke-width="1.5"/>
+<text x="210" y="103" font-size="13" font-weight="700" fill="var(--teal)" text-anchor="middle">2  Primary process</text>
+<text x="210" y="121" font-size="11" fill="var(--ink)" text-anchor="middle">PaCO₂ opposite to pH = respiratory; HCO₃⁻ same direction = metabolic</text>
+<path d="M210,134 L210,152" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="20" y="152" width="380" height="52" rx="9" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="1.5"/>
+<text x="210" y="173" font-size="13" font-weight="700" fill="var(--purple)" text-anchor="middle">3  Compensation</text>
+<text x="210" y="191" font-size="11" fill="var(--ink)" text-anchor="middle">expected value from the formula; outside tolerance = mixed</text>
+<path d="M210,204 L210,222" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<rect x="20" y="222" width="380" height="52" rx="9" fill="var(--orange-l)" stroke="var(--orange)" stroke-width="1.5"/>
+<text x="210" y="243" font-size="13" font-weight="700" fill="var(--orange)" text-anchor="middle">4  Anion gap</text>
+<text x="210" y="261" font-size="11" fill="var(--ink)" text-anchor="middle">correct for albumin, then the delta ratio</text>
+</svg>
+:::
+
 > [!info] **Step 5, oxygenation:** P/F = PaO₂ / FiO₂ (normal above about 400, below 300 is impaired; ARDS grading uses ≤300, ≤200 and ≤100 with PEEP ≥5 cmH₂O). If hypoxemia is unexplained, calculate the A–a gradient: PAO₂ = FiO₂ × (Patm − 47) − PaCO₂ / 0.8, expected A–a about age/4 + 4 mmHg on room air.
 
 ## Compensation formulas {#comp toc="Compensation"}

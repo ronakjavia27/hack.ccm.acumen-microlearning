@@ -1,4 +1,4 @@
-<!-- hcm-bundle: dka-management-icu | uid: e77sscf3 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: dka-management-icu | uid: e77sscf3 | rev: 1 | dialect: 1 -->
 ---
 title: "DKA in the ICU: management, complications, phosphate, HHS and step-down care"
 h1: "Diabetic Ketoacidosis in the ICU"
@@ -57,6 +57,61 @@ DKA is **severe insulin deficiency with counter-regulatory excess** (glucagon, c
 | Phosphate | Normal or high | Deficit up to 1.0 mmol/kg | Cellular exit plus urinary loss; falls with insulin |
 | Sodium | Often low | Water loss exceeds sodium loss | Glucose pulls water out of cells and dilutes sodium |
 | Creatinine | Raised | Partly prerenal, partly artefact | Acetoacetate interferes with the Jaffe assay |
+
+::: figure pathogenesis alt="Pathogenesis of diabetic ketoacidosis"
+Figure 1. Pathogenesis.
+<svg viewBox="0 0 420 464" role="img" aria-label="Pathogenesis of diabetic ketoacidosis" preserveAspectRatio="xMidYMid meet">
+<defs>
+<marker id="pathogenesis-a0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/>
+</marker>
+</defs>
+<rect width="420" height="464" fill="var(--card)"/>
+<rect x="60" y="10" width="300" height="58" rx="9" fill="var(--red-l)" stroke="var(--red)" stroke-width="1.5"/>
+<text x="210.0" y="35.0" font-size="13" fill="var(--red)" text-anchor="middle" font-weight="700">Insulin deficiency</text>
+<text x="210.0" y="51.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">+ glucagon, catecholamines, cortisol</text>
+<path d="M130,68 L105,96" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#pathogenesis-a0)"/>
+<path d="M290,68 L315,96" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#pathogenesis-a0)"/>
+<rect x="14" y="98" width="188" height="58" rx="9" fill="var(--orange-l)" stroke="var(--orange)" stroke-width="1.5"/>
+<text x="108.0" y="115.0" font-size="13" fill="var(--orange)" text-anchor="middle" font-weight="700">Liver and muscle</text>
+<text x="108.0" y="131.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">more glucose made,</text>
+<text x="108.0" y="147.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">less glucose used</text>
+<rect x="218" y="98" width="188" height="58" rx="9" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="1.5"/>
+<text x="312.0" y="115.0" font-size="13" fill="var(--purple)" text-anchor="middle" font-weight="700">Adipose tissue</text>
+<text x="312.0" y="131.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">lipolysis, free</text>
+<text x="312.0" y="147.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">fatty acids released</text>
+<path d="M108,156 L108,180" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#pathogenesis-a0)"/>
+<path d="M312,156 L312,180" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#pathogenesis-a0)"/>
+<rect x="14" y="182" width="188" height="54" rx="9" fill="var(--orange-l)" stroke="var(--orange)" stroke-width="1.5"/>
+<text x="108.0" y="205.0" font-size="13" fill="var(--orange)" text-anchor="middle" font-weight="700">Hyperglycaemia</text>
+<text x="108.0" y="221.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">hyperosmolality</text>
+<rect x="218" y="182" width="188" height="54" rx="9" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="1.5"/>
+<text x="312.0" y="205.0" font-size="13" fill="var(--purple)" text-anchor="middle" font-weight="700">Liver ketogenesis</text>
+<text x="312.0" y="221.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">CPT-I brake released</text>
+<path d="M108,236 L108,262" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#pathogenesis-a0)"/>
+<path d="M312,236 L312,262" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#pathogenesis-a0)"/>
+<rect x="14" y="264" width="188" height="58" rx="9" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="1.5"/>
+<text x="108.0" y="281.0" font-size="13" fill="var(--blue)" text-anchor="middle" font-weight="700">Osmotic diuresis</text>
+<text x="108.0" y="297.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">loses water, Na, K,</text>
+<text x="108.0" y="313.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">Mg, phosphate</text>
+<rect x="218" y="264" width="188" height="58" rx="9" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="1.5"/>
+<text x="312.0" y="281.0" font-size="13" fill="var(--purple)" text-anchor="middle" font-weight="700">Ketoacids</text>
+<text x="312.0" y="297.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">β-hydroxybutyrate</text>
+<text x="312.0" y="313.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">and acetoacetate</text>
+<path d="M108,322 L108,348" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#pathogenesis-a0)"/>
+<path d="M312,322 L312,348" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#pathogenesis-a0)"/>
+<rect x="14" y="350" width="188" height="58" rx="9" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="1.5"/>
+<text x="108.0" y="367.0" font-size="13" fill="var(--blue)" text-anchor="middle" font-weight="700">Hypovolaemia</text>
+<text x="108.0" y="383.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">GFR falls, glucose</text>
+<text x="108.0" y="399.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">is trapped</text>
+<rect x="218" y="350" width="188" height="58" rx="9" fill="var(--red-l)" stroke="var(--red)" stroke-width="1.5"/>
+<text x="312.0" y="367.0" font-size="13" fill="var(--red)" text-anchor="middle" font-weight="700">High anion gap acidosis</text>
+<text x="312.0" y="383.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">Kussmaul breathing,</text>
+<text x="312.0" y="399.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">vomiting</text>
+<path d="M108,408 L108,430 L210,430 L210,80" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#pathogenesis-a0)"/>
+<text x="210" y="452" font-size="12" fill="var(--orange)" text-anchor="middle" font-weight="700">Vicious circle: volume loss raises stress hormones</text>
+</svg>
+:::
 
 ## Aetiology and precipitants {#etiology toc="Triggers"}
 
@@ -175,6 +230,68 @@ Effective osmolality = 2 × measured Na⁺ + glucose mg/dL / 18
 - Nasogastric tube for gastric dilatation or a drowsy, vomiting patient with an airway plan.
 - Resume feeding as soon as nausea settles; it does not need to wait for the infusion to stop.
 
+::: figure management-flowchart alt="DKA management flowchart"
+Figure 2. Management flowchart.
+<svg viewBox="0 0 420 606" role="img" aria-label="DKA management flowchart" preserveAspectRatio="xMidYMid meet">
+<defs>
+<marker id="management-flowchart-a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/>
+</marker>
+</defs>
+<rect width="420" height="606" fill="var(--card)"/>
+<rect x="85" y="8" width="250" height="52" rx="9" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="1.5"/>
+<text x="210.0" y="30.0" font-size="13" fill="var(--blue)" text-anchor="middle" font-weight="700">Confirm DKA</text>
+<text x="210.0" y="46.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">glucose/diabetes + ketones + acidosis</text>
+<path d="M210,60 L210,76" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<rect x="85" y="78" width="250" height="52" rx="9" fill="var(--blue-l)" stroke="var(--blue)" stroke-width="1.5"/>
+<text x="210.0" y="100.0" font-size="13" fill="var(--blue)" text-anchor="middle" font-weight="700">Isotonic crystalloid</text>
+<text x="210.0" y="116.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">500–1000 mL/h for 2–4 h</text>
+<path d="M210,130 L210,146" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<rect x="130" y="148" width="160" height="32" rx="9" fill="var(--teal-l)" stroke="var(--teal)" stroke-width="1.5"/>
+<text x="210.0" y="168.0" font-size="13" fill="var(--teal)" text-anchor="middle" font-weight="700">Check K⁺</text>
+<path d="M165,180 L72,206" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<path d="M210,180 L210,206" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<path d="M255,180 L348,206" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<rect x="8" y="208" width="128" height="66" rx="9" fill="var(--red-l)" stroke="var(--red)" stroke-width="1.5"/>
+<text x="72.0" y="229.0" font-size="13" fill="var(--red)" text-anchor="middle" font-weight="700">K⁺ &lt;3.5</text>
+<text x="72.0" y="245.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">Hold insulin</text>
+<text x="72.0" y="261.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">K⁺ 10–20 mmol/h</text>
+<rect x="146" y="208" width="128" height="66" rx="9" fill="var(--teal-l)" stroke="var(--teal)" stroke-width="1.5"/>
+<text x="210.0" y="229.0" font-size="13" fill="var(--teal)" text-anchor="middle" font-weight="700">K⁺ 3.5–5.0</text>
+<text x="210.0" y="245.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">Insulin +</text>
+<text x="210.0" y="261.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">20–30 mmol/L</text>
+<rect x="284" y="208" width="128" height="66" rx="9" fill="var(--orange-l)" stroke="var(--orange)" stroke-width="1.5"/>
+<text x="348.0" y="229.0" font-size="13" fill="var(--orange)" text-anchor="middle" font-weight="700">K⁺ &gt;5.0</text>
+<text x="348.0" y="245.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">Insulin, no K⁺</text>
+<text x="348.0" y="261.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">recheck 2 h</text>
+<path d="M72,274 L72,292 L130,296" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#management-flowchart-a1)"/>
+<text x="8" y="306" font-size="11" fill="var(--red)" text-anchor="start" font-weight="700">once &gt;3.5</text>
+<path d="M210,274 L210,296" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<path d="M348,274 L348,286 L290,296" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<rect x="85" y="298" width="250" height="50" rx="9" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="1.5"/>
+<text x="210.0" y="319.0" font-size="13" fill="var(--purple)" text-anchor="middle" font-weight="700">Fixed-rate insulin</text>
+<text x="210.0" y="335.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">0.1 U/kg/h; keep basal analogue</text>
+<path d="M210,348 L210,366" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<rect x="85" y="368" width="250" height="66" rx="9" fill="var(--orange-l)" stroke="var(--orange)" stroke-width="1.5"/>
+<text x="210.0" y="389.0" font-size="13" fill="var(--orange)" text-anchor="middle" font-weight="700">Glucose &lt;250 mg/dL</text>
+<text x="210.0" y="405.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">add dextrose 5–10%</text>
+<text x="210.0" y="421.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">insulin 0.05 U/kg/h</text>
+<path d="M210,434 L210,454" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<rect x="85" y="456" width="250" height="66" rx="9" fill="var(--teal-l)" stroke="var(--teal)" stroke-width="1.5"/>
+<text x="210.0" y="477.0" font-size="13" fill="var(--teal)" text-anchor="middle" font-weight="700">Resolved?</text>
+<text x="210.0" y="493.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">ketones &lt;0.6 and</text>
+<text x="210.0" y="509.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">pH ≥7.3 or HCO₃⁻ ≥18</text>
+<path d="M85,489 L40,489 L40,401 L83,401" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#management-flowchart-a1)"/>
+<text x="42" y="505" font-size="11" fill="var(--red)" text-anchor="middle" font-weight="700">No: check line,</text>
+<text x="42" y="519" font-size="11" fill="var(--red)" text-anchor="middle" font-weight="700">dose, trigger</text>
+<path d="M210,522 L210,544" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#management-flowchart-a1)"/>
+<text x="222" y="537" font-size="12" fill="var(--green)" text-anchor="start" font-weight="700">Yes</text>
+<rect x="85" y="546" width="250" height="50" rx="9" fill="var(--green-l)" stroke="var(--green)" stroke-width="1.5"/>
+<text x="210.0" y="567.0" font-size="13" fill="var(--green)" text-anchor="middle" font-weight="700">SC insulin, overlap 1–2 h</text>
+<text x="210.0" y="583.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">then stop the infusion</text>
+</svg>
+:::
+
 ## Complications {#complications}
 
 | Complication | Why it happens | Recognise | Prevent and treat |
@@ -292,6 +409,53 @@ Figures from 842 DKA admissions to 12 Queensland ICUs. Worse base excess predict
 
 Watch malnourished and alcohol-dependent patients: DKA treatment plus feeding can produce refeeding syndrome with a much deeper phosphate fall.
 
+::: figure phosphate-hero-or-villain alt="Phosphate in diabetic ketoacidosis"
+Figure 4. Phosphate: hero or villain.
+<svg viewBox="0 0 420 410" role="img" aria-label="Phosphate in diabetic ketoacidosis" preserveAspectRatio="xMidYMid meet">
+<defs>
+<marker id="phosphate-hero-or-villain-a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/>
+</marker>
+</defs>
+<rect width="420" height="410" fill="var(--card)"/>
+<rect x="14" y="10" width="188" height="70" rx="9" fill="var(--orange-l)" stroke="var(--orange)" stroke-width="1.5"/>
+<text x="108.0" y="25.0" font-size="13" fill="var(--orange)" text-anchor="middle" font-weight="700">Before treatment</text>
+<text x="108.0" y="41.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">phosphate leaves cells</text>
+<text x="108.0" y="57.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">and is lost in urine</text>
+<text x="108.0" y="73.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">serum looks normal</text>
+<rect x="218" y="10" width="188" height="70" rx="9" fill="var(--purple-l)" stroke="var(--purple)" stroke-width="1.5"/>
+<text x="312.0" y="25.0" font-size="13" fill="var(--purple)" text-anchor="middle" font-weight="700">Insulin + glucose</text>
+<text x="312.0" y="41.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">phosphate moves back</text>
+<text x="312.0" y="57.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">into cells to make ATP</text>
+<text x="312.0" y="73.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">serum falls</text>
+<path d="M202,45 L216,45" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#phosphate-hero-or-villain-a3)"/>
+<path d="M312,80 L312,100 L210,100 L210,118" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#phosphate-hero-or-villain-a3)"/>
+<rect x="110" y="120" width="200" height="48" rx="9" fill="var(--red-l)" stroke="var(--red)" stroke-width="1.5"/>
+<text x="210.0" y="140.0" font-size="13" fill="var(--red)" text-anchor="middle" font-weight="700">Body store depleted</text>
+<text x="210.0" y="156.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">up to 1.0 mmol/kg</text>
+<path d="M165,168 L108,192" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#phosphate-hero-or-villain-a3)"/>
+<path d="M255,168 L312,192" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#phosphate-hero-or-villain-a3)"/>
+<rect x="14" y="194" width="188" height="142" rx="9" fill="var(--red-l)" stroke="var(--red)" stroke-width="1.5"/>
+<text x="108.0" y="221.0" font-size="13" fill="var(--red)" text-anchor="middle" font-weight="700">Villain: replace</text>
+<text x="108.0" y="237.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">below 1.0 mmol/L with</text>
+<text x="108.0" y="253.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">weak diaphragm or limbs</text>
+<text x="108.0" y="269.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">failed weaning</text>
+<text x="108.0" y="285.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">cardiac dysfunction</text>
+<text x="108.0" y="301.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">rhabdomyolysis</text>
+<text x="108.0" y="317.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">haemolysis</text>
+<rect x="218" y="194" width="188" height="142" rx="9" fill="var(--green-l)" stroke="var(--green)" stroke-width="1.5"/>
+<text x="312.0" y="229.0" font-size="13" fill="var(--green)" text-anchor="middle" font-weight="700">Bystander: watch</text>
+<text x="312.0" y="245.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">mild, no symptoms</text>
+<text x="312.0" y="261.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">recheck every 4 h</text>
+<text x="312.0" y="277.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">feed early</text>
+<text x="312.0" y="293.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">routine IV phosphate</text>
+<text x="312.0" y="309.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">can lower Ca and Mg</text>
+<rect x="60" y="348" width="300" height="52" rx="9" fill="var(--teal-l)" stroke="var(--teal)" stroke-width="1.5"/>
+<text x="210.0" y="370.0" font-size="13" fill="var(--teal)" text-anchor="middle" font-weight="700">Verdict</text>
+<text x="210.0" y="386.0" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="400">measure in all, treat selectively</text>
+</svg>
+:::
+
 ## DKA compared with HHS {#hhs toc="DKA vs HHS"}
 
 | Feature | DKA | HHS |
@@ -347,6 +511,49 @@ Venous blood is adequate for pH and bicarbonate; arterial sampling is for oxygen
 ### Resolution is not the anion gap
 
 Define resolution by ketones below 0.6 mmol/L with venous pH at least 7.3 or bicarbonate at least 18 mmol/L. The anion gap and urine ketones are not the criteria in the 2024 consensus.[^1] DKA still unresolved at 24 hours needs senior review of insulin delivery and the precipitant.
+
+::: figure what-moves-when alt="Schematic trends of glucose, ketones, potassium and phosphate"
+Figure 3. What moves when.
+<svg viewBox="0 0 420 504" role="img" aria-label="Schematic trends of glucose, ketones, potassium and phosphate" preserveAspectRatio="xMidYMid meet">
+<defs>
+<marker id="what-moves-when-a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/>
+</marker>
+</defs>
+<rect width="420" height="504" fill="var(--card)"/>
+<text x="210" y="18" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">Typical direction of change on treatment</text>
+<text x="210" y="34" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="400">Schematic, not patient data</text>
+<text x="12" y="60" font-size="13" fill="var(--orange)" text-anchor="start" font-weight="700">Glucose</text>
+<text x="408" y="60" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400">falls first</text>
+<rect x="12" y="68" width="396" height="78" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+<path d="M12,112 H408" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="404" y="108" font-size="10" fill="var(--muted)" text-anchor="end" font-weight="400">250 mg/dL: add dextrose</text>
+<polyline points="12,74 28,86 62,110 111,118 210,120 408,116" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linejoin="round"/>
+<text x="12" y="170" font-size="13" fill="var(--purple)" text-anchor="start" font-weight="700">Ketones</text>
+<text x="408" y="170" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400">clear later</text>
+<rect x="12" y="178" width="396" height="78" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+<path d="M12,244 H408" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="404" y="240" font-size="10" fill="var(--muted)" text-anchor="end" font-weight="400">0.6 mmol/L</text>
+<polyline points="12,186 37,196 78,216 128,236 177,247 408,250" fill="none" stroke="var(--purple)" stroke-width="3" stroke-linejoin="round"/>
+<text x="12" y="280" font-size="13" fill="var(--teal)" text-anchor="start" font-weight="700">Potassium</text>
+<text x="408" y="280" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400">early dip: replace</text>
+<rect x="12" y="288" width="396" height="78" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+<path d="M12,340 H408" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="404" y="336" font-size="10" fill="var(--muted)" text-anchor="end" font-weight="400">3.5 mmol/L</text>
+<polyline points="12,308 37,330 78,346 128,340 210,330 408,324" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>
+<text x="12" y="390" font-size="13" fill="var(--red)" text-anchor="start" font-weight="700">Phosphate</text>
+<text x="408" y="390" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400">nadir about day 2</text>
+<rect x="12" y="398" width="396" height="78" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+<path d="M12,450 H408" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="18" y="462" font-size="10" fill="var(--muted)" text-anchor="start" font-weight="400">1.0 mmol/L</text>
+<polyline points="12,416 62,434 128,452 260,464 309,456 408,440" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>
+<text x="12.0" y="494" font-size="11" fill="var(--muted)" text-anchor="start" font-weight="400">0 h</text>
+<text x="111.0" y="494" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="400">12 h</text>
+<text x="210.0" y="494" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="400">24 h</text>
+<text x="309.0" y="494" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="400">36 h</text>
+<text x="408.0" y="494" font-size="11" fill="var(--muted)" text-anchor="end" font-weight="400">48 h</text>
+</svg>
+:::
 
 ## After the acute phase {#posticu toc="Post-ICU care"}
 

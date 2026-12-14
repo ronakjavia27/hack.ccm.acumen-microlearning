@@ -21,6 +21,7 @@ import os
 import re
 
 from . import parse, render, spec
+from . import svg as _svg
 from .parse import Issue, RenderError
 
 _NOTA = re.compile(r"\b(all|none)\s+of\s+the\s+(above|these)\b|\bboth\s+[a-e]\s+and\s+[a-e]\b|\ball\s+the\s+above\b|\b[a-e]\s+and\s+[a-e]\s+(only|above)\b", re.I)
@@ -168,6 +169,8 @@ def validate_bundle(topic_text, items_text, mode="chat", store=None, config=None
         iss.append(Issue(ex.code, ex.msg, "topic.md", ex.line))
     if allow_raw and page is not None:
         _check_raw(topic, iss)
+    if page is not None:
+        _check_figures(topic, iss, rep)
 
     # ---- topic quality
     from . import plain as _plain
@@ -211,6 +214,35 @@ def validate_bundle(topic_text, items_text, mode="chat", store=None, config=None
 
 def _has_flash_directive(topic):
     return any(ln.startswith("::: flashcards") for s in topic.sections for ln in s.lines)
+
+
+def _check_figures(topic, iss, rep):
+    """Figure warnings (the render already rejected malformed figures): no caption, text too small on a phone."""
+    n = 0
+    for s in topic.sections:
+        k = 0
+        while k < len(s.lines):
+            ln = s.lines[k]
+            if ln.startswith("::: figure"):
+                end = next((j for j in range(k + 1, len(s.lines)) if s.lines[j].strip() == ":::"), len(s.lines))
+                lno = s.line + 1 + k
+                m = re.match(r"^::: figure\s*(.*?)\s*$", ln)
+                try:
+                    fid, _wide, alt, caption, body = render.figure_parts(m.group(1), s.lines[k + 1:end], lno)
+                    info = _svg.sanitize(body, fid, alt)
+                except (RenderError, _svg.FigError):
+                    k = end + 1
+                    continue
+                n += 1
+                if not caption:
+                    iss.append(Issue("W-FIG-CAPTION", "figure %s has no caption line before its <svg>" % fid, "topic.md", lno))
+                if info["min_font"] is not None and info["min_font"] < _svg.SMALL_TEXT_PX:
+                    iss.append(Issue("W-FIG-SMALLTEXT", "figure %s: its smallest text renders at about %.1f px on a 390 px wide phone (minimum %g): raise font-size or draw on a narrower viewBox" % (fid, info["min_font"], _svg.SMALL_TEXT_PX), "topic.md", lno))
+                k = end + 1
+                continue
+            k += 1
+    if n:
+        rep.stats["figures"] = n
 
 
 def _check_raw(topic, iss):

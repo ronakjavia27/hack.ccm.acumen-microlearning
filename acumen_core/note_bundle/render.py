@@ -14,6 +14,7 @@ import os
 import re
 
 from . import spec
+from . import svg as _svg
 from .parse import RenderError, Issue, parse_attrs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -310,6 +311,7 @@ class Ctx:
     def __init__(self, cards=None, allow_raw=False):
         self.cards = cards or []
         self.allow_raw = allow_raw
+        self.figs = []                                   # figure ids seen so far (unique, capped)
 
 
 def render_blocks(lines, base, ctx):
@@ -419,6 +421,26 @@ def _list_items(inner, name, base):
     return rows
 
 
+_FIG_HEAD = re.compile(r'^([a-z][a-z0-9-]{1,30})((?: (?:wide|narrow))?) alt="([^"{}]*)"$')
+
+
+def figure_parts(args, inner, lno):
+    """`::: figure <id> [wide|narrow] alt="..."` + body -> (id, wide, alt, caption_text, svg_text). Raises RenderError."""
+    if 'alt="' not in args:
+        raise RenderError("E-FIG-ALT", 'write `::: figure <id> [wide] alt="what the figure shows"` (alt is required)', lno)
+    m = _FIG_HEAD.match(args.strip())
+    if not m:
+        raise RenderError("E-FIG", 'figure head must read `::: figure <id> [wide|narrow] alt="..."`: id lowercase letters, digits, hyphens (2-31 chars); alt without quotes or braces', lno)
+    fid, flag, alt = m.group(1), m.group(2).strip(), " ".join(m.group(3).split())
+    if not 3 <= len(alt) <= 200:
+        raise RenderError("E-FIG-ALT", "alt must be 3-200 characters", lno)
+    k = next((j for j, x in enumerate(inner) if x.lstrip().startswith("<svg")), None)
+    if k is None:
+        raise RenderError("E-FIG", "a figure needs an <svg ...> ... </svg> body after its caption", lno)
+    caption = " ".join(x.strip() for x in inner[:k] if x.strip())
+    return fid, flag == "wide", alt, caption, "\n".join(inner[k:])
+
+
 def render_container(name, args, spec_, inner, lno, ctx):
     base = lno + 1
     if name == "html":
@@ -427,6 +449,21 @@ def render_container(name, args, spec_, inner, lno, ctx):
         return "\n".join(inner)
     if name not in spec.DIRECTIVES or name == "tab":
         raise RenderError("E-DIRECTIVE", "unknown or misplaced directive `::: %s` (known: %s)" % (name, ", ".join(spec.DIRECTIVES)), lno)
+    if name == "figure":
+        if spec_:
+            raise RenderError("E-FIG", "a figure takes no {attributes}", lno)
+        fid, wide, alt, caption, svg_text = figure_parts(args, inner, lno)
+        if fid in ctx.figs:
+            raise RenderError("E-FIG", "duplicate figure id %r" % fid, lno)
+        ctx.figs.append(fid)
+        if len(ctx.figs) > _svg.MAX_FIGS:
+            raise RenderError("E-FIG-SIZE", "more than %d figures in one note" % _svg.MAX_FIGS, lno)
+        try:
+            clean = _svg.sanitize(svg_text, fid, alt)["svg"]
+        except _svg.FigError as ex:
+            raise RenderError(ex.code, "figure %s: %s" % (fid, ex.msg), lno)
+        cap = "<figcaption>%s</figcaption>" % inline_html(caption, lno) if caption else ""
+        return '<figure class="fig%s" id="fig-%s"><div class="figsvg">%s</div>%s</figure>' % (" wide" if wide else "", fid, clean, cap)
     if name in ("grid", "card"):
         cls = [name] + [c for c in args.split() if c]
         for c in cls:

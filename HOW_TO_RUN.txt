@@ -349,7 +349,7 @@ CALCULATORS (portal overlay, static)
   node --check portal_static/calculators.js portal_static/redefined.js
 
 NOTE-BUNDLE LIBRARY (Phase 5: the portal reads bundles only when NOTE_BUNDLES=1; ingester not wired yet; dev checks)
-  python scripts/test_note_bundle.py                       # 92 tests, stdlib only (also runs in an empty venv)
+  python scripts/test_note_bundle.py                       # 102 tests, stdlib only (also runs in an empty venv)
   python scripts/migrate/roundtrip_corpus.py --keep        # html -> topic.md -> html for all topics (needs bs4)
   node scripts/migrate/pixel_corpus.js migration_work/roundtrip   # 402 screenshot pairs must be byte-identical
   KV_LOCAL=1 python scripts/migrate/parity_check.py        # new item rules vs the existing validators
@@ -380,8 +380,10 @@ NOTE-BUNDLE LIBRARY (Phase 5: the portal reads bundles only when NOTE_BUNDLES=1;
 NOTE-BUNDLE CHAT SKILL (Phase 2)
   python scripts/build_skill_validator.py --check          # exit 1 if the skill's validator / dialect.md are stale
   python scripts/build_skill_validator.py --zip            # rebuild + dist/hackccm-note-bundle.zip (upload to claude.ai: Settings > Skills)
+  python scripts/build_skill_validator.py --plugin-zip     # dist/hackccm-notes-bundle-plugin.zip: update the installed plugin in Claude chat
+  python scripts/figure_import.py dka-figures.html --out blocks.md   # SVG/HTML diagrams -> ::: figure blocks for a topic.md
   python .claude/skills/hackccm-note-bundle/validate_bundle.py topic.md items.json    # the check the skill runs in chat
-  After changing acumen_core/note_bundle/{spec,parse,render,plain,validate}.py or docs/NOTE_BUNDLE_SPEC.md, rebuild and re-upload.
+  After changing acumen_core/note_bundle/{spec,svg,parse,render,plain,validate}.py or docs/NOTE_BUNDLE_SPEC.md, rebuild and re-upload.
 
 ================================================================
 Each script has a CONFIGURATION section at the top (after imports)

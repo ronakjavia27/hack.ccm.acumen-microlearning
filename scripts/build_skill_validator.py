@@ -4,8 +4,11 @@
     python scripts/build_skill_validator.py            # (re)write .claude/skills/hackccm-note-bundle/validate_bundle.py
     python scripts/build_skill_validator.py --check    # exit 1 if the committed file is stale (CI / pre-commit)
     python scripts/build_skill_validator.py --zip      # also write dist/hackccm-note-bundle.zip for claude.ai upload
+    python scripts/build_skill_validator.py --plugin-zip   # also write dist/hackccm-notes-bundle-plugin.zip: the plugin layout
+                                                       # (.claude-plugin/plugin.json + skills/hackccm-notes-bundle/) that updates
+                                                       # the installed "hackccm-notes-bundle" plugin in Claude chat
 
-The generated file embeds spec.py, parse.py, render.py, plain.py and validate.py UNCHANGED (zlib+base64, with
+The generated file embeds spec.py, svg.py, parse.py, render.py, plain.py and validate.py UNCHANGED (zlib+base64, with
 sha256 per module) plus the subtopic vocabulary, and loads them as a private package at run time. So the
 skill's validator and the ingester's validator are the same code, not a re-implementation, and
 scripts/test_note_bundle.py fails if the committed copy is not exactly what this script produces.
@@ -24,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(ROOT, "acumen_core", "note_bundle")
 SKILL = os.path.join(ROOT, ".claude", "skills", "hackccm-note-bundle")
 OUT = os.path.join(SKILL, "validate_bundle.py")
-ORDER = ("spec", "parse", "render", "plain", "validate")      # dependency order
+ORDER = ("spec", "svg", "parse", "render", "plain", "validate")      # dependency order
 
 TEMPLATE = '''#!/usr/bin/env python3
 """GENERATED FILE - do not edit. Built by scripts/build_skill_validator.py from the hack.CCM repo.
@@ -168,6 +171,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--zip", action="store_true")
+    ap.add_argument("--plugin-zip", action="store_true")
     a = ap.parse_args()
     text = build()
     dtext = build_dialect()
@@ -202,7 +206,41 @@ def main():
                     zi.external_attr = 0o644 << 16
                     z.writestr(zi, open(p, "rb").read())
         print("wrote", os.path.relpath(zp, ROOT))
+    if a.plugin_zip:
+        print("wrote", os.path.relpath(write_plugin_zip(), ROOT))
     return 0
+
+
+PLUGIN_NAME = "hackccm-notes-bundle"
+PLUGIN_VERSION = "1.1.0"
+
+
+def write_plugin_zip():
+    """dist/hackccm-notes-bundle-plugin.zip, same layout as the installed plugin (zip root = plugin root); the skill is
+    the repo skill with its name/heading set to the plugin's skill name. Deterministic (fixed timestamps)."""
+    dist = os.path.join(ROOT, "dist")
+    os.makedirs(dist, exist_ok=True)
+    zp = os.path.join(dist, "hackccm-notes-bundle-plugin.zip")
+    skill_md = open(os.path.join(SKILL, "SKILL.md"), encoding="utf-8", newline="").read()
+    fm = skill_md.split("---", 2)[1]
+    desc = re.search(r"(?m)^description: (.*)$", fm).group(1).strip()
+    skill_md = skill_md.replace("name: hackccm-note-bundle", "name: " + PLUGIN_NAME, 1).replace("# hackccm-note-bundle", "# " + PLUGIN_NAME, 1)
+    manifest = json.dumps({"name": PLUGIN_NAME, "version": PLUGIN_VERSION, "description": desc}, ensure_ascii=False, indent=2) + "\n"
+    files = [(".claude-plugin/plugin.json", manifest.encode("utf-8"))]
+    for dp, dn, fn in os.walk(SKILL):
+        dn[:] = sorted(d for d in dn if d != "__pycache__")
+        for n in sorted(fn):
+            p = os.path.join(dp, n)
+            rel = os.path.relpath(p, SKILL).replace(os.sep, "/")
+            data = skill_md.encode("utf-8") if rel == "SKILL.md" else open(p, "rb").read()
+            files.append(("skills/%s/%s" % (PLUGIN_NAME, rel), data))
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in sorted(files):
+            zi = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            z.writestr(zi, data)
+    return zp
 
 
 if __name__ == "__main__":

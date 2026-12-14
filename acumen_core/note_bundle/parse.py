@@ -289,6 +289,7 @@ def text_units(lines):
     units = []
     para = []
     stack = []                      # open directive names
+    in_svg = False                  # inside the opaque SVG body of a `::: figure`
 
     def flush():
         if para:
@@ -304,11 +305,19 @@ def text_units(lines):
         if m:
             flush()
             stack.append(m.group(1))
+            if m.group(1) == "figure":
+                am = re.search(r'\balt="([^"]*)"', s)
+                if am:
+                    units.append(inline_plain(am.group(1)))
             continue
         if s.strip() == ":::":
             flush()
+            in_svg = False
             if stack:
                 stack.pop()
+            continue
+        if stack and stack[-1] == "figure" and (in_svg or s.lstrip().startswith("<svg")):
+            in_svg = True
             continue
         if "flashcards" in stack or _IAL.match(s) or "html" in stack:
             continue
