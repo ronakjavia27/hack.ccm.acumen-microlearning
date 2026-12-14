@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-14 — Full-screen viewer: close button overlays the content
+- **Type:** fix (portal CSS/JS)
+- **Features:** P-25 (table and figure viewer)
+- **Summary:** The close button of the full-screen table/figure viewer sat in its own 52 px strip, so the content lost that width. It is now a 40 px translucent, blurred button positioned over the top-right corner (`.tblx` absolute), and the viewer frame's right padding matches the left (10 px), so tables and figures use the whole screen width.
+- **Files:** `portal_static/redefined.css` (`.tblx`), `portal_static/redefined.js` (`tvHead` body padding), `design-system/hack-ccm/MASTER.md`, `AGENTS.md`
+- **Dependencies checked:** both viewers share `tvShow` and `.tblv`, so tables and figures change together; portrait phone rotation (`.tblv.rot`) and close by Esc/Back are untouched.
+- **Verification:** Playwright on the DKA note, table and figure, at 454 px portrait (light and dark), 996 x 454 landscape and 1440: frame width equals the overlay width and starts at 0, close button is `position:absolute` 40 px, closes cleanly, no page errors; screenshots checked. Not tested: real phones, content that has a control in the top-right corner.
+- **Docs updated:** this file, `design-system/hack-ccm/MASTER.md`, `AGENTS.md`
+- **Follow-ups:** none
+
 ## 2026-12-14 — Figures in notes: `::: figure` (sanitised static SVG), full-screen viewer, plugin zip
 - **Type:** feature (note-bundle dialect + portal UI + skill)
 - **Features:** P-30 (new), P-24 (bridge), X-17 (new), note page template v2; skill `hackccm-note-bundle`
