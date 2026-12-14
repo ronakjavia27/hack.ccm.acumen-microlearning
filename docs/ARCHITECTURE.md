@@ -136,7 +136,8 @@ Hard rules that exist because of how this is wired:
 | **SM-2-lite spaced repetition** | `portal_static/redefined.js` `sm2()`, `previewIv()` | card state `{e,i,d,r,l}` + rating 1–4 → new state/due date | **Only here.** Server just stores `{e,i,d,r,l}`. |
 | **Deck stats** (due/new/learned/mastered `i>=21`) | `redefined.js` `deckStats()` | progress + decks | Admin summary in `redefined_ui.redefined_admin_user` recomputes *due* separately |
 | **MCQ scoring / accuracy** | `redefined.js` `record()`, `mcqResults()`, `mcqTotals()` | answers → `{n,c,a,t}` per question | Admin summary re-sums `n`,`c`,`a` server-side |
-| **Activity streak** | `redefined.js` `streak()` (local-date) | `activity{YYYY-MM-DD:n}` | `redefined_admin_user` streak loop (**UTC date**) — different day boundary |
+| **Activity streak** | `redefined.js` `streak()` (local-date) | `activity{YYYY-MM-DD:n}` (shown in the profile menu) | `redefined_admin_user` streak loop (**UTC date**) — different day boundary |
+| **Clinical calculators** | `portal_static/calculators.js` `CALCS`/`run()` (client only) | typed values, alternate units converted to base units, bounds checked, then each calculator's `compute()` → value, band, notes | **Only here**; no server copy. Each formula is cited and `reviewed:false` until the owner signs it off |
 | **Daily digest selection** | `redefined.js` `digestState()`, `pickDay`, `seededShuffle`, `hashStr` | date hash → paper/trial/guideline + 5 cards + 5 MCQs | Server `pearl_of_day` uses `utcnow().toordinal() % n` — separate scheme |
 | **Reading progress** (`p`, `r` at ≥92 %) | `redefined.js` `saveReading()` | scroll position | — |
 | **Feature gating** | `portal.auth._user_has_feature`; `redefined_ui._has_feature`; `dashboard.modules.accounts` | user.features + KV defaults | **Three copies**, defaults differ for `theory` (see R4) |

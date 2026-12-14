@@ -96,6 +96,13 @@ requirements-pipeline.txt
 portal_static/redefined.css, portal_static/redefined.js
   - Purpose: Portal SPA stylesheet and script (served by redefined_ui at /assets/, content-hashed, long-cached).
 
+portal_static/calculators.js
+  - Purpose: Static clinical calculators registry + engine (window.HC_CALCS; also require()d by the Node tests). Served at /assets/calculators.js, content-hashed.
+
+scripts/test_calculators.js
+  - Purpose: Node tests for calculators.js (worked examples, band edges, unit round trips, registry lint).
+  - Usage: node scripts/test_calculators.js [-k substring]
+
 .vercelignore
   - Purpose: Excludes backups, logs, console and pipeline data from the Vercel bundle.
 

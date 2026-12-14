@@ -857,6 +857,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
 </defs></svg>
 
 <div class="readbar" id="readbar"></div>
@@ -868,7 +869,8 @@ PAGE_HTML = r"""<!DOCTYPE html>
     </a>
     <nav id="nav" aria-busy="true"><i class="skel" style="display:block;height:34px;margin:6px 4px;width:78%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:64%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:70%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:58%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:72%"></i><i class="skel" style="display:block;height:34px;margin:6px 4px;width:66%"></i></nav>
     <div class="rail-foot">
-      <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About</button>
+      <button class="nav-btn" data-act="calc"><svg class="i"><use href="#i-calc"/></svg>Calculators</button>
+    <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About</button>
       <button class="nav-btn" data-act="feedback"><svg class="i"><use href="#i-msg"/></svg>Send feedback</button>
       <button class="nav-btn" data-act="logout" id="logoutBtn"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
     </div>
@@ -878,7 +880,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
       <button class="icon-btn menu-btn" data-act="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
       <button class="search-trigger" data-act="palette" aria-label="Search everything"><svg class="i"><use href="#i-search"/></svg><span>Search</span><span class="kbd">Ctrl K</span></button>
       <div class="top-actions">
-        <div class="streak" id="streak" title="Study streak"><svg class="i"><use href="#i-flame"/></svg><b id="streakN">0</b><span>day streak</span></div>
+        <button class="icon-btn" id="calcBtn" data-act="calc" aria-label="Calculators" aria-haspopup="dialog" title="Calculators (C)"><svg class="i"><use href="#i-calc"/></svg></button>
         <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button>
         <button class="avatar" id="avatar" aria-label="Account" aria-haspopup="menu" aria-expanded="false">?</button>
       </div>
@@ -901,6 +903,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
   </div>
   <nav id="drawerNav" aria-label="Menu"></nav>
   <div class="rail-foot">
+    <button class="nav-btn" data-act="calc"><svg class="i"><use href="#i-calc"/></svg>Calculators</button>
     <button class="nav-btn" data-act="about"><svg class="i"><use href="#i-info"/></svg>About</button>
     <button class="nav-btn" data-act="feedback"><svg class="i"><use href="#i-msg"/></svg>Send feedback</button>
     <button class="nav-btn" data-act="theme" id="themeBtn2"></button>
@@ -918,8 +921,13 @@ PAGE_HTML = r"""<!DOCTYPE html>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card"><div class="mb prose" id="modalBody"></div><div class="mf" id="modalFoot"></div></div></div>
 <div class="acct" id="acctMenu" role="menu" aria-label="Account"></div>
+<div class="calc-ov" id="calc" role="dialog" aria-modal="true" aria-label="Calculators" hidden>
+  <div class="calc-bd" data-act="calcClose"></div>
+  <div class="calc-box card" id="calcBox"></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script defer src="/assets/calculators.js?v=__CALC_V__"></script>
 <script src="/assets/redefined.js?v=__JS_V__"></script>
 </body>
 </html>
@@ -928,14 +936,16 @@ PAGE_HTML = r"""<!DOCTYPE html>
 
 # Page CSS/JS live in portal_static/ so browsers and Vercel's edge can cache them.
 # The ?v= content hash changes whenever a file changes, so the long cache is safe.
-_ASSET_TYPES = {"redefined.css": "text/css; charset=utf-8", "redefined.js": "text/javascript; charset=utf-8"}
+_ASSET_TYPES = {"redefined.css": "text/css; charset=utf-8", "redefined.js": "text/javascript; charset=utf-8",
+                "calculators.js": "text/javascript; charset=utf-8"}
 _ASSETS = {}
 for _name, _ctype in _ASSET_TYPES.items():
     with open(os.path.join(PORTAL_STATIC_DIR, _name), "rb") as _f:
         _body = _f.read()
     _ASSETS[_name] = (_body, _ctype, hashlib.sha256(_body).hexdigest()[:12])
 PAGE_HTML = (PAGE_HTML.replace("__CSS_V__", _ASSETS["redefined.css"][2])
-             .replace("__JS_V__", _ASSETS["redefined.js"][2]))
+             .replace("__JS_V__", _ASSETS["redefined.js"][2])
+             .replace("__CALC_V__", _ASSETS["calculators.js"][2]))
 
 
 @app.get("/assets/{name}")

@@ -344,6 +344,10 @@ AUTHORING NEW NOTES (since the 2026-12-12 archive the library starts empty; arch
   2. Drop both files in DROP_FOLDER (outside the repo); python ingest_watcher.py (INGEST_MODE=bundle) validates, writes note_bundles/<uid>/, projects cards/MCQs/pearls.
   3. Rejected by E-CARD-MEGA / E-META? Split the card / remove the 'source note' wording and re-drop.
 
+CALCULATORS (portal overlay, static)
+  node scripts/test_calculators.js                         # 25 tests, no dependencies
+  node --check portal_static/calculators.js portal_static/redefined.js
+
 NOTE-BUNDLE LIBRARY (Phase 5: the portal reads bundles only when NOTE_BUNDLES=1; ingester not wired yet; dev checks)
   python scripts/test_note_bundle.py                       # 92 tests, stdlib only (also runs in an empty venv)
   python scripts/migrate/roundtrip_corpus.py --keep        # html -> topic.md -> html for all topics (needs bs4)
