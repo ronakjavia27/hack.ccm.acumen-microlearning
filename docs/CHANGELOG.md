@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-15 — Topics: Theory | Practical switch, landing heading removed
+- **Type:** feature (portal UI, client-side only)
+- **Features:** P-07 (Topics)
+- **Summary:** Topics now opens with two side-by-side buttons, Theory and Practical, directly under the top bar. Theory is the default and the current behaviour (specialty tiles, then a specialty's topics). Practical is an empty state ("Practical topics are coming soon") because no practical content exists yet. The switch stays visible on the tiles landing, inside a specialty and in the Practical view. The landing heading block ("Study" eyebrow, "Theory topics" title and the "N structured notes..." sentence) is removed. The kind is URL-driven (`?v=topics&kind=practical`; absent or any other value means theory), so reload, Back and Forward keep it. Clicking Theory inside a specialty keeps the specialty; clicking Practical drops it.
+- **Files:** `portal_static/redefined.js` (`kindSwitch`, `VIEWS.topics`, `AFTER.topics` guards `#tq`), `portal_static/redefined.css` (`.kindsw`, `.kindempty`), `docs/*`, `AGENTS.md`, `design-system/hack-ccm/MASTER.md`
+- **Dependencies checked:** every `data-go="topics"` link (Today topic map and "All topics", `sysTile`, crumbs, rail, mobile specialty select, topic-page crumbs) passes no `kind`, so they all land on Theory; no backend, API, KV or data change.
+- **Verification:** Playwright at 1440 and 390, light and dark: switch is the first element under the top bar, Theory pressed by default, heading gone; Practical sets `kind=practical`, shows the empty state with no search or tiles; reload, Back and Forward correct; Theory restores tiles; specialty view keeps the switch and List / Outline / Tiles and search work; keyboard Enter activates; no overflow at 320, 390, 768, 1440; no page errors. `tviews`, `sgtest`, `clicktest` and `digesttest` fail identically on the unchanged code (they expect a Pulmonology specialty and other data that is no longer present), so they could not be used as regression checks; `drawertest`, `savedtest`, `pearltest`, `overflow` pass.
+- **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, AGENTS, MASTER.md
+- **Follow-ups:** real Practical content needs a data-contract decision (for example a `kind: practical` field in the note bundle front matter); the stale scratch tests should be repointed at a specialty that exists
+
 ## 2026-12-14 — Full-screen viewer: close button overlays the content
 - **Type:** fix (portal CSS/JS)
 - **Features:** P-25 (table and figure viewer)

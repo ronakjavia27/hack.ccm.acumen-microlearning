@@ -236,12 +236,19 @@ function sysTile(s,specs,sp){var n=specs[s],read=D.notes.filter(function(x){retu
   return '<button class="sys" style="--c:'+color(s)+'" data-go="topics" data-pspec="'+esc(s)+'"><span class="hd"><span class="sw"></span>'+esc(s)+'</span>'+
    '<span class="nums"><span><b>'+n+'</b> topic'+(n===1?'':'s')+'</span><span><b>'+read+'</b> read</span>'+(sp.cards[s]?'<span><b>'+sp.cards[s]+'</b> cards</span>':'')+(sp.mcq[s]?'<span><b>'+sp.mcq[s]+'</b> MCQs</span>':'')+'</span>'+
    '<span class="bar" title="'+read+' of '+n+' read"><i class="b1" style="width:'+(read/n*100)+'%"></i></span></button>'}
+function kindSwitch(kind,spec){
+  var b=[['theory','Theory'],['practical','Practical']].map(function(k){
+    return '<button data-go="topics"'+(k[0]==='practical'?' data-pkind="practical"':(spec?' data-pspec="'+esc(spec)+'"':''))+' aria-pressed="'+(kind===k[0])+'">'+k[1]+'</button>'}).join('');
+  return '<div class="seg kindsw" role="group" aria-label="Topic type">'+b+'</div>'}
 VIEWS.topics=function(){
   var T=S.topics;S.params={};
   if(!T.view){try{T.view=localStorage.getItem('hc2-tview')}catch(e){}if(['list','outline','tiles'].indexOf(T.view)<0)T.view='list';T.status='all';T.sort='sub';T.open={}}
   var specs=count(D.notes,'system'),u=new URL(location);T.spec=u.searchParams.get('v')==='topics'?(u.searchParams.get('spec')||''):'';if(T.spec&&!specs[T.spec])T.spec='';
+  var kind=u.searchParams.get('v')==='topics'&&u.searchParams.get('kind')==='practical'?'practical':'theory';
+  if(kind==='practical'){T.spec='';
+    return kindSwitch(kind)+'<div class="card empty kindempty">'+ic('i-clock')+'<h2>Practical topics are coming soon</h2><p>Hands-on procedures and bedside skills will appear here.</p></div>'}
   if(!T.spec){var sp=specSummary();
-    return '<span class="eyebrow">Study</span><h1 class="pt">Theory topics</h1><p class="psub">'+D.notes.length+' structured notes, each linked to its own flashcards, MCQs, pearls and guidelines. Pick a specialty to start reading.</p>'+
+    return kindSwitch(kind)+
      '<div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search all topics" value="'+esc(T.q)+'" aria-label="Search topics"></label></div>'+
      '<div class="sysgrid" id="tsys"'+(norm(T.q)?' hidden':'')+'>'+keysBy(specs).map(function(s){return sysTile(s,specs,sp)}).join('')+'</div><p class="count-line" id="tcount"></p><div id="tlist"></div>'}
   var base=D.notes.filter(function(n){return n.system===T.spec}),sc={all:base.length,new:0,prog:0,read:0};
@@ -249,7 +256,7 @@ VIEWS.topics=function(){
   var views=[['list','i-list','List'],['outline','i-outline','Outline'],['tiles','i-grid','Tiles']],stats=[['all','All'],['new','Unread'],['prog','In progress'],['read','Read']];
   var extra=T.view==='list'?'<span class="push not-m"><label class="muted" for="tsort" style="font-size:13px">Sort</label><select class="sel" id="tsort"><option value="sub">Subtopic</option><option value="az">A–Z</option><option value="short">Shortest first</option><option value="long">Longest first</option></select></span>':
     T.view==='outline'?'<span class="push"><button class="btn sm" data-act="tExpand">Expand all</button><button class="btn sm" data-act="tCollapse">Collapse all</button></span>':'';
-  return '<div class="crumbs"><button data-go="topics">Topics</button>›<span>'+esc(T.spec)+'</span></div><h1 class="pt">'+esc(T.spec)+'</h1><p class="psub not-m">'+base.length+' topic'+(base.length===1?'':'s')+' · '+sc.read+' read. Choose a layout and start reading.</p>'+
+  return kindSwitch(kind,T.spec)+'<div class="crumbs"><button data-go="topics">Topics</button>›<span>'+esc(T.spec)+'</span></div><h1 class="pt">'+esc(T.spec)+'</h1><p class="psub not-m">'+base.length+' topic'+(base.length===1?'':'s')+' · '+sc.read+' read. Choose a layout and start reading.</p>'+
     '<div class="topics"><nav class="tree" aria-label="Specialties"><div class="rail-label" style="padding-top:0">Specialty</div>'+
     '<button data-go="topics" aria-pressed="false">‹ All specialties<span class="c">'+D.notes.length+'</span></button>'+
     keysBy(specs).map(function(s){return '<button data-go="topics" data-pspec="'+esc(s)+'" aria-pressed="'+(T.spec===s)+'"><span class="dot" style="--c:'+color(s)+'"></span>'+esc(s)+'<span class="c">'+specs[s]+'</span></button>'}).join('')+
@@ -264,7 +271,7 @@ AFTER.topics=function(){var T=S.topics;
   $$('[data-tvw]').forEach(function(b){b.onclick=function(){T.view=b.dataset.tvw;try{localStorage.setItem('hc2-tview',T.view)}catch(e){}render()}});
   $$('[data-tst]').forEach(function(b){b.onclick=function(){T.status=b.dataset.tst;render()}});
   var so=$('#tsort');if(so){so.value=T.sort;so.onchange=function(){T.sort=so.value;tlist()}}
-  $('#tq').addEventListener('input',function(e){T.q=e.target.value;tlist()});tlist()};
+  var tq=$('#tq');if(!tq)return;tq.addEventListener('input',function(e){T.q=e.target.value;tlist()});tlist()};
 ACT.tExpand=function(){$$('details.og').forEach(function(d){d.open=true})};
 ACT.tCollapse=function(){$$('details.og').forEach(function(d){d.open=false})};
 function tstat(n){var p=PR.notes[n.id]||{};return p.r?'read':(p.p>0?'prog':'new')}
