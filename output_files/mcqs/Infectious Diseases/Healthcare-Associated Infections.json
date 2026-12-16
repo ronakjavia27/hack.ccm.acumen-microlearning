@@ -1,0 +1,907 @@
+{
+  "system": "Infectious Diseases",
+  "subtopic": "Healthcare-Associated Infections",
+  "questions": [
+    {
+      "id": "783b29e0-c105-41fa-a362-03e21ba81734",
+      "stem": "A central line is placed on Monday (line day 1). On Tuesday evening a blood culture grows Klebsiella pneumoniae and no other source is found. How does NHSN classify the event?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Not a CLABSI: the line is not yet eligible"
+        },
+        {
+          "key": "B",
+          "text": "CLABSI: LCBI-1 with a central line in place"
+        },
+        {
+          "key": "C",
+          "text": "CLABSI, but only if fever is documented"
+        },
+        {
+          "key": "D",
+          "text": "Not a CLABSI: Klebsiella is a commensal"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A central line becomes eligible only after it has been accessed for more than two consecutive calendar days, from line day 3. Tuesday is line day 2, so the event is not a CLABSI. Klebsiella is a recognised pathogen and LCBI-1 needs no clinical element, which is why the other options fail.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-line-eligibility",
+      "bundle_sha": "28979480e14ae346",
+      "pearl": "Check line day before logging a CLABSI."
+    },
+    {
+      "id": "de9fe223-4976-4852-9c9b-3b3772038294",
+      "stem": "An ICU patient with a CVC on line day 6 has fever of 38.6°C. One of two blood culture sets grows coagulase-negative staphylococcus; the other set is sterile; no other source is found. Does this meet LCBI-2?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No: the same commensal is needed in two specimens"
+        },
+        {
+          "key": "B",
+          "text": "Yes: fever plus a commensal meets LCBI-2"
+        },
+        {
+          "key": "C",
+          "text": "Yes: any commensal meets LCBI-1 in the ICU"
+        },
+        {
+          "key": "D",
+          "text": "No: LCBI-2 applies only to patients under 1 year"
+        }
+      ],
+      "answer": "A",
+      "explanation": "LCBI-2 needs the same common commensal in two or more blood specimens collected on separate occasions plus fever, chills or hypotension. A single positive set with a skin commensal is treated as possible contamination. LCBI-3 is the paediatric variant, not LCBI-2.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-lcbi2-single-set",
+      "bundle_sha": "859467bfdf3fe0aa",
+      "pearl": "One commensal-positive set rarely makes a CLABSI."
+    },
+    {
+      "id": "263cdb7c-de19-4412-a897-191a0d433543",
+      "stem": "Paired cultures in an ICU patient with a CVC: the hub sample grows S. aureus at 10 h and the peripheral sample at 14 h. What does this support?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Catheter source: hub positive 2 h or more earlier"
+        },
+        {
+          "key": "B",
+          "text": "Contamination: both bottles turned positive"
+        },
+        {
+          "key": "C",
+          "text": "Secondary bacteraemia from a distant site"
+        },
+        {
+          "key": "D",
+          "text": "No conclusion: peripheral must grow first"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A hub culture that turns positive 2 h or more before the peripheral culture supports a catheter source. Here the gap is 4 h. Both samples growing the same organism does not argue for contamination, and the peripheral sample need not turn positive first.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-dtp",
+      "bundle_sha": "d84ffa1d8bf41a22",
+      "pearl": "Differential time to positivity is read hub minus peripheral."
+    },
+    {
+      "id": "5a9f19be-dad1-40f7-a4aa-96688d82ed1f",
+      "stem": "A ventilated ICU patient with normal coagulation needs a non-tunnelled CVC. The operator is experienced and has ultrasound. Which site lowers infection risk most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Right femoral vein"
+        },
+        {
+          "key": "B",
+          "text": "Left femoral vein"
+        },
+        {
+          "key": "C",
+          "text": "Internal jugular vein"
+        },
+        {
+          "key": "D",
+          "text": "Subclavian vein"
+        }
+      ],
+      "answer": "D",
+      "explanation": "In 3SITES the subclavian route had the lowest rate of bloodstream infection or symptomatic thrombosis and SHEA names it the preferred ICU site. The femoral route was worst. Jugular sits between them; its advantage is a lower pneumothorax risk.",
+      "difficulty": "easy",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-site-choice",
+      "bundle_sha": "11363d1664cb170a",
+      "pearl": "Subclavian is first choice in the ICU when it is suitable."
+    },
+    {
+      "id": "e4509e24-2cfc-49e5-840a-4f234a4ed5d2",
+      "stem": "Which skin preparation gave the lowest catheter-related infection rate in the CLEAN ICU trial?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5% povidone iodine in 69% ethanol"
+        },
+        {
+          "key": "B",
+          "text": "Aqueous 10% povidone iodine solution"
+        },
+        {
+          "key": "C",
+          "text": "2% chlorhexidine in 70% isopropyl alcohol"
+        },
+        {
+          "key": "D",
+          "text": "70% isopropyl alcohol with no antiseptic"
+        }
+      ],
+      "answer": "C",
+      "explanation": "CLEAN found 0.28 versus 1.77 infections per 1000 catheter-days with chlorhexidine in alcohol versus povidone iodine in alcohol. Aqueous antiseptics and alcohol alone were not the comparators and are not preferred.",
+      "difficulty": "easy",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-skin-prep",
+      "bundle_sha": "9bb1828fe8f3118a",
+      "pearl": "Chlorhexidine in alcohol, no detergent scrub."
+    },
+    {
+      "id": "9d02e97e-6ff6-449a-a0fb-bc16a8d8097f",
+      "stem": "How often should a transparent dressing on a non-tunnelled CVC be changed with a chlorhexidine-based antiseptic, if it stays clean and intact?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every 2 days"
+        },
+        {
+          "key": "B",
+          "text": "Every 3 days"
+        },
+        {
+          "key": "C",
+          "text": "At least every 7 days"
+        },
+        {
+          "key": "D",
+          "text": "Every 14 days"
+        }
+      ],
+      "answer": "C",
+      "explanation": "SHEA advises a transparent dressing change at least every 7 days, and the Dressing Study showed 7-day changes were as safe as 3-day changes. Gauze is changed every 2 days. Any soiled, loose or damp dressing is changed at once.",
+      "difficulty": "easy",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-dressing-interval",
+      "bundle_sha": "722702e3e2b30160",
+      "pearl": "Transparent: 7 days; gauze: 2 days; soiled: now."
+    },
+    {
+      "id": "d18299f3-229c-4bfa-a25e-ffdbe2e5125c",
+      "stem": "A patient with a femoral CVC on parenteral nutrition after 10 days of broad-spectrum antibiotics becomes hypotensive with fever. Cultures are drawn. Which empiric plan fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vancomycin alone until the cultures are finalised"
+        },
+        {
+          "key": "B",
+          "text": "Linezolid with fluconazole until culture results return"
+        },
+        {
+          "key": "C",
+          "text": "Ceftriaxone alone, then reassess at 48 to 72 hours"
+        },
+        {
+          "key": "D",
+          "text": "Vancomycin, local Gram-negative cover and an echinocandin"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Femoral line, parenteral nutrition and prolonged broad-spectrum exposure each raise the risk of Candida, and septic shock raises the risk of resistant Gram-negative bacilli. Vancomycin covers MRSA and linezolid is not used empirically. The Gram-negative agent follows the unit antibiogram.",
+      "difficulty": "hard",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-empiric-regimen",
+      "bundle_sha": "7f5b0dc89194f62b",
+      "pearl": "Shock plus risk factors: gram-positive, gram-negative and antifungal cover."
+    },
+    {
+      "id": "b86d6970-ffbb-46fe-a449-19de3521e98f",
+      "stem": "A short-term jugular CVC on day 7 is the likely source of Enterococcus faecalis bacteraemia. The patient is stable and improving. What is the best management?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Retain the line and give an antibiotic lock"
+        },
+        {
+          "key": "B",
+          "text": "Remove the line and treat for 7 to 14 days"
+        },
+        {
+          "key": "C",
+          "text": "Exchange the line over a guidewire"
+        },
+        {
+          "key": "D",
+          "text": "Retain the line and treat for 5 days"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Short-term CVCs are removed for enterococci. A guidewire exchange over an infected track carries the organism to the new line. Lock salvage applies to long-term catheters, and 5 days applies to coagulase-negative staphylococci after removal. Treat for 7 to 14 days.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-enterococcus-removal",
+      "bundle_sha": "59a63fabf33491ed",
+      "pearl": "Enterococcus on a short-term line: remove and resite."
+    },
+    {
+      "id": "94ebeff4-2880-4edd-b394-76b8fbf6f6be",
+      "stem": "S. aureus bacteraemia from a removed short-term CVC. No diabetes, no prosthesis, transoesophageal echo negative, fever and bacteraemia clear within 72 h. What is the shortest acceptable duration?",
+      "options": [
+        {
+          "key": "A",
+          "text": "7 days from the first negative culture"
+        },
+        {
+          "key": "B",
+          "text": "10 days from the first negative culture"
+        },
+        {
+          "key": "C",
+          "text": "14 days from the first negative culture"
+        },
+        {
+          "key": "D",
+          "text": "28 days from the first negative culture"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Only when every low-risk criterion is met (line removed, no diabetes, immunosuppression or prosthesis, negative echo, defervescence and clearance within 72 h) can S. aureus be treated for 14 days. Otherwise treat for 4 to 6 weeks.",
+      "difficulty": "hard",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-s-aureus-duration",
+      "bundle_sha": "589e7eeee8373700",
+      "pearl": "S. aureus: 14 days only if every criterion is met."
+    },
+    {
+      "id": "1a01b339-991a-45ac-b19a-3c4111482f09",
+      "stem": "An ICU records 4 CLABSIs, 2000 central line-days and 5000 patient-days in a quarter. What are the CLABSI rate and DUR?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2.0 per 1000 line-days; DUR 0.4"
+        },
+        {
+          "key": "B",
+          "text": "0.8 per 1000 line-days; DUR 0.4"
+        },
+        {
+          "key": "C",
+          "text": "2.0 per 1000 line-days; DUR 2.5"
+        },
+        {
+          "key": "D",
+          "text": "0.8 per 1000 line-days; DUR 2.5"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Rate = 4 ÷ 2000 × 1000 = 2.0 per 1000 central line-days. DUR = central line days ÷ patient days = 2000 ÷ 5000 = 0.4. Inverting the DUR gives 2.5, and dividing by patient days instead of line days gives 0.8.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-rate-dur",
+      "bundle_sha": "993bf62c3452ea22",
+      "pearl": "Rate uses line days; DUR uses patient days."
+    },
+    {
+      "id": "f21d51da-2ef6-4649-ab87-88e619f26d77",
+      "stem": "An ICU patient with a CVC has pneumonia meeting NHSN site criteria. Respiratory and blood cultures both grow the same Klebsiella pneumoniae. How is the bloodstream infection classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Secondary to the pneumonia, not a CLABSI"
+        },
+        {
+          "key": "B",
+          "text": "CLABSI, because a central line is present"
+        },
+        {
+          "key": "C",
+          "text": "CLABSI, because Klebsiella is Gram-negative"
+        },
+        {
+          "key": "D",
+          "text": "Contamination, because two sites grew it"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A blood organism that matches an organism from a qualifying site-specific infection is secondary and is not counted as a CLABSI, even when a line is in place. The match across two sites is evidence of the source, not of contamination.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-secondary-bsi",
+      "bundle_sha": "071ad0035b000a4f",
+      "pearl": "Match the blood organism to a site infection first."
+    },
+    {
+      "id": "17e32f8f-add2-4b37-8ccf-59d91f9d45c6",
+      "stem": "Which pair of organisms caused most CLABSI events in the Indian HAI surveillance network?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Coagulase-negative staphylococci and S. aureus"
+        },
+        {
+          "key": "B",
+          "text": "Enterococcus species and Candida species"
+        },
+        {
+          "key": "C",
+          "text": "Escherichia coli and Pseudomonas aeruginosa"
+        },
+        {
+          "key": "D",
+          "text": "Klebsiella pneumoniae and Acinetobacter baumannii"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Klebsiella pneumoniae (22.8%) and Acinetobacter baumannii (20.4%) led in every ICU type, with high carbapenem resistance. Gram-positive cocci dominate in Western reports, which is the usual distractor.",
+      "difficulty": "easy",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "dqhdsbax",
+        "title": "CLABSI in the ICU — surveillance definition, burden, prevention bundles and management"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "dqhdsbax",
+      "key": "q-india-organisms",
+      "bundle_sha": "b7fc7a136f7bc142",
+      "pearl": "Indian CLABSI is Gram-negative led."
+    },
+    {
+      "id": "b6e60fac-59a4-4cba-8351-60580514db70",
+      "stem": "A 58-year-old ICU patient needs a central line for vasopressors. Ultrasound is available and there is no anatomical barrier. Which site carries the lowest combined risk of catheter-related bloodstream infection and symptomatic DVT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Left femoral vein"
+        },
+        {
+          "key": "B",
+          "text": "Right internal jugular vein"
+        },
+        {
+          "key": "C",
+          "text": "Right subclavian vein"
+        },
+        {
+          "key": "D",
+          "text": "Right femoral vein"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In 3SITES the composite rate was 1.5 per 1000 catheter-days for subclavian, 3.6 for jugular and 4.6 for femoral. The internal jugular site is the best-known alternative but carried more than twice the subclavian composite risk. Subclavian had more mechanical complications, which ultrasound guidance and operator skill reduce.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-58-year-old-icu-patient-needs-a-centra",
+      "bundle_sha": "3e73ce1a7b887e24"
+    },
+    {
+      "id": "53097ac6-9457-4df7-988c-95c0bfd96362",
+      "stem": "A registrar is preparing the skin before inserting a jugular central line. Which preparation has randomised evidence of the lowest catheter-related infection rate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5% povidone-iodine in 69% ethanol"
+        },
+        {
+          "key": "B",
+          "text": "2% chlorhexidine in 70% isopropanol"
+        },
+        {
+          "key": "C",
+          "text": "10% aqueous povidone-iodine alone"
+        },
+        {
+          "key": "D",
+          "text": "70% isopropanol alone, applied once"
+        }
+      ],
+      "answer": "B",
+      "explanation": "CLEAN showed about a sixfold lower catheter-related infection rate with 2% chlorhexidine in 70% isopropanol than with 5% povidone-iodine in 69% ethanol. Povidone-iodine in alcohol is the closest distractor, but it was the inferior arm. Chlorhexidine caused more severe skin reactions (2.6% versus 0.7%), so use povidone-iodine only for chlorhexidine allergy.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-registrar-is-preparing-the-skin-before",
+      "bundle_sha": "e7c0a433e27d9447"
+    },
+    {
+      "id": "9d982772-0558-41b3-b23b-f287b8cb72d9",
+      "stem": "A nurse finds an intact, dry gauze dressing over a subclavian line, applied 3 days ago. What does the Compendium advise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change the gauze dressing now"
+        },
+        {
+          "key": "B",
+          "text": "Leave it until the 7-day review"
+        },
+        {
+          "key": "C",
+          "text": "Replace the catheter at once"
+        },
+        {
+          "key": "D",
+          "text": "Reinforce it and review at day 10"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Gauze dressings are changed every 2 days, whereas transparent dressings are changed at least every 7 days; either is changed sooner if soiled, loose or damp. Leaving gauze for 7 days applies the transparent-dressing interval to the wrong dressing. Nothing about an intact dressing calls for catheter replacement.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-nurse-finds-an-intact-dry-gauze-dressi",
+      "bundle_sha": "e4898d4eb9559027"
+    },
+    {
+      "id": "8997704c-a703-414c-8ebc-9a0f31f50e50",
+      "stem": "A ventilated patient stable on PEEP 5 cm H2O for 3 days needs PEEP 10 for 2 consecutive days. Temperature is 38.6 °C, WBC 13500 and a new antibiotic was started 5 days ago. The respiratory culture is negative. What is the highest NHSN event tier met?",
+      "options": [
+        {
+          "key": "A",
+          "text": "VAC without infection criteria"
+        },
+        {
+          "key": "B",
+          "text": "IVAC: VAC plus infection criteria"
+        },
+        {
+          "key": "C",
+          "text": "Possible VAP: IVAC plus culture"
+        },
+        {
+          "key": "D",
+          "text": "No event: PEEP rise is too small"
+        }
+      ],
+      "answer": "B",
+      "explanation": "A PEEP rise of 5 cm H2O sustained for 2 days after stability meets VAC. The fever, WBC above 12000 and a new antibiotic for at least 4 days upgrade it to IVAC. Possible or probable VAP additionally needs a positive respiratory culture, assay or histology, which is absent here.",
+      "difficulty": "hard",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-ventilated-patient-stable-on-peep-5-cm",
+      "bundle_sha": "a12adfe294896e9d"
+    },
+    {
+      "id": "8a058d38-a703-4e35-bdc3-07ba687eb651",
+      "stem": "The ICU is considering twice-daily oral chlorhexidine rinses to reduce VAP. What is the best recommendation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start it for all ventilated adults twice daily"
+        },
+        {
+          "key": "B",
+          "text": "Use it only in the first 48 hours of ventilation"
+        },
+        {
+          "key": "C",
+          "text": "Use daily toothbrushing without chlorhexidine"
+        },
+        {
+          "key": "D",
+          "text": "Use it only in patients with poor dentition"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The Compendium lists oral chlorhexidine care among measures that are generally not recommended, and recommends daily toothbrushing without chlorhexidine. Restricting chlorhexidine to a subgroup or a time window has no support. The higher-yield strategy is shortening ventilation through sedation minimisation and daily breathing trials.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-the-icu-is-considering-twice-daily-oral-",
+      "bundle_sha": "463acca5bc1f972a"
+    },
+    {
+      "id": "f0766578-7142-4ce7-ad8f-da72d291d246",
+      "stem": "A bladder scan in an asymptomatic post-operative ICU patient who cannot void shows a post-void residual of 520 mL. Is a urinary catheter appropriate for this indication?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No, the threshold is above 300 mL in all cases"
+        },
+        {
+          "key": "B",
+          "text": "Yes, residual above 500 mL without symptoms"
+        },
+        {
+          "key": "C",
+          "text": "No, a urinary catheter needs a fever first"
+        },
+        {
+          "key": "D",
+          "text": "Yes, but only when residual is above 800 mL"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Acute retention is an appropriate indication when the post-void residual is above 500 mL without symptoms or above 300 mL with symptoms. The 300 mL figure applies only when the patient has symptoms. Fever is not a prerequisite for catheterisation.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-bladder-scan-in-an-asymptomatic-post-o",
+      "bundle_sha": "e4d9921bad701262"
+    },
+    {
+      "id": "29a5db82-81ac-48ac-a742-46c38f8814bf",
+      "stem": "A catheterised ICU patient on day 8 is afebrile with cloudy urine. A nurse asks to send a urine culture. What is the best response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Send it and start antibiotics if positive"
+        },
+        {
+          "key": "B",
+          "text": "Send it and replace the catheter routinely"
+        },
+        {
+          "key": "C",
+          "text": "Do not culture an asymptomatic patient"
+        },
+        {
+          "key": "D",
+          "text": "Send it after irrigating the bladder"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Screening for asymptomatic bacteriuria is not recommended; culture is reserved for symptomatic patients or before a urological procedure. Sending a culture and treating a positive result would treat colonisation. Bladder irrigation is not a routine CAUTI measure and would not help.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-catheterised-icu-patient-on-day-8-is-a",
+      "bundle_sha": "d82d6c4c552215ec"
+    },
+    {
+      "id": "1e537043-f657-468a-8bed-43758266b3a0",
+      "stem": "A patient with C. difficile diarrhoea has had no loose stool since yesterday. A nurse wants to stop contact precautions and use alcohol handrub. What is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop precautions now; alcohol handrub is sufficient"
+        },
+        {
+          "key": "B",
+          "text": "Continue precautions at least 48 hours after resolution"
+        },
+        {
+          "key": "C",
+          "text": "Stop precautions after the first formed stool today"
+        },
+        {
+          "key": "D",
+          "text": "Continue precautions for a fixed period of 7 days"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Contact precautions continue for at least 48 hours after diarrhoea resolves, longer where transmission continues, and hands are washed with soap and water because alcohol does not kill spores. Stopping on the first formed stool is the usual error. A fixed 7-day rule is not the recommended standard.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-patient-with-c-difficile-diarrhoea-has",
+      "bundle_sha": "e567d51085a5c7c3"
+    },
+    {
+      "id": "6c69de90-7336-44e6-86fa-b41d757e8e18",
+      "stem": "A 45-year-old with E. coli bloodstream infection from a urinary source has had the obstruction relieved and is clinically improving in ICU on day 5. He is not immunosuppressed. What total antibiotic duration is supported by BALANCE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "14 days total"
+        },
+        {
+          "key": "B",
+          "text": "10 days total"
+        },
+        {
+          "key": "C",
+          "text": "7 days total"
+        },
+        {
+          "key": "D",
+          "text": "21 days total"
+        }
+      ],
+      "answer": "C",
+      "explanation": "BALANCE showed that 7 days was non-inferior to 14 days for eligible bloodstream infection (90-day death 14.5% versus 16.1%). This patient has a controlled source and no exclusion. S. aureus, severe immunosuppression and foci needing prolonged treatment were excluded and would need longer courses.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-45-year-old-with-e-coli-bloodstream-in",
+      "bundle_sha": "fd3f23faa6cb594e"
+    },
+    {
+      "id": "2a894328-4e5c-419f-b98e-aef1eeb4194e",
+      "stem": "An ICU records 6 CLABSIs over 1500 central-line days and 3000 patient-days. What is the CLABSI rate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2.0 per 1000 line-days"
+        },
+        {
+          "key": "B",
+          "text": "4.0 per 1000 line-days"
+        },
+        {
+          "key": "C",
+          "text": "6.0 per 1000 line-days"
+        },
+        {
+          "key": "D",
+          "text": "0.4 per 1000 line-days"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Rate = (infections ÷ device-days) × 1000 = (6 ÷ 1500) × 1000 = 4.0 per 1000 central-line days. Dividing by patient-days (3000) gives 2.0, the common mistake. The device utilisation ratio for the same unit is 1500 ÷ 3000 = 0.5.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-an-icu-records-6-clabsis-over-1500-centr",
+      "bundle_sha": "144660c9256c87f3"
+    },
+    {
+      "id": "9416fa3d-0269-4c2b-b3b6-989ead68b7dc",
+      "stem": "A tuberculosis patient with a positive sputum smear is admitted to a new-build ICU. Which room specification is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Single room with a closed door and a portable fan only"
+        },
+        {
+          "key": "B",
+          "text": "AIIR with at least 12 ACH, exhausted outdoors or via HEPA"
+        },
+        {
+          "key": "C",
+          "text": "Protective environment with positive room pressure"
+        },
+        {
+          "key": "D",
+          "text": "Droplet single room with surgical masks for staff"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Airborne precautions need an AIIR with at least 6 ACH in an existing room and at least 12 ACH in new construction, with air exhausted outdoors or through HEPA filtration, and a fit-tested N95 for staff. Positive-pressure protective rooms protect immunocompromised patients and would push infectious air into the unit.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-a-tuberculosis-patient-with-a-positive-s",
+      "bundle_sha": "f2ee615669c370a2"
+    },
+    {
+      "id": "5b91dc46-5eb2-4201-8a09-705dca3a2e76",
+      "stem": "An ICU director compares strategies to reduce bloodstream infection in a cluster trial: screening with isolation, targeted decolonisation of MRSA carriers, or universal decolonisation. Which gave the lowest any-pathogen bloodstream infection hazard ratio?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Screening and isolation (0.99)"
+        },
+        {
+          "key": "B",
+          "text": "Targeted decolonisation (0.78)"
+        },
+        {
+          "key": "C",
+          "text": "Universal decolonisation (0.56)"
+        },
+        {
+          "key": "D",
+          "text": "None; all were equivalent"
+        }
+      ],
+      "answer": "C",
+      "explanation": "In REDUCE MRSA the any-pathogen bloodstream infection hazard ratios were 0.99, 0.78 and 0.56, favouring universal decolonisation. One bloodstream infection was prevented per 99 patients decolonised. The result applies to ICUs; ABATE found no benefit across the general non-ICU population.",
+      "difficulty": "medium",
+      "tags": [],
+      "source": {
+        "kind": "theory",
+        "ref": "kpwgvsnj",
+        "title": "Infection Prevention and Control Measures in the ICU"
+      },
+      "status": "published",
+      "created_at": "2026-12-16T10:42:22",
+      "origin": "bundle",
+      "bundle_uid": "kpwgvsnj",
+      "key": "q-an-icu-director-compares-strategies-to-r",
+      "bundle_sha": "06a77e8aaa752317"
+    }
+  ],
+  "updated_at": "2026-12-16T10:42:22"
+}

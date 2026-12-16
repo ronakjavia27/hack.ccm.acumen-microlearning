@@ -1,0 +1,953 @@
+{
+ "_bundle": "traumatic-brain-injury-icu",
+ "uid": "6kxh78df",
+ "rev": 0,
+ "dialect": 1,
+ "cards": [
+  {
+   "key": "c-gcs-severity",
+   "id": "b594e8a4-e307-4ace-94ed-f74e6c2d0c6a",
+   "front": "What GCS ranges define mild, moderate and severe TBI?",
+   "back": "Mild 13–15, moderate 9–12, severe 3–8, using the GCS after resuscitation.",
+   "tier": "recall",
+   "section": "overview",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-gcs-pupils",
+   "id": "88985323-4208-419c-bee2-e0892c666cc3",
+   "front": "How is the GCS-Pupils score calculated in TBI?",
+   "back": "GCS minus the number of unreactive pupils, so fixed pupils lower the score and sharpen prognostic grading.",
+   "tier": "recall",
+   "section": "overview",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-cbim",
+   "id": "7e591d43-2817-436a-b0bd-3aee2cf51daa",
+   "front": "What are the four pillars of the CBI-M framework for acute TBI?",
+   "back": "Clinical (full GCS and pupils), Biomarkers, Imaging and Modifiers such as age, frailty and mechanism. It still needs validation.",
+   "tier": "recall",
+   "section": "overview",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-dai",
+   "id": "3329275d-015e-40ce-8320-69276fc26243",
+   "front": "When should diffuse axonal injury be suspected after head trauma?",
+   "back": "Suspect it when coma is out of proportion to the CT findings, typically after rotational acceleration in a road traffic injury. MRI with SWI and DWI shows the lesions that CT misses.",
+   "tier": "concept",
+   "section": "etiology",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-dai-grade",
+   "id": "f8810614-5e1c-4eac-b9f2-1fa2752d9067",
+   "front": "How is diffuse axonal injury graded by lesion location?",
+   "back": "Grade I hemispheric grey-white junction, grade II corpus callosum, grade III dorsolateral brainstem.",
+   "tier": "recall",
+   "section": "etiology",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-edh-ct",
+   "id": "0b029f38-908d-468e-b09e-1120f5be4125",
+   "front": "How does an extradural haematoma differ from a subdural haematoma on CT?",
+   "back": "Extradural blood is biconvex and does not cross sutures. Subdural blood is crescentic and crosses sutures, and the underlying brain is often injured.",
+   "tier": "recall",
+   "section": "etiology",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-primary-secondary",
+   "id": "ff986278-8672-4757-9c2a-c63955e95493",
+   "front": "Why does ICU care of TBI focus on secondary rather than primary injury?",
+   "back": "Primary injury is the mechanical damage at impact and only prevention reduces it. Secondary injury evolves over hours to days through cellular cascades and systemic insults such as hypotension, hypoxaemia and fever, so it can be modified.",
+   "tier": "concept",
+   "section": "patho",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-monro",
+   "id": "0ba8acbc-f6dd-4795-a863-bcb75cd02538",
+   "front": "Why can a small added volume cause a steep ICP rise late in TBI?",
+   "back": "The skull holds brain, blood and CSF in a fixed volume. CSF and venous blood are displaced first, and once that reserve is used up any further volume raises ICP sharply.",
+   "tier": "concept",
+   "section": "patho",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-cpp",
+   "id": "37ed257d-59c6-46b2-9b20-dab6482fa82d",
+   "front": "How is cerebral perfusion pressure calculated in TBI, and where is MAP levelled?",
+   "back": "CPP = MAP − ICP, with the arterial transducer levelled at the tragus.",
+   "tier": "recall",
+   "section": "patho",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-co2",
+   "id": "4697ab55-73f1-401c-a6fb-b5d82938bf59",
+   "front": "Why is prolonged hyperventilation harmful after TBI?",
+   "back": "Low PaCO₂ constricts cerebral vessels, which lowers blood volume and ICP but also lowers cerebral blood flow. In an injured brain this can cause ischaemia, so it is kept only as a short bridge.",
+   "tier": "concept",
+   "section": "patho",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-ct-rule",
+   "id": "22f62919-dcd8-4512-b0c6-45b6aab52874",
+   "front": "Which features call for CT after mild TBI under the Canadian CT Head Rule?",
+   "back": "GCS below 15 at 2 hours, suspected open, depressed or basal skull fracture, vomiting twice or more, age 65 or older, amnesia before impact of 30 minutes or more, or a dangerous mechanism.",
+   "tier": "recall",
+   "section": "ix",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-biomarker",
+   "id": "8cb8a398-bb18-41b2-988c-ce1ae6108edc",
+   "front": "What GFAP and UCH-L1 results make an intracranial lesion very unlikely in mild TBI?",
+   "back": "GFAP below 30 pg/mL with UCH-L1 below 360 pg/mL on the point-of-care assay within 24 hours, in adults with GCS 13–15.",
+   "tier": "recall",
+   "section": "ix",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-marshall",
+   "id": "206f0fae-e06a-4599-9bc6-f44a1ad1b8b3",
+   "front": "What separates Marshall diffuse injury III from IV on CT in TBI?",
+   "back": "Class III has compressed or absent cisterns with midline shift of 0–5 mm. Class IV has midline shift above 5 mm.",
+   "tier": "recall",
+   "section": "ix",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-bcvi",
+   "id": "fc160f7d-69b4-4dbd-91c1-84f63750f6b0",
+   "front": "Which trauma patients need CT angiography to exclude blunt cerebrovascular injury?",
+   "back": "Those with a skull base fracture across the carotid canal, cervical spine fracture, severe facial fracture or an unexplained deficit; penetrating injury also needs angiography.",
+   "tier": "recall",
+   "section": "ix",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-p1p2",
+   "id": "80709ad3-2cc5-4e75-b711-ea5a4a8b17fc",
+   "front": "What does P2 exceeding P1 on the ICP waveform mean in TBI?",
+   "back": "It signals poor intracranial compliance: little reserve is left, so a small added volume can raise ICP sharply even if the current number looks acceptable.",
+   "tier": "recall",
+   "section": "ix",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-sbp",
+   "id": "63704389-9708-4854-af3f-0c1c0f3a59c6",
+   "front": "What systolic blood pressure targets apply by age in severe TBI?",
+   "back": "At least 100 mmHg for age 50–69, and at least 110 mmHg for age 15–49 or above 70.",
+   "tier": "recall",
+   "section": "targets",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-oxy-co2",
+   "id": "9fa9c59b-cbff-4c70-bef3-f58560a3efbd",
+   "front": "What oxygen and CO₂ targets are used in ventilated TBI patients?",
+   "back": "SpO₂ 94% or more, PaO₂ 80–100 mmHg and PaCO₂ 35–45 mmHg.",
+   "tier": "recall",
+   "section": "targets",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-cpp-target",
+   "id": "5a91b299-2805-48ed-945d-35c8b8cc24cf",
+   "front": "Why is CPP in TBI kept at 60–70 mmHg rather than pushed higher?",
+   "back": "Below the range the injured brain risks ischaemia, especially when autoregulation is impaired. Pushing CPP above 70 with fluids and vasopressors raises the risk of ARDS. Autoregulation testing can individualise the target.",
+   "tier": "concept",
+   "section": "targets",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-albumin",
+   "id": "97f8b1ab-ad54-4e85-b9f2-3011626ab402",
+   "front": "Why is albumin avoided for fluid resuscitation in TBI?",
+   "back": "In SAFE-TBI, 4% albumin raised 24-month mortality compared with saline (33.2% versus 20.4%). Isotonic saline is used instead.",
+   "tier": "recall",
+   "section": "targets",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-steroid",
+   "id": "ff145c3d-df20-4145-9668-31801c251466",
+   "front": "Why are corticosteroids contraindicated in traumatic brain injury?",
+   "back": "The CRASH trial found higher 2-week mortality with high-dose methylprednisolone (21.1% versus 17.9%), so steroids are not used to treat oedema or ICP.",
+   "tier": "recall",
+   "section": "targets",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-txa",
+   "id": "0064c383-7199-4b3d-aef1-44b6ff194fb8",
+   "front": "What is the tranexamic acid regimen and time window in TBI?",
+   "back": "1 g over 10 minutes then 1 g over 8 hours, started within 3 hours, for GCS 12 or less or any bleed on CT without major extracranial bleeding.",
+   "tier": "recall",
+   "section": "targets",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-asm",
+   "id": "c3b87922-745e-4dc2-ad22-a593e1f7c4c1",
+   "front": "Does antiseizure medication prevent post-traumatic epilepsy after TBI?",
+   "back": "No. It reduces early seizures, those within 7 days, but not late epilepsy. If a drug is used, levetiracetam is preferred and the course is kept to 7 days or less.",
+   "tier": "recall",
+   "section": "targets",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-vte",
+   "id": "4662af3a-5f4a-4995-a127-f7dcfaf39595",
+   "front": "When is chemical thromboprophylaxis started in TBI with haemorrhage?",
+   "back": "Once follow-up CT is stable: within 24 hours for low-risk and 24–48 hours for moderate or high-risk patterns, with mechanical prophylaxis from admission.",
+   "tier": "recall",
+   "section": "targets",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-nutrition",
+   "id": "6bc85e47-7452-4704-88de-51b8dd7bfc0e",
+   "front": "By when should a patient with severe TBI receive basal caloric feeding?",
+   "back": "By day 5, and at the latest by day 7. Transgastric jejunal feeding can reduce ventilator-associated pneumonia.",
+   "tier": "recall",
+   "section": "targets",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-icp-indication",
+   "id": "6566aa0e-efe5-4c8e-87dc-c7527a72750c",
+   "front": "Who needs ICP monitoring after severe TBI?",
+   "back": "Salvageable patients with GCS 3–8 and an abnormal CT, or a normal CT with at least two of age above 40, motor posturing and systolic pressure below 90 mmHg.",
+   "tier": "recall",
+   "section": "escalation",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-tier1",
+   "id": "2f705322-1137-42ad-8fbc-3d303a74651d",
+   "front": "Which treatments make up SIBICC Tier 1 for raised ICP in TBI?",
+   "back": "Deeper sedation and analgesia, hypertonic saline or mannitol boluses, CSF drainage, and consideration of EEG with a short course of antiseizure drug.",
+   "tier": "recall",
+   "section": "escalation",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-tier23",
+   "id": "14fc3245-c312-4e79-8ab3-a829765250f1",
+   "front": "What separates SIBICC Tier 2 from Tier 3 therapy for refractory ICP?",
+   "back": "Tier 2 uses a neuromuscular blocker trial, PaCO₂ 32–35 mmHg and a MAP challenge. Tier 3 holds the higher-risk rescue options: barbiturate coma with EEG, mild hypothermia at 35–36 °C and secondary decompressive craniectomy.",
+   "tier": "concept",
+   "section": "escalation",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-map-challenge",
+   "id": "143829da-b207-4f35-961f-4094765f4110",
+   "front": "How is a MAP challenge performed and read in TBI?",
+   "back": "Raise MAP by 10 mmHg for up to 20 minutes and watch ICP. A stable or falling ICP suggests intact autoregulation, so a higher CPP may help; a rising ICP suggests it will not.",
+   "tier": "concept",
+   "section": "escalation",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-osmo",
+   "id": "16ed6b00-016f-4ef9-bec2-669638c3ffa2",
+   "front": "What are the bolus doses of mannitol and 3% saline for raised ICP?",
+   "back": "20% mannitol 0.25–1 g/kg; 3% saline about 2.5 mL/kg. Stop mannitol above an osmolality of 320 mOsm/kg and hold saline above a sodium of 155 mmol/L.",
+   "tier": "recall",
+   "section": "escalation",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-pbto2",
+   "id": "1f7ebc64-32f9-4143-b163-c12eb5671fb3",
+   "front": "How is SIBICC type C (normal ICP, low PbtO₂) managed in TBI?",
+   "back": "Type C is brain hypoxia without intracranial hypertension, so lowering ICP alone will not help. Check probe position, then raise oxygen delivery through CPP, PaO₂, PaCO₂ and haemoglobin, and treat fever and seizures.",
+   "tier": "concept",
+   "section": "escalation",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-asdh",
+   "id": "32f1eb26-e73a-44f1-88cc-a4f984e00bea",
+   "front": "What are the surgical thresholds for acute subdural haematoma in TBI?",
+   "back": "Evacuate if thickness exceeds 10 mm or midline shift exceeds 5 mm, at any GCS.",
+   "tier": "recall",
+   "section": "surgery",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-edh-surg",
+   "id": "9e5cecf9-bc08-4e38-8f78-a6f0c8bca51f",
+   "front": "When can an extradural haematoma be managed without surgery?",
+   "back": "When it is below 30 cm³, under 15 mm thick, with shift below 5 mm, GCS above 8 and no focal deficit, watched with serial CT in a neurosurgical centre.",
+   "tier": "recall",
+   "section": "surgery",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-dc-timing",
+   "id": "ffa9078c-4fc4-456f-b8a8-a29617583662",
+   "front": "Why does timing decide the value of decompressive craniectomy for raised ICP?",
+   "back": "DECRA decompressed early for moderate ICP rises and found worse function. RESCUEicp used surgery as a last tier for refractory ICP and saved lives, with more dependent survivors. It is therefore recommended for late, not early, refractory ICP.",
+   "tier": "concept",
+   "section": "evidence",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-uncal",
+   "id": "3c790720-7469-4fcd-842a-f6a3e44c08f3",
+   "front": "What are the signs of uncal herniation and the false localising sign?",
+   "back": "A dilated pupil on the side of the lesion with weakness of the opposite side. A Kernohan notch can cause weakness on the same side as the lesion.",
+   "tier": "recall",
+   "section": "complications",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-sodium",
+   "id": "e8d4cfd2-69eb-4939-ab03-b5ead6073f3d",
+   "front": "How do cerebral salt wasting and SIADH differ after TBI?",
+   "back": "Both cause hyponatraemia. Salt wasting has high urine output and low volume, so it needs salt and volume with fludrocortisone. SIADH has normal volume and is treated with cautious water restriction or hypertonic saline.",
+   "tier": "concept",
+   "section": "complications",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-psh",
+   "id": "dea6dcaf-3a77-460d-afcc-a13e495c5f3d",
+   "front": "How does paroxysmal sympathetic hyperactivity present after severe TBI?",
+   "back": "Episodes of tachycardia, hypertension, fever, tachypnoea, sweating and posturing, often as sedation is withdrawn. It is diagnosed after excluding sepsis, seizures and raised ICP.",
+   "tier": "concept",
+   "section": "complications",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-transfusion",
+   "id": "6b737644-99a7-4ffd-9302-a1a92ac6271b",
+   "front": "How do HEMOTION and TRAIN inform the haemoglobin threshold in TBI?",
+   "back": "HEMOTION found no significant benefit with a threshold of 10 g/dL over 7 g/dL and more ARDS. TRAIN favoured a threshold below 9 g/dL over below 7 g/dL in acute brain injury. A target near 9 g/dL is reasonable.",
+   "tier": "concept",
+   "section": "evidence",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-oxytc",
+   "id": "eb3dc118-eaca-4ec9-9c6e-2eedd473f6bc",
+   "front": "What did OXY-TC show about adding PbtO₂ monitoring in severe TBI?",
+   "back": "Poor 6-month outcome was 51% with ICP-guided care and 52% with combined monitoring, with more catheter dysfunction. BOOST-3 and BONANZA are testing the strategy further.",
+   "tier": "recall",
+   "section": "evidence",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  }
+ ],
+ "mcqs": [
+  {
+   "key": "q-sbp",
+   "id": "82751a7a-2f3a-414a-9a26-1d72e7ae96fb",
+   "stem": "A 30-year-old motorcyclist with GCS 6 has a systolic pressure of 102 mmHg. What is the minimum systolic target for this age?",
+   "options": [
+    {
+     "key": "A",
+     "text": "90 mmHg"
+    },
+    {
+     "key": "B",
+     "text": "100 mmHg"
+    },
+    {
+     "key": "C",
+     "text": "110 mmHg"
+    },
+    {
+     "key": "D",
+     "text": "130 mmHg"
+    }
+   ],
+   "answer": "C",
+   "explanation": "For age 15–49 or above 70 the floor is 110 mmHg. A level of 100 mmHg applies to age 50–69, so it is too low here.",
+   "pearl": "Blood pressure targets in TBI depend on age.",
+   "difficulty": "easy",
+   "section": "targets",
+   "evidence": "at least 110 mmHg (age 15–49 or above 70)",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-txa",
+   "id": "0006be3e-7532-46c0-a47f-d227a7be9d53",
+   "stem": "A 45-year-old presents 2 hours after a fall with GCS 11 and a frontal contusion on CT. There is no extracranial bleeding. What is the best use of tranexamic acid?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1 g over 10 min, then 1 g over 8 h"
+    },
+    {
+     "key": "B",
+     "text": "A single 2 g bolus, with no infusion"
+    },
+    {
+     "key": "C",
+     "text": "1 g over 10 min, then 1 g over 24 h"
+    },
+    {
+     "key": "D",
+     "text": "Withhold it as the bleed is cerebral"
+    }
+   ],
+   "answer": "A",
+   "explanation": "CRASH-3 supports 1 g over 10 minutes then 1 g over 8 hours within 3 hours, with the clearest benefit in mild and moderate injury. An isolated cerebral bleed is an indication, not a reason to withhold.",
+   "pearl": "Tranexamic acid in TBI works best when given early.",
+   "difficulty": "easy",
+   "section": "targets",
+   "evidence": "give 1 g over 10 minutes, then 1 g over 8 hours, within 3 hours of injury",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-icp-first",
+   "id": "5aa51157-4db3-4176-9562-f821f7ac4a84",
+   "stem": "A sedated patient with severe TBI has ICP 28 mmHg for 15 minutes. Pupils are equal, transducer and ventilation are checked. What is the next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Start a thiopental infusion"
+    },
+    {
+     "key": "B",
+     "text": "Cool the patient to 33 °C"
+    },
+    {
+     "key": "C",
+     "text": "Hyperventilate to PaCO₂ 28"
+    },
+    {
+     "key": "D",
+     "text": "Give a hypertonic saline bolus"
+    }
+   ],
+   "answer": "D",
+   "explanation": "This is Tier 1: deepen sedation, give a hyperosmolar bolus and drain CSF. Barbiturates are Tier 3, cooling below 35 °C and routine PaCO₂ below 30 are not recommended.",
+   "pearl": "Escalate ICP therapy one tier at a time.",
+   "difficulty": "medium",
+   "section": "escalation",
+   "evidence": "deeper sedation, hypertonic saline or mannitol bolus, CSF drainage",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-pbto2",
+   "id": "fe84962e-46cc-4014-989c-7f86d1f5ca3a",
+   "stem": "A monitored patient with severe TBI has ICP 14 mmHg, CPP 62 mmHg and PbtO₂ 12 mmHg. The probe position is correct. Which is the best response?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Give mannitol to lower ICP further"
+    },
+    {
+     "key": "B",
+     "text": "Improve cerebral oxygen delivery"
+    },
+    {
+     "key": "C",
+     "text": "Hyperventilate to reduce ICP now"
+    },
+    {
+     "key": "D",
+     "text": "Proceed to decompressive surgery"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Normal ICP with low PbtO₂ is SIBICC type C: raise CPP, PaO₂, PaCO₂ or haemoglobin as needed. Hyperventilation would worsen brain hypoxia, and ICP-lowering therapy does not address the problem.",
+   "pearl": "A normal ICP does not exclude brain hypoxia.",
+   "difficulty": "medium",
+   "section": "escalation",
+   "evidence": "C | 22 mmHg or less | Below 20 mmHg | Raise oxygen delivery: CPP, PaO₂, PaCO₂, haemoglobin",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-asdh",
+   "id": "f4eed4c4-d689-441c-b1a1-be861f7eb135",
+   "stem": "A comatose patient has an acute subdural haematoma 13 mm thick with 7 mm midline shift. Pupils are equal. What is indicated?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Urgent surgical evacuation"
+    },
+    {
+     "key": "B",
+     "text": "Repeat CT in six hours"
+    },
+    {
+     "key": "C",
+     "text": "ICP monitoring alone first"
+    },
+    {
+     "key": "D",
+     "text": "Mannitol and observation"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Thickness above 10 mm or shift above 5 mm needs evacuation at any GCS. Waiting for a repeat scan or relying on monitoring delays definitive treatment.",
+   "pearl": "Size and shift decide surgery in acute subdural haematoma, not GCS alone.",
+   "difficulty": "easy",
+   "section": "surgery",
+   "evidence": "Thickness above 10 mm or shift above 5 mm at any GCS",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-dc-early",
+   "id": "50a538f7-41f1-4e3b-9263-cf1ea6cc0bf0",
+   "stem": "A patient with diffuse injury has ICP 23 mmHg for 20 minutes on day 1, before osmotherapy or CSF drainage. What should be done about craniectomy?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Perform bifrontal surgery now"
+    },
+    {
+     "key": "B",
+     "text": "Perform unilateral surgery now"
+    },
+    {
+     "key": "C",
+     "text": "Escalate medical therapy first"
+    },
+    {
+     "key": "D",
+     "text": "Cool to 33 °C before surgery"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Decompression is for late refractory ICP. DECRA showed worse function with early bifrontotemporoparietal surgery, so tiered medical therapy comes first.",
+   "pearl": "Do not decompress early for moderate ICP elevation.",
+   "difficulty": "medium",
+   "section": "surgery",
+   "evidence": "It is recommended for late refractory ICP, not for early refractory ICP.",
+   "tags": [
+    "DECRA"
+   ],
+   "status": null
+  },
+  {
+   "key": "q-rescueicp",
+   "id": "9794ac02-ec1e-42b6-9d8b-bb66a50f784b",
+   "stem": "ICP stays above 25 mmHg despite two tiers of therapy. The family asks what secondary craniectomy is likely to change. Which answer is most accurate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Better recovery with no added disability"
+    },
+    {
+     "key": "B",
+     "text": "Lower death rate, more dependent survivors"
+    },
+    {
+     "key": "C",
+     "text": "Unchanged death rate, shorter ICU stay"
+    },
+    {
+     "key": "D",
+     "text": "Higher death rate, fewer vegetative states"
+    }
+   ],
+   "answer": "B",
+   "explanation": "RESCUEicp showed 6-month death of 26.9% versus 48.9%, with more survivors in vegetative or severely disabled states. It is not a promise of good recovery.",
+   "pearl": "Counsel that decompression trades mortality for a risk of dependency.",
+   "difficulty": "medium",
+   "section": "evidence",
+   "evidence": "6-month death 26.9% with surgery versus 48.9% with medical care",
+   "tags": [
+    "RESCUEicp"
+   ],
+   "status": null
+  },
+  {
+   "key": "q-fluid",
+   "id": "5543d03e-7895-483c-a560-9a877c584df9",
+   "stem": "A hypotensive patient with isolated severe TBI needs volume resuscitation. Which fluid should be avoided on the basis of trial harm?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.9% saline"
+    },
+    {
+     "key": "B",
+     "text": "Packed cells"
+    },
+    {
+     "key": "C",
+     "text": "4% albumin"
+    },
+    {
+     "key": "D",
+     "text": "Whole blood"
+    }
+   ],
+   "answer": "C",
+   "explanation": "SAFE-TBI showed higher 24-month mortality with 4% albumin than saline. Saline is the usual crystalloid, and blood products are used when bleeding requires them.",
+   "pearl": "Avoid albumin in TBI.",
+   "difficulty": "easy",
+   "section": "targets",
+   "evidence": "4% albumin increased 24-month mortality compared with saline",
+   "tags": [
+    "SAFE-TBI"
+   ],
+   "status": null
+  },
+  {
+   "key": "q-sodium",
+   "id": "8123ce22-b16d-4d3d-a228-39556c383ae2",
+   "stem": "Four days after TBI a patient has sodium 126 mmol/L, urine output 300 mL/h, high urine sodium, tachycardia and a negative fluid balance. What is the best management?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Restrict water to 800 mL a day"
+    },
+    {
+     "key": "B",
+     "text": "Start desmopressin every 12 hours"
+    },
+    {
+     "key": "C",
+     "text": "Give furosemide with free water"
+    },
+    {
+     "key": "D",
+     "text": "Replace salt and volume"
+    }
+   ],
+   "answer": "D",
+   "explanation": "High output with volume depletion indicates cerebral salt wasting, treated with salt and volume, with fludrocortisone if needed. Water restriction suits SIADH and would worsen hypovolaemia; desmopressin treats diabetes insipidus.",
+   "pearl": "Volume status separates salt wasting from SIADH.",
+   "difficulty": "medium",
+   "section": "complications",
+   "evidence": "Treatment | Water replacement, desmopressin | Restrict free water cautiously, hypertonic saline | Salt and volume, fludrocortisone",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-apixaban",
+   "id": "98156285-22bd-4d4b-be24-adfb7d077057",
+   "stem": "A 74-year-old on apixaban has a traumatic subdural haemorrhage after a fall. Which reversal is preferred?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Idarucizumab"
+    },
+    {
+     "key": "B",
+     "text": "4-factor PCC"
+    },
+    {
+     "key": "C",
+     "text": "Fresh frozen plasma"
+    },
+    {
+     "key": "D",
+     "text": "Vitamin K alone"
+    }
+   ],
+   "answer": "B",
+   "explanation": "4-factor PCC is preferred over andexanet alfa for factor Xa inhibitors. Idarucizumab reverses dabigatran only, and plasma or vitamin K do not reverse apixaban.",
+   "pearl": "Match the reversal agent to the anticoagulant.",
+   "difficulty": "easy",
+   "section": "targets",
+   "evidence": "Factor Xa inhibitor | 4-factor PCC, preferred over andexanet alfa",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-herniation",
+   "id": "01504e9b-703a-45e9-af57-da892feb0060",
+   "stem": "A patient with a right temporal contusion develops a fixed, dilated right pupil. Which is the most appropriate immediate action?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Osmotic bolus, urgent CT and surgery"
+    },
+    {
+     "key": "B",
+     "text": "Wait for the next hourly neuro check"
+    },
+    {
+     "key": "C",
+     "text": "Start cEEG and recheck in one hour"
+    },
+    {
+     "key": "D",
+     "text": "Lumbar puncture to measure pressure"
+    }
+   ],
+   "answer": "A",
+   "explanation": "This is uncal herniation until proven otherwise: hyperosmolar bolus, brief hyperventilation as a bridge, urgent CT and neurosurgery. Lumbar puncture can precipitate brainstem herniation.",
+   "pearl": "A new dilated pupil is a surgical emergency.",
+   "difficulty": "easy",
+   "section": "escalation",
+   "evidence": "head up, check airway and ventilation, give a hyperosmolar bolus, hyperventilate briefly as a bridge",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-transfusion",
+   "id": "ecafa2ae-3b72-4fb0-8469-95ef02e00c76",
+   "stem": "A stable patient with severe TBI has haemoglobin 8.2 g/dL and low brain oxygen. Which approach best fits current trial evidence?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Transfuse only when below 6 g/dL"
+    },
+    {
+     "key": "B",
+     "text": "Transfuse only when below 7 g/dL"
+    },
+    {
+     "key": "C",
+     "text": "Transfuse to a level near 9 g/dL"
+    },
+    {
+     "key": "D",
+     "text": "Transfuse to a level near 13 g/dL"
+    }
+   ],
+   "answer": "C",
+   "explanation": "TRAIN favoured a threshold below 9 g/dL over below 7 g/dL in acute brain injury. HEMOTION showed no significant difference with 10 g/dL and more ARDS, so very high targets are not supported.",
+   "pearl": "A moderately liberal haemoglobin target is reasonable in acute brain injury.",
+   "difficulty": "hard",
+   "section": "evidence",
+   "evidence": "a haemoglobin target near 9 g/dL is reasonable in acute brain injury",
+   "tags": [
+    "TRAIN",
+    "HEMOTION"
+   ],
+   "status": null
+  }
+ ],
+ "pearls": [
+  {
+   "key": "p-motor",
+   "id": "3393",
+   "text": "Chart the motor score and both pupils, not just the GCS total: sedation, intubation and intoxication distort the sum.",
+   "topic": "Assessment",
+   "section": "overview",
+   "evidence": "Record the **motor score** and both **pupils** every time."
+  },
+  {
+   "key": "p-dai",
+   "id": "3394",
+   "text": "A comatose patient with a near-normal CT after a high-speed crash needs MRI consideration for diffuse axonal injury.",
+   "topic": "Diffuse axonal injury",
+   "section": "etiology",
+   "evidence": "Coma out of proportion to CT"
+  },
+  {
+   "key": "p-autoreg",
+   "id": "3395",
+   "text": "When autoregulation is lost, cerebral blood flow follows blood pressure, so both hypotension and excessive pressure can injure the brain.",
+   "topic": "Physiology",
+   "section": "patho",
+   "evidence": "After TBI it is often impaired, so flow follows blood pressure."
+  },
+  {
+   "key": "p-artefact",
+   "id": "3396",
+   "text": "Before escalating for a high ICP, check the transducer, neck position, ventilator synchrony, gases, temperature, sodium, seizures and the need for a new CT.",
+   "topic": "ICP",
+   "section": "escalation",
+   "evidence": "Before escalating, exclude an artefact or a reversible cause"
+  },
+  {
+   "key": "p-bolus",
+   "id": "3397",
+   "text": "Give hyperosmolar therapy as boluses for a measured ICP rise or herniation signs, not by the clock.",
+   "topic": "Osmotherapy",
+   "section": "escalation",
+   "evidence": "Use boluses for a measured rise or signs of herniation, not on a fixed schedule."
+  },
+  {
+   "key": "p-donot",
+   "id": "3398",
+   "text": "Keep PaCO₂ out of the below-30 mmHg range except as a brief rescue, and never add prophylactic barbiturates or cooling below 35 °C.",
+   "topic": "ICP",
+   "section": "escalation",
+   "evidence": "routine hyperventilation to PaCO₂ below 30 mmHg, prophylactic barbiturates"
+  },
+  {
+   "key": "p-onehit",
+   "id": "3399",
+   "text": "Transfer is a high-risk period: one episode of hypoxaemia or hypotension worsens outcome, so monitor SpO₂, blood pressure and end-tidal CO₂ throughout.",
+   "topic": "Prehospital and transfer",
+   "section": "targets",
+   "evidence": "a single period of hypotension or hypoxaemia worsens outcome"
+  },
+  {
+   "key": "p-bestrip",
+   "id": "3400",
+   "text": "No ICP monitor is not no protocol: use structured treatment guided by serial examination and CT.",
+   "topic": "Resource-limited care",
+   "section": "evidence",
+   "evidence": "without a monitor, follow a structured protocol with serial CT and examination"
+  },
+  {
+   "key": "p-flap",
+   "id": "3401",
+   "text": "After evacuating an acute subdural haematoma, replace the bone flap if it can be done without compressing the brain.",
+   "topic": "Surgery",
+   "section": "evidence",
+   "evidence": "replace the bone flap when it can be done without compressing the brain"
+  },
+  {
+   "key": "p-pfossa",
+   "id": "3402",
+   "text": "Posterior fossa haematomas can deteriorate abruptly: fourth ventricle or cistern compression, hydrocephalus or a new deficit calls for surgery.",
+   "topic": "Surgery",
+   "section": "surgery",
+   "evidence": "Fourth ventricle or cistern compression, hydrocephalus or neurological dysfunction"
+  },
+  {
+   "key": "p-psh",
+   "id": "3403",
+   "text": "Treat paroxysmal sympathetic hyperactivity only after sepsis, seizures and raised ICP are excluded.",
+   "topic": "Complications",
+   "section": "complications",
+   "evidence": "Exclude sepsis, seizures and raised ICP first."
+  },
+  {
+   "key": "p-pituitary",
+   "id": "3404",
+   "text": "Unexplained hypotension, hypoglycaemia or hyponatraemia after TBI should prompt a cortisol test for hypopituitarism.",
+   "topic": "Endocrine",
+   "section": "complications",
+   "evidence": "unexplained hypotension, hypoglycaemia or hyponatraemia needs a cortisol test"
+  },
+  {
+   "key": "p-cool",
+   "id": "3405",
+   "text": "Prevent and treat fever in TBI, but do not cool routinely: hypothermia trials showed no benefit or harm.",
+   "topic": "Temperature",
+   "section": "evidence",
+   "evidence": "prevent fever; do not cool routinely"
+  }
+ ]
+}

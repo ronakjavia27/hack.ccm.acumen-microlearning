@@ -1,0 +1,939 @@
+{
+ "_bundle": "ventilator-associated-pneumonia-icu",
+ "uid": "r9j7fm3p",
+ "rev": 0,
+ "dialect": 1,
+ "cards": [
+  {
+   "key": "c-vap-definition",
+   "id": "dde9d8da-4737-4bd2-80d4-d707b8e2c823",
+   "front": "How is VAP defined by timing?",
+   "back": "Pneumonia arising 48 hours or more after endotracheal intubation.",
+   "tier": "recall",
+   "section": "overview",
+   "page": true
+  },
+  {
+   "key": "c-vat-vs-vap",
+   "id": "6af4eb39-1a56-440d-b3f5-0841bf372bf5",
+   "front": "How does ventilator-associated tracheobronchitis (VAT) differ from VAP?",
+   "back": "VAT has the same infective features without a new infiltrate, and IDSA/ATS suggests withholding antibiotics for it (weak).",
+   "tier": "recall",
+   "section": "dx",
+   "page": false
+  },
+  {
+   "key": "c-daily-risk",
+   "id": "7eb9b3aa-ca35-4f0a-b2ea-44845404c235",
+   "front": "What is the daily risk of VAP across the course of ventilation?",
+   "back": "About 3% per day in the first 5 days, 2% per day from day 5 to 10, then 1% per day.",
+   "tier": "recall",
+   "section": "epi",
+   "page": true
+  },
+  {
+   "key": "c-trauma-incidence",
+   "id": "cafb244b-4a95-4d60-b860-6e03458ca185",
+   "front": "What VAP incidence is reported in trauma and brain injury?",
+   "back": "About 50%, probably from depressed consciousness and microaspiration at the time of injury.",
+   "tier": "recall",
+   "section": "epi",
+   "page": false
+  },
+  {
+   "key": "c-mdr-risk-factors",
+   "id": "ff24e99a-5f33-4cdb-8957-b886fa0d9bb1",
+   "front": "What are the five IDSA/ATS MDR risk factors for VAP?",
+   "back": "IV antibiotics within 90 days, septic shock at VAP onset, ARDS preceding VAP, 5 or more days of hospitalisation before VAP, and acute renal replacement therapy before VAP.",
+   "tier": "recall",
+   "section": "micro",
+   "page": true
+  },
+  {
+   "key": "c-bal-psb-thresholds",
+   "id": "c1fe5640-e3bc-4d79-a637-576303b211a3",
+   "front": "What are the BAL and PSB quantitative culture thresholds for VAP?",
+   "back": "BAL 10⁴ CFU/mL and PSB 10³ CFU/mL. Below these in a stable patient, antibiotics can be withheld (weak recommendation).",
+   "tier": "recall",
+   "section": "sampling",
+   "page": true
+  },
+  {
+   "key": "c-eta-pvap",
+   "id": "290becdc-106b-4eed-850b-4d6f9dad244e",
+   "front": "What endotracheal aspirate threshold meets NHSN PVAP criterion 1?",
+   "back": "10⁵ CFU/mL, alongside BAL 10⁴ CFU/mL, lung tissue 10⁴ CFU/g and PSB 10³ CFU/mL.",
+   "tier": "recall",
+   "section": "vae",
+   "page": false
+  },
+  {
+   "key": "c-sample-preference",
+   "id": "9318a806-d309-48dc-b0a7-5915dab17e0f",
+   "front": "Which sampling approach does IDSA/ATS prefer for suspected VAP?",
+   "back": "Noninvasive endotracheal aspirate with semiquantitative culture, rather than invasive quantitative culture (weak recommendation).",
+   "tier": "recall",
+   "section": "dx",
+   "page": true
+  },
+  {
+   "key": "c-pct-to-start",
+   "id": "5bb395fe-39d0-4197-a242-f2425af734f0",
+   "front": "Should procalcitonin be used to decide whether to start antibiotics for suspected VAP?",
+   "back": "No. Clinical criteria alone are recommended (strong recommendation), and CPIS is not added either.",
+   "tier": "recall",
+   "section": "dx",
+   "page": true
+  },
+  {
+   "key": "c-vac-definition",
+   "id": "6c573f72-85b9-4ad6-8d82-ad16c9a0407e",
+   "front": "What defines a ventilator-associated condition (VAC)?",
+   "back": "After at least 2 stable or improving days, a rise in daily minimum PEEP of 3 cmH₂O or more, or FiO₂ of 0.20 or more, sustained for at least 2 calendar days.",
+   "tier": "recall",
+   "section": "vae",
+   "page": true
+  },
+  {
+   "key": "c-ivac-adds",
+   "id": "b5f6802c-838c-41b7-9710-66f7de7c0baf",
+   "front": "What does IVAC add to VAC?",
+   "back": "A temperature above 38 °C or below 36 °C, or WBC 12 000 or more or 4000 or less, plus a new antimicrobial continued for at least 4 qualifying days.",
+   "tier": "recall",
+   "section": "vae",
+   "page": false
+  },
+  {
+   "key": "c-purulent-definition",
+   "id": "3f181679-351f-49b4-9122-135d042fb309",
+   "front": "How does NHSN define purulent respiratory secretions?",
+   "back": "25 or more neutrophils and 10 or fewer squamous cells per low-power field.",
+   "tier": "recall",
+   "section": "vae",
+   "page": false
+  },
+  {
+   "key": "c-vae-earliest-day",
+   "id": "2efaa689-1aef-4003-9ccb-372cdb3e62b9",
+   "front": "What is the earliest ventilator day on which a VAE can be declared?",
+   "back": "Day 3 of mechanical ventilation.",
+   "tier": "recall",
+   "section": "vae",
+   "page": false
+  },
+  {
+   "key": "c-pvap-excluded-organisms",
+   "id": "9f3df8f0-3860-4f5f-a815-7fde79c0b22a",
+   "front": "Which organisms from respiratory secretions do not count towards PVAP?",
+   "back": "Candida, coagulase-negative staphylococci and Enterococcus count only when found in lung tissue or pleural fluid.",
+   "tier": "recall",
+   "section": "vae",
+   "page": false
+  },
+  {
+   "key": "c-mrsa-cover-trigger",
+   "id": "83c109e9-ab5e-4f5f-add1-efd6483625f9",
+   "front": "When does IDSA/ATS suggest empiric MRSA cover for VAP?",
+   "back": "With an MDR risk factor, when more than 10 to 20% of local S. aureus isolates are methicillin-resistant, or when MRSA prevalence is unknown.",
+   "tier": "recall",
+   "section": "empiric",
+   "page": true
+  },
+  {
+   "key": "c-double-cover-trigger",
+   "id": "84a22f6d-d84f-4541-b11d-784b8e4796b5",
+   "front": "When are two antipseudomonal agents suggested empirically for VAP?",
+   "back": "With an MDR risk factor, more than 10% Gram-negative resistance to the planned agent, or no local data; bronchiectasis or cystic fibrosis also calls for two agents.",
+   "tier": "recall",
+   "section": "empiric",
+   "page": true
+  },
+  {
+   "key": "c-vancomycin-dose",
+   "id": "773b3314-527e-45c6-a47a-7c94b35c5456",
+   "front": "What empiric vancomycin dosing does IDSA/ATS list for VAP?",
+   "back": "15 mg/kg IV every 8 to 12 h, with a loading dose of 25 to 30 mg/kg in severe illness.",
+   "tier": "recall",
+   "section": "empiric",
+   "page": false
+  },
+  {
+   "key": "c-meropenem-piptazo-dose",
+   "id": "39ff5d1d-ca48-4151-b84e-b9d143b81ac2",
+   "front": "What are the IDSA/ATS empiric doses of meropenem and piperacillin-tazobactam for VAP?",
+   "back": "Meropenem 1 g every 8 h and piperacillin-tazobactam 4.5 g every 6 h.",
+   "tier": "recall",
+   "section": "empiric",
+   "page": false
+  },
+  {
+   "key": "c-colistin-dosing",
+   "id": "ad1214f5-e708-48e4-9fb4-c79c17c67e86",
+   "front": "What colistin dosing does IDSA/ATS list for VAP?",
+   "back": "A 5 mg/kg IV loading dose, then 2.5 mg × (1.5 × CrCl + 30) every 12 h.",
+   "tier": "recall",
+   "section": "empiric",
+   "page": false
+  },
+  {
+   "key": "c-india-empiric-late",
+   "id": "421ba330-0f40-4f21-8ef9-7e44e1342851",
+   "front": "What empiric regimen does ICMR guidance list for late-onset VAP or prior antibiotic exposure?",
+   "back": "Meropenem or imipenem-cilastatin plus amikacin, ceftazidime-avibactam with aztreonam, or colistin or polymyxin B where carbapenem resistance exceeds 20%.",
+   "tier": "recall",
+   "section": "empiric",
+   "page": false
+  },
+  {
+   "key": "c-aminoglycoside-mono",
+   "id": "f504db52-62b3-4bf6-8be4-5a8fe48d3d16",
+   "front": "Is an aminoglycoside acceptable as the only agent for Pseudomonas VAP?",
+   "back": "No. Aminoglycoside monotherapy is recommended against; choose by susceptibility and use two susceptible agents in septic shock or mortality risk above 25%.",
+   "tier": "recall",
+   "section": "directed",
+   "page": false
+  },
+  {
+   "key": "c-tigecycline-acinetobacter",
+   "id": "c22701c4-f124-4bd1-b735-9ed11f5642e1",
+   "front": "What is the IDSA/ATS position on tigecycline for Acinetobacter VAP?",
+   "back": "It is recommended against. Use a carbapenem or ampicillin-sulbactam if susceptible.",
+   "tier": "recall",
+   "section": "directed",
+   "page": false
+  },
+  {
+   "key": "c-polymyxin-only",
+   "id": "bfc4f30c-12d0-45a6-8e30-10f8e5634259",
+   "front": "How is polymyxin-only susceptible Gram-negative VAP treated?",
+   "back": "IV polymyxin plus adjunctive inhaled colistin; no rifampicin is added for colistin-only Acinetobacter.",
+   "tier": "recall",
+   "section": "directed",
+   "page": true
+  },
+  {
+   "key": "c-standard-duration",
+   "id": "ceabaf18-2827-43ca-87d9-a5b3b4c0fc40",
+   "front": "What is the standard antibiotic duration for VAP in a responding patient?",
+   "back": "7 days (IDSA/ATS strong recommendation); the ERS guideline suggests 7 to 8 days.",
+   "tier": "recall",
+   "section": "duration",
+   "page": true
+  },
+  {
+   "key": "c-longer-course-indications",
+   "id": "9854f582-5bae-4afb-aa99-a2e21cb5639e",
+   "front": "When is a course longer than 7 days considered for VAP?",
+   "back": "Immunodeficiency, empyema, lung abscess, cavitation or necrotising pneumonia.",
+   "tier": "recall",
+   "section": "duration",
+   "page": false
+  },
+  {
+   "key": "c-pneuma-nonfermenters",
+   "id": "fce57513-5547-4689-9524-8f84a8d4421a",
+   "front": "What did PneumA show for non-fermenting Gram-negative VAP?",
+   "back": "Recurrence was 40.6% with 8 days versus 25.4% with 15 days, without a mortality difference.",
+   "tier": "recall",
+   "section": "duration",
+   "page": true
+  },
+  {
+   "key": "c-regard-vap",
+   "id": "f601e42d-9df8-4925-9e77-eb8e55e9767c",
+   "front": "What did REGARD-VAP show about individualised short-course therapy?",
+   "back": "Median duration was 6 days versus 14 days, and death or pneumonia recurrence at 60 days was 41% versus 44%.",
+   "tier": "recall",
+   "section": "evid",
+   "page": false
+  },
+  {
+   "key": "c-inhale-result",
+   "id": "9dc54dbb-07ff-411a-a24c-f64d169b2525",
+   "front": "What did INHALE show for adjunctive inhaled amikacin in ventilated Gram-negative pneumonia?",
+   "back": "No survival benefit: 75% with amikacin versus 77% with placebo at days 28 to 32.",
+   "tier": "recall",
+   "section": "evid",
+   "page": false
+  },
+  {
+   "key": "c-head-of-bed",
+   "id": "a55ab77a-f493-4562-8555-b33a019d5277",
+   "front": "What head-of-bed elevation is an essential VAP prevention practice?",
+   "back": "Head of bed elevated 30 to 45° (SHEA/IDSA/APIC 2022).",
+   "tier": "recall",
+   "section": "prevent",
+   "page": true
+  },
+  {
+   "key": "c-oral-care",
+   "id": "0358b8dd-d992-4a50-abce-d7e2a8f63925",
+   "front": "What oral care does SHEA/IDSA/APIC 2022 recommend for VAP prevention?",
+   "back": "Daily toothbrushing without chlorhexidine; chlorhexidine is not recommended because of possible mortality harm and no clear VAP benefit.",
+   "tier": "recall",
+   "section": "prevent",
+   "page": true
+  },
+  {
+   "key": "c-sdd-condition",
+   "id": "85caa28d-4647-4b66-8b7b-f2a1182598b9",
+   "front": "In which ICUs may selective decontamination be considered?",
+   "back": "Only in ICUs with ESBL bloodstream isolates below 5%.",
+   "tier": "recall",
+   "section": "prevent",
+   "page": false
+  },
+  {
+   "key": "c-subglottic-drainage",
+   "id": "b6330c34-6622-466f-95d1-71e11064332d",
+   "front": "What does subglottic secretion drainage achieve and when is it used?",
+   "back": "About 44% fewer VAPs, in patients expected to need ventilation beyond 48 to 72 h.",
+   "tier": "recall",
+   "section": "prevent",
+   "page": true
+  },
+  {
+   "key": "c-prophy-vap",
+   "id": "eaef3f1c-a4c5-4d5e-8671-64693648d1f2",
+   "front": "What did PROPHY-VAP show?",
+   "back": "One ceftriaxone 2 g dose within 12 h of intubation lowered early VAP in comatose brain-injured patients: 14% versus 32% (hazard ratio 0.60).",
+   "tier": "recall",
+   "section": "evid",
+   "page": false
+  },
+  {
+   "key": "c-amikinhal",
+   "id": "799ca9ba-4baa-4cce-9778-4e1e136a586a",
+   "front": "What did AMIKINHAL show?",
+   "back": "Inhaled amikacin 20 mg/kg ideal body weight daily for 3 days lowered VAP at 28 days: 15% versus 22%.",
+   "tier": "recall",
+   "section": "evid",
+   "page": false
+  },
+  {
+   "key": "c-suddicu",
+   "id": "6cf682be-53b5-4260-812c-c107354e0971",
+   "front": "What did the international SuDDICU trial show for selective decontamination?",
+   "back": "In-hospital death within 90 days was 27.9% versus 29.5% (odds ratio 0.93, 95% CI 0.84 to 1.05), a non-significant difference, with fewer antibiotic-resistant organisms (16.8% versus 26.8%).",
+   "tier": "recall",
+   "section": "evid",
+   "page": false
+  },
+  {
+   "key": "c-why-sample-first",
+   "id": "f988a71b-423e-40cb-b4ea-d3e93319a4c5",
+   "front": "Why should a lower-respiratory sample be taken before antibiotics in suspected VAP?",
+   "back": "A negative sample taken before an antibiotic change makes pneumonia unlikely, so the antibiotic can be withdrawn. An invasive culture below BAL 10⁴ or PSB 10³ CFU/mL in a stable patient is a reason to withhold or stop therapy, which avoids unnecessary antibiotic days.",
+   "tier": "concept",
+   "section": "sampling",
+   "page": true
+  },
+  {
+   "key": "c-vac-is-not-vap",
+   "id": "18829226-9547-4cb1-87c4-853da89f21dd",
+   "front": "Why is a VAC not the same as VAP?",
+   "back": "VAC is defined by a sustained rise in PEEP or FiO₂ and is a surveillance signal; fluid overload, atelectasis, ARDS and pulmonary embolism also cause it. PVAP additionally needs IVAC plus a qualifying culture, purulent secretions with an organism, or criterion 3 evidence.",
+   "tier": "concept",
+   "section": "vae",
+   "page": true
+  },
+  {
+   "key": "c-vae-tiers",
+   "id": "17cd4c47-1353-4e98-ad63-43e772d3b805",
+   "front": "How do VAC, IVAC and PVAP build on each other?",
+   "back": "VAC is sustained worsening of oxygenation after a stable baseline. IVAC adds an infection signal (temperature or WBC criterion) and a new antimicrobial for at least 4 days. PVAP adds respiratory evidence: a culture at threshold, purulent secretions with an organism, or criterion 3 evidence.",
+   "tier": "concept",
+   "section": "vae",
+   "page": false
+  },
+  {
+   "key": "c-empiric-logic",
+   "id": "a21f9063-32e0-4fc2-86d6-5cb747188d72",
+   "front": "How do MDR risk factors and unit resistance data change empiric VAP therapy?",
+   "back": "They decide how broad to go. An MDR risk factor, unit MRSA above 10 to 20% or unknown prevalence adds MRSA cover, and an MDR risk factor, more than 10% Gram-negative resistance or no local data adds a second antipseudomonal class. Without these, one antipseudomonal agent that also covers MSSA is enough.",
+   "tier": "concept",
+   "section": "empiric",
+   "page": true
+  },
+  {
+   "key": "c-avoid-sole-agents",
+   "id": "4d31f26c-e69a-44f7-852e-3e89065d849e",
+   "front": "Why are an aminoglycoside or colistin avoided as the only antipseudomonal agent?",
+   "back": "IDSA/ATS advises avoiding them as the sole antipseudomonal agent when alternatives exist and recommends against aminoglycoside monotherapy for Pseudomonas VAP. Aztreonam is an adjunct only where no other options exist, paired with another β-lactam.",
+   "tier": "concept",
+   "section": "empiric",
+   "page": false
+  },
+  {
+   "key": "c-crab-regimen",
+   "id": "114fdb53-0d13-4afb-a6af-18f0bfba7eeb",
+   "front": "How is invasive carbapenem-resistant Acinetobacter (CRAB) VAP treated per IDSA?",
+   "back": "Sulbactam-durlobactam plus a carbapenem is the priority regimen. If it is unavailable, high-dose ampicillin-sulbactam (27 g daily: 18 g ampicillin and 9 g sulbactam) with at least one other agent is the alternative.",
+   "tier": "concept",
+   "section": "directed",
+   "page": false
+  },
+  {
+   "key": "c-inhaled-role",
+   "id": "0a39e397-09e3-4728-8a7f-70cde7aefbf4",
+   "front": "When are inhaled antibiotics used in VAP treatment?",
+   "back": "Only as an adjunct to IV therapy for Gram-negative VAP susceptible only to aminoglycosides or polymyxins, or as a last resort in non-responders. Routine adjunctive inhaled amikacin did not improve survival in INHALE (75% versus 77%).",
+   "tier": "concept",
+   "section": "directed",
+   "page": false
+  },
+  {
+   "key": "c-review-48-72",
+   "id": "add1fc38-de2a-4389-a718-67da7c217b6b",
+   "front": "What should happen 48 to 72 hours after starting empiric therapy for VAP?",
+   "back": "Review cultures and the clinical response and de-escalate to the narrowest active agent. If the invasive culture is below threshold and the patient is stable, stop; if the patient is responding, plan 7 days in total.",
+   "tier": "concept",
+   "section": "duration",
+   "page": true
+  },
+  {
+   "key": "c-non-response",
+   "id": "5c4ba318-7738-457e-8d1c-4135d346e6db",
+   "front": "What should you consider when VAP is not improving at 48 to 72 hours?",
+   "back": "Reconsider the diagnosis (atelectasis, oedema, ARDS, embolism), a resistant or uncovered organism, an undrained complication such as empyema or lung abscess, and a second infection source. Repeat sampling before simply escalating.",
+   "tier": "concept",
+   "section": "duration",
+   "page": false
+  },
+  {
+   "key": "c-pct-cpis-use",
+   "id": "9524a244-e51b-4297-870e-88df89c26963",
+   "front": "How should procalcitonin and CPIS be used in VAP?",
+   "back": "Neither decides whether to start antibiotics; clinical criteria alone are used. Procalcitonin plus clinical criteria may help decide when to stop, but CPIS should not be used.",
+   "tier": "concept",
+   "section": "duration",
+   "page": false
+  },
+  {
+   "key": "c-short-course-logic",
+   "id": "94642b56-4cb9-4faa-bc8f-2fc61ef4407b",
+   "front": "Why is a short antibiotic course acceptable for most VAP despite the non-fermenter signal?",
+   "back": "PneumA showed non-inferior mortality with 8 versus 15 days, and REGARD-VAP showed individualised short courses (median 6 days) were non-inferior to 14 days. The exception is non-fermenting Gram-negatives, where recurrence was higher with the shorter course, so the stop date is individualised.",
+   "tier": "concept",
+   "section": "evid",
+   "page": false
+  },
+  {
+   "key": "c-minimise-ventilator-days",
+   "id": "5209fe0a-7aaf-455b-bc95-4d1dd40b1936",
+   "front": "Why does minimising ventilator days prevent VAP?",
+   "back": "Risk accumulates daily, and each reintubation, deep-sedation day and avoidable ventilator day adds aspiration exposure. Sedation minimisation, daily awakening and breathing trials and early mobilisation are therefore core prevention measures.",
+   "tier": "concept",
+   "section": "prevent",
+   "page": false
+  },
+  {
+   "key": "c-targeted-prophylaxis",
+   "id": "0c5801a4-01b4-4ec3-bb4e-485e01c4072b",
+   "front": "How do PROPHY-VAP and AMIKINHAL differ as VAP prevention strategies?",
+   "back": "PROPHY-VAP gave one ceftriaxone 2 g dose within 12 h of intubation to comatose brain-injured patients and lowered early VAP (14% versus 32%). AMIKINHAL gave inhaled amikacin daily for 3 days to patients ventilated for at least 72 h and lowered VAP (15% versus 22%).",
+   "tier": "concept",
+   "section": "evid",
+   "page": false
+  }
+ ],
+ "mcqs": [
+  {
+   "key": "q-mrsa-unknown",
+   "id": "cc91c4f5-5d71-4bd7-bb6a-31558c88656f",
+   "stem": "A ventilated patient develops VAP on day 6. The unit does not know the proportion of its S. aureus isolates that are methicillin-resistant, and the patient has no other MDR risk factor. What does IDSA/ATS suggest for empiric MRSA cover?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Omit MRSA cover and add it only if cultures grow it"
+    },
+    {
+     "key": "B",
+     "text": "Use MSSA-active therapy alone until cultures return"
+    },
+    {
+     "key": "C",
+     "text": "Include vancomycin or linezolid in the regimen"
+    },
+    {
+     "key": "D",
+     "text": "Add MRSA cover only if the patient is in septic shock"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Empiric MRSA cover is suggested when an MDR risk factor is present, when more than 10 to 20% of local S. aureus isolates are methicillin-resistant, or when prevalence is unknown. Unknown prevalence therefore counts as a trigger; waiting for cultures leaves a possible MRSA VAP untreated.",
+   "difficulty": "easy",
+   "section": "empiric",
+   "evidence": "MDR risk factor, unit MRSA above 10 to 20%, or MRSA prevalence unknown",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-bal-below-threshold",
+   "id": "46762f23-f7e0-4508-99a6-0395a78fd4ed",
+   "stem": "A haemodynamically stable ventilated patient with suspected VAP has a bronchoscopic BAL, taken before any antibiotic, growing 10³ CFU/mL of Klebsiella pneumoniae. What does IDSA/ATS suggest?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Treat for 7 days because any growth is significant"
+    },
+    {
+     "key": "B",
+     "text": "Withhold antibiotics because BAL is below 10⁴ CFU/mL"
+    },
+    {
+     "key": "C",
+     "text": "Repeat the BAL in 24 hours before deciding anything"
+    },
+    {
+     "key": "D",
+     "text": "Switch to a protected specimen brush for confirmation"
+    }
+   ],
+   "answer": "B",
+   "explanation": "The suggested BAL threshold is 10⁴ CFU/mL. Growth below it in a stable patient supports withholding antibiotics. Treating on any growth ignores the threshold, and repeating or switching the sampling method adds delay without changing the decision.",
+   "difficulty": "medium",
+   "section": "dx",
+   "evidence": "Withhold antibiotics if BAL is below 10⁴ CFU/mL or PSB is below 10³ CFU/mL (weak)",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-pct-start",
+   "id": "6285433d-b5ef-4305-a0bb-ef4bfaf95021",
+   "stem": "A ventilated patient has fever, a new infiltrate and purulent secretions. A colleague asks for procalcitonin before deciding on antibiotics. What does IDSA/ATS recommend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use clinical criteria alone to decide on starting antibiotics"
+    },
+    {
+     "key": "B",
+     "text": "Start antibiotics only if procalcitonin is clearly raised"
+    },
+    {
+     "key": "C",
+     "text": "Add the CPIS score to procalcitonin before starting"
+    },
+    {
+     "key": "D",
+     "text": "Wait for the sputum culture result before starting antibiotics"
+    }
+   ],
+   "answer": "A",
+   "explanation": "IDSA/ATS strongly recommends clinical criteria alone rather than procalcitonin plus clinical criteria to decide on starting antibiotics, and also suggests against adding CPIS. Procalcitonin is useful later, together with clinical criteria, to help decide when to stop.",
+   "difficulty": "easy",
+   "section": "dx",
+   "evidence": "Use clinical criteria alone, not procalcitonin plus clinical criteria (strong)",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-vac-category",
+   "id": "217d7594-942f-40eb-aa5d-dc2eccce4c22",
+   "stem": "On ventilator day 6, after 3 stable days, a patient's daily minimum PEEP rises from 5 to 8 cmH₂O and stays there for 3 days. Temperature is 37.4 °C, WBC 9000 and no new antimicrobial is started. Which NHSN category applies?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Infection-related ventilator-associated complication"
+    },
+    {
+     "key": "B",
+     "text": "Possible ventilator-associated pneumonia (PVAP)"
+    },
+    {
+     "key": "C",
+     "text": "No event, because PEEP must rise by 5 cmH₂O"
+    },
+    {
+     "key": "D",
+     "text": "Ventilator-associated condition (VAC) only"
+    }
+   ],
+   "answer": "D",
+   "explanation": "A rise of daily minimum PEEP of 3 cmH₂O or more sustained for 2 calendar days after a stable baseline meets VAC. IVAC needs a temperature or WBC criterion plus a new antimicrobial for 4 days, and PVAP needs IVAC plus respiratory evidence, so neither is met.",
+   "difficulty": "medium",
+   "section": "vae",
+   "evidence": "At least 2 calendar days of stable or falling daily minimum FiO₂ or PEEP, then a rise of daily minimum FiO₂ of 0.20 or more, or of PEEP of 3 cmH₂O or more, sustained for at least 2 calendar days",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-candida-pvap",
+   "id": "6a9c3dc0-be6b-452f-ac5e-ee36fec5aeec",
+   "stem": "A patient meets IVAC criteria and the endotracheal aspirate grows heavy Candida with purulent secretions. Does this satisfy a PVAP microbiology criterion?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes, because purulent secretions plus any organism qualifies"
+    },
+    {
+     "key": "B",
+     "text": "Yes, if the growth is 10⁵ CFU/mL or higher in the aspirate sample"
+    },
+    {
+     "key": "C",
+     "text": "No, because Candida counts only from lung tissue or pleural fluid"
+    },
+    {
+     "key": "D",
+     "text": "No, because PVAP requires a positive blood culture result as well"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Candida, coagulase-negative staphylococci and Enterococcus from respiratory secretions are excluded from PVAP and count only from lung tissue or pleural fluid. The quantitative threshold does not rescue an excluded organism, and PVAP does not need bacteraemia.",
+   "difficulty": "hard",
+   "section": "vae",
+   "evidence": "Candida, coagulase-negative staphylococci and Enterococcus from respiratory secretions do not count towards PVAP; they count only from lung tissue or pleural fluid.",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-duration-responding",
+   "id": "bfb22d2c-786c-4668-a83f-8f3c38a37dbf",
+   "stem": "A 58-year-old man has Klebsiella VAP with a susceptible isolate. He is afebrile with improving oxygenation by day 4 of effective therapy, with no empyema, abscess or cavitation. What total duration does IDSA/ATS recommend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7 days in total"
+    },
+    {
+     "key": "B",
+     "text": "14 days in total"
+    },
+    {
+     "key": "C",
+     "text": "10 days in total"
+    },
+    {
+     "key": "D",
+     "text": "3 days in total"
+    }
+   ],
+   "answer": "A",
+   "explanation": "IDSA/ATS strongly recommends 7 days of therapy for VAP in a responding patient. Longer courses are reserved for immunodeficiency, empyema, abscess, cavitation or necrotising pneumonia, and none applies here.",
+   "difficulty": "easy",
+   "section": "duration",
+   "evidence": "Standard duration for VAP in a responding patient (IDSA/ATS strong recommendation).",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-pneuma-pseudomonas",
+   "id": "c44a5e3f-8f36-451e-b531-185a9e6bd745",
+   "stem": "Which statement best summarises PneumA for VAP caused by Pseudomonas and other non-fermenting Gram-negatives?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mortality was higher with 8 days than with 15 days, at 40.6% versus 25.4%"
+    },
+    {
+     "key": "B",
+     "text": "Recurrence was higher with 8 days than 15 days, at 40.6% versus 25.4%"
+    },
+    {
+     "key": "C",
+     "text": "Recurrence did not differ between 8 and 15 days of treatment overall"
+    },
+    {
+     "key": "D",
+     "text": "Recurrence was lower with 8 days than with 15 days, at 25.4% versus 40.6%"
+    }
+   ],
+   "answer": "B",
+   "explanation": "In non-fermenters, recurrence was 40.6% with 8 days versus 25.4% with 15 days, without a mortality difference. The signal concerns recurrence, not mortality, and runs against the shorter course, which is why the stop date is individualised.",
+   "difficulty": "hard",
+   "section": "duration",
+   "evidence": "in PneumA, recurrence of Pseudomonas and other non-fermenter VAP was higher with 8 days than with 15 days (40.6% versus 25.4%), without a difference in mortality.",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-crab-priority",
+   "id": "e6e34d18-84d2-4c5e-8612-843c3640d2e0",
+   "stem": "A patient has invasive carbapenem-resistant Acinetobacter baumannii VAP. Which regimen is the IDSA priority regimen?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tigecycline plus rifampicin as dual therapy"
+    },
+    {
+     "key": "B",
+     "text": "Colistin plus rifampicin as dual therapy"
+    },
+    {
+     "key": "C",
+     "text": "Ceftazidime-avibactam as monotherapy"
+    },
+    {
+     "key": "D",
+     "text": "Sulbactam-durlobactam plus a carbapenem"
+    }
+   ],
+   "answer": "D",
+   "explanation": "IDSA names sulbactam-durlobactam plus a carbapenem as the priority regimen for invasive CRAB. Tigecycline is recommended against for Acinetobacter VAP and rifampicin is not added to colistin, and ceftazidime-avibactam has no Acinetobacter activity.",
+   "difficulty": "medium",
+   "section": "directed",
+   "evidence": "Sulbactam-durlobactam plus a carbapenem is the priority regimen for invasive CRAB",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-oral-care",
+   "id": "bf808214-a33a-431e-ad20-dccc8c525d4a",
+   "stem": "The ICU is updating its VAP bundle. Which oral care practice matches SHEA/IDSA/APIC 2022?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Twice-daily chlorhexidine mouthwash"
+    },
+    {
+     "key": "B",
+     "text": "Chlorhexidine gel applied to the oropharynx"
+    },
+    {
+     "key": "C",
+     "text": "Daily toothbrushing without chlorhexidine"
+    },
+    {
+     "key": "D",
+     "text": "Oral care with swabs and probiotic lozenges"
+    }
+   ],
+   "answer": "C",
+   "explanation": "Daily toothbrushing without chlorhexidine is an essential practice. Chlorhexidine oral care and probiotics are not recommended, because of possible mortality harm and no clear VAP benefit for chlorhexidine and a benefit lost in blinded studies for probiotics.",
+   "difficulty": "easy",
+   "section": "prevent",
+   "evidence": "Daily oral care with toothbrushing but without chlorhexidine",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-sdd-esbl",
+   "id": "962dcde5-903a-443a-8641-f2d6d8c34f05",
+   "stem": "An ICU wants to start selective oropharyngeal or digestive tract decontamination. ESBL-producing Enterobacterales cause 8% of its bloodstream infections. What is the best decision?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Do not adopt it, as the ESBL rate is not below 5%"
+    },
+    {
+     "key": "B",
+     "text": "Adopt it, since resistance does not affect eligibility"
+    },
+    {
+     "key": "C",
+     "text": "Adopt it only for patients ventilated beyond 72 h"
+    },
+    {
+     "key": "D",
+     "text": "Adopt it with chlorhexidine added to the regimen"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Decontamination is an additional approach only in ICUs with ESBL bloodstream isolates below 5%; at 8% this ICU does not qualify. Even in the international SuDDICU trial, mortality did not differ significantly (27.9% versus 29.5%).",
+   "difficulty": "medium",
+   "section": "prevent",
+   "evidence": "Selective oropharyngeal or digestive tract decontamination only in ICUs with ESBL bloodstream isolates below 5%",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-ceftriaxone-brain",
+   "id": "1c45a2f1-57b3-4576-a8f2-b901efd7f2bb",
+   "stem": "A 34-year-old man with a head injury (GCS 8) has just been intubated. Which single intervention reduced early VAP in a randomised trial of such patients?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Inhaled amikacin 20 mg/kg for 3 days"
+    },
+    {
+     "key": "B",
+     "text": "Chlorhexidine oral care every 12 hours"
+    },
+    {
+     "key": "C",
+     "text": "Meropenem 1 g every 8 h for the first 3 days"
+    },
+    {
+     "key": "D",
+     "text": "Ceftriaxone 2 g once within 12 h of intubation"
+    }
+   ],
+   "answer": "D",
+   "explanation": "PROPHY-VAP gave one ceftriaxone 2 g dose within 12 h of intubation to comatose brain-injured patients and lowered early VAP (14% versus 32%). Inhaled amikacin (AMIKINHAL) studied patients ventilated at least 72 h, and chlorhexidine is not recommended.",
+   "difficulty": "medium",
+   "section": "prevent",
+   "evidence": "A single ceftriaxone 2 g dose within 12 h of intubation lowered early VAP in comatose brain-injured patients (PROPHY-VAP).",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-empiric-shock-ards",
+   "id": "231a3b61-2f05-45d0-867d-2c2d3e6fc383",
+   "stem": "A patient with ARDS develops VAP with septic shock on day 8 of ventilation. The unit has no antibiogram data. Which empiric strategy fits IDSA/ATS?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A single antipseudomonal β-lactam without any added cover"
+    },
+    {
+     "key": "B",
+     "text": "A β-lactam plus a second antipseudomonal class plus MRSA cover"
+    },
+    {
+     "key": "C",
+     "text": "An aminoglycoside as the sole antipseudomonal agent plus MRSA cover"
+    },
+    {
+     "key": "D",
+     "text": "A β-lactam plus MRSA cover without adding a second class"
+    }
+   ],
+   "answer": "B",
+   "explanation": "ARDS preceding VAP and septic shock are MDR risk factors, and absent local data means resistance cannot be assumed to be low. Both MRSA cover and two antipseudomonal agents from different classes are suggested, and an aminoglycoside should not be the only antipseudomonal agent.",
+   "difficulty": "medium",
+   "section": "empiric",
+   "evidence": "MDR risk factor, more than 10% Gram-negative resistance to the planned agent, or no local data",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-colistin-maintenance",
+   "id": "6c814588-cccc-4f6e-b210-6d9e0714b832",
+   "stem": "A 70 kg patient with CRAB VAP and a creatinine clearance of 60 mL/min is to receive colistin after the loading dose. Using the IDSA/ATS formula 2.5 mg × (1.5 × CrCl + 30), what is the maintenance dose every 12 h?",
+   "options": [
+    {
+     "key": "A",
+     "text": "300 mg every 12 h"
+    },
+    {
+     "key": "B",
+     "text": "225 mg every 12 h"
+    },
+    {
+     "key": "C",
+     "text": "150 mg every 12 h"
+    },
+    {
+     "key": "D",
+     "text": "375 mg every 12 h"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Calculation: 1.5 × 60 = 90; 90 + 30 = 120; 2.5 mg × 120 = 300 mg every 12 h. The other options come from dropping the +30 term or mis-multiplying the CrCl.",
+   "difficulty": "hard",
+   "section": "empiric",
+   "evidence": "colistin 5 mg/kg loading dose then 2.5 mg × (1.5 × CrCl + 30) every 12 h",
+   "tags": [],
+   "status": null,
+   "calc": true
+  }
+ ],
+ "pearls": [
+  {
+   "key": "p-sample-first",
+   "id": "3406",
+   "text": "Take the lower-respiratory sample before starting or changing antibiotics: a negative sample taken before an antibiotic change makes pneumonia unlikely and allows the antibiotic to be withdrawn.",
+   "topic": "VAP, sampling",
+   "section": "sampling",
+   "evidence": "A negative sample taken before an antibiotic change makes pneumonia unlikely, so the antibiotic can be withdrawn."
+  },
+  {
+   "key": "p-no-pct-to-start",
+   "id": "3407",
+   "text": "Procalcitonin and CPIS do not decide whether to start antibiotics in suspected VAP; decide on clinical criteria alone and use procalcitonin only to help with stopping.",
+   "topic": "VAP, biomarkers",
+   "section": "dx",
+   "evidence": "Use clinical criteria alone, not procalcitonin plus clinical criteria (strong)"
+  },
+  {
+   "key": "p-vac-signal",
+   "id": "3408",
+   "text": "A rise in PEEP or FiO₂ (VAC) is a surveillance signal, not a diagnosis: look for fluid overload, atelectasis, ARDS and embolism before labelling it infection.",
+   "topic": "VAP, NHSN VAE",
+   "section": "vae",
+   "evidence": "VAC is a surveillance signal, not a diagnosis: fluid overload, atelectasis, ARDS and pulmonary embolism also raise PEEP and FiO₂, so look for the cause at the bedside."
+  },
+  {
+   "key": "p-early-vs-late",
+   "id": "3409",
+   "text": "Early VAP (before day 5) usually reflects sensitive community flora and late VAP carries MDR Gram-negatives and MRSA, so risk factors and the local antibiogram shape the empiric choice.",
+   "topic": "VAP, microbiology",
+   "section": "epi",
+   "evidence": "Early VAP (before day 5) usually carries antibiotic-sensitive community flora; late VAP carries hospital Gram-negatives, including MDR organisms, and MRSA."
+  },
+  {
+   "key": "p-one-agent",
+   "id": "3410",
+   "text": "Without MDR risk factors and with 10% or less resistance, one antipseudomonal agent that also covers MSSA is enough; reserve double Gram-negative cover for risk or missing local data.",
+   "topic": "VAP, empiric therapy",
+   "section": "empiric",
+   "evidence": "One antipseudomonal agent from column B that also covers MSSA."
+  },
+  {
+   "key": "p-aminoglycoside-never-alone",
+   "id": "3411",
+   "text": "Never use an aminoglycoside as the only antipseudomonal agent for Pseudomonas VAP; add a second susceptible agent in septic shock or mortality risk above 25%.",
+   "topic": "VAP, Pseudomonas",
+   "section": "directed",
+   "evidence": "monotherapy unless septic shock or mortality risk above 25%, when two susceptible agents are suggested; never aminoglycoside monotherapy"
+  },
+  {
+   "key": "p-tigecycline",
+   "id": "3412",
+   "text": "Tigecycline is not a VAP drug for Acinetobacter: use a carbapenem or ampicillin-sulbactam when susceptible, and sulbactam-durlobactam plus a carbapenem for invasive CRAB.",
+   "topic": "VAP, Acinetobacter",
+   "section": "directed",
+   "evidence": "Carbapenem or ampicillin-sulbactam; never tigecycline"
+  },
+  {
+   "key": "p-seven-days",
+   "id": "3413",
+   "text": "Seven days is the default for a responding patient; extend only for immunodeficiency, empyema, lung abscess, cavitation or necrotising pneumonia.",
+   "topic": "VAP, duration",
+   "section": "duration",
+   "evidence": "ICMR guidance also allows a longer course for immunodeficiency, empyema, lung abscess, cavitation or necrotising pneumonia, and oral levofloxacin step-down in susceptible cases."
+  },
+  {
+   "key": "p-nonfermenter-recurrence",
+   "id": "3414",
+   "text": "Pseudomonas and other non-fermenters recurred more after 8 days than 15 days in PneumA (40.6% versus 25.4%), so individualise the stop date and watch for recurrence.",
+   "topic": "VAP, duration",
+   "section": "duration",
+   "evidence": "in PneumA, recurrence of Pseudomonas and other non-fermenter VAP was higher with 8 days than with 15 days (40.6% versus 25.4%), without a difference in mortality."
+  },
+  {
+   "key": "p-chlorhexidine-out",
+   "id": "3415",
+   "text": "Chlorhexidine oral care is out and toothbrushing is in: chlorhexidine carries possible mortality harm without a clear VAP benefit.",
+   "topic": "VAP, prevention",
+   "section": "prevent",
+   "evidence": "Oral care with chlorhexidine (possible mortality harm, no clear VAP benefit)"
+  },
+  {
+   "key": "p-ventilator-days",
+   "id": "3416",
+   "text": "The same measures that shorten ventilation also prevent VAP, so minimise sedation, run daily awakening and breathing trials and mobilise early.",
+   "topic": "VAP, prevention",
+   "section": "epi",
+   "evidence": "Each avoidable ventilator day, reintubation and deep sedation day adds exposure, so the same measures that shorten ventilation also prevent VAP."
+  },
+  {
+   "key": "p-ceftriaxone-brain",
+   "id": "3417",
+   "text": "In comatose brain-injured patients, one early ceftriaxone 2 g dose within 12 h of intubation lowered early VAP (PROPHY-VAP).",
+   "topic": "VAP, prevention",
+   "section": "prevent",
+   "evidence": "A single ceftriaxone 2 g dose within 12 h of intubation lowered early VAP in comatose brain-injured patients (PROPHY-VAP)."
+  },
+  {
+   "key": "p-vat-no-antibiotics",
+   "id": "3418",
+   "text": "Ventilator-associated tracheobronchitis without a new infiltrate does not need antibiotics according to IDSA/ATS (weak recommendation).",
+   "topic": "VAP, VAT",
+   "section": "dx",
+   "evidence": "VAT | Withhold antibiotics (weak)"
+  }
+ ]
+}
