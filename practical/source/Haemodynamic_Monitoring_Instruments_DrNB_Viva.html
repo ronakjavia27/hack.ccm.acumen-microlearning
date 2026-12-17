@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haemodynamic Monitoring Instruments</title>
+<style>
+:root{
+ --bg:#f5f6fa;--card:#ffffff;--ink:#18202e;--muted:#5a6375;--line:#dfe4ee;--soft:#f0f3f9;
+ --a:#2459d6;--a-bg:#e9f0ff;--s:#0b8a7f;--s-bg:#e3f5f2;--d:#7a3bd9;--d-bg:#f1eaff;--o:#d8590b;--o-bg:#fff0e5;
+ --pearl:#fff7d6;--pearl-l:#e2bd3a;--trap:#ffeded;--trap-l:#d64545;--num:#fff3c4;--num-l:#c99a06;
+ --go:#e5f6ea;--go-l:#2f9e57;--stop:#fdeaea;--stop-l:#cf3b3b;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}}
+:root[data-theme="dark"]{
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1020px;margin:0 auto;padding:16px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .25em}
+h2{font-size:1.3rem;margin:0;line-height:1.25}
+h3{font-size:1rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+p{margin:.35em 0}
+ul{margin:.3em 0;padding-left:1.15em}
+li{margin:.15em 0}
+a{color:var(--a)}
+b,strong{font-weight:650}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.hero .sub{color:var(--muted);margin:0}
+.seven{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.seven div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:.88rem;display:flex;gap:8px;align-items:center}
+.n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-size:.8rem;font-weight:700}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 -16px 6px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chips a{flex:0 0 auto;text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.chips a.ca{border-color:var(--a)} .chips a.cs{border-color:var(--s)} .chips a.cd{border-color:var(--d)} .chips a.co{border-color:var(--o)}
+.part{margin:26px 0 10px;padding:10px 14px;border-radius:12px;color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.part.ca{background:var(--a)} .part.cs{background:var(--s)} .part.cd{background:var(--d)} .part.co{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .part{color:#0f131a}}
+:root[data-theme="dark"] .part{color:#0f131a}
+.inst{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0 22px;overflow:hidden;scroll-margin-top:56px}
+.ih{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ca .ih{background:var(--a-bg)} .cs .ih{background:var(--s-bg)} .cd .ih{background:var(--d-bg)} .co .ih{background:var(--o-bg)}
+.tag{flex:0 0 auto;font-weight:800;font-size:.85rem;padding:4px 8px;border-radius:8px;color:#fff}
+.ca .tag{background:var(--a)} .cs .tag{background:var(--s)} .cd .tag{background:var(--d)} .co .tag{background:var(--o)}
+.one{color:var(--muted);font-size:.92rem;margin-top:3px}
+.body{padding:6px 16px 14px}
+.pt{padding:12px 0;border-bottom:1px dashed var(--line)}
+.pt:last-of-type{border-bottom:0}
+.ca .pt h3{color:var(--a)} .cs .pt h3{color:var(--s)} .cd .pt h3{color:var(--d)} .co .pt h3{color:var(--o)}
+.ca .pt .n{background:var(--a)} .cs .pt .n{background:var(--s)} .cd .pt .n{background:var(--d)} .co .pt .n{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pt .n{color:#0f131a}}
+:root[data-theme="dark"] .pt .n{color:#0f131a}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.g2>div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.g2 h4,.box h4{margin:0 0 4px;font-size:.92rem}
+.box{border-radius:12px;padding:10px 14px;margin:10px 0;border-left:5px solid}
+.pearl{background:var(--pearl);border-color:var(--pearl-l)}
+.trap{background:var(--trap);border-color:var(--trap-l)}
+.mn{background:var(--num);border-color:var(--num-l)}
+.tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:650;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.kbd{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.hl{background:linear-gradient(transparent 55%,var(--num) 55%);font-weight:650}
+.small{font-size:.85rem;color:var(--muted)}
+/* flowcharts */
+.flow{display:flex;flex-direction:column;max-width:660px;margin:12px auto}
+.fs{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);text-align:center;font-size:.9rem}
+.fs.q{background:var(--pearl);border:1.5px dashed var(--pearl-l);font-weight:650}
+.fs.go{background:var(--go);border-color:var(--go-l)}
+.fs.st{background:var(--stop);border-color:var(--stop-l);font-weight:650}
+.fs.hd{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.ar{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.1;margin:3px 0}
+.ar::before{content:"▼"}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+.fork>div{display:flex;flex-direction:column;min-width:0}
+.lab{font-size:.75rem;font-weight:800;text-align:center;letter-spacing:.04em;color:var(--muted);margin:3px 0}
+.flowtitle{font-weight:700;text-align:center;margin:14px 0 4px;font-size:.95rem}
+.top{display:block;text-align:right;font-size:.8rem;padding:0 16px 10px}
+.foot{color:var(--muted);font-size:.82rem;margin:24px 0}
+@media (max-width:520px){body{font-size:15px}.wrap{padding:12px}nav.toc{margin:0 -12px 6px;padding-left:12px;padding-right:12px}.body{padding:4px 12px 12px}.ih{padding:12px}h1{font-size:1.4rem}.fs{font-size:.84rem;padding:7px 7px}}
+@media print{nav.toc,.top{display:none}.inst,.pt,.box,.flow,.tw{break-inside:avoid}body{background:#fff}.wrap{max-width:none}}
+</style>
+
+<style>
+.wave3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.wave3>div{background:var(--soft);border-radius:10px;padding:6px;text-align:center;font-size:.8rem}
+.wave3 b{display:block;font-size:.85rem}
+.svgbox{background:var(--soft);border-radius:12px;padding:8px;margin:8px 0;color:var(--ink)}
+.new{display:inline-block;font-size:.7rem;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--o);color:#fff;vertical-align:middle;margin-left:4px}
+.src{font-size:.82rem}
+.src li{margin:.3em 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1>Haemodynamic Monitoring Instruments — DrNB CCM Viva (Table Station)</h1>
+<p class="sub">11 instruments · same 7-point frame · updated to ESICM 2025, SSC 2026 and trials to late 2025</p>
+<div class="seven">
+<div><span class="n">1</span>Working principle</div>
+<div><span class="n">2</span>Components</div>
+<div><span class="n">3</span>Indications &amp; contraindications</div>
+<div><span class="n">4</span>Settings &amp; normal values</div>
+<div><span class="n">5</span>Troubleshooting &amp; alarms</div>
+<div><span class="n">6</span>Complications</div>
+<div><span class="n">7</span>Limitations &amp; key evidence</div>
+</div>
+<div class="box pearl" style="margin-top:12px">
+<h4>Opening line that frames every monitoring answer</h4>
+<p>"No monitor improves outcome by itself — only the treatment it guides does. I choose the least invasive tool that answers my question: <b>Is perfusion adequate? What type of shock? Will fluid help? Is the heart coping?</b>" Then: echo first to type the shock → arterial line if on vasopressors → dynamic tests before fluid → CO monitoring (TPTD or PAC) if not responding.</p>
+</div>
+</div>
+
+<div class="box mn">
+<h4>What's new (2024–2026) — drop at least one of these in your viva</h4>
+<ul>
+<li><b>ESICM guidelines on circulatory shock &amp; haemodynamic monitoring 2025</b> (Monnet, Messina et al., Intensive Care Med 2025): echocardiography first-line to identify shock type; serial echo even when CO is monitored · CO/SV monitoring in shock not responding to initial therapy · <b>TPTD or PAC</b> may be considered when CO monitoring is needed · arterial catheter in shock unresponsive to initial therapy or needing vasopressors · CVP should be measured when a CVC is present · CRT (+ skin temperature, mottling) to monitor skin perfusion · <b>end-expiratory occlusion test</b> as alternative to PLR in ventilated patients without spontaneous breathing · individualised MAP targets.</li>
+<li><b>Surviving Sepsis Campaign 2026</b> (Prescott et al., March 2026): MAP ~65 mmHg managed as a range, <b>60–65 mmHg suggested in adults ≥65 y</b> · invasive <i>or</i> non-invasive BP monitoring (conditional; invasive favoured for intermediate–high or escalating vasopressor doses) · dynamic measures over static measures/examination · <b>insufficient evidence</b> to recommend routine minimally invasive CO monitoring · serial lactate and CRT (adjunct) to guide resuscitation · start norepinephrine peripherally if no central access.</li>
+<li><b>EVERDAC</b> (Muller, NEJM 2025; n=1010): non-invasive-first BP in vasopressor-treated shock non-inferior to routine early arterial line (28-day mortality 34.3% vs 36.9%); arterial line used in 14.7% vs 98.2%; fewer haematomas and line infections.</li>
+<li><b>ANDROMEDA-SHOCK-2</b> (JAMA 2025; n=1467): CRT-targeted, phenotype-based resuscitation (PPV/PLR, diastolic pressure, echo) — win ratio 1.16 on hierarchical outcome; 28-day mortality unchanged (26.5% vs 26.6%); less fluid, shorter vital support.</li>
+<li><b>OPTIMISE II</b> (BMJ 2024; n=2498, age ≥65): CO-guided fluid + low-dose inotrope in GI surgery did <b>not</b> reduce infection (23.2% vs 22.7%) and increased acute cardiac events (3.0% vs 1.7%).</li>
+<li><b>PAC in cardiogenic shock</b>: observational benefit (CCCTN registry, Kadosh JACC HF 2023: OR 0.79); RCT <b>PACCS</b> (NCT05485376) ongoing.</li>
+<li><b>Device landscape</b>: Edwards Critical Care (FloTrac, Swan-Ganz, HemoSphere) now owned by <b>BD</b> (2024); Vigileo replaced by EV1000 → HemoSphere · LiDCO is now a <b>Masimo</b> module · NICOM technology lives on as Baxter <b>Starling</b> · PiCCO by Getinge (Pulsion) · ODM by Deltex (CardioQ-ODM+).</li>
+</ul>
+</div>
+
+<nav class="toc"><div class="chips">
+<a class="ca" href="#aline">Arterial line</a><a class="ca" href="#cvc">CVC</a><a class="ca" href="#pac">PA catheter</a>
+<a class="cs" href="#comap">CO monitors</a><a class="cs" href="#fr">Fluid response</a><a class="cs" href="#picco">PiCCO</a><a class="cs" href="#flotrac">FloTrac</a><a class="cs" href="#lidco">LiDCO</a><a class="cs" href="#odm">Oesoph Doppler</a><a class="cs" href="#nicom">NICOM</a>
+<a class="cd" href="#scvo2">ScvO₂</a><a class="cd" href="#pocus">POCUS probes</a><a href="#rapid">Rapid revision</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="part ca">A · INVASIVE PRESSURE MONITORING</div>
+
+<!-- ===================== ARTERIAL LINE ===================== -->
+<section class="inst ca" id="aline">
+<div class="ih"><span class="tag">A1</span><div><h2>Arterial line — transducer, zeroing, damping</h2><p class="one">Fluid-filled catheter–tubing column transmits the arterial pressure wave to a strain-gauge transducer → continuous beat-to-beat BP, waveform analysis, and arterial sampling.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul>
+<li><b>Hydraulic coupling</b>: pressure wave → non-compressible saline column → flexible diaphragm of the transducer.</li>
+<li><b>Transducer</b>: piezo-resistive silicon <b>strain gauge</b> in a <b>Wheatstone bridge</b>; diaphragm deformation changes resistance → voltage proportional to pressure → amplified, filtered, displayed.</li>
+<li>Waveform = sum of sine waves (<b>Fourier analysis</b>); faithful display needs the first ~8–10 harmonics → system <b>natural frequency</b> must be high (≥ ~20 Hz at HR 120).</li>
+<li>Catheter–tubing–transducer is a <b>second-order (resonant) system</b> → described by <b>natural frequency (fn)</b> and <b>damping coefficient (ζ)</b>. Optimal ζ ≈ <b>0.64</b> (range 0.6–0.7).</li>
+<li><b>Distal (peripheral) amplification</b>: further from the aorta → higher SBP, lower DBP, narrower but taller wave; <b>MAP stays nearly constant</b> → titrate vasopressors to MAP.</li>
+</ul>
+<div class="svgbox"><svg viewBox="0 0 400 185" width="100%" role="img" aria-label="Arterial waveform"><path d="M10.0,137.2 L10.8,137.1 L11.5,136.9 L12.3,136.7 L13.0,136.4 L13.8,136.0 L14.6,135.4 L15.3,134.6 L16.1,133.5 L16.8,131.9 L17.6,129.9 L18.4,127.2 L19.1,123.7 L19.9,119.3 L20.6,113.8 L21.4,107.2 L22.2,99.7 L22.9,91.7 L23.7,83.3 L24.4,75.3 L25.2,67.8 L26.0,61.2 L26.7,55.7 L27.5,51.3 L28.2,47.8 L29.0,45.1 L29.8,43.1 L30.5,41.5 L31.3,40.4 L32.0,39.6 L32.8,39.0 L33.6,39.4 L34.3,39.9 L35.1,40.4 L35.8,41.0 L36.6,41.7 L37.4,42.4 L38.1,43.1 L38.9,43.8 L39.6,44.5 L40.4,45.2 L41.2,46.0 L41.9,46.7 L42.7,47.4 L43.4,48.1 L44.2,48.8 L45.0,49.5 L45.7,50.2 L46.5,50.9 L47.2,51.6 L48.0,52.3 L48.8,53.0 L49.5,53.6 L50.3,54.3 L51.0,55.0 L51.8,55.6 L52.6,56.3 L53.3,56.9 L54.1,57.6 L54.8,58.2 L55.6,58.8 L56.4,59.5 L57.1,60.1 L57.9,60.7 L58.6,61.3 L59.4,61.9 L60.2,62.5 L60.9,63.1 L61.7,63.7 L62.4,64.3 L63.2,64.9 L64.0,65.5 L64.7,66.0 L65.5,66.6 L66.2,67.2 L67.0,67.7 L67.8,68.3 L68.5,68.8 L69.3,69.4 L70.0,69.9 L70.8,70.5 L71.6,71.1 L72.3,71.8 L73.1,72.7 L73.8,73.9 L74.6,75.3 L75.4,77.0 L76.1,78.9 L76.9,80.6 L77.6,81.9 L78.4,82.4 L79.2,82.1 L79.9,80.9 L80.7,79.3 L81.4,77.5 L82.2,75.9 L83.0,74.6 L83.7,73.7 L84.5,73.3 L85.2,73.2 L86.0,73.4 L86.8,74.0 L87.5,74.8 L88.3,75.8 L89.0,76.9 L89.8,78.1 L90.6,79.4 L91.3,80.6 L92.1,81.7 L92.8,82.7 L93.6,83.6 L94.4,84.4 L95.1,85.1 L95.9,85.7 L96.6,86.2 L97.4,86.7 L98.2,87.2 L98.9,87.6 L99.7,88.0 L100.4,88.4 L101.2,88.8 L102.0,89.2 L102.7,89.6 L103.5,90.0 L104.2,90.4 L105.0,90.7 L105.8,91.1 L106.5,91.5 L107.3,91.8 L108.0,92.2 L108.8,92.6 L109.6,92.9 L110.3,93.3 L111.1,93.6 L111.8,94.0 L112.6,94.3 L113.4,94.7 L114.1,95.0 L114.9,95.4 L115.6,95.7 L116.4,96.0 L117.2,96.4 L117.9,96.7 L118.7,97.0 L119.4,97.3 L120.2,97.6 L121.0,98.0 L121.7,98.3 L122.5,98.6 L123.2,98.9 L124.0,99.2 L124.8,99.5 L125.5,99.8 L126.3,100.1 L127.0,100.4 L127.8,100.7 L128.6,101.0 L129.3,101.3 L130.1,101.6 L130.8,101.9 L131.6,102.2 L132.4,102.4 L133.1,102.7 L133.9,103.0 L134.6,103.3 L135.4,103.5 L136.2,103.8 L136.9,104.1 L137.7,104.3 L138.4,104.6 L139.2,104.9 L140.0,105.1 L140.7,105.4 L141.5,105.6 L142.2,105.9 L143.0,106.2 L143.8,106.4 L144.5,106.6 L145.3,106.9 L146.0,107.1 L146.8,107.4 L147.6,107.6 L148.3,107.9 L149.1,108.1 L149.8,108.3 L150.6,108.6 L151.4,108.8 L152.1,109.0 L152.9,109.2 L153.6,109.5 L154.4,109.7 L155.2,109.9 L155.9,110.1 L156.7,110.4 L157.4,110.6 L158.2,110.8 L159.0,111.0 L159.7,111.2 L160.5,111.4 L161.2,111.6 L162.0,111.8 L162.8,112.0 L163.5,112.2 L164.3,112.4 L165.0,112.6 L165.8,112.8 L166.6,113.0 L167.3,113.2 L168.1,113.4 L168.8,113.6 L169.6,113.8 L170.4,114.0 L171.1,114.2 L171.9,114.4 L172.6,114.6 L173.4,114.7 L174.2,114.9 L174.9,115.1 L175.7,115.3 L176.4,115.5 L177.2,115.6 L178.0,115.8 L178.7,116.0 L179.5,116.1 L180.2,116.3 L181.0,116.5 L181.8,116.7 L182.5,116.8 L183.3,117.0 L184.0,117.1 L184.8,117.3 L185.6,117.5 L186.3,117.6 L187.1,117.8 L187.8,117.9 L188.6,118.1 L189.4,118.3 L190.1,118.4 L190.9,118.6 L191.6,118.7 L192.4,118.9 L193.2,119.0 L193.9,119.2 L194.7,119.3 L195.4,119.4 L196.2,119.6 L197.0,119.7 L197.7,119.9 L198.5,120.0 L199.2,120.2 L200.0,120.0 L200.8,120.0 L201.5,120.0 L202.3,119.9 L203.0,119.7 L203.8,119.4 L204.6,119.0 L205.3,118.3 L206.1,117.3 L206.8,115.9 L207.6,114.0 L208.4,111.5 L209.1,108.1 L209.9,103.8 L210.6,98.4 L211.4,91.9 L212.2,84.6 L212.9,76.6 L213.7,68.4 L214.4,60.5 L215.2,53.1 L216.0,46.7 L216.7,41.3 L217.5,37.0 L218.2,33.6 L219.0,31.0 L219.8,29.1 L220.5,27.7 L221.3,26.7 L222.0,26.0 L222.8,25.5 L223.6,26.0 L224.3,26.5 L225.1,27.2 L225.8,27.9 L226.6,28.7 L227.4,29.5 L228.1,30.3 L228.9,31.1 L229.6,31.9 L230.4,32.7 L231.2,33.6 L231.9,34.4 L232.7,35.2 L233.4,36.0 L234.2,36.8 L235.0,37.6 L235.7,38.4 L236.5,39.2 L237.2,40.0 L238.0,40.8 L238.8,41.5 L239.5,42.3 L240.3,43.0 L241.0,43.8 L241.8,44.5 L242.6,45.3 L243.3,46.0 L244.1,46.8 L244.8,47.5 L245.6,48.2 L246.4,48.9 L247.1,49.6 L247.9,50.3 L248.6,51.0 L249.4,51.7 L250.2,52.4 L250.9,53.1 L251.7,53.7 L252.4,54.4 L253.2,55.1 L254.0,55.7 L254.7,56.4 L255.5,57.0 L256.2,57.7 L257.0,58.3 L257.8,58.9 L258.5,59.5 L259.3,60.2 L260.0,60.8 L260.8,61.4 L261.6,62.1 L262.3,62.9 L263.1,63.9 L263.8,65.1 L264.6,66.6 L265.4,68.4 L266.1,70.3 L266.9,72.1 L267.6,73.5 L268.4,74.1 L269.2,73.8 L269.9,72.7 L270.7,71.1 L271.4,69.4 L272.2,67.8 L273.0,66.6 L273.7,65.8 L274.5,65.4 L275.2,65.4 L276.0,65.7 L276.8,66.3 L277.5,67.2 L278.3,68.2 L279.0,69.4 L279.8,70.7 L280.6,72.0 L281.3,73.3 L282.1,74.4 L282.8,75.5 L283.6,76.5 L284.4,77.3 L285.1,78.0 L285.9,78.7 L286.6,79.3 L287.4,79.9 L288.2,80.4 L288.9,80.9 L289.7,81.3 L290.4,81.8 L291.2,82.2 L292.0,82.7 L292.7,83.1 L293.5,83.5 L294.2,84.0 L295.0,84.4 L295.8,84.8 L296.5,85.2 L297.3,85.7 L298.0,86.1 L298.8,86.5 L299.6,86.9 L300.3,87.3 L301.1,87.7 L301.8,88.1 L302.6,88.5 L303.4,88.9 L304.1,89.3 L304.9,89.6 L305.6,90.0 L306.4,90.4 L307.2,90.8 L307.9,91.2 L308.7,91.5 L309.4,91.9 L310.2,92.3 L311.0,92.6 L311.7,93.0 L312.5,93.3 L313.2,93.7 L314.0,94.0 L314.8,94.4 L315.5,94.7 L316.3,95.1 L317.0,95.4 L317.8,95.7 L318.6,96.1 L319.3,96.4 L320.1,96.7 L320.8,97.0 L321.6,97.4 L322.4,97.7 L323.1,98.0 L323.9,98.3 L324.6,98.6 L325.4,98.9 L326.2,99.3 L326.9,99.6 L327.7,99.9 L328.4,100.2 L329.2,100.5 L330.0,100.8 L330.7,101.0 L331.5,101.3 L332.2,101.6 L333.0,101.9 L333.8,102.2 L334.5,102.5 L335.3,102.8 L336.0,103.0 L336.8,103.3 L337.6,103.6 L338.3,103.8 L339.1,104.1 L339.8,104.4 L340.6,104.6 L341.4,104.9 L342.1,105.2 L342.9,105.4 L343.6,105.7 L344.4,105.9 L345.2,106.2 L345.9,106.4 L346.7,106.7 L347.4,106.9 L348.2,107.2 L349.0,107.4 L349.7,107.7 L350.5,107.9 L351.2,108.1 L352.0,108.4 L352.8,108.6 L353.5,108.8 L354.3,109.1 L355.0,109.3 L355.8,109.5 L356.6,109.7 L357.3,109.9 L358.1,110.2 L358.8,110.4 L359.6,110.6 L360.4,110.8 L361.1,111.0 L361.9,111.2 L362.6,111.4 L363.4,111.7 L364.2,111.9 L364.9,112.1 L365.7,112.3 L366.4,112.5 L367.2,112.7 L368.0,112.9 L368.7,113.1 L369.5,113.3 L370.2,113.5 L371.0,113.6 L371.8,113.8 L372.5,114.0 L373.3,114.2 L374.0,114.4 L374.8,114.6 L375.6,114.8 L376.3,114.9 L377.1,115.1 L377.8,115.3 L378.6,115.5 L379.4,115.7 L380.1,115.8 L380.9,116.0 L381.6,116.2 L382.4,116.3 L383.2,116.5 L383.9,116.7 L384.7,116.8 L385.4,117.0 L386.2,117.2 L387.0,117.3 L387.7,117.5 L388.5,117.7 L389.2,117.8 L390.0,120.0" fill="none" style="stroke:var(--a)" stroke-width="2.5"/>
+<g style="fill:currentColor" font-size="13">
+<text x="231" y="29">systolic peak</text>
+<text x="306" y="52">dicrotic notch</text>
+<text x="262" y="135">diastolic run-off</text>
+<text x="4" y="181" font-size="11">steep upstroke ≈ dP/dt (contractility) · systolic area ≈ SV</text></g>
+<line x1="304" y1="48" x2="271" y2="71" style="stroke:currentColor"/></svg></div></div>
+
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2">
+<div><h4>Patient side</h4>Arterial cannula: radial <b>20G</b> (22G small adults), femoral/axillary long 18–20G or 4–5 Fr (Seldinger) · non-compliant, stiff, short pressure tubing (ideally &lt;120 cm, minimal stopcocks) · 3-way stopcock (sampling/zeroing) · closed blood-sampling system (blood conservation).</div>
+<div><h4>Monitor side</h4><b>Transducer</b> with integral <b>continuous flush device</b> (≈3 mL/h) + <b>fast-flush</b> actuator · pressure bag at <b>300 mmHg</b> with 0.9% saline (heparin optional) · transducer holder/pole mount at phlebostatic axis · interface cable · monitor (filters, alarm limits, PPV).</div>
+</div>
+<div class="tw"><table><tr><th>Site</th><th>Pros</th><th>Cons</th></tr>
+<tr><td><b>Radial</b> (1st choice)</td><td>Superficial, collateral (ulnar), low complication</td><td>Spasm, small; under-reads central pressure on high-dose vasopressors</td></tr>
+<tr><td>Femoral</td><td>Large, reflects central pressure in vasoplegia, needed for PiCCO</td><td>Bleeding (retroperitoneal), infection, mobility</td></tr>
+<tr><td>Brachial</td><td>Central-like waveform</td><td>End artery (no collateral) → avoid if possible; median nerve</td></tr>
+<tr><td>Axillary</td><td>Central-like, collateral</td><td>Brachial plexus, air/clot embolism to brain on flushing</td></tr>
+<tr><td>Dorsalis pedis</td><td>Alternative</td><td>Highest SBP amplification, thrombosis</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Shock unresponsive to initial therapy or on vasopressors (ESICM 2025); escalating vasopressor doses (SSC 2026)</li><li>Need for tight BP control: TBI, SAH, aortic dissection, hypertensive emergency, post-thrombolysis</li><li>Frequent ABG sampling (ARDS, DKA)</li><li>Unreliable NIBP: obesity, arrhythmia, burns, extremes of BP</li><li>Waveform-derived indices: <b>PPV</b>, pulse contour CO (FloTrac, PiCCO, LiDCO)</li><li>High-risk surgery, ECMO/IABP</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Absolute</b>: local infection, inadequate collateral flow / vascular insufficiency (Raynaud's, Buerger's), full-thickness burn at site, AV fistula limb (dialysis access)</li><li><b>Relative</b>: coagulopathy/antithrombotics (prefer compressible site), atherosclerosis, previous surgery at site, recent cannulation attempts</li></ul></div></div></div>
+
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="g2">
+<div><h4>Levelling vs zeroing (examiners love this)</h4><b>Levelling</b> = place the transducer air–fluid interface at the reference point: <b>phlebostatic axis</b> (4th ICS, mid-axillary line ≈ right atrium). For <b>CPP in neuro patients</b>: level at the <b>tragus</b> (external auditory meatus ≈ circle of Willis).<br><b>Zeroing</b> = open transducer to atmosphere and press "zero" → removes atmospheric pressure as reference. Re-zero each shift, after disconnection, or when readings are doubtful.<br><b>Error</b>: every 10 cm the transducer is too <i>low</i> reads <b>+7.4 mmHg</b> (1 cmH₂O = 0.74 mmHg).</div>
+<div><h4>Fast-flush (square-wave) test</h4>Pull the flush actuator 1–2 s, release, and look at the oscillations after the square wave.<br><b>Optimal</b>: 1–2 oscillations then baseline.<br><b>Natural frequency</b> = paper speed ÷ distance between successive peaks (e.g. 25 mm/s ÷ 1 mm = 25 Hz).<br><b>Damping</b> from ratio of successive amplitudes (Gardner chart).</div>
+</div>
+<div class="wave3">
+<div><svg viewBox="0 0 130 115" width="100%"><line x1="5" y1="87" x2="125" y2="87" style="stroke:var(--line)" stroke-dasharray="3 3"/><path d="M5.0,87.0 L5.2,87.0 L5.5,87.0 L5.7,87.0 L6.0,87.0 L6.2,87.0 L6.4,87.0 L6.7,87.0 L6.9,87.0 L7.2,87.0 L7.4,87.0 L7.6,87.0 L7.9,87.0 L8.1,87.0 L8.4,87.0 L8.6,87.0 L8.8,87.0 L9.1,87.0 L9.3,87.0 L9.6,87.0 L9.8,87.0 L10.0,87.0 L10.3,87.0 L10.5,87.0 L10.8,87.0 L11.0,87.0 L11.2,87.0 L11.5,87.0 L11.7,87.0 L12.0,87.0 L12.2,87.0 L12.4,87.0 L12.7,87.0 L12.9,87.0 L13.2,87.0 L13.4,87.0 L13.6,87.0 L13.9,87.0 L14.1,87.0 L14.4,87.0 L14.6,87.0 L14.8,87.0 L15.1,87.0 L15.3,87.0 L15.6,87.0 L15.8,87.0 L16.0,87.0 L16.3,87.0 L16.5,87.0 L16.8,87.0 L17.0,87.0 L17.2,87.0 L17.5,87.0 L17.7,87.0 L18.0,87.0 L18.2,87.0 L18.4,87.0 L18.7,87.0 L18.9,87.0 L19.2,87.0 L19.4,87.0 L19.6,87.0 L19.9,87.0 L20.1,87.0 L20.4,87.0 L20.6,87.0 L20.8,87.0 L21.1,87.0 L21.3,87.0 L21.6,87.0 L21.8,87.0 L22.0,87.0 L22.3,87.0 L22.5,87.0 L22.8,87.0 L23.0,87.0 L23.2,87.0 L23.5,24.0 L23.7,24.0 L24.0,24.0 L24.2,24.0 L24.4,24.0 L24.7,24.0 L24.9,24.0 L25.2,24.0 L25.4,24.0 L25.6,24.0 L25.9,24.0 L26.1,24.0 L26.4,24.0 L26.6,24.0 L26.8,24.0 L27.1,24.0 L27.3,24.0 L27.6,24.0 L27.8,24.0 L28.0,24.0 L28.3,24.0 L28.5,24.0 L28.8,24.0 L29.0,24.0 L29.2,24.0 L29.5,24.0 L29.7,24.0 L30.0,24.0 L30.2,24.0 L30.4,24.0 L30.7,24.0 L30.9,24.0 L31.2,24.0 L31.4,24.0 L31.6,24.0 L31.9,24.0 L32.1,24.0 L32.4,24.0 L32.6,24.0 L32.8,24.0 L33.1,24.0 L33.3,24.0 L33.6,24.0 L33.8,24.0 L34.0,24.0 L34.3,24.0 L34.5,24.0 L34.8,24.0 L35.0,24.0 L35.2,24.0 L35.5,24.0 L35.7,24.0 L36.0,24.0 L36.2,24.0 L36.4,24.0 L36.7,24.0 L36.9,24.0 L37.2,24.0 L37.4,24.0 L37.6,24.0 L37.9,24.0 L38.1,24.0 L38.4,24.0 L38.6,24.0 L38.8,24.0 L39.1,24.0 L39.3,24.0 L39.6,24.0 L39.8,24.0 L40.0,24.0 L40.3,24.0 L40.5,24.0 L40.8,24.0 L41.0,24.0 L41.2,24.0 L41.5,24.0 L41.7,24.0 L42.0,24.0 L42.2,24.0 L42.4,24.0 L42.7,24.0 L42.9,24.0 L43.2,24.0 L43.4,24.0 L43.6,24.0 L43.9,24.0 L44.1,24.0 L44.4,24.0 L44.6,24.0 L44.8,24.0 L45.1,24.0 L45.3,24.0 L45.6,24.0 L45.8,24.0 L46.0,24.0 L46.3,24.0 L46.5,24.0 L46.8,24.0 L47.0,24.0 L47.2,24.0 L47.5,24.0 L47.7,24.0 L48.0,24.0 L48.2,24.0 L48.4,24.0 L48.7,24.0 L48.9,24.0 L49.2,24.0 L49.4,24.0 L49.6,24.0 L49.9,24.0 L50.1,24.0 L50.4,24.0 L50.6,24.0 L50.8,24.0 L51.1,24.0 L51.3,28.2 L51.6,34.4 L51.8,40.8 L52.0,47.1 L52.3,53.2 L52.5,59.0 L52.8,64.4 L53.0,69.4 L53.2,74.0 L53.5,78.0 L53.7,81.6 L54.0,84.7 L54.2,87.3 L54.4,89.4 L54.7,91.1 L54.9,92.5 L55.2,93.5 L55.4,94.2 L55.6,94.6 L55.9,94.7 L56.1,94.7 L56.4,94.5 L56.6,94.2 L56.8,93.7 L57.1,93.2 L57.3,92.7 L57.6,92.1 L57.8,91.5 L58.0,90.9 L58.3,90.3 L58.5,89.7 L58.8,89.2 L59.0,88.7 L59.2,88.3 L59.5,87.9 L59.7,87.6 L60.0,87.3 L60.2,87.0 L60.4,86.8 L60.7,86.6 L60.9,86.5 L61.2,86.4 L61.4,86.3 L61.6,86.3 L61.9,86.3 L62.1,86.3 L62.4,86.3 L62.6,86.3 L62.8,86.4 L63.1,86.4 L63.3,86.5 L63.6,86.5 L63.8,86.6 L64.0,86.6 L64.3,86.7 L64.5,86.7 L64.8,86.8 L65.0,86.8 L65.2,86.9 L65.5,86.9 L65.7,86.9 L66.0,87.0 L66.2,87.0 L66.4,87.0 L66.7,87.0 L66.9,87.0 L67.2,87.1 L67.4,87.1 L67.6,87.1 L67.9,87.1 L68.1,87.1 L68.4,87.1 L68.6,87.1 L68.8,87.1 L69.1,87.1 L69.3,87.1 L69.6,87.0 L69.8,87.0 L70.0,87.0 L70.3,87.0 L70.5,87.0 L70.8,87.0 L71.0,87.0 L71.2,87.0 L71.5,87.0 L71.7,87.0 L72.0,87.0 L72.2,87.0 L72.4,87.0 L72.7,87.0 L72.9,87.0 L73.2,87.0 L73.4,87.0 L73.6,87.0 L73.9,87.0 L74.1,87.0 L74.4,87.0 L74.6,87.0 L74.8,87.0 L75.1,87.0 L75.3,87.0 L75.6,87.0 L75.8,87.0 L76.0,87.0 L76.3,87.0 L76.5,87.0 L76.8,87.0 L77.0,87.0 L77.2,87.0 L77.5,87.0 L77.7,87.0 L78.0,87.0 L78.2,87.0 L78.4,87.0 L78.7,87.0 L78.9,87.0 L79.2,87.0 L79.4,87.0 L79.6,87.0 L79.9,87.0 L80.1,87.0 L80.4,87.0 L80.6,87.0 L80.8,87.0 L81.1,87.0 L81.3,87.0 L81.6,87.0 L81.8,87.0 L82.0,87.0 L82.3,87.0 L82.5,87.0 L82.8,87.0 L83.0,87.0 L83.2,87.0 L83.5,87.0 L83.7,87.0 L84.0,87.0 L84.2,87.0 L84.4,87.0 L84.7,87.0 L84.9,87.0 L85.2,87.0 L85.4,87.0 L85.6,87.0 L85.9,87.0 L86.1,87.0 L86.4,87.0 L86.6,87.0 L86.8,87.0 L87.1,87.0 L87.3,87.0 L87.6,87.0 L87.8,87.0 L88.0,87.0 L88.3,87.0 L88.5,87.0 L88.8,87.0 L89.0,87.0 L89.2,87.0 L89.5,87.0 L89.7,87.0 L90.0,87.0 L90.2,87.0 L90.4,87.0 L90.7,87.0 L90.9,87.0 L91.2,87.0 L91.4,87.0 L91.6,87.0 L91.9,87.0 L92.1,87.0 L92.4,87.0 L92.6,87.0 L92.8,87.0 L93.1,87.0 L93.3,87.0 L93.6,87.0 L93.8,87.0 L94.0,87.0 L94.3,87.0 L94.5,87.0 L94.8,87.0 L95.0,87.0 L95.2,87.0 L95.5,87.0 L95.7,87.0 L96.0,87.0 L96.2,87.0 L96.4,87.0 L96.7,87.0 L96.9,87.0 L97.2,87.0 L97.4,87.0 L97.6,87.0 L97.9,87.0 L98.1,87.0 L98.4,87.0 L98.6,87.0 L98.8,87.0 L99.1,87.0 L99.3,87.0 L99.6,87.0 L99.8,87.0 L100.0,87.0 L100.3,87.0 L100.5,87.0 L100.8,87.0 L101.0,87.0 L101.2,87.0 L101.5,87.0 L101.7,87.0 L102.0,87.0 L102.2,87.0 L102.4,87.0 L102.7,87.0 L102.9,87.0 L103.2,87.0 L103.4,87.0 L103.6,87.0 L103.9,87.0 L104.1,87.0 L104.4,87.0 L104.6,87.0 L104.8,87.0 L105.1,87.0 L105.3,87.0 L105.6,87.0 L105.8,87.0 L106.0,87.0 L106.3,87.0 L106.5,87.0 L106.8,87.0 L107.0,87.0 L107.2,87.0 L107.5,87.0 L107.7,87.0 L108.0,87.0 L108.2,87.0 L108.4,87.0 L108.7,87.0 L108.9,87.0 L109.2,87.0 L109.4,87.0 L109.6,87.0 L109.9,87.0 L110.1,87.0 L110.4,87.0 L110.6,87.0 L110.8,87.0 L111.1,87.0 L111.3,87.0 L111.6,87.0 L111.8,87.0 L112.0,87.0 L112.3,87.0 L112.5,87.0 L112.8,87.0 L113.0,87.0 L113.2,87.0 L113.5,87.0 L113.7,87.0 L114.0,87.0 L114.2,87.0 L114.4,87.0 L114.7,87.0 L114.9,87.0 L115.2,87.0 L115.4,87.0 L115.6,87.0 L115.9,87.0 L116.1,87.0 L116.4,87.0 L116.6,87.0 L116.8,87.0 L117.1,87.0 L117.3,87.0 L117.6,87.0 L117.8,87.0 L118.0,87.0 L118.3,87.0 L118.5,87.0 L118.8,87.0 L119.0,87.0 L119.2,87.0 L119.5,87.0 L119.7,87.0 L120.0,87.0 L120.2,87.0 L120.4,87.0 L120.7,87.0 L120.9,87.0 L121.2,87.0 L121.4,87.0 L121.6,87.0 L121.9,87.0 L122.1,87.0 L122.4,87.0 L122.6,87.0 L122.8,87.0 L123.1,87.0 L123.3,87.0 L123.6,87.0 L123.8,87.0 L124.0,87.0 L124.3,87.0 L124.5,87.0 L124.8,87.0 L125.0,87.0" fill="none" style="stroke:var(--go-l)" stroke-width="2.2"/></svg><b>Optimal (ζ ≈ 0.6–0.7)</b>1–2 oscillations · accurate</div>
+<div><svg viewBox="0 0 130 115" width="100%"><line x1="5" y1="87" x2="125" y2="87" style="stroke:var(--line)" stroke-dasharray="3 3"/><path d="M5.0,87.0 L5.2,87.0 L5.5,87.0 L5.7,87.0 L6.0,87.0 L6.2,87.0 L6.4,87.0 L6.7,87.0 L6.9,87.0 L7.2,87.0 L7.4,87.0 L7.6,87.0 L7.9,87.0 L8.1,87.0 L8.4,87.0 L8.6,87.0 L8.8,87.0 L9.1,87.0 L9.3,87.0 L9.6,87.0 L9.8,87.0 L10.0,87.0 L10.3,87.0 L10.5,87.0 L10.8,87.0 L11.0,87.0 L11.2,87.0 L11.5,87.0 L11.7,87.0 L12.0,87.0 L12.2,87.0 L12.4,87.0 L12.7,87.0 L12.9,87.0 L13.2,87.0 L13.4,87.0 L13.6,87.0 L13.9,87.0 L14.1,87.0 L14.4,87.0 L14.6,87.0 L14.8,87.0 L15.1,87.0 L15.3,87.0 L15.6,87.0 L15.8,87.0 L16.0,87.0 L16.3,87.0 L16.5,87.0 L16.8,87.0 L17.0,87.0 L17.2,87.0 L17.5,87.0 L17.7,87.0 L18.0,87.0 L18.2,87.0 L18.4,87.0 L18.7,87.0 L18.9,87.0 L19.2,87.0 L19.4,87.0 L19.6,87.0 L19.9,87.0 L20.1,87.0 L20.4,87.0 L20.6,87.0 L20.8,87.0 L21.1,87.0 L21.3,87.0 L21.6,87.0 L21.8,87.0 L22.0,87.0 L22.3,87.0 L22.5,87.0 L22.8,87.0 L23.0,87.0 L23.2,87.0 L23.5,24.0 L23.7,24.0 L24.0,24.0 L24.2,24.0 L24.4,24.0 L24.7,24.0 L24.9,24.0 L25.2,24.0 L25.4,24.0 L25.6,24.0 L25.9,24.0 L26.1,24.0 L26.4,24.0 L26.6,24.0 L26.8,24.0 L27.1,24.0 L27.3,24.0 L27.6,24.0 L27.8,24.0 L28.0,24.0 L28.3,24.0 L28.5,24.0 L28.8,24.0 L29.0,24.0 L29.2,24.0 L29.5,24.0 L29.7,24.0 L30.0,24.0 L30.2,24.0 L30.4,24.0 L30.7,24.0 L30.9,24.0 L31.2,24.0 L31.4,24.0 L31.6,24.0 L31.9,24.0 L32.1,24.0 L32.4,24.0 L32.6,24.0 L32.8,24.0 L33.1,24.0 L33.3,24.0 L33.6,24.0 L33.8,24.0 L34.0,24.0 L34.3,24.0 L34.5,24.0 L34.8,24.0 L35.0,24.0 L35.2,24.0 L35.5,24.0 L35.7,24.0 L36.0,24.0 L36.2,24.0 L36.4,24.0 L36.7,24.0 L36.9,24.0 L37.2,24.0 L37.4,24.0 L37.6,24.0 L37.9,24.0 L38.1,24.0 L38.4,24.0 L38.6,24.0 L38.8,24.0 L39.1,24.0 L39.3,24.0 L39.6,24.0 L39.8,24.0 L40.0,24.0 L40.3,24.0 L40.5,24.0 L40.8,24.0 L41.0,24.0 L41.2,24.0 L41.5,24.0 L41.7,24.0 L42.0,24.0 L42.2,24.0 L42.4,24.0 L42.7,24.0 L42.9,24.0 L43.2,24.0 L43.4,24.0 L43.6,24.0 L43.9,24.0 L44.1,24.0 L44.4,24.0 L44.6,24.0 L44.8,24.0 L45.1,24.0 L45.3,24.0 L45.6,24.0 L45.8,24.0 L46.0,24.0 L46.3,24.0 L46.5,24.0 L46.8,24.0 L47.0,24.0 L47.2,24.0 L47.5,24.0 L47.7,24.0 L48.0,24.0 L48.2,24.0 L48.4,24.0 L48.7,24.0 L48.9,24.0 L49.2,24.0 L49.4,24.0 L49.6,24.0 L49.9,24.0 L50.1,24.0 L50.4,24.0 L50.6,24.0 L50.8,24.0 L51.1,24.0 L51.3,25.2 L51.6,28.0 L51.8,32.2 L52.0,37.6 L52.3,43.9 L52.5,51.0 L52.8,58.7 L53.0,66.8 L53.2,75.1 L53.5,83.3 L53.7,91.4 L54.0,99.0 L54.2,106.1 L54.4,112.5 L54.7,118.0 L54.9,122.6 L55.2,126.1 L55.4,128.6 L55.6,130.1 L55.9,130.4 L56.1,129.7 L56.4,128.0 L56.6,125.4 L56.8,121.9 L57.1,117.8 L57.3,113.1 L57.6,107.9 L57.8,102.4 L58.0,96.8 L58.3,91.1 L58.5,85.5 L58.8,80.2 L59.0,75.3 L59.2,70.8 L59.5,66.8 L59.7,63.5 L60.0,60.8 L60.2,58.9 L60.4,57.7 L60.7,57.3 L60.9,57.6 L61.2,58.6 L61.4,60.2 L61.6,62.4 L61.9,65.1 L62.1,68.2 L62.4,71.7 L62.6,75.4 L62.8,79.2 L63.1,83.1 L63.3,86.9 L63.6,90.6 L63.8,94.1 L64.0,97.3 L64.3,100.1 L64.5,102.5 L64.8,104.4 L65.0,105.9 L65.2,106.8 L65.5,107.3 L65.7,107.2 L66.0,106.7 L66.2,105.7 L66.4,104.3 L66.7,102.5 L66.9,100.5 L67.2,98.2 L67.4,95.7 L67.6,93.1 L67.9,90.4 L68.1,87.8 L68.4,85.2 L68.6,82.8 L68.8,80.6 L69.1,78.6 L69.3,76.8 L69.6,75.4 L69.8,74.3 L70.0,73.6 L70.3,73.2 L70.5,73.1 L70.8,73.4 L71.0,74.0 L71.2,74.9 L71.5,76.0 L71.7,77.4 L72.0,78.9 L72.2,80.6 L72.4,82.3 L72.7,84.1 L72.9,85.9 L73.2,87.7 L73.4,89.4 L73.6,91.0 L73.9,92.4 L74.1,93.6 L74.4,94.7 L74.6,95.5 L74.8,96.1 L75.1,96.4 L75.3,96.5 L75.6,96.4 L75.8,96.0 L76.0,95.5 L76.3,94.8 L76.5,93.9 L76.8,92.9 L77.0,91.7 L77.2,90.5 L77.5,89.3 L77.7,88.1 L78.0,86.8 L78.2,85.7 L78.4,84.6 L78.7,83.6 L78.9,82.7 L79.2,81.9 L79.4,81.3 L79.6,80.9 L79.9,80.6 L80.1,80.5 L80.4,80.5 L80.6,80.7 L80.8,81.1 L81.1,81.5 L81.3,82.1 L81.6,82.8 L81.8,83.5 L82.0,84.3 L82.3,85.2 L82.5,86.0 L82.8,86.9 L83.0,87.7 L83.2,88.4 L83.5,89.2 L83.7,89.8 L84.0,90.3 L84.2,90.8 L84.4,91.1 L84.7,91.3 L84.9,91.4 L85.2,91.4 L85.4,91.3 L85.6,91.1 L85.9,90.8 L86.1,90.5 L86.4,90.0 L86.6,89.5 L86.8,89.0 L87.1,88.4 L87.3,87.8 L87.6,87.3 L87.8,86.7 L88.0,86.2 L88.3,85.7 L88.5,85.2 L88.8,84.8 L89.0,84.5 L89.2,84.3 L89.5,84.1 L89.7,84.0 L90.0,84.0 L90.2,84.0 L90.4,84.1 L90.7,84.3 L90.9,84.6 L91.2,84.8 L91.4,85.2 L91.6,85.5 L91.9,85.9 L92.1,86.3 L92.4,86.7 L92.6,87.1 L92.8,87.5 L93.1,87.8 L93.3,88.1 L93.6,88.4 L93.8,88.6 L94.0,88.8 L94.3,89.0 L94.5,89.1 L94.8,89.1 L95.0,89.1 L95.2,89.0 L95.5,88.9 L95.7,88.7 L96.0,88.5 L96.2,88.3 L96.4,88.1 L96.7,87.8 L96.9,87.5 L97.2,87.3 L97.4,87.0 L97.6,86.7 L97.9,86.5 L98.1,86.3 L98.4,86.1 L98.6,85.9 L98.8,85.8 L99.1,85.7 L99.3,85.6 L99.6,85.6 L99.8,85.6 L100.0,85.6 L100.3,85.7 L100.5,85.8 L100.8,85.9 L101.0,86.1 L101.2,86.2 L101.5,86.4 L101.7,86.6 L102.0,86.8 L102.2,86.9 L102.4,87.1 L102.7,87.3 L102.9,87.5 L103.2,87.6 L103.4,87.7 L103.6,87.8 L103.9,87.9 L104.1,87.9 L104.4,88.0 L104.6,88.0 L104.8,88.0 L105.1,87.9 L105.3,87.9 L105.6,87.8 L105.8,87.7 L106.0,87.6 L106.3,87.5 L106.5,87.3 L106.8,87.2 L107.0,87.1 L107.2,86.9 L107.5,86.8 L107.7,86.7 L108.0,86.6 L108.2,86.5 L108.4,86.5 L108.7,86.4 L108.9,86.4 L109.2,86.3 L109.4,86.3 L109.6,86.3 L109.9,86.4 L110.1,86.4 L110.4,86.5 L110.6,86.5 L110.8,86.6 L111.1,86.7 L111.3,86.8 L111.6,86.8 L111.8,86.9 L112.0,87.0 L112.3,87.1 L112.5,87.2 L112.8,87.2 L113.0,87.3 L113.2,87.4 L113.5,87.4 L113.7,87.4 L114.0,87.4 L114.2,87.5 L114.4,87.5 L114.7,87.4 L114.9,87.4 L115.2,87.4 L115.4,87.3 L115.6,87.3 L115.9,87.2 L116.1,87.2 L116.4,87.1 L116.6,87.1 L116.8,87.0 L117.1,87.0 L117.3,86.9 L117.6,86.8 L117.8,86.8 L118.0,86.8 L118.3,86.7 L118.5,86.7 L118.8,86.7 L119.0,86.7 L119.2,86.7 L119.5,86.7 L119.7,86.7 L120.0,86.7 L120.2,86.8 L120.4,86.8 L120.7,86.8 L120.9,86.9 L121.2,86.9 L121.4,86.9 L121.6,87.0 L121.9,87.0 L122.1,87.1 L122.4,87.1 L122.6,87.1 L122.8,87.2 L123.1,87.2 L123.3,87.2 L123.6,87.2 L123.8,87.2 L124.0,87.2 L124.3,87.2 L124.5,87.2 L124.8,87.2 L125.0,87.2" fill="none" style="stroke:var(--trap-l)" stroke-width="2.2"/></svg><b>Under-damped</b>≥3 oscillations · SBP ↑, DBP ↓ (overshoot) · MAP ok</div>
+<div><svg viewBox="0 0 130 115" width="100%"><line x1="5" y1="87" x2="125" y2="87" style="stroke:var(--line)" stroke-dasharray="3 3"/><path d="M5.0,87.0 L5.2,87.0 L5.5,87.0 L5.7,87.0 L6.0,87.0 L6.2,87.0 L6.4,87.0 L6.7,87.0 L6.9,87.0 L7.2,87.0 L7.4,87.0 L7.6,87.0 L7.9,87.0 L8.1,87.0 L8.4,87.0 L8.6,87.0 L8.8,87.0 L9.1,87.0 L9.3,87.0 L9.6,87.0 L9.8,87.0 L10.0,87.0 L10.3,87.0 L10.5,87.0 L10.8,87.0 L11.0,87.0 L11.2,87.0 L11.5,87.0 L11.7,87.0 L12.0,87.0 L12.2,87.0 L12.4,87.0 L12.7,87.0 L12.9,87.0 L13.2,87.0 L13.4,87.0 L13.6,87.0 L13.9,87.0 L14.1,87.0 L14.4,87.0 L14.6,87.0 L14.8,87.0 L15.1,87.0 L15.3,87.0 L15.6,87.0 L15.8,87.0 L16.0,87.0 L16.3,87.0 L16.5,87.0 L16.8,87.0 L17.0,87.0 L17.2,87.0 L17.5,87.0 L17.7,87.0 L18.0,87.0 L18.2,87.0 L18.4,87.0 L18.7,87.0 L18.9,87.0 L19.2,87.0 L19.4,87.0 L19.6,87.0 L19.9,87.0 L20.1,87.0 L20.4,87.0 L20.6,87.0 L20.8,87.0 L21.1,87.0 L21.3,87.0 L21.6,87.0 L21.8,87.0 L22.0,87.0 L22.3,87.0 L22.5,87.0 L22.8,87.0 L23.0,87.0 L23.2,87.0 L23.5,24.0 L23.7,24.0 L24.0,24.0 L24.2,24.0 L24.4,24.0 L24.7,24.0 L24.9,24.0 L25.2,24.0 L25.4,24.0 L25.6,24.0 L25.9,24.0 L26.1,24.0 L26.4,24.0 L26.6,24.0 L26.8,24.0 L27.1,24.0 L27.3,24.0 L27.6,24.0 L27.8,24.0 L28.0,24.0 L28.3,24.0 L28.5,24.0 L28.8,24.0 L29.0,24.0 L29.2,24.0 L29.5,24.0 L29.7,24.0 L30.0,24.0 L30.2,24.0 L30.4,24.0 L30.7,24.0 L30.9,24.0 L31.2,24.0 L31.4,24.0 L31.6,24.0 L31.9,24.0 L32.1,24.0 L32.4,24.0 L32.6,24.0 L32.8,24.0 L33.1,24.0 L33.3,24.0 L33.6,24.0 L33.8,24.0 L34.0,24.0 L34.3,24.0 L34.5,24.0 L34.8,24.0 L35.0,24.0 L35.2,24.0 L35.5,24.0 L35.7,24.0 L36.0,24.0 L36.2,24.0 L36.4,24.0 L36.7,24.0 L36.9,24.0 L37.2,24.0 L37.4,24.0 L37.6,24.0 L37.9,24.0 L38.1,24.0 L38.4,24.0 L38.6,24.0 L38.8,24.0 L39.1,24.0 L39.3,24.0 L39.6,24.0 L39.8,24.0 L40.0,24.0 L40.3,24.0 L40.5,24.0 L40.8,24.0 L41.0,24.0 L41.2,24.0 L41.5,24.0 L41.7,24.0 L42.0,24.0 L42.2,24.0 L42.4,24.0 L42.7,24.0 L42.9,24.0 L43.2,24.0 L43.4,24.0 L43.6,24.0 L43.9,24.0 L44.1,24.0 L44.4,24.0 L44.6,24.0 L44.8,24.0 L45.1,24.0 L45.3,24.0 L45.6,24.0 L45.8,24.0 L46.0,24.0 L46.3,24.0 L46.5,24.0 L46.8,24.0 L47.0,24.0 L47.2,24.0 L47.5,24.0 L47.7,24.0 L48.0,24.0 L48.2,24.0 L48.4,24.0 L48.7,24.0 L48.9,24.0 L49.2,24.0 L49.4,24.0 L49.6,24.0 L49.9,24.0 L50.1,24.0 L50.4,24.0 L50.6,24.0 L50.8,24.0 L51.1,24.0 L51.3,25.0 L51.6,26.4 L51.8,27.8 L52.0,29.2 L52.3,30.6 L52.5,31.9 L52.8,33.1 L53.0,34.4 L53.2,35.6 L53.5,36.8 L53.7,37.9 L54.0,39.1 L54.2,40.2 L54.4,41.3 L54.7,42.3 L54.9,43.4 L55.2,44.4 L55.4,45.4 L55.6,46.3 L55.9,47.3 L56.1,48.2 L56.4,49.1 L56.6,50.0 L56.8,50.8 L57.1,51.6 L57.3,52.5 L57.6,53.3 L57.8,54.0 L58.0,54.8 L58.3,55.6 L58.5,56.3 L58.8,57.0 L59.0,57.7 L59.2,58.4 L59.5,59.0 L59.7,59.7 L60.0,60.3 L60.2,60.9 L60.4,61.5 L60.7,62.1 L60.9,62.7 L61.2,63.3 L61.4,63.8 L61.6,64.3 L61.9,64.9 L62.1,65.4 L62.4,65.9 L62.6,66.4 L62.8,66.8 L63.1,67.3 L63.3,67.8 L63.6,68.2 L63.8,68.6 L64.0,69.1 L64.3,69.5 L64.5,69.9 L64.8,70.3 L65.0,70.7 L65.2,71.0 L65.5,71.4 L65.7,71.8 L66.0,72.1 L66.2,72.5 L66.4,72.8 L66.7,73.1 L66.9,73.5 L67.2,73.8 L67.4,74.1 L67.6,74.4 L67.9,74.7 L68.1,75.0 L68.4,75.2 L68.6,75.5 L68.8,75.8 L69.1,76.0 L69.3,76.3 L69.6,76.5 L69.8,76.8 L70.0,77.0 L70.3,77.2 L70.5,77.5 L70.8,77.7 L71.0,77.9 L71.2,78.1 L71.5,78.3 L71.7,78.5 L72.0,78.7 L72.2,78.9 L72.4,79.1 L72.7,79.3 L72.9,79.5 L73.2,79.6 L73.4,79.8 L73.6,80.0 L73.9,80.1 L74.1,80.3 L74.4,80.4 L74.6,80.6 L74.8,80.7 L75.1,80.9 L75.3,81.0 L75.6,81.2 L75.8,81.3 L76.0,81.4 L76.3,81.6 L76.5,81.7 L76.8,81.8 L77.0,81.9 L77.2,82.0 L77.5,82.2 L77.7,82.3 L78.0,82.4 L78.2,82.5 L78.4,82.6 L78.7,82.7 L78.9,82.8 L79.2,82.9 L79.4,83.0 L79.6,83.1 L79.9,83.2 L80.1,83.3 L80.4,83.3 L80.6,83.4 L80.8,83.5 L81.1,83.6 L81.3,83.7 L81.6,83.8 L81.8,83.8 L82.0,83.9 L82.3,84.0 L82.5,84.0 L82.8,84.1 L83.0,84.2 L83.2,84.2 L83.5,84.3 L83.7,84.4 L84.0,84.4 L84.2,84.5 L84.4,84.5 L84.7,84.6 L84.9,84.7 L85.2,84.7 L85.4,84.8 L85.6,84.8 L85.9,84.9 L86.1,84.9 L86.4,85.0 L86.6,85.0 L86.8,85.1 L87.1,85.1 L87.3,85.1 L87.6,85.2 L87.8,85.2 L88.0,85.3 L88.3,85.3 L88.5,85.4 L88.8,85.4 L89.0,85.4 L89.2,85.5 L89.5,85.5 L89.7,85.5 L90.0,85.6 L90.2,85.6 L90.4,85.6 L90.7,85.7 L90.9,85.7 L91.2,85.7 L91.4,85.8 L91.6,85.8 L91.9,85.8 L92.1,85.8 L92.4,85.9 L92.6,85.9 L92.8,85.9 L93.1,85.9 L93.3,86.0 L93.6,86.0 L93.8,86.0 L94.0,86.0 L94.3,86.1 L94.5,86.1 L94.8,86.1 L95.0,86.1 L95.2,86.1 L95.5,86.2 L95.7,86.2 L96.0,86.2 L96.2,86.2 L96.4,86.2 L96.7,86.3 L96.9,86.3 L97.2,86.3 L97.4,86.3 L97.6,86.3 L97.9,86.3 L98.1,86.4 L98.4,86.4 L98.6,86.4 L98.8,86.4 L99.1,86.4 L99.3,86.4 L99.6,86.4 L99.8,86.5 L100.0,86.5 L100.3,86.5 L100.5,86.5 L100.8,86.5 L101.0,86.5 L101.2,86.5 L101.5,86.5 L101.7,86.5 L102.0,86.6 L102.2,86.6 L102.4,86.6 L102.7,86.6 L102.9,86.6 L103.2,86.6 L103.4,86.6 L103.6,86.6 L103.9,86.6 L104.1,86.6 L104.4,86.6 L104.6,86.7 L104.8,86.7 L105.1,86.7 L105.3,86.7 L105.6,86.7 L105.8,86.7 L106.0,86.7 L106.3,86.7 L106.5,86.7 L106.8,86.7 L107.0,86.7 L107.2,86.7 L107.5,86.7 L107.7,86.7 L108.0,86.8 L108.2,86.8 L108.4,86.8 L108.7,86.8 L108.9,86.8 L109.2,86.8 L109.4,86.8 L109.6,86.8 L109.9,86.8 L110.1,86.8 L110.4,86.8 L110.6,86.8 L110.8,86.8 L111.1,86.8 L111.3,86.8 L111.6,86.8 L111.8,86.8 L112.0,86.8 L112.3,86.8 L112.5,86.8 L112.8,86.8 L113.0,86.8 L113.2,86.9 L113.5,86.9 L113.7,86.9 L114.0,86.9 L114.2,86.9 L114.4,86.9 L114.7,86.9 L114.9,86.9 L115.2,86.9 L115.4,86.9 L115.6,86.9 L115.9,86.9 L116.1,86.9 L116.4,86.9 L116.6,86.9 L116.8,86.9 L117.1,86.9 L117.3,86.9 L117.6,86.9 L117.8,86.9 L118.0,86.9 L118.3,86.9 L118.5,86.9 L118.8,86.9 L119.0,86.9 L119.2,86.9 L119.5,86.9 L119.7,86.9 L120.0,86.9 L120.2,86.9 L120.4,86.9 L120.7,86.9 L120.9,86.9 L121.2,86.9 L121.4,86.9 L121.6,86.9 L121.9,86.9 L122.1,86.9 L122.4,86.9 L122.6,86.9 L122.8,86.9 L123.1,86.9 L123.3,86.9 L123.6,86.9 L123.8,86.9 L124.0,86.9 L124.3,86.9 L124.5,87.0 L124.8,87.0 L125.0,87.0" fill="none" style="stroke:var(--d)" stroke-width="2.2"/></svg><b>Over-damped</b>no oscillation, slow return · SBP ↓, DBP ↑ · MAP ok</div>
+</div>
+<div class="tw"><table><tr><th>Under-damped causes</th><th>Over-damped causes</th></tr>
+<tr><td>Excessive tubing length (↓ natural frequency → resonance), multiple stopcocks/connections, tachycardia/hyperdynamic state (higher harmonics), catheter whip</td><td><b>Air bubbles</b>, clot at tip, kink, catheter against wall, soft compliant tubing, loose connections, low flush bag pressure, vasospasm</td></tr></table></div>
+<ul><li>Normal values: SBP 100–140, DBP 60–90, <b>MAP = DBP + ⅓ PP</b> (70–105); <b>PPV &lt;10–12%</b> (ventilated, sinus rhythm). Target MAP ~65 (60–65 if ≥65 y, SSC 2026).</li>
+<li>Pressure bag 300 mmHg; flush ≈ 3 mL/h; alarm limits set and on.</li></ul></div>
+
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Flattened/damped trace</td><td>Air, clot, kink, wrist flexion, catheter on wall, empty pressure bag</td><td>Aspirate &amp; flush, de-air, reposition wrist (dorsiflex), re-pressurise; check with fast-flush</td></tr>
+<tr><td>Spiky trace, very high SBP</td><td>Under-damping, catheter whip</td><td>Remove extra stopcocks/tubing, shorter stiffer tubing, damping device</td></tr>
+<tr><td>Sudden change in all values</td><td>Transducer height changed, not zeroed</td><td>Re-level, re-zero</td></tr>
+<tr><td>A-line MAP ≪ cuff MAP on high-dose vasopressor</td><td>Radial–central gradient (vasoconstriction)</td><td>Femoral line</td></tr>
+<tr><td>"No pulse"/flat line</td><td>Disconnection (haemorrhage!), stopcock closed to patient, occlusion, arrest</td><td>Check patient first, then circuit</td></tr>
+<tr><td>Cold, pale hand</td><td>Thrombosis/ischaemia</td><td><b>Remove catheter immediately</b>, vascular review</td></tr></table></div>
+<p class="small"><b>Never flush with a syringe forcefully</b> (retrograde air/clot to cerebral circulation, esp. axillary/brachial). Label the line clearly to prevent intra-arterial drug injection.</p></div>
+
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Thrombosis/occlusion</b> (radial temporary occlusion common; permanent ischaemia &lt;0.1%) · distal ischaemia/necrosis · haematoma, bleeding, <b>disconnection haemorrhage</b> · <b>catheter-related bloodstream infection</b> (comparable to CVCs per catheter-day) · pseudoaneurysm, AV fistula · nerve injury (median—brachial; brachial plexus—axillary) · air/clot embolism (retrograde cerebral) · inadvertent intra-arterial injection · iatrogenic anaemia from sampling · retroperitoneal haematoma (femoral, high puncture).</li></ul></div>
+
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Accuracy depends on levelling, zeroing, dynamic response; radial under-reads in vasoplegia; PPV invalid with arrhythmia, spontaneous breathing, low Vt, open chest.</li>
+<li><b>EVERDAC (Muller, NEJM 2025; n=1010)</b>: deferring arterial catheterisation (non-invasive first + rescue criteria) <b>non-inferior</b> for 28-day mortality (34.3% vs 36.9%); haematoma 1.0% vs 8.2%; more puncture attempts and discomfort; uncertainty in very high vasopressor doses (&gt;1 µg/kg/min).</li>
+<li><b>SSC 2026</b>: invasive or non-invasive BP (conditional); <b>ESICM 2025</b>: arterial catheter in shock unresponsive to initial therapy / on vasopressors.</li>
+<li><b>Modified Allen's test</b> has poor predictive value for ischaemia — not mandatory; use ultrasound and watch the hand.</li>
+<li>Ultrasound-guided radial cannulation ↑ first-pass success and ↓ complications (meta-analyses/Cochrane).</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>Zeroing ≠ levelling. Zeroing is done to air; levelling is done to the patient.</li><li>Damping changes SBP and DBP but MAP is relatively preserved.</li><li>Why is a "Gardner/fast-flush" test needed even if the trace looks fine? Because an under-damped trace looks "good" but overestimates SBP by 10–30 mmHg.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== CVC ===================== -->
+<section class="inst ca" id="cvc">
+<div class="ih"><span class="tag">A2</span><div><h2>Central venous catheter (CVC)</h2><p class="one">Multi-lumen catheter, Seldinger-inserted, tip at the cavo-atrial junction · drug/infusion access, CVP waveform, ScvO₂ sampling.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Large central vein → high flow dilutes irritant/vasoactive drugs; separate lumens allow incompatible infusions.</li>
+<li><b>Seldinger technique</b>: needle → guidewire → dilator → catheter over wire. <b>Real-time ultrasound guidance</b> is standard (IJ, femoral; increasingly SC/axillary).</li>
+<li><b>CVP</b> ≈ RA pressure ≈ RV end-diastolic pressure (in absence of TV disease): an index of the interaction between venous return and cardiac function — <b>not a measure of volume status or fluid responsiveness</b>.</li>
+<li><b>Flow ∝ r⁴/L (Poiseuille)</b>: a 20 cm 16G CVC lumen flows far less than a short 16G peripheral cannula → not for rapid volume.</li></ul>
+<div class="svgbox"><svg viewBox="0 0 400 175" width="100%" role="img" aria-label="CVP waveform"><path d="M10.0,106.5 L10.9,106.5 L11.9,106.5 L12.8,106.5 L13.8,106.4 L14.8,106.3 L15.7,106.2 L16.6,106.0 L17.6,105.7 L18.5,105.1 L19.5,104.4 L20.4,103.3 L21.4,101.7 L22.4,99.6 L23.3,97.0 L24.2,93.7 L25.2,89.8 L26.2,85.3 L27.1,80.6 L28.1,75.7 L29.0,71.1 L29.9,67.0 L30.9,63.8 L31.9,61.7 L32.8,61.0 L33.8,61.7 L34.7,63.8 L35.7,67.0 L36.6,71.1 L37.5,75.7 L38.5,80.6 L39.5,85.3 L40.4,89.8 L41.4,93.7 L42.3,97.0 L43.2,99.6 L44.2,101.6 L45.1,103.0 L46.1,103.9 L47.1,104.1 L48.0,103.7 L48.9,102.3 L49.9,100.1 L50.9,96.8 L51.8,92.7 L52.8,88.3 L53.7,84.3 L54.6,81.6 L55.6,80.6 L56.5,81.6 L57.5,84.5 L58.5,88.6 L59.4,93.2 L60.4,97.6 L61.3,101.3 L62.3,104.1 L63.2,106.3 L64.2,107.9 L65.1,109.3 L66.0,110.6 L67.0,112.0 L67.9,113.4 L68.9,115.1 L69.8,116.9 L70.8,118.8 L71.8,120.8 L72.7,122.8 L73.7,124.7 L74.6,126.4 L75.5,127.9 L76.5,129.0 L77.5,129.7 L78.4,129.9 L79.3,129.7 L80.3,129.0 L81.2,127.9 L82.2,126.4 L83.2,124.7 L84.1,122.8 L85.0,120.8 L86.0,118.8 L87.0,116.9 L87.9,115.1 L88.8,113.5 L89.8,112.0 L90.8,110.8 L91.7,109.8 L92.7,109.0 L93.6,108.3 L94.5,107.8 L95.5,107.4 L96.5,107.1 L97.4,106.9 L98.4,106.7 L99.3,106.6 L100.2,106.5 L101.2,106.4 L102.1,106.3 L103.1,106.1 L104.0,106.0 L105.0,105.7 L106.0,105.4 L106.9,105.1 L107.9,104.6 L108.8,103.9 L109.8,103.1 L110.7,102.1 L111.7,100.9 L112.6,99.5 L113.6,97.8 L114.5,95.8 L115.5,93.6 L116.4,91.2 L117.3,88.5 L118.3,85.7 L119.2,82.8 L120.2,79.8 L121.1,76.9 L122.1,74.1 L123.0,71.5 L124.0,69.3 L125.0,67.4 L125.9,66.0 L126.8,65.2 L127.8,64.9 L128.8,65.2 L129.7,66.0 L130.7,67.4 L131.6,69.3 L132.6,71.5 L133.5,74.1 L134.4,76.9 L135.4,79.9 L136.4,82.8 L137.3,85.8 L138.2,88.7 L139.2,91.4 L140.2,94.0 L141.1,96.3 L142.0,98.5 L143.0,100.5 L143.9,102.4 L144.9,104.1 L145.8,105.8 L146.8,107.6 L147.8,109.4 L148.7,111.2 L149.7,113.2 L150.6,115.3 L151.6,117.5 L152.5,119.8 L153.4,122.2 L154.4,124.5 L155.3,126.6 L156.3,128.6 L157.2,130.2 L158.2,131.4 L159.2,132.2 L160.1,132.5 L161.1,132.2 L162.0,131.5 L163.0,130.3 L163.9,128.7 L164.8,126.7 L165.8,124.6 L166.8,122.4 L167.7,120.2 L168.7,118.1 L169.6,116.1 L170.5,114.3 L171.5,112.7 L172.4,111.3 L173.4,110.2 L174.3,109.2 L175.3,108.5 L176.2,107.9 L177.2,107.5 L178.2,107.2 L179.1,107.0 L180.1,106.8 L181.0,106.7 L182.0,106.6 L182.9,106.6 L183.8,106.6 L184.8,106.5 L185.8,106.5 L186.7,106.5 L187.7,106.5 L188.6,106.5 L189.5,106.5 L190.5,106.5 L191.4,106.5 L192.4,106.5 L193.3,106.5 L194.3,106.5 L195.2,106.5 L196.2,106.5 L197.2,106.5 L198.1,106.5 L199.1,106.5 L200.0,106.5 L200.9,106.5 L201.9,106.5 L202.8,106.5 L203.8,106.4 L204.7,106.3 L205.7,106.2 L206.6,106.0 L207.6,105.7 L208.5,105.1 L209.5,104.4 L210.4,103.3 L211.4,101.7 L212.3,99.6 L213.3,97.0 L214.2,93.7 L215.2,89.8 L216.2,85.3 L217.1,80.6 L218.0,75.7 L219.0,71.1 L219.9,67.0 L220.9,63.8 L221.8,61.7 L222.8,61.0 L223.8,61.7 L224.7,63.8 L225.7,67.0 L226.6,71.1 L227.6,75.7 L228.5,80.6 L229.5,85.3 L230.4,89.8 L231.3,93.7 L232.3,97.0 L233.2,99.6 L234.2,101.6 L235.2,103.0 L236.1,103.9 L237.1,104.1 L238.0,103.7 L239.0,102.3 L239.9,100.1 L240.9,96.8 L241.8,92.7 L242.8,88.3 L243.7,84.3 L244.7,81.6 L245.6,80.6 L246.6,81.6 L247.5,84.5 L248.4,88.6 L249.4,93.2 L250.3,97.6 L251.3,101.3 L252.2,104.1 L253.2,106.3 L254.1,107.9 L255.1,109.3 L256.0,110.6 L257.0,112.0 L257.9,113.4 L258.9,115.1 L259.9,116.9 L260.8,118.8 L261.8,120.8 L262.7,122.8 L263.6,124.7 L264.6,126.4 L265.5,127.9 L266.5,129.0 L267.4,129.7 L268.4,129.9 L269.4,129.7 L270.3,129.0 L271.2,127.9 L272.2,126.4 L273.1,124.7 L274.1,122.8 L275.1,120.8 L276.0,118.8 L276.9,116.9 L277.9,115.1 L278.9,113.5 L279.8,112.0 L280.8,110.8 L281.7,109.8 L282.7,109.0 L283.6,108.3 L284.6,107.8 L285.5,107.4 L286.4,107.1 L287.4,106.9 L288.4,106.7 L289.3,106.6 L290.2,106.5 L291.2,106.4 L292.2,106.3 L293.1,106.1 L294.1,106.0 L295.0,105.7 L295.9,105.4 L296.9,105.1 L297.8,104.6 L298.8,103.9 L299.8,103.1 L300.7,102.1 L301.6,100.9 L302.6,99.5 L303.6,97.8 L304.5,95.8 L305.4,93.6 L306.4,91.2 L307.3,88.5 L308.3,85.7 L309.2,82.8 L310.2,79.8 L311.1,76.9 L312.1,74.1 L313.1,71.5 L314.0,69.3 L314.9,67.4 L315.9,66.0 L316.9,65.2 L317.8,64.9 L318.8,65.2 L319.7,66.0 L320.6,67.4 L321.6,69.3 L322.6,71.5 L323.5,74.1 L324.4,76.9 L325.4,79.9 L326.4,82.8 L327.3,85.8 L328.2,88.7 L329.2,91.4 L330.2,94.0 L331.1,96.3 L332.1,98.5 L333.0,100.5 L333.9,102.4 L334.9,104.1 L335.9,105.8 L336.8,107.6 L337.8,109.4 L338.7,111.2 L339.7,113.2 L340.6,115.3 L341.6,117.5 L342.5,119.8 L343.4,122.2 L344.4,124.5 L345.3,126.6 L346.3,128.6 L347.2,130.2 L348.2,131.4 L349.1,132.2 L350.1,132.5 L351.1,132.2 L352.0,131.5 L352.9,130.3 L353.9,128.7 L354.8,126.7 L355.8,124.6 L356.8,122.4 L357.7,120.2 L358.6,118.1 L359.6,116.1 L360.6,114.3 L361.5,112.7 L362.4,111.3 L363.4,110.2 L364.4,109.2 L365.3,108.5 L366.2,107.9 L367.2,107.5 L368.1,107.2 L369.1,107.0 L370.1,106.8 L371.0,106.7 L371.9,106.6 L372.9,106.6 L373.9,106.6 L374.8,106.5 L375.8,106.5 L376.7,106.5 L377.7,106.5 L378.6,106.5 L379.6,106.5 L380.5,106.5 L381.4,106.5 L382.4,106.5 L383.4,106.5 L384.3,106.5 L385.2,106.5 L386.2,106.5 L387.2,106.5 L388.1,106.5 L389.1,106.5 L390.0,106.5" fill="none" style="stroke:var(--a)" stroke-width="2.5"/><g style="fill:currentColor" font-size="16" font-weight="700"><text x="29" y="51">a</text><text x="52" y="71">c</text><text x="74" y="152">x</text><text x="124" y="55">v</text><text x="156" y="154">y</text><text x="219" y="51">a</text><text x="242" y="71">c</text><text x="264" y="152">x</text><text x="314" y="55">v</text><text x="346" y="154">y</text></g></svg></div>
+<div class="tw"><table><tr><th>Wave</th><th>Cause</th><th>ECG timing</th><th>Abnormality</th></tr>
+<tr><td><b>a</b></td><td>Atrial contraction</td><td>After P wave</td><td>Absent in AF · <b>cannon a</b> in AV dissociation/CHB · giant a in TS, PH, RVH</td></tr>
+<tr><td><b>c</b></td><td>TV bulging into RA (isovolumetric contraction)</td><td>After QRS</td><td>—</td></tr>
+<tr><td><b>x</b> descent</td><td>Atrial relaxation, base descent</td><td>Systole</td><td>Lost in TR</td></tr>
+<tr><td><b>v</b></td><td>Venous filling with TV closed</td><td>After T wave</td><td><b>Giant cv wave in TR</b></td></tr>
+<tr><td><b>y</b> descent</td><td>TV opens, RA empties</td><td>Diastole</td><td>Steep in constriction/RV infarct · <b>blunted in tamponade</b></td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2"><div><h4>Kit</h4>Introducer needle (18G) / cannula · <b>J-tip guidewire</b> with depth marks · scalpel · dilator · catheter (polyurethane; 1–5 lumens; ± antimicrobial impregnation: chlorhexidine–silver sulfadiazine or minocycline–rifampicin) · clamps/needle-free connectors · securement device · <b>CHG-impregnated dressing</b> · ultrasound + sterile sheath · full barrier pack.</div>
+<div><h4>Typical 7 Fr triple-lumen (20 cm)</h4>Distal 16G (CVP monitoring/large flows, blood) · medial 18G (TPN) · proximal 18G (drugs). Length: right IJ ~15–16 cm, left IJ ~18–20 cm, right SC ~15 cm, femoral 20–25 cm. Other types: dialysis (Quinton-type, 12–14 Fr), PA introducer (8.5–9 Fr), PICC, tunnelled, ScvO₂ oximetry CVC.</div></div>
+<div class="tw"><table><tr><th>Site</th><th>Infection</th><th>Thrombosis</th><th>Pneumothorax</th><th>Notes</th></tr>
+<tr><td>Internal jugular</td><td>Intermediate</td><td>Intermediate</td><td>Low (USG)</td><td>Best USG view; right side straight to SVC</td></tr>
+<tr><td>Subclavian</td><td><b>Lowest</b></td><td><b>Lowest</b></td><td><b>Highest</b></td><td>Non-compressible artery; comfortable; good in trauma/collar</td></tr>
+<tr><td>Femoral</td><td>Highest (older data)</td><td><b>Highest</b></td><td>None</td><td>Fast in CPR/coagulopathy; immobility</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Prolonged/high-dose vasopressors, inotropes (peripheral start acceptable — SSC 2026)</li><li>Irritant/vesicant drugs: TPN, concentrated KCl, chemotherapy, hypertonic saline, calcium chloride</li><li>Poor peripheral access; frequent sampling</li><li>Monitoring: CVP, <b>ScvO₂</b>, <b>Pv–aCO₂ gap</b>, TPTD injection (PiCCO)</li><li>RRT/plasma exchange (dialysis catheter), transvenous pacing, PAC</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Infection, burn or thrombosis at site; vessel occlusion</li><li>SVC syndrome → femoral route</li><li>Relative: coagulopathy/thrombocytopenia (choose compressible site, USG), ipsilateral carotid endarterectomy, contralateral pneumothorax (place SC on same side), uncooperative patient</li></ul></div></div></div>
+
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Tip position</b>: lower SVC / cavo-atrial junction, above pericardial reflection; on CXR ≈ at or just below the level of the carina; femoral tip in IVC. Confirm: USG (bubble test in RA, wire in IVC/SVC), ECG-guided (P-wave peaks at junction), CXR (also excludes pneumothorax).</li>
+<li><b>CVP normal</b> 2–8 mmHg (spontaneous breathing), measured at <b>end-expiration</b>, at the base of the c wave (or mean of a wave), transducer at phlebostatic axis. On PPV, PEEP raises measured CVP.</li>
+<li><b>ScvO₂</b> normal ~70–75%; <b>Pv–aCO₂ gap</b> normal &lt;6 mmHg (&gt;6 → inadequate flow).</li>
+<li><b>CLABSI bundle</b>: hand hygiene · maximal sterile barrier · <b>&gt;0.5% chlorhexidine–alcohol</b> skin prep · USG guidance · avoid femoral when feasible (adults) · CHG dressing · daily review and prompt removal · scrub the hub.</li></ul></div>
+
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="flow">
+<div class="fs q">Is the vessel venous before dilating?</div>
+<div class="fork">
+<div><div class="lab">CONFIRMED</div><div class="fs go">USG wire in vein (long axis) / manometry / transduced waveform / blood gas → dilate</div></div>
+<div><div class="lab">ARTERIAL PUNCTURE</div><div class="fs st">Needle/wire only → remove, compress 10 min · <b>Dilated or catheterised artery → leave in place, call vascular/IR</b></div></div>
+</div></div>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Wire won't pass</td><td>Flatten angle, rotate J tip, check needle still in lumen (USG); never force</td></tr>
+<tr><td>Ectopics/VT during wire</td><td>Wire in RV → withdraw to ~15–18 cm</td></tr>
+<tr><td>No blood return / sluggish</td><td>Kink, tip against wall, fibrin sheath, thrombus → reposition, flush; <b>alteplase 2 mg</b> lock for occlusion</td></tr>
+<tr><td>Damped CVP / odd waveform</td><td>Air/clot/kink; arterial trace → arterial placement</td></tr>
+<tr><td>Malposition (SC → IJ, contralateral)</td><td>Reposition/re-site (CXR)</td></tr>
+<tr><td>Sudden dyspnoea, hypotension after insertion</td><td>Pneumothorax, tamponade, air embolism → USG/CXR</td></tr>
+<tr><td>Fever without source</td><td>CLABSI → paired cultures (catheter + peripheral; DTP ≥2 h), remove if septic shock/S. aureus/Candida</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<div class="tw"><table><tr><th>Mechanical (immediate)</th><th>Infectious</th><th>Thrombotic / late</th></tr>
+<tr><td>Arterial puncture/cannulation, haematoma (airway compression in IJ), pneumo/haemothorax, arrhythmia, <b>air embolism</b> (Trendelenburg; if suspected: left lateral head-down (Durant), aspirate, 100% O₂), guidewire loss/retention, thoracic duct injury (left IJ/SC → chylothorax), nerve injury, cardiac perforation/tamponade</td>
+<td>Exit-site infection, <b>CLABSI</b>, septic thrombophlebitis, endocarditis</td>
+<td>Catheter-related DVT, occlusion, fibrin sheath, SVC stenosis, catheter fracture/embolisation, vessel erosion (left-sided catheter abutting SVC wall)</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>CVP poorly predicts fluid responsiveness (Marik, Chest 2008 &amp; CCM 2013 meta-analyses); influenced by PEEP, IAP, RV function, TR. ESICM 2025 still advises measuring CVP when a CVC is in place (very high CVP = venous congestion, a safety signal).</li>
+<li><b>3SITES (Parienti, NEJM 2015; n=3471)</b>: subclavian lowest composite of infection + symptomatic DVT (1.5 vs 3.6 IJ vs 4.6 femoral per 1000 catheter-days) but more pneumothorax (1.5%).</li>
+<li><b>Keystone ICU (Pronovost, NEJM 2006)</b>: bundle ↓ CRBSI from 2.7 to 0 per 1000 catheter-days (median).</li>
+<li><b>Timsit (JAMA 2009; AJRCCM 2012)</b>: CHG-impregnated dressings ↓ catheter infections.</li>
+<li><b>Cochrane (Brass 2015)</b>: USG-guided IJ cannulation ↓ complications and failed attempts vs landmark.</li>
+<li>Peripheral norepinephrine is acceptable short-term (low extravasation rates in meta-analyses) → SSC 2026: start peripherally if no central access.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== PAC ===================== -->
+<section class="inst ca" id="pac">
+<div class="ih"><span class="tag">A3</span><div><h2>Pulmonary artery (Swan-Ganz) catheter</h2><p class="one">Balloon-tipped, flow-directed catheter (Swan &amp; Ganz, 1970) · right-heart and PA pressures, PAOP, thermodilution CO, mixed venous SvO₂.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Flow-directed</b>: inflated balloon is carried by blood flow RA → RV → PA → wedges in a branch.</li>
+<li><b>PAOP</b>: inflated balloon stops flow → static column from catheter tip to the LA (via pulmonary capillaries and veins) → PAOP ≈ LAP ≈ LVEDP (if valid conditions: <b>West zone 3</b>, no MS, no high PEEP, normal LV compliance).</li>
+<li><b>Thermodilution CO (Stewart–Hamilton)</b>: known volume of cold saline injected into RA; thermistor ~4 cm from tip records temperature–time curve; <b>CO ∝ 1 / area under the curve</b>. <b>Continuous CO (CCO)</b>: thermal filament emits pulsed heat, averaged over minutes.</li>
+<li><b>SvO₂</b>: true mixed venous blood (from distal port or fibreoptic reflectance oximetry) → global O₂ supply–demand balance.</li></ul>
+<div class="svgbox"><svg viewBox="0 0 496 225" width="100%" role="img" aria-label="PAC insertion waveforms"><line x1="128" y1="28" x2="128" y2="215" style="stroke:var(--line)" stroke-dasharray="4 4"/><line x1="248" y1="28" x2="248" y2="215" style="stroke:var(--line)" stroke-dasharray="4 4"/><line x1="368" y1="28" x2="368" y2="215" style="stroke:var(--line)" stroke-dasharray="4 4"/><path d="M8.0,191.0 L8.4,191.0 L8.8,190.9 L9.2,190.9 L9.6,190.8 L10.0,190.7 L10.4,190.5 L10.8,190.2 L11.2,189.8 L11.6,189.3 L12.0,188.7 L12.4,187.9 L12.8,187.0 L13.2,186.1 L13.6,185.1 L14.0,184.3 L14.4,183.6 L14.8,183.2 L15.2,183.0 L15.6,183.2 L16.0,183.6 L16.4,184.3 L16.8,185.1 L17.2,186.1 L17.6,187.0 L18.0,187.9 L18.4,188.7 L18.8,189.3 L19.2,189.8 L19.6,190.2 L20.0,190.5 L20.4,190.7 L20.8,190.8 L21.2,190.9 L21.6,190.9 L22.0,191.0 L22.4,191.0 L22.8,191.0 L23.2,191.0 L23.6,191.0 L24.0,191.0 L24.4,191.0 L24.8,191.0 L25.2,191.0 L25.6,191.0 L26.0,191.0 L26.4,191.0 L26.8,191.0 L27.2,191.0 L27.6,191.0 L28.0,191.0 L28.4,191.0 L28.8,191.0 L29.2,191.0 L29.6,190.9 L30.0,190.9 L30.4,190.8 L30.8,190.7 L31.2,190.6 L31.6,190.4 L32.0,190.1 L32.4,189.7 L32.8,189.3 L33.2,188.8 L33.6,188.2 L34.0,187.5 L34.4,186.8 L34.8,186.1 L35.2,185.4 L35.6,184.8 L36.0,184.4 L36.4,184.1 L36.8,184.0 L37.2,184.1 L37.6,184.4 L38.0,184.8 L38.4,185.4 L38.8,186.1 L39.2,186.8 L39.6,187.5 L40.0,188.2 L40.4,188.8 L40.8,189.3 L41.2,189.7 L41.6,190.1 L42.0,190.4 L42.4,190.6 L42.8,190.7 L43.2,190.8 L43.6,190.9 L44.0,190.9 L44.4,191.0 L44.8,191.0 L45.2,191.0 L45.6,191.0 L46.0,191.0 L46.4,191.0 L46.8,191.0 L47.2,191.0 L47.6,191.0 L48.0,191.0 L48.4,191.0 L48.8,191.0 L49.2,191.0 L49.6,191.0 L50.0,191.0 L50.4,191.0 L50.8,191.0 L51.2,191.0 L51.6,191.0 L52.0,191.0 L52.4,191.0 L52.8,191.0 L53.2,191.0 L53.6,191.0 L54.0,191.0 L54.4,191.0 L54.8,191.0 L55.2,191.0 L55.6,191.0 L56.0,191.0 L56.4,191.0 L56.8,190.9 L57.2,190.9 L57.6,190.8 L58.0,190.7 L58.4,190.5 L58.8,190.2 L59.2,189.8 L59.6,189.3 L60.0,188.7 L60.4,187.9 L60.8,187.0 L61.2,186.1 L61.6,185.1 L62.0,184.3 L62.4,183.6 L62.8,183.2 L63.2,183.0 L63.6,183.2 L64.0,183.6 L64.4,184.3 L64.8,185.1 L65.2,186.1 L65.6,187.0 L66.0,187.9 L66.4,188.7 L66.8,189.3 L67.2,189.8 L67.6,190.2 L68.0,190.5 L68.4,190.7 L68.8,190.8 L69.2,190.9 L69.6,190.9 L70.0,191.0 L70.4,191.0 L70.8,191.0 L71.2,191.0 L71.6,191.0 L72.0,191.0 L72.4,191.0 L72.8,191.0 L73.2,191.0 L73.6,191.0 L74.0,191.0 L74.4,191.0 L74.8,191.0 L75.2,191.0 L75.6,191.0 L76.0,191.0 L76.4,191.0 L76.8,191.0 L77.2,191.0 L77.6,190.9 L78.0,190.9 L78.4,190.8 L78.8,190.7 L79.2,190.6 L79.6,190.4 L80.0,190.1 L80.4,189.7 L80.8,189.3 L81.2,188.8 L81.6,188.2 L82.0,187.5 L82.4,186.8 L82.8,186.1 L83.2,185.4 L83.6,184.8 L84.0,184.4 L84.4,184.1 L84.8,184.0 L85.2,184.1 L85.6,184.4 L86.0,184.8 L86.4,185.4 L86.8,186.1 L87.2,186.8 L87.6,187.5 L88.0,188.2 L88.4,188.8 L88.8,189.3 L89.2,189.7 L89.6,190.1 L90.0,190.4 L90.4,190.6 L90.8,190.7 L91.2,190.8 L91.6,190.9 L92.0,190.9 L92.4,191.0 L92.8,191.0 L93.2,191.0 L93.6,191.0 L94.0,191.0 L94.4,191.0 L94.8,191.0 L95.2,191.0 L95.6,191.0 L96.0,191.0 L96.4,191.0 L96.8,191.0 L97.2,191.0 L97.6,191.0 L98.0,191.0 L98.4,191.0 L98.8,191.0 L99.2,191.0 L99.6,191.0 L100.0,191.0 L100.4,191.0 L100.8,191.0 L101.2,191.0 L101.6,191.0 L102.0,191.0 L102.4,191.0 L102.8,191.0 L103.2,191.0 L103.6,191.0 L104.0,191.0 L104.4,191.0 L104.8,190.9 L105.2,190.9 L105.6,190.8 L106.0,190.7 L106.4,190.5 L106.8,190.2 L107.2,189.8 L107.6,189.3 L108.0,188.7 L108.4,187.9 L108.8,187.0 L109.2,186.1 L109.6,185.1 L110.0,184.3 L110.4,183.6 L110.8,183.2 L111.2,183.0 L111.6,183.2 L112.0,183.6 L112.4,184.3 L112.8,185.1 L113.2,186.1 L113.6,187.0 L114.0,187.9 L114.4,188.7 L114.8,189.3 L115.2,189.8 L115.6,190.2 L116.0,190.5 L116.4,190.7 L116.8,190.8 L117.2,190.9 L117.6,190.9 L118.0,191.0 L118.4,191.0 L118.8,191.0 L119.2,191.0 L119.6,191.0 L120.0,191.0 L120.4,191.0 L120.8,191.0 L121.2,191.0 L121.6,191.0 L122.0,191.0 L122.4,191.0 L122.8,191.0 L123.2,191.0 L123.6,191.0 L124.0,191.0 L124.4,191.0 L124.8,191.0 L125.2,191.0 L125.6,190.9 L126.0,190.9 L126.4,190.8 L126.8,190.7 L127.2,190.6 L127.6,190.4 L128.0,190.1 M128.0,200.9 L128.4,200.7 L128.8,200.5 L129.2,200.2 L129.6,199.8 L130.0,199.2 L130.4,198.4 L130.8,197.2 L131.2,195.5 L131.6,193.3 L132.0,190.2 L132.4,186.2 L132.8,181.2 L133.2,175.0 L133.6,167.6 L134.0,159.0 L134.4,149.5 L134.8,139.2 L135.2,128.7 L135.6,118.3 L136.0,108.7 L136.4,100.5 L136.8,94.1 L137.2,90.0 L137.6,88.6 L138.0,89.8 L138.4,93.7 L138.8,99.9 L139.2,107.9 L139.6,117.3 L140.0,127.5 L140.4,137.8 L140.8,147.9 L141.2,157.2 L141.6,165.6 L142.0,172.8 L142.4,178.8 L142.8,183.6 L143.2,187.4 L143.6,190.3 L144.0,192.3 L144.4,193.8 L144.8,194.8 L145.2,195.4 L145.6,195.8 L146.0,196.0 L146.4,196.1 L146.8,196.1 L147.2,196.1 L147.6,196.1 L148.0,196.0 L148.4,195.9 L148.8,195.8 L149.2,195.7 L149.6,195.6 L150.0,195.5 L150.4,195.4 L150.8,195.3 L151.2,195.2 L151.6,195.1 L152.0,195.0 L152.4,194.9 L152.8,194.8 L153.2,194.7 L153.6,194.6 L154.0,194.5 L154.4,194.4 L154.8,194.3 L155.2,194.2 L155.6,194.1 L156.0,194.0 L156.4,193.9 L156.8,193.8 L157.2,193.7 L157.6,193.6 L158.0,193.5 L158.4,193.4 L158.8,193.3 L159.2,193.2 L159.6,193.1 L160.0,193.0 L160.4,192.9 L160.8,192.8 L161.2,192.7 L161.6,192.6 L162.0,192.5 L162.4,192.4 L162.8,192.3 L163.2,192.2 L163.6,192.1 L164.0,192.0 L164.4,191.9 L164.8,191.8 L165.2,191.7 L165.6,191.6 L166.0,191.5 L166.4,191.4 L166.8,191.3 L167.2,191.2 L167.6,191.1 L168.0,191.0 L168.4,190.9 L168.8,190.8 L169.2,190.7 L169.6,190.6 L170.0,190.5 L170.4,190.4 L170.8,190.3 L171.2,190.2 L171.6,190.1 L172.0,190.0 L172.4,189.9 L172.8,189.8 L173.2,189.7 L173.6,189.6 L174.0,189.5 L174.4,189.4 L174.8,189.3 L175.2,189.2 L175.6,189.1 L176.0,200.9 L176.4,200.7 L176.8,200.5 L177.2,200.2 L177.6,199.8 L178.0,199.2 L178.4,198.4 L178.8,197.2 L179.2,195.5 L179.6,193.3 L180.0,190.2 L180.4,186.2 L180.8,181.2 L181.2,175.0 L181.6,167.6 L182.0,159.0 L182.4,149.5 L182.8,139.2 L183.2,128.7 L183.6,118.3 L184.0,108.7 L184.4,100.5 L184.8,94.1 L185.2,90.0 L185.6,88.6 L186.0,89.8 L186.4,93.7 L186.8,99.9 L187.2,107.9 L187.6,117.3 L188.0,127.5 L188.4,137.8 L188.8,147.9 L189.2,157.2 L189.6,165.6 L190.0,172.8 L190.4,178.8 L190.8,183.6 L191.2,187.4 L191.6,190.3 L192.0,192.3 L192.4,193.8 L192.8,194.8 L193.2,195.4 L193.6,195.8 L194.0,196.0 L194.4,196.1 L194.8,196.1 L195.2,196.1 L195.6,196.1 L196.0,196.0 L196.4,195.9 L196.8,195.8 L197.2,195.7 L197.6,195.6 L198.0,195.5 L198.4,195.4 L198.8,195.3 L199.2,195.2 L199.6,195.1 L200.0,195.0 L200.4,194.9 L200.8,194.8 L201.2,194.7 L201.6,194.6 L202.0,194.5 L202.4,194.4 L202.8,194.3 L203.2,194.2 L203.6,194.1 L204.0,194.0 L204.4,193.9 L204.8,193.8 L205.2,193.7 L205.6,193.6 L206.0,193.5 L206.4,193.4 L206.8,193.3 L207.2,193.2 L207.6,193.1 L208.0,193.0 L208.4,192.9 L208.8,192.8 L209.2,192.7 L209.6,192.6 L210.0,192.5 L210.4,192.4 L210.8,192.3 L211.2,192.2 L211.6,192.1 L212.0,192.0 L212.4,191.9 L212.8,191.8 L213.2,191.7 L213.6,191.6 L214.0,191.5 L214.4,191.4 L214.8,191.3 L215.2,191.2 L215.6,191.1 L216.0,191.0 L216.4,190.9 L216.8,190.8 L217.2,190.7 L217.6,190.6 L218.0,190.5 L218.4,190.4 L218.8,190.3 L219.2,190.2 L219.6,190.1 L220.0,190.0 L220.4,189.9 L220.8,189.8 L221.2,189.7 L221.6,189.6 L222.0,189.5 L222.4,189.4 L222.8,189.3 L223.2,189.2 L223.6,189.1 L224.0,200.9 L224.4,200.7 L224.8,200.5 L225.2,200.2 L225.6,199.8 L226.0,199.2 L226.4,198.4 L226.8,197.2 L227.2,195.5 L227.6,193.3 L228.0,190.2 L228.4,186.2 L228.8,181.2 L229.2,175.0 L229.6,167.6 L230.0,159.0 L230.4,149.5 L230.8,139.2 L231.2,128.7 L231.6,118.3 L232.0,108.7 L232.4,100.5 L232.8,94.1 L233.2,90.0 L233.6,88.6 L234.0,89.8 L234.4,93.7 L234.8,99.9 L235.2,107.9 L235.6,117.3 L236.0,127.5 L236.4,137.8 L236.8,147.9 L237.2,157.2 L237.6,165.6 L238.0,172.8 L238.4,178.8 L238.8,183.6 L239.2,187.4 L239.6,190.3 L240.0,192.3 L240.4,193.8 L240.8,194.8 L241.2,195.4 L241.6,195.8 L242.0,196.0 L242.4,196.1 L242.8,196.1 L243.2,196.1 L243.6,196.1 L244.0,196.0 L244.4,195.9 L244.8,195.8 L245.2,195.7 L245.6,195.6 L246.0,195.5 L246.4,195.4 L246.8,195.3 L247.2,195.2 L247.6,195.1 L248.0,195.0 M248.0,143.8 L248.4,143.8 L248.8,143.6 L249.2,143.1 L249.6,141.8 L250.0,139.4 L250.4,134.9 L250.8,127.6 L251.2,117.8 L251.6,107.0 L252.0,97.5 L252.4,90.9 L252.8,86.8 L253.2,84.7 L253.6,83.6 L254.0,83.7 L254.4,84.6 L254.8,85.6 L255.2,86.6 L255.6,87.7 L256.0,88.8 L256.4,89.9 L256.8,91.0 L257.2,92.0 L257.6,93.1 L258.0,94.1 L258.4,95.1 L258.8,96.1 L259.2,97.1 L259.6,98.0 L260.0,99.0 L260.4,99.9 L260.8,100.8 L261.2,101.7 L261.6,102.6 L262.0,103.5 L262.4,104.3 L262.8,105.1 L263.2,106.0 L263.6,106.9 L264.0,108.1 L264.4,110.1 L264.8,112.6 L265.2,114.3 L265.6,113.8 L266.0,111.7 L266.4,109.8 L266.8,108.9 L267.2,109.1 L267.6,110.0 L268.0,111.6 L268.4,113.3 L268.8,114.9 L269.2,116.2 L269.6,117.2 L270.0,118.0 L270.4,118.6 L270.8,119.3 L271.2,119.9 L271.6,120.4 L272.0,121.0 L272.4,121.6 L272.8,122.1 L273.2,122.7 L273.6,123.2 L274.0,123.7 L274.4,124.3 L274.8,124.8 L275.2,125.3 L275.6,125.8 L276.0,126.2 L276.4,126.7 L276.8,127.2 L277.2,127.6 L277.6,128.1 L278.0,128.5 L278.4,129.0 L278.8,129.4 L279.2,129.8 L279.6,130.2 L280.0,130.7 L280.4,131.1 L280.8,131.4 L281.2,131.8 L281.6,132.2 L282.0,132.6 L282.4,133.0 L282.8,133.3 L283.2,133.7 L283.6,134.0 L284.0,134.4 L284.4,134.7 L284.8,135.1 L285.2,135.4 L285.6,135.7 L286.0,136.0 L286.4,136.4 L286.8,136.7 L287.2,137.0 L287.6,137.3 L288.0,137.6 L288.4,137.8 L288.8,138.1 L289.2,138.4 L289.6,138.7 L290.0,138.9 L290.4,139.2 L290.8,139.5 L291.2,139.7 L291.6,140.0 L292.0,140.2 L292.4,140.5 L292.8,140.7 L293.2,141.0 L293.6,141.2 L294.0,141.4 L294.4,141.6 L294.8,141.9 L295.2,142.1 L295.6,142.3 L296.0,143.8 L296.4,143.8 L296.8,143.6 L297.2,143.1 L297.6,141.8 L298.0,139.4 L298.4,134.9 L298.8,127.6 L299.2,117.8 L299.6,107.0 L300.0,97.5 L300.4,90.9 L300.8,86.8 L301.2,84.7 L301.6,83.6 L302.0,83.7 L302.4,84.6 L302.8,85.6 L303.2,86.6 L303.6,87.7 L304.0,88.8 L304.4,89.9 L304.8,91.0 L305.2,92.0 L305.6,93.1 L306.0,94.1 L306.4,95.1 L306.8,96.1 L307.2,97.1 L307.6,98.0 L308.0,99.0 L308.4,99.9 L308.8,100.8 L309.2,101.7 L309.6,102.6 L310.0,103.5 L310.4,104.3 L310.8,105.1 L311.2,106.0 L311.6,106.9 L312.0,108.1 L312.4,110.1 L312.8,112.6 L313.2,114.3 L313.6,113.8 L314.0,111.7 L314.4,109.8 L314.8,108.9 L315.2,109.1 L315.6,110.0 L316.0,111.6 L316.4,113.3 L316.8,114.9 L317.2,116.2 L317.6,117.2 L318.0,118.0 L318.4,118.6 L318.8,119.3 L319.2,119.9 L319.6,120.4 L320.0,121.0 L320.4,121.6 L320.8,122.1 L321.2,122.7 L321.6,123.2 L322.0,123.7 L322.4,124.3 L322.8,124.8 L323.2,125.3 L323.6,125.8 L324.0,126.2 L324.4,126.7 L324.8,127.2 L325.2,127.6 L325.6,128.1 L326.0,128.5 L326.4,129.0 L326.8,129.4 L327.2,129.8 L327.6,130.2 L328.0,130.7 L328.4,131.1 L328.8,131.4 L329.2,131.8 L329.6,132.2 L330.0,132.6 L330.4,133.0 L330.8,133.3 L331.2,133.7 L331.6,134.0 L332.0,134.4 L332.4,134.7 L332.8,135.1 L333.2,135.4 L333.6,135.7 L334.0,136.0 L334.4,136.4 L334.8,136.7 L335.2,137.0 L335.6,137.3 L336.0,137.6 L336.4,137.8 L336.8,138.1 L337.2,138.4 L337.6,138.7 L338.0,138.9 L338.4,139.2 L338.8,139.5 L339.2,139.7 L339.6,140.0 L340.0,140.2 L340.4,140.5 L340.8,140.7 L341.2,141.0 L341.6,141.2 L342.0,141.4 L342.4,141.6 L342.8,141.9 L343.2,142.1 L343.6,142.3 L344.0,143.8 L344.4,143.8 L344.8,143.6 L345.2,143.1 L345.6,141.8 L346.0,139.4 L346.4,134.9 L346.8,127.6 L347.2,117.8 L347.6,107.0 L348.0,97.5 L348.4,90.9 L348.8,86.8 L349.2,84.7 L349.6,83.6 L350.0,83.7 L350.4,84.6 L350.8,85.6 L351.2,86.6 L351.6,87.7 L352.0,88.8 L352.4,89.9 L352.8,91.0 L353.2,92.0 L353.6,93.1 L354.0,94.1 L354.4,95.1 L354.8,96.1 L355.2,97.1 L355.6,98.0 L356.0,99.0 L356.4,99.9 L356.8,100.8 L357.2,101.7 L357.6,102.6 L358.0,103.5 L358.4,104.3 L358.8,105.1 L359.2,106.0 L359.6,106.9 L360.0,108.1 L360.4,110.1 L360.8,112.6 L361.2,114.3 L361.6,113.8 L362.0,111.7 L362.4,109.8 L362.8,108.9 L363.2,109.1 L363.6,110.0 L364.0,111.6 L364.4,113.3 L364.8,114.9 L365.2,116.2 L365.6,117.2 L366.0,118.0 L366.4,118.6 L366.8,119.3 L367.2,119.9 L367.6,120.4 L368.0,121.0 M368.0,171.0 L368.4,171.0 L368.8,171.0 L369.2,171.0 L369.6,171.0 L370.0,171.0 L370.4,170.9 L370.8,170.9 L371.2,170.8 L371.6,170.8 L372.0,170.6 L372.4,170.5 L372.8,170.2 L373.2,169.9 L373.6,169.5 L374.0,169.1 L374.4,168.6 L374.8,168.0 L375.2,167.4 L375.6,166.8 L376.0,166.2 L376.4,165.7 L376.8,165.3 L377.2,165.1 L377.6,165.0 L378.0,165.1 L378.4,165.3 L378.8,165.7 L379.2,166.2 L379.6,166.8 L380.0,167.4 L380.4,168.0 L380.8,168.6 L381.2,169.1 L381.6,169.5 L382.0,169.9 L382.4,170.2 L382.8,170.5 L383.2,170.6 L383.6,170.8 L384.0,170.8 L384.4,170.9 L384.8,170.9 L385.2,171.0 L385.6,171.0 L386.0,171.0 L386.4,171.0 L386.8,171.0 L387.2,171.0 L387.6,171.0 L388.0,171.0 L388.4,171.0 L388.8,171.0 L389.2,171.0 L389.6,170.9 L390.0,170.9 L390.4,170.8 L390.8,170.7 L391.2,170.6 L391.6,170.5 L392.0,170.3 L392.4,170.0 L392.8,169.7 L393.2,169.3 L393.6,168.8 L394.0,168.3 L394.4,167.7 L394.8,167.1 L395.2,166.5 L395.6,165.9 L396.0,165.3 L396.4,164.8 L396.8,164.4 L397.2,164.1 L397.6,164.0 L398.0,164.0 L398.4,164.2 L398.8,164.5 L399.2,164.9 L399.6,165.4 L400.0,166.0 L400.4,166.6 L400.8,167.3 L401.2,167.9 L401.6,168.4 L402.0,168.9 L402.4,169.4 L402.8,169.7 L403.2,170.1 L403.6,170.3 L404.0,170.5 L404.4,170.6 L404.8,170.8 L405.2,170.8 L405.6,170.9 L406.0,170.9 L406.4,171.0 L406.8,171.0 L407.2,171.0 L407.6,171.0 L408.0,171.0 L408.4,171.0 L408.8,171.0 L409.2,171.0 L409.6,171.0 L410.0,171.0 L410.4,171.0 L410.8,171.0 L411.2,171.0 L411.6,171.0 L412.0,171.0 L412.4,171.0 L412.8,171.0 L413.2,171.0 L413.6,171.0 L414.0,171.0 L414.4,171.0 L414.8,171.0 L415.2,171.0 L415.6,171.0 L416.0,171.0 L416.4,171.0 L416.8,171.0 L417.2,171.0 L417.6,171.0 L418.0,171.0 L418.4,170.9 L418.8,170.9 L419.2,170.8 L419.6,170.8 L420.0,170.6 L420.4,170.5 L420.8,170.2 L421.2,169.9 L421.6,169.5 L422.0,169.1 L422.4,168.6 L422.8,168.0 L423.2,167.4 L423.6,166.8 L424.0,166.2 L424.4,165.7 L424.8,165.3 L425.2,165.1 L425.6,165.0 L426.0,165.1 L426.4,165.3 L426.8,165.7 L427.2,166.2 L427.6,166.8 L428.0,167.4 L428.4,168.0 L428.8,168.6 L429.2,169.1 L429.6,169.5 L430.0,169.9 L430.4,170.2 L430.8,170.5 L431.2,170.6 L431.6,170.8 L432.0,170.8 L432.4,170.9 L432.8,170.9 L433.2,171.0 L433.6,171.0 L434.0,171.0 L434.4,171.0 L434.8,171.0 L435.2,171.0 L435.6,171.0 L436.0,171.0 L436.4,171.0 L436.8,171.0 L437.2,171.0 L437.6,170.9 L438.0,170.9 L438.4,170.8 L438.8,170.7 L439.2,170.6 L439.6,170.5 L440.0,170.3 L440.4,170.0 L440.8,169.7 L441.2,169.3 L441.6,168.8 L442.0,168.3 L442.4,167.7 L442.8,167.1 L443.2,166.5 L443.6,165.9 L444.0,165.3 L444.4,164.8 L444.8,164.4 L445.2,164.1 L445.6,164.0 L446.0,164.0 L446.4,164.2 L446.8,164.5 L447.2,164.9 L447.6,165.4 L448.0,166.0 L448.4,166.6 L448.8,167.3 L449.2,167.9 L449.6,168.4 L450.0,168.9 L450.4,169.4 L450.8,169.7 L451.2,170.1 L451.6,170.3 L452.0,170.5 L452.4,170.6 L452.8,170.8 L453.2,170.8 L453.6,170.9 L454.0,170.9 L454.4,171.0 L454.8,171.0 L455.2,171.0 L455.6,171.0 L456.0,171.0 L456.4,171.0 L456.8,171.0 L457.2,171.0 L457.6,171.0 L458.0,171.0 L458.4,171.0 L458.8,171.0 L459.2,171.0 L459.6,171.0 L460.0,171.0 L460.4,171.0 L460.8,171.0 L461.2,171.0 L461.6,171.0 L462.0,171.0 L462.4,171.0 L462.8,171.0 L463.2,171.0 L463.6,171.0 L464.0,171.0 L464.4,171.0 L464.8,171.0 L465.2,171.0 L465.6,171.0 L466.0,171.0 L466.4,170.9 L466.8,170.9 L467.2,170.8 L467.6,170.8 L468.0,170.6 L468.4,170.5 L468.8,170.2 L469.2,169.9 L469.6,169.5 L470.0,169.1 L470.4,168.6 L470.8,168.0 L471.2,167.4 L471.6,166.8 L472.0,166.2 L472.4,165.7 L472.8,165.3 L473.2,165.1 L473.6,165.0 L474.0,165.1 L474.4,165.3 L474.8,165.7 L475.2,166.2 L475.6,166.8 L476.0,167.4 L476.4,168.0 L476.8,168.6 L477.2,169.1 L477.6,169.5 L478.0,169.9 L478.4,170.2 L478.8,170.5 L479.2,170.6 L479.6,170.8 L480.0,170.8 L480.4,170.9 L480.8,170.9 L481.2,171.0 L481.6,171.0 L482.0,171.0 L482.4,171.0 L482.8,171.0 L483.2,171.0 L483.6,171.0 L484.0,171.0 L484.4,171.0 L484.8,171.0 L485.2,171.0 L485.6,170.9 L486.0,170.9 L486.4,170.8 L486.8,170.7 L487.2,170.6 L487.6,170.5 L488.0,170.3" fill="none" style="stroke:var(--a)" stroke-width="2.3"/><g style="fill:currentColor" font-size="15" font-weight="700"><text x="54" y="20">RA</text><text x="174" y="20">RV</text><text x="294" y="20">PA</text><text x="414" y="20">PAOP</text></g></svg><p class="small" style="margin:4px 0 0">Insertion sequence: <b>RA</b> (low, a/v waves) → <b>RV</b> (systolic rise, <i>low diastolic with upslope</i>) → <b>PA</b> (<i>diastolic step-up</i> + dicrotic notch) → <b>PAOP</b> (damped LA-like trace).</p></div></div>
+
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>Part</th><th>Detail</th></tr>
+<tr><td>Body</td><td>7–7.5 Fr, 110 cm, marks every 10 cm (thick bands = 50 cm), heparin-bonded (risk HIT)</td></tr>
+<tr><td>Distal (PA) lumen — yellow</td><td>PAP, PAOP, mixed venous sampling</td></tr>
+<tr><td>Proximal (RA) lumen — blue</td><td>Opens ~30 cm from tip: CVP, <b>thermodilution injectate</b></td></tr>
+<tr><td>Balloon port — red</td><td><b>1.5 mL</b> air with volume-limited syringe; never fluid</td></tr>
+<tr><td>Thermistor connector</td><td>Thermistor ~4 cm from tip → TD CO, blood temperature</td></tr>
+<tr><td>Optional</td><td>VIP (extra infusion) port, CCO thermal filament, fibreoptic SvO₂, pacing</td></tr>
+<tr><td>Accessories</td><td>8.5–9 Fr introducer sheath with haemostasis valve and side port · sterile sleeve (contamination shield) · transducers (×2) · CO computer/HemoSphere-type monitor</td></tr></table></div>
+<div class="tw"><table><tr><th>From right IJ</th><th>RA</th><th>RV</th><th>PA</th><th>Wedge</th></tr>
+<tr><td>Depth (cm)</td><td>20–25</td><td>30–35</td><td>40–45</td><td>45–55</td></tr></table></div>
+<p class="small">Add ~5–10 cm from left IJ/SC, ~15–20 cm from femoral. <b>If RV not entered within ~10 cm more than expected, or PA not reached within ~15 cm after RV → deflate, withdraw (coiling/knotting).</b></p></div>
+
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications (selective, not routine)</h4><ul><li><b>Cardiogenic shock</b> (esp. SCAI C–E, to phenotype LV/RV/biventricular failure and titrate MCS/inotropes)</li><li><b>RV failure / pulmonary hypertension</b>; PH diagnosis &amp; vasoreactivity; transplant/LVAD work-up</li><li>Complex shock not responding to therapy when CO monitoring needed (ESICM 2025: TPTD <i>or</i> PAC)</li><li>Complex cardiac surgery; differentiation of oedema mechanism; continuous SvO₂</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Absolute</b>: RA/RV mass or thrombus, tricuspid or pulmonary valve endocarditis or <b>mechanical prosthesis</b>, refusal</li><li><b>Relative</b>: <b>LBBB</b> (catheter may cause RBBB → complete heart block; have pacing ready), severe coagulopathy, recent pacemaker/ICD leads, severe ventricular arrhythmias, Ebstein's anomaly, lack of expertise to interpret</li></ul></div></div></div>
+
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Normal</th><th>Parameter</th><th>Normal</th></tr>
+<tr><td>RAP (CVP)</td><td>2–6 mmHg</td><td>CO / CI</td><td>4–8 L/min · 2.5–4.0 L/min/m²</td></tr>
+<tr><td>RV</td><td>15–25 / 0–8</td><td>SV / SVI</td><td>60–100 mL · 33–47 mL/m²</td></tr>
+<tr><td>PA</td><td>15–25 / 8–15, <b>mPAP &lt;20</b></td><td>SVR</td><td>800–1200 dyn·s·cm⁻⁵ (SVRI 1970–2390)</td></tr>
+<tr><td>PAOP</td><td>6–12 (≤15)</td><td>PVR</td><td>&lt;2 WU (≈ &lt;160 dyn·s·cm⁻⁵)</td></tr>
+<tr><td>SvO₂</td><td>65–75%</td><td>CPO = MAP × CO / 451</td><td>~1 W; <b>&lt;0.6 W poor prognosis</b> in CS</td></tr>
+<tr><td>DO₂I</td><td>500–600 mL/min/m²</td><td>PAPi = (PASP − PADP)/RAP</td><td><b>&lt;0.9</b> → RV failure (AMI)</td></tr>
+<tr><td>VO₂I</td><td>120–160 mL/min/m²</td><td>RAP/PAOP</td><td>&gt;0.63–0.8 suggests RV dysfunction</td></tr></table></div>
+<ul><li><b>PH (ESC/ERS 2022)</b>: mPAP &gt;20 mmHg; pre-capillary = PAWP ≤15 + PVR &gt;2 WU.</li>
+<li><b>Measuring PAOP</b>: end-expiration (ventilated: just before the inspiratory rise; spontaneous: just before inspiratory fall), mean of a wave; balloon inflated ≤ 2 respiratory cycles (~15 s). Valid if PAOP &lt; PADP, catheter tip below LA on lateral CXR (zone 3), respiratory swing in PAOP &lt; half of airway pressure swing.</li>
+<li><b>TD CO</b>: 10 mL cold or room-temperature saline, rapid (&lt;4 s) injection at end-expiration; average 3 readings within <b>10%</b>.</li>
+<li><b>Fick</b>: SvO₂ = SaO₂ − VO₂ / (CO × Hb × 1.34 × 10).</li></ul></div>
+
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Observation</th><th>Meaning</th><th>Action</th></tr>
+<tr><td>Spontaneous wedge trace</td><td>Catheter migrated distally</td><td>Withdraw 1–2 cm until PA trace (risk of infarction)</td></tr>
+<tr><td>Pressure keeps rising on inflation ("overwedge")</td><td>Balloon occluding catheter tip / too distal</td><td>Deflate, withdraw, re-inflate slowly</td></tr>
+<tr><td>RV trace at PA depth</td><td>Catheter slipped back</td><td>Re-float with balloon up (through sleeve)</td></tr>
+<tr><td>Wedge needs &lt;1.25 mL</td><td>Too distal</td><td>Withdraw</td></tr>
+<tr><td>No resistance, no wedge, blood in balloon lumen</td><td><b>Balloon rupture</b></td><td>Do not re-inflate; label; replace if needed</td></tr>
+<tr><td>Noisy, spiky trace ("catheter whip/fling")</td><td>Hyperdynamic circulation</td><td>Use mean values; check damping</td></tr>
+<tr><td>Can't float</td><td>Low CO, dilated RV, TR</td><td>Deep inspiration, head-up/right-tilt, fluoroscopy; stiffer catheter</td></tr>
+<tr><td>TD CO falsely high</td><td>Small/warm injectate, slow injection</td><td>Check volume/temperature/technique</td></tr>
+<tr><td>TD CO unreliable</td><td>TR, intracardiac shunt, arrhythmia, rapid IV infusions</td><td>Use Fick/echo</td></tr>
+<tr><td>Haemoptysis</td><td><b>PA rupture</b></td><td>Leave catheter, bleeding side down, lung isolation (DLT/blocker), reverse anticoagulation, IR/surgery</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>All CVC complications + <b>arrhythmias</b> (commonest; VPCs/VT during RV transit — usually transient), <b>RBBB → CHB in LBBB</b> · knotting/coiling · <b>PA rupture</b> (rare, ~50% fatal; risk: PH, age, anticoagulation, over-wedging) · pulmonary infarction (persistent wedge) · thrombosis, thrombocytopenia (heparin-bonded → HIT) · <b>infection/endocarditis</b> (↑ after 72–96 h) · valve damage · balloon rupture/air embolism.</li></ul></div>
+
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Invasive, interpretation errors common, PAOP poor predictor of preload/fluid responsiveness, no RCT mortality benefit in general ICU populations.</li>
+<li><b>Connors/SUPPORT (JAMA 1996)</b>: observational ↑ mortality with PAC → triggered RCTs.</li>
+<li><b>Sandham (NEJM 2003)</b> high-risk surgery · <b>PAC-Man (Lancet 2005)</b> general ICU · <b>ESCAPE (JAMA 2005)</b> advanced HF · <b>FACTT (NEJM 2006)</b> ALI: PAC vs CVC — <b>no mortality benefit</b>, more catheter complications.</li>
+<li><b>Cardiogenic shock</b>: CSWG registry (Garan, JACC HF 2020) — complete PAC profiling before MCS associated with lower mortality; CCCTN (Kadosh, JACC HF 2023; n=3827 shock) OR 0.79 for mortality with PAC (observational). <b>PACCS RCT</b> ongoing. ESC HF 2021: invasive monitoring may be considered (IIb) in CS.</li>
+<li><b>ESICM 2025</b>: TPTD or PAC may be considered when CO monitoring is required; PAC preferred when RV function/PA pressures matter.</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>PAOP <b>overestimates</b> LVEDP in: mitral stenosis/regurgitation (large v), high PEEP / zone 1–2, tachycardia, COPD; <b>underestimates</b> in: aortic regurgitation, stiff LV (LVEDP &gt; PAOP).</li><li>"Large v waves on wedge" → acute MR or VSD (look for step-up in O₂ saturation RA → PA for VSD).</li><li>Why inject at end-expiration? Respiratory variation in PA blood temperature/flow affects the curve.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cs">B · CARDIAC OUTPUT MONITORS</div>
+
+<section class="inst cs" id="comap">
+<div class="ih"><span class="tag">★</span><div><h2>Cardiac output monitors at a glance</h2><p class="one">Sort by invasiveness and whether they are calibrated — examiners usually start with "classify CO monitors".</p></div></div>
+<div class="body">
+<div class="tw"><table>
+<tr><th>Device</th><th>Principle</th><th>Needs</th><th>Calibrated?</th><th>Unique outputs</th><th>Main weakness</th></tr>
+<tr><td>PAC</td><td>Pulmonary-artery thermodilution</td><td>PAC</td><td>Reference</td><td>PAP, PAOP, SvO₂, PVR</td><td>Most invasive</td></tr>
+<tr><td><b>PiCCO</b></td><td>Transpulmonary thermodilution + pulse contour</td><td>CVC + femoral thermistor A-line</td><td>Yes (TPTD)</td><td>GEDV, EVLW, PVPI, GEF, CFI</td><td>Recalibration, femoral line</td></tr>
+<tr><td><b>LiDCO</b> (plus)</td><td>Lithium dilution + pulse power</td><td>Any A-line + vein</td><td>Yes (Li) / Rapid: no</td><td>CO, SVV, PPV</td><td>Lithium/NMB issues</td></tr>
+<tr><td><b>FloTrac</b></td><td>Pulse contour (SD of pressure × χ)</td><td>Any A-line</td><td>No (auto-calibrated)</td><td>CO, SVV, HPI (Acumen)</td><td>Low SVR, rapid tone change</td></tr>
+<tr><td><b>Oesophageal Doppler</b></td><td>Doppler of descending aorta</td><td>Oesophageal probe</td><td>No (nomogram)</td><td>FTc, PV, SD</td><td>Operator, probe position</td></tr>
+<tr><td><b>NICOM/Starling</b></td><td>Bioreactance (phase shift)</td><td>4 chest sensors</td><td>No</td><td>SV with PLR, TFC</td><td>Poor absolute accuracy</td></tr>
+<tr><td>Echocardiography</td><td>LVOT VTI × LVOT area</td><td>Probe + skill</td><td>—</td><td>Mechanism of shock</td><td>Intermittent</td></tr>
+</table></div>
+<p class="small">Agreement is judged by <b>Bland–Altman</b> analysis; Critchley &amp; Critchley: <b>percentage error &lt;30%</b> = interchangeable with reference. <b>Trending ability</b> (concordance, polar plot) matters more at the bedside than absolute values.</p>
+</div><a class="top" href="#">↑ top</a></section>
+
+<section class="inst cs" id="fr">
+<div class="ih"><span class="tag">★</span><div><h2>Fluid-responsiveness tests — what every CO monitor is used for</h2><p class="one">Fluid responsive = SV/CO rises ≥10–15% after fluid. Only ~50% of ICU patients are. Responsiveness ≠ need for fluid.</p></div></div>
+<div class="body">
+<div class="tw"><table><tr><th>Test</th><th>How</th><th>Positive threshold</th><th>Valid when</th></tr>
+<tr><td><b>Passive leg raise (PLR)</b></td><td>Semi-recumbent 45° → trunk flat, legs 45° for 1 min; measure real-time CO/SV</td><td>↑ CO/SV <b>≥10%</b> (ETCO₂ ↑ ≥5% as surrogate)</td><td>Any rhythm, spontaneous breathing; not with high IAP; needs continuous CO, <b>not BP</b></td></tr>
+<tr><td><b>End-expiratory occlusion (EEO)</b></td><td>15 s expiratory hold</td><td>↑ CI <b>≥5%</b></td><td>Ventilated, no spontaneous efforts (ESICM 2025 alternative to PLR)</td></tr>
+<tr><td><b>PPV</b></td><td>(PPmax − PPmin)/mean</td><td><b>&gt;12–13%</b> (grey zone 9–13%)</td><td>Controlled ventilation, Vt ≥8 mL/kg, sinus rhythm, closed chest, HR/RR &gt;3.6</td></tr>
+<tr><td><b>SVV</b> (pulse contour)</td><td>Device-calculated</td><td><b>&gt;10–13%</b></td><td>Same as PPV</td></tr>
+<tr><td><b>Tidal volume challenge</b></td><td>Vt 6 → 8 mL/kg for 1 min</td><td>ΔPPV <b>≥3.5%</b></td><td>Low-Vt ventilation</td></tr>
+<tr><td><b>Mini-fluid challenge</b></td><td>100 mL over 1 min</td><td>↑ VTI/SV <b>≥10%</b></td><td>Precise SV measurement</td></tr>
+<tr><td>Conventional fluid challenge</td><td>250–500 mL (4 mL/kg) over 10–15 min</td><td>↑ CO <b>≥15%</b></td><td>Accepts some fluid risk</td></tr>
+<tr><td>IVC variation</td><td>Distensibility (ventilated) / collapsibility (spontaneous)</td><td>&gt;18% (ventilated)</td><td>Weak in spontaneous breathing, high IAP</td></tr></table></div>
+<div class="box trap"><h4>PPV/SVV invalid — mnemonic "LIMITS"</h4><b>L</b>ow Vt (&lt;8 mL/kg) / low compliance · <b>I</b>rregular rhythm · <b>M</b>echanical breathing not controlled (spontaneous efforts) · <b>I</b>ncreased abdominal pressure · <b>T</b>horax open · <b>S</b>mall HR/RR ratio (&lt;3.6).</div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== PiCCO ===================== -->
+<section class="inst cs" id="picco">
+<div class="ih"><span class="tag">B1</span><div><h2>PiCCO / transpulmonary thermodilution (TPTD)</h2><p class="one">Cold bolus in a central vein, temperature curve in a femoral artery → calibrated CO + volumetric preload (GEDV) + lung water (EVLW); then continuous pulse-contour CO.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Stewart–Hamilton</b>: CO = (T<sub>blood</sub> − T<sub>injectate</sub>) × V<sub>inj</sub> × K / ∫ΔT<sub>b</sub>dt — measured from the femoral (or axillary) arterial thermistor after passing through right heart, lungs, left heart.</li>
+<li><b>Curve analysis</b> gives two times: <b>MTt</b> (mean transit time) and <b>DSt</b> (exponential downslope time).
+<div class="tw"><table><tr><th>Derived volume</th><th>Formula</th></tr>
+<tr><td>Intrathoracic thermal volume</td><td>ITTV = CO × MTt</td></tr>
+<tr><td>Pulmonary thermal volume</td><td>PTV = CO × DSt (largest mixing chamber)</td></tr>
+<tr><td><b>Global end-diastolic volume</b></td><td>GEDV = ITTV − PTV (all 4 chambers)</td></tr>
+<tr><td>Intrathoracic blood volume</td><td>ITBV = 1.25 × GEDV</td></tr>
+<tr><td><b>Extravascular lung water</b></td><td>EVLW = ITTV − ITBV</td></tr>
+<tr><td>Pulmonary vascular permeability index</td><td>PVPI = EVLW / PBV (PBV ≈ 0.25 × GEDV)</td></tr></table></div></li>
+<li><b>Pulse contour</b>: area under the systolic part of the arterial curve, calibrated by TPTD (patient-specific aortic impedance) → continuous beat-to-beat CO, SVV, PPV, dPmax.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>Thermistor-tipped arterial catheter</b> (e.g., 5 Fr, 20 cm femoral; long axillary/brachial alternatives) — measures blood temperature + arterial pressure.</li>
+<li><b>CVC</b> (IJ/SC, tip in SVC) with <b>injectate temperature sensor housing</b> on a lumen.</li>
+<li>Pressure transducer with flush; PiCCO module/monitor (Getinge PulsioFlex/PiCCO module); cold saline syringes. Optional CeVOX ScvO₂ probe.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Shock not responding to initial therapy (ESICM 2025: TPTD or PAC)</li><li><b>ARDS</b> with shock — fluid management guided by <b>EVLW/PVPI</b> (distinguish permeability vs hydrostatic oedema)</li><li>Burns, major surgery/transplant, SAH (vasospasm triple-H era), cardiac surgery</li><li>Mixed shock needing preload + contractility + lung water together</li></ul></div>
+<div><h4>Contraindications / limitations of measurement</h4><ul><li>Femoral access contraindicated (grafts, PVD, burns) → axillary</li><li>Intracardiac shunts, <b>severe aortic stenosis</b>, <b>aortic aneurysm</b> (↑ GEDV), large valve regurgitation, ECMO (indicator loss), CRRT near injection site, large PE/lung resection (EVLW ↓)</li><li>IABP (pulse contour invalid)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Normal</th><th>Meaning</th></tr>
+<tr><td>CI</td><td>3.0–5.0 L/min/m²</td><td>Flow</td></tr>
+<tr><td>SVI</td><td>40–60 mL/m²</td><td>Stroke volume</td></tr>
+<tr><td><b>GEDI</b></td><td><b>680–800 mL/m²</b></td><td>Volumetric preload</td></tr>
+<tr><td>ITBI</td><td>850–1000 mL/m²</td><td>Preload</td></tr>
+<tr><td><b>ELWI</b></td><td><b>3–7 mL/kg</b> (&gt;10 = pulmonary oedema)</td><td>Lung water; independent mortality predictor</td></tr>
+<tr><td><b>PVPI</b></td><td>1–3 (<b>&gt;3 = permeability oedema</b>)</td><td>Capillary leak</td></tr>
+<tr><td>GEF</td><td>25–35%</td><td>Global contractility</td></tr>
+<tr><td>CFI</td><td>4.5–6.5 /min</td><td>Contractility (CI/GEDI)</td></tr>
+<tr><td>dPmax</td><td>1200–2000 mmHg/s</td><td>LV contractility</td></tr>
+<tr><td>SVV / PPV</td><td>≤10%</td><td>Fluid responsiveness</td></tr>
+<tr><td>SVRI</td><td>1700–2400 dyn·s·cm⁻⁵·m²</td><td>Afterload</td></tr></table></div>
+<ul><li>Calibration: <b>3 boluses of 15–20 mL cold (&lt;8 °C) saline</b> within ~10 min, at random phase of respiration; average; <b>recalibrate every ~8 h</b> and after major haemodynamic/therapy change.</li>
+<li>Enter height/weight (predicted body weight for indexing ELWI), correct for femoral CVC injection (GEDV overestimated).</li></ul>
+<div class="flow">
+<div class="fs q">Low CI?</div><div class="ar"></div>
+<div class="fs">Check <b>GEDI</b> and <b>SVV/PLR</b></div>
+<div class="fork">
+<div><div class="lab">LOW GEDI / RESPONSIVE</div><div class="fs">Fluid — <b>unless ELWI &gt;10</b> → cautious, consider vasopressor/inotrope</div></div>
+<div><div class="lab">NORMAL/HIGH GEDI</div><div class="fs">Low GEF/CFI → inotrope · high ELWI → negative balance/diuretics/RRT</div></div>
+</div></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li><b>Implausible TPTD values</b> → check injectate temperature/volume, rapid smooth injection, injection site (femoral CVC), concurrent fast cold infusions, thermistor connection.</li>
+<li>"Thermodilution curve abnormal/noisy" → poor signal-to-noise: use colder/larger bolus (20 mL), check for indicator loss (ECMO, shunt).</li>
+<li>Pulse-contour CO drifting from TPTD → <b>recalibrate</b> (vasopressor change, rhythm change, &gt;8 h).</li>
+<li>Damped arterial trace → fast-flush test; arrhythmia → rely on TPTD not pulse contour.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Those of femoral arterial line (bleeding, retroperitoneal haematoma, ischaemia, infection, pseudoaneurysm) and CVC · volume load from repeated boluses (~60 mL per calibration) · misinterpretation.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Intermittent calibration; GEDV is a static preload marker (doesn't predict responsiveness alone); errors with shunts, AS, aneurysm, ECMO, CRRT; no PA pressures or RV specific data.</li>
+<li><b>Sakka (Chest 2002)</b>: EVLWI independently predicts mortality. <b>Mitchell (ARRD 1992)</b>: EVLW-guided management ↓ ventilator and ICU days.</li>
+<li><b>Goepfert (Anesthesiology 2013)</b>: GEDI/TPTD-guided GDT after cardiac surgery ↓ complications and ICU stay. Trof (Crit Care 2012): TPTD- vs CVP-guided fluids in shock — no outcome difference.</li>
+<li><b>ESICM 2025</b>: TPTD or PAC may be considered when CO monitoring is required.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== FLOTRAC ===================== -->
+<section class="inst cs" id="flotrac">
+<div class="ih"><span class="tag">B2</span><div><h2>FloTrac / Vigileo (now HemoSphere)</h2><p class="one">Uncalibrated (auto-calibrated) arterial pulse-contour CO from any existing arterial line; Vigileo monitor replaced by EV1000 → HemoSphere (Edwards → BD).</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>SV ∝ pulse pressure</b>: <b>SV = σAP × χ</b>, where σAP = standard deviation of arterial pressure over 20 s (100 Hz sampling) and <b>χ (khi)</b> = patient-specific vascular tone factor.</li>
+<li>χ derived from MAP, waveform shape (<b>skewness, kurtosis</b>), and demographics (age, sex, BSA) using Langewouters' aortic compliance — updated every minute; CO = HR × SV, updated every 20 s.</li>
+<li>No external calibration → "auto-calibrated"; newer software generations improved performance in vasoplegia. <b>Acumen HPI</b> (Hypotension Prediction Index) uses machine learning on the waveform to predict hypotension minutes ahead.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>FloTrac sensor</b> (combined pressure transducer + flush + kit) attached to existing radial/femoral arterial catheter.</li>
+<li>Monitor: Vigileo (historic) → EV1000 → <b>HemoSphere</b> platform (also ClearSight finger cuff non-invasive, ForeSight NIRS, Swan-Ganz modules).</li>
+<li>Outputs: CO/CI, SV/SVI, <b>SVV</b>, PPV, SVR (if CVP entered/linked), dP/dt, Ea<sub>dyn</sub>, HPI (Acumen sensor).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Peri-operative goal-directed therapy in high-risk surgery</li><li>Trending CO and fluid responsiveness (SVV) when an A-line is already present</li><li>Early shock monitoring where TPTD/PAC not justified</li></ul></div>
+<div><h4>Unreliable in</h4><ul><li>Arrhythmias (AF), <b>IABP</b>, <b>aortic regurgitation</b>, aortic stenosis</li><li>Severe vasoplegia/low SVR (sepsis, liver failure, cirrhosis/transplant), high-dose vasopressors, rapid tone changes</li><li>Damped/under-damped arterial line; children</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Enter age, sex, height, weight; zero sensor at phlebostatic axis; verify waveform with fast-flush test.</li>
+<li>Normal: CI 2.5–4.0; SVI 33–47; <b>SVV &lt;10–13%</b> (&gt;13% → likely responsive, with "LIMITS" respected); SVR 800–1200.</li>
+<li>HPI scale 0–100: alarm at <b>≥85</b> (high probability of MAP &lt;65 within minutes).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Sudden CO jump with vasopressor change → χ lag → interpret <b>trends</b>, confirm with echo.</li>
+<li>"Signal quality" warnings → damping problems, air bubble, kink; repeat zero.</li>
+<li>Implausible SVV → check rhythm, spontaneous breathing, Vt, open chest.</li>
+<li>Very low SVR states → switch to calibrated device (TPTD) or PAC.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Device itself is non-invasive add-on; risks are those of the arterial line · <b>therapeutic complications</b> from acting on wrong numbers (fluid overload, inappropriate inotropes).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Accuracy falls with changing vascular tone; percentage errors often &gt;30% vs thermodilution in septic/cirrhotic patients (meta-analyses e.g., Slagt 2014) — <b>good for trending, weak for absolute values</b>.</li>
+<li><b>HYPE (Wijnberge, JAMA 2020)</b>: HPI-guided care ↓ intra-operative hypotension; Maheshwari (Anesthesiology 2020): no reduction in hypotension duration in larger trial.</li>
+<li><b>OPTIMISE II (BMJ 2024)</b>: CO-guided fluid + low-dose inotrope in older GI surgery patients — no ↓ infection, ↑ acute cardiac events → routine use in unselected patients not recommended.</li>
+<li><b>SSC 2026</b>: insufficient evidence to recommend routine minimally invasive CO monitoring in sepsis.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== LiDCO ===================== -->
+<section class="inst cs" id="lidco">
+<div class="ih"><span class="tag">B3</span><div><h2>LiDCO (LiDCOplus / LiDCOrapid; now Masimo LiDCO)</h2><p class="one">Pulse power analysis of the arterial waveform; LiDCOplus calibrated by lithium indicator dilution, LiDCOrapid uncalibrated (nomogram).</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Lithium dilution</b>: small LiCl bolus (0.15–0.3 mmol) via central or <b>peripheral</b> vein → arterial blood drawn past a <b>lithium-selective electrode</b> → concentration–time curve. CO = (LiCl dose × 60) / (area × (1 − PCV)) — haematocrit corrects for plasma distribution.</li>
+<li><b>PulseCO (pulse power)</b>: pressure waveform converted to volume waveform (non-linear compliance), <b>autocorrelation</b> → nominal SV; based on conservation of mass/power rather than waveform morphology → relatively robust to damping and reflected waves. Calibration factor from lithium (Plus) or from age/height/weight nomogram (Rapid).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Any arterial line (radial OK) + venous access · <b>lithium sensor</b> (flow-through ion-selective electrode) with <b>peristaltic pump</b> drawing ~4 mL/min during calibration · LiCl injectate · monitor (LiDCO; now <b>Masimo Root</b> module, can pair with CNAP finger cuff non-invasively).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Peri-operative GDT (OPTIMISE), ICU CO trending without central access</li><li>Calibrated CO with only a peripheral vein</li></ul></div>
+<div><h4>Contraindications (lithium calibration)</h4><ul><li><b>Patients on lithium therapy</b> (baseline Li falsely ↑ CO)</li><li>Body weight <b>&lt;40 kg</b>, first-trimester pregnancy</li><li><b>Non-depolarising NMBs</b> (quaternary ammonium ions interfere with the electrode) — calibrate before NMB bolus</li><li>Pulse power unreliable: IABP, severe AR, arrhythmia, damped line</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Enter demographics + Hb/PCV; LiCl 0.3 mmol adult (reduce in small patients); recalibrate ~every 8 h or after major change.</li>
+<li>Outputs: CO, SV, SVV, PPV, SVR, DO₂; event-response feature to assess fluid challenge (SV ↑ ≥10%).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Calibration curve poor → check line flushing, sensor flow (pump), bolus given rapidly, peripheral vein patency, recent NMB.</li>
+<li>Drift → recalibrate; verify waveform (fast-flush).</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Arterial line complications · blood loss into sensor waste (small) · lithium toxicity negligible at doses used (cumulative dose limits apply) · wrong-number therapy.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Rapid version shares limitations of uncalibrated devices; lithium interference issues; less used in ICU now.</li>
+<li><b>OPTIMISE (Pearse, JAMA 2014; n=734)</b>: CO-guided (LiDCOrapid) fluid + dopexamine — primary complication outcome 36.6% vs 43.4% (NS); updated meta-analysis suggested benefit.</li>
+<li><b>OPTIMISE II (BMJ 2024; n=2498)</b>: no reduction in infection, more cardiac events.</li>
+<li>Lithium dilution agrees well with thermodilution (validation studies, Linton).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== ODM ===================== -->
+<section class="inst cs" id="odm">
+<div class="ih"><span class="tag">B4</span><div><h2>Oesophageal Doppler monitor (ODM; e.g., CardioQ-ODM+)</h2><p class="one">Doppler probe in the oesophagus measures descending aortic blood velocity → stroke distance × aortic area (nomogram) = SV; FTc and peak velocity add preload/contractility clues.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Doppler equation</b>: Δf = 2 f₀ v cosθ / c → blood velocity. Probe angle fixed ~45° to aorta.</li>
+<li>Velocity–time integral = <b>stroke distance (SD)</b>; SV = SD × aortic cross-sectional area (from <b>nomogram</b> of age, height, weight) — corrected because descending aorta carries ~70% of CO.</li>
+<li>Waveform shape: <b>FTc</b> (systolic flow time corrected to HR 60) ≈ preload/afterload; <b>PV</b> (peak velocity) ≈ contractility; <b>mean acceleration</b>.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Disposable probe (~6 mm) with <b>4 MHz continuous-wave</b> transducer at tip, depth markers; monitor with audio Doppler signal and waveform display; probes for oral or nasal use (short-term vs longer-term).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Intra-operative goal-directed fluid therapy (colorectal, major abdominal)</li><li>Sedated, ventilated ICU patients for short-term SV trending</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Oesophageal varices, stricture, tumour, recent oesophageal/upper airway surgery, pharyngo-oesophageal pathology</li><li>Severe coagulopathy, facial/skull base fracture (nasal route)</li><li>Aortic coarctation/dissection, <b>IABP</b>, thoracic aortic aneurysm</li><li>Awake patient (poor tolerance)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Insert ~<b>35–40 cm</b> (oral, from teeth) / 40–45 cm (nasal) ≈ T5–T6; rotate and adjust depth for the <b>sharpest, loudest</b> aortic signal with a clean triangular waveform.</li>
+<li>Normal: <b>FTc 330–360 ms</b> (&lt;330 → hypovolaemia or high afterload; &gt;360 → vasodilatation) · <b>PV</b> age-dependent: ~90–120 cm/s (20 y), 70–100 (50 y), 50–80 (70 y) · SD ~10–20 cm.</li>
+<li><b>GDT protocol</b>: 200–250 mL colloid/crystalloid bolus; repeat while SV ↑ &gt;10%; stop when SV no longer rises.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Waveform</th><th>Interpretation</th></tr>
+<tr><td>Narrow base (↓FTc), normal PV</td><td>Hypovolaemia → fluid challenge</td></tr>
+<tr><td>Narrow base, ↓PV</td><td>↑ Afterload → vasodilator/less vasopressor</td></tr>
+<tr><td>↓PV, ↓slope</td><td>LV failure → inotrope</td></tr>
+<tr><td>Wide base (↑FTc), ↑PV</td><td>Vasodilatation (sepsis, epidural)</td></tr></table></div>
+<ul><li>Weak/noisy signal → probe migrated: re-focus (depth/rotation), increase gain; check audio. Re-focus after every patient move.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Oesophageal/pharyngeal trauma, bleeding (varices), perforation (rare), misplacement into trachea, pressure injury, nasal bleeding; therapeutic errors from malposition.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Operator-dependent, needs sedation, probe migration, nomogram assumptions; distribution of flow altered by thoracic epidural, aortic cross-clamp, pregnancy; not continuous without refocusing.</li>
+<li><b>NICE MTG3 (2011)</b> supported ODM in surgery (older trials of GDT reduced complications/LOS).</li>
+<li><b>FEDORA (Calvo-Vecino, BJA 2018; n=420)</b>: ODM-guided GDT ↓ moderate complications in low–moderate risk surgery. Trials within ERAS pathways (e.g., Srinivasa 2013, Phan 2014) showed little additional benefit.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== NICOM ===================== -->
+<section class="inst cs" id="nicom">
+<div class="ih"><span class="tag">B5</span><div><h2>NICOM — bioreactance (now Baxter Starling)</h2><p class="one">Totally non-invasive: chest sensors detect the phase shift of an alternating current caused by pulsatile thoracic aortic flow → SV/CO trends, ideal for PLR testing.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>High-frequency (~75 kHz) low-amplitude alternating current applied across the thorax.</li>
+<li><b>Bioreactance</b> measures the <b>phase shift (Δφ)</b> between applied and received current — caused by pulsatile changes in aortic blood volume (capacitive + inductive properties). <b>Bioimpedance</b> measures amplitude changes (much noisier).</li>
+<li>SV = C × VET × dΦ/dt<sub>max</sub> (C = constant from age, sex, BSA; VET = ventricular ejection time).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>4 dual-electrode sensor pads</b> (each: transmitting + receiving), placed on the chest/back — upper thorax and lower costal margin, bilaterally.</li>
+<li>Monitor (NICOM → <b>Starling SV</b> / Starling Fluid Management System) with built-in <b>PLR</b> and fluid-bolus workflow.</li>
+<li>Outputs: CO, CI, SV, SVI, TPR, <b>TFC</b> (thoracic fluid content), HR, ΔSV.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Fluid-responsiveness assessment (PLR or bolus) in ED/ward/ICU without lines — <b>spontaneously breathing</b> patients too</li><li>Trending SV during resuscitation; heart-failure clinics; obstetrics (pre-eclampsia)</li></ul></div>
+<div><h4>Contraindications / unreliable</h4><ul><li>Severe aortic regurgitation, aortic disease, open chest</li><li>Skin lesions/burns at sensor sites</li><li>Electrical interference (electrocautery), excessive movement, severe arrhythmia</li><li>Pacemaker interference possible (relative)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Enter age, sex, height, weight; place sensors per diagram; allow signal stabilisation.</li>
+<li><b>PLR protocol</b>: baseline 3 min (semi-recumbent) → PLR 3 min → <b>ΔSV ≥10% = responsive</b>.</li>
+<li>Normal: CI 2.5–4.0; SVI 33–47.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Poor signal → reposition sensors, skin prep (dry, shaved), check contact; minimise movement/talking during test; avoid diathermy.</li>
+<li>Implausible absolute CO → use relative change (trend) only.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Essentially none (skin irritation); main risk = decisions based on inaccurate absolute values.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Poor agreement with thermodilution in critically ill patients (percentage errors often ~40–50%; e.g., Kupersztych-Hagege 2013) → <b>trend monitor</b>, not absolute.</li>
+<li><b>FRESH (Douglas, Chest 2020; n=124 septic shock)</b>: SV-guided (PLR with Starling) resuscitation → ↓ positive fluid balance at 72 h (≈ −1.4 L), ↓ need for RRT (5.1% vs 17.5%) and mechanical ventilation (17.7% vs 34.1%).</li>
+<li>Bioreactance outperforms bioimpedance in noise and obese patients.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cd">C · TISSUE OXYGENATION &amp; ULTRASOUND</div>
+
+<!-- ===================== ScvO2 ===================== -->
+<section class="inst cd" id="scvo2">
+<div class="ih"><span class="tag">C1</span><div><h2>ScvO₂ (central venous oximetry) catheter</h2><p class="one">CVC with fibreoptic channel measuring SVC haemoglobin saturation continuously by reflection spectrophotometry · surrogate of SvO₂ → global O₂ delivery vs consumption.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Reflection spectrophotometry</b>: light at two or three wavelengths (red and infrared) sent down a fibre; oxy- and deoxy-Hb absorb/reflect differently; returning light via second fibre → % saturation, updated every few seconds.</li>
+<li><b>Fick rearranged</b>: SvO₂ = SaO₂ − VO₂ / (CO × Hb × 1.34 × 10) → falls if <b>CO, Hb or SaO₂ fall</b> or <b>VO₂ rises</b>.</li>
+<li><b>ScvO₂ vs SvO₂</b>: normally ScvO₂ is 2–3% <i>lower</i> (brain extracts more; SVC blood excludes coronary sinus and IVC). In <b>shock</b> ScvO₂ is higher than SvO₂ by ~5–8% (splanchnic/renal vasoconstriction lowers IVC saturation). They trend together but are not interchangeable.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Multi-lumen CVC with integrated fibreoptic bundle (e.g., PreSep 8.5 Fr) <b>or</b> fibreoptic probe passed through a CVC lumen (e.g., CeVOX with PiCCO) · <b>optical module</b> (light source + photodetector) · monitor with <b>signal quality indicator (SQI)</b>.</li>
+<li>Intermittent alternative: blood gas from distal CVC lumen (co-oximetry) — the reference method.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Septic/cardiogenic shock — adequacy of DO₂ with lactate, CRT, <b>Pv–aCO₂ gap</b></li><li>High-risk surgery/cardiac surgery post-op monitoring</li><li>Guide to transfusion/inotropes when DO₂ is limiting</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>As for CVC (site infection, thrombosis, SVC syndrome)</li><li>Interpretation unreliable: <b>tip in RA</b> (coronary sinus blood ↓), femoral placement (IVC sample), left-to-right shunts, cyanide/CO poisoning, carboxy/methaemoglobinaemia</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Value</th><th>Normal / target</th><th>Interpretation</th></tr>
+<tr><td>ScvO₂</td><td>~70–75% (&gt;70%)</td><td>&lt;70% → DO₂ insufficient (low CO, anaemia, hypoxaemia) or high VO₂ (fever, shivering, pain, agitation)</td></tr>
+<tr><td>SvO₂</td><td>65–75%</td><td>True mixed venous (PAC)</td></tr>
+<tr><td>High ScvO₂ (&gt;80%)</td><td>—</td><td>Impaired extraction: sepsis/microcirculatory shunting, high-output state, cyanide, hypothermia/sedation, L→R shunt, catheter artefact — <b>normal ScvO₂ does not exclude hypoperfusion</b></td></tr>
+<tr><td><b>Pv–aCO₂ gap</b></td><td>&lt;6 mmHg</td><td>&gt;6 → inadequate flow even if ScvO₂ normal</td></tr>
+<tr><td>Pv–aCO₂ / Ca–vO₂ ratio</td><td>&lt;1.0–1.4</td><td>High → anaerobic metabolism</td></tr>
+<tr><td>O₂ extraction ratio</td><td>22–30%</td><td>&gt;30–40% → supply-dependent risk</td></tr></table></div>
+<ul><li><b>Calibration</b>: in-vitro (reference cup) before insertion; <b>in-vivo</b> with co-oximetry blood gas after insertion and <b>every 24 h</b>; update Hb when it changes significantly; recalibrate if values disagree with blood gas by &gt;4–5%.</li>
+<li>Tip in SVC (not RA) — check CXR.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Alarm / problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Low SQI / "light intensity"</td><td>Tip against vessel wall, kink, clot/fibrin over optics, blood flow low</td><td>Flush lumen, reposition, aspirate; check catheter not wedged</td></tr>
+<tr><td>Value differs from blood gas</td><td>Drift, Hb changed</td><td>In-vivo recalibration, update Hb</td></tr>
+<tr><td>Sudden fall</td><td>Real (↓CO, bleeding, desaturation, ↑VO₂) vs artefact</td><td>Check patient first: SpO₂, BP, Hb, temperature, pain</td></tr>
+<tr><td>Spuriously high</td><td>Tip in RA near TV, infusion running through the same lumen</td><td>Check position; draw sample with infusions paused</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>All CVC complications (mechanical, infection, thrombosis) · larger catheter diameter → thrombosis risk · over-treatment (transfusion/inotropes) chasing a number · optical module heat/pressure injury (rare).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Global marker; normal/high values don't exclude regional hypoperfusion; needs calibration; affected by Hb changes and catheter position.</li>
+<li><b>Rivers (NEJM 2001)</b>: EGDT targeting ScvO₂ ≥70% ↓ mortality (30.5% vs 46.5%).</li>
+<li><b>ProCESS (2014), ARISE (2014), ProMISe (2015)</b> and <b>PRISM</b> meta-analysis (2017): EGDT no mortality benefit vs usual care.</li>
+<li><b>Gattinoni (NEJM 1995)</b>: SvO₂-targeted therapy no benefit.</li>
+<li><b>SSC 2026</b>: lactate (serial) and CRT (adjunct) to guide resuscitation; ScvO₂ only as supporting marker of hypoperfusion (e.g., when deciding on inotropes). <b>ANDROMEDA-SHOCK (2019) &amp; -2 (2025)</b>: CRT-based strategies at least as good as lactate-based.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== POCUS ===================== -->
+<section class="inst cd" id="pocus">
+<div class="ih"><span class="tag">C2</span><div><h2>POCUS probes — phased array, curvilinear, linear</h2><p class="one">Piezoelectric transducers convert electricity ↔ sound; frequency trades penetration against resolution — choose the probe for the depth of the target.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Piezoelectric effect</b>: crystals vibrate when voltage applied (transmit) and generate voltage when hit by echoes (receive) — <b>pulse-echo</b>: depth = (speed × time)/2; speed in soft tissue <b>1540 m/s</b>.</li>
+<li><b>λ = c/f</b> → higher frequency = shorter wavelength = <b>better resolution, less penetration</b> (attenuation ↑ with frequency).</li>
+<li>Resolution: axial (½ spatial pulse length — better with high f), lateral (beam width — best at focal zone).</li>
+<li>Modes: <b>B</b> (2D), <b>M</b> (motion vs time — TAPSE, lung sliding "seashore/barcode"), <b>Doppler</b>: colour, pulsed-wave (site-specific, aliasing above Nyquist limit), continuous-wave (high velocities, no depth info), tissue Doppler.</li>
+<li>Impedance mismatch → strong reflection: air (lung, bowel) and bone → artefacts used diagnostically (A-lines, B-lines).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components &amp; probe comparison</h3>
+<div class="tw"><table>
+<tr><th>Feature</th><th>Phased array</th><th>Curvilinear (convex)</th><th>Linear</th></tr>
+<tr><td>Frequency</td><td><b>1–5 MHz</b></td><td><b>2–5 MHz</b></td><td><b>5–15 MHz</b></td></tr>
+<tr><td>Footprint</td><td>Small, flat (fits rib spaces)</td><td>Large, curved</td><td>Flat, rectangular</td></tr>
+<tr><td>Image shape</td><td>Sector — narrow near field, fans out (electronic beam steering)</td><td>Wide sector, wide near field</td><td>Rectangular</td></tr>
+<tr><td>Depth</td><td>Deep (up to ~25–30 cm)</td><td>Deep (up to ~25–30 cm)</td><td>Shallow (≤6–8 cm)</td></tr>
+<tr><td>Resolution</td><td>Lower</td><td>Lower, better near field than phased</td><td><b>Highest</b></td></tr>
+<tr><td>Main ICU uses</td><td><b>Echo</b> (FoCUS, VTI, TAPSE), lung B-lines, TCD, abdomen in thin</td><td><b>FAST/eFAST</b>, IVC, VExUS, ascites/paracentesis, pleural effusion, bladder, lung (consolidation)</td><td><b>Vascular access</b> (CVC, arterial, PICC), <b>DVT</b> compression, <b>pleural sliding/pneumothorax</b>, airway (CTM, trachea), <b>ONSD</b>, nerve blocks, soft tissue/abscess</td></tr>
+<tr><td>Doppler</td><td>PW, CW, TDI (cardiac)</td><td>PW/colour</td><td>PW/colour</td></tr></table></div>
+<p class="small">Machine controls: power, presets, <b>depth, gain, TGC</b>, focus, frequency (harmonics), freeze/measure, Doppler scale/baseline, M-mode, calipers, storage. Orientation: probe marker = screen marker (left of screen in general/abdominal convention; <b>cardiac convention marker on the right</b>). Other probes: microconvex, TEE (multiplane).</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications (ICU)</h4><ul><li><b>Shock typing</b> (RUSH: pump–tank–pipes) — ESICM 2025: echo first-line for shock type</li><li>Fluid responsiveness (VTI with PLR/mini-challenge), venous congestion (<b>VExUS</b>)</li><li>Dyspnoea/hypoxaemia: BLUE protocol, pneumothorax, effusion, consolidation, B-lines</li><li>Trauma (eFAST), cardiac arrest (pauses &lt;10 s; tamponade, RV dilatation)</li><li>Procedural guidance: CVC, arterial, thoracocentesis, paracentesis, PDT, FONA marking</li><li>DVT, ONSD, gastric volume, diaphragm (weaning)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>None absolute for surface POCUS</li><li>Relative: open wounds/burns at site (use sterile cover), patient refusal; TEE: oesophageal pathology, unprotected airway</li><li><b>Never delay CPR or definitive care</b> for imaging</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Measurement</th><th>Normal / cut-off</th></tr>
+<tr><td>LVEF (visual)</td><td>≥50–55% normal; &lt;30% severe</td></tr>
+<tr><td><b>LVOT VTI</b></td><td>18–22 cm; &lt;14 cm low SV; ↑ ≥10% after PLR = responsive</td></tr>
+<tr><td>TAPSE / RV S'</td><td>≥17 mm / ≥9.5 cm/s</td></tr>
+<tr><td>RV:LV basal diameter</td><td>&lt;0.6 normal; &gt;1 severe dilatation (PE, ARDS cor pulmonale)</td></tr>
+<tr><td>E/e' (average)</td><td>&gt;14 → raised LV filling pressure</td></tr>
+<tr><td>IVC (ASE)</td><td>≤2.1 cm + &gt;50% collapse → RAP ~3 · &gt;2.1 cm + &lt;50% → RAP ~15</td></tr>
+<tr><td><b>VExUS</b></td><td>0: IVC &lt;2 cm · 1: IVC ≥2 cm, mild/normal patterns · 2: one severe pattern · 3: ≥2 severe (hepatic S-reversal, portal pulsatility ≥50%, intrarenal monophasic)</td></tr>
+<tr><td>Lung</td><td>A-lines + sliding = normal · ≥3 B-lines/space = interstitial syndrome · lung point = pneumothorax (specific)</td></tr>
+<tr><td>ONSD (3 mm behind globe)</td><td>&gt;~5–5.8 mm suggests raised ICP</td></tr>
+<tr><td>DVT</td><td>Non-compressible vein (2-point: CFV + popliteal)</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; artefacts</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Can't see deep structure</td><td>↓ frequency / switch to phased or curvilinear, ↑ depth, harmonic imaging</td></tr>
+<tr><td>Image too dark/bright</td><td>Adjust gain/TGC (not too high — fills in vessels/effusions)</td></tr>
+<tr><td>Poor cardiac windows (ventilated, obese, dressings)</td><td>Subcostal view, left lateral position, end-expiration hold; TEE</td></tr>
+<tr><td>Aliasing on PW Doppler</td><td>↑ scale, move baseline, ↓ depth, use CW</td></tr>
+<tr><td>Needle not visible</td><td>In-plane approach, align beam, shallower angle, hydrolocation, echogenic needle</td></tr>
+<tr><td>Vessel collapses on pressure</td><td>Vein (or too much pressure) — use colour/PW to differentiate artery</td></tr></table></div>
+<p class="small">Artefacts: reverberation (A-lines), comet tail/B-lines, mirror image (above diaphragm), acoustic shadowing (bone, stones), posterior enhancement (fluid), side-lobe, anisotropy (tendons/nerves). Anchoring bias — integrate with clinical picture.</p></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Cross-infection (probe/gel) — low-level disinfection for intact skin, <b>sterile sheath + sterile gel</b> for procedures; high-level disinfection for TEE/endocavitary (Spaulding semicritical) · gel-related outbreaks · misinterpretation/false reassurance, delays · thermal/mechanical bioeffects negligible at diagnostic settings (ALARA; MI/TI) · TEE: oesophageal injury.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Operator-dependent; intermittent; patient habitus/ventilation/dressings; limited quantitative accuracy for novices; need for structured training and image archiving.</li>
+<li><b>ESICM 2025</b>: echocardiography first-line to determine shock type; serial echo even when CO monitored. <b>SSC 2026 (paediatric)</b>: conditional suggestion for POCUS to guide resuscitation.</li>
+<li><b>Cochrane (Brass 2015)</b>: USG-guided IJ/SC ↓ complications and failures; USG radial ↑ first-pass success.</li>
+<li><b>Lichtenstein BLUE protocol (Chest 2008)</b>: ~90% diagnostic accuracy for acute respiratory failure. <b>Bernardi (JAMA 2008)</b>: 2-point compression ≈ whole-leg for DVT. <b>VExUS (Beaubien-Souligny 2020)</b>: grade 3 congestion predicts AKI after cardiac surgery.</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>"Which probe for lung?" → depends on question: <b>linear</b> for pleural line/pneumothorax, <b>curvilinear/phased</b> for B-lines, effusion, consolidation.</li><li>"Why phased array for heart?" → small footprint fits between ribs; electronic steering creates a sector from a small window; low frequency penetrates.</li><li>"Why is linear best for line insertion?" → highest resolution of superficial structures, accurate needle tracking.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== RAPID ===================== -->
+<div class="part" style="background:var(--ink);color:var(--card)" id="rapid">RAPID REVISION — MAGIC NUMBERS</div>
+<div class="tw"><table>
+<tr><th>Instrument</th><th>One-liner</th><th>Numbers to quote</th><th>Landmark evidence</th></tr>
+<tr><td>Arterial line</td><td>Strain gauge + Wheatstone bridge, 2nd-order system</td><td>Phlebostatic axis · 10 cm = 7.4 mmHg · ζ 0.64 · 1–2 oscillations · 300 mmHg bag, 3 mL/h · PPV &gt;12–13%</td><td>EVERDAC 2025 · SSC 2026</td></tr>
+<tr><td>CVC</td><td>Seldinger, cavo-atrial junction</td><td>CVP 2–8 · Pv–aCO₂ &lt;6 · triple-lumen 16/18/18G · R IJ 15–16 cm</td><td>3SITES 2015 · Keystone 2006 · Brass 2015</td></tr>
+<tr><td>PA catheter</td><td>Flow-directed, thermodilution, SvO₂</td><td>1.5 mL balloon · RA 20/RV 30/PA 40/wedge 50 cm · PAOP 6–12 · mPAP &lt;20 · CPO &lt;0.6 · PAPi &lt;0.9</td><td>PAC-Man · ESCAPE · FACTT · Kadosh 2023 · PACCS</td></tr>
+<tr><td>PiCCO</td><td>TPTD + calibrated pulse contour</td><td>GEDI 680–800 · ELWI 3–7 (&gt;10) · PVPI &gt;3 · 3 × 15–20 mL cold · 8-hourly</td><td>Sakka 2002 · Goepfert 2013 · ESICM 2025</td></tr>
+<tr><td>FloTrac</td><td>SV = σAP × χ</td><td>20 s σAP · SVV &gt;13% · HPI ≥85</td><td>HYPE 2020 · OPTIMISE II 2024</td></tr>
+<tr><td>LiDCO</td><td>Li dilution + pulse power</td><td>LiCl 0.15–0.3 mmol · no lithium therapy, &lt;40 kg, NMB</td><td>OPTIMISE 2014</td></tr>
+<tr><td>Oesophageal Doppler</td><td>Descending aortic velocity × nomogram area</td><td>FTc 330–360 ms · 35–40 cm · SV ↑ &gt;10% → repeat bolus</td><td>FEDORA 2018 · NICE MTG3</td></tr>
+<tr><td>NICOM / Starling</td><td>Bioreactance (phase shift)</td><td>4 sensors · PLR ΔSV ≥10%</td><td>FRESH 2020</td></tr>
+<tr><td>ScvO₂ catheter</td><td>Reflection spectrophotometry</td><td>&gt;70% · SvO₂ 65–75 · recalibrate 24 h · high ScvO₂ ≠ adequate</td><td>Rivers 2001 · ProCESS/ARISE/ProMISe</td></tr>
+<tr><td>POCUS probes</td><td>Piezoelectric, f vs depth</td><td>Phased 1–5 · curvi 2–5 · linear 5–15 MHz · VTI 18–22 · TAPSE ≥17</td><td>ESICM 2025 · BLUE 2008</td></tr>
+</table></div>
+
+<div class="box pearl"><h4>Linking answer for "Which monitor would you choose?"</h4>
+<div class="flow">
+<div class="fs hd">Shock</div><div class="ar"></div>
+<div class="fs">Clinical + lactate + CRT · <b>echo to type shock</b> · NIBP or arterial line (on vasopressors)</div><div class="ar"></div>
+<div class="fs q">Responding to initial therapy?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs go">Continue; dynamic tests before each fluid bolus</div></div>
+<div><div class="lab">NO</div><div class="fs">CO monitoring: <b>TPTD (ARDS, lung water)</b> or <b>PAC (RV failure, PH, cardiogenic shock)</b> + serial echo</div></div>
+</div></div></div>
+
+<div class="box" style="background:var(--soft);border-color:var(--line)" id="sources"><h4>Sources checked for the "latest" items</h4>
+<ul class="src">
+<li><a href="https://www.esicm.org/esicm-guideline-circulatory-shock-haemodynamic-monitoring/">ESICM — Guideline on circulatory shock and haemodynamic monitoring (2025)</a> · <a href="https://www.esicm.org/wp-content/uploads/2025/10/Visual-abstract-final.pdf">ESICM visual abstract</a> · <a href="https://link.springer.com/article/10.1007/s00134-025-08137-z">Intensive Care Med 2025 article</a></li>
+<li><a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026">Surviving Sepsis Campaign 2026 (SCCM)</a> · <a href="https://clinical-database.com/icu/guidelines/surviving-sepsis-campaign-2026/ssc-2026-part-3-hemodynamic-management/">SSC 2026 haemodynamic section summary</a></li>
+<li><a href="https://criticalcarereviews.com/foundational-trials/everdac">EVERDAC (NEJM 2025)</a> · <a href="https://criticalcarereviews.com/foundational-trials/andromeda-shock-2">ANDROMEDA-SHOCK-2 (JAMA 2025)</a> · <a href="https://pure.psu.edu/en/publications/cardiac-output-guided-haemodynamic-therapy-for-patients-undergoin/">OPTIMISE II (BMJ 2024)</a></li>
+<li><a href="https://www.tctmd.com/news/pa-catheters-cardiogenic-shock-patchy-usage-potential-gains">PAC in cardiogenic shock — CCCTN registry</a> · <a href="https://clinicaltrials.gov/study/NCT05485376">PACCS trial (NCT05485376)</a></li>
+<li><a href="https://www.massdevice.com/bd-acquire-edwards-lifesciences-critical-care-business/">BD acquisition of Edwards Critical Care</a> · <a href="https://www.masimo.com/products/root/masimo-lidco/">Masimo LiDCO</a></li>
+</ul></div>
+
+<p class="foot">Normal ranges are typical adult values; device specifications vary by manufacturer and software version — check the device in hand. For revision; follow local protocols in clinical practice.</p>
+</div>
+</body>
+</html>

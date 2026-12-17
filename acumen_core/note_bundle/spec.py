@@ -13,12 +13,19 @@ UID_LEN = 8
 SLUG_RE = r"^[a-z0-9][a-z0-9-]{2,63}$"
 KEY_RE = r"^[a-z][a-z0-9-]{1,63}$"                    # item keys: c-… q-… p-… by convention, not enforced
 SECTION_ID_RE = r"^[a-z][a-z0-9-]{0,47}$"
-TEMPLATES = ("v1", "v2")
+TEMPLATES = ("v1", "v2", "p1")       # p1 = practical pages: topic.css + topic.p1.css addendum
 DEFAULT_TEMPLATE = "v2"
 # Taxonomy. Theory notes are filed by classify_theory.py with free-form subtopics (only 14 of the 78 existing notes
 # use acumen_core/subtopics.json), so: the SYSTEM must be a known one (vocabulary systems + these), and the
 # SUBTOPIC only has to be a safe folder / deck file name (it becomes a path on the Windows ingest PC).
 EXTRA_SYSTEMS = ("General", "Cardiothoracic")
+# Practical bundles (kind "practical") live in their own store root (PRACTICAL_BUNDLES_DIR). Their `system` is a free tile
+# name (any safe name), `order` is a required integer sort key, a page may be one table (waived thin gate) and items are
+# optional (item minimums waived; any item present still obeys the item rules).
+KINDS = ("practical",)                   # absent kind = theory
+PRACTICAL_MIN_WORDS = 50
+PRACTICAL_MIN_SECTIONS = 1
+ORDER_MAX = 999999
 SAFE_NAME_RE = r"^[^\x00-\x1f/\\:*?\"<>|]{2,80}$"
 
 # ---------------------------------------------------------------- size and count limits
@@ -71,7 +78,7 @@ CALLOUTS = ("pearl", "warn", "info", "mnemo")
 # Attribute names an author may put in a `{: ...}` line or a section/table spec. Anything else is E-ATTR.
 ATTR_ALLOW = ("style", "tw-style", "title", "colspan", "toc", "lang")
 URL_SCHEMES = ("http://", "https://", "mailto:", "#")
-FRONTMATTER_KEYS = ("title", "h1", "subtitle", "system", "subtopic", "chips", "footer", "template", "date_added")
+FRONTMATTER_KEYS = ("title", "h1", "subtitle", "system", "subtopic", "chips", "footer", "template", "date_added", "kind", "order")
 FRONTMATTER_REQUIRED = ("title", "h1", "subtitle", "system", "subtopic", "chips", "footer")
 
 # ---------------------------------------------------------------- error codes
@@ -82,6 +89,8 @@ CODES = {
     "E-DIALECT": ("E", "unsupported dialect number"),
     "E-JSON": ("E", "items.json is not valid JSON"),
     "E-FM": ("E", "frontmatter grammar (one `key: <JSON>` per line between two --- fences)"),
+    "E-KIND": ("E", "kind must be \"practical\" (or absent for theory) and must match the store the note is ingested into"),
+    "E-ORDER": ("E", "a practical note needs `order` as an integer 0-999999 (sort key inside the Practical area); theory notes have none"),
     "E-SLUG": ("E", "slug is not lowercase-hyphen 3-64 chars, or already used by another bundle"),
     "E-UID-UNKNOWN": ("E", "uid in the header does not exist in the store (update of an unknown note)"),
     "E-STALE": ("E", "rev in the header is not the stored rev (someone edited since you exported)"),

@@ -975,6 +975,136 @@ def every_code_has_a_negative_test():
     assert not missing, "error codes without a test: %s" % missing
 
 
+# ----------------------------------------------------------------------------- practical notes (kind: practical)
+
+def practical_files(slug="pr-test-iabp", uid=None, rev=0, order=1402, extra_fm=(), body=None):
+    body = body or ("## At a glance {#glance toc=\"Glance\"}\n\n::: grid glance\n::: card gl1\n**Key numbers**\n\nInflate at the dicrotic notch, deflate before systole.\n:::\n:::\n\n"
+                    "## 1 \u00b7 Working principle {#principle toc=\"1 Principle\"}\n\n- Counterpulsation raises diastolic pressure and lowers afterload.\n"
+                    "- The helium balloon sits in the descending aorta, just below the left subclavian artery.\n\n"
+                    "## 2 \u00b7 Settings {#settings toc=\"2 Settings\"}\n\n| Setting | Usual |\n| --- | --- |\n| Trigger | ECG |\n| Ratio | 1:1 |\n")
+    topic = "\n".join([parse.make_header(slug, uid, rev), "---", 'title: "IABP"', 'h1: "Intra-aortic balloon pump"', 'subtitle: "Counterpulsation device"',
+                       'system: "ECMO & Mechanical Circulatory Support"', 'subtopic: "IABP"', 'chips: ["A2", "MCS"]', 'footer: "Viva revision aid."',
+                       'kind: "practical"', 'order: %d' % order] + list(extra_fm) + ["---", "", body])
+    items = {"_bundle": slug, "uid": uid, "rev": rev, "dialect": 1, "cards": [], "mcqs": [], "pearls": []}
+    return topic, json.dumps(items)
+
+
+@test
+def practical_good_fixture_is_clean_and_waives_item_minimums():
+    t, i = practical_files()
+    rep = validate.validate_bundle(t, i)
+    assert rep.ok, rep.render()
+    assert not [x for x in rep.errors], rep.render()
+
+
+@test
+def neg_practical_kind_value_and_store_mismatch():
+    t, i = practical_files()
+    expect("E-KIND", t.replace('kind: "practical"', 'kind: "procedure"'), i)
+
+    class TheoryStore(FakeStore):
+        kind = "theory"
+    expect("E-KIND", t, i, store=TheoryStore("zzzz2345", "other", 0, {}))
+    # a theory note dropped into the practical store is refused the same way
+    th, ti = good_files()
+
+    class PracStore(FakeStore):
+        kind = "practical"
+    expect("E-KIND", th, ti, store=PracStore("zzzz2345", "other", 0, {}))
+
+
+@test
+def neg_practical_order():
+    t, i = practical_files()
+    expect("E-ORDER", t.replace("order: 1402\n", ""), i)
+    expect("E-ORDER", t.replace("order: 1402", 'order: "1402"'), i)
+    expect("E-ORDER", t.replace("order: 1402", "order: 1000000"), i)
+    th, ti = good_files()
+    expect("E-ORDER", th.replace('chips: ["Fixture"', 'order: 5\nchips: ["Fixture"', 1), ti)
+
+
+@test
+def practical_waiver_edges():
+    thin = "## Only {#only}\n\n" + "word " * 30 + "\n"
+    ok = "## Only {#only}\n\n" + "word " * 60 + "\n"
+    t, i = practical_files(body=thin)
+    expect("E-THIN", t, i)
+    t, i = practical_files(body=ok)
+    assert validate.validate_bundle(t, i).ok, validate.validate_bundle(t, i).render()
+    # the same one-section body as a theory note keeps the 150-word / 3-section gate
+    t, i = practical_files(body=ok)
+    th = t.replace('kind: "practical"\n', "").replace("order: 1402\n", "")
+    rep = validate.validate_bundle(th, i)
+    assert "E-THIN" in codes(rep), rep.render()
+
+
+@test
+def practical_page_renders_with_p1_and_no_auto_number():
+    t, i = practical_files()
+    rep = validate.validate_bundle(t, i)
+    html = render.render_page(rep.topic, rep.items)
+    assert 'grid glance' in html and "1 \u00b7 Working principle" in html
+    assert ".grid.flow" in html, "p1 addendum css missing"
+    th, ti = good_files()
+    rep2 = validate.validate_bundle(th, ti)
+    thtml = render.render_page(rep2.topic, rep2.items)
+    assert ".grid.flow" not in thtml and "p1" not in (rep2.topic.fm.get("template") or ""), "theory page must not load the p1 addendum"
+
+
+@test
+def practical_store_routing_and_ingest_roundtrip():
+    from acumen_core.note_bundle import ingest, project, read, store as st
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b, tempfile.TemporaryDirectory() as out:
+        ts, ps = st.Store(a), st.Store(b, kind="practical")
+        targets = project.Targets(os.path.join(out, "fc"), os.path.join(out, "mcq"), os.path.join(out, "pearls.json"))
+        t, i = practical_files()
+        tp, ip = os.path.join(out, "x.topic.md"), os.path.join(out, "x.items.json")
+        open(tp, "w", encoding="utf-8").write(t)
+        open(ip, "w", encoding="utf-8").write(i)
+        ent = {"topic": tp, "items": ip, "slug": "pr-test-iabp"}
+        assert ingest.store_for_ent(ent, ts, ps) is ps
+        th, ti = good_files()
+        open(tp, "w", encoding="utf-8").write(th)
+        assert ingest.store_for_ent(ent, ts, ps) is ts
+        # ingest into the practical store only
+        o = ingest.ingest_texts("pr-test-iabp", t, i, ps, targets)
+        assert o.action == "new", (o, o.report and o.report.render())
+        assert ps.find_by_slug("pr-test-iabp") and not ts.find_by_slug("pr-test-iabp")
+        assert not os.path.exists(os.path.join(out, "fc")) and not os.path.exists(os.path.join(out, "pearls.json")), "empty items must project nothing"
+        meta = ps.scan()[0]
+        assert meta["kind"] == "practical" and meta["order"] == 1402 and meta["template"] == "p1"
+        # read side: practical rows only through the practical root; theory scanner sees nothing
+        rows = read.rows(b)
+        assert len(rows) == 1 and rows[0]["kind"] == "practical" and rows[0]["order"] == 1402
+        assert read.rows(a) == []
+        html = read.render_html(meta["uid"], b)
+        assert html and "Working principle" in html
+        # the same text into the theory store is refused
+        o2 = ingest.ingest_texts("pr-test-iabp", t, i, ts, targets)
+        assert o2.action == "reject" and "E-KIND" in o2.report.codes()
+        # a re-drop is a no-op; an edit bumps rev and keeps the uid
+        o3 = ingest.ingest_texts("pr-test-iabp", t, i, ps, targets)
+        assert o3.ok and o3.rev == 0 and o3.uid == meta["uid"], o3
+        t2, i2 = practical_files(uid=meta["uid"], rev=0, body=practical_files()[0].split("---\n\n", 1)[1] + "\nAn added sentence about timing errors.\n")
+        o4 = ingest.ingest_texts("pr-test-iabp", t2, i2, ps, targets)
+        assert o4.ok and o4.uid == meta["uid"] and o4.rev == 1, (o4, o4.report and o4.report.render())
+
+
+@test
+def practical_uids_never_collide_with_theory_uids():
+    from acumen_core.note_bundle import store as st
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+        ps = st.Store(b, kind="practical")
+        t, i = good_files(uid="abcd2345")
+        st.Store(a).write("abcd2345", _meta("abcd2345"), t, json.loads(i), "create")
+        os.environ["NOTE_BUNDLES_DIR"] = a
+        try:
+            for _ in range(50):
+                assert ps.new_uid() != "abcd2345"
+        finally:
+            os.environ.pop("NOTE_BUNDLES_DIR", None)
+
+
 # ----------------------------------------------------------------------------- chat skill's generated validator
 
 def _load_generated():
@@ -994,6 +1124,24 @@ def skill_validator_is_current():
     sp.loader.exec_module(b)
     cur = open(b.OUT, encoding="utf-8", newline="").read()
     assert cur == b.build(), "validate_bundle.py is stale: run python scripts/build_skill_validator.py"
+
+
+@test
+def practical_skill_copy_is_current_and_examples_validate():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("build_skill_validator", os.path.join(ROOT, "scripts", "build_skill_validator.py"))
+    b = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(b)
+    assert open(b.POUT, encoding="utf-8", newline="").read() == b.build(), "practical skill validate_bundle.py is stale"
+    assert open(b.PDIALECT_OUT, encoding="utf-8", newline="").read() == b.build_dialect(), "practical skill dialect.md is stale"
+    exd = os.path.join(b.PSKILL, "examples")
+    names = sorted(os.listdir(exd))
+    assert names, "practical skill has no examples"
+    for n in names:
+        t = open(os.path.join(exd, n, "topic.md"), encoding="utf-8").read()
+        i = open(os.path.join(exd, n, "items.json"), encoding="utf-8").read()
+        rep = validate.validate_bundle(t, i)
+        assert rep.ok and rep.topic.fm.get("kind") == "practical", "%s: %s" % (n, rep.render()[:600])
 
 
 def _md_to_hcm():

@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airway &amp; Oxygen Instruments</title>
+<style>
+:root{
+ --bg:#f5f6fa;--card:#ffffff;--ink:#18202e;--muted:#5a6375;--line:#dfe4ee;--soft:#f0f3f9;
+ --a:#2459d6;--a-bg:#e9f0ff;--s:#0b8a7f;--s-bg:#e3f5f2;--d:#7a3bd9;--d-bg:#f1eaff;--o:#d8590b;--o-bg:#fff0e5;
+ --pearl:#fff7d6;--pearl-l:#e2bd3a;--trap:#ffeded;--trap-l:#d64545;--num:#fff3c4;--num-l:#c99a06;
+ --go:#e5f6ea;--go-l:#2f9e57;--stop:#fdeaea;--stop-l:#cf3b3b;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}}
+:root[data-theme="dark"]{
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1020px;margin:0 auto;padding:16px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .25em}
+h2{font-size:1.3rem;margin:0;line-height:1.25}
+h3{font-size:1rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+p{margin:.35em 0}
+ul{margin:.3em 0;padding-left:1.15em}
+li{margin:.15em 0}
+a{color:var(--a)}
+b,strong{font-weight:650}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.hero .sub{color:var(--muted);margin:0}
+.seven{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.seven div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:.88rem;display:flex;gap:8px;align-items:center}
+.n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-size:.8rem;font-weight:700}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 -16px 6px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chips a{flex:0 0 auto;text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.chips a.ca{border-color:var(--a)} .chips a.cs{border-color:var(--s)} .chips a.cd{border-color:var(--d)} .chips a.co{border-color:var(--o)}
+.part{margin:26px 0 10px;padding:10px 14px;border-radius:12px;color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.part.ca{background:var(--a)} .part.cs{background:var(--s)} .part.cd{background:var(--d)} .part.co{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .part{color:#0f131a}}
+:root[data-theme="dark"] .part{color:#0f131a}
+.inst{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0 22px;overflow:hidden;scroll-margin-top:56px}
+.ih{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ca .ih{background:var(--a-bg)} .cs .ih{background:var(--s-bg)} .cd .ih{background:var(--d-bg)} .co .ih{background:var(--o-bg)}
+.tag{flex:0 0 auto;font-weight:800;font-size:.85rem;padding:4px 8px;border-radius:8px;color:#fff}
+.ca .tag{background:var(--a)} .cs .tag{background:var(--s)} .cd .tag{background:var(--d)} .co .tag{background:var(--o)}
+.one{color:var(--muted);font-size:.92rem;margin-top:3px}
+.body{padding:6px 16px 14px}
+.pt{padding:12px 0;border-bottom:1px dashed var(--line)}
+.pt:last-of-type{border-bottom:0}
+.ca .pt h3{color:var(--a)} .cs .pt h3{color:var(--s)} .cd .pt h3{color:var(--d)} .co .pt h3{color:var(--o)}
+.ca .pt .n{background:var(--a)} .cs .pt .n{background:var(--s)} .cd .pt .n{background:var(--d)} .co .pt .n{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pt .n{color:#0f131a}}
+:root[data-theme="dark"] .pt .n{color:#0f131a}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.g2>div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.g2 h4,.box h4{margin:0 0 4px;font-size:.92rem}
+.box{border-radius:12px;padding:10px 14px;margin:10px 0;border-left:5px solid}
+.pearl{background:var(--pearl);border-color:var(--pearl-l)}
+.trap{background:var(--trap);border-color:var(--trap-l)}
+.mn{background:var(--num);border-color:var(--num-l)}
+.tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:650;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.kbd{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.hl{background:linear-gradient(transparent 55%,var(--num) 55%);font-weight:650}
+.small{font-size:.85rem;color:var(--muted)}
+/* flowcharts */
+.flow{display:flex;flex-direction:column;max-width:660px;margin:12px auto}
+.fs{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);text-align:center;font-size:.9rem}
+.fs.q{background:var(--pearl);border:1.5px dashed var(--pearl-l);font-weight:650}
+.fs.go{background:var(--go);border-color:var(--go-l)}
+.fs.st{background:var(--stop);border-color:var(--stop-l);font-weight:650}
+.fs.hd{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.ar{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.1;margin:3px 0}
+.ar::before{content:"▼"}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+.fork>div{display:flex;flex-direction:column;min-width:0}
+.lab{font-size:.75rem;font-weight:800;text-align:center;letter-spacing:.04em;color:var(--muted);margin:3px 0}
+.flowtitle{font-weight:700;text-align:center;margin:14px 0 4px;font-size:.95rem}
+.top{display:block;text-align:right;font-size:.8rem;padding:0 16px 10px}
+.foot{color:var(--muted);font-size:.82rem;margin:24px 0}
+@media (max-width:520px){body{font-size:15px}.wrap{padding:12px}nav.toc{margin:0 -12px 6px;padding-left:12px;padding-right:12px}.body{padding:4px 12px 12px}.ih{padding:12px}h1{font-size:1.4rem}.fs{font-size:.84rem;padding:7px 7px}}
+@media print{nav.toc,.top{display:none}.inst,.pt,.box,.flow,.tw{break-inside:avoid}body{background:#fff}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1>Airway &amp; Oxygen Instruments — DrNB CCM Viva (Table Station)</h1>
+<p class="sub">18 instruments · each in the same 7-point frame · tables, flowcharts, magic numbers, examiner traps</p>
+<div class="seven">
+<div><span class="n">1</span>Working principle</div>
+<div><span class="n">2</span>Components</div>
+<div><span class="n">3</span>Indications &amp; contraindications</div>
+<div><span class="n">4</span>Settings &amp; normal values</div>
+<div><span class="n">5</span>Troubleshooting &amp; alarms</div>
+<div><span class="n">6</span>Complications</div>
+<div><span class="n">7</span>Limitations &amp; key evidence</div>
+</div>
+<div class="box pearl" style="margin-top:12px">
+<h4>Table-station script (60–90 s per instrument)</h4>
+<p><b>Pick it up → name it precisely</b> (type, size, generation) → <b>one-line principle</b> → <b>point to each part as you name it</b> → indications/CI → "how I check it before use" → what goes wrong &amp; my fix → complications → one landmark trial or guideline. Finish with one ICU-specific pearl. Examiners reward <i>handling</i> the device (pre-use check) more than reciting.</p>
+<p><b>Universal airway prep — "SOAP-ME":</b> Suction · Oxygen (pre-ox, apnoeic O₂) · Airway kit (Plan A–D) · Pharmacology · Monitoring (waveform capnography) &amp; Machine · Equipment check / Explained plan.</p>
+</div>
+</div>
+
+<nav class="toc"><div class="chips">
+<a class="ca" href="#mac">Macintosh</a><a class="ca" href="#miller">Miller</a><a class="ca" href="#mccoy">McCoy</a><a class="ca" href="#vl">Video-L</a><a class="ca" href="#bougie">Bougie</a><a class="ca" href="#das">DAS ICU</a>
+<a class="cs" href="#lma">LMA</a><a class="cs" href="#igel">i-gel</a><a class="cs" href="#ett">ET tube</a><a class="cs" href="#trach">Trach tubes</a>
+<a class="cd" href="#cuff">Cuff manometer</a><a class="cd" href="#fob">Bronchoscope</a><a class="cd" href="#cric">Cric kit</a><a class="cd" href="#aintree">Aintree</a>
+<a class="co" href="#o2map">O₂ devices</a><a class="co" href="#venturi">Venturi</a><a class="co" href="#nrb">NRB</a><a class="co" href="#hfnc">HFNC</a><a class="co" href="#mapleson">Mapleson/JR</a><a class="co" href="#ambu">Ambu+PEEP</a><a href="#rapid">Rapid revision</a>
+</div></nav>
+
+<div class="part ca">A · LARYNGOSCOPY &amp; INTUBATION ADJUNCTS</div>
+
+<div class="box mn">
+<h4>Common ground for all laryngoscopes (say once, then focus on what is unique)</h4>
+<div class="tw"><table>
+<tr><th>Modified Cormack–Lehane (Cook 2000)</th><th>View</th><th>Implication</th></tr>
+<tr><td><b>1</b></td><td>Most of glottis visible</td><td>Easy</td></tr>
+<tr><td><b>2a</b></td><td>Part of cords visible</td><td>Easy ± stylet</td></tr>
+<tr><td><b>2b</b></td><td>Only arytenoids / posterior commissure</td><td>Bougie first</td></tr>
+<tr><td><b>3a</b></td><td>Epiglottis visible, <i>can be lifted</i></td><td>Bougie, McCoy, BURP/OELM, VL</td></tr>
+<tr><td><b>3b</b></td><td>Epiglottis <i>adherent</i> to posterior pharynx</td><td>VL/FOB; blind bougie risky</td></tr>
+<tr><td><b>4</b></td><td>No laryngeal structure</td><td>Change technique → DAS Plan B</td></tr>
+</table></div>
+<p class="small">POGO (percentage of glottic opening) is the continuous alternative, best for VL. Positioning: <b>sniffing</b> (neck flexion ~35° + atlanto-occipital extension ~15°); obese → <b>ramp</b> until external auditory meatus is level with the sternal notch. External manipulation: <b>BURP</b> (Backward–Upward–Rightward Pressure on thyroid cartilage) or <b>OELM/bimanual</b> laryngoscopy.</p>
+</div>
+
+<div class="tw"><table>
+<tr><th>Feature</th><th>Macintosh</th><th>Miller</th><th>McCoy</th><th>VL – Mac geometry</th><th>VL – hyperangulated</th><th>VL – channelled</th></tr>
+<tr><td>Blade</td><td>Curved</td><td>Straight</td><td>Curved, hinged tip</td><td>Curved (C-MAC, McGrath MAC)</td><td>~60° (GlideScope, D-blade, X-blade)</td><td>Tube guide (Airtraq, King Vision, Pentax AWS)</td></tr>
+<tr><td>Tip placed</td><td>Vallecula</td><td>Under epiglottis</td><td>Vallecula, then lever</td><td>Vallecula</td><td>Vallecula/epiglottis</td><td>Vallecula/under epiglottis</td></tr>
+<tr><td>Epiglottis lift</td><td>Indirect (hyoepiglottic lig.)</td><td>Direct</td><td>Indirect, extra lift</td><td>Indirect</td><td>Indirect</td><td>Either</td></tr>
+<tr><td>Line of sight</td><td>Needed</td><td>Needed</td><td>Needed (less extension)</td><td>Not needed (also usable as DL)</td><td>Not needed</td><td>Not needed</td></tr>
+<tr><td>Tube aid</td><td>± stylet/bougie</td><td>± stylet</td><td>Bougie</td><td>Bougie</td><td><b>Rigid stylet mandatory</b></td><td>Pre-loaded tube</td></tr>
+<tr><td>Best for</td><td>Routine adult</td><td>Neonate/infant, floppy epiglottis</td><td>C-spine, CL 3 on Mac</td><td>ICU first-line, teaching</td><td>Anterior larynx, MILS</td><td>Pre-hospital, limited neck</td></tr>
+</table></div>
+
+<!-- ===================== MACINTOSH ===================== -->
+<section class="inst ca" id="mac">
+<div class="ih"><span class="tag">A1</span><div><h2>Macintosh laryngoscope</h2><p class="one">Curved blade · tip in vallecula · tensions hyoepiglottic ligament to lift epiglottis indirectly · creates a direct line of sight (Macintosh, 1943).</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul>
+<li><b>Direct laryngoscopy</b> = creating a straight line of sight from operator's eye to glottis by (a) displacing the tongue to the left into the submandibular space with the flange and (b) lifting the epiglottis.</li>
+<li>Tip sits in the <b>vallecula</b> → pressure on the <b>hyoepiglottic ligament</b> flips the epiglottis anteriorly (indirect lift; epiglottis itself is not touched → less vagal/SLN stimulation).</li>
+<li>Force is applied <b>along the handle axis, "up and away" at ~45°</b>; never levering (rocking) on upper incisors.</li>
+<li>Classic "three-axis alignment" (oral–pharyngeal–laryngeal) in sniffing position (Bannister &amp; Macbeth); modern view: the goal is simply a line of sight past the tongue.</li>
+</ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2">
+<div><h4>Handle</h4>Batteries (or rechargeable), knurled grip; standard / <b>short (stubby) handle</b> for obese, large breasts, cricoid pressure, cervical collar. Contact point for bulb power or houses the light (fibre-optic, "green system").</div>
+<div><h4>Hook-on fitting</h4>Hinge connecting blade to handle; completes electrical circuit when blade clicks to 90°. ISO 7376; green-marked = fibre-optic standard (blades and handles must match).</div>
+<div><h4>Blade parts</h4><b>Heel/base · spatula</b> (tongue surface) · <b>flange</b> (left-sided vertical step, sweeps tongue left) · <b>web</b> (connects spatula and flange) · <b>tip/beak</b> (blunt, enters vallecula) · light source (bulb on blade, or fibre bundle with bulb in handle).</div>
+<div><h4>Sizes &amp; variants</h4>0–5. Adult female 3, male 3–4 (4 if long neck/large). Left-handed Mac, <b>Polio blade</b> (spatula at ~120° to handle – barrel chest, breast, cuirass), single-use metal/plastic blades.</div>
+</div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Routine orotracheal intubation (adults, children &gt;~1 yr)</li><li>Placing NG/OG/TEE probe under vision; Magill forceps (nasal intubation, FB removal)</li><li>Inspection of oropharynx/larynx; DLT placement</li></ul></div>
+<div><h4>Contraindications (all relative in emergency)</h4><ul><li>Mouth opening &lt;2–2.5 cm (blade cannot enter)</li><li>Unstable C-spine (needs MILS; prefer VL)</li><li>Predicted difficult DL (prefer VL / awake FOI)</li><li>Supraglottic friable/bleeding lesion, epiglottitis</li><li>Loose/carious upper incisors</li><li>Infant with floppy epiglottis (Miller better)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul>
+<li><b>Pre-use check:</b> blade clicks into place, bright white, steady light; backup handle + second blade size; suction on.</li>
+<li><b>Choose size:</b> tip should reach vallecula; too short → tip pushes epiglottis down; too long → enters oesophagus/lifts larynx.</li>
+<li><b>Technique:</b> enter at right corner of mouth → sweep tongue left → advance to vallecula → lift along handle → BURP if needed.</li>
+<li><b>Attempts:</b> max 3 (+1 by most experienced) per DAS; re-oxygenate between attempts. Aim first-pass success.</li>
+<li>Expected: CL 1–2a in most; ETT depth ~21 cm (F) / 23 cm (M) at incisors.</li>
+</ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>No / dim light</td><td>Battery, loose bulb, blade not locked, broken fibre bundle, mismatched (green vs standard)</td><td>Re-seat; spare handle/blade always ready</td></tr>
+<tr><td>Tongue obstructs view</td><td>Inserted midline, flange not sweeping tongue</td><td>Re-insert from right corner; larger blade</td></tr>
+<tr><td>Poor view (CL 2b–3)</td><td>Position, anterior larynx, cricoid pressure, wrong size</td><td>Sniff/ramp, BURP/OELM, release cricoid, change size → bougie → McCoy/VL</td></tr>
+<tr><td>Only oesophagus seen</td><td>Blade too deep</td><td>Withdraw slowly until glottis "drops in"</td></tr>
+<tr><td>Doubt about tube position</td><td>—</td><td><b>Waveform capnography: "No trace = wrong place"</b> (even in arrest, some trace with good CPR)</td></tr>
+</table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Dental injury</b> (upper incisors; commonest anaesthetic claim) · lip, tongue, pharyngeal laceration · TMJ dislocation · arytenoid dislocation</li>
+<li><b>Pressor response</b>: ↑HR, ↑BP, arrhythmia, ↑ICP, ↑IOP (blunt with fentanyl/esmolol/lidocaine) · vagal bradycardia (children)</li>
+<li>Laryngospasm, bronchospasm, aspiration, hypoxaemia with prolonged attempts, oesophageal intubation · cervical cord injury in unstable spine</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Needs a line of sight → fails with anterior larynx, limited neck extension/mouth opening, large tongue; cannot "see around the corner"; only operator sees (poor for teaching).</li>
+<li><b>DEVICE (Prekker, NEJM 2023; n=1417, ED + ICU)</b>: VL vs DL first-attempt success <b>85.1% vs 70.8%</b>; no difference in severe complications.</li>
+<li><b>Cochrane (Hansel 2022)</b>: VL reduces failed intubation and improves glottic view vs Mac.</li>
+<li>Still essential: VL can fail with blood/vomit soiling → DL skills must be retained.</li></ul></div>
+<div class="box pearl"><h4>Viva pearls</h4><ul><li>Why is Mac preferred in adults? Indirect lift → less trauma/vagal stimulation, larger flange gives more room to pass the tube.</li><li>Fibre-optic ("green") blades: light travels via a glass fibre bundle from a bulb in the handle — cooler, more robust, easier to clean.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== MILLER ===================== -->
+<section class="inst ca" id="miller">
+<div class="ih"><span class="tag">A2</span><div><h2>Miller laryngoscope</h2><p class="one">Straight blade with slightly curved tip · passed beneath the epiglottis and lifts it directly (Miller, 1941).</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Tip passes <b>posterior to the epiglottis</b> and <b>lifts it directly</b> to expose the glottis — ideal when the epiglottis is long, floppy, or omega-shaped.</li>
+<li><b>Paraglossal (retromolar) technique</b>: enter at the right corner, advance along the right side of the tongue, head turned slightly left → bypasses the tongue and incisors and improves view in difficult DL (Henderson).</li>
+<li>Narrow profile → useful with prominent upper incisors or limited mouth opening.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Handle + hook-on fitting (same as Mac).</li><li>Straight spatula with gentle upward curve at the distal ~5 cm; small, <b>C-shaped (reverse-D) flange</b> → little room for tube; light close to tip.</li>
+<li>Sizes: <b>00</b> (extreme preterm), <b>0</b> (preterm/term neonate), <b>1</b> (infant), <b>2</b> (child), <b>3–4</b> (adult). Relatives: Wisconsin, Robertshaw, Seward, Oxford infant, Henderson blades.</li></ul>
+<div class="tw"><table><tr><th>Age</th><th>Blade</th><th>Uncuffed ETT ID</th><th>Oral depth</th></tr>
+<tr><td>Preterm &lt;1 kg</td><td>Miller 00</td><td>2.5</td><td>wt (kg) + 6 cm</td></tr>
+<tr><td>Term neonate</td><td>Miller 0–1</td><td>3.0–3.5</td><td>wt + 6 cm (~9–10)</td></tr>
+<tr><td>Infant</td><td>Miller 1</td><td>3.5–4.0</td><td>~10–11</td></tr>
+<tr><td>2–6 yr</td><td>Miller 2 / Mac 2</td><td>Age/4 + 4 (cuffed: Age/4 + 3.5)</td><td>Age/2 + 12 (nasal: Age/2 + 15)</td></tr>
+<tr><td>&gt;8 yr / adult</td><td>Mac 3 (Miller 3–4 option)</td><td>Adult sizes</td><td>21/23 cm</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Neonates/infants: large floppy epiglottis, high anterior larynx (C3–4), large tongue, large occiput</li><li>Adults: long floppy epiglottis, anterior larynx, receding mandible, prominent incisors, small mouth</li><li>Difficult DL: paraglossal straight-blade technique</li></ul></div>
+<div><h4>Contraindications (relative)</h4><ul><li>Epiglottitis/supraglottitis (avoid direct epiglottic manipulation)</li><li>Unstable C-spine (as all DL)</li><li>Operator unfamiliar</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Infant positioning: <b>neutral head + shoulder roll</b> (large occiput); avoid hyperextension (compresses soft trachea).</li>
+<li>Technique: advance into oesophagus, then withdraw until the glottis falls into view (or place under epiglottis directly).</li>
+<li>Have <b>atropine</b> available for infants; pre-oxygenate (infants desaturate fast — high VO₂, low FRC).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Epiglottis slips off → re-advance beneath, lift along handle axis.</li><li>Tongue falls into view → paraglossal approach; ensure tongue swept left.</li>
+<li>No room to pass tube (narrow flange) → assistant retracts right corner of mouth; stylet; pass tube from right side.</li>
+<li>Bradycardia during laryngoscopy (infant) → stop, oxygenate, atropine.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>As for DL; plus <b>more epiglottic stimulation</b> (internal branch SLN → vagal reflex) → bradycardia, laryngospasm; epiglottic bruising/oedema.</li><li>Dental/gum trauma from rigid straight blade; oesophageal intubation.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Narrow field → tube obscures view; learning curve; limited adult RCT data.</li>
+<li>Henderson (Anaesthesia 1997): paraglossal straight-blade technique improves view in difficult laryngoscopy.</li>
+<li>Neonatal resuscitation guidance recommends straight blades (00/0/1). <b>VISI (Garcia-Marcinkiewicz, Lancet 2023)</b>: in infants VL improved first-attempt success (~92% vs ~81%) vs DL.</li></ul></div>
+<div class="box trap"><h4>Examiner trap</h4>"Which nerve is stimulated when Miller blade lifts the epiglottis?" → <b>internal branch of superior laryngeal nerve</b> (vagus) — sensory to the laryngeal surface of epiglottis; Mac in vallecula stimulates mainly glossopharyngeal territory.</div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== McCOY ===================== -->
+<section class="inst ca" id="mccoy">
+<div class="ih"><span class="tag">A3</span><div><h2>McCoy (levering-tip) laryngoscope</h2><p class="one">Macintosh blade with a hinged tip worked by a lever on the handle · extra epiglottic lift without extra neck extension (McCoy &amp; Mirakhur, 1993).</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Inserted exactly like a Mac with tip in the vallecula. Pressing the lever toward the handle flexes the distal hinged tip upward (up to ~70°) via a spring-loaded rod/drum.</li>
+<li>Elevated tip increases tension on the hyoepiglottic ligament → <b>lifts the epiglottis further</b> without levering on teeth or extending the neck → often improves view by <b>~1 CL grade (3 → 2)</b>.</li>
+<li>Lower lifting force → possibly less pressor response.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Standard handle + <b>lever arm</b> (spring-loaded) on the back of handle.</li><li>Mac-pattern blade (sizes 3, 4; paediatric versions) with <b>hinged distal tip (~25 mm)</b>, drum, connecting shaft, return spring.</li><li>Light: bulb or fibre-optic.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>CL 3 view with Mac (unanticipated difficult DL)</li><li>Restricted neck movement: C-spine injury with MILS, collar, RA, ankylosing spondylitis</li><li>Situations where minimising neck extension/force is desirable</li></ul></div>
+<div><h4>Contraindications (relative)</h4><ul><li>CL 3b/4 due to pathology (tumour, oedema) — lever won't help</li><li>Mouth opening too small for Mac blade</li><li>Epiglottic/vallecular lesions</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Pre-use check:</b> lever moves tip smoothly through full range and springs back; light works.</li><li>Sequence: insert as Mac → tip into vallecula → lift → <b>then</b> squeeze lever gradually while observing view.</li><li>Usually combined with a bougie when view remains 2b/3a.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li><b>View worsens on activating lever</b> → tip was not in vallecula (pushing epiglottis down or lifting tongue) → release, reposition, retry.</li>
+<li>Lever stiff/jammed → spring or hinge failure (debris) → replace.</li><li>Still CL 3 → bougie / VL; don't persist (DAS max 3 attempts).</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>As DL; mucosal pinching in hinge, epiglottic trauma; dental injury (less leverage needed).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Helps only if epiglottis is the problem; can worsen view in some; bulkier; largely superseded by VL.</li>
+<li>McCoy &amp; Mirakhur (Anaesthesia 1993) – original description; manikin and in-line stabilisation studies (e.g. Gabbott 1996) show fewer grade 3 views vs Mac under MILS; McCoy et al. reported a lower pressor response.</li></ul></div>
+<div class="box pearl"><h4>One-liner</h4>"A Macintosh with a lever-operated hinged tip; useful when the epiglottis won't lift — classically during MILS — improves CL by about one grade."</div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== VIDEO LARYNGOSCOPE ===================== -->
+<section class="inst ca" id="vl">
+<div class="ih"><span class="tag">A4</span><div><h2>Video laryngoscope (VL)</h2><p class="one">Camera + LED near the blade tip → indirect view on a screen · "see around the corner" without aligning airway axes.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Indirect laryngoscopy</b>: CMOS camera at the distal blade transmits a magnified, wide-angle image to a screen → glottis visible without line of sight.</li>
+<li><b>Three geometries</b>: (a) <b>Macintosh-geometry</b> (C-MAC Mac, McGrath MAC) – works as DL <i>and</i> VL, standard tube ± bougie; (b) <b>hyperangulated</b> (~60°; GlideScope, C-MAC D-blade, McGrath X-blade) – excellent view, tube must follow the curve → rigid stylet; (c) <b>channelled</b> (Airtraq, King Vision, Pentax AWS) – tube pre-loaded in guide channel.</li>
+<li>Paradox: <b>"easy to see, harder to tube"</b> with hyperangulated blades.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Handle with integrated screen or separate monitor; power/battery; recording.</li><li>Blade (reusable or disposable sleeve) with <b>camera, LED light, anti-fog</b> (heating or coating).</li><li>Accessories: <b>rigid stylet</b> (e.g., GlideRite) for hyperangulated; bougie; suction.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>First-line ICU intubation</b> (DAS ICU 2018: VL immediately available, consider first-line)</li><li>Predicted difficult airway: MILS, obesity, limited mouth opening/neck, anterior larynx</li><li>Rescue after failed DL (Plan A)</li><li>Teaching/supervision (shared view); awake VL intubation; NG/TEE insertion; checking tube/cuff position</li></ul></div>
+<div><h4>Contraindications (relative)</h4><ul><li>Heavy blood/vomit/secretions (camera soiling) → suction (SALAD) or DL</li><li>Mouth opening too small for blade (channelled devices are bulkiest)</li><li>Upper airway tumour/abscess (trauma; consider awake FOI)</li><li>Untrained operator (higher complications — MACMAN)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Pre-use:</b> power on, image clear, pre-warm/anti-fog 30–60 s, battery charged, blade size (3 for most adults; 4 large).</li>
+<li><b>Stylet</b> for hyperangulated: bend to match blade (~60–90° "hockey stick").</li>
+<li><b>4-step technique:</b> (1) look in mouth while inserting blade (avoid palatal injury) → (2) look at screen for glottis → (3) look in mouth while inserting tube → (4) look at screen to advance tube.</li>
+<li><b>Ideal screen view:</b> glottis in upper third, <i>not too close</i> — a slightly poorer view (≈CL 2a / POGO ~50%) gives more room to manoeuvre the tube.</li>
+<li>Confirm with waveform capnography (always).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting — "see but can't tube"</h3>
+<div class="flowtitle">Good view, tube won't enter</div>
+<div class="flow">
+<div class="fs q">Glottis seen, tube impinges</div><div class="ar"></div>
+<div class="fs">1. Withdraw blade slightly — less close, larynx drops posteriorly</div><div class="ar"></div>
+<div class="fs">2. Tube hits anterior tracheal wall → <b>pull stylet back 2–5 cm</b> while advancing tube</div><div class="ar"></div>
+<div class="fs">3. Tube catches on arytenoid / anterior wall → rotate tube ~90° (clockwise usually helps with a VL stylet) · try reverse-loaded stylet</div><div class="ar"></div>
+<div class="fs">4. Use bougie (pre-curved) through glottis, railroad tube</div><div class="ar"></div>
+<div class="fs">5. Release cricoid pressure · change to Mac-geometry blade · smaller tube</div><div class="ar"></div>
+<div class="fs st">Still failing after 3 attempts → DAS Plan B (SGA)</div>
+</div>
+<div class="tw"><table><tr><th>Alarm/problem</th><th>Fix</th></tr>
+<tr><td>Fogging</td><td>Pre-warm, anti-fog, oxygen flow away from lens</td></tr>
+<tr><td>Soiling (blood/vomit)</td><td>SALAD (suction-assisted laryngoscopy &amp; airway decontamination): rigid suction leads the blade; park second suction in left oesophagus; DL backup</td></tr>
+<tr><td>Blank screen/low battery</td><td>Reconnect, spare battery, switch to DL (Mac-VL works as DL)</td></tr>
+<tr><td>Tube passes into oesophagus</td><td>Insufficient tube curvature — reshape stylet</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Palatal/tonsillar pillar perforation, pharyngeal injury</b> — stylet advanced blind while looking at screen</li><li>Prolonged attempts → hypoxaemia (inexperienced users) · oesophageal intubation still possible · dental injury · cross-infection with reusables · deskilling in DL</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Cost, battery, fogging/soiling, "see but can't tube", needs stylet (hyperangulated), may prolong time to intubation.</li>
+<li><b>MACMAN (Lascarrou, JAMA 2017; ICU, n=371, McGrath MAC)</b>: first-pass 67.7% vs 70.3% (NS); severe life-threatening complications higher with VL (9.5% vs 2.8%) — mostly non-expert operators.</li>
+<li><b>DEVICE (Prekker, NEJM 2023; n=1417)</b>: VL ↑ first-attempt success 85.1% vs 70.8%, no ↑ safety events → VL now favoured first-line.</li>
+<li><b>Cochrane (Hansel 2022)</b>: ↓ failed intubation, ↑ glottic view and first-pass success; benefit larger with hyperangulated blades in anticipated difficulty.</li>
+<li>DAS 2015, DAS ICU 2018, ASA 2022: VL must be immediately available; operators must be trained.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== BOUGIE ===================== -->
+<section class="inst ca" id="bougie">
+<div class="ih"><span class="tag">A5</span><div><h2>Bougie (gum-elastic bougie / tracheal tube introducer)</h2><p class="one">60 cm semi-rigid introducer with angled coudé tip · placed through glottis when only posterior structures are seen · ETT railroaded over it.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Narrow, long, malleable introducer with a <b>coudé (angled) tip</b> that can be steered anteriorly under the epiglottis into the glottis when the cords cannot be seen (CL 2b/3a) — needs far less view than an ETT.</li>
+<li><b>Tactile confirmation</b> of tracheal placement: <b>"clicks"</b> as the tip runs over anterior tracheal rings, <b>"rotation"</b> as it enters a main bronchus, <b>"hold-up"</b> at small bronchi (~24–40 cm). No hold-up beyond ~45–50 cm → oesophagus.</li>
+<li>ETT then <b>railroaded</b> (Seldinger-like) over it.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Shaft ~60 cm (adult <b>15 Fr ≈ 5 mm OD</b>; paediatric 10 Fr), distal 2.5–3.5 cm angled ~35–40° (coudé), depth markings.</li>
+<li>Materials: <b>Eschmann</b> (braided polyester core + resin, reusable ~5 times, best "feel"), single-use PVC/polyethylene (stiffer), <b>hollow</b> (Frova — with Rapi-Fit 15 mm/Luer adaptor for O₂ insufflation, stiffening cannula).</li>
+<li>Adult bougie accepts ETT ≥ 6.0 mm ID; paediatric ≥ 4.0 mm.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>CL 2b/3a view; anterior larynx</li><li>Restricted mouth opening / neck movement (MILS)</li><li>With Mac-geometry VL when tube cannot be directed</li><li><b>FONA: scalpel–bougie–tube</b></li><li>Short-term tube exchange (AEC preferred)</li><li>"Bougie-first" for patients with difficult-airway features (ED data)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>None absolute in CICO</li><li>Relative: CL 3b/4 (blind placement), laryngotracheal trauma/tumour, supraglottitis, FB</li><li>ETT &lt; 6.0 mm with adult bougie</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="flowtitle">Confirming bougie placement</div>
+<div class="flow">
+<div class="fs">Bougie passed under epiglottis, coudé tip anterior</div><div class="ar"></div>
+<div class="fs q">Clicks felt? (rings — tracheal in most cases)</div><div class="ar"></div>
+<div class="fs q">Rotation as it enters a bronchus? · Hold-up at ~24–40 cm?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs go">Tracheal → withdraw to ~20–25 cm at lips → railroad ETT with laryngoscope still in place</div></div>
+<div><div class="lab">NO hold-up by 45–50 cm</div><div class="fs st">Oesophageal → withdraw, re-oxygenate, retry</div></div>
+</div>
+</div>
+<p class="small">Never force past hold-up. Clicks may be absent if bougie runs in the midline posterior wall — hold-up is the more reliable sign (Kidd 1988: clicks ~90%, hold-up ~100%).</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li><b>ETT hangs on right arytenoid / aryepiglottic fold</b> (commonest) → withdraw 1–2 cm, <b>rotate ETT 90° anticlockwise</b> (bevel faces posteriorly), re-advance; smaller or Parker flex-tip tube.</li>
+<li>Keep the <b>laryngoscope in place</b> during railroading (keeps tongue/epiglottis out of the way); assistant holds bougie end steady.</li>
+<li>Bougie curls in pharynx/won't go anterior → reshape tip, rotate coudé anteriorly, use VL.</li>
+<li>No clicks / no hold-up → assume oesophageal; confirm final ETT with capnography.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Mucosal trauma, bleeding, sore throat · <b>tracheal/bronchial perforation → pneumothorax</b> (forcing past hold-up; stiffer single-use/hollow bougies) · oesophageal perforation · cross-contamination (reusables)</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Blind technique; tactile signs imperfect; needs second person; single-use versions stiffer.</li>
+<li><b>Driver et al., JAMA 2018 (ED, n=757)</b>: in patients with ≥1 difficult-airway feature, first-pass success <b>96% vs 82%</b> (bougie vs stylet).</li>
+<li><b>BOUGIE trial (Driver, JAMA 2021; n=1106 critically ill ED/ICU)</b>: no difference in first-attempt success (80.4% vs 83.0%) → routine bougie not superior for all.</li>
+<li>DAS 2015: bougie is the core Plan A adjunct and part of scalpel–bougie–tube FONA.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== DAS ICU ALGORITHM ===================== -->
+<section class="inst ca" id="das">
+<div class="ih"><span class="tag">★</span><div><h2>Where each device fits — DAS ICU 2018 (Higgs et al., BJA)</h2><p class="one">Keep this flowchart in mind: examiners often ask "when would you use this?" — answer with the Plan.</p></div></div>
+<div class="body">
+<div class="flow">
+<div class="fs hd">Prepare: pre-oxygenate (NIV/HFNC/BMV+PEEP) · checklist · VL + bougie ready · waveform capnography</div><div class="ar"></div>
+<div class="fs"><b>PLAN A — Tracheal intubation</b><br>Max 3 attempts (+1 by experienced operator) · VL/DL · bougie/stylet · BURP · maintain oxygenation (BMV, apnoeic O₂)</div>
+<div class="fork">
+<div><div class="lab">SUCCESS</div><div class="fs go">Confirm with capnography</div></div>
+<div><div class="lab">FAILED</div><div class="fs st">Declare "failed intubation"</div></div>
+</div><div class="ar"></div>
+<div class="fs"><b>PLAN B — Supraglottic airway</b> (2nd generation preferred: i-gel, ProSeal, Supreme) · max 3 attempts · oxygenate</div>
+<div class="fork">
+<div><div class="lab">OXYGENATION OK</div><div class="fs go">STOP &amp; THINK: FOB-guided intubation via SGA (<b>Aintree</b>) · or proceed with SGA · or FONA (waking rarely an option in ICU)</div></div>
+<div><div class="lab">FAILED</div><div class="fs">Plan C</div></div>
+</div><div class="ar"></div>
+<div class="fs"><b>PLAN C — Face-mask ventilation</b>: 2-person, OPA/NPA, full neuromuscular blockade</div>
+<div class="fork">
+<div><div class="lab">SUCCESS</div><div class="fs go">Wake/stabilise, call expert, consider FONA</div></div>
+<div><div class="lab">FAILED</div><div class="fs st">DECLARE CICO</div></div>
+</div><div class="ar"></div>
+<div class="fs st"><b>PLAN D — Front-of-neck access</b>: scalpel (no.10) – bougie – 6.0 cuffed tube</div>
+</div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cs">B · SUPRAGLOTTIC AIRWAYS &amp; TUBES</div>
+
+<div class="tw"><table>
+<tr><th>Device</th><th>Gen</th><th>Cuff</th><th>Gastric drain</th><th>Bite block</th><th>Seal pressure</th><th>Intubation conduit</th></tr>
+<tr><td>Classic LMA</td><td class="c">1st</td><td>Inflatable</td><td class="c">✗</td><td class="c">✗</td><td>~18–20 cmH₂O</td><td>Via Aintree/FOB (narrow, bars)</td></tr>
+<tr><td>ProSeal LMA</td><td class="c">2nd</td><td>Inflatable + dorsal cuff</td><td class="c">✓</td><td class="c">✓</td><td>~25–30+</td><td>Via Aintree</td></tr>
+<tr><td>LMA Supreme</td><td class="c">2nd</td><td>Inflatable, rigid curved tube</td><td class="c">✓</td><td class="c">✓</td><td>~25–28</td><td>Via Aintree (limited)</td></tr>
+<tr><td><b>i-gel</b></td><td class="c">2nd</td><td><b>Non-inflatable gel</b></td><td class="c">✓ (size ≥1.5)</td><td class="c">✓</td><td>~24–30</td><td>Direct (FOB-guided) or Aintree</td></tr>
+<tr><td>Intubating LMA (Fastrach)</td><td class="c">—</td><td>Inflatable, metal handle</td><td class="c">✗</td><td class="c">✗</td><td>~20–25</td><td>Designed for blind/FOB 8.0 ETT</td></tr>
+</table></div>
+
+<!-- ===================== LMA ===================== -->
+<section class="inst cs" id="lma">
+<div class="ih"><span class="tag">B1</span><div><h2>Laryngeal mask airway (classic, ProSeal, Supreme)</h2><p class="one">Inflatable mask sits in the hypopharynx and seals around the laryngeal inlet (Brain, 1983) · 2nd-gen adds a drain tube → "functional separation" of GI and respiratory tracts.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Placed blindly; inflated cuff forms a <b>low-pressure seal around the laryngeal inlet</b>: <b>tip in upper oesophageal sphincter</b> (cricopharyngeus), sides in pyriform fossae, upper rim at base of tongue. Ventilation through the glottis without entering the larynx.</li>
+<li><b>2nd generation</b>: drain tube opening at the UOS vents regurgitant/permits gastric tube; higher seal pressure; integral bite block → safer for PPV.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2"><div><h4>Classic LMA</h4>Airway tube (15 mm connector; <b>black line</b> faces upper lip), mask/bowl with <b>aperture bars</b> (stop epiglottis blocking lumen), inflatable cuff, inflation line, pilot balloon with valve.</div>
+<div><h4>ProSeal / Supreme</h4>ProSeal: dorsal cuff (↑ seal), drain tube, integral bite block, reinforced tube, introducer. Supreme: rigid anatomically curved tube, drain tube, fixation tab, single-use, no introducer needed.</div></div>
+<div class="tw"><table><tr><th>Size</th><th>1</th><th>1.5</th><th>2</th><th>2.5</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>Weight (kg)</td><td>&lt;5</td><td>5–10</td><td>10–20</td><td>20–30</td><td>30–50</td><td>50–70</td><td>70–100</td><td>&gt;100</td></tr>
+<tr><td>Max cuff vol (mL, cLMA)</td><td>4</td><td>7</td><td>10</td><td>14</td><td>20</td><td>30</td><td>40</td><td>50</td></tr></table></div>
+<p class="small">Max volume ≈ (size − 1) × 10 mL for sizes 3–6. In practice inflate to <b>≤60 cmH₂O</b> with a manometer (often half the max volume suffices).</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Elective GA (fasted, short cases)</li><li><b>DAS Plan B rescue</b> after failed intubation (2nd-gen preferred)</li><li>Cardiac arrest airway (OHCA)</li><li>Neonatal resuscitation (≥34 wk / &gt;2 kg)</li><li>Conduit for FOB-guided intubation (Aintree)</li><li>Airway during percutaneous tracheostomy/bronchoscopy (selected)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Absolute</b>: mouth opening &lt;~2 cm; glottic/subglottic obstruction (SGA does not bypass it); unable to maintain seal</li><li><b>Relative</b>: high aspiration risk (full stomach, pregnancy, obstruction, hiatus hernia) — except as rescue; low compliance/high airway pressures; morbid obesity; prone/long procedures; pharyngeal abscess/haematoma/tumour</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Cuff pressure <b>≤60 cmH₂O</b> (target 40–60); seal (oropharyngeal leak) pressure: cLMA ~20, 2nd-gen ~25–30.</li>
+<li>Keep <b>PIP below seal pressure</b> (≈ &lt;20 cmH₂O for cLMA) to avoid gastric insufflation; Vt 6–8 mL/kg.</li>
+<li><b>Correct position checks</b>: square ETCO₂ trace, chest rise, no audible leak, bite block between teeth; 2nd-gen — <b>suprasternal notch test</b> (gentle tap → gel meniscus moves at drain), <b>bubble test</b> (bubbling from drain = leak through UOS = malposition), gastric tube passes.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Likely cause</th><th>Action</th></tr>
+<tr><td>Leak</td><td>Too shallow, wrong size, <b>over</b>-inflated cuff, head position, light plane</td><td>Push in, up-size, deflate to ≤60, neutral/sniff, deepen</td></tr>
+<tr><td>Obstruction / high PIP</td><td>Epiglottic down-folding, laryngospasm, tip folded back, rotation, kink, biting</td><td><b>Up–down manoeuvre</b> (withdraw ~5 cm, reinsert), deepen + CPAP, reinsert, bite block</td></tr>
+<tr><td>Gastric insufflation</td><td>PIP &gt; seal pressure, malposition</td><td>Lower pressures, reposition, decompress via drain</td></tr>
+<tr><td>Bubbling at drain</td><td>Tip not in UOS</td><td>Reposition / resize</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Aspiration</b> (key risk) · laryngospasm, bronchospasm · gastric distension · sore throat, dysphagia</li>
+<li><b>Nerve injury</b> from cuff over-pressure: lingual, hypoglossal, recurrent laryngeal · tongue cyanosis/macroglossia · pharyngeal trauma · negative-pressure pulmonary oedema (biting + obstruction) · dislodgement</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Not a definitive airway; limited seal → unsuitable for poor compliance (ARDS) and high PEEP; no laryngospasm protection.</li>
+<li><b>NAP4 (2011)</b>: aspiration was the commonest cause of anaesthetic airway death; recommended 2nd-gen SGAs and rescue use.</li>
+<li><b>DAS 2015 Plan B</b>: 2nd-gen SGA, max 3 insertions.</li>
+<li><b>PART (Wang, JAMA 2018)</b>: laryngeal tube vs ETI in OHCA → 72-h survival 18.3% vs 15.4% (SGA-first supported for paramedics).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== I-GEL ===================== -->
+<section class="inst cs" id="igel">
+<div class="ih"><span class="tag">B2</span><div><h2>i-gel</h2><p class="one">2nd-gen SGA with a non-inflatable thermoplastic (SEBS) cuff that mirrors perilaryngeal anatomy · gastric channel · bite block · epiglottic blocker.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Soft gel-like <b>styrene-ethylene-butadiene-styrene (SEBS)</b> cuff, anatomically pre-shaped; warms to body temperature and conforms → seal without inflation (no cuff over-pressure, fewer nerve/mucosal injuries).</li>
+<li>Gastric channel opens at UOS → venting/OG tube; wide airway lumen allows intubation through it.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>15 mm connector · <b>integral bite block</b> with horizontal line (should lie at incisors) · <b>buccal cavity stabiliser</b> (wide flat shaft, prevents rotation) · <b>gastric channel</b> · <b>epiglottic blocker</b> (ridge preventing down-folding) · non-inflatable cuff · colour-coded. i-gel O₂ Resus variant has a supplementary O₂ port.</li></ul>
+<div class="tw"><table><tr><th>Size</th><th>Weight (kg)</th><th>Colour</th><th>Max OG tube</th><th>Max ETT ID</th></tr>
+<tr><td>1</td><td>2–5</td><td>Pink</td><td>— (no channel)</td><td>3.0</td></tr>
+<tr><td>1.5</td><td>5–12</td><td>Light blue</td><td>10 Fr</td><td>4.0</td></tr>
+<tr><td>2</td><td>10–25</td><td>Grey</td><td>12 Fr</td><td>5.0</td></tr>
+<tr><td>2.5</td><td>25–35</td><td>White</td><td>12 Fr</td><td>5.0</td></tr>
+<tr><td>3</td><td>30–60</td><td>Yellow</td><td>12 Fr</td><td>6.0</td></tr>
+<tr><td>4</td><td>50–90</td><td>Green</td><td>12 Fr</td><td>7.0</td></tr>
+<tr><td>5</td><td>90+</td><td>Orange</td><td>14 Fr</td><td>8.0</td></tr></table></div>
+<p class="small">Memory hook (3-4-5): <b>Yellow–Green–Orange</b> → ETT <b>6–7–8</b>.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Elective GA; <b>DAS Plan B rescue</b></li><li>Cardiac arrest (AIRWAYS-2)</li><li>Conduit for FOB-guided intubation (direct or Aintree)</li><li>Neonatal resuscitation (size 1)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Mouth opening &lt;~2–2.5 cm (bulky bite block)</li><li>Glottic/subglottic obstruction; pharyngeal pathology</li><li>Relative: high aspiration risk (except rescue), high airway pressures (&gt; seal ~25 cmH₂O)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Lubricate back, sides and front of cuff (thin layer); sniffing position; glide along hard palate until <b>definitive resistance</b>.</li>
+<li>Horizontal line on bite block at incisors; seal ~24–30 cmH₂O; keep PIP &lt;20–25; pass OG tube; tape <b>maxilla to maxilla</b>.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li><b>Leak</b> → up-size (between sizes choose larger), ensure full depth, allow a few minutes to warm/conform, jaw thrust.</li>
+<li><b>Obstruction</b> → reposition, deepen, check for laryngospasm (less down-folding thanks to blocker).</li>
+<li><b>Tends to extrude</b> ("pop out") → secure firmly, especially during transport.</li>
+<li>Gas/bubbles from gastric channel → malposition.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Aspiration, laryngospasm, airway trauma (less than inflatable cuffs), lip/tongue injury from bite block, dislodgement; fewer sore throat/nerve injuries.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Seal not adjustable; weight-based sizing imperfect; can displace.</li>
+<li><b>AIRWAYS-2 (Benger, JAMA 2018; n=9296 OHCA)</b>: i-gel vs tracheal intubation by paramedics — no difference in good functional outcome (mRS 0–3: 6.4% vs 6.8%); initial ventilation success higher with i-gel; regurgitation/aspiration similar.</li>
+<li>Comparisons with ProSeal/Supreme: similar seal, faster insertion.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== ETT ===================== -->
+<section class="inst cs" id="ett">
+<div class="ih"><span class="tag">B3</span><div><h2>Endotracheal tube (cuffed; special types)</h2><p class="one">Definitive airway · high-volume low-pressure cuff seals the trachea, allows PPV and reduces (not abolishes) aspiration.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Conduit bypassing the upper airway; <b>HVLP cuff</b> — large residual volume, thin wall → intracuff pressure ≈ pressure on tracheal mucosa (so measuring cuff pressure estimates mucosal pressure).</li>
+<li>Resistance: <b>Hagen–Poiseuille</b> R ∝ L/r⁴ (laminar) — halving radius ↑R 16×; turbulent flow ∝ 1/r⁵ → choose the largest practical tube (≥7.5–8 in ICU for bronchoscopy, lower WOB).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components &amp; markings</h3>
+<div class="g2"><div><h4>Parts</h4>PVC body (implant-tested; "Z-79/IT" historic) · <b>radio-opaque line</b> · <b>bevel</b> (~45°, opening faces <b>left</b> → better view from the right) · <b>Murphy eye</b> (alternate path if bevel blocked) · HVLP cuff (cylindrical or tapered; PVC or polyurethane) · inflation line → <b>pilot balloon</b> → <b>self-sealing valve</b> · 15 mm connector · depth marks (cm from tip) · vocal cord guide mark · ID/OD printed.</div>
+<div><h4>Special tubes</h4><b>SSD</b> (subglottic secretion drainage port above cuff) · reinforced/armoured · RAE (south oral/north nasal) · microlaryngeal (MLT 5–6 ID, adult-size cuff) · laser · double-lumen · Parker flex-tip (easier railroading) · silver/antimicrobial coated.</div></div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>A</b>irway: failure to maintain/protect (GCS ≤8, absent reflexes), obstruction, burns/inhalation injury, angioedema</li><li><b>B</b>reathing: refractory hypoxaemia, hypercapnic failure failing NIV, fatigue</li><li><b>C</b>ourse: anticipated deterioration, transport, procedures, agitation needing deep sedation</li><li>Pulmonary toilet; lung isolation (DLT); temporary hyperventilation for herniation</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>None absolute when indicated (DNI wishes respected)</li><li><b>Nasal route</b>: base-of-skull fracture, coagulopathy, nasal obstruction/sinusitis</li><li>Laryngeal disruption → direct FONA/tracheostomy</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>Size</td><td>Female 7.0–7.5 · Male 8.0–8.5 (ICU ≥7.5) · Paeds: uncuffed Age/4 + 4, cuffed Age/4 + 3.5</td></tr>
+<tr><td>Depth at incisors</td><td>Female ~21 cm · Male ~23 cm · nasal +3–4 cm · child Age/2 + 12</td></tr>
+<tr><td>Tip position</td><td>Mid-trachea, <b>4 ± 1 cm above carina</b>; CXR at T2–T4 / between clavicular heads</td></tr>
+<tr><td>Head movement</td><td><b>"Hose follows the nose"</b>: flexion → tube moves toward carina (~2 cm); extension → toward cords</td></tr>
+<tr><td>Cuff pressure</td><td><b>20–30 cmH₂O</b> (aim 25), check every shift and after moves</td></tr>
+<tr><td>Confirmation</td><td><b>Sustained waveform ETCO₂ (≥6 breaths)</b> = gold standard · bilateral air entry, no epigastric sounds · SpO₂ · CXR (depth) · USG (no "double-tract" sign)</td></tr>
+<tr><td>Cuff-leak test</td><td>Volume-control, deflate cuff: leak = inspired Vt − mean of lowest 3 of 6 expired Vt; <b>&lt;110 mL</b> (or &lt;12–24% of Vt) → risk of post-extubation stridor</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting — acute desaturation in an intubated patient</h3>
+<div class="flow">
+<div class="fs hd">"DOPES": Displacement · Obstruction · Pneumothorax · Equipment · Stacking (auto-PEEP)</div><div class="ar"></div>
+<div class="fs">Disconnect from ventilator → hand-ventilate with 100% O₂ (BVM or Mapleson C) · check ETCO₂ waveform</div><div class="ar"></div>
+<div class="fs q">Is there an ETCO₂ trace?</div>
+<div class="fork">
+<div><div class="lab">NO</div><div class="fs st">Displaced/blocked: check depth, pass suction catheter; if fails → remove tube, BMV/SGA, re-intubate</div></div>
+<div><div class="lab">YES</div><div class="fs q">Suction catheter passes freely?</div><div class="ar"></div><div class="fs">No → kink/biting/secretions/cuff herniation → bite block, suction, exchange tube<br>Yes → listen/USG: pneumothorax? endobronchial? bronchospasm?</div></div>
+</div><div class="ar"></div>
+<div class="fs">Bagging easy → problem is the <b>ventilator/circuit/O₂ supply</b> · Hypotension on disconnect improving → <b>breath stacking</b></div>
+</div>
+<div class="tw"><table><tr><th>Alarm</th><th>Interpretation</th></tr>
+<tr><td>High Ppeak, normal Pplat</td><td>↑ resistance: kink, biting, secretions, bronchospasm, small tube</td></tr>
+<tr><td>High Ppeak + high Pplat</td><td>↓ compliance: endobronchial tube, pneumothorax, atelectasis, abdominal hypertension</td></tr>
+<tr><td>Low pressure / low exhaled Vt</td><td>Cuff leak, disconnection, tube displaced to pharynx</td></tr>
+<tr><td>Persistent cuff leak</td><td>Pilot balloon/valve damage, cuff at cords (advance tube), cuff rupture (exchange over AEC), tracheomalacia</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<div class="tw"><table><tr><th>At insertion</th><th>While in situ</th><th>After extubation</th></tr>
+<tr><td>Oesophageal / endobronchial intubation · dental/airway trauma · aspiration · hypoxaemia · peri-intubation hypotension/arrest · arrhythmia</td>
+<td>Obstruction (secretions, kink, biting, cuff herniation) · displacement/self-extubation · <b>VAP</b> · sinusitis (nasal) · lip/commissure pressure ulcers · tracheal mucosal ischaemia</td>
+<td>Sore throat, hoarseness · <b>laryngeal oedema/stridor</b> · vocal cord palsy/granuloma · arytenoid dislocation · dysphagia/aspiration · subglottic/tracheal stenosis · tracheomalacia</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>↑ resistance/WOB; impairs cough, humidification, speech, swallowing; needs sedation; VAP risk.</li>
+<li><b>SSD tubes</b>: ↓ VAP (Muscedere meta-analysis, CCM 2011; RR ≈0.55), no consistent mortality effect.</li>
+<li><b>NASCENT (Kollef, JAMA 2008)</b>: silver-coated ETT ↓ VAP 4.8% vs 7.5%, no mortality difference.</li>
+<li><b>François (Lancet 2007)</b>: methylprednisolone 20 mg 12 h pre-extubation then 4-hourly (×4) ↓ post-extubation laryngeal oedema and reintubation in at-risk patients.</li>
+<li><b>NAP4</b>: failure to use capnography contributed to ~70% of ICU airway deaths → capnography for every intubated patient.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== TRACHEOSTOMY ===================== -->
+<section class="inst cs" id="trach">
+<div class="ih"><span class="tag">B4</span><div><h2>Tracheostomy tubes (cuffed · fenestrated · adjustable flange)</h2><p class="one">Tube through an anterior neck stoma (2nd–3rd/3rd–4th rings) · shorter path → ↓ dead space, ↓ resistance, better comfort, speech possible.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Bypasses the upper airway: <b>↓ anatomical dead space, ↓ resistance and WOB</b> (shorter tube), less sedation, oral care, mobilisation, easier suction, speech (with valve/cuff down).</li>
+<li><b>Cuffed</b>: HVLP cuff seals trachea for PPV and aspiration protection. <b>Fenestrated</b>: hole(s) on the posterior–superior curve; with cuff deflated, inner cannula removed/fenestrated and tube occluded, air flows through fenestration and around the tube into the larynx → phonation, cough, weaning. <b>Adjustable flange</b>: flange slides and locks on the shaft → variable intratracheal length for deep/abnormal necks.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2"><div><h4>Parts</h4><b>Outer cannula</b> · <b>flange/neck plate</b> (size, ID/OD, length printed) · <b>inner cannula</b> (removable; plain or fenestrated; reduces ID ~1 mm) · cuff + pilot balloon · <b>obturator/introducer</b> (rounded tip, kept at bedside for reinsertion) · 15 mm connector · tapes/holder.</div>
+<div><h4>Bedside kit</h4>Spare tube same size <b>+ one size smaller</b>, obturator, tracheal dilator, suction, waveform capnography, bedhead sign (NTSP: green = patent upper airway, red = laryngectomy).</div></div>
+<div class="tw"><table><tr><th>Type</th><th>Key feature</th><th>Use</th></tr>
+<tr><td>Cuffed</td><td>HVLP cuff, 20–30 cmH₂O</td><td>PPV, aspiration risk, first tube after insertion</td></tr>
+<tr><td>Uncuffed</td><td>No cuff</td><td>Long-term, protects own airway, children</td></tr>
+<tr><td><b>Fenestrated</b></td><td>Fenestration + plain/fenestrated inner cannula</td><td>Speech, weaning, decannulation trials</td></tr>
+<tr><td><b>Adjustable flange</b></td><td>Sliding lockable flange</td><td>Obesity, deep/oedematous neck, goitre, burns, abnormal anatomy</td></tr>
+<tr><td>Extra-length proximal / distal</td><td>Longer horizontal / vertical limb</td><td>Thick neck / tracheomalacia, distal stenosis</td></tr>
+<tr><td>TTS silicone (e.g., Bivona)</td><td>"Tight-to-shaft" cuff filled with sterile <b>water</b></td><td>Minimal profile when deflated</td></tr>
+<tr><td>Subglottic-suction trach</td><td>Suction port above cuff</td><td>Secretion management/VAP</td></tr>
+<tr><td>Metal (Jackson silver)</td><td>Uncuffed, inner tube</td><td>Long-term (ENT)</td></tr></table></div>
+<p class="small">Typical size: female 7.0, male 8.0 ID. Outer diameter matters (should comfortably fit trachea).</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Prolonged ventilation / facilitate weaning</li><li>Airway protection, secretion clearance (neuro, NMD)</li><li>Upper airway obstruction (tumour, trauma, angioedema)</li><li>Fenestrated: speech, weaning, decannulation · Adjustable flange: abnormal neck depth</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>PDT</b>: site infection, unidentifiable anatomy, children, uncorrected coagulopathy, FiO₂ &gt;0.6/PEEP &gt;10 (relative), unstable C-spine, uncontrolled ICP</li><li><b>Fenestrated</b>: fresh stoma (&lt;~7 days), PPV with high pressure (air leak → surgical emphysema), aspiration risk, misaligned fenestration (granulation)</li><li><b>Speaking valve with cuff inflated — absolute</b> (patient cannot exhale)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Cuff 20–30 cmH₂O · humidification mandatory (HME/heated) · inner cannula checked/cleaned every 4–8 h · stoma care daily.</li>
+<li>First routine change: typically after ~7–10 days (PDT) once tract formed.</li>
+<li><b>Weaning/decannulation path</b>: cuff deflation trials → speaking valve (cuff down!) → capping 24–48 h (SpO₂ stable, effective cough, minimal suction, swallow assessed) → decannulate → occlusive dressing.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting — NTSP emergency algorithm (patent upper airway)</h3>
+<div class="flow">
+<div class="fs hd">Call for help · Look–listen–feel at mouth AND tracheostomy · waveform capnography</div><div class="ar"></div>
+<div class="fs q">Breathing?</div>
+<div class="fork">
+<div><div class="lab">NO</div><div class="fs st">Call resus team · CPR if no pulse</div></div>
+<div><div class="lab">YES</div><div class="fs">High-flow O₂ to <b>face and stoma</b></div></div>
+</div><div class="ar"></div>
+<div class="fs">Remove speaking valve/cap · <b>remove inner cannula</b></div><div class="ar"></div>
+<div class="fs q">Can a suction catheter pass?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs go">Tube patent → suction, consider partial obstruction, ventilate via trach if apnoeic, ABCDE</div></div>
+<div><div class="lab">NO</div><div class="fs">Deflate cuff → reassess</div><div class="ar"></div><div class="fs q">Improving?</div><div class="ar"></div><div class="fs st">No → REMOVE the tracheostomy tube; O₂ to face + stoma</div></div>
+</div><div class="ar"></div>
+<div class="fs"><b>Primary oxygenation</b>: oral airway manoeuvres + BMV/SGA with stoma covered · OR paediatric mask/LMA over stoma</div><div class="ar"></div>
+<div class="fs"><b>Secondary</b>: oral intubation (uncut tube advanced beyond stoma) · OR intubate stoma (small trach tube / 6.0 cuffed ETT, ± bougie/FOB)</div>
+</div>
+<p class="small"><b>Laryngectomy (red algorithm)</b>: no connection to the mouth — oxygenate and ventilate via the stoma only.</p>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>High Ppeak alarm</td><td>Blocked inner cannula → change it; suction</td></tr>
+<tr><td>Low pressure/leak, voice present when ventilated</td><td>Cuff deflated or tube displaced into pretracheal tissue (obese neck!) → check with FOB</td></tr>
+<tr><td>Subcutaneous emphysema</td><td>False passage, fenestration with PPV, tight dressings → reposition/replace</td></tr>
+<tr><td>Bleeding (late, bright, "sentinel")</td><td>Suspect tracheo-innominate fistula → overinflate cuff, <b>Utley manoeuvre</b> (finger through stoma pressing artery against sternum), oral intubation below bleed, theatre</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<div class="tw"><table><tr><th>Immediate</th><th>Early (&lt;7 days)</th><th>Late</th></tr>
+<tr><td>Bleeding, hypoxia, loss of airway, false passage, posterior wall injury/TOF, pneumothorax, surgical emphysema</td>
+<td><b>Displacement</b> (most dangerous — immature tract), obstruction (secretions/clot), stoma infection, bleeding, aspiration</td>
+<td><b>Tracheo-innominate fistula</b> (peak 1–3 wk), TOF, tracheal stenosis, tracheomalacia, granulation (fenestration), dysphagia, scar/persistent stoma</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Procedure risk; displacement in obese/deep necks; speech lost with cuff up; loss of humidification.</li>
+<li><b>TracMan (Young, JAMA 2013; n=909)</b>: early (≤day 4) vs late (≥day 10) — 30-day mortality 30.8% vs 31.5% (NS); many late-group patients never needed one.</li>
+<li><b>NAP4</b>: tracheostomy displacement was a leading cause of ICU airway death/harm (obesity, no capnography). <b>NCEPOD "On the right trach?" (2014)</b> and <b>NTSP (McGrath, Anaesthesia 2012)</b> → bedhead signs, spare tubes, capnography, emergency algorithms.</li>
+<li>Cochrane: PDT vs surgical — similar outcomes, fewer wound infections with PDT.</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>"Patient on a speaking valve suddenly can't breathe" → was the cuff left inflated? Deflate/remove valve immediately.</li><li>Fenestrated tube + PPV → always insert a <b>non-fenestrated inner cannula</b> (otherwise air leaks through the fenestration → surgical emphysema, poor ventilation; suction catheter can exit through fenestration and injure the posterior wall).</li><li>Do not inflate a TTS (Bivona) cuff with air or a manometer — sterile water, minimal volume.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cd">C · AIRWAY ADJUNCTS &amp; RESCUE</div>
+
+<!-- ===================== CUFF MANOMETER ===================== -->
+<section class="inst cd" id="cuff">
+<div class="ih"><span class="tag">C1</span><div><h2>Cuff pressure manometer</h2><p class="one">Aneroid gauge connected to the pilot balloon · keeps an HVLP cuff between 20 and 30 cmH₂O.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Aneroid (Bourdon/diaphragm) pressure gauge measures <b>intracuff pressure</b>; with HVLP cuffs this approximates <b>lateral pressure on tracheal mucosa</b>.</li>
+<li><b>Therapeutic window</b>: &gt;20 cmH₂O to limit leak and microaspiration along cuff folds; &lt;30 cmH₂O because tracheal mucosal capillary perfusion pressure is ~25–35 mmHg (≈34–48 cmH₂O) — 30 keeps a safety margin.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Dial gauge <b>0–120 cmH₂O</b> with colour zones (green 20–30) · inflation bulb (hand pump) · <b>pressure-release button/valve</b> · connecting tube with male Luer to pilot valve.</li>
+<li>Variants: digital manometers; <b>continuous cuff-pressure controllers</b> (pneumatic/electronic) that auto-correct.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications (when to check)</h4><ul><li>After intubation/tracheostomy insertion</li><li>Every shift (≈ 8-hourly; many units 4–8 h)</li><li>After repositioning, prone, transport, tube manipulation</li><li>Altitude change (air transport), N₂O use</li><li>Audible leak or low exhaled Vt</li><li>LMA cuffs (target ≤60)</li></ul></div>
+<div><h4>Do NOT use / caution</h4><ul><li><b>Foam cuffs</b> (e.g., Fome-Cuf): self-inflating, pilot left open — don't inflate</li><li><b>TTS silicone cuffs</b>: water-filled</li><li>Damaged pilot balloon/valve → reading unreliable</li><li>Unnecessary repeated checks (each loses pressure)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Cuff</th><th>Target</th></tr>
+<tr><td>ETT / tracheostomy (HVLP)</td><td><b>20–30 cmH₂O</b> (aim ~25)</td></tr>
+<tr><td>LMA (inflatable)</td><td><b>≤60 cmH₂O</b> (40–60)</td></tr>
+<tr><td>Conversion</td><td>1 mmHg = 1.36 cmH₂O · 30 cmH₂O ≈ 22 mmHg</td></tr></table></div>
+<ul><li><b>Pre-use check</b>: needle at zero; occlude outlet, pump to 120 cmH₂O → should hold steady (no leak).</li>
+<li>Measure with patient in neutral position, at end-expiration; on connection pressure falls ~2–4 cmH₂O (air into tubing) → top up to target before disconnecting.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="flow">
+<div class="fs">Connect, read pressure</div><div class="ar"></div>
+<div class="fs q">Within 20–30?</div>
+<div class="fork">
+<div><div class="lab">&lt;20 / keeps falling</div><div class="fs">Inflate to 25 → if falls again: pilot/valve leak, cuff tear, <b>cuff at the cords</b> (tube too shallow — check depth/CXR)</div></div>
+<div><div class="lab">&gt;30</div><div class="fs">Deflate to 25 → if leak appears below 30: tube too small, tracheomegaly/malacia → larger/tapered-cuff tube or trach</div></div>
+</div><div class="ar"></div>
+<div class="fs">Rising over time: N₂O diffusion, temperature, altitude · Gauge not zeroing → replace</div>
+</div></div>
+<div class="pt"><h3><span class="n">6</span>Complications (of wrong pressure)</h3>
+<div class="g2"><div><h4>Over-inflation (&gt;30)</h4>Mucosal ischaemia → ulceration, chondritis, <b>tracheal stenosis</b>, tracheomalacia, TOF, tracheo-innominate fistula, recurrent laryngeal nerve palsy, post-extubation sore throat.</div>
+<div><h4>Under-inflation (&lt;20)</h4><b>Microaspiration → VAP</b>, leak with loss of PEEP/Vt, inadequate ventilation, aspiration of gastric contents.</div></div></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Intermittent snapshot — pressure fluctuates with breathing, posture, coughing, temperature; air lost on each connection.</li>
+<li><b>Palpation of the pilot balloon is inaccurate</b> — studies show most palpation-adjusted cuffs are outside the safe range (usually over-inflated).</li>
+<li><b>Seegobin &amp; van Hasselt (BMJ 1984)</b>: endoscopic photography — tracheal mucosal blood flow impaired above ~30 cmH₂O, abolished around 50 cmH₂O.</li>
+<li>Continuous control: <b>Nseir (AJRCCM 2011)</b> ↓ VAP (9.8% vs 26.3%); Valencia (CCM 2007) no VAP reduction → mixed evidence.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== FOB ===================== -->
+<section class="inst cd" id="fob">
+<div class="ih"><span class="tag">C2</span><div><h2>Flexible fibreoptic / video bronchoscope</h2><p class="one">Steerable flexible scope · coherent glass-fibre image bundle (or tip camera) + light guides · diagnostic and therapeutic airway access.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Light travels along glass fibres by <b>total internal reflection</b>.</li>
+<li><b>Image bundle is coherent</b> (fibres in identical spatial order at both ends; ~10,000–40,000 fibres) → transmits image; <b>light-guide bundles are non-coherent</b>.</li>
+<li>Modern <b>video bronchoscopes</b> use a CCD/CMOS chip at the tip; <b>single-use</b> scopes (separate monitor) remove reprocessing risk.</li>
+<li>Tip flexes in one plane (lever); rotation by turning the whole scope with the cord kept straight.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2"><div><h4>Control (handle)</h4>Eyepiece + <b>dioptre (focus) ring</b> (fibreoptic) or video connection · <b>angulation lever</b> (thumb; ~180° up / 130° down) · <b>suction button</b> (index finger) · <b>working-channel port</b> with biopsy cap.</div>
+<div><h4>Insertion cord &amp; tip</h4>Working length ~55–60 cm; carries image bundle/wires, 2 light guides, working channel, angulation wires · <b>bending section</b> · distal tip: objective lens, light guides, channel outlet. Universal cord → light source/processor.</div></div>
+<div class="tw"><table><tr><th>Scope type</th><th>OD (mm)</th><th>Channel (mm)</th><th>Min ETT ID</th></tr>
+<tr><td>Paediatric</td><td>2.2–3.5</td><td>0–1.2</td><td>≥3.5–4.5</td></tr>
+<tr><td>Adult intubating</td><td>4.0–5.0</td><td>~2.0</td><td>≥6.0–7.0</td></tr>
+<tr><td>Adult diagnostic</td><td>~5.0–5.5</td><td>~2.0–2.2</td><td>≥7.5</td></tr>
+<tr><td>Therapeutic</td><td>5.8–6.3</td><td>2.8–3.0</td><td><b>≥8.0–8.5</b></td></tr></table></div>
+<p class="small">Rule: <b>ETT ID ≥ scope OD + 2 mm</b>. A 5.7 mm scope occupies ~50% of an 8.0 tube's cross-section ((5.7/8)²) → ↑ Ppeak, ↓ Vt, intrinsic PEEP.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Diagnostic</h4><ul><li>BAL/mini-BAL/PSB: VAP, immunocompromised infiltrates</li><li>Haemoptysis localisation; inhalation-injury grading</li><li>Airway assessment (stenosis, malacia, TOF), tube/DLT position</li></ul><h4>Therapeutic</h4><ul><li>Lobar collapse/mucus plugs, clot, foreign body</li><li><b>Awake fibreoptic intubation</b>; intubation via SGA (Aintree); tube exchange</li><li>Guidance for percutaneous tracheostomy; bronchial blocker/DLT placement</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Absolute</b>: refractory hypoxaemia that procedure would worsen without benefit, lack of expertise/consent</li><li><b>Relative</b>: high FiO₂/PEEP (e.g., P/F &lt;100), severe bronchospasm, unstable haemodynamics/arrhythmia, recent MI, raised ICP, coagulopathy/thrombocytopenia (biopsy), uraemia, uncooperative patient (awake)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values (ventilated patient)</h3>
+<ul><li><b>FiO₂ 1.0</b>; bronchoscopy swivel adaptor with diaphragm; adequate sedation ± NMB; monitor SpO₂, ETCO₂, BP, ECG, exhaled Vt.</li>
+<li>Volume control often preferred → <b>raise Ppeak alarm limit</b>; watch exhaled Vt and auto-PEEP; short suction bursts (suction ↓ EELV → derecruitment).</li>
+<li><b>BAL</b>: wedge in subsegment, instil 100–150 mL saline in 20–50 mL aliquots; return &gt;30% adequate.</li>
+<li><b>Quantitative culture thresholds</b>: BAL ≥10⁴ CFU/mL · PSB ≥10³ · ETA ≥10⁵–10⁶.</li>
+<li><b>Normal BAL cytology</b>: macrophages &gt;85%, lymphocytes 10–15%, neutrophils ≤3%, eosinophils ≤1%.</li>
+<li><b>Awake intubation (DAS ATI 2020, "sTOP")</b>: sedation (optional, minimal) · topicalisation (lidocaine max <b>9 mg/kg lean body weight</b>) · oxygenation (HFNO) · performance (≤3 attempts).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>"Red-out"</td><td>Tip against mucosa</td><td>Withdraw slightly until lumen seen</td></tr>
+<tr><td>Fog / blur</td><td>Cold lens, secretions, focus</td><td>Anti-fog, warm, touch mucosa to clean, flush/suction, adjust dioptre</td></tr>
+<tr><td>Disoriented</td><td>Lost landmarks</td><td>Withdraw to carina/trachea (anterior C-rings, posterior membranous wall)</td></tr>
+<tr><td>Tip won't flex</td><td>Kinked/looped cord, broken wire</td><td>Straighten cord; service</td></tr>
+<tr><td>Desaturation</td><td>Scope obstructs tube, suction derecruitment</td><td>Withdraw, ventilate with 100% O₂, recruit</td></tr>
+<tr><td>ETT won't railroad (FOI)</td><td>Tube catches right arytenoid</td><td>Rotate ETT <b>90° anticlockwise</b>; smaller/Parker-tip tube; minimise scope–tube gap</td></tr>
+<tr><td>Bite damage risk</td><td>Oral route</td><td>Always use bite block</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Hypoxaemia</b> (commonest), hypercapnia, auto-PEEP/barotrauma · bronchospasm, laryngospasm · bleeding (biopsy) · <b>pneumothorax</b> (transbronchial biopsy) · arrhythmia, hypo/hypertension · raised ICP · post-BAL fever/infiltrates · cross-infection from inadequately reprocessed scopes · local anaesthetic toxicity · scope damage.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Expensive, fragile, skill-dependent; view lost with blood/secretions; limited working channel; occupies tube lumen.</li>
+<li><b>Fagon (Ann Intern Med 2000)</b>: invasive (BAL/PSB quantitative) VAP strategy ↓ 14-day mortality and antibiotic use. <b>CCCTG (Heyland, NEJM 2006; n=740)</b>: BAL vs ETA (non-quantitative) — no difference in 28-day mortality.</li>
+<li><b>Marini (ARRD 1979)</b>: acute lobar atelectasis — bronchoscopy no better than aggressive chest physiotherapy.</li>
+<li><b>DAS awake tracheal intubation guideline (Ahmad, Anaesthesia 2020)</b>: success ~98–99%; HFNO recommended.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== CRIC KIT ===================== -->
+<section class="inst cd" id="cric">
+<div class="ih"><span class="tag">C3</span><div><h2>Surgical cricothyroidotomy kit (scalpel–bougie–tube)</h2><p class="one">Plan D front-of-neck access through the cricothyroid membrane · DAS minimum kit: no.10 scalpel, bougie, 6.0 cuffed tube.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Fastest reliable infraglottic airway in <b>CICO</b>: the <b>cricothyroid membrane (CTM)</b> is superficial, relatively avascular, below the vocal cords.</li>
+<li>CTM (adult) ≈ <b>9–10 mm high × ~20–30 mm wide</b>; cricothyroid arteries anastomose across the <b>upper third</b> → incise the <b>lower part</b> (close to cricoid).</li>
+<li>Wide no.10 blade creates a track; bougie guides a small cuffed tube — a <b>definitive cuffed airway</b> allowing normal ventilation and capnography.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2"><div><h4>DAS scalpel technique</h4><ul><li><b>Scalpel, no.10 blade</b> (wide)</li><li><b>Bougie</b> with coudé tip</li><li><b>Cuffed 6.0 mm ETT</b> (lubricated)</li><li>10 mL syringe, tie, capnography</li><li>Optional: tracheal hook, Trousseau dilator, artery forceps</li></ul></div>
+<div><h4>Other kits (know the differences)</h4><ul><li><b>Seldinger</b> (e.g., Melker): needle, guidewire, dilator, 5.0 cuffed cannula</li><li><b>Cannula-over-needle</b> (e.g., QuickTrach)</li><li><b>Narrow-bore cannula</b> (14G/Ravussin) + high-pressure source (Manujet) — high failure, barotrauma; preferred only in young children</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>CICO</b> after failed Plans A–C</li><li>Severe maxillofacial trauma, upper airway obstruction (angioedema, burns, FB, tumour) where oral/nasal routes impossible</li></ul></div>
+<div><h4>Contraindications (relative in true CICO)</h4><ul><li>Children &lt;~8–12 yr (small CTM, cricoid narrowest) → needle cric/ENT tracheostomy</li><li>Laryngeal fracture/transection, tumour or infection at site</li><li>Distorted anatomy/haematoma (use vertical incision)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; steps</h3>
+<div class="flow">
+<div class="fs hd">DECLARE CICO · 100% O₂ via upper airway · full neuromuscular block</div><div class="ar"></div>
+<div class="fs">Neck extended (pillow under shoulders) · operator on patient's left (right-handed)</div><div class="ar"></div>
+<div class="fs"><b>Laryngeal handshake</b>: hyoid → thyroid → cricoid; index finger on CTM</div><div class="ar"></div>
+<div class="fs q">CTM palpable?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs">Transverse stab through skin + CTM, sharp edge toward you</div></div>
+<div><div class="lab">NO</div><div class="fs">8–10 cm <b>vertical midline</b> incision, caudad→cephalad · blunt finger dissection · identify &amp; stabilise larynx · then transverse stab</div></div>
+</div><div class="ar"></div>
+<div class="fs">Rotate blade 90° (sharp edge <b>caudal</b>) · pull laterally toward you to open</div><div class="ar"></div>
+<div class="fs">Slide bougie coudé tip along blade into trachea (10–15 cm) · remove scalpel</div><div class="ar"></div>
+<div class="fs">Railroad lubricated 6.0 cuffed tube with rotation · advance only until cuff just inside trachea (avoid endobronchial)</div><div class="ar"></div>
+<div class="fs go">Inflate cuff · ventilate · <b>confirm with waveform capnography</b> · secure · CXR · surgical review</div>
+</div>
+<p class="small">Pre-identify the CTM with <b>ultrasound</b> in predicted difficult airways (mark before induction). Plan conversion to formal tracheostomy if prolonged airway needed.</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li><b>Bleeding</b> → expected; don't stop; compress after tube in.</li>
+<li>CTM not found → vertical incision + blunt dissection.</li>
+<li>Bougie: no clicks/hold-up, no ETCO₂ → false (pretracheal) passage → remove, re-insert along blade.</li>
+<li>Tube won't pass → rotate, smaller tube (5.0–5.5), dilator.</li>
+<li>High pressures / unilateral air entry → endobronchial → withdraw.</li>
+<li>No ETCO₂ in cardiac arrest — trace may be very small; look for chest rise/FOB confirmation.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<div class="g2"><div><h4>Immediate</h4>Haemorrhage (cricothyroid arteries, anterior jugular veins, thyroid isthmus with vertical incision), false passage, posterior tracheal wall/oesophageal perforation, laryngeal/cricoid fracture, cord injury, endobronchial tube, pneumothorax, surgical emphysema, hypoxic brain injury from delay.</div>
+<div><h4>Late</h4><b>Subglottic stenosis</b> (esp. children, prolonged), dysphonia, infection, TOF, scar.</div></div></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Rarely performed → skill decay (regular simulation); obesity/neck pathology distort landmarks; palpation of CTM is often inaccurate, especially in obese women.</li>
+<li><b>NAP4 (2011)</b>: emergency cannula cricothyroidotomy by anaesthetists failed in ~60%, surgical techniques almost always succeeded.</li>
+<li><b>DAS 2015 (Frerk, BJA)</b> and <b>DAS ICU 2018 (Higgs, BJA)</b>: scalpel–bougie–tube is the recommended FONA technique.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== AINTREE ===================== -->
+<section class="inst cd" id="aintree">
+<div class="ih"><span class="tag">C4</span><div><h2>Aintree intubation catheter (AIC)</h2><p class="one">Hollow 56 cm catheter loaded over a ≤4 mm bronchoscope · converts an SGA to an ETT under fibreoptic guidance.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>An ETT often can't be passed directly through an SGA (aperture bars, narrow lumen, length). AIC + scope pass <b>through the SGA into the trachea under vision</b> → scope removed → SGA removed → ETT railroaded over AIC.</li>
+<li>Allows <b>continuous oxygenation via the SGA</b> during the procedure; AIC lumen can confirm CO₂/oxygenate via adaptor.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components &amp; specs</h3>
+<div class="tw"><table><tr><th>Spec</th><th>Value</th></tr>
+<tr><td>Length</td><td><b>56 cm</b> (scope ~60 cm → distal few cm protrude for steering)</td></tr>
+<tr><td>Internal diameter</td><td><b>4.7 mm</b> → accepts FOB <b>≤4.0 mm</b> OD</td></tr>
+<tr><td>External diameter</td><td><b>6.5 mm (19 Fr)</b> → ETT <b>≥7.0 mm</b> ID</td></tr>
+<tr><td>Adaptors</td><td><b>Rapi-Fit</b>: 15 mm (bag/circuit) and Luer-lock (jet)</td></tr>
+<tr><td>Other</td><td>Depth markings, radio-opaque, semi-rigid, blue colour</td></tr></table></div>
+<div class="tw"><table><tr><th></th><th>Aintree (AIC)</th><th>Airway exchange catheter (Cook AEC)</th><th>Bougie</th></tr>
+<tr><td>Length</td><td>56 cm</td><td>83 or 100 cm</td><td>60–70 cm</td></tr>
+<tr><td>Hollow</td><td>Yes, wide (4.7 mm)</td><td>Yes, narrow</td><td>Solid (Frova hollow)</td></tr>
+<tr><td>Main use</td><td>SGA → ETT with FOB</td><td>Tube exchange, staged extubation</td><td>Difficult laryngoscopy, FONA</td></tr>
+<tr><td>Scope loaded</td><td>Yes</td><td>No</td><td>No</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>After successful DAS Plan B: convert SGA to definitive airway</li><li>Known difficult airway already on SGA</li><li>Selected tube exchanges (with FOB)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>No ≤4 mm scope or no FOB expertise</li><li>SGA malpositioned (glottis not visible)</li><li>Glottic/subglottic obstruction, airway bleeding obscuring view</li><li>ETT &lt;7.0 needed (small patients)</li><li>Deteriorating oxygenation → wake/FONA instead</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; technique</h3>
+<div class="flow">
+<div class="fs">Oxygenate via SGA through bronchoscopy swivel connector · FiO₂ 1.0</div><div class="ar"></div>
+<div class="fs">Load lubricated AIC on ≤4 mm FOB (tip protrudes)</div><div class="ar"></div>
+<div class="fs">Pass through SGA → glottis → trachea → identify <b>carina</b></div><div class="ar"></div>
+<div class="fs">Advance AIC off scope into mid-trachea · remove scope, hold AIC still</div><div class="ar"></div>
+<div class="fs">(Optional: Rapi-Fit 15 mm → confirm ETCO₂)</div><div class="ar"></div>
+<div class="fs">Deflate &amp; remove SGA over AIC, keeping AIC depth constant</div><div class="ar"></div>
+<div class="fs">Railroad ETT (≥7.0) over AIC — laryngoscope lifts tongue; rotate ETT 90° anticlockwise if it catches</div><div class="ar"></div>
+<div class="fs go">Remove AIC · confirm with waveform capnography (± FOB through ETT)</div>
+</div>
+<p class="small">O₂ insufflation through AIC/AEC: only with caution (low flow, guaranteed expiratory path) — barotrauma risk; jet only with expertise.</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Glottis not seen through SGA → epiglottic down-fold/malposition → reposition SGA; suction secretions.</li>
+<li><b>AIC displaced while removing SGA</b> → note depth mark at teeth, grasp AIC as soon as it appears at the mouth, assistant helps.</li>
+<li>ETT hangs at arytenoids → rotate 90° anticlockwise, smaller/flex-tip tube.</li>
+<li>Desaturation during procedure → stop, oxygenate via SGA.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Loss of airway during exchange · airway trauma, bronchial perforation (too deep) · <b>barotrauma/pneumothorax with O₂ insufflation</b> · hypoxaemia · laryngospasm · scope damage.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Needs FOB skill and a small scope; adult only (ETT ≥7.0); multistep; time-consuming in a crisis.</li>
+<li>Evidence largely case series and manikin studies (high success rates); <b>DAS 2015</b> and <b>DAS ICU 2018</b> list FOB-guided intubation through an SGA as the preferred route after a successful Plan B when a tube is needed.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part co">D · OXYGEN DELIVERY &amp; MANUAL VENTILATION</div>
+
+<section class="inst co" id="o2map">
+<div class="ih"><span class="tag">★</span><div><h2>Oxygen devices at a glance</h2><p class="one">Variable performance = FiO₂ changes with patient's breathing · Fixed performance = total flow exceeds peak inspiratory flow (PIF ~30–60+ L/min in distress) → FiO₂ stable.</p></div></div>
+<div class="body">
+<div class="tw"><table>
+<tr><th>Device</th><th>Performance</th><th>O₂ flow</th><th>Approx FiO₂</th><th>Humidified</th><th>PEEP</th></tr>
+<tr><td>Nasal cannula</td><td>Variable</td><td>1–4 (6) L/min</td><td>~24–40% (≈ +3–4% per L)</td><td>No</td><td>No</td></tr>
+<tr><td>Simple face mask</td><td>Variable</td><td>5–10 L/min (≥5 to flush CO₂)</td><td>~35–55%</td><td>No</td><td>No</td></tr>
+<tr><td><b>NRB (reservoir) mask</b></td><td>Variable</td><td>10–15 L/min</td><td>~60–85%</td><td>No</td><td>No</td></tr>
+<tr><td><b>Venturi mask</b></td><td>Fixed</td><td>Per valve (2–15 L/min)</td><td>24–60%</td><td>Optional collar</td><td>No</td></tr>
+<tr><td><b>HFNC</b></td><td>Fixed</td><td>Up to 60 (80) L/min</td><td>21–100%</td><td>Yes, 37 °C, 44 mg/L</td><td>~3–5 cmH₂O (mouth closed)</td></tr>
+<tr><td><b>Mapleson C / JR</b></td><td>Fixed (needs FGF)</td><td>Multiple of MV</td><td>Up to ~100%</td><td>No</td><td>Yes (APL/bag tail)</td></tr>
+<tr><td><b>Ambu bag + reservoir + PEEP</b></td><td>Variable (seal-dependent)</td><td>10–15 L/min</td><td>~85–100% with seal</td><td>No</td><td>Yes (valve)</td></tr>
+</table></div>
+<div class="flowtitle">Choosing a device (BTS-style logic)</div>
+<div class="flow">
+<div class="fs q">Critically ill / peri-arrest / severe hypoxaemia?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs">NRB 15 L/min (even in COPD initially) → titrate early · escalate to HFNC/NIV/intubation</div></div>
+<div><div class="lab">NO</div><div class="fs q">Risk of hypercapnia? (COPD, OHS, NMD, chest wall)</div><div class="ar"></div><div class="fs">YES → <b>Venturi 24–28%</b>, target <b>88–92%</b>, ABG in 30–60 min<br>NO → nasal cannula/mask, target <b>94–98%</b></div></div>
+</div><div class="ar"></div>
+<div class="fs">Rising FiO₂ need, high WOB, secretions → <b>HFNC</b> (or NIV if hypercapnic acidosis/CPE)</div>
+</div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== VENTURI ===================== -->
+<section class="inst co" id="venturi">
+<div class="ih"><span class="tag">D1</span><div><h2>Venturi (air-entrainment) mask</h2><p class="one">Fixed-performance device: O₂ jet entrains room air in a fixed ratio → known FiO₂ at a total flow above most patients' PIF (Campbell's "Ventimask", 1960).</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>O₂ passes through a <b>narrow jet</b> → high velocity → low lateral pressure (<b>Bernoulli</b>) + viscous shearing → <b>entrains room air</b> through side ports in a ratio set by jet size and port size.</li>
+<li>Total flow (O₂ + entrained air) exceeds PIF → patient breathes only mixed gas → <b>FiO₂ independent of breathing pattern</b>.</li>
+<li>Viva nuance: it's really a <b>jet-mixing/entrainment</b> device — "Venturi" is a misnomer (no true Venturi tube with a diverging section).</li></ul>
+<div class="box mn"><h4>Must-know formula</h4><p><b>Air : O₂ = (100 − FiO₂) / (FiO₂ − 21)</b> (FiO₂ in %) · <b>Total flow = O₂ flow × (1 + ratio)</b></p><p>e.g. 28% at 4 L/min → 72/7 ≈ 10:1 → total ≈ 45 L/min.</p></div></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>O₂ tubing from flowmeter → <b>colour-coded jet adaptor (valve)</b> with entrainment ports → corrugated connecting tube → mask with large exhalation holes → strap, nose clip · optional humidity (air-entrainment) collar · some have a single adjustable dial.</li></ul>
+<div class="tw"><table><tr><th>Valve colour*</th><th>FiO₂</th><th>Min O₂ flow</th><th>Air:O₂</th><th>Total flow</th></tr>
+<tr><td>Blue</td><td>24%</td><td>2 L/min</td><td>25:1</td><td>~52 L/min</td></tr>
+<tr><td>White</td><td>28%</td><td>4 L/min</td><td>10:1</td><td>~45 L/min</td></tr>
+<tr><td>Orange</td><td>31%</td><td>6 L/min</td><td>~7:1</td><td>~47 L/min</td></tr>
+<tr><td>Yellow</td><td>35%</td><td>8 L/min</td><td>5:1</td><td>~45 L/min</td></tr>
+<tr><td>Red</td><td>40%</td><td>10 L/min</td><td>3:1</td><td>~42 L/min</td></tr>
+<tr><td>Green</td><td>60%</td><td>15 L/min</td><td>1:1</td><td><b>~30 L/min</b></td></tr></table></div>
+<p class="small">*Colours and flows vary by manufacturer — always read the printed valve. Note: total flow <b>falls</b> as FiO₂ rises → at 60% may be below PIF of a distressed patient.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Controlled O₂ in hypercapnic-risk patients</b> (COPD, OHS, NMD, kyphoscoliosis) — start 24–28%</li><li>Tachypnoeic patients where variable devices are unreliable</li><li>When a known FiO₂ is needed (P/F ratio)</li></ul></div>
+<div><h4>Contraindications / unsuitable</h4><ul><li>FiO₂ requirement &gt;0.6 → HFNC/NIV</li><li>Need for airway protection, vomiting with ↓ consciousness</li><li>Facial trauma/burns, claustrophobia</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Select valve → set O₂ flow ≥ printed minimum. <b>BTS: if RR &gt;30/min, increase O₂ flow by 50%</b> above minimum — FiO₂ unchanged, total flow ↑.</li>
+<li>Targets (BTS 2017): <b>88–92%</b> if hypercapnic risk · <b>94–98%</b> otherwise. ABG within 30–60 min of starting/changing in at-risk patients.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Effect</th><th>Fix</th></tr>
+<tr><td>Entrainment ports blocked (sheets, hand, wrong collar)</td><td>Less air entrained → <b>FiO₂ ↑</b>, total flow ↓ (dangerous in CO₂ retainers)</td><td>Clear ports, correct collar</td></tr>
+<tr><td>Back-pressure (kinked tubing, water)</td><td>Less entrainment → FiO₂ ↑</td><td>Straighten/drain</td></tr>
+<tr><td>Flow set below printed value</td><td>Total flow &lt; PIF → room air entrained via mask holes → FiO₂ ↓</td><td>Set correct flow</td></tr>
+<tr><td>Distressed patient, PIF &gt; total flow</td><td>FiO₂ ↓</td><td>Increase flow 50% · HFNC</td></tr>
+<tr><td>Mask off to eat</td><td>Desaturation</td><td>Nasal cannula temporarily</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Hypercapnia if FiO₂ higher than intended · O₂ toxicity with prolonged high FiO₂ · mucosal drying (no humidity) · pressure sores (nose/ears) · aspiration under mask · claustrophobia · fire risk.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Max FiO₂ ~0.6 (and lowest total flow there); noisy; unhumidified; interrupts eating/talking.</li>
+<li><b>BTS Emergency Oxygen Guideline (O'Driscoll, Thorax 2017)</b>: Venturi 24–28% for at-risk patients, target 88–92%.</li>
+<li><b>Austin (BMJ 2010)</b>: AECOPD — titrated O₂ (SpO₂ 88–92%) vs high-flow O₂ prehospital ↓ mortality (~58% relative reduction).</li>
+<li><b>IOTA (Chu, Lancet 2018)</b>: liberal O₂ ↑ mortality in acutely ill adults (RR ~1.21) → avoid hyperoxia.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== NRB ===================== -->
+<section class="inst co" id="nrb">
+<div class="ih"><span class="tag">D2</span><div><h2>Non-rebreather (reservoir) mask</h2><p class="one">Variable-performance, high-concentration mask · reservoir bag + one-way valves · realistic FiO₂ 0.6–0.85.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>O₂ fills a reservoir bag; on inspiration the patient draws ~100% O₂ from the bag through a <b>one-way inspiratory valve</b>; <b>one-way flap valves on exhalation ports</b> close during inspiration (limiting air entrainment) and open in expiration; exhaled gas can't enter the bag (non-rebreathing).</li>
+<li>FiO₂ is <b>not 1.0</b>: mask-face leak, high PIF, and usually one exhalation port left open as a <b>safety vent</b> (air entry if O₂ fails).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Soft face mask with malleable nose clip and strap · <b>reservoir bag (~600 mL–1 L)</b> · one-way valve between mask and bag · exhalation ports with one-way flaps (one often open = safety) · O₂ tubing to flowmeter.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Critical illness/severe hypoxaemia: trauma, shock, sepsis, anaphylaxis, post-ROSC initially</li><li><b>CO poisoning</b> (COHb half-life ~4–5 h on air → ~60–90 min on 100% O₂)</li><li>Cluster headache; small pneumothorax (speeds reabsorption)</li><li>Pre-oxygenation if better options unavailable (use flush-rate O₂)</li></ul></div>
+<div><h4>Contraindications / caution</h4><ul><li>Hypercapnic-risk patients once stable → switch to Venturi</li><li>Need for controlled FiO₂</li><li>Vomiting with ↓ consciousness, facial trauma, claustrophobia</li><li><b>Never at flow &lt;10 L/min</b> (bag empties → rebreathing/suffocation)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Pre-fill the reservoir</b> (occlude valve with thumb) before applying · O₂ <b>15 L/min</b> · tight fit.</li>
+<li>Bag should stay at least <b>⅓–½ inflated</b> during inspiration · target SpO₂ 94–98% then <b>step down early</b>.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Observation</th><th>Meaning</th><th>Action</th></tr>
+<tr><td>Bag collapses on inspiration</td><td>Flow &lt; demand</td><td>15 L/min; if persists → HFNC/NIV</td></tr>
+<tr><td>Bag never deflates</td><td>Mask leak (patient breathing room air) or stuck valve</td><td>Re-seat mask, replace</td></tr>
+<tr><td>Bag over-distended</td><td>Inspiratory valve stuck shut</td><td>Replace mask</td></tr>
+<tr><td>SpO₂ not improving</td><td>O₂ not connected / connected to air outlet</td><td>Check flowmeter &amp; outlet; escalate</td></tr>
+<tr><td>Drowsy COPD patient</td><td>Hypercapnia</td><td>ABG, Venturi target 88–92%, NIV</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Hyperoxia</b>: absorption atelectasis, O₂ toxicity, hypercapnia in COPD (loss of hypoxic pulmonary vasoconstriction ↑ V/Q mismatch, Haldane effect) · suffocation if O₂ fails with both valves in · CO₂ rebreathing at low flow · aspiration · false reassurance from SpO₂ masking hypoventilation · dry mucosa · fire.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Variable FiO₂, no humidification, no PEEP, uncomfortable, delays recognition of deterioration.</li>
+<li>Pre-oxygenation: NRB at 15 L/min inferior to NIV/BMV with PEEP; <b>flush-rate O₂</b> (flowmeter fully open, ≥40 L/min) through an NRB achieves FeO₂ similar to BVM (Driver, Ann Emerg Med 2017).</li>
+<li><b>PREOXI (Gibbs, NEJM 2024; n=1301)</b>: NIV vs face-mask pre-oxygenation → hypoxaemia 9.1% vs 18.5%.</li>
+<li>Avoid liberal O₂ — IOTA (2018); HOT-ICU (Schjørring, NEJM 2021): lower vs higher PaO₂ target, no mortality difference.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== HFNC ===================== -->
+<section class="inst co" id="hfnc">
+<div class="ih"><span class="tag">D3</span><div><h2>High-flow nasal cannula (HFNC / HFNO)</h2><p class="one">Heated (37 °C), fully humidified air–O₂ blend at up to 60 L/min with precise FiO₂ (0.21–1.0) through wide-bore nasal prongs.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle — 6 mechanisms</h3>
+<div class="g2">
+<div><h4>1. Dead-space washout</h4>Flushes nasopharyngeal CO₂ → better alveolar ventilation, ↓ RR, ↓ PaCO₂.</div>
+<div><h4>2. Flow-dependent PEEP</h4>~1 cmH₂O per 10 L/min with mouth closed (≈3–5 cmH₂O at 50–60 L/min) → ↑ EELV; lost with mouth open.</div>
+<div><h4>3. Matches PIF</h4>Flow ≥ PIF → minimal entrainment → delivered FiO₂ ≈ set.</div>
+<div><h4>4. Heat + humidity</h4>44 mg H₂O/L (100% RH) → mucociliary clearance, looser secretions, less bronchoconstriction, less metabolic cost of conditioning gas.</div>
+<div><h4>5. ↓ Work of breathing</h4>↓ inspiratory nasopharyngeal resistance, ↓ effort.</div>
+<div><h4>6. Comfort</h4>Can eat, talk, cough → better tolerance than masks/NIV.</div></div></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>Gas source</b>: air–O₂ blender + high-flow flowmeter (0–60/80 L/min), <b>or</b> turbine device (entrains room air; O₂ added and measured by analyser), <b>or</b> ventilator "HFO" mode.</li>
+<li><b>Active heated humidifier</b>: heater plate + auto-fill water chamber (sterile water bag).</li>
+<li><b>Heated-wire inspiratory circuit</b> (prevents rain-out) with temperature probes.</li>
+<li><b>Interface</b>: nasal cannula S/M/L — prongs should occupy <b>≤50% of the nares</b> (non-occlusive); tracheostomy interface available.</li>
+<li>O₂ analyser, alarms.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Acute hypoxaemic respiratory failure</b> (first-line over conventional O₂)</li><li><b>Post-extubation</b>: low-risk (HFNC) · high-risk (NIV ± HFNC)</li><li><b>Pre-oxygenation/apnoeic oxygenation</b>; awake intubation; bronchoscopy</li><li>Immunocompromised AHRF, DNI/palliative dyspnoea</li><li>Selected hypercapnic patients (NIV breaks, mild cases)</li><li>Infant bronchiolitis</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Need for immediate intubation: apnoea, arrest, GCS ≤8/unprotected airway, refractory shock</li><li>Complete nasal obstruction, recent nasal/facial trauma or surgery, base-of-skull fracture (relative), epistaxis</li><li>Severe hypercapnic acidosis (pH &lt;7.25) → NIV</li><li>Untreated pneumothorax (relative), copious secretions with weak cough</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Start</th><th>Notes</th></tr>
+<tr><td>Flow</td><td><b>50–60 L/min</b> in AHRF (30–40 for comfort/post-op)</td><td>Higher flow → more PEEP, washout</td></tr>
+<tr><td>FiO₂</td><td>Titrate to SpO₂ <b>92–96%</b></td><td>88–92% if hypercapnic risk</td></tr>
+<tr><td>Temperature</td><td><b>37 °C</b></td><td>34 °C if feels hot</td></tr>
+<tr><td>Humidity</td><td>44 mg/L</td><td>Auto-fill chamber</td></tr></table></div>
+<div class="box mn"><h4>ROX index (Roca, AJRCCM 2019) = (SpO₂/FiO₂) ÷ RR</h4><p><b>≥4.88</b> at 2, 6 or 12 h → low risk of intubation · <b>&lt;2.85 (2 h), &lt;3.47 (6 h), &lt;3.85 (12 h)</b> → high risk of HFNC failure.</p></div>
+<div class="flow">
+<div class="fs">Start: flow 50–60, FiO₂ to SpO₂ 92–96%, 37 °C</div><div class="ar"></div>
+<div class="fs q">Reassess at 1–2 h: RR, WOB, SpO₂/FiO₂, ROX, ABG</div>
+<div class="fork">
+<div><div class="lab">IMPROVING</div><div class="fs go">Wean <b>FiO₂ first</b> to ≤0.4 → then flow by 5–10 L/min steps → at ~20–30 L/min &amp; FiO₂ ≤0.4 → conventional O₂</div></div>
+<div><div class="lab">FAILING</div><div class="fs st">RR &gt;30–35, accessory muscles, paradox, FiO₂ &gt;0.6–0.7, ROX falling → <b>intubate without delay</b> (or NIV trial if appropriate)</div></div>
+</div></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm / issue</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Low flow / blockage</td><td>Kinked circuit, occluded prongs</td><td>Straighten, change cannula</td></tr>
+<tr><td>Check for leaks / disconnected</td><td>Chamber not seated, circuit off</td><td>Reconnect, reseat chamber</td></tr>
+<tr><td>Cannot reach target temperature</td><td>Cold room, very high flow, chamber empty, heater fault</td><td>Check water, room temp, device</td></tr>
+<tr><td>Water out / chamber empty</td><td>Water bag empty or clamp closed</td><td>Replace bag, open line</td></tr>
+<tr><td>Rain-out (gurgling)</td><td>Unheated segment, cold ambient air</td><td>Drain, check heated wire, insulate</td></tr>
+<tr><td>O₂ too high/low</td><td>O₂ inlet flow mismatch (turbine devices), analyser</td><td>Adjust O₂ flow, calibrate</td></tr>
+<tr><td>Poor response</td><td>Mouth breathing, prongs too small/large</td><td>Encourage mouth closure, resize, consider NIV</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Delayed intubation</b> (main hazard → ↑ mortality) · barotrauma/pneumothorax (rare; more in infants) · nasal pressure injury, epistaxis · heat discomfort · abdominal distension · aerosol dispersion (modest) · masking deterioration (good SpO₂, high effort → P-SILI concern).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>PEEP unmeasured and variable; no Vt monitoring; FiO₂ may fall with high PIF/mouth open; cost; delays intubation if not monitored.</li></ul>
+<div class="tw"><table><tr><th>Trial</th><th>Population</th><th>Result</th></tr>
+<tr><td><b>FLORALI</b> (Frat, NEJM 2015; n=310)</td><td>Non-hypercapnic AHRF</td><td>Intubation 38% HFNC vs 47% O₂ vs 50% NIV (NS overall; ↓ when P/F ≤200); <b>↓ 90-day mortality</b> with HFNC</td></tr>
+<tr><td>Hernández (JAMA 2016a; n=527)</td><td>Low-risk extubation</td><td>Reintubation 4.9% vs 12.2% (HFNC vs O₂)</td></tr>
+<tr><td>Hernández (JAMA 2016b; n=604)</td><td>High-risk extubation</td><td>HFNC non-inferior to NIV (22.8% vs 19.1%)</td></tr>
+<tr><td><b>HIGH-WEAN</b> (Thille, JAMA 2019; n=641)</td><td>High-risk extubation</td><td>NIV + HFNC ↓ reintubation vs HFNC alone (11.8% vs 18.2%)</td></tr>
+<tr><td><b>HIGH</b> (Azoulay, JAMA 2018; n=776)</td><td>Immunocompromised AHRF</td><td>No mortality difference (35.6% vs 36.1%)</td></tr>
+<tr><td>HiFlo-Covid (Ospina-Tascón, JAMA 2021)</td><td>COVID AHRF</td><td>↓ intubation (34% vs 51%)</td></tr>
+<tr><td><b>RECOVERY-RS</b> (Perkins, JAMA 2022)</td><td>COVID AHRF</td><td>CPAP ↓ intubation/death; HFNO no benefit vs O₂</td></tr>
+<tr><td>FLORALI-2 (Frat, Lancet Respir Med 2019)</td><td>Pre-oxygenation in AHRF</td><td>NIV vs HFNC no overall difference; NIV better if P/F ≤200</td></tr>
+<tr><td>THRIVE (Patel &amp; Nouraei, Anaesthesia 2015)</td><td>Difficult airway anaesthesia</td><td>Prolonged apnoea times (mean ~14 min) with high-flow</td></tr>
+<tr><td>Kang (ICM 2015)</td><td>HFNC failure</td><td>Intubation after &gt;48 h of HFNC associated with ↑ mortality</td></tr></table></div>
+<p class="small">Guidelines: ERS 2022 and ESICM 2023 — suggest HFNC over conventional O₂ in AHRF (↓ intubation).</p></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== MAPLESON / JR ===================== -->
+<section class="inst co" id="mapleson">
+<div class="ih"><span class="tag">D4</span><div><h2>Mapleson circuits &amp; Jackson-Rees (Mapleson F)</h2><p class="one">Valveless/semi-open breathing systems without CO₂ absorber · rebreathing prevented only by adequate fresh gas flow (Mapleson 1954; Ayre's T-piece 1937; Jackson Rees modification 1950).</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Position of fresh-gas inlet (FGF), reservoir bag, tubing and APL valve decides whether exhaled <b>dead-space gas (CO₂-free)</b> or <b>alveolar gas</b> is vented — hence differing FGF needs for spontaneous vs controlled ventilation.</li>
+<li><b>Jackson-Rees</b> = Ayre's T-piece + <b>open-ended reservoir bag</b> on the expiratory limb: no valves → <b>minimal resistance and dead space</b> (ideal &lt;20–25 kg); bag lets you ventilate manually, watch spontaneous breathing, <b>feel compliance</b>, and apply CPAP/PEEP by partially occluding the bag tail.</li>
+<li>FGF flushes the expiratory limb during the expiratory pause → next breath is fresh gas.</li></ul>
+<div class="box mn"><h4>Efficiency mnemonics</h4><p><b>Spontaneous: A &gt; DFE &gt; CB</b> — "All Dogs Can Bite" · <b>Controlled: DFE &gt; BC &gt; A</b> — "Dogs Bite Can Ache"</p></div></div>
+<div class="pt"><h3><span class="n">2</span>Components &amp; classification</h3>
+<div class="tw"><table><tr><th>Mapleson</th><th>Arrangement</th><th>FGF – spontaneous</th><th>FGF – controlled</th><th>Use</th></tr>
+<tr><td><b>A</b> (Magill; Lack = coaxial A)</td><td>FGF at bag end, APL at patient end</td><td><b>= MV</b> (~70–100 mL/kg/min) — most efficient</td><td>Very inefficient (&gt;2.5–3 × MV)</td><td>Spontaneous adults</td></tr>
+<tr><td>B</td><td>FGF + APL near patient, long tube + bag</td><td>~2 × MV</td><td>2–2.5 × MV</td><td>Rarely used</td></tr>
+<tr><td><b>C</b> ("Water's")</td><td>As B, short tubing</td><td>~2 × MV</td><td>2–2.5 × MV</td><td><b>ICU/ED bagging, transport, pre-oxygenation</b></td></tr>
+<tr><td><b>D</b> (Bain = coaxial D, FGF in inner tube)</td><td>FGF near patient, APL at bag end</td><td>2–3 × MV (150–200 mL/kg/min)</td><td><b>1–2 × MV</b> (70–100 mL/kg/min)</td><td>Controlled ventilation, remote access</td></tr>
+<tr><td>E (Ayre's T-piece)</td><td>T-piece, no bag</td><td>2–3 × MV</td><td>Intermittent occlusion (~3 × MV)</td><td>Paeds; ICU "T-piece" SBT concept</td></tr>
+<tr><td><b>F</b> (Jackson-Rees)</td><td>E + open-tailed bag</td><td><b>2–3 × MV</b></td><td><b>~2 × MV</b> (min ~3 L/min; often quoted 1000 mL + 100 mL/kg)</td><td>Children &lt;20–25 kg, paediatric transport</td></tr></table></div>
+<p class="small"><b>JR parts</b>: fresh-gas inlet near patient (T-piece), corrugated expiratory limb (reservoir; volume should exceed Vt), <b>open-tailed bag</b> (0.5 L infant / 1 L child), ± APL in modified versions, mask/ETT connector (15/22 mm). <b>Mapleson C</b>: FGF + APL at patient end, 2 L bag, short tubing.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>JR</b>: paediatric anaesthesia/transport, manual ventilation of intubated children, assess breathing/compliance, pre-oxygenation</li><li><b>Mapleson C</b>: adult manual ventilation in ICU/ED/recovery, pre-oxygenation with CPAP (passive O₂ delivery to spontaneously breathing patient), DOPES troubleshooting</li><li>Bain: controlled ventilation, MRI/head-neck access</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>No gas supply</b> → cannot work (unlike self-inflating bag) — never the only device for CPR/transport without O₂</li><li>JR in larger patients (inefficient, high FGF)</li><li>No scavenging → pollution (anaesthetic gases)</li><li>Inexperienced user (barotrauma risk)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>MV ≈ 80–100 mL/kg/min; set FGF per table. Bag: 0.5 L neonate/infant, 1 L child, 2 L adult.</li>
+<li><b>Pre-use checks</b>: FGF reaches patient end; occlude patient end + bag tail/APL → bag fills and holds (leak test); open APL/tail → bag empties.</li>
+<li><b>Pethick test</b> (Bain): occlude patient end, fill circuit, then O₂ flush — if inner tube intact, Venturi effect at patient end makes the bag <b>deflate</b>; if bag inflates further → inner tube disconnected/leaking (huge dead space).</li>
+<li>Monitor ETCO₂: <b>inspired CO₂ should be 0</b> — rising baseline = rebreathing.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Rising inspired CO₂</td><td>FGF too low, Bain inner tube leak</td><td>↑ FGF, Pethick test, change system</td></tr>
+<tr><td>Bag not filling</td><td>FGF off/low, disconnection, open APL/tail, leak at mask</td><td>Check supply, connections, seal</td></tr>
+<tr><td>Bag over-distended / high pressure</td><td><b>APL closed or tail occluded</b></td><td>Open immediately (barotrauma)</td></tr>
+<tr><td>Desaturation</td><td>O₂ supply failure (cylinder empty/pipeline)</td><td>Switch to self-inflating bag on room air</td></tr>
+<tr><td>Twisted bag tail</td><td>Unintended PEEP</td><td>Untwist</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Barotrauma/pneumothorax</b> (closed APL/occluded tail) · <b>rebreathing → hypercapnia</b> · <b>hypoxia if gas supply fails</b> (no air intake) · hypothermia and dry gas (no humidification; use HME in neonates) · gastric insufflation with mask · environmental pollution · cross-infection.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Dependent on continuous FGF; wasteful flows; no pressure measurement unless manometer added; skill-dependent; JR lacks scavenging.</li>
+<li>Classical physiological descriptions (Mapleson 1954; Jackson Rees 1950; Bain &amp; Spoerel 1972). For pre-oxygenation of spontaneously breathing patients, anaesthetic-type circuits (Mapleson C/anaesthesia circuit) generally achieve higher end-tidal O₂ than many self-inflating bags.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== AMBU ===================== -->
+<section class="inst co" id="ambu">
+<div class="ih"><span class="tag">D5</span><div><h2>Self-inflating bag (Ambu bag / BVM) with PEEP valve</h2><p class="one">Bag re-expands by elastic recoil — works without any gas supply · non-rebreathing valve · reservoir raises FiO₂ · PEEP valve maintains end-expiratory pressure.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Squeeze → gas to patient via <b>non-rebreathing patient valve</b> (exhaled gas diverted to atmosphere). Release → bag <b>self-inflates</b>, drawing O₂ from reservoir ± room air through the intake valve.</li>
+<li><b>Reservoir</b>: without it FiO₂ ~0.4–0.6; with reservoir + 15 L/min ~0.85–1.0 (with good seal).</li>
+<li><b>PEEP valve</b>: spring-loaded disc on the exhalation port; opens only when expiratory pressure exceeds set value → maintains PEEP (↑ FRC, recruitment, better pre-oxygenation).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2"><div><h4>Parts</h4>Self-inflating bag (silicone/PVC) · <b>patient (non-rebreathing) valve</b> (duckbill/leaf/disc) with exhalation port · 15/22 mm connector · <b>intake valve</b> · O₂ inlet nipple · <b>reservoir</b> (bag or tube) with overflow/air-intake valves · <b>pressure-relief (pop-off) valve</b> · <b>PEEP valve</b> (0–20 cmH₂O) · manometer port · masks (sizes 0–5) · ± viral filter.</div>
+<div><h4>Bag sizes</h4><div class="tw"><table><tr><th>Bag</th><th>Volume</th><th>Pop-off</th></tr><tr><td>Adult</td><td>~1.5–1.6 L</td><td>Often none / ~60 cmH₂O</td></tr><tr><td>Paediatric</td><td>~500 mL</td><td>~40 cmH₂O</td></tr><tr><td>Neonatal</td><td>~240–250 mL</td><td>~40 cmH₂O</td></tr></table></div></div></div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>CPR, apnoea, respiratory arrest</li><li>Manual ventilation in transport, ventilator/O₂ failure (room air)</li><li><b>Peri-intubation</b>: pre-oxygenation with PEEP, ventilation between induction and laryngoscopy (PreVent)</li><li>DOPES troubleshooting; manual hyperinflation physiotherapy (with manometer)</li></ul></div>
+<div><h4>Contraindications / caution</h4><ul><li>No absolute</li><li>Spontaneously breathing patient: many valves need effort to open; poor seal → low FiO₂ (passive O₂ unreliable)</li><li><b>PEEP valve caution</b>: hypovolaemia/shock, raised ICP, untreated pneumothorax, bronchopleural fistula</li><li>Unprotected airway with high pressures → gastric insufflation</li><li>Neonates: T-piece resuscitator preferred (controlled PIP/PEEP)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th></th><th>Adult</th><th>Child</th><th>Neonate</th></tr>
+<tr><td>Vt</td><td>~6–7 mL/kg (400–600 mL) — <b>just visible chest rise</b>, over ~1 s</td><td>Visible chest rise</td><td>PIP ~20–25 cmH₂O (term)</td></tr>
+<tr><td>Rate</td><td>CPR 30:2; with advanced airway <b>1 breath / 6 s (10/min)</b>; resp arrest 10–12/min</td><td>1 breath every 2–3 s (20–30/min)</td><td>40–60/min</td></tr>
+<tr><td>O₂</td><td>10–15 L/min + reservoir</td><td>10–15 L/min</td><td>Start 21% (term), 21–30% (preterm), titrate</td></tr>
+<tr><td>PEEP</td><td>5–10 (up to 15–20)</td><td>5</td><td>5–6 cmH₂O</td></tr></table></div>
+<ul><li><b>Pre-use test</b>: occlude patient port, squeeze → bag resists/pop-off opens; release → re-inflates; patient valve moves; reservoir fills; PEEP valve on <b>exhalation port</b>. Check assembly (duckbill orientation).</li>
+<li>One-hand squeeze of adult bag ≈ 500–600 mL; two-hand full squeeze can exceed 1 L — too much.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="flow">
+<div class="fs q">No chest rise during BMV</div><div class="ar"></div>
+<div class="fs">Reposition: head tilt–chin lift / jaw thrust · ramp</div><div class="ar"></div>
+<div class="fs">Adjuncts: OPA / 2 NPAs · correct mask size</div><div class="ar"></div>
+<div class="fs">Two-person "VE" grip (one holds mask, other squeezes)</div><div class="ar"></div>
+<div class="fs">Check pop-off not venting · valve assembly · obstruction/laryngospasm (CPAP, deepen)</div><div class="ar"></div>
+<div class="fs st">Still failing → SGA (Plan B/C)</div>
+</div>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Bag won't re-inflate</td><td>Intake valve blocked; reservoir valve fault</td></tr>
+<tr><td>Low FiO₂</td><td>O₂ not connected/low flow, reservoir missing/not filling, poor seal</td></tr>
+<tr><td>Patient can't exhale / pressure building</td><td>Patient valve stuck (secretions), mis-assembled, PEEP valve on wrong port → disconnect</td></tr>
+<tr><td>Gastric distension</td><td>Lower Vt, slower squeeze, OG decompression, airway adjunct/SGA</td></tr>
+<tr><td>Hypotension after bagging</td><td>Hyperventilation/auto-PEEP → slower rate, allow full exhalation</td></tr>
+<tr><td>PEEP not maintained</td><td>Mask leak — improve seal</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Gastric insufflation → regurgitation/aspiration</b> (esp. pressures &gt;~20 cmH₂O) · barotrauma/volutrauma · <b>hyperventilation</b> → hypocapnia, ↑ intrathoracic pressure → ↓ venous return and coronary perfusion in CPR · auto-PEEP · valve malfunction · cross-infection · facial/eye pressure injury.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Operator-dependent Vt/pressure; poor "feel" of compliance vs Mapleson; FiO₂ variable without reservoir/seal; PEEP only with tight seal; passive O₂ to spontaneously breathing patients unreliable with many designs.</li>
+<li><b>PreVent (Casey, NEJM 2019; n=401)</b>: BMV between induction and laryngoscopy ↓ severe hypoxaemia (10.9% vs 22.8%) without ↑ aspiration.</li>
+<li><b>Aufderheide (Circulation 2004)</b>: hyperventilation during CPR ↓ coronary perfusion and survival (animal + observational) → 10 breaths/min with advanced airway.</li>
+<li><b>PREOXI (Gibbs, NEJM 2024)</b>: NIV pre-oxygenation better than face mask → BVM + PEEP valve is the bedside substitute when NIV unavailable.</li>
+<li>Two-hand mask seal superior to one-hand technique.</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>"Ambu bag vs Mapleson C?" → Ambu: works without O₂ source, robust for CPR/transport, but poor feel and unreliable passive O₂. Mapleson C: needs FGF, gives CPAP and passive O₂ to spontaneously breathing patients, feel of compliance, but barotrauma risk if APL closed.</li><li>Where does the PEEP valve go? → On the <b>exhalation port</b> of the patient valve, never the inlet.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part" style="background:var(--ink);color:var(--card)" id="rapid">RAPID REVISION — MAGIC NUMBERS (night-before sheet)</div>
+<div class="tw"><table>
+<tr><th>Instrument</th><th>One-liner</th><th>Numbers to quote</th><th>Landmark evidence</th></tr>
+<tr><td>Macintosh</td><td>Curved, vallecula, indirect lift</td><td>Sizes 3/4 · max 3+1 attempts · ETT 21/23 cm</td><td>DEVICE 2023 (VL 85% vs DL 71%)</td></tr>
+<tr><td>Miller</td><td>Straight, lifts epiglottis directly</td><td>00 preterm, 0 term, 1 infant · Age/4 + 4</td><td>VISI 2023 (VL better in infants)</td></tr>
+<tr><td>McCoy</td><td>Mac + lever-hinged tip</td><td>Improves CL ~1 grade · tip flex ~70°</td><td>McCoy &amp; Mirakhur 1993</td></tr>
+<tr><td>Video-L</td><td>Indirect view, 3 geometries</td><td>Stylet 60–90° for hyperangulated · 4-step look</td><td>MACMAN 2017 · DEVICE 2023 · Cochrane 2022</td></tr>
+<tr><td>Bougie</td><td>Coudé tip, clicks + hold-up</td><td>60 cm, 15 Fr, tip 35–40° · hold-up 24–40 cm · ETT ≥6.0</td><td>Driver 2018 (96 vs 82%) · BOUGIE 2021 (NS)</td></tr>
+<tr><td>LMA</td><td>Perilaryngeal seal, tip in UOS</td><td>Cuff ≤60 cmH₂O · seal ~20 (cLMA), 25–30 (2nd gen) · (size−1)×10 mL</td><td>NAP4 · PART 2018</td></tr>
+<tr><td>i-gel</td><td>Gel cuff, no inflation</td><td>3-4-5 = yellow-green-orange = ETT 6-7-8 · seal 24–30</td><td>AIRWAYS-2 2018</td></tr>
+<tr><td>ETT</td><td>HVLP cuff, definitive airway</td><td>Cuff 20–30 · tip 4±1 cm above carina · cuff leak &lt;110 mL</td><td>NASCENT · SSD meta · François 2007</td></tr>
+<tr><td>Trach tubes</td><td>Short path, ↓ dead space</td><td>F 7 / M 8 ID · capping 24–48 h · TIF peaks 1–3 wk</td><td>TracMan 2013 · NAP4 · NTSP 2012</td></tr>
+<tr><td>Cuff manometer</td><td>Intracuff ≈ mucosal pressure</td><td>20–30 cmH₂O · LMA ≤60 · 1 mmHg = 1.36 cmH₂O</td><td>Seegobin 1984 · Nseir 2011</td></tr>
+<tr><td>Bronchoscope</td><td>Coherent bundle, TIR</td><td>ETT ID ≥ OD + 2 mm · BAL ≥10⁴, PSB ≥10³, ETA ≥10⁵–10⁶ · lidocaine ≤9 mg/kg LBW</td><td>Fagon 2000 · CCCTG 2006 · DAS ATI 2020</td></tr>
+<tr><td>Cric kit</td><td>Scalpel–bougie–tube</td><td>No.10 blade · 6.0 cuffed · CTM ~10 × 20–30 mm · vertical 8–10 cm if impalpable</td><td>NAP4 (cannula ~60% fail) · DAS 2015/2018</td></tr>
+<tr><td>Aintree</td><td>SGA → ETT over FOB</td><td>56 cm · ID 4.7 · OD 6.5 · FOB ≤4.0 · ETT ≥7.0 · Rapi-Fit</td><td>DAS 2015 Plan B → C</td></tr>
+<tr><td>Venturi</td><td>Jet entrainment, fixed FiO₂</td><td>Air:O₂ = (100−F)/(F−21) · 24→60% · +50% flow if RR &gt;30</td><td>BTS 2017 · Austin 2010</td></tr>
+<tr><td>NRB</td><td>Reservoir + one-way valves</td><td>15 L/min · bag ≥⅓ full · FiO₂ 0.6–0.85</td><td>PREOXI 2024 · IOTA 2018</td></tr>
+<tr><td>HFNC</td><td>Heated humidified high flow</td><td>60 L/min · 37 °C · 44 mg/L · ~1 cmH₂O per 10 L · ROX ≥4.88</td><td>FLORALI · Hernández · HIGH-WEAN · RECOVERY-RS</td></tr>
+<tr><td>Mapleson / JR</td><td>Valveless, FGF prevents rebreathing</td><td>A = MV (spont) · D 70–100 mL/kg (ctrl) · JR 2–3 × MV · "All Dogs Can Bite"</td><td>Mapleson 1954 · Jackson Rees 1950</td></tr>
+<tr><td>Ambu + PEEP</td><td>Self-inflating, works without O₂</td><td>Adult bag ~1.6 L · Vt 6–7 mL/kg · 10/min with airway · PEEP 5–10</td><td>PreVent 2019 · Aufderheide 2004</td></tr>
+</table></div>
+
+<div class="box pearl">
+<h4>Five answers that impress at any table</h4>
+<ul>
+<li><b>"How do you confirm tube position?"</b> — sustained waveform capnography first; everything else is supportive. "No trace = wrong place."</li>
+<li><b>"What's your plan if this fails?"</b> — name your Plan B/C/D (DAS ICU 2018) and the device for each.</li>
+<li><b>"How do you check it before use?"</b> — demonstrate: light, leak test, valve movement, zeroing the gauge.</li>
+<li><b>"What's the ICU-specific concern?"</b> — physiological difficulty (hypoxaemia, hypotension, acidosis) matters as much as anatomical difficulty.</li>
+<li><b>"Any recent trial?"</b> — DEVICE (VL), PreVent (BMV), PREOXI (NIV pre-ox), RECOVERY-RS (CPAP vs HFNO).</li>
+</ul></div>
+
+<p class="foot">Values are typical adult/manufacturer figures and guideline thresholds as commonly taught; device specifications (valve colours, cuff volumes) vary by brand — confirm against the device in hand. For revision use; follow local protocols for clinical practice.</p>
+</div>
+</body>
+</html>

@@ -253,6 +253,15 @@ def _check_frontmatter(t, file, line):
         iss.append(Issue("E-FM", "'chips' must be a JSON list of strings", file, line))
     if isinstance(fm.get("template"), str) and fm["template"] not in spec.TEMPLATES:
         iss.append(Issue("E-FM", "template must be one of %s" % ", ".join(spec.TEMPLATES), file, line))
+    kind = fm.get("kind")
+    if "kind" in fm and kind not in spec.KINDS:
+        iss.append(Issue("E-KIND", "kind must be %s (or leave it out for a theory note), got %r" % (" / ".join(repr(k) for k in spec.KINDS), kind), file, line))
+    order = fm.get("order")
+    if kind == "practical":
+        if not (isinstance(order, int) and not isinstance(order, bool) and 0 <= order <= spec.ORDER_MAX):
+            iss.append(Issue("E-ORDER", "a practical note needs `order` as an integer 0-%d, got %r" % (spec.ORDER_MAX, order), file, line))
+    elif "order" in fm:
+        iss.append(Issue("E-ORDER", "`order` is only for practical notes (kind: \"practical\")", file, line))
 
 
 # ----------------------------------------------------------------------------- plain text (evidence, numbers, words)

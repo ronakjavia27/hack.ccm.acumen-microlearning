@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECMO, Pacing &amp; RRT Instruments</title>
+<style>
+:root{
+ --bg:#f5f6fa;--card:#ffffff;--ink:#18202e;--muted:#5a6375;--line:#dfe4ee;--soft:#f0f3f9;
+ --a:#2459d6;--a-bg:#e9f0ff;--s:#0b8a7f;--s-bg:#e3f5f2;--d:#7a3bd9;--d-bg:#f1eaff;--o:#d8590b;--o-bg:#fff0e5;
+ --pearl:#fff7d6;--pearl-l:#e2bd3a;--trap:#ffeded;--trap-l:#d64545;--num:#fff3c4;--num-l:#c99a06;
+ --go:#e5f6ea;--go-l:#2f9e57;--stop:#fdeaea;--stop-l:#cf3b3b;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}}
+:root[data-theme="dark"]{
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1020px;margin:0 auto;padding:16px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .25em}
+h2{font-size:1.3rem;margin:0;line-height:1.25}
+h3{font-size:1rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+p{margin:.35em 0}
+ul{margin:.3em 0;padding-left:1.15em}
+li{margin:.15em 0}
+a{color:var(--a)}
+b,strong{font-weight:650}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.hero .sub{color:var(--muted);margin:0}
+.seven{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.seven div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:.88rem;display:flex;gap:8px;align-items:center}
+.n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-size:.8rem;font-weight:700}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 -16px 6px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chips a{flex:0 0 auto;text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.chips a.ca{border-color:var(--a)} .chips a.cs{border-color:var(--s)} .chips a.cd{border-color:var(--d)} .chips a.co{border-color:var(--o)}
+.part{margin:26px 0 10px;padding:10px 14px;border-radius:12px;color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.part.ca{background:var(--a)} .part.cs{background:var(--s)} .part.cd{background:var(--d)} .part.co{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .part{color:#0f131a}}
+:root[data-theme="dark"] .part{color:#0f131a}
+.inst{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0 22px;overflow:hidden;scroll-margin-top:56px}
+.ih{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ca .ih{background:var(--a-bg)} .cs .ih{background:var(--s-bg)} .cd .ih{background:var(--d-bg)} .co .ih{background:var(--o-bg)}
+.tag{flex:0 0 auto;font-weight:800;font-size:.85rem;padding:4px 8px;border-radius:8px;color:#fff}
+.ca .tag{background:var(--a)} .cs .tag{background:var(--s)} .cd .tag{background:var(--d)} .co .tag{background:var(--o)}
+.one{color:var(--muted);font-size:.92rem;margin-top:3px}
+.body{padding:6px 16px 14px}
+.pt{padding:12px 0;border-bottom:1px dashed var(--line)}
+.pt:last-of-type{border-bottom:0}
+.ca .pt h3{color:var(--a)} .cs .pt h3{color:var(--s)} .cd .pt h3{color:var(--d)} .co .pt h3{color:var(--o)}
+.ca .pt .n{background:var(--a)} .cs .pt .n{background:var(--s)} .cd .pt .n{background:var(--d)} .co .pt .n{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pt .n{color:#0f131a}}
+:root[data-theme="dark"] .pt .n{color:#0f131a}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.g2>div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.g2 h4,.box h4{margin:0 0 4px;font-size:.92rem}
+.box{border-radius:12px;padding:10px 14px;margin:10px 0;border-left:5px solid}
+.pearl{background:var(--pearl);border-color:var(--pearl-l)}
+.trap{background:var(--trap);border-color:var(--trap-l)}
+.mn{background:var(--num);border-color:var(--num-l)}
+.tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:650;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.kbd{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.hl{background:linear-gradient(transparent 55%,var(--num) 55%);font-weight:650}
+.small{font-size:.85rem;color:var(--muted)}
+/* flowcharts */
+.flow{display:flex;flex-direction:column;max-width:660px;margin:12px auto}
+.fs{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);text-align:center;font-size:.9rem}
+.fs.q{background:var(--pearl);border:1.5px dashed var(--pearl-l);font-weight:650}
+.fs.go{background:var(--go);border-color:var(--go-l)}
+.fs.st{background:var(--stop);border-color:var(--stop-l);font-weight:650}
+.fs.hd{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.ar{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.1;margin:3px 0}
+.ar::before{content:"▼"}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+.fork>div{display:flex;flex-direction:column;min-width:0}
+.lab{font-size:.75rem;font-weight:800;text-align:center;letter-spacing:.04em;color:var(--muted);margin:3px 0}
+.flowtitle{font-weight:700;text-align:center;margin:14px 0 4px;font-size:.95rem}
+.top{display:block;text-align:right;font-size:.8rem;padding:0 16px 10px}
+.foot{color:var(--muted);font-size:.82rem;margin:24px 0}
+@media (max-width:520px){body{font-size:15px}.wrap{padding:12px}nav.toc{margin:0 -12px 6px;padding-left:12px;padding-right:12px}.body{padding:4px 12px 12px}.ih{padding:12px}h1{font-size:1.4rem}.fs{font-size:.84rem;padding:7px 7px}}
+@media print{nav.toc,.top{display:none}.inst,.pt,.box,.flow,.tw{break-inside:avoid}body{background:#fff}.wrap{max-width:none}}
+</style>
+
+<style>
+.svgbox{background:var(--soft);border-radius:12px;padding:8px;margin:8px 0;color:var(--ink)}
+.src{font-size:.82rem}.src li{margin:.3em 0}
+.circ{display:flex;flex-direction:column;max-width:560px;margin:10px auto}
+.circ .fs{text-align:left}
+.side{font-size:.78rem;color:var(--muted);display:block;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1>Mechanical Support, Electrical Therapy &amp; Renal Replacement — DrNB CCM Viva (Table Station)</h1>
+<p class="sub">14 instruments · same 7-point frame · updated to ACC/AHA ACS 2025, AHA &amp; ERC 2025 resuscitation, KDIGO 2026 draft and trials to 2026</p>
+<div class="seven">
+<div><span class="n">1</span>Working principle</div>
+<div><span class="n">2</span>Components</div>
+<div><span class="n">3</span>Indications &amp; contraindications</div>
+<div><span class="n">4</span>Settings &amp; normal values</div>
+<div><span class="n">5</span>Troubleshooting &amp; alarms</div>
+<div><span class="n">6</span>Complications</div>
+<div><span class="n">7</span>Limitations &amp; key evidence</div>
+</div>
+<div class="box pearl" style="margin-top:12px">
+<h4>Framing sentence for every extracorporeal device</h4>
+<p>"Every circuit has the same four problems: <b>access</b> (getting blood out), <b>the device</b> (pump, membrane, sorbent), <b>anticoagulation</b> (clotting vs bleeding) and <b>return</b> (getting blood back safely, without air). For each machine I check pressures, flows, anticoagulation targets and the patient — then I know where the problem is."</p>
+</div>
+</div>
+
+<div class="box mn">
+<h4>What's new (2023–2026) — quote at least one</h4>
+<ul>
+<li><b>2025 ACC/AHA ACS guideline</b>: microaxial flow pump (Impella CP) <b>Class 2a</b> in selected STEMI with severe/refractory cardiogenic shock (based on DanGer Shock); routine <b>IABP</b> and routine <b>VA-ECMO</b> in AMI-CS: <b>Class 3 (no benefit)</b>.</li>
+<li><b>DanGer Shock</b> (Møller, NEJM 2024; n=360 STEMI-CS): Impella CP ↓ 180-day mortality 45.8% vs 58.5% (HR 0.74), but more bleeding, limb ischaemia, sepsis and RRT. <b>ECLS-SHOCK</b> (Thiele, NEJM 2023; n=417): early VA-ECMO 30-day mortality 47.8% vs 49.0%, more bleeding and vascular complications.</li>
+<li><b>LEVOECMO</b> (JAMA 2026; n=205): levosimendan did not improve VA-ECMO weaning (68.3% both arms), more ventricular arrhythmias.</li>
+<li><b>AHA 2025 &amp; ERC 2025</b>: first biphasic shock ≥150 J (ERC); vector change to anterior–posterior after 3 failed shocks (ERC); <b>DSED/vector change usefulness not established</b> (AHA, 2b); AF cardioversion ≥200 J biphasic (AHA) / maximum energy first (ERC); unstable bradycardia → early transvenous pacing, TCP as bridge (ERC); ECPR for selected refractory arrest in capable systems.</li>
+<li><b>KDIGO AKI/AKD guideline update</b>: 2026 draft released for public review (March 2026) — the 2012 guideline remains the published reference until the final version.</li>
+<li><b>TIGRIS</b> (Lancet Respir Med 2026; n=157): polymyxin B haemoadsorption in high endotoxin activity (EAA 0.60–0.89) septic shock — Bayesian 28-day mortality 38.7% vs 45.1% (posterior probability 95.3%, borrowing EUPHRATES prior); SSC 2026 still recommends against routine use.</li>
+<li><b>CytoSorb / DrugSorb-ATR</b>: STAR-T (J Thorac Cardiovasc Surg 2026) — safe; less severe bleeding in the CABG subgroup on ticagrelor; FDA upheld De Novo denial (Aug 2025), resubmission planned.</li>
+<li><b>ISTH 2023 ECMO anticoagulation guidance</b>: UFH first-line, <b>anti-Xa 0.3–0.5 IU/mL</b>; bivalirudin/argatroban for HIT or heparin resistance; avoid routine no-anticoagulation.</li>
+</ul>
+</div>
+
+<nav class="toc"><div class="chips">
+<a class="ca" href="#ecmo">ECMO</a><a class="ca" href="#iabp">IABP</a><a class="ca" href="#impella">Impella</a><a class="ca" href="#mcs">MCS compare</a>
+<a class="cd" href="#defib">Defibrillator</a><a class="cd" href="#tcp">TC pacing</a><a class="cd" href="#tvp">TV pacing</a>
+<a class="cs" href="#crrt">CRRT machine</a><a class="cs" href="#filters">Filters</a><a class="cs" href="#cath">Dialysis catheter</a><a class="cs" href="#sled">SLED/IHD</a><a class="cs" href="#pd">PD catheter</a><a class="cs" href="#tpe">TPE</a><a class="cs" href="#hp">CytoSorb</a><a class="cs" href="#rca">Citrate</a>
+<a href="#rapid">Rapid revision</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="part ca">A · MECHANICAL CIRCULATORY &amp; RESPIRATORY SUPPORT</div>
+
+<!-- ===================== ECMO ===================== -->
+<section class="inst ca" id="ecmo">
+<div class="ih"><span class="tag">A1</span><div><h2>ECMO circuit — VV and VA (pump, oxygenator, cannulae, sweep gas)</h2><p class="one">Blood drained from a large vein → centrifugal pump → membrane oxygenator → returned to a vein (VV: lung support) or artery (VA: heart + lung support).</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul>
+<li><b>Oxygenation</b> depends on <b>blood flow</b> (and FdO₂, Hb, recirculation). <b>CO₂ removal</b> depends on <b>sweep gas flow</b> (CO₂ diffuses down a large gradient — very efficient).</li>
+<li><b>Centrifugal pump</b>: magnetically driven rotor creates a pressure gradient → <b>preload-dependent and afterload-sensitive</b> (flow falls with hypovolaemia, kinks, high SVR); non-occlusive, so retrograde flow can occur at low RPM.</li>
+<li><b>Oxygenator</b>: hollow-fibre <b>polymethylpentene (PMP)</b> membrane — gas inside fibres, blood outside; diffusion across a non-porous skin (no plasma leak); integrated <b>heat exchanger</b>.</li>
+<li><b>VV</b>: in series with native lungs — patient's own heart must provide CO; arterial SaO₂ is a mix of ECMO blood and native venous return. <b>VA</b>: in parallel with heart and lungs — provides CO and gas exchange but <b>raises LV afterload</b> (retrograde aortic flow in peripheral VA).</li>
+</ul>
+<div class="circ">
+<div class="fs hd">ECMO circuit — follow the blood</div><div class="ar"></div>
+<div class="fs"><b>Drainage cannula</b> (femoral/IJ, multistage) <span class="side">P1 drainage (pre-pump) pressure: negative, usually −20 to −80 mmHg; avoid &lt; −100</span></div><div class="ar"></div>
+<div class="fs"><b>Centrifugal pump</b> (2000–4000 RPM) <span class="side">Flow probe (ultrasonic) on return line</span></div><div class="ar"></div>
+<div class="fs"><b>P2 pre-oxygenator</b> pressure (positive) <span class="side">ΔP = P2 − P3 across membrane: low and stable; rising ΔP = oxygenator clot</span></div><div class="ar"></div>
+<div class="fs"><b>Oxygenator + heat exchanger</b> <span class="side">Sweep gas from blender (FdO₂ 0.21–1.0, 0–10+ L/min) → exhaust</span></div><div class="ar"></div>
+<div class="fs"><b>P3 post-oxygenator</b> · post-oxygenator blood gas (PaO₂ &gt;300 mmHg on FdO₂ 1.0 = healthy membrane)</div><div class="ar"></div>
+<div class="fs go"><b>Return cannula</b> → VV: IJ/SVC or femoral · VA: femoral artery (± distal perfusion cannula) or central aorta</div>
+</div></div>
+
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>Part</th><th>Details</th></tr>
+<tr><td>Drive console</td><td>Pump motor, RPM control, flow display, pressure monitors, battery, hand crank (back-up)</td></tr>
+<tr><td>Centrifugal pump head</td><td>Magnetically levitated/coupled rotor; low haemolysis vs roller pumps</td></tr>
+<tr><td>Oxygenator</td><td>PMP hollow fibre (~1.8–2.5 m²), heat exchanger, gas inlet/outlet, de-airing port; lifespan days–weeks</td></tr>
+<tr><td>Gas blender + flowmeter</td><td>Sets <b>FdO₂</b> and <b>sweep flow</b>; CO₂ may be added</td></tr>
+<tr><td>Heater–cooler</td><td>Water circuit to heat exchanger (temperature control, TTM)</td></tr>
+<tr><td>Tubing</td><td>Heparin/biocompatible-coated PVC, 3/8" typical adult, pressure ports, access ports (bridge in some circuits)</td></tr>
+<tr><td>Monitoring</td><td>Flow probe, P1/P2/P3, bubble detector, SvO₂/Hb sensor, temperature</td></tr>
+<tr><td>Emergency kit</td><td>Clamps (tubing ×4), spare oxygenator/pump head, primed circuit, hand crank</td></tr></table></div>
+<div class="tw"><table><tr><th>Configuration</th><th>Drainage</th><th>Return</th><th>Notes</th></tr>
+<tr><td>VV femoro-jugular</td><td>Femoral 23–25 Fr multistage, tip IVC/RA junction</td><td>R IJ 17–21 Fr, tip SVC</td><td>Commonest; keep tips apart to limit recirculation</td></tr>
+<tr><td>VV dual-lumen</td><td colspan="2">R IJ single bicaval cannula (e.g., 27–31 Fr); return jet aimed at tricuspid valve (TEE/fluoro guided)</td><td>Mobilisation, less recirculation if well placed</td></tr>
+<tr><td>VA peripheral</td><td>Femoral vein 21–25 Fr, tip RA</td><td>Femoral artery 15–19 Fr + <b>distal perfusion cannula 6–8 Fr</b> (SFA)</td><td>Fast (ECPR); LV afterload ↑; differential hypoxia</td></tr>
+<tr><td>VA central</td><td>RA</td><td>Ascending aorta</td><td>Post-cardiotomy; antegrade flow</td></tr>
+<tr><td>Hybrids</td><td colspan="2">VAV (add IJ return for differential hypoxia) · ECPELLA (VA + Impella LV unloading) · RA–PA (ProtekDuo + oxygenator)</td><td>Tailored</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>VV indications (ELSO 2021 / EOLIA criteria)</h4><ul><li>Severe ARDS despite optimal care (low Vt, high PEEP, <b>prone</b>, NMB): P/F <b>&lt;50 for &gt;3 h</b>, or <b>&lt;80 for &gt;6 h</b>, or <b>pH &lt;7.25 with PaCO₂ ≥60 for &gt;6 h</b> (RR 35, Pplat ≤32)</li><li>Bridge to lung transplant; severe air leak; status asthmaticus; inhalation injury</li></ul>
+<h4>VA indications</h4><ul><li>Refractory cardiogenic shock (SCAI D–E) as bridge to recovery/decision/VAD/transplant: myocarditis, post-cardiotomy, drug toxicity, PE with shock/arrest, hypothermia</li><li><b>ECPR</b>: refractory arrest in selected patients (witnessed, bystander CPR, shockable rhythm, low-flow &lt;60 min, age limits, reversible cause)</li></ul></div>
+<div><h4>Contraindications (mostly relative)</h4><ul><li>No exit strategy (not a candidate for recovery, VAD or transplant)</li><li>Contraindication to anticoagulation / active major bleeding</li><li>Severe irreversible brain injury; advanced malignancy; severe frailty/advanced age</li><li>Prolonged high-pressure ventilation (&gt;7–10 days, VV — relative)</li><li>VA: <b>severe aortic regurgitation</b>, <b>aortic dissection</b>, severe PAD (peripheral), unwitnessed arrest/long no-flow</li></ul></div></div></div>
+
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>VV</th><th>VA</th></tr>
+<tr><td>Blood flow</td><td>60–80 mL/kg/min (≈4–6 L/min)</td><td>50–60 mL/kg/min (CI ≈2.2–2.5); lowest flow that perfuses</td></tr>
+<tr><td>FdO₂</td><td>1.0 initially, wean</td><td>Titrate to right-radial PaO₂/SpO₂</td></tr>
+<tr><td>Sweep</td><td>Start ≈ blood flow (1:1), titrate to PaCO₂ — <b>lower PaCO₂ gradually</b> (rapid falls linked to neurological injury)</td><td>Same principle</td></tr>
+<tr><td>Targets</td><td>SaO₂ ≥85–88%, pH &gt;7.3</td><td>MAP ≥65, <b>pulse pressure &gt;10 mmHg</b> (aortic valve opening), lactate clearing</td></tr>
+<tr><td>Ventilator</td><td>"Lung rest": Pplat ≤25, ΔP ≤15, PEEP ≥10, RR 4–10, FiO₂ 0.3–0.5</td><td>Lung-protective; FiO₂ enough to oxygenate native output</td></tr>
+<tr><td>Anticoagulation</td><td colspan="2">UFH: <b>anti-Xa 0.3–0.5 IU/mL</b> (ISTH 2023) or aPTT 1.5–2× (≈60–80 s); ACT 180–220 s at bedside · bivalirudin/argatroban for HIT · low-intensity strategies when bleeding</td></tr>
+<tr><td>Transfusion</td><td colspan="2">Hb ≈7–8 g/dL (restrictive acceptable) · platelets &gt;50 × 10⁹/L (&gt;100 if bleeding) · fibrinogen &gt;1.5 g/L</td></tr>
+<tr><td>Haemolysis</td><td colspan="2">Plasma-free Hb &lt;50 mg/dL (&lt;0.5 g/L); LDH trend</td></tr></table></div>
+<p class="small"><b>Recirculation (VV)</b> = (S<sub>pre-oxy</sub>O₂ − SvO₂) / (S<sub>post-oxy</sub>O₂ − SvO₂). High pre-oxygenator saturation + low SaO₂ = recirculation. <b>Weaning</b> — VV: sweep-off trial (FdO₂ 0.21 → sweep 0) on acceptable ventilator settings; VA: reduce flow to 1–1.5 L/min with echo (LVEF &gt;20–25%, LVOT VTI ≥10 cm, stable MAP on low support).</p></div>
+
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Clue</th><th>Action</th></tr>
+<tr><td><b>Access insufficiency</b> ("chatter")</td><td>Line shaking, P1 very negative, flow falls at same RPM</td><td>Volume, ↓ RPM, check cannula position/kink, IAP, tamponade, cough/agitation</td></tr>
+<tr><td>Low flow, normal P1</td><td>High afterload / return obstruction</td><td>Check kink, clot, high SVR (VA), P3 high</td></tr>
+<tr><td><b>Hypoxaemia on VV</b></td><td>—</td><td>Check: post-oxy PaO₂ (membrane), recirculation, flow vs native CO (high CO dilutes), Hb, FdO₂; ↑ flow, reposition, cool fever, β-blocker for very high CO</td></tr>
+<tr><td><b>Oxygenator failure</b></td><td>Post-oxy PaO₂ &lt;150–200 on FdO₂ 1.0, ↑ΔP, ↑ D-dimer/haemolysis, visible clot</td><td>Plan elective change-out</td></tr>
+<tr><td>Rising PaCO₂</td><td>Water condensation in fibres, sweep disconnected</td><td>Brief high-flow "sigh" of sweep; check gas line</td></tr>
+<tr><td><b>Differential (north–south / Harlequin) hypoxia</b> (peripheral VA)</td><td>Low right-radial SpO₂ with good femoral SpO₂ — native LV ejects poorly oxygenated blood to coronaries/brain</td><td>↑ ventilator FiO₂/PEEP, ↑ ECMO flow, convert to <b>VAV</b> or central/axillary return</td></tr>
+<tr><td><b>LV distension</b> (VA)</td><td>Pulse pressure &lt;10, closed AV, pulmonary oedema, smoke in LV</td><td>↓ flow, inotrope, vasodilator, <b>vent</b>: Impella (ECPELLA), IABP, atrial septostomy, surgical vent</td></tr>
+<tr><td>Air in circuit</td><td>Bubble detector</td><td>Clamp, stop pump, de-air, find source (pre-pump negative side)</td></tr>
+<tr><td>Pump stop/power failure</td><td>—</td><td>Clamp return line (VA: prevent retrograde flow), hand crank</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<div class="g2"><div><h4>Patient</h4><b>Bleeding</b> (cannula sites, GI, ICH) · thrombosis/stroke · <b>haemolysis</b> · HIT, acquired von Willebrand syndrome · <b>limb ischaemia</b> (VA without DPC), compartment syndrome · LV distension, pulmonary oedema, LV thrombus · differential hypoxia · infection · AKI · neurological injury (ICH, hypoxic, rapid PaCO₂ change).</div>
+<div><h4>Circuit</h4>Oxygenator thrombosis/failure · pump thrombosis (haemolysis, noise) · air embolism · cannula dislodgement/decannulation (catastrophic) · tubing rupture · gas exchange failure from condensation · heater failure.</div></div></div>
+
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Resource-intensive, needs specialist centre and team; complications common; no mortality benefit shown in AMI-CS.</li>
+<li><b>CESAR</b> (Peek, Lancet 2009; n=180): referral to ECMO centre ↓ death/severe disability at 6 months (37% vs 53%).</li>
+<li><b>EOLIA</b> (Combes, NEJM 2018; n=249): 60-day mortality 35% vs 46% (RR 0.76, p=0.09; 28% crossover); IPD meta-analysis (Combes, ICM 2020) — 90-day mortality 36% vs 48%.</li>
+<li><b>PRONECMO</b> (Schmidt, JAMA 2023): prone positioning on VV-ECMO did not shorten time to successful weaning.</li>
+<li><b>ECLS-SHOCK</b> (NEJM 2023) and <b>ECMO-CS</b> (Circulation 2023): no mortality benefit from early VA-ECMO in CS → 2025 ACC/AHA: routine VA-ECMO in AMI-CS Class 3.</li>
+<li><b>ECPR</b>: ARREST (Lancet 2020; survival 43% vs 7%, single-centre, stopped early) · Prague OHCA (JAMA 2022; 180-day good neuro 31.5% vs 22.0%, NS) · INCEPTION (NEJM 2023; 20% vs 16%, NS) → ECPR only in selected patients in high-performing systems (AHA/ERC 2025).</li>
+<li><b>LEVOECMO</b> (JAMA 2026): levosimendan did not improve weaning.</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>"VV-ECMO: patient still hypoxaemic despite full flow — why?" → recirculation, ECMO flow &lt; native CO, oxygenator failure, low Hb.</li><li>"Where do you check oxygenation on peripheral VA?" → <b>right radial</b> (reflects blood reaching coronaries/brain).</li><li>"Oxygenation = blood flow; CO₂ = sweep." Say it.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== IABP ===================== -->
+<section class="inst ca" id="iabp">
+<div class="ih"><span class="tag">A2</span><div><h2>Intra-aortic balloon pump (IABP)</h2><p class="one">Helium balloon in the descending aorta inflates in diastole and deflates just before systole (counterpulsation) → ↑ coronary perfusion, ↓ afterload.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Inflation at the dicrotic notch</b> (aortic valve closure) → displaces blood → <b>diastolic augmentation</b> → ↑ coronary perfusion pressure (coronaries fill in diastole) and ↑ perfusion of distal organs.</li>
+<li><b>Deflation just before systole</b> (on R wave / pre-ejection) → "vacuum" effect → ↓ aortic end-diastolic pressure → <b>↓ afterload</b>, ↓ LV wall tension, ↓ myocardial O₂ demand; CO ↑ ~0.5–1 L/min.</li>
+<li><b>Why helium?</b> Low density → fast shuttle in and out of the balloon (accurate timing at high heart rates); inert. CO₂ is more soluble in blood (safer if the balloon ruptures) but denser and slower — used in older consoles.</li></ul>
+<div class="svgbox"><svg viewBox="0 0 400 200" width="100%" role="img" aria-label="IABP 1:2 waveform"><path d="M15.0,132.8 L15.6,132.8 L16.2,132.7 L16.9,132.5 L17.5,132.1 L18.1,131.6 L18.8,130.8 L19.4,129.6 L20.0,127.8 L20.6,125.2 L21.2,121.6 L21.9,116.9 L22.5,110.8 L23.1,103.7 L23.8,96.0 L24.4,88.3 L25.0,81.2 L25.6,75.1 L26.2,70.3 L26.9,66.7 L27.5,64.2 L28.1,62.3 L28.8,61.1 L29.4,60.3 L30.0,59.8 L30.6,60.2 L31.2,60.7 L31.9,61.3 L32.5,62.0 L33.1,62.7 L33.8,63.4 L34.4,64.2 L35.0,64.9 L35.6,65.6 L36.2,66.4 L36.9,67.1 L37.5,67.8 L38.1,68.5 L38.8,69.3 L39.4,70.0 L40.0,70.7 L40.6,71.3 L41.2,72.0 L41.9,72.7 L42.5,73.4 L43.1,74.0 L43.8,74.7 L44.4,75.3 L45.0,76.0 L45.6,76.6 L46.2,77.2 L46.9,77.8 L47.5,78.3 L48.1,78.5 L48.8,78.2 L49.4,76.9 L50.0,74.1 L50.6,69.7 L51.2,64.2 L51.9,58.6 L52.5,54.9 L53.1,52.6 L53.8,50.1 L54.4,47.5 L55.0,44.8 L55.6,42.0 L56.2,39.1 L56.9,36.4 L57.5,33.9 L58.1,31.6 L58.8,29.4 L59.4,27.1 L60.0,24.4 L60.6,21.2 L61.2,17.8 L61.9,14.4 L62.5,11.2 L63.1,8.6 L63.8,6.5 L64.4,4.8 L65.0,3.6 L65.6,2.7 L66.2,2.2 L66.9,2.1 L67.5,2.3 L68.1,3.0 L68.8,4.0 L69.4,5.4 L70.0,7.1 L70.6,9.2 L71.2,11.6 L71.9,14.3 L72.5,17.3 L73.1,20.5 L73.8,23.9 L74.4,27.6 L75.0,31.3 L75.6,35.2 L76.2,39.1 L76.9,43.1 L77.5,47.1 L78.1,51.1 L78.8,55.1 L79.4,59.0 L80.0,62.7 L80.6,66.4 L81.2,69.9 L81.9,73.3 L82.5,76.6 L83.1,79.7 L83.8,82.6 L84.4,85.3 L85.0,87.8 L85.6,90.2 L86.2,92.4 L86.9,94.5 L87.5,96.4 L88.1,98.1 L88.8,99.7 L89.4,101.1 L90.0,102.4 L90.6,103.7 L91.2,104.7 L91.9,105.7 L92.5,106.7 L93.1,107.5 L93.8,108.2 L94.4,108.9 L95.0,109.5 L95.6,110.1 L96.2,110.6 L96.9,111.1 L97.5,111.6 L98.1,112.0 L98.8,112.4 L99.4,112.7 L100.0,113.1 L100.6,113.4 L101.2,113.7 L101.9,114.1 L102.5,114.3 L103.1,114.6 L103.8,114.9 L104.4,115.2 L105.0,115.4 L105.6,115.7 L106.2,115.9 L106.9,116.2 L107.5,116.4 L108.1,116.7 L108.8,116.9 L109.4,117.1 L110.0,117.4 L110.6,117.6 L111.2,117.8 L111.9,118.0 L112.5,118.3 L113.1,118.5 L113.8,118.7 L114.4,118.9 L115.0,119.1 L115.6,119.3 L116.2,119.5 L116.9,119.7 L117.5,119.9 L118.1,120.1 L118.8,120.3 L119.4,120.5 L120.0,120.7 L120.6,120.9 L121.2,121.1 L121.9,121.3 L122.5,121.5 L123.1,121.7 L123.8,121.9 L124.4,122.2 L125.0,122.4 L125.6,122.7 L126.2,123.0 L126.9,123.4 L127.5,123.8 L128.1,124.3 L128.8,124.9 L129.4,125.6 L130.0,126.4 L130.6,127.3 L131.2,128.3 L131.9,129.4 L132.5,130.5 L133.1,131.7 L133.8,132.9 L134.4,134.0 L135.0,135.1 L135.6,136.0 L136.2,136.7 L136.9,137.2 L137.5,137.4 L138.1,137.5 L138.8,137.2 L139.4,136.8 L140.0,148.3 L140.6,148.1 L141.2,147.7 L141.9,146.9 L142.5,145.8 L143.1,144.4 L143.8,142.5 L144.4,140.0 L145.0,136.8 L145.6,132.7 L146.2,127.4 L146.9,120.7 L147.5,112.5 L148.1,103.2 L148.8,93.2 L149.4,83.3 L150.0,74.3 L150.6,66.6 L151.2,60.5 L151.9,55.9 L152.5,52.5 L153.1,50.1 L153.8,48.4 L154.4,47.3 L155.0,46.6 L155.6,47.0 L156.2,47.5 L156.9,48.2 L157.5,49.0 L158.1,49.8 L158.8,50.6 L159.4,51.4 L160.0,52.3 L160.6,53.1 L161.2,54.0 L161.9,54.8 L162.5,55.7 L163.1,56.5 L163.8,57.3 L164.4,58.2 L165.0,59.0 L165.6,59.8 L166.2,60.6 L166.9,61.4 L167.5,62.2 L168.1,62.9 L168.8,63.7 L169.4,64.5 L170.0,65.2 L170.6,66.0 L171.2,66.7 L171.9,67.4 L172.5,68.1 L173.1,68.9 L173.8,69.6 L174.4,70.3 L175.0,71.0 L175.6,71.6 L176.2,72.3 L176.9,73.0 L177.5,73.7 L178.1,74.3 L178.8,75.0 L179.4,75.6 L180.0,76.3 L180.6,77.0 L181.2,77.8 L181.9,78.8 L182.5,80.1 L183.1,81.6 L183.8,83.3 L184.4,84.7 L185.0,85.7 L185.6,85.9 L186.2,85.6 L186.9,85.2 L187.5,84.8 L188.1,84.7 L188.8,84.9 L189.4,85.2 L190.0,85.7 L190.6,86.2 L191.2,86.8 L191.9,87.3 L192.5,87.8 L193.1,88.3 L193.8,88.9 L194.4,89.4 L195.0,89.9 L195.6,90.4 L196.2,90.9 L196.9,91.3 L197.5,91.8 L198.1,92.3 L198.8,92.8 L199.4,93.3 L200.0,93.7 L200.6,94.2 L201.2,94.6 L201.9,95.1 L202.5,95.5 L203.1,96.0 L203.8,96.4 L204.4,96.9 L205.0,97.3 L205.6,97.7 L206.2,98.1 L206.9,98.5 L207.5,99.0 L208.1,99.4 L208.8,99.8 L209.4,100.2 L210.0,100.6 L210.6,101.0 L211.2,101.3 L211.9,101.7 L212.5,102.1 L213.1,102.5 L213.8,102.9 L214.4,103.2 L215.0,103.6 L215.6,104.0 L216.2,104.3 L216.9,104.7 L217.5,105.0 L218.1,105.4 L218.8,105.7 L219.4,106.1 L220.0,106.4 L220.6,106.7 L221.2,107.1 L221.9,107.4 L222.5,107.7 L223.1,108.0 L223.8,108.4 L224.4,108.7 L225.0,109.0 L225.6,109.3 L226.2,109.6 L226.9,109.9 L227.5,110.2 L228.1,110.5 L228.8,110.8 L229.4,111.1 L230.0,111.4 L230.6,111.6 L231.2,111.9 L231.9,112.2 L232.5,112.5 L233.1,112.8 L233.8,113.0 L234.4,113.3 L235.0,113.6 L235.6,113.8 L236.2,114.1 L236.9,114.3 L237.5,114.6 L238.1,114.9 L238.8,115.1 L239.4,115.4 L240.0,115.6 L240.6,115.8 L241.2,116.1 L241.9,116.3 L242.5,116.6 L243.1,116.8 L243.8,117.0 L244.4,117.2 L245.0,117.5 L245.6,117.7 L246.2,117.9 L246.9,118.1 L247.5,118.4 L248.1,118.6 L248.8,118.8 L249.4,119.0 L250.0,119.2 L250.6,119.4 L251.2,119.6 L251.9,119.8 L252.5,120.0 L253.1,120.2 L253.8,120.4 L254.4,120.6 L255.0,120.8 L255.6,121.0 L256.2,121.2 L256.9,121.4 L257.5,121.6 L258.1,121.7 L258.8,121.9 L259.4,122.1 L260.0,122.3 L260.6,122.5 L261.2,122.6 L261.9,122.8 L262.5,123.0 L263.1,123.1 L263.8,123.3 L264.4,123.5 L265.0,132.8 L265.6,132.8 L266.2,132.7 L266.9,132.5 L267.5,132.1 L268.1,131.6 L268.8,130.8 L269.4,129.6 L270.0,127.8 L270.6,125.2 L271.2,121.6 L271.9,116.9 L272.5,110.8 L273.1,103.7 L273.8,96.0 L274.4,88.3 L275.0,81.2 L275.6,75.1 L276.2,70.3 L276.9,66.7 L277.5,64.2 L278.1,62.3 L278.8,61.1 L279.4,60.3 L280.0,59.8 L280.6,60.2 L281.2,60.7 L281.9,61.3 L282.5,62.0 L283.1,62.7 L283.8,63.4 L284.4,64.2 L285.0,64.9 L285.6,65.6 L286.2,66.4 L286.9,67.1 L287.5,67.8 L288.1,68.5 L288.8,69.3 L289.4,70.0 L290.0,70.7 L290.6,71.3 L291.2,72.0 L291.9,72.7 L292.5,73.4 L293.1,74.0 L293.8,74.7 L294.4,75.3 L295.0,76.0 L295.6,76.6 L296.2,77.2 L296.9,77.8 L297.5,78.3 L298.1,78.5 L298.8,78.2 L299.4,76.9 L300.0,74.1 L300.6,69.7 L301.2,64.2 L301.9,58.6 L302.5,54.9 L303.1,52.6 L303.8,50.1 L304.4,47.5 L305.0,44.8 L305.6,42.0 L306.2,39.1 L306.9,36.4 L307.5,33.9 L308.1,31.6 L308.8,29.4 L309.4,27.1 L310.0,24.4 L310.6,21.2 L311.2,17.8 L311.9,14.4 L312.5,11.2 L313.1,8.6 L313.8,6.5 L314.4,4.8 L315.0,3.6 L315.6,2.7 L316.2,2.2 L316.9,2.1 L317.5,2.3 L318.1,3.0 L318.8,4.0 L319.4,5.4 L320.0,7.1 L320.6,9.2 L321.2,11.6 L321.9,14.3 L322.5,17.3 L323.1,20.5 L323.8,23.9 L324.4,27.6 L325.0,31.3 L325.6,35.2 L326.2,39.1 L326.9,43.1 L327.5,47.1 L328.1,51.1 L328.8,55.1 L329.4,59.0 L330.0,62.7 L330.6,66.4 L331.2,69.9 L331.9,73.3 L332.5,76.6 L333.1,79.7 L333.8,82.6 L334.4,85.3 L335.0,87.8 L335.6,90.2 L336.2,92.4 L336.9,94.5 L337.5,96.4 L338.1,98.1 L338.8,99.7 L339.4,101.1 L340.0,102.4 L340.6,103.7 L341.2,104.7 L341.9,105.7 L342.5,106.7 L343.1,107.5 L343.8,108.2 L344.4,108.9 L345.0,109.5 L345.6,110.1 L346.2,110.6 L346.9,111.1 L347.5,111.6 L348.1,112.0 L348.8,112.4 L349.4,112.7 L350.0,113.1 L350.6,113.4 L351.2,113.7 L351.9,114.1 L352.5,114.3 L353.1,114.6 L353.8,114.9 L354.4,115.2 L355.0,115.4 L355.6,115.7 L356.2,115.9 L356.9,116.2 L357.5,116.4 L358.1,116.7 L358.8,116.9 L359.4,117.1 L360.0,117.4 L360.6,117.6 L361.2,117.8 L361.9,118.0 L362.5,118.3 L363.1,118.5 L363.8,118.7 L364.4,118.9 L365.0,119.1 L365.6,119.3 L366.2,119.5 L366.9,119.7 L367.5,119.9 L368.1,120.1 L368.8,120.3 L369.4,120.5 L370.0,120.7 L370.6,120.9 L371.2,121.1 L371.9,121.3 L372.5,121.5 L373.1,121.7 L373.8,121.9 L374.4,122.2 L375.0,122.4 L375.6,122.7 L376.2,123.0 L376.9,123.4 L377.5,123.8 L378.1,124.3 L378.8,124.9 L379.4,125.6 L380.0,126.4 L380.6,127.3 L381.2,128.3 L381.9,129.4 L382.5,130.5 L383.1,131.7 L383.8,132.9 L384.4,134.0 L385.0,135.1 L385.6,136.0 L386.2,136.7" fill="none" style="stroke:var(--a)" stroke-width="2.5"/><g style="fill:currentColor" font-size="15" font-weight="700"><text x="25" y="53">B</text><text x="68" y="16">A</text><text x="150" y="40">C</text><text x="129" y="157">D</text><text x="255" y="145">E</text><text x="275" y="53">B</text><text x="318" y="16">A</text></g></svg>
+<p class="small" style="margin:4px 0 0"><b>1:2 assist.</b> A = augmented diastolic pressure (should be ≥ unassisted systole) · B = assisted systole (lower than unassisted, C) · C = unassisted systole · D = <b>balloon-assisted end-diastolic pressure</b> (lower than E) · E = unassisted end-diastolic pressure.</p></div></div>
+
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>Catheter</b>: 7.5–8 Fr dual lumen — outer lumen for helium, inner lumen for aortic pressure (or fibreoptic sensor at tip) and guidewire; polyurethane balloon.</li>
+<li><b>Balloon sizes</b> (by height): <b>34 mL</b> (152–162 cm) · <b>40 mL</b> (162–182 cm) · <b>50 mL</b> (&gt;182 cm). Balloon should occlude 80–90% of aortic diameter.</li>
+<li><b>Console</b>: helium cylinder, compressor/solenoid valves, trigger selection (ECG, pressure, pacer, internal), timing controls, assist ratio, augmentation volume, alarms, battery.</li>
+<li>Sheath (or sheathless) femoral insertion; ECG leads and transducer to console.</li></ul></div>
+
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Mechanical complications of MI</b>: acute MR, VSD — bridge to surgery</li><li>Refractory ischaemia/unstable angina bridging to revascularisation</li><li>Cardiogenic shock — <b>not routine</b> in AMI-CS (2025 ACC/AHA Class 3); selected HF-related shock, bridge to VAD/transplant</li><li>High-risk PCI/CABG support, weaning from CPB</li><li>LV venting on peripheral VA-ECMO</li><li>Refractory VT due to ischaemia</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Absolute</b>: moderate–severe <b>aortic regurgitation</b> (augmentation worsens AR), <b>aortic dissection</b>, abdominal/thoracic aortic aneurysm</li><li>Severe peripheral vascular disease, aorto-femoral grafts</li><li>Uncontrolled bleeding/sepsis, contraindication to anticoagulation (relative)</li><li>Severe tachyarrhythmia (timing unreliable)</li></ul></div></div></div>
+
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Position</b>: tip <b>1–2 cm distal to left subclavian artery</b> — on CXR at the 2nd–3rd intercostal space / just above the carina; proximal end above renal arteries.</li>
+<li><b>Trigger</b>: ECG (R wave) preferred; arterial pressure if ECG noisy; pacer trigger if paced; internal (asynchronous) only during cardiac arrest/CPB.</li>
+<li><b>Assist ratio</b> 1:1 (full), 1:2 to assess timing and to wean, 1:3.</li>
+<li><b>Anticoagulation</b>: heparin (aPTT ~1.5–2×) per local protocol; some omit at 1:1 when bleeding risk high.</li>
+<li><b>Never leave the balloon static</b> in the patient for more than a few minutes (thrombus) — follow manufacturer manual-inflation instructions if console fails.</li>
+<li><b>Weaning</b>: 1:1 → 1:2 → 1:3 (or ↓ augmentation volume) over hours with stable haemodynamics; stop heparin before removal.</li></ul></div>
+
+<div class="pt"><h3><span class="n">5</span>Troubleshooting — timing errors &amp; alarms</h3>
+<div class="tw"><table><tr><th>Error</th><th>Waveform</th><th>Consequence</th></tr>
+<tr><td><b>Early inflation</b></td><td>Inflation before dicrotic notch; augmentation merges with systole</td><td>Premature AV closure, ↑ LVEDV, ↑ afterload, AR-like</td></tr>
+<tr><td>Late inflation</td><td>Notch visible before augmentation</td><td>Sub-optimal coronary perfusion</td></tr>
+<tr><td>Early deflation</td><td>Sharp drop after augmentation, assisted EDP = unassisted EDP</td><td>No afterload reduction, possible retrograde coronary/carotid flow</td></tr>
+<tr><td><b>Late deflation</b> (most dangerous)</td><td>Assisted EDP ≥ unassisted EDP; prolonged rise of assisted systole</td><td><b>↑ afterload</b>, ↑ O₂ demand, LV ejects against inflated balloon</td></tr></table></div>
+<div class="tw"><table><tr><th>Alarm</th><th>Action</th></tr>
+<tr><td><b>Blood in helium tubing / helium leak</b></td><td><b>Balloon rupture</b> → stop pump, clamp, place patient flat/Trendelenburg, remove promptly (entrapment risk if clot forms)</td></tr>
+<tr><td>Trigger loss / irregular rhythm</td><td>Change ECG lead or trigger source; arrhythmia-specific mode; treat AF</td></tr>
+<tr><td>Poor augmentation</td><td>Low SV, hypovolaemia, tachycardia, balloon too small/in sheath, leak</td></tr>
+<tr><td>Kinked catheter / high pressure</td><td>Straighten leg (keep hip extended), check position on CXR</td></tr>
+<tr><td>Low helium</td><td>Change cylinder</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Limb ischaemia</b> (check distal pulses hourly), vascular injury (dissection, pseudoaneurysm, haematoma, retroperitoneal bleed) · <b>malposition</b>: too high → left subclavian/carotid occlusion (left arm ischaemia, stroke); too low → renal/mesenteric ischaemia (↓ urine output) · thrombocytopenia, haemolysis · <b>balloon rupture → helium embolism</b>, balloon entrapment · thromboembolism, stroke · infection · aortic dissection/perforation.</li></ul></div>
+
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Modest support (~0.5–1 L/min); depends on native LV function and stable rhythm; ineffective in tachycardia/severe AR.</li>
+<li><b>IABP-SHOCK II</b> (Thiele, NEJM 2012; n=600): 30-day mortality 39.7% vs 41.3% (RR 0.96); no difference at 1 and 6 years.</li>
+<li><b>CRISP-AMI</b> (JAMA 2011): no infarct-size reduction in anterior STEMI without shock.</li>
+<li><b>2025 ACC/AHA ACS</b>: routine IABP in AMI-CS Class 3 (no benefit); still used for mechanical complications and as bridge (ESC: may be considered).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== IMPELLA ===================== -->
+<section class="inst ca" id="impella">
+<div class="ih"><span class="tag">A3</span><div><h2>Impella (microaxial flow pump)</h2><p class="one">Catheter-mounted Archimedes-screw pump across the aortic valve, pulling blood from LV and ejecting into the ascending aorta — active LV unloading.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Continuous, non-pulsatile, <b>antegrade flow LV → aorta</b>, independent of native rhythm (in series with LV).</li>
+<li><b>Unloads LV</b>: ↓ LVEDP and wall stress → ↓ myocardial O₂ consumption; ↑ MAP, CO, coronary perfusion → shifts PV loop left (triangular loop).</li>
+<li>Flow depends on <b>pump speed (P-level)</b> and the <b>pressure difference</b> between aorta and LV (afterload, preload).</li>
+<li><b>Impella RP</b>: right-side version (IVC → PA) for RV failure.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>Device</th><th>Size / access</th><th>Max flow</th></tr>
+<tr><td>Impella 2.5</td><td>12 Fr pump, femoral</td><td>~2.5 L/min</td></tr>
+<tr><td><b>Impella CP</b> (SmartAssist)</td><td>14 Fr pump, femoral (axillary)</td><td>~3.5–4.3 L/min</td></tr>
+<tr><td>Impella 5.0 / <b>5.5</b></td><td>21 Fr, surgical axillary (5.5)</td><td>5.0–6.2 L/min</td></tr>
+<tr><td>Impella RP Flex</td><td>22 Fr, femoral/IJ vein → PA</td><td>&gt;4 L/min</td></tr></table></div>
+<ul><li>Catheter parts: <b>pigtail</b> (stabilises in LV), <b>inlet area</b> (in LV), cannula, <b>outlet area</b> (in aorta), <b>microaxial motor</b>, pressure/optical sensor, catheter shaft, repositioning sheath with sterile sleeve.</li>
+<li><b>Purge system</b>: continuous purge (dextrose 5% with heparin 25–50 U/mL, or bicarbonate-based purge as heparin-free option) at high pressure prevents blood entering the motor.</li>
+<li><b>Automated Impella Controller (AIC)</b>: P-levels (P0–P9), placement signal, motor current, flow estimate, purge pressure/flow, alarms.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>STEMI with severe/refractory cardiogenic shock</b> (selected; 2025 ACC/AHA Class 2a — DanGer Shock population)</li><li>Protected high-risk PCI</li><li>LV venting during VA-ECMO (ECPELLA)</li><li>Bridge to recovery/decision/VAD/transplant (5.5); myocarditis</li><li>RP: acute RV failure (RV infarction, post-LVAD, PE)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>LV thrombus</b></li><li><b>Mechanical aortic valve</b>, severe AS (very small AVA), moderate–severe AR</li><li>Aortic dissection/aneurysm, severe PAD or small iliofemoral vessels</li><li>VSD (right-to-left shunting with unloading), cardiac rupture</li><li>Contraindication to anticoagulation (relative)</li><li>Isolated RV failure (LV device worsens it) · RV failure + LV device → consider biventricular support</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Position</b> (Impella CP): <b>inlet ~3.5 cm below aortic annulus</b>, pointing to apex, clear of mitral apparatus — confirm by TTE (parasternal long axis); 5.5: ~5 cm. Recheck daily and after moves.</li>
+<li><b>Placement signal</b> = aortic pressure waveform; <b>motor current</b> pulsatile (different pressures across inlet/outlet) when correctly placed.</li>
+<li><b>P-levels</b>: titrate to haemodynamics; <b>never run below P2</b> in the patient (retrograde flow at P0/P1 = iatrogenic AR).</li>
+<li><b>Anticoagulation</b>: systemic heparin (ACT ~160–180 s or aPTT/anti-Xa per protocol) + purge heparin; purge pressure within manufacturer range.</li>
+<li><b>Haemolysis</b>: plasma-free Hb, LDH daily; dark urine.</li>
+<li><b>Weaning</b>: reduce P-level stepwise (e.g. by 1–2 every few hours) to P2 with echo and haemodynamic check, then remove.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm</th><th>Cause</th><th>Action</th></tr>
+<tr><td><b>Suction</b></td><td>Low LV volume, inlet against wall/papillary muscle, RV failure, malposition</td><td>↓ P-level, fluid, echo, reposition; assess RV</td></tr>
+<tr><td><b>Position wrong / pump in ventricle</b></td><td>Placement signal ventricular, flat motor current</td><td>Reduce to P2, reposition under echo/fluoro</td></tr>
+<tr><td>Pump position unknown</td><td>Low pulsatility (arrest, severe LV dysfunction)</td><td>Echo confirmation</td></tr>
+<tr><td>Purge pressure low</td><td>Leak, loose connection, cassette issue</td><td>Check purge system, change cassette</td></tr>
+<tr><td>Purge pressure high</td><td>Kinked tubing, thrombus in purge lumen</td><td>Straighten, change purge (consider bicarbonate purge / tPA per protocol)</td></tr>
+<tr><td><b>Haemolysis</b></td><td>Malposition, suction, high P-level</td><td>Reposition, ↓ P-level, check volume</td></tr>
+<tr><td>Low flow</td><td>Hypovolaemia, high afterload, thrombus</td><td>Volume, vasodilator, echo</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Haemolysis</b> · <b>bleeding</b> (access site, GI) · <b>limb ischaemia</b>, vascular injury · stroke · AKI/RRT need · sepsis · aortic/mitral valve injury · ventricular arrhythmias · device migration, thrombosis · tamponade (LV perforation, rare).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Partial support (CP), dependent on RV function and LV filling; cost; vascular complications; expertise required.</li>
+<li><b>DanGer Shock</b> (Møller, NEJM 2024; n=360 STEMI-CS): 180-day death <b>45.8% vs 58.5%</b> (HR 0.74); composite adverse events 24.0% vs 6.2%; moderate/severe bleeding 21.8% vs 11.9%; RRT 41.9% vs 26.7%.</li>
+<li>IMPRESS (JACC 2017; n=48): no difference vs IABP. Observational registries (Dhruva, JAMA 2020) suggested harm vs IABP — selection bias.</li>
+<li><b>2025 ACC/AHA ACS</b>: microaxial flow pump <b>Class 2a</b> in selected STEMI-CS.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<section class="inst ca" id="mcs">
+<div class="ih"><span class="tag">★</span><div><h2>MCS devices compared</h2><p class="one">The answer to "which device for this patient?"</p></div></div>
+<div class="body">
+<div class="tw"><table>
+<tr><th></th><th>IABP</th><th>Impella CP</th><th>VA-ECMO</th></tr>
+<tr><td>Mechanism</td><td>Counterpulsation</td><td>LV → aorta axial pump</td><td>RA → artery, with oxygenator</td></tr>
+<tr><td>Support</td><td>0.5–1 L/min</td><td>3.5–4.3 L/min</td><td>4–7 L/min</td></tr>
+<tr><td>LV afterload</td><td>↓</td><td>Unloads LV</td><td><b>↑</b> (needs vent)</td></tr>
+<tr><td>Myocardial O₂ demand</td><td>↓</td><td>↓↓</td><td>↑ / neutral</td></tr>
+<tr><td>Needs native rhythm/LV function</td><td>Yes</td><td>Partly (needs RV)</td><td>No</td></tr>
+<tr><td>Gas exchange</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Access</td><td>7.5–8 Fr</td><td>14 Fr</td><td>15–25 Fr ×2</td></tr>
+<tr><td>2025 ACC/AHA (AMI-CS)</td><td>Routine: Class 3</td><td>Selected STEMI-CS: Class 2a</td><td>Routine: Class 3</td></tr></table></div>
+<p class="small">SCAI shock stages A–E (at risk, beginning, classic, deteriorating, extremis) guide escalation; biventricular failure → VA-ECMO ± LV vent or BiPella.</p>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cd">B · ELECTRICAL THERAPY</div>
+
+<!-- ===================== DEFIB ===================== -->
+<section class="inst cd" id="defib">
+<div class="ih"><span class="tag">B1</span><div><h2>Defibrillator (manual, AED, synchronised cardioversion)</h2><p class="one">Capacitor stores energy and discharges a brief current through the chest → simultaneous depolarisation of a critical mass of myocardium → terminates re-entry, allowing the SA node to resume.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Current</b>, not energy, defibrillates. Energy stored in capacitor: <b>E = ½ C V²</b>; delivered current depends on <b>transthoracic impedance</b> (~70–80 Ω; range 25–150 Ω).</li>
+<li><b>Waveforms</b>: monophasic damped sine (needs 360 J) → <b>biphasic</b> truncated exponential (BTE), rectilinear biphasic, pulsed biphasic — current reverses mid-shock; <b>impedance compensation</b>; higher first-shock success at lower energy, less myocardial injury.</li>
+<li><b>Synchronised cardioversion</b>: shock timed to the R wave (avoid the vulnerable period on the T wave → VF).</li>
+<li><b>AED</b>: rhythm-analysis algorithm decides "shock/no shock".</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Power supply (battery/mains) → <b>charging circuit</b> (step-up transformer, rectifier) → <b>capacitor</b> → <b>discharge circuit</b> (switches; inductor shaped monophasic waveforms) → electrodes.</li>
+<li><b>Electrodes</b>: self-adhesive pads (hands-free; adult ~8–12 cm) or paddles with gel (firm ~8 kg pressure) · ECG monitor and leads · <b>energy selector, charge, shock, SYNC buttons</b> · impedance measurement · rhythm analysis (AED mode) · pacing module · recorder/data storage · ETCO₂/SpO₂ modules on monitor-defibrillators.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Unsynchronised</b>: VF, pulseless VT, polymorphic VT/torsades with pulse but unstable (can't sync reliably)</li><li><b>Synchronised</b>: unstable tachyarrhythmias with pulse — AF, flutter, SVT, monomorphic VT; elective cardioversion of AF/flutter</li></ul></div>
+<div><h4>Contraindications / cautions</h4><ul><li>Non-shockable rhythms (asystole, PEA)</li><li>Elective cardioversion: AF &gt;24–48 h without ≥3 weeks anticoagulation or TEE excluding LA thrombus</li><li>Digoxin toxicity, hypokalaemia (↑ post-shock arrhythmias) — correct first if elective</li><li>Multifocal atrial tachycardia, sinus tachycardia (won't respond)</li><li>Wet patient, O₂ source near chest, metal contact (safety)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Situation</th><th>Energy (adult)</th></tr>
+<tr><td>VF / pVT — biphasic</td><td>ERC 2025: first shock <b>≥150 J</b> (pulsed biphasic 130–150 J); escalate if possible · AHA: manufacturer dose (120–200 J), unknown → maximum · monophasic 360 J</td></tr>
+<tr><td>AF (synchronised)</td><td>AHA 2025: <b>≥200 J</b> biphasic first · ERC 2025: maximum output first</td></tr>
+<tr><td>Atrial flutter / SVT</td><td>70–120 J, escalate (ERC 2025)</td></tr>
+<tr><td>VT with pulse</td><td>120–150 J, escalate (ERC 2025)</td></tr>
+<tr><td>Paediatric</td><td>4 J/kg (ERC); AHA 2 J/kg then 4 J/kg (max 10 J/kg / adult dose)</td></tr></table></div>
+<ul><li><b>Pads</b>: antero-lateral (right infraclavicular + left mid-axillary V6) preferred initially; <b>antero-posterior</b> for vector change after 3 failed shocks (ERC 2025), and for elective AF cardioversion. ≥8 cm from pacemaker/ICD.</li>
+<li><b>Refractory VF</b>: ≥3 failed shocks → check pads, vector change; DSED not routine (ERC), usefulness not established (AHA 2025, 2b).</li>
+<li><b>Lower impedance</b>: good pad contact, shave hair, dry skin, end-expiration, not over breast tissue.</li>
+<li>Daily check: battery, test discharge, pads in date, sync function.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td><b>Shock not delivered in VF</b></td><td><b>SYNC left ON</b> (no R waves to sync) → switch off sync</td></tr>
+<tr><td>Sync marker on T wave / not on QRS</td><td>Change lead/gain until markers on each R wave</td></tr>
+<tr><td>"High impedance"/"check pads"</td><td>Poor contact, dry gel, hair — replace/press pads</td></tr>
+<tr><td>Re-sync needed after each shock</td><td>Many devices revert to unsynchronised — re-press SYNC</td></tr>
+<tr><td>Recurrent VF after shock</td><td>Shock success ≠ ROSC; treat cause (4H4T), amiodarone/lidocaine, vector change</td></tr>
+<tr><td>ICD/pacemaker present</td><td>Pads ≥8 cm away or AP; interrogate device after</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Skin burns · myocardial injury (troponin rise), transient ST changes · post-shock bradycardia/asystole or VF (unsynchronised shock on T wave) · <b>thromboembolism</b> after cardioversion of AF · implanted device damage · <b>operator/bystander shock</b> · <b>fire</b> (O₂ near sparks — remove O₂ ≥1 m) · pulmonary oedema (rare) · hypotension from sedation.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Success falls with time to defibrillation (~7–10% per minute without CPR); high impedance, obesity, refractory VF.</li>
+<li><b>DOSE-VF</b> (Cheskes, NEJM 2022; n=405 refractory VF): survival to discharge 13.3% standard vs 21.7% vector change vs 30.4% DSED — guidelines still cautious (AHA 2025 2b; ERC 2025 vector change, DSED not routine).</li>
+<li><b>BIPHASIC</b> (Stiell, Circulation 2007): escalating energy (200–300–360 J) better VF termination than fixed 150 J.</li>
+<li><b>AHA 2025 / ERC 2025</b> adult ALS guidelines; minimise peri-shock pauses (&lt;5 s); resume CPR immediately after shock.</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>"Why biphasic?" → lower energy, lower current needed, impedance-compensated, higher first-shock success, less myocardial damage.</li><li>"Polymorphic VT with pulse, unstable?" → <b>unsynchronised</b> shock (sync can't lock on).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== TCP ===================== -->
+<section class="inst cd" id="tcp">
+<div class="ih"><span class="tag">B2</span><div><h2>Transcutaneous pacing (TCP)</h2><p class="one">External pads deliver long-duration current pulses through the chest wall to pace the heart — fast, non-invasive bridge to transvenous pacing.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Current (mA) between large pads depolarises the ventricles; <b>long pulse width (~20–40 ms)</b> lowers the current needed and skeletal muscle stimulation vs short pulses.</li>
+<li><b>Demand mode</b> (VVI-like): senses intrinsic QRS via ECG leads and paces only when rate below set; <b>fixed/asynchronous</b> mode: paces regardless (risk of R-on-T; used when ECG noisy).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Monitor-defibrillator with <b>pacing module</b> · multifunction pads (defib + pace) · separate <b>3/5-lead ECG</b> (needed for demand sensing) · controls: <b>rate</b>, <b>output (mA, 0–200)</b>, mode (demand/fixed), start/stop pacer, pause.</li>
+<li>Pad position: <b>anterior–posterior</b> (anterior over cardiac apex/left parasternal = negative; posterior left infrascapular) or antero-lateral.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Haemodynamically unstable bradycardia (shock, syncope, ischaemia, heart failure) refractory to atropine/drugs — <b>bridge to TVP</b></li><li>Mobitz II, complete heart block with instability; asystole <b>with P waves</b> (ERC)</li><li>Standby in high-risk situations (new bifascicular block in MI, peri-procedure)</li><li>Overdrive pacing of some tachyarrhythmias (limited)</li></ul></div>
+<div><h4>Contraindications / limitations</h4><ul><li>Not effective in asystolic cardiac arrest (not recommended routinely)</li><li><b>Severe hypothermia</b> with bradycardia (physiological; VF risk) — relative</li><li>Skin damage at pad sites; conscious patient without analgesia/sedation</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Rate <b>60–80 bpm</b> (higher in specific cases).</li>
+<li>Start output low (or at a moderate level in arrest-like states) and increase until <b>electrical capture</b> — typical threshold <b>40–80 mA</b> (higher in obesity, COPD, effusion); set output <b>~5–10 mA above threshold</b>.</li>
+<li>Confirm <b>mechanical capture</b>: palpable <b>femoral</b> pulse, arterial line or SpO₂ pleth at paced rate (carotid pulse misleading because of muscle twitching).</li>
+<li>Analgesia/sedation (fentanyl, ketamine, midazolam).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>No capture despite high mA</td><td>Reposition pads (AP), check contact; correct hyperkalaemia/acidosis/ischaemia; drugs; urgent TVP</td></tr>
+<tr><td>False capture (artefact mistaken for QRS)</td><td>Look for wide QRS + T wave after each spike; check pulse/pleth</td></tr>
+<tr><td>Pacer not firing in demand mode</td><td>Oversensing (artefact) or ECG leads off → fix leads or switch to fixed</td></tr>
+<tr><td>Severe pain</td><td>Analgesia, sedation, lower rate/output to just above threshold</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Pain</b>, skeletal muscle contraction · skin burns (prolonged use) · failure to recognise loss of capture · induction of VF (asynchronous mode, rare) · masking of VF on monitor by pacing artefact.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Temporary (hours), painful, unreliable capture in obesity/emphysema/effusion.</li>
+<li><b>ERC 2025</b>: unstable symptomatic bradycardia refractory to drugs → establish early <b>transvenous pacing</b>; TCP as bridge or when TVP unavailable. Atropine 500 µg (ERC) / 1 mg (AHA) IV repeated to max 3 mg; avoid atropine in heart transplant and wide-QRS high-grade block.</li>
+<li>Prehospital pacing for asystolic arrest did not improve survival (Cummins, NEJM 1993).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== TVP ===================== -->
+<section class="inst cd" id="tvp">
+<div class="ih"><span class="tag">B3</span><div><h2>Temporary transvenous pacing (TVP)</h2><p class="one">Bipolar pacing wire through a central vein to the RV endocardium, connected to an external generator — reliable, painless pacing at low current.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Bipolar lead</b>: distal electrode (cathode, −) in contact with RV endocardium, proximal (anode, +) ~1–2 cm back → current depolarises adjacent myocardium → spreads (paced QRS has <b>LBBB morphology</b> from RV apex).</li>
+<li><b>Capture threshold</b> (minimum mA that captures) and <b>sensing threshold</b> (mV of intrinsic R wave detected).</li>
+<li>Modes: <b>VVI</b> (ventricular demand) usual; VOO (asynchronous); DDD (with atrial wire, mostly post-cardiac surgery epicardial).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>Pacing catheter</b>: 5–6 Fr bipolar, balloon-tipped flow-directed or semi-rigid; depth marks; connector pins (+/−). Option: active-fixation permanent lead with external generator ("temporary-permanent") for prolonged pacing.</li>
+<li>Introducer sheath (6 Fr) with sterile sleeve · <b>external pulse generator</b>: rate, output (mA), sensitivity (mV), mode, battery indicator, connecting cable · ECG/fluoroscopy/echo for placement.</li>
+<li>Routes: <b>right IJ</b> (preferred, straight path) · left SC · femoral (more displacement, infection, DVT). Preserve left SC/cephalic for permanent device.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Symptomatic/unstable bradycardia refractory to drugs (CHB, Mobitz II, sinus arrest) awaiting PPM or resolution (inferior MI, drug toxicity, hyperkalaemia)</li><li>Anterior MI with new bifascicular/alternating BBB (high-risk)</li><li>Overdrive pacing: recurrent torsades with pauses, pause-dependent VT</li><li>Peri-operative/peri-procedural (TAVI) support; after TCP bridge</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Mechanical tricuspid valve (absolute for RV wire)</li><li>Severe hypothermia (VF risk on insertion), digoxin-induced arrhythmia (relative)</li><li>Coagulopathy (choose compressible site), venous thrombosis at site, infection</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Setting</th><th>How</th><th>Target</th></tr>
+<tr><td>Rate</td><td>Usually 60–80 bpm</td><td>Adequate MAP/perfusion</td></tr>
+<tr><td><b>Capture threshold</b></td><td>Pace above intrinsic rate, reduce output until capture lost</td><td>Ideal <b>&lt;1 mA</b> (accept &lt;1.5)</td></tr>
+<tr><td><b>Output</b></td><td>Set <b>2–3× threshold</b> (safety margin)</td><td>Typically 3–5 mA</td></tr>
+<tr><td><b>Sensing threshold</b></td><td>Pace below intrinsic rate; increase mV until pacer starts firing (loses sensing)</td><td>Set sensitivity at <b>~half</b> that value (≈1–3 mV)</td></tr>
+<tr><td>Position</td><td>RV apex/septum; ECG-guided: ST elevation on contact (injury current)</td><td>Stable paced LBBB morphology; CXR check</td></tr></table></div>
+<p class="small">Check threshold daily (rises with fibrosis, ischaemia, hyperkalaemia, drugs, displacement). Keep a spare battery; secure connections; label wire depth.</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Causes</th><th>Fix</th></tr>
+<tr><td><b>Failure to capture</b> (spike, no QRS)</td><td>Displacement, threshold rise (ischaemia, hyperK, acidosis, drugs), lead fracture, loose connection, low output</td><td>↑ output, check connections/battery, reposition (CXR/fluoro), correct electrolytes, TCP backup</td></tr>
+<tr><td><b>Failure to pace</b> (no spikes)</td><td><b>Oversensing</b> (T waves, muscle, EMI), battery, disconnection</td><td>↓ sensitivity (↑ mV value), check generator/cables, asynchronous mode briefly</td></tr>
+<tr><td><b>Undersensing</b> (spikes on intrinsic QRS/T)</td><td>Low-amplitude R wave, displacement</td><td>↑ sensitivity (↓ mV value) — risk of R-on-T VF</td></tr>
+<tr><td>RBBB paced morphology, chest pain, rub, hiccups/diaphragm twitch</td><td><b>Perforation</b> (LV pacing via septum/through RV wall), phrenic stimulation</td><td>Echo for effusion, withdraw/reposition, treat tamponade</td></tr>
+<tr><td>Ventricular ectopy</td><td>Wire irritating RV/RVOT</td><td>Reposition</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Central access complications (arterial puncture, pneumothorax, haematoma) · <b>ventricular arrhythmias</b> · <b>dislodgement/loss of capture</b> (common) · <b>RV perforation, tamponade</b> · infection, thrombosis · lead knotting · diaphragmatic stimulation · pacemaker-mediated issues.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Complication rates in observational series are substantial (often reported 10–20%+), higher with femoral route, inexperience, and prolonged duration → place early by experienced operators, convert to PPM when indicated; consider active-fixation temporary-permanent pacing for longer needs.</li>
+<li><b>ERC 2025</b>: early TVP in unstable refractory bradycardia; AHA 2025 bradycardia algorithm: atropine → TCP/chronotropes (adrenaline, dopamine) → expert consultation/TVP.</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>"Sensitivity: to make the pacer <i>more</i> sensitive, do you raise or lower the mV number?" → <b>lower</b> the number.</li><li>"Paced complexes show RBBB pattern" → suspect perforation into LV / coronary sinus placement.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cs">C · RENAL REPLACEMENT &amp; BLOOD PURIFICATION</div>
+
+<div class="box mn">
+<h4>Core physics of RRT (say this first at any renal table)</h4>
+<div class="tw"><table><tr><th>Mechanism</th><th>Driving force</th><th>Removes best</th><th>Modality</th></tr>
+<tr><td><b>Diffusion</b></td><td>Concentration gradient (dialysate countercurrent)</td><td>Small solutes &lt;500 Da (urea, K⁺, creatinine)</td><td>CVVHD, IHD, SLED, PD</td></tr>
+<tr><td><b>Convection</b></td><td>Hydrostatic pressure (TMP) — "solvent drag"</td><td>Small + middle molecules (up to ~20–50 kDa)</td><td>CVVH (+ replacement fluid)</td></tr>
+<tr><td><b>Ultrafiltration</b></td><td>TMP</td><td>Water (net fluid removal)</td><td>SCUF, all modes</td></tr>
+<tr><td><b>Adsorption</b></td><td>Binding to membrane/sorbent</td><td>Cytokines, endotoxin, myoglobin, drugs</td><td>AN69/oXiris, CytoSorb, PMX</td></tr></table></div>
+<p class="small"><b>Dose</b> (KDIGO 2012): deliver <b>20–25 mL/kg/h effluent</b> (prescribe ~25–30 to allow downtime) · IRRT: Kt/V 3.9/week. <b>Timing</b>: no benefit of accelerated start (AKIKI, IDEAL-ICU, <b>STARRT-AKI</b> NEJM 2020: 90-day mortality 43.9% vs 43.7%, more RRT dependence with early start); excessive delay may harm (<b>AKIKI2</b> Lancet 2021). Start for life-threatening indications (refractory hyperkalaemia, acidosis, fluid overload, uraemic complications, toxins) or when need is certain. KDIGO AKI/AKD update: 2026 draft under public review.</p>
+</div>
+
+<!-- ===================== CRRT MACHINE ===================== -->
+<section class="inst cs" id="crrt">
+<div class="ih"><span class="tag">C1</span><div><h2>CRRT machine (Prismaflex/PrisMax, multiFiltrate/multiFiltratePRO)</h2><p class="one">Integrated pumps, scales and pressure sensors run continuous low-flow extracorporeal therapy (SCUF, CVVH, CVVHD, CVVHDF) — also TPE and haemoperfusion add-ons.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Slow, continuous solute and fluid removal over 24 h → <b>haemodynamic stability</b>, steady fluid balance, no osmotic shifts (stable ICP).</li>
+<li>Machine controls <b>blood pump</b> (Qb), <b>dialysate</b> (Qd), <b>replacement</b> (pre- and/or post-filter), <b>effluent</b> and <b>net ultrafiltration</b> volumetrically using <b>gravimetric scales</b> (weighing bags).</li>
+<li><b>Pre-dilution</b> replacement lowers filtration fraction and haemoconcentration (longer filter life) but reduces clearance by ~15–20%; <b>post-dilution</b> more efficient but clots filters if FF high.</li></ul>
+<div class="circ">
+<div class="fs hd">CRRT circuit — follow the blood</div><div class="ar"></div>
+<div class="fs"><b>Access line</b> (red) from catheter <span class="side">Access pressure: −50 to −150 mmHg (more negative = catheter/flow problem) · pre-blood-pump (PBP) infusion: citrate here on Prismaflex</span></div><div class="ar"></div>
+<div class="fs"><b>Blood pump</b> (roller) Qb 150–250 mL/min (100–150 with citrate) <span class="side">Heparin syringe pump inlet · pre-filter replacement entry</span></div><div class="ar"></div>
+<div class="fs"><b>Pre-filter pressure</b> (+100 to +250) → <b>Filter/haemofilter</b> <span class="side">Dialysate enters countercurrent · effluent leaves → effluent pressure · blood-leak detector on effluent</span></div><div class="ar"></div>
+<div class="fs"><b>Post-filter replacement</b> → venous air-trap/de-aeration chamber <span class="side">Return pressure +50 to +150 · calcium infusion (citrate) to return line or separate CVC</span></div><div class="ar"></div>
+<div class="fs go"><b>Air detector + return clamp</b> → return line (blue) to catheter</div>
+</div>
+<p class="small"><b>TMP</b> = [(P<sub>pre-filter</sub> + P<sub>return</sub>)/2] − P<sub>effluent</sub> · <b>Pressure drop</b> (P<sub>pre-filter</sub> − P<sub>return</sub>) rises with clotting · <b>Filtration fraction</b> = Q<sub>UF</sub>/Q<sub>plasma</sub> — keep <b>&lt;20–25%</b>.</p></div>
+
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2"><div><h4>Prismaflex / PrisMax (Baxter)</h4>Integrated pre-connected set (filter + lines) · 5 peristaltic pumps (blood, PBP, dialysate, replacement, effluent) · <b>4 scales</b> · syringe pump · pressure pods · air detector, blood-leak detector, return clamp · TherMax/heater · touchscreen. Sets: M60/M100/M150 (AN69), ST (AN69ST), <b>oXiris</b>, HF (polyarylethersulfone), TPE 1000/2000 sets.</div>
+<div><h4>multiFiltrate / PRO (Fresenius)</h4>Modular cassette kits · blood, dialysate, substitution pumps · 4 scales · <b>integrated Ci-Ca module</b> (citrate pump pre-filter + calcium pump post-filter, coupled to blood pump) · heater · air/blood-leak detection. Filters: <b>Ultraflux AV600S/AV1000S</b> (polysulfone), EMiC2 (high cut-off).</div></div>
+<div class="tw"><table><tr><th>Modality</th><th>Mechanism</th><th>Fluids</th><th>Use</th></tr>
+<tr><td>SCUF</td><td>UF only</td><td>None</td><td>Isolated fluid overload (cardiorenal)</td></tr>
+<tr><td>CVVH</td><td>Convection</td><td>Replacement</td><td>Middle-molecule clearance</td></tr>
+<tr><td>CVVHD</td><td>Diffusion</td><td>Dialysate</td><td>Small solutes; longer filter life; Ci-Ca default</td></tr>
+<tr><td>CVVHDF</td><td>Both</td><td>Both</td><td>Most common combined</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>CRRT preferred (KDIGO 2012)</h4><ul><li>Haemodynamic instability / vasopressor-dependent shock</li><li><b>Raised ICP</b> / acute brain injury, <b>fulminant liver failure</b> (avoid osmotic shifts)</li><li>Severe fluid overload needing continuous removal; hypercatabolism; ECMO patients</li><li>Hypernatraemia/hyponatraemia needing controlled correction</li></ul></div>
+<div><h4>Contraindications / less suitable</h4><ul><li>Need for rapid clearance (life-threatening hyperkalaemia, dialysable poisons) → IHD first</li><li>No vascular access; DNR/futility; patient wishes</li><li>Relative: inability to anticoagulate with heparin and contraindication to citrate (severe liver failure, lactic acidosis) — use no-anticoagulation strategies</li></ul></div></div></div>
+
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Typical adult setting</th></tr>
+<tr><td>Blood flow (Qb)</td><td>150–250 mL/min (citrate 100–150)</td></tr>
+<tr><td>Effluent dose</td><td>Prescribe 25–30 mL/kg/h to deliver 20–25</td></tr>
+<tr><td>Pre/post ratio</td><td>Pre-dilution ≥ ⅓ of replacement in CVVH to keep FF &lt;20–25%</td></tr>
+<tr><td>Net UF</td><td>0–2 mL/kg/h individualised (high NUF rates &gt;1.75 mL/kg/h associated with harm in observational data)</td></tr>
+<tr><td>Fluids</td><td>Bicarbonate-buffered (32–35 mmol/L), K⁺ 2–4, phosphate-containing (e.g., Phoxilium) to prevent hypophosphataemia</td></tr>
+<tr><td>Anticoagulation</td><td><b>Regional citrate first-line</b> if no contraindication (KDIGO 2B) · UFH (aPTT 45–60 s) · none (pre-dilution, high Qb)</td></tr>
+<tr><td>Monitoring</td><td>Electrolytes 6–12 h (K, Mg, PO₄, iCa), ABG, filter pressures, fluid balance hourly, drug doses (antibiotics)</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm</th><th>Cause</th><th>Action</th></tr>
+<tr><td><b>Access pressure extremely negative</b></td><td>Catheter kink/against wall, clot, hypovolaemia, patient position, Qb too high</td><td>Reposition patient/catheter, flush, ↓ Qb; reversing lines only temporarily (↑ recirculation)</td></tr>
+<tr><td><b>Return pressure high</b></td><td>Kink, clot in air-trap/catheter, venous catheter lumen issue</td><td>Check line, flush lumen, change set if clotted</td></tr>
+<tr><td><b>TMP high / filter clotting</b></td><td>High FF, low Qb, inadequate anticoagulation, interruptions</td><td>↑ pre-dilution, ↑ Qb, check citrate/heparin, change filter</td></tr>
+<tr><td>↑ Pressure drop</td><td>Filter clotting</td><td>Prepare to change set</td></tr>
+<tr><td><b>Blood leak detected</b></td><td>Membrane rupture (or false: bilirubin, air)</td><td>Stop, check effluent, change set</td></tr>
+<tr><td>Air in blood line</td><td>Loose connection, empty bag, access negative</td><td>Clamp, find source, de-air</td></tr>
+<tr><td>Incorrect weight change / bag alarms</td><td>Bag swinging, touched scale, kinked fluid line</td><td>Stabilise bag, check line clamps — repeated scale errors = fluid balance errors</td></tr>
+<tr><td>Hypothermia</td><td>Extracorporeal heat loss</td><td>Warmer on, patient warming</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Hypotension (start-up, net UF) · <b>electrolytes</b>: hypokalaemia, <b>hypophosphataemia</b>, hypomagnesaemia · hypothermia · bleeding (heparin), HIT · citrate toxicity/alkalosis · air embolism · catheter infection/thrombosis · <b>drug under-dosing</b> (antibiotics), nutrient loss (amino acids, trace elements) · fluid balance errors · membrane reactions (AN69 + ACE inhibitor → bradykinin).</li></ul></div>
+
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Immobility, cost, nursing workload, frequent interruptions reduce delivered dose; continuous anticoagulation.</li>
+<li><b>ATN</b> (NEJM 2008) and <b>RENAL</b> (NEJM 2009; 25 vs 40 mL/kg/h): higher intensity no benefit.</li>
+<li><b>Hemodiafe</b> (Vinsonneau, Lancet 2006) and meta-analyses: CRRT vs IHD — no mortality difference; CRRT may favour renal recovery (observational).</li>
+<li><b>STARRT-AKI</b> (NEJM 2020; n=2927), AKIKI, IDEAL-ICU: early start no benefit; AKIKI2: very late start harmful; ELAIN (JAMA 2016) single-centre surgical benefit not replicated.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== FILTERS ===================== -->
+<section class="inst cs" id="filters">
+<div class="ih"><span class="tag">C2</span><div><h2>Haemofilters — AN69 vs polysulfone (and oXiris)</h2><p class="one">Hollow-fibre synthetic membranes; differ in structure, charge, adsorption and biocompatibility.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Thousands of hollow fibres (~200 µm internal diameter); blood inside, dialysate/ultrafiltrate outside, countercurrent.</li>
+<li>Performance: <b>surface area</b> (0.6–2.2 m²), <b>UF coefficient (K<sub>UF</sub>)</b> — high-flux &gt;20 mL/h/mmHg, <b>sieving coefficient</b> SC = C<sub>UF</sub>/C<sub>plasma</sub> (1 for urea; ~0 for albumin), <b>molecular cut-off</b> (~30–50 kDa standard; medium/high cut-off up to ~60 kDa).</li>
+<li><b>AN69</b>: acrylonitrile + sodium methallyl sulfonate copolymer — symmetric <b>hydrogel</b>, strongly <b>negatively charged</b>, high water content → <b>adsorbs</b> cytokines, complement, β2-microglobulin, some drugs throughout the membrane bulk.</li>
+<li><b>Polysulfone/polyethersulfone</b>: hydrophobic, <b>asymmetric</b> (thin skin + porous support), mainly surface adsorption, very high flux, highly biocompatible, steam/gamma sterilised.</li>
+<li><b>oXiris</b>: AN69 + <b>polyethyleneimine (PEI)</b> layer + <b>heparin grafting</b> → adsorbs endotoxin and cytokines; ↓ thrombogenicity.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>Feature</th><th>AN69 / AN69ST</th><th>Polysulfone / PES</th><th>oXiris</th></tr>
+<tr><td>Structure</td><td>Symmetric hydrogel</td><td>Asymmetric</td><td>AN69 + PEI + heparin</td></tr>
+<tr><td>Charge</td><td>Strongly negative</td><td>Neutral/slightly negative</td><td>Positive (PEI) surface</td></tr>
+<tr><td>Adsorption</td><td>High (bulk)</td><td>Low–moderate (surface)</td><td>Highest — endotoxin + cytokines</td></tr>
+<tr><td>Bradykinin issue</td><td>Yes (AN69, ↓ with AN69ST)</td><td>No</td><td>Reduced</td></tr>
+<tr><td>Examples</td><td>Prismaflex M100/M150, ST150</td><td>Ultraflux AV600S/1000S, HF1400</td><td>Prismaflex oXiris set</td></tr></table></div>
+<p class="small">Housing (polycarbonate) · blood ports (arterial/venous headers) · dialysate/effluent ports · potting (polyurethane). Older cellulose (cuprophan) membranes caused complement activation — obsolete.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Choice</h4><ul><li>Standard CRRT: either (local availability)</li><li>AN69ST/oXiris: septic shock with suspected endotoxaemia (no proven outcome benefit), heparin-grafted when bleeding risk</li><li>High cut-off: myeloma cast nephropathy (light chains), rhabdomyolysis (myoglobin) — albumin loss</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>AN69 + ACE inhibitor</b>: bradykinin-mediated anaphylactoid reaction (hypotension, flushing) — avoid or use AN69ST/other membrane</li><li>Known membrane hypersensitivity</li><li>Heparin-grafted filters in HIT</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Prime with saline (± heparin per protocol; oXiris pre-heparinised); remove air.</li>
+<li>Typical filter life: heparin ~20–30 h; <b>citrate ~40–70 h</b> (RICH median 47 vs 26 h). Change at 72 h (manufacturer) or when clotting.</li>
+<li>Adsorptive membranes saturate in hours → adsorption benefit front-loaded (some protocols change oXiris every 12–24 h initially).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Early clotting → check FF, Qb, anticoagulation, catheter flows, haemoconcentration; dark streaks in filter; rising pressure drop.</li>
+<li>Hypotension at connection → bradykinin reaction (ACEi + AN69) or volume shift → stop, change membrane, prime with blood/albumin in small patients.</li>
+<li>Drug levels low → adsorption (e.g., aminoglycosides, vancomycin) and convection — therapeutic drug monitoring.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Membrane reactions (anaphylactoid), thrombocytopenia (adsorption/activation), blood loss with clotting, membrane rupture (blood leak), drug/nutrient adsorption.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>No membrane has shown mortality benefit in RCTs; adsorptive claims largely biomarker-based. Observational/small RCT data for oXiris (cytokine/endotoxin reduction, haemodynamic improvement) — larger trials awaited.</li>
+<li>KDIGO 2012: biocompatible membranes recommended.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== DIALYSIS CATHETER ===================== -->
+<section class="inst cs" id="cath">
+<div class="ih"><span class="tag">C3</span><div><h2>Dialysis catheters (non-tunnelled and tunnelled)</h2><p class="one">Large-bore double-lumen (or triple-lumen) central venous catheter delivering 200–400 mL/min with low recirculation.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>"Arterial" (access) lumen draws blood through side holes proximally; "venous" (return) lumen returns blood at the distal tip → tip stagger reduces <b>recirculation</b>.</li>
+<li>Flow obeys Poiseuille: larger internal diameter and shorter length → higher flow at lower pressures. Tip in a large-flow vessel (RA/SVC–RA junction, IVC) avoids wall suction.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Non-tunnelled (temporary): 11.5–14 Fr polyurethane, double/triple lumen, staggered or step tip, clamps colour-coded (red = arterial, blue = venous), priming volumes printed on clamps (for lock volume), suture wings.</li>
+<li>Tunnelled cuffed (e.g., split-tip): silicone/polyurethane, Dacron cuff in subcutaneous tunnel (anchorage, infection barrier) — for &gt;2–3 weeks.</li>
+<li><b>Lengths</b> (non-tunnelled): <b>right IJ 15–16 cm</b>, <b>left IJ 19–20 cm</b>, <b>femoral 24–25 cm</b> (tip in IVC — shorter femoral catheters recirculate more).</li>
+<li>Lock solution: heparin 1000–5000 U/mL or <b>citrate 4%</b> (less bleeding; avoid concentrated citrate — arrhythmia) filled to exact lumen volume.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Urgent RRT (CRRT, IHD, SLED), TPE, haemoperfusion</li><li>Site order (KDIGO 2012): <b>right IJ → femoral → left IJ → subclavian (last)</b> — avoid SC in CKD (stenosis compromises future AV fistula)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Infection/thrombosis at site, SVC obstruction</li><li>Relative: coagulopathy (USG, compressible site), femoral in obesity (higher infection BMI &gt;28) or when mobilisation planned</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Real-time ultrasound guidance</b> (KDIGO); tip position checked (CXR for IJ: cavo-atrial junction/upper RA).</li>
+<li>Expected flows ≥200–300 mL/min with access pressure &gt; −150 mmHg; <b>recirculation &lt;10%</b> (rises with femoral short catheters and reversed lines).</li>
+<li>Aseptic hub handling; dedicated to RRT (no drug infusions).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Poor arterial flow / negative access alarms</td><td>Reposition patient/neck, flush, check kink or clamp, hypovolaemia; rotate catheter; reverse lines temporarily (expect ~10–20% recirculation)</td></tr>
+<tr><td>Occlusion / fibrin sheath</td><td>Forceful aspiration/flush; <b>alteplase lock (e.g., 2 mg/lumen)</b>; exchange over guidewire</td></tr>
+<tr><td>Inefficient dialysis despite good flows</td><td>Recirculation (short femoral catheter, reversed lines) — use longer catheter</td></tr>
+<tr><td>Bleeding at site</td><td>Pressure, haemostatic dressing, correct coagulopathy, suture</td></tr>
+<tr><td>Fever</td><td>Paired cultures; remove non-tunnelled catheter if CRBSI suspected</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Insertion: arterial puncture, haematoma, pneumothorax, arrhythmia, air embolism · late: <b>CRBSI</b>, thrombosis, central venous stenosis, catheter dysfunction, lock-solution bleeding (heparin systemic spill), dislodgement.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Dysfunction is a major cause of under-delivered dose and filter clotting.</li>
+<li><b>Cathedia</b> (Parienti, JAMA 2008; n=750): femoral vs IJ — similar infection overall; femoral higher in BMI &gt;28. Dysfunction similar; right IJ best flows, left IJ worst.</li>
+<li>KDIGO 2012: USG guidance; uncuffed non-tunnelled catheter for AKI; CXR before first use for IJ/SC.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== SLED / IHD ===================== -->
+<section class="inst cs" id="sled">
+<div class="ih"><span class="tag">C4</span><div><h2>SLED / IHD (intermittent and prolonged intermittent RRT)</h2><p class="one">Conventional dialysis machine with online-prepared dialysate: IHD (3–5 h, high flows) and SLED/PIRRT (6–12 h, low flows) — the hybrid.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Mainly <b>diffusion</b> with countercurrent dialysate generated by the machine from treated water (reverse osmosis) + concentrate; UF controlled volumetrically.</li>
+<li><b>IHD</b>: high clearance per hour → fastest correction of K⁺/toxins, but rapid fluid/osmolar shifts → hypotension, disequilibrium.</li>
+<li><b>SLED</b>: lower Qb/Qd for longer → near-CRRT stability with IHD machines, daytime only, lower cost, mobilisation possible.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>Water treatment</b> plant (pre-filters, softener, carbon, reverse osmosis, distribution loop) or batch system (e.g., Genius) / portable RO.</li>
+<li>Dialysis machine: blood pump, heparin pump, proportioning system (acid + bicarbonate concentrates), <b>conductivity</b> and temperature monitors, volumetric UF control, air detector, blood-leak detector, dialysate pressure, sodium/UF profiling.</li>
+<li>Dialyser (high-flux polysulfone), bloodlines, vascular access.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>IHD</b>: life-threatening hyperkalaemia; dialysable poisons (lithium, methanol, ethylene glycol, salicylate, metformin, valproate per EXTRIP); stable AKI/ESKD</li><li><b>SLED</b>: moderately unstable patients, resource-limited settings, transition from CRRT, need for mobilisation</li></ul></div>
+<div><h4>Contraindications / caution</h4><ul><li><b>Raised ICP</b>, fulminant liver failure (osmotic shifts) → CRRT</li><li>Severe haemodynamic instability (IHD)</li><li>Severe hyponatraemia (risk of over-rapid correction — adjust dialysate Na)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th></th><th>IHD</th><th>SLED</th><th>CRRT (compare)</th></tr>
+<tr><td>Duration</td><td>3–5 h</td><td>6–12 h</td><td>24 h</td></tr>
+<tr><td>Qb (mL/min)</td><td>300–400</td><td>150–200</td><td>150–250</td></tr>
+<tr><td>Qd (mL/min)</td><td>500–800</td><td>100–300</td><td>~17–35 (1–2 L/h)</td></tr>
+<tr><td>Dose</td><td>Kt/V ≥1.2 per session, 3×/wk (KDIGO weekly 3.9)</td><td>Daily sessions</td><td>20–25 mL/kg/h</td></tr>
+<tr><td>Anticoagulation</td><td>Heparin / none (saline flush)</td><td>Heparin, citrate, or none</td><td>Citrate preferred</td></tr></table></div>
+<p class="small"><b>Haemodynamic tolerance tips</b>: cool dialysate (35–36 °C), dialysate Na 145 or Na profiling, isolated UF before diffusion, longer sessions, albumin in selected cases, start vasopressor early.<br><b>Disequilibrium prevention</b> (first sessions, high urea): short session (≈2 h), low Qb (~150–200), target urea reduction &lt;30–40%, mannitol in high risk.</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<ul><li><b>Conductivity alarm</b> → wrong/empty concentrate, water problem — dialysate bypassed automatically; check concentrates.</li>
+<li><b>Temperature alarm</b> → heater; <b>blood leak</b> → dialyser rupture; <b>venous/arterial pressure</b> → as CRRT; <b>air detector</b> → clamp, de-air.</li>
+<li>Intradialytic hypotension → stop UF, Trendelenburg, fluid, ↓ Qb, cool dialysate, consider SLED/CRRT.</li>
+<li>Water quality failure (endotoxin, chloramine → haemolysis, aluminium historically) — RO plant monitoring.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Intradialytic hypotension</b> · arrhythmias (rapid K⁺ shifts) · <b>dialysis disequilibrium syndrome</b> (cerebral oedema, seizures) · hypophosphataemia/hypokalaemia (SLED) · bleeding · air embolism · haemolysis (overheated/hypotonic dialysate, chloramine) · first-use reactions · drug removal (antibiotic timing after dialysis).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>IHD: instability, ICP; SLED: drug dosing uncertainty, less evidence base.</li>
+<li><b>Hemodiafe</b> (Lancet 2006; n=360): IHD vs CVVHDF — no difference in 60-day survival with careful IHD protocol.</li>
+<li>SLED vs CRRT RCTs (e.g., Schwenger, Crit Care 2012) and meta-analyses: similar mortality and renal recovery, lower cost and nursing time with SLED.</li>
+<li>KDIGO 2012: CRRT and IRRT are complementary; CRRT for unstable/raised ICP.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== PD ===================== -->
+<section class="inst cs" id="pd">
+<div class="ih"><span class="tag">C5</span><div><h2>Peritoneal dialysis catheter (Tenckhoff and acute catheters)</h2><p class="one">Catheter in the peritoneal cavity uses the peritoneum as the dialysis membrane — no vascular access, no anticoagulation, gentle fluid removal.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Diffusion</b> across peritoneal capillaries (three-pore model: aquaporins, small pores, large pores).</li>
+<li><b>Ultrafiltration</b> by <b>osmotic gradient</b> — glucose (1.5% / 2.5% / 4.25% dextrose; or 1.36/2.27/3.86% glucose) or <b>icodextrin</b> (colloid, long dwell).</li>
+<li>Clearance depends on dwell time, exchange volume, peritoneal surface area/blood flow (↓ in shock, vasopressors).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>Tenckhoff catheter</b>: silicone, intraperitoneal segment with side holes (straight or <b>coiled</b> tip), <b>two Dacron cuffs</b> — deep cuff in rectus muscle, superficial cuff ~2 cm from exit site; swan-neck variants; exit site directed downward/lateral; tip in <b>pouch of Douglas/rectovesical pouch</b>.</li>
+<li><b>Acute stylet catheter</b> (rigid, uncuffed, trocar; still used in resource-limited settings) — higher leak/peritonitis; limited to ~72 h.</li>
+<li>Insertion: percutaneous Seldinger (USG/fluoroscopy), surgical open, laparoscopic.</li>
+<li>Transfer set, titanium adaptor, PD fluid bags, cycler (automated PD) or manual system; drainage bags.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>AKI</b> where extracorporeal RRT unavailable/unsafe (ISPD 2020: PD is a suitable modality for AKI in all settings)</li><li>Haemodynamic instability (gentle UF), coagulopathy/no vascular access</li><li>Children, neonates (post-cardiac surgery)</li><li>ESKD maintenance; refractory heart failure (UF)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Absolute</b>: recent abdominal surgery/drains, peritonitis, abdominal wall infection, obliterated peritoneal cavity (adhesions), diaphragmatic leak</li><li><b>Relative</b>: severe hypercatabolism or life-threatening hyperkalaemia needing rapid clearance, severe respiratory failure (splinting), large hernias, VP shunt, polycystic kidneys, obesity, pregnancy</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>ISPD 2020 (AKI)</b>: target <b>weekly Kt/V urea 3.5</b> (comparable to daily HD); continuous/high-volume regimens possible; start with <b>small volumes (500–1000 mL)</b> if catheter used immediately (leak risk), increase to 1.5–2 L.</li>
+<li>Typical acute regimen: 1–2 L exchanges, dwell 1–2 h (or cycler), dextrose concentration chosen for UF; add <b>heparin 500–1000 U/L</b> if fibrin; potassium added when K⁺ low.</li>
+<li>Monitor: input/output balance, effluent clarity, glucose, electrolytes, albumin.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Poor outflow</td><td><b>Constipation</b>, catheter migration (out of pelvis), omental wrap, fibrin, kink</td><td>Laxatives, position change, heparinised flush, AXR, laparoscopic repositioning</td></tr>
+<tr><td>Leak at exit site</td><td>Early high volumes</td><td>Lower volumes/supine dwells, delay use</td></tr>
+<tr><td><b>Cloudy effluent</b></td><td>Peritonitis</td><td>Cell count (<b>WBC &gt;100/µL, &gt;50% neutrophils</b>), Gram stain/culture, intraperitoneal antibiotics</td></tr>
+<tr><td>Poor UF</td><td>Low-concentration glucose, hyperglycaemia, peritoneal hypoperfusion, leak</td><td>↑ dextrose, shorter dwells, check leak</td></tr>
+<tr><td>Bloody effluent</td><td>Insertion trauma, menstruation</td><td>Rapid exchanges, heparin to prevent clot</td></tr>
+<tr><td>Dyspnoea / pleural effusion</td><td>Splinting, <b>hydrothorax</b> (pleuroperitoneal leak — high glucose in pleural fluid)</td><td>↓ volumes, stop PD</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Peritonitis</b>, exit-site/tunnel infection · bowel/bladder perforation (insertion) · bleeding · leaks, hernias · catheter malfunction · <b>hyperglycaemia</b>, protein loss (~5–15 g/day), hypokalaemia · respiratory compromise, hydrothorax · inadequate clearance in hypercatabolic patients.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Lower and less predictable clearance and UF; infection risk; abdominal surgery limits use.</li>
+<li><b>ISPD guidelines for PD in AKI — 2020 update</b> (adults and paediatrics).</li>
+<li><b>Gabriel</b> (Kidney Int 2008): high-volume PD vs daily HD in AKI — similar survival and renal recovery.</li>
+<li><b>Cochrane (Liu 2017)</b>: PD vs extracorporeal RRT in AKI — no clear mortality difference (low-quality evidence); vital in low-resource settings ("Saving Young Lives").</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== TPE ===================== -->
+<section class="inst cs" id="tpe">
+<div class="ih"><span class="tag">C6</span><div><h2>Therapeutic plasma exchange (TPE)</h2><p class="one">Removes patient plasma (with antibodies, immune complexes, toxins, lipoproteins) and replaces it with albumin or plasma.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Centrifugal</b> (e.g., Spectra Optia): separates by density; continuous flow; citrate (ACD-A) anticoagulation; works through peripheral veins.</li>
+<li><b>Membrane (filtration) TPE</b>: plasma filter with large pores (~0.2–0.6 µm, SC ≈1 for IgG/IgM) on CRRT platforms (e.g., Prismaflex TPE set); needs central access, Qb 100–150; heparin or citrate.</li>
+<li><b>Kinetics</b>: plasma volume (PV) ≈ (0.07 × weight kg) × (1 − Hct). One PV exchange removes ~63%, <b>1.5 PV ~78%</b>; IgG is mostly extravascular → needs repeated sessions (redistribution).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Apheresis machine (centrifuge bowl or plasma filter), blood/plasma/replacement pumps, citrate or heparin pump, pressure monitors, air detector, warmer, waste plasma bag.</li>
+<li>Access: large peripheral veins (centrifugal) or dialysis catheter.</li>
+<li>Replacement: <b>5% albumin</b> (± saline) — default; <b>FFP</b> in <b>TTP</b> (replaces ADAMTS13), bleeding risk/coagulopathy, liver failure, or after repeated daily albumin exchanges.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications (ASFA 2023, 9th edition)</h3>
+<div class="g2"><div><h4>Category I examples (first-line)</h4><ul><li><b>TTP</b> (with caplacizumab/immunosuppression)</li><li><b>Guillain–Barré syndrome</b>, myasthenia gravis crisis, CIDP</li><li><b>Anti-GBM disease</b> (DAH or not dialysis-dependent)</li><li>Hyperviscosity in monoclonal gammopathy</li><li><b>Acute liver failure</b> (high-volume TPE), fulminant Wilson's disease</li><li>NMDA-receptor encephalitis and other antibody-mediated conditions per ASFA</li></ul>
+<h4>Category III (unclear benefit)</h4><ul><li><b>Sepsis with multi-organ failure</b>, hypertriglyceridaemic pancreatitis (Category III), HLH — individualised</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Haemodynamic instability (relative), active sepsis without indication</li><li>Hypersensitivity to FFP/albumin, heparin (HIT) or citrate issues</li><li><b>ACE inhibitors</b> within 24 h (bradykinin hypotension, esp. albumin/membrane)</li><li>Hypocalcaemia uncorrected, no adequate access</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Exchange <b>1–1.5 PV</b> per session; schedule disease-specific (TTP daily until platelets &gt;150 × 10⁹/L for 2 days; GBS 5 sessions over ~10–14 days).</li>
+<li>Membrane TPE: Qb 100–150 mL/min, <b>filtration fraction ≤25–30%</b>, TMP low (avoid haemolysis).</li>
+<li>Monitor iCa (citrate), fibrinogen (keep &gt;1–1.5 g/L with albumin), platelets, K⁺; give calcium prophylaxis.</li>
+<li>Time drugs <b>after</b> TPE: IVIG, rituximab, monoclonal antibodies, highly protein-bound antibiotics.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Perioral tingling/cramps → <b>citrate hypocalcaemia</b> → slow return, IV calcium.</li>
+<li>Hypotension → volume mismatch, vasovagal, bradykinin (ACEi), allergic reaction → stop, fluid, treat cause.</li>
+<li>Urticaria/anaphylaxis (FFP) → antihistamine, adrenaline.</li>
+<li>Pink effluent (membrane) → haemolysis from high TMP/FF → ↓ plasma flow.</li>
+<li>Bleeding after repeated albumin TPE → coagulation factor depletion → FFP replacement.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Hypocalcaemia, metabolic alkalosis (citrate) · hypotension · allergic/anaphylactic reactions, <b>TRALI</b> (FFP) · coagulopathy, bleeding · thrombocytopenia (membrane) · infection, catheter complications · drug removal · haemolysis · hypokalaemia · transfusion-transmitted infection (FFP).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Non-selective (removes useful proteins/drugs), temporary effect, needs concurrent disease-modifying therapy.</li>
+<li><b>Rock (NEJM 1991)</b>: TTP — plasma exchange superior to plasma infusion.</li>
+<li><b>PEXIVAS</b> (NEJM 2020): no reduction in death/ESKD in ANCA vasculitis (ASFA reclassified).</li>
+<li><b>Larsen (J Hepatol 2016)</b>: high-volume TPE in acute liver failure ↑ transplant-free survival.</li>
+<li>Septic shock: pilot RCT data only (EXCHANGE-1); larger trial (EXCHANGE-2) ongoing — not routine.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== HAEMOPERFUSION ===================== -->
+<section class="inst cs" id="hp">
+<div class="ih"><span class="tag">C7</span><div><h2>Haemoperfusion — CytoSorb (and polymyxin B)</h2><p class="one">Blood passes through a cartridge of sorbent beads that bind molecules by size and hydrophobicity — "adsorption", not filtration.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>CytoSorb</b>: porous <b>polystyrene-divinylbenzene</b> copolymer beads with <b>polyvinylpyrrolidone</b> biocompatible coating; huge surface area (&gt;40,000 m²); captures hydrophobic molecules roughly <b>5–60 kDa</b> — cytokines (IL-6, IL-1, TNF), <b>bilirubin, bile acids, myoglobin</b>, some drugs (<b>ticagrelor, rivaroxaban</b>), also antibiotics.</li>
+<li>Concentration-dependent: removes more when levels are high; non-selective (also good mediators/drugs).</li>
+<li><b>Polymyxin B (Toraymyxin, PMX)</b>: polymyxin immobilised on fibres binds <b>endotoxin</b>.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>CytoSorb 300 mL cartridge (adult) · inlet/outlet connectors · priming saline · placed in-line in <b>CRRT</b> (pre- or post-filter), <b>ECMO</b> or <b>cardiopulmonary bypass</b> circuits, or standalone with a blood pump.</li>
+<li>Anticoagulation: heparin or citrate (as host circuit).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Uses (mostly CE-marked/off-label, low-certainty evidence)</h4><ul><li>Hyperinflammation: refractory septic shock, cytokine release syndrome, HLH</li><li>Liver failure with high bilirubin/bile acids</li><li>Rhabdomyolysis (myoglobin)</li><li><b>Antithrombotic removal during cardiac surgery</b> (ticagrelor, rivaroxaban — DrugSorb-ATR)</li><li>Intra-operative use on CPB (endocarditis surgery)</li><li>Poisoning with protein-bound drugs (selected)</li></ul></div>
+<div><h4>Contraindications / cautions</h4><ul><li>Known hypersensitivity to components</li><li><b>HIT</b> if heparin used</li><li>Severe thrombocytopenia (&lt;20 × 10⁹/L)</li><li>Immunosuppressed/neutropenic (relative)</li><li>Critical drug therapy that would be adsorbed — dose adjust/monitor</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Blood flow 150–700 mL/min (≥100–150 in CRRT circuits).</li>
+<li><b>Change cartridge every 24 h</b> (saturation; often 12 h initially in severe hyperinflammation); typical courses 1–3 days.</li>
+<li>Monitor platelets, albumin, haemodynamics; <b>re-dose antibiotics</b> (TDM — e.g., vancomycin, teicoplanin, some β-lactams) and sedatives.</li>
+<li><b>PMX</b>: two sessions of 2 h, ~24 h apart, Qb ~100–120 mL/min (TIGRIS: 90–120 min sessions).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Rising pressures/clotting in cartridge → anticoagulation, Qb, position in circuit.</li>
+<li>Hypotension at start → priming/volume, bradykinin-type reaction, sepsis progression.</li>
+<li>Unexpected drug failure (e.g., antibiotic) → adsorption; check levels, give extra doses.</li>
+<li>Thrombocytopenia → monitor, stop if severe.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Thrombocytopenia, albumin loss · <b>removal of antibiotics and other drugs</b> · clotting, bleeding (anticoagulation) · hypotension · line/catheter complications · possible removal of beneficial mediators (immune paralysis concern).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>No RCT has shown mortality benefit in sepsis; heterogeneous use; cost.</li>
+<li><b>Schädler</b> (PLoS One 2017; n=97 sepsis): no IL-6 reduction, no outcome benefit. <b>REMOVE</b> (Diab, Circulation 2022; endocarditis surgery): no reduction in organ dysfunction. <b>CYCOV</b> (Supady, Lancet Respir Med 2021; COVID on ECMO): lower survival with CytoSorb.</li>
+<li><b>STAR-T</b> (J Thorac Cardiovasc Surg 2026): ticagrelor removal safe; less severe bleeding in CABG subgroup; FDA De Novo denial upheld (Aug 2025), resubmission planned.</li>
+<li><b>Polymyxin B</b>: EUPHRATES (JAMA 2018) neutral; <b>TIGRIS</b> (Lancet Respir Med 2026; n=157, EAA 0.60–0.89): 28-day mortality 38.7% vs 45.1% (Bayesian posterior 95.3% with borrowed prior), 90-day 43.4% vs 60.8% → hypothesis-strengthening only; <b>SSC 2026 still against routine use</b>.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== CITRATE ===================== -->
+<section class="inst cs" id="rca">
+<div class="ih"><span class="tag">C8</span><div><h2>Regional citrate anticoagulation (RCA) — circuit setup</h2><p class="one">Citrate chelates ionised calcium in the circuit (no Ca²⁺ = no coagulation); citrate is partly removed in effluent and the rest metabolised to bicarbonate; calcium is replaced systemically.</p></div></div>
+<div class="body">
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Calcium (factor IV) is needed at several steps of coagulation; circuit <b>iCa &lt;0.35 mmol/L</b> → effective anticoagulation <b>only inside the circuit</b> (regional).</li>
+<li>Citrate–calcium complexes are small → ~30–60% removed by diffusion/convection in effluent (more with higher dialysate/effluent flow).</li>
+<li>Returned citrate is metabolised in <b>liver, muscle, kidney (Krebs cycle)</b>: <b>1 citrate → 3 HCO₃⁻</b> → buffer source; Ca²⁺ released and topped up by the calcium infusion.</li>
+<li><b>Metabolic "levers"</b>: more citrate delivered (↑ Qb at fixed citrate dose) → more bicarbonate (alkalosis); more citrate removed (↑ dialysate/effluent) → less bicarbonate (acidosis).</li></ul>
+<div class="circ">
+<div class="fs hd">Citrate circuit (example: Prismaflex CVVHDF / multiFiltrate Ci-Ca CVVHD)</div><div class="ar"></div>
+<div class="fs"><b>Access line</b> → <b>citrate infused immediately pre-filter</b> (Prismaflex: <b>PBP</b> with Prismocitrate 18/0 or Regiocit · Ci-Ca: 4% trisodium citrate 136 mmol/L via integrated pump) <span class="side">Citrate pump coupled to blood pump — both stop together</span></div><div class="ar"></div>
+<div class="fs"><b>Filter</b> with <b>calcium-free</b> dialysate/replacement (e.g., Prismocal B22 / Ci-Ca dialysate K2/K4) <span class="side">Post-filter sample → target iCa 0.25–0.35 mmol/L</span></div><div class="ar"></div>
+<div class="fs"><b>Calcium infusion</b> (CaCl₂ or Ca gluconate) into return line or separate CVC <span class="side">Systemic sample (arterial) → target iCa 1.0–1.2 mmol/L (Ci-Ca 1.12–1.20)</span></div><div class="ar"></div>
+<div class="fs go">Return to patient → citrate metabolised → HCO₃⁻</div>
+</div></div>
+
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>CRRT machine with citrate/calcium software (Prismaflex/PrisMax Citrate-Calcium module; multiFiltrate <b>Ci-Ca</b>) or separate infusion pumps (protocol-locked).</li>
+<li><b>Citrate solution</b>: dilute (Prismocitrate 18/0, Regiocit — 18 mmol/L citrate in replacement-type fluid) or concentrated (4% trisodium citrate, ACD-A).</li>
+<li><b>Calcium-free</b> dialysate/replacement; <b>calcium</b> infusion; ± magnesium supplementation; blood gas analyser for iCa (post-filter + systemic).</li></ul></div>
+
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>First-line anticoagulation for CRRT</b> in patients without contraindication (KDIGO 2012, 2B) — including those not at bleeding risk</li><li>High bleeding risk, recent surgery, HIT</li><li>Also SLED, TPE (centrifugal ACD-A), dialysis catheter locks (4%)</li></ul></div>
+<div><h4>Contraindications (relative)</h4><ul><li><b>Severe liver failure</b> (↓ citrate metabolism)</li><li><b>Severe lactic acidosis/shock with poor perfusion</b> (lactate &gt;~4–8 mmol/L and rising)</li><li>Inborn errors of citrate metabolism; inability to monitor iCa</li><li>Use with caution (reduced dose, closer monitoring) in moderate liver dysfunction</li></ul></div></div></div>
+
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Typical target</th></tr>
+<tr><td>Citrate dose</td><td><b>3–4 mmol per litre blood</b> (Ci-Ca default 4 mmol/L)</td></tr>
+<tr><td>Blood flow</td><td>100–150 mL/min (Ci-Ca 100 mL/min with dialysate ~2 L/h)</td></tr>
+<tr><td>Post-filter iCa</td><td><b>0.25–0.35 mmol/L</b></td></tr>
+<tr><td>Systemic iCa</td><td><b>1.0–1.2 mmol/L</b></td></tr>
+<tr><td>Calcium dose</td><td>Ci-Ca: ~1.7 mmol per litre effluent (auto-coupled); adjust by systemic iCa</td></tr>
+<tr><td><b>Total Ca / iCa ratio</b></td><td><b>&lt;2.5</b> (≥2.5 = citrate accumulation)</td></tr>
+<tr><td>Monitoring</td><td>Post-filter + systemic iCa 1 h after start/changes, then 6–8-hourly; ABG, Na⁺, Mg²⁺, PO₄, total Ca daily</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">5</span>Troubleshooting — adjustment algorithm</h3>
+<div class="tw"><table><tr><th>Finding</th><th>Meaning</th><th>Adjust</th></tr>
+<tr><td>Post-filter iCa &gt;0.35</td><td>Under-anticoagulated circuit</td><td>↑ citrate dose (e.g., +0.2–0.5 mmol/L)</td></tr>
+<tr><td>Post-filter iCa &lt;0.25</td><td>Excess citrate</td><td>↓ citrate dose</td></tr>
+<tr><td>Systemic iCa &lt;1.0</td><td>Insufficient calcium replacement (or accumulation)</td><td>↑ Ca infusion; check ratio</td></tr>
+<tr><td>Systemic iCa &gt;1.2–1.3</td><td>Excess calcium</td><td>↓ Ca infusion</td></tr>
+<tr><td><b>Metabolic alkalosis</b></td><td>Citrate load &gt; need (more HCO₃⁻)</td><td>↑ dialysate/effluent flow (more citrate removed) or ↓ Qb; lower-bicarbonate fluid</td></tr>
+<tr><td>Metabolic acidosis, ratio normal</td><td>Too little buffer</td><td>↑ Qb (more citrate delivered) or ↓ dialysate; ↑ bicarbonate in fluid</td></tr>
+<tr><td><b>Citrate accumulation</b>: ↑ total Ca, ↓ iCa, ratio ≥2.5, ↑ anion gap acidosis, rising Ca requirement</td><td>Impaired metabolism (liver failure, shock)</td><td><b>↓ or stop citrate</b>, ↑ effluent, switch anticoagulation</td></tr>
+<tr><td>Hypernatraemia</td><td>Trisodium citrate sodium load</td><td>Lower-Na dialysate</td></tr>
+<tr><td>Filter clotting despite citrate</td><td>Access problems, low Qb pauses, high FF</td><td>Check catheter, iCa post-filter, FF</td></tr></table></div>
+<div class="flow">
+<div class="fs hd">Rising Ca requirement or worsening acidosis on citrate?</div><div class="ar"></div>
+<div class="fs q">Total Ca / iCa ratio ≥2.5?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs st">Citrate accumulation → reduce/stop citrate, ↑ clearance, treat shock/liver failure, heparin or no-anticoagulant CRRT</div></div>
+<div><div class="lab">NO</div><div class="fs go">Buffer imbalance → adjust Qb/dialysate ratio and calcium dose</div></div>
+</div></div></div>
+
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Hypocalcaemia</b> (arrhythmia, hypotension) if calcium infusion fails · <b>hypercalcaemia</b> if calcium continues while circuit stopped (use coupled pumps) · <b>metabolic alkalosis</b> · citrate accumulation (acidosis) · <b>hypernatraemia</b> · <b>hypomagnesaemia</b> (chelated) · <b>hypophosphataemia</b> · protocol/pump errors (separate pumps).</li></ul></div>
+
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Protocol-dependent, needs frequent iCa measurement and trained staff; caution in liver failure/shock.</li>
+<li><b>RICH</b> (Zarbock, JAMA 2020; n=638): citrate vs systemic heparin — <b>filter life 47 vs 26 h</b>; 90-day mortality 51.2% vs 53.6% (NS); <b>bleeding 5.1% vs 16.9%</b>; more new infections (68.0% vs 55.4%) and hypophosphataemia with citrate.</li>
+<li>Meta-analyses: citrate ↑ circuit life, ↓ bleeding, similar mortality. <b>KDIGO 2012</b>: citrate preferred for CRRT (2B).</li>
+<li>In liver dysfunction, observational studies show citrate is often feasible with careful monitoring (reduced dose).</li></ul></div>
+<div class="box trap"><h4>Examiner traps</h4><ul><li>"Where do you sample post-filter iCa and why?" → after the filter, before calcium is added: shows circuit anticoagulation.</li><li>"Patient alkalotic on citrate — increase or decrease blood flow?" → <b>decrease Qb</b> (less citrate delivered) or increase dialysate (more removed).</li><li>"What is the earliest sign of accumulation?" → rising calcium requirement with ↑ total/ionised Ca ratio.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== RAPID ===================== -->
+<div class="part" style="background:var(--ink);color:var(--card)" id="rapid">RAPID REVISION — MAGIC NUMBERS</div>
+<div class="tw"><table>
+<tr><th>Device</th><th>Numbers to quote</th><th>Landmark evidence</th></tr>
+<tr><td>ECMO</td><td>VV flow 60–80 mL/kg/min · VA 50–60 · sweep 1:1 start · P1 &gt; −100 · anti-Xa 0.3–0.5 · pfHb &lt;50 mg/dL · EOLIA: P/F &lt;50 (3 h), &lt;80 (6 h), pH &lt;7.25 + PaCO₂ ≥60</td><td>CESAR · EOLIA · ECLS-SHOCK · ECPR trials · LEVOECMO</td></tr>
+<tr><td>IABP</td><td>34/40/50 mL by height · tip 1–2 cm below L subclavian (2nd–3rd ICS) · inflate at dicrotic notch, deflate at R wave · late deflation worst</td><td>IABP-SHOCK II · ACC/AHA 2025 Class 3 routine</td></tr>
+<tr><td>Impella</td><td>CP 14 Fr, 3.5–4.3 L · inlet 3.5 cm below AV · never &lt;P2 · purge heparin 25–50 U/mL</td><td>DanGer Shock 45.8 vs 58.5% · Class 2a</td></tr>
+<tr><td>Defibrillator</td><td>E = ½CV² · impedance ~70–80 Ω · VF ≥150 J biphasic (ERC) · AF ≥200 J (AHA) · flutter 70–120 J · VT 120–150 J · pads ≥8 cm from device</td><td>DOSE-VF · AHA/ERC 2025</td></tr>
+<tr><td>TCP</td><td>Rate 60–80 · threshold 40–80 mA · +5–10 mA · femoral pulse for capture</td><td>ERC 2025 bridge to TVP</td></tr>
+<tr><td>TVP</td><td>Threshold &lt;1 mA · output 2–3× · sensitivity ½ sensing threshold · R IJ · LBBB paced pattern</td><td>ERC/AHA 2025 bradycardia</td></tr>
+<tr><td>CRRT</td><td>Dose 20–25 delivered · Qb 150–250 · FF &lt;20–25% · access −50 to −150 · TMP rising = clotting</td><td>ATN · RENAL · STARRT-AKI · AKIKI2</td></tr>
+<tr><td>Filters</td><td>AN69 negatively charged hydrogel, adsorptive; polysulfone asymmetric; oXiris = AN69 + PEI + heparin; AN69 + ACEi = bradykinin</td><td>No outcome RCT</td></tr>
+<tr><td>Dialysis catheter</td><td>R IJ 15–16 · L IJ 19–20 · femoral 24–25 cm · recirculation &lt;10% · R IJ → femoral → L IJ → SC</td><td>Cathedia 2008 · KDIGO</td></tr>
+<tr><td>SLED/IHD</td><td>IHD Qb 300–400, Qd 500–800 · SLED 6–12 h, Qb 150–200, Qd 100–300 · Kt/V 1.2/session · urea ↓ &lt;30–40% first session</td><td>Hemodiafe 2006</td></tr>
+<tr><td>PD</td><td>Kt/V 3.5/week (ISPD 2020) · peritonitis WBC &gt;100/µL, &gt;50% PMN · start 500–1000 mL</td><td>Gabriel 2008 · Cochrane 2017</td></tr>
+<tr><td>TPE</td><td>PV = 0.07 × kg × (1 − Hct) · 1 PV 63%, 1.5 PV 78% · albumin 5% (FFP in TTP)</td><td>ASFA 2023 · Rock 1991 · PEXIVAS</td></tr>
+<tr><td>CytoSorb / PMX</td><td>5–60 kDa · change 24 h · re-dose antibiotics · PMX 2 × 2 h</td><td>REMOVE · CYCOV · STAR-T · TIGRIS</td></tr>
+<tr><td>Citrate</td><td>3–4 mmol/L blood · post-filter iCa 0.25–0.35 · systemic 1.0–1.2 · ratio &lt;2.5 · 1 citrate → 3 HCO₃⁻</td><td>RICH 2020 · KDIGO 2B</td></tr>
+</table></div>
+
+<div class="box" style="background:var(--soft);border-color:var(--line)" id="sources"><h4>Sources checked for the "latest" items</h4>
+<ul class="src">
+<li><a href="https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2025/02/27/17/01/ACC-AHA-Issue-New-Acute-Coronary-Syndromes-Guideline">2025 ACC/AHA ACS guideline (ACC summary)</a> · <a href="https://www.wikidoc.org/index.php/Mechanical_circulatory_support_in_cardiogenic_shock">MCS recommendation classes and trial data</a> · <a href="https://www.jacc.org/doi/10.1016/j.jacc.2025.04.025">MCS in AMI-CS: 2025 guideline in context (JACC)</a></li>
+<li><a href="https://jamanetwork.com/journals/jama/fullarticle/2842189">LEVOECMO (JAMA 2026)</a> · <a href="https://guidelinecentral.com/guideline/2559379">ISTH ECMO anticoagulation guidance</a> · <a href="https://www.elso.org/Portals/0/files/pdf/Management_of_Adult_Patients_Supported_with.1.pdf">ELSO adult VV-ECMO guideline (2021)</a></li>
+<li><a href="https://www.resus.org.uk/library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines">Resuscitation Council UK / ERC 2025 adult ALS</a> · <a href="https://professional.heart.org/en/science-news/2025-aha-guidelines-for-cpr-and-ecc\top-things-to-know">AHA 2025 guidelines — top things to know</a> · <a href="https://journalfeed.org/article-a-day/2025/shockingly-sensible-new-2025-aha-advanced-life-support/">AHA 2025 ALS summary</a></li>
+<li><a href="https://kdigo.org/kdigo-2026-aki-akd-guideline-draft-available-for-public-review/">KDIGO 2026 AKI/AKD draft for public review</a> · <a href="https://criticalcarereviews.com/foundational-trials/rich">RICH trial</a> · <a href="https://journals.sagepub.com/doi/full/10.1177/0896860820970834">ISPD 2020 PD in AKI guideline</a></li>
+<li><a href="https://criticalcarereviews.com/sepsis/tigris">TIGRIS (Lancet Respir Med 2026)</a> · <a href="https://ir.cytosorbents.com/ctso-q126-earnings-press-release-5-13-26-final-one-for-distribution/">CytoSorbents update — STAR-T and DrugSorb-ATR status</a> · <a href="https://www.apheresis.org/news/647089/JCA-Special-Issue-9th-Edition-Now-Available.htm">ASFA 2023 (9th edition)</a></li>
+</ul></div>
+
+<p class="foot">Settings and ranges are typical adult values; device models, software and local protocols differ — check the machine in hand and your unit's protocol. For revision only.</p>
+</div>
+</body>
+</html>

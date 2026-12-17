@@ -98,6 +98,25 @@ def scan(drop_folder):
     return pairs
 
 
+def store_for_ent(ent, theory_store, practical_store):
+    """Which store a dropped pair belongs to: the topic's frontmatter `kind` ("practical" -> practical store, else
+    theory); an items-only drop is routed by the uid in its header (whichever store holds it). Never raises."""
+    tp = ent.get("topic")
+    if tp:
+        try:
+            kind = parse.parse_topic(_read_text(tp), "topic.md").fm.get("kind")
+            return practical_store if kind == "practical" else theory_store
+        except OSError:
+            pass
+    ip = ent.get("items")
+    if ip:
+        h = _header_of(ip, "items")
+        if h and h["uid"]:
+            if practical_store.exists(h["uid"]):
+                return practical_store
+    return theory_store
+
+
 def pair_signature(ent):
     """Stability signature of a pair (sizes + mtimes of its files)."""
     sig = []
@@ -189,8 +208,10 @@ def _meta_for(rep, slug, uid, rev, stored_meta, today=None):
     meta = dict(stored_meta or {})
     meta.update({"uid": uid, "slug": slug, "rev": rev, "title": fm.get("title") or slug,
                  "system": fm.get("system"), "subtopic": fm.get("subtopic")})
+    if fm.get("kind") == "practical":
+        meta.update({"kind": "practical", "order": fm.get("order")})
     if not stored_meta:
-        meta.update({"template": "v2", "shape": "html", "legacy": None,
+        meta.update({"template": "p1" if fm.get("kind") == "practical" else "v2", "shape": "html", "legacy": None,
                      "date_added": (today or date.today()).isoformat()})
     return meta
 

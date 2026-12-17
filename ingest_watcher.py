@@ -456,6 +456,16 @@ def _bundle_store():
     return Store(cfg.NOTE_BUNDLES_DIR)
 
 
+def _practical_store():
+    from acumen_core.note_bundle.store import Store
+    return Store(cfg.PRACTICAL_BUNDLES_DIR, kind="practical")
+
+
+def _store_for_ent(ent):
+    """Theory pairs go to NOTE_BUNDLES_DIR; a pair whose topic says `kind: "practical"` goes to PRACTICAL_BUNDLES_DIR."""
+    return _bundle_ing().store_for_ent(ent, _bundle_store(), _practical_store())
+
+
 def _bundle_targets():
     from acumen_core.note_bundle import project
     return project.real_targets()
@@ -509,7 +519,7 @@ def process_bundle(ent, args, ledger):
     log(f"[>] bundle {slug}")
     allow = 1.0 if getattr(args, "allow_churn", False) else None
     try:
-        out = ing.ingest_pair(ent, _bundle_store(), _bundle_targets(), dry_run=args.dry_run, allow_churn=allow)
+        out = ing.ingest_pair(ent, _store_for_ent(ent), _bundle_targets(), dry_run=args.dry_run, allow_churn=allow)
     except Exception as e:                     # bundle may be written but not projected: the next run completes it
         entry.setdefault("steps", {})["project"] = "failed"
         note_failure(entry, "project", str(e))
@@ -585,9 +595,10 @@ def _bundle_delete_blocker(ent, entry):
     if entry.get("files") != bundle_shas(ent):
         return "files changed since they were ingested"
     uid = entry.get("uid")
-    if not uid or not os.path.isdir(os.path.join(cfg.NOTE_BUNDLES_DIR, uid)):
+    root = _store_for_ent(ent).root
+    if not uid or not os.path.isdir(os.path.join(root, uid)):
         return "bundle folder not found"
-    rel = os.path.relpath(os.path.join(cfg.NOTE_BUNDLES_DIR, uid), PROJECT_DIR).replace("\\", "/")
+    rel = os.path.relpath(os.path.join(root, uid), PROJECT_DIR).replace("\\", "/")
     if git("ls-files", "--error-unmatch", "--", rel + "/meta.json").returncode != 0:
         return f"{rel} is not tracked by git"
     if git("diff", "--quiet", "HEAD", "--", rel).returncode != 0:
@@ -632,7 +643,7 @@ def publish_paths():
         os.path.join(cfg.OUTPUT_DIR, "mcqs"), cfg.RELATED_LINKS_FILE, cfg.PEARLS_JSON,
         cfg.FLASHCARDS_LEDGER_FILE, os.path.join(PROJECT_DIR, "mcq_ledger.json"),
         cfg.THEORY_PEARLS_LEDGER_FILE, cfg.LINKS_LEDGER_FILE,
-        cfg.NOTE_BUNDLES_DIR,
+        cfg.NOTE_BUNDLES_DIR, cfg.PRACTICAL_BUNDLES_DIR,
     ]
     return [os.path.relpath(p, PROJECT_DIR).replace("\\", "/") for p in cands if os.path.exists(p)]
 

@@ -833,3 +833,11 @@ html.calc-open{overflow:hidden}
 .kindempty h2{font-size:18px;font-weight:500;color:var(--ink);margin:0 0 8px}
 .kindempty p{margin:0}
 @media(min-width:900px){.kindsw{width:auto;display:inline-flex}.kindsw button{flex:none;min-width:140px}}
+
+/* Practical topics (tile page rows, reader aside) */
+.trow.pr{grid-template-columns:24px minmax(0,1fr) 52px}
+.trow.pr .tt{white-space:normal}
+.trow.pr .mm .s{font-size:13px;color:var(--muted)}
+.trow.pr.on{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--accent)}
+.prac .card>.list .trow.pr{padding:8px 4px}
+@media(max-width:600px){.trow.pr .n{display:block}}

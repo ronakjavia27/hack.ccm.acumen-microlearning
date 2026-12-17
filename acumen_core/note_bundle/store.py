@@ -44,9 +44,21 @@ def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def practical_root():
+    try:
+        from acumen_core import config
+        return config.PRACTICAL_BUNDLES_DIR
+    except Exception:                                    # noqa: BLE001 - copy of this package outside the repo
+        return os.environ.get("PRACTICAL_BUNDLES_DIR") or os.path.join(os.getcwd(), "practical_bundles")
+
+
 class Store:
-    def __init__(self, root=None):
-        self.root = os.path.abspath(root or default_root())
+    """One bundle root. `kind` is "theory" (default) or "practical": the validator refuses a note whose frontmatter
+    `kind` does not match (E-KIND), so a practical page can never land in the theory store or the other way round."""
+
+    def __init__(self, root=None, kind="theory"):
+        self.kind = kind
+        self.root = os.path.abspath(root or (practical_root() if kind == "practical" else default_root()))
 
     # ------------------------------------------------------------------ read
     def _dirs(self):
@@ -115,6 +127,12 @@ class Store:
     # ------------------------------------------------------------------ identity
     def new_uid(self):
         existing = {m["uid"] for m in self.scan()}
+        try:                                              # ids stay unique across the theory and practical roots
+            other = Store(default_root() if self.kind == "practical" else practical_root(), kind="theory" if self.kind == "practical" else "practical")
+            if other.root != self.root:
+                existing |= {m["uid"] for m in other.scan()}
+        except Exception:                                 # noqa: BLE001
+            pass
         for _ in range(1000):
             uid = "".join(secrets.choice(spec.UID_ALPHABET) for _ in range(spec.UID_LEN))
             if uid not in existing and not os.path.exists(os.path.join(self.root, uid)):

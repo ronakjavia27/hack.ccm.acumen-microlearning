@@ -1,0 +1,48 @@
+/* p1 = practical pages (Topics > Practical). Loaded AFTER topic.css: this is the only practical stylesheet.
+   Variables only (no hex), so every rule follows light/dark. Components map to the dialect:
+   ::: grid glance + ::: card gl1|gl2|gl3   at-a-glance card        ::: grid g2 + ::: card      mini-card grid
+   ::: grid flow  + ::: card fs [q|go|st|hd] flowchart step          ::: grid fork + ::: card   two-way branch
+   `[text]{.side}` side note in a step        `[YES]{.lab}` branch label        `> [!warn]` examiner traps */
+
+/* the author numbers the 7-point frame in the title ("1 · Working principle"); the renderer adds no badge for p1 */
+header.hero h1{font-size:24px}
+header.hero .chips span:first-child{background:var(--on-accent);color:var(--teal);font-weight:800;border-color:transparent}
+section>h2{font-size:19px}
+section>h2::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+
+/* at a glance: three boxes (what it is / why it matters / the number to quote) */
+.grid.glance{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card.gl1{border-top:4px solid var(--blue)}
+.card.gl2{border-top:4px solid var(--teal)}
+.card.gl3{border-top:4px solid var(--orange)}
+.grid.glance .card h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+@media (max-width:760px){.grid.glance{grid-template-columns:minmax(0,1fr)}}
+
+/* mini-card grid inside a numbered point */
+.grid.g2 .card{background:var(--grey-l);box-shadow:none;border-radius:10px}
+.grid.g2 .card h4{font-size:14px}
+
+/* flowcharts: a column of steps; the arrow is drawn between steps, so no markup is needed for it */
+.grid.flow{display:flex;flex-direction:column;gap:0;max-width:660px;margin:12px auto}
+.grid.flow>.card{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;font-size:14px;box-shadow:none;position:relative;margin-bottom:18px}
+.grid.flow>.card:last-child{margin-bottom:0}
+.grid.flow>.card:not(:last-child)::after{content:"\25BC";position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);color:var(--muted);font-size:12px;line-height:1}
+.grid.flow .card p{margin:2px 0}
+.card.fs.q{background:var(--amber-l);border:1.5px dashed var(--pearl-line);font-weight:650}
+.card.fs.go{background:var(--green-l);border-color:var(--green)}
+.card.fs.st{background:var(--red-l);border-color:var(--red);font-weight:650}
+.card.fs.hd{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.grid.fork{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.grid.fork>.card{padding:0;border:0;background:none;box-shadow:none}
+.grid.fork>.card .fs{margin-top:3px}
+.lab{display:block;font-size:11px;font-weight:800;text-align:center;letter-spacing:.05em;color:var(--muted);margin:3px 0}
+.side{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+@media (max-width:520px){.grid.fork{grid-template-columns:minmax(0,1fr)}}
+
+/* viva callouts: examiner traps / numbers to quote */
+.call.warn>b:first-child,.call.pearl>b:first-child{display:block;margin-bottom:2px}
+.call.warn ul,.call.pearl ul{margin:4px 0 0}
+
+/* tables of instruments are wide: wrap long cells instead of one very long line */
+.tw td,.tw th{white-space:normal}
+.tw table{min-width:480px}

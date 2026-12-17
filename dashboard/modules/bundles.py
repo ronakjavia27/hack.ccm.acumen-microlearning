@@ -37,6 +37,20 @@ def _store() -> Store:
     return Store(_root())
 
 
+def _practical_root() -> str:
+    return os.path.abspath(os.environ.get("PRACTICAL_BUNDLES_DIR") or _cfg.PRACTICAL_BUNDLES_DIR)
+
+
+def _pstore() -> Store:
+    return Store(_practical_root(), kind="practical")
+
+
+def _store_for(uid: Any) -> Store:
+    """The store that holds this uid: the practical store when it has it, else the theory store (uids never collide)."""
+    p = _pstore()
+    return p if p.exists(str(uid)) else _store()
+
+
 def _targets() -> project.Targets:
     return project.real_targets()
 
@@ -50,7 +64,7 @@ def _rel_repo(p: Any) -> str:
 
 # ---------------------------------------------------------------- helpers
 def _load(uid: str) -> Dict[str, Any]:
-    b = _store().load(str(uid))
+    b = _store_for(uid).load(str(uid))
     if not b:
         raise ItemNotFound(f"bundles/{uid}")
     return b
@@ -65,7 +79,7 @@ def _plan_summary(plan: Optional[project.Plan]) -> Dict[str, Any]:
 def _dry_plan(uid: str) -> Dict[str, Any]:
     """What a projection of the stored bundle would change in the stores right now (never writes)."""
     try:
-        plans, _ = project.project_bundles(_store(), [uid], _targets(), dry_run=True, persist_ids=False)
+        plans, _ = project.project_bundles(_store_for(uid), [uid], _targets(), dry_run=True, persist_ids=False)
         return _plan_summary(plans[0])
     except Exception as e:                                   # noqa: BLE001 - a broken store must not break the editor
         return {"counts": {}, "conflicts": [], "refused": "dry run failed: %s" % e, "ops": 0}
@@ -106,7 +120,7 @@ def _texts(b: Dict[str, Any], fields: Dict[str, Any]):
 # ---------------------------------------------------------------- list / get
 def list_items(filters: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
     rows = []
-    for m in _store().scan():
+    for m in list(_store().scan()) + list(_pstore().scan()):
         leg = m.get("legacy") or {}
         c = m.get("counts") or {}
         rows.append({
@@ -115,18 +129,21 @@ def list_items(filters: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]
             "cards": c.get("cards", 0), "mcqs": c.get("mcqs", 0), "pearls": c.get("pearls", 0),
             "updated_at": m.get("updated_at") or "", "legacy_id": leg.get("id") or "",
             "seed": bool(m.get("seed")),
+            "kind": m.get("kind") or "theory", "order": m.get("order") if isinstance(m.get("order"), int) else 0,
         })
-    rows.sort(key=lambda r: (r["system"], r["subtopic"], str(r["title"]).lower()))
+    rows.sort(key=lambda r: (r["kind"] == "practical", r["order"] if r["kind"] == "practical" else 0, r["system"], r["subtopic"], str(r["title"]).lower()))
     f = filters or {}
     if f.get("system"):
         rows = [r for r in rows if r["system"] == f["system"]]
+    if f.get("kind"):
+        rows = [r for r in rows if r["kind"] == f["kind"]]
     return rows
 
 
 def get_item(uid: str) -> Dict[str, Any]:
     b = _load(uid)
     meta = b["meta"]
-    store = _store()
+    store = _store_for(uid)
     hist = store.history(uid)[-HISTORY_SHOWN:]
     return {
         "id": uid, "uid": uid, "meta": meta, "topic": b["topic"], "items": canonical_items(b["items"]),
@@ -152,13 +169,13 @@ def update_item(uid: str, fields: Dict[str, Any]) -> Dict[str, Any]:
     if fields.get("topic") is None and fields.get("items") is None:
         raise ValueError("nothing to save: send topic and/or items")
     topic_text, items_text = _texts(b, fields)
-    out = ingest.ingest_texts(meta["slug"], topic_text, items_text, _store(), _targets(),
+    out = ingest.ingest_texts(meta["slug"], topic_text, items_text, _store_for(uid), _targets(),
                               allow_churn=bool(fields.get("allow_churn")))
     if not out.ok:
         raise ValueError(ingest.reject_report(meta["slug"], out.report, [out.message] if out.message and not out.report else None)
                          .replace("Paste this whole message into the chat that wrote the files, ask for a corrected pair, and drop both files again.",
                                   "Fix the text and save again."))
-    base = Path(_root()) / uid
+    base = Path(_store_for(uid).root) / uid
     paths = [_rel_repo(base / n) for n in ("topic.md", "items.json", "meta.json", "history.jsonl")] if out.action not in ("noop",) else []
     paths += [_rel_repo(p) for p in out.written]
     audit("bundles", uid, "update", {k: 1 for k in fields if k in ("topic", "items")}, note="%s rev %s" % (out.action, out.rev))
@@ -176,7 +193,7 @@ def preview(uid: str, fields: Dict[str, Any]) -> Dict[str, Any]:
     """Validate a draft (nothing is stored) and render it with the portal's template."""
     b = _load(uid)
     topic_text, items_text = _texts(b, fields)
-    rep = _validate.validate_bundle(topic_text, items_text, mode=ingest.validation_mode(topic_text, _store()), store=_store(),
+    rep = _validate.validate_bundle(topic_text, items_text, mode=ingest.validation_mode(topic_text, _store_for(uid)), store=_store_for(uid),
                                     allow_churn=bool(fields.get("allow_churn")) or None)
     html = None
     render_error = None
@@ -201,9 +218,9 @@ def export_pair(uid: str) -> Dict[str, Any]:
 def project_now(uid: str, dry_run: bool = True, allow_churn: bool = False) -> Dict[str, Any]:
     """Re-run the projection of a stored bundle (crash recovery / after a store file was changed by hand)."""
     _load(uid)
-    plans, written = project.project_bundles(_store(), [uid], _targets(), dry_run=bool(dry_run),
+    plans, written = project.project_bundles(_store_for(uid), [uid], _targets(), dry_run=bool(dry_run),
                                              allow_churn=bool(allow_churn), persist_ids=True)
-    base = Path(_root()) / uid
+    base = Path(_store_for(uid).root) / uid
     paths = [] if dry_run else [_rel_repo(base / "items.json"), _rel_repo(base / "meta.json"), _rel_repo(base / "history.jsonl")] + [_rel_repo(p) for p in written]
     if not dry_run:
         audit("bundles", uid, "project", None, note="%d store files" % len(written))
@@ -252,7 +269,7 @@ SPEC = ModuleSpec(
     update_fn=update_item,
     delete_fn=delete_item,
     list_columns=[
-        {"key": "title", "label": "Title"}, {"key": "system", "label": "System"}, {"key": "rev", "label": "Rev"},
+        {"key": "title", "label": "Title"}, {"key": "kind", "label": "Kind"}, {"key": "system", "label": "System / tile"}, {"key": "rev", "label": "Rev"},
     ],
     drawer_fields=[],
     has_visibility_flag=False,

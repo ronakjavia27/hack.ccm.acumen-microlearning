@@ -130,6 +130,8 @@ THEORY_MDS_DIR = os.path.join(OUTPUT_DIR, "Theory MDs")                     # th
 # Note bundles (acumen_core/note_bundle): one folder per note = topic.md + items.json + meta.json + history.jsonl.
 # Top level on purpose: output_files/ is walked for *.json by eight scanners (see docs/DEPENDENCY_MAP.md).
 NOTE_BUNDLES_DIR = os.getenv("NOTE_BUNDLES_DIR") or os.path.join(PROJECT_DIR, "note_bundles")
+# Practical topics (Topics > Practical): same bundle format, own root so no theory scanner can see them (docs/NOTE_BUNDLE_SPEC.md).
+PRACTICAL_BUNDLES_DIR = os.getenv("PRACTICAL_BUNDLES_DIR") or os.path.join(PROJECT_DIR, "practical_bundles")
 
 
 def note_bundles_enabled():

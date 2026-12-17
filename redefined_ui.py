@@ -46,6 +46,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 
 import revamped_webapp as legacy
 from acumen_core.config import PORTAL_STATIC_DIR, THEORY_MDS_DIR as _THEORY_BASE
+from portal import practical
 
 app = FastAPI(title="hack.CCM — redefined UI")
 
@@ -372,6 +373,7 @@ async def redefined_bootstrap(request: Request):
         "trials": trials,
         "decks": decks,
         "notes": notes,
+        "practical": {"tiles": practical.tiles()} if features["theory"] else {"tiles": []},
         "mcqs": mcqs,
         "colors": colors,
         "disclaimer": legacy.DISCLAIMER_TEXT,
@@ -388,6 +390,12 @@ async def redefined_bootstrap(request: Request):
 async def redefined_note(request: Request, id: str):
     user = _user_or_401(request)
     _require(user, "theory")
+    prow = practical.find(id)                        # Practical topics: own store root, independent of NOTE_BUNDLES
+    if prow:
+        page = practical.page_html(prow)
+        if page is None:
+            return JSONResponse(status_code=500, content={"error": "Note could not be rendered"})
+        return dict(prow, html=page)
     id = legacy.bundles.alias_map().get(id, id)      # a note retired into a bundle resolves to its survivor
     for n in legacy.load_theory_notes():
         if n.get("id") == id or n.get("rel") == id:

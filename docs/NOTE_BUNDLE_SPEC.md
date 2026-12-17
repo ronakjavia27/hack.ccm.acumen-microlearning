@@ -47,7 +47,9 @@ After the header line, a frontmatter block: a `---` line, one `key: <JSON value>
 | `system`, `subtopic` | string | yes | taxonomy, see section 6 |
 | `chips` | list of strings | yes | hero chips |
 | `footer` | string | yes | |
-| `template` | `"v1"` or `"v2"` | no (default `v2`) | stylesheet generation; the 6 older notes use `v1` |
+| `template` | `"v1"`, `"v2"` or `"p1"` | no (default `v2`; `p1` for practical) | stylesheet generation; the 6 older notes use `v1`; `p1` = `v2` base plus the practical addendum `topic.p1.css` |
+| `kind` | `"practical"` | no (absent = theory) | a Practical-area note (instrument / station page); see "Practical notes" below |
+| `order` | integer 0-999999 | practical only | sort key inside the Practical area: tile x 100 + position (`1402` = tile 14, 2nd page); `E-ORDER` if missing, or present on a theory note |
 | `date_added` | string `YYYY-MM-DD` | no | set by the ingester |
 
 The body is a list of sections, each `## Title {#section-id toc="Short label"}` (add the flag `notoc` to hide it from the contents bar). Section ids: `^[a-z][a-z0-9-]{0,47}$`, unique. Nothing may precede the first section.
@@ -128,9 +130,18 @@ Figure 2. DKA management sequence.[^3]
 * **Evidence** (MCQs and pearls): a verbatim 20-300 character quote that is contained in **one** text unit (paragraph, list item, callout, table cell, table row joined with ` | `, directive line) of the item's `section`. Comparison is after NFKC normalisation, whitespace collapse, dash/quote folding and removal of markdown markers and citations.
 * **Numbers.** Every number (two or more characters, or containing a decimal point) in a card back, a pearl or an MCQ's correct option must also appear in the topic text (`E-NUM`). In explanations and distractors this is only a warning (`W-NUM`), because derived and foil numbers are legitimate. A calculation question whose correct option is computed (e.g. an expected PaCO2 from the Winter formula) declares `"calc": true` on the MCQ; the check then warns instead of rejecting, and the explanation must show the working.
 
+### Practical notes
+
+`kind: "practical"` marks a page for **Topics > Practical** (viva instrument pages: one bundle per sub-tile). Same files, same ingester, same console editor, but:
+
+* it lives in its own store root (`PRACTICAL_BUNDLES_DIR`, default `practical_bundles/`), so no Theory surface (tiles, Today, search, Cards/MCQs/Pearls, linker, classifier) can see it; `E-KIND` if the `kind` does not match the store it is ingested into;
+* `system` is the **tile** title (any folder-safe name, no vocabulary check, no `W-TAXON`); `order` positions the page inside the Practical area;
+* template `p1`; the renderer adds **no** automatic section number, so authors type the frame number in the title (`## 1 · Working principle`, `toc="1 Principle"`);
+* the thin-page waiver applies (limits below); cards / MCQs / pearls may be empty (content-only phase), and any present still obey the item rules.
+
 ## 5. Limits
 
-`topic.md` at most 250 KB, `items.json` at most 400 KB; topic at least 150 words and 3 sections (counted on the topic text only, not on card text); 15-60 deck cards, at least 6 MCQs, at least 8 pearls (configurable); an update may drop at most 30 percent of an item kind's existing keys unless `allow_churn` is given. All constants live in `acumen_core/note_bundle/spec.py`.
+`topic.md` at most 250 KB, `items.json` at most 400 KB; topic at least 150 words and 3 sections (counted on the topic text only, not on card text; practical notes: at least 50 words and 1 section); 15-60 deck cards, at least 6 MCQs, at least 8 pearls (configurable); an update may drop at most 30 percent of an item kind's existing keys unless `allow_churn` is given. All constants live in `acumen_core/note_bundle/spec.py`.
 
 ## 6. Taxonomy
 
@@ -158,6 +169,8 @@ Validation includes a trial render, so a bundle that validates always renders.
 |---|---|---|
 | `E-HDR` | E | header line missing, malformed, or the two files disagree (slug/uid/rev/dialect) |
 | `E-DIALECT` | E | unsupported dialect number |
+| `E-KIND` | E | `kind` is not `practical` (or absent), or does not match the store (theory vs practical) the note is ingested into |
+| `E-ORDER` | E | a practical note needs `order` as an integer 0-999999; a theory note must not have one |
 | `E-JSON` | E | items.json is not valid JSON |
 | `E-FM` | E | frontmatter grammar (one `key: <JSON>` per line between two --- fences) |
 | `E-SLUG` | E | slug is not lowercase-hyphen 3-64 chars, or already used by another bundle |

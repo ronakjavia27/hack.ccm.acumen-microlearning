@@ -590,15 +590,19 @@ def render_page(topic, items=None, allow_raw=False, with_template=True):
     fm = topic.fm
     ctx = Ctx(items.cards if items is not None else [], allow_raw)
     toc, sec_html = [], []
+    tv = fm.get("template") or ("p1" if fm.get("kind") == "practical" else spec.DEFAULT_TEMPLATE)
+    numbered = tv != "p1"                    # p1 (practical): the author types the number in the title ("1 · Working principle")
     for k, s in enumerate(topic.sections, 1):
         label = s.attrs["attrs"].get("toc") or toc_label(s.title, s.line)
         if "notoc" not in s.attrs["flags"]:
-            toc.append('<a href="#%s">%d %s</a>' % (_html.escape(s.id, quote=True), k, e(label)))
-        sec_html.append('<section id="%s">\n<h2><span class="num">%d</span> %s</h2>\n%s\n</section>'
-                        % (_html.escape(s.id, quote=True), k, inline_html(s.title, s.line), render_blocks(s.lines, s.line + 1, ctx)))
-    tv = fm.get("template", spec.DEFAULT_TEMPLATE)
+            toc.append('<a href="#%s">%s%s</a>' % (_html.escape(s.id, quote=True), ("%d " % k) if numbered else "", e(label)))
+        num = '<span class="num">%d</span> ' % k if numbered else ""
+        sec_html.append('<section id="%s">\n<h2>%s%s</h2>\n%s\n</section>'
+                        % (_html.escape(s.id, quote=True), num, inline_html(s.title, s.line), render_blocks(s.lines, s.line + 1, ctx)))
     if with_template:
         css = _read_tpl("topic.css" if tv == "v2" else "topic.%s.css" % tv)
+        if tv == "p1":
+            css = _read_tpl("topic.css") + "\n" + css
         scripts = "\n".join("<script>\n%s</script>" % _read_tpl("script%d.js" % i) for i in (1, 2, 3))
     else:
         css, scripts = "", ""

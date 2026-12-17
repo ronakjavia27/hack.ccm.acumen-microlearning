@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring &amp; Support Devices</title>
+<style>
+:root{
+ --bg:#f5f6fa;--card:#ffffff;--ink:#18202e;--muted:#5a6375;--line:#dfe4ee;--soft:#f0f3f9;
+ --a:#2459d6;--a-bg:#e9f0ff;--s:#0b8a7f;--s-bg:#e3f5f2;--d:#7a3bd9;--d-bg:#f1eaff;--o:#d8590b;--o-bg:#fff0e5;
+ --pearl:#fff7d6;--pearl-l:#e2bd3a;--trap:#ffeded;--trap-l:#d64545;--num:#fff3c4;--num-l:#c99a06;
+ --go:#e5f6ea;--go-l:#2f9e57;--stop:#fdeaea;--stop-l:#cf3b3b;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}}
+:root[data-theme="dark"]{
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1020px;margin:0 auto;padding:16px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .25em}
+h2{font-size:1.3rem;margin:0;line-height:1.25}
+h3{font-size:1rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+p{margin:.35em 0}
+ul{margin:.3em 0;padding-left:1.15em}
+li{margin:.15em 0}
+a{color:var(--a)}
+b,strong{font-weight:650}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.hero .sub{color:var(--muted);margin:0}
+.seven{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.seven div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:.88rem;display:flex;gap:8px;align-items:center}
+.n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-size:.8rem;font-weight:700}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 -16px 6px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chips a{flex:0 0 auto;text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.chips a.ca{border-color:var(--a)} .chips a.cs{border-color:var(--s)} .chips a.cd{border-color:var(--d)} .chips a.co{border-color:var(--o)}
+.part{margin:26px 0 10px;padding:10px 14px;border-radius:12px;color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.part.ca{background:var(--a)} .part.cs{background:var(--s)} .part.cd{background:var(--d)} .part.co{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .part{color:#0f131a}}
+:root[data-theme="dark"] .part{color:#0f131a}
+.inst{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0 22px;overflow:hidden;scroll-margin-top:56px}
+.ih{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ca .ih{background:var(--a-bg)} .cs .ih{background:var(--s-bg)} .cd .ih{background:var(--d-bg)} .co .ih{background:var(--o-bg)}
+.tag{flex:0 0 auto;font-weight:800;font-size:.85rem;padding:4px 8px;border-radius:8px;color:#fff}
+.ca .tag{background:var(--a)} .cs .tag{background:var(--s)} .cd .tag{background:var(--d)} .co .tag{background:var(--o)}
+.one{color:var(--muted);font-size:.92rem;margin-top:3px}
+.body{padding:6px 16px 14px}
+.pt{padding:12px 0;border-bottom:1px dashed var(--line)}
+.pt:last-of-type{border-bottom:0}
+.ca .pt h3{color:var(--a)} .cs .pt h3{color:var(--s)} .cd .pt h3{color:var(--d)} .co .pt h3{color:var(--o)}
+.ca .pt .n{background:var(--a)} .cs .pt .n{background:var(--s)} .cd .pt .n{background:var(--d)} .co .pt .n{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pt .n{color:#0f131a}}
+:root[data-theme="dark"] .pt .n{color:#0f131a}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.g2>div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.g2 h4,.box h4{margin:0 0 4px;font-size:.92rem}
+.box{border-radius:12px;padding:10px 14px;margin:10px 0;border-left:5px solid}
+.pearl{background:var(--pearl);border-color:var(--pearl-l)}
+.trap{background:var(--trap);border-color:var(--trap-l)}
+.mn{background:var(--num);border-color:var(--num-l)}
+.tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:650;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.kbd{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.hl{background:linear-gradient(transparent 55%,var(--num) 55%);font-weight:650}
+.small{font-size:.85rem;color:var(--muted)}
+/* flowcharts */
+.flow{display:flex;flex-direction:column;max-width:660px;margin:12px auto}
+.fs{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);text-align:center;font-size:.9rem}
+.fs.q{background:var(--pearl);border:1.5px dashed var(--pearl-l);font-weight:650}
+.fs.go{background:var(--go);border-color:var(--go-l)}
+.fs.st{background:var(--stop);border-color:var(--stop-l);font-weight:650}
+.fs.hd{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.ar{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.1;margin:3px 0}
+.ar::before{content:"▼"}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+.fork>div{display:flex;flex-direction:column;min-width:0}
+.lab{font-size:.75rem;font-weight:800;text-align:center;letter-spacing:.04em;color:var(--muted);margin:3px 0}
+.flowtitle{font-weight:700;text-align:center;margin:14px 0 4px;font-size:.95rem}
+.top{display:block;text-align:right;font-size:.8rem;padding:0 16px 10px}
+.foot{color:var(--muted);font-size:.82rem;margin:24px 0}
+@media (max-width:520px){body{font-size:15px}.wrap{padding:12px}nav.toc{margin:0 -12px 6px;padding-left:12px;padding-right:12px}.body{padding:4px 12px 12px}.ih{padding:12px}h1{font-size:1.4rem}.fs{font-size:.84rem;padding:7px 7px}}
+@media print{nav.toc,.top{display:none}.inst,.pt,.box,.flow,.tw{break-inside:avoid}body{background:#fff}.wrap{max-width:none}}
+</style>
+
+<style>
+.svgbox{background:var(--soft);border-radius:12px;padding:8px;margin:8px 0;color:var(--ink)}
+.src{font-size:.82rem}.src li{margin:.3em 0}
+.wave2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.wave3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.wave2>div,.wave3>div{background:var(--soft);border-radius:10px;padding:6px 8px;text-align:center;font-size:.8rem;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.wave2 b,.wave3 b{display:block;font-size:.85rem;margin-bottom:2px}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 2px}
+.glance>div{border-radius:10px;padding:7px 9px;font-size:.8rem;line-height:1.35;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.glance .k{display:block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;opacity:.8}
+.glance .gl1{background:var(--num);border:1px solid var(--num-l)}
+.glance .gl2{background:var(--soft);border:1px solid var(--line)}
+.glance .gl3{background:var(--trap);border:1px solid var(--trap-l)}
+.circ{display:flex;flex-direction:column;max-width:560px;margin:10px auto}
+.circ .fs{text-align:left}
+.side{font-size:.78rem;color:var(--muted);display:block;margin-top:2px}
+@media (max-width:520px){.glance{gap:6px}.glance>div{padding:6px 6px;font-size:.74rem}.glance .k{font-size:.6rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1>Other Monitoring, Therapy &amp; Support Devices — DrNB CCM Viva (Table Station)</h1>
+<p class="sub">11 devices · same 7-point frame · each opens with a 3-box "at a glance" card · updated to 2026 (ESPEN 2023, TARGET Protein 2025, ICECAP 2026, ERC–ESICM 2025, European trauma 2023)</p>
+<div class="seven">
+<div><span class="n">1</span>Working principle</div>
+<div><span class="n">2</span>Components</div>
+<div><span class="n">3</span>Indications &amp; contraindications</div>
+<div><span class="n">4</span>Settings &amp; normal values</div>
+<div><span class="n">5</span>Troubleshooting &amp; alarms</div>
+<div><span class="n">6</span>Complications</div>
+<div><span class="n">7</span>Limitations &amp; key evidence</div>
+</div>
+<div class="box pearl" style="margin-top:12px">
+<h4>How to use this guide</h4>
+<p>Every device starts with three boxes: <b style="background:var(--num);padding:0 4px;border-radius:4px">Key numbers</b> · <b style="background:var(--soft);padding:0 4px;border-radius:4px">Must-quote evidence</b> · <b style="background:var(--trap);padding:0 4px;border-radius:4px">Classic trap</b>. For the night before the exam, read the cards, flowcharts and the rapid-revision table at the end.</p>
+<p><b>Opening line for "support" devices:</b> "These devices are simple, but most harm comes from them silently: wrong dose from a pump, cold blood from a rapid infuser, burns from a warmer, wrong IAP from bad zeroing. So for each I say how it works, how I check it, and what alarm tells me it is failing."</p>
+</div>
+</div>
+
+<div class="box mn">
+<h4>What's new (2023–2026) — quote at least one</h4>
+<ul>
+<li><b>ICECAP</b> (Meurer, JAMA 2026; n=1158 comatose OHCA, 33 °C for 6–72 h): longer cooling did not improve 90-day neurological outcome or mortality.</li>
+<li><b>ERC–ESICM 2025 post-resuscitation guideline</b>: actively prevent fever (≤37.5 °C) for 36–72 h in comatose survivors; do not actively rewarm patients with mild hypothermia (32–36 °C) after ROSC; no prehospital cooling with large-volume cold fluids; use surface or endovascular devices with temperature feedback. <b>AHA 2025</b>: temperature control for ≥36 h. <b>STEPCARE</b> (sedation, temperature device, MAP): results awaited.</li>
+<li><b>ICU nutrition</b>: <b>ESPEN 2023</b> (Singer) — use indirect calorimetry if available; ≤70% of measured EE early, 80–100% after day 3; protein 1.3 g/kg/day progressively. <b>EFFORT Protein</b> (Lancet 2023), <b>PRECISe</b> (Lancet 2024) and <b>TARGET Protein</b> (JAMA 2025; n=3397: 1.33 vs 0.84 g/kg/day, no benefit) — higher protein does not improve outcome and may harm in AKI.</li>
+<li><b>European trauma bleeding guideline, 6th ed.</b> (Rossaint, Crit Care 2023): early and repeated monitoring with standard labs and/or viscoelastic methods; goal-directed strategy. <b>ITACTIC</b> (ICM 2021): VHA-guided vs conventional tests in trauma — no overall difference.</li>
+<li><b>PROTECT</b> (Sessler, Lancet 2022; n=5056): aggressive warming to 37 °C vs 35.5 °C — no reduction in major cardiovascular complications (but don't let patients get cold).</li>
+</ul>
+</div>
+
+<nav class="toc"><div class="chips">
+<a class="ca" href="#vha">TEG / ROTEM</a><a class="ca" href="#act">ACT</a><a class="ca" href="#abg">Blood gas</a><a class="ca" href="#ic">Indirect calorimetry</a>
+<a class="cd" href="#iap">Bladder pressure</a><a class="cd" href="#ttm">TTM devices</a>
+<a class="cs" href="#pump">Syringe / infusion pumps</a><a class="cs" href="#ent">Enteral pump</a><a class="co" href="#rapidinf">Rapid infuser</a><a class="co" href="#warmer">Fluid warmer</a><a class="co" href="#bair">Bair Hugger</a>
+<a href="#rapid">Rapid revision</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="part ca">A · POINT-OF-CARE LABORATORY &amp; METABOLIC MONITORING</div>
+
+<!-- ===================== TEG/ROTEM ===================== -->
+<section class="inst ca" id="vha">
+<div class="ih"><span class="tag">A1</span><div><h2>Viscoelastic haemostatic assays — TEG and ROTEM</h2><p class="one">Whole blood clot strength measured over time, from first fibrin strands through maximum firmness to lysis → targeted, rapid (10–15 min) correction of coagulopathy.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>TEG R 4–8 min · α 47–74° · MA 55–73 mm · LY30 &lt;8% (&gt;3% trauma) · FIBTEM A5 &lt;8–10 → fibrinogen</div>
+<div class="gl2"><span class="k">Must-quote</span>Cochrane (Wikkelsø 2016) · ITACTIC 2021 · Gonzalez 2016 · European trauma 2023</div>
+<div class="gl3"><span class="k">Classic trap</span>Normal TEG/ROTEM does not exclude aspirin/clopidogrel effect, vWD or DOAC</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>TEG</b> (classic): blood in a cup that <b>oscillates</b> (4°45′); a pin suspended on a torsion wire. As clot forms, it couples cup and pin → pin rotation recorded as amplitude.</li>
+<li><b>ROTEM</b>: cup is <b>fixed</b>; the <b>pin oscillates</b>; clot impedes rotation → detected optically. Less sensitive to vibration.</li>
+<li><b>TEG 6s</b>: cartridge, <b>resonance</b> method (clot changes resonant frequency). <b>ROTEM sigma</b>: fully automated cartridge. Others: ClotPro, Quantra (sonorheometry).</li>
+<li>Reflects cell-based coagulation: initiation (factors) → propagation (fibrin polymerisation, fibrinogen) → clot strength (platelets ~80%, fibrinogen ~20%) → fibrinolysis.</li></ul>
+<div class="svgbox"><svg viewBox="0 0 380 180" width="100%"><line x1="10" y1="75.0" x2="370" y2="75.0" style="stroke:var(--line)"/><path d="M10.0,75.0 L10.9,75.0 L11.8,75.0 L12.7,75.0 L13.6,75.0 L14.5,75.0 L15.4,75.0 L16.3,75.0 L17.2,75.0 L18.1,75.0 L19.0,75.0 L19.9,75.0 L20.8,75.0 L21.7,75.0 L22.6,75.0 L23.5,75.0 L24.4,75.0 L25.3,75.0 L26.2,75.0 L27.1,75.0 L28.0,75.0 L28.9,75.0 L29.8,75.0 L30.7,75.0 L31.6,75.0 L32.5,75.0 L33.4,75.0 L34.3,75.0 L35.2,75.0 L36.1,75.0 L37.0,75.0 L37.9,75.0 L38.8,75.0 L39.7,75.0 L40.6,75.0 L41.5,75.0 L42.4,75.0 L43.3,75.0 L44.2,75.0 L45.1,75.0 L46.0,75.0 L46.9,73.9 L47.8,72.8 L48.7,71.8 L49.6,70.7 L50.5,69.7 L51.4,68.7 L52.3,67.7 L53.2,66.8 L54.1,65.8 L55.0,64.9 L55.9,64.0 L56.8,63.1 L57.7,62.2 L58.6,61.4 L59.5,60.6 L60.4,59.7 L61.3,58.9 L62.2,58.1 L63.1,57.4 L64.0,56.6 L64.9,55.9 L65.8,55.1 L66.7,54.4 L67.6,53.7 L68.5,53.0 L69.4,52.3 L70.3,51.7 L71.2,51.0 L72.1,50.4 L73.0,49.8 L73.9,49.1 L74.8,48.5 L75.7,48.0 L76.6,47.4 L77.5,46.8 L78.4,46.3 L79.3,45.7 L80.2,45.2 L81.1,44.7 L82.0,44.1 L82.9,43.6 L83.8,43.1 L84.7,42.7 L85.6,42.2 L86.5,41.7 L87.4,41.2 L88.3,40.8 L89.2,40.4 L90.1,39.9 L91.0,39.5 L91.9,39.1 L92.8,38.7 L93.7,38.3 L94.6,37.9 L95.5,37.5 L96.4,37.1 L97.3,36.8 L98.2,36.4 L99.1,36.0 L100.0,35.7 L100.9,35.3 L101.8,35.0 L102.7,34.7 L103.6,34.4 L104.5,34.0 L105.4,33.7 L106.3,33.4 L107.2,33.1 L108.1,32.8 L109.0,32.6 L109.9,32.3 L110.8,32.0 L111.7,31.7 L112.6,31.5 L113.5,31.2 L114.4,30.9 L115.3,30.7 L116.2,30.4 L117.1,30.2 L118.0,30.0 L118.9,29.7 L119.8,29.5 L120.7,29.3 L121.6,29.1 L122.5,28.9 L123.4,28.6 L124.3,28.4 L125.2,28.2 L126.1,28.0 L127.0,27.8 L127.9,27.7 L128.8,27.5 L129.7,27.3 L130.6,27.1 L131.5,26.9 L132.4,26.8 L133.3,26.6 L134.2,26.4 L135.1,26.3 L136.0,26.1 L136.9,25.9 L137.8,25.8 L138.7,25.6 L139.6,25.5 L140.5,25.3 L141.4,25.2 L142.3,25.1 L143.2,24.9 L144.1,24.8 L145.0,24.7 L145.9,24.5 L146.8,24.4 L147.7,24.3 L148.6,24.2 L149.5,24.0 L150.4,23.9 L151.3,23.8 L152.2,23.7 L153.1,23.6 L154.0,23.5 L154.9,23.4 L155.8,23.3 L156.7,23.2 L157.6,23.1 L158.5,23.0 L159.4,22.9 L160.3,22.8 L161.2,22.7 L162.1,22.6 L163.0,22.5 L163.9,22.4 L164.8,22.3 L165.7,22.2 L166.6,22.2 L167.5,22.1 L168.4,22.0 L169.3,21.9 L170.2,21.8 L171.1,21.8 L172.0,21.7 L172.9,21.6 L173.8,21.6 L174.7,21.5 L175.6,21.4 L176.5,21.3 L177.4,21.3 L178.3,21.2 L179.2,21.2 L180.1,21.1 L181.0,21.0 L181.9,21.0 L182.8,20.9 L183.7,20.9 L184.6,20.8 L185.5,20.8 L186.4,20.8 L187.3,20.7 L188.2,20.7 L189.1,20.7 L190.0,20.7 L190.9,20.7 L191.8,20.7 L192.7,20.6 L193.6,20.6 L194.5,20.6 L195.4,20.6 L196.3,20.6 L197.2,20.6 L198.1,20.6 L199.0,20.6 L199.9,20.6 L200.8,20.6 L201.7,20.5 L202.6,20.5 L203.5,20.5 L204.4,20.5 L205.3,20.5 L206.2,20.5 L207.1,20.5 L208.0,20.5 L208.9,20.5 L209.8,20.5 L210.7,20.5 L211.6,20.5 L212.5,20.5 L213.4,20.5 L214.3,20.5 L215.2,20.5 L216.1,20.6 L217.0,20.6 L217.9,20.6 L218.8,20.6 L219.7,20.6 L220.6,20.6 L221.5,20.6 L222.4,20.6 L223.3,20.6 L224.2,20.6 L225.1,20.6 L226.0,20.6 L226.9,20.7 L227.8,20.7 L228.7,20.7 L229.6,20.7 L230.5,20.7 L231.4,20.7 L232.3,20.7 L233.2,20.7 L234.1,20.8 L235.0,20.8 L235.9,20.8 L236.8,20.8 L237.7,20.8 L238.6,20.8 L239.5,20.8 L240.4,20.9 L241.3,20.9 L242.2,20.9 L243.1,20.9 L244.0,20.9 L244.9,20.9 L245.8,21.0 L246.7,21.0 L247.6,21.0 L248.5,21.0 L249.4,21.0 L250.3,21.1 L251.2,21.1 L252.1,21.1 L253.0,21.1 L253.9,21.1 L254.8,21.2 L255.7,21.2 L256.6,21.2 L257.5,21.2 L258.4,21.2 L259.3,21.3 L260.2,21.3 L261.1,21.3 L262.0,21.3 L262.9,21.4 L263.8,21.4 L264.7,21.4 L265.6,21.4 L266.5,21.4 L267.4,21.5 L268.3,21.5 L269.2,21.5 L270.1,21.5 L271.0,21.6 L271.9,21.6 L272.8,21.6 L273.7,21.6 L274.6,21.7 L275.5,21.7 L276.4,21.7 L277.3,21.7 L278.2,21.8 L279.1,21.8 L280.0,21.8 L280.9,21.8 L281.8,21.9 L282.7,21.9 L283.6,21.9 L284.5,21.9 L285.4,22.0 L286.3,22.0 L287.2,22.0 L288.1,22.0 L289.0,22.1 L289.9,22.1 L290.8,22.1 L291.7,22.1 L292.6,22.2 L293.5,22.2 L294.4,22.2 L295.3,22.3 L296.2,22.3 L297.1,22.3 L298.0,22.3 L298.9,22.4 L299.8,22.4 L300.7,22.4 L301.6,22.4 L302.5,22.5 L303.4,22.5 L304.3,22.5 L305.2,22.6 L306.1,22.6 L307.0,22.6 L307.9,22.6 L308.8,22.7 L309.7,22.7 L310.6,22.7 L311.5,22.8 L312.4,22.8 L313.3,22.8 L314.2,22.8 L315.1,22.9 L316.0,22.9 L316.9,22.9 L317.8,23.0 L318.7,23.0 L319.6,23.0 L320.5,23.0 L321.4,23.1 L322.3,23.1 L323.2,23.1 L324.1,23.2 L325.0,23.2 L325.9,23.2 L326.8,23.2 L327.7,23.3 L328.6,23.3 L329.5,23.3 L330.4,23.4 L331.3,23.4 L332.2,23.4 L333.1,23.4 L334.0,23.5 L334.9,23.5 L335.8,23.5 L336.7,23.6 L337.6,23.6 L338.5,23.6 L339.4,23.6 L340.3,23.7 L341.2,23.7 L342.1,23.7 L343.0,23.8 L343.9,23.8 L344.8,23.8 L345.7,23.8 L346.6,23.9 L347.5,23.9 L348.4,23.9 L349.3,24.0 L350.2,24.0 L351.1,24.0 L352.0,24.0 L352.9,24.1 L353.8,24.1 L354.7,24.1 L355.6,24.2 L356.5,24.2 L357.4,24.2 L358.3,24.3 L359.2,24.3 L360.1,24.3 L361.0,24.3 L361.9,24.4 L362.8,24.4 L363.7,24.4 L364.6,24.5 L365.5,24.5 L366.4,24.5 L367.3,24.5 L368.2,24.6 L369.1,24.6 L370.0,24.6" fill="none" style="stroke:var(--a)" stroke-width="2.5"/><path d="M10.0,75.0 L10.9,75.0 L11.8,75.0 L12.7,75.0 L13.6,75.0 L14.5,75.0 L15.4,75.0 L16.3,75.0 L17.2,75.0 L18.1,75.0 L19.0,75.0 L19.9,75.0 L20.8,75.0 L21.7,75.0 L22.6,75.0 L23.5,75.0 L24.4,75.0 L25.3,75.0 L26.2,75.0 L27.1,75.0 L28.0,75.0 L28.9,75.0 L29.8,75.0 L30.7,75.0 L31.6,75.0 L32.5,75.0 L33.4,75.0 L34.3,75.0 L35.2,75.0 L36.1,75.0 L37.0,75.0 L37.9,75.0 L38.8,75.0 L39.7,75.0 L40.6,75.0 L41.5,75.0 L42.4,75.0 L43.3,75.0 L44.2,75.0 L45.1,75.0 L46.0,75.0 L46.9,76.1 L47.8,77.2 L48.7,78.2 L49.6,79.3 L50.5,80.3 L51.4,81.3 L52.3,82.3 L53.2,83.2 L54.1,84.2 L55.0,85.1 L55.9,86.0 L56.8,86.9 L57.7,87.8 L58.6,88.6 L59.5,89.4 L60.4,90.3 L61.3,91.1 L62.2,91.9 L63.1,92.6 L64.0,93.4 L64.9,94.1 L65.8,94.9 L66.7,95.6 L67.6,96.3 L68.5,97.0 L69.4,97.7 L70.3,98.3 L71.2,99.0 L72.1,99.6 L73.0,100.2 L73.9,100.9 L74.8,101.5 L75.7,102.0 L76.6,102.6 L77.5,103.2 L78.4,103.7 L79.3,104.3 L80.2,104.8 L81.1,105.3 L82.0,105.9 L82.9,106.4 L83.8,106.9 L84.7,107.3 L85.6,107.8 L86.5,108.3 L87.4,108.8 L88.3,109.2 L89.2,109.6 L90.1,110.1 L91.0,110.5 L91.9,110.9 L92.8,111.3 L93.7,111.7 L94.6,112.1 L95.5,112.5 L96.4,112.9 L97.3,113.2 L98.2,113.6 L99.1,114.0 L100.0,114.3 L100.9,114.7 L101.8,115.0 L102.7,115.3 L103.6,115.6 L104.5,116.0 L105.4,116.3 L106.3,116.6 L107.2,116.9 L108.1,117.2 L109.0,117.4 L109.9,117.7 L110.8,118.0 L111.7,118.3 L112.6,118.5 L113.5,118.8 L114.4,119.1 L115.3,119.3 L116.2,119.6 L117.1,119.8 L118.0,120.0 L118.9,120.3 L119.8,120.5 L120.7,120.7 L121.6,120.9 L122.5,121.1 L123.4,121.4 L124.3,121.6 L125.2,121.8 L126.1,122.0 L127.0,122.2 L127.9,122.3 L128.8,122.5 L129.7,122.7 L130.6,122.9 L131.5,123.1 L132.4,123.2 L133.3,123.4 L134.2,123.6 L135.1,123.7 L136.0,123.9 L136.9,124.1 L137.8,124.2 L138.7,124.4 L139.6,124.5 L140.5,124.7 L141.4,124.8 L142.3,124.9 L143.2,125.1 L144.1,125.2 L145.0,125.3 L145.9,125.5 L146.8,125.6 L147.7,125.7 L148.6,125.8 L149.5,126.0 L150.4,126.1 L151.3,126.2 L152.2,126.3 L153.1,126.4 L154.0,126.5 L154.9,126.6 L155.8,126.7 L156.7,126.8 L157.6,126.9 L158.5,127.0 L159.4,127.1 L160.3,127.2 L161.2,127.3 L162.1,127.4 L163.0,127.5 L163.9,127.6 L164.8,127.7 L165.7,127.8 L166.6,127.8 L167.5,127.9 L168.4,128.0 L169.3,128.1 L170.2,128.2 L171.1,128.2 L172.0,128.3 L172.9,128.4 L173.8,128.4 L174.7,128.5 L175.6,128.6 L176.5,128.7 L177.4,128.7 L178.3,128.8 L179.2,128.8 L180.1,128.9 L181.0,129.0 L181.9,129.0 L182.8,129.1 L183.7,129.1 L184.6,129.2 L185.5,129.2 L186.4,129.2 L187.3,129.3 L188.2,129.3 L189.1,129.3 L190.0,129.3 L190.9,129.3 L191.8,129.3 L192.7,129.4 L193.6,129.4 L194.5,129.4 L195.4,129.4 L196.3,129.4 L197.2,129.4 L198.1,129.4 L199.0,129.4 L199.9,129.4 L200.8,129.4 L201.7,129.5 L202.6,129.5 L203.5,129.5 L204.4,129.5 L205.3,129.5 L206.2,129.5 L207.1,129.5 L208.0,129.5 L208.9,129.5 L209.8,129.5 L210.7,129.5 L211.6,129.5 L212.5,129.5 L213.4,129.5 L214.3,129.5 L215.2,129.5 L216.1,129.4 L217.0,129.4 L217.9,129.4 L218.8,129.4 L219.7,129.4 L220.6,129.4 L221.5,129.4 L222.4,129.4 L223.3,129.4 L224.2,129.4 L225.1,129.4 L226.0,129.4 L226.9,129.3 L227.8,129.3 L228.7,129.3 L229.6,129.3 L230.5,129.3 L231.4,129.3 L232.3,129.3 L233.2,129.3 L234.1,129.2 L235.0,129.2 L235.9,129.2 L236.8,129.2 L237.7,129.2 L238.6,129.2 L239.5,129.2 L240.4,129.1 L241.3,129.1 L242.2,129.1 L243.1,129.1 L244.0,129.1 L244.9,129.1 L245.8,129.0 L246.7,129.0 L247.6,129.0 L248.5,129.0 L249.4,129.0 L250.3,128.9 L251.2,128.9 L252.1,128.9 L253.0,128.9 L253.9,128.9 L254.8,128.8 L255.7,128.8 L256.6,128.8 L257.5,128.8 L258.4,128.8 L259.3,128.7 L260.2,128.7 L261.1,128.7 L262.0,128.7 L262.9,128.6 L263.8,128.6 L264.7,128.6 L265.6,128.6 L266.5,128.6 L267.4,128.5 L268.3,128.5 L269.2,128.5 L270.1,128.5 L271.0,128.4 L271.9,128.4 L272.8,128.4 L273.7,128.4 L274.6,128.3 L275.5,128.3 L276.4,128.3 L277.3,128.3 L278.2,128.2 L279.1,128.2 L280.0,128.2 L280.9,128.2 L281.8,128.1 L282.7,128.1 L283.6,128.1 L284.5,128.1 L285.4,128.0 L286.3,128.0 L287.2,128.0 L288.1,128.0 L289.0,127.9 L289.9,127.9 L290.8,127.9 L291.7,127.9 L292.6,127.8 L293.5,127.8 L294.4,127.8 L295.3,127.7 L296.2,127.7 L297.1,127.7 L298.0,127.7 L298.9,127.6 L299.8,127.6 L300.7,127.6 L301.6,127.6 L302.5,127.5 L303.4,127.5 L304.3,127.5 L305.2,127.4 L306.1,127.4 L307.0,127.4 L307.9,127.4 L308.8,127.3 L309.7,127.3 L310.6,127.3 L311.5,127.2 L312.4,127.2 L313.3,127.2 L314.2,127.2 L315.1,127.1 L316.0,127.1 L316.9,127.1 L317.8,127.0 L318.7,127.0 L319.6,127.0 L320.5,127.0 L321.4,126.9 L322.3,126.9 L323.2,126.9 L324.1,126.8 L325.0,126.8 L325.9,126.8 L326.8,126.8 L327.7,126.7 L328.6,126.7 L329.5,126.7 L330.4,126.6 L331.3,126.6 L332.2,126.6 L333.1,126.6 L334.0,126.5 L334.9,126.5 L335.8,126.5 L336.7,126.4 L337.6,126.4 L338.5,126.4 L339.4,126.4 L340.3,126.3 L341.2,126.3 L342.1,126.3 L343.0,126.2 L343.9,126.2 L344.8,126.2 L345.7,126.2 L346.6,126.1 L347.5,126.1 L348.4,126.1 L349.3,126.0 L350.2,126.0 L351.1,126.0 L352.0,126.0 L352.9,125.9 L353.8,125.9 L354.7,125.9 L355.6,125.8 L356.5,125.8 L357.4,125.8 L358.3,125.7 L359.2,125.7 L360.1,125.7 L361.0,125.7 L361.9,125.6 L362.8,125.6 L363.7,125.6 L364.6,125.5 L365.5,125.5 L366.4,125.5 L367.3,125.5 L368.2,125.4 L369.1,125.4 L370.0,125.4" fill="none" style="stroke:var(--a)" stroke-width="2.5"/><g style="stroke:currentColor" stroke-width="1"><line x1="46" y1="75.0" x2="46" y2="156" stroke-dasharray="3 3"/><line x1="64" y1="57" x2="64" y2="156" stroke-dasharray="3 3"/><line x1="185" y1="18" x2="185" y2="132"/><line x1="365" y1="24" x2="365" y2="126" stroke-dasharray="3 3"/><line x1="10" y1="160" x2="46" y2="160"/><line x1="46" y1="160" x2="64" y2="160"/><line x1="46" y1="75.0" x2="106" y2="14" stroke-dasharray="2 2"/></g><g style="fill:currentColor" font-size="13" font-weight="700"><text x="24" y="176">R</text><text x="51" y="176">K</text><text x="76" y="69">α</text><text x="190" y="80">MA</text><text x="317" y="80">LY30</text></g></svg><p class="small" style="margin:4px 0 0">R = reaction time (factors) · K + α angle = clot kinetics (fibrinogen) · MA = maximum amplitude (platelets + fibrinogen) · LY30 = % lysis 30 min after MA (fibrinolysis).</p></div>
+<div class="wave2">
+<div><svg viewBox="0 0 200 90" width="100%"><line x1="10" y1="45.0" x2="190" y2="45.0" style="stroke:var(--line)"/><path d="M10.0,45.0 L10.4,45.0 L10.9,45.0 L11.3,45.0 L11.8,45.0 L12.2,45.0 L12.7,45.0 L13.2,45.0 L13.6,45.0 L14.1,45.0 L14.5,45.0 L14.9,45.0 L15.4,45.0 L15.8,45.0 L16.3,45.0 L16.8,45.0 L17.2,45.0 L17.6,45.0 L18.1,45.0 L18.6,45.0 L19.0,45.0 L19.4,45.0 L19.9,45.0 L20.4,45.0 L20.8,45.0 L21.2,45.0 L21.7,45.0 L22.1,45.0 L22.6,45.0 L23.0,45.0 L23.5,45.0 L24.0,45.0 L24.4,45.0 L24.9,45.0 L25.3,45.0 L25.8,45.0 L26.2,45.0 L26.6,45.0 L27.1,45.0 L27.5,45.0 L28.0,45.0 L28.5,44.4 L28.9,43.8 L29.4,43.2 L29.8,42.6 L30.2,42.0 L30.7,41.4 L31.1,40.9 L31.6,40.3 L32.0,39.8 L32.5,39.3 L33.0,38.8 L33.4,38.3 L33.9,37.8 L34.3,37.3 L34.8,36.8 L35.2,36.4 L35.7,35.9 L36.1,35.5 L36.5,35.0 L37.0,34.6 L37.5,34.2 L37.9,33.8 L38.3,33.4 L38.8,33.0 L39.2,32.6 L39.7,32.2 L40.2,31.8 L40.6,31.4 L41.0,31.1 L41.5,30.7 L42.0,30.4 L42.4,30.0 L42.8,29.7 L43.3,29.4 L43.8,29.1 L44.2,28.8 L44.7,28.4 L45.1,28.1 L45.5,27.8 L46.0,27.6 L46.5,27.3 L46.9,27.0 L47.3,26.7 L47.8,26.4 L48.2,26.2 L48.7,25.9 L49.2,25.7 L49.6,25.4 L50.0,25.2 L50.5,24.9 L51.0,24.7 L51.4,24.5 L51.8,24.2 L52.3,24.0 L52.8,23.8 L53.2,23.6 L53.7,23.4 L54.1,23.2 L54.5,23.0 L55.0,22.8 L55.5,22.6 L55.9,22.4 L56.3,22.2 L56.8,22.0 L57.2,21.9 L57.7,21.7 L58.2,21.5 L58.6,21.3 L59.1,21.2 L59.5,21.0 L59.9,20.8 L60.4,20.7 L60.8,20.5 L61.3,20.4 L61.8,20.2 L62.2,20.1 L62.7,20.0 L63.1,19.8 L63.6,19.7 L64.0,19.5 L64.4,19.4 L64.9,19.3 L65.3,19.2 L65.8,19.0 L66.2,18.9 L66.7,18.8 L67.2,18.7 L67.6,18.6 L68.1,18.5 L68.5,18.3 L68.9,18.2 L69.4,18.1 L69.8,18.0 L70.3,17.9 L70.8,17.8 L71.2,17.7 L71.7,17.6 L72.1,17.5 L72.6,17.4 L73.0,17.4 L73.4,17.3 L73.9,17.2 L74.3,17.1 L74.8,17.0 L75.2,16.9 L75.7,16.9 L76.2,16.8 L76.6,16.7 L77.1,16.6 L77.5,16.5 L77.9,16.5 L78.4,16.4 L78.8,16.3 L79.3,16.3 L79.8,16.2 L80.2,16.1 L80.7,16.1 L81.1,16.0 L81.6,15.9 L82.0,15.9 L82.4,15.8 L82.9,15.8 L83.3,15.7 L83.8,15.6 L84.2,15.6 L84.7,15.5 L85.2,15.5 L85.6,15.4 L86.1,15.4 L86.5,15.3 L86.9,15.3 L87.4,15.2 L87.8,15.2 L88.3,15.1 L88.8,15.1 L89.2,15.0 L89.7,15.0 L90.1,15.0 L90.6,14.9 L91.0,14.9 L91.4,14.8 L91.9,14.8 L92.3,14.8 L92.8,14.7 L93.2,14.7 L93.7,14.6 L94.2,14.6 L94.6,14.6 L95.1,14.5 L95.5,14.5 L95.9,14.5 L96.4,14.4 L96.8,14.4 L97.3,14.4 L97.8,14.3 L98.2,14.3 L98.7,14.3 L99.1,14.3 L99.6,14.3 L100.0,14.2 L100.4,14.2 L100.9,14.2 L101.3,14.2 L101.8,14.2 L102.2,14.2 L102.7,14.1 L103.2,14.1 L103.6,14.1 L104.1,14.1 L104.5,14.1 L104.9,14.1 L105.4,14.1 L105.8,14.0 L106.3,14.0 L106.8,14.0 L107.2,14.0 L107.6,14.0 L108.1,14.0 L108.6,14.0 L109.0,14.0 L109.4,14.0 L109.9,14.0 L110.4,13.9 L110.8,13.9 L111.2,13.9 L111.7,13.9 L112.1,13.9 L112.6,13.9 L113.1,13.9 L113.5,13.9 L113.9,13.9 L114.4,13.9 L114.9,13.9 L115.3,13.9 L115.8,13.9 L116.2,13.9 L116.6,13.9 L117.1,13.9 L117.6,13.9 L118.0,13.8 L118.4,13.8 L118.9,13.8 L119.4,13.8 L119.8,13.8 L120.2,13.8 L120.7,13.8 L121.1,13.8 L121.6,13.8 L122.1,13.8 L122.5,13.8 L122.9,13.8 L123.4,13.8 L123.9,13.8 L124.3,13.8 L124.8,13.8 L125.2,13.8 L125.6,13.8 L126.1,13.8 L126.6,13.8 L127.0,13.8 L127.4,13.8 L127.9,13.8 L128.4,13.8 L128.8,13.8 L129.2,13.8 L129.7,13.8 L130.1,13.8 L130.6,13.8 L131.1,13.8 L131.5,13.8 L131.9,13.8 L132.4,13.8 L132.9,13.9 L133.3,13.9 L133.8,13.9 L134.2,13.9 L134.6,13.9 L135.1,13.9 L135.6,13.9 L136.0,13.9 L136.4,13.9 L136.9,13.9 L137.4,13.9 L137.8,13.9 L138.2,13.9 L138.7,13.9 L139.1,13.9 L139.6,13.9 L140.1,13.9 L140.5,13.9 L140.9,13.9 L141.4,13.9 L141.9,13.9 L142.3,13.9 L142.8,13.9 L143.2,13.9 L143.6,14.0 L144.1,14.0 L144.6,14.0 L145.0,14.0 L145.4,14.0 L145.9,14.0 L146.4,14.0 L146.8,14.0 L147.2,14.0 L147.7,14.0 L148.1,14.0 L148.6,14.0 L149.1,14.0 L149.5,14.0 L149.9,14.0 L150.4,14.0 L150.9,14.0 L151.3,14.0 L151.8,14.1 L152.2,14.1 L152.6,14.1 L153.1,14.1 L153.6,14.1 L154.0,14.1 L154.4,14.1 L154.9,14.1 L155.4,14.1 L155.8,14.1 L156.2,14.1 L156.7,14.1 L157.1,14.1 L157.6,14.1 L158.1,14.2 L158.5,14.2 L158.9,14.2 L159.4,14.2 L159.9,14.2 L160.3,14.2 L160.8,14.2 L161.2,14.2 L161.6,14.2 L162.1,14.2 L162.6,14.2 L163.0,14.2 L163.4,14.2 L163.9,14.2 L164.4,14.3 L164.8,14.3 L165.2,14.3 L165.7,14.3 L166.1,14.3 L166.6,14.3 L167.1,14.3 L167.5,14.3 L167.9,14.3 L168.4,14.3 L168.9,14.3 L169.3,14.3 L169.8,14.3 L170.2,14.4 L170.6,14.4 L171.1,14.4 L171.6,14.4 L172.0,14.4 L172.4,14.4 L172.9,14.4 L173.4,14.4 L173.8,14.4 L174.2,14.4 L174.7,14.4 L175.1,14.4 L175.6,14.5 L176.1,14.5 L176.5,14.5 L176.9,14.5 L177.4,14.5 L177.9,14.5 L178.3,14.5 L178.8,14.5 L179.2,14.5 L179.6,14.5 L180.1,14.5 L180.6,14.5 L181.0,14.5 L181.4,14.6 L181.9,14.6 L182.4,14.6 L182.8,14.6 L183.2,14.6 L183.7,14.6 L184.1,14.6 L184.6,14.6 L185.1,14.6 L185.5,14.6 L185.9,14.6 L186.4,14.7 L186.9,14.7 L187.3,14.7 L187.8,14.7 L188.2,14.7 L188.6,14.7 L189.1,14.7 L189.6,14.7 L190.0,14.7" fill="none" style="stroke:var(--go-l)" stroke-width="2"/><path d="M10.0,45.0 L10.4,45.0 L10.9,45.0 L11.3,45.0 L11.8,45.0 L12.2,45.0 L12.7,45.0 L13.2,45.0 L13.6,45.0 L14.1,45.0 L14.5,45.0 L14.9,45.0 L15.4,45.0 L15.8,45.0 L16.3,45.0 L16.8,45.0 L17.2,45.0 L17.6,45.0 L18.1,45.0 L18.6,45.0 L19.0,45.0 L19.4,45.0 L19.9,45.0 L20.4,45.0 L20.8,45.0 L21.2,45.0 L21.7,45.0 L22.1,45.0 L22.6,45.0 L23.0,45.0 L23.5,45.0 L24.0,45.0 L24.4,45.0 L24.9,45.0 L25.3,45.0 L25.8,45.0 L26.2,45.0 L26.6,45.0 L27.1,45.0 L27.5,45.0 L28.0,45.0 L28.5,45.6 L28.9,46.2 L29.4,46.8 L29.8,47.4 L30.2,48.0 L30.7,48.6 L31.1,49.1 L31.6,49.7 L32.0,50.2 L32.5,50.7 L33.0,51.2 L33.4,51.7 L33.9,52.2 L34.3,52.7 L34.8,53.2 L35.2,53.6 L35.7,54.1 L36.1,54.5 L36.5,55.0 L37.0,55.4 L37.5,55.8 L37.9,56.2 L38.3,56.6 L38.8,57.0 L39.2,57.4 L39.7,57.8 L40.2,58.2 L40.6,58.6 L41.0,58.9 L41.5,59.3 L42.0,59.6 L42.4,60.0 L42.8,60.3 L43.3,60.6 L43.8,60.9 L44.2,61.2 L44.7,61.6 L45.1,61.9 L45.5,62.2 L46.0,62.4 L46.5,62.7 L46.9,63.0 L47.3,63.3 L47.8,63.6 L48.2,63.8 L48.7,64.1 L49.2,64.3 L49.6,64.6 L50.0,64.8 L50.5,65.1 L51.0,65.3 L51.4,65.5 L51.8,65.8 L52.3,66.0 L52.8,66.2 L53.2,66.4 L53.7,66.6 L54.1,66.8 L54.5,67.0 L55.0,67.2 L55.5,67.4 L55.9,67.6 L56.3,67.8 L56.8,68.0 L57.2,68.1 L57.7,68.3 L58.2,68.5 L58.6,68.7 L59.1,68.8 L59.5,69.0 L59.9,69.2 L60.4,69.3 L60.8,69.5 L61.3,69.6 L61.8,69.8 L62.2,69.9 L62.7,70.0 L63.1,70.2 L63.6,70.3 L64.0,70.5 L64.4,70.6 L64.9,70.7 L65.3,70.8 L65.8,71.0 L66.2,71.1 L66.7,71.2 L67.2,71.3 L67.6,71.4 L68.1,71.5 L68.5,71.7 L68.9,71.8 L69.4,71.9 L69.8,72.0 L70.3,72.1 L70.8,72.2 L71.2,72.3 L71.7,72.4 L72.1,72.5 L72.6,72.6 L73.0,72.6 L73.4,72.7 L73.9,72.8 L74.3,72.9 L74.8,73.0 L75.2,73.1 L75.7,73.1 L76.2,73.2 L76.6,73.3 L77.1,73.4 L77.5,73.5 L77.9,73.5 L78.4,73.6 L78.8,73.7 L79.3,73.7 L79.8,73.8 L80.2,73.9 L80.7,73.9 L81.1,74.0 L81.6,74.1 L82.0,74.1 L82.4,74.2 L82.9,74.2 L83.3,74.3 L83.8,74.4 L84.2,74.4 L84.7,74.5 L85.2,74.5 L85.6,74.6 L86.1,74.6 L86.5,74.7 L86.9,74.7 L87.4,74.8 L87.8,74.8 L88.3,74.9 L88.8,74.9 L89.2,75.0 L89.7,75.0 L90.1,75.0 L90.6,75.1 L91.0,75.1 L91.4,75.2 L91.9,75.2 L92.3,75.2 L92.8,75.3 L93.2,75.3 L93.7,75.4 L94.2,75.4 L94.6,75.4 L95.1,75.5 L95.5,75.5 L95.9,75.5 L96.4,75.6 L96.8,75.6 L97.3,75.6 L97.8,75.7 L98.2,75.7 L98.7,75.7 L99.1,75.7 L99.6,75.7 L100.0,75.8 L100.4,75.8 L100.9,75.8 L101.3,75.8 L101.8,75.8 L102.2,75.8 L102.7,75.9 L103.2,75.9 L103.6,75.9 L104.1,75.9 L104.5,75.9 L104.9,75.9 L105.4,75.9 L105.8,76.0 L106.3,76.0 L106.8,76.0 L107.2,76.0 L107.6,76.0 L108.1,76.0 L108.6,76.0 L109.0,76.0 L109.4,76.0 L109.9,76.0 L110.4,76.1 L110.8,76.1 L111.2,76.1 L111.7,76.1 L112.1,76.1 L112.6,76.1 L113.1,76.1 L113.5,76.1 L113.9,76.1 L114.4,76.1 L114.9,76.1 L115.3,76.1 L115.8,76.1 L116.2,76.1 L116.6,76.1 L117.1,76.1 L117.6,76.1 L118.0,76.2 L118.4,76.2 L118.9,76.2 L119.4,76.2 L119.8,76.2 L120.2,76.2 L120.7,76.2 L121.1,76.2 L121.6,76.2 L122.1,76.2 L122.5,76.2 L122.9,76.2 L123.4,76.2 L123.9,76.2 L124.3,76.2 L124.8,76.2 L125.2,76.2 L125.6,76.2 L126.1,76.2 L126.6,76.2 L127.0,76.2 L127.4,76.2 L127.9,76.2 L128.4,76.2 L128.8,76.2 L129.2,76.2 L129.7,76.2 L130.1,76.2 L130.6,76.2 L131.1,76.2 L131.5,76.2 L131.9,76.2 L132.4,76.2 L132.9,76.1 L133.3,76.1 L133.8,76.1 L134.2,76.1 L134.6,76.1 L135.1,76.1 L135.6,76.1 L136.0,76.1 L136.4,76.1 L136.9,76.1 L137.4,76.1 L137.8,76.1 L138.2,76.1 L138.7,76.1 L139.1,76.1 L139.6,76.1 L140.1,76.1 L140.5,76.1 L140.9,76.1 L141.4,76.1 L141.9,76.1 L142.3,76.1 L142.8,76.1 L143.2,76.1 L143.6,76.0 L144.1,76.0 L144.6,76.0 L145.0,76.0 L145.4,76.0 L145.9,76.0 L146.4,76.0 L146.8,76.0 L147.2,76.0 L147.7,76.0 L148.1,76.0 L148.6,76.0 L149.1,76.0 L149.5,76.0 L149.9,76.0 L150.4,76.0 L150.9,76.0 L151.3,76.0 L151.8,75.9 L152.2,75.9 L152.6,75.9 L153.1,75.9 L153.6,75.9 L154.0,75.9 L154.4,75.9 L154.9,75.9 L155.4,75.9 L155.8,75.9 L156.2,75.9 L156.7,75.9 L157.1,75.9 L157.6,75.9 L158.1,75.8 L158.5,75.8 L158.9,75.8 L159.4,75.8 L159.9,75.8 L160.3,75.8 L160.8,75.8 L161.2,75.8 L161.6,75.8 L162.1,75.8 L162.6,75.8 L163.0,75.8 L163.4,75.8 L163.9,75.8 L164.4,75.7 L164.8,75.7 L165.2,75.7 L165.7,75.7 L166.1,75.7 L166.6,75.7 L167.1,75.7 L167.5,75.7 L167.9,75.7 L168.4,75.7 L168.9,75.7 L169.3,75.7 L169.8,75.7 L170.2,75.6 L170.6,75.6 L171.1,75.6 L171.6,75.6 L172.0,75.6 L172.4,75.6 L172.9,75.6 L173.4,75.6 L173.8,75.6 L174.2,75.6 L174.7,75.6 L175.1,75.6 L175.6,75.5 L176.1,75.5 L176.5,75.5 L176.9,75.5 L177.4,75.5 L177.9,75.5 L178.3,75.5 L178.8,75.5 L179.2,75.5 L179.6,75.5 L180.1,75.5 L180.6,75.5 L181.0,75.5 L181.4,75.4 L181.9,75.4 L182.4,75.4 L182.8,75.4 L183.2,75.4 L183.7,75.4 L184.1,75.4 L184.6,75.4 L185.1,75.4 L185.5,75.4 L185.9,75.4 L186.4,75.3 L186.9,75.3 L187.3,75.3 L187.8,75.3 L188.2,75.3 L188.6,75.3 L189.1,75.3 L189.6,75.3 L190.0,75.3" fill="none" style="stroke:var(--go-l)" stroke-width="2"/></svg><b>Normal</b>Normal R, α, MA</div>
+<div><svg viewBox="0 0 200 90" width="100%"><line x1="10" y1="45.0" x2="190" y2="45.0" style="stroke:var(--line)"/><path d="M10.0,45.0 L10.4,45.0 L10.9,45.0 L11.3,45.0 L11.8,45.0 L12.2,45.0 L12.7,45.0 L13.2,45.0 L13.6,45.0 L14.1,45.0 L14.5,45.0 L14.9,45.0 L15.4,45.0 L15.8,45.0 L16.3,45.0 L16.8,45.0 L17.2,45.0 L17.6,45.0 L18.1,45.0 L18.6,45.0 L19.0,45.0 L19.4,45.0 L19.9,45.0 L20.4,45.0 L20.8,45.0 L21.2,45.0 L21.7,45.0 L22.1,45.0 L22.6,45.0 L23.0,45.0 L23.5,45.0 L24.0,45.0 L24.4,45.0 L24.9,45.0 L25.3,45.0 L25.8,45.0 L26.2,45.0 L26.6,45.0 L27.1,45.0 L27.5,45.0 L28.0,45.0 L28.5,45.0 L28.9,45.0 L29.4,45.0 L29.8,45.0 L30.2,45.0 L30.7,45.0 L31.1,45.0 L31.6,45.0 L32.0,45.0 L32.5,45.0 L33.0,45.0 L33.4,45.0 L33.9,45.0 L34.3,45.0 L34.8,45.0 L35.2,45.0 L35.7,45.0 L36.1,45.0 L36.5,45.0 L37.0,45.0 L37.5,45.0 L37.9,45.0 L38.3,45.0 L38.8,45.0 L39.2,45.0 L39.7,45.0 L40.2,45.0 L40.6,45.0 L41.0,45.0 L41.5,45.0 L42.0,45.0 L42.4,45.0 L42.8,45.0 L43.3,45.0 L43.8,45.0 L44.2,45.0 L44.7,45.0 L45.1,45.0 L45.5,45.0 L46.0,45.0 L46.5,45.0 L46.9,45.0 L47.3,45.0 L47.8,45.0 L48.2,45.0 L48.7,45.0 L49.2,45.0 L49.6,45.0 L50.0,45.0 L50.5,45.0 L51.0,45.0 L51.4,45.0 L51.8,45.0 L52.3,45.0 L52.8,45.0 L53.2,45.0 L53.7,45.0 L54.1,45.0 L54.5,45.0 L55.0,45.0 L55.5,45.0 L55.9,45.0 L56.3,45.0 L56.8,45.0 L57.2,45.0 L57.7,45.0 L58.2,45.0 L58.6,45.0 L59.1,45.0 L59.5,45.0 L59.9,45.0 L60.4,45.0 L60.8,45.0 L61.3,45.0 L61.8,45.0 L62.2,45.0 L62.7,45.0 L63.1,45.0 L63.6,45.0 L64.0,45.0 L64.4,44.7 L64.9,44.4 L65.3,44.0 L65.8,43.7 L66.2,43.4 L66.7,43.1 L67.2,42.8 L67.6,42.5 L68.1,42.2 L68.5,41.9 L68.9,41.7 L69.4,41.4 L69.8,41.1 L70.3,40.8 L70.8,40.5 L71.2,40.3 L71.7,40.0 L72.1,39.7 L72.6,39.5 L73.0,39.2 L73.4,39.0 L73.9,38.7 L74.3,38.5 L74.8,38.2 L75.2,38.0 L75.7,37.7 L76.2,37.5 L76.6,37.2 L77.1,37.0 L77.5,36.8 L77.9,36.5 L78.4,36.3 L78.8,36.1 L79.3,35.9 L79.8,35.7 L80.2,35.4 L80.7,35.2 L81.1,35.0 L81.6,34.8 L82.0,34.6 L82.4,34.4 L82.9,34.2 L83.3,34.0 L83.8,33.8 L84.2,33.6 L84.7,33.4 L85.2,33.2 L85.6,33.0 L86.1,32.8 L86.5,32.7 L86.9,32.5 L87.4,32.3 L87.8,32.1 L88.3,31.9 L88.8,31.8 L89.2,31.6 L89.7,31.4 L90.1,31.3 L90.6,31.1 L91.0,30.9 L91.4,30.8 L91.9,30.6 L92.3,30.4 L92.8,30.3 L93.2,30.1 L93.7,30.0 L94.2,29.8 L94.6,29.7 L95.1,29.5 L95.5,29.4 L95.9,29.2 L96.4,29.1 L96.8,28.9 L97.3,28.8 L97.8,28.7 L98.2,28.5 L98.7,28.4 L99.1,28.2 L99.6,28.1 L100.0,28.0 L100.4,27.9 L100.9,27.7 L101.3,27.6 L101.8,27.5 L102.2,27.3 L102.7,27.2 L103.2,27.1 L103.6,27.0 L104.1,26.9 L104.5,26.7 L104.9,26.6 L105.4,26.5 L105.8,26.4 L106.3,26.3 L106.8,26.2 L107.2,26.1 L107.6,26.0 L108.1,25.9 L108.6,25.7 L109.0,25.6 L109.4,25.5 L109.9,25.4 L110.4,25.3 L110.8,25.2 L111.2,25.1 L111.7,25.0 L112.1,24.9 L112.6,24.8 L113.1,24.7 L113.5,24.7 L113.9,24.6 L114.4,24.5 L114.9,24.4 L115.3,24.3 L115.8,24.2 L116.2,24.1 L116.6,24.0 L117.1,23.9 L117.6,23.9 L118.0,23.8 L118.4,23.7 L118.9,23.6 L119.4,23.5 L119.8,23.4 L120.2,23.4 L120.7,23.3 L121.1,23.2 L121.6,23.1 L122.1,23.1 L122.5,23.0 L122.9,22.9 L123.4,22.8 L123.9,22.8 L124.3,22.7 L124.8,22.6 L125.2,22.6 L125.6,22.5 L126.1,22.4 L126.6,22.3 L127.0,22.3 L127.4,22.2 L127.9,22.1 L128.4,22.1 L128.8,22.0 L129.2,22.0 L129.7,21.9 L130.1,21.8 L130.6,21.8 L131.1,21.7 L131.5,21.7 L131.9,21.6 L132.4,21.5 L132.9,21.5 L133.3,21.4 L133.8,21.4 L134.2,21.3 L134.6,21.3 L135.1,21.2 L135.6,21.1 L136.0,21.1 L136.4,21.0 L136.9,21.0 L137.4,20.9 L137.8,20.9 L138.2,20.8 L138.7,20.8 L139.1,20.7 L139.6,20.7 L140.1,20.6 L140.5,20.6 L140.9,20.5 L141.4,20.5 L141.9,20.4 L142.3,20.4 L142.8,20.4 L143.2,20.3 L143.6,20.3 L144.1,20.2 L144.6,20.2 L145.0,20.1 L145.4,20.1 L145.9,20.1 L146.4,20.0 L146.8,20.0 L147.2,19.9 L147.7,19.9 L148.1,19.9 L148.6,19.8 L149.1,19.8 L149.5,19.7 L149.9,19.7 L150.4,19.7 L150.9,19.6 L151.3,19.6 L151.8,19.6 L152.2,19.5 L152.6,19.5 L153.1,19.5 L153.6,19.4 L154.0,19.4 L154.4,19.4 L154.9,19.3 L155.4,19.3 L155.8,19.3 L156.2,19.2 L156.7,19.2 L157.1,19.2 L157.6,19.1 L158.1,19.1 L158.5,19.1 L158.9,19.0 L159.4,19.0 L159.9,19.0 L160.3,18.9 L160.8,18.9 L161.2,18.9 L161.6,18.9 L162.1,18.8 L162.6,18.8 L163.0,18.8 L163.4,18.8 L163.9,18.7 L164.4,18.7 L164.8,18.7 L165.2,18.7 L165.7,18.6 L166.1,18.6 L166.6,18.6 L167.1,18.6 L167.5,18.5 L167.9,18.5 L168.4,18.5 L168.9,18.5 L169.3,18.4 L169.8,18.4 L170.2,18.4 L170.6,18.4 L171.1,18.3 L171.6,18.3 L172.0,18.3 L172.4,18.3 L172.9,18.3 L173.4,18.2 L173.8,18.2 L174.2,18.2 L174.7,18.2 L175.1,18.2 L175.6,18.1 L176.1,18.1 L176.5,18.1 L176.9,18.1 L177.4,18.1 L177.9,18.0 L178.3,18.0 L178.8,18.0 L179.2,18.0 L179.6,18.0 L180.1,17.9 L180.6,17.9 L181.0,17.9 L181.4,17.9 L181.9,17.9 L182.4,17.9 L182.8,17.8 L183.2,17.8 L183.7,17.8 L184.1,17.8 L184.6,17.8 L185.1,17.8 L185.5,17.8 L185.9,17.8 L186.4,17.8 L186.9,17.8 L187.3,17.8 L187.8,17.8 L188.2,17.8 L188.6,17.7 L189.1,17.7 L189.6,17.7 L190.0,17.7" fill="none" style="stroke:var(--o)" stroke-width="2"/><path d="M10.0,45.0 L10.4,45.0 L10.9,45.0 L11.3,45.0 L11.8,45.0 L12.2,45.0 L12.7,45.0 L13.2,45.0 L13.6,45.0 L14.1,45.0 L14.5,45.0 L14.9,45.0 L15.4,45.0 L15.8,45.0 L16.3,45.0 L16.8,45.0 L17.2,45.0 L17.6,45.0 L18.1,45.0 L18.6,45.0 L19.0,45.0 L19.4,45.0 L19.9,45.0 L20.4,45.0 L20.8,45.0 L21.2,45.0 L21.7,45.0 L22.1,45.0 L22.6,45.0 L23.0,45.0 L23.5,45.0 L24.0,45.0 L24.4,45.0 L24.9,45.0 L25.3,45.0 L25.8,45.0 L26.2,45.0 L26.6,45.0 L27.1,45.0 L27.5,45.0 L28.0,45.0 L28.5,45.0 L28.9,45.0 L29.4,45.0 L29.8,45.0 L30.2,45.0 L30.7,45.0 L31.1,45.0 L31.6,45.0 L32.0,45.0 L32.5,45.0 L33.0,45.0 L33.4,45.0 L33.9,45.0 L34.3,45.0 L34.8,45.0 L35.2,45.0 L35.7,45.0 L36.1,45.0 L36.5,45.0 L37.0,45.0 L37.5,45.0 L37.9,45.0 L38.3,45.0 L38.8,45.0 L39.2,45.0 L39.7,45.0 L40.2,45.0 L40.6,45.0 L41.0,45.0 L41.5,45.0 L42.0,45.0 L42.4,45.0 L42.8,45.0 L43.3,45.0 L43.8,45.0 L44.2,45.0 L44.7,45.0 L45.1,45.0 L45.5,45.0 L46.0,45.0 L46.5,45.0 L46.9,45.0 L47.3,45.0 L47.8,45.0 L48.2,45.0 L48.7,45.0 L49.2,45.0 L49.6,45.0 L50.0,45.0 L50.5,45.0 L51.0,45.0 L51.4,45.0 L51.8,45.0 L52.3,45.0 L52.8,45.0 L53.2,45.0 L53.7,45.0 L54.1,45.0 L54.5,45.0 L55.0,45.0 L55.5,45.0 L55.9,45.0 L56.3,45.0 L56.8,45.0 L57.2,45.0 L57.7,45.0 L58.2,45.0 L58.6,45.0 L59.1,45.0 L59.5,45.0 L59.9,45.0 L60.4,45.0 L60.8,45.0 L61.3,45.0 L61.8,45.0 L62.2,45.0 L62.7,45.0 L63.1,45.0 L63.6,45.0 L64.0,45.0 L64.4,45.3 L64.9,45.6 L65.3,46.0 L65.8,46.3 L66.2,46.6 L66.7,46.9 L67.2,47.2 L67.6,47.5 L68.1,47.8 L68.5,48.1 L68.9,48.3 L69.4,48.6 L69.8,48.9 L70.3,49.2 L70.8,49.5 L71.2,49.7 L71.7,50.0 L72.1,50.3 L72.6,50.5 L73.0,50.8 L73.4,51.0 L73.9,51.3 L74.3,51.5 L74.8,51.8 L75.2,52.0 L75.7,52.3 L76.2,52.5 L76.6,52.8 L77.1,53.0 L77.5,53.2 L77.9,53.5 L78.4,53.7 L78.8,53.9 L79.3,54.1 L79.8,54.3 L80.2,54.6 L80.7,54.8 L81.1,55.0 L81.6,55.2 L82.0,55.4 L82.4,55.6 L82.9,55.8 L83.3,56.0 L83.8,56.2 L84.2,56.4 L84.7,56.6 L85.2,56.8 L85.6,57.0 L86.1,57.2 L86.5,57.3 L86.9,57.5 L87.4,57.7 L87.8,57.9 L88.3,58.1 L88.8,58.2 L89.2,58.4 L89.7,58.6 L90.1,58.7 L90.6,58.9 L91.0,59.1 L91.4,59.2 L91.9,59.4 L92.3,59.6 L92.8,59.7 L93.2,59.9 L93.7,60.0 L94.2,60.2 L94.6,60.3 L95.1,60.5 L95.5,60.6 L95.9,60.8 L96.4,60.9 L96.8,61.1 L97.3,61.2 L97.8,61.3 L98.2,61.5 L98.7,61.6 L99.1,61.8 L99.6,61.9 L100.0,62.0 L100.4,62.1 L100.9,62.3 L101.3,62.4 L101.8,62.5 L102.2,62.7 L102.7,62.8 L103.2,62.9 L103.6,63.0 L104.1,63.1 L104.5,63.3 L104.9,63.4 L105.4,63.5 L105.8,63.6 L106.3,63.7 L106.8,63.8 L107.2,63.9 L107.6,64.0 L108.1,64.1 L108.6,64.3 L109.0,64.4 L109.4,64.5 L109.9,64.6 L110.4,64.7 L110.8,64.8 L111.2,64.9 L111.7,65.0 L112.1,65.1 L112.6,65.2 L113.1,65.3 L113.5,65.3 L113.9,65.4 L114.4,65.5 L114.9,65.6 L115.3,65.7 L115.8,65.8 L116.2,65.9 L116.6,66.0 L117.1,66.1 L117.6,66.1 L118.0,66.2 L118.4,66.3 L118.9,66.4 L119.4,66.5 L119.8,66.6 L120.2,66.6 L120.7,66.7 L121.1,66.8 L121.6,66.9 L122.1,66.9 L122.5,67.0 L122.9,67.1 L123.4,67.2 L123.9,67.2 L124.3,67.3 L124.8,67.4 L125.2,67.4 L125.6,67.5 L126.1,67.6 L126.6,67.7 L127.0,67.7 L127.4,67.8 L127.9,67.9 L128.4,67.9 L128.8,68.0 L129.2,68.0 L129.7,68.1 L130.1,68.2 L130.6,68.2 L131.1,68.3 L131.5,68.3 L131.9,68.4 L132.4,68.5 L132.9,68.5 L133.3,68.6 L133.8,68.6 L134.2,68.7 L134.6,68.7 L135.1,68.8 L135.6,68.9 L136.0,68.9 L136.4,69.0 L136.9,69.0 L137.4,69.1 L137.8,69.1 L138.2,69.2 L138.7,69.2 L139.1,69.3 L139.6,69.3 L140.1,69.4 L140.5,69.4 L140.9,69.5 L141.4,69.5 L141.9,69.6 L142.3,69.6 L142.8,69.6 L143.2,69.7 L143.6,69.7 L144.1,69.8 L144.6,69.8 L145.0,69.9 L145.4,69.9 L145.9,69.9 L146.4,70.0 L146.8,70.0 L147.2,70.1 L147.7,70.1 L148.1,70.1 L148.6,70.2 L149.1,70.2 L149.5,70.3 L149.9,70.3 L150.4,70.3 L150.9,70.4 L151.3,70.4 L151.8,70.4 L152.2,70.5 L152.6,70.5 L153.1,70.5 L153.6,70.6 L154.0,70.6 L154.4,70.6 L154.9,70.7 L155.4,70.7 L155.8,70.7 L156.2,70.8 L156.7,70.8 L157.1,70.8 L157.6,70.9 L158.1,70.9 L158.5,70.9 L158.9,71.0 L159.4,71.0 L159.9,71.0 L160.3,71.1 L160.8,71.1 L161.2,71.1 L161.6,71.1 L162.1,71.2 L162.6,71.2 L163.0,71.2 L163.4,71.2 L163.9,71.3 L164.4,71.3 L164.8,71.3 L165.2,71.3 L165.7,71.4 L166.1,71.4 L166.6,71.4 L167.1,71.4 L167.5,71.5 L167.9,71.5 L168.4,71.5 L168.9,71.5 L169.3,71.6 L169.8,71.6 L170.2,71.6 L170.6,71.6 L171.1,71.7 L171.6,71.7 L172.0,71.7 L172.4,71.7 L172.9,71.7 L173.4,71.8 L173.8,71.8 L174.2,71.8 L174.7,71.8 L175.1,71.8 L175.6,71.9 L176.1,71.9 L176.5,71.9 L176.9,71.9 L177.4,71.9 L177.9,72.0 L178.3,72.0 L178.8,72.0 L179.2,72.0 L179.6,72.0 L180.1,72.1 L180.6,72.1 L181.0,72.1 L181.4,72.1 L181.9,72.1 L182.4,72.1 L182.8,72.2 L183.2,72.2 L183.7,72.2 L184.1,72.2 L184.6,72.2 L185.1,72.2 L185.5,72.2 L185.9,72.2 L186.4,72.2 L186.9,72.2 L187.3,72.2 L187.8,72.2 L188.2,72.2 L188.6,72.3 L189.1,72.3 L189.6,72.3 L190.0,72.3" fill="none" style="stroke:var(--o)" stroke-width="2"/></svg><b>Factor deficiency / heparin</b>Long R → FFP/PCC (or protamine)</div>
+</div>
+<div class="wave2">
+<div><svg viewBox="0 0 200 90" width="100%"><line x1="10" y1="45.0" x2="190" y2="45.0" style="stroke:var(--line)"/><path d="M10.0,45.0 L10.4,45.0 L10.9,45.0 L11.3,45.0 L11.8,45.0 L12.2,45.0 L12.7,45.0 L13.2,45.0 L13.6,45.0 L14.1,45.0 L14.5,45.0 L14.9,45.0 L15.4,45.0 L15.8,45.0 L16.3,45.0 L16.8,45.0 L17.2,45.0 L17.6,45.0 L18.1,45.0 L18.6,45.0 L19.0,45.0 L19.4,45.0 L19.9,45.0 L20.4,45.0 L20.8,45.0 L21.2,45.0 L21.7,45.0 L22.1,45.0 L22.6,45.0 L23.0,45.0 L23.5,45.0 L24.0,45.0 L24.4,45.0 L24.9,45.0 L25.3,45.0 L25.8,45.0 L26.2,45.0 L26.6,45.0 L27.1,45.0 L27.5,45.0 L28.0,45.0 L28.5,44.7 L28.9,44.4 L29.4,44.1 L29.8,43.8 L30.2,43.5 L30.7,43.3 L31.1,43.0 L31.6,42.7 L32.0,42.5 L32.5,42.2 L33.0,42.0 L33.4,41.7 L33.9,41.5 L34.3,41.2 L34.8,41.0 L35.2,40.8 L35.7,40.5 L36.1,40.3 L36.5,40.1 L37.0,39.9 L37.5,39.7 L37.9,39.5 L38.3,39.3 L38.8,39.1 L39.2,38.9 L39.7,38.7 L40.2,38.5 L40.6,38.3 L41.0,38.1 L41.5,37.9 L42.0,37.8 L42.4,37.6 L42.8,37.4 L43.3,37.3 L43.8,37.1 L44.2,36.9 L44.7,36.8 L45.1,36.6 L45.5,36.5 L46.0,36.3 L46.5,36.2 L46.9,36.0 L47.3,35.9 L47.8,35.8 L48.2,35.6 L48.7,35.5 L49.2,35.4 L49.6,35.2 L50.0,35.1 L50.5,35.0 L51.0,34.9 L51.4,34.8 L51.8,34.6 L52.3,34.5 L52.8,34.4 L53.2,34.3 L53.7,34.2 L54.1,34.1 L54.5,34.0 L55.0,33.9 L55.5,33.8 L55.9,33.7 L56.3,33.6 L56.8,33.5 L57.2,33.4 L57.7,33.3 L58.2,33.2 L58.6,33.1 L59.1,33.0 L59.5,33.0 L59.9,32.9 L60.4,32.8 L60.8,32.7 L61.3,32.6 L61.8,32.5 L62.2,32.5 L62.7,32.4 L63.1,32.3 L63.6,32.3 L64.0,32.2 L64.4,32.1 L64.9,32.0 L65.3,32.0 L65.8,31.9 L66.2,31.8 L66.7,31.8 L67.2,31.7 L67.6,31.7 L68.1,31.6 L68.5,31.5 L68.9,31.5 L69.4,31.4 L69.8,31.4 L70.3,31.3 L70.8,31.3 L71.2,31.2 L71.7,31.2 L72.1,31.1 L72.6,31.1 L73.0,31.0 L73.4,31.0 L73.9,30.9 L74.3,30.9 L74.8,30.8 L75.2,30.8 L75.7,30.7 L76.2,30.7 L76.6,30.6 L77.1,30.6 L77.5,30.6 L77.9,30.5 L78.4,30.5 L78.8,30.4 L79.3,30.4 L79.8,30.4 L80.2,30.3 L80.7,30.3 L81.1,30.3 L81.6,30.2 L82.0,30.2 L82.4,30.2 L82.9,30.1 L83.3,30.1 L83.8,30.1 L84.2,30.0 L84.7,30.0 L85.2,30.0 L85.6,29.9 L86.1,29.9 L86.5,29.9 L86.9,29.9 L87.4,29.8 L87.8,29.8 L88.3,29.8 L88.8,29.7 L89.2,29.7 L89.7,29.7 L90.1,29.7 L90.6,29.7 L91.0,29.6 L91.4,29.6 L91.9,29.6 L92.3,29.6 L92.8,29.5 L93.2,29.5 L93.7,29.5 L94.2,29.5 L94.6,29.5 L95.1,29.4 L95.5,29.4 L95.9,29.4 L96.4,29.4 L96.8,29.4 L97.3,29.3 L97.8,29.3 L98.2,29.3 L98.7,29.3 L99.1,29.3 L99.6,29.3 L100.0,29.2 L100.4,29.2 L100.9,29.2 L101.3,29.2 L101.8,29.2 L102.2,29.2 L102.7,29.2 L103.2,29.1 L103.6,29.1 L104.1,29.1 L104.5,29.1 L104.9,29.1 L105.4,29.1 L105.8,29.1 L106.3,29.1 L106.8,29.1 L107.2,29.1 L107.6,29.1 L108.1,29.1 L108.6,29.1 L109.0,29.0 L109.4,29.0 L109.9,29.0 L110.4,29.0 L110.8,29.0 L111.2,29.0 L111.7,29.0 L112.1,29.0 L112.6,29.0 L113.1,29.0 L113.5,29.0 L113.9,29.0 L114.4,29.0 L114.9,29.0 L115.3,29.0 L115.8,29.0 L116.2,29.0 L116.6,29.0 L117.1,29.0 L117.6,29.0 L118.0,29.0 L118.4,29.0 L118.9,29.0 L119.4,29.0 L119.8,28.9 L120.2,28.9 L120.7,28.9 L121.1,28.9 L121.6,28.9 L122.1,28.9 L122.5,28.9 L122.9,28.9 L123.4,28.9 L123.9,28.9 L124.3,28.9 L124.8,28.9 L125.2,28.9 L125.6,28.9 L126.1,28.9 L126.6,28.9 L127.0,28.9 L127.4,28.9 L127.9,28.9 L128.4,28.9 L128.8,28.9 L129.2,28.9 L129.7,28.9 L130.1,28.9 L130.6,28.9 L131.1,28.9 L131.5,28.9 L131.9,28.9 L132.4,28.9 L132.9,28.9 L133.3,28.9 L133.8,28.9 L134.2,28.9 L134.6,28.9 L135.1,28.9 L135.6,28.9 L136.0,28.9 L136.4,28.9 L136.9,28.9 L137.4,28.9 L137.8,28.9 L138.2,28.9 L138.7,28.9 L139.1,28.9 L139.6,28.9 L140.1,28.9 L140.5,29.0 L140.9,29.0 L141.4,29.0 L141.9,29.0 L142.3,29.0 L142.8,29.0 L143.2,29.0 L143.6,29.0 L144.1,29.0 L144.6,29.0 L145.0,29.0 L145.4,29.0 L145.9,29.0 L146.4,29.0 L146.8,29.0 L147.2,29.0 L147.7,29.0 L148.1,29.0 L148.6,29.0 L149.1,29.0 L149.5,29.0 L149.9,29.0 L150.4,29.0 L150.9,29.0 L151.3,29.0 L151.8,29.0 L152.2,29.0 L152.6,29.0 L153.1,29.0 L153.6,29.0 L154.0,29.0 L154.4,29.0 L154.9,29.0 L155.4,29.0 L155.8,29.0 L156.2,29.0 L156.7,29.0 L157.1,29.0 L157.6,29.1 L158.1,29.1 L158.5,29.1 L158.9,29.1 L159.4,29.1 L159.9,29.1 L160.3,29.1 L160.8,29.1 L161.2,29.1 L161.6,29.1 L162.1,29.1 L162.6,29.1 L163.0,29.1 L163.4,29.1 L163.9,29.1 L164.4,29.1 L164.8,29.1 L165.2,29.1 L165.7,29.1 L166.1,29.1 L166.6,29.1 L167.1,29.1 L167.5,29.1 L167.9,29.1 L168.4,29.1 L168.9,29.1 L169.3,29.1 L169.8,29.1 L170.2,29.2 L170.6,29.2 L171.1,29.2 L171.6,29.2 L172.0,29.2 L172.4,29.2 L172.9,29.2 L173.4,29.2 L173.8,29.2 L174.2,29.2 L174.7,29.2 L175.1,29.2 L175.6,29.2 L176.1,29.2 L176.5,29.2 L176.9,29.2 L177.4,29.2 L177.9,29.2 L178.3,29.2 L178.8,29.2 L179.2,29.2 L179.6,29.2 L180.1,29.2 L180.6,29.2 L181.0,29.3 L181.4,29.3 L181.9,29.3 L182.4,29.3 L182.8,29.3 L183.2,29.3 L183.7,29.3 L184.1,29.3 L184.6,29.3 L185.1,29.3 L185.5,29.3 L185.9,29.3 L186.4,29.3 L186.9,29.3 L187.3,29.3 L187.8,29.3 L188.2,29.3 L188.6,29.3 L189.1,29.3 L189.6,29.3 L190.0,29.3" fill="none" style="stroke:var(--d)" stroke-width="2"/><path d="M10.0,45.0 L10.4,45.0 L10.9,45.0 L11.3,45.0 L11.8,45.0 L12.2,45.0 L12.7,45.0 L13.2,45.0 L13.6,45.0 L14.1,45.0 L14.5,45.0 L14.9,45.0 L15.4,45.0 L15.8,45.0 L16.3,45.0 L16.8,45.0 L17.2,45.0 L17.6,45.0 L18.1,45.0 L18.6,45.0 L19.0,45.0 L19.4,45.0 L19.9,45.0 L20.4,45.0 L20.8,45.0 L21.2,45.0 L21.7,45.0 L22.1,45.0 L22.6,45.0 L23.0,45.0 L23.5,45.0 L24.0,45.0 L24.4,45.0 L24.9,45.0 L25.3,45.0 L25.8,45.0 L26.2,45.0 L26.6,45.0 L27.1,45.0 L27.5,45.0 L28.0,45.0 L28.5,45.3 L28.9,45.6 L29.4,45.9 L29.8,46.2 L30.2,46.5 L30.7,46.7 L31.1,47.0 L31.6,47.3 L32.0,47.5 L32.5,47.8 L33.0,48.0 L33.4,48.3 L33.9,48.5 L34.3,48.8 L34.8,49.0 L35.2,49.2 L35.7,49.5 L36.1,49.7 L36.5,49.9 L37.0,50.1 L37.5,50.3 L37.9,50.5 L38.3,50.7 L38.8,50.9 L39.2,51.1 L39.7,51.3 L40.2,51.5 L40.6,51.7 L41.0,51.9 L41.5,52.1 L42.0,52.2 L42.4,52.4 L42.8,52.6 L43.3,52.7 L43.8,52.9 L44.2,53.1 L44.7,53.2 L45.1,53.4 L45.5,53.5 L46.0,53.7 L46.5,53.8 L46.9,54.0 L47.3,54.1 L47.8,54.2 L48.2,54.4 L48.7,54.5 L49.2,54.6 L49.6,54.8 L50.0,54.9 L50.5,55.0 L51.0,55.1 L51.4,55.2 L51.8,55.4 L52.3,55.5 L52.8,55.6 L53.2,55.7 L53.7,55.8 L54.1,55.9 L54.5,56.0 L55.0,56.1 L55.5,56.2 L55.9,56.3 L56.3,56.4 L56.8,56.5 L57.2,56.6 L57.7,56.7 L58.2,56.8 L58.6,56.9 L59.1,57.0 L59.5,57.0 L59.9,57.1 L60.4,57.2 L60.8,57.3 L61.3,57.4 L61.8,57.5 L62.2,57.5 L62.7,57.6 L63.1,57.7 L63.6,57.7 L64.0,57.8 L64.4,57.9 L64.9,58.0 L65.3,58.0 L65.8,58.1 L66.2,58.2 L66.7,58.2 L67.2,58.3 L67.6,58.3 L68.1,58.4 L68.5,58.5 L68.9,58.5 L69.4,58.6 L69.8,58.6 L70.3,58.7 L70.8,58.7 L71.2,58.8 L71.7,58.8 L72.1,58.9 L72.6,58.9 L73.0,59.0 L73.4,59.0 L73.9,59.1 L74.3,59.1 L74.8,59.2 L75.2,59.2 L75.7,59.3 L76.2,59.3 L76.6,59.4 L77.1,59.4 L77.5,59.4 L77.9,59.5 L78.4,59.5 L78.8,59.6 L79.3,59.6 L79.8,59.6 L80.2,59.7 L80.7,59.7 L81.1,59.7 L81.6,59.8 L82.0,59.8 L82.4,59.8 L82.9,59.9 L83.3,59.9 L83.8,59.9 L84.2,60.0 L84.7,60.0 L85.2,60.0 L85.6,60.1 L86.1,60.1 L86.5,60.1 L86.9,60.1 L87.4,60.2 L87.8,60.2 L88.3,60.2 L88.8,60.3 L89.2,60.3 L89.7,60.3 L90.1,60.3 L90.6,60.3 L91.0,60.4 L91.4,60.4 L91.9,60.4 L92.3,60.4 L92.8,60.5 L93.2,60.5 L93.7,60.5 L94.2,60.5 L94.6,60.5 L95.1,60.6 L95.5,60.6 L95.9,60.6 L96.4,60.6 L96.8,60.6 L97.3,60.7 L97.8,60.7 L98.2,60.7 L98.7,60.7 L99.1,60.7 L99.6,60.7 L100.0,60.8 L100.4,60.8 L100.9,60.8 L101.3,60.8 L101.8,60.8 L102.2,60.8 L102.7,60.8 L103.2,60.9 L103.6,60.9 L104.1,60.9 L104.5,60.9 L104.9,60.9 L105.4,60.9 L105.8,60.9 L106.3,60.9 L106.8,60.9 L107.2,60.9 L107.6,60.9 L108.1,60.9 L108.6,60.9 L109.0,61.0 L109.4,61.0 L109.9,61.0 L110.4,61.0 L110.8,61.0 L111.2,61.0 L111.7,61.0 L112.1,61.0 L112.6,61.0 L113.1,61.0 L113.5,61.0 L113.9,61.0 L114.4,61.0 L114.9,61.0 L115.3,61.0 L115.8,61.0 L116.2,61.0 L116.6,61.0 L117.1,61.0 L117.6,61.0 L118.0,61.0 L118.4,61.0 L118.9,61.0 L119.4,61.0 L119.8,61.1 L120.2,61.1 L120.7,61.1 L121.1,61.1 L121.6,61.1 L122.1,61.1 L122.5,61.1 L122.9,61.1 L123.4,61.1 L123.9,61.1 L124.3,61.1 L124.8,61.1 L125.2,61.1 L125.6,61.1 L126.1,61.1 L126.6,61.1 L127.0,61.1 L127.4,61.1 L127.9,61.1 L128.4,61.1 L128.8,61.1 L129.2,61.1 L129.7,61.1 L130.1,61.1 L130.6,61.1 L131.1,61.1 L131.5,61.1 L131.9,61.1 L132.4,61.1 L132.9,61.1 L133.3,61.1 L133.8,61.1 L134.2,61.1 L134.6,61.1 L135.1,61.1 L135.6,61.1 L136.0,61.1 L136.4,61.1 L136.9,61.1 L137.4,61.1 L137.8,61.1 L138.2,61.1 L138.7,61.1 L139.1,61.1 L139.6,61.1 L140.1,61.1 L140.5,61.0 L140.9,61.0 L141.4,61.0 L141.9,61.0 L142.3,61.0 L142.8,61.0 L143.2,61.0 L143.6,61.0 L144.1,61.0 L144.6,61.0 L145.0,61.0 L145.4,61.0 L145.9,61.0 L146.4,61.0 L146.8,61.0 L147.2,61.0 L147.7,61.0 L148.1,61.0 L148.6,61.0 L149.1,61.0 L149.5,61.0 L149.9,61.0 L150.4,61.0 L150.9,61.0 L151.3,61.0 L151.8,61.0 L152.2,61.0 L152.6,61.0 L153.1,61.0 L153.6,61.0 L154.0,61.0 L154.4,61.0 L154.9,61.0 L155.4,61.0 L155.8,61.0 L156.2,61.0 L156.7,61.0 L157.1,61.0 L157.6,60.9 L158.1,60.9 L158.5,60.9 L158.9,60.9 L159.4,60.9 L159.9,60.9 L160.3,60.9 L160.8,60.9 L161.2,60.9 L161.6,60.9 L162.1,60.9 L162.6,60.9 L163.0,60.9 L163.4,60.9 L163.9,60.9 L164.4,60.9 L164.8,60.9 L165.2,60.9 L165.7,60.9 L166.1,60.9 L166.6,60.9 L167.1,60.9 L167.5,60.9 L167.9,60.9 L168.4,60.9 L168.9,60.9 L169.3,60.9 L169.8,60.9 L170.2,60.8 L170.6,60.8 L171.1,60.8 L171.6,60.8 L172.0,60.8 L172.4,60.8 L172.9,60.8 L173.4,60.8 L173.8,60.8 L174.2,60.8 L174.7,60.8 L175.1,60.8 L175.6,60.8 L176.1,60.8 L176.5,60.8 L176.9,60.8 L177.4,60.8 L177.9,60.8 L178.3,60.8 L178.8,60.8 L179.2,60.8 L179.6,60.8 L180.1,60.8 L180.6,60.8 L181.0,60.7 L181.4,60.7 L181.9,60.7 L182.4,60.7 L182.8,60.7 L183.2,60.7 L183.7,60.7 L184.1,60.7 L184.6,60.7 L185.1,60.7 L185.5,60.7 L185.9,60.7 L186.4,60.7 L186.9,60.7 L187.3,60.7 L187.8,60.7 L188.2,60.7 L188.6,60.7 L189.1,60.7 L189.6,60.7 L190.0,60.7" fill="none" style="stroke:var(--d)" stroke-width="2"/></svg><b>Low fibrinogen / platelets</b>Small α, low MA → cryo/fibrinogen ± platelets</div>
+<div><svg viewBox="0 0 200 90" width="100%"><line x1="10" y1="45.0" x2="190" y2="45.0" style="stroke:var(--line)"/><path d="M10.0,45.0 L10.4,45.0 L10.9,45.0 L11.3,45.0 L11.8,45.0 L12.2,45.0 L12.7,45.0 L13.2,45.0 L13.6,45.0 L14.1,45.0 L14.5,45.0 L14.9,45.0 L15.4,45.0 L15.8,45.0 L16.3,45.0 L16.8,45.0 L17.2,45.0 L17.6,45.0 L18.1,45.0 L18.6,45.0 L19.0,45.0 L19.4,45.0 L19.9,45.0 L20.4,45.0 L20.8,45.0 L21.2,45.0 L21.7,45.0 L22.1,45.0 L22.6,45.0 L23.0,45.0 L23.5,45.0 L24.0,45.0 L24.4,45.0 L24.9,45.0 L25.3,45.0 L25.8,45.0 L26.2,45.0 L26.6,45.0 L27.1,45.0 L27.5,45.0 L28.0,45.0 L28.5,44.4 L28.9,43.8 L29.4,43.2 L29.8,42.6 L30.2,42.0 L30.7,41.4 L31.1,40.9 L31.6,40.3 L32.0,39.8 L32.5,39.3 L33.0,38.8 L33.4,38.3 L33.9,37.8 L34.3,37.3 L34.8,36.8 L35.2,36.4 L35.7,35.9 L36.1,35.5 L36.5,35.0 L37.0,34.6 L37.5,34.2 L37.9,33.8 L38.3,33.4 L38.8,33.0 L39.2,32.6 L39.7,32.2 L40.2,31.8 L40.6,31.5 L41.0,31.1 L41.5,30.8 L42.0,30.4 L42.4,30.1 L42.8,29.8 L43.3,29.5 L43.8,29.1 L44.2,28.8 L44.7,28.5 L45.1,28.2 L45.5,28.0 L46.0,27.7 L46.5,27.4 L46.9,27.1 L47.3,26.8 L47.8,26.6 L48.2,26.3 L48.7,26.1 L49.2,25.8 L49.6,25.6 L50.0,25.4 L50.5,25.1 L51.0,24.9 L51.4,24.7 L51.8,24.5 L52.3,24.2 L52.8,24.0 L53.2,23.8 L53.7,23.6 L54.1,23.4 L54.5,23.2 L55.0,23.0 L55.5,22.9 L55.9,22.7 L56.3,22.5 L56.8,22.3 L57.2,22.2 L57.7,22.0 L58.2,21.8 L58.6,21.7 L59.1,21.5 L59.5,21.3 L59.9,21.2 L60.4,21.0 L60.8,20.9 L61.3,20.8 L61.8,20.6 L62.2,20.5 L62.7,20.3 L63.1,20.2 L63.6,20.1 L64.0,20.0 L64.4,19.8 L64.9,19.7 L65.3,19.6 L65.8,19.5 L66.2,19.4 L66.7,19.3 L67.2,19.1 L67.6,19.0 L68.1,18.9 L68.5,18.8 L68.9,18.7 L69.4,18.6 L69.8,18.5 L70.3,18.4 L70.8,18.3 L71.2,18.3 L71.7,18.2 L72.1,18.1 L72.6,18.0 L73.0,17.9 L73.4,17.8 L73.9,17.7 L74.3,17.7 L74.8,17.6 L75.2,17.5 L75.7,17.4 L76.2,17.4 L76.6,17.3 L77.1,17.2 L77.5,17.2 L77.9,17.1 L78.4,17.0 L78.8,17.0 L79.3,16.9 L79.8,16.8 L80.2,16.8 L80.7,16.7 L81.1,16.7 L81.6,16.6 L82.0,16.5 L82.4,16.5 L82.9,16.4 L83.3,16.4 L83.8,16.3 L84.2,16.3 L84.7,16.2 L85.2,16.2 L85.6,16.1 L86.1,16.1 L86.5,16.0 L86.9,16.0 L87.4,15.9 L87.8,15.9 L88.3,15.9 L88.8,15.8 L89.2,15.8 L89.7,15.7 L90.1,15.7 L90.6,15.7 L91.0,15.6 L91.4,15.6 L91.9,15.6 L92.3,15.5 L92.8,15.5 L93.2,15.5 L93.7,15.4 L94.2,15.4 L94.6,15.4 L95.1,15.6 L95.5,15.8 L95.9,16.1 L96.4,16.3 L96.8,16.5 L97.3,16.7 L97.8,17.0 L98.2,17.2 L98.7,17.4 L99.1,17.6 L99.6,17.9 L100.0,18.1 L100.4,18.3 L100.9,18.5 L101.3,18.7 L101.8,19.0 L102.2,19.2 L102.7,19.4 L103.2,19.6 L103.6,19.8 L104.1,20.0 L104.5,20.2 L104.9,20.4 L105.4,20.6 L105.8,20.8 L106.3,21.0 L106.8,21.2 L107.2,21.4 L107.6,21.6 L108.1,21.8 L108.6,22.0 L109.0,22.2 L109.4,22.4 L109.9,22.6 L110.4,22.8 L110.8,23.0 L111.2,23.2 L111.7,23.4 L112.1,23.5 L112.6,23.7 L113.1,23.9 L113.5,24.1 L113.9,24.3 L114.4,24.4 L114.9,24.6 L115.3,24.8 L115.8,25.0 L116.2,25.1 L116.6,25.3 L117.1,25.5 L117.6,25.6 L118.0,25.8 L118.4,26.0 L118.9,26.1 L119.4,26.3 L119.8,26.5 L120.2,26.6 L120.7,26.8 L121.1,26.9 L121.6,27.1 L122.1,27.2 L122.5,27.4 L122.9,27.6 L123.4,27.7 L123.9,27.9 L124.3,28.0 L124.8,28.2 L125.2,28.3 L125.6,28.4 L126.1,28.6 L126.6,28.7 L127.0,28.9 L127.4,29.0 L127.9,29.2 L128.4,29.3 L128.8,29.4 L129.2,29.6 L129.7,29.7 L130.1,29.8 L130.6,30.0 L131.1,30.1 L131.5,30.2 L131.9,30.4 L132.4,30.5 L132.9,30.6 L133.3,30.7 L133.8,30.9 L134.2,31.0 L134.6,31.1 L135.1,31.2 L135.6,31.4 L136.0,31.5 L136.4,31.6 L136.9,31.7 L137.4,31.8 L137.8,31.9 L138.2,32.1 L138.7,32.2 L139.1,32.3 L139.6,32.4 L140.1,32.5 L140.5,32.6 L140.9,32.7 L141.4,32.8 L141.9,32.9 L142.3,33.1 L142.8,33.2 L143.2,33.3 L143.6,33.4 L144.1,33.5 L144.6,33.6 L145.0,33.7 L145.4,33.8 L145.9,33.9 L146.4,34.0 L146.8,34.1 L147.2,34.2 L147.7,34.3 L148.1,34.4 L148.6,34.5 L149.1,34.5 L149.5,34.6 L149.9,34.7 L150.4,34.8 L150.9,34.9 L151.3,35.0 L151.8,35.1 L152.2,35.2 L152.6,35.3 L153.1,35.4 L153.6,35.4 L154.0,35.5 L154.4,35.6 L154.9,35.7 L155.4,35.8 L155.8,35.9 L156.2,35.9 L156.7,36.0 L157.1,36.1 L157.6,36.2 L158.1,36.3 L158.5,36.3 L158.9,36.4 L159.4,36.5 L159.9,36.6 L160.3,36.6 L160.8,36.7 L161.2,36.8 L161.6,36.9 L162.1,36.9 L162.6,37.0 L163.0,37.1 L163.4,37.1 L163.9,37.2 L164.4,37.3 L164.8,37.4 L165.2,37.4 L165.7,37.5 L166.1,37.6 L166.6,37.6 L167.1,37.7 L167.5,37.8 L167.9,37.8 L168.4,37.9 L168.9,37.9 L169.3,38.0 L169.8,38.1 L170.2,38.1 L170.6,38.2 L171.1,38.3 L171.6,38.3 L172.0,38.4 L172.4,38.4 L172.9,38.5 L173.4,38.6 L173.8,38.6 L174.2,38.7 L174.7,38.7 L175.1,38.8 L175.6,38.8 L176.1,38.9 L176.5,38.9 L176.9,39.0 L177.4,39.1 L177.9,39.1 L178.3,39.2 L178.8,39.2 L179.2,39.3 L179.6,39.3 L180.1,39.4 L180.6,39.4 L181.0,39.5 L181.4,39.5 L181.9,39.6 L182.4,39.6 L182.8,39.7 L183.2,39.7 L183.7,39.8 L184.1,39.8 L184.6,39.8 L185.1,39.9 L185.5,39.9 L185.9,40.0 L186.4,40.0 L186.9,40.1 L187.3,40.1 L187.8,40.2 L188.2,40.2 L188.6,40.2 L189.1,40.3 L189.6,40.3 L190.0,40.4" fill="none" style="stroke:var(--trap-l)" stroke-width="2"/><path d="M10.0,45.0 L10.4,45.0 L10.9,45.0 L11.3,45.0 L11.8,45.0 L12.2,45.0 L12.7,45.0 L13.2,45.0 L13.6,45.0 L14.1,45.0 L14.5,45.0 L14.9,45.0 L15.4,45.0 L15.8,45.0 L16.3,45.0 L16.8,45.0 L17.2,45.0 L17.6,45.0 L18.1,45.0 L18.6,45.0 L19.0,45.0 L19.4,45.0 L19.9,45.0 L20.4,45.0 L20.8,45.0 L21.2,45.0 L21.7,45.0 L22.1,45.0 L22.6,45.0 L23.0,45.0 L23.5,45.0 L24.0,45.0 L24.4,45.0 L24.9,45.0 L25.3,45.0 L25.8,45.0 L26.2,45.0 L26.6,45.0 L27.1,45.0 L27.5,45.0 L28.0,45.0 L28.5,45.6 L28.9,46.2 L29.4,46.8 L29.8,47.4 L30.2,48.0 L30.7,48.6 L31.1,49.1 L31.6,49.7 L32.0,50.2 L32.5,50.7 L33.0,51.2 L33.4,51.7 L33.9,52.2 L34.3,52.7 L34.8,53.2 L35.2,53.6 L35.7,54.1 L36.1,54.5 L36.5,55.0 L37.0,55.4 L37.5,55.8 L37.9,56.2 L38.3,56.6 L38.8,57.0 L39.2,57.4 L39.7,57.8 L40.2,58.2 L40.6,58.5 L41.0,58.9 L41.5,59.2 L42.0,59.6 L42.4,59.9 L42.8,60.2 L43.3,60.5 L43.8,60.9 L44.2,61.2 L44.7,61.5 L45.1,61.8 L45.5,62.0 L46.0,62.3 L46.5,62.6 L46.9,62.9 L47.3,63.2 L47.8,63.4 L48.2,63.7 L48.7,63.9 L49.2,64.2 L49.6,64.4 L50.0,64.6 L50.5,64.9 L51.0,65.1 L51.4,65.3 L51.8,65.5 L52.3,65.8 L52.8,66.0 L53.2,66.2 L53.7,66.4 L54.1,66.6 L54.5,66.8 L55.0,67.0 L55.5,67.1 L55.9,67.3 L56.3,67.5 L56.8,67.7 L57.2,67.8 L57.7,68.0 L58.2,68.2 L58.6,68.3 L59.1,68.5 L59.5,68.7 L59.9,68.8 L60.4,69.0 L60.8,69.1 L61.3,69.2 L61.8,69.4 L62.2,69.5 L62.7,69.7 L63.1,69.8 L63.6,69.9 L64.0,70.0 L64.4,70.2 L64.9,70.3 L65.3,70.4 L65.8,70.5 L66.2,70.6 L66.7,70.7 L67.2,70.9 L67.6,71.0 L68.1,71.1 L68.5,71.2 L68.9,71.3 L69.4,71.4 L69.8,71.5 L70.3,71.6 L70.8,71.7 L71.2,71.7 L71.7,71.8 L72.1,71.9 L72.6,72.0 L73.0,72.1 L73.4,72.2 L73.9,72.3 L74.3,72.3 L74.8,72.4 L75.2,72.5 L75.7,72.6 L76.2,72.6 L76.6,72.7 L77.1,72.8 L77.5,72.8 L77.9,72.9 L78.4,73.0 L78.8,73.0 L79.3,73.1 L79.8,73.2 L80.2,73.2 L80.7,73.3 L81.1,73.3 L81.6,73.4 L82.0,73.5 L82.4,73.5 L82.9,73.6 L83.3,73.6 L83.8,73.7 L84.2,73.7 L84.7,73.8 L85.2,73.8 L85.6,73.9 L86.1,73.9 L86.5,74.0 L86.9,74.0 L87.4,74.1 L87.8,74.1 L88.3,74.1 L88.8,74.2 L89.2,74.2 L89.7,74.3 L90.1,74.3 L90.6,74.3 L91.0,74.4 L91.4,74.4 L91.9,74.4 L92.3,74.5 L92.8,74.5 L93.2,74.5 L93.7,74.6 L94.2,74.6 L94.6,74.6 L95.1,74.4 L95.5,74.2 L95.9,73.9 L96.4,73.7 L96.8,73.5 L97.3,73.3 L97.8,73.0 L98.2,72.8 L98.7,72.6 L99.1,72.4 L99.6,72.1 L100.0,71.9 L100.4,71.7 L100.9,71.5 L101.3,71.3 L101.8,71.0 L102.2,70.8 L102.7,70.6 L103.2,70.4 L103.6,70.2 L104.1,70.0 L104.5,69.8 L104.9,69.6 L105.4,69.4 L105.8,69.2 L106.3,69.0 L106.8,68.8 L107.2,68.6 L107.6,68.4 L108.1,68.2 L108.6,68.0 L109.0,67.8 L109.4,67.6 L109.9,67.4 L110.4,67.2 L110.8,67.0 L111.2,66.8 L111.7,66.6 L112.1,66.5 L112.6,66.3 L113.1,66.1 L113.5,65.9 L113.9,65.7 L114.4,65.6 L114.9,65.4 L115.3,65.2 L115.8,65.0 L116.2,64.9 L116.6,64.7 L117.1,64.5 L117.6,64.4 L118.0,64.2 L118.4,64.0 L118.9,63.9 L119.4,63.7 L119.8,63.5 L120.2,63.4 L120.7,63.2 L121.1,63.1 L121.6,62.9 L122.1,62.8 L122.5,62.6 L122.9,62.4 L123.4,62.3 L123.9,62.1 L124.3,62.0 L124.8,61.8 L125.2,61.7 L125.6,61.6 L126.1,61.4 L126.6,61.3 L127.0,61.1 L127.4,61.0 L127.9,60.8 L128.4,60.7 L128.8,60.6 L129.2,60.4 L129.7,60.3 L130.1,60.2 L130.6,60.0 L131.1,59.9 L131.5,59.8 L131.9,59.6 L132.4,59.5 L132.9,59.4 L133.3,59.3 L133.8,59.1 L134.2,59.0 L134.6,58.9 L135.1,58.8 L135.6,58.6 L136.0,58.5 L136.4,58.4 L136.9,58.3 L137.4,58.2 L137.8,58.1 L138.2,57.9 L138.7,57.8 L139.1,57.7 L139.6,57.6 L140.1,57.5 L140.5,57.4 L140.9,57.3 L141.4,57.2 L141.9,57.1 L142.3,56.9 L142.8,56.8 L143.2,56.7 L143.6,56.6 L144.1,56.5 L144.6,56.4 L145.0,56.3 L145.4,56.2 L145.9,56.1 L146.4,56.0 L146.8,55.9 L147.2,55.8 L147.7,55.7 L148.1,55.6 L148.6,55.5 L149.1,55.5 L149.5,55.4 L149.9,55.3 L150.4,55.2 L150.9,55.1 L151.3,55.0 L151.8,54.9 L152.2,54.8 L152.6,54.7 L153.1,54.6 L153.6,54.6 L154.0,54.5 L154.4,54.4 L154.9,54.3 L155.4,54.2 L155.8,54.1 L156.2,54.1 L156.7,54.0 L157.1,53.9 L157.6,53.8 L158.1,53.7 L158.5,53.7 L158.9,53.6 L159.4,53.5 L159.9,53.4 L160.3,53.4 L160.8,53.3 L161.2,53.2 L161.6,53.1 L162.1,53.1 L162.6,53.0 L163.0,52.9 L163.4,52.9 L163.9,52.8 L164.4,52.7 L164.8,52.6 L165.2,52.6 L165.7,52.5 L166.1,52.4 L166.6,52.4 L167.1,52.3 L167.5,52.2 L167.9,52.2 L168.4,52.1 L168.9,52.1 L169.3,52.0 L169.8,51.9 L170.2,51.9 L170.6,51.8 L171.1,51.7 L171.6,51.7 L172.0,51.6 L172.4,51.6 L172.9,51.5 L173.4,51.4 L173.8,51.4 L174.2,51.3 L174.7,51.3 L175.1,51.2 L175.6,51.2 L176.1,51.1 L176.5,51.1 L176.9,51.0 L177.4,50.9 L177.9,50.9 L178.3,50.8 L178.8,50.8 L179.2,50.7 L179.6,50.7 L180.1,50.6 L180.6,50.6 L181.0,50.5 L181.4,50.5 L181.9,50.4 L182.4,50.4 L182.8,50.3 L183.2,50.3 L183.7,50.2 L184.1,50.2 L184.6,50.2 L185.1,50.1 L185.5,50.1 L185.9,50.0 L186.4,50.0 L186.9,49.9 L187.3,49.9 L187.8,49.8 L188.2,49.8 L188.6,49.8 L189.1,49.7 L189.6,49.7 L190.0,49.6" fill="none" style="stroke:var(--trap-l)" stroke-width="2"/></svg><b>Hyperfibrinolysis</b>Amplitude falls after MA → tranexamic acid</div>
+</div></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>ROTEM assay</th><th>Reagent</th><th>Tells you</th></tr>
+<tr><td><b>EXTEM</b></td><td>Tissue factor</td><td>Extrinsic pathway, overall clot (≈ PT)</td></tr>
+<tr><td><b>INTEM</b></td><td>Ellagic acid (contact)</td><td>Intrinsic pathway (≈ aPTT), heparin sensitive</td></tr>
+<tr><td><b>FIBTEM</b></td><td>TF + cytochalasin D (blocks platelets)</td><td>Fibrinogen contribution to clot</td></tr>
+<tr><td><b>APTEM</b></td><td>TF + aprotinin/TXA</td><td>Confirms hyperfibrinolysis (improves vs EXTEM)</td></tr>
+<tr><td><b>HEPTEM</b></td><td>Ellagic acid + heparinase</td><td>Heparin effect (INTEM CT long, HEPTEM normal)</td></tr></table></div>
+<p class="small"><b>TEG</b> assays: kaolin TEG, <b>rapid TEG</b> (tissue factor), heparinase TEG, <b>functional fibrinogen</b> (FF, platelet inhibitor), <b>platelet mapping</b> (ADP and arachidonic acid — antiplatelet effect). Analyser at 37 °C, citrated or native whole blood, pipettes/cartridges, QC material.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Massive haemorrhage</b>: trauma, obstetric (PPH — FIBTEM guides fibrinogen), liver transplant</li><li><b>Cardiac surgery</b> (bleeding after CPB; heparin vs coagulopathy)</li><li>Cirrhosis before procedures (avoids unnecessary FFP)</li><li>ECMO/VAD bleeding, sepsis-associated coagulopathy (research), hyperfibrinolysis detection</li></ul></div>
+<div><h4>Limitations / poor sensitivity</h4><ul><li>Antiplatelet drugs (aspirin, P2Y12) — need platelet mapping/aggregometry</li><li>von Willebrand disease, warfarin, DOACs (variable)</li><li>Hypothermia/acidosis effects (test run at 37 °C)</li><li>Not a substitute for clinical judgement and surgical haemostasis</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>TEG (kaolin)</th><th>ROTEM equivalent</th><th>Normal (ROTEM)</th><th>If abnormal</th></tr>
+<tr><td>Clot initiation</td><td><b>R 4–8 min</b></td><td>CT (EXTEM)</td><td>38–79 s</td><td>FFP / PCC (EXTEM CT &gt;80 s)</td></tr>
+<tr><td>Kinetics</td><td>K 1–4 min, <b>α 47–74°</b></td><td>CFT, α</td><td>CFT 34–159 s</td><td>Fibrinogen/cryo</td></tr>
+<tr><td>Strength</td><td><b>MA 55–73 mm</b></td><td>MCF / A5 / A10</td><td>EXTEM MCF 50–72 mm, A5 ≥35</td><td>Low EXTEM A5 + normal FIBTEM → platelets</td></tr>
+<tr><td>Fibrinogen</td><td>FF MA ~15–32 mm</td><td>FIBTEM A5/A10/MCF</td><td>FIBTEM MCF 9–25 mm</td><td>FIBTEM A5 &lt;8–10 mm → fibrinogen concentrate/cryo</td></tr>
+<tr><td>Lysis</td><td><b>LY30 &lt;8%</b> (&gt;3% abnormal in trauma)</td><td>ML (max lysis)</td><td>&lt;15%</td><td>TXA 1 g (if &lt;3 h from injury)</td></tr>
+<tr><td>Heparin</td><td>R kaolin ≫ R heparinase</td><td>INTEM CT ≫ HEPTEM CT</td><td>—</td><td>Protamine</td></tr></table></div>
+<div class="flowtitle">Bleeding patient — ROTEM-guided algorithm (simplified)</div>
+<div class="flow">
+<div class="fs hd">Bleeding + correct basics: temperature &gt;35 °C, pH &gt;7.2, iCa &gt;1.0 mmol/L, Hb, surgical control · TXA early (trauma ≤3 h)</div><div class="ar"></div>
+<div class="fs q">EXTEM ML &gt;15% (or LY30 &gt;3%)?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs">Tranexamic acid</div></div>
+<div><div class="lab">NO</div><div class="fs">Look at clot strength</div></div>
+</div><div class="ar"></div>
+<div class="fork">
+<div><div class="lab">FIBTEM A5 &lt;8–10 mm</div><div class="fs">Fibrinogen concentrate / cryoprecipitate</div></div>
+<div><div class="lab">EXTEM A5 &lt;35, FIBTEM normal</div><div class="fs">Platelets</div></div>
+</div><div class="ar"></div>
+<div class="fork">
+<div><div class="lab">EXTEM CT &gt;80 s</div><div class="fs">PCC or FFP</div></div>
+<div><div class="lab">INTEM CT ≫ HEPTEM CT</div><div class="fs">Protamine</div></div>
+</div><div class="ar"></div>
+<div class="fs go">Repeat test after treatment (every 30–60 min while bleeding)</div>
+</div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li><b>Pre-analytical</b>: fill citrate tube correctly (9:1), avoid heparinised lines (or use heparinase), run within ~2 h (citrated) / 4–6 min (native), avoid haemolysis/clots, gentle mixing.</li>
+<li>QC failure/"no clot" → check reagent, cup/cartridge, temperature, sample.</li>
+<li>Flat line in heparinised patient → use heparinase/HEPTEM.</li>
+<li>Discordance with labs → remember different measures (whole blood vs plasma); interpret clinically.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>No patient complications; risks are <b>misinterpretation</b> → inappropriate products (over-transfusion, thrombosis) or false reassurance (antiplatelet effect missed); blood loss from repeated sampling.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>No endothelium, no flow, run at 37 °C; poor at detecting hypercoagulability and antiplatelet drugs; device-specific reference ranges; cost; training.</li>
+<li><b>Cochrane</b> (Wikkelsø 2016): VHA-guided transfusion ↓ bleeding and products; possible mortality reduction (low-certainty, mainly cardiac surgery).</li>
+<li><b>Gonzalez</b> (Ann Surg 2016; n=111 trauma): TEG-guided MTP ↓ mortality vs conventional tests (single centre).</li>
+<li><b>ITACTIC</b> (Baksaas-Aasen, ICM 2021; n=396): VHA- vs CCT-augmented MTP — no difference in alive and free of massive transfusion at 24 h.</li>
+<li><b>De Pietri</b> (Hepatology 2016): TEG-guided pre-procedure transfusion in cirrhosis ↓ products without more bleeding.</li>
+<li>Guidelines: <b>European trauma guideline 2023</b> (labs and/or VEM, goal-directed); <b>ESA perioperative bleeding 2023</b> (VEM-guided algorithms in cardiac surgery and liver transplant).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== ACT ===================== -->
+<section class="inst ca" id="act">
+<div class="ih"><span class="tag">A2</span><div><h2>Activated clotting time (ACT)</h2><p class="one">Bedside whole-blood clotting time after a contact activator — fast, linear at high heparin doses; used to titrate heparin during CPB, PCI and ECMO.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Normal 80–140 s · CPB &gt;400–480 · PCI 250–300 · ECMO 180–220 · protamine 1 mg/100 U</div>
+<div class="gl2"><span class="k">Must-quote</span>Hattersley 1966 · ISTH 2023: anti-Xa preferred for ECMO UFH</div>
+<div class="gl3"><span class="k">Classic trap</span>ACT is prolonged by hypothermia, haemodilution, low platelets and aprotinin — not just heparin</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Fresh whole blood + activator (<b>celite</b> = diatomaceous earth, or <b>kaolin</b>, or glass) activates factor XII → intrinsic/common pathway → clot.</li>
+<li>Clot detected <b>mechanically</b> (magnet displacement in a rotating tube — Hemochron) or by a <b>plunger/flag</b> falling slower (Medtronic HMS) or <b>electrochemically</b> (i-STAT).</li>
+<li>Roughly <b>linear with heparin at high doses</b> (1–6 U/mL), unlike aPTT which becomes unmeasurable.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Analyser (Hemochron Signature, i-STAT, Medtronic ACT Plus/HMS Plus) · activator tubes or cartridges · sample syringe (no heparin flush contamination) · QC solutions.</li>
+<li><b>Heparin dose–response (HDR)</b> / Hepcon HMS: protamine titration to calculate individual heparin and protamine doses.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Cardiopulmonary bypass (before, during, after protamine)</li><li>PCI, EP ablation, vascular surgery, TAVI, IABP/Impella checks</li><li>ECMO (bedside), CRRT circuits</li><li>Heparin resistance detection</li></ul></div>
+<div><h4>Unreliable / avoid relying on</h4><ul><li>Low-dose heparin titration (ECMO): poor correlation with anti-Xa</li><li>Hypothermia, haemodilution, thrombocytopenia/platelet dysfunction</li><li>Aprotinin (celite ACT prolonged → use kaolin)</li><li>Lupus anticoagulant, factor deficiencies</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Setting</th><th>Target ACT (s)</th></tr>
+<tr><td>Baseline</td><td>80–140 (≈100–120)</td></tr>
+<tr><td>Cardiopulmonary bypass</td><td><b>&gt;400–480</b> (heparin ~300–400 U/kg)</td></tr>
+<tr><td>PCI (UFH alone)</td><td>250–300 (200–250 with GP IIb/IIIa)</td></tr>
+<tr><td>ECMO (bedside)</td><td>180–220 (low-intensity ~160–180)</td></tr>
+<tr><td>After protamine</td><td>Return to within ~10% of baseline</td></tr></table></div>
+<p class="small">Protamine: 1 mg per 100 U of heparin remaining (max ~50 mg slow IV). Heparin resistance: ACT not reaching target despite &gt;500 U/kg → antithrombin deficiency (AT concentrate/FFP), high factor VIII/fibrinogen, platelets.</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>Unexpectedly long ACT → sample from heparin line? hypothermia? haemodilution? low platelets? repeat with fresh sample, check anti-Xa.</li>
+<li>Short ACT despite heparin → heparin not given (line disconnection), AT deficiency, sample error.</li>
+<li>Device QC fails → do not use results.</li>
+<li>Different devices give different values — do not mix devices for one patient.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>No direct patient harm; wrong titration → <b>circuit thrombosis</b> (under-anticoagulation) or <b>bleeding</b> (over-anticoagulation); protamine reactions (hypotension, anaphylaxis, pulmonary hypertension) when reversing.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Global, non-specific; poor precision at low heparin levels; device variability.</li>
+<li><b>ISTH 2023 ECMO anticoagulation guidance</b>: anti-Xa (0.3–0.5 IU/mL) suggested for monitoring UFH on ECMO; ACT for bedside/high-dose settings.</li>
+<li>Studies on ECMO show weak correlation of ACT with anti-Xa and heparin dose.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== ABG ===================== -->
+<section class="inst ca" id="abg">
+<div class="ih"><span class="tag">A3</span><div><h2>Blood gas analyser (with co-oximetry, electrolytes, metabolites)</h2><p class="one">Electrochemical sensors measure pH, PCO₂, PO₂ and electrolytes in whole blood at 37 °C; spectrophotometry measures haemoglobin species; the rest is calculated.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>pH 7.35–7.45 · PaCO₂ 35–45 · HCO₃⁻ 22–26 · BE ±2 · lactate &lt;2 · AG 8–12 · analyse &lt;15–30 min</div>
+<div class="gl2"><span class="k">Must-quote</span>Clark (PO₂) · Severinghaus (PCO₂) · glass pH electrode · Henderson–Hasselbalch</div>
+<div class="gl3"><span class="k">Classic trap</span>Air bubble → PO₂ drifts towards ~150, PCO₂ falls. Excess liquid heparin → PCO₂ and HCO₃⁻ fall</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Sensor</th><th>Principle</th></tr>
+<tr><td><b>pH</b></td><td>Glass electrode + reference (Ag/AgCl or calomel)</td><td>H⁺-sensitive glass generates potential (Nernst equation: ~61.5 mV per pH unit at 37 °C) — potentiometric</td></tr>
+<tr><td><b>PCO₂</b></td><td><b>Severinghaus</b> electrode</td><td>CO₂ diffuses through a membrane into bicarbonate solution → changes pH measured by glass electrode (log relationship)</td></tr>
+<tr><td><b>PO₂</b></td><td><b>Clark</b> polarographic electrode</td><td>Platinum cathode at −0.6 V reduces O₂; current ∝ PO₂ (amperometric)</td></tr>
+<tr><td>Na⁺, K⁺, Ca²⁺, Cl⁻</td><td>Ion-selective electrodes (direct ISE)</td><td>Selective membranes (e.g., valinomycin for K⁺)</td></tr>
+<tr><td>Glucose, lactate</td><td>Enzymatic amperometric</td><td>Oxidase → H₂O₂ measured</td></tr>
+<tr><td>Hb species</td><td><b>Co-oximetry</b></td><td>Multi-wavelength spectrophotometry: HbO₂, HHb, COHb, MetHb → measured SaO₂, total Hb</td></tr>
+<tr><td>Calculated</td><td>Software</td><td>HCO₃⁻ (Henderson–Hasselbalch), base excess, calculated SaO₂, anion gap, P/F, A–a gradient</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Analyser with measuring cartridge/electrode module at 37 °C, calibration gases/solutions (2-point calibration), QC material, printer/LIS link.</li>
+<li><b>Sample syringe</b>: pre-filled <b>dry balanced (electrolyte-balanced) lithium heparin</b>, cap to exclude air; arterial line sampling with dead-space discard (≥2–3× dead space).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Oxygenation/ventilation assessment, acid–base disorders, shock (lactate), electrolyte emergencies (K⁺, Ca²⁺, Na⁺)</li><li>CO/cyanide/methaemoglobin poisoning (co-oximetry)</li><li>Ventilator titration, ECMO (pre/post-oxygenator gases), DKA monitoring</li><li>ScvO₂, Pv–aCO₂ gap (venous + arterial pair)</li></ul></div>
+<div><h4>Contraindications (arterial puncture)</h4><ul><li>Abnormal modified Allen test/poor collateral (radial), AV fistula limb, local infection</li><li>Coagulopathy (relative, use compressible site)</li><li>Venous gas acceptable for pH, HCO₃⁻, lactate, electrolytes (not PO₂)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Normal</th><th>Parameter</th><th>Normal</th></tr>
+<tr><td>pH</td><td>7.35–7.45</td><td>Lactate</td><td>&lt;2 mmol/L</td></tr>
+<tr><td>PaCO₂</td><td>35–45 mmHg</td><td>COHb</td><td>&lt;2% (smokers &lt;10%)</td></tr>
+<tr><td>PaO₂</td><td>80–100 mmHg (falls with age)</td><td>MetHb</td><td>&lt;1.5%</td></tr>
+<tr><td>HCO₃⁻</td><td>22–26 mmol/L</td><td>iCa²⁺</td><td>1.1–1.3 mmol/L</td></tr>
+<tr><td>Base excess</td><td>−2 to +2</td><td>Anion gap (Na − Cl − HCO₃)</td><td>8–12 (correct +2.5 per 10 g/L albumin fall)</td></tr></table></div>
+<div class="flowtitle">Acid–base in 5 steps</div>
+<div class="flow">
+<div class="fs">1. pH: acidaemia (&lt;7.35) or alkalaemia (&gt;7.45)?</div><div class="ar"></div>
+<div class="fs">2. Primary process: PaCO₂ (respiratory) or HCO₃⁻ (metabolic) moving in the direction of the pH change?</div><div class="ar"></div>
+<div class="fs">3. Compensation: metabolic acidosis → <b>Winter's</b> expected PaCO₂ = 1.5 × HCO₃⁻ + 8 (±2) · metabolic alkalosis → PaCO₂ ≈ 0.7 × HCO₃⁻ + 21</div><div class="ar"></div>
+<div class="fs">4. Anion gap (albumin-corrected): high → MUDPILES / lactate / ketones / toxic alcohols (osmolar gap)</div><div class="ar"></div>
+<div class="fs go">5. Delta ratio (ΔAG/ΔHCO₃⁻): &lt;1 → coexisting normal-AG acidosis · 1–2 → pure HAGMA · &gt;2 → coexisting metabolic alkalosis</div>
+</div>
+<p class="small">Measured at 37 °C. In hypothermia: <b>alpha-stat</b> (uncorrected values, preserves autoregulation — adults) vs <b>pH-stat</b> (temperature-corrected, adds CO₂ — paediatric cardiac surgery).</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting — pre-analytical errors</h3>
+<div class="tw"><table><tr><th>Error</th><th>Effect</th><th>Prevent</th></tr>
+<tr><td><b>Air bubble</b></td><td>PO₂ → ~150 mmHg (falsely ↑ if low, ↓ if very high), PCO₂ ↓, pH ↑</td><td>Expel air immediately, cap</td></tr>
+<tr><td><b>Delay</b> at room temp</td><td>Cell metabolism: PO₂ ↓, PCO₂ ↑, pH ↓, lactate ↑, glucose ↓ (leukocyte larceny with very high WBC)</td><td>Analyse &lt;15–30 min (ice only for glass syringes)</td></tr>
+<tr><td><b>Excess liquid heparin</b>/saline dilution</td><td>PCO₂ ↓, HCO₃⁻ ↓, iCa ↓ (heparin binds Ca), electrolytes diluted</td><td>Pre-heparinised dry syringes; discard dead space</td></tr>
+<tr><td>Haemolysis</td><td>K⁺ ↑</td><td>Gentle sampling, no shaking</td></tr>
+<tr><td>Venous sample</td><td>Low PO₂, SaO₂ mismatch with SpO₂</td><td>Pulsatile flash, check line</td></tr>
+<tr><td>Calculated vs measured SaO₂</td><td>Calculated SaO₂ falsely normal in CO poisoning/MetHb</td><td>Use co-oximetry</td></tr></table></div>
+<p class="small"><b>Direct vs indirect ISE</b>: blood gas (direct, whole blood) Na⁺ is unaffected by lipids/protein; lab (indirect, diluted) shows <b>pseudohyponatraemia</b> in hyperlipidaemia/hyperproteinaemia, and differences in hypoalbuminaemia.</p></div>
+<div class="pt"><h3><span class="n">6</span>Complications (sampling)</h3>
+<ul><li>Arterial puncture: haematoma, arterial spasm/thrombosis, ischaemia, pseudoaneurysm, nerve injury · iatrogenic anaemia (repeated sampling) · infection/contamination of arterial lines · needlestick injury.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Snapshot; calculated values (HCO₃⁻, BE, SaO₂) carry assumptions; point-of-care glucose/lactate can differ from lab; regular QC needed.</li>
+<li>Venous vs arterial agreement: pH (~0.03 lower), HCO₃⁻ similar, lactate similar; PCO₂ variable — venous gas acceptable for screening in many settings (meta-analyses, Byrne 2014).</li>
+<li>Lactate-guided resuscitation (Jansen, AJRCCM 2010) and CRT vs lactate (ANDROMEDA-SHOCK 2019) — SSC 2026 suggests serial lactate.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== IC ===================== -->
+<section class="inst ca" id="ic">
+<div class="ih"><span class="tag">A4</span><div><h2>Indirect calorimetry (IC)</h2><p class="one">Measures O₂ consumption and CO₂ production from inspired and expired gas → resting energy expenditure (Weir equation) and respiratory quotient. The reference method for ICU energy targets.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>REE = (3.941 VO₂ + 1.106 VCO₂) × 1.44 · RQ 0.7–1.0 · steady state CV &lt;10% · FiO₂ &lt;0.6–0.7</div>
+<div class="gl2"><span class="k">Must-quote</span>ESPEN 2023 (≤70% early, 80–100% after day 3) · TICACOS 2011 · TARGET Protein 2025</div>
+<div class="gl3"><span class="k">Classic trap</span>Air leaks, high FiO₂, CRRT and ECMO all make readings wrong</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Gas exchange reflects substrate oxidation: VO₂ = V̇i × FiO₂ − V̇e × FeO₂; VCO₂ = V̇e × FeCO₂ (Haldane transformation corrects for inspired/expired volume differences).</li>
+<li><b>Weir equation</b>: REE (kcal/day) = [3.941 × VO₂ + 1.106 × VCO₂ (mL/min)] × 1.44 (− 2.17 × urinary urea nitrogen, usually omitted).</li>
+<li><b>RQ = VCO₂/VO₂</b>: fat 0.7, protein 0.8, carbohydrate 1.0, &gt;1.0 lipogenesis (overfeeding); outside 0.67–1.3 → measurement error.</li>
+<li>Without IC: <b>VCO₂-based EE</b> = VCO₂ (mL/min) × 8.19 (from ventilator) — better than predictive equations; equations err by ±20–30%.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Fast <b>paramagnetic O₂</b> and <b>infrared CO₂</b> analysers · flow sensor (pneumotachograph/turbine) · mixing chamber or breath-by-breath sampling · connection to ventilator circuit (between Y-piece and ETT, or exhaust) · <b>canopy hood</b> for spontaneously breathing patients · calibration gases (e.g., 16% O₂/5% CO₂) and flow syringe.</li>
+<li>Examples: Q-NRG+ (COSMED), GE E-sCOVX module.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Mechanically ventilated patients &gt;3–4 days, prolonged ICU stay</li><li>Obesity, underweight, burns, trauma, TBI, sepsis — where equations fail</li><li>Suspected over-/underfeeding (RQ), weaning failure due to CO₂ load</li><li>Long-stay/chronic critical illness</li></ul></div>
+<div><h4>Contraindications / invalid measurement</h4><ul><li><b>FiO₂ &gt;0.6–0.7</b> (O₂ difference too small)</li><li><b>Air leaks</b>: bronchopleural fistula, bubbling chest drain, ETT cuff leak, NIV mask leak</li><li><b>ECMO</b> (gas exchange at membrane unless both measured), <b>CRRT</b> (CO₂/bicarbonate removal)</li><li>Unstable haemodynamics, recent ventilator change, iNO, agitation/shivering</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Warm-up and calibration · patient at rest, 30–60 min after interventions/feeding changes, no physiotherapy · ventilator settings stable.</li>
+<li><b>Steady state</b>: ≥5 min with VO₂ and VCO₂ coefficient of variation &lt;10% → take mean as REE.</li>
+<li>Normal REE ~20–25 kcal/kg/day; VO₂ ~250 mL/min (3–4 mL/kg/min); VCO₂ ~200 mL/min.</li>
+<li><b>Repeat</b> 2–3 times per week (or after major change).</li></ul>
+<div class="flowtitle">Energy targets in ICU (ESPEN 2023)</div>
+<div class="flow">
+<div class="fs q">Indirect calorimetry available and valid?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs go">Days 1–3: ≤70% of measured EE · After day 3: 80–100% · repeat IC</div></div>
+<div><div class="lab">NO</div><div class="fs">VCO₂ × 8.19 from ventilator, or 20–25 kcal/kg/day; hypocaloric early (≤70%)</div></div>
+</div><div class="ar"></div>
+<div class="fs">Protein: progress to ~1.3 g/kg/day · avoid high early protein in AKI/unstable patients (EFFORT, PRECISe, TARGET)</div><div class="ar"></div>
+<div class="fs">Count non-nutritional calories (propofol ~1.1 kcal/mL, dextrose, citrate)</div>
+</div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>RQ &lt;0.67 or &gt;1.3</td><td>Measurement error: leak, calibration, unstable patient → repeat</td></tr>
+<tr><td>No steady state</td><td>Agitation, shivering, cough, ventilator changes → sedate/settle, extend measurement</td></tr>
+<tr><td>High CV of readings</td><td>Water vapour in sample line, leak, wrong connection</td></tr>
+<tr><td>Very high RQ (&gt;1)</td><td>Overfeeding (carbohydrate) or hyperventilation</td></tr>
+<tr><td>Very low RQ</td><td>Starvation/ketosis, hypoventilation, CO₂ removal (CRRT/ECMO)</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Minimal: circuit disconnection (derecruitment) when connecting, added dead space/resistance, sampling-line contamination · harm mainly from acting on invalid values (overfeeding → hyperglycaemia, CO₂ load, refeeding).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Cost, availability, training; many ICU patients have invalid conditions; measures EE, not the optimal intake.</li>
+<li><b>TICACOS</b> (Singer, ICM 2011): IC-guided feeding — trend to lower hospital mortality, but more ventilation days and infections. <b>EAT-ICU</b> (Allingstrup, ICM 2017): no benefit of early goal-directed (IC-based) nutrition.</li>
+<li>Meta-analyses (e.g., Pertzov, Clin Nutr 2022): IC-guided energy associated with lower short-term mortality (low certainty).</li>
+<li><b>ESPEN 2023</b> (Singer, Clin Nutr): IC recommended when available; avoid early full feeding.</li>
+<li>Protein: <b>EFFORT Protein</b> (Heyland, Lancet 2023), <b>PRECISe</b> (Bels, Lancet 2024), <b>TARGET Protein</b> (Summers, JAMA 2025) — no benefit of high protein; <b>NUTRIREA-3</b> (Reignier, Lancet Respir Med 2023): low calorie/protein early → faster readiness for discharge.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cd">B · PRESSURE &amp; TEMPERATURE MANAGEMENT</div>
+
+<!-- ===================== IAP ===================== -->
+<section class="inst cd" id="iap">
+<div class="ih"><span class="tag">B1</span><div><h2>Bladder pressure transducer — intra-abdominal pressure (IAP)</h2><p class="one">A small volume of saline in the bladder turns it into a passive pressure transmitter: bladder pressure ≈ intra-abdominal pressure (Kron technique, WSACS standard).</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Normal 5–7 mmHg · IAH ≥12 · ACS &gt;20 + new organ failure · ≤25 mL saline · APP ≥60</div>
+<div class="gl2"><span class="k">Must-quote</span>WSACS 2013 (Kirkpatrick) · Kron 1984 · IROI (Reintam Blaser 2019)</div>
+<div class="gl3"><span class="k">Classic trap</span>Read in mmHg, supine, end-expiration, zeroed at iliac crest mid-axillary line — not with head up</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>A <b>flaccid</b> bladder wall transmits surrounding abdominal pressure (Pascal's law) to the fluid inside → measured through the Foley catheter by a pressure transducer.</li>
+<li>Abdominal perfusion pressure: <b>APP = MAP − IAP</b> (target ≥60 mmHg). Filtration gradient (kidney) ≈ MAP − 2 × IAP.</li>
+<li>Rising IAP → ↓ venous return and CO, ↑ intrathoracic pressure (↓ compliance), ↓ renal perfusion (oliguria early), ↓ splanchnic flow, ↑ ICP.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Urinary catheter with sampling port · <b>clamp</b> distal to sampling port · 3-way taps · saline bag + 60 mL syringe (or closed kit, e.g., AbViser) · <b>pressure transducer</b> with tubing connected to monitor · or simpler <b>FoleyManometer</b> (urine column in a graduated tube, cmH₂O → convert ÷1.36).</li>
+<li>Alternative: gastric pressure (NG balloon), continuous bladder irrigation methods.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications (measure if ≥2 risk factors)</h4><ul><li>Massive fluid resuscitation/positive balance, damage-control surgery, abdominal packing</li><li>Severe acute pancreatitis, major burns, ruptured AAA, liver transplant, ileus/obstruction, ascites, haemoperitoneum</li><li>Unexplained oliguria, rising airway pressures, ↑ lactate in at-risk patients</li><li>Monitoring after decompression/open abdomen closure</li></ul></div>
+<div><h4>Contraindications (bladder method invalid)</h4><ul><li>Bladder trauma, cystectomy, neurogenic/small contracted bladder</li><li>Pelvic haematoma/packing, pelvic fractures (local pressure)</li><li>Urinary tract infection (relative), anuria with very small bladder (still possible)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>IAP (mmHg)</th><th>Grade</th></tr>
+<tr><td>5–7</td><td>Normal (critically ill)</td></tr>
+<tr><td><b>12–15</b></td><td>IAH grade I</td></tr>
+<tr><td>16–20</td><td>Grade II</td></tr>
+<tr><td>21–25</td><td>Grade III</td></tr>
+<tr><td>&gt;25</td><td>Grade IV</td></tr>
+<tr><td><b>&gt;20 sustained + new organ dysfunction</b></td><td><b>Abdominal compartment syndrome</b> (primary, secondary, recurrent)</td></tr></table></div>
+<div class="flowtitle">WSACS 2013 measurement technique</div>
+<div class="flow">
+<div class="fs">Supine, flat · no abdominal muscle contraction (sedated/relaxed)</div><div class="ar"></div>
+<div class="fs">Zero transducer at <b>mid-axillary line at the level of the iliac crest</b></div><div class="ar"></div>
+<div class="fs">Clamp drainage tubing distal to port · instil <b>≤25 mL</b> sterile saline (1 mL/kg in children, max 25)</div><div class="ar"></div>
+<div class="fs">Wait <b>30–60 s</b> (detrusor relaxation)</div><div class="ar"></div>
+<div class="fs go">Read at <b>end-expiration</b>, express in mmHg · unclamp · subtract instilled volume from urine output</div>
+</div>
+<p class="small">Frequency: 4–6-hourly when at risk; continuous/hourly when IAH present. Head-of-bed elevation and prone position raise IAP — note position.</p>
+<div class="flowtitle">IAH/ACS management (WSACS medical algorithm)</div>
+<div class="flow">
+<div class="fs">1. <b>Evacuate intraluminal contents</b>: NG/rectal decompression, prokinetics, stop enteral feed</div><div class="ar"></div>
+<div class="fs">2. <b>Evacuate intra-abdominal fluid</b>: USG, percutaneous catheter drainage (ascites, collections)</div><div class="ar"></div>
+<div class="fs">3. <b>Improve abdominal wall compliance</b>: analgesia/sedation, remove tight dressings, avoid head-up &gt;20–30°, neuromuscular blockade</div><div class="ar"></div>
+<div class="fs">4. <b>Optimise fluids</b>: avoid positive balance, de-resuscitate (diuretics, ultrafiltration)</div><div class="ar"></div>
+<div class="fs">5. <b>Optimise perfusion</b>: APP ≥60 with vasopressors</div><div class="ar"></div>
+<div class="fs st">IAP &gt;20 with new organ dysfunction despite above → <b>decompressive laparotomy</b> (open abdomen, negative-pressure dressing)</div>
+</div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Falsely high reading</td><td>Transducer below iliac crest, patient coughing/straining, head-up, too much instilled volume (&gt;25 mL), read during inspiration</td></tr>
+<tr><td>Falsely low</td><td>Transducer too high, clamp not closed, air in line, catheter blocked</td></tr>
+<tr><td>Damped/no waveform</td><td>Air bubbles, kinked catheter, clot — flush, check clamp</td></tr>
+<tr><td>Sudden rise</td><td>Real (bleeding, ileus) vs artefact — repeat, examine, check APP and organ function</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Catheter-associated UTI (opening closed system — use closed/needle-free kits) · falsely elevated output charts if instilled saline not subtracted · bladder trauma (rare).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Intermittent; affected by position, PEEP, detrusor tone; interpretation in context of organ function.</li>
+<li><b>WSACS consensus guidelines</b> (Kirkpatrick, ICM 2013): definitions, measurement standard, management; open abdomen with NPWT.</li>
+<li><b>Kron</b> (Ann Surg 1984): bladder pressure technique.</li>
+<li><b>IROI</b> (Reintam Blaser, CCM 2019): IAH common in ICU and independently associated with 90-day mortality.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== TTM ===================== -->
+<section class="inst cd" id="ttm">
+<div class="ih"><span class="tag">B2</span><div><h2>Targeted temperature management devices (Arctic Sun, endovascular)</h2><p class="one">Closed-loop systems that circulate temperature-controlled water through skin pads or an intravascular catheter, adjusting automatically to a patient temperature probe.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Fever prevention ≤37.5 °C for 36–72 h · water 4–42 °C · rewarm ≤0.25–0.5 °C/h · BSAS 0–3</div>
+<div class="gl2"><span class="k">Must-quote</span>TTM 2013 · HYPERION 2019 · TTM2 2021 · ICECAP 2026 · ERC–ESICM 2025</div>
+<div class="gl3"><span class="k">Classic trap</span>Low water temperature with stable patient temperature = the patient is producing heat (shivering)</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Arctic Sun</b> (surface): <b>hydrogel-coated ArcticGel pads</b> (~40% BSA) with water flowing under negative pressure (no leak if punctured); conduction gives efficient heat exchange.</li>
+<li><b>Feedback algorithm</b>: compares patient core temperature with target and continuously adjusts water temperature (4–42 °C).</li>
+<li><b>Endovascular</b> (e.g., ZOLL Thermogard with Quattro/Icy catheter): balloons on a central venous catheter (femoral/IJ) circulate cold/warm saline in a closed loop — fastest, most precise.</li>
+<li>Other: oesophageal heat-transfer device, water blankets (Blanketrol), cold IV fluids (not prehospital), ice packs (imprecise).</li>
+<li>Three phases: <b>induction → maintenance → controlled rewarming</b> (then fever prevention).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Control module (pump, heater/chiller, reservoir, display, alarms) · pad set (torso, thighs) or catheter + start-up kit · <b>two temperature probes</b>: core feedback (<b>oesophageal or bladder</b>; rectal lags) and a second for safety/verification · data trend display (water temperature, patient temperature).</li>
+<li>Shivering tools: Bedside Shivering Assessment Scale (BSAS), skin counter-warming (Bair Hugger on face/hands).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Comatose survivors of cardiac arrest</b>: fever prevention (≤37.5 °C) ± controlled hypothermia in selected cases</li><li>Refractory fever in brain injury (TBI, SAH, stroke)</li><li>Heat stroke (rapid cooling), malignant hyperthermia support</li><li>Controlled rewarming of accidental hypothermia</li><li>Neonatal hypoxic–ischaemic encephalopathy (dedicated devices)</li></ul></div>
+<div><h4>Contraindications / cautions</h4><ul><li>Surface pads: burns, skin injury, compromised skin, cold urticaria, sclerodermatous disease, pressure areas</li><li>Endovascular: IVC filter, venous thrombosis, coagulopathy at site</li><li>Hypothermia risks: active bleeding, severe sepsis, cryoglobulinaemia, sickle cell disease, pregnancy (relative)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Setting</th><th>Typical value</th></tr>
+<tr><td>Target (post-arrest)</td><td>Normothermia with fever prevention ≤37.5 °C (ERC–ESICM 2025); some centres 33–36 °C in selected patients</td></tr>
+<tr><td>Duration</td><td>36–72 h fever prevention (ERC–ESICM) · ≥36 h temperature control (AHA 2025)</td></tr>
+<tr><td>Induction rate</td><td>As fast as possible when cooling (endovascular ~1.5–2 °C/h)</td></tr>
+<tr><td>Rewarming</td><td><b>0.1–0.25 °C/h</b> (≤0.5 °C/h)</td></tr>
+<tr><td>Water temperature</td><td>Auto 4–42 °C; maximum/minimum water limits set</td></tr></table></div>
+<div class="tw"><table><tr><th>BSAS</th><th>Shivering</th></tr>
+<tr><td>0</td><td>None</td></tr><tr><td>1</td><td>Mild — neck/thorax only</td></tr><tr><td>2</td><td>Moderate — gross upper limbs + neck/thorax</td></tr><tr><td>3</td><td>Severe — trunk and all limbs</td></tr></table></div>
+<div class="flowtitle">Anti-shivering ladder (Columbia-style)</div>
+<div class="flow">
+<div class="fs">Baseline: paracetamol · buspirone · Mg²⁺ (target 3–4 mg/dL) · skin counter-warming (face, hands)</div><div class="ar"></div>
+<div class="fs">BSAS ≥1: dexmedetomidine or opioid (fentanyl/meperidine)</div><div class="ar"></div>
+<div class="fs">Still shivering: propofol / deeper sedation</div><div class="ar"></div>
+<div class="fs st">Refractory: neuromuscular blockade (with sedation and EEG if possible)</div>
+</div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm / sign</th><th>Cause</th><th>Action</th></tr>
+<tr><td>Patient temperature not reaching target</td><td>Shivering, poor pad contact, too few pads, high heat production (fever)</td><td>Check pads/contact, treat shivering, add pads, endovascular</td></tr>
+<tr><td><b>Water temperature persistently at minimum</b></td><td>High heat production (shivering, sepsis)</td><td>Escalate anti-shivering</td></tr>
+<tr><td>Probe out-of-range / disconnected</td><td>Probe displaced (oesophageal), bladder probe with anuria</td><td>Reposition, second probe; never run blind — device may over-cool</td></tr>
+<tr><td>Low water level / flow</td><td>Leak, kinked line</td><td>Refill (distilled water), straighten</td></tr>
+<tr><td>Overshoot during cooling</td><td>Loss of feedback, very fast induction</td><td>Check probe, set lower limit</td></tr>
+<tr><td>Rebound fever after rewarming</td><td>Common</td><td>Continue normothermia mode to 72 h</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<div class="g2"><div><h4>Of hypothermia</h4>Shivering · <b>bradycardia</b>, arrhythmias (TTM2: more arrhythmias at 33 °C) · cold diuresis, <b>hypokalaemia</b> (rebound hyperkalaemia on rewarming), hypophosphataemia, hypomagnesaemia · coagulopathy/bleeding · infection (pneumonia) · hyperglycaemia · reduced drug clearance (sedatives, NMB).</div>
+<div><h4>Of the device</h4>Skin injury/burns/pressure areas under pads · catheter thrombosis, infection, bleeding (endovascular) · overshoot from probe failure · rewarming too fast → vasodilation, hypotension, cerebral oedema.</div></div></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li><b>HACA</b> and <b>Bernard</b> (NEJM 2002): 32–34 °C improved outcome (small, VF arrests, fever in controls).</li>
+<li><b>TTM</b> (Nielsen, NEJM 2013; n=939): 33 vs 36 °C — no difference.</li>
+<li><b>HYPERION</b> (Lascarrou, NEJM 2019; non-shockable): 33 °C ↑ good neurological outcome (10.2% vs 5.7%) — fragile.</li>
+<li><b>TTM2</b> (Dankiewicz, NEJM 2021; n=1900): 33 °C vs normothermia (fever ≤37.8 °C) — no difference in death or function; more arrhythmias.</li>
+<li><b>ICECAP</b> (Meurer, JAMA 2026; n=1158): longer cooling duration at 33 °C did not improve outcome.</li>
+<li>Devices: endovascular vs surface (Deye, Circulation 2015) — tighter control, no outcome difference. Brain injury: <b>POLAR</b> (JAMA 2018) and <b>Eurotherm3235</b> (NEJM 2015) — prophylactic/ICP hypothermia no benefit or harm.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cs">C · INFUSION, FEEDING &amp; WARMING DEVICES</div>
+
+<!-- ===================== PUMPS ===================== -->
+<section class="inst cs" id="pump">
+<div class="ih"><span class="tag">C1</span><div><h2>Syringe drivers and volumetric infusion pumps (smart pumps)</h2><p class="one">Syringe drivers push a plunger with a leadscrew for small, precise, low-rate infusions; volumetric pumps use peristaltic or cassette mechanisms for larger volumes. Smart pumps add drug libraries with dose limits.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Syringe accuracy ±2–3% · volumetric ±5% · low rates take longest to alarm for occlusion</div>
+<div class="gl2"><span class="k">Must-quote</span>Rothschild CCM 2005 (smart pumps) · Schnock BMJ Qual Saf 2017 · IEC 60601-2-24</div>
+<div class="gl3"><span class="k">Classic trap</span>Raising a syringe above the patient with a cracked seal → <b>siphonage</b>; releasing an occlusion → bolus</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<div class="g2"><div><h4>Syringe driver</h4><ul><li>Stepper motor → <b>leadscrew</b> → plunger driver; rate set in mL/h or dose/kg/min.</li><li>Accurate at low rates (0.1 mL/h); syringe size and brand recognised for correct calibration.</li><li><b>Start-up delay</b> from mechanical slack and syringe compliance → prime/purge before connecting.</li></ul></div>
+<div><h4>Volumetric pump</h4><ul><li><b>Linear peristaltic</b> fingers or <b>cassette/piston</b> displace fixed volumes from a giving set.</li><li>Upstream and downstream pressure sensors, ultrasonic <b>air-in-line</b> detector, anti-free-flow clamp.</li><li>Suited to larger volumes (fluids, antibiotics, TPN).</li></ul></div></div>
+<p class="small"><b>Smart pumps / DERS</b>: drug library with concentration, units, <b>soft limits</b> (override with confirmation) and <b>hard limits</b> (cannot exceed); event logs; integration with electronic records (auto-programming).</p></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Syringe driver: syringe clamp and size sensor, plunger flange holder, leadscrew, occlusion pressure sensor, keypad/display, battery, anti-siphon/Luer-lock compatible sets.</li>
+<li>Volumetric: door with pumping mechanism, set-specific giving set, sensors (air, pressure, door), drip sensor (older), battery.</li>
+<li>Accessories: anti-siphon valves, non-return valves on multi-lumen lines, low-compliance extension lines.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Syringe driver: vasopressors, inotropes, sedatives, insulin, heparin, potassium (concentrated), PCA</li><li>Volumetric: maintenance fluids, intermittent antibiotics, TPN, blood (approved sets)</li></ul></div>
+<div><h4>Not suitable</h4><ul><li>Rapid resuscitation volumes (use rapid infuser/pressure bag)</li><li>Non-compatible syringes/sets (calibration error)</li><li>Enteral feeds via IV pumps (misconnection risk — use enteral pump/ENFit)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Use the <b>drug library</b>, correct concentration and weight; independent double-check for high-risk drugs (insulin, heparin, opioids, vasopressors, potassium).</li>
+<li>Occlusion pressure limit set low enough to alarm early (time to alarm ↑ at low rates and with large syringes).</li>
+<li>Pump at heart level; Luer-lock syringes; anti-siphon valve; label line and drug; dedicated lumen for vasopressors, nothing flushed through it.</li>
+<li><b>Vasopressor syringe change</b>: "double-pumping"/piggyback technique — start new syringe before stopping old, or automatic pump-to-pump transition, to avoid hypotension.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm / problem</th><th>Cause</th><th>Action</th></tr>
+<tr><td><b>Occlusion (downstream)</b></td><td>Clamped/kinked line, closed tap, blocked cannula</td><td>Find cause; <b>relieve pressure before reopening</b> (avoid bolus)</td></tr>
+<tr><td>Upstream occlusion</td><td>Clamped bag line, empty bag</td><td>Open clamp, change bag</td></tr>
+<tr><td>Air-in-line</td><td>Air bubble in set</td><td>Remove air per protocol</td></tr>
+<tr><td>Near empty / end of infusion</td><td>Syringe/bag running out</td><td>Prepare replacement early (vasopressors!)</td></tr>
+<tr><td>Hypotension after syringe change</td><td>Start-up delay, interruption</td><td>Prime new syringe, piggyback changeover</td></tr>
+<tr><td>Unexpected bolus</td><td>Siphonage, pump raised, released occlusion, flush through drug line</td><td>Anti-siphon valve, check height, separate lumens</td></tr>
+<tr><td>Wrong dose</td><td>Programming error (decimal, units, weight)</td><td>Drug library, double-check, smart-pump limits</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Medication errors</b> (10-fold dosing, wrong drug/concentration) · free-flow/siphonage bolus · interruption of vasoactive drugs · air embolism · extravasation (pump keeps infusing into tissue) · electrical/battery failure during transport · infection from line manipulation.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Pumps do not detect infiltration or wrong drug; alarm fatigue; libraries need maintenance.</li>
+<li><b>Rothschild</b> (CCM 2005): smart pumps did not significantly reduce serious medication errors (frequent overrides/bypass).</li>
+<li><b>Schnock</b> (BMJ Qual Saf 2017): errors found in ~60% of IV administrations despite smart pumps — mostly from not using drug library or wrong documentation.</li>
+<li>ISMP guidelines on smart-pump use and interoperability; IEC 60601-2-24 standard.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== ENTERAL PUMP ===================== -->
+<section class="inst cs" id="ent">
+<div class="ih"><span class="tag">C2</span><div><h2>Enteral feeding pump</h2><p class="one">Rotary peristaltic pump delivering feed at a controlled rate through ENFit connectors that physically cannot connect to IV devices.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Start 10–20 mL/h · head-up 30–45° · GRV &gt;500 mL/6 h (ESPEN) · flush 30 mL water 4-hourly · NG pH ≤5.5</div>
+<div class="gl2"><span class="k">Must-quote</span>ENFit ISO 80369-3 · NUTRIREA-2 2018 · CALORIES 2014 · ESPEN 2023</div>
+<div class="gl3"><span class="k">Classic trap</span>Jejunal feeding must always be via pump (no bolus); never connect feeds to IV lines</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Rotary peristaltic</b> (rollers squeeze a silicone segment of the giving set) or linear peristaltic → controlled rate (1–400 mL/h, accuracy ~±5–10%).</li>
+<li>Continuous or intermittent/cyclic modes; programmable water flushes (some pumps).</li>
+<li><b>ENFit</b> (ISO 80369-3) connectors and purple/orange colour-coding prevent enteral–IV misconnection.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Pump (rotor, door, sensors for occlusion and set loading, battery, display) · giving set (spike or screw-cap to feed, drip chamber, pump segment, ENFit patient connector) · ENFit syringes for flushes/medications · feed container · pole/holder.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Critically ill patients on enteral nutrition (continuous preferred by ESPEN)</li><li><b>Post-pyloric/jejunal feeding</b> (mandatory pump)</li><li>High aspiration risk, intolerance of bolus feeds, controlled rate for refeeding risk</li><li>Home enteral nutrition</li></ul></div>
+<div><h4>Contraindications to EN</h4><ul><li>Uncontrolled shock (rising lactate, escalating vasopressors), uncontrolled hypoxaemia/acidosis</li><li>Active upper GI bleeding, bowel obstruction, ischaemia, high-output fistula without distal access</li><li>Abdominal compartment syndrome</li><li>GRV &gt;500 mL/6 h (delay, prokinetic)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Confirm NG position before first feed: <b>aspirate pH ≤5.5</b> or <b>chest X-ray</b> (NPSA) — never "whoosh test".</li>
+<li>Start trophic (10–20 mL/h), advance over 3–7 days to target (energy ≤70% early, ESPEN 2023).</li>
+<li>Head-of-bed 30–45°; GRV monitoring (ESPEN threshold 500 mL/6 h; ASPEN: routine GRV not required).</li>
+<li>Flush 30 mL water every 4 h and before/after medications (stop feed for interacting drugs: phenytoin, levothyroxine, ciprofloxacin).</li>
+<li>Refeeding risk: start ≤10 kcal/kg/day, monitor phosphate/K/Mg, thiamine.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm / problem</th><th>Action</th></tr>
+<tr><td>Occlusion / no flow</td><td>Kinked set, clamp, blocked tube → warm water flush (50–60 mL ENFit syringe); pancreatic enzyme + bicarbonate; no wire stylets</td></tr>
+<tr><td>Empty / air in set</td><td>Change feed container (hang time: closed system 24–48 h, open ≤4–8 h)</td></tr>
+<tr><td>Vomiting, high GRV</td><td>Reduce rate, prokinetics (metoclopramide/erythromycin), post-pyloric tube</td></tr>
+<tr><td>Diarrhoea</td><td>Check drugs (sorbitol, antibiotics), C. difficile, feed type (fibre), rate</td></tr>
+<tr><td>Abdominal distension + rising lactate in shock</td><td>Stop feed — suspect non-occlusive mesenteric ischaemia</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Aspiration pneumonia</b> · tube malposition (lung) · misconnection (historic) · diarrhoea, vomiting, distension · <b>refeeding syndrome</b> · tube blockage · bowel ischaemia (rare, high-dose vasopressors) · drug–nutrient interactions · contamination of open systems.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Pump rate is set ≠ delivered (interruptions for procedures) → volume-based catch-up protocols.</li>
+<li><b>CALORIES</b> (Harvey, NEJM 2014) and <b>NUTRIREA-2</b> (Reignier, Lancet 2018): enteral vs parenteral early — no mortality difference; NUTRIREA-2 more bowel ischaemia (1.9% vs 0.3%) with full enteral feeding in shock.</li>
+<li>Continuous vs intermittent bolus: meta-analyses show no consistent difference in aspiration or mortality; ESPEN favours continuous in ICU.</li>
+<li>ENFit introduced to eliminate enteral–IV misconnections (ISO 80369-3).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== RAPID INFUSER ===================== -->
+<section class="inst co" id="rapidinf">
+<div class="ih"><span class="tag">C3</span><div><h2>Rapid infuser (Belmont, Level 1)</h2><p class="one">Delivers warmed blood and fluids at up to ~1 L/min, with air detection and automatic shut-off — for massive haemorrhage.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Up to ~750–1000 mL/min · output 37–40 °C · access 8.5 Fr RIC / ≥14G · iCa &gt;1.0</div>
+<div class="gl2"><span class="k">Must-quote</span>PROPPR 2015 (1:1:1) · CRASH-2 (TXA) · European trauma 2023 (warming, Ca)</div>
+<div class="gl3"><span class="k">Classic trap</span>Flow is limited by the cannula (Poiseuille), not the machine; Level 1 bags must be de-aired</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Belmont Rapid Infuser</b>: roller pump drives fluid from a reservoir through an <b>electromagnetic induction heater</b> (heats a metal ring in the disposable set) → precise rate (2.5–1000 mL/min), pressure monitoring, ultrasonic air detector with automatic stop.</li>
+<li><b>Level 1 (H-1200)</b>: bags squeezed in <b>pressurised chambers (~300 mmHg)</b>; fluid passes through a <b>countercurrent water-bath heat exchanger</b> (42 °C water) and a gas vent/air eliminator.</li>
+<li>Flow ∝ r⁴/L — a short, wide cannula (8.5 Fr RIC, 7 Fr sheath, 14G short) matters more than the pump.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Belmont: reservoir (3 L) with filters, pump, induction heater, air detector, pressure sensor, display, battery (transport), disposable tubing set, patient line.</li>
+<li>Level 1: pressure chambers, heat exchanger, water bath with heater, gas vent/air eliminator (detector/clamp on newer models), filters, disposable set.</li>
+<li>Blood filters 170–260 µm (standard); large-bore access (RIC, introducer sheath, IO for initial).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Massive haemorrhage: trauma, obstetric (PPH), GI bleeding, ruptured AAA, liver transplant, major cancer surgery</li><li>Rapid warmed fluid resuscitation; rewarming hypothermic patients (warm fluids)</li></ul></div>
+<div><h4>Contraindications / cautions</h4><ul><li>No adequate large-bore access</li><li>Small cannula / long central lines (high pressure, haemolysis, extravasation)</li><li>Not for non-compatible products (platelets via rapid infuser — check manufacturer)</li><li>Volume overload in cardiac failure (careful titration)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Prime and de-air set; confirm output temperature (~37–40 °C).</li>
+<li>Set rate per haemodynamics; line pressure alarm limits (Belmont ~300 mmHg).</li>
+<li>Major haemorrhage protocol: balanced ratio (1:1:1 RBC:FFP:platelets), <b>TXA 1 g within 3 h</b> of injury, monitor <b>iCa²⁺ (&gt;1.0–1.1 mmol/L)</b>, K⁺, lactate, temperature (&gt;35 °C), VHA/labs; permissive hypotension (no TBI).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm / problem</th><th>Action</th></tr>
+<tr><td><b>Air detected</b> (Belmont stops)</td><td>Purge air via set procedure, check reservoir level and connections</td></tr>
+<tr><td>High line pressure</td><td>Kinked line, small cannula, extravasation, clamp → check site and line</td></tr>
+<tr><td>Low reservoir</td><td>Add products early (pump stops before air enters)</td></tr>
+<tr><td>Temperature low/high</td><td>Heater fault — stop if overheating (&gt;42 °C haemolysis risk)</td></tr>
+<tr><td>Swollen limb at cannula</td><td><b>Extravasation</b> — stop, change site</td></tr>
+<tr><td>Level 1: air in drip chamber/heat exchanger</td><td>Vent air from bags before pressurising; gas vent check</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Air embolism</b> (pressurised systems with air in bags) · volume overload, TACO · <b>hypocalcaemia</b> (citrate), hyperkalaemia, acidosis · dilutional coagulopathy · hypothermia if heater fails · haemolysis (overheating, high pressure through small cannula) · extravasation/compartment syndrome · TRALI/transfusion reactions.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Expensive, needs trained users and set-up time; limited by vascular access.</li>
+<li><b>PROPPR</b> (Holcomb, JAMA 2015): 1:1:1 vs 1:1:2 — no 24-h/30-day mortality difference; more haemostasis and fewer exsanguination deaths with 1:1:1.</li>
+<li><b>CRASH-2</b> (Lancet 2010): TXA ↓ mortality if given within 3 h.</li>
+<li><b>European trauma guideline 2023</b>: early warming, ionised calcium monitoring/replacement, goal-directed coagulation.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== FLUID WARMER ===================== -->
+<section class="inst co" id="warmer">
+<div class="ih"><span class="tag">C4</span><div><h2>Fluid and blood warmer</h2><p class="one">Heats IV fluids and blood to near body temperature so infusions don't cool the patient — dry-heat plates, countercurrent water, or in-line warmers at the cannula.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Target ~37–41 °C · &gt;42–43 °C haemolysis · 1 L at 21 °C lowers core ~0.25 °C · warm if &gt;500 mL/h</div>
+<div class="gl2"><span class="k">Must-quote</span>NICE CG65 (warm ≥500 mL to 37 °C) · Kurz 1996 · Rajagopalan 2008</div>
+<div class="gl3"><span class="k">Classic trap</span>At low flow, fluid cools in long tubing — place in-line warmers close to the patient</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<div class="tw"><table><tr><th>Type</th><th>Mechanism</th><th>Example / note</th></tr>
+<tr><td><b>Dry heat</b> (plate/cassette)</td><td>Fluid in a thin cassette between heated plates (conduction)</td><td>Ranger; efficient up to moderate flows</td></tr>
+<tr><td><b>Countercurrent water</b></td><td>Fluid line inside a jacket of circulating warm water</td><td>Hotline, Level 1; warms to the patient end</td></tr>
+<tr><td><b>In-line at cannula</b></td><td>Small electrically heated cartridge near the patient</td><td>enFlow; good at low flows, transport</td></tr>
+<tr><td>Electromagnetic induction</td><td>Heated metal element in set</td><td>Belmont (high flows)</td></tr>
+<tr><td>Warming cabinet</td><td>Pre-warm crystalloid bags</td><td>Not for blood; label date/time</td></tr></table></div>
+<p class="small">Heat loss: 1 L of room-temperature (21 °C) fluid lowers core temperature by ~0.25 °C; 1 unit of RBC at 4 °C more. Warming reduces gas solubility → bubbles (outgassing) → air eliminator needed.</p></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Controller/heater unit with thermostat, temperature sensors (cut-out ~42–43 °C), alarms · disposable cassette/coil/in-line cartridge · air trap/eliminator (some) · pole mount, battery (in-line).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Perioperative fluids/blood ≥500 mL (NICE CG65)</li><li>Massive transfusion, trauma, obstetric haemorrhage</li><li>Rapid blood transfusion &gt;50 mL/kg/h adults (15 mL/kg/h children), exchange transfusion</li><li>Cold agglutinin disease</li><li>Hypothermic patients, rewarming</li></ul></div>
+<div><h4>Do not</h4><ul><li>Microwave or water-bath blood bags</li><li>Warm platelets (stored at 22 °C) or cryoprecipitate unnecessarily</li><li>Exceed manufacturer temperature (haemolysis)</li><li>Run drug infusions through the warmer (altered stability)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Set output temperature ~37–41 °C (device fixed); verify warm-up indicator before connecting.</li>
+<li>Place close to patient; insulate long lines at low flows.</li>
+<li>Prime with fluid to remove air; check air trap during rapid flows.</li>
+<li>Monitor core temperature during major cases (aim ≥36 °C).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm / problem</th><th>Action</th></tr>
+<tr><td>Over-temperature</td><td>Stop infusion, disconnect, replace unit (haemolysis risk)</td></tr>
+<tr><td>Under-temperature / slow warm-up</td><td>Flow too high for device, low water level, power fault → change device type</td></tr>
+<tr><td>Air bubbles in line</td><td>Outgassing → air eliminator, purge</td></tr>
+<tr><td>Water-bath warmer contamination</td><td>Change water/disinfect per schedule</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Haemolysis</b> and hyperkalaemia (overheating) · air embolism (outgassing) · burns if heated element contacts skin · infection (water baths) · aluminium leaching reported with one in-line warmer type (FDA safety communication) · false sense of normothermia.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Each device has a maximum effective flow; dead space adds priming volume; cost.</li>
+<li><b>NICE CG65</b> (inadvertent perioperative hypothermia, updated 2016): warm IV fluids and blood ≥500 mL to 37 °C.</li>
+<li>Hypothermia harms: <b>Kurz</b> (NEJM 1996) ↑ wound infection; <b>Rajagopalan</b> (Anesthesiology 2008 meta-analysis) ↑ blood loss and transfusion; <b>Frank</b> (JAMA 1997) ↑ cardiac events.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== BAIR HUGGER ===================== -->
+<section class="inst co" id="bair">
+<div class="ih"><span class="tag">C5</span><div><h2>Forced-air warming — Bair Hugger</h2><p class="one">A blower heats filtered air and drives it into a perforated disposable blanket; warm air flows over the skin, reducing heat loss and adding heat by convection.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Settings ~32, 38, 43 °C · target core ≥36 °C · pre-warm 30 min (NICE)</div>
+<div class="gl2"><span class="k">Must-quote</span>NICE CG65 · Kurz 1996 · PROTECT 2022 · Sessler (redistribution)</div>
+<div class="gl3"><span class="k">Classic trap</span><b>"Hosing"</b> (hose blowing directly under sheets) causes burns; never over transdermal patches or ischaemic limbs</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Heat loss routes: <b>radiation (~40–60%)</b>, convection (~25–35%), evaporation, conduction. After induction, <b>redistribution</b> of heat from core to periphery drops core temperature 0.5–1.5 °C in the first hour.</li>
+<li>Forced air: <b>convection</b> (adds heat) + creates a warm microenvironment that cuts radiant loss; most effective non-invasive method.</li>
+<li><b>Pre-warming</b> raises peripheral heat content → reduces redistribution hypothermia.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Warming unit: blower, heater, thermostat with over-temperature cut-off, <b>HEPA/0.2 µm filter</b>, temperature settings (high ~43 °C, medium ~38 °C, low ~32 °C, ambient) · flexible hose · single-use blanket (upper body, lower body, full, underbody, paediatric, surgical access) with perforated patient side.</li>
+<li>Alternatives: resistive heating mattresses/blankets (conductive), circulating water garments, radiant heaters.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Prevent perioperative hypothermia (anaesthesia &gt;30 min, or high risk)</li><li>Rewarm hypothermic patients in recovery, ICU, ED, trauma</li><li>Skin counter-warming for shivering during TTM</li><li>Accidental hypothermia (mild–moderate) with other measures</li></ul></div>
+<div><h4>Contraindications / cautions</h4><ul><li>Lower-body warming during <b>aortic cross-clamp</b> or over <b>ischaemic limbs</b> (burns)</li><li><b>Transdermal patches</b> (↑ absorption: fentanyl toxicity)</li><li>Hosing without blanket</li><li>Fever/hyperthermia, malignant hyperthermia</li><li>Ultra-clean orthopaedic theatres — airflow debate (follow local policy)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Choose blanket for exposed area; perforated side down on patient; secure hose to blanket.</li>
+<li>Start at high setting for rewarming; reduce as core approaches 36.5–37 °C.</li>
+<li><b>NICE CG65</b>: measure temperature pre-op; pre-warm if &lt;36 °C (don't start surgery unless urgent); warm intra-op if anaesthesia &gt;30 min or high risk; keep ≥36 °C; theatre ambient ≥21 °C.</li>
+<li>Monitor core temperature (oesophageal/bladder/nasopharyngeal) every 15–30 min intra-op.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Alarm / problem</th><th>Action</th></tr>
+<tr><td>Over-temperature alarm</td><td>Unit cuts out — check blocked air intake/filter, kinked hose; replace unit</td></tr>
+<tr><td>Patient not rewarming</td><td>Too small blanket area, high ambient losses, vasoconstriction, large cold infusions → add fluid warmer, raise room temperature</td></tr>
+<tr><td>Hot spots/redness</td><td>Check hose position, lower setting, move off bony prominences</td></tr>
+<tr><td>Filter overdue</td><td>Replace per schedule (infection control)</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Burns</b> (hosing, ischaemic limbs, prolonged high setting in poorly perfused/insensate patients) · hyperthermia (especially children) · ↑ drug absorption from transdermal patches · theoretical airborne contamination of surgical field (unresolved; observational orthopaedic studies) · fire risk with alcohol skin prep under blankets.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Covers only part of body surface; less effective with vasoconstriction; noise; waste.</li>
+<li><b>Kurz</b> (NEJM 1996): hypothermia (34.7 °C) ↑ surgical wound infection (19% vs 6%) and hospital stay.</li>
+<li><b>PROTECT</b> (Sessler, Lancet 2022; n=5056): aggressive warming to 37 °C vs 35.5 °C — no difference in major cardiovascular complications.</li>
+<li>FDA (2017 letter): no consistent evidence that forced-air warming increases surgical site infection; continue appropriate use.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== RAPID ===================== -->
+<div class="part" style="background:var(--ink);color:var(--card)" id="rapid">RAPID REVISION — MAGIC NUMBERS</div>
+<div class="tw"><table>
+<tr><th>Device</th><th>Numbers to quote</th><th>Landmark evidence</th></tr>
+<tr><td>TEG / ROTEM</td><td>R 4–8 min · α 47–74° · MA 55–73 · LY30 &lt;8% (&gt;3% trauma) · EXTEM CT &gt;80 s → FFP/PCC · FIBTEM A5 &lt;8–10 → fibrinogen · EXTEM A5 &lt;35 + normal FIBTEM → platelets</td><td>Cochrane 2016 · ITACTIC · Gonzalez 2016 · European trauma 2023</td></tr>
+<tr><td>ACT</td><td>80–140 s · CPB &gt;400–480 · PCI 250–300 · ECMO 180–220 · protamine 1 mg/100 U</td><td>ISTH 2023 (anti-Xa preferred on ECMO)</td></tr>
+<tr><td>Blood gas analyser</td><td>pH 7.35–7.45 · PaCO₂ 35–45 · HCO₃⁻ 22–26 · AG 8–12 · Winter's 1.5 × HCO₃⁻ + 8 ± 2 · analyse &lt;15–30 min</td><td>Clark · Severinghaus · Henderson–Hasselbalch</td></tr>
+<tr><td>Indirect calorimetry</td><td>Weir: (3.941 VO₂ + 1.106 VCO₂) × 1.44 · RQ 0.7–1.0 · CV &lt;10% · FiO₂ &lt;0.6 · VCO₂ × 8.19</td><td>ESPEN 2023 · TICACOS · TARGET Protein 2025</td></tr>
+<tr><td>Bladder pressure</td><td>Normal 5–7 · IAH ≥12 · I 12–15, II 16–20, III 21–25, IV &gt;25 · ACS &gt;20 + organ failure · ≤25 mL · APP ≥60</td><td>WSACS 2013 · IROI 2019</td></tr>
+<tr><td>TTM devices</td><td>≤37.5 °C for 36–72 h · water 4–42 °C · rewarm 0.1–0.25 °C/h · BSAS 0–3</td><td>TTM · HYPERION · TTM2 · ICECAP 2026</td></tr>
+<tr><td>Syringe/volumetric pumps</td><td>±2–3% / ±5% · prime syringes · anti-siphon · piggyback vasopressor change</td><td>Rothschild 2005 · Schnock 2017</td></tr>
+<tr><td>Enteral pump</td><td>Start 10–20 mL/h · GRV 500 mL/6 h · 30 mL flush 4-hourly · pH ≤5.5 · ENFit</td><td>CALORIES · NUTRIREA-2 · ESPEN 2023</td></tr>
+<tr><td>Rapid infuser</td><td>≤~1 L/min · 37–40 °C · iCa &gt;1.0 · TXA ≤3 h · 1:1:1</td><td>PROPPR · CRASH-2</td></tr>
+<tr><td>Fluid warmer</td><td>37–41 °C · &gt;42–43 °C haemolysis · warm ≥500 mL · 1 L at 21 °C → −0.25 °C</td><td>NICE CG65 · Kurz 1996</td></tr>
+<tr><td>Bair Hugger</td><td>32/38/43 °C · core ≥36 °C · pre-warm 30 min · no hosing</td><td>PROTECT 2022 · NICE CG65</td></tr>
+</table></div>
+
+<div class="box" style="background:var(--soft);border-color:var(--line)" id="sources"><h4>Sources checked for the "latest" items</h4>
+<ul class="src">
+<li><a href="https://www.acc.org/latest-in-cardiology/journal-scans/2026/08/10/15/19/icecap">ICECAP (JAMA 2026)</a> · <a href="https://www.resus.org.uk/node/36441">2025 post-resuscitation care guideline (temperature control)</a> · <a href="https://stepcare.org/about-study">STEPCARE trial</a></li>
+<li><a href="https://criticalcarereviews.com/foundational-trials/target-protein">TARGET Protein (JAMA 2025)</a> · <a href="https://www.cosmed.com/en/resources/science/96-indirect-calorimetry/1627-espen-practical-and-partially-revised-guideline-clinical-nutrition-in-the-intensive-care-unit">ESPEN 2023 ICU nutrition guideline</a></li>
+<li><a href="https://hemosonics.com/publication/rossaint-r-afshari-a-bouillon-b-et-al-the-european-guideline-on-management-of-major-bleeding-and-coagulopathy-following-trauma-sixth-edition-crit-care-20232780/">European trauma bleeding guideline, 6th ed. (2023)</a> · <a href="https://guidelinecentral.com/guideline/2559379">ISTH ECMO anticoagulation guidance</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3680657">WSACS 2013 consensus definitions and guidelines</a></li>
+</ul></div>
+
+<p class="foot">Values are typical adult figures; device models, reagents and local protocols differ — check the device in hand and your unit's policy. For revision only.</p>
+</div>
+</body>
+</html>

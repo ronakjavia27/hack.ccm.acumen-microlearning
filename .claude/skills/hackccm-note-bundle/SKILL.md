@@ -16,6 +16,8 @@ Files in this skill:
 | `examples/abga-in-icu/` | a calculation-heavy note (formulas, tabs, algorithm rows, `calc` MCQs) with one `::: figure` (a four-step flow). Copy its shape. |
 | `examples/mechanical-circulatory-support-icu/` | a comparison/trial-heavy note (device table, trial cards, contraindication table). |
 
+For a **Practical** page (instrument / viva table station, `kind: practical`, no study items) use the `hackccm-practical-bundle` skill instead.
+
 ## Rules that matter most
 
 1. **Facts only from the source.** Use what the user supplied (notes, PDF, guideline, trial paper) or what you can verify. If a dose, threshold or trial result is missing or uncertain, leave it out or say "verify". The footer names the sources.

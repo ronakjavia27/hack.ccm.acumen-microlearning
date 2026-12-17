@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuromonitoring &amp; Procedures</title>
+<style>
+:root{
+ --bg:#f5f6fa;--card:#ffffff;--ink:#18202e;--muted:#5a6375;--line:#dfe4ee;--soft:#f0f3f9;
+ --a:#2459d6;--a-bg:#e9f0ff;--s:#0b8a7f;--s-bg:#e3f5f2;--d:#7a3bd9;--d-bg:#f1eaff;--o:#d8590b;--o-bg:#fff0e5;
+ --pearl:#fff7d6;--pearl-l:#e2bd3a;--trap:#ffeded;--trap-l:#d64545;--num:#fff3c4;--num-l:#c99a06;
+ --go:#e5f6ea;--go-l:#2f9e57;--stop:#fdeaea;--stop-l:#cf3b3b;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}}
+:root[data-theme="dark"]{
+ --bg:#0f131a;--card:#171c25;--ink:#e6eaf2;--muted:#9aa4b6;--line:#2b3342;--soft:#1d2430;
+ --a:#7aa3ff;--a-bg:#1a2540;--s:#4fd1c2;--s-bg:#13302d;--d:#b892ff;--d-bg:#251b3b;--o:#ff9a57;--o-bg:#3a2415;
+ --pearl:#2f2a14;--pearl-l:#a8892a;--trap:#3a1b1b;--trap-l:#e06a6a;--num:#2e2a12;--num-l:#b8901a;
+ --go:#15301f;--go-l:#4cc27a;--stop:#3a1818;--stop-l:#e06a6a;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1020px;margin:0 auto;padding:16px}
+h1{font-size:1.65rem;line-height:1.2;margin:.2em 0 .25em}
+h2{font-size:1.3rem;margin:0;line-height:1.25}
+h3{font-size:1rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+p{margin:.35em 0}
+ul{margin:.3em 0;padding-left:1.15em}
+li{margin:.15em 0}
+a{color:var(--a)}
+b,strong{font-weight:650}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.hero .sub{color:var(--muted);margin:0}
+.seven{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.seven div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:.88rem;display:flex;gap:8px;align-items:center}
+.n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);font-size:.8rem;font-weight:700}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:0 -16px 6px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chips a{flex:0 0 auto;text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.chips a.ca{border-color:var(--a)} .chips a.cs{border-color:var(--s)} .chips a.cd{border-color:var(--d)} .chips a.co{border-color:var(--o)}
+.part{margin:26px 0 10px;padding:10px 14px;border-radius:12px;color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.part.ca{background:var(--a)} .part.cs{background:var(--s)} .part.cd{background:var(--d)} .part.co{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .part{color:#0f131a}}
+:root[data-theme="dark"] .part{color:#0f131a}
+.inst{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0 22px;overflow:hidden;scroll-margin-top:56px}
+.ih{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ca .ih{background:var(--a-bg)} .cs .ih{background:var(--s-bg)} .cd .ih{background:var(--d-bg)} .co .ih{background:var(--o-bg)}
+.tag{flex:0 0 auto;font-weight:800;font-size:.85rem;padding:4px 8px;border-radius:8px;color:#fff}
+.ca .tag{background:var(--a)} .cs .tag{background:var(--s)} .cd .tag{background:var(--d)} .co .tag{background:var(--o)}
+.one{color:var(--muted);font-size:.92rem;margin-top:3px}
+.body{padding:6px 16px 14px}
+.pt{padding:12px 0;border-bottom:1px dashed var(--line)}
+.pt:last-of-type{border-bottom:0}
+.ca .pt h3{color:var(--a)} .cs .pt h3{color:var(--s)} .cd .pt h3{color:var(--d)} .co .pt h3{color:var(--o)}
+.ca .pt .n{background:var(--a)} .cs .pt .n{background:var(--s)} .cd .pt .n{background:var(--d)} .co .pt .n{background:var(--o)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pt .n{color:#0f131a}}
+:root[data-theme="dark"] .pt .n{color:#0f131a}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.g2>div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.g2 h4,.box h4{margin:0 0 4px;font-size:.92rem}
+.box{border-radius:12px;padding:10px 14px;margin:10px 0;border-left:5px solid}
+.pearl{background:var(--pearl);border-color:var(--pearl-l)}
+.trap{background:var(--trap);border-color:var(--trap-l)}
+.mn{background:var(--num);border-color:var(--num-l)}
+.tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:650;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.kbd{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.hl{background:linear-gradient(transparent 55%,var(--num) 55%);font-weight:650}
+.small{font-size:.85rem;color:var(--muted)}
+/* flowcharts */
+.flow{display:flex;flex-direction:column;max-width:660px;margin:12px auto}
+.fs{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);text-align:center;font-size:.9rem}
+.fs.q{background:var(--pearl);border:1.5px dashed var(--pearl-l);font-weight:650}
+.fs.go{background:var(--go);border-color:var(--go-l)}
+.fs.st{background:var(--stop);border-color:var(--stop-l);font-weight:650}
+.fs.hd{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.ar{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.1;margin:3px 0}
+.ar::before{content:"▼"}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+.fork>div{display:flex;flex-direction:column;min-width:0}
+.lab{font-size:.75rem;font-weight:800;text-align:center;letter-spacing:.04em;color:var(--muted);margin:3px 0}
+.flowtitle{font-weight:700;text-align:center;margin:14px 0 4px;font-size:.95rem}
+.top{display:block;text-align:right;font-size:.8rem;padding:0 16px 10px}
+.foot{color:var(--muted);font-size:.82rem;margin:24px 0}
+@media (max-width:520px){body{font-size:15px}.wrap{padding:12px}nav.toc{margin:0 -12px 6px;padding-left:12px;padding-right:12px}.body{padding:4px 12px 12px}.ih{padding:12px}h1{font-size:1.4rem}.fs{font-size:.84rem;padding:7px 7px}}
+@media print{nav.toc,.top{display:none}.inst,.pt,.box,.flow,.tw{break-inside:avoid}body{background:#fff}.wrap{max-width:none}}
+</style>
+
+<style>
+.svgbox{background:var(--soft);border-radius:12px;padding:8px;margin:8px 0;color:var(--ink)}
+.src{font-size:.82rem}.src li{margin:.3em 0}
+.wave2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.wave2>div,.wave3>div{background:var(--soft);border-radius:10px;padding:6px 8px;text-align:center;font-size:.8rem;color:var(--ink)}
+.wave3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.wave2 b,.wave3 b{display:block;font-size:.85rem;margin-bottom:2px}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 2px}
+.glance>div{border-radius:10px;padding:7px 9px;font-size:.8rem;line-height:1.35;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.glance .k{display:block;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;opacity:.8}
+.glance .gl1{background:var(--num);border:1px solid var(--num-l)}
+.glance .gl2{background:var(--soft);border:1px solid var(--line)}
+.glance .gl3{background:var(--trap);border:1px solid var(--trap-l)}
+.circ{display:flex;flex-direction:column;max-width:560px;margin:10px auto}
+.circ .fs{text-align:left}
+.side{font-size:.78rem;color:var(--muted);display:block;margin-top:2px}
+@media (max-width:520px){.glance{gap:6px}.glance>div{padding:6px 6px;font-size:.74rem}.glance .k{font-size:.6rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1>Neuromonitoring &amp; Bedside Procedures — DrNB CCM Viva (Table Station)</h1>
+<p class="sub">14 instruments · same 7-point frame · each opens with a 3-box "at a glance" card · updated to 2026 (ANZICS PDT 2026, BTS pleural 2023, AHA/ERC 2025, OXY-TC, ORANGE, TRAIN)</p>
+<div class="seven">
+<div><span class="n">1</span>Working principle</div>
+<div><span class="n">2</span>Components</div>
+<div><span class="n">3</span>Indications &amp; contraindications</div>
+<div><span class="n">4</span>Settings &amp; normal values</div>
+<div><span class="n">5</span>Troubleshooting &amp; alarms</div>
+<div><span class="n">6</span>Complications</div>
+<div><span class="n">7</span>Limitations &amp; key evidence</div>
+</div>
+<div class="box pearl" style="margin-top:12px">
+<h4>How to use the "at a glance" card</h4>
+<p>Every instrument starts with three boxes: <b style="background:var(--num);padding:0 4px;border-radius:4px">Key numbers</b> · <b style="background:var(--soft);padding:0 4px;border-radius:4px">Must-quote evidence</b> · <b style="background:var(--trap);padding:0 4px;border-radius:4px">Classic trap</b>. The night before the exam, read only these cards and the flowcharts.</p>
+<p><b>Neuromonitoring opening line:</b> "No single number protects the brain. ICP tells me pressure, CPP tells me driving pressure, PbtO₂ and SjvO₂ tell me oxygen supply versus demand, TCD tells me flow velocity, EEG tells me function, and the pupil tells me brainstem integrity. I treat the patient, guided by the trend in all of them."</p>
+</div>
+</div>
+
+<div class="box mn">
+<h4>What's new (2023–2026) — quote at least one</h4>
+<ul>
+<li><b>OXY-TC</b> (Payen, Lancet Neurol 2023; n=318 severe TBI): ICP + PbtO₂-guided care vs ICP alone — poor 6-month outcome 52% vs 51% (OR 1.0); more catheter problems and probe-related haematomas with dual monitoring. <b>BOOST-3</b> (US, n≈1100 planned): enrolment closed, results awaited.</li>
+<li><b>Haemoglobin targets after acute brain injury</b>: <b>TRAIN</b> (Taccone, JAMA 2024) — liberal 9 g/dL ↓ unfavourable outcome (62.6% vs 72.6%); <b>HEMOTION</b> (Turgeon, NEJM 2024, TBI) and <b>SAHaRA</b> (English, NEJM 2024, SAH) — no significant difference. Relevant whenever PbtO₂ or SjvO₂ is low.</li>
+<li><b>ORANGE</b> (Oddo, Lancet Neurol 2023; n=514 TBI/SAH/ICH): NPi &lt;3 on automated pupillometry associated with poor 6-month outcome and mortality.</li>
+<li><b>SYNAPSE-ICU</b> (Robba, Lancet Neurol 2021; n=2395): ICP monitoring associated with lower 6-month mortality in more severe patients, but use varied widely.</li>
+<li><b>ANZICS/CICM PDT consensus statement v4.0</b> (March 2026): platelets &lt;50 → consider transfusion; INR &gt;1.5 or aPTT &gt;50 s → consider correction; hold therapeutic LMWH ≥12 h and DOACs ≥48 h; P/F &lt;100 with PEEP &gt;10 relative contraindication; USG mapping recommended, bronchoscopy highly recommended; capnography mandatory; tube between 2nd–3rd rings.</li>
+<li><b>BTS pleural disease guideline + clinical statement on pleural procedures (Thorax 2023)</b>: conservative or ambulatory management for many primary pneumothoraces; small-bore Seldinger drains first-line; ultrasound for any fluid drainage.</li>
+<li><b>PARAMEDIC-3</b> (Couper, NEJM 2024; n=6082) and <b>IVIO</b> (Vallentin, NEJM 2024; n=1479): IO-first no better than IV-first in OHCA → <b>AHA 2025: IV first, IO if IV fails</b>.</li>
+</ul>
+</div>
+
+<nav class="toc"><div class="chips">
+<a class="ca" href="#icp">ICP monitors</a><a class="ca" href="#pbto2">Licox PbtO₂</a><a class="ca" href="#sjvo2">Jugular bulb</a><a class="ca" href="#tcd">TCD</a><a class="ca" href="#eeg">BIS / cEEG</a><a class="ca" href="#pupil">Pupillometer</a><a class="ca" href="#mmm">Multimodal</a>
+<a class="cs" href="#drain">Chest drain</a><a class="cs" href="#uwsd">Underwater seal</a><a class="cs" href="#pdt">PDT kit</a><a class="cs" href="#sb">SB tube</a>
+<a class="cd" href="#picc">PICC / tunnelled</a><a class="cd" href="#io">Intraosseous</a><a class="cd" href="#lp">LP set</a><a class="cd" href="#peg">PEG</a>
+<a href="#rapid">Rapid revision</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="part ca">A · NEUROMONITORING</div>
+
+<!-- ===================== ICP ===================== -->
+<section class="inst ca" id="icp">
+<div class="ih"><span class="tag">A1</span><div><h2>ICP monitors — EVD, parenchymal, bolt</h2><p class="one">Measure pressure inside the rigid skull; together with MAP gives CPP = MAP − ICP. EVD is the gold standard and also treats (CSF drainage).</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Normal 5–15 mmHg · treat &gt;22 (BTF 2016) · CPP 60–70 · EVD zero at tragus</div>
+<div class="gl2"><span class="k">Must-quote</span>BEST-TRIP 2012 (no benefit of ICP-protocol vs imaging/exam) · SYNAPSE-ICU 2021 · SIBICC tiers</div>
+<div class="gl3"><span class="k">Classic trap</span>Parenchymal sensor cannot be re-zeroed after insertion; EVD must be <b>clamped</b> to read ICP accurately</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Monro–Kellie doctrine</b>: skull volume fixed = brain (~80%) + blood (~10%) + CSF (~10%). A rise in one must be offset by a fall in another; once compensation is exhausted, small volume rises cause steep ICP rises (exponential pressure–volume curve).</li>
+<li><b>EVD</b>: fluid-coupled catheter in the lateral ventricle (usually right frontal, Kocher's point: 11 cm behind nasion, 3 cm from midline) connected to an external transducer and a drainage chamber.</li>
+<li><b>Parenchymal</b>: <b>strain gauge</b> (Codman MicroSensor, Raumedic) or <b>fibreoptic</b> (Camino) at the catheter tip, ~2 cm into brain white matter; zeroed to atmosphere <i>before</i> insertion.</li>
+<li><b>Bolt</b> = a threaded cranial access device screwed into a twist-drill hole; carries one or more probes (ICP, PbtO₂, temperature, microdialysis) through separate lumens — secure, low infection, multimodal.</li></ul>
+<h4 style="margin:10px 0 4px">ICP waveform — P1 percussion (arterial), P2 tidal (brain compliance), P3 dicrotic</h4>
+<div class="wave2">
+<div><svg viewBox="0 0 186 135" width="100%"><path d="M8.0,111.7 L8.6,111.7 L9.1,111.5 L9.7,111.2 L10.3,110.7 L10.8,109.8 L11.4,108.3 L12.0,106.0 L12.5,102.6 L13.1,97.9 L13.7,91.5 L14.2,83.7 L14.8,74.4 L15.4,64.1 L15.9,53.7 L16.5,44.1 L17.1,36.2 L17.6,31.0 L18.2,29.2 L18.8,31.0 L19.3,36.0 L19.9,43.8 L20.5,53.3 L21.0,63.5 L21.6,73.4 L22.2,82.2 L22.7,89.5 L23.3,94.9 L23.9,98.6 L24.4,100.6 L25.0,101.2 L25.6,100.5 L26.1,98.8 L26.7,96.3 L27.3,93.1 L27.8,89.5 L28.4,85.4 L29.0,81.0 L29.5,76.5 L30.1,72.1 L30.7,68.0 L31.2,64.2 L31.8,61.1 L32.4,58.8 L32.9,57.3 L33.5,56.8 L34.1,57.3 L34.6,58.8 L35.2,61.1 L35.8,64.2 L36.3,68.0 L36.9,72.1 L37.5,76.5 L38.0,81.0 L38.6,85.4 L39.2,89.5 L39.7,93.4 L40.3,96.8 L40.9,99.7 L41.4,102.1 L42.0,104.0 L42.6,105.5 L43.1,106.4 L43.7,106.8 L44.3,106.8 L44.8,106.2 L45.4,105.2 L46.0,103.7 L46.5,101.7 L47.1,99.4 L47.7,96.6 L48.2,93.7 L48.8,90.6 L49.4,87.5 L49.9,84.7 L50.5,82.3 L51.1,80.4 L51.6,79.2 L52.2,78.8 L52.8,79.2 L53.3,80.4 L53.9,82.3 L54.5,84.7 L55.0,87.6 L55.6,90.6 L56.2,93.8 L56.7,96.8 L57.3,99.7 L57.9,102.2 L58.4,104.4 L59.0,106.2 L59.6,107.7 L60.1,108.9 L60.7,109.7 L61.3,110.4 L61.8,110.9 L62.4,111.2 L63.0,111.4 L63.5,111.6 L64.1,111.6 L64.7,111.7 L65.2,111.7 L65.8,111.7 L66.4,111.7 L66.9,111.7 L67.5,111.7 L68.1,111.7 L68.6,111.7 L69.2,111.7 L69.8,111.6 L70.3,111.6 L70.9,111.5 L71.5,111.5 L72.0,111.4 L72.6,111.4 L73.2,111.3 L73.7,111.2 L74.3,111.1 L74.9,110.9 L75.4,110.8 L76.0,110.6 L76.6,110.5 L77.1,110.3 L77.7,110.1 L78.3,109.9 L78.8,109.7 L79.4,109.4 L80.0,109.2 L80.5,108.9 L81.1,108.7 L81.7,108.4 L82.2,108.1 L82.8,107.9 L83.4,107.6 L83.9,107.4 L84.5,107.2 L85.1,107.0 L85.6,106.8 L86.2,106.6 L86.8,106.5 L87.3,106.4 L87.9,106.3 L88.5,106.3 L89.0,106.3 L89.6,106.3 L90.2,106.4 L90.7,106.5 L91.3,106.6 L91.9,106.8 L92.4,107.0 L93.0,111.7 L93.6,111.7 L94.1,111.5 L94.7,111.2 L95.3,110.7 L95.8,109.8 L96.4,108.3 L97.0,106.0 L97.5,102.6 L98.1,97.9 L98.7,91.5 L99.2,83.7 L99.8,74.4 L100.4,64.1 L100.9,53.7 L101.5,44.1 L102.1,36.2 L102.6,31.0 L103.2,29.2 L103.8,31.0 L104.3,36.0 L104.9,43.8 L105.5,53.3 L106.0,63.5 L106.6,73.4 L107.2,82.2 L107.7,89.5 L108.3,94.9 L108.9,98.6 L109.4,100.6 L110.0,101.2 L110.6,100.5 L111.1,98.8 L111.7,96.3 L112.3,93.1 L112.8,89.5 L113.4,85.4 L114.0,81.0 L114.5,76.5 L115.1,72.1 L115.7,68.0 L116.2,64.2 L116.8,61.1 L117.4,58.8 L117.9,57.3 L118.5,56.8 L119.1,57.3 L119.6,58.8 L120.2,61.1 L120.8,64.2 L121.3,68.0 L121.9,72.1 L122.5,76.5 L123.0,81.0 L123.6,85.4 L124.2,89.5 L124.7,93.4 L125.3,96.8 L125.9,99.7 L126.4,102.1 L127.0,104.0 L127.6,105.5 L128.1,106.4 L128.7,106.8 L129.3,106.8 L129.8,106.2 L130.4,105.2 L131.0,103.7 L131.5,101.7 L132.1,99.4 L132.7,96.6 L133.2,93.7 L133.8,90.6 L134.4,87.5 L134.9,84.7 L135.5,82.3 L136.1,80.4 L136.6,79.2 L137.2,78.8 L137.8,79.2 L138.3,80.4 L138.9,82.3 L139.5,84.7 L140.0,87.6 L140.6,90.6 L141.2,93.8 L141.7,96.8 L142.3,99.7 L142.9,102.2 L143.4,104.4 L144.0,106.2 L144.6,107.7 L145.1,108.9 L145.7,109.7 L146.3,110.4 L146.8,110.9 L147.4,111.2 L148.0,111.4 L148.5,111.6 L149.1,111.6 L149.7,111.7 L150.2,111.7 L150.8,111.7 L151.4,111.7 L151.9,111.7 L152.5,111.7 L153.1,111.7 L153.6,111.7 L154.2,111.7 L154.8,111.6 L155.3,111.6 L155.9,111.5 L156.5,111.5 L157.0,111.4 L157.6,111.4 L158.2,111.3 L158.7,111.2 L159.3,111.1 L159.9,110.9 L160.4,110.8 L161.0,110.6 L161.6,110.5 L162.1,110.3 L162.7,110.1 L163.3,109.9 L163.8,109.7 L164.4,109.4 L165.0,109.2 L165.5,108.9 L166.1,108.7 L166.7,108.4 L167.2,108.1 L167.8,107.9 L168.4,107.6 L168.9,107.4 L169.5,107.2 L170.1,107.0 L170.6,106.8 L171.2,106.6 L171.8,106.5 L172.3,106.4 L172.9,106.3 L173.5,106.3 L174.0,106.3 L174.6,106.3 L175.2,106.4 L175.7,106.5 L176.3,106.6 L176.9,106.8 L177.4,107.0 L178.0,111.7" fill="none" style="stroke:var(--go-l)" stroke-width="2.4"/><g style="fill:currentColor" font-size="11" font-weight="700"><text x="10" y="23">P1</text><text x="26" y="51">P2</text><text x="44" y="73">P3</text></g></svg><b>Normal compliance</b>P1 &gt; P2 &gt; P3</div>
+<div><svg viewBox="0 0 186 135" width="100%"><path d="M8.0,111.8 L8.6,111.7 L9.1,111.6 L9.7,111.4 L10.3,111.1 L10.8,110.6 L11.4,109.7 L12.0,108.3 L12.5,106.3 L13.1,103.4 L13.7,99.6 L14.2,94.9 L14.8,89.3 L15.4,83.2 L15.9,76.9 L16.5,71.1 L17.1,66.4 L17.6,63.3 L18.2,62.2 L18.8,63.2 L19.3,66.2 L19.9,70.7 L20.5,76.2 L21.0,82.1 L21.6,87.7 L22.2,92.6 L22.7,96.3 L23.3,98.8 L23.9,99.9 L24.4,99.7 L25.0,98.3 L25.6,95.7 L26.1,92.1 L26.7,87.6 L27.3,82.3 L27.8,76.2 L28.4,69.6 L29.0,62.5 L29.5,55.4 L30.1,48.3 L30.7,41.7 L31.2,35.7 L31.8,30.7 L32.4,26.9 L32.9,24.6 L33.5,23.8 L34.1,24.6 L34.6,26.9 L35.2,30.7 L35.8,35.7 L36.3,41.7 L36.9,48.3 L37.5,55.4 L38.0,62.5 L38.6,69.6 L39.2,76.2 L39.7,82.3 L40.3,87.8 L40.9,92.5 L41.4,96.5 L42.0,99.7 L42.6,102.2 L43.1,103.9 L43.7,105.0 L44.3,105.3 L44.8,105.1 L45.4,104.2 L46.0,102.8 L46.5,100.8 L47.1,98.4 L47.7,95.5 L48.2,92.4 L48.8,89.1 L49.4,85.9 L49.9,82.9 L50.5,80.3 L51.1,78.3 L51.6,77.0 L52.2,76.6 L52.8,77.0 L53.3,78.3 L53.9,80.3 L54.5,82.9 L55.0,85.9 L55.6,89.2 L56.2,92.6 L56.7,95.8 L57.3,98.9 L57.9,101.6 L58.4,103.9 L59.0,105.8 L59.6,107.4 L60.1,108.7 L60.7,109.6 L61.3,110.3 L61.8,110.8 L62.4,111.1 L63.0,111.4 L63.5,111.5 L64.1,111.6 L64.7,111.7 L65.2,111.7 L65.8,111.7 L66.4,111.7 L66.9,111.7 L67.5,111.7 L68.1,111.7 L68.6,111.7 L69.2,111.7 L69.8,111.6 L70.3,111.6 L70.9,111.5 L71.5,111.5 L72.0,111.4 L72.6,111.4 L73.2,111.3 L73.7,111.2 L74.3,111.1 L74.9,110.9 L75.4,110.8 L76.0,110.6 L76.6,110.5 L77.1,110.3 L77.7,110.1 L78.3,109.9 L78.8,109.7 L79.4,109.4 L80.0,109.2 L80.5,108.9 L81.1,108.7 L81.7,108.4 L82.2,108.1 L82.8,107.9 L83.4,107.6 L83.9,107.4 L84.5,107.2 L85.1,107.0 L85.6,106.8 L86.2,106.6 L86.8,106.5 L87.3,106.4 L87.9,106.3 L88.5,106.3 L89.0,106.3 L89.6,106.3 L90.2,106.4 L90.7,106.5 L91.3,106.6 L91.9,106.8 L92.4,107.0 L93.0,111.8 L93.6,111.7 L94.1,111.6 L94.7,111.4 L95.3,111.1 L95.8,110.6 L96.4,109.7 L97.0,108.3 L97.5,106.3 L98.1,103.4 L98.7,99.6 L99.2,94.9 L99.8,89.3 L100.4,83.2 L100.9,76.9 L101.5,71.1 L102.1,66.4 L102.6,63.3 L103.2,62.2 L103.8,63.2 L104.3,66.2 L104.9,70.7 L105.5,76.2 L106.0,82.1 L106.6,87.7 L107.2,92.6 L107.7,96.3 L108.3,98.8 L108.9,99.9 L109.4,99.7 L110.0,98.3 L110.6,95.7 L111.1,92.1 L111.7,87.6 L112.3,82.3 L112.8,76.2 L113.4,69.6 L114.0,62.5 L114.5,55.4 L115.1,48.3 L115.7,41.7 L116.2,35.7 L116.8,30.7 L117.4,26.9 L117.9,24.6 L118.5,23.8 L119.1,24.6 L119.6,26.9 L120.2,30.7 L120.8,35.7 L121.3,41.7 L121.9,48.3 L122.5,55.4 L123.0,62.5 L123.6,69.6 L124.2,76.2 L124.7,82.3 L125.3,87.8 L125.9,92.5 L126.4,96.5 L127.0,99.7 L127.6,102.2 L128.1,103.9 L128.7,105.0 L129.3,105.3 L129.8,105.1 L130.4,104.2 L131.0,102.8 L131.5,100.8 L132.1,98.4 L132.7,95.5 L133.2,92.4 L133.8,89.1 L134.4,85.9 L134.9,82.9 L135.5,80.3 L136.1,78.3 L136.6,77.0 L137.2,76.6 L137.8,77.0 L138.3,78.3 L138.9,80.3 L139.5,82.9 L140.0,85.9 L140.6,89.2 L141.2,92.6 L141.7,95.8 L142.3,98.9 L142.9,101.6 L143.4,103.9 L144.0,105.8 L144.6,107.4 L145.1,108.7 L145.7,109.6 L146.3,110.3 L146.8,110.8 L147.4,111.1 L148.0,111.4 L148.5,111.5 L149.1,111.6 L149.7,111.7 L150.2,111.7 L150.8,111.7 L151.4,111.7 L151.9,111.7 L152.5,111.7 L153.1,111.7 L153.6,111.7 L154.2,111.7 L154.8,111.6 L155.3,111.6 L155.9,111.5 L156.5,111.5 L157.0,111.4 L157.6,111.4 L158.2,111.3 L158.7,111.2 L159.3,111.1 L159.9,110.9 L160.4,110.8 L161.0,110.6 L161.6,110.5 L162.1,110.3 L162.7,110.1 L163.3,109.9 L163.8,109.7 L164.4,109.4 L165.0,109.2 L165.5,108.9 L166.1,108.7 L166.7,108.4 L167.2,108.1 L167.8,107.9 L168.4,107.6 L168.9,107.4 L169.5,107.2 L170.1,107.0 L170.6,106.8 L171.2,106.6 L171.8,106.5 L172.3,106.4 L172.9,106.3 L173.5,106.3 L174.0,106.3 L174.6,106.3 L175.2,106.4 L175.7,106.5 L176.3,106.6 L176.9,106.8 L177.4,107.0 L178.0,111.8" fill="none" style="stroke:var(--trap-l)" stroke-width="2.4"/><g style="fill:currentColor" font-size="11" font-weight="700"><text x="10" y="56">P1</text><text x="26" y="18">P2</text><text x="44" y="71">P3</text></g></svg><b>Poor compliance</b>P2 &gt; P1 → about to decompensate</div>
+</div>
+<div class="tw"><table><tr><th>Lundberg wave</th><th>Description</th><th>Meaning</th></tr>
+<tr><td><b>A (plateau)</b></td><td>ICP 50–100 mmHg for 5–20 min</td><td>Exhausted compliance, vasodilatory cascade → always pathological, treat</td></tr>
+<tr><td>B</td><td>Oscillations 0.5–2/min, up to ~20–30 mmHg</td><td>Reduced compliance, often with periodic breathing</td></tr>
+<tr><td>C</td><td>4–8/min, low amplitude</td><td>Traube–Hering–Mayer waves; little clinical significance</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table>
+<tr><th>Feature</th><th>EVD (ventriculostomy)</th><th>Parenchymal (intraparenchymal)</th><th>Bolt system</th></tr>
+<tr><td>Parts</td><td>Silicone catheter (± antibiotic/silver impregnated), tunnelled; 3-way tap; transducer; graduated drip chamber; collection bag; pole-mounted laser level</td><td>Microsensor wire (strain gauge/fibreoptic), monitor box, connecting cable</td><td>Hollow threaded bolt, compression caps, 1–3 lumens for probes</td></tr>
+<tr><td>Accuracy</td><td><b>Gold standard</b>; can be re-zeroed</td><td>Good; zero drift (~1–3 mmHg over days)</td><td>As probes used</td></tr>
+<tr><td>Therapy</td><td><b>Drains CSF</b> (lowers ICP), sampling, intraventricular drugs</td><td>None</td><td>None</td></tr>
+<tr><td>Insertion</td><td>Harder in small/displaced ventricles</td><td>Easy, any ventricle size</td><td>Easy, bedside</td></tr>
+<tr><td>Infection</td><td>Highest (ventriculitis ~5–20%)</td><td>Low</td><td>Low</td></tr>
+<tr><td>Haemorrhage</td><td>~5–10% (mostly small tract)</td><td>~1–2%</td><td>Low</td></tr>
+<tr><td>Cost</td><td>Low</td><td>High</td><td>High</td></tr></table></div></div>
+
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Severe TBI</b> (BTF 4th ed.): GCS 3–8 with abnormal CT; or normal CT + ≥2 of age &gt;40, motor posturing, SBP &lt;90</li><li><b>EVD</b>: hydrocephalus (SAH, IVH, posterior fossa lesion), need for CSF drainage, intraventricular thrombolysis (CLEAR III protocol)</li><li>Poor-grade SAH, large ICH/stroke with mass effect (selected), fulminant liver failure (selected), CNS infection with raised ICP</li><li>When clinical exam is unavailable (sedated) and ICP likely raised</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Coagulopathy</b>: commonly INR &gt;1.4–1.5, platelets &lt;100 × 10⁹/L (correct first), antiplatelets (consider platelet/DDAVP per local protocol)</li><li>Scalp/cranial infection at site</li><li>Futility / no plan to treat</li><li>EVD in suspected <b>large aneurysm unsecured</b> — caution: over-drainage may cause rebleeding</li><li>Slit ventricles (EVD hard → parenchymal)</li></ul></div></div></div>
+
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>Normal ICP</td><td>Adult supine 5–15 mmHg (children 3–7, term infants 1.5–6)</td></tr>
+<tr><td>Treatment threshold</td><td><b>&gt;22 mmHg</b> (BTF 2016); SIBICC: individualise using CT, exam, PbtO₂</td></tr>
+<tr><td>CPP target</td><td><b>60–70 mmHg</b>; avoid &gt;70 with fluids/pressors (ARDS risk); &lt;50 → ischaemia</td></tr>
+<tr><td>EVD reference</td><td>Zero/level transducer and chamber at <b>tragus / external auditory meatus</b> (≈ foramen of Monro)</td></tr>
+<tr><td>EVD drain height</td><td>Usually <b>10–20 cmH₂O above tragus</b> (open to drain when ICP exceeds level); 1 mmHg = 1.36 cmH₂O</td></tr>
+<tr><td>CSF production</td><td>~20 mL/h (~0.35 mL/min, ~500 mL/day); typical drainage 5–15 mL/h</td></tr>
+<tr><td>Reading</td><td>Clamp EVD (closed to drain, open to transducer) for ≥1–5 min, read mean ICP at end-expiration</td></tr>
+<tr><td>MAP reference</td><td>For CPP: level arterial transducer at the <b>tragus</b> too (or note the offset)</td></tr></table></div>
+<div class="flowtitle">SIBICC-style tiered management of raised ICP (TBI)</div>
+<div class="flow">
+<div class="fs hd">Tier 0 — basics for all: head-up 30°, neck neutral, sedation/analgesia, normothermia, Na⁺ ≥135, Hb &gt;7, SpO₂ ≥94%, PaCO₂ 35–45, CPP ≥60, seizure control</div><div class="ar"></div>
+<div class="fs q">ICP &gt;22 mmHg sustained?</div><div class="ar"></div>
+<div class="fs"><b>Tier 1</b>: CPP 60–70 · deepen sedation · intermittent CSF drainage (EVD) · <b>osmotherapy</b> (mannitol 0.25–1 g/kg or hypertonic saline) · PaCO₂ 35–38 · consider EEG</div><div class="ar"></div>
+<div class="fs"><b>Tier 2</b>: mild hypocapnia 32–35 · neuromuscular blockade (test dose) · MAP challenge to assess autoregulation · raise CPP if PbtO₂ low</div><div class="ar"></div>
+<div class="fs st"><b>Tier 3</b>: <b>barbiturate/propofol coma</b> (titrate to burst suppression) · secondary <b>decompressive craniectomy</b> · mild hypothermia 35–36 °C</div>
+</div>
+<p class="small">At every tier: re-image if new deterioration (surgical lesion?). Avoid prophylactic hyperventilation &lt;25 mmHg (BTF). Steroids contraindicated in TBI (CRASH).</p></div>
+
+<div class="pt"><h3><span class="n">5</span>Troubleshooting &amp; alarms</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Cause</th><th>Action</th></tr>
+<tr><td><b>Dampened/flat EVD waveform</b>, no CSF</td><td>Clot/debris, catheter against wall, slit ventricles, closed stopcock, air</td><td>Check stopcock, lower chamber briefly to see drip; <b>neurosurgeon</b> only may flush (1–2 mL saline) per protocol; CT</td></tr>
+<tr><td>Sudden ↑ drainage</td><td>Chamber fell/levelled low, patient sat up</td><td>Clamp, re-level — over-drainage → subdural, upward herniation, aneurysm rebleed</td></tr>
+<tr><td>ICP reading high but patient fine</td><td>Transducer below tragus, not zeroed, drift (parenchymal)</td><td>Re-level, re-zero (EVD); compare with clinical picture/CT</td></tr>
+<tr><td>Persistent high ICP</td><td>Mass lesion, hydrocephalus, seizures, hypercapnia, fever, pain, venous obstruction (tight collar, neck rotation)</td><td>Tier approach; CT</td></tr>
+<tr><td>CSF cloudy/fever</td><td>Ventriculitis</td><td>CSF cell count, glucose, Gram stain, culture; cell index trend</td></tr>
+<tr><td>CSF leak at site</td><td>Loose suture, high pressure</td><td>Reinforce, check ICP</td></tr></table></div>
+<p class="small"><b>Transport/positioning</b>: clamp EVD before moving, re-level and reopen after.</p></div>
+
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Infection</b>: EVD ventriculitis/meningitis (risk ↑ with duration &gt;5–7 days, frequent sampling, leaks, IVH); parenchymal low.</li>
+<li><b>Haemorrhage</b> (tract, intraventricular, subdural) · malposition (non-ventricular placement) · obstruction · <b>over-drainage</b> (subdural haematoma, upward herniation in posterior fossa lesions, aneurysm rebleed) · under-drainage (hydrocephalus) · seizures · zero drift and inaccurate readings · CSF leak · pneumocephalus.</li></ul></div>
+
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>A single global number — compartmental gradients exist (e.g., temporal lesions herniate at "normal" ICP); thresholds are population-based.</li>
+<li><b>BEST-TRIP</b> (Chesnut, NEJM 2012; n=324, Bolivia/Ecuador): ICP-guided management vs imaging + clinical exam — no difference in 6-month outcome (tested a <i>protocol</i>, not the value of information).</li>
+<li><b>SYNAPSE-ICU</b> (Robba, Lancet Neurol 2021): ICP monitoring associated with lower 6-month mortality in patients with at least one unreactive pupil.</li>
+<li><b>BTF 4th ed. (2016)</b>: ICP monitoring recommended to reduce in-hospital and 2-week mortality (Level IIB); treat ICP &gt;22.</li>
+<li><b>RESCUEicp</b> (Hutchinson, NEJM 2016): secondary DC ↓ mortality but more vegetative/severe disability; <b>DECRA</b> (NEJM 2011): early bifrontal DC worse outcome.</li>
+<li><b>NCS 2016 EVD guideline</b> (Fried): bundle (sterile insertion, minimal sampling, no routine exchange), antibiotic-impregnated catheters; periprocedural antibiotics only. <b>CLEAR III</b> (Lancet 2017): intraventricular alteplase for IVH — no overall functional benefit, lower mortality.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== PbtO2 ===================== -->
+<section class="inst ca" id="pbto2">
+<div class="ih"><span class="tag">A2</span><div><h2>Brain tissue oxygen — Licox (PbtO₂)</h2><p class="one">Clark-type polarographic micro-electrode in white matter measures the partial pressure of O₂ in brain interstitial fluid — a balance of O₂ delivery, diffusion and consumption around ~15 mm² of tissue.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Normal 25–35 mmHg · treat &lt;20 · &lt;15 ischaemia · &lt;10 severe · run-in 1–2 h</div>
+<div class="gl2"><span class="k">Must-quote</span>OXY-TC 2023 (no benefit) · BOOST-II (↓ hypoxia burden) · BOOST-3 awaited · SIBICC 2020</div>
+<div class="gl3"><span class="k">Classic trap</span>A low value in the first hour may be insertion artefact — do an <b>O₂ challenge</b> before acting</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Clark electrode</b>: O₂ diffuses through a membrane and is reduced at a polarised gold/platinum <b>cathode</b> (−0.7 V) against a silver <b>anode</b> → current ∝ PO₂; needs <b>temperature correction</b> (paired temperature probe).</li>
+<li><b>Neurovent-PTO</b> (Raumedic) uses <b>luminescence quenching</b> optical sensing — no consumption of O₂, less drift.</li>
+<li>PbtO₂ ≈ CBF × (arterial − venous O₂ tension) — reflects O₂ <b>diffusion</b> and delivery, not purely ischaemia; strongly influenced by PaO₂, CPP, Hb.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Probe (~0.5 mm diameter, sensing area ~13–15 mm²) · temperature probe · <b>triple-lumen bolt</b> (ICP + PbtO₂ + temperature) or tunnelled · Licox monitor / integrated multimodal monitor (e.g., Integra CereLink, Moberg CNS).</li>
+<li>Placement: <b>diffuse injury</b> → non-dominant frontal white matter; <b>focal lesion / SAH</b> → penumbra or territory at risk of vasospasm (not into contusion or infarct). Confirm position on <b>CT</b> after insertion.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Severe TBI requiring ICP monitoring (adjunct; SIBICC 2020 algorithm)</li><li>Poor-grade SAH (detect delayed cerebral ischaemia)</li><li>Guide CPP, PaO₂, Hb, ventilation (hyperventilation safety), sedation</li><li>Individualised CPP/autoregulation assessment</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Coagulopathy (as ICP probes)</li><li>Local infection</li><li>Lack of expertise/protocol to act on values</li><li>Probe position in infarcted/contused tissue gives misleading values</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>PbtO₂ (mmHg)</th><th>Meaning</th></tr>
+<tr><td>25–35</td><td>Normal</td></tr>
+<tr><td><b>&lt;20</b></td><td>Brain hypoxia — treatment threshold (BTF/SIBICC)</td></tr>
+<tr><td>&lt;15</td><td>Ischaemic risk; associated with poor outcome</td></tr>
+<tr><td>&lt;10 (esp. &gt;15–30 min)</td><td>Severe hypoxia, high mortality</td></tr></table></div>
+<p class="small"><b>O₂ challenge test</b> (validation): FiO₂ 1.0 for 2–5 min → PbtO₂ should rise (often ×2–3). No rise = probe in non-viable tissue/fault.</p>
+<div class="tw"><table><tr><th>SIBICC 2020 type</th><th>ICP</th><th>PbtO₂</th><th>Approach</th></tr>
+<tr><td><b>A</b></td><td>Normal</td><td>Low</td><td>Raise CPP, PaO₂ (FiO₂/PEEP), Hb (consider), PaCO₂ to upper normal, reduce O₂ demand (sedation, fever, seizures)</td></tr>
+<tr><td><b>B</b></td><td>High</td><td>Normal</td><td>ICP tiers; mild hyperventilation tolerated if PbtO₂ remains ≥20</td></tr>
+<tr><td><b>C</b></td><td>High</td><td>Low</td><td>Treat both; ICP first, avoid hyperventilation; escalate early</td></tr>
+<tr><td><b>D</b></td><td>Normal</td><td>Normal</td><td>Continue tier 0; consider weaning</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="flow">
+<div class="fs q">PbtO₂ &lt;20 mmHg</div><div class="ar"></div>
+<div class="fs">1. Is it real? <b>Run-in &gt;1 h</b>, CT position, O₂ challenge response, temperature probe connected</div><div class="ar"></div>
+<div class="fs">2. Systemic: SpO₂/PaO₂, Hb, MAP/CPP, PaCO₂ (hypocapnia → vasoconstriction)</div><div class="ar"></div>
+<div class="fs">3. Brain: ICP high? seizures (EEG)? fever? shivering? vasospasm (TCD)?</div><div class="ar"></div>
+<div class="fs go">Act: ↑ CPP (fluid/vasopressor, check autoregulation) → ↑ FiO₂/PEEP → normalise PaCO₂ → sedation/temperature → consider transfusion (TRAIN)</div>
+</div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Haemorrhage (probe-related haematoma; more with dual monitoring in OXY-TC) · infection · <b>probe dislodgement/fracture</b> · drift · misplacement into lesion → falsely low values · therapeutic harm from over-treatment (fluids, vasopressors → ARDS).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li><b>Focal</b> measurement (~15 mm²) — may miss ischaemia elsewhere; needs a run-in; invasive; cost.</li>
+<li><b>BOOST-II</b> (Okonkwo, CCM 2017; phase 2, n=119): PbtO₂ + ICP protocol ↓ brain hypoxia burden, trend to better outcome.</li>
+<li><b>OXY-TC</b> (Payen, Lancet Neurol 2023; n=318): no difference in poor 6-month GOSE (52% vs 51%).</li>
+<li><b>BOOST-3</b>: phase 3 US trial — enrolment closed; results pending.</li>
+<li><b>SIBICC 2020</b> (Chesnut, ICM 2020): consensus algorithm integrating ICP and PbtO₂ (types A–D).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== SjvO2 ===================== -->
+<section class="inst ca" id="sjvo2">
+<div class="ih"><span class="tag">A3</span><div><h2>Jugular bulb oximetry (SjvO₂)</h2><p class="one">Retrograde catheter in the internal jugular vein with tip in the jugular bulb samples venous blood draining the brain → global balance of cerebral O₂ supply and demand.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>SjvO₂ 55–75% · &lt;50% = ischaemia · &gt;75% hyperaemia/infarct · AVDO₂ 4–8 mL/dL</div>
+<div class="gl2"><span class="k">Must-quote</span>Robertson 1995: desaturations &lt;50% linked to poor outcome · Fick principle</div>
+<div class="gl3"><span class="k">Classic trap</span>Tip too low → extracerebral (facial vein) contamination → falsely <b>high</b> SjvO₂</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Fick principle</b>: CMRO₂ = CBF × AVDO₂ → if CMRO₂ constant, falling CBF increases extraction → SjvO₂ falls.</li>
+<li>SjvO₂ reflects <b>global</b> (hemispheric) supply–demand; ~97% of jugular bulb blood is cerebral (when tip correctly placed).</li>
+<li>Continuous fibreoptic oximetry (reflectance spectrophotometry) or intermittent co-oximetry samples.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Retrograde catheter (4–5.5 Fr; fibreoptic or simple single lumen) via IJ puncture directed <b>cephalad</b>, Seldinger, USG.</li>
+<li>Side: <b>dominant jugular</b> (usually right) — larger jugular foramen on CT, or the side whose compression raises ICP more; ipsilateral to lesion in focal injury (debated).</li>
+<li>Tip: jugular bulb — on lateral neck X-ray <b>at or above the lower border of C1</b> (cranial to C2), close to mastoid.</li>
+<li>Pressurised flush (saline), oximetry monitor (calibrate in vivo with co-oximetry).</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Severe TBI to detect global ischaemia/hyperaemia; guide hyperventilation (safety), CPP, transfusion</li><li>Cardiac surgery/neurosurgery (research, selected)</li><li>Assessing autoregulation, CO₂ reactivity</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Cervical spine injury preventing positioning (relative)</li><li>Coagulopathy, local infection/trauma</li><li>Impaired venous drainage / IJ thrombosis, tracheostomy site proximity</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Value</th><th>Normal</th><th>Interpretation</th></tr>
+<tr><td>SjvO₂</td><td><b>55–75%</b></td><td>&lt;50% for &gt;10 min = desaturation (ischaemia: low CPP, hypocapnia, anaemia, hypoxaemia, high ICP, seizures/fever) · &gt;75% = hyperaemia, or reduced extraction (infarction, brain death, deep sedation, hypothermia), or contamination</td></tr>
+<tr><td>AVDO₂</td><td>4–8 mL O₂/dL</td><td>&gt;8 ischaemia · &lt;4 hyperaemia</td></tr>
+<tr><td>Lactate–oxygen index</td><td>&lt;0.08</td><td>&gt;0.08 anaerobic metabolism</td></tr></table></div>
+<p class="small">Sampling: withdraw slowly (<b>&lt;2 mL/min</b>) to avoid drawing extracerebral blood. Calibrate fibreoptic catheters at least 12–24-hourly.</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="flow">
+<div class="fs q">SjvO₂ low (&lt;50%)</div><div class="ar"></div>
+<div class="fs">Check: signal quality/light intensity, wall artefact, recalibrate with blood sample</div>
+<div class="fork">
+<div><div class="lab">REAL</div><div class="fs">↑ CPP · ↑ PaCO₂ to normal · ↑ PaO₂ · treat ICP, seizures, fever · Hb</div></div>
+<div><div class="lab">ARTEFACT</div><div class="fs">Reposition/flush catheter, recalibrate</div></div>
+</div></div>
+<ul><li>High value with good clinical picture → check tip position (X-ray), sampling speed.</li>
+<li>Head turning or catheter against wall → spuriously low.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Carotid puncture, haematoma · <b>IJ thrombosis</b>, impaired cerebral venous drainage (↑ ICP) · infection · pneumothorax (rare) · thoracic duct injury (left).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li><b>Global</b> measure — insensitive to focal ischaemia (needs ≥13% of brain ischaemic to fall); frequent artefacts; time-consuming calibration; largely replaced by PbtO₂ in many centres.</li>
+<li><b>Robertson</b> (1995) &amp; Gopinath (JNNP 1994): multiple desaturations associated with poor outcome. Cruz (CCM 1998): CEO₂-guided management.</li>
+<li>BTF 4th ed.: SjvO₂ &lt;50% may be a threshold to avoid (Level III).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== TCD ===================== -->
+<section class="inst ca" id="tcd">
+<div class="ih"><span class="tag">A4</span><div><h2>Transcranial Doppler (TCD)</h2><p class="one">2 MHz pulsed-wave Doppler through thin skull "windows" measures blood flow <i>velocity</i> in the basal cerebral arteries — non-invasive, bedside, repeatable.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>MCA MFV 35–90 · vasospasm &gt;120 (mild), &gt;200 (severe) · Lindegaard &gt;3 / &gt;6 · PI 0.6–1.1</div>
+<div class="gl2"><span class="k">Must-quote</span>STOP (sickle cell, 1998) · Lindegaard 1989 · TCD ancillary for brain death</div>
+<div class="gl3"><span class="k">Classic trap</span>High velocity ≠ always spasm: hyperaemia has Lindegaard &lt;3</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Doppler shift</b> Δf = 2f₀v cosθ / c → velocity (assumes θ ≈ 0°). Low frequency (2 MHz) penetrates bone.</li>
+<li>Velocity ∝ flow / vessel cross-section → velocity rises with <b>narrowing</b> (vasospasm) or <b>increased flow</b> (hyperaemia, anaemia, fever).</li>
+<li><b>Pulsatility index</b> (Gosling) PI = (PSV − EDV)/MFV — reflects downstream resistance (raised ICP, hypocapnia).</li>
+<li>Waveform changes with rising ICP: ↑ PI → diastolic flow falls → <b>oscillating (to-and-fro) flow</b> → <b>systolic spikes</b> → no flow = cerebral circulatory arrest.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>2 MHz pulsed-wave probe (dedicated TCD or phased-array on POCUS machine as TCCS — colour-coded duplex) · head frame for continuous monitoring/emboli detection · spectral display (PSV, EDV, MFV, PI) · gel.</li></ul>
+<div class="tw"><table><tr><th>Window</th><th>Vessels</th><th>Depth</th></tr>
+<tr><td><b>Transtemporal</b> (above zygoma)</td><td>MCA (towards probe), ACA (away), PCA, ICA terminus</td><td>MCA 45–65 mm</td></tr>
+<tr><td>Transorbital (low power)</td><td>Ophthalmic, carotid siphon</td><td>40–65 mm</td></tr>
+<tr><td>Suboccipital/transforaminal</td><td>Vertebral, basilar</td><td>60–120 mm</td></tr>
+<tr><td>Submandibular</td><td>Extracranial ICA (for Lindegaard ratio)</td><td>40–60 mm</td></tr></table></div>
+<p class="small">~10–20% of patients (older women, Asian ethnicity) lack an adequate temporal window.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Vasospasm after aSAH</b> (daily screening days 3–14)</li><li>Raised ICP/CPP trend estimation; autoregulation testing</li><li><b>Brain-death ancillary test</b> (circulatory arrest)</li><li>Sickle cell disease stroke-risk screening (children)</li><li>Microemboli detection (carotid surgery, PFO bubble study), stroke recanalisation monitoring</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>No absolute; avoid transorbital high power (lens)</li><li>Open skull wounds at window (sterile cover)</li><li>Absent window → TCCS/CT angiography</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Measure</th><th>Normal</th><th>Abnormal</th></tr>
+<tr><td>MCA MFV</td><td>35–90 cm/s (≈55–60)</td><td>Vasospasm: <b>120–200 mild–moderate</b>, <b>&gt;200 severe</b>; rise &gt;50 cm/s/day = concern</td></tr>
+<tr><td><b>Lindegaard ratio</b> (MCA MFV / extracranial ICA MFV)</td><td>&lt;3</td><td><b>3–6 vasospasm</b>, <b>&gt;6 severe</b>; &lt;3 with high MFV = hyperaemia</td></tr>
+<tr><td>Basilar MFV / Soustiel ratio (BA/VA)</td><td>BA ~40</td><td>BA &gt;85 or ratio &gt;2–3 = basilar spasm</td></tr>
+<tr><td>PI</td><td>0.6–1.1</td><td>&gt;1.2–1.4 suggests ↑ ICP / ↓ CPP (poor absolute ICP estimate)</td></tr>
+<tr><td>Sickle cell (STOP)</td><td>TAMMV &lt;170</td><td>≥200 cm/s → chronic transfusion</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>No signal → adjust window position/angle, ↑ power/gain, try contralateral or TCCS; consider absent window.</li>
+<li>Variability → standardise: same operator, same depth, note PaCO₂, Hb, temperature, MAP (all change velocity).</li>
+<li>Rising MFV → calculate Lindegaard; correlate with exam, CT perfusion/angiography.</li>
+<li>Brain-death pattern → confirm in both MCAs and basilar, twice ≥30 min apart.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Essentially none; ocular exposure risk (transorbital — reduce power to ~10%); misinterpretation.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Measures velocity, not flow; operator-dependent; angle error; poor windows; distal vasospasm missed; poor at absolute ICP.</li>
+<li><b>Lindegaard</b> (Acta Neurochir 1989): ratio corrects for hyperaemia. Meta-analyses: high specificity (~0.99) for MCA spasm, moderate sensitivity.</li>
+<li><b>STOP</b> (Adams, NEJM 1998): TCD-guided transfusion ↓ stroke 92% in sickle cell children.</li>
+<li>Brain death: TCD accepted as ancillary test in many protocols (sensitivity ~90%, specificity ~99%).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== BIS / cEEG ===================== -->
+<section class="inst ca" id="eeg">
+<div class="ih"><span class="tag">A5</span><div><h2>BIS and continuous EEG (cEEG)</h2><p class="one">BIS = processed frontal EEG number (0–100) for hypnotic depth. cEEG = full 10–20 montage with video, read by a neurophysiologist — the only way to detect non-convulsive seizures.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>BIS 40–60 GA · &lt;40 deep · burst suppression ~10–20 · cEEG ≥24 h (≥48 h comatose)</div>
+<div class="gl2"><span class="k">Must-quote</span>B-Aware 2004 · BAG-RECALL 2011 · CERTA 2020 · ACNS 2021 terminology</div>
+<div class="gl3"><span class="k">Classic trap</span>BIS cannot detect seizures; EMG and NMB change BIS falsely</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<div class="g2"><div><h4>BIS</h4><ul><li>Frontal EEG processed by a proprietary algorithm combining <b>bispectral analysis</b> (phase coupling), <b>beta ratio</b>, <b>SynchFastSlow</b> and <b>burst suppression ratio</b> → dimensionless 0–100.</li><li>Also displays <b>SQI</b>, <b>EMG</b>, <b>SR</b> (suppression ratio), raw EEG, density spectral array.</li><li>Similar: SedLine (PSI 25–50), Entropy (state/response entropy).</li></ul></div>
+<div><h4>cEEG</h4><ul><li>Scalp electrodes (10–20 system, 19–21 electrodes) record cortical post-synaptic potentials; time-locked video.</li><li><b>Quantitative EEG</b> trends (compressed spectral array, amplitude-integrated EEG, rhythmicity, asymmetry, alpha/delta ratio) speed review of 24-h recordings.</li><li>Rapid reduced-montage headsets (e.g., Ceribell) allow EEG within minutes.</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li><b>BIS</b>: single-use 4-electrode forehead sensor, digital signal converter, monitor.</li>
+<li><b>cEEG</b>: electrodes (cup/collodion, subdermal needle, CT/MRI-compatible), headbox/amplifier, video camera, acquisition computer, networked review, qEEG software, trained technologist and reader.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>BIS — uses</h4><ul><li>Avoid awareness under GA/TIVA with NMB</li><li>ICU: sedation depth when paralysed (ARDS, ECMO, TTM)</li><li>Titrate barbiturate/propofol coma to burst suppression (SR)</li></ul>
+<h4>cEEG — indications (ACNS 2015 consensus)</h4><ul><li>Persistent altered consciousness after convulsive SE or clinical seizures</li><li>Acute supratentorial injury with altered mental status (TBI, SAH, ICH)</li><li>Unexplained/fluctuating encephalopathy</li><li>Periodic discharges on routine EEG</li><li>Paralysed patients at seizure risk (ECMO, TTM)</li><li>Paroxysmal events; titrating therapy in refractory SE; ischaemia detection in SAH; post-arrest prognostication</li></ul></div>
+<div><h4>Limitations / cautions</h4><ul><li>BIS not validated for seizure detection or in brain-injured/children; ketamine, N₂O, dexmedetomidine, hypothermia, EMG, pacemakers, electrocautery distort values</li><li>cEEG: scalp wounds/craniectomy, availability, cost, need for expert reading</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>BIS</th><th>State</th></tr>
+<tr><td>90–100</td><td>Awake</td></tr><tr><td>60–80</td><td>Light/moderate sedation</td></tr><tr><td><b>40–60</b></td><td>General anaesthesia</td></tr><tr><td>&lt;40</td><td>Deep hypnosis (burst suppression appears)</td></tr><tr><td>0</td><td>Isoelectric EEG</td></tr></table></div>
+<div class="tw"><table><tr><th>ACNS 2021 term</th><th>Meaning / significance</th></tr>
+<tr><td>Main term 1 (where)</td><td><b>G</b>eneralised · <b>L</b>ateralised · <b>BI</b>lateral independent · <b>Mf</b> multifocal</td></tr>
+<tr><td>Main term 2 (what)</td><td><b>PD</b> periodic discharges · <b>RDA</b> rhythmic delta · <b>SW</b> spike-wave</td></tr>
+<tr><td>Modifiers</td><td>+F fast, +R rhythmic, +S sharp — "plus" features raise seizure risk</td></tr>
+<tr><td>Electrographic seizure</td><td>Epileptiform discharges &gt;2.5 Hz for ≥10 s, or evolving pattern ≥10 s</td></tr>
+<tr><td>Electrographic SE</td><td>Seizure ≥10 continuous min or ≥20% of any 60-min period</td></tr>
+<tr><td><b>Ictal–interictal continuum (IIC)</b></td><td>Patterns not meeting seizure criteria but potentially harmful (e.g., LPDs 1–2.5 Hz) → consider treatment trial</td></tr></table></div>
+<p class="small">Duration: ≥24 h if not comatose; <b>≥48 h if comatose</b> or periodic patterns present (~90% of seizures detected by 24–48 h). Post-arrest: <b>highly malignant</b> patterns (suppressed background ± continuous periodic discharges, burst suppression) after 24 h support poor prognosis (ERC–ESICM).</p></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>BIS high despite deep sedation</td><td><b>EMG</b> (shivering, frowning) — check EMG bar; NMB lowers BIS; check SQI</td></tr>
+<tr><td>BIS low with patient awake-looking</td><td>Hypothermia, hypoglycaemia, brain injury, very high-dose opioid; check raw EEG</td></tr>
+<tr><td>Poor SQI / impedance</td><td>Skin prep, re-apply sensor, check electrode contact</td></tr>
+<tr><td>cEEG artefacts</td><td>Electrical (60/50 Hz from pumps, beds, CRRT), muscle, sweat, chewing/ventilator — review video, technologist re-gel electrodes</td></tr>
+<tr><td>Uncertain pattern (IIC)</td><td>Benzodiazepine trial: clinical + EEG improvement supports NCSE (Salzburg criteria)</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>Skin breakdown/pressure ulcers under electrodes (long recordings), infection near wounds · false reassurance or over-treatment (sedative escalation from misread IIC patterns) · BIS-driven over-/under-sedation.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li><b>B-Aware</b> (Myles, Lancet 2004): BIS ↓ awareness in high-risk patients. <b>BAG-RECALL</b> (Avidan, NEJM 2011): BIS not superior to end-tidal anaesthetic gas protocol.</li>
+<li><b>ENGAGES</b> (Wildes, JAMA 2019): EEG-guided anaesthesia did not reduce delirium. <b>Balanced</b> (Short, Lancet 2019): BIS 35 vs 50 — no mortality difference.</li>
+<li><b>CERTA</b> (Rossetti, JAMA Neurol 2020; n=364): cEEG vs repeated routine EEG — more seizures detected and treatment changes, <b>no difference in 6-month mortality</b>.</li>
+<li><b>TELSTAR</b> (Ruijter, NEJM 2022): treating rhythmic/periodic EEG patterns after cardiac arrest did not improve outcome.</li>
+<li>Claassen (Neurology 2004): non-convulsive seizures in ~19% of ICU patients monitored, mostly within 24 h; comatose patients need longer recordings.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== PUPILLOMETER ===================== -->
+<section class="inst ca" id="pupil">
+<div class="ih"><span class="tag">A6</span><div><h2>Automated pupillometer (e.g., NeurOptics NPi-200/300)</h2><p class="one">Handheld infrared camera delivers a calibrated light stimulus and measures pupil size and constriction dynamics → objective, reproducible Neurological Pupil index (NPi).</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>NPi 0–5 · ≥3 normal · &lt;3 abnormal · L–R difference ≥0.7 abnormal · CV &lt;0.8 mm/s abnormal</div>
+<div class="gl2"><span class="k">Must-quote</span>ORANGE 2023 · Oddo 2018 (post-arrest NPi ≤2) · ERC–ESICM prognostication</div>
+<div class="gl3"><span class="k">Classic trap</span>Opioids shrink pupil size but barely change NPi; NPi is not one sign alone for prognosis</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Infrared video (≈30 frames/s) records the pupil before and after a standard flash (fixed intensity and duration) → measures size, latency, constriction and dilation velocities.</li>
+<li>Algorithm compares values to a normative model → <b>NPi 0–5</b> (0 = non-reactive).</li>
+<li>Pupillary light reflex pathway: retina → optic nerve → pretectal nucleus → <b>Edinger–Westphal</b> (midbrain) → CN III parasympathetic → sphincter pupillae. NPi tracks midbrain/CN III compression (uncal herniation) early.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Handheld pupillometer (infrared camera, calibrated white LED, processor, screen), single-patient <b>SmartGuard</b> eye cup (stores trend data), charging base, data download.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Serial neuro checks: TBI, SAH, ICH, stroke, liver failure (cerebral oedema)</li><li>Early herniation detection (NPi falls before visible change)</li><li><b>Post-cardiac arrest prognostication</b> (≥72 h)</li><li>Sedated/paralysed patients; ECMO; brain-death work-up support</li><li>Pain/nociception (pupillary dilation reflex — research)</li></ul></div>
+<div><h4>Contraindications / unreliable</h4><ul><li>Eye trauma, periorbital oedema preventing opening</li><li>Prior eye surgery (cataract, iris), prosthetic eye</li><li>Mydriatics (atropine eye drops, nebulised ipratropium leakage), high-dose systemic atropine</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Parameter</th><th>Normal</th><th>Abnormal</th></tr>
+<tr><td><b>NPi</b></td><td>3.0–4.9</td><td><b>&lt;3</b> sluggish · 0 non-reactive</td></tr>
+<tr><td>NPi difference L vs R</td><td>&lt;0.7</td><td>≥0.7</td></tr>
+<tr><td>Size</td><td>2–5 mm (light-dependent)</td><td>Anisocoria &gt;1 mm</td></tr>
+<tr><td>% constriction</td><td>&gt;10–15%</td><td>&lt;10%</td></tr>
+<tr><td>Constriction velocity (CV)</td><td>&gt;0.8 mm/s</td><td>&lt;0.8</td></tr>
+<tr><td>Latency</td><td>~0.2–0.3 s</td><td>Prolonged</td></tr></table></div>
+<p class="small">Technique: dim, consistent ambient light; eye cup flush with orbit; measure each eye, record NPi with size; same device/time interval (e.g., hourly–4-hourly).</p>
+<div class="flowtitle">Post-cardiac arrest prognostication (ERC–ESICM 2021 approach)</div>
+<div class="flow">
+<div class="fs">Comatose (M ≤3) at ≥72 h after ROSC, confounders excluded (sedation, NMB, hypothermia, metabolic)</div><div class="ar"></div>
+<div class="fs q">≥2 of: absent pupillary + corneal reflexes · <b>NPi ≤2</b> · bilateral absent N20 SSEP · highly malignant EEG &gt;24 h · NSE &gt;60 µg/L at 48/72 h · status myoclonus ≤72 h · diffuse anoxic injury on CT/MRI</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs st">Poor outcome likely — discuss with family, multidisciplinary</div></div>
+<div><div class="lab">NO</div><div class="fs go">Indeterminate — continue observation and re-evaluate</div></div>
+</div></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<ul><li>"Unable to measure" → open eyelid fully, remove eye debris/oedema, position eye cup correctly, keep patient's gaze steady.</li>
+<li>Inconsistent readings → ambient light, different device, eyelid blinking; repeat.</li>
+<li>Sudden fall in NPi or new asymmetry → <b>urgent clinical review and CT</b>, check ICP.</li></ul></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li>None significant; corneal abrasion (rare, careless eye cup use); over-reliance on a single number.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Cost; drugs/eye disease confound; NPi is proprietary; thresholds for prognosis not perfectly specific.</li>
+<li><b>ORANGE</b> (Oddo, Lancet Neurol 2023; n=514): abnormal NPi (&lt;3) linked to poor 6-month outcome and mortality across TBI, SAH, ICH.</li>
+<li><b>Oddo</b> (ICM 2018; n=456 post-arrest): NPi ≤2 at 24–72 h — 100% specificity for unfavourable outcome.</li>
+<li>Olson (Neurocrit Care 2016): inter-rater agreement for manual pupil exam is poor; automated pupillometry improves reliability.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<section class="inst ca" id="mmm">
+<div class="ih"><span class="tag">★</span><div><h2>Multimodal neuromonitoring — one table</h2><p class="one">"What does each monitor tell me, and what does it miss?"</p></div></div>
+<div class="body">
+<div class="tw"><table>
+<tr><th>Monitor</th><th>Measures</th><th>Global / focal</th><th>Invasive</th><th>Normal</th><th>Biggest weakness</th></tr>
+<tr><td>EVD / parenchymal ICP</td><td>Pressure</td><td>Global (with gradients)</td><td>Yes</td><td>5–15 mmHg</td><td>Pressure ≠ perfusion</td></tr>
+<tr><td>PbtO₂</td><td>Tissue O₂ tension</td><td>Focal</td><td>Yes</td><td>25–35 mmHg</td><td>Small sample area, probe position</td></tr>
+<tr><td>SjvO₂</td><td>Venous O₂ saturation</td><td>Global</td><td>Yes (IJ)</td><td>55–75%</td><td>Misses focal ischaemia, artefact</td></tr>
+<tr><td>TCD</td><td>Flow velocity</td><td>Large vessels</td><td>No</td><td>MCA 35–90 cm/s</td><td>Velocity ≠ flow, windows</td></tr>
+<tr><td>cEEG</td><td>Cortical function</td><td>Cortex</td><td>No</td><td>—</td><td>Expert reading, artefact</td></tr>
+<tr><td>Pupillometer (NPi)</td><td>Brainstem reflex</td><td>Midbrain</td><td>No</td><td>≥3</td><td>Drugs, eye disease</td></tr>
+<tr><td>NIRS (rSO₂)</td><td>Regional cortical saturation</td><td>Frontal cortex</td><td>No</td><td>60–75%</td><td>Extracranial contamination</td></tr>
+<tr><td>Microdialysis</td><td>Lactate/pyruvate, glucose</td><td>Focal</td><td>Yes</td><td>LPR &lt;25</td><td>Hourly, research mostly</td></tr></table></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cs">B · PLEURAL, AIRWAY &amp; GI BLEEDING PROCEDURES</div>
+
+<!-- ===================== CHEST DRAIN ===================== -->
+<section class="inst cs" id="drain">
+<div class="ih"><span class="tag">B1</span><div><h2>Chest drain — Seldinger / pigtail (small-bore) and large-bore</h2><p class="one">Tube in the pleural space restores negative intrapleural pressure by draining air or fluid through a one-way system, allowing the lung to re-expand.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Small-bore 8–14 Fr · safe triangle 4th–5th ICS mid-axillary · drain fluid ≤1–1.5 L then pause · suction −10 to −20 cmH₂O</div>
+<div class="gl2"><span class="k">Must-quote</span>BTS 2023 · MIST-2 (tPA + DNase) · Brown 2020 conservative PSP · RAMPP 2020</div>
+<div class="gl3"><span class="k">Classic trap</span>Never clamp a <b>bubbling</b> drain; never use a trocar; drain must stay below chest level</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Normal intrapleural pressure −3 to −8 cmH₂O. Air/fluid abolishes it → lung collapse. The drain + <b>one-way valve</b> (underwater seal, flutter valve or digital system) lets air/fluid out but not back in.</li>
+<li><b>Seldinger</b> (small-bore, 8–14 Fr): needle → guidewire → dilator → drain over wire; <b>pigtail</b> = curled tip that locks in the pleural space and resists dislodgement.</li>
+<li><b>Blunt dissection</b> (large-bore, 24–32 Fr): incision, blunt spread with forceps and finger sweep, drain guided in (no trocar).</li>
+<li>Flow follows Poiseuille (r⁴) — but for most indications small-bore drains are adequate and better tolerated.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="g2"><div><h4>Seldinger kit</h4>Local anaesthetic, introducer needle on syringe, <b>J-guidewire</b>, <b>dilators</b> (sequential), drain (8–14 Fr, radio-opaque, side holes, ± pigtail), 3-way tap, connector, suture/fixation device, dressing, ultrasound with sterile cover.</div>
+<div><h4>Large-bore (blunt dissection)</h4>Scalpel, curved artery forceps (Spencer Wells/Kelly), large drain (20–32 Fr), heavy sutures (holding ± purse-string not routinely needed), connecting tubing, underwater seal bottle.</div></div>
+<div class="tw"><table><tr><th>Indication</th><th>Suggested drain</th></tr>
+<tr><td>Pneumothorax (incl. ventilated)</td><td>Small-bore 8–14 Fr Seldinger</td></tr>
+<tr><td>Simple effusion / empyema</td><td>Small-bore 10–14 Fr (+ flushes, IETT)</td></tr>
+<tr><td>Haemothorax / trauma</td><td>Traditionally 28–32 Fr; 14 Fr pigtail increasingly used in stable patients (similar efficacy in recent trials)</td></tr>
+<tr><td>Large air leak / bronchopleural fistula on ventilator</td><td>Larger bore (≥20–24 Fr) if small drain inadequate</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Tension pneumothorax</b> after decompression · pneumothorax in ventilated patient · secondary pneumothorax (most) · primary pneumothorax failing conservative/aspiration/ambulatory management</li><li>Haemothorax · <b>empyema/complicated parapneumonic effusion</b> (pH &lt;7.2, pus, positive Gram stain/culture)</li><li>Large symptomatic effusion (or malignant before pleurodesis; IPC alternative)</li><li>Post-thoracic surgery · chylothorax · bronchopleural fistula</li></ul></div>
+<div><h4>Contraindications (mostly relative)</h4><ul><li>Coagulopathy: BTS — correct if INR &gt;1.5, platelets &lt;50 (non-urgent)</li><li><b>Lung adherent to chest wall</b> (adhesions, previous pleurodesis) — USG first</li><li>Distinguish bulla from pneumothorax (CT) — "bulla is not a pneumothorax"</li><li>Post-pneumonectomy space (surgical decision)</li><li>Skin infection at site</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Safe triangle</b>: anterior border of latissimus dorsi, lateral border of pectoralis major, line at the level of the nipple (5th ICS), apex below the axilla. Insert <b>just above the rib</b> (neurovascular bundle runs below each rib).</li>
+<li><b>Ultrasound mandatory for fluid</b> (BTS 2023); mark site immediately before procedure; consider USG for pneumothorax site.</li>
+<li>Position: supine/semi-recumbent, arm behind head (or lateral decubitus).</li>
+<li>Large effusion: drain <b>≤1–1.5 L</b> then clamp ~1 h (re-expansion pulmonary oedema); stop if cough, chest tightness.</li>
+<li><b>Suction</b> not routine; if persistent air leak/incomplete re-expansion: <b>high-volume, low-pressure −10 to −20 cmH₂O</b>.</li>
+<li>Small-bore flushing: 20 mL saline 6–8-hourly (empyema).</li>
+<li><b>Intrapleural therapy (MIST-2)</b>: tPA 10 mg + DNase 5 mg twice daily for 3 days (clamp 1 h).</li>
+<li><b>Removal</b>: no bubbling ≥24 h (pneumothorax) and lung expanded; fluid typically &lt;200–300 mL/24 h; remove at end-expiration or during Valsalva; CXR afterwards.</li></ul>
+<div class="flowtitle">Pneumothorax pathway (BTS 2023, simplified)</div>
+<div class="flow">
+<div class="fs q">Haemodynamic compromise / tension?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs st">Needle/finger decompression (4th–5th ICS MAL or 2nd ICS MCL) → chest drain</div></div>
+<div><div class="lab">NO</div><div class="fs q">Primary or secondary? Symptomatic?</div></div>
+</div><div class="ar"></div>
+<div class="fork">
+<div><div class="lab">PRIMARY, minimal symptoms</div><div class="fs go">Conservative (observe, follow-up) · or ambulatory device · or needle aspiration</div></div>
+<div><div class="lab">SECONDARY / ventilated / failed</div><div class="fs">Small-bore Seldinger drain (admit) · thoracic surgery if persistent air leak &gt;3–5 days</div></div>
+</div></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Observation</th><th>Meaning</th><th>Action</th></tr>
+<tr><td><b>No swing</b></td><td>Blocked/kinked tube, drain out of pleural space, lung fully expanded</td><td>Check tubing, flush (small-bore), CXR/USG</td></tr>
+<tr><td>Persistent bubbling</td><td>Ongoing air leak (lung) or system leak (connection, drain side-hole outside chest)</td><td>Check connections and exit site; CXR; suction; surgery if prolonged</td></tr>
+<tr><td>Bubbling stops suddenly + breathless</td><td>Blocked drain, re-accumulation</td><td>Check patency, CXR</td></tr>
+<tr><td>Subcutaneous emphysema</td><td>Drain blocked/displaced, side hole in subcutaneous tissue, large leak</td><td>Check position, larger drain/suction</td></tr>
+<tr><td>Fresh blood &gt;200 mL/h (or &gt;1.5 L initially)</td><td>Massive haemothorax or vessel injury</td><td>Resuscitate, CT angiography, <b>thoracic surgery</b></td></tr>
+<tr><td>Pain</td><td>Drain against apex/mediastinum, inadequate analgesia</td><td>Analgesia, withdraw slightly (never re-advance non-sterile)</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Malposition</b> (fissure, subcutaneous, lung parenchyma, abdomen — liver/spleen if too low) · <b>organ injury</b> (lung, heart, great vessels with trocar) · bleeding (intercostal artery) · infection/empyema · <b>re-expansion pulmonary oedema</b> · subcutaneous emphysema · dislodgement/blockage (small-bore) · vasovagal reaction · retained guidewire (Seldinger).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Small drains block more with thick pus/blood; large drains hurt more.</li>
+<li><b>BTS guideline for pleural disease</b> (Roberts, Thorax 2023) and <b>clinical statement on pleural procedures</b> (Asciak, Thorax 2023).</li>
+<li><b>Brown</b> (NEJM 2020; PSP): conservative management non-inferior for lung re-expansion at 8 weeks, fewer complications.</li>
+<li><b>RAMPP</b> (Hallifax, Lancet 2020): ambulatory device ↓ hospital stay in PSP.</li>
+<li><b>MIST-1</b> (NEJM 2005): streptokinase alone no benefit · <b>MIST-2</b> (Rahman, NEJM 2011): tPA + DNase improved drainage, ↓ surgical referral and hospital stay.</li>
+<li>Haemothorax: RCT (Bauman, World J Surg 2021) — 14 Fr pigtail similar to 28–32 Fr tube, less pain.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== UWSD ===================== -->
+<section class="inst cs" id="uwsd">
+<div class="ih"><span class="tag">B2</span><div><h2>Intercostal drain (ICD) — underwater seal drainage system</h2><p class="one">The drain tube ends ~2–3 cm under water: air can bubble out but water prevents air being sucked back — a one-way valve driven by gravity and a water column.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Tube 2–3 cm under water · bottle ≥45–60 cm below chest · reservoir volume &gt; ½ max inspiratory volume</div>
+<div class="gl2"><span class="k">Must-quote</span>Swing = patent and in pleura · bubbling = air leak · suction −10 to −20 cmH₂O</div>
+<div class="gl3"><span class="k">Classic trap</span>Bottle raised above chest → water siphons into pleura. Clamping a bubbling drain → tension</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>The submerged tube forms a <b>water seal</b>: expiratory pressure &gt; depth of submersion (2–3 cmH₂O) pushes air out; inspiration draws water up the tube (the "swing") but not air back.</li>
+<li>Deeper submersion = higher resistance to drainage; too shallow = seal easily lost.</li>
+<li><b>Swing</b> (tidal movement) shows pleural-space communication: rises on spontaneous inspiration; <b>reversed with positive pressure ventilation</b> (falls on inspiration).</li></ul>
+<h4 style="margin:10px 0 4px">Three-bottle system (modern disposable units combine all three chambers)</h4>
+<div class="wave3">
+<div><b>① Collection</b>Fluid collects here; measures drainage; prevents fluid level rising in the seal bottle</div>
+<div><b>② Water seal</b>Tube 2–3 cm under water; one-way valve; shows swing and bubbling</div>
+<div><b>③ Suction control</b>Depth of the open vent tube under water sets maximum suction (e.g., 20 cm = −20 cmH₂O); gentle continuous bubbling</div>
+</div>
+<p class="small">Dry suction systems use a spring regulator instead of the water column; digital systems (e.g., Thopaz) measure air leak in mL/min and allow mobility.</p></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>Chest drain → <b>wide-bore connecting tubing</b> (not too long, avoid dependent loops) → bottle with rigid long tube (submerged 2–3 cm) and short vent tube (open to air or to suction).</li>
+<li>Sterile water/saline to the fill line; graduated scale; ± suction regulator (wall suction via high-volume, low-pressure unit); tube clamps (only for specific situations).</li>
+<li>Alternatives: <b>Heimlich flutter valve</b> (ambulatory), digital drainage systems.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Any intercostal drain needing a one-way system — pneumothorax, haemothorax, effusion, empyema, post-thoracotomy</li><li>Monitoring of air leak and drainage volume</li></ul></div>
+<div><h4>Contraindications / cautions</h4><ul><li>Not for patient transport if bottle can't be kept upright and low (use flutter valve/closed unit)</li><li><b>Post-pneumonectomy</b> drains: usually <b>no suction</b> (mediastinal shift) — surgical instructions</li><li>Mobility limited</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Fill to mark so tube is <b>2–3 cm</b> under water.</li>
+<li>Bottle kept <b>upright and below chest</b> (≥45–60 cm) — never above the patient.</li>
+<li>Bottle capacity should exceed <b>half the patient's maximum inspiratory volume</b> so water cannot be sucked into the chest.</li>
+<li>Suction (if needed): −10 to −20 cmH₂O, high-volume low-pressure; when suction is off, the vent must be <b>open to air</b>.</li>
+<li>Chart: swing, bubbling (grade: none, on cough, on expiration, continuous), drainage volume and character (hourly in trauma/post-op).</li></ul>
+<div class="tw"><table><tr><th>Clamping — allowed?</th><th>Answer</th></tr>
+<tr><td>Bubbling drain</td><td><b>Never</b> (tension pneumothorax)</td></tr>
+<tr><td>Bottle change / disconnection</td><td>Briefly, yes</td></tr>
+<tr><td>Large effusion drainage</td><td>Yes — after 1–1.5 L, for ~1 h</td></tr>
+<tr><td>Before removal (to test)</td><td>Only under specialist supervision, with close observation</td></tr>
+<tr><td>Transport</td><td>No — keep bottle low and upright instead</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="flow">
+<div class="fs q">Look at the water seal chamber</div>
+<div class="fork">
+<div><div class="lab">SWINGING, NO BUBBLES</div><div class="fs go">Patent, no air leak → assess for removal (CXR)</div></div>
+<div><div class="lab">NO SWING</div><div class="fs">Kink/clot/blocked, drain outside pleura, or lung fully re-expanded → check tubing, flush, CXR</div></div>
+</div><div class="ar"></div>
+<div class="fork">
+<div><div class="lab">CONTINUOUS BUBBLING</div><div class="fs">Clamp briefly at the chest wall: bubbling stops → leak is in patient (lung/drain hole outside chest); continues → leak in tubing/bottle</div></div>
+<div><div class="lab">BOTTLE KNOCKED OVER/DISCONNECTED</div><div class="fs st">Re-establish seal immediately (reconnect / put tube end under water), reassess patient, CXR</div></div>
+</div></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Tension pneumothorax</b> (clamped or blocked drain) · retrograde flow of water/air (bottle raised, seal lost) · infection · disconnection · re-expansion pulmonary oedema · falls/tripping (immobility).</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Limits mobility; subjective air-leak assessment; spillage; evaporation changes seal depth.</li>
+<li>Digital drainage (e.g., Thopaz) quantifies air leak, allows earlier removal after lung resection (meta-analyses: shorter drain duration in thoracic surgery).</li>
+<li><b>BTS 2023 clinical statement on pleural procedures</b>: training, safety checklists, USG; suction only when indicated.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== PDT ===================== -->
+<section class="inst cs" id="pdt">
+<div class="ih"><span class="tag">B3</span><div><h2>Percutaneous dilatational tracheostomy kit — Ciaglia (Blue Rhino) and PercuTwist</h2><p class="one">Seldinger access to the trachea, then dilatation of the tract to accept a tracheostomy tube — at the bedside, under bronchoscopic ± ultrasound guidance.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Tube between 2nd–3rd rings · platelets &gt;50 · INR ≤1.5 · hold LMWH 12 h, DOAC 48 h · FiO₂ 1.0</div>
+<div class="gl2"><span class="k">Must-quote</span>ANZICS PDT consensus 2026 · TracMan 2013 · Cochrane PDT vs surgical (Brass 2016)</div>
+<div class="gl3"><span class="k">Classic trap</span>A fresh tube (&lt;72 h–7 days) that falls out: <b>re-intubate orally</b>; never blindly reinsert through the immature tract</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Needle puncture of the anterior tracheal wall → guidewire → serial or single dilatation of the soft tissues and tracheal wall → tube loaded on a dilator is inserted over the guide.</li>
+<li>Tissue is stretched rather than cut → less bleeding, tight stoma, lower infection than surgical tracheostomy.</li></ul>
+<div class="tw"><table><tr><th>Technique</th><th>Mechanism</th><th>Note</th></tr>
+<tr><td>Ciaglia (1985)</td><td>Multiple progressive dilators</td><td>Original</td></tr>
+<tr><td><b>Ciaglia Blue Rhino</b> (1999)</td><td><b>Single tapered, hydrophilic-coated</b> dilator</td><td>Most widely used</td></tr>
+<tr><td>Ciaglia Blue Dolphin</td><td>Balloon dilatation</td><td>Radial force, less posterior wall pressure</td></tr>
+<tr><td>Griggs (1990)</td><td>Guidewire dilating forceps (GWDF)</td><td>Fast; risk of over-dilatation</td></tr>
+<tr><td><b>PercuTwist</b> (Frova, 2002)</td><td><b>Screw-type rotational dilator</b> that "lifts" the anterior tracheal wall while advancing</td><td>Less downward force; needs controlled rotation; less widely used</td></tr>
+<tr><td>Fantoni translaryngeal</td><td>Retrograde, inside-out</td><td>Rarely used</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">2</span>Components (Ciaglia Blue Rhino kit)</h3>
+<ul><li>Scalpel · <b>14G introducer needle with sheath</b> on saline-filled syringe · <b>J-tip guidewire</b> · <b>14 Fr short punch dilator</b> · <b>8 Fr guiding catheter</b> (with safety ridge) · <b>Blue Rhino tapered dilator</b> (hydrophilic, wet before use) · <b>loading dilators</b> for the tracheostomy tube · tracheostomy tube (cuffed, adult 7.0–8.0; adjustable flange if deep neck) · lubricant, syringes, ties.</li>
+<li>Plus: fibreoptic bronchoscope with swivel connector, ultrasound (linear probe), video laryngoscope and airway trolley, capnography, suction, cuff manometer.</li>
+<li><b>PercuTwist kit</b>: needle, guidewire, small punch dilator, <b>hydrophilic screw dilator</b>, tube with loading dilator.</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Prolonged ventilation / difficult weaning</li><li>Airway protection or secretion clearance (neurological injury, neuromuscular disease)</li><li>Reduce sedation, improve comfort, mobilisation, communication</li></ul></div>
+<div><h4>Contraindications (ANZICS 2026)</h4><ul><li><b>Absolute</b>: no consent, uncontrolled coagulopathy, infection at site, <b>emergency airway</b> (use cricothyroidotomy)</li><li><b>Relative</b>: P/F &lt;100 with PEEP &gt;10 · BMI &gt;40, short neck, unpalpable landmarks, goitre, neck mass, high innominate artery, tracheal deviation · known difficult intubation · cervical instability · children (&lt;18)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="flow">
+<div class="fs hd">Pre: checklist "sign in" · consent · fast/aspirate NGT · platelets, INR, aPTT · airway doctor dedicated · FiO₂ 1.0, volume control</div><div class="ar"></div>
+<div class="fs"><b>USG</b>: midline, vessels (anterior jugular, thyroid isthmus, innominate), tracheal depth → tube choice</div><div class="ar"></div>
+<div class="fs">Position: neck extended (pillow under shoulders) · <b>bronchoscope</b> via ETT; withdraw ETT under vision so cuff is just below cords</div><div class="ar"></div>
+<div class="fs">Needle between <b>1st–2nd or 2nd–3rd rings</b>, midline (12 o'clock on bronchoscopy) → aspirate air → wire towards carina</div><div class="ar"></div>
+<div class="fs">Punch dilator → guiding catheter (to ridge) → Blue Rhino (or PercuTwist rotation) to the marked line → tube on loading dilator</div><div class="ar"></div>
+<div class="fs go">Inflate cuff (20–30 cmH₂O) · <b>waveform capnography</b> · bronchoscopy through tube (above carina) · secure · CXR · "sign out"</div>
+</div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Action</th></tr>
+<tr><td>ETT cuff punctured / loss of seal</td><td>Withdraw ETT further under vision, increase FiO₂/ventilation, re-advance if needed</td></tr>
+<tr><td>Needle off-midline / through cartilage</td><td>Remove and redirect under bronchoscopic view</td></tr>
+<tr><td>Bleeding</td><td>Pressure, complete tube insertion and inflate cuff (tamponade), surgical help if persistent</td></tr>
+<tr><td>Desaturation</td><td>Check ventilation, withdraw bronchoscope (it occupies ETT lumen), reintubate if needed</td></tr>
+<tr><td>Kinked guidewire</td><td>Do not dilate over it — replace</td></tr>
+<tr><td>Cannot pass tube</td><td>Re-dilate, smaller tube, rotate; avoid force (posterior wall)</td></tr>
+<tr><td>No ETCO₂ after insertion</td><td>False passage → remove, ventilate via oral ETT</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<div class="tw"><table><tr><th>Intra-procedural</th><th>Early</th><th>Late</th></tr>
+<tr><td>Bleeding · hypoxia · loss of airway · <b>posterior tracheal wall injury</b> · false passage · tracheal ring fracture · pneumothorax · surgical emphysema</td>
+<td>Displacement (most dangerous), obstruction, stoma infection, bleeding</td>
+<td>Tracheal stenosis, tracheomalacia, tracheo-innominate fistula, TOF, granulation, scar</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Requires suitable anatomy, a trained team and a second airway operator.</li>
+<li><b>ANZICS/CICM PDT consensus statement v4.0</b> (March 2026): selection, coagulation thresholds, USG mapping, bronchoscopy, capnography, checklists.</li>
+<li><b>TracMan</b> (Young, JAMA 2013): early (day ≤4) vs late — no mortality difference.</li>
+<li><b>Cochrane</b> (Brass 2016): PDT vs surgical — fewer wound infections and unfavourable scars with PDT; similar mortality.</li>
+<li>Technique comparisons (meta-analyses): single-step dilatation (Blue Rhino) among the most reliable; GWDF more bleeding/difficulty; PercuTwist comparable in small RCTs but more difficult insertions reported.</li>
+<li><b>Real-time USG</b>: TRACHUS (Gobatto, ICM 2016) — USG-guided non-inferior to bronchoscopy-guided.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== SB TUBE ===================== -->
+<section class="inst cs" id="sb">
+<div class="ih"><span class="tag">B4</span><div><h2>Sengstaken–Blakemore (and Minnesota) tube</h2><p class="one">Balloon tamponade of gastro-oesophageal varices: a gastric balloon pulled against the cardia compresses inflow to oesophageal varices; an oesophageal balloon compresses them directly.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Gastric balloon 200–300 mL air (Minnesota up to ~450) · traction 0.5–1 kg · oesophageal 30–45 mmHg · max 24 h</div>
+<div class="gl2"><span class="k">Must-quote</span>Baveno VII 2022: bridge to TIPS; SEMS preferred where available (Escorsell 2016)</div>
+<div class="gl3"><span class="k">Classic trap</span>Gastric balloon inflated in the oesophagus → rupture. <b>Always intubate first</b>; scissors at bedside</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li><b>Gastric balloon</b> inflated in the fundus and pulled up against the gastro-oesophageal junction → compresses the left gastric/short gastric inflow (controls most bleeding alone).</li>
+<li><b>Oesophageal balloon</b> (only if bleeding continues) directly compresses oesophageal varices.</li>
+<li>Temporary haemostasis (~80–90% initial control) — rebleeding in ~50% after deflation → <b>bridge to definitive therapy</b> (TIPS, repeat endoscopy).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>Tube</th><th>Lumens</th></tr>
+<tr><td><b>Sengstaken–Blakemore</b></td><td>3: gastric balloon · oesophageal balloon · gastric aspiration</td></tr>
+<tr><td><b>Minnesota</b></td><td>4: adds <b>oesophageal aspiration</b> port above the oesophageal balloon (saliva) — preferred</td></tr>
+<tr><td>Linton–Nachlas</td><td>Single large gastric balloon (600 mL) — gastric fundal varices</td></tr></table></div>
+<p class="small">Plus: manometer (sphygmomanometer with 3-way tap), 50 mL syringes, clamps (rubber-shod), traction system (500 mL–1 L bag of fluid over a pulley or a helmet/face-mask fixation), scissors taped to bedside, suction.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Uncontrolled/refractory variceal bleeding</b> despite vasoactive drugs + endoscopic therapy, as a bridge to TIPS or repeat endoscopy</li><li>Massive bleeding when endoscopy unavailable (temporising)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Recent oesophageal or gastric surgery, oesophageal stricture/rupture</li><li>Unprotected airway (relative — intubate first)</li><li>Uncertain diagnosis (non-variceal bleeding) where safer options exist</li><li>Hiatus hernia (relative — balloon may sit in hernia)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="flow">
+<div class="fs hd">Intubate · resuscitate · terlipressin/octreotide · antibiotics · restrictive transfusion (Hb 7–8)</div><div class="ar"></div>
+<div class="fs">Test balloons under water, deflate fully · lubricate · pass orally (or nasally) to ≥50 cm</div><div class="ar"></div>
+<div class="fs">Confirm in stomach: auscultate/aspirate; ideally <b>X-ray after inflating 50–100 mL</b> (balloon below diaphragm)</div><div class="ar"></div>
+<div class="fs">Inflate gastric balloon to <b>200–300 mL air</b> (per manufacturer) → clamp → pull back until resistance at cardia</div><div class="ar"></div>
+<div class="fs">Apply <b>traction 0.5–1 kg</b> (fluid bag over pulley) · note mark at teeth</div><div class="ar"></div>
+<div class="fs q">Still bleeding (oesophageal aspirate fresh blood)?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs">Inflate oesophageal balloon to <b>30–45 mmHg</b> (manometer); check every 1–2 h</div></div>
+<div><div class="lab">NO</div><div class="fs go">Gastric balloon only; arrange TIPS/endoscopy</div></div>
+</div><div class="ar"></div>
+<div class="fs st">Deflate within <b>24 h</b> (oesophageal first; some deflate briefly every 6–12 h) · definitive therapy</div>
+</div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Action</th></tr>
+<tr><td>Sudden stridor/airway obstruction</td><td><b>Balloon migration</b> (gastric balloon deflated/pulled into oropharynx) → <b>cut all lumens with scissors</b> and remove</td></tr>
+<tr><td>Ongoing bleeding</td><td>Check traction and position, inflate oesophageal balloon, consider fundal varices, urgent TIPS</td></tr>
+<tr><td>Chest pain, surgical emphysema</td><td>Oesophageal rupture → deflate, CT, surgery</td></tr>
+<tr><td>Loss of balloon pressure</td><td>Leak → check tap/clamp; replace tube</td></tr>
+<tr><td>Aspiration</td><td>Suction oesophageal port (Minnesota) or separate NG above balloon</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Oesophageal rupture/perforation</b> · <b>aspiration pneumonia</b> · airway obstruction from migration · mucosal ulceration/necrosis (prolonged inflation) · rebleeding on deflation · nasal/lip pressure injury · arrhythmias. Serious complications reported in up to 15–20%, mortality ~6% in older series.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Temporary only; high rebleeding; serious complications; operator inexperience.</li>
+<li><b>Baveno VII</b> (de Franchis, J Hepatol 2022): in refractory oesophageal variceal bleeding, balloon tamponade or (preferably) an <b>oesophageal SEMS</b> as a bridge to definitive therapy (TIPS); <b>pre-emptive TIPS within 72 h (ideally &lt;24 h)</b> in Child-Pugh C 10–13 or Child B &gt;7 with active bleeding at endoscopy.</li>
+<li><b>Escorsell</b> (Hepatology 2016): SEMS vs balloon tamponade — more bleeding control and fewer adverse events with SEMS.</li>
+<li>Avoid tamponade for gastric varices other than GOV1 → cyanoacrylate glue/BRTO/TIPS.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<div class="part cd">C · VASCULAR, NEURAXIAL &amp; ENTERAL ACCESS</div>
+
+<!-- ===================== PICC ===================== -->
+<section class="inst cd" id="picc">
+<div class="ih"><span class="tag">C1</span><div><h2>PICC and tunnelled central catheters (Hickman, tunnelled dialysis, ports)</h2><p class="one">Long-term central venous access: PICC enters an arm vein with its tip at the cavo-atrial junction; tunnelled catheters run under the skin with a cuff that anchors and blocks infection.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Catheter-to-vein ratio ≤45% · tip at cavo-atrial junction · 10 mL syringes · cuff ingrowth 2–3 wk</div>
+<div class="gl2"><span class="k">Must-quote</span>MAGIC 2015 · Chopra 2013 (PICC DVT ↑) · INS Standards 2024</div>
+<div class="gl3"><span class="k">Classic trap</span>Avoid PICC in CKD 3b–5 (eGFR &lt;45) — save arm veins for a fistula</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Delivers vesicant/irritant or long-term therapy into a high-flow central vein, avoiding repeated cannulation.</li>
+<li><b>PICC</b>: USG-guided modified Seldinger into the <b>basilic</b> (first choice — largest, straightest), brachial or cephalic vein in the upper arm; tip advanced to the <b>cavo-atrial junction</b> (CAJ).</li>
+<li><b>Tunnelled cuffed catheters</b>: vein entry (usually IJ) and skin exit separated by a subcutaneous tunnel; a <b>Dacron cuff</b> induces fibrosis (2–3 weeks) → mechanical anchorage and barrier against skin organisms.</li>
+<li><b>Implanted port</b>: reservoir under the skin accessed with a non-coring (Huber) needle — lowest infection, ideal for intermittent use.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>Device</th><th>Size</th><th>Duration</th><th>Key feature</th></tr>
+<tr><td>Midline</td><td>3–5 Fr, 8–20 cm, tip axillary vein</td><td>6–14 days</td><td>Peripherally compatible infusions only</td></tr>
+<tr><td><b>PICC</b></td><td>4–6 Fr, 1–3 lumens, ~50–60 cm (trimmed)</td><td>Weeks–months</td><td>Power-injectable versions (max ~5 mL/s, 300 psi)</td></tr>
+<tr><td>Non-tunnelled CVC</td><td>7 Fr, 15–20 cm</td><td>Days–2 weeks</td><td>ICU acute</td></tr>
+<tr><td><b>Tunnelled cuffed</b> (Hickman/Broviac)</td><td>6–12 Fr</td><td>Months</td><td>Chemotherapy, TPN, apheresis</td></tr>
+<tr><td>Tunnelled dialysis (permcath)</td><td>14–16 Fr, split/step tip</td><td>Months (bridge to fistula)</td><td>HD/CRRT</td></tr>
+<tr><td><b>Port</b></td><td>Reservoir + catheter</td><td>Months–years</td><td>Intermittent therapy, lowest infection</td></tr></table></div>
+<p class="small">PICC kit: USG + sterile cover, tourniquet, 21G needle, 0.018" guidewire, microintroducer/peel-away sheath, catheter with stylet, measuring tape, trimming tool, needle-free connectors, securement device (sutureless/subcutaneous anchor), CHG dressing, <b>ECG tip-location</b> system.</p></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>IV therapy ≥15 days or vesicants (MAGIC): long antibiotics (endocarditis, osteomyelitis, OPAT), TPN, chemotherapy</li><li>Frequent sampling with poor peripheral veins</li><li>ICU step-down patients needing continued central access</li><li>Tunnelled: long-term HD, apheresis, home TPN</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>CKD 3b–5 / dialysis</b> (eGFR &lt;45) — avoid PICC, preserve veins</li><li>Arm with AV fistula/graft, lymphoedema, axillary node clearance, DVT, burns/infection</li><li>Vein diameter too small (catheter-to-vein ratio &gt;45%)</li><li>Short duration (&lt;5 days) — use peripheral cannula</li><li>Bacteraemia not controlled (delay tunnelled catheter)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li><b>Zone Insertion Method</b> (Dawson): insert in the "green zone" — mid upper arm, away from elbow (red) and axilla (yellow).</li>
+<li><b>Catheter-to-vein ratio ≤45%</b> (e.g., 4 Fr = 1.33 mm needs vein ≥3 mm) → less thrombosis.</li>
+<li><b>Tip</b>: lower third SVC/CAJ; confirm with <b>intracavitary ECG</b> (max P wave at CAJ) or CXR (≈2 vertebral bodies below carina).</li>
+<li><b>Flushing</b>: 10 mL saline, <b>pulsatile "push-pause"</b> before/after each use; use 10 mL-diameter syringes (smaller syringes generate high pressure → rupture); positive-pressure clamp; saline lock (heparin lock for some tunnelled/ports per policy).</li>
+<li>Dressing change: CHG transparent dressing every 7 days or when soiled; needle-free connector every 4–7 days.</li>
+<li>Arm circumference measured at baseline (DVT surveillance).</li></ul>
+<div class="flowtitle">Choosing a vascular access device (MAGIC, simplified)</div>
+<div class="flow">
+<div class="fs q">Expected duration and type of infusion?</div>
+<div class="fork">
+<div><div class="lab">≤5 DAYS, PERIPHERALLY COMPATIBLE</div><div class="fs go">Peripheral cannula (USG if difficult)</div></div>
+<div><div class="lab">6–14 DAYS, PERIPHERALLY COMPATIBLE</div><div class="fs go">Midline (or USG long peripheral)</div></div>
+</div><div class="ar"></div>
+<div class="fork">
+<div><div class="lab">≥15 DAYS OR VESICANT/TPN</div><div class="fs">PICC (if eGFR ≥45) · intermittent long-term → port · ICU unstable → non-tunnelled CVC</div></div>
+<div><div class="lab">CKD 3b–5</div><div class="fs st">Avoid PICC → small-bore tunnelled IJ catheter</div></div>
+</div></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Cause</th><th>Action</th></tr>
+<tr><td>Can flush but not aspirate</td><td>Fibrin tail/sheath, tip against wall</td><td>Reposition arm/patient, cough, flush; <b>alteplase 2 mg</b> dwell</td></tr>
+<tr><td>Complete occlusion</td><td>Thrombus, drug precipitate (Ca–phosphate, TPN lipid)</td><td>Alteplase (thrombus); 0.1 N HCl (mineral); 70% ethanol (lipid) — per protocol</td></tr>
+<tr><td>Arm swelling/pain</td><td>Catheter-related DVT</td><td>Doppler USG; anticoagulate ≥3 months; keep catheter if needed, functional and not infected</td></tr>
+<tr><td>Fever</td><td>CLABSI</td><td>Paired cultures (DTP ≥2 h); remove for <i>S. aureus</i>, Candida, Pseudomonas, tunnel infection, septic shock</td></tr>
+<tr><td>External length increased</td><td>Migration</td><td>CXR; never re-advance a non-sterile segment</td></tr>
+<tr><td>Catheter fracture/leak</td><td>High-pressure flush</td><td>Clamp proximal, repair kit or replace; CXR for embolised fragment</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Upper-limb DVT</b> (PICC &gt; CVC) · <b>CLABSI</b> · occlusion · malposition (IJ, contralateral, azygos) · arrhythmia (deep tip) · phlebitis · migration/dislodgement · catheter fracture/embolism · nerve injury (median near brachial artery) · tunnel/exit-site infection, cuff extrusion · port pocket infection, needle dislodgement/extravasation.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>PICCs are not "safer" than CVCs in hospitalised/ICU patients; thrombosis risk rises with larger diameter, more lumens, cancer.</li>
+<li><b>Chopra</b> (Lancet 2013 meta-analysis): PICC DVT risk ~2.5× vs CVC. Chopra (Infect Control Hosp Epidemiol 2013): CLABSI similar in hospitalised patients.</li>
+<li><b>MAGIC</b> (Chopra, Ann Intern Med 2015): appropriateness criteria for PICC, midline, peripheral and tunnelled devices.</li>
+<li><b>INS Infusion Therapy Standards of Practice, 9th ed. (2024)</b>: vessel health and preservation, CVR ≤45%, ECG tip confirmation, CHG dressings.</li>
+<li><b>CAVA</b> (Moss, Lancet 2021; cancer chemotherapy): ports had fewer complications than PICCs and Hickman lines.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== IO ===================== -->
+<section class="inst cd" id="io">
+<div class="ih"><span class="tag">C2</span><div><h2>Intraosseous (IO) device</h2><p class="one">Needle into the medullary cavity of a bone: the non-collapsible venous sinusoids drain into the central circulation — a rapid route for drugs, fluids and blood when IV access fails.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>EZ-IO 15 mm (3–39 kg) · 25 mm (≥40 kg) · 45 mm (humerus/obese) · ≤24 h · lidocaine 40 mg</div>
+<div class="gl2"><span class="k">Must-quote</span>PARAMEDIC-3 &amp; IVIO (NEJM 2024) → AHA 2025: IV first, IO second</div>
+<div class="gl3"><span class="k">Classic trap</span>Humeral site needs the arm adducted, hand on abdomen; no flush = no flow</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Medullary venous sinusoids → nutrient/emissary veins → systemic circulation; do <b>not collapse in shock</b>. Drug delivery time comparable to central/peripheral IV (humerus faster than tibia).</li>
+<li>Any IV drug, fluid or blood product can be given IO (at the same dose).</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>Device</th><th>Mechanism</th><th>Sites</th></tr>
+<tr><td><b>EZ-IO</b></td><td>Battery-powered driver + needle sets (15 mm pink, 25 mm blue, 45 mm yellow) with 5 mm marks; stabiliser; EZ-Connect extension</td><td>Proximal humerus, proximal tibia, distal tibia</td></tr>
+<tr><td>BIG (Bone Injection Gun)</td><td>Spring-loaded</td><td>Tibia, humerus</td></tr>
+<tr><td>FAST1 / FASTx</td><td>Sternal, push-in with stylet cluster</td><td>Manubrium (adults; not in CPR with chest compressions — device-dependent)</td></tr>
+<tr><td>Manual (Jamshidi, Cook)</td><td>Hand-twisted trocar</td><td>Tibia (children)</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Cardiac arrest or peri-arrest when IV access fails/delayed (AHA 2025, ERC 2025)</li><li>Shock, burns, trauma, status epilepticus, paediatric emergencies with no IV access</li><li>Bridge until definitive IV/central access</li></ul></div>
+<div><h4>Contraindications</h4><ul><li>Fracture of the target bone; vascular injury proximal to the site</li><li>Previous IO attempt in same bone (&lt;48 h), prosthesis/recent orthopaedic surgery</li><li>Infection, burn at site</li><li>Inability to identify landmarks (excess tissue)</li><li>Bone disease: osteogenesis imperfecta, osteopetrosis, severe osteoporosis</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="tw"><table><tr><th>Site</th><th>Landmark</th><th>Flow</th></tr>
+<tr><td><b>Proximal humerus</b> (adult preferred if accessible)</td><td>Greater tubercle; arm adducted, hand on umbilicus (elbow flexed); needle 45° anterior-to-posterior, 45 mm needle</td><td>Highest (~5 L/h under pressure)</td></tr>
+<tr><td>Proximal tibia</td><td>~2 cm below tibial tuberosity, 1–2 cm medial on flat surface (children: 1–2 cm below, medial)</td><td>~1 L/h under pressure</td></tr>
+<tr><td>Distal tibia</td><td>~3 cm above medial malleolus</td><td>Moderate</td></tr></table></div>
+<ul><li>Drill until loss of resistance, ≥1 black mark (5 mm) visible outside skin before entering bone.</li>
+<li>Confirm: needle stands unsupported, aspirate marrow (not always), <b>flush 10 mL saline</b> (adult; 5 mL child) freely without swelling.</li>
+<li><b>Conscious patient</b>: 2% preservative-free lidocaine <b>40 mg</b> slowly over 2 min, wait 1 min, flush, then further 20 mg (children 0.5 mg/kg).</li>
+<li>Infuse with a <b>pressure bag (300 mmHg)</b> or syringe push; remove within <b>24 h</b>.</li>
+<li>Marrow aspirate can be used for blood group, Hb, glucose (inform lab; unreliable for K⁺, PO₂, WBC; may block analysers).</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Action</th></tr>
+<tr><td>Slow flow</td><td>Flush again (10 mL), pressure bag, check needle depth; humerus site</td></tr>
+<tr><td>Swelling around site</td><td><b>Extravasation</b> → stop, remove, use another bone; monitor compartments</td></tr>
+<tr><td>Needle wobbles</td><td>Not in bone/through both cortices → remove, new site</td></tr>
+<tr><td>Severe pain on infusion</td><td>Intraosseous lidocaine as above</td></tr>
+<tr><td>Driver stalls</td><td>Bone too dense — let needle do the work; switch to manual if needed</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Extravasation → compartment syndrome</b> (most important) · dislodgement · osteomyelitis (&lt;1%) · fracture · fat/bone marrow embolism · growth plate injury (children — avoid physis) · pain · skin necrosis.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Short-term only; dislodgement during transport/CPR; flow lower than large-bore IV at tibia.</li>
+<li><b>PARAMEDIC-3</b> (Couper, NEJM 2024; n=6082 OHCA): IO-first vs IV-first — 30-day survival 4.5% vs 5.1% (NS); sustained ROSC lower with IO (21.7% vs 24.6%).</li>
+<li><b>IVIO</b> (Vallentin, NEJM 2024; n=1479): sustained ROSC 30% vs 29% (NS); humeral vs tibial similar.</li>
+<li><b>AHA 2025</b>: initial IV attempt recommended over IO in adult cardiac arrest; IO if IV unsuccessful/not feasible. <b>ERC 2025</b>: similar approach.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== LP ===================== -->
+<section class="inst cd" id="lp">
+<div class="ih"><span class="tag">C3</span><div><h2>Lumbar puncture set</h2><p class="one">Needle into the lumbar subarachnoid space below the end of the spinal cord to measure opening pressure, sample CSF, drain CSF or give intrathecal drugs.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Opening pressure 10–20 cmH₂O (&gt;25 raised) · L3–4/L4–5 · platelets &gt;40–50 · CSF:serum glucose ≥0.6</div>
+<div class="gl2"><span class="k">Must-quote</span>Atraumatic needle ↓ PDPH (Nath, Lancet 2018) · IDSA CT-before-LP criteria · ESCMID 2016</div>
+<div class="gl3"><span class="k">Classic trap</span>Never delay antibiotics for CT/LP in suspected meningitis</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Spinal cord ends at <b>L1–L2</b> in adults (L3 in neonates); below this lie cauda equina roots, which move away from the needle.</li>
+<li>Line joining the iliac crests (<b>Tuffier's line</b>) crosses <b>L4</b> spinous process / L4–5 interspace.</li>
+<li>Layers crossed: skin → subcutaneous tissue → supraspinous lig. → interspinous lig. → <b>ligamentum flavum</b> ("pop") → epidural space → dura–arachnoid ("second pop") → CSF.</li>
+<li><b>Atraumatic (pencil-point) needles</b> separate dural fibres rather than cutting them → smaller hole, less CSF leak → fewer post-dural puncture headaches.</li></ul></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<div class="tw"><table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Spinal needles</td><td><b>Quincke</b> (cutting bevel) · <b>Sprotte/Whitacre</b> (atraumatic, side hole) — 20–22G diagnostic (larger bore for opening pressure accuracy), with <b>stylet</b> (prevents epidermoid tumour from skin plug); introducer for fine atraumatic needles</td></tr>
+<tr><td>Manometer</td><td>Graduated column with <b>3-way tap</b> for opening pressure</td></tr>
+<tr><td>Collection tubes</td><td>4 sterile numbered tubes (cell count in tubes 1 and 4 for traumatic tap)</td></tr>
+<tr><td>Other</td><td>Chlorhexidine skin prep, drapes, lidocaine with 25G and 23G needles, gauze, dressing; ultrasound for difficult anatomy</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li><b>Diagnostic</b>: meningitis/encephalitis, SAH with negative CT (&gt;6–12 h: xanthochromia), GBS/CIDP, MS, carcinomatous meningitis, autoimmune encephalitis</li><li>Opening pressure: idiopathic intracranial hypertension, cryptococcal meningitis</li><li><b>Therapeutic</b>: CSF drainage (IIH, cryptococcal, NPH), intrathecal chemotherapy/antibiotics, spinal anaesthesia, lumbar drain</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Raised ICP with mass effect/obstructive hydrocephalus</b> (herniation risk)</li><li>Coagulopathy: platelets &lt;40–50 × 10⁹/L, INR &gt;1.5; anticoagulants per ASRA timings (e.g., therapeutic LMWH 24 h, DOAC 48–72 h)</li><li>Skin infection at site; suspected spinal epidural abscess</li><li>Uncooperative patient, haemodynamic/respiratory instability (delay)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<div class="flowtitle">Suspected bacterial meningitis — CT before LP?</div>
+<div class="flow">
+<div class="fs hd">Blood cultures → dexamethasone + empirical antibiotics within 1 h (do not wait)</div><div class="ar"></div>
+<div class="fs q">Any of: immunocompromise · history of CNS disease · new seizure (≤1 week) · papilloedema · GCS &lt;10 or abnormal level of consciousness · focal neurological deficit?</div>
+<div class="fork">
+<div><div class="lab">YES</div><div class="fs">CT head first → LP if no mass effect/shift</div></div>
+<div><div class="lab">NO</div><div class="fs go">LP without CT</div></div>
+</div></div>
+<div class="tw"><table><tr><th>CSF</th><th>Normal</th><th>Bacterial</th><th>Viral</th><th>TB / fungal</th></tr>
+<tr><td>Opening pressure (cmH₂O)</td><td>10–20</td><td>↑ (&gt;25)</td><td>Normal/↑</td><td>↑ (crypto very high)</td></tr>
+<tr><td>Cells (/µL)</td><td>≤5 lymphocytes</td><td>100s–1000s neutrophils</td><td>10–500 lymphocytes</td><td>Lymphocytes 50–500</td></tr>
+<tr><td>Protein (g/L)</td><td>0.15–0.45</td><td>&gt;1</td><td>Mild ↑ (&lt;1)</td><td>1–5</td></tr>
+<tr><td>Glucose ratio (CSF:serum)</td><td>≥0.6</td><td>&lt;0.4</td><td>Normal</td><td>&lt;0.5 (low)</td></tr></table></div>
+<ul><li>Position: <b>lateral decubitus</b> (fetal position) for accurate opening pressure; sitting is easier in obesity (pressure invalid). Legs relaxed, not straining, when reading.</li>
+<li>Typical sample 10–15 mL; replace stylet before withdrawing needle.</li></ul></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Action</th></tr>
+<tr><td>Bone contact</td><td>Withdraw to subcutaneous tissue, redirect (more cephalad, aim umbilicus), check midline; USG-mark interspace</td></tr>
+<tr><td>Dry tap</td><td>Rotate needle 90°, advance 1–2 mm, check stylet removed, try another interspace</td></tr>
+<tr><td>Bloody tap</td><td>Traumatic (clears from tube 1 to 4) vs SAH (uniform; xanthochromia after 12 h)</td></tr>
+<tr><td>Paraesthesia/radicular pain</td><td>Nerve root contact → withdraw, redirect towards midline</td></tr>
+<tr><td>Difficult landmarks (obese, elderly)</td><td>Ultrasound (pre-procedural marking), sitting position, longer needle</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<ul><li><b>Post-dural puncture headache</b> (positional, within 72 h; up to ~10–30% with cutting needles) → hydration, caffeine, analgesia, <b>epidural blood patch</b> if persistent · back pain · <b>herniation</b> (uncal/tonsillar) with mass lesion · <b>spinal epidural haematoma</b> (coagulopathy) · infection (meningitis, epidural abscess) · nerve root injury · subdural haematoma (rare, CSF over-drainage) · epidermoid tumour (no stylet) · CSF leak.</li></ul></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>Contraindicated when most needed (raised ICP, coagulopathy); difficult in obesity and degenerative spine.</li>
+<li><b>Nath</b> (Lancet 2018 meta-analysis; 110 trials): atraumatic needles ↓ PDPH (4.2% vs 11.0%) with similar success.</li>
+<li><b>IDSA 2004 / ESCMID 2016</b> bacterial meningitis guidelines: CT-before-LP criteria; antibiotics without delay; dexamethasone (de Gans, NEJM 2002).</li>
+<li>USG-assisted LP: higher success, fewer attempts (meta-analyses).</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== PEG ===================== -->
+<section class="inst cd" id="peg">
+<div class="ih"><span class="tag">C4</span><div><h2>Percutaneous endoscopic gastrostomy (PEG)</h2><p class="one">Endoscopically guided tube through the abdominal wall into the stomach for long-term enteral feeding or gastric decompression.</p></div></div>
+<div class="body">
+<div class="glance">
+<div class="gl1"><span class="k">Key numbers</span>Feeding expected &gt;4 weeks · start feeds ~4 h · tract matures 2–4 wk (6–8 if malnourished/steroids) · bolster 0.5–1 cm</div>
+<div class="gl2"><span class="k">Must-quote</span>FOOD trial 2005 (early PEG after stroke — no benefit) · ESGE 2021 · antibiotic prophylaxis</div>
+<div class="gl3"><span class="k">Classic trap</span>Early dislodgement (&lt;4 wk): do not blindly reinsert — risk of intraperitoneal feeding</div>
+</div>
+<div class="pt"><h3><span class="n">1</span>Working principle</h3>
+<ul><li>Stomach is insufflated to bring the anterior gastric wall against the abdominal wall; site chosen by <b>transillumination</b> and <b>finger indentation</b>; "<b>safe-tract</b>" test (aspirate while advancing needle: air should appear in syringe only when the needle is seen in the stomach).</li>
+<li>An internal bumper and external bolster hold the walls together until a fibrous tract forms.</li></ul>
+<div class="tw"><table><tr><th>Technique</th><th>How</th><th>Use</th></tr>
+<tr><td><b>Pull</b> (Ponsky–Gauderer)</td><td>Wire passed through abdominal wall, snared, pulled out of the mouth; tube tied to wire and pulled down through mouth and stomach</td><td>Most common</td></tr>
+<tr><td>Push (Sacks–Vine)</td><td>Tube pushed over the wire from mouth</td><td>Similar</td></tr>
+<tr><td><b>Introducer / direct</b> (Russell)</td><td>Gastropexy T-fasteners, Seldinger puncture, dilatation, balloon tube inserted through abdominal wall</td><td><b>Head and neck / oesophageal cancer</b> (avoids tumour seeding), obstructing lesions</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">2</span>Components</h3>
+<ul><li>PEG tube (silicone/polyurethane, <b>20–24 Fr</b>) with internal bumper, external bolster (fixation plate), clamp, feeding adaptor (ENFit); trocar/introducer needle with sheath; looped guidewire; endoscopic snare; scalpel; lubricant; gastropexy device (introducer technique).</li>
+<li>Replacement options: balloon gastrostomy tube (water-filled, check volume weekly), low-profile "button".</li></ul></div>
+<div class="pt"><h3><span class="n">3</span>Indications &amp; contraindications</h3>
+<div class="g2"><div><h4>Indications</h4><ul><li>Enteral nutrition expected <b>&gt;4 weeks</b> with functional gut: neurological dysphagia (stroke after ~2–4 weeks if dysphagia persists, MND, Parkinson's), head and neck cancer, prolonged critical illness, failed NG feeding</li><li>Gastric decompression (malignant obstruction, palliative)</li></ul></div>
+<div><h4>Contraindications</h4><ul><li><b>Absolute</b>: uncorrected coagulopathy, peritonitis, haemodynamic instability/sepsis, inability to bring stomach to abdominal wall (no transillumination), GI obstruction (unless decompression), limited life expectancy</li><li><b>Relative</b>: ascites (large — drain first, gastropexy), previous gastric surgery, portal hypertension/gastric varices, peritoneal dialysis, VP shunt, morbid obesity, hepatomegaly</li><li><b>Advanced dementia</b> — feeding tubes not recommended (no survival or comfort benefit)</li></ul></div></div></div>
+<div class="pt"><h3><span class="n">4</span>Settings &amp; normal values</h3>
+<ul><li>Pre: consent/best-interest decision · fasting · stop/bridge anticoagulants (PEG is a <b>high-risk</b> endoscopic procedure: warfarin, DOACs held; aspirin can usually continue; P2Y12 inhibitors held per ESGE/BSG) · <b>single-dose antibiotic</b> (e.g., cefazolin) 30 min before.</li>
+<li>Start feeding: water/feeds can begin ~<b>4 h</b> after uncomplicated placement (ESGE).</li>
+<li>Bolster: <b>0.5–1 cm</b> clearance from skin (avoid tension); after ~7–10 days (healed) <b>rotate 360° and push in–out 1–2 cm daily</b> (prevents buried bumper) — except jejunal extensions.</li>
+<li>Flush 30 mL water before/after feeds and medications; record external length mark.</li></ul>
+<div class="flowtitle">Dislodged gastrostomy</div>
+<div class="flow">
+<div class="fs q">How old is the tract?</div>
+<div class="fork">
+<div><div class="lab">&lt;4 WEEKS (immature)</div><div class="fs st">Do not reinsert blindly · nil by tube · antibiotics if peritonitis signs · CT/surgical/endoscopy review; new PEG later</div></div>
+<div><div class="lab">≥4 WEEKS (mature)</div><div class="fs go">Insert replacement tube or Foley catheter within hours (tract closes in 4–24 h) · confirm position (contrast/aspirate pH) before feeding</div></div>
+</div></div></div>
+<div class="pt"><h3><span class="n">5</span>Troubleshooting</h3>
+<div class="tw"><table><tr><th>Problem</th><th>Cause</th><th>Action</th></tr>
+<tr><td>Blocked tube</td><td>Feeds, crushed tablets</td><td>Warm water flush with 50–60 mL syringe, pancreatic enzyme + bicarbonate; never use a wire stylet</td></tr>
+<tr><td>Peristomal leak</td><td>Enlarged stoma, tube movement, raised gastric pressure</td><td>Stabilise tube, PPI, prokinetic; do not upsize tube (worsens leak)</td></tr>
+<tr><td>Redness, discharge</td><td>Peristomal infection</td><td>Swab, oral antibiotics; loosen if tight</td></tr>
+<tr><td>Tube won't rotate/push in, pain on feeding</td><td><b>Buried bumper syndrome</b></td><td>Stop feeding, endoscopy, replace</td></tr>
+<tr><td>Pneumoperitoneum on X-ray</td><td>Common after PEG (benign)</td><td>Clinical assessment — peritonitis signs warrant CT</td></tr>
+<tr><td>Diarrhoea/feed intolerance</td><td>Feed rate, osmolality, antibiotics, C. difficile</td><td>Adjust regimen, investigate</td></tr></table></div></div>
+<div class="pt"><h3><span class="n">6</span>Complications</h3>
+<div class="g2"><div><h4>Early</h4>Aspiration (sedation/supine), bleeding, perforation of colon/small bowel (<b>gastrocolic fistula</b>), peritonitis, peristomal infection, ileus, pneumoperitoneum, procedure-related death.</div>
+<div><h4>Late</h4><b>Buried bumper syndrome</b>, leakage, granulation tissue, tube blockage/dislodgement, tumour seeding (pull technique in head-neck cancer), gastric ulcer, refeeding syndrome.</div></div></div>
+<div class="pt"><h3><span class="n">7</span>Limitations &amp; key evidence</h3>
+<ul><li>High 30-day mortality in frail inpatients (often 10–25%) → careful patient selection and multidisciplinary decision.</li>
+<li><b>FOOD trial</b> (Dennis, Lancet 2005): early PEG (vs NG) after stroke ↑ death or poor outcome (non-significant trend) → NG first for ~2–4 weeks.</li>
+<li><b>Cochrane</b> (Lipp 2013): antibiotic prophylaxis ↓ peristomal infection.</li>
+<li><b>ESGE guideline</b> (Arvanitakis, Endoscopy 2021): endoscopic management of enteral tubes — early feeding, antibiotic prophylaxis, introducer technique for head-neck cancer, buried bumper prevention.</li>
+<li>American Geriatrics Society: tube feeding not recommended in advanced dementia.</li></ul></div>
+</div><a class="top" href="#">↑ top</a></section>
+
+<!-- ===================== RAPID ===================== -->
+<div class="part" style="background:var(--ink);color:var(--card)" id="rapid">RAPID REVISION — MAGIC NUMBERS</div>
+<div class="tw"><table>
+<tr><th>Instrument</th><th>Numbers to quote</th><th>Landmark evidence</th></tr>
+<tr><td>ICP (EVD/parenchymal/bolt)</td><td>Normal 5–15 · treat &gt;22 · CPP 60–70 · EVD zero at tragus, drain 10–20 cmH₂O · CSF 20 mL/h · P2&gt;P1 = poor compliance</td><td>BTF 2016 · BEST-TRIP · SYNAPSE-ICU · RESCUEicp · DECRA</td></tr>
+<tr><td>Licox PbtO₂</td><td>25–35 normal · &lt;20 treat · &lt;15 ischaemia · run-in 1–2 h · O₂ challenge</td><td>OXY-TC 2023 · BOOST-II · SIBICC 2020 · TRAIN 2024</td></tr>
+<tr><td>Jugular bulb</td><td>SjvO₂ 55–75% · &lt;50 ischaemia · &gt;75 hyperaemia/infarct · AVDO₂ 4–8 · tip above C1–C2 · sample &lt;2 mL/min</td><td>Robertson 1995 · Fick</td></tr>
+<tr><td>TCD</td><td>2 MHz · MCA 45–65 mm · MFV 35–90 · spasm &gt;120/&gt;200 · Lindegaard &gt;3/&gt;6 · PI 0.6–1.1</td><td>Lindegaard 1989 · STOP 1998</td></tr>
+<tr><td>BIS / cEEG</td><td>BIS 40–60 · seizure &gt;2.5 Hz ≥10 s · ESE ≥10 min or ≥20%/h · cEEG ≥24 h (≥48 h comatose)</td><td>B-Aware · BAG-RECALL · CERTA · TELSTAR</td></tr>
+<tr><td>Pupillometer</td><td>NPi ≥3 normal · &lt;3 abnormal · Δ ≥0.7 · CV &lt;0.8 · post-arrest NPi ≤2 at ≥72 h</td><td>ORANGE 2023 · Oddo 2018</td></tr>
+<tr><td>Chest drain</td><td>8–14 Fr Seldinger · safe triangle · ≤1–1.5 L then pause · suction −10 to −20 · tPA 10 mg + DNase 5 mg BD ×3 d</td><td>BTS 2023 · MIST-2 · Brown 2020 · RAMPP</td></tr>
+<tr><td>Underwater seal</td><td>2–3 cm under water · bottle ≥45 cm below chest · volume &gt; ½ max inspiration · never clamp bubbling drain</td><td>BTS 2023 procedures statement</td></tr>
+<tr><td>PDT kit</td><td>2nd–3rd ring · plt &gt;50, INR ≤1.5, aPTT &lt;50 · LMWH 12 h, DOAC 48 h · P/F &lt;100 + PEEP &gt;10 relative CI</td><td>ANZICS 2026 · TracMan · TRACHUS · Cochrane</td></tr>
+<tr><td>SB / Minnesota tube</td><td>Gastric 200–300 mL · traction 0.5–1 kg · oesophageal 30–45 mmHg · ≤24 h · intubate first</td><td>Baveno VII · Escorsell 2016 (SEMS)</td></tr>
+<tr><td>PICC / tunnelled</td><td>CVR ≤45% · basilic vein, green zone · tip CAJ · 10 mL syringe · avoid if eGFR &lt;45</td><td>MAGIC 2015 · Chopra 2013 · INS 2024 · CAVA</td></tr>
+<tr><td>IO</td><td>15/25/45 mm needles · humerus fastest · flush 10 mL · lidocaine 40 mg · ≤24 h</td><td>PARAMEDIC-3 · IVIO · AHA 2025 IV-first</td></tr>
+<tr><td>LP set</td><td>OP 10–20 cmH₂O · L3–4/L4–5 (Tuffier L4) · protein 0.15–0.45 g/L · glucose ratio ≥0.6 · plt &gt;40–50</td><td>Nath 2018 · IDSA/ESCMID</td></tr>
+<tr><td>PEG</td><td>&gt;4 weeks feeding · 20–24 Fr · feed at 4 h · bolster 0.5–1 cm · tract 2–4 wk</td><td>FOOD 2005 · ESGE 2021 · Cochrane prophylaxis</td></tr>
+</table></div>
+
+<div class="box" style="background:var(--soft);border-color:var(--line)" id="sources"><h4>Sources checked for the "latest" items</h4>
+<ul class="src">
+<li><a href="https://www.timc.fr/publication/hal-04475688v1">OXY-TC trial abstract</a> · <a href="https://clinicaltrials.gov/study/NCT03754114">BOOST-3 (NCT03754114)</a> · <a href="https://clinicaltrials.ucsf.edu/brain-hypoxia">BOOST-3 status (UCSF)</a></li>
+<li><a href="https://currents.neurocriticalcare.org/Literature-Watch/Article/the-neurological-pupil-index-for-outcome-prognostication-in-people-with-acute-brain-injury-orange-a-prospective-observational-multicentre-cohort-study">ORANGE study (Lancet Neurol 2023)</a> · <a href="https://www.tomwademd.net/when-do-we-need-continuous-eeg-monitoring-in-critically-ill-adults-and-children/">ACNS cEEG consensus — indications</a> · <a href="https://link.springer.com/article/10.1007/s11940-025-00838-6">Continuous EEG in day-to-day neurocritical care (2025 review)</a></li>
+<li><a href="https://www.anzics.org/wp-content/uploads/2026/04/ANZICS-Percutaneous-Dilatational-Tracheostomy-Consensus-Statement-2026.pdf">ANZICS PDT Consensus Statement 2026</a></li>
+<li><a href="https://brit-thoracic.org.uk/document-library/clinical-statements/pleural-procedures/bts-clinical-statement-on-pleural-procedures">BTS clinical statement on pleural procedures (2023)</a> · <a href="https://www.chestphysician.org/updated-pleural-disease-guidelines-from-the-british-thoracic-society">BTS pleural disease guideline 2023 summary</a></li>
+<li><a href="https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2024/11/06/18/40/paramedic-3">PARAMEDIC-3</a> · <a href="https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2024/11/06/18/48/ivio">IVIO</a> · <a href="https://professional.heart.org/en/science-news/2025-aha-guidelines-for-cpr-and-ecc\top-things-to-know">AHA 2025 — IV before IO</a></li>
+</ul></div>
+
+<p class="foot">Values are typical adult figures; device models, kits and local protocols differ — check the device in hand and your unit's policy. For revision only.</p>
+</div>
+</body>
+</html>

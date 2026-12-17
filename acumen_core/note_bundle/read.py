@@ -24,7 +24,7 @@ _HTML = {}    # (root, uid) -> (sig, html)
 
 def _sig(meta):
     return (meta.get("topic_sha"), meta.get("items_sha"), meta.get("template"), meta.get("rev"), meta.get("title"),
-            meta.get("system"), meta.get("subtopic"), meta.get("date_added"), str(meta.get("legacy")))
+            meta.get("system"), meta.get("subtopic"), meta.get("date_added"), str(meta.get("legacy")), meta.get("kind"), meta.get("order"))
 
 
 def _read(root, uid, name):
@@ -41,7 +41,7 @@ def _row(root, meta):
         items = None
     leg = meta.get("legacy") or {}
     shape = str(meta.get("shape") or "html")
-    return {
+    row = {
         "id": leg.get("id") or uid,
         "title": meta.get("title") or topic.fm.get("title") or uid,
         "md": plain.to_plain(topic, items),
@@ -53,6 +53,10 @@ def _row(root, meta):
         "html_rel": "",
         "uid": uid,
     }
+    if meta.get("kind") == "practical":               # theory rows stay exactly as before (golden-snapshot invariance)
+        row["kind"] = "practical"
+        row["order"] = meta.get("order") if isinstance(meta.get("order"), int) else 0
+    return row
 
 
 def rows(root):

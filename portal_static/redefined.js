@@ -224,7 +224,7 @@ VIEWS.today=function(){
   h+='</div></section>';
   return h};
 function readMins(n){return Math.max(1,Math.round((n.words||800)/220))}
-function noteById(id){return D.notes.find(function(n){return n.id===id||n.rel===id})}
+function noteById(id){return D.notes.find(function(n){return n.id===id||n.rel===id})||D.pnotes.find(function(n){return n.id===id})}
 function suggestNote(){var un=D.notes.filter(function(n){return !(PR.notes[n.id]&&PR.notes[n.id].r)});var a=un.length?un:D.notes;return a.length?a[Math.floor(Date.now()/864e5)%a.length]:null}
 function specSummary(){var o={notes:count(D.notes,'system'),cards:{},mcq:count(D.mcqs.map(function(q){return {system:q.s}}),'system')};D.decks.forEach(function(d){o.cards[d.specialty]=(o.cards[d.specialty]||0)+d.cards.length});return o}
 function mcqTotals(){var n=0,c=0;Object.keys(PR.mcq).forEach(function(k){n+=PR.mcq[k].n||0;c+=PR.mcq[k].c||0});return {n:n,c:c}}
@@ -240,13 +240,36 @@ function kindSwitch(kind,spec){
   var b=[['theory','Theory'],['practical','Practical']].map(function(k){
     return '<button data-go="topics"'+(k[0]==='practical'?' data-pkind="practical"':(spec?' data-pspec="'+esc(spec)+'"':''))+' aria-pressed="'+(kind===k[0])+'">'+k[1]+'</button>'}).join('');
   return '<div class="seg kindsw" role="group" aria-label="Topic type">'+b+'</div>'}
+/* Practical topics: tile = bundle system, sub-tile = one bundle page (portal/practical.py). Content only: no cards/MCQs/pearls. */
+function pTiles(){return (D.practical&&D.practical.tiles)||[]}
+function pRead(t){return t.topics.filter(function(x){return PR.notes[x.id]&&PR.notes[x.id].r}).length}
+function pKind(){var u=new URL(location);return u.searchParams.get('v')==='topics'&&u.searchParams.get('kind')==='practical'}
+function pTile(){var u=new URL(location),n=u.searchParams.get('spec')||'';return pTiles().filter(function(t){return t.title===n})[0]||null}
+function pRowHTML(n){return '<button class="trow pr" data-go="topic" data-pid="'+esc(n.id)+'">'+ringHTML(n,true)+'<span class="tbody"><span class="tt" title="'+esc(n.title)+'">'+esc(n.title)+'</span></span><span class="n">'+readMins(n)+' min</span></button>'}
+function pLanding(){
+  var ts=pTiles();
+  return kindSwitch('practical')+(ts.length?'<div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search practical topics" value="'+esc(S.topics.q)+'" aria-label="Search practical topics"></label></div>'+
+   '<div class="sysgrid" id="tsys"'+(norm(S.topics.q)?' hidden':'')+'>'+ts.map(function(t){var n=t.topics.length,read=pRead(t);
+     return '<button class="sys" style="--c:'+color(t.title)+'" data-go="topics" data-pkind="practical" data-pspec="'+esc(t.title)+'"><span class="hd"><span class="sw"></span>'+esc(t.title)+'</span>'+
+      '<span class="nums"><span><b>'+n+'</b> topic'+(n===1?'':'s')+'</span><span><b>'+read+'</b> read</span></span>'+
+      '<span class="bar" title="'+read+' of '+n+' read"><i class="b1" style="width:'+(read/n*100)+'%"></i></span></button>'}).join('')+'</div><p class="count-line" id="tcount"></p><div id="tlist"></div>':
+   '<div class="card empty kindempty">'+ic('i-clock')+'<h2>No practical topics yet</h2><p>Instruments and bedside skills will appear here.</p></div>')}
+function pTilePage(t){
+  var rows=t.topics.map(function(x){return noteById(x.id)}).filter(Boolean),read=pRead(t);
+  return kindSwitch('practical')+'<div class="crumbs"><button data-go="topics" data-pkind="practical">Practical</button>›<span>'+esc(t.title)+'</span></div><h1 class="pt">'+esc(t.title)+'</h1><p class="psub">'+rows.length+' topic'+(rows.length===1?'':'s')+' · '+read+' read.</p>'+
+   '<div class="card list">'+rows.map(pRowHTML).join('')+'</div>'}
+function pList(){
+  var q=norm(S.topics.q),el=$('#tlist'),ts=$('#tsys');if(!el)return;if(ts)ts.hidden=!!q;
+  if(!q){el.innerHTML='';$('#tcount').textContent='';return}
+  var rows=D.pnotes.filter(function(n){return q.split(' ').every(function(w){return norm(n.title+' '+n.system).indexOf(w)>-1})});
+  $('#tcount').textContent=rows.length+' topic'+(rows.length===1?'':'s');
+  el.innerHTML=rows.length?'<div class="card list">'+rows.map(function(n){return pRowHTML(n).replace('</span></span><span class="n">','</span><span class="mm"><span class="s">'+esc(n.system)+'</span></span></span><span class="n">')}).join('')+'</div>':'<div class="card empty">No topics match.</div>'}
 VIEWS.topics=function(){
   var T=S.topics;S.params={};
+  if(pKind()){T.spec='';var pt=pTile();return pt?pTilePage(pt):pLanding()}
   if(!T.view){try{T.view=localStorage.getItem('hc2-tview')}catch(e){}if(['list','outline','tiles'].indexOf(T.view)<0)T.view='list';T.status='all';T.sort='sub';T.open={}}
   var specs=count(D.notes,'system'),u=new URL(location);T.spec=u.searchParams.get('v')==='topics'?(u.searchParams.get('spec')||''):'';if(T.spec&&!specs[T.spec])T.spec='';
   var kind=u.searchParams.get('v')==='topics'&&u.searchParams.get('kind')==='practical'?'practical':'theory';
-  if(kind==='practical'){T.spec='';
-    return kindSwitch(kind)+'<div class="card empty kindempty">'+ic('i-clock')+'<h2>Practical topics are coming soon</h2><p>Hands-on procedures and bedside skills will appear here.</p></div>'}
   if(!T.spec){var sp=specSummary();
     return kindSwitch(kind)+
      '<div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search all topics" value="'+esc(T.q)+'" aria-label="Search topics"></label></div>'+
@@ -266,6 +289,7 @@ VIEWS.topics=function(){
     '<div class="tbar2"><div class="chips not-m" role="group" aria-label="Reading status">'+stats.map(function(x){return '<button class="chip" data-tst="'+x[0]+'" aria-pressed="'+(T.status===x[0])+'">'+x[1]+' <span class="mono" style="opacity:.6;font-size:12px">'+sc[x[0]]+'</span></button>'}).join('')+'</div>'+extra+'</div>'+
     '<p class="count-line" id="tcount"></p><div id="tlist"></div></div></div>'};
 AFTER.topics=function(){var T=S.topics;
+  if(pKind()){var pq=$('#tq');if(pq){pq.addEventListener('input',function(e){T.q=e.target.value;pList()});pList()}return}
   var sm=$('#tspecm');if(sm)sm.onchange=function(){go('topics',sm.value?{spec:sm.value}:null)};
   var st=$('#tstm');if(st)st.onchange=function(){T.status=st.value;render()};
   $$('[data-tvw]').forEach(function(b){b.onclick=function(){T.view=b.dataset.tvw;try{localStorage.setItem('hc2-tview',T.view)}catch(e){}render()}});
@@ -311,9 +335,9 @@ function tlist(){
         ns.map(function(n){return '<button class="tcard" data-go="topic" data-pid="'+esc(n.id)+'">'+ringHTML(n)+'<span><span class="tt">'+esc(n.title)+'</span><span class="tm">'+topicBadges(n)+'</span></span></button>'}).join('')+'</div></section>'}).join('')}
   el.innerHTML=html;
   $$('details.og',el).forEach(function(d){d.addEventListener('toggle',function(){var k=d.dataset.og,def=d.dataset.def==='1';if(d.open===def)delete T.open[k];else T.open[k]=d.open})})}
-function decksFor(n){var st=norm(n.subtopic),tt=norm(n.title);return D.decks.filter(function(d){if(d.specialty!==n.system)return false;var dt=norm(d.title);
+function decksFor(n){if(n.kind==='practical')return [];var st=norm(n.subtopic),tt=norm(n.title);return D.decks.filter(function(d){if(d.specialty!==n.system)return false;var dt=norm(d.title);
   return dt===st||(st&&st.indexOf(dt)>-1)||(st&&dt.indexOf(st)>-1)||(d.subtopics||[]).some(function(s){return norm(s)===st})||tt.indexOf(dt)>-1})}
-function mcqsFor(n){return D.mcqs.filter(function(q){return q.src===n.rel||(q.s===n.system&&q.t===n.subtopic)})}
+function mcqsFor(n){if(n.kind==='practical')return [];return D.mcqs.filter(function(q){return q.src===n.rel||(q.s===n.system&&q.t===n.subtopic)})}
 
 /* ---------------- Interactive HTML topics: sandboxed auto-height frame ---------------- */
 /* The topic's own HTML runs in <iframe sandbox="allow-scripts ..."> WITHOUT allow-same-origin, so its script cannot reach
@@ -401,25 +425,29 @@ VIEWS.topic=function(){
   var n=noteById((S.params||{}).id);if(!n)return '<div class="card empty">Topic not found. <a href="?v=topics" data-go="topics">Back to topics</a></div>';
   S.topic={note:n,maxP:(PR.notes[n.id]||{}).p||0};setLast({note:n.id,at:new Date().toISOString()});
   var ref='note:'+n.id,on=!!BM.items[ref],dk=decksFor(n),mq=mcqsFor(n),done=(PR.notes[n.id]||{}).r;
-  return '<div class="crumbs"><button data-go="topics">Topics</button>›<button data-go="topics" data-pspec="'+esc(n.system)+'">'+esc(n.system)+'</button>›<span>'+esc(n.subtopic)+'</span></div>'+
+  var prac=n.kind==='practical',tile=prac?pTiles().filter(function(t){return t.title===n.system})[0]:null;
+  var crumbs=prac?'<div class="crumbs"><button data-go="topics" data-pkind="practical">Practical</button>›<button data-go="topics" data-pkind="practical" data-pspec="'+esc(n.system)+'">'+esc(n.system)+'</button></div>':
+    '<div class="crumbs"><button data-go="topics">Topics</button>›<button data-go="topics" data-pspec="'+esc(n.system)+'">'+esc(n.system)+'</button>›<span>'+esc(n.subtopic)+'</span></div>';
+  return crumbs+
    '<div class="hub"><nav class="toc" id="toc" aria-label="On this page"></nav><article><header class="hub-head"><h1>'+esc(n.title)+'</h1>'+
-   '<div class="hub-meta">'+pill(n.system,n.subtopic)+'<span>'+ic('i-clock')+readMins(n)+' min read</span><span id="pctTxt">'+Math.round(S.topic.maxP)+'% read</span></div>'+
+   '<div class="hub-meta">'+pill(n.system,prac?'':n.subtopic)+'<span>'+ic('i-clock')+readMins(n)+' min read</span><span id="pctTxt">'+Math.round(S.topic.maxP)+'% read</span></div>'+
    '<div class="hub-actions"><button class="btn'+(done?' saved':' primary')+'" data-act="markRead">'+ic('i-check')+(done?'Read':'Mark as read')+'</button>'+
-   '<button class="btn'+(on?' saved':'')+'" data-bm="'+esc(ref)+'" data-meta="'+esc(JSON.stringify({kind:'note',title:n.title,system:n.system,type:'Theory',locator:{note:n.id}}))+'">'+ic(on?'i-bmf':'i-bm')+(on?'Saved':'Save')+'</button>'+
+   '<button class="btn'+(on?' saved':'')+'" data-bm="'+esc(ref)+'" data-meta="'+esc(JSON.stringify({kind:'note',title:n.title,system:n.system,type:prac?'Practical':'Theory',locator:{note:n.id}}))+'">'+ic(on?'i-bmf':'i-bm')+(on?'Saved':'Save')+'</button>'+
    (n.fmt==='html'?'':'<button class="btn" data-act="fs" data-d="-1" aria-label="Smaller text">A−</button><button class="btn" data-act="fs" data-d="1" aria-label="Larger text">A+</button>')+
-   (D.features.print_notes?'<a class="btn" href="/export/print?kind=note&file_name='+encodeURIComponent(n.id)+'&title='+encodeURIComponent(n.title)+'" target="_blank" rel="noopener">'+ic('i-print')+'Print</a>':'')+'</div></header>'+
+   (D.features.print_notes&&!prac?'<a class="btn" href="/export/print?kind=note&file_name='+encodeURIComponent(n.id)+'&title='+encodeURIComponent(n.title)+'" target="_blank" rel="noopener">'+ic('i-print')+'Print</a>':'')+'</div></header>'+
    '<div class="prose'+(n.fmt==='html'?' htmlnote':'')+'" id="noteBody"><div class="empty">Loading…</div></div></article>'+
-   '<aside class="prac" aria-label="Practise this topic"><div class="card"><h4>Practise this topic</h4>'+
+   (prac?'<aside class="prac" aria-label="More in this tile"><div class="card"><h4>More in '+esc(n.system)+'</h4><div class="list">'+((tile&&tile.topics)||[]).map(function(x){var m=noteById(x.id);return m?pRowHTML(m).replace('class="trow pr"','class="trow pr'+(m.id===n.id?' on':'')+'"'):''}).join('')+'</div></div></aside></div>':'<aside class="prac" aria-label="Practise this topic"><div class="card"><h4>Practise this topic</h4>'+
    dk.map(function(d){var st=deckStats(d);return '<button class="pa" data-act="studyDeck" data-deck="'+esc(d.id)+'"><span class="ic">'+ic('i-cards')+'</span><span><b>'+esc(d.title)+'</b><small>'+d.cards.length+' cards · '+st.due+' due · '+st.neu+' new</small></span></button>'}).join('')+
    (mq.length?'<button class="pa" data-act="topicMcq"><span class="ic">'+ic('i-quiz')+'</span><span><b>'+mq.length+' MCQs</b><small>Tutor mode, instant explanations</small></span></button>':'')+
    (!dk.length&&!mq.length?'<p class="muted" style="margin:0;font-size:14px">No flashcards or MCQs for this topic yet.</p>':'')+
-   '</div><div class="card" id="tPearls"><h4>Pearls</h4><div class="muted" style="font-size:14px">Loading…</div></div><div class="card" id="tRel"><h4>Related</h4><div class="muted" style="font-size:14px">Loading…</div></div></aside></div>'};
+   '</div><div class="card" id="tPearls"><h4>Pearls</h4><div class="muted" style="font-size:14px">Loading…</div></div><div class="card" id="tRel"><h4>Related</h4><div class="muted" style="font-size:14px">Loading…</div></div></aside></div>')};
 AFTER.topic=function(){
   if(!S.topic||!$('#noteBody'))return;var n=S.topic.note;
   api('/api/redefined/note?id='+encodeURIComponent(n.id)).then(function(d){
     var el=$('#noteBody');if(!el)return;
     if(d.fmt==='html'&&d.html){mountHtmlTopic(el,d.html,n.title);return}
     HF.el=null;var body=String(d.md||'').replace(/^\s*(<img[^\n]*\n)?\s*#\s+.*\n/,'').replace(/\[\^[\w.-]+\](?!:)/g,'');el.innerHTML=md(body);mathify(el);buildToc(el);onScrollRead()});
+  if(n.kind==='practical')return;
   var pearlBox=function(rows,lbl){var el=$('#tPearls');if(!el)return;el.innerHTML='<h4>Pearls'+(lbl?' · '+esc(lbl):'')+'</h4>'+(rows.length?rows.map(function(p){return '<div class="mini-pearl">'+mdi(trunc(p.pearl,220))+'</div>'}).join('')+
       '<div style="margin-top:10px"><button class="btn sm" data-go="pearls" data-pmode="quick" data-psystem="'+esc(n.system)+'">'+ic('i-bolt')+'Quick-fire '+esc(n.system)+'</button></div>':'<p class="muted" style="margin:0;font-size:14px">No pearls yet.</p>')};
   if(D.features.pearls)api('/api/redefined/pearls?system='+encodeURIComponent(n.system)+'&subtopic='+encodeURIComponent(n.subtopic)+'&limit=5').then(function(r){
@@ -885,7 +913,7 @@ function openArticle(a){if(!a)return;if(isGuideline(a)){openGuideline(a);return}
 function doi(x){x=String(x||'');return /^https?:/.test(x)?x:'https://doi.org/'+x}
 function openRef(ref){var i=ref.indexOf(':'),k=ref.slice(0,i),v=ref.slice(i+1);
   if(k==='paper'||k==='guideline'){var a=D.articles.find(function(x){return x.file_name===v});if(a)openArticle(a);else toast('Not available');return}
-  if(k==='theory'||k==='note'){var n=D.notes.find(function(x){return x.rel===v||x.id===v});if(n){closeReader();go('topic',{id:n.id})}else toast('Not available');return}
+  if(k==='theory'||k==='note'){var n=D.notes.find(function(x){return x.rel===v||x.id===v})||D.pnotes.find(function(x){return x.id===v});if(n){closeReader();go('topic',{id:n.id})}else toast('Not available');return}
   if(k==='deck'){var d=D.decks.find(function(x){return x.id===v});if(d)startCards([d],'review');return}
   if(k==='trial'){openTrial(v);return}
   if(k==='condensed'){var j=v.indexOf(':'),cs=v.slice(0,j),cn=v.slice(j+1),ut=D.trials.find(function(t){return (t.cond||[]).indexOf(cs+'/'+cn)>-1});if(ut)openTrial(ut.id);else toast('Not available');return}
@@ -907,6 +935,7 @@ function palSearch(q){var w=norm(q).split(' ').filter(Boolean),G=[];
   var take=function(arr,fn,lim){return arr.map(function(x){return [score(fn(x),w),x]}).filter(function(p){return p[0]}).sort(function(a,b){return b[0]-a[0]}).slice(0,lim).map(function(p){return p[1]})};
   if(!w.length){G.push({g:'Jump to',items:NAV.filter(function(n){return n.id&&(!n.feat||D.features[n.feat])}).map(function(n){return {t:n.label,s:'',run:function(){go(n.id)}}}).concat(extraJumps())})}
   else{var nt=take(D.notes,function(n){return n.title+' '+n.subtopic+' '+n.system},6);if(nt.length)G.push({g:'Topics',items:nt.map(function(n){return {t:n.title,s:n.system,run:function(){go('topic',{id:n.id})}}})});
+  var pn=take(D.pnotes,function(n){return n.title+' '+n.system},4);if(pn.length)G.push({g:'Practical',items:pn.map(function(n){return {t:n.title,s:n.system,run:function(){go('topic',{id:n.id})}}})});
     var L=CL();if(L){var cc=take(L.CALCS,function(c){return c.title+' '+c.blurb+' '+cvGroupsOf(c).join(' ')},5);if(cc.length)G.push({g:'Calculators',items:cc.map(function(c){return {t:c.title,s:cvGroupsOf(c)[0],run:function(){calcOpen(c.id,$('#calcBtn'))}}})})}
     var dk=take(D.decks,function(d){return d.title+' '+d.specialty+' '+(d.subtopics||[]).join(' ')},3);if(dk.length)G.push({g:'Flashcard decks',items:dk.map(function(d){return {t:d.title,s:d.cards.length+' cards',run:function(){startCards([d],'review')}}})});
     var mt={};D.mcqs.forEach(function(x){var k=x.s+'|'+x.t;mt[k]=(mt[k]||0)+1});var mk=take(Object.keys(mt),function(k){return k.replace('|',' ')},3);if(mk.length)G.push({g:'MCQs',items:mk.map(function(k){var p=k.split('|');return {t:p[1],s:mt[k]+' MCQs',run:function(){startMcq(pickMcqs({spec:p[0],topic:p[1],n:20,filter:'all'}),'tutor')}}})});
@@ -1175,7 +1204,7 @@ function renderUser(r){UA.data=r;var u=r.user,s=r.summary,self=isSelf(u),flags=O
   var wr=Object.keys(r.mcq).filter(function(k){return r.mcq[k].a===0});
   h+='<h2 class="sec">MCQs to revisit <span class="mono muted" style="font-size:13px">'+wr.length+'</span></h2>'+(wr.length?'<div class="card list">'+wr.slice(0,50).map(function(id){var q=D.mcqs.find(function(x){return x.id===id});return urow(esc(q?q.s+' · '+q.t:'Removed question'),r.mcq[id].c+' of '+r.mcq[id].n+' correct','<button class="btn sm" data-urm="mcq" data-uid="'+esc(id)+'">Clear</button>')}).join('')+'</div>'+(wr.length>50?'<p class="muted" style="font-size:13px;margin:8px 0 0">Showing 50 of '+wr.length+'. Use Reset MCQs to clear all.</p>':''):'<div class="card empty">Nothing to revisit</div>');
   // topics
-  var nk=Object.keys(r.notes).map(function(id){var n=D.notes.find(function(x){return x.id===id});return {id:id,t:n?n.title:'Removed topic',p:r.notes[id]}}).sort(function(a,b){return a.t.localeCompare(b.t)});
+  var nk=Object.keys(r.notes).map(function(id){var n=noteById(id);return {id:id,t:n?n.title:'Removed topic',p:r.notes[id]}}).sort(function(a,b){return a.t.localeCompare(b.t)});
   h+='<h2 class="sec">Topic progress <span class="mono muted" style="font-size:13px">'+nk.length+'</span></h2>'+(nk.length?'<div class="card list">'+nk.slice(0,100).map(function(n){return urow(esc(n.t),n.p.r?'Read':Math.round((n.p.p||0)*100)+'% read','<button class="btn sm" data-urm="notes" data-uid="'+esc(n.id)+'">Clear</button>')}).join('')+'</div>'+(nk.length>100?'<p class="muted" style="font-size:13px;margin:8px 0 0">Showing 100 of '+nk.length+'. Use Reset topics to clear all.</p>':''):'<div class="card empty">No topics started</div>');
   // reset
   h+='<h2 class="sec">Reset</h2><div class="chips"><button class="btn sm" data-ureset="cards">Reset flashcards</button><button class="btn sm" data-ureset="mcq">Reset MCQs</button><button class="btn sm" data-ureset="notes">Reset topics</button><button class="btn sm" data-ureset="activity">Reset activity and streak</button><button class="btn sm" data-ureset="bookmarks">Clear saved items</button><button class="btn sm danger" data-ureset="all">Reset all progress</button></div>';
@@ -1227,7 +1256,7 @@ var slowT=setTimeout(function(){var n=$('#skelNote');if(n)n.textContent='Waking 
 function bootFail(){clearTimeout(slowT);var v=$('#view');v.removeAttribute('aria-busy');v.innerHTML='<div class="card skelerr" role="alert"><h2 class="serif" style="margin:0">Could not load hack.CCM</h2><p class="muted" style="margin:0">The server did not answer. Check your connection and try again.</p><button class="btn primary" id="bootRetry">Try again</button></div>';$('#bootRetry').onclick=function(){location.reload()}}
 Promise.all([api('/api/redefined/bootstrap'),api('/api/redefined/progress').catch(function(){return null})]).then(function(r){if(!r[0]||!r[0].user)throw new Error('bootstrap');return r}).then(function(r){
   clearTimeout(slowT);$('#view').removeAttribute('aria-busy');
-  D=r[0];if(r[1])PR=Object.assign(PR,r[1]);
+  D=r[0];D.pnotes=[];((D.practical&&D.practical.tiles)||[]).forEach(function(t){t.topics.forEach(function(x){D.pnotes.push({id:x.id,rel:x.id,title:x.title,system:t.title,subtopic:x.subtopic||'',words:x.words,fmt:'html',kind:'practical',order:x.order})})});if(r[1])PR=Object.assign(PR,r[1]);
   if(D.local_dev){$('#logoutBtn').style.display='none';$('#logoutBtn2').style.display='none'}
   $('#avatar').textContent=(D.user.name||'?').charAt(0).toUpperCase();
   readURL();renderStreak();renderNav();render();

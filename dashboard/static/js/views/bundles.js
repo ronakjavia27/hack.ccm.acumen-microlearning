@@ -1,4 +1,4 @@
-// Note bundles (note_bundles/<uid>/): edit topic.md + items.json, check, preview, re-project, export.
+// Note bundles (note_bundles/<uid>/ = Theory, practical_bundles/<uid>/ = Practical): edit topic.md + items.json, check, preview, re-project, export.
 // Saving goes through the same validation + projection as the drop-folder ingester; owned flashcards / MCQs / pearls
 // are never edited directly in their own views.
 import { $, $$, esc, pill, toast, openSheet, closeSheet } from '../ui.js';
@@ -11,12 +11,12 @@ const countChips = r => `<span class="pill published">▤ ${r.cards}</span><span
 
 export function bundles(el) {
   mountList(el, {
-    kind: 'bundles', title: 'Bundles', sub: 'Notes stored as note_bundles/<uid>/ — one topic + its flashcards, MCQs and pearls',
+    kind: 'bundles', title: 'Bundles', sub: 'Notes stored as bundles — one topic + its flashcards, MCQs and pearls (Theory in note_bundles/, Practical in practical_bundles/)',
     grid: '1fr 380px', headers: ['Note', 'System · rev · items'],
     main: r => `<div class="t">${esc(r.title)}</div><div class="s">${esc(r.slug)} · <code>${esc(r.uid)}</code>${r.seed ? ' · migrated' : ''}</div>`,
-    meta: r => `<span class="tag">${esc(r.system)}</span><span class="s">${esc(r.subtopic)}</span><span class="pill">rev ${r.rev}</span>${countChips(r)}`,
+    meta: r => `${r.kind === 'practical' ? '<span class="pill info">practical</span>' : ''}<span class="tag">${esc(r.system)}</span><span class="s">${esc(r.subtopic)}</span><span class="pill">rev ${r.rev}</span>${countChips(r)}`,
     search: r => [r.title, r.slug, r.uid, r.subtopic, r.legacy_id].join(' '),
-    filters: [{ key: 'system', label: 'All systems', get: r => r.system }],
+    filters: [{ key: 'kind', label: 'Theory + Practical', get: r => r.kind }, { key: 'system', label: 'All systems / tiles', get: r => r.system }],
     open: (r, reload) => openBundle(r, reload),
   });
 }

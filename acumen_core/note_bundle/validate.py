@@ -147,15 +147,29 @@ def validate_bundle(topic_text, items_text, mode="chat", store=None, config=None
     if topic.header is None or not topic.fm or items.header is None:
         return rep                                       # nothing else is meaningful without the basics
 
+    # ---- kind (theory = absent) must match the store this note is ingested into
+    practical = topic.fm.get("kind") == "practical"
+    if store is not None and topic.fm.get("kind") in (None, "practical"):
+        store_kind = getattr(store, "kind", "theory")
+        if (store_kind == "practical") != practical:
+            iss.append(Issue("E-KIND", "this is a %s note but the store is the %s store" % ("practical" if practical else "theory", store_kind), "topic.md"))
+    if practical:
+        cfg.setdefault("card_count", (0, spec.CARD_COUNT[1]))
+        cfg.setdefault("mcq_min", 0)
+        cfg.setdefault("pearl_min", 0)
+
     # ---- taxonomy
     vocab = _vocabulary()
     system, subtopic = topic.fm.get("system"), topic.fm.get("subtopic")
     systems = set(vocab) | set(spec.EXTRA_SYSTEMS)
-    if system not in systems:
+    if practical:
+        if not (isinstance(system, str) and re.match(spec.SAFE_NAME_RE, system) and system == system.strip()):
+            add("E-TAXON", "practical system (tile name) %r must be 2-80 characters without / \\ : * ? \" < > |" % (system,), "topic.md")
+    elif system not in systems:
         add("E-TAXON", "system %r is not a known system (%s)" % (system, ", ".join(sorted(systems))), "topic.md")
     if not (isinstance(subtopic, str) and re.match(spec.SAFE_NAME_RE, subtopic)) or subtopic != subtopic.strip():
         add("E-TAXON", "subtopic %r must be 2-80 characters without / \\ : * ? \" < > | (it becomes a folder and deck file name)" % (subtopic,), "topic.md")
-    elif system in vocab and subtopic not in vocab[system]:
+    elif not practical and system in vocab and subtopic not in vocab[system]:
         iss.append(Issue("W-TAXON", "subtopic %r is not in the vocabulary for %s: a new folder/deck will be created (known: %s)" % (subtopic, system, "; ".join(vocab[system][:12])), "topic.md"))
 
     # ---- trial render (validates directives, tables, inline markup, URLs, attributes, raw policy)
@@ -177,8 +191,10 @@ def validate_bundle(topic_text, items_text, mode="chat", store=None, config=None
     plain_md = _plain.to_plain(topic, None)               # topic words only: card text is not topic content
     words, _heads = _plain.counts(plain_md)
     rep.stats.update({"words": words, "sections": len(topic.sections), "bytes": len(topic.text.encode("utf-8"))})
-    if words < spec.MIN_TOPIC_WORDS or len(topic.sections) < spec.MIN_SECTIONS:
-        iss.append(Issue("E-THIN", "topic has %d words in %d sections (needs >= %d words and >= %d sections)" % (words, len(topic.sections), spec.MIN_TOPIC_WORDS, spec.MIN_SECTIONS), "topic.md"))
+    min_words = spec.PRACTICAL_MIN_WORDS if practical else spec.MIN_TOPIC_WORDS
+    min_secs = spec.PRACTICAL_MIN_SECTIONS if practical else spec.MIN_SECTIONS
+    if words < min_words or len(topic.sections) < min_secs:
+        iss.append(Issue("E-THIN", "topic has %d words in %d sections (needs >= %d words and >= %d sections)" % (words, len(topic.sections), min_words, min_secs), "topic.md"))
     cites = set()
     refs = 0
     for s in topic.sections:
