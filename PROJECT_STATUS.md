@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-17 (Practical topics as note bundles, local, not pushed) · previously 2026-12-07 · docs synced after HTML topics, table viewer, Serendipity and specialty-first landings (on `main`)_
+_Last updated: 2026-12-22 (Practical elaboration pilot, 3 pages on the working branch, awaiting owner review of depth, style and accuracy before the other pages; not on `main`) · previously 2026-12-17 (Practical topics as note bundles, local, not pushed) · previously 2026-12-07 · docs synced after HTML topics, table viewer, Serendipity and specialty-first landings (on `main`)_
 
 ## Snapshot
 

@@ -5,6 +5,29 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## YYYY-MM-DD — <short title>
+- **Type:** feature | fix | refactor | data | infra | docs | security
+- **Features:** P-xx, C-xx, G-xx (IDs from FEATURES.md)
+- **Summary:** what changed and why (1-3 lines)
+- **Files:** key paths
+- **Dependencies checked:** upstream/downstream features reviewed (from DEPENDENCY_MAP.md)
+- **Verification:** what was run / observed
+- **Docs updated:** which docs changed
+- **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
+```
+
+---
+
+## 2026-12-22 — Practical elaboration pilot: collapsible examiner Q&A, phone-fit tables, 3 cited pages
+- **Type:** feature (note-bundle dialect) + content (3 practical pages) + dev tooling
+- **Features:** X-18 (Practical bundles), skill `hackccm-practical-bundle`
+- **Summary:** New directive `::: ask <question>` (answer collapsed, opens on tap; question and answer stay in search/word text). New opt-in table class `{: .fit}` in the practical stylesheet so a 2-3 column table wraps inside a phone screen instead of scrolling. Pilot pages rewritten to viva depth with numbered references, examiner Q&A and diagrams: FloTrac, cardiac output monitors compared, IABP (ids unchanged, rev 0 -> 1). Awaiting owner review before the other pages. `scripts/practical_noloss.py` lists any number or bold term a rewrite dropped; `viva_to_hcm.py --update` now skips pages that have been edited (rev > 0).
+- **Files:** `acumen_core/note_bundle/{spec,parse,render,plain}.py`, `acumen_core/note_bundle/template/topic.p1.css`, `scripts/practical_noloss.py` (new), `scripts/migrate/viva_to_hcm.py`, `scripts/test_note_bundle.py`, `docs/NOTE_BUNDLE_SPEC.md`, both bundle skills (regenerated validator and dialect; practical SKILL.md), `practical_bundles/{7xc274ge,5fvc8r5q,w62ac3da}`
+- **Dependencies checked:** the CSS is loaded only for template `p1`, so Theory pages are unaffected; no portal API, KV or progress-key change. The Theory skill's validator copy changed, so the plugin zip needs a re-upload.
+- **Verification:** `scripts/test_note_bundle.py` 112/112; `build_skill_validator.py --check` up to date; golden snapshot against `bbe9742` with `NOTE_BUNDLES=0` and `=1` identical (run before the content and CSS edits); no-loss check clean on the 3 pages; Playwright 390 px light and dark: Q&A opens and the frame resizes, figures render, every citation resolves; only the pre-existing 6-column comparison table scrolls sideways
+- **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, PROJECT_STATUS, AGENTS, FILE_INDEX, HOW_TO_RUN, NOTE_BUNDLE_SPEC
+- **Follow-ups:** clinical accuracy needs the owner's review; some viva-file values were carried over unverified; not on `main`; no production KV or Vercel test
+
 ## 2026-12-17 — Practical topics as note bundles (Topics > Practical: 17 tiles, 86 instrument pages)
 - **Type:** feature (note-bundle format extension + portal UI/API + console + skill + content)
 - **Features:** P-07 (Topics; Practical no longer an empty state), P-04 (bootstrap `practical`), X-18 (new: Practical bundles), skill `hackccm-practical-bundle` (new)
@@ -62,17 +85,6 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Verification:** Playwright on the rendered DKA note at 454 px (light, dark): 6 algo blocks, frame left 0 and width equal to the viewport, no horizontal overflow, no page errors; 1440 px and 700 px layouts checked unchanged; `test_note_bundle` 95/95. Not tested: real devices, the other algo-using notes, the print route.
 - **Docs updated:** this file
 - **Follow-ups:** the portal title block and the note's own hero still repeat the title on phones, and the portal top bar stays pinned while reading (options 1 and 3 from the review, not applied)
-
-## YYYY-MM-DD — <short title>
-- **Type:** feature | fix | refactor | data | infra | docs | security
-- **Features:** P-xx, C-xx, G-xx (IDs from FEATURES.md)
-- **Summary:** what changed and why (1-3 lines)
-- **Files:** key paths
-- **Dependencies checked:** upstream/downstream features reviewed (from DEPENDENCY_MAP.md)
-- **Verification:** what was run / observed
-- **Docs updated:** which docs changed
-- **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
-```
 
 ---
 

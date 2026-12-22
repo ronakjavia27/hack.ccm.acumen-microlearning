@@ -10,6 +10,13 @@ header.hero .chips span:first-child{background:var(--on-accent);color:var(--teal
 section>h2{font-size:19px}
 section>h2::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--teal)}
 
+/* examiner questions (`::: ask <question>`): closed by default, the answer may hold paragraphs, lists and tables */
+details.ask{margin:8px 0}
+details.ask summary{display:flex;gap:2px;align-items:baseline}
+details.ask .a::before{display:none}
+details.ask .a>:first-child{margin-top:0}
+details.ask .a>:last-child{margin-bottom:0}
+
 /* at a glance: three boxes (what it is / why it matters / the number to quote) */
 .grid.glance{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .card.gl1{border-top:4px solid var(--blue)}
@@ -46,3 +53,7 @@ section>h2::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:5
 /* tables of instruments are wide: wrap long cells instead of one very long line */
 .tw td,.tw th{white-space:normal}
 .tw table{min-width:480px}
+
+/* opt-in `{: .fit}` under a 2-3 column table: it wraps inside a phone screen instead of scrolling sideways */
+.tw table.fit{min-width:0}
+.tw table.fit td,.tw table.fit th{text-align:left;vertical-align:top;padding:7px 6px}

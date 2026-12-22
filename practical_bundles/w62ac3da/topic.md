@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-iabp | uid: w62ac3da | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-iabp | uid: w62ac3da | rev: 1 | dialect: 1 -->
 ---
 title: "Intra-aortic balloon pump (IABP)"
 h1: "Intra-aortic balloon pump (IABP)"
@@ -11,10 +11,39 @@ kind: "practical"
 order: 1402
 ---
 
+## At a glance {#glance toc="Glance"}
+
+::: grid glance
+::: card gl1
+#### Key numbers
+
+Balloon 34 / 40 / 50 mL by height · tip 1–2 cm distal to left subclavian · occludes 80–90% of aorta
+:::
+
+::: card gl2
+#### Must-quote
+
+IABP-SHOCK II: no mortality benefit · 2025 ACC/AHA: routine use in AMI-CS is Class 3
+:::
+
+::: card gl3
+#### Classic trap
+
+Late deflation: the left ventricle ejects against an inflated balloon
+:::
+:::
+
 ## 1 · Working principle {#working-principle toc="1 Working principle"}
 
 - **Inflation at the dicrotic notch** (aortic valve closure) → displaces blood → **diastolic augmentation** → ↑ coronary perfusion pressure (coronaries fill in diastole) and ↑ perfusion of distal organs.
 - **Deflation just before systole** (on R wave / pre-ejection) → "vacuum" effect → ↓ aortic end-diastolic pressure → **↓ afterload**, ↓ LV wall tension, ↓ myocardial O₂ demand; CO ↑ ~0.5–1 L/min.
+| Phase | Pressure effect | Benefit |
+| --- | --- | --- |
+| Diastole (inflated) | Aortic diastolic pressure rises | More coronary and distal perfusion |
+| Just before systole (deflates) | Aortic end-diastolic pressure falls | Less afterload and LV work |
+{: .fit}
+
+- It assists the heart's own output; it does not replace it. It needs an ejecting ventricle and a usable trigger.
 - **Why helium?** Low density → fast shuttle in and out of the balloon (accurate timing at high heart rates); inert. CO₂ is more soluble in blood (safer if the balloon ruptures) but denser and slower — used in older consoles.
 
 ::: figure iabp-1-2-waveform alt="IABP 1:2 waveform"
@@ -27,10 +56,17 @@ IABP 1:2 waveform
 
 ## 2 · Components {#components toc="2 Components"}
 
-- **Catheter**: 7.5–8 Fr dual lumen — outer lumen for helium, inner lumen for aortic pressure (or fibreoptic sensor at tip) and guidewire; polyurethane balloon.
-- **Balloon sizes** (by height): **34 mL** (152–162 cm) · **40 mL** (162–182 cm) · **50 mL** (>182 cm). Balloon should occlude 80–90% of aortic diameter.
-- **Console**: helium cylinder, compressor/solenoid valves, trigger selection (ECG, pressure, pacer, internal), timing controls, assist ratio, augmentation volume, alarms, battery.
-- Sheath (or sheathless) femoral insertion; ECG leads and transducer to console.
+| Part | Detail and function |
+| --- | --- |
+| **Catheter** | 7.5–8 Fr dual lumen, polyurethane balloon |
+| Outer lumen | Helium in and out |
+| Inner lumen | Guidewire, then aortic pressure (or a fibreoptic sensor at the tip) |
+| Sheath (or sheathless) | Femoral insertion |
+| **Console** | Helium cylinder, compressor and solenoid valves, trigger selection, timing controls, assist ratio, augmentation volume, alarms, battery |
+| Inputs | ECG leads and arterial transducer to the console |
+{: .fit}
+
+- **Balloon sizes** (by height): **34 mL** (152–162 cm) · **40 mL** (162–182 cm) · **50 mL** (>182 cm). Balloon should occlude 80–90% of aortic diameter: too large risks aortic injury, too small gives weak augmentation.
 
 ## 3 · Indications & contraindications {#indications-contraindications toc="3 Indications"}
 
@@ -56,12 +92,29 @@ IABP 1:2 waveform
 :::
 :::
 
+| Contraindication | Why |
+| --- | --- |
+| Aortic regurgitation | Diastolic inflation drives more blood back into the LV |
+| Dissection, aneurysm | The catheter or balloon can extend or rupture the diseased wall |
+| Severe peripheral vascular disease, grafts | Limb ischaemia and vessel injury; vascular disease predicts major complications[^2] |
+| Bleeding, cannot anticoagulate | Access-site and retroperitoneal bleeding |
+| Uncontrolled sepsis | Infection of an indwelling intravascular device |
+{: .fit}
+
 ## 4 · Settings & normal values {#settings-normal-values toc="4 Settings"}
 
-- **Position**: tip **1–2 cm distal to left subclavian artery** — on CXR at the 2nd–3rd intercostal space / just above the carina; proximal end above renal arteries.
-- **Trigger**: ECG (R wave) preferred; arterial pressure if ECG noisy; pacer trigger if paced; internal (asynchronous) only during cardiac arrest/CPB.
-- **Assist ratio** 1:1 (full), 1:2 to assess timing and to wean, 1:3.
-- **Anticoagulation**: heparin (aPTT ~1.5–2×) per local protocol; some omit at 1:1 when bleeding risk high.
+| Setting | Value | Why |
+| --- | --- | --- |
+| **Position** | Tip **1–2 cm distal to left subclavian artery**; CXR: 2nd–3rd intercostal space, just above the carina | Higher blocks arch branches; lower blocks renal and mesenteric flow |
+| Lower end | Above the renal arteries | Protects kidneys and gut |
+| **Trigger** | ECG (R wave) preferred; arterial pressure if ECG noisy; pacer if paced | Tells the console where each cycle starts |
+| Internal trigger | Only during cardiac arrest or CPB | Asynchronous: ignores the patient's rhythm |
+| **Assist ratio** | 1:1 full; 1:2 to check timing and wean; 1:3 | 1:2 puts assisted and unassisted beats side by side |
+| Timing | Inflate at the dicrotic notch; deflate so end-diastolic pressure is 5–10 mmHg below unassisted | Augmentation without extra afterload[^1] |
+| **Anticoagulation** | Heparin (aPTT ~1.5–2×) per local protocol; some omit at 1:1 when bleeding risk high | Clot on the balloon or catheter |
+{: .fit}
+
+- **Do not trust auto-timing blindly**: in a review of 165 patients, the share of correctly timed deflations fell from 53.6% to 44.4% after a console with an automatic mode was introduced.[^1]
 - **Never leave the balloon static** in the patient for more than a few minutes (thrombus) — follow manufacturer manual-inflation instructions if console fails.
 - **Weaning**: 1:1 → 1:2 → 1:3 (or ↓ augmentation volume) over hours with stable haemodynamics; stop heparin before removal.
 
@@ -73,7 +126,38 @@ IABP 1:2 waveform
 | Late inflation | Notch visible before augmentation | Sub-optimal coronary perfusion |
 | Early deflation | Sharp drop after augmentation, assisted EDP = unassisted EDP | No afterload reduction, possible retrograde coronary/carotid flow |
 | **Late deflation** (most dangerous) | Assisted EDP ≥ unassisted EDP; prolonged rise of assisted systole | **↑ afterload**, ↑ O₂ demand, LV ejects against inflated balloon |
-{: noclass}
+{: noclass .fit}
+
+::: figure iabp-timing-errors wide alt="Four arterial traces showing early inflation, late inflation, early deflation and late deflation against correct timing"
+The four timing errors, drawn over correct timing.
+<svg viewBox="0 0 420 296">
+<rect x="4" y="4" width="204" height="132" rx="8" fill="none" stroke="var(--line)" stroke-width="1"/>
+<text x="12" y="21" font-size="13" font-weight="700" fill="currentColor">Early inflation</text>
+<line x1="10" y1="91.1" x2="202" y2="91.1" stroke="var(--blue)" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M10.0 91.1 L17.0 74.3 L24.0 55.4 L31.0 49.1 L37.9 52.2 L47.7 62.8 L57.5 73.2 L65.9 80.6 L71.5 65.9 L78.5 40.7 L84.0 32.3 L93.8 40.7 L110.6 59.6 L127.4 76.4 L135.7 91.1 L144.1 103.7 L149.7 107.9 L156.7 91.1 L165.1 69.1 L174.9 59.6 L183.2 63.8 L200.0 78.5" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 3"/>
+<path d="M10.0 91.1 L17.0 74.3 L24.0 55.4 L31.0 49.1 L37.9 52.2 L43.5 58.6 L49.1 47.0 L57.5 32.3 L68.7 38.6 L88.2 57.5 L110.6 73.2 L127.4 84.8 L144.1 103.7 L149.7 107.9 L156.7 91.1 L165.1 69.1 L174.9 59.6 L183.2 63.8 L200.0 78.5" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="12" y="128" font-size="11" fill="var(--muted)">Notch lost; rises out of systole</text>
+<rect x="216" y="4" width="204" height="132" rx="8" fill="none" stroke="var(--line)" stroke-width="1"/>
+<text x="224" y="21" font-size="13" font-weight="700" fill="currentColor">Late inflation</text>
+<line x1="222" y1="91.1" x2="414" y2="91.1" stroke="var(--blue)" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M222.0 91.1 L229.0 74.3 L236.0 55.4 L243.0 49.1 L249.9 52.2 L259.7 62.8 L269.5 73.2 L277.9 80.6 L283.5 65.9 L290.5 40.7 L296.0 32.3 L305.8 40.7 L322.6 59.6 L339.4 76.4 L347.7 91.1 L356.1 103.7 L361.7 107.9 L368.7 91.1 L377.1 69.1 L386.9 59.6 L395.2 63.8 L412.0 78.5" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 3"/>
+<path d="M222.0 91.1 L229.0 74.3 L236.0 55.4 L243.0 49.1 L249.9 52.2 L259.7 62.8 L269.5 73.2 L277.9 80.6 L284.9 76.4 L294.6 80.6 L300.2 82.7 L305.8 63.8 L314.2 47.0 L322.6 55.4 L339.4 74.3 L356.1 103.7 L361.7 107.9 L368.7 91.1 L377.1 69.1 L386.9 59.6 L395.2 63.8 L412.0 78.5" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="224" y="128" font-size="11" fill="var(--muted)">Notch seen before augmentation</text>
+<rect x="4" y="142" width="204" height="132" rx="8" fill="none" stroke="var(--line)" stroke-width="1"/>
+<text x="12" y="159" font-size="13" font-weight="700" fill="currentColor">Early deflation</text>
+<line x1="10" y1="229.1" x2="202" y2="229.1" stroke="var(--blue)" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M10.0 229.1 L17.0 212.3 L24.0 193.4 L31.0 187.1 L37.9 190.2 L47.7 200.8 L57.5 211.2 L65.9 218.6 L71.5 203.9 L78.5 178.7 L84.0 170.3 L93.8 178.7 L110.6 197.6 L127.4 214.4 L135.7 229.1 L144.1 241.7 L149.7 245.9 L156.7 229.1 L165.1 207.1 L174.9 197.6 L183.2 201.8 L200.0 216.5" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 3"/>
+<path d="M10.0 229.1 L17.0 212.3 L24.0 193.4 L31.0 187.1 L37.9 190.2 L47.7 200.8 L57.5 211.2 L65.9 218.6 L71.5 203.9 L78.5 178.7 L84.0 170.3 L93.8 180.8 L102.2 212.3 L109.2 243.8 L116.2 245.9 L127.4 235.4 L138.5 230.2 L149.7 229.1 L156.7 212.3 L165.1 193.4 L174.9 187.1 L183.2 190.2 L200.0 208.1" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="12" y="266" font-size="11" fill="var(--muted)">Sharp fall, then back to baseline</text>
+<rect x="216" y="142" width="204" height="132" rx="8" fill="none" stroke="var(--line)" stroke-width="1"/>
+<text x="224" y="159" font-size="13" font-weight="700" fill="currentColor">Late deflation</text>
+<line x1="222" y1="229.1" x2="414" y2="229.1" stroke="var(--blue)" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M222.0 229.1 L229.0 212.3 L236.0 193.4 L243.0 187.1 L249.9 190.2 L259.7 200.8 L269.5 211.2 L277.9 218.6 L283.5 203.9 L290.5 178.7 L296.0 170.3 L305.8 178.7 L322.6 197.6 L339.4 214.4 L347.7 229.1 L356.1 241.7 L361.7 245.9 L368.7 229.1 L377.1 207.1 L386.9 197.6 L395.2 201.8 L412.0 216.5" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 3"/>
+<path d="M222.0 229.1 L229.0 212.3 L236.0 193.4 L243.0 187.1 L249.9 190.2 L259.7 200.8 L269.5 211.2 L277.9 218.6 L283.5 203.9 L290.5 178.7 L296.0 170.3 L305.8 177.7 L322.6 191.3 L339.4 201.8 L356.1 212.3 L364.5 218.6 L375.7 211.2 L389.6 199.7 L403.6 195.5 L412.0 197.6" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="224" y="266" font-size="11" fill="var(--muted)">End-diastole raised; slow upstroke</text>
+<text x="4" y="290" font-size="11" fill="var(--muted)">Red: error · grey dashes: correct timing · blue dots: unassisted EDP</text>
+</svg>
+:::
 
 | Alarm | Action |
 | --- | --- |
@@ -82,15 +166,87 @@ IABP 1:2 waveform
 | Poor augmentation | Low SV, hypovolaemia, tachycardia, balloon too small/in sheath, leak |
 | Kinked catheter / high pressure | Straighten leg (keep hip extended), check position on CXR |
 | Low helium | Change cylinder |
-{: noclass}
+{: noclass .fit}
 
 ## 6 · Complications {#complications toc="6 Complications"}
 
-- **Limb ischaemia** (check distal pulses hourly), vascular injury (dissection, pseudoaneurysm, haematoma, retroperitoneal bleed) · **malposition**: too high → left subclavian/carotid occlusion (left arm ischaemia, stroke); too low → renal/mesenteric ischaemia (↓ urine output) · thrombocytopenia, haemolysis · **balloon rupture → helium embolism**, balloon entrapment · thromboembolism, stroke · infection · aortic dissection/perforation.
+| Complication | Prevent | Manage |
+| --- | --- | --- |
+| == Insertion |
+| Vascular injury: dissection, pseudo­aneurysm, haematoma, retro­peritoneal bleed, aortic perforation | Ultrasound-guided access, wire and balloon under imaging | Stop, image, vascular surgery |
+| **Malposition**: too high → left subclavian or carotid occlusion (left arm ischaemia, stroke); too low → renal or mesenteric ischaemia (↓ urine output) | Fluoroscopy or CXR; recheck daily | Reposition under imaging |
+| == In use |
+| **Limb ischaemia** | Check distal pulses hourly; smallest system | Remove or change site; vascular review |
+| Thrombo­cytopenia, haemolysis, thrombo­embolism, stroke | Anti­coagulation per protocol; daily counts | Treat cause; remove if severe |
+| **Balloon rupture → helium embolism**, balloon entrapment | Watch the helium line for blood | Stop pumping, remove promptly |
+| Infection | Asepsis, short duration | Cultures, antibiotics, remove |
+| == Removal |
+| Bleeding, distal embolism, vessel injury | Stop heparin first; deflate; withdraw balloon and sheath together | Manual compression; check pulses |
+{: .fit}
+
+| How often | Figure |
+| --- | --- |
+| Major complications (limb ischaemia, severe bleeding, balloon leak, death from insertion or failure), registry of 16,909 | 2.6%; higher with female sex, older age, peripheral vascular disease[^2] |
+| IABP-SHOCK II, IABP vs control: major bleeding | 3.3% vs 4.4%[^3] |
+| IABP-SHOCK II, IABP vs control: peripheral ischaemia | 4.3% vs 3.4%[^3] |
+{: .fit}
 
 ## 7 · Limitations & key evidence {#limitations-key-evidence toc="7 Limitations"}
 
 - Modest support (~0.5–1 L/min); depends on native LV function and stable rhythm; ineffective in tachycardia/severe AR.
-- **IABP-SHOCK II** (Thiele, NEJM 2012; n=600): 30-day mortality 39.7% vs 41.3% (RR 0.96); no difference at 1 and 6 years.
-- **CRISP-AMI** (JAMA 2011): no infarct-size reduction in anterior STEMI without shock.
-- **2025 ACC/AHA ACS**: routine IABP in AMI-CS Class 3 (no benefit); still used for mechanical complications and as bridge (ESC: may be considered).
+
+| Trial and patients | Result (IABP vs no IABP) | Take-home |
+| --- | --- | --- |
+| **IABP-SHOCK II** (Thiele, NEJM 2012; n=600): AMI with shock, early revascular­isation[^3][^4][^5] | 30-day mortality 39.7% vs 41.3% (RR 0.96); no difference at 1 and 6 years (66.3% vs 67.0%) | No survival benefit |
+| **CRISP-AMI** (JAMA 2011), 337: anterior STEMI without shock[^6] | No infarct-size reduction (42.1% vs 37.5% of LV mass) | Not for infarct protection |
+| BCIS-1 (JAMA 2010), 301: high-risk PCI, EF ≤30%[^7] | Major events 15.2% vs 16.0%; procedural complications 1.3% vs 10.7% | Not routine before PCI |
+| Altshock-2 (JACC 2025), 101, stopped for futility: heart-failure shock awaiting transplant or VAD[^8] | Alive or bridged at 60 days 81% vs 75% (not significant) | Early IABP not proven |
+{: .fit}
+
+- **2025 ACC/AHA ACS**: routine IABP in AMI-CS Class 3 (no benefit);[^9] still used for mechanical complications and as bridge (ESC: may be considered).
+- With ECPR, pooled cohort data (5260 adults) showed no overall difference in short-term survival or ECMO weaning from adding an IABP.[^10]
+
+## Examiner questions {#viva-questions toc="Viva Q&A"}
+
+::: ask Explain counterpulsation.
+The balloon inflates in diastole, raising aortic diastolic pressure and coronary perfusion, and deflates just before systole, lowering the pressure the left ventricle must eject against.
+:::
+
+::: ask How do you check the timing?
+Set **1:2** and compare beats. Inflation should form a sharp V at the dicrotic notch; assisted end-diastolic pressure should be below the unassisted value, and the next systole lower than an unassisted one.[^1]
+:::
+
+::: ask Which timing error is most dangerous, and why?
+**Late deflation**: the balloon is still inflated as the ventricle ejects, so afterload and myocardial oxygen demand rise. End-diastolic pressure is not reduced and the next upstroke is slow.
+:::
+
+::: ask You see blood in the helium tubing. What do you do?
+Assume **balloon rupture**: stop pumping, clamp, lie the patient flat or head down, and arrange prompt removal before clot traps the balloon.
+:::
+
+::: ask Urine output falls soon after insertion. What do you check?
+Position: a balloon sitting too low can obstruct the renal arteries. Get a CXR. Loss of the left radial pulse suggests it is too high.
+:::
+
+::: ask Would you put an IABP in cardiogenic shock after MI?
+Not routinely: IABP-SHOCK II showed no mortality benefit and the 2025 ACC/AHA rating is Class 3.[^3][^9] Mechanical complications (acute MR, VSD) are the exception, as a bridge to surgery.
+:::
+
+::: ask And in heart-failure shock as a bridge?
+It is used to stabilise while waiting for transplant or a VAD, but the one randomised trial (Altshock-2) found no significant gain and stopped for futility.[^8]
+:::
+
+## References {#refs toc="Refs"}
+
+::: refs
+Osentowski MK, Holt DW. Evaluating the efficacy of intra-aortic balloon pump timing using the auto-timing mode of operation with the Datascope CS100. J Extra Corpor Technol 2007;39:87-90. PMID 17672189. [PubMed](https://pubmed.ncbi.nlm.nih.gov/17672189/)
+Ferguson JJ, Cohen M, Freedman RJ, et al. The current practice of intra-aortic balloon counterpulsation: results from the Benchmark Registry. J Am Coll Cardiol 2001;38:1456-62. PMID 11691523. [doi:10.1016/s0735-1097(01)01553-4](https://doi.org/10.1016/s0735-1097%2801%2901553-4)
+Thiele H, Zeymer U, Neumann FJ, et al. Intraaortic balloon support for myocardial infarction with cardiogenic shock. N Engl J Med 2012;367:1287-96. PMID 22920912. [doi:10.1056/NEJMoa1208410](https://doi.org/10.1056/NEJMoa1208410)
+Thiele H, Zeymer U, Neumann FJ, et al. Intra-aortic balloon counterpulsation in acute myocardial infarction complicated by cardiogenic shock (IABP-SHOCK II): final 12 month results. Lancet 2013;382:1638-45. PMID 24011548. [doi:10.1016/S0140-6736(13)61783-3](https://doi.org/10.1016/S0140-6736%2813%2961783-3)
+Thiele H, Zeymer U, Thelemann N, et al. Intraaortic balloon pump in cardiogenic shock complicating acute myocardial infarction: long-term 6-year outcome of IABP-SHOCK II. Circulation 2019;139:395-403. PMID 30586721. [doi:10.1161/CIRCULATIONAHA.118.038201](https://doi.org/10.1161/CIRCULATIONAHA.118.038201)
+Patel MR, Smalling RW, Thiele H, et al. Intra-aortic balloon counterpulsation and infarct size in patients with acute anterior myocardial infarction without shock: the CRISP AMI randomized trial. JAMA 2011;306:1329-37. PMID 21878431. [doi:10.1001/jama.2011.1280](https://doi.org/10.1001/jama.2011.1280)
+Perera D, Stables R, Thomas M, et al. Elective intra-aortic balloon counterpulsation during high-risk percutaneous coronary intervention: a randomized controlled trial. JAMA 2010;304:867-74. PMID 20736470. [doi:10.1001/jama.2010.1190](https://doi.org/10.1001/jama.2010.1190)
+Morici N, Sacco A, Frea S, et al. Early intra-aortic balloon support for heart failure-related cardiogenic shock: a randomized clinical trial. J Am Coll Cardiol 2025;85:1587-97. PMID 40162941. [doi:10.1016/j.jacc.2025.03.003](https://doi.org/10.1016/j.jacc.2025.03.003)
+Rao SV, O'Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI guideline for the management of patients with acute coronary syndromes. Circulation 2025;151:e771-e862. PMID 40014670. [doi:10.1161/CIR.0000000000001309](https://doi.org/10.1161/CIR.0000000000001309)
+Liu H, Wang L, Fu H, et al. Concomitant intra-aortic balloon pump throughout extracorporeal cardiopulmonary resuscitation: a meta-analysis of cohorts. Rev Cardiovasc Med 2026;27:45096. PMID 41923734. [doi:10.31083/RCM45096](https://doi.org/10.31083/RCM45096)
+:::

@@ -315,6 +315,9 @@ acumen_core/note_bundle/template/topic.p1.css
   - Purpose: the single practical stylesheet (template p1), loaded after topic.css: at-a-glance cards, g2 mini-cards, flowcharts, side notes. Variables only.
 portal/practical.py
   - Purpose: Practical topics read path (tiles for bootstrap, one page); separate store root practical_bundles/ (PRACTICAL_BUNDLES_DIR), independent of NOTE_BUNDLES.
+scripts/practical_noloss.py
+  - Purpose: after rewriting a practical page, list any number or bold term it dropped. Usage: python scripts/practical_noloss.py [slug ...] [--ref bbe9742]
+
 scripts/migrate/viva_to_hcm.py + viva_parity.py
   - Purpose: dev-only converter of DrNB-viva HTML (practical/source/) into practical bundles, and a parity checker. Usage: python scripts/migrate/viva_to_hcm.py --src practical/source [--ingest|--update]
 .claude/skills/hackccm-practical-bundle/

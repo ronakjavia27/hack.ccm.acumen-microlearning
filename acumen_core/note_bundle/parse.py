@@ -314,6 +314,10 @@ def text_units(lines):
         if m:
             flush()
             stack.append(m.group(1))
+            if m.group(1) == "ask":
+                q = re.match(r"^::: ask\s+(.*?)\s*(?:\{[^{}]*\})?\s*$", s)
+                if q:
+                    units.append(inline_plain(q.group(1)))
             if m.group(1) == "figure":
                 am = re.search(r'\balt="([^"]*)"', s)
                 if am:

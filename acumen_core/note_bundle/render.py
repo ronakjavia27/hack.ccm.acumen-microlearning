@@ -527,6 +527,12 @@ def render_container(name, args, spec_, inner, lno, ctx):
                     raise RenderError("E-DIRECTIVE", "trial line must be `class: text`, got key %r" % key[:30], base + k)
                 parts.append('<div class="%s">%s</div>' % (key, inline_html(v, base + k)))
         el = El("div", "".join(parts), ["trial"])
+    elif name == "ask":                      # collapsible question: the question is the head, the body is the answer
+        if not args.strip():
+            raise RenderError("E-DIRECTIVE", "write `::: ask <question>` followed by the answer", lno)
+        if not any(x.strip() for x in inner):
+            raise RenderError("E-DIRECTIVE", "`::: ask` has no answer", lno)
+        el = El("details", '<summary>%s</summary><div class="a">%s</div>' % (inline_html(args.strip(), lno), render_blocks(inner, base, ctx)), ["fc", "ask"])
     elif name == "refs":
         rows = [(base + k, re.sub(r"^\d+\. ", "", x)) for k, x in enumerate(inner) if x.strip()]
         items = "\n".join('<li id="ref-%d">%s</li>' % (k, inline_html(t, b)) for k, (b, t) in enumerate(rows, 1))

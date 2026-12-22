@@ -73,7 +73,7 @@ QUESTION_WORDS = ("what", "which", "how", "when", "why", "who", "where", "does",
 
 # ---------------------------------------------------------------- markup
 DIRECTIVES = ("grid", "card", "steps", "algo", "formula", "trial", "refs", "tabs", "tab", "kv", "dist",
-              "div", "flashcards", "html", "figure")
+              "div", "flashcards", "html", "figure", "ask")
 CALLOUTS = ("pearl", "warn", "info", "mnemo")
 # Attribute names an author may put in a `{: ...}` line or a section/table spec. Anything else is E-ATTR.
 ATTR_ALLOW = ("style", "tw-style", "title", "colspan", "toc", "lang")

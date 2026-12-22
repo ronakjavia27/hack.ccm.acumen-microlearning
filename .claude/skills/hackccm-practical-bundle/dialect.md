@@ -70,6 +70,7 @@ Inline: `**bold**`, `*italic*`, `` `code` ``, `[text](https://...)`, `[^N]` cita
 | `::: formula` | text | formula box |
 | `::: trial` | `class: text` and `tag class: text` lines | trial card |
 | `::: refs` | one reference per line | numbered references (`[^N]` links here) |
+| `::: ask <question>` | blocks (the answer) | collapsible `<details class="fc ask">`: the question is always visible, the answer opens on tap; the question and answer are topic text |
 | `::: tabs <group>` containing `::: tab <key> [on] "Label"` ... `:::` | blocks | tab bar + panels |
 | `::: flashcards from=items` | empty | in-page flashcards = the cards with `"page": true`, in `items.json` order, plus the button bar |
 | `::: figure <id> [wide] alt="..."` | caption line(s), then one `<svg>...</svg>` | a static diagram: `<figure class="fig">` with the sanitised SVG and a `<figcaption>`; see Figures below |

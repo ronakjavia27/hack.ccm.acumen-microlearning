@@ -51,6 +51,8 @@ Practical components (all plain dialect, styled by `p1`):
 * `::: grid g2` with `::: card` + `#### Heading` - paired mini-cards (indications | contraindications).
 * Flowchart: `::: grid flow` containing `::: card fs` steps (`fs hd` header, `fs q` question, `fs go` outcome, `fs st` stop). A side note inside a step: `[text]{.side}`. A two-way branch: `::: grid fork` with two cards, labels `[YES]{.lab}`. Span specs need the dot: `{.side}`, `{.lab}`, `{sub}`, `{sup}`.
 * Tables are GFM tables (`{: noclass}` after a table to drop the default style); a small paragraph is `{: .small}` on the line after it.
+* Phone reading: put `{: .fit}` on the line after a table of 2-3 columns so it wraps inside the screen. Keep tables to 3 columns where possible; wider tables scroll sideways.
+* Examiner question with a collapsed answer: `::: ask <question>` then the answer blocks, then `:::`.
 * Callouts: `> [!pearl]`, `> [!warn]`, `> [!info]`, `> [!mnemo]`.
 
 ## Workflow: a new instrument or topic

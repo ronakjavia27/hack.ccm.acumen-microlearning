@@ -86,6 +86,8 @@ def _plain_lines(lines):
         if m and s.startswith("::: "):
             name = m.group(1)
             stack.append(name)
+            if name == "ask" and m.group(2):
+                out += ["", "**%s**" % _inl(m.group(2)), ""]
             if name == "tab":
                 lab = _tab_label(s)
                 if lab:

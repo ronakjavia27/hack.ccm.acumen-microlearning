@@ -1144,6 +1144,29 @@ def practical_skill_copy_is_current_and_examples_validate():
         assert rep.ok and rep.topic.fm.get("kind") == "practical", "%s: %s" % (n, rep.render()[:600])
 
 
+@test
+def ask_block_is_collapsible_and_is_topic_text():
+    t, i = practical_files()
+    t = t.rstrip("\n") + "\n\n## Examiner questions {#viva-questions}\n\n::: ask Why is helium used in the balloon (and not CO2)?\nHelium has a low density, so it shuttles quickly.\n\n- Faster timing\n:::\n"
+    rep = validate.validate_bundle(t, i)
+    assert rep.ok, rep.render()
+    html = render.render_page(rep.topic, rep.items)
+    assert '<details class="fc ask">' in html and "<summary>Why is helium used in the balloon (and not CO2)?</summary>" in html
+    assert "<li>Faster timing</li>" in html
+    text = plain.to_plain(rep.topic, rep.items)
+    assert "Why is helium used" in text and "shuttles quickly" in text
+    units = parse.text_units(rep.topic.sections[-1].lines)
+    assert any("Why is helium" in u for u in units), units
+
+
+@test
+def ask_block_needs_a_question_and_an_answer():
+    t, i = practical_files()
+    for bad in ("::: ask\nText.\n:::\n", "::: ask Why?\n:::\n"):
+        rep = validate.validate_bundle(t.rstrip("\n") + "\n\n## Q {#q}\n\n" + bad, i)
+        assert "E-DIRECTIVE" in codes(rep), rep.render()
+
+
 def _md_to_hcm():
     import importlib.util
     sp = importlib.util.spec_from_file_location("md_to_hcm", os.path.join(ROOT, "scripts", "migrate", "md_to_hcm.py"))
