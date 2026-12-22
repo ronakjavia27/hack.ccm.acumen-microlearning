@@ -56,4 +56,7 @@ details.ask .a>:last-child{margin-bottom:0}
 
 /* opt-in `{: .fit}` under a 2-3 column table: it wraps inside a phone screen instead of scrolling sideways */
 .tw table.fit{min-width:0}
-.tw table.fit td,.tw table.fit th{text-align:left;vertical-align:top;padding:7px 6px}
+.tw table.fit td,.tw table.fit th{text-align:left;vertical-align:top;padding:7px 6px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.tw table.fit sup{white-space:nowrap}
+/* on paper the examiner answers are open */
+@media print{details.ask::details-content{content-visibility:visible;display:block;height:auto}}

@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-haemo-flotrac | uid: 7xc274ge | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-haemo-flotrac | uid: 7xc274ge | rev: 2 | dialect: 1 -->
 ---
 title: "FloTrac / Vigileo (now HemoSphere)"
 h1: "FloTrac / Vigileo (now HemoSphere)"
@@ -105,13 +105,16 @@ SV = σAP × χ → CO = HR × SV, updated every 20 s
 | Unreliable in | Why |
 | --- | --- |
 | Arrhythmias (AF) | SV differs beat to beat, so SVV is not interpretable |
-| **IABP** | Balloon inflation reshapes the arterial wave[^5] |
-| **aortic regurgitation** | Diastolic run-off widens pulse pressure; forward flow is overstated[^5] |
+| **IABP** | Balloon inflation reshapes the arterial wave |
+| **Aortic regurgitation** | Diastolic run-off widens pulse pressure; forward flow is overstated |
 | Aortic stenosis | Damped, slow upstroke does not reflect SV in the usual way |
 | Severe vasoplegia (sepsis, liver failure, cirrhosis or transplant), high-dose vasopressors, rapid tone changes | χ cannot keep up with the tone[^2][^3] |
 | Damped or under-damped line | σAP is measured from a false waveform |
 | Children | Model built for adults |
 {: .fit}
+
+Balloon pumps and aortic regurgitation are also listed limits for LiDCO plus.[^5]
+{: .small}
 
 ## 4 · Settings & normal values {#settings-normal-values toc="4 Settings"}
 
@@ -181,7 +184,7 @@ Accuracy falls with changing vascular tone: **good for trending, weak for absolu
 | Study | What it showed | Take-home |
 | --- | --- | --- |
 | Slagt 2014, systematic review, 65 papers, 2234 patients[^3] | Error ≤30% with recent software mainly in normal and low-output states without large tone changes | Depends on the patient |
-| Peyton 2010, meta-analysis[^4] | Pulse-contour devices pooled: percentage error 41.3% vs bolus thermodilution | Not inter­changeable |
+| Peyton 2010, meta-analysis[^4] | Pulse-contour devices pooled: percentage error 41.3% vs bolus thermodilution | Not interchangeable |
 | **HYPE (Wijnberge, JAMA 2020)**, one centre, 68 randomised[^13] | HPI-guided care: less intra-operative hypotension (time-weighted 0.10 vs 0.44 mmHg) | Preliminary |
 | Maheshwari, Anesthesiology 2020, pilot, 214 patients[^14] | No reduction in hypotension; half of alerts were not acted on | An alarm helps only if followed |
 | **OPTIMISE II (BMJ 2024)**, 2498 older patients, major GI surgery[^15] | CO-guided fluid + low-dose inotrope: infection 23.2% vs 22.7%; cardiac events at 24 h 3.0% vs 1.7% | Not routine in unselected patients |

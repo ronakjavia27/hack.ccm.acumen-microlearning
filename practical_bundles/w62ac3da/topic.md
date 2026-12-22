@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-iabp | uid: w62ac3da | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-iabp | uid: w62ac3da | rev: 2 | dialect: 1 -->
 ---
 title: "Intra-aortic balloon pump (IABP)"
 h1: "Intra-aortic balloon pump (IABP)"
@@ -173,11 +173,11 @@ The four timing errors, drawn over correct timing.
 | Complication | Prevent | Manage |
 | --- | --- | --- |
 | == Insertion |
-| Vascular injury: dissection, pseudo­aneurysm, haematoma, retro­peritoneal bleed, aortic perforation | Ultrasound-guided access, wire and balloon under imaging | Stop, image, vascular surgery |
+| Vascular injury: dissection, pseudoaneurysm, haematoma, retroperitoneal bleed, aortic perforation | Ultrasound-guided access, wire and balloon under imaging | Stop, image, vascular surgery |
 | **Malposition**: too high → left subclavian or carotid occlusion (left arm ischaemia, stroke); too low → renal or mesenteric ischaemia (↓ urine output) | Fluoroscopy or CXR; recheck daily | Reposition under imaging |
 | == In use |
 | **Limb ischaemia** | Check distal pulses hourly; smallest system | Remove or change site; vascular review |
-| Thrombo­cytopenia, haemolysis, thrombo­embolism, stroke | Anti­coagulation per protocol; daily counts | Treat cause; remove if severe |
+| Thrombocytopenia, haemolysis, thromboembolism, stroke | Anticoagulation per protocol; daily counts | Treat cause; remove if severe |
 | **Balloon rupture → helium embolism**, balloon entrapment | Watch the helium line for blood | Stop pumping, remove promptly |
 | Infection | Asepsis, short duration | Cultures, antibiotics, remove |
 | == Removal |
@@ -197,9 +197,9 @@ The four timing errors, drawn over correct timing.
 
 | Trial and patients | Result (IABP vs no IABP) | Take-home |
 | --- | --- | --- |
-| **IABP-SHOCK II** (Thiele, NEJM 2012; n=600): AMI with shock, early revascular­isation[^3][^4][^5] | 30-day mortality 39.7% vs 41.3% (RR 0.96); no difference at 1 and 6 years (66.3% vs 67.0%) | No survival benefit |
+| **IABP-SHOCK II** (Thiele, NEJM 2012; n=600): AMI with shock, early revascularisation[^3][^4][^5] | 30-day mortality 39.7% vs 41.3% (RR 0.96); no difference at 1 and 6 years (66.3% vs 67.0%) | No survival benefit |
 | **CRISP-AMI** (JAMA 2011), 337: anterior STEMI without shock[^6] | No infarct-size reduction (42.1% vs 37.5% of LV mass) | Not for infarct protection |
-| BCIS-1 (JAMA 2010), 301: high-risk PCI, EF ≤30%[^7] | Major events 15.2% vs 16.0%; procedural complications 1.3% vs 10.7% | Not routine before PCI |
+| BCIS-1 (JAMA 2010), 301: high-risk PCI, EF ≤30%[^7][^11] | Major events 15.2% vs 16.0%; procedural complications 1.3% vs 10.7%; at median 51 months, deaths 42/151 vs 58/150 (HR 0.66) | No early gain in major events; later mortality signal |
 | Altshock-2 (JACC 2025), 101, stopped for futility: heart-failure shock awaiting transplant or VAD[^8] | Alive or bridged at 60 days 81% vs 75% (not significant) | Early IABP not proven |
 {: .fit}
 
@@ -213,7 +213,7 @@ The balloon inflates in diastole, raising aortic diastolic pressure and coronary
 :::
 
 ::: ask How do you check the timing?
-Set **1:2** and compare beats. Inflation should form a sharp V at the dicrotic notch; assisted end-diastolic pressure should be below the unassisted value, and the next systole lower than an unassisted one.[^1]
+Set **1:2** and compare beats. Inflate at the dicrotic notch and check that assisted end-diastolic pressure is below the unassisted value.[^1] Inflation should form a sharp V, and the next systole should be lower than an unassisted one.
 :::
 
 ::: ask Which timing error is most dangerous, and why?
@@ -233,7 +233,7 @@ Not routinely: IABP-SHOCK II showed no mortality benefit and the 2025 ACC/AHA ra
 :::
 
 ::: ask And in heart-failure shock as a bridge?
-It is used to stabilise while waiting for transplant or a VAD, but the one randomised trial (Altshock-2) found no significant gain and stopped for futility.[^8]
+It is used to stabilise while waiting for transplant or a VAD, but a randomised trial (Altshock-2) found no significant gain and stopped for futility.[^8]
 :::
 
 ## References {#refs toc="Refs"}
@@ -249,4 +249,5 @@ Perera D, Stables R, Thomas M, et al. Elective intra-aortic balloon counterpulsa
 Morici N, Sacco A, Frea S, et al. Early intra-aortic balloon support for heart failure-related cardiogenic shock: a randomized clinical trial. J Am Coll Cardiol 2025;85:1587-97. PMID 40162941. [doi:10.1016/j.jacc.2025.03.003](https://doi.org/10.1016/j.jacc.2025.03.003)
 Rao SV, O'Donoghue ML, Ruel M, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI guideline for the management of patients with acute coronary syndromes. Circulation 2025;151:e771-e862. PMID 40014670. [doi:10.1161/CIR.0000000000001309](https://doi.org/10.1161/CIR.0000000000001309)
 Liu H, Wang L, Fu H, et al. Concomitant intra-aortic balloon pump throughout extracorporeal cardiopulmonary resuscitation: a meta-analysis of cohorts. Rev Cardiovasc Med 2026;27:45096. PMID 41923734. [doi:10.31083/RCM45096](https://doi.org/10.31083/RCM45096)
+Perera D, Stables R, Clayton T, et al. Long-term mortality data from the balloon pump-assisted coronary intervention study (BCIS-1): a randomized, controlled trial of elective balloon counterpulsation during high-risk percutaneous coronary intervention. Circulation 2013;127:207-12. PMID 23224207. [doi:10.1161/CIRCULATIONAHA.112.132209](https://doi.org/10.1161/CIRCULATIONAHA.112.132209)
 :::
