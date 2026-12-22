@@ -895,7 +895,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
     </header>
     <main class="content" id="view" tabindex="-1" aria-busy="true"><div class="skelv" id="skel" role="status" aria-label="Loading">
       <div class="sh"><div style="display:flex;flex-direction:column;gap:10px;flex:1;min-width:200px"><i class="skel" style="width:140px;height:14px"></i><i class="skel" style="width:min(180px,60%);height:40px"></i></div></div>
-      <i class="skel" style="height:216px;border-radius:14px"></i>
+      <i class="skel" style="height:228px;border-radius:14px"></i>
       <p class="skelnote" id="skelNote" aria-live="polite"></p>
       <div class="sg"><div class="card sc"><i class="skel" style="width:90px;height:12px"></i><i class="skel" style="width:75%;height:26px"></i><i class="skel" style="width:60%;height:10px"></i></div><div class="card sc"><i class="skel" style="width:80px;height:12px"></i><i class="skel" style="width:56px;height:44px"></i><i class="skel" style="width:70%;height:10px"></i></div><div class="card sc"><i class="skel" style="width:80px;height:12px"></i><i class="skel" style="width:56px;height:44px"></i><i class="skel" style="width:70%;height:10px"></i></div></div>
       <div class="card sr"><i class="skel" style="width:100%;height:16px"></i><i class="skel" style="width:92%;height:16px"></i><i class="skel" style="width:84%;height:16px"></i></div>

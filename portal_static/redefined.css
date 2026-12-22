@@ -140,7 +140,7 @@ select.sel{min-height:44px;padding:0 12px;border:1px solid var(--line);backgroun
 /* the strip is the one bright element of the page */
 .monitor{min-width:0;overflow:hidden;background:var(--strip);border:1px solid var(--strip-line);border-radius:14px}
 .monitor .mscroll svg{display:block}
-.monitor .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 16px}
+.monitor .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 8px 8px 16px}
 .monitor .mrange{font-size:13px;color:var(--strip-ink);white-space:nowrap}
 .monitor .mctl{display:flex;align-items:center;gap:4px}
 .monitor .mbtn,.monitor .mtoday{height:36px;min-width:36px;display:inline-grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--strip-ink);cursor:pointer;font:500 14px/1 var(--sans);padding:0 8px}
@@ -154,7 +154,8 @@ select.sel{min-height:44px;padding:0 12px;border:1px solid var(--line);backgroun
 .monitor .mtrack{position:relative;background-image:linear-gradient(var(--strip-g2) 1px,transparent 1px),linear-gradient(90deg,var(--strip-g2) 1px,transparent 1px),linear-gradient(var(--strip-g) 1px,transparent 1px),linear-gradient(90deg,var(--strip-g) 1px,transparent 1px);background-size:36px 36px,36px 36px,7.2px 7.2px,7.2px 7.2px}
 .monitor .mdays{position:absolute;inset:0;display:flex}
 .monitor .md{flex:0 0 36px;height:100%;padding:0;border:0;border-radius:6px;background:transparent;cursor:pointer}
-.monitor .md:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+/* touch screens keep :hover on the last touched day, so only pointers that can hover get it */
+@media (hover:hover){.monitor .md:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}}
 .monitor .tr{fill:none;stroke:var(--strip-tr);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .monitor .tr.now{stroke:var(--strip-now);stroke-width:2.6}
 .monitor .cur{fill:var(--strip-now)}

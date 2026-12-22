@@ -151,7 +151,7 @@ function weekTraceHTML(){var N=traceSpan(),STEP=TRSTEP,W=N*STEP,H=126,BASE=98,HA
     '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true" focusable="false"><path class="tr" d="'+past+'"/><path class="tr now" d="'+now+'"/><circle class="cur" cx="'+(W-2)+'" cy="'+BASE+'" r="3"/></svg>'+
     '<div class="wl" aria-hidden="true">'+lab+'</div><div class="mdays" id="mDays">'+btn+'</div></div></div></div>'}
 function traceInit(){var s=$('#mScroll');if(!s)return;var N=+s.dataset.n,raf=0,fmt=function(i){var d=new Date();d.setDate(d.getDate()-(N-1-i));return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
-  var sync=function(){raf=0;var end=s.scrollLeft>=s.scrollWidth-s.clientWidth-6;TR.sl=s.scrollLeft;TR.end=end;var t=$('#mToday');if(t)t.hidden=end;
+  var sync=function(){raf=0;var end=s.scrollLeft>=s.scrollWidth-s.clientWidth-TRSTEP/2;TR.sl=s.scrollLeft;TR.end=end;var t=$('#mToday');if(t)t.hidden=end;
     var f=Math.max(0,Math.round(s.scrollLeft/TRSTEP)),l=end?N-1:Math.min(N-1,Math.max(f,Math.round((s.scrollLeft+s.clientWidth)/TRSTEP)-1)),r=$('#mRange');if(r)r.textContent=fmt(f)+' – '+fmt(l)};
   s.scrollLeft=(TR.end===false&&TR.sl!=null)?TR.sl:s.scrollWidth;sync();
   s.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(sync)},{passive:true});

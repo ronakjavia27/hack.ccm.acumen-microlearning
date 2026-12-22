@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-22 — Activity strip: height no longer jumps when the Today button appears
+- **Type:** fix (portal CSS/JS)
+- **Features:** P-27, P-28
+- **Summary:** On phones the strip's header row was only as tall as its date label (the arrows are hidden there), so the taller Today button pushed the page down while scrolling. The row now always reserves the button's height (52 px). The button appears only once more than half a day has scrolled off, not after a few pixels. The day highlight no longer stays stuck after a touch (`@media (hover:hover)`). The loading placeholder has the strip's real height.
+- **Files:** `portal_static/redefined.css`, `portal_static/redefined.js` (`traceInit`), `redefined_ui.py` (`#skel`)
+- **Dependencies checked:** the same `end` flag drives the range label and the remembered scroll position; both still end on today within the new threshold.
+- **Verification:** Playwright at 320, 364, 390 and 1440 px: strip height and the card below stay put at the end, after a nudge and scrolled away; button hides and returns to today; no stuck highlight after a tap; mouse hover kept. 57 functional checks pass. Not tested: real phones.
+- **Docs updated:** this file
+- **Follow-ups:** none
+
 ## 2026-12-22 — Visual rework: reader, activity strip, Practical drawings, Theory tiles, headings
 - **Type:** change (portal UI, note page template; one renderer fix)
 - **Features:** P-05, P-07, P-08, P-12, P-18 (headings), P-24, P-25, P-27, P-28, P-30
