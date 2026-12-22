@@ -80,7 +80,7 @@ Inline: `**bold**`, `*italic*`, `` `code` ``, `[text](https://...)`, `[^N]` cita
 | `::: dist` | `- label / width-percent / value` separated by ` | `, optional `{b bg=name}` | bar chart rows |
 | `::: steps` | `- text` lines | numbered step boxes |
 | `::: algo` | `- condition => action` lines | decision rows |
-| `::: formula` | text | formula box |
+| `::: formula` | text | formula box; each source line stays on its own line |
 | `::: trial` | `class: text` and `tag class: text` lines | trial card |
 | `::: refs` | one reference per line | numbered references (`[^N]` links here) |
 | `::: tabs <group>` containing `::: tab <key> [on] "Label"` ... `:::` | blocks | tab bar + panels |

@@ -96,6 +96,9 @@ requirements-pipeline.txt
 portal_static/redefined.css, portal_static/redefined.js
   - Purpose: Portal SPA stylesheet and script (served by redefined_ui at /assets/, content-hashed, long-cached).
 
+portal_static/practical-art.js
+  - Purpose: Line drawings for the Practical tiles (window.PRACTICAL_ART, keyed by tile title). Served at /assets/practical-art.js, content-hashed.
+
 portal_static/calculators.js
   - Purpose: Static clinical calculators registry + engine (window.HC_CALCS; also require()d by the Node tests). Served at /assets/calculators.js, content-hashed.
 
