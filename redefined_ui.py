@@ -894,7 +894,8 @@ PAGE_HTML = r"""<!DOCTYPE html>
       </div>
     </header>
     <main class="content" id="view" tabindex="-1" aria-busy="true"><div class="skelv" id="skel" role="status" aria-label="Loading">
-      <div class="sh"><div style="display:flex;flex-direction:column;gap:12px;flex:1;min-width:200px"><i class="skel" style="width:140px;height:12px"></i><i class="skel" style="width:min(260px,70%);height:34px"></i><i class="skel" style="width:180px;height:14px"></i></div><i class="skel" style="width:268px;max-width:100%;height:112px;border-radius:12px"></i></div>
+      <div class="sh"><div style="display:flex;flex-direction:column;gap:10px;flex:1;min-width:200px"><i class="skel" style="width:140px;height:14px"></i><i class="skel" style="width:min(180px,60%);height:40px"></i></div></div>
+      <i class="skel" style="height:228px;border-radius:14px"></i>
       <p class="skelnote" id="skelNote" aria-live="polite"></p>
       <div class="sg"><div class="card sc"><i class="skel" style="width:90px;height:12px"></i><i class="skel" style="width:75%;height:26px"></i><i class="skel" style="width:60%;height:10px"></i></div><div class="card sc"><i class="skel" style="width:80px;height:12px"></i><i class="skel" style="width:56px;height:44px"></i><i class="skel" style="width:70%;height:10px"></i></div><div class="card sc"><i class="skel" style="width:80px;height:12px"></i><i class="skel" style="width:56px;height:44px"></i><i class="skel" style="width:70%;height:10px"></i></div></div>
       <div class="card sr"><i class="skel" style="width:100%;height:16px"></i><i class="skel" style="width:92%;height:16px"></i><i class="skel" style="width:84%;height:16px"></i></div>
@@ -936,6 +937,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script defer src="/assets/calculators.js?v=__CALC_V__"></script>
+<script src="/assets/practical-art.js?v=__ART_V__"></script>
 <script src="/assets/redefined.js?v=__JS_V__"></script>
 </body>
 </html>
@@ -945,7 +947,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 # Page CSS/JS live in portal_static/ so browsers and Vercel's edge can cache them.
 # The ?v= content hash changes whenever a file changes, so the long cache is safe.
 _ASSET_TYPES = {"redefined.css": "text/css; charset=utf-8", "redefined.js": "text/javascript; charset=utf-8",
-                "calculators.js": "text/javascript; charset=utf-8"}
+                "calculators.js": "text/javascript; charset=utf-8", "practical-art.js": "text/javascript; charset=utf-8"}
 _ASSETS = {}
 for _name, _ctype in _ASSET_TYPES.items():
     with open(os.path.join(PORTAL_STATIC_DIR, _name), "rb") as _f:
@@ -953,7 +955,8 @@ for _name, _ctype in _ASSET_TYPES.items():
     _ASSETS[_name] = (_body, _ctype, hashlib.sha256(_body).hexdigest()[:12])
 PAGE_HTML = (PAGE_HTML.replace("__CSS_V__", _ASSETS["redefined.css"][2])
              .replace("__JS_V__", _ASSETS["redefined.js"][2])
-             .replace("__CALC_V__", _ASSETS["calculators.js"][2]))
+             .replace("__CALC_V__", _ASSETS["calculators.js"][2])
+             .replace("__ART_V__", _ASSETS["practical-art.js"][2]))
 
 
 @app.get("/assets/{name}")

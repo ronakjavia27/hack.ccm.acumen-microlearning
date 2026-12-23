@@ -28,6 +28,26 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, PROJECT_STATUS, AGENTS, FILE_INDEX, HOW_TO_RUN, NOTE_BUNDLE_SPEC
 - **Follow-ups:** clinical accuracy needs the owner's review; some viva-file values were carried over unverified; not on `main`; no production KV or Vercel test
 
+## 2026-12-22 — Activity strip: height no longer jumps when the Today button appears
+- **Type:** fix (portal CSS/JS)
+- **Features:** P-27, P-28
+- **Summary:** On phones the strip's header row was only as tall as its date label (the arrows are hidden there), so the taller Today button pushed the page down while scrolling. The row now always reserves the button's height (52 px). The button appears only once more than half a day has scrolled off, not after a few pixels. The day highlight no longer stays stuck after a touch (`@media (hover:hover)`). The loading placeholder has the strip's real height.
+- **Files:** `portal_static/redefined.css`, `portal_static/redefined.js` (`traceInit`), `redefined_ui.py` (`#skel`)
+- **Dependencies checked:** the same `end` flag drives the range label and the remembered scroll position; both still end on today within the new threshold.
+- **Verification:** Playwright at 320, 364, 390 and 1440 px: strip height and the card below stay put at the end, after a nudge and scrolled away; button hides and returns to today; no stuck highlight after a tap; mouse hover kept. 57 functional checks pass. Not tested: real phones.
+- **Docs updated:** this file
+- **Follow-ups:** none
+
+## 2026-12-22 — Visual rework: reader, activity strip, Practical drawings, Theory tiles, headings
+- **Type:** change (portal UI, note page template; one renderer fix)
+- **Features:** P-05, P-07, P-08, P-12, P-18 (headings), P-24, P-25, P-27, P-28, P-30
+- **Summary:** (1) **Reader:** two columns (section list + note) instead of three, so tables fit at laptop width. The portal header now shows the only title, plus the note's subtitle and chips (read from the note's own header, which is hidden inside the portal). Flashcard and MCQ links sit in the header row; Pearls and Related (Practical: the rest of the tile) moved below the note. Notes use the portal fonts at 17 px, quiet table headers, callouts without side stripes. Below 1241 px the portal section list hides and the note shows its chip row instead. (2) **Today:** the activity strip is full width, pink ECG paper in light mode and a bedside monitor in dark; its range label now ends on the last visible day (it could stop a day early). (3) **Practical:** one instrument drawing per tile. (4) **Theory:** each specialty tile names its notes with a progress ring (six at most, then "N more"). (5) Empty progress bars are not drawn, list titles wrap instead of being cut, dots align with the first line, trial plots are larger and print the ratio, page headings share one serif style. (6) **Fixes found on the way:** `::: formula` joined several formulas into one line that ran off the side, line breaks are now kept; a topic opened by link was built twice (second time when bookmarks arrived), now once; "1 topics".
+- **Files:** `portal_static/redefined.js`, `portal_static/redefined.css`, `portal_static/practical-art.js` (new), `redefined_ui.py` (asset whitelist, script tag, skeleton), `acumen_core/note_bundle/template/{topic.css,topic.p1.css}`, `acumen_core/note_bundle/render.py` (formula), the two generated `validate_bundle.py` skill copies
+- **Dependencies checked:** `render_page` callers (`read.py`, console preview, validator, tests, `scripts/migrate/*`): the standalone page still shows its own header, only `html[data-portal]` hides it. `svg.py` `HEX_TOKENS` match the `:root` light tokens, whose names and values are unchanged. The template marker `/*hcm-page:3*/` decides whether the portal applies the new frame; HTML topics and `v1` notes without it keep the old framed look. `/export/print` does not use the template. No API, KV, id, URL or flag change.
+- **Verification:** `scripts/test_note_bundle.py` 110/110, `build_skill_validator.py --check` up to date, `node --check`. Playwright over all 96 pages (10 theory, 86 practical) at 390 light/dark and 1440 light/dark: no overflow, clipping, sideways-scrolling formula or text below 4.5:1 contrast, no table scrolls at 1440. 57 functional checks (strip scroll, drag, day sheet, arrow keys; tiles, search, layouts, Back; section list, references, table and figure viewers, theme, mark read, save, pearls, related, MCQs, deck; ten views on a phone). Not tested: real phones, Safari, production KV, the Vercel runtime.
+- **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, AGENTS, FILE_INDEX, NOTE_BUNDLE_SPEC, `design-system/hack-ccm/MASTER.md`
+- **Follow-ups:** the 17 drawings need a clinician's check; the packaged skill/plugin zip needs a re-upload to carry the rebuilt validator (render-only change, same rules)
+
 ## 2026-12-17 — Practical topics as note bundles (Topics > Practical: 17 tiles, 86 instrument pages)
 - **Type:** feature (note-bundle format extension + portal UI/API + console + skill + content)
 - **Features:** P-07 (Topics; Practical no longer an empty state), P-04 (bootstrap `practical`), X-18 (new: Practical bundles), skill `hackccm-practical-bundle` (new)

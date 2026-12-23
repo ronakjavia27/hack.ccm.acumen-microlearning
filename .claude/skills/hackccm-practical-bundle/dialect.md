@@ -67,7 +67,7 @@ Inline: `**bold**`, `*italic*`, `` `code` ``, `[text](https://...)`, `[^N]` cita
 | `::: dist` | `- label / width-percent / value` separated by ` | `, optional `{b bg=name}` | bar chart rows |
 | `::: steps` | `- text` lines | numbered step boxes |
 | `::: algo` | `- condition => action` lines | decision rows |
-| `::: formula` | text | formula box |
+| `::: formula` | text | formula box; each source line stays on its own line |
 | `::: trial` | `class: text` and `tag class: text` lines | trial card |
 | `::: refs` | one reference per line | numbered references (`[^N]` links here) |
 | `::: ask <question>` | blocks (the answer) | collapsible `<details class="fc ask">`: the question is always visible, the answer opens on tap; the question and answer are topic text |

@@ -508,7 +508,7 @@ def render_container(name, args, spec_, inner, lno, ctx):
                         % (inline_html(a, b), inline_html(c, b)))
         el = El("div", "\n" + "\n".join(rows) + "\n", ["algo"])
     elif name == "formula":
-        el = El("div", inline_html(" ".join(inner), base), ["formula"])
+        el = El("div", inline_html("\n".join(inner), base), ["formula"])
     elif name == "trial":
         parts = []
         for k, x in enumerate(inner):
