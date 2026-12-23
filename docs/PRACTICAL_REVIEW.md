@@ -383,7 +383,10 @@ Fact-checked and cited, not expanded. Nine of the ten sheets gained citations; t
 - DanGer Shock bleeding and limb ischaemia sit within a composite; ECLS-SHOCK randomised 420 and analysed 417; STAR-T missed its primary efficacy end point.
 
 **Unverified (kept from the viva file)**
-- "What's new" figures not in the abstracts read: TARGET Protein delivered doses 1.33 vs 0.84 g/kg/day; ANDROMEDA-SHOCK-2 28-day mortality 26.5% vs 26.6% and "less fluid".
+- "What's new" figures not in the abstracts read: TARGET Protein delivered doses 1.33 vs 0.84 g/kg/day; ANDROMEDA-SHOCK-2 28-day mortality 26.5% vs 26.6% and "less fluid" (PMC returned no full text for either).
+- EVERDAC "fewer line infections" (the abstract supports fewer haematomas only); DanGer Shock "more sepsis".
+- Numbers on the sheets that the instrument pages do not state: cricothyroid membrane about 10 × 20–30 mm; aPTT <50 s before tracheostomy.
+- Published correction not read: ATN trial (N Engl J Med 2009;361:2391).
 - BOOST-3 "enrolment closed" and its planned size; STEPCARE and PACCS: no published results found.
 - Who makes each cardiac output device, KDIGO 2026 draft status, the FDA DrugSorb decision.
 - NAP4 "cannula about 60% failure"; defibrillation and cardioversion energies; NICE MTG3; the SOAP-ME mnemonic.

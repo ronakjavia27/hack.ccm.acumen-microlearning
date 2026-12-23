@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-haemo-approach | uid: qrk76agn | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-haemo-approach | uid: qrk76agn | rev: 2 | dialect: 1 -->
 ---
 title: "Haemodynamic Monitoring: how to approach the table station"
 h1: "Haemodynamic Monitoring: how to approach the table station"
@@ -36,7 +36,7 @@ order: 1707
 - **EVERDAC** (Muller, NEJM 2025; n=1010): non-invasive-first BP in vasopressor-treated shock non-inferior to routine early arterial line (28-day mortality 34.3% vs 36.9%); arterial line used in 14.7% vs 98.2%; fewer haematomas and line infections.[^3]
 - **ANDROMEDA-SHOCK-2** (JAMA 2025; n=1467): CRT-targeted, phenotype-based resuscitation (PPV/PLR, diastolic pressure, echo) — win ratio 1.16 on hierarchical outcome; 28-day mortality unchanged (26.5% vs 26.6%); less fluid, shorter vital support.[^4]
 - **OPTIMISE II** (BMJ 2024; n=2498, age ≥65): CO-guided fluid + low-dose inotrope in GI surgery did **not** reduce infection (23.2% vs 22.7%) and increased acute cardiac events (3.0% vs 1.7%).[^5]
-- **PAC in cardiogenic shock**: observational benefit (CCCTN registry, Kadosh JACC HF 2023: OR 0.79); RCT **PACCS** (NCT05485376) ongoing.[^6]
+- **PAC in cardiogenic shock**: observational benefit (CCCTN registry, Kadosh JACC HF 2023: OR 0.79)[^6]; RCT **PACCS** (NCT05485376) ongoing.
 - **Device landscape**: Edwards Critical Care (FloTrac, Swan-Ganz, HemoSphere) now owned by **BD** (2024); Vigileo replaced by EV1000 → HemoSphere · LiDCO is now a **Masimo** module · NICOM technology lives on as Baxter **Starling** · PiCCO by Getinge (Pulsion) · ODM by Deltex (CardioQ-ODM+).
 
 ## References {#refs toc="Refs"}
