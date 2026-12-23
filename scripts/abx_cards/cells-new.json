@@ -3725,7 +3725,7 @@
    "verdict": "works",
    "reason": "Low AmpC risk; reasonable when susceptible",
    "ruling": "serratia",
-   "ruled_on": "2026-12-23"
+   "ruled_on": "2026-12-22"
   },
   "waits_for": []
  },
@@ -13805,6 +13805,87 @@
    {
     "id": "idsa26",
     "at": "Q1.2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-esbl",
+  "drug": "meropenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "Stable to ESBL, and preferred over ertapenem in the critically ill.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q1.3",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-esbl",
+  "drug": "imipenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "Stable to ESBL, and preferred with meropenem in the critically ill.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q1.3",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-esbl",
+  "drug": "ertapenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Stable to ESBL. Meropenem is preferred in critical illness or low albumin.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q1.3",
     "checked": "2026-12-23"
    }
   ],

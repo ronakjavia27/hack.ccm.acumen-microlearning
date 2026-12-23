@@ -43,12 +43,14 @@ const partnerOk=(c,sel,b,site)=>!c.p||c.p.some(p=>p===SECOND?sel.some(d=>{const 
 const pairOn=(b,sel)=>(B[b].pairs||[]).find(p=>p.every(d=>sel.includes(d)));
 function standing(b,sel,site){
   const cs=sel.map(d=>look(b,d,site));
+  // a listed pair counts at the bug's own site only: elsewhere no row says so, which is neither cover nor a gap
+  const pair=pairOn(b,sel),own=site==="main"||site===B[b].site;
   if(cs.every(c=>c.v==="ungraded"))return "blank";
   if(cs.some(c=>usable(c)&&partnerOk(c,sel,b,site)))return "covered";
-  if(pairOn(b,sel))return "pair";
+  if(pair&&own)return "pair";
   if(cs.some(usable))return "partner";
   if(cs.some(c=>c.v==="test"))return "test";
-  if(cs.some(c=>c.v==="ungraded"))return "part";
+  if(pair||cs.some(c=>c.v==="ungraded"))return "part";
   return "gap";
 }
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};

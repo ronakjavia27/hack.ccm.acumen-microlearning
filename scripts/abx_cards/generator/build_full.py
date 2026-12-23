@@ -170,6 +170,16 @@ NB("efa-wt")["CIP"]=("P","Its activity against enterococci is modest, a poor cho
 by["kpn-esbl"]['india']=("29.2% of K. pneumoniae from sites other than urine and faeces were susceptible to piperacillin-tazobactam in 2025.",["icmr25:Table 2.1"])
 by["pae-mbl"]['india']=(by["pae-mbl"]['india'][0],["icmr25:Table 3.10"])
 by["aba-ndm"]['india']=("NDM was found in at least 179 of the 360 A. baumannii isolates tested for genes in 2025, usually with OXA-23.",["icmr25:Table 3.11"])
+# lung rows for ESBL Klebsiella: the three carbapenems IDSA prefers outside the urinary tract (the pilot ESBL E. coli
+# card's own site rows wait in pilot-proposals.json for the owner's yes)
+_LUNG=[ov("MEM","lung",("F","Stable to ESBL, and preferred over ertapenem in the critically ill.",["idsa26:Q1.3"])),
+       ov("IPM","lung",("F","Stable to ESBL, and preferred with meropenem in the critically ill.",["idsa26:Q1.3"])),
+       ov("ETP","lung",("W","Stable to ESBL. Meropenem is preferred in critical illness or low albumin.",["idsa26:Q1.3"]))]
+by["kpn-esbl"]['o']+=_LUNG
+# two questions whose old answer could be read off the bug's tag, which stays on screen
+SRC["odonnell23"]=("Durlobactam pharmacokinetics review, Clin Infect Dis 2023","https://doi.org/10.1093/cid/ciad096")
+by["aba-ndm"]['q']=("Durlobactam blocks β-lactamases of which Ambler classes?",["A only","A and C only","A, C and D","A, B and C"],2,["odonnell23","idsa26:Q5.1"])
+by["kpn-ncp"]['q']=("This Klebsiella resists ertapenem and is mCIM negative. Up to what meropenem MIC, in µg/mL, does it still count as susceptible?",["0.5","1","2","4"],1,["clsi34","idsa26"])
 # every row the two graders differed on, or only the second one graded: the owner has ruled on each
 RULED1={("sau-mssa",k,"blood") for k in("PEN","AMP","CAZ","CZA","CRO","AMK","LVX")}|{("spn-s",k,"lung") for k in("SXT","TGC","NIT","AMP","CFZ","CLX","CT")}|\
  {("bfr-wt",k,"abdomen") for k in("IPM","MEM","LVX")}|{("efm-vana",k,"blood") for k in("AMP","PEN","AMC")}|\
@@ -190,14 +200,14 @@ def waits(bug,t):
     ids={x.split(':')[0] for x in t[2]}
     if t[0] not in "U" and ids and ids&{"clsi-tab","benac19"}: w.append("eucast-clsi")
     return sorted(set(w))
-def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16")) else CHK} for x in s]
+def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","odonnell23")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
 S3=json.load(open(HERE+'/blind-batch1.json'))  # batch 1 blind check: {bug: {drug: {site: answer}}}, site rows included
 def sp(bug,k,v,site,lead):
     y=S3.get(bug,{}).get(ID[k],{}).get(site or lead) or (None if site else S2.get(bug,{}).get(ID[k]))
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
     ruled=RULED.get((bug,k,site or lead))
-    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":"2026-12-23" if ruled else None}
+    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":("2026-12-22" if ruled=="serratia" else "2026-12-23") if ruled else None}
 def cell(bug,lead,k,t,site=None):
     v=t[0]
     return dict(bug=bug,drug=ID[k],site=site or("any" if v=="N" else lead),sites_checked=[site] if site else (["blood","lung","urine"] if v=="N" and lead in("blood","lung") else [] if v=="U" else [lead]),
