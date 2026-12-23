@@ -144,3 +144,23 @@ The Ambu bag troubleshooting table now has a cause and an action under each prob
 - Mapleson 1954 and Bain 1972 were confirmed as records only; no abstract is available.
 - Whether the 2017 BTS oxygen guideline is still the current one: the BTS site could not be reached from here.
 - "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Defibrillation and Pacing
+
+Troubleshooting and complication lists on the defibrillator and external pacing pages were turned into tables.
+
+**Please check first**
+- Defibrillator: antero-posterior pads "for elective AF cardioversion". A 468-patient randomised trial found antero-lateral better (sinus rhythm after the first shock 54% vs 33%). Added beside ([DOI](https://doi.org/10.1161/CIRCULATIONAHA.121.056301)).
+- External pacing: mechanical capture confirmed by femoral pulse or SpO₂ trace. Two paramedic studies show these can mislead; the page now asks for electrical capture first, and treats capture without output as PEA ([DOI](https://doi.org/10.1080/10903127.2024.2321287), [DOI](https://doi.org/10.1016/j.ajem.2026.07.050)).
+- Defibrillator: "AF >24–48 h" before anticoagulation is needed. ESC 2024 uses 24 h (added beside) ([DOI](https://doi.org/10.1093/europace/euae298)).
+- ERC 2025 figures: PubMed shows a correction to the adult ALS guideline (Resuscitation 2026;229:111313). Check the numbers against the corrected text. The guideline was read through web search results only.
+
+**Kept, but the literature differs**
+- "~7–10% per minute without CPR" fall in success. One registry model gave 5.5% per minute in survival with no treatment (added beside) ([DOI](https://doi.org/10.1016/s0196-0644%2805%2981302-2)).
+- Transvenous pacing: complications "10–20%+". One series of 530 reported serious complications in 22%.
+
+**Unverified (kept from the viva file)**
+- ERC 2025 cardioversion energies (flutter/SVT 70–120 J, VT 120–150 J, AF maximum first); AHA 2025 atropine 1 mg; paediatric energies; pads ≥8 cm from a device; oxygen ≥1 m away; pause <5 s.
+- Transthoracic impedance range; pad size and paddle pressure; transcutaneous pulse width and thresholds; transvenous capture and sensing thresholds.
+- Paediatric pacing rates and settings are not given.
+- "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
