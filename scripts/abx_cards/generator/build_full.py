@@ -162,10 +162,22 @@ by["efa-wt"]['q']=("Which of these β-lactams covers ampicillin-susceptible E. f
 # --- rulings of 23 Dec 2026 on the batch 1 blind check
 for _b,_k in(("sau-mssa","PEN"),("spn-s","SXT")): NB(_b)[_k]=("T",)+NB(_b)[_k][1:]
 for _k in("IPM","MEM"): NB("bfr-wt")[_k]=("W","Reliable cover, kept back to spare carbapenems.")+NB("bfr-wt")[_k][2:]
+# --- batch 2 (resistant Gram-negatives): five gaps and two India lines, against the ICMR tables, 23 Dec 2026
+NB("aba-wt")["PTZ"]=NB("aba-wt")["CAZ"]=("T","Use on a susceptible report.",["m-acin"])
+_FQ=("P","Listed only for strains that are not multidrug-resistant.",["m-acin","idsa26:section 5"])
+NB("aba-ndm")["CIP"]=_FQ; XX["aba-oxa23"]["CIP"]=_FQ
+NB("efa-wt")["CIP"]=("P","Its activity against enterococci is modest, a poor choice in the blood.",["hale18"])
+by["kpn-esbl"]['india']=("29.2% of K. pneumoniae from sites other than urine and faeces were susceptible to piperacillin-tazobactam in 2025.",["icmr25:Table 2.1"])
+by["pae-mbl"]['india']=(by["pae-mbl"]['india'][0],["icmr25:Table 3.10"])
+by["aba-ndm"]['india']=("NDM was found in at least 179 of the 360 A. baumannii isolates tested for genes in 2025, usually with OXA-23.",["icmr25:Table 3.11"])
 # every row the two graders differed on, or only the second one graded: the owner has ruled on each
 RULED1={("sau-mssa",k,"blood") for k in("PEN","AMP","CAZ","CZA","CRO","AMK","LVX")}|{("spn-s",k,"lung") for k in("SXT","TGC","NIT","AMP","CFZ","CLX","CT")}|\
  {("bfr-wt",k,"abdomen") for k in("IPM","MEM","LVX")}|{("efm-vana",k,"blood") for k in("AMP","PEN","AMC")}|\
  {("efa-wt","CRO","blood"),("efa-wt","NIT","bladder"),("eco-wt","AMK","blood"),("sma-wt","CAZ","blood")}
+RULED=dict.fromkeys(RULED1,"batch-1")
+# rows the owner's earlier answers already settle (open rulings 1, 3, 6, 7 and the Serratia ruling)
+RULED.update({(b,"FPZ","blood"):"open-1" for b in("eco-esbl","kpn-oxa48","kpn-ndm","kpn-kpc","ecl-ampc","eco-ndm","kpn-esbl","kpn-ndm-oxa48","kpn-ncp","kpn-cre-pmbr")})
+RULED.update({("eco-ndm","FOS","blood"):"open-3",("eco-ndm","PMB","blood"):"open-6",("eco-ndm","CST","blood"):"open-6",("pae-dtr","IMR","lung"):"open-7",("sma-wt","ATM","blood"):"serratia"})
 # --- partners
 PART={('aba-ndm',k):["second active agent"] for k in("FDC","PMB","MIN")}
 PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('cdi-wt','MTZ'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
@@ -184,8 +196,8 @@ S3=json.load(open(HERE+'/blind-batch1.json'))  # batch 1 blind check: {bug: {dru
 def sp(bug,k,v,site,lead):
     y=S3.get(bug,{}).get(ID[k],{}).get(site or lead) or (None if site else S2.get(bug,{}).get(ID[k]))
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
-    ruled=(bug,k,site or lead) in RULED1
-    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":"batch-1" if ruled else None,"ruled_on":"2026-12-23" if ruled else None}
+    ruled=RULED.get((bug,k,site or lead))
+    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":"2026-12-23" if ruled else None}
 def cell(bug,lead,k,t,site=None):
     v=t[0]
     return dict(bug=bug,drug=ID[k],site=site or("any" if v=="N" else lead),sites_checked=[site] if site else (["blood","lung","urine"] if v=="N" and lead in("blood","lung") else [] if v=="U" else [lead]),

@@ -17,8 +17,8 @@ const SITE={blood:"Blood",lung:"Lung",urine:"Urine",bladder:"Bladder",abdomen:"A
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const siteName=s=>SITE[s]||cap(s);
 const SETS=[["Everyday Gram-negative",["piperacillin-tazobactam","cefepime","meropenem","amikacin"]],["Newer agents for CRE",["ceftazidime-avibactam","aztreonam-avibactam","meropenem-vaborbactam","cefiderocol"]],["ESBL question",["piperacillin-tazobactam","cefepime","ertapenem","meropenem"]],["MRSA and VRE",["vancomycin","linezolid","daptomycin"]]];
-const EASY={"Gram-positives":["polymyxin-b","sulbactam-durlobactam","aztreonam-avibactam","cefiderocol","metronidazole"],
-  "Anaerobes":["polymyxin-b","daptomycin","aztreonam-avibactam","sulbactam-durlobactam","amikacin"],
+const EASY={"Gram-positives":["polymyxin-b","sulbactam-durlobactam","aztreonam-avibactam","cefiderocol","metronidazole","colistin","aztreonam"],
+  "Anaerobes":["polymyxin-b","daptomycin","aztreonam-avibactam","sulbactam-durlobactam","amikacin","colistin","aztreonam","gentamicin"],
   gn:["vancomycin","linezolid","daptomycin","metronidazole","cloxacillin","benzylpenicillin"]};
 const PASS=7,MAX=4,KEY="abx-pilot-1";
 let D,B={},R={},SITES=[],timers=[],anims=0;
@@ -39,10 +39,13 @@ const usable=c=>c.v==="first"||c.v==="works";
 // A card may name its partner drugs, or ask for any second active agent: another picked drug that is usable for this bug here.
 const SECOND="second active agent";
 const partnerOk=(c,sel,b,site)=>!c.p||c.p.some(p=>p===SECOND?sel.some(d=>{const o=look(b,d,site);return o!==c&&usable(o)}):sel.includes(p));
+// A combination the card itself lists (B[b].pairs), with every drug of it picked: cover as a pair, never drug by drug.
+const pairOn=(b,sel)=>(B[b].pairs||[]).find(p=>p.every(d=>sel.includes(d)));
 function standing(b,sel,site){
   const cs=sel.map(d=>look(b,d,site));
   if(cs.every(c=>c.v==="ungraded"))return "blank";
   if(cs.some(c=>usable(c)&&partnerOk(c,sel,b,site)))return "covered";
+  if(pairOn(b,sel))return "pair";
   if(cs.some(usable))return "partner";
   if(cs.some(c=>c.v==="test"))return "test";
   if(cs.some(c=>c.v==="ungraded"))return "part";
@@ -389,12 +392,16 @@ function gapLines(){
   // covered, but only because two active agents are picked together
   const two=by("covered").filter(b=>rows(b).every(c=>c.p?.includes(SECOND)));
   const plus='<b aria-hidden="true">+</b>';
+  // the card's "If not available" line carries any condition on the pair, so it is quoted when it names these drugs
+  const asPair=b=>{const p=pairOn(b,S.sel),alt=B[b].alt||"",n=p.map(drugName);
+    return n.every(x=>alt.toLowerCase().includes(x.toLowerCase()))?esc(alt):`Given together on this card: ${n.map((x,i)=>esc(i?inline(x):x)).join(" with ")}.`};
   // "No gaps" needs at least one bug that can be judged: a site with nothing graded must not read as covered
-  const judged=on.some(b=>["covered","partner","test"].includes(standing(b,S.sel,S.site)));
+  const judged=on.some(b=>["covered","pair","partner","test"].includes(standing(b,S.sel,S.site)));
   const clear=judged?`<div class="gl">${head("works",ico("works"),"No gaps")}<p>Among the bugs with data here.</p></div>`:`<div class="gl">${head("nodata",ico("ungraded"),"Not enough data")}<p>No bug can be judged for these drugs at this site.</p></div>`;
   return`<div class="gaps" aria-live="polite">${g.length?line(head("none",ico("none"),"Not covered"),g):clear}
   ${part.length?`<div class="gl">${head("pair",plus,"Only with a partner drug")}${part.map(b=>`<p>${jump(b)} <span class="need">Needs ${esc(want(b))}</span></p>`).join("")}</div>`:""}
   ${line(head("test",ico("test"),"Test first only"),by("test"))}
+  ${by("pair").map(b=>`<p class="need two">${bugName(b)}: ${asPair(b)} Neither drug alone is cover.</p>`).join("")}
   ${two.map(b=>`<p class="need two">${bugName(b)}: covered by two active agents together. One alone is not enough.</p>`).join("")}</div>`;
 }
 function rowOf(b,wide){

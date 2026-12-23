@@ -20,15 +20,21 @@ from acumen_core import config  # noqa: E402
 
 PRIVATE = ("clsi_table.py", "clsipatch.py")
 
-BATCH_BUGS = ["eco-wt", "sau-mssa", "efa-wt", "spn-s", "bfr-wt"]  # batch 1, common bugs
+BATCH_BUGS = ["eco-wt", "sau-mssa", "efa-wt", "spn-s", "bfr-wt",  # batch 1, common bugs
+              "eco-ndm", "kpn-esbl", "kpn-ndm-oxa48", "kpn-ncp", "kpn-cre-pmbr",  # batch 2, resistant Gram-negatives
+              "pae-mbl", "aba-wt", "aba-ndm"]
 BATCH_DRUGS = ["benzylpenicillin", "ampicillin", "amoxicillin-clavulanate", "cloxacillin", "cefazolin",
-               "ceftazidime", "imipenem", "metronidazole", "nitrofurantoin"]
+               "ceftazidime", "imipenem", "metronidazole", "nitrofurantoin",
+               "cefoperazone-sulbactam", "aztreonam", "imipenem-relebactam", "cefepime-enmetazobactam",
+               "cefepime-zidebactam", "gentamicin", "colistin", "fosfomycin-iv", "minocycline", "ciprofloxacin"]
 # The order drugs are listed in on the page.
 DRUG_ORDER = ["benzylpenicillin", "ampicillin", "cloxacillin", "amoxicillin-clavulanate", "ampicillin-sulbactam",
-              "piperacillin-tazobactam", "cefazolin", "ceftriaxone", "ceftazidime", "cefepime", "ceftazidime-avibactam",
-              "ceftolozane-tazobactam", "cefiderocol", "ertapenem", "imipenem", "meropenem", "meropenem-vaborbactam",
-              "aztreonam-avibactam", "sulbactam-durlobactam", "amikacin", "polymyxin-b", "tigecycline", "levofloxacin",
-              "co-trimoxazole", "nitrofurantoin", "metronidazole", "vancomycin", "linezolid", "daptomycin"]
+              "piperacillin-tazobactam", "cefoperazone-sulbactam", "cefazolin", "ceftriaxone", "ceftazidime", "cefepime",
+              "cefepime-enmetazobactam", "cefepime-zidebactam", "ceftazidime-avibactam", "ceftolozane-tazobactam",
+              "cefiderocol", "ertapenem", "imipenem", "meropenem", "imipenem-relebactam", "meropenem-vaborbactam",
+              "aztreonam", "aztreonam-avibactam", "sulbactam-durlobactam", "gentamicin", "amikacin", "polymyxin-b",
+              "colistin", "minocycline", "tigecycline", "ciprofloxacin", "levofloxacin", "co-trimoxazole",
+              "nitrofurantoin", "fosfomycin-iv", "metronidazole", "vancomycin", "linezolid", "daptomycin"]
 
 
 def read(name):

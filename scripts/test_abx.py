@@ -45,7 +45,7 @@ def check_cards():
         assert set(data["cells"][b["id"]]) <= drug_ids, b["id"]
     for b in data["bugs"]:
         assert b["n"] and b["t"], b["id"]
-    assert all(len(d["s"]) == 2 for d in data["drugs"]), "drug column name"
+    assert all(1 <= len(d["s"]) <= 2 and all(d["s"]) for d in data["drugs"]), "drug column name"
     listed = [b for d in data["decks"] for b in d["bugs"]]
     assert sorted(listed) == sorted(b["id"] for b in data["bugs"] if b["play"]), "every playable bug sits in one deck"
     assert all(len(d["bugs"]) >= 2 for d in data["decks"]), "a wheel needs two bugs"

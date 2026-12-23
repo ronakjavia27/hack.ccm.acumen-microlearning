@@ -146,6 +146,42 @@
   ]
  },
  {
+  "id": "cefoperazone-sulbactam",
+  "name": "Cefoperazone-sulbactam",
+  "class": "β-lactam + inhibitor",
+  "target": "PBP",
+  "aware": "Not recommended",
+  "column": [
+   "Cefop-",
+   "sulb"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy, and C. difficile colitis.",
+   "src": [
+    {
+     "id": "m-ceph",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-cli",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
   "id": "cefazolin",
   "name": "Cefazolin",
   "class": "cephalosporin",
@@ -240,6 +276,78 @@
   ]
  },
  {
+  "id": "cefepime-enmetazobactam",
+  "name": "Cefepime-enmetazobactam",
+  "class": "β-lactam + inhibitor",
+  "target": "PBP",
+  "aware": null,
+  "column": [
+   "Cefep-",
+   "enmeta"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy, and C. difficile colitis.",
+   "src": [
+    {
+     "id": "m-ceph",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-cli",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cefepime-zidebactam",
+  "name": "Cefepime-zidebactam",
+  "class": "β-lactam + enhancer",
+  "target": "PBP",
+  "aware": null,
+  "column": [
+   "Cefep-",
+   "zideb"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy, and C. difficile colitis.",
+   "src": [
+    {
+     "id": "m-ceph",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-cli",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
   "id": "ceftazidime-avibactam",
   "name": "Ceftazidime-avibactam",
   "class": "β-lactam + inhibitor",
@@ -326,6 +434,37 @@
   ]
  },
  {
+  "id": "imipenem-relebactam",
+  "name": "Imipenem-relebactam",
+  "class": "β-lactam + inhibitor",
+  "target": "PBP",
+  "aware": "Reserve",
+  "column": [
+   "Imi-",
+   "rele"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Seizures, above all at high dose or when the kidneys fail.",
+   "src": [
+    {
+     "id": "m-carb",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
   "id": "meropenem-vaborbactam",
   "name": "Meropenem-vaborbactam",
   "class": "β-lactam + inhibitor",
@@ -335,6 +474,37 @@
    "Mero-",
    "vabor"
   ]
+ },
+ {
+  "id": "aztreonam",
+  "name": "Aztreonam",
+  "class": "monobactam",
+  "target": "PBP",
+  "aware": "Reserve",
+  "column": [
+   "Aztre-",
+   "onam"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Safe in β-lactam allergy, except to ceftazidime or cefiderocol.",
+   "src": [
+    {
+     "id": "m-atm",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
  },
  {
   "id": "aztreonam-avibactam",
@@ -359,6 +529,37 @@
   ]
  },
  {
+  "id": "gentamicin",
+  "name": "Gentamicin",
+  "class": "aminoglycoside",
+  "target": "ribosome-30s",
+  "aware": "Access",
+  "column": [
+   "Genta-",
+   "micin"
+  ],
+  "pkpd": {
+   "text": "Peak against the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Kidney injury, permanent hearing or balance loss, and neuromuscular block.",
+   "src": [
+    {
+     "id": "m-ag",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
   "id": "amikacin",
   "name": "Amikacin",
   "class": "aminoglycoside",
@@ -381,6 +582,63 @@
   ]
  },
  {
+  "id": "colistin",
+  "name": "Colistin",
+  "class": "polymyxin",
+  "target": "lipid-a",
+  "aware": "Reserve",
+  "column": [
+   "Colistin"
+  ],
+  "pkpd": null,
+  "toxicity": {
+   "text": "A prodrug that injures the kidney in about 30%.",
+   "src": [
+    {
+     "id": "m-poly",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "idsa26",
+     "at": "Q3.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  }
+ },
+ {
+  "id": "minocycline",
+  "name": "Minocycline",
+  "class": "tetracycline",
+  "target": "ribosome-30s",
+  "aware": "Reserve",
+  "column": [
+   "Mino-",
+   "cycline"
+  ],
+  "pkpd": {
+   "text": "AUC against the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Dizziness from its effect on the inner ear is common.",
+   "src": [
+    {
+     "id": "m-tet",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
   "id": "tigecycline",
   "name": "Tigecycline",
   "class": "glycylcycline",
@@ -390,6 +648,37 @@
    "Tige-",
    "cycline"
   ]
+ },
+ {
+  "id": "ciprofloxacin",
+  "name": "Ciprofloxacin",
+  "class": "fluoroquinolone",
+  "target": "dna-gyrase",
+  "aware": "Watch",
+  "column": [
+   "Cipro-",
+   "floxacin"
+  ],
+  "pkpd": {
+   "text": "Peak against the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Tendon rupture, QT prolongation, neuropathy and aortic aneurysm.",
+   "src": [
+    {
+     "id": "m-fq",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
  },
  {
   "id": "levofloxacin",
@@ -434,6 +723,19 @@
     }
    ]
   }
+ },
+ {
+  "id": "fosfomycin-iv",
+  "name": "Fosfomycin (IV)",
+  "class": "phosphonic acid",
+  "target": "mur-a",
+  "aware": "Reserve",
+  "column": [
+   "Fosfo-",
+   "mycin"
+  ],
+  "pkpd": null,
+  "toxicity": null
  },
  {
   "id": "metronidazole",

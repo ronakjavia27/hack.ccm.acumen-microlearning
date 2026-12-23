@@ -1279,5 +1279,671 @@
    "on": null,
    "review_by": null
   }
+ },
+ {
+  "id": "eco-ndm",
+  "organism": "Escherichia coli",
+  "short": "E. coli, NDM",
+  "label": "E. coli",
+  "tag": "NDM",
+  "group": "enterobacterales",
+  "resistance": [
+   "mbl-ndm",
+   "pbp3-insertion"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen",
+   "urine",
+   "lung",
+   "bladder"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "NDM takes out every traditional β-lactam except aztreonam. Many of these strains also carry an altered PBP3, the target aztreonam needs.",
+  "lab_clue": {
+   "text": "mCIM positive, eCIM positive. Ask for an aztreonam-avibactam MIC, not just the gene.",
+   "src": [
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "NDM accounts for 32.5 to 56% of carbapenem-resistant isolates.",
+   "src": [
+    {
+     "id": "isccm26",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, given together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Which change lowers aztreonam-avibactam activity in E. coli with NDM?",
+   "options": [
+    "Loss of OmpK36",
+    "PBP2a acquisition",
+    "PBP3 insertion",
+    "16S rRNA methylation"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "In E. coli with NDM, test aztreonam-avibactam before you rely on it.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-esbl",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, ESBL",
+  "label": "K. pneumoniae",
+  "tag": "ESBL",
+  "group": "enterobacterales",
+  "resistance": [
+   "esbl-ctx-m"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "urine",
+   "lung",
+   "bladder"
+  ],
+  "scene": "bloodstream, ICU patient",
+  "mechanism": "CTX-M enzymes break penicillins, cephalosporins and aztreonam. Klebsiella also carries fosA, which can inactivate fosfomycin.",
+  "lab_clue": {
+   "text": "Ceftriaxone MIC of 4 µg/mL or more, with meropenem susceptible.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "section 1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "29.2% of K. pneumoniae from sites other than urine and faeces were susceptible to piperacillin-tazobactam in 2025.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 2.1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which gene makes fosfomycin unreliable in Klebsiella?",
+   "options": [
+    "armA",
+    "fosA",
+    "mcr-1",
+    "mgrB"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q1.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "Oral fosfomycin is for ESBL E. coli in the bladder, not for Klebsiella.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-ndm-oxa48",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, NDM and OXA-48-like",
+  "label": "K. pneumoniae",
+  "tag": "NDM and OXA-48",
+  "group": "enterobacterales",
+  "resistance": [
+   "mbl-ndm",
+   "oxa-48-like",
+   "esbl-ctx-m"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen",
+   "urine",
+   "lung",
+   "bladder"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Two carbapenemases in one bug. Avibactam blocks OXA-48 but not NDM, and only aztreonam slips past NDM.",
+  "lab_clue": {
+   "text": "mCIM positive, eCIM positive. Phenotypic tests show the NDM and hide the OXA-48, so ask for a gene panel.",
+   "src": [
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": {
+   "text": "Co-production with NDM is increasing among Indian OXA-48-like isolates.",
+   "src": [
+    {
+     "id": "boyd22",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, given together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Why does ceftazidime-avibactam fail when NDM joins OXA-48?",
+   "options": [
+    "Avibactam cannot reach the periplasm",
+    "NDM still breaks ceftazidime",
+    "OXA-48 breaks avibactam",
+    "PBP3 loses its target site"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "inhib20",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "When a gene panel shows both enzymes, treat for the NDM.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-ncp",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, ertapenem-resistant, no carbapenemase",
+  "label": "K. pneumoniae",
+  "tag": "Porin loss",
+  "group": "enterobacterales",
+  "resistance": [
+   "porin-loss",
+   "esbl-ctx-m"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen",
+   "urine",
+   "lung",
+   "bladder"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Porin loss keeps the drug out while an ESBL or AmpC breaks what gets in. Ertapenem is lost first.",
+  "lab_clue": {
+   "text": "Ertapenem resistant, meropenem susceptible, mCIM negative.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.3",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "An ertapenem-resistant Klebsiella is mCIM negative with a meropenem MIC of 1 µg/mL. What explains it?",
+   "options": [
+    "KPC",
+    "NDM",
+    "OXA-48-like",
+    "Porin loss with ESBL"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.3",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Ertapenem resistance does not always mean a carbapenemase. If the test is negative and the MIC is 1 or less, meropenem still works.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-cre-pmbr",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, NDM, polymyxin-resistant",
+  "label": "K. pneumoniae",
+  "tag": "NDM, polymyxin R",
+  "group": "enterobacterales",
+  "resistance": [
+   "mbl-ndm",
+   "lipid-a"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen",
+   "lung",
+   "urine"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Lipid A has changed charge, so polymyxins no longer bind. The change often comes from mgrB. The carbapenemase still decides the β-lactam.",
+  "lab_clue": {
+   "text": "Polymyxin resistance needs broth microdilution. A disc test cannot show it.",
+   "src": [
+    {
+     "id": "poirel17",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, given together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Which gene change commonly makes Klebsiella resistant to polymyxins?",
+   "options": [
+    "blaCTX-M gain",
+    "fosA gain",
+    "mgrB inactivation",
+    "ompK36 loss"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "boyd22",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "poirel17",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Losing polymyxin B does not end the options. Aztreonam-avibactam and cefiderocol do not need lipid A.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "pae-mbl",
+  "organism": "Pseudomonas aeruginosa",
+  "short": "P. aeruginosa, metallo-β-lactamase",
+  "label": "P. aeruginosa",
+  "tag": "MBL",
+  "group": "non-fermenters",
+  "resistance": [
+   "mbl-vim-imp-ndm"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "ventilator-associated pneumonia",
+  "mechanism": "A metallo-β-lactamase breaks every antipseudomonal β-lactam but aztreonam, and pumps and AmpC usually finish aztreonam.",
+  "lab_clue": {
+   "text": "Resistant to ceftazidime-avibactam, ceftolozane-tazobactam and imipenem-relebactam together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q4.4",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "Among 419 isolates tested for enzymes in 2025, 22 carried NDM and 10 carried VIM.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 3.10",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, only when resistance rules out cefiderocol.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q4.4",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Which drug is the backbone for Pseudomonas with a metallo-β-lactamase?",
+   "options": [
+    "Aztreonam-avibactam",
+    "Cefiderocol",
+    "Ceftolozane-tazobactam",
+    "Imipenem-relebactam"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q4.4",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "If all three newer inhibitor combinations fail together, think of a metallo-β-lactamase.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "aba-wt",
+  "organism": "Acinetobacter baumannii",
+  "short": "A. baumannii, carbapenem-susceptible",
+  "label": "A. baumannii",
+  "tag": "Susceptible",
+  "group": "non-fermenters",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "ventilator-associated pneumonia",
+  "mechanism": "No acquired carbapenemase. Even so, Acinetobacter is born resistant to many common drugs.",
+  "lab_clue": {
+   "text": "Meropenem and imipenem both susceptible.",
+   "src": [
+    {
+     "id": "m-acin",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "Only 12.8% of A. baumannii were susceptible to meropenem in 2025, so this card is the minority.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 3.4",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which carbapenem misses Acinetobacter?",
+   "options": [
+    "Doripenem",
+    "Ertapenem",
+    "Imipenem",
+    "Meropenem"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "clsi34",
+     "at": "Table B2",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "Ampicillin-sulbactam covers Acinetobacter because of the sulbactam.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "aba-ndm",
+  "organism": "Acinetobacter baumannii",
+  "short": "A. baumannii, NDM",
+  "label": "A. baumannii",
+  "tag": "NDM",
+  "group": "non-fermenters",
+  "resistance": [
+   "mbl-ndm",
+   "oxa-23"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "ventilator-associated pneumonia",
+  "mechanism": "NDM breaks sulbactam as well as the carbapenems, and durlobactam cannot block NDM. The usual rescue drug is lost.",
+  "lab_clue": {
+   "text": "Carbapenem-resistant with a sulbactam-durlobactam MIC of 16/4 µg/mL or more. Ask for the NDM gene.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q5.1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "NDM was found in at least 179 of the 360 A. baumannii isolates tested for genes in 2025, usually with OXA-23.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 3.11",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": {
+   "text": "Two of cefiderocol, minocycline, polymyxin B and tigecycline, chosen by the report.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q5.1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [],
+  "why": {
+   "stem": "Which enzyme makes sulbactam-durlobactam fail in Acinetobacter?",
+   "options": [
+    "ADC",
+    "NDM",
+    "OXA-23",
+    "OXA-51"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q5.1",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "xacduro",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Sulbactam-durlobactam fails against NDM. In India, ask for the gene before trusting it.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
  }
 ]

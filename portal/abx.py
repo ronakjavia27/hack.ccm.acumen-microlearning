@@ -27,14 +27,17 @@ _SMALL = 4  # a deck with fewer bugs than this shares one "Mixed ICU bugs" wheel
 
 
 def decks(bug_ids):
-    """[{id, n, bugs}] for the bugs given: empty decks are left out and, when two or more are small, they are joined."""
+    """[{id, n, bugs}] for the bugs given. Empty decks are left out. Small decks are joined as "Mixed ICU bugs",
+    and a lone small deck joins the smallest of the others, so that no wheel has only two or three bugs."""
     have = set(bug_ids)
     out = [{"id": key, "n": name, "bugs": [b for b in ids if b in have]} for key, name, ids in _DECKS]
     out = [d for d in out if d["bugs"]]
     small = [d for d in out if len(d["bugs"]) < _SMALL]
+    if len(small) == 1 and len(out) > 1:
+        small.append(min((d for d in out if d not in small), key=lambda d: len(d["bugs"])))
     if len(small) < 2:
         return out
-    mixed = {"id": "mixed", "n": "Mixed ICU bugs", "bugs": [b for d in small for b in d["bugs"]]}
+    mixed = {"id": "mixed", "n": "Mixed ICU bugs", "bugs": [b for d in out if d in small for b in d["bugs"]]}
     return [d for d in out if d not in small] + [mixed]
 
 

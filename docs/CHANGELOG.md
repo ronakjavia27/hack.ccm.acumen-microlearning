@@ -16,6 +16,15 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-23 — Antibiotics: batch 2, resistant Gram-negatives (25 bugs, 39 drugs)
+- **Type:** feature (draft card data, portal UI, admin preview). All cards unsigned.
+- **Features:** P-31
+- **Summary:** Added E. coli NDM, K. pneumoniae ESBL, NDM with OXA-48, porin loss and polymyxin-resistant NDM, P. aeruginosa MBL and susceptible and NDM A. baumannii, with cefoperazone-sulbactam, aztreonam, imipenem-relebactam, cefepime-enmetazobactam, cefepime-zidebactam, gentamicin, colistin, IV fosfomycin, minocycline and ciprofloxacin. Five "No data" pairs are now graded (susceptible A. baumannii with piperacillin-tazobactam and ceftazidime; ciprofloxacin for both resistant A. baumannii cards and E. faecalis). Three India lines now cite ICMR 2025 tables; the A. baumannii NDM one replaces a single-centre 63.9% with the national count (Table 3.11). Compare shows a pair the card lists (such as ceftazidime-avibactam with aztreonam), when both are picked, as its own line instead of "Not covered"; single-drug verdicts are unchanged. A lone deck under four bugs now joins the smallest other deck, so "Mixed ICU bugs" holds the non-fermenters and the two Gram-positives. Colistin, aztreonam and gentamicin were added to the easy-distractor lists where they are obvious.
+- **Not done:** no new blood, lung or urine rows. Lung is thin on the ESBL and AmpC cards. 176 graded rows have had no blind second check, 25 differences have no ruling, and 56 pairs read "No data" at the bug's own site.
+- **Files:** `antibiotic_cards/*.json`, `scripts/abx_cards/build.py`, `generator/build_full.py` (`RULED`), `bugs-new.json`, `cells-new.json`, `portal/abx.py` (`decks`), `portal_static/abx.js`, `scripts/test_abx.py` (a one-word column name is allowed)
+- **Verification:** `scripts/test_abx.py`; `build.py --check` clean; every one of the 25 bugs played through in Chromium; gap box and pair lines read at 390 px; deck screens at 360, 390, 768 and 1280 px, light and dark. No row already on the portal changed. Not tried on a real phone or Safari.
+- **Sources:** the two A. baumannii beta-lactam rows and the enterococcus fluoroquinolone rows rest on search extracts, not the full pages.
+
 ## 2026-12-23 — Antibiotics: owner's rulings on the batch 1 blind check
 - **Type:** change (draft card data, visible on the admin preview). All cards still unsigned.
 - **Features:** P-31

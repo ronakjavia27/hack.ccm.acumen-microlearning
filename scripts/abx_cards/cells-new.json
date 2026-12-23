@@ -384,8 +384,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Active against ESBL producers; reserve; IDSA silent",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -1073,8 +1073,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Zidebactam PBP2 binding keeps activity; IDSA silent, limited clinical data",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -1776,8 +1776,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Zidebactam binds PBP2, active despite NDM; IDSA silent, clinical data limited",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -2487,8 +2487,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Zidebactam PBP2 binding keeps activity; IDSA silent, limited clinical data",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -3157,8 +3157,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Cefepime is AmpC-stable; inhibitor unnecessary; IDSA silent",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -3724,8 +3724,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Low AmpC risk; reasonable when susceptible",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "serratia",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -5073,8 +5073,8 @@
    "result": "differs",
    "verdict": "first",
    "reason": "IDSA preferred if susceptible; ceftolozane-tazobactam leads in pneumonia",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-7",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -5962,22 +5962,33 @@
   "bug": "aba-oxa23",
   "drug": "ciprofloxacin",
   "site": "lung",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Listed only for strains that are not multidrug-resistant.",
+  "src": [
+   {
+    "id": "m-acin",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "idsa26",
+    "at": "section 5",
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "not graded in first pass",
+   "result": "differs",
    "verdict": "test",
    "reason": "Usually resistant by gyrase mutation and efflux; susceptible report only",
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "aba-oxa23",
@@ -11127,8 +11138,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "PBP2 enhancer keeps activity despite NDM and PBP3 insertion; limited clinical data",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -11223,8 +11234,8 @@
    "result": "differs",
    "verdict": "test",
    "reason": "Last line if aztreonam-avibactam and cefiderocol fail; only in combination",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-6",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -11255,8 +11266,8 @@
    "result": "differs",
    "verdict": "test",
    "reason": "Polymyxin last line only, in combination; polymyxin B preferred",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-6",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -11282,8 +11293,8 @@
    "result": "differs",
    "verdict": "test",
    "reason": "Last-line option if beta-lactams fail; never alone",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-3",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -12758,8 +12769,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Active against ESBL producers; reserve; IDSA silent",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -14555,8 +14566,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Zidebactam binds PBP2, active despite NDM; IDSA silent, clinical data limited",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -16167,8 +16178,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Active against ESBL producers; reserve; IDSA silent",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -17817,8 +17828,8 @@
    "result": "differs",
    "verdict": "works",
    "reason": "Zidebactam binds PBP2, active despite NDM; IDSA silent, clinical data limited",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "open-1",
+   "ruled_on": "2026-12-23"
   },
   "waits_for": []
  },
@@ -22412,10 +22423,18 @@
   "bug": "aba-wt",
   "drug": "piperacillin-tazobactam",
   "site": "lung",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "test",
+  "reason": "Use on a susceptible report.",
+  "src": [
+   {
+    "id": "m-acin",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -22425,9 +22444,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "aba-wt",
@@ -22483,10 +22500,18 @@
   "bug": "aba-wt",
   "drug": "ceftazidime",
   "site": "lung",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "test",
+  "reason": "Use on a susceptible report.",
+  "src": [
+   {
+    "id": "m-acin",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -22496,9 +22521,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "aba-wt",
@@ -24416,22 +24439,33 @@
   "bug": "aba-ndm",
   "drug": "ciprofloxacin",
   "site": "lung",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Listed only for strains that are not multidrug-resistant.",
+  "src": [
+   {
+    "id": "m-acin",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "idsa26",
+    "at": "section 5",
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "not graded in first pass",
+   "result": "differs",
    "verdict": "test",
    "reason": "Usually resistant by gyrase mutation and efflux; susceptible report only",
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "aba-ndm",
@@ -30579,10 +30613,18 @@
   "bug": "efa-wt",
   "drug": "ciprofloxacin",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Its activity against enterococci is modest, a poor choice in the blood.",
+  "src": [
+   {
+    "id": "hale18",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -30592,9 +30634,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "efa-wt",
