@@ -291,10 +291,12 @@ function dayRow(){
 }
 // The names in a deck, for its tile.
 const holds=d=>{const l=[...new Set(d.bugs.map(b=>B[b].n))];return l.slice(0,3).join(", ")+(l.length>3?" and more":"")};
+// The drawing on a deck tile; the joined deck shows a Gram-positive so that two tiles do not look alike.
+const face=d=>d.id==="mixed"&&d.bugs.find(b=>B[b].g==="Gram-positives")||d.bugs[0];
 function home(){
   const all=playable();
   return`${dayRow()}<h2 id="gh" tabindex="-1" class="sec">Pick a deck to spin</h2>
-  <ul class="rack">${D.decks.map((d,i)=>{const l=d.bugs.map(b=>B[b]),m=mastered(l);return`<li data-f="deck:${d.id}" data-i="${i}"><button class="glass" data-a="odeck" data-x="${d.id}" data-k="d${d.id}"><span class="end"><span>${mic(d.bugs[0])}</span></span><span class="txt"><b>${esc(d.n)}</b><small>${esc(holds(d))}</small><span class="pips">${l.map(b=>`<s class="${P.best[b.id]>=PASS?"on":""}"></s>`).join("")}<em>${m} of ${l.length}<span class="sr"> mastered</span></em></span></span></button></li>`}).join("")}</ul>
+  <ul class="rack">${D.decks.map((d,i)=>{const l=d.bugs.map(b=>B[b]),m=mastered(l);return`<li data-f="deck:${d.id}" data-i="${i}"><button class="glass" data-a="odeck" data-x="${d.id}" data-k="d${d.id}"><span class="end"><span>${mic(face(d))}</span></span><span class="txt"><b>${esc(d.n)}</b><small>${esc(holds(d))}</small><span class="pips">${l.map(b=>`<s class="${P.best[b.id]>=PASS?"on":""}"></s>`).join("")}<em>${m} of ${l.length}<span class="sr"> mastered</span></em></span></span></button></li>`}).join("")}</ul>
   <div class="two"><button class="btn" data-a="tocmp" data-k="tocmp">Compare drugs</button><button class="btn" data-a="lib" data-k="lib">Bug library</button></div>
   <button class="more" data-a="brd" data-k="brd">Mastery board: ${mastered()} of ${all.length}${RIGHT}</button>`;
 }

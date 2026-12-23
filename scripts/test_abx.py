@@ -56,6 +56,9 @@ def check_cards():
     every = bug_ids | {b["id"] for b in drafts if b.get("playable", True)}
     deck_ids = [b for _, _, ids in abx._DECKS for b in ids]
     assert len(deck_ids) == len(set(deck_ids)) and set(deck_ids) == every, set(deck_ids) ^ every
+    off = sorted({b["id"] for b in bugs if b.get("playable", True)} - set(listed))
+    if off:
+        print("library only, under %d drugs graded at their site: %s" % (abx._BET, ", ".join(off)))
     signed = {b["id"] for b in bugs if b["signoff"]["by"] and b["signoff"]["on"]}
     public = abx.payload()
     assert {b["id"] for b in public["bugs"]} == signed and set(public["cells"]) <= signed, "unsigned card in the signed-only payload"
