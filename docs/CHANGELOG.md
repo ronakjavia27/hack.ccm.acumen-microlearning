@@ -18,11 +18,11 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
-## 2026-12-23 — Practical elaboration: Cardiac Output Monitors and Renal Replacement tiles
+## 2026-12-23 — Practical elaboration: Cardiac Output, Renal Replacement and Infusion/Warming tiles
 - **Type:** content
 - **Features:** X-18 (Practical bundles)
-- **Summary:** 5 Cardiac Output pages and 9 Renal Replacement pages elaborated to viva depth with cited evidence, diagrams and examiner Q&A; the cardiac output comparison page now notes the 2025 ESICM guideline. Ids unchanged. Items needing clinical review are listed in `docs/PRACTICAL_REVIEW.md`.
-- **Files:** `practical_bundles/` (15 pages), `docs/PRACTICAL_REVIEW.md` (new)
+- **Summary:** 5 Cardiac Output, 9 Renal Replacement and 5 Infusion and Warming Devices pages elaborated to viva depth with cited evidence, diagrams and examiner Q&A; the cardiac output comparison page now notes the 2025 ESICM guideline. Complication-table group rows that showed a stray "==" are fixed. Ids unchanged. Items needing clinical review are listed in `docs/PRACTICAL_REVIEW.md`.
+- **Files:** `practical_bundles/` (20 pages), `docs/PRACTICAL_REVIEW.md` (new)
 - **Dependencies checked:** content only; no code, portal API, KV or progress-key change
 - **Verification:** bundle validator passes on every page; `scripts/practical_noloss.py` reports no lost number or bold term; `scripts/test_note_bundle.py` 112/112; 390 px light and dark: every citation resolves, page width holds, original wide tables scroll sideways as before
 - **Docs updated:** this file, PRACTICAL_REVIEW

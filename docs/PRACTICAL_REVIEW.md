@@ -39,3 +39,21 @@ Filled in tile by tile while the pages are elaborated. "Changed" means the page 
 - EXTRIP poisons other than lithium; SLED disequilibrium targets; membrane specifications and filter brands; machine alarm ranges.
 - Surviving Sepsis Campaign 2026 wording was read through a review that quotes it ([DOI](https://doi.org/10.3390/jcm15218619)), not the guideline itself.
 - "Why" wording, complication prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Infusion and Warming Devices
+
+No viva-file text was rewritten; content and citations were added beside it.
+
+**Kept, but the literature differs**
+- Enteral pump: "NUTRIREA-2 more bowel ischaemia (1.9% vs 0.3%)". The abstract counts are 19 of 1202 vs 5 of 1208, about 1.6% vs 0.4% ([DOI](https://doi.org/10.1016/S0140-6736(17)32146-3)).
+- Infusion pumps: Schnock errors "mostly from not using drug library or wrong documentation". The abstract names labelling errors, bypassing the pump or library, unauthorised medication and wrong rate ([DOI](https://doi.org/10.1136/bmjqs-2015-004465)).
+- Rapid infuser: "CRASH-2: TXA ↓ mortality if given within 3 h". The all-cause result covers everyone randomised within 8 h; the 3-hour analysis is of death from bleeding ([DOI](https://doi.org/10.1016/S0140-6736(10)60835-5), [DOI](https://doi.org/10.1016/S0140-6736(11)60278-X)).
+- Forced-air warmer: "drops core temperature 0.5–1.5 °C in the first hour". A six-volunteer study measured 1.6 °C (added beside it) ([DOI](https://doi.org/10.1097/00000542-199503000-00008)).
+- Forced-air warmer: "keep ≥36 °C". NICE CG65 aims forced air at 36.5 °C or more during surgery (added beside it).
+
+**Unverified**
+- NICE CG65 wording: nice.org.uk is blocked from this session, so it was checked through search summaries only. Please open the guideline once. The FDA and MHRA letters were also seen only through search results.
+- "ESPEN threshold 500 mL/6 h" and "energy ≤70% early, ESPEN 2023": not in the text that was read. The 500 mL/6 h figure was confirmed in ESICM 2017, as a reason to delay feeding ([DOI](https://doi.org/10.1007/s00134-016-4665-0)).
+- "Aluminium leaching reported with one in-line warmer type": the FDA letter refers to "certain fluid warmer devices".
+- Pump accuracy and standard numbers, ASPEN residual-volume position, NPSA pH rule, device flow, pressure and temperature specifications, heat-loss percentages.
+- "Why" wording, part functions, complication prevention/management and most Q&A explanations are written from standard knowledge without a citation.
