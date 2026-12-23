@@ -96,3 +96,27 @@ Troubleshooting on the cricothyroidotomy and Aintree pages was turned from bulle
 - Bronchoscope sizes, BAL volumes, culture thresholds and cytology.
 - Aintree and exchange-catheter dimensions; kit specifications.
 - "Why" wording, part functions, complication prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Supraglottic Airways
+
+The i-gel troubleshooting list and the LMA and i-gel complication lists were turned into tables.
+
+**Please check first**
+- Tracheal tube, "DOPES" algorithm with no CO₂ trace: the viva file passes a suction catheter and removes the tube only if that fails. A catheter can pass down an oesophageal tube. The page now adds that without sustained CO₂ removal is the default ([DOI](https://doi.org/10.1111/anae.15817)).
+- Tracheal tube: "sustained waveform ETCO₂ (≥6 breaths)". The 2022 consensus guideline asks for at least seven breaths with a peak above 1 kPa (added beside) ([DOI](https://doi.org/10.1111/anae.15817)).
+- Tracheal tube: "NAP4 ... ~70% of ICU airway deaths". The abstract says 74% of cases of death or persistent neurological injury (added beside) ([DOI](https://doi.org/10.1093/bja/aer059)).
+- Tracheal tube: François steroid trial "in at-risk patients". It enrolled patients ventilated for more than 36 h (added beside) ([DOI](https://doi.org/10.1016/S0140-6736%2807%2960526-1)).
+
+**Kept, but the literature differs**
+- i-gel: "fewer sore throat/nerve injuries". A network meta-analysis found sore-throat rates similar to the classic mask for all devices (added beside) ([DOI](https://doi.org/10.1038/s41598-021-94114-7)).
+- LMA: PART supports "SGA-first". It tested a laryngeal tube, and intubation success in its comparison arm was 51.6% ([DOI](https://doi.org/10.1001/jama.2018.7044)).
+- Comparison: Fastrach "designed for blind/FOB" intubation. DAS 2015 does not recommend blind intubation through a supraglottic device (added beside).
+- Tracheal tube: subglottic drainage. A later meta-analysis found no clear effect on ventilation duration or mortality (added beside) ([DOI](https://doi.org/10.1097/CCM.0000000000001414)).
+
+**Unverified (kept from the viva file)**
+- NAP4: aspiration as the commonest cause of anaesthetic airway death, and tracheostomy displacement as a leading cause of ICU airway harm: neither is in the abstracts read.
+- Cuff-leak "<12–24% of Vt"; the i-gel "faster insertion" comparison; NCEPOD 2014.
+- Size, volume and tube-size tables, seal pressures, paediatric formulas.
+- DAS 2025: only the abstract was read.
+- "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
