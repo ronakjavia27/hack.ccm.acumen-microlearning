@@ -132,6 +132,33 @@ by['aba-wt']['india']=("Only 12.8% of A. baumannii were susceptible to meropenem
 # --- rulings of 23 Dec 2026 on the two partner wordings
 for _k,_r in (("FDC"," Choose the partner by the report."),("PMB"," Choose the partner by the report."),("MIN"," Choose the partner by the report.")):
     _t=NB("aba-ndm")[_k]; NB("aba-ndm")[_k]=(_t[0],_t[1]+_r)+_t[2:]
+# --- batch 1 (common bugs): gaps, lung and bladder rows, India lines and two question fixes. Sources checked 23 Dec 2026; several only as abstracts or search extracts.
+SRC.update({
+ "aspect-np":("Ceftolozane-tazobactam ASPECT-NP trial protocol, NCT02070757","https://cdn.clinicaltrials.gov/large-docs/57/NCT02070757/Prot_SAP_000.pdf"),
+ "markowitz92":("Co-trimoxazole against vancomycin for S. aureus, randomised trial, Ann Intern Med 1992","https://doi.org/10.7326/0003-4819-117-5-390"),
+ "hale18":("Oral antibiotics for bloodstream infections, narrative review, J Hosp Med 2018","https://doi.org/10.12788/jhm.2949"),
+ "aac20":("Tedizolid and linezolid against 332 anaerobes, Antimicrob Agents Chemother 2020","https://doi.org/10.1128/AAC.01088-20"),
+ "ats16":("IDSA and ATS guideline on hospital and ventilator pneumonia, 2016","https://doi.org/10.1093/cid/ciw353"),
+ "idsa-cyst":("IDSA and ESCMID guideline on acute cystitis, 2011","https://academic.oup.com/cid/article/52/5/e103/388285"),
+ "heil16":("Review of CLSI breakpoint changes, J Clin Microbiol 2016","https://pmc.ncbi.nlm.nih.gov/articles/PMC4809933"),
+})
+NB("sau-mssa")["CT"]=("P","Its activity against staphylococci is too weak to rely on.",["aspect-np"])
+NB("sau-mssa")["SXT"]=("P","In a randomised trial it cured fewer than vancomycin, and every failure was MSSA.",["markowitz92"])
+NB("efa-wt")["LVX"]=("P","Its activity against enterococci is modest, a poor choice in the blood.",["hale18"])
+NB("spn-s")["TGC"]=("P","Licensed for this pneumonia, but its label warns of higher mortality and keeps it for when nothing else suits.",["tygacil"])
+NB("bfr-wt")["LZD"]=("P","Active in the lab, but clinical experience is limited to case reports.",["aac20"])
+_EMP=("W","Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",["ats16"])
+by["sau-mssa"]['o']+=[ov("CFZ","lung",("F","A preferred drug for proven MSSA pneumonia.",["ats16"])),
+ ov("CLX","lung",("F","An antistaphylococcal penicillin, the group preferred for proven MSSA pneumonia.",["ats16"]))]+[ov(k,"lung",_EMP) for k in("PTZ","FEP","IPM","MEM")]+[ov("LVX","lung",("T","Listed to cover MSSA, but only 32.2% of MSSA were ciprofloxacin-susceptible in India in 2025. Needs a susceptible report.",["ats16","icmr25:Table 6.1"]))]
+by["eco-wt"]['o']+=[ov("SXT","bladder",("T","A preferred choice for cystitis, on a susceptible report.",["idsa-cyst"])),
+ ov("LVX","bladder",("T","Very effective in cystitis on a susceptible report, but best kept for other uses.",["idsa-cyst"]))]
+by["efa-wt"]['o']+=[ov("AMP","bladder",("F","The usual single drug for enterococcal cystitis.",["m-ent"]))]
+by["eco-wt"]['lab']=("Ceftriaxone MIC of 1 µg/mL or less.",["heil16"])
+by["eco-wt"]['india']=("In tertiary hospitals, 18.4% of E. coli from sites other than urine and faeces tested susceptible to cefotaxime in 2025, so this card is the minority.",["icmr25:Table 2.1"])
+by["sau-mssa"]['india']=("56.8% of S. aureus in tertiary hospitals was MRSA in 2025. The rest is this card.",["icmr25:Chapter 6"])
+by["efa-wt"]['india']=("4.4% of E. faecalis were vancomycin-resistant in 2025, against 33% of E. faecium.",["icmr25:Chapter 6"])
+by["spn-s"]['india']=("All 66 invasive isolates from outside the meninges were susceptible to penicillin in 2025.",["icmr25:Table 8.3"])
+by["efa-wt"]['q']=("Which of these β-lactams covers ampicillin-susceptible E. faecalis?",["Cefazolin","Ceftriaxone","Ertapenem","Imipenem"],3,["m-carb","clsi34:Appendix B4"])
 # --- partners
 PART={('aba-ndm',k):["second active agent"] for k in("FDC","PMB","MIN")}
 PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('cdi-wt','MTZ'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
@@ -144,7 +171,7 @@ def waits(bug,t):
     ids={x.split(':')[0] for x in t[2]}
     if t[0] not in "U" and ids and ids&{"clsi-tab","benac19"}: w.append("eucast-clsi")
     return sorted(set(w))
-def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec")) else CHK} for x in s]
+def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
 def sp(bug,k,v,site):
     y=None if site else S2.get(bug,{}).get(ID[k])

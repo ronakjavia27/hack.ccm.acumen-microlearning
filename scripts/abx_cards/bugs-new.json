@@ -18,22 +18,22 @@
   "scene": "bloodstream",
   "mechanism": "No ESBL, AmpC or carbapenemase. The job is to step down to the narrowest drug that works.",
   "lab_clue": {
-   "text": "Ceftriaxone MIC below 4 µg/mL.",
+   "text": "Ceftriaxone MIC of 1 µg/mL or less.",
    "src": [
     {
-     "id": "idsa26",
-     "at": "section 1",
+     "id": "heil16",
+     "at": null,
      "checked": "2026-12-23"
     }
    ],
    "waits_for": []
   },
   "india": {
-   "text": "18.4% of E. coli tested susceptible to cefotaxime in 2025, so this card is the minority.",
+   "text": "In tertiary hospitals, 18.4% of E. coli from sites other than urine and faeces tested susceptible to cefotaxime in 2025, so this card is the minority.",
    "src": [
     {
      "id": "icmr25",
-     "at": "highlights",
+     "at": "Table 2.1",
      "checked": "2026-12-23"
     }
    ],
@@ -1032,7 +1032,7 @@
    "src": [
     {
      "id": "icmr25",
-     "at": "highlights",
+     "at": "Chapter 6",
      "checked": "2026-12-23"
     }
    ],
@@ -1183,7 +1183,7 @@
    "src": [
     {
      "id": "icmr25",
-     "at": "highlights",
+     "at": "Chapter 6",
      "checked": "2026-12-23"
     }
    ],
@@ -1201,19 +1201,24 @@
    ]
   ],
   "why": {
-   "stem": "Which carbapenem misses Enterococcus faecalis?",
+   "stem": "Which of these β-lactams covers ampicillin-susceptible E. faecalis?",
    "options": [
-    "Doripenem",
+    "Cefazolin",
+    "Ceftriaxone",
     "Ertapenem",
-    "Imipenem",
-    "Meropenem"
+    "Imipenem"
    ],
-   "key": 1,
+   "key": 3,
    "src": [
     {
      "id": "m-carb",
      "at": null,
      "checked": "2026-12-22"
+    },
+    {
+     "id": "clsi34",
+     "at": "Appendix B4",
+     "checked": "2026-12-23"
     }
    ]
   },
@@ -1257,7 +1262,17 @@
    ],
    "waits_for": []
   },
-  "india": null,
+  "india": {
+   "text": "All 66 invasive isolates from outside the meninges were susceptible to penicillin in 2025.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 8.3",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
   "if_unavailable": null,
   "pairs": [],
   "why": {

@@ -7063,5 +7063,7825 @@
    "ruling": null,
    "ruled_on": null
   }
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by ESBL.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "amoxicillin-clavulanate",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Not suggested for ESBL bacteraemia, even as oral step-down.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q1.3",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "May test susceptible; not suggested for ESBL bacteraemia",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by ESBL.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "section 1",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by ESBL.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "section 1",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by CTX-M ESBL",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "imipenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "Stable to ESBL, and preferred with meropenem in the critically ill.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q1.3",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "first",
+   "reason": "IDSA preferred for critically ill ESBL infection",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "May test susceptible; no useful blood levels, urine only",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Klebsiella is born resistant, and OXA-48 breaks it too.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B1",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "pitout19",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Clavulanate does not block OXA-48.",
+  "src": [
+   {
+    "id": "pitout19",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Carbapenemase not blocked by the old inhibitor",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by the ESBL that travels with OXA-48.",
+  "src": [
+   {
+    "id": "boyd22",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by the ESBL that travels with OXA-48.",
+  "src": [
+   {
+    "id": "boyd22",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by the KPC or co-produced ESBL",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "imipenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "The MIC can read susceptible, yet cure on a carbapenem alone ranged from 0 to 66%.",
+  "src": [
+   {
+    "id": "boyd22",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "MIC may look low; OXA-48 still hydrolyses it, failures occur",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-oxa48",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "May test susceptible; no useful blood levels, urine only",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by NDM.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.5",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by NDM, and clavulanate does not block it.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.5",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by NDM.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.5",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by NDM.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.5",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "NDM hydrolyses all cephalosporins of this type",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "imipenem",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by NDM.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.5",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "NDM hydrolyses carbapenems",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-ndm",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "May test susceptible; no useful blood levels, urine only",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by KPC.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "inhib20",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "KPC breaks amoxicillin, and clavulanate does not block it.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Carbapenemase not blocked by the old inhibitor",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by KPC.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "inhib20",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by KPC.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "inhib20",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by the KPC or co-produced ESBL",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "imipenem",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by KPC.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "inhib20",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "KPC hydrolyses imipenem",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "kpn-kpc",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "May test susceptible; no useful blood levels, urine only",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down even at resting AmpC levels.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down even at resting AmpC levels.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Basal AmpC gives intrinsic resistance; clavulanate not protective",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down even at resting AmpC levels.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "ceftazidime",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Resistance emerges in roughly 20% of infections on a third-generation cephalosporin.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.4",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "May test susceptible; AmpC resistance emerges on therapy",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "imipenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "A strong inducer that stays stable to AmpC. Keep it for cefepime failure or a co-produced ESBL.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "works",
+   "reason": "Stable to AmpC; broader than cefepime, the preferred drug",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "ecl-ampc",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "May test susceptible; no useful blood levels, urine only",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down even at resting AmpC levels.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Basal AmpC gives intrinsic resistance",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down even at resting AmpC levels.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "ceftazidime",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "A low-risk AmpC species, so a susceptible report can be trusted.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "differs",
+   "verdict": "works",
+   "reason": "Low AmpC risk; reasonable when susceptible",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "imipenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but broader than needed.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "works",
+   "reason": "AmpC-stable; broader than needed",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sma-wt",
+  "drug": "nitrofurantoin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Most strains are resistant, and it works only in the bladder.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Serratia is intrinsically resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic Pseudomonas resistance",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "No first-generation cephalosporin covers Pseudomonas.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "ceftazidime",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "Active, and preferred over a carbapenem when both test susceptible.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q4.1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "first",
+   "reason": "Traditional antipseudomonal beta-lactam preferred; extended infusion",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "imipenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept back. Resistance emerged in 27% within 30 days, the most of the four drugs compared.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q4.1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "works",
+   "reason": "Active, but non-carbapenem preferred; resistance emerges most often",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-wt",
+  "drug": "nitrofurantoin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Most strains are resistant, and it works only in the bladder.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance, mainly efflux",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic Pseudomonas resistance",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "No first-generation cephalosporin covers Pseudomonas.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Resistant by the definition of DTR.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "section 4",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Nonsusceptible by the definition of DTR",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "imipenem",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Resistant by the definition of DTR.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "section 4",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Nonsusceptible by the definition of DTR",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "pae-dtr",
+  "drug": "nitrofurantoin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Most strains are resistant, and it works only in the bladder.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance, mainly efflux",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic Acinetobacter resistance",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "OXA-23 and the bug's own cephalosporinase defeat it.",
+  "src": [
+   {
+    "id": "amar25",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "OXA-23 and the bug's own cephalosporinase defeat it.",
+  "src": [
+   {
+    "id": "amar25",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Carbapenemase and ADC cephalosporinase defeat it",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "imipenem",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by OXA-23. It is given only as the partner of sulbactam-durlobactam.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q5.1",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "amar25",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "OXA-23 hydrolyses it; only as partner",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "aba-oxa23",
+  "drug": "nitrofurantoin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Most strains are resistant, and it works only in the bladder.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic Acinetobacter resistance",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by L1 and L2.",
+  "src": [
+   {
+    "id": "mojica22",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic resistance: poor entry and beta-lactamase",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by L1 and L2.",
+  "src": [
+   {
+    "id": "mojica22",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "L1 and L2 beta-lactamases hydrolyse it",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by L1 and L2.",
+  "src": [
+   {
+    "id": "mojica22",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "ceftazidime",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "A susceptible report misleads. L1 and L2 break it, and its breakpoint has been withdrawn.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q6.6",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "trap",
+   "reason": "Can test susceptible; L1/L2 inactivate it, breakpoint withdrawn",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "imipenem",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by L1, a zinc enzyme.",
+  "src": [
+   {
+    "id": "mojica22",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "L1 metallo-beta-lactamase gives intrinsic resistance",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "stm-wt",
+  "drug": "nitrofurantoin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Most strains are resistant, and it works only in the bladder.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "agree",
+   "verdict": "none",
+   "reason": "Intrinsic Stenotrophomonas resistance",
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Cannot bind PBP2a.",
+  "src": [
+   {
+    "id": "pbp2a19",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-staph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Cannot bind PBP2a.",
+  "src": [
+   {
+    "id": "pbp2a19",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-staph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Defines the bug. PBP2a does not bind it.",
+  "src": [
+   {
+    "id": "m-staph",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "pbp2a19",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Clavulanate blocks penicillinase, but amoxicillin cannot bind PBP2a.",
+  "src": [
+   {
+    "id": "m-staph",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "pbp2a19",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Cannot bind PBP2a.",
+  "src": [
+   {
+    "id": "pbp2a19",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-staph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Cannot bind PBP2a.",
+  "src": [
+   {
+    "id": "pbp2a19",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-staph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "imipenem",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Cannot bind PBP2a.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "nitrofurantoin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Low-affinity PBP5 shuts it out.",
+  "src": [
+   {
+    "id": "ent12",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "vre23",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Low-affinity PBP5 shuts it out.",
+  "src": [
+   {
+    "id": "ent12",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Enterococci are intrinsically resistant to antistaphylococcal penicillins.",
+  "src": [
+   {
+    "id": "vre23",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "amoxicillin-clavulanate",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "The fault is the target, so clavulanate does not help.",
+  "src": [
+   {
+    "id": "ent12",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "E. faecium is intrinsically resistant to cephalosporins.",
+  "src": [
+   {
+    "id": "ent12",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "vre23",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "E. faecium is intrinsically resistant to cephalosporins.",
+  "src": [
+   {
+    "id": "ent12",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "vre23",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "imipenem",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "E. faecium is resistant to carbapenems.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efm-vana",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "May clear cystitis. It does nothing in the blood.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "imipenem",
+  "site": "urine",
+  "sites_checked": [
+   "urine"
+  ],
+  "verdict": "first",
+  "reason": "First choice in complicated UTI when no oral drug will do.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q1.2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-esbl",
+  "drug": "nitrofurantoin",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "first",
+  "reason": "A preferred choice for cystitis.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q1.1",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "ampicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Many strains are resistant. Use on a susceptible report.",
+  "src": [
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Built for Gram-positives. It does not cover this bug.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "amoxicillin-clavulanate",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Clavulanate extends it to many strains. Use on a susceptible report.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "ampicillin-sulbactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Sulbactam extends it to many strains. Use on a susceptible report.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "piperacillin-tazobactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but broader than needed.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "cefazolin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Use on a susceptible report.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "ceftriaxone",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "Covers Enterobacterales that make no ESBL or AmpC.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "icmr-treatment"
+  ]
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "ceftazidime",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but keep it for Pseudomonas.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "cefepime",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but broader than needed.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "ertapenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but keep it for ESBL and beyond.",
+  "src": [
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "imipenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but keep it for ESBL and beyond.",
+  "src": [
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "meropenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but keep it for ESBL and beyond.",
+  "src": [
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "ceftazidime-avibactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for resistant bugs.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "aztreonam-avibactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for metallo-β-lactamase producers.",
+  "src": [
+   {
+    "id": "m-atm",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "idsa26",
+    "at": "Q1.7",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "ceftolozane-tazobactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for resistant bugs.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "cefiderocol",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for resistant bugs.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "sulbactam-durlobactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Sulbactam kills Acinetobacter. This drug is built and licensed for that bug alone.",
+  "src": [
+   {
+    "id": "xacduro",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "meropenem-vaborbactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for KPC.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "amikacin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Use on a susceptible report.",
+  "src": [
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-ag",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "polymyxin-b",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Active, but toxic and needless when a β-lactam works.",
+  "src": [
+   {
+    "id": "m-poly",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "tigecycline",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Tissue levels are good but serum levels are too low for a bloodstream infection.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.7",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "levofloxacin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Good for oral step-down on a susceptible report.",
+  "src": [
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "vancomycin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Gram-negatives are intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B1, note 2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "linezolid",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Gram-negatives are intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B1, note 2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "daptomycin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Gram-negatives are intrinsically resistant.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B1, note 2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "co-trimoxazole",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Good for oral step-down on a susceptible report.",
+  "src": [
+   {
+    "id": "m-ecoli",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "nitrofurantoin",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "first",
+  "reason": "Levels are high in urine. For cystitis only.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "idsa26",
+    "at": "Q1.1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "amikacin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Enters lung secretions poorly. Never the only drug for pneumonia.",
+  "src": [
+   {
+    "id": "m-ag",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "co-trimoxazole",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "test",
+  "reason": "A preferred choice for cystitis, on a susceptible report.",
+  "src": [
+   {
+    "id": "idsa-cyst",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "levofloxacin",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "test",
+  "reason": "Very effective in cystitis on a susceptible report, but best kept for other uses.",
+  "src": [
+   {
+    "id": "idsa-cyst",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "benzylpenicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Most staphylococci make penicillinase. It works only when the lab confirms susceptibility.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "snap",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by penicillinase.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cloxacillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "The classic choice. Resists penicillinase.",
+  "src": [
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "amoxicillin-clavulanate",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Clavulanate blocks penicillinase. Broader than needed in blood.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "ampicillin-sulbactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Sulbactam blocks penicillinase. Broader than needed in blood.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "piperacillin-tazobactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cefazolin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "As good as flucloxacillin in SNAP, with less kidney injury (14% against 20%).",
+  "src": [
+   {
+    "id": "snap",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "ceftriaxone",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "In pooled studies, 30-day deaths were higher than on cefazolin or an antistaphylococcal penicillin.",
+  "src": [
+   {
+    "id": "cro26",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Too weak against staphylococci to use.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cefepime",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but broader than needed.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "ertapenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "imipenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "meropenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "ceftazidime-avibactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Ceftazidime is too weak against staphylococci to use.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "aztreonam-avibactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Aztreonam has no Gram-positive activity.",
+  "src": [
+   {
+    "id": "m-atm",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "ceftolozane-tazobactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Its activity against staphylococci is too weak to rely on.",
+  "src": [
+   {
+    "id": "aspect-np",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cefiderocol",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Has no Gram-positive activity.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "sulbactam-durlobactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Sulbactam kills Acinetobacter. This drug is built and licensed for that bug alone.",
+  "src": [
+   {
+    "id": "xacduro",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "meropenem-vaborbactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Meropenem covers it. The inhibitor adds nothing.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "amikacin",
+  "site": "blood",
+  "sites_checked": [],
+  "verdict": "ungraded",
+  "reason": null,
+  "src": [],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "source"
+  ]
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "polymyxin-b",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Needs lipid A, which Gram-positives do not have.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B3, note 1",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-poly",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "tigecycline",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Active in the lab, but serum levels are too low for blood.",
+  "src": [
+   {
+    "id": "m-tgc",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "levofloxacin",
+  "site": "blood",
+  "sites_checked": [],
+  "verdict": "ungraded",
+  "reason": null,
+  "src": [],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "source"
+  ]
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "vancomycin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Less effective than cefazolin or cloxacillin for MSSA.",
+  "src": [
+   {
+    "id": "m-van",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "linezolid",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for MRSA.",
+  "src": [
+   {
+    "id": "m-staph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "daptomycin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active in blood. Kept for β-lactam allergy or MRSA.",
+  "src": [
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-staph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "co-trimoxazole",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "In a randomised trial it cured fewer than vancomycin, and every failure was MSSA.",
+  "src": [
+   {
+    "id": "markowitz92",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "daptomycin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Lung surfactant inactivates it.",
+  "src": [
+   {
+    "id": "m-dap",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cefazolin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "A preferred drug for proven MSSA pneumonia.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cloxacillin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "An antistaphylococcal penicillin, the group preferred for proven MSSA pneumonia.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "piperacillin-tazobactam",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cefepime",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "imipenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "meropenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "levofloxacin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "test",
+  "reason": "Listed to cover MSSA, but only 32.2% of MSSA were ciprofloxacin-susceptible in India in 2025. Needs a susceptible report.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "icmr25",
+    "at": "Table 6.1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "benzylpenicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Less active than ampicillin.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ampicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "The drug of choice when susceptible.",
+  "src": [
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-ent",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Enterococci are intrinsically resistant.",
+  "src": [
+   {
+    "id": "vre23",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "amoxicillin-clavulanate",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "The amoxicillin does the work. Clavulanate adds nothing.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ampicillin-sulbactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "The ampicillin does the work. Sulbactam adds nothing.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "piperacillin-tazobactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active against ampicillin-susceptible strains, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Enterococci are intrinsically resistant to cephalosporins.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ceftriaxone",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Alone it does nothing. Only beside ampicillin, in endocarditis, does it help.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ag",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Enterococci are intrinsically resistant to cephalosporins.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "cefepime",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Enterococci are intrinsically resistant to cephalosporins.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ertapenem",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "The carbapenem that misses E. faecalis.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "imipenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "meropenem",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Less active than imipenem.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ceftazidime-avibactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Enterococci are intrinsically resistant to cephalosporins.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "aztreonam-avibactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Aztreonam has no Gram-positive activity.",
+  "src": [
+   {
+    "id": "m-atm",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ceftolozane-tazobactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Enterococci are intrinsically resistant to cephalosporins.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "cefiderocol",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Has no Gram-positive activity.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "sulbactam-durlobactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Sulbactam kills Acinetobacter. This drug is built and licensed for that bug alone.",
+  "src": [
+   {
+    "id": "xacduro",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "meropenem-vaborbactam",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Meropenem is the weaker carbapenem here.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "amikacin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "No use alone, and not the partner for synergy.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ag",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "polymyxin-b",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Needs lipid A, which Gram-positives do not have.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4, note",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-poly",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "tigecycline",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Active in the lab, but serum levels are too low for blood.",
+  "src": [
+   {
+    "id": "m-tgc",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "levofloxacin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Its activity against enterococci is modest, a poor choice in the blood.",
+  "src": [
+   {
+    "id": "hale18",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "vancomycin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "The alternative in penicillin allergy.",
+  "src": [
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "linezolid",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for VRE.",
+  "src": [
+   {
+    "id": "m-ent",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "daptomycin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for VRE.",
+  "src": [
+   {
+    "id": "m-ent",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "co-trimoxazole",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Can read susceptible, but enterococci take up ready-made folate and survive.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B4",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "ent12",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-ent",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "nitrofurantoin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "nitrofurantoin",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "works",
+  "reason": "Active in cystitis.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "daptomycin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Lung surfactant inactivates it.",
+  "src": [
+   {
+    "id": "m-dap",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ampicillin",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "first",
+  "reason": "The usual single drug for enterococcal cystitis.",
+  "src": [
+   {
+    "id": "m-ent",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "benzylpenicillin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "β-lactams are preferred, and penicillin is the narrowest.",
+  "src": [
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "ampicillin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active when penicillin is.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "source"
+  ]
+ },
+ {
+  "bug": "spn-s",
+  "drug": "cloxacillin",
+  "site": "lung",
+  "sites_checked": [],
+  "verdict": "ungraded",
+  "reason": null,
+  "src": [],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "source"
+  ]
+ },
+ {
+  "bug": "spn-s",
+  "drug": "amoxicillin-clavulanate",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Clavulanate adds nothing. Pneumococcus makes no β-lactamase.",
+  "src": [
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "source"
+  ]
+ },
+ {
+  "bug": "spn-s",
+  "drug": "ampicillin-sulbactam",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Sulbactam adds nothing. Pneumococcus makes no β-lactamase.",
+  "src": [
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "source"
+  ]
+ },
+ {
+  "bug": "spn-s",
+  "drug": "piperacillin-tazobactam",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "cefazolin",
+  "site": "lung",
+  "sites_checked": [],
+  "verdict": "ungraded",
+  "reason": null,
+  "src": [],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "source"
+  ]
+ },
+ {
+  "bug": "spn-s",
+  "drug": "ceftriaxone",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "Active, and the usual choice before the report arrives.",
+  "src": [
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "ceftazidime",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Weak against Gram-positives.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "cefepime",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active like ceftriaxone, but broader than needed.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "ertapenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "imipenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "meropenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "ceftazidime-avibactam",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Ceftazidime is weak against Gram-positives.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "aztreonam-avibactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Aztreonam has no Gram-positive activity.",
+  "src": [
+   {
+    "id": "m-atm",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "ceftolozane-tazobactam",
+  "site": "lung",
+  "sites_checked": [],
+  "verdict": "ungraded",
+  "reason": null,
+  "src": [],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": [
+   "source"
+  ]
+ },
+ {
+  "bug": "spn-s",
+  "drug": "cefiderocol",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Has no Gram-positive activity.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "sulbactam-durlobactam",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Sulbactam kills Acinetobacter. This drug is built and licensed for that bug alone.",
+  "src": [
+   {
+    "id": "xacduro",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "meropenem-vaborbactam",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active, but far broader than needed.",
+  "src": [
+   {
+    "id": "m-carb",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "amikacin",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Aminoglycosides lack activity against most Gram-positives.",
+  "src": [
+   {
+    "id": "m-ag",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "polymyxin-b",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Needs lipid A, which Gram-positives do not have.",
+  "src": [
+   {
+    "id": "m-poly",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "tigecycline",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Licensed for this pneumonia, but its label warns of higher mortality and keeps it for when nothing else suits.",
+  "src": [
+   {
+    "id": "tygacil",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "levofloxacin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Reliable, including strains with reduced penicillin susceptibility.",
+  "src": [
+   {
+    "id": "m-fq",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "vancomycin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active, but kept for resistant strains.",
+  "src": [
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "linezolid",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Active. No resistance shown to date.",
+  "src": [
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "daptomycin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Active in the lab, but lung surfactant inactivates it.",
+  "src": [
+   {
+    "id": "m-dap",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "co-trimoxazole",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Many strains are resistant.",
+  "src": [
+   {
+    "id": "m-sxt",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "metronidazole",
+  "site": "any",
+  "sites_checked": [
+   "blood",
+   "lung",
+   "urine"
+  ],
+  "verdict": "none",
+  "reason": "Works only against anaerobes.",
+  "src": [
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-s",
+  "drug": "nitrofurantoin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Works only in the bladder. Blood and tissue levels are too low.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "benzylpenicillin",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by its β-lactamase.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "ampicillin",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Broken down by its β-lactamase.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B6",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "cloxacillin",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Built for staphylococci.",
+  "src": [
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "amoxicillin-clavulanate",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "works",
+  "reason": "Clavulanate blocks its β-lactamase. Weak against the E. coli beside it.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "ampicillin-sulbactam",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "works",
+  "reason": "Sulbactam blocks its β-lactamase. Weak against the E. coli beside it.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "piperacillin-tazobactam",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "first",
+  "reason": "Covers Bacteroides and the aerobes together.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "cefazolin",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Cephalosporins miss anaerobic Gram-negative rods.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "ceftriaxone",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Cephalosporins miss anaerobic Gram-negative rods.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "ceftazidime",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Cephalosporins miss anaerobic Gram-negative rods.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "cefepime",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Cephalosporins miss anaerobic Gram-negative rods.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "ertapenem",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "works",
+  "reason": "Covers Bacteroides, but broader than needed in milder disease.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "imipenem",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "works",
+  "reason": "Covers Bacteroides, but broader than needed in milder disease.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "meropenem",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "works",
+  "reason": "Covers Bacteroides, but broader than needed in milder disease.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "ceftazidime-avibactam",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Needs metronidazole beside it for anaerobes.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "aztreonam-avibactam",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Aztreonam has no anaerobic activity.",
+  "src": [
+   {
+    "id": "m-atm",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "ceftolozane-tazobactam",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "trap",
+  "reason": "Covers some anaerobes only. Give metronidazole beside it.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "cefiderocol",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Cephalosporins miss anaerobic Gram-negative rods.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "sulbactam-durlobactam",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Sulbactam kills Acinetobacter. This drug is built and licensed for that bug alone.",
+  "src": [
+   {
+    "id": "xacduro",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "meropenem-vaborbactam",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "works",
+  "reason": "Meropenem covers it. Kept for KPC.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "amikacin",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Uptake needs oxygen.",
+  "src": [
+   {
+    "id": "clsi34",
+    "at": "Table B6",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "m-ag",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "polymyxin-b",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Resistant.",
+  "src": [
+   {
+    "id": "m-poly",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "tigecycline",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "works",
+  "reason": "Active, and tissue levels are good in the abdomen.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-tgc",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "levofloxacin",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "trap",
+  "reason": "Some activity only. Give metronidazole beside it.",
+  "src": [
+   {
+    "id": "m-fq",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "vancomycin",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Works on Gram-positive bacteria alone.",
+  "src": [
+   {
+    "id": "m-van",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "linezolid",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "trap",
+  "reason": "Active in the lab, but clinical experience is limited to case reports.",
+  "src": [
+   {
+    "id": "aac20",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "daptomycin",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Works on Gram-positive bacteria alone.",
+  "src": [
+   {
+    "id": "m-dap",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "co-trimoxazole",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Inactive against anaerobes.",
+  "src": [
+   {
+    "id": "m-sxt",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "metronidazole",
+  "site": "abdomen",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "first",
+  "reason": "Active, including clindamycin-resistant strains. In a mixed infection, add a drug for the aerobes.",
+  "src": [
+   {
+    "id": "m-anaer",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-mtz",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bfr-wt",
+  "drug": "nitrofurantoin",
+  "site": "any",
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "none",
+  "reason": "Reaches useful levels in urine alone.",
+  "src": [
+   {
+    "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
  }
 ]

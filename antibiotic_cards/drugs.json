@@ -1,5 +1,129 @@
 [
  {
+  "id": "benzylpenicillin",
+  "name": "Benzylpenicillin",
+  "class": "natural penicillin",
+  "target": "PBP",
+  "aware": "Access",
+  "column": [
+   "Benzyl-",
+   "penicillin"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy. Seizures at high dose, above all when the kidneys fail.",
+   "src": [
+    {
+     "id": "m-pen",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ampicillin",
+  "name": "Ampicillin",
+  "class": "aminopenicillin",
+  "target": "PBP",
+  "aware": "Access",
+  "column": [
+   "Ampi-",
+   "cillin"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy. Seizures at high dose, above all when the kidneys fail.",
+   "src": [
+    {
+     "id": "m-pen",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
+  "id": "cloxacillin",
+  "name": "Cloxacillin",
+  "class": "antistaphylococcal penicillin",
+  "target": "PBP",
+  "aware": "Access",
+  "column": [
+   "Cloxa-",
+   "cillin"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy. Seizures at high dose, above all when the kidneys fail.",
+   "src": [
+    {
+     "id": "m-pen",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
+  "id": "amoxicillin-clavulanate",
+  "name": "Amoxicillin-clavulanate",
+  "class": "β-lactam + inhibitor",
+  "target": "PBP",
+  "aware": "Access",
+  "column": [
+   "Amox-",
+   "clav"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy. Seizures at high dose, above all when the kidneys fail.",
+   "src": [
+    {
+     "id": "m-pen",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
   "id": "ampicillin-sulbactam",
   "name": "Ampicillin-sulbactam",
   "class": "β-lactam + inhibitor",
@@ -22,6 +146,42 @@
   ]
  },
  {
+  "id": "cefazolin",
+  "name": "Cefazolin",
+  "class": "cephalosporin",
+  "target": "PBP",
+  "aware": "Access",
+  "column": [
+   "Cefa-",
+   "zolin"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy, and C. difficile colitis.",
+   "src": [
+    {
+     "id": "m-ceph",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-cli",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
   "id": "ceftriaxone",
   "name": "Ceftriaxone",
   "class": "cephalosporin",
@@ -31,6 +191,42 @@
    "Ceftri-",
    "axone"
   ]
+ },
+ {
+  "id": "ceftazidime",
+  "name": "Ceftazidime",
+  "class": "cephalosporin",
+  "target": "PBP",
+  "aware": "Watch",
+  "column": [
+   "Ceftaz-",
+   "idime"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Allergy, and C. difficile colitis.",
+   "src": [
+    {
+     "id": "m-ceph",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-cli",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
  },
  {
   "id": "cefepime",
@@ -44,28 +240,6 @@
   ]
  },
  {
-  "id": "ertapenem",
-  "name": "Ertapenem",
-  "class": "carbapenem",
-  "target": "PBP",
-  "aware": "Watch",
-  "column": [
-   "Erta-",
-   "penem"
-  ]
- },
- {
-  "id": "meropenem",
-  "name": "Meropenem",
-  "class": "carbapenem",
-  "target": "PBP",
-  "aware": "Watch",
-  "column": [
-   "Mero-",
-   "penem"
-  ]
- },
- {
   "id": "ceftazidime-avibactam",
   "name": "Ceftazidime-avibactam",
   "class": "β-lactam + inhibitor",
@@ -73,17 +247,6 @@
   "aware": "Reserve",
   "column": [
    "Ceftaz-",
-   "avi"
-  ]
- },
- {
-  "id": "aztreonam-avibactam",
-  "name": "Aztreonam-avibactam",
-  "class": "β-lactam + inhibitor",
-  "target": "PBP",
-  "aware": "Reserve",
-  "column": [
-   "Aztreo-",
    "avi"
   ]
  },
@@ -110,14 +273,56 @@
   ]
  },
  {
-  "id": "sulbactam-durlobactam",
-  "name": "Sulbactam-durlobactam",
-  "class": "β-lactam + inhibitor",
+  "id": "ertapenem",
+  "name": "Ertapenem",
+  "class": "carbapenem",
   "target": "PBP",
-  "aware": null,
+  "aware": "Watch",
   "column": [
-   "Sulb-",
-   "durlo"
+   "Erta-",
+   "penem"
+  ]
+ },
+ {
+  "id": "imipenem",
+  "name": "Imipenem",
+  "class": "carbapenem",
+  "target": "PBP",
+  "aware": "Watch",
+  "column": [
+   "Imi-",
+   "penem"
+  ],
+  "pkpd": {
+   "text": "Time above the MIC",
+   "src": [
+    {
+     "id": "m-over",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "toxicity": {
+   "text": "Seizures, above all at high dose or when the kidneys fail.",
+   "src": [
+    {
+     "id": "m-carb",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
+  "id": "meropenem",
+  "name": "Meropenem",
+  "class": "carbapenem",
+  "target": "PBP",
+  "aware": "Watch",
+  "column": [
+   "Mero-",
+   "penem"
   ]
  },
  {
@@ -129,6 +334,28 @@
   "column": [
    "Mero-",
    "vabor"
+  ]
+ },
+ {
+  "id": "aztreonam-avibactam",
+  "name": "Aztreonam-avibactam",
+  "class": "β-lactam + inhibitor",
+  "target": "PBP",
+  "aware": "Reserve",
+  "column": [
+   "Aztreo-",
+   "avi"
+  ]
+ },
+ {
+  "id": "sulbactam-durlobactam",
+  "name": "Sulbactam-durlobactam",
+  "class": "β-lactam + inhibitor",
+  "target": "PBP",
+  "aware": null,
+  "column": [
+   "Sulb-",
+   "durlo"
   ]
  },
  {
@@ -185,6 +412,50 @@
    "Co-tri-",
    "moxazole"
   ]
+ },
+ {
+  "id": "nitrofurantoin",
+  "name": "Nitrofurantoin",
+  "class": "nitrofuran",
+  "target": "dna-damage",
+  "aware": "Access",
+  "column": [
+   "Nitro-",
+   "furantoin"
+  ],
+  "pkpd": null,
+  "toxicity": {
+   "text": "Lung injury with long courses. The US label rules it out below a creatinine clearance of 60 mL/min.",
+   "src": [
+    {
+     "id": "m-nit",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ },
+ {
+  "id": "metronidazole",
+  "name": "Metronidazole",
+  "class": "nitroimidazole",
+  "target": "dna-damage",
+  "aware": "Access",
+  "column": [
+   "Metro-",
+   "nidazole"
+  ],
+  "pkpd": null,
+  "toxicity": {
+   "text": "Neuropathy with long courses, and a metallic taste.",
+   "src": [
+    {
+     "id": "m-mtz",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  }
  },
  {
   "id": "vancomycin",

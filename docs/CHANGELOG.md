@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-23 — Antibiotics: batch 1, five common bugs and nine drugs (17 bugs, 29 drugs)
+- **Type:** feature (draft card data, portal UI, admin preview). All cards unsigned.
+- **Features:** P-31
+- **Summary:** Added susceptible E. coli, MSSA, ampicillin-susceptible E. faecalis, penicillin-susceptible pneumococcus and B. fragilis, with benzylpenicillin, ampicillin, amoxicillin-clavulanate, cloxacillin, cefazolin, ceftazidime, imipenem, metronidazole and nitrofurantoin. The 12 pilot bugs have rows for the nine new drugs too. Five pairs that read "No data" are now graded and ten lung and bladder rows were added, each from a named source; none of these has had the blind second check. The E. coli lab clue is now "Ceftriaxone MIC of 1 µg/mL or less" and the E. faecalis question was rewritten. Three organism drawings added.
+- **Still "No data":** MSSA amikacin and levofloxacin in blood; pneumococcus cloxacillin, cefazolin and ceftolozane-tazobactam; plus the six from the pilot.
+- **How loading works now:** `build.py` merges the pilot cards with the ids in `BATCH_BUGS` and `BATCH_DRUGS` (it used to copy the four pilot files) and lists drugs in `DRUG_ORDER`.
+- **Files:** `antibiotic_cards/*.json`, `scripts/abx_cards/build.py`, `generator/build_full.py`, `bugs-new.json`, `cells-new.json`, `sources-new.json`, `portal_static/abx.js`
+- **Verification:** `scripts/test_abx.py`; `build.py --check` clean; every one of the 17 bugs played through in Chromium from the live payload; deck screens at 360, 390, 768 and 1280 px, light and dark. Not tried on a real phone or Safari.
+- **Sources:** several new ones were read only as abstracts or search extracts (the HAP/VAP and cystitis guidelines, the oral-therapy, breakpoint and tedizolid reviews, the ceftolozane trial protocol); the owner should confirm them before signing.
+
 ## 2026-12-23 — Antibiotics: two partner rulings; deck chips in one row on a phone
 - **Type:** change (draft card data, portal UI)
 - **Features:** P-31

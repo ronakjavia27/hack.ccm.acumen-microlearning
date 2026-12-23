@@ -10332,6 +10332,60 @@
   "waits_for": []
  },
  {
+  "bug": "eco-wt",
+  "drug": "co-trimoxazole",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "test",
+  "reason": "A preferred choice for cystitis, on a susceptible report.",
+  "src": [
+   {
+    "id": "idsa-cyst",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "eco-wt",
+  "drug": "levofloxacin",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "test",
+  "reason": "Very effective in cystitis on a susceptible report, but best kept for other uses.",
+  "src": [
+   {
+    "id": "idsa-cyst",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
   "bug": "eco-ndm",
   "drug": "benzylpenicillin",
   "site": "any",
@@ -27334,10 +27388,18 @@
   "bug": "sau-mssa",
   "drug": "ceftolozane-tazobactam",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Its activity against staphylococci is too weak to rely on.",
+  "src": [
+   {
+    "id": "aspect-np",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -27347,9 +27409,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "sau-mssa",
@@ -27895,10 +27955,18 @@
   "bug": "sau-mssa",
   "drug": "co-trimoxazole",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "In a randomised trial it cured fewer than vancomycin, and every failure was MSSA.",
+  "src": [
+   {
+    "id": "markowitz92",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -27908,9 +27976,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "sau-mssa",
@@ -28009,6 +28075,200 @@
     "id": "m-dap",
     "at": null,
     "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cefazolin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "A preferred drug for proven MSSA pneumonia.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cloxacillin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "An antistaphylococcal penicillin, the group preferred for proven MSSA pneumonia.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "piperacillin-tazobactam",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "cefepime",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "imipenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "meropenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "Listed to cover MSSA before the report. Switch to cefazolin or an antistaphylococcal penicillin once it is proven.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mssa",
+  "drug": "levofloxacin",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "test",
+  "reason": "Listed to cover MSSA, but only 32.2% of MSSA were ciprofloxacin-susceptible in India in 2025. Needs a susceptible report.",
+  "src": [
+   {
+    "id": "ats16",
+    "at": null,
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "icmr25",
+    "at": "Table 6.1",
+    "checked": "2026-12-23"
    }
   ],
   "needs_partner": null,
@@ -30340,10 +30600,18 @@
   "bug": "efa-wt",
   "drug": "levofloxacin",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Its activity against enterococci is modest, a poor choice in the blood.",
+  "src": [
+   {
+    "id": "hale18",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -30353,9 +30621,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "efa-wt",
@@ -30659,6 +30925,33 @@
   "src": [
    {
     "id": "m-dap",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "efa-wt",
+  "drug": "ampicillin",
+  "site": "bladder",
+  "sites_checked": [
+   "bladder"
+  ],
+  "verdict": "first",
+  "reason": "The usual single drug for enterococcal cystitis.",
+  "src": [
+   {
+    "id": "m-ent",
     "at": null,
     "checked": "2026-12-22"
    }
@@ -31483,10 +31776,18 @@
   "bug": "spn-s",
   "drug": "tigecycline",
   "site": "lung",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "trap",
+  "reason": "Licensed for this pneumonia, but its label warns of higher mortality and keeps it for when nothing else suits.",
+  "src": [
+   {
+    "id": "tygacil",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -31496,9 +31797,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "spn-s",
@@ -36267,10 +36566,18 @@
   "bug": "bfr-wt",
   "drug": "linezolid",
   "site": "abdomen",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "abdomen"
+  ],
+  "verdict": "trap",
+  "reason": "Active in the lab, but clinical experience is limited to case reports.",
+  "src": [
+   {
+    "id": "aac20",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -36280,9 +36587,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "bfr-wt",

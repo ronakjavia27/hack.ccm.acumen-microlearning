@@ -3,10 +3,12 @@
 
     python scripts/abx_cards/build.py            # build, then copy
     python scripts/abx_cards/build.py --check    # build, then only report what differs from antibiotic_cards/
+
+The portal gets the pilot cards plus the batches listed below, each bug with every loaded drug.
+Loading the next batch means adding its ids to BATCH_BUGS and BATCH_DRUGS.
 """
-import filecmp
+import json
 import os
-import shutil
 import subprocess
 import sys
 
@@ -16,8 +18,70 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
 from acumen_core import config  # noqa: E402
 
-PORTAL_FILES = ("bugs.json", "cells.json", "drugs.json", "sources.json")
 PRIVATE = ("clsi_table.py", "clsipatch.py")
+
+BATCH_BUGS = ["eco-wt", "sau-mssa", "efa-wt", "spn-s", "bfr-wt"]  # batch 1, common bugs
+BATCH_DRUGS = ["benzylpenicillin", "ampicillin", "amoxicillin-clavulanate", "cloxacillin", "cefazolin",
+               "ceftazidime", "imipenem", "metronidazole", "nitrofurantoin"]
+# The order drugs are listed in on the page.
+DRUG_ORDER = ["benzylpenicillin", "ampicillin", "cloxacillin", "amoxicillin-clavulanate", "ampicillin-sulbactam",
+              "piperacillin-tazobactam", "cefazolin", "ceftriaxone", "ceftazidime", "cefepime", "ceftazidime-avibactam",
+              "ceftolozane-tazobactam", "cefiderocol", "ertapenem", "imipenem", "meropenem", "meropenem-vaborbactam",
+              "aztreonam-avibactam", "sulbactam-durlobactam", "amikacin", "polymyxin-b", "tigecycline", "levofloxacin",
+              "co-trimoxazole", "nitrofurantoin", "metronidazole", "vancomycin", "linezolid", "daptomycin"]
+
+
+def read(name):
+    with open(os.path.join(HERE, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write(path, data):
+    """Atomic, in the generator's own layout so that a diff shows only what changed."""
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(path + ".tmp", path)
+
+
+def source_ids(obj):
+    """Every source id cited anywhere inside a card."""
+    if isinstance(obj, dict):
+        cited = {s["id"] for s in obj.get("src") or []}
+        return cited.union(*(source_ids(v) for v in obj.values()))
+    if isinstance(obj, list):
+        return set().union(*(source_ids(v) for v in obj)) if obj else set()
+    return set()
+
+
+def pick(rows, ids):
+    """The rows with these ids, in this order; stop if one is missing."""
+    have = {r["id"]: r for r in rows}
+    missing = [i for i in ids if i not in have]
+    if missing:
+        sys.exit("Not in the drafts: %s" % ", ".join(missing))
+    return [have[i] for i in ids]
+
+
+def portal_files():
+    """{file name: content} for the portal: the pilot cards plus the loaded batches."""
+    bugs = read("bugs.json") + pick(read("bugs-new.json"), BATCH_BUGS)
+    drugs = read("drugs.json") + pick(read("drugs-new.json"), BATCH_DRUGS)
+    drugs = pick(drugs, sorted((d["id"] for d in drugs), key=DRUG_ORDER.index))
+    bug_ids, drug_ids = {b["id"] for b in bugs}, {d["id"] for d in drugs}
+    cells = read("cells.json") + [c for c in read("cells-new.json") if c["bug"] in bug_ids and c["drug"] in drug_ids]
+    keys = [(c["bug"], c["drug"], c["site"]) for c in cells]
+    assert len(keys) == len(set(keys)), "a bug, drug and site is in both the pilot and the later cards"
+    missing = {(b, d) for b in bug_ids for d in drug_ids} - {(b, d) for b, d, _ in keys}
+    assert not missing, "no card row for %s" % sorted(missing)[:5]
+    assert not any(b["signoff"]["by"] for b in bugs if b["id"] in BATCH_BUGS), "batch cards are signed by hand only"
+    pilot, later = read("sources.json"), read("sources-new.json")
+    clash = sorted(i for i in set(pilot) & set(later) if pilot[i]["url"] != later[i]["url"])
+    assert not clash, "one source id, two links: %s" % clash
+    sources = dict(pilot)
+    for i in sorted(source_ids([bugs, drugs, cells]) - set(pilot)):
+        sources[i] = later[i]
+    return {"bugs.json": bugs, "cells.json": cells, "drugs.json": drugs, "sources.json": sources}
+
 
 
 def main():
@@ -28,11 +92,15 @@ def main():
                  % (", ".join(missing), GEN, os.path.join(HERE, "README.md")))
     for script in ("build.py", "build_full.py"):
         subprocess.run([sys.executable, "-B", os.path.join(GEN, script)], check=True, stdout=subprocess.DEVNULL)
-    changed = [n for n in PORTAL_FILES
-               if not filecmp.cmp(os.path.join(HERE, n), os.path.join(config.ABX_CARDS_DIR, n), shallow=False)]
-    if "--check" not in sys.argv:
-        for n in changed:
-            shutil.copyfile(os.path.join(HERE, n), os.path.join(config.ABX_CARDS_DIR, n))
+    changed = []
+    for name, data in portal_files().items():
+        path = os.path.join(config.ABX_CARDS_DIR, name)
+        with open(path, encoding="utf-8") as f:
+            if json.load(f) == data:
+                continue
+        changed.append(name)
+        if "--check" not in sys.argv:
+            write(path, data)
     print(("differs: " if "--check" in sys.argv else "copied: ") + (", ".join(changed) or "nothing"))
 
 

@@ -905,5 +905,379 @@
   },
   "label": "E. faecium",
   "tag": "vanA VRE"
+ },
+ {
+  "id": "eco-wt",
+  "organism": "Escherichia coli",
+  "short": "E. coli, susceptible",
+  "label": "E. coli",
+  "tag": "Susceptible",
+  "group": "enterobacterales",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "bladder",
+   "lung"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "No ESBL, AmpC or carbapenemase. The job is to step down to the narrowest drug that works.",
+  "lab_clue": {
+   "text": "Ceftriaxone MIC of 1 µg/mL or less.",
+   "src": [
+    {
+     "id": "heil16",
+     "at": null,
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "In tertiary hospitals, 18.4% of E. coli from sites other than urine and faeces tested susceptible to cefotaxime in 2025, so this card is the minority.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 2.1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which drug treats E. coli in the bladder but not in the blood?",
+   "options": [
+    "Ceftriaxone",
+    "Ciprofloxacin",
+    "Co-trimoxazole",
+    "Nitrofurantoin"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "m-nit",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "A susceptible E. coli is a chance to narrow. Drop the carbapenem.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "sau-mssa",
+  "organism": "Staphylococcus aureus",
+  "short": "MSSA",
+  "label": "S. aureus",
+  "tag": "MSSA",
+  "group": "gram-positive",
+  "resistance": [
+   "penicillinase"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "lung"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Penicillinase breaks penicillin and ampicillin, but the ordinary PBPs remain, so antistaphylococcal β-lactams kill fastest.",
+  "lab_clue": {
+   "text": "Oxacillin or cefoxitin susceptible, with no mecA.",
+   "src": [
+    {
+     "id": "m-staph",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "eucast-clsi"
+   ]
+  },
+  "india": {
+   "text": "56.8% of S. aureus in tertiary hospitals was MRSA in 2025. The rest is this card.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Chapter 6",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "In the SNAP trial, cefazolin against flucloxacillin for MSSA bacteraemia caused less of what?",
+   "options": [
+    "Kidney injury",
+    "Liver injury",
+    "Neutropenia",
+    "Thrombophlebitis"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "snap",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Vancomycin is second best for MSSA. Switch to cefazolin or cloxacillin the day the report arrives.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "efa-wt",
+  "organism": "Enterococcus faecalis",
+  "short": "E. faecalis, ampicillin-susceptible",
+  "label": "E. faecalis",
+  "tag": "Ampicillin S",
+  "group": "gram-positive",
+  "resistance": [
+   "cephalosporin-intrinsic"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "bladder",
+   "lung"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Its PBP5 ignores cephalosporins but still binds ampicillin.",
+  "lab_clue": {
+   "text": "Ampicillin susceptible. Ask for the high-level gentamicin result if you suspect endocarditis.",
+   "src": [
+    {
+     "id": "m-ag",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "crbsi09",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "4.4% of E. faecalis were vancomycin-resistant in 2025, against 33% of E. faecium.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Chapter 6",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "ampicillin",
+    "gentamicin"
+   ],
+   [
+    "ampicillin",
+    "ceftriaxone"
+   ]
+  ],
+  "why": {
+   "stem": "Which of these β-lactams covers ampicillin-susceptible E. faecalis?",
+   "options": [
+    "Cefazolin",
+    "Ceftriaxone",
+    "Ertapenem",
+    "Imipenem"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "m-carb",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "clsi34",
+     "at": "Appendix B4",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "Ceftriaxone alone never covers enterococci. Beside ampicillin it treats E. faecalis endocarditis.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "spn-s",
+  "organism": "Streptococcus pneumoniae",
+  "short": "Pneumococcus, penicillin-susceptible",
+  "label": "Pneumococcus",
+  "tag": "Penicillin S",
+  "group": "gram-positive",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "severe community-acquired pneumonia",
+  "mechanism": "Normal PBPs, so plain penicillin still kills it.",
+  "lab_clue": {
+   "text": "Penicillin MIC of 2 µg/mL or less outside the meninges.",
+   "src": [
+    {
+     "id": "m-spn",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "All 66 invasive isolates from outside the meninges were susceptible to penicillin in 2025.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 8.3",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Up to what penicillin MIC is pneumococcus susceptible in pneumonia?",
+   "options": [
+    "0.06 µg/mL",
+    "0.5 µg/mL",
+    "2 µg/mL",
+    "8 µg/mL"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "m-spn",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "The same pneumococcus can be susceptible in the lung and resistant in the meninges.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "bfr-wt",
+  "organism": "Bacteroides fragilis group",
+  "short": "Bacteroides fragilis",
+  "label": "B. fragilis",
+  "tag": "Anaerobe",
+  "group": "anaerobes",
+  "resistance": [
+   "beta-lactamase-cepa",
+   "aminoglycoside-uptake"
+  ],
+  "lead_site": "abdomen",
+  "sites": [
+   "abdomen"
+  ],
+  "scene": "faecal peritonitis",
+  "mechanism": "Its β-lactamase breaks penicillins and cephalosporins. Aminoglycosides need oxygen to get in, so they never do.",
+  "lab_clue": {
+   "text": "Usually part of a mixed culture. Many labs do not test it, so cover it by default.",
+   "src": [
+    {
+     "id": "m-anaer",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Why do aminoglycosides fail against Bacteroides?",
+   "options": [
+    "Enzymatic inactivation",
+    "Oxygen-dependent uptake",
+    "Ribosomal methylation",
+    "Tight protein binding"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "clsi34",
+     "at": "Table B6",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "m-ag",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Piperacillin-tazobactam and carbapenems already cover Bacteroides. Metronidazole beside them adds nothing.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
  }
 ]

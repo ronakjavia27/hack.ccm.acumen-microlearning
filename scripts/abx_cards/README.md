@@ -4,7 +4,7 @@ Source of the cards behind the Antibiotics page. The content is in the Python fi
 A hand edit to a JSON file is lost at the next build.
 
 ```bash
-python scripts/abx_cards/build.py          # rebuild and copy the four portal files into antibiotic_cards/
+python scripts/abx_cards/build.py          # rebuild and write the four portal files into antibiotic_cards/
 python scripts/test_abx.py                 # check them
 ```
 
@@ -15,6 +15,12 @@ python scripts/test_abx.py                 # check them
 | `generator/build.py`, `build_full.py` | Write the pilot files, then the later ones (`build_full.py` holds the later rulings) |
 | `generator/blind-pilot.json`, `blind-new.json` | Answers of the blind second check |
 | `*.json` | Output. `bugs-new.json` must stay committed: the CLSI table reads it before the build rewrites it |
+
+## What the portal gets
+
+The pilot cards plus the bugs and drugs named in `BATCH_BUGS` and `BATCH_DRUGS` at the top of `build.py`, every
+loaded bug with every loaded drug. To load a batch, add its ids there, add its drugs to `DRUG_ORDER`, list its bugs
+in `_DECKS` (`portal/abx.py`) and draw its organisms (`LOOK` in `portal_static/abx.js`).
 
 ## Two files that are not in git
 

@@ -17,7 +17,9 @@ const SITE={blood:"Blood",lung:"Lung",urine:"Urine",bladder:"Bladder",abdomen:"A
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const siteName=s=>SITE[s]||cap(s);
 const SETS=[["Everyday Gram-negative",["piperacillin-tazobactam","cefepime","meropenem","amikacin"]],["Newer agents for CRE",["ceftazidime-avibactam","aztreonam-avibactam","meropenem-vaborbactam","cefiderocol"]],["ESBL question",["piperacillin-tazobactam","cefepime","ertapenem","meropenem"]],["MRSA and VRE",["vancomycin","linezolid","daptomycin"]]];
-const EASY={"Gram-positives":["polymyxin-b","sulbactam-durlobactam","aztreonam-avibactam","cefiderocol"],gn:["vancomycin","linezolid","daptomycin"]};
+const EASY={"Gram-positives":["polymyxin-b","sulbactam-durlobactam","aztreonam-avibactam","cefiderocol","metronidazole"],
+  "Anaerobes":["polymyxin-b","daptomycin","aztreonam-avibactam","sulbactam-durlobactam","amikacin"],
+  gn:["vancomycin","linezolid","daptomycin","metronidazole","cloxacillin","benzylpenicillin"]};
 const PASS=7,MAX=4,KEY="abx-pilot-1";
 let D,B={},R={},SITES=[],timers=[],anims=0;
 const mq=typeof matchMedia==="function"?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
@@ -148,21 +150,27 @@ const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const stop=()=>{timers.forEach(clearTimeout);timers=[];spinNow=null};
 
 /* ---------- the bug under the microscope: Gram-negatives pink, Gram-positives violet ---------- */
-// rod: x, y, angle, length. cocci: x, y.
+// rod: x, y, angle, length. cocci: x, y, and the angle of an oval one.
 const RODS=[[30,30,20,1],[58,22,-35,1],[72,46,70,1],[44,50,-12,1],[24,58,80,1],[62,70,25,1],[38,78,-28,1]];
 const LOOK={
   "E. coli":{w:9,l:15},"K. pneumoniae":{w:11,l:9,halo:1},"E. cloacae":{w:9,l:11},"S. marcescens":{w:8,l:7},
   "P. aeruginosa":{w:5.5,l:18,bend:3},"S. maltophilia":{w:5.5,l:13},
   "A. baumannii":{dots:[[30,28],[39,33],[62,24],[70,30],[50,50],[59,54],[24,56],[27,66],[74,58],[70,68],[42,76],[52,78]],rad:6.2,wide:1.18},
   "S. aureus":{dots:[[42,30],[52,26],[34,38],[46,40],[57,37],[66,33],[38,49],[50,50],[61,47],[71,44],[45,59],[56,59],[66,57],[51,69],[25,70],[33,75],[74,74]],rad:5.8},
-  "E. faecium":{dots:[[24,36],[33,31],[42,27],[51,25],[62,42],[70,48],[77,55],[28,60],[37,63],[46,65],[55,68],[64,72],[50,45]],rad:5,wide:1.2}
+  "E. faecium":{dots:[[24,36],[33,31],[42,27],[51,25],[62,42],[70,48],[77,55],[28,60],[37,63],[46,65],[55,68],[64,72],[50,45]],rad:5,wide:1.2},
+  "E. faecalis":{dots:[[27,30],[36,27],[60,22],[68,28],[74,36],[40,48],[49,52],[22,58],[28,66],[62,60],[71,57],[44,74],[53,76],[62,78]],rad:5,wide:1.2},
+  // pointed pairs inside a capsule
+  "Pneumococcus":{dots:[[29,32,30],[39,38,30],[62,25,-40],[71,18,-40],[63,56,75],[66,67,75],[30,65,-15],[41,62,-15],[46,82,10],[57,84,10]],rad:4.4,wide:1.45,halo:1},
+  // pale rods of uneven length
+  "B. fragilis":{w:8,l:12,rods:[[30,30,20,1.3],[60,24,-35,.6],[72,48,70,1.1],[44,52,-12,.7],[26,62,80,1],[62,72,25,.55],[40,78,-28,1.2],[50,36,100,.5]]}
 };
 function mic(id){
   const b=B[id],k=LOOK[b.n]||{w:9,l:12},pos=b.g==="Gram-positives",a=pos?"#5B3FA8":"#CF3F76",hi=pos?"#A794E0":"#F19ABB",f=x=>+x.toFixed(1);
   const rod=([x,y,g,n],w,c,sh=0)=>{const t=g*Math.PI/180,dx=Math.cos(t)*k.l*n/2,dy=Math.sin(t)*k.l*n/2,q=k.bend||0;
     return`<path d="M${f(x-dx-sh)} ${f(y-dy-sh)}Q${f(x-sh-Math.sin(t)*q)} ${f(y-sh+Math.cos(t)*q)} ${f(x+dx-sh)} ${f(y+dy-sh)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
-  const body=k.dots?k.dots.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="${f(k.rad*(k.wide||1))}" ry="${k.rad}" fill="${a}"/><circle cx="${f(x-k.rad*.3)}" cy="${f(y-k.rad*.35)}" r="${f(k.rad*.32)}" fill="${hi}"/>`).join("")
-    :RODS.map(q=>(k.halo?rod(q,k.w+9,"#FFFFFF"):"")+rod(q,k.w,a)+rod(q,k.w*.26,hi,k.w*.17)).join("");
+  const oval=([x,y,g=0],grow,c)=>`<ellipse cx="${x}" cy="${y}" rx="${f(k.rad*(k.wide||1)+grow)}" ry="${f(k.rad+grow)}" fill="${c}"${g?` transform="rotate(${g} ${x} ${y})"`:""}/>`;
+  const body=k.dots?(k.halo?k.dots.map(d=>oval(d,3.5,"#FFFFFF")).join(""):"")+k.dots.map(d=>{const[x,y]=d;return`${oval(d,0,a)}<circle cx="${f(x-k.rad*.3)}" cy="${f(y-k.rad*.35)}" r="${f(k.rad*.32)}" fill="${hi}"/>`}).join("")
+    :(k.rods||RODS).map(q=>(k.halo?rod(q,k.w+9,"#FFFFFF"):"")+rod(q,k.w,a)+rod(q,k.w*.26,hi,k.w*.17)).join("");
   return`<svg class="mic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${pos?"#EDE7FA":"#FBE0E9"}"/>${body}</svg>`;
 }
 
