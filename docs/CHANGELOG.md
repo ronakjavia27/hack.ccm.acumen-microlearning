@@ -26,7 +26,7 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Dependencies checked:** content only; no code, portal API, KV or progress-key change
 - **Verification:** bundle validator passes on every page; `scripts/practical_noloss.py` reports no lost number or bold term; `scripts/test_note_bundle.py` 112/112; 390 px light and dark: every citation resolves, page width holds, original wide tables scroll sideways as before; portal (`webapp_redefined`, `KV_LOCAL=1`, `TestClient`): bootstrap lists 17 tiles and 86 pages, `/api/redefined/note` returns 200 for all 86 (85 with references, 76 with Q&A)
 - **Docs updated:** this file, PRACTICAL_REVIEW, FEATURES, PROJECT_STATUS, AGENTS, FILE_INDEX, `hackccm-practical-bundle` SKILL.md and its new worked example `examples/flotrac-elaborated/` (DEPENDENCY_MAP and ARCHITECTURE unchanged: no contract or topology change)
-- **Follow-ups:** owner's clinical review; not on `main`
+- **Follow-ups:** owner's clinical review (the pages are live: merged to `main` 2026-12-23 with the owner's approval, including the pilot entry below)
 
 ## 2026-12-22 — Practical elaboration pilot: collapsible examiner Q&A, phone-fit tables, 3 cited pages
 - **Type:** feature (note-bundle dialect) + content (3 practical pages) + dev tooling
