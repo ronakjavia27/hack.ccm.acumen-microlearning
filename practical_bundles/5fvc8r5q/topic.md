@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-haemo-comap | uid: 5fvc8r5q | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-haemo-comap | uid: 5fvc8r5q | rev: 2 | dialect: 1 -->
 ---
 title: "Cardiac output monitors at a glance"
 h1: "Cardiac output monitors at a glance"
@@ -38,6 +38,8 @@ order: 1201
 {: .fit}
 
 ## Which one when {#which-one toc="Which one"}
+
+This path follows the 2014 ESICM consensus.[^1] The 2025 ESICM guideline likewise advises echocardiography first and CO or SV monitoring when initial therapy fails.[^11]
 
 ::: grid flow
 ::: card fs hd
@@ -132,7 +134,7 @@ No. Not if they respond to initial treatment. Measure CO when they do not, to ju
 :::
 
 ::: ask Does the pulmonary artery catheter improve survival?
-PAC-Man (1041 ICU patients) found no clear benefit or harm: hospital mortality 68% with and 66% without.[^2] ESICM recommends against routine use in shock (Level 1, quality A).[^1]
+PAC-Man (1041 ICU patients) found no clear benefit or harm: hospital mortality 68% with and 66% without.[^2] The 2014 ESICM consensus recommended against routine use in shock (Level 1, quality A).[^1]
 :::
 
 ::: ask How do you test fluid responsiveness without a line or a ventilator?
@@ -152,4 +154,5 @@ Peyton PJ, Chong SW. Minimally invasive measurement of cardiac output during sur
 OPTIMISE II Trial Group. Cardiac output-guided haemodynamic therapy for patients undergoing major gastrointestinal surgery: OPTIMISE II randomised clinical trial. BMJ 2024;387:e080439. PMID 39626899. [doi:10.1136/bmj-2024-080439](https://doi.org/10.1136/bmj-2024-080439)
 Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med 2026;54:725-812. PMID 41869847. [doi:10.1097/CCM.0000000000007075](https://doi.org/10.1097/CCM.0000000000007075)
 Monnet X, Marik P, Teboul JL. Passive leg raising for predicting fluid responsiveness: a systematic review and meta-analysis. Intensive Care Med 2016;42:1935-47. PMID 26825952. [doi:10.1007/s00134-015-4134-1](https://doi.org/10.1007/s00134-015-4134-1)
+Monnet X, Messina A, Greco M, et al. ESICM guidelines on circulatory shock and hemodynamic monitoring 2025. Intensive Care Med 2025;51:1971-2012. PMID 41236566. [doi:10.1007/s00134-025-08137-z](https://doi.org/10.1007/s00134-025-08137-z)
 :::

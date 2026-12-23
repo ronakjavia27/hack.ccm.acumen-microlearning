@@ -15,6 +15,19 @@ A Practical page is a normal **note bundle** (same two files, same validator, sa
 | `examples/crrt-instrument/` | a full instrument page: 7 numbered points, flowchart, tables |
 | `examples/mcs-comparison/` | a comparison page: one section, one table |
 
+## Depth and evidence standard (approved by the owner on the pilot pages)
+
+Worked example: `practical_bundles/7xc274ge/topic.md` (FloTrac); a second with a timing figure and trial table: `practical_bundles/w62ac3da/topic.md` (IABP).
+
+* **Instrument page**, about 1,400-1,800 words before references: `At a glance`, the 7 numbered points (each about 250 words at most), `## Examiner questions {#viva-questions toc="Viva Q&A"}` with 6-8 `::: ask` blocks, `## References {#refs toc="Refs"}` with `::: refs`.
+* Per point: mechanism; part -> function; the reason behind each important indication or contraindication; value plus why; problem -> cause -> action table; complications split into insertion / in use / removal with prevention and management; key trials (design, n, result, take-home) and the guideline position.
+* 1-2 diagrams where a picture teaches (`::: figure` SVG or `grid flow`).
+* **Comparison / part-intro page**, about 500-900 words: why each option wins, a "which one when" flowchart, Q&A, references.
+* **Viva Toolkit page**: fact-check and cite only.
+* **Evidence**: cite only records you have looked up (PubMed or the guideline itself), with PMID and DOI link. A number, trial result or guideline statement you cannot verify is left out when new, or kept and reported to the owner when it came from the owner's source. Never change the owner's number silently. No record from memory.
+* Tables: at most 3 columns with `{: .fit}` wherever possible. No soft hyphens or other invisible characters.
+* Editing an existing page: export it, edit the copy (keep header, frontmatter, section ids), validate, ingest through `DROP_FOLDER`; then `python scripts/practical_noloss.py <slug>` (numbers and bold terms only: reread reworded claims yourself).
+
 ## Rules that matter most
 
 1. **Facts only from the source** (the user's material or what you can verify). A dose, threshold or setting you are unsure of is left out or marked "verify"; the footer says these are typical adult values to check against the local machine and protocol.
@@ -60,7 +73,7 @@ Practical components (all plain dialect, styled by `p1`):
 1. Pick the tile and `order` from `tiles.md` (existing tile: next free position; new tile: next band). Pick the slug `pr-<group>-<name>`.
 2. Write `topic.md` (frontmatter + points as above); copy the shape of `examples/crrt-instrument/`.
 3. Write `items.json` with the `--init` header and empty arrays.
-4. `python validate_bundle.py topic.md items.json` until `RESULT: OK`. `W-NO-CITES` is expected (practical pages carry no `[^N]` citations unless you add them).
+4. `python validate_bundle.py topic.md items.json` until `RESULT: OK`. An elaborated instrument page should not raise `W-NO-CITES`.
 5. Deliver `<slug>.topic.md` + `<slug>.items.json`; the user drops both in `DROP_FOLDER`. The watcher routes `kind: practical` into `practical_bundles/` and pushes.
 
 ## Workflow: edit, move or rename
