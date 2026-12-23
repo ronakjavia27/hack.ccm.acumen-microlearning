@@ -57,3 +57,23 @@ No viva-file text was rewritten; content and citations were added beside it.
 - "Aluminium leaching reported with one in-line warmer type": the FDA letter refers to "certain fluid warmer devices".
 - Pump accuracy and standard numbers, ASPEN residual-volume position, NPSA pH rule, device flow, pressure and temperature specifications, heat-loss percentages.
 - "Why" wording, part functions, complication prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Laryngoscopy
+
+Troubleshooting on the Miller and McCoy pages was turned from bullets into tables. No viva-file wording was otherwise rewritten.
+
+**Please check first**
+- **Difficult airway page follows DAS 2015.** DAS published new guidelines in 2025 ([DOI](https://doi.org/10.1016/j.bja.2025.10.006)). Only the abstract could be read, so the flowchart is unchanged; attempt limits, videolaryngoscope wording and front-of-neck tube size in the 2025 version are unverified.
+- India's AIDAA 2025 guideline was added beside it ([DOI](https://doi.org/10.4103/ija.ija_1210_25)).
+
+**Kept, but the literature differs**
+- Miller: "VISI (Lancet 2023) ~92% vs ~81%". The published VISI trial is Lancet 2020, 93% vs 88% (added beside it) ([DOI](https://doi.org/10.1016/S0140-6736(20)32532-0)).
+- McCoy: "fewer grade 3 views vs Mac under MILS". Gabbott used a rigid collar and compared the same blade with the tip up and down (added beside it) ([DOI](https://doi.org/10.1111/j.1365-2044.1996.tb12606.x)).
+- Bougie: "core Plan A adjunct". DAS 2015 says blind bougie techniques are superseded by video- or fibre-optic guidance ([DOI](https://doi.org/10.1093/bja/aev371)).
+- Common ground: "Modified Cormack–Lehane (Cook 2000)" with grades 1–4. Cook's 2000 paper proposes easy / restricted / difficult (added beside it) ([DOI](https://doi.org/10.1046/j.1365-2044.2000.01270.x)).
+- MACMAN: the higher severe-complication rate with video is a post hoc finding; all life-threatening complications did not differ (13.3% vs 9.5%) ([DOI](https://doi.org/10.1001/jama.2016.20603)).
+
+**Unverified (kept from the viva file)**
+- ASA 2022 and DAS ICU 2018 statements: only abstracts were read.
+- "Commonest anaesthetic claim" for dental injury; neonatal resuscitation guidance on straight blades; Eschmann reuse count; blade and tube size tables; BURP and positioning angles.
+- "Why" wording, part functions, complication prevention/management and most Q&A explanations are written from standard knowledge without a citation.
