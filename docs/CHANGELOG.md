@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-23 — Practical elaboration: Cardiac Output Monitors and Renal Replacement tiles
+- **Type:** content
+- **Features:** X-18 (Practical bundles)
+- **Summary:** 5 Cardiac Output pages and 9 Renal Replacement pages elaborated to viva depth with cited evidence, diagrams and examiner Q&A; the cardiac output comparison page now notes the 2025 ESICM guideline. Ids unchanged. Items needing clinical review are listed in `docs/PRACTICAL_REVIEW.md`.
+- **Files:** `practical_bundles/` (15 pages), `docs/PRACTICAL_REVIEW.md` (new)
+- **Dependencies checked:** content only; no code, portal API, KV or progress-key change
+- **Verification:** bundle validator passes on every page; `scripts/practical_noloss.py` reports no lost number or bold term; `scripts/test_note_bundle.py` 112/112; 390 px light and dark: every citation resolves, page width holds, original wide tables scroll sideways as before
+- **Docs updated:** this file, PRACTICAL_REVIEW
+- **Follow-ups:** owner's clinical review; not on `main`
+
 ## 2026-12-22 — Practical elaboration pilot: collapsible examiner Q&A, phone-fit tables, 3 cited pages
 - **Type:** feature (note-bundle dialect) + content (3 practical pages) + dev tooling
 - **Features:** X-18 (Practical bundles), skill `hackccm-practical-bundle`

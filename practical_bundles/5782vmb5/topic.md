@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-rca | uid: 5782vmb5 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-rca | uid: 5782vmb5 | rev: 1 | dialect: 1 -->
 ---
 title: "Regional citrate anticoagulation (RCA) — circuit setup"
 h1: "Regional citrate anticoagulation (RCA) — circuit setup"
@@ -10,6 +10,28 @@ footer: "Settings and ranges are typical adult values; device models, software a
 kind: "practical"
 order: 1608
 ---
+
+## At a glance {#glance toc="Glance"}
+
+::: grid glance
+::: card gl1
+#### Key numbers
+
+3–4 mmol citrate per litre of blood · post-filter iCa 0.25–0.35 · systemic iCa 1.0–1.2 · total/ionised Ca ≥2.5 = accumulation
+:::
+
+::: card gl2
+#### Must-quote
+
+Citrate over heparin for CRRT when not contraindicated (KDIGO 2B); RICH: longer filter life, less bleeding
+:::
+
+::: card gl3
+#### Classic trap
+
+Accumulation and overload give opposite acid–base pictures
+:::
+:::
 
 ## 1 · Working principle {#working-principle toc="1 Working principle"}
 
@@ -39,6 +61,18 @@ Citrate circuit (example: Prismaflex CVVHDF / multiFiltrate Ci-Ca CVVHD)
 Return to patient → citrate metabolised → HCO₃⁻
 :::
 :::
+
+**Two different problems**, often confused:[^1]
+
+| | Accumulation | Net overload |
+| --- | --- | --- |
+| Cause | Citrate not metabolised | More metabolised than needed |
+| Acid–base | Metabolic acidosis | Metabolic alkalosis |
+| Ionised Ca | Trends down | Normal |
+| Total/ionised ratio | Raised (>2.5) | Normal (<2.5) |
+| How common | Rare, can kill | Common, benign |
+| Response | Lower Qb or raise dialysate; change anticoagulant | Lower Qb or raise dialysate |
+{: .fit}
 
 ## 2 · Components {#components toc="2 Components"}
 
@@ -127,12 +161,29 @@ Buffer imbalance → adjust Qb/dialysate ratio and calcium dose
 
 - **Hypocalcaemia** (arrhythmia, hypotension) if calcium infusion fails · **hypercalcaemia** if calcium continues while circuit stopped (use coupled pumps) · **metabolic alkalosis** · citrate accumulation (acidosis) · **hypernatraemia** · **hypomagnesaemia** (chelated) · **hypophosphataemia** · protocol/pump errors (separate pumps).
 
+| Complication | Prevent → manage |
+| --- | --- |
+| Severe hypocalcaemia | Calcium infusion checked and coupled → give calcium, stop citrate |
+| Citrate given directly to the patient | Correct bag on the correct pump → stop, calcium |
+| Alkalosis | Balance Qb against effluent → adjust |
+| Hypernatraemia | Protocol fluids → change fluid |
+| Low Mg²⁺ and PO₄ | Daily levels → replace |
+{: .fit}
+
 ## 7 · Limitations & key evidence {#limitations-key-evidence toc="7 Limitations"}
 
 - Protocol-dependent, needs frequent iCa measurement and trained staff; caution in liver failure/shock.
-- **RICH** (Zarbock, JAMA 2020; n=638): citrate vs systemic heparin — **filter life 47 vs 26 h**; 90-day mortality 51.2% vs 53.6% (NS); **bleeding 5.1% vs 16.9%**; more new infections (68.0% vs 55.4%) and hypophosphataemia with citrate.
-- Meta-analyses: citrate ↑ circuit life, ↓ bleeding, similar mortality. **KDIGO 2012**: citrate preferred for CRRT (2B).
+- **RICH** (Zarbock, JAMA 2020; n=638): citrate vs systemic heparin — **filter life 47 vs 26 h**; 90-day mortality 51.2% vs 53.6% (NS); **bleeding 5.1% vs 16.9%**; more new infections (68.0% vs 55.4%)[^2] and hypophosphataemia with citrate. The trial stopped early and was underpowered for mortality.
+- Meta-analyses: citrate ↑ circuit life, ↓ bleeding, similar mortality. **KDIGO 2012**: citrate preferred for CRRT (2B).[^3]
 - In liver dysfunction, observational studies show citrate is often feasible with careful monitoring (reduced dose).
+
+| RICH, 638 patients[^2] | Citrate | Heparin |
+| --- | --- | --- |
+| Median filter life | 47 h | 26 h |
+| 90-day mortality (NS) | 51.2% | 53.6% |
+| Bleeding complications | 5.1% | 16.9% |
+| New infections | 68.0% | 55.4% |
+{: .fit}
 
 ## Examiner traps {#examiner-traps toc="Examiner traps"}
 
@@ -140,3 +191,37 @@ Buffer imbalance → adjust Qb/dialysate ratio and calcium dose
 > - "Where do you sample post-filter iCa and why?" → after the filter, before calcium is added: shows circuit anticoagulation.
 > - "Patient alkalotic on citrate — increase or decrease blood flow?" → **decrease Qb** (less citrate delivered) or increase dialysate (more removed).
 > - "What is the earliest sign of accumulation?" → rising calcium requirement with ↑ total/ionised Ca ratio.
+
+## Examiner questions {#viva-questions toc="Viva Q&A"}
+
+::: ask Why is citrate "regional"?
+It removes ionised calcium only in the circuit; the calcium given back to the patient restores clotting in the body.
+:::
+
+::: ask Why is citrate accumulation an acidosis when citrate is a buffer?
+Citrate only alkalinises once it is metabolised. If metabolism fails, citrate–calcium complexes stay in the blood, the buffer is not delivered, and lactate often rises from the same underlying failure.[^1]
+:::
+
+::: ask Can you use citrate in liver failure?
+With caution: reduced dose, frequent total and ionised calcium, and a plan to stop. Shock with rising lactate is the bigger warning.
+:::
+
+::: ask The calcium infusion keeps rising. What do you check?
+Total/ionised calcium ratio, acid–base state and lactate, then line and pump placement. A ratio of 2.5 or more means accumulation.
+:::
+
+::: ask Does citrate save lives compared with heparin?
+RICH showed no significant mortality difference; the gains were filter life and less bleeding, with more infections.[^2]
+:::
+
+::: ask What would you use if citrate is contraindicated?
+Unfractionated or low-molecular-weight heparin if bleeding risk allows; in HIT without severe liver failure, argatroban.[^3] Otherwise no anticoagulation with pre-dilution.
+:::
+
+## References {#refs toc="Refs"}
+
+::: refs
+Schneider AG, Journois D, Rimmelé T. Complications of regional citrate anticoagulation: accumulation or overload? Crit Care 2017;21:281. PMID 29151020. [doi:10.1186/s13054-017-1880-1](https://doi.org/10.1186/s13054-017-1880-1)
+Zarbock A, Küllmar M, Kindgen-Milles D, et al. Effect of regional citrate anticoagulation vs systemic heparin anticoagulation during continuous kidney replacement therapy on dialysis filter life span and mortality. JAMA 2020;324:1629-39. PMID 33095849. [doi:10.1001/jama.2020.18618](https://doi.org/10.1001/jama.2020.18618)
+KDIGO Acute Kidney Injury Work Group. Section 5: Dialysis interventions for treatment of AKI. Kidney Int Suppl 2012;2:89-115. PMID 25018921. [doi:10.1038/kisup.2011.35](https://doi.org/10.1038/kisup.2011.35)
+:::
