@@ -262,3 +262,25 @@ Troubleshooting and complication lists were partly turned into tables. The meta-
 - TICACOS "more infections"; "equations err by ±20–30%"; protein "~1.3 g/kg/day"; propofol 1.1 kcal/mL.
 - Alpha-stat "preserves autoregulation"; pseudohyponatraemia with high lipid or protein (the study read covers low protein only).
 - "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Pressure & Temperature Management
+
+The IAP troubleshooting and complication lists and the cooling complications card were turned into tables.
+
+**Please check first**
+- Cooling devices: the rewarming rate has two versions (At a glance "≤0.25–0.5 °C/h"; settings table "0.1–0.25 (≤0.5) °C/h") and no source was read for either.
+- IAP: "APP target ≥60 mmHg" and de-resuscitation with "diuretics, ultrafiltration". WSACS 2013 made no recommendation on APP, or on diuretics, renal replacement or albumin (added beside) ([DOI](https://doi.org/10.1007/s00134-013-2906-z)).
+- IAP: heading "measure if ≥2 risk factors". WSACS 2013 says measure when **any** known risk factor is present (added beside) ([DOI](https://doi.org/10.1007/s00134-013-2906-z)).
+
+**Kept, but the literature differs**
+- IAP: "iliac crest" sits under a "WSACS 2013 measurement technique" heading; the 2013 text read says only the mid-axillary line.
+
+**Read only as an abstract or a search excerpt** (guideline sites are blocked from here)
+- ERC–ESICM 2025 (no abstract) and Resuscitation Council UK 2025 (search excerpt: ≤37.5 °C, 36–72 h); AHA 2025 "at least 36 h" (search excerpt); Arctic Sun 5000 service manual, 4–42 °C (search excerpt).
+- Cooling trials and the IAP trials and reviews other than the WSACS guideline: abstracts only.
+- Published corrections not read: Columbia anti-shivering protocol (PMID 42897380), Deye 2015 (PMID 26903029), HACA 2002, ERC–ESICM 2025 (Resuscitation version).
+
+**Unverified (kept from the viva file)**
+- Pads "~40% BSA"; endovascular cooling "~1.5–2 °C/h"; magnesium target "3–4 mg/dL"; the "30–60 s" wait before reading IAP.
+- The drug order in the shivering ladder (the Columbia abstract read does not list the steps).
+- "Why" tables, part functions, prevention/management and some Q&A explanations are written from standard knowledge without a citation.
