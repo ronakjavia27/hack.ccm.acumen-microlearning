@@ -344,3 +344,30 @@ The complication lists on all three pages and the PAC evidence list were turned 
 - ScvO₂: the healthy 2–3% and shock 5–8% figures, PreSep 8.5 Fr, 24-hourly recalibration and the >4–5% rule, O₂ extraction ratio, the lower bound 1.0 of the CO₂/O₂ ratio.
 - POCUS: probe frequencies and depths, LVEF, LVOT VTI, TAPSE, S′, RV:LV, E/e′, IVC and RAP values, disinfection levels.
 - "Why" lines, flowchart steps, prevention and management steps and some Q&A answers are written from standard knowledge without a citation.
+
+## ECMO and Mechanical Circulatory Support
+
+**Please check first**
+- Impella in protected high-risk PCI is still listed as an indication. CHIP-BCIS3 found no benefit and more deaths in the pump group (47 vs 33; HR 1.54, CI 0.99–2.41) ([DOI](https://doi.org/10.1056/NEJMoa2515704)). The line is kept, with a pointer to the trial.
+- LV perforation: the page said "rare". An FDA Class I correction to the instructions for use (129 serious injuries, 49 deaths reported) is now beside it. Read from a search excerpt only ([FDA](https://www.fda.gov/medical-devices/medical-device-recalls/abiomed-recalls-instructions-use-impella-left-sided-blood-pumps-due-perforation-risks)).
+- Access insufficiency: the page put volume first. It now says lower the RPM first, then find the cause and give volume with care, as ELSO advises ([DOI](https://doi.org/10.1097/MAT.0000000000001432)).
+
+**Kept, but the literature differs**
+- VV target SaO₂ ≥85–88%: ELSO describes typical arterial saturation on VV as 80–90% ([DOI](https://doi.org/10.1097/MAT.0000000000001432)).
+- Lung-rest respiratory rate 4–10: ELSO recommends 4–15 or spontaneous breathing ([DOI](https://doi.org/10.1097/MAT.0000000000001432)).
+- aPTT target 60–80 s: a secondary review attributes 50–70 s to ISTH guidance (search excerpt; full guidance not read) ([DOI](https://doi.org/10.1016/j.jtha.2022.11.014)).
+- Unloading VA-ECMO: a cohort study linked Impella to lower mortality ([DOI](https://doi.org/10.1161/CIRCULATIONAHA.120.048792)); a randomised trial of early transseptal venting was neutral ([DOI](https://doi.org/10.1161/CIRCULATIONAHA.123.066179)); a 24-patient trial favoured the balloon pump on oxygen balance ([DOI](https://doi.org/10.1161/CIRCINTERVENTIONS.126.017625)).
+
+**Read only as an abstract or a search excerpt**
+- ISTH anti-Xa target and the 2025 ACC/AHA classes for IABP, VA-ECMO and the microaxial pump: search excerpts.
+- AHA 2025: only the systems-of-care statement on ECPR was read, not the recommendation class. ERC 2025 was not read.
+- The ELSO VA guideline has no abstract and was not read. The SCAI staging paper is cited only to identify the stages.
+- The ELSO VV guideline was read in full; the ESICM ECMO recommendation was read from the full text; other studies as abstracts.
+- Published corrections not read: PRONECMO, ELSO VA guideline, ISTH guidance.
+
+**Unverified (kept from the viva file)**
+- DanGer Shock moderate or severe bleeding 21.8% vs 11.9%: not in the abstract.
+- Circuit pressure limits, P1/P2/P3 values, oxygenator thresholds, cannula sizes, VA flow 50–60 mL/kg/min, transfusion and haemolysis thresholds, LVOT VTI and LVEF wording for weaning.
+- Impella sizes, flows, purge recipe, positions, ACT range, P-level weaning steps; the overview table of support flows and sheath sizes.
+- "Why" lines, prevention and management steps, flowchart steps and some Q&A answers are written from standard knowledge without a citation.
+
