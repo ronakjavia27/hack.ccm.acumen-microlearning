@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-sled | uid: gyh8gc6x | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-sled | uid: gyh8gc6x | rev: 2 | dialect: 1 -->
 ---
 title: "SLED / IHD (intermittent and prolonged intermittent RRT)"
 h1: "SLED / IHD (intermittent and prolonged intermittent RRT)"
@@ -127,14 +127,14 @@ Unstable or high fluid load → SLED or CRRT
 
 | Complication | Prevent → manage |
 | --- | --- |
-| == Start == |
+| == Start |
 | Hypotension | Cool dialysate, gentle UF → stop UF, fluid, vasopressor |
 | First-use reaction | Rinse the dialyser → stop, treat as anaphylaxis |
-| == During == |
+| == During |
 | Disequilibrium | Short, slow first session → stop, treat cerebral oedema |
 | Arrhythmia | Match dialysate K⁺ to serum → stop, correct |
 | Haemolysis | Water and temperature checks → stop, do **not** return blood |
-| == After == |
+| == After |
 | Rebound of lithium and other distributed toxins | Repeat level a few hours later → further session |
 | Drugs removed | Give doses after the session |
 {: .fit}

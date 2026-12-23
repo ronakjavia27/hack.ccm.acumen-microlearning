@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-tpe | uid: wyjdkprq | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-tpe | uid: wyjdkprq | rev: 2 | dialect: 1 -->
 ---
 title: "Therapeutic plasma exchange (TPE)"
 h1: "Therapeutic plasma exchange (TPE)"
@@ -129,13 +129,13 @@ Plasma (all or part)
 
 | Phase · complication | Prevent → manage |
 | --- | --- |
-| == Access == |
+| == Access |
 | Catheter injury, infection | Peripheral veins if possible, ultrasound → as for any line |
-| == During == |
+| == During |
 | Low ionised calcium | Calcium prophylaxis → slow, give IV calcium |
 | Allergy, TRALI (plasma) | History → stop, treat |
 | Hypotension | Iso-volaemic balance, hold ACE inhibitor → fluid, pause |
-| == After == |
+| == After |
 | Low fibrinogen, bleeding | Check before each albumin session → plasma |
 | Drug loss | Schedule doses after the session |
 {: .fit}

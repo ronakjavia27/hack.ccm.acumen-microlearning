@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-hp | uid: dzmj9yfz | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-hp | uid: dzmj9yfz | rev: 2 | dialect: 1 -->
 ---
 title: "Haemoperfusion — CytoSorb (and polymyxin B)"
 h1: "Haemoperfusion — CytoSorb (and polymyxin B)"
@@ -113,13 +113,13 @@ Source control, antimicrobials and organ support come first
 
 | Phase · complication | Prevent → manage |
 | --- | --- |
-| == Start == |
+| == Start |
 | Hypotension | Prime well, check volume → fluid, vasopressor |
-| == In use == |
+| == In use |
 | Thrombocytopenia | Daily count → stop if severe |
 | Under-dosed antimicrobials | Extra doses, levels → adjust |
 | Cartridge clotting | Anticoagulation, flow → change |
-| == Removal == |
+| == Removal |
 | Blood lost in the cartridge | Return blood before disconnecting |
 {: .fit}
 

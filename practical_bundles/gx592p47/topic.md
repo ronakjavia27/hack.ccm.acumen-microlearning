@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-pd | uid: gx592p47 | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-pd | uid: gx592p47 | rev: 2 | dialect: 1 -->
 ---
 title: "Peritoneal dialysis catheter (Tenckhoff and acute catheters)"
 h1: "Peritoneal dialysis catheter (Tenckhoff and acute catheters)"
@@ -119,14 +119,14 @@ No improvement, fungus or bowel source → remove the catheter
 
 | Phase · complication | Prevent → manage |
 | --- | --- |
-| == Insertion == |
+| == Insertion |
 | Bowel or bladder injury | Empty bladder, ultrasound → surgical review |
-| == In use == |
+| == In use |
 | Peritonitis, exit-site infection | Closed system, hand hygiene → antibiotics, remove if refractory |
 | Leak, hernia | Small supine volumes → rest or reduce |
 | Hyperglycaemia, protein loss, low K⁺ | Glucose checks, feeding → insulin, replace |
 | Splinting, hydrothorax | Lower volumes → stop, drain |
-| == Removal == |
+| == Removal |
 | Persisting leak or tract infection | Sterile removal of catheter and cuffs → dressing, antibiotics |
 {: .fit}
 

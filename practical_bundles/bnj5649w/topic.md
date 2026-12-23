@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-cath | uid: bnj5649w | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-cath | uid: bnj5649w | rev: 2 | dialect: 1 -->
 ---
 title: "Dialysis catheters (non-tunnelled and tunnelled)"
 h1: "Dialysis catheters (non-tunnelled and tunnelled)"
@@ -119,15 +119,15 @@ KDIGO also advises:[^1]
 
 | Phase · complication | Figures | Prevent → manage |
 | --- | --- | --- |
-| == Insertion == |
+| == Insertion |
 | Haematoma, arterial puncture | Jugular 3.6% vs femoral 1.1% haematoma[^2] | Ultrasound → compress; do not dilate an artery |
 | Pneumothorax, haemothorax | Neck and subclavian | Ultrasound, X-ray before use → drain |
 | Arrhythmia, air embolism | Wire too deep, open hub | Monitor, head-down → withdraw wire; left side, aspirate |
-| == In use == |
+| == In use |
 | Bloodstream infection | 1.5–2.3 per 1000 catheter-days, no significant difference between jugular and femoral[^2] | Asepsis, RRT use only → cultures, remove |
 | Dysfunction | Right IJ 6.6%, femoral 10.3%, left IJ 19.5%[^3] | Site and length → reposition, thrombolytic lock, exchange |
 | Thrombosis, central stenosis | Subclavian worst | Remove early → anticoagulate |
-| == Removal == |
+| == Removal |
 | Air embolism, bleeding | Neck lines | Supine or head-down, firm pressure, occlusive dressing |
 {: .fit}
 

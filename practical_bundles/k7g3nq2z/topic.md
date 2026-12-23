@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-crrt | uid: k7g3nq2z | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-crrt | uid: k7g3nq2z | rev: 2 | dialect: 1 -->
 ---
 title: "CRRT machine (Prismaflex/PrisMax, multiFiltrate/multiFiltratePRO)"
 h1: "CRRT machine (Prismaflex/PrisMax, multiFiltrate/multiFiltratePRO)"
@@ -176,16 +176,16 @@ Still clotting → lower filtration fraction: more pre-dilution, more blood flow
 
 | Phase · complication | Prevent → manage |
 | --- | --- |
-| == Start == |
+| == Start |
 | Hypotension | Prime correctly, start net UF at zero if unstable → vasopressor, fluid |
 | Membrane reaction | Ask about ACE inhibitors → stop, change membrane |
-| == In use == |
+| == In use |
 | Hypophosphataemia (more with higher dose: 65% vs 54% in RENAL[^2]) | Daily phosphate, phosphate-containing fluid → replace |
 | Low K⁺, Mg²⁺ | Check 6–12-hourly → adjust fluids, replace |
 | Hypothermia (can hide fever) | Warmer on → watch white count and perfusion |
 | Bleeding or HIT | Prefer citrate; watch platelets → stop heparin |
 | Antibiotic under-dosing | Dose for the delivered effluent; drug levels |
-| == Stop == |
+| == Stop |
 | Blood lost in a clotted circuit | Return blood early when pressures climb |
 {: .fit}
 
