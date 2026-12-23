@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-sled | uid: gyh8gc6x | rev: 2 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-sled | uid: gyh8gc6x | rev: 3 | dialect: 1 -->
 ---
 title: "SLED / IHD (intermittent and prolonged intermittent RRT)"
 h1: "SLED / IHD (intermittent and prolonged intermittent RRT)"
@@ -187,7 +187,7 @@ None with saline flushes, or regional citrate where the unit has a protocol.
 
 ::: refs
 Decker BS, Goldfarb DS, Dargan PI, et al. Extracorporeal treatment for lithium poisoning: systematic review and recommendations from the EXTRIP workgroup. Clin J Am Soc Nephrol 2015;10:875-87. PMID 25583292. [doi:10.2215/CJN.10021014](https://doi.org/10.2215/CJN.10021014)
-Vinsonneau C, Camus C, Combes A, et al. Continuous venovenous haemodiafiltration versus intermittent haemodialysis for acute renal failure in patients with multiple-organ dysfunction syndrome. Lancet 2006;368:379-85. PMID 16876666. [doi:10.1016/S0140-6736(06)69111-3](https://doi.org/10.1016/S0140-6736(06)69111-3)
+Vinsonneau C, Camus C, Combes A, et al. Continuous venovenous haemodiafiltration versus intermittent haemodialysis for acute renal failure in patients with multiple-organ dysfunction syndrome. Lancet 2006;368:379-85. PMID 16876666. [doi:10.1016/S0140-6736(06)69111-3](https://doi.org/10.1016/S0140-6736%2806%2969111-3)
 Schwenger V, Weigand MA, Hoffmann O, et al. Sustained low efficiency dialysis using a single-pass batch system in acute kidney injury: a randomized interventional trial. Crit Care 2012;16:R140. PMID 22839577. [doi:10.1186/cc11445](https://doi.org/10.1186/cc11445)
 KDIGO Acute Kidney Injury Work Group. Section 5: Dialysis interventions for treatment of AKI. Kidney Int Suppl 2012;2:89-115. PMID 25018921. [doi:10.1038/kisup.2011.35](https://doi.org/10.1038/kisup.2011.35)
 VA/NIH Acute Renal Failure Trial Network. Intensity of renal support in critically ill patients with acute kidney injury. N Engl J Med 2008;359:7-20. PMID 18492867. [doi:10.1056/NEJMoa0802639](https://doi.org/10.1056/NEJMoa0802639)

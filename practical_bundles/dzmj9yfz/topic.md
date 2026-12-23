@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-hp | uid: dzmj9yfz | rev: 2 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-hp | uid: dzmj9yfz | rev: 3 | dialect: 1 -->
 ---
 title: "Haemoperfusion — CytoSorb (and polymyxin B)"
 h1: "Haemoperfusion — CytoSorb (and polymyxin B)"
@@ -169,10 +169,10 @@ To remove ticagrelor during urgent bypass surgery. The device trial met its safe
 ## References {#refs toc="Refs"}
 
 ::: refs
-Neyra JA, Legrand M, Tidswell MA, et al. Polymyxin B haemoadsorption in endotoxic septic shock (Tigris). Lancet Respir Med 2026;14:443-52. PMID 41887242. [doi:10.1016/S2213-2600(26)00047-0](https://doi.org/10.1016/S2213-2600(26)00047-0)
+Neyra JA, Legrand M, Tidswell MA, et al. Polymyxin B haemoadsorption in endotoxic septic shock (Tigris). Lancet Respir Med 2026;14:443-52. PMID 41887242. [doi:10.1016/S2213-2600(26)00047-0](https://doi.org/10.1016/S2213-2600%2826%2900047-0)
 Schädler D, Pausch C, Heise D, et al. The effect of a novel extracorporeal cytokine hemoadsorption device on IL-6 elimination in septic patients: a randomized controlled trial. PLoS One 2017;12:e0187015. PMID 29084247. [doi:10.1371/journal.pone.0187015](https://doi.org/10.1371/journal.pone.0187015)
 Diab M, Lehmann T, Bothe W, et al. Cytokine hemoadsorption during cardiac surgery versus standard surgical care for infective endocarditis (REMOVE). Circulation 2022;145:959-68. PMID 35213213. [doi:10.1161/CIRCULATIONAHA.121.056940](https://doi.org/10.1161/CIRCULATIONAHA.121.056940)
-Supady A, Weber E, Rieder M, et al. Cytokine adsorption in patients with severe COVID-19 pneumonia requiring extracorporeal membrane oxygenation (CYCOV). Lancet Respir Med 2021;9:755-62. PMID 34000236. [doi:10.1016/S2213-2600(21)00177-6](https://doi.org/10.1016/S2213-2600(21)00177-6)
+Supady A, Weber E, Rieder M, et al. Cytokine adsorption in patients with severe COVID-19 pneumonia requiring extracorporeal membrane oxygenation (CYCOV). Lancet Respir Med 2021;9:755-62. PMID 34000236. [doi:10.1016/S2213-2600(21)00177-6](https://doi.org/10.1016/S2213-2600%2821%2900177-6)
 Mack MJ, Whitlock R, Chu MWA, et al. Randomized, sham-controlled trial of intraoperative ticagrelor removal to reduce perioperative bleeding. J Thorac Cardiovasc Surg 2026;172:128-37. PMID 41581856. [doi:10.1016/j.jtcvs.2026.01.012](https://doi.org/10.1016/j.jtcvs.2026.01.012)
 Dellinger RP, Bagshaw SM, Antonelli M, et al. Effect of targeted polymyxin B hemoperfusion on 28-day mortality in patients with septic shock and elevated endotoxin level (EUPHRATES). JAMA 2018;320:1455-63. PMID 30304428. [doi:10.1001/jama.2018.14618](https://doi.org/10.1001/jama.2018.14618)
 Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med 2026;54:725-812. PMID 41869847. [doi:10.1097/CCM.0000000000007075](https://doi.org/10.1097/CCM.0000000000007075)

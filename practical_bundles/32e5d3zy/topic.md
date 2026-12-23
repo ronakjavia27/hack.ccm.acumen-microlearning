@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-mon-rapidinf | uid: 32e5d3zy | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-mon-rapidinf | uid: 32e5d3zy | rev: 2 | dialect: 1 -->
 ---
 title: "Rapid infuser (Belmont, Level 1)"
 h1: "Rapid infuser (Belmont, Level 1)"
@@ -189,7 +189,7 @@ The pump stops. Do not override; purge as the set instructs and check the reserv
 
 ::: refs
 Holcomb JB, Tilley BC, Baraniuk S, et al. Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma (PROPPR). JAMA 2015;313:471-82. PMID 25647203. [doi:10.1001/jama.2015.12](https://doi.org/10.1001/jama.2015.12)
-CRASH-2 trial collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage. Lancet 2010;376:23-32. PMID 20554319. [doi:10.1016/S0140-6736(10)60835-5](https://doi.org/10.1016/S0140-6736(10)60835-5)
-CRASH-2 collaborators. The importance of early treatment with tranexamic acid in bleeding trauma patients. Lancet 2011;377:1096-101. PMID 21439633. [doi:10.1016/S0140-6736(11)60278-X](https://doi.org/10.1016/S0140-6736(11)60278-X)
+CRASH-2 trial collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage. Lancet 2010;376:23-32. PMID 20554319. [doi:10.1016/S0140-6736(10)60835-5](https://doi.org/10.1016/S0140-6736%2810%2960835-5)
+CRASH-2 collaborators. The importance of early treatment with tranexamic acid in bleeding trauma patients. Lancet 2011;377:1096-101. PMID 21439633. [doi:10.1016/S0140-6736(11)60278-X](https://doi.org/10.1016/S0140-6736%2811%2960278-X)
 Rossaint R, Afshari A, Bouillon B, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care 2023;27:80. PMID 36859355. [doi:10.1186/s13054-023-04327-7](https://doi.org/10.1186/s13054-023-04327-7)
 :::

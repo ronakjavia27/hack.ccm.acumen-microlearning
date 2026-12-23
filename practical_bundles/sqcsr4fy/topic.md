@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-mon-bair | uid: sqcsr4fy | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-mon-bair | uid: sqcsr4fy | rev: 2 | dialect: 1 -->
 ---
 title: "Forced-air warming — Bair Hugger"
 h1: "Forced-air warming — Bair Hugger"
@@ -190,7 +190,7 @@ Not on the lower body: the ischaemic limbs can burn.
 Matsukawa T, Sessler DI, Sessler AM, et al. Heat flow and distribution during induction of general anesthesia. Anesthesiology 1995;82:662-73. PMID 7879935. [doi:10.1097/00000542-199503000-00008](https://doi.org/10.1097/00000542-199503000-00008)
 NICE. Hypothermia: prevention and management in adults having surgery (CG65), 2008, updated 2016. [nice.org.uk](https://www.nice.org.uk/guidance/cg65)
 Kurz A, Sessler DI, Lenhardt R. Perioperative normothermia to reduce the incidence of surgical-wound infection and shorten hospitalization. N Engl J Med 1996;334:1209-15. PMID 8606715. [doi:10.1056/NEJM199605093341901](https://doi.org/10.1056/NEJM199605093341901)
-Sessler DI, Pei L, Li K, et al. Aggressive intraoperative warming versus routine thermal management during non-cardiac surgery (PROTECT). Lancet 2022;399:1799-808. PMID 35390321. [doi:10.1016/S0140-6736(22)00560-8](https://doi.org/10.1016/S0140-6736(22)00560-8)
+Sessler DI, Pei L, Li K, et al. Aggressive intraoperative warming versus routine thermal management during non-cardiac surgery (PROTECT). Lancet 2022;399:1799-808. PMID 35390321. [doi:10.1016/S0140-6736(22)00560-8](https://doi.org/10.1016/S0140-6736%2822%2900560-8)
 US Food and Drug Administration. Forced air thermal regulating systems and surgical site infection: letter to health care providers, 30 August 2017.
 Frank SM, Fleisher LA, Breslow MJ, et al. Perioperative maintenance of normothermia reduces the incidence of morbid cardiac events. JAMA 1997;277:1127-34. PMID 9087467. [PubMed](https://pubmed.ncbi.nlm.nih.gov/9087467/)
 McGovern PD, Albrecht M, Belani KG, et al. Forced-air warming and ultra-clean ventilation do not mix. J Bone Joint Surg Br 2011;93:1537-44. PMID 22058308. [doi:10.1302/0301-620X.93B11.27124](https://doi.org/10.1302/0301-620X.93B11.27124)

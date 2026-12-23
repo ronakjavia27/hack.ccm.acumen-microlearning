@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-rrt-physics | uid: fdn57sc7 | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-rrt-physics | uid: fdn57sc7 | rev: 2 | dialect: 1 -->
 ---
 title: "Core physics of RRT"
 h1: "Core physics of RRT"
@@ -117,7 +117,7 @@ Aim to deliver 20–25 mL/kg/h of effluent, so prescribe somewhat more to cover 
 ::: refs
 KDIGO Acute Kidney Injury Work Group. Section 5: Dialysis interventions for treatment of AKI. Kidney Int Suppl 2012;2:89-115. PMID 25018921. [doi:10.1038/kisup.2011.35](https://doi.org/10.1038/kisup.2011.35)
 STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med 2020;383:240-51. PMID 32668114. [doi:10.1056/NEJMoa2000741](https://doi.org/10.1056/NEJMoa2000741)
-Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2). Lancet 2021;397:1293-300. PMID 33812488. [doi:10.1016/S0140-6736(21)00350-0](https://doi.org/10.1016/S0140-6736(21)00350-0)
+Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2). Lancet 2021;397:1293-300. PMID 33812488. [doi:10.1016/S0140-6736(21)00350-0](https://doi.org/10.1016/S0140-6736%2821%2900350-0)
 VA/NIH Acute Renal Failure Trial Network. Intensity of renal support in critically ill patients with acute kidney injury. N Engl J Med 2008;359:7-20. PMID 18492867. [doi:10.1056/NEJMoa0802639](https://doi.org/10.1056/NEJMoa0802639)
 RENAL Replacement Therapy Study Investigators. Intensity of continuous renal-replacement therapy in critically ill patients. N Engl J Med 2009;361:1627-38. PMID 19846848. [doi:10.1056/NEJMoa0902413](https://doi.org/10.1056/NEJMoa0902413)
 :::

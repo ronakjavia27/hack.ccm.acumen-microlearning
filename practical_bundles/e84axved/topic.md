@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-mon-ent | uid: e84axved | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-mon-ent | uid: e84axved | rev: 2 | dialect: 1 -->
 ---
 title: "Enteral feeding pump"
 h1: "Enteral feeding pump"
@@ -191,7 +191,7 @@ Phosphate is the usual marker; also potassium and magnesium. Give thiamine befor
 ::: refs
 Reintam Blaser A, Starkopf J, Alhazzani W, et al. Early enteral nutrition in critically ill patients: ESICM clinical practice guidelines. Intensive Care Med 2017;43:380-98. PMID 28168570. [doi:10.1007/s00134-016-4665-0](https://doi.org/10.1007/s00134-016-4665-0)
 Harvey SE, Parrott F, Harrison DA, et al. Trial of the route of early nutritional support in critically ill adults (CALORIES). N Engl J Med 2014;371:1673-84. PMID 25271389. [doi:10.1056/NEJMoa1409860](https://doi.org/10.1056/NEJMoa1409860)
-Reignier J, Boisramé-Helms J, Brisard L, et al. Enteral versus parenteral early nutrition in ventilated adults with shock (NUTRIREA-2). Lancet 2018;391:133-43. PMID 29128300. [doi:10.1016/S0140-6736(17)32146-3](https://doi.org/10.1016/S0140-6736(17)32146-3)
-Reignier J, Plantefeve G, Mira JP, et al. Low versus standard calorie and protein feeding in ventilated adults with shock (NUTRIREA-3). Lancet Respir Med 2023;11:602-12. PMID 36958363. [doi:10.1016/S2213-2600(23)00092-9](https://doi.org/10.1016/S2213-2600(23)00092-9)
+Reignier J, Boisramé-Helms J, Brisard L, et al. Enteral versus parenteral early nutrition in ventilated adults with shock (NUTRIREA-2). Lancet 2018;391:133-43. PMID 29128300. [doi:10.1016/S0140-6736(17)32146-3](https://doi.org/10.1016/S0140-6736%2817%2932146-3)
+Reignier J, Plantefeve G, Mira JP, et al. Low versus standard calorie and protein feeding in ventilated adults with shock (NUTRIREA-3). Lancet Respir Med 2023;11:602-12. PMID 36958363. [doi:10.1016/S2213-2600(23)00092-9](https://doi.org/10.1016/S2213-2600%2823%2900092-9)
 Montejo JC, Miñambres E, Bordejé L, et al. Gastric residual volume during enteral nutrition in ICU patients: the REGANE study. Intensive Care Med 2010;36:1386-93. PMID 20232036. [doi:10.1007/s00134-010-1856-y](https://doi.org/10.1007/s00134-010-1856-y)
 :::

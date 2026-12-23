@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-crrt | uid: k7g3nq2z | rev: 2 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-crrt | uid: k7g3nq2z | rev: 3 | dialect: 1 -->
 ---
 title: "CRRT machine (Prismaflex/PrisMax, multiFiltrate/multiFiltratePRO)"
 h1: "CRRT machine (Prismaflex/PrisMax, multiFiltrate/multiFiltratePRO)"
@@ -248,7 +248,7 @@ Gaudry S, Hajage D, Schortgen F, et al. Initiation strategies for renal-replacem
 Barbar SD, Clere-Jehl R, Bourredjem A, et al. Timing of renal-replacement therapy in patients with acute kidney injury and sepsis. N Engl J Med 2018;379:1431-42. PMID 30304656. [doi:10.1056/NEJMoa1803213](https://doi.org/10.1056/NEJMoa1803213)
 STARRT-AKI Investigators. Timing of initiation of renal-replacement therapy in acute kidney injury. N Engl J Med 2020;383:240-51. PMID 32668114. [doi:10.1056/NEJMoa2000741](https://doi.org/10.1056/NEJMoa2000741)
 Zarbock A, Kellum JA, Schmidt C, et al. Effect of early vs delayed initiation of renal replacement therapy on mortality in critically ill patients with acute kidney injury (ELAIN). JAMA 2016;315:2190-9. PMID 27209269. [doi:10.1001/jama.2016.5828](https://doi.org/10.1001/jama.2016.5828)
-Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2). Lancet 2021;397:1293-300. PMID 33812488. [doi:10.1016/S0140-6736(21)00350-0](https://doi.org/10.1016/S0140-6736(21)00350-0)
-Vinsonneau C, Camus C, Combes A, et al. Continuous venovenous haemodiafiltration versus intermittent haemodialysis for acute renal failure in patients with multiple-organ dysfunction syndrome. Lancet 2006;368:379-85. PMID 16876666. [doi:10.1016/S0140-6736(06)69111-3](https://doi.org/10.1016/S0140-6736(06)69111-3)
+Gaudry S, Hajage D, Martin-Lefevre L, et al. Comparison of two delayed strategies for renal replacement therapy initiation for severe acute kidney injury (AKIKI 2). Lancet 2021;397:1293-300. PMID 33812488. [doi:10.1016/S0140-6736(21)00350-0](https://doi.org/10.1016/S0140-6736%2821%2900350-0)
+Vinsonneau C, Camus C, Combes A, et al. Continuous venovenous haemodiafiltration versus intermittent haemodialysis for acute renal failure in patients with multiple-organ dysfunction syndrome. Lancet 2006;368:379-85. PMID 16876666. [doi:10.1016/S0140-6736(06)69111-3](https://doi.org/10.1016/S0140-6736%2806%2969111-3)
 KDIGO Acute Kidney Injury Work Group. Section 5: Dialysis interventions for treatment of AKI. Kidney Int Suppl 2012;2:89-115. PMID 25018921. [doi:10.1038/kisup.2011.35](https://doi.org/10.1038/kisup.2011.35)
 :::

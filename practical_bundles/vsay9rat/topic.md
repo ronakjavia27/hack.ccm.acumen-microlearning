@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-airway-miller | uid: vsay9rat | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-airway-miller | uid: vsay9rat | rev: 2 | dialect: 1 -->
 ---
 title: "Miller laryngoscope"
 h1: "Miller laryngoscope"
@@ -201,7 +201,7 @@ The internal branch of the superior laryngeal nerve, from the vagus.
 
 ::: refs
 Henderson JJ. The use of paraglossal straight blade laryngoscopy in difficult tracheal intubation. Anaesthesia 1997;52:552-60. PMID 9203882. [doi:10.1111/j.1365-2222.1997.129-az0125.x](https://doi.org/10.1111/j.1365-2222.1997.129-az0125.x)
-Garcia-Marcinkiewicz AG, Kovatsis PG, Hunyady AI, et al. First-attempt success rate of video laryngoscopy in small infants (VISI). Lancet 2020;396:1905-13. PMID 33308472. [doi:10.1016/S0140-6736(20)32532-0](https://doi.org/10.1016/S0140-6736(20)32532-0)
+Garcia-Marcinkiewicz AG, Kovatsis PG, Hunyady AI, et al. First-attempt success rate of video laryngoscopy in small infants (VISI). Lancet 2020;396:1905-13. PMID 33308472. [doi:10.1016/S0140-6736(20)32532-0](https://doi.org/10.1016/S0140-6736%2820%2932532-0)
 Geraghty LE, Dunne EA, Ní Chathasaigh CM, et al. Video versus direct laryngoscopy for urgent intubation of newborn infants. N Engl J Med 2024;390:1885-94. PMID 38709215. [doi:10.1056/NEJMoa2402785](https://doi.org/10.1056/NEJMoa2402785)
 Lingappan K, Neveln N, Arnold JL, et al. Videolaryngoscopy versus direct laryngoscopy for tracheal intubation in neonates. Cochrane Database Syst Rev 2023;5:CD009975. PMID 37171122. [doi:10.1002/14651858.CD009975.pub4](https://doi.org/10.1002/14651858.CD009975.pub4)
 :::
