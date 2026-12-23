@@ -120,3 +120,27 @@ The i-gel troubleshooting list and the LMA and i-gel complication lists were tur
 - DAS 2025: only the abstract was read.
 - "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
 
+
+## Oxygen
+
+The Ambu bag troubleshooting table now has a cause and an action under each problem, and the bag and mask complication bullets were turned into tables. A stray "> >" on the Venturi page is fixed.
+
+**Please check first**
+- Venturi: "if RR >30 increase flow by 50%". The guideline says "by up to 50%" (added beside) ([DOI](https://doi.org/10.1136/bmjresp-2016-000170)).
+- HFNC: the oxygen target is SpO₂ 92–96%, while the other oxygen pages use the guideline's 94–98%. Left as written.
+- HFNC: THRIVE "mean ~14 min". The paper reports a median of 14 min (added beside) ([DOI](https://doi.org/10.1111/anae.12923)).
+- HFNC: the viva file says ERS and ESICM "suggest" high flow. ESICM words it as a strong recommendation (added beside) ([DOI](https://doi.org/10.1007/s00134-023-07050-7)).
+- Ambu: "BVM + PEEP valve is the bedside substitute when NIV unavailable". PREOXI compared NIV with an oxygen mask and does not establish this (added beside) ([DOI](https://doi.org/10.1056/NEJMoa2313680)).
+
+**Kept, but the literature differs**
+- HFNC: about 1 cmH₂O of pressure per 10 L/min (3–5 at 50–60 L/min). One study measured about 1.9, 2.6 and 3.3 cmH₂O at 30, 40 and 50 L/min, mouth closed (added beside) ([DOI](https://doi.org/10.4187/respcare.01106)).
+- Mapleson: anaesthetic circuits giving higher end-tidal O₂ than self-inflating bags. The comparison read used a circle system, not Mapleson C ([DOI](https://doi.org/10.1097/00000542-200009000-00018)).
+- Ambu: Aufderheide "perfusion and survival". The survival effect was shown in pigs; the human part recorded ventilation rates ([DOI](https://doi.org/10.1161/01.CIR.0000126594.79136.61)).
+- Venturi: Austin "~58%" relative reduction is for all patients; in confirmed COPD it was 78% (added beside) ([DOI](https://doi.org/10.1136/bmj.c5462)).
+
+**Unverified (kept from the viva file)**
+- FLORALI benefit at P/F ≤200: not in the abstract read.
+- Carbon monoxide half-lives; the Mapleson fresh-gas-flow table; Jackson Rees 1950; valve colours, minimum flows and bag volumes.
+- Mapleson 1954 and Bain 1972 were confirmed as records only; no abstract is available.
+- Whether the 2017 BTS oxygen guideline is still the current one: the BTS site could not be reached from here.
+- "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
