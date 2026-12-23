@@ -155,8 +155,8 @@ by["eco-wt"]['o']+=[ov("SXT","bladder",("T","A preferred choice for cystitis, on
 by["efa-wt"]['o']+=[ov("AMP","bladder",("F","The usual single drug for enterococcal cystitis.",["m-ent"]))]
 by["eco-wt"]['lab']=("Ceftriaxone MIC of 1 µg/mL or less.",["heil16"])
 by["eco-wt"]['india']=("In tertiary hospitals, 18.4% of E. coli from sites other than urine and faeces tested susceptible to cefotaxime in 2025, so this card is the minority.",["icmr25:Table 2.1"])
-by["sau-mssa"]['india']=("56.8% of S. aureus in tertiary hospitals was MRSA in 2025. The rest is this card.",["icmr25:Chapter 6"])
-by["efa-wt"]['india']=("4.4% of E. faecalis were vancomycin-resistant in 2025, against 33% of E. faecium.",["icmr25:Chapter 6"])
+by["sau-mssa"]['india']=("56.8% of S. aureus in tertiary hospitals was MRSA in 2025. The rest is this card.",["icmr25:Table 6.1"])
+by["efa-wt"]['india']=("4.4% of E. faecalis from specimens other than urine were vancomycin-resistant in 2025, against 33% of E. faecium.",["icmr25:Table 6.12"])
 by["spn-s"]['india']=("All 66 invasive isolates from outside the meninges were susceptible to penicillin in 2025.",["icmr25:Table 8.3"])
 by["efa-wt"]['q']=("Which of these β-lactams covers ampicillin-susceptible E. faecalis?",["Cefazolin","Ceftriaxone","Ertapenem","Imipenem"],3,["m-carb","clsi34:Appendix B4"])
 # --- partners

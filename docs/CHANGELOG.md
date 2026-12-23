@@ -5,10 +5,21 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## YYYY-MM-DD — <short title>
+- **Type:** feature | fix | refactor | data | infra | docs | security
+- **Features:** P-xx, C-xx, G-xx (IDs from FEATURES.md)
+- **Summary:** what changed and why (1-3 lines)
+- **Files:** key paths
+- **Dependencies checked:** upstream/downstream features reviewed (from DEPENDENCY_MAP.md)
+- **Verification:** what was run / observed
+- **Docs updated:** which docs changed
+- **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
+```
+
 ## 2026-12-23 — Antibiotics: batch 1, five common bugs and nine drugs (17 bugs, 29 drugs)
 - **Type:** feature (draft card data, portal UI, admin preview). All cards unsigned.
 - **Features:** P-31
-- **Summary:** Added susceptible E. coli, MSSA, ampicillin-susceptible E. faecalis, penicillin-susceptible pneumococcus and B. fragilis, with benzylpenicillin, ampicillin, amoxicillin-clavulanate, cloxacillin, cefazolin, ceftazidime, imipenem, metronidazole and nitrofurantoin. The 12 pilot bugs have rows for the nine new drugs too. Five pairs that read "No data" are now graded and ten lung and bladder rows were added, each from a named source; none of these has had the blind second check. The E. coli lab clue is now "Ceftriaxone MIC of 1 µg/mL or less" and the E. faecalis question was rewritten. Three organism drawings added.
+- **Summary:** Added susceptible E. coli, MSSA, ampicillin-susceptible E. faecalis, penicillin-susceptible pneumococcus and B. fragilis, with benzylpenicillin, ampicillin, amoxicillin-clavulanate, cloxacillin, cefazolin, ceftazidime, imipenem, metronidazole and nitrofurantoin. The 12 pilot bugs have rows for the nine new drugs too. Five pairs that read "No data" are now graded and ten lung and bladder rows were added, each from a named source; none of these has had the blind second check. The E. coli lab clue is now "Ceftriaxone MIC of 1 µg/mL or less" and the E. faecalis question was rewritten. Three organism drawings added. Compare now says "Not enough data" rather than "No gaps" when no bug can be judged at a site, and its fallback drug set is named instead of being the first three in the list. The changelog entry template was moved back inside its own code block.
 - **Still "No data":** MSSA amikacin and levofloxacin in blood; pneumococcus cloxacillin, cefazolin and ceftolozane-tazobactam; plus the six from the pilot.
 - **How loading works now:** `build.py` merges the pilot cards with the ids in `BATCH_BUGS` and `BATCH_DRUGS` (it used to copy the four pilot files) and lists drugs in `DRUG_ORDER`.
 - **Files:** `antibiotic_cards/*.json`, `scripts/abx_cards/build.py`, `generator/build_full.py`, `bugs-new.json`, `cells-new.json`, `sources-new.json`, `portal_static/abx.js`
@@ -148,16 +159,6 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Docs updated:** this file
 - **Follow-ups:** the portal title block and the note's own hero still repeat the title on phones, and the portal top bar stays pinned while reading (options 1 and 3 from the review, not applied)
 
-## YYYY-MM-DD — <short title>
-- **Type:** feature | fix | refactor | data | infra | docs | security
-- **Features:** P-xx, C-xx, G-xx (IDs from FEATURES.md)
-- **Summary:** what changed and why (1-3 lines)
-- **Files:** key paths
-- **Dependencies checked:** upstream/downstream features reviewed (from DEPENDENCY_MAP.md)
-- **Verification:** what was run / observed
-- **Docs updated:** which docs changed
-- **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
-```
 
 ---
 

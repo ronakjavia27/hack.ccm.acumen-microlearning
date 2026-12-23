@@ -389,7 +389,10 @@ function gapLines(){
   // covered, but only because two active agents are picked together
   const two=by("covered").filter(b=>rows(b).every(c=>c.p?.includes(SECOND)));
   const plus='<b aria-hidden="true">+</b>';
-  return`<div class="gaps" aria-live="polite">${g.length?line(head("none",ico("none"),"Not covered"),g):`<div class="gl">${head("works",ico("works"),"No gaps")}<p>Among the bugs with data here.</p></div>`}
+  // "No gaps" needs at least one bug that can be judged: a site with nothing graded must not read as covered
+  const judged=on.some(b=>["covered","partner","test"].includes(standing(b,S.sel,S.site)));
+  const clear=judged?`<div class="gl">${head("works",ico("works"),"No gaps")}<p>Among the bugs with data here.</p></div>`:`<div class="gl">${head("nodata",ico("ungraded"),"Not enough data")}<p>No bug can be judged for these drugs at this site.</p></div>`;
+  return`<div class="gaps" aria-live="polite">${g.length?line(head("none",ico("none"),"Not covered"),g):clear}
   ${part.length?`<div class="gl">${head("pair",plus,"Only with a partner drug")}${part.map(b=>`<p>${jump(b)} <span class="need">Needs ${esc(want(b))}</span></p>`).join("")}</div>`:""}
   ${line(head("test",ico("test"),"Test first only"),by("test"))}
   ${two.map(b=>`<p class="need two">${bugName(b)}: covered by two active agents together. One alone is not enough.</p>`).join("")}</div>`;
@@ -583,7 +586,7 @@ function mount(host,data,css){
   D=data;B={};R={};D.bugs.forEach(b=>B[b.id]=b);D.drugs.forEach(x=>R[x.id]=x);recall();
   // Anything left from before must still exist in the cards just loaded.
   if((S.bug&&!B[S.bug])||![...S.sel,...S.opts,...S.marks].every(x=>R[x])||!S.hist.every(h=>B[h.b])){S={...S,view:"game",phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],pin:null,open:null,cell:null,day:"",due:[],sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"].filter(x=>R[x])}}
-  if(!S.sel.length)S.sel=D.drugs.slice(0,3).map(d=>d.id);
+  if(!S.sel.length)S.sel=["ampicillin-sulbactam","piperacillin-tazobactam","ceftriaxone"].filter(d=>R[d]);
   if(!D.decks.some(d=>d.id===S.deck)){S.deck=D.decks[0].id;S.rot=0}
   const used=new Set(Object.values(D.cells).flatMap(c=>Object.values(c).flat().flatMap(r=>[r.s,...r.in])));
   SITES=[["main","Main site"],...Object.keys(SITE).filter(k=>used.has(k)).map(k=>[k,SITE[k]])];
