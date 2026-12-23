@@ -9,7 +9,8 @@ import os
 
 from acumen_core import config as _cfg
 
-_GROUP = {"enterobacterales": "Enterobacterales", "non-fermenters": "Non-fermenters", "gram-positive": "Gram-positives"}
+_GROUP = {"enterobacterales": "Enterobacterales", "non-fermenters": "Non-fermenters", "gram-positive": "Gram-positives",
+          "anaerobes": "Anaerobes", "other": "Atypical and others"}
 
 # The wheel spins one deck at a time. Every playable bug the generator knows belongs to exactly one deck,
 # so a new card needs no change here; test_abx.py checks that.
@@ -21,6 +22,7 @@ _DECKS = [
     ("grampositive", "ICU Gram-positives", ["sau-mrsa", "efm-vana", "cns-mr", "spn-r", "lmo-wt"]),
     ("atypical", "Atypical and tropical", ["sty-cipr", "bps-wt", "nme-wt", "leg-wt", "mpn-wt", "ots-wt", "lep-wt", "noc-spp"]),
 ]
+_BET = 8  # a round offers this many drugs, so a bug needs as many graded at its own site to go on the wheel
 _SMALL = 4  # a deck with fewer bugs than this shares one "Mixed ICU bugs" wheel until it fills
 
 
@@ -45,6 +47,11 @@ def _src(refs):
     return [[r["id"], r.get("at") or ""] for r in refs or []]
 
 
+def _graded(by_drug, site):
+    """How many drugs have a graded row at this site (a "no cover at any site" row counts if that site was checked)."""
+    return sum(any(r["s"] == site or (r["s"] == "any" and site in r["in"]) for r in rows) for rows in by_drug.values())
+
+
 def payload(include_unsigned=False):
     """{bugs, drugs, cells: {bug: {drug: [row]}}, decks, src}. Ungraded pairs are left out."""
     bugs, cells, drugs, sources = (_load(n) for n in ("bugs.json", "cells.json", "drugs.json", "sources.json"))
@@ -66,7 +73,7 @@ def payload(include_unsigned=False):
     for b in bugs:
         why = {"q": b["why"]["stem"], "o": b["why"]["options"], "k": b["why"]["key"], "src": _src(b["why"]["src"])}
         used.update(x[0] for x in why["src"])
-        rows.append({"id": b["id"], "n": b["label"], "t": b["tag"], "play": b.get("playable", True), "full": b["organism"], "g": _GROUP[b["group"]],
+        rows.append({"id": b["id"], "n": b["label"], "t": b["tag"], "play": b.get("playable", True) and _graded(out.get(b["id"], {}), b["lead_site"]) >= _BET, "full": b["organism"], "g": _GROUP[b["group"]],
                      "site": b["lead_site"], "mech": b["mechanism"], "lab": b["lab_clue"]["text"],
                      "india": (b["india"] or {}).get("text", ""), "alt": (b["if_unavailable"] or {}).get("text", ""),
                      "pairs": b["pairs"], "why": why, "take": b["take_home"],
@@ -76,6 +83,6 @@ def payload(include_unsigned=False):
         "drugs": [{"id": d["id"], "n": d["name"], "s": d["column"], "c": d["class"], "a": d["aware"] or ""}
                   for d in drugs],
         "cells": out,
-        "decks": decks(b["id"] for b in rows),
+        "decks": decks(b["id"] for b in rows if b["play"]),
         "src": {k: {"t": sources[k]["title"], "u": sources[k]["url"] or ""} for k in sorted(used)},
     }

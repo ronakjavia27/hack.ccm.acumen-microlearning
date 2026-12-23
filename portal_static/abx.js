@@ -13,14 +13,15 @@ const RANK={first:0,works:1,test:2,trap:3,none:4,ungraded:5};
 const ICON={first:'<path d="M2 11l4 4 8-9M10 14l1.500 1.500L20 6"/>',works:'<path d="M4 11l5 5 9-10"/>',test:'<path d="M7.500 7.500a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.200-1.500 2.300M11 17v.1"/>',trap:'<path d="M11 3l9 16H2zM11 9v4M11 16v.1"/>',none:'<path d="M5 5l12 12M17 5L5 17"/>',ungraded:'<path d="M6 11h10"/>'};
 const ico=v=>`<svg viewBox="0 0 22 22" fill="none" stroke="var(--${v==="ungraded"?"un":v})" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[v]}</svg>`;
 const STAR='<svg viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/></svg>';
-const SITES=[["main","Main site"],["blood","Blood"],["lung","Lung"],["urine","Urine"],["abdomen","Abdomen"]];
+const SITE={blood:"Blood",lung:"Lung",urine:"Urine",bladder:"Bladder",abdomen:"Abdomen",csf:"CSF",tissue:"Soft tissue",gut:"Gut"};
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const siteName=s=>SITE[s]||cap(s);
 const SETS=[["Everyday Gram-negative",["piperacillin-tazobactam","cefepime","meropenem","amikacin"]],["Newer agents for CRE",["ceftazidime-avibactam","aztreonam-avibactam","meropenem-vaborbactam","cefiderocol"]],["ESBL question",["piperacillin-tazobactam","cefepime","ertapenem","meropenem"]],["MRSA and VRE",["vancomycin","linezolid","daptomycin"]]];
 const EASY={"Gram-positives":["polymyxin-b","sulbactam-durlobactam","aztreonam-avibactam","cefiderocol"],gn:["vancomycin","linezolid","daptomycin"]};
 const PASS=7,MAX=4,KEY="abx-pilot-1";
-let D,B={},R={},timers=[],anims=0;
+let D,B={},R={},SITES=[],timers=[],anims=0;
 const mq=typeof matchMedia==="function"?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
-let S={view:"home",deck:null,page:null,phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],rot:0,sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"],site:"main",diff:false,open:null,unfold:false,pin:null,calm:null,pick:null,len:3,day:"",gain:0,tip:null,cell:null,swiped:false};
+let S={view:"home",deck:null,page:null,phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],rot:0,cdeck:"all",shut:[],q:"",sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"],site:"main",diff:false,open:null,unfold:false,pin:null,calm:null,pick:null,len:3,day:"",gain:0,tip:null,cell:null,swiped:false};
 // Kept on this device only: each day's bug and the best score for every bug.
 let P={days:{},best:{}},wipe=false;
 const calm=()=>S.calm??mq.matches;
@@ -70,6 +71,8 @@ function dayBug(k){const n=dayNo(k),len=playable().length,c=Math.floor(n/len),id
   const now=deck(c),before=deck(c-1);if(now[0]===before[len-1])[now[0],now[1]]=[now[1],now[0]];return now[n-c*len]}
 function streak(){let n=dayNo(dayKey()),c=0;if(!P.days[dayOf(n)])n--;while(P.days[dayOf(n)]){c++;n--}return c}
 const masked=b=>b===S.bug&&S.phase==="bet";
+// The grid's bugs: every one, or one deck's. The bug from this round stays whichever deck is chosen.
+const gridBugs=()=>{const d=D.decks.find(x=>x.id===S.cdeck);return D.bugs.map(b=>b.id).filter(b=>!d||d.bugs.includes(b)||b===S.pin)};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // Eight options: 1 or 2 first choices, 1 or 2 that work, a trap where one exists, near misses, at most one easy one.
 function pickEight(b){
@@ -168,10 +171,10 @@ let spinNow=null;
 const pt=(r,a)=>{a=a*Math.PI/180;return(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)};
 function wheel(mini){
   const list=wedges(),n=list.length,step=360/n,hit=S.phase==="landed"&&!mini?S.bug:null;
-  const col={"Enterobacterales":"gn","Non-fermenters":"nf","Gram-positives":"gp"};
+  const col={"Enterobacterales":"gn","Non-fermenters":"nf","Gram-positives":"gp","Anaerobes":"ot","Atypical and others":"ot"};
   return`<div class="wheel${mini?" mini":""}" data-f="wheel" data-z="1"><svg class="disc" viewBox="-104 -104 208 208" style="transform:rotate(${S.rot}deg)" role="img" aria-label="Wheel of ${new Set(list.map(b=>b.id)).size} bacteria">
   <circle r="103" fill="var(--hub)"/>${list.map((b,i)=>{const a=i*step,h=step/2;
-  return`<g class="${hit&&hit!==b.id?"off":""}"><path d="M0 0L${pt(99,a-h)}A99 99 0 0 1 ${pt(99,a+h)}Z" fill="var(--${col[b.g]}${i%2+1})" stroke="var(--bg)" stroke-width="1"/><g transform="rotate(${a})" fill="var(--wt)"><text x="88" y="-1.200" text-anchor="end" font-size="8.500" font-style="italic">${esc(b.n)}</text><text x="88" y="8.400" text-anchor="end" font-size="8.400" style="font-weight:400">${esc(b.t)}</text></g></g>`}).join("")}
+  return`<g class="${hit&&hit!==b.id?"off":""}"><path d="M0 0L${pt(99,a-h)}A99 99 0 0 1 ${pt(99,a+h)}Z" fill="var(--${col[b.g]}${i%2+1})" stroke="var(--bg)" stroke-width="1"/><g transform="rotate(${a})" fill="var(--wt)"><text x="88" y="-1.200" text-anchor="end" font-size="8.500" font-style="italic">${esc(b.n)}</text><text x="88" y="8.400" text-anchor="end" font-size="${b.t.length>13?"7.400":"8.400"}" style="font-weight:400">${esc(b.t)}</text></g></g>`}).join("")}
   ${list.map((b,i)=>`<circle cx="${pt(100,i*step+step/2).split(" ")[0]}" cy="${pt(100,i*step+step/2).split(" ")[1]}" r="2.600" fill="var(--bg)"/>`).join("")}</svg>
   <svg class="ptr" viewBox="0 0 44 36" aria-hidden="true"><path d="M2 18L42 3V33Z" fill="var(--ac)" stroke="var(--bg)" stroke-width="2"/></svg>
   ${mini||hit?`<span class="field">${mic(S.bug)}</span>`:`<button class="hub" data-a="spin" data-k="spin" aria-label="Spin the wheel">Spin</button>`}</div>`;
@@ -274,7 +277,7 @@ const keyRow=(more="")=>`<div class="key">${Object.keys(WORD).map(v=>`<span>${ic
 const drugName=p=>R[p]?R[p].n:cap(p);
 const inline=n=>n[0].toLowerCase()+n.slice(1);
 const terms=c=>`${c.if?` Only if ${esc(c.if)}.`:""}${c.p?` Partner: ${esc(c.p.map((p,i)=>i?inline(drugName(p)):drugName(p)).join(" or "))}.`:""}`;
-const bugHead=(right="")=>{const b=B[S.bug];return`<div class="head">${wheel(true)}<div><h2 id="gh" tabindex="-1"><span class="bug" data-f="b:${b.id}" style="display:inline-block">${esc(b.full)}</span></h2><div class="tags" data-f="t"><span class="tag">${esc(b.t)}</span><span class="tag">${cap(b.site)}</span></div></div>${right}</div>`};
+const bugHead=(right="")=>{const b=B[S.bug];return`<div class="head">${wheel(true)}<div><h2 id="gh" tabindex="-1"><span class="bug" data-f="b:${b.id}" style="display:inline-block">${esc(b.full)}</span></h2><div class="tags" data-f="t"><span class="tag">${esc(b.t)}</span><span class="tag">${siteName(b.site)}</span></div></div>${right}</div>`};
 function session(){
   if(!S.hist.length||S.day)return"";
   return`<div class="sess" aria-label="This round">${S.hist.map(h=>`<s class="${h.t>=7?"g":"r"}" title="${esc(B[h.b].n)} ${esc(B[h.b].t)}">${h.t}</s>`).join("")}${Array.from({length:Math.max(0,S.len-S.hist.length)},()=>'<s class="e"></s>').join("")}${S.phase!=="bet"&&S.phase!=="sum"?'<button class="link" data-a="end" data-k="end">End round</button>':""}</div>`;
@@ -296,18 +299,18 @@ function home(){
   <button class="more" data-a="brd" data-k="brd">Mastery board: ${mastered()} of ${all.length}${RIGHT}</button>`;
 }
 function lib(){
-  const row=b=>`<li><button data-a="page" data-x="${b}" data-k="g${b}"><span class="pic">${mic(b)}</span><span class="tx"><i>${esc(B[b].full)}</i><small>${esc(B[b].t)}, ${B[b].site}</small></span>${RIGHT}</button></li>`;
+  const row=b=>`<li><button data-a="page" data-x="${b}" data-k="g${b}"><span class="pic">${mic(b)}</span><span class="tx"><i>${esc(B[b].full)}</i><small>${esc(B[b].t)}, ${siteName(B[b].site)}</small></span>${RIGHT}</button></li>`;
   const rest=D.bugs.filter(b=>!b.play).map(b=>b.id);
   return`<h2 id="gh" tabindex="-1" class="sec">Bug library</h2>${[...D.decks.map(d=>[d.n,d.bugs]),["Not on the wheel",rest]].filter(x=>x[1].length).map(([n,l])=>`<h3 class="shelf">${esc(n)}</h3><ul class="lib">${l.map(row).join("")}</ul>`).join("")}`;
 }
 function bugPage(){
-  const b=B[S.page],head=`<div class="head"><span class="pic">${mic(b.id)}</span><div><h2 id="gh" tabindex="-1"><span class="bug">${esc(b.full)}</span></h2><div class="tags"><span class="tag">${esc(b.t)}</span><span class="tag">${cap(b.site)}</span></div></div></div>`;
+  const b=B[S.page],head=`<div class="head"><span class="pic">${mic(b.id)}</span><div><h2 id="gh" tabindex="-1"><span class="bug">${esc(b.full)}</span></h2><div class="tags"><span class="tag">${esc(b.t)}</span><span class="tag">${siteName(b.site)}</span></div></div></div>`;
   // no peeking at the bug being bet on
   if(masked(b.id))return`${head}<p class="ask">This bug is in play. Place your bet first.</p><div class="acts"><button class="btn p" data-a="game" data-k="game">Back to your bet</button></div>`;
   const rows=D.drugs.map(d=>({d:d.id,c:look(b.id,d.id,b.site)})).filter(x=>x.c.v!=="ungraded");
   const extra=[["If not available",b.alt],["India",b.india]].filter(m=>m[1]).map(([h,x])=>`<div><h3>${h}</h3><p>${esc(x)}</p></div>`).join("");
   return`${head}<div class="facts"><div><h3>Mechanism</h3><p>${esc(b.mech)}</p></div><div><h3>Lab clue</h3><p>${esc(b.lab)}</p></div></div>
-  <h3 class="shelf">Antibiotics, ${b.site}</h3>${ladder(rows)}
+  <h3 class="shelf">Antibiotics, ${siteName(b.site)}</h3>${ladder(rows)}
   <div class="facts"><p class="take">${esc(b.take)}</p>${extra}</div>
   <div class="acts">${b.play?`<button class="btn p" data-a="aim" data-x="${b.id}" data-k="aim">Spin this bug</button>`:""}<button class="btn" data-a="lib" data-k="lib">Back to the library</button></div>`;
 }
@@ -338,7 +341,7 @@ const deckRow=()=>D.decks.length>1?`<div class="decks" role="group" aria-label="
 const GAME={
   spin(){const b=S.phase==="landed"&&B[S.bug],l=wheelBugs();
     return`<div class="wheelbox"><h2 id="gh" tabindex="-1" class="sr">Antibiotic roulette, ${esc(deck().n)}</h2>${b?"":deckRow()}${wheel()}
-    ${b?`<div class="landed"><span class="bug" data-f="b:${b.id}" style="display:inline-block">${esc(b.full)}</span><br><span data-f="t" style="display:inline-block"><span class="tag">${esc(b.t)}</span> <span class="tag">${cap(b.site)}</span></span></div>`:`<p class="note">${l.length} bugs in this deck. ${mastered(l)} mastered.${l.some(x=>x.g==="Gram-positives")?" Violet wedges are Gram-positive.":""}</p>${S.hist.length?"":lenRow()}`}</div>${session()}${b?"":board()}`},
+    ${b?`<div class="landed"><span class="bug" data-f="b:${b.id}" style="display:inline-block">${esc(b.full)}</span><br><span data-f="t" style="display:inline-block"><span class="tag">${esc(b.t)}</span> <span class="tag">${siteName(b.site)}</span></span></div>`:`<p class="note">${l.length} bugs in this deck. ${mastered(l)} mastered.${l.some(x=>x.g==="Gram-positives")?" Violet wedges are Gram-positive.":""}</p>${S.hist.length?"":lenRow()}`}</div>${session()}${b?"":board()}`},
   bet(){return`${bugHead()}<p class="ask">Which of these cover it? Star the one you would give first.</p>
     <div class="chips">${S.opts.map((d,i)=>{const on=S.marks.includes(d),st=S.star===d;return`<div class="chip${on?" on":""}" data-f="d:${d}" data-i="${i}"><button class="m" data-a="mark" data-x="${d}" data-k="m${d}" aria-pressed="${on}">${esc(R[d].n)}</button>${on?`<button class="st" data-a="star" data-x="${d}" data-k="s${d}" aria-pressed="${st}" aria-label="First choice: ${esc(R[d].n)}">${STAR}</button>`:""}</div>`}).join("")}</div>
     <div class="acts"><button class="btn p" data-a="show" data-k="show" aria-disabled="${!S.star}">Show verdicts</button></div><p class="note" id="hint" style="margin-top:8px">${S.star?`${S.marks.length} marked. First choice: ${esc(R[S.star].n)}.`:"Tap a drug to mark it, then tap its star."}</p>${session()}`},
@@ -363,7 +366,7 @@ const srcs=list=>{const ids=[...new Map(list.map(s=>[s[0]+s[1],s])).values()];re
 /* ---------- compare ---------- */
 const bugName=b=>`<i>${esc(B[b].n)}</i> ${esc(B[b].t)}`;
 function gapLines(){
-  const on=D.bugs.map(b=>b.id).filter(b=>!masked(b)),by=k=>on.filter(b=>standing(b,S.sel,S.site)===k);
+  const on=gridBugs().filter(b=>!masked(b)),by=k=>on.filter(b=>standing(b,S.sel,S.site)===k);
   const rows=b=>S.sel.map(d=>look(b,d,S.site)).filter(usable);
   const jump=b=>`<button data-a="jump" data-x="${b}" data-k="j${b}">${bugName(b)}</button>`;
   const head=(kind,icon,text)=>`<span class="hd ${kind}">${icon}${text}</span>`;
@@ -383,23 +386,23 @@ function gapLines(){
 }
 function rowOf(b,wide){
   const bug=B[b],hide=masked(b),op=S.open===b&&!hide,n=S.sel.length;
-  const at=S.site==="main"?bug.site:S.site;
+  const at=siteName(S.site==="main"?bug.site:S.site);
   const cells=S.sel.map(d=>{const c=look(b,d,S.site),k=`c:${b}:${d}`;
     if(hide)return`<td><div class="v play" data-f="${k}" data-v="play"><span aria-label="In play">?</span></div></td>`;
     const need=c.p&&!partnerOk(c,S.sel,b,S.site)?"needs a partner drug":c.if?"has a condition":"";
     return`<td><button class="v ${c.v}" data-a="cell" data-x="${b}|${d}" data-k="x${b}${d}" data-f="${k}" data-v="${c.v}" data-i="${rowNo}" aria-expanded="${op&&S.cell===d}" aria-label="${esc(R[d].n)}, ${esc(bug.full)} ${esc(bug.t)}, ${at}: ${WORD[c.v].toLowerCase()}${need?", "+need:""}">${ico(c.v)}${need?"<u>+</u>":""}</button></td>`}).join("");
   rowNo++;
-  const lab=`<th scope="row"><button class="rl${wide?" pic2":""}" data-a="open" data-x="${b}" data-k="r${b}" aria-expanded="${op&&!S.cell}" ${hide?"disabled":""}>${wide?`<span class="pic">${mic(b)}</span>`:""}<span data-f="b:${b}" data-i="${rowNo}" style="display:block"><i>${esc(bug.n)}</i><br><small>${esc(bug.t)}${S.site==="main"?`<br>${cap(bug.site)}`:""}</small></span></button></th>`;
+  const lab=`<th scope="row"><button class="rl${wide?" pic2":""}" data-a="open" data-x="${b}" data-k="r${b}" aria-expanded="${op&&!S.cell}" ${hide?"disabled":""}>${wide?`<span class="pic">${mic(b)}</span>`:""}<span data-f="b:${b}" data-i="${rowNo}" style="display:block"><i>${esc(bug.n)}</i><br><small>${esc(bug.t)}${S.site==="main"?`<br>${siteName(bug.site)}`:""}</small></span></button></th>`;
   return`<tr class="${b===S.pin?"now":""}" id="row-${b}">${lab}${cells}</tr>${op?`<tr><td colspan="${n+1}">${panel(b,wide)}</td></tr>`:""}`;
 }
 let rowNo=0;
 function panel(b,wide){
-  const bug=B[b],here=S.sel.map(d=>[d,look(b,d,S.site)]),site=S.site==="main"?bug.site:S.site;
+  const bug=B[b],here=S.sel.map(d=>[d,look(b,d,S.site)]),site=siteName(S.site==="main"?bug.site:S.site);
   const also=D.drugs.filter(d=>!S.sel.includes(d.id)).map(d=>[d,look(b,d.id,S.site)]).filter(([,c])=>c.v==="first"||c.v==="works").sort((p,q)=>RANK[p[1].v]-RANK[q[1].v]);
   const nm=p=>R[p]?R[p].n:cap(p);
   if(S.cell&&S.sel.includes(S.cell)){const d=S.cell,c=look(b,d,S.site);
     return`<div class="panel" data-f="panel:${b}" data-open="1"><div><h3>${esc(R[d].n)}, <i>${esc(bug.n)}</i> ${esc(bug.t)}, ${site}</h3><p style="margin-top:4px"><b>${WORD[c.v]}.</b> ${c.v==="ungraded"?"This site has no card yet.":esc(c.r)}${terms(c)}</p></div>${srcs(c.src)}</div>`}
-  return`<div class="panel" data-f="panel:${b}" data-open="1"><div><h3>${esc(bug.full)}, ${cap(site)}</h3><p>${esc(bug.mech)}</p></div>
+  return`<div class="panel" data-f="panel:${b}" data-open="1"><div><h3>${esc(bug.full)}, ${site}</h3><p>${esc(bug.mech)}</p></div>
   <ul>${here.map(([d,c])=>`<li><b>${esc(R[d].n)}: ${WORD[c.v].toLowerCase()}.</b> ${c.v==="ungraded"?"This site has no card yet.":esc(c.r)}${terms(c)}</li>`).join("")}</ul>
   ${bug.pairs.length?`<div><h3>Given together</h3><p>${bug.pairs.map(p=>esc(p.map((x,i)=>i?inline(nm(x)):nm(x)).join(" with "))).join("; ")}.</p></div>`:""}
   ${also.length?`<div><h3>Also covers it</h3><div class="add">${also.map(([d,c])=>`<button class="pill" data-a="plus" data-x="${d.id}" data-k="p${d.id}">${esc(d.n)} <small>${WORD[c.v].toLowerCase()}</small></button>`).join("")}</div><p class="msg" id="pmsg"></p></div>`:""}
@@ -408,17 +411,20 @@ function panel(b,wide){
 let paneW=0;
 function compare(){
   rowNo=0;const n=S.sel.length,wide=paneW>=176+n*190&&paneW>=700;
-  let rows=D.bugs.map(b=>b.id);
+  let rows=gridBugs();
   const blank=rows.filter(b=>!masked(b)&&standing(b,S.sel,S.site)==="blank");
   if(S.diff&&n>1)rows=rows.filter(b=>masked(b)||b===S.pin||new Set(S.sel.map(d=>look(b,d,S.site).v)).size>1||S.sel.some(d=>look(b,d,S.site).v==="ungraded"));
   if(!S.unfold)rows=rows.filter(b=>!blank.includes(b)||b===S.pin);
   const pin=S.pin&&rows.includes(S.pin)?S.pin:null,groups=[...new Set(D.bugs.map(b=>b.g))];
   const head=(t,k)=>`<tr class="gh"><th colspan="${n+1}" scope="colgroup"><span data-f="gh:${k}" data-i="${rowNo}" style="display:inline-block">${t}</span></th></tr>`;
-  const body=(pin?head("This round","pin")+rowOf(pin,wide):"")+groups.map(g=>{const l=rows.filter(b=>B[b].g===g&&b!==pin);return l.length?head(esc(g),g)+l.map(b=>rowOf(b,wide)).join(""):""}).join("");
+  const fold=(g,k,open)=>`<button class="fg" data-a="fold" data-x="${g}" data-k="f${k}" aria-expanded="${open}">${esc(g)} <small>${k}</small>${CHEV}</button>`;
+  const body=(pin?head("This round","pin")+rowOf(pin,wide):"")+groups.map(g=>{const l=rows.filter(b=>B[b].g===g&&b!==pin),open=!S.shut.includes(g);
+    return l.length?`<tr class="gh"><th colspan="${n+1}" scope="colgroup"><span data-f="gh:${g}" data-i="${rowNo}" style="display:block">${fold(g,l.length,open)}</span></th></tr>`+(open?l.map(b=>rowOf(b,wide)).join(""):""):""}).join("");
   const hidden=S.unfold?[]:blank.filter(b=>b!==pin);
   return`<section id="cmp" class="${n===1?"solo ":""}${wide?"wide":""}"><div class="ctop"><h2 id="ch" tabindex="-1">Compare antibiotics</h2>${n<MAX?`<button class="btn" data-a="pick" data-k="pick">Add antibiotic</button>`:`<button class="btn" data-a="pick" data-k="pick">Change drugs</button>`}
   <div class="sites" role="group" aria-label="Site">${SITES.map(([k,t])=>`<button data-a="site" data-x="${k}" data-k="st${k}" aria-pressed="${S.site===k}">${S.site===k?'<em data-f="sitemark" data-z="1"></em>':""}<span>${t}</span></button>`).join("")}</div>
   ${n>1?`<button class="tog" data-a="diff" data-k="diff" aria-pressed="${S.diff}"><span></span>Differences only</button>`:""}</div>
+  ${D.decks.length>1?`<div class="decks left" role="group" aria-label="Which bugs">${[["all","All bugs"],...D.decks.map(d=>[d.id,d.n])].map(([k,t])=>`<button data-a="cdeck" data-x="${k}" data-k="cd${k}" aria-pressed="${S.cdeck===k}">${esc(t)}</button>`).join("")}</div>`:""}
   ${gapLines()}<p class="note" style="margin-bottom:4px">Tap a symbol or a bug to open it. Tap a drug to swap it.</p>
   <table><caption class="sr">Cover of the chosen antibiotics, bug by bug</caption><colgroup><col class="c0">${S.sel.map(()=>"<col>").join("")}</colgroup><thead><tr><th class="corner" scope="col">Bug</th>${S.sel.map((d,i)=>`<th scope="col"><button class="dh" data-a="swap" data-x="${d}" data-k="h${d}" aria-label="${esc(R[d].n)}, swap or remove"><span data-f="d:${d}" data-i="${i}" style="display:block">${wide||n===1?esc(R[d].n):R[d].s.map(esc).join("<br>")}${R[d].a?`<br><small style="display:block">${R[d].a}</small>`:""}</span></button></th>`).join("")}</tr></thead>
   <tbody>${body||`<tr><td colspan="${n+1}"><p class="fold">These drugs do not differ on any bug here.</p></td></tr>`}</tbody></table>
@@ -428,15 +434,32 @@ function compare(){
 }
 
 /* ---------- picker ---------- */
+// Drug classes as the cards name them, gathered into the shelves of the picker.
+const SHELVES=[["Penicillins",["natural penicillin","aminopenicillin","antistaphylococcal penicillin"]],["β-lactam with an inhibitor",["β-lactam + inhibitor","β-lactam + enhancer"]],
+  ["Cephalosporins",["cephalosporin","siderophore cephalosporin"]],["Carbapenems and aztreonam",["carbapenem","monobactam"]],["Aminoglycosides and polymyxins",["aminoglycoside","polymyxin"]],
+  ["Gram-positive agents",["glycopeptide","lipopeptide","oxazolidinone","lincosamide"]],["Tetracyclines and tigecycline",["tetracycline","glycylcycline"]]];
+const shelf=d=>(SHELVES.find(s=>s[1].includes(d.c))||["Other classes"])[0];
+const found=d=>!S.q||`${d.n} ${d.c} ${d.a}`.toLowerCase().includes(S.q.trim().toLowerCase());
 function picker(){
-  if(!S.pick)return"";const sw=S.pick!=="add"?S.pick:null,kind=d=>/β-lactam/.test(d.c)?"β-lactam with an inhibitor":/cephalosporin|carbapenem/.test(d.c)?"Cephalosporins and carbapenems":"Other classes",groups=[...new Set(D.drugs.map(kind))];
+  if(!S.pick)return"";const sw=S.pick!=="add"?S.pick:null,groups=[...SHELVES.map(s=>s[0]),"Other classes"].map(g=>[g,D.drugs.filter(d=>shelf(d)===g)]).filter(x=>x[1].length);
   return`<div class="veil" data-a="close"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ph"><h2 id="ph" tabindex="-1">${sw?`Swap ${esc(R[sw].n)}`:"Pick one to four"}</h2><p class="msg" id="msg" aria-live="polite"></p>
   ${sw?(S.sel.length>1?`<button class="btn" data-a="drop" data-x="${sw}" data-k="drop">Remove ${esc(R[sw].n)}</button>`:""):`<h3>Ready-made sets</h3><div class="g">${SETS.map(([t],i)=>`<button class="pill" data-a="set" data-x="${i}" data-k="set${i}">${t}</button>`).join("")}</div>`}
-  ${groups.map(g=>`<h3>${g}</h3><div class="g">${D.drugs.filter(d=>kind(d)===g).map(d=>`<button class="pill" data-a="tick" data-x="${d.id}" data-k="k${d.id}" aria-pressed="${S.sel.includes(d.id)}">${esc(d.n)}${d.a?` <small>${d.a}</small>`:""}</button>`).join("")}</div>`).join("")}
+  <input class="find" id="find" data-k="find" type="search" autocomplete="off" placeholder="Find an antibiotic or class" aria-label="Find an antibiotic or class" value="${esc(S.q)}">
+  ${groups.map(([g,l])=>`<section ${l.some(found)?"":"hidden"}><h3>${g}</h3><div class="g">${l.map(d=>`<button class="pill" data-a="tick" data-x="${d.id}" data-k="k${d.id}" aria-pressed="${S.sel.includes(d.id)}" ${found(d)?"":"hidden"}>${esc(d.n)}${d.a?` <small>${d.a}</small>`:""}</button>`).join("")}</div></section>`).join("")}
+  <p class="note" id="none" ${D.drugs.some(found)?"hidden":""}>No antibiotic by that name.</p>
   <div class="foot"><button class="btn p" data-a="close" data-k="done">Done</button><span class="note">${S.sel.length} of ${MAX} picked</span></div></div></div>`;
 }
+// Hide what does not match without redrawing, so the box keeps its cursor.
+function sift(e){
+  if(e.target.id!=="find")return;S.q=e.target.value;
+  for(const p of $$(".sheet .pill[data-a=tick]",over))p.hidden=!found(R[p.dataset.x]);
+  for(const s of $$(".sheet section",over))s.hidden=!s.querySelector(".pill:not([hidden])");
+  $("#none",over).hidden=D.drugs.some(found);
+}
+// The portal's one-letter shortcuts must not fire while someone types here.
+const ownKeys=e=>{if(e.target.id==="find"&&!["Escape","Tab"].includes(e.key))e.stopPropagation()};
 let back=null;
-function openPick(v){back=ROOT.activeElement?.dataset?.k;S.pick=v;over.innerHTML=picker();app.inert=true;$("#ph")?.focus();
+function openPick(v){back=ROOT.activeElement?.dataset?.k;S.pick=v;S.q="";over.innerHTML=picker();app.inert=true;$("#ph")?.focus();
   if(!calm()&&over.animate)$(".sheet",over).animate([{transform:"translateY(40px)",opacity:0},{transform:"none",opacity:1}],{duration:260,easing:EASE})}
 function shut(){S.pick=null;over.innerHTML="";app.inert=false;flashNeed();($$("[data-k]",app).find(e=>e.dataset.k===back)||$('[data-a="pick"]',app))?.focus({preventScroll:true})}
 const msg=t=>{const m=$("#msg")||$("#pmsg");if(m)m.textContent=t;say(t)};
@@ -503,7 +526,9 @@ const A={
   open(x){go(()=>{const same=S.open===x&&!S.cell;S.open=same?null:x;S.cell=null})},
   cell(x){const[b,d]=x.split("|");go(()=>{const same=S.open===b&&S.cell===d;S.open=same?null:b;S.cell=same?null:d})},
   tip(x){go(()=>{S.tip=S.tip===x?null:x})},
-  jump(x){go(()=>{S.diff=false;S.open=x;S.cell=null});const e=$("#row-"+x);e?.scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"})},
+  cdeck(x){go(()=>{S.cdeck=x;S.unfold=false;S.open=null;S.cell=null})},
+  fold(x){go(()=>{S.shut=S.shut.includes(x)?S.shut.filter(g=>g!==x):[...S.shut,x]})},
+  jump(x){go(()=>{S.diff=false;S.open=x;S.cell=null;S.shut=S.shut.filter(g=>g!==B[x].g)});const e=$("#row-"+x);e?.scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"})},
   unfold(){go(()=>{S.unfold=true})},
   plus(x){if(S.sel.length>=MAX){msg("Four at most. Tap a drug name above to swap one out.");return}go(()=>{S.sel=[...S.sel,x]},{say:R[x].n+" added"})},
   pick(){openPick("add")},swap(x){openPick(x)},
@@ -529,7 +554,7 @@ const onKey=e=>{if(portalBusy())return;
   if(!S.pick&&!sw&&["ArrowRight","ArrowLeft"].includes(e.key)&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){const h=hop(e.key==="ArrowRight"?1:-1);if(h){e.preventDefault();turn(h)}return}
   if(!S.pick)return;
   if(e.key==="Escape"){shut();return}
-  if(e.key==="Tab"){const f=$$("button",over),a=f[0],z=f[f.length-1],on=ROOT.activeElement;if(!on||on===(e.shiftKey?a:z)||on.id==="ph"){(e.shiftKey?z:a).focus();e.preventDefault()}}};
+  if(e.key==="Tab"){const f=$$("button:not([hidden]),input",over),a=f[0],z=f[f.length-1],on=ROOT.activeElement;if(!on||on===(e.shiftKey?a:z)||on.id==="ph"){(e.shiftKey?z:a).focus();e.preventDefault()}}};
 let rw=0;const onResize=()=>{if(innerWidth!==rw&&S.phase!=="spinning"){rw=innerWidth;draw()}};
 const WINDOW=[["pointermove",swMove],["pointerup",swEnd],["pointercancel",swEnd],["keydown",onKey],["resize",onResize]];
 const SHELL=css=>`<link rel="stylesheet" href="${css}"><div class="abx"><div class="strip" id="strip"></div><div id="app"></div><div class="sr" id="live" aria-live="polite"></div><div id="over"></div><p class="caveat">For learning, not prescribing. Confirm with local protocol.</p></div>`;
@@ -548,11 +573,15 @@ function mount(host,data,css){
   if((S.bug&&!B[S.bug])||![...S.sel,...S.opts,...S.marks].every(x=>R[x])||!S.hist.every(h=>B[h.b])){S={...S,view:"game",phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],pin:null,open:null,cell:null,day:"",due:[],sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"].filter(x=>R[x])}}
   if(!S.sel.length)S.sel=D.drugs.slice(0,3).map(d=>d.id);
   if(!D.decks.some(d=>d.id===S.deck)){S.deck=D.decks[0].id;S.rot=0}
+  const used=new Set(Object.values(D.cells).flatMap(c=>Object.values(c).flat().flatMap(r=>[r.s,...r.in])));
+  SITES=[["main","Main site"],...Object.keys(SITE).filter(k=>used.has(k)).map(k=>[k,SITE[k]])];
+  if(!SITES.some(s=>s[0]===S.site))S.site="main";
+  if(S.cdeck!=="all"&&!D.decks.some(d=>d.id===S.cdeck))S.cdeck="all";
   S.view="home";S.page=null;
   ROOT=host.shadowRoot||host.attachShadow({mode:"open"});
   ROOT.innerHTML=SHELL(css);
   app=$("#app");live=$("#live");over=$("#over");rw=innerWidth;
-  ROOT.addEventListener("click",onClick);ROOT.addEventListener("pointerdown",swStart);
+  ROOT.addEventListener("click",onClick);ROOT.addEventListener("pointerdown",swStart);ROOT.addEventListener("input",sift);ROOT.addEventListener("keydown",ownKeys);
   WINDOW.forEach(([t,f])=>addEventListener(t,f));
   const mine=gen,sheet=$("link");let done=false;
   const ready=()=>{if(done||mine!==gen)return;done=true;draw()};

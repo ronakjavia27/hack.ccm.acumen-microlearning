@@ -51,7 +51,9 @@ def check_cards():
     assert all(len(d["bugs"]) >= 2 for d in data["decks"]), "a wheel needs two bugs"
     # the drafts too, so that adding one never leaves it off the wheel
     with open(os.path.join(ROOT, "scripts", "abx_cards", "bugs-new.json"), encoding="utf-8") as f:
-        every = bug_ids | {b["id"] for b in json.load(f) if b.get("playable", True)}
+        drafts = json.load(f)
+    assert {b["group"] for b in drafts} <= set(abx._GROUP), "a draft bug's group has no heading"
+    every = bug_ids | {b["id"] for b in drafts if b.get("playable", True)}
     deck_ids = [b for _, _, ids in abx._DECKS for b in ids]
     assert len(deck_ids) == len(set(deck_ids)) and set(deck_ids) == every, set(deck_ids) ^ every
     signed = {b["id"] for b in bugs if b["signoff"]["by"] and b["signoff"]["on"]}

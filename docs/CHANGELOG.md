@@ -5,6 +5,14 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-23 — Antibiotics: sized for 40 bugs and 44 drugs
+- **Type:** change (portal UI, admin preview; no new cards)
+- **Features:** P-31
+- **Summary:** The compare grid can show one deck at a time and each bug group folds. The drug picker is grouped by class and has a search box. Site tabs are built from the sites the cards speak about (CSF, gut, soft tissue and bladder appear when such cards load). Anaerobes and "Atypical and others" have headings and wheel colours. A bug goes on a wheel only if eight drugs are graded at its own site, so scrub typhus (5) and leptospirosis (7) stay in the library.
+- **Files:** `portal_static/abx.js`, `abx.css`, `redefined.css` (`--ot1`, `--ot2`), `portal/abx.py` (`_GROUP`, `_BET`), `scripts/test_abx.py`
+- **Verification:** `scripts/test_abx.py`. Playwright with all 40 draft bugs and 44 drugs fed to the test browser only (nothing added to `antibiotic_cards/`): every one of the 37 playable bugs dealt eight drugs with at least one that covers; wheel, grid, picker, library at 360, 390 and 1280 px; typing in the search box does not fire portal shortcuts.
+- **Follow-ups:** before loading the later cards, draw their organisms (C. difficile and Nocardia would be drawn in Gram-negative colour) and settle the partners "a drug for the aerobes" and "combination, partner by susceptibility", which never count as covered
+
 ## 2026-12-23 — Antibiotics: deck rack, a wheel per deck, verdict ladder, bug library
 - **Type:** change (portal UI, admin preview; one payload addition)
 - **Features:** P-31
