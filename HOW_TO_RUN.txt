@@ -345,6 +345,7 @@ AUTHORING NEW NOTES (since the 2026-12-12 archive the library starts empty; arch
   3. Rejected by E-CARD-MEGA / E-META? Split the card / remove the 'source note' wording and re-drop.
 
 ANTIBIOTICS PAGE (admin preview, ?v=abx)
+  python scripts/abx_cards/build.py                        # rebuild cards after editing the generator
   python scripts/test_abx.py                               # card checks + admin/learner access (needs httpx)
   node --check portal_static/abx.js
 

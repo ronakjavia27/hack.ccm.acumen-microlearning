@@ -22,6 +22,7 @@ ABX_CARDS_DIR = os.path.join(PROJECT_DIR, "antibiotic_cards")  # Antibiotics pag
 WEB_APP_FILES = [
     "webapp_redefined.py", "webapp_google.py", "redefined_ui.py", "revamped_webapp.py",
     "portal", "portal_static", "vercel.json", ".vercelignore", "requirements.txt",
+    "antibiotic_cards",
 ]
 QUARANTINE_BASE = os.path.join(PROJECT_DIR, "quarantine")
 

@@ -1,0 +1,345 @@
+[
+ {
+  "id": "esbl",
+  "name": "ESBL (CTX-M)",
+  "defeats": "Penicillins, cephalosporins and aztreonam.",
+  "lab_clue": "Ceftriaxone MIC of 4 µg/mL or more.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "section 1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "resistance_ids": [
+   "esbl-ctx-m"
+  ],
+  "added": false
+ },
+ {
+  "id": "ampc",
+  "name": "AmpC",
+  "defeats": "Third-generation cephalosporins and piperacillin-tazobactam.",
+  "lab_clue": "The species name. Suspect it even when ceftriaxone reads susceptible.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q2.1",
+    "checked": "2026-12-23"
+   }
+  ],
+  "resistance_ids": [
+   "ampc-inducible",
+   "ampc-derepressed"
+  ],
+  "added": false
+ },
+ {
+  "id": "kpc",
+  "name": "KPC",
+  "defeats": "Carbapenems and most older β-lactams.",
+  "lab_clue": "mCIM positive, eCIM negative.",
+  "src": [
+   {
+    "id": "sfeir19",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "idsa26",
+    "at": "Q3.4",
+    "checked": "2026-12-23"
+   }
+  ],
+  "resistance_ids": [
+   "kpc"
+  ],
+  "added": false
+ },
+ {
+  "id": "oxa48",
+  "name": "OXA-48-like",
+  "defeats": "Carbapenems, often at a low MIC.",
+  "lab_clue": "mCIM positive, eCIM negative. The meropenem MIC can still read low.",
+  "src": [
+   {
+    "id": "sfeir19",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "boyd22",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [
+   "oxa-48-like"
+  ],
+  "added": false
+ },
+ {
+  "id": "mbl",
+  "name": "NDM, VIM and IMP",
+  "defeats": "Every β-lactam except aztreonam.",
+  "lab_clue": "mCIM and eCIM both positive.",
+  "src": [
+   {
+    "id": "sfeir19",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "idsa26",
+    "at": "Q3.5",
+    "checked": "2026-12-23"
+   }
+  ],
+  "resistance_ids": [
+   "mbl-ndm",
+   "mbl-vim-imp-ndm"
+  ],
+  "added": false
+ },
+ {
+  "id": "oxa23",
+  "name": "OXA-23",
+  "defeats": "Carbapenems in Acinetobacter.",
+  "lab_clue": "Meropenem and imipenem both resistant.",
+  "src": [
+   {
+    "id": "amar25",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [
+   "oxa-23"
+  ],
+  "added": false
+ },
+ {
+  "id": "l1l2",
+  "name": "L1 and L2",
+  "defeats": "Carbapenems and most β-lactams in Stenotrophomonas.",
+  "lab_clue": "Resists meropenem by nature.",
+  "src": [
+   {
+    "id": "mojica22",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "clsi34",
+    "at": "Table B2",
+    "checked": "2026-12-23"
+   }
+  ],
+  "resistance_ids": [
+   "l1-mbl",
+   "l2-serine"
+  ],
+  "added": false
+ },
+ {
+  "id": "porin",
+  "name": "Porin loss",
+  "defeats": "Carbapenems, ertapenem first.",
+  "lab_clue": "Ertapenem resistant, mCIM negative.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.3",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "sfeir19",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [
+   "porin-loss",
+   "oprd-loss"
+  ],
+  "added": false
+ },
+ {
+  "id": "efflux",
+  "name": "Efflux pumps",
+  "defeats": "Several classes together.",
+  "lab_clue": "Resistance across unrelated classes in one isolate.",
+  "src": [
+   {
+    "id": "pa23",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [
+   "efflux-mex",
+   "efflux-rnd",
+   "dtr"
+  ],
+  "added": false
+ },
+ {
+  "id": "pbp",
+  "name": "Altered PBP",
+  "defeats": "β-lactams in MRSA, E. faecium and some pneumococci.",
+  "lab_clue": "Oxacillin resistant, with mecA or PBP2a detected.",
+  "src": [
+   {
+    "id": "pbp2a19",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-spn",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [
+   "pbp2a-meca",
+   "pbp5",
+   "pbp-altered",
+   "penicillin-reduced"
+  ],
+  "added": false
+ },
+ {
+  "id": "van",
+  "name": "D-Ala-D-Lac (vanA, vanB)",
+  "defeats": "Vancomycin. vanA also defeats teicoplanin.",
+  "lab_clue": "Teicoplanin separates vanA from vanB.",
+  "src": [
+   {
+    "id": "ent12",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [
+   "vana-d-ala-d-lac"
+  ],
+  "added": false
+ },
+ {
+  "id": "lipida",
+  "name": "Lipid A change",
+  "defeats": "Polymyxins.",
+  "lab_clue": "Needs broth microdilution. A disc test cannot show it.",
+  "src": [
+   {
+    "id": "poirel17",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [
+   "lipid-a",
+   "polymyxin-intrinsic"
+  ],
+  "added": false
+ },
+ {
+  "id": "ribosome",
+  "name": "Ribosome change (erm)",
+  "defeats": "Macrolides and clindamycin.",
+  "lab_clue": "A positive D-test shows inducible clindamycin resistance.",
+  "src": [
+   {
+    "id": "m-cli",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-mac",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [],
+  "added": false
+ },
+ {
+  "id": "gyrase",
+  "name": "Gyrase and topoisomerase change",
+  "defeats": "Fluoroquinolones.",
+  "lab_clue": "Test ciprofloxacin itself in Salmonella Typhi.",
+  "src": [
+   {
+    "id": "m-typh",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-fq",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [
+   "gyrase"
+  ],
+  "added": false
+ },
+ {
+  "id": "ame",
+  "name": "Aminoglycoside-modifying enzymes",
+  "defeats": "Gentamicin and tobramycin, often sparing amikacin.",
+  "lab_clue": "Gentamicin resistant, amikacin susceptible.",
+  "src": [
+   {
+    "id": "doi16",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-ag",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [],
+  "added": false
+ },
+ {
+  "id": "rmt",
+  "name": "16S rRNA methylases (ArmA, Rmt)",
+  "defeats": "Gentamicin, tobramycin and amikacin together. Often travels with NDM.",
+  "lab_clue": "All three aminoglycosides highly resistant.",
+  "src": [
+   {
+    "id": "doi16",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "arma19",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "resistance_ids": [],
+  "added": true
+ },
+ {
+  "id": "pbp3",
+  "name": "PBP3 insertion",
+  "defeats": "Lowers aztreonam-avibactam and cefiderocol activity in E. coli with NDM.",
+  "lab_clue": "A raised aztreonam-avibactam MIC in an NDM E. coli.",
+  "src": [
+   {
+    "id": "idsa26",
+    "at": "Q3.5",
+    "checked": "2026-12-23"
+   }
+  ],
+  "resistance_ids": [
+   "pbp3-insertion"
+  ],
+  "added": true
+ }
+]

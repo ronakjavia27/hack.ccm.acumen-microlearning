@@ -108,6 +108,10 @@ portal_static/abx.js, portal_static/abx.css
 portal/abx.py, antibiotic_cards/{bugs,cells,drugs,sources}.json
   - Purpose: Card payload for GET /api/redefined/abx (admin only). The JSON is generator output; do not hand-edit.
 
+scripts/abx_cards/ (build.py, generator/, *.json, README.md)
+  - Purpose: Source of the antibiotic cards. Writes drafts here and copies the four portal files to antibiotic_cards/.
+  - Usage: python scripts/abx_cards/build.py [--check]  (needs two gitignored CLSI files, see README.md)
+
 scripts/test_abx.py
   - Purpose: Card integrity and access checks for the Antibiotics page (local KV only).
   - Usage: python scripts/test_abx.py  (portal requirements + httpx)

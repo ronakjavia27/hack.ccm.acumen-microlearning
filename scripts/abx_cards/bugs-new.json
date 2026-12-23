@@ -1,0 +1,2077 @@
+[
+ {
+  "id": "eco-wt",
+  "organism": "Escherichia coli",
+  "short": "E. coli, susceptible",
+  "label": "E. coli",
+  "tag": "Susceptible",
+  "group": "enterobacterales",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "bladder",
+   "lung"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "No ESBL, AmpC or carbapenemase. The job is to step down to the narrowest drug that works.",
+  "lab_clue": {
+   "text": "Ceftriaxone MIC below 4 µg/mL.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "section 1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "18.4% of E. coli tested susceptible to cefotaxime in 2025, so this card is the minority.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "highlights",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which drug treats E. coli in the bladder but not in the blood?",
+   "options": [
+    "Ceftriaxone",
+    "Ciprofloxacin",
+    "Co-trimoxazole",
+    "Nitrofurantoin"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "m-nit",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "A susceptible E. coli is a chance to narrow. Drop the carbapenem.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "eco-ndm",
+  "organism": "Escherichia coli",
+  "short": "E. coli, NDM",
+  "label": "E. coli",
+  "tag": "NDM",
+  "group": "enterobacterales",
+  "resistance": [
+   "mbl-ndm",
+   "pbp3-insertion"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen",
+   "urine",
+   "lung",
+   "bladder"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "NDM takes out every traditional β-lactam except aztreonam. Many of these strains also carry an altered PBP3, the target aztreonam needs.",
+  "lab_clue": {
+   "text": "mCIM positive, eCIM positive. Ask for an aztreonam-avibactam MIC, not just the gene.",
+   "src": [
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "NDM accounts for 32.5 to 56% of carbapenem-resistant isolates.",
+   "src": [
+    {
+     "id": "isccm26",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, given together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Which change lowers aztreonam-avibactam activity in E. coli with NDM?",
+   "options": [
+    "Loss of OmpK36",
+    "PBP2a acquisition",
+    "PBP3 insertion",
+    "16S rRNA methylation"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "In E. coli with NDM, test aztreonam-avibactam before you rely on it.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-esbl",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, ESBL",
+  "label": "K. pneumoniae",
+  "tag": "ESBL",
+  "group": "enterobacterales",
+  "resistance": [
+   "esbl-ctx-m"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "urine",
+   "lung",
+   "bladder"
+  ],
+  "scene": "bloodstream, ICU patient",
+  "mechanism": "CTX-M enzymes break penicillins, cephalosporins and aztreonam. Klebsiella also carries fosA, which can inactivate fosfomycin.",
+  "lab_clue": {
+   "text": "Ceftriaxone MIC of 4 µg/mL or more, with meropenem susceptible.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "section 1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "29.2% of K. pneumoniae tested susceptible to piperacillin-tazobactam in 2025.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "highlights",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which gene makes fosfomycin unreliable in Klebsiella?",
+   "options": [
+    "armA",
+    "fosA",
+    "mcr-1",
+    "mgrB"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q1.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "Oral fosfomycin is for ESBL E. coli in the bladder, not for Klebsiella.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-ndm-oxa48",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, NDM and OXA-48-like",
+  "label": "K. pneumoniae",
+  "tag": "NDM and OXA-48",
+  "group": "enterobacterales",
+  "resistance": [
+   "mbl-ndm",
+   "oxa-48-like",
+   "esbl-ctx-m"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen",
+   "urine",
+   "lung",
+   "bladder"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Two carbapenemases in one bug. Avibactam blocks OXA-48 but not NDM, and only aztreonam slips past NDM.",
+  "lab_clue": {
+   "text": "mCIM positive, eCIM positive. Phenotypic tests show the NDM and hide the OXA-48, so ask for a gene panel.",
+   "src": [
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": {
+   "text": "Co-production with NDM is increasing among Indian OXA-48-like isolates.",
+   "src": [
+    {
+     "id": "boyd22",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, given together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Why does ceftazidime-avibactam fail when NDM joins OXA-48?",
+   "options": [
+    "Avibactam cannot reach the periplasm",
+    "NDM still breaks ceftazidime",
+    "OXA-48 breaks avibactam",
+    "PBP3 loses its target site"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "inhib20",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "When a gene panel shows both enzymes, treat for the NDM.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-ncp",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, ertapenem-resistant, no carbapenemase",
+  "label": "K. pneumoniae",
+  "tag": "Porin loss",
+  "group": "enterobacterales",
+  "resistance": [
+   "porin-loss",
+   "esbl-ctx-m"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen",
+   "urine",
+   "lung",
+   "bladder"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Porin loss keeps the drug out while an ESBL or AmpC breaks what gets in. Ertapenem is lost first.",
+  "lab_clue": {
+   "text": "Ertapenem resistant, meropenem susceptible, mCIM negative.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.3",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "An ertapenem-resistant Klebsiella is mCIM negative with a meropenem MIC of 1 µg/mL. What explains it?",
+   "options": [
+    "KPC",
+    "NDM",
+    "OXA-48-like",
+    "Porin loss with ESBL"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.3",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Ertapenem resistance does not always mean a carbapenemase. If the test is negative and the MIC is 1 or less, meropenem still works.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-cre-pmbr",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, NDM, polymyxin-resistant",
+  "label": "K. pneumoniae",
+  "tag": "NDM, polymyxin R",
+  "group": "enterobacterales",
+  "resistance": [
+   "mbl-ndm",
+   "lipid-a"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen",
+   "lung",
+   "urine"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Lipid A has changed charge, so polymyxins no longer bind. The change often comes from mgrB. The carbapenemase still decides the β-lactam.",
+  "lab_clue": {
+   "text": "Polymyxin resistance needs broth microdilution. A disc test cannot show it.",
+   "src": [
+    {
+     "id": "poirel17",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, given together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Which gene change commonly makes Klebsiella resistant to polymyxins?",
+   "options": [
+    "blaCTX-M gain",
+    "fosA gain",
+    "mgrB inactivation",
+    "ompK36 loss"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "boyd22",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "poirel17",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Losing polymyxin B does not end the options. Aztreonam-avibactam and cefiderocol do not need lipid A.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "pmp-wt",
+  "organism": "Proteus, Morganella and Providencia",
+  "short": "Proteus, Morganella, Providencia",
+  "label": "Proteus group",
+  "tag": "Wild type",
+  "group": "enterobacterales",
+  "resistance": [
+   "polymyxin-intrinsic"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "This group is born resistant to polymyxins, nitrofurantoin and tigecycline. Its AmpC rarely matters in practice.",
+  "lab_clue": {
+   "text": "Swarming growth points to Proteus. Colistin reads resistant from the start.",
+   "src": [
+    {
+     "id": "m-poly",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which drug loses activity against Proteus by nature?",
+   "options": [
+    "Cefepime",
+    "Ceftriaxone",
+    "Meropenem",
+    "Tigecycline"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "m-tgc",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Tigecycline and polymyxins, the usual rescue drugs, both miss this group.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "sty-cipr",
+  "organism": "Salmonella Typhi",
+  "short": "Salmonella Typhi, ciprofloxacin-resistant",
+  "label": "S. Typhi",
+  "tag": "Cipro R",
+  "group": "enterobacterales",
+  "resistance": [
+   "gyrase"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "bloodstream, enteric fever",
+  "mechanism": "Gyrase mutations have ended fluoroquinolones for typhoid in India. Drugs must also reach bacteria living inside cells.",
+  "lab_clue": {
+   "text": "Test ciprofloxacin itself. The nalidixic acid screen is no longer recommended.",
+   "src": [
+    {
+     "id": "m-typh",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "99.3% of 1,150 Indian isolates were not susceptible to ciprofloxacin, and 98.4% were susceptible to ceftriaxone (2021 to 2024).",
+   "src": [
+    {
+     "id": "sefi24",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "What share of Indian Salmonella Typhi isolates was not susceptible to ciprofloxacin in 2021 to 2024?",
+   "options": [
+    "About 40%",
+    "About 60%",
+    "About 80%",
+    "About 99%"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "sefi24",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "In India, treat typhoid with ceftriaxone or azithromycin and leave ciprofloxacin out.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "pae-mbl",
+  "organism": "Pseudomonas aeruginosa",
+  "short": "P. aeruginosa, metallo-β-lactamase",
+  "label": "P. aeruginosa",
+  "tag": "MBL",
+  "group": "non-fermenters",
+  "resistance": [
+   "mbl-vim-imp-ndm"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "ventilator-associated pneumonia",
+  "mechanism": "A metallo-β-lactamase breaks every antipseudomonal β-lactam but aztreonam, and pumps and AmpC usually finish aztreonam.",
+  "lab_clue": {
+   "text": "Resistant to ceftazidime-avibactam, ceftolozane-tazobactam and imipenem-relebactam together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q4.4",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "Among 419 isolates tested for enzymes in 2025, 22 carried NDM and 10 carried VIM.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "highlights",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, only when resistance rules out cefiderocol.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q4.4",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Which drug is the backbone for Pseudomonas with a metallo-β-lactamase?",
+   "options": [
+    "Aztreonam-avibactam",
+    "Cefiderocol",
+    "Ceftolozane-tazobactam",
+    "Imipenem-relebactam"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q4.4",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "If all three newer inhibitor combinations fail together, think of a metallo-β-lactamase.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "aba-wt",
+  "organism": "Acinetobacter baumannii",
+  "short": "A. baumannii, carbapenem-susceptible",
+  "label": "A. baumannii",
+  "tag": "Susceptible",
+  "group": "non-fermenters",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "ventilator-associated pneumonia",
+  "mechanism": "No acquired carbapenemase. Even so, Acinetobacter is born resistant to many common drugs.",
+  "lab_clue": {
+   "text": "Meropenem and imipenem both susceptible.",
+   "src": [
+    {
+     "id": "m-acin",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "Only 12.8% of A. baumannii were susceptible to meropenem in 2025, so this card is the minority.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 3.4",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which carbapenem misses Acinetobacter?",
+   "options": [
+    "Doripenem",
+    "Ertapenem",
+    "Imipenem",
+    "Meropenem"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "clsi34",
+     "at": "Table B2",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "Ampicillin-sulbactam covers Acinetobacter because of the sulbactam.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "aba-ndm",
+  "organism": "Acinetobacter baumannii",
+  "short": "A. baumannii, NDM",
+  "label": "A. baumannii",
+  "tag": "NDM",
+  "group": "non-fermenters",
+  "resistance": [
+   "mbl-ndm",
+   "oxa-23"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "ventilator-associated pneumonia",
+  "mechanism": "NDM breaks sulbactam as well as the carbapenems, and durlobactam cannot block NDM. The usual rescue drug is lost.",
+  "lab_clue": {
+   "text": "Carbapenem-resistant with a sulbactam-durlobactam MIC of 16/4 µg/mL or more. Ask for the NDM gene.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q5.1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "NDM-1 was found in 63.9% of 133 Indian isolates, usually beside OXA-23.",
+   "src": [
+    {
+     "id": "amar25",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": {
+   "text": "Two of cefiderocol, minocycline, polymyxin B and tigecycline, chosen by the report.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q5.1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [],
+  "why": {
+   "stem": "Which enzyme makes sulbactam-durlobactam fail in Acinetobacter?",
+   "options": [
+    "ADC",
+    "NDM",
+    "OXA-23",
+    "OXA-51"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q5.1",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "xacduro",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Sulbactam-durlobactam fails against NDM. In India, ask for the gene before trusting it.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "bcc-wt",
+  "organism": "Burkholderia cepacia complex",
+  "short": "B. cepacia complex",
+  "label": "B. cepacia",
+  "tag": "Complex",
+  "group": "non-fermenters",
+  "resistance": [
+   "polymyxin-intrinsic",
+   "efflux-rnd"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "bloodstream, often from contaminated fluids",
+  "mechanism": "Changed lipid A blocks polymyxins and pumps clear aminoglycosides. Outbreaks trace back to contaminated solutions.",
+  "lab_clue": {
+   "text": "A non-fermenter that resists polymyxins by nature.",
+   "src": [
+    {
+     "id": "clsi34",
+     "at": "Table B2",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "m-poly",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which pair of drugs does B. cepacia complex resist by nature?",
+   "options": [
+    "Ceftazidime and meropenem",
+    "Co-trimoxazole and minocycline",
+    "Ertapenem and polymyxin B",
+    "Levofloxacin and ceftazidime"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "clsi34",
+     "at": "Table B2",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "Neither IDSA nor ESCMID covers Burkholderia, and routine breakpoints have been withdrawn. Involve the lab early.",
+  "playable": false,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "bps-wt",
+  "organism": "Burkholderia pseudomallei",
+  "short": "B. pseudomallei, melioidosis",
+  "label": "B. pseudomallei",
+  "tag": "Melioidosis",
+  "group": "non-fermenters",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "bloodstream, with abscesses",
+  "mechanism": "Melioidosis relapses unless treated twice: an intravenous phase, then months of oral eradication.",
+  "lab_clue": {
+   "text": "Tell the lab when you suspect it, so the culture is handled safely.",
+   "src": [
+    {
+     "id": "cdc-mel",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which drug is first choice for the eradication phase of melioidosis?",
+   "options": [
+    "Amoxicillin-clavulanate",
+    "Ceftazidime",
+    "Co-trimoxazole",
+    "Doxycycline"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "cdc-mel",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Ceftazidime or meropenem first, then co-trimoxazole for at least three months.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "sau-mssa",
+  "organism": "Staphylococcus aureus",
+  "short": "MSSA",
+  "label": "S. aureus",
+  "tag": "MSSA",
+  "group": "gram-positive",
+  "resistance": [
+   "penicillinase"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "lung"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Penicillinase breaks penicillin and ampicillin, but the ordinary PBPs remain, so antistaphylococcal β-lactams kill fastest.",
+  "lab_clue": {
+   "text": "Oxacillin or cefoxitin susceptible, with no mecA.",
+   "src": [
+    {
+     "id": "m-staph",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "eucast-clsi"
+   ]
+  },
+  "india": {
+   "text": "56.8% of S. aureus in tertiary hospitals was MRSA in 2025. The rest is this card.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "highlights",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "In the SNAP trial, cefazolin against flucloxacillin for MSSA bacteraemia caused less of what?",
+   "options": [
+    "Kidney injury",
+    "Liver injury",
+    "Neutropenia",
+    "Thrombophlebitis"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "snap",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Vancomycin is second best for MSSA. Switch to cefazolin or cloxacillin the day the report arrives.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "cns-mr",
+  "organism": "Coagulase-negative staphylococci",
+  "short": "CoNS, methicillin-resistant",
+  "label": "CoNS",
+  "tag": "Methicillin R",
+  "group": "gram-positive",
+  "resistance": [
+   "pbp2a-meca",
+   "biofilm"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "lung"
+  ],
+  "scene": "bloodstream, central line",
+  "mechanism": "mecA makes PBP2a, as in MRSA. Biofilm on the catheter then shields the bug from whatever you give.",
+  "lab_clue": {
+   "text": "Two positive sets with the same strain point to infection. One bottle suggests a contaminant.",
+   "src": [
+    {
+     "id": "crbsi09",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": {
+   "text": "About 79% were methicillin-resistant in 2025, and linezolid resistance reached 5.4%.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "highlights",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which drug shows variable activity in coagulase-negative staphylococci although vancomycin holds?",
+   "options": [
+    "Daptomycin",
+    "Linezolid",
+    "Rifampicin",
+    "Teicoplanin"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "cons21",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Give vancomycin and deal with the line.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "efa-wt",
+  "organism": "Enterococcus faecalis",
+  "short": "E. faecalis, ampicillin-susceptible",
+  "label": "E. faecalis",
+  "tag": "Ampicillin S",
+  "group": "gram-positive",
+  "resistance": [
+   "cephalosporin-intrinsic"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "bladder",
+   "lung"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "Its PBP5 ignores cephalosporins but still binds ampicillin.",
+  "lab_clue": {
+   "text": "Ampicillin susceptible. Ask for the high-level gentamicin result if you suspect endocarditis.",
+   "src": [
+    {
+     "id": "m-ag",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "crbsi09",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "4.4% of E. faecalis were vancomycin-resistant in 2025, against 33% of E. faecium.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "highlights",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "ampicillin",
+    "gentamicin"
+   ],
+   [
+    "ampicillin",
+    "ceftriaxone"
+   ]
+  ],
+  "why": {
+   "stem": "Which carbapenem misses Enterococcus faecalis?",
+   "options": [
+    "Doripenem",
+    "Ertapenem",
+    "Imipenem",
+    "Meropenem"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "m-carb",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Ceftriaxone alone never covers enterococci. Beside ampicillin it treats E. faecalis endocarditis.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "spn-s",
+  "organism": "Streptococcus pneumoniae",
+  "short": "Pneumococcus, penicillin-susceptible",
+  "label": "Pneumococcus",
+  "tag": "Penicillin S",
+  "group": "gram-positive",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "severe community-acquired pneumonia",
+  "mechanism": "Normal PBPs, so plain penicillin still kills it.",
+  "lab_clue": {
+   "text": "Penicillin MIC of 2 µg/mL or less outside the meninges.",
+   "src": [
+    {
+     "id": "m-spn",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Up to what penicillin MIC is pneumococcus susceptible in pneumonia?",
+   "options": [
+    "0.06 µg/mL",
+    "0.5 µg/mL",
+    "2 µg/mL",
+    "8 µg/mL"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "m-spn",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "The same pneumococcus can be susceptible in the lung and resistant in the meninges.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "spn-r",
+  "organism": "Streptococcus pneumoniae",
+  "short": "Pneumococcus, reduced β-lactam susceptibility",
+  "label": "Pneumococcus",
+  "tag": "Reduced β-lactam",
+  "group": "gram-positive",
+  "resistance": [
+   "pbp-altered"
+  ],
+  "lead_site": "csf",
+  "sites": [
+   "csf"
+  ],
+  "scene": "meningitis",
+  "mechanism": "Altered PBPs raise the MIC of every β-lactam. In the meninges the drug level is low, so a small rise matters.",
+  "lab_clue": {
+   "text": "Penicillin MIC above 0.06 µg/mL counts as resistant in meningitis.",
+   "src": [
+    {
+     "id": "m-spn",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "Only 7 of 29 isolates from CSF were susceptible to penicillin in 2025.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "highlights",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "ceftriaxone",
+    "vancomycin"
+   ]
+  ],
+  "why": {
+   "stem": "Above what penicillin MIC is pneumococcus resistant in meningitis?",
+   "options": [
+    "0.06 µg/mL",
+    "0.5 µg/mL",
+    "1 µg/mL",
+    "2 µg/mL"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-spn",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "In pneumococcal meningitis, ceftriaxone and vancomycin go together until the MIC is back.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "spy-wt",
+  "organism": "Streptococcus pyogenes",
+  "short": "Group A streptococcus",
+  "label": "S. pyogenes",
+  "tag": "Group A",
+  "group": "gram-positive",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "tissue",
+  "sites": [
+   "tissue"
+  ],
+  "scene": "necrotising fasciitis with shock",
+  "mechanism": "Penicillin has never lost to it. The danger is the toxin, and a protein-synthesis inhibitor stops that.",
+  "lab_clue": {
+   "text": "Penicillin susceptible every time. Check clindamycin and its D-test.",
+   "src": [
+    {
+     "id": "m-strep",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": {
+   "text": "Linezolid in place of clindamycin when the strain is clindamycin-resistant.",
+   "src": [
+    {
+     "id": "m-strep",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "benzylpenicillin",
+    "clindamycin"
+   ]
+  ],
+  "why": {
+   "stem": "Why is clindamycin added to a β-lactam in group A streptococcal necrotising fasciitis?",
+   "options": [
+    "To cover Clostridium",
+    "To cover MRSA",
+    "To prevent penicillin resistance",
+    "To switch off toxin production"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "m-strep",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Surgery first, then a β-lactam with clindamycin.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "lmo-wt",
+  "organism": "Listeria monocytogenes",
+  "short": "Listeria monocytogenes",
+  "label": "Listeria",
+  "tag": "Meningitis",
+  "group": "gram-positive",
+  "resistance": [
+   "cephalosporin-intrinsic"
+  ],
+  "lead_site": "csf",
+  "sites": [
+   "csf"
+  ],
+  "scene": "meningitis, older or immunosuppressed patient",
+  "mechanism": "Listeria lives inside cells and its PBPs ignore every cephalosporin, so standard meningitis cover misses it.",
+  "lab_clue": {
+   "text": "Gram-positive rods in CSF that can pass for diphtheroids.",
+   "src": [
+    {
+     "id": "m-men",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": {
+   "text": "Co-trimoxazole in penicillin allergy.",
+   "src": [
+    {
+     "id": "m-men",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-list",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ampicillin",
+    "gentamicin"
+   ]
+  ],
+  "why": {
+   "stem": "Which part of empiric meningitis treatment covers Listeria?",
+   "options": [
+    "Ampicillin",
+    "Ceftriaxone",
+    "Dexamethasone",
+    "Vancomycin"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-list",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-nme",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Over 50 or immunosuppressed with meningitis: add ampicillin, because ceftriaxone misses Listeria.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "bfr-wt",
+  "organism": "Bacteroides fragilis group",
+  "short": "Bacteroides fragilis",
+  "label": "B. fragilis",
+  "tag": "Anaerobe",
+  "group": "anaerobes",
+  "resistance": [
+   "beta-lactamase-cepa",
+   "aminoglycoside-uptake"
+  ],
+  "lead_site": "abdomen",
+  "sites": [
+   "abdomen"
+  ],
+  "scene": "faecal peritonitis",
+  "mechanism": "Its β-lactamase breaks penicillins and cephalosporins. Aminoglycosides need oxygen to get in, so they never do.",
+  "lab_clue": {
+   "text": "Usually part of a mixed culture. Many labs do not test it, so cover it by default.",
+   "src": [
+    {
+     "id": "m-anaer",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Why do aminoglycosides fail against Bacteroides?",
+   "options": [
+    "Enzymatic inactivation",
+    "Oxygen-dependent uptake",
+    "Ribosomal methylation",
+    "Tight protein binding"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "clsi34",
+     "at": "Table B6",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "m-ag",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Piperacillin-tazobactam and carbapenems already cover Bacteroides. Metronidazole beside them adds nothing.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "cdi-wt",
+  "organism": "Clostridioides difficile",
+  "short": "C. difficile",
+  "label": "C. difficile",
+  "tag": "Colitis",
+  "group": "anaerobes",
+  "resistance": [
+   "spores"
+  ],
+  "lead_site": "gut",
+  "sites": [
+   "gut"
+  ],
+  "scene": "fulminant colitis",
+  "mechanism": "The disease is toxin in the colon. The drug must stay in the gut, which is why the route matters more than the spectrum.",
+  "lab_clue": {
+   "text": "Toxin test positive in unformed stool.",
+   "src": [
+    {
+     "id": "m-cdi",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": {
+   "text": "Oral vancomycin where fidaxomicin is not available.",
+   "src": [
+    {
+     "id": "m-cdi",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "vancomycin",
+    "metronidazole"
+   ]
+  ],
+  "why": {
+   "stem": "What is added to oral vancomycin in fulminant C. difficile colitis?",
+   "options": [
+    "Intravenous metronidazole",
+    "Intravenous vancomycin",
+    "Oral clindamycin",
+    "Oral linezolid"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-cdi",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Vancomycin works here only by mouth, tube or enema. Stop the antibiotic that caused it.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "nme-wt",
+  "organism": "Neisseria meningitidis",
+  "short": "Meningococcus",
+  "label": "Meningococcus",
+  "tag": "Meningitis",
+  "group": "other",
+  "resistance": [
+   "penicillin-reduced"
+  ],
+  "lead_site": "csf",
+  "sites": [
+   "csf"
+  ],
+  "scene": "meningitis with shock",
+  "mechanism": "Still very susceptible to ceftriaxone. Some strains have drifted away from penicillin through altered PBP2.",
+  "lab_clue": {
+   "text": "Gram-negative diplococci in CSF.",
+   "src": [
+    {
+     "id": "m-nme",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "A meningococcal meningitis patient is treated with penicillin. What else is needed before discharge?",
+   "options": [
+    "A drug to clear nasal carriage",
+    "A second lumbar puncture",
+    "Long-term penicillin prophylaxis",
+    "Two more weeks of penicillin"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-nme",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Penicillin treats the meninges but leaves carriage. Ceftriaxone does both.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "leg-wt",
+  "organism": "Legionella pneumophila",
+  "short": "Legionella",
+  "label": "Legionella",
+  "tag": "Pneumonia",
+  "group": "other",
+  "resistance": [
+   "intracellular"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "severe community-acquired pneumonia",
+  "mechanism": "Legionella lives inside macrophages, so the drug has to get into cells. β-lactams and aminoglycosides stay outside.",
+  "lab_clue": {
+   "text": "Urine antigen, which finds serogroup 1 only. A negative test does not exclude it.",
+   "src": [
+    {
+     "id": "m-leg",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "What does the Legionella urine antigen test miss?",
+   "options": [
+    "Disease in the first week",
+    "Infection in smokers",
+    "Mild pneumonia",
+    "Serogroups other than 1"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "m-leg",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Severe pneumonia on a β-lactam alone has no Legionella cover. Add azithromycin or levofloxacin.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "mpn-wt",
+  "organism": "Mycoplasma pneumoniae",
+  "short": "Mycoplasma pneumoniae",
+  "label": "Mycoplasma",
+  "tag": "No cell wall",
+  "group": "other",
+  "resistance": [
+   "no-cell-wall"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "community-acquired pneumonia",
+  "mechanism": "It has no cell wall, so every β-lactam and glycopeptide is useless by nature.",
+  "lab_clue": {
+   "text": "Does not show on Gram stain. Confirm by PCR.",
+   "src": [
+    {
+     "id": "cdc-myco",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": {
+   "text": "Doxycycline when a macrolide is not working.",
+   "src": [
+    {
+     "id": "cdc-myco",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [],
+  "why": {
+   "stem": "Why do β-lactams fail against Mycoplasma?",
+   "options": [
+    "Efflux of the drug",
+    "No cell wall",
+    "Plasmid β-lactamase",
+    "Slow growth"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "cdc-myco",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "No cell wall, no β-lactam.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "ots-wt",
+  "organism": "Orientia tsutsugamushi",
+  "short": "Scrub typhus",
+  "label": "Scrub typhus",
+  "tag": "Orientia",
+  "group": "other",
+  "resistance": [
+   "intracellular"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "fever with shock and organ failure",
+  "mechanism": "It lives inside the cells that line blood vessels. β-lactams never reach it, so sepsis cover misses it.",
+  "lab_clue": {
+   "text": "Look for an eschar. Confirm by IgM serology or PCR, since routine culture stays negative.",
+   "src": [
+    {
+     "id": "m-scrub",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": {
+   "text": "The INTREST trial in 794 patients at seven Indian hospitals set the regimen for severe disease.",
+   "src": [
+    {
+     "id": "intrest",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "doxycycline",
+    "azithromycin"
+   ]
+  ],
+  "why": {
+   "stem": "In INTREST, which regimen did best in severe scrub typhus?",
+   "options": [
+    "Azithromycin alone",
+    "Doxycycline alone",
+    "Doxycycline with azithromycin",
+    "Doxycycline with rifampicin"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "intrest",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Sepsis with an eschar, or fever that ignores meropenem: give doxycycline and azithromycin together.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "lep-wt",
+  "organism": "Leptospira",
+  "short": "Leptospirosis",
+  "label": "Leptospira",
+  "tag": "Severe disease",
+  "group": "other",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "jaundice, kidney failure and lung bleeding",
+  "mechanism": "A spirochaete that ordinary β-lactams still kill. The danger is missing it, not resistance.",
+  "lab_clue": {
+   "text": "Blood PCR in the first 4 to 6 days, urine PCR after a week. Serology turns positive later.",
+   "src": [
+    {
+     "id": "m-lepto",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which sample is most useful for Leptospira PCR on day 3 of illness?",
+   "options": [
+    "Blood",
+    "CSF",
+    "Sputum",
+    "Urine"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-lepto",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Ceftriaxone covers severe leptospirosis, typhoid and many sepsis mimics while you wait. It does not cover scrub typhus.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "noc-spp",
+  "organism": "Nocardia species",
+  "short": "Nocardia",
+  "label": "Nocardia",
+  "tag": "By species",
+  "group": "other",
+  "resistance": [
+   "species-dependent"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "lung nodules in an immunosuppressed patient",
+  "mechanism": "Resistance depends on the species, so the lab name matters as much as the drug.",
+  "lab_clue": {
+   "text": "Branching, weakly acid-fast Gram-positive rods. Warn the lab, since growth is slow.",
+   "src": [
+    {
+     "id": "m-noc",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "co-trimoxazole",
+    "imipenem"
+   ],
+   [
+    "co-trimoxazole",
+    "amikacin"
+   ]
+  ],
+  "why": {
+   "stem": "Which drug is the backbone of nocardiosis treatment?",
+   "options": [
+    "Amikacin",
+    "Co-trimoxazole",
+    "Imipenem",
+    "Linezolid"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "m-noc",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Start with co-trimoxazole and a second drug when disease is disseminated, then scan the brain.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ }
+]

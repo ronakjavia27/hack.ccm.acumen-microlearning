@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-23 — Antibiotics: card generator moved into the repo, two card texts corrected
+- **Type:** infra and content (admin preview)
+- **Features:** P-31
+- **Summary:** The card generator now lives in `scripts/abx_cards/`, with drafts of the next 28 bugs and 24 drugs (not shown in the portal). Two CLSI-derived files stay out of git, and the build stops without them. The *E. cloacae* cefepime reason no longer states its MIC condition twice. A later card's minocycline India figure is now 57.4% (ICMR 2025, Table 3.4); 56.1% was the secondary-care figure.
+- **Files:** `scripts/abx_cards/` (new), `antibiotic_cards/cells.json`, `acumen_core/config.py` (`antibiotic_cards` added to `WEB_APP_FILES`), `.gitignore`
+- **Dependencies checked:** the portal reads only `antibiotic_cards/`; `scripts/` is not deployed. `WEB_APP_FILES` is used by `syncer.py --mode web`.
+- **Verification:** build from the new location matched the previous output before the two text edits; `scripts/test_abx.py`
+- **Docs updated:** this file, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS, AGENTS, FILE_INDEX, HOW_TO_RUN
+- **Follow-ups:** find a lasting home for the two CLSI files (R21)
+
 ## 2026-12-23 — Antibiotics compare: coloured summary headings, partner warnings, second-agent fix
 - **Type:** fix and change (portal UI, admin preview)
 - **Features:** P-31

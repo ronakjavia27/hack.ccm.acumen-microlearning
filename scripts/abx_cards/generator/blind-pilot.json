@@ -1,0 +1,1466 @@
+{
+ "eco-esbl": {
+  "ampicillin-sulbactam": {
+   "v": "trap",
+   "r": "Sulbactam inhibits CTX-M unreliably; susceptible report should not be trusted",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "piperacillin-tazobactam": {
+   "v": "trap",
+   "r": "Not suggested outside urinary tract even if susceptible",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "trap",
+   "r": "Avoid even if susceptible; ESBL commonly hydrolyses it",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ertapenem": {
+   "v": "works",
+   "r": "Active carbapenem, but meropenem or imipenem preferred in critically ill or low albumin",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "meropenem": {
+   "v": "first",
+   "r": "Preferred carbapenem for critically ill patients",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "works",
+   "r": "Active against ESBL; reserve for resistant Pseudomonas",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "Sulbactam lacks useful PBP activity here; combination is Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "medium"
+  },
+  "meropenem-vaborbactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "Often active; adjunct only outside urine, needs susceptible report",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "polymyxin-b": {
+   "v": "works",
+   "r": "Usually active last-line agent; toxic, never needed when carbapenem works",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Low serum levels; not suggested for bloodstream infection",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Co-resistance common; use only if susceptible, mainly as step-down",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "About half resistant; confirmed-susceptible step-down only",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "kpn-oxa48": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "OXA-48 and CTX-M defeat it",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "OXA-48 hydrolyses piperacillin; tazobactam does not inhibit it",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Hydrolysed by co-carried CTX-M",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "Hydrolysed by co-carried CTX-M",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Hydrolysed by OXA-48; typically resistant",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "trap",
+   "r": "Often tests susceptible, but monotherapy outcomes are poor",
+   "s": "Boyd 2022 OXA-48 review PMC9380527",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "first",
+   "r": "Avibactam inhibits OXA-48 and CTX-M; preferred agent",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "works",
+   "r": "Aztreonam escapes OXA-48; avibactam covers CTX-M",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Tazobactam does not inhibit OXA-48",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Stable to OXA-48; alternative with fewer clinical data",
+   "s": "Boyd 2022 OXA-48 review PMC9380527",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "Sulbactam lacks useful PBP activity here; combination is Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "medium"
+  },
+  "meropenem-vaborbactam": {
+   "v": "trap",
+   "r": "Vaborbactam inhibits OXA-48 poorly; ignore a susceptible report",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "Methyltransferases vary; partner drug only if susceptible",
+   "s": "Boyd 2022 OXA-48 review PMC9380527",
+   "c": "medium"
+  },
+  "polymyxin-b": {
+   "v": "test",
+   "r": "Resistance varies; toxic last-line partner, non-polymyxin therapy preferred",
+   "s": "ISCCM 2026 (abstract)",
+   "c": "medium"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Low serum levels; not suggested for bloodstream infection",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Co-resistance common; use only if susceptible, mainly as step-down",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "Co-resistance common; only on confirmed susceptibility",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "kpn-ndm": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses penicillins; sulbactam does not inhibit it",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "NDM hydrolyses piperacillin; tazobactam does not inhibit it",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Hydrolysed by NDM",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "Hydrolysed by NDM",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Hydrolysed by NDM",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "Hydrolysed by NDM",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "works",
+   "r": "Fails alone; accepted alternative only combined with aztreonam",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "aztreonam-avibactam": {
+   "v": "first",
+   "r": "Aztreonam resists NDM; avibactam protects it from co-carried enzymes",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Ceftolozane hydrolysed by NDM; tazobactam does not inhibit it",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "first",
+   "r": "Joint preferred agent for NDM producers",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "Sulbactam lacks useful PBP activity here; combination is Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "high"
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Vaborbactam does not inhibit metallo-beta-lactamases",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "16S methylases often travel with NDM; needs susceptible report",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "polymyxin-b": {
+   "v": "test",
+   "r": "Resistance varies; toxic last-line partner, non-polymyxin therapy preferred",
+   "s": "ISCCM 2026 (abstract)",
+   "c": "medium"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Low serum levels; not suggested for bloodstream infection",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Co-resistance very common; only on confirmed susceptibility",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "Co-resistance very common; only on confirmed susceptibility",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "kpn-kpc": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "KPC defeats it; sulbactam does not protect",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "KPC hydrolyses it; tazobactam does not protect",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Hydrolysed by KPC",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "Hydrolysed by KPC",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Hydrolysed by KPC",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "Hydrolysed by KPC; needs vaborbactam to protect it",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "first",
+   "r": "Preferred agent; avibactam inhibits KPC",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "works",
+   "r": "Listed alternative for KPC producers",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Tazobactam does not inhibit KPC",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Listed alternative for KPC producers",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "Sulbactam lacks useful PBP activity here; combination is Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "medium"
+  },
+  "meropenem-vaborbactam": {
+   "v": "first",
+   "r": "Preferred agent, slightly favoured by the panel",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "Susceptibility varies; partner drug only",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "polymyxin-b": {
+   "v": "test",
+   "r": "Resistance varies; toxic last-line partner, non-polymyxin therapy preferred",
+   "s": "ISCCM 2026 (abstract)",
+   "c": "medium"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Low serum levels; not suggested for bloodstream infection",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Co-resistance common; only on confirmed susceptibility",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "Co-resistance common; only on confirmed susceptibility",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "ecl-ampc": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "Intrinsic resistance through chromosomal AmpC",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "trap",
+   "r": "Not suggested for invasive infection; tazobactam inhibits AmpC poorly",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "trap",
+   "r": "Can test susceptible, then fail as AmpC is induced",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "first",
+   "r": "Weak inducer, stable to AmpC; preferred if MIC 8 or less",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ertapenem": {
+   "v": "works",
+   "r": "Stable to AmpC; carbapenem alternative to cefepime",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "meropenem": {
+   "v": "works",
+   "r": "Reliable; choose when cefepime is unsuitable or MIC high",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "medium"
+  },
+  "ceftazidime-avibactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "trap",
+   "r": "Not suggested for AmpC producers despite possible in vitro activity",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "Sulbactam lacks useful PBP activity here; combination is Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "medium"
+  },
+  "meropenem-vaborbactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "Not an AmpC substrate; option when susceptible, usually adjunct",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "polymyxin-b": {
+   "v": "test",
+   "r": "Heteroresistance common in Enterobacter cloacae; last-line only",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Not an AmpC substrate, but serum levels too low",
+   "s": "IDSA 2026",
+   "c": "medium"
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Useful step-down once stable and confirmed susceptible",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "Useful step-down once stable and confirmed susceptible",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "sma-wt": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "Intrinsic resistance through chromosomal AmpC",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "works",
+   "r": "Low AmpC-induction risk; usable when susceptible",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "medium"
+  },
+  "ceftriaxone": {
+   "v": "first",
+   "r": "Low clinical AmpC risk; treat by susceptibility with ceftriaxone",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "medium"
+  },
+  "cefepime": {
+   "v": "works",
+   "r": "Active; useful when inoculum is high or source uncontrolled",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "medium"
+  },
+  "ertapenem": {
+   "v": "works",
+   "r": "Active, broader than needed",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "works",
+   "r": "Active, broader than needed; keep for severe or resistant disease",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "works",
+   "r": "Usually active in vitro; no reason to prefer it",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "Sulbactam lacks useful PBP activity here; combination is Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "medium"
+  },
+  "meropenem-vaborbactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "Chromosomal AAC(6')-Ic can blunt it; adjunct if susceptible",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "polymyxin-b": {
+   "v": "none",
+   "r": "Intrinsic polymyxin resistance",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Low serum levels; not suggested for bloodstream infection",
+   "s": "IDSA 2026",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "works",
+   "r": "Active in susceptible strains; good step-down",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "co-trimoxazole": {
+   "v": "works",
+   "r": "Active in susceptible strains; good step-down",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "pae-wt": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "Intrinsic resistance: AmpC, efflux and low permeability",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "first",
+   "r": "Standard antipseudomonal beta-lactam for susceptible VAP isolates",
+   "s": "IDSA/ATS 2016 HAP/VAP (general knowledge)",
+   "c": "medium"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Intrinsic resistance",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "first",
+   "r": "Standard antipseudomonal beta-lactam for susceptible VAP isolates",
+   "s": "IDSA/ATS 2016 HAP/VAP (general knowledge)",
+   "c": "medium"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Intrinsic resistance; the carbapenem without Pseudomonas activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "works",
+   "r": "Active; spare it when cefepime or piperacillin-tazobactam tests susceptible",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "ceftazidime-avibactam": {
+   "v": "works",
+   "r": "Active; reserve for resistant isolates",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "test",
+   "r": "Only as active as aztreonam alone; avibactam adds little",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "works",
+   "r": "Active; reserve for resistant isolates",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Active; reserve for resistant isolates",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "No useful antipseudomonal activity; Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "high"
+  },
+  "meropenem-vaborbactam": {
+   "v": "works",
+   "r": "Active through meropenem; vaborbactam adds nothing",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "amikacin": {
+   "v": "trap",
+   "r": "Poor lung penetration; not as monotherapy in VAP, adjunct only",
+   "s": "IDSA/ATS 2016 HAP/VAP (general knowledge)",
+   "c": "medium"
+  },
+  "polymyxin-b": {
+   "v": "works",
+   "r": "Active last-line agent; toxic, poor lung levels, unnecessary here",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "tigecycline": {
+   "v": "none",
+   "r": "Intrinsic resistance through MexXY efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "works",
+   "r": "Active with good lung levels when isolate is susceptible",
+   "s": "IDSA/ATS 2016 HAP/VAP (general knowledge)",
+   "c": "medium"
+  },
+  "co-trimoxazole": {
+   "v": "none",
+   "r": "Intrinsic resistance",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "pae-dtr": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "Intrinsic resistance: AmpC, efflux and low permeability",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "Non-susceptible by the DTR definition",
+   "s": "IDSA DTR definition (general knowledge)",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Intrinsic resistance",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "Non-susceptible by the DTR definition",
+   "s": "IDSA DTR definition (general knowledge)",
+   "c": "high"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Intrinsic resistance; the carbapenem without Pseudomonas activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "Non-susceptible by the DTR definition",
+   "s": "IDSA DTR definition (general knowledge)",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "works",
+   "r": "Preferred outside urine generally, but ceftolozane-tazobactam favoured in pneumonia",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "low"
+  },
+  "aztreonam-avibactam": {
+   "v": "trap",
+   "r": "Not reliably active; avibactam does not overcome efflux",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "first",
+   "r": "Preferred agent for DTR Pseudomonas pneumonia",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Alternative outside urinary tract when first agents fail",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "No useful antipseudomonal activity; Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "high"
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Vaborbactam cannot fix porin loss or efflux behind meropenem resistance",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "amikacin": {
+   "v": "trap",
+   "r": "May test susceptible; poor lung penetration, not monotherapy in VAP",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "polymyxin-b": {
+   "v": "works",
+   "r": "Last-line salvage; more toxic, non-polymyxin options preferred",
+   "s": "ISCCM 2026 (abstract)",
+   "c": "medium"
+  },
+  "tigecycline": {
+   "v": "none",
+   "r": "Intrinsic resistance through MexXY efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "none",
+   "r": "Non-susceptible by the DTR definition",
+   "s": "IDSA DTR definition (general knowledge)",
+   "c": "high"
+  },
+  "co-trimoxazole": {
+   "v": "none",
+   "r": "Intrinsic resistance",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "aba-oxa23": {
+  "ampicillin-sulbactam": {
+   "v": "works",
+   "r": "High-dose, combined with second agent, as bridge to sulbactam-durlobactam",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "OXA-23 hydrolyses piperacillin; tazobactam does not protect",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Intrinsic resistance",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "Carbapenem-resistant strains are almost always cefepime-resistant",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Intrinsic resistance",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "works",
+   "r": "Fails alone; accepted only as partner to sulbactam-durlobactam",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "low"
+  },
+  "ceftazidime-avibactam": {
+   "v": "none",
+   "r": "Avibactam does not inhibit OXA-23",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "none",
+   "r": "Intrinsic aztreonam resistance; avibactam does not restore it",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Intrinsic resistance per EUCAST breakpoint tables",
+   "s": "EUCAST table in PMC10354316",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Alternative when sulbactam-durlobactam unavailable; mixed trial results",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "first",
+   "r": "First choice, given with imipenem or meropenem",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Vaborbactam does not inhibit OXA-23",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "trap",
+   "r": "Methylases common; poor lung penetration even when susceptible",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "polymyxin-b": {
+   "v": "works",
+   "r": "Alternative when sulbactam-durlobactam unavailable; nephrotoxic, poor lung levels",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "medium"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "In vitro activity, but low lung levels and mortality warning",
+   "s": "drug label; general knowledge",
+   "c": "medium"
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Resistance near-universal in OXA-23 clones; needs susceptible report",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "Usually resistant in hospital clones; needs susceptible report",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "stm-wt": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "Intrinsic L1 and L2 beta-lactamases hydrolyse it",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "Intrinsic L1 and L2 beta-lactamases hydrolyse it",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Intrinsic L1 and L2 beta-lactamases hydrolyse it",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "L1 and L2 with efflux; no reliable activity",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Intrinsic L1 and L2 beta-lactamases hydrolyse it",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "Intrinsic L1 and L2 beta-lactamases hydrolyse it",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "trap",
+   "r": "L1 hydrolyses ceftazidime; useful only as avibactam source beside aztreonam",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "aztreonam-avibactam": {
+   "v": "works",
+   "r": "Alternative, preferably combined; aztreonam escapes L1, avibactam inhibits L2",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Intrinsic resistance per EUCAST breakpoint tables",
+   "s": "EUCAST table in PMC10354316",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "first",
+   "r": "Monotherapy now preferred; near-universal susceptibility",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "No useful activity; Acinetobacter-specific",
+   "s": "drug label; general knowledge",
+   "c": "high"
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Intrinsic resistance; vaborbactam does not inhibit L1",
+   "s": "EUCAST table in PMC10354316",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "none",
+   "r": "Intrinsic aminoglycoside resistance: poor permeability, AAC(6')-Iz",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "polymyxin-b": {
+   "v": "trap",
+   "r": "Variable activity, heteroresistance and unreliable susceptibility testing",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "In vitro activity, but low lung levels; unlisted in 2026 guidance",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "levofloxacin": {
+   "v": "works",
+   "r": "Alternative, usually combined; resistance can emerge on therapy",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "co-trimoxazole": {
+   "v": "works",
+   "r": "Alternative, usually combined; no longer first choice",
+   "s": "IDSA 2026 via editorial PMC13797673",
+   "c": "high"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Large glycopeptide cannot cross the Gram-negative outer membrane",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Oxazolidinone; intrinsic Gram-negative resistance by efflux",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "Lipopeptide with no Gram-negative activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  }
+ },
+ "sau-mrsa": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "none",
+   "r": "No Gram-positive activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "none",
+   "r": "No Gram-positive activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "PBP2a gives resistance to this beta-lactam",
+   "s": "EUCAST expert rules; general knowledge",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "trap",
+   "r": "Resistance common; poor lung penetration, never monotherapy",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "polymyxin-b": {
+   "v": "none",
+   "r": "No Gram-positive activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Active in vitro; low lung levels, inferior in VAP",
+   "s": "drug label; general knowledge",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "trap",
+   "r": "Hospital strains usually resistant; resistance emerges even if susceptible",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "May be active, but not guideline-listed for MRSA pneumonia",
+   "s": "general knowledge",
+   "c": "low"
+  },
+  "vancomycin": {
+   "v": "first",
+   "r": "Recommended first-line for MRSA pneumonia, grade 1A",
+   "s": "ISCCM 2024 rec 3.12",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "first",
+   "r": "Recommended first-line for MRSA pneumonia, grade 1A",
+   "s": "ISCCM 2024 rec 3.12",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "trap",
+   "r": "Inactivated by lung surfactant; never use for pneumonia",
+   "s": "drug label; general knowledge",
+   "c": "high"
+  }
+ },
+ "efm-vana": {
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "PBP5 confers high-level resistance in hospital Enterococcus faecium",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "PBP5 confers high-level resistance in hospital Enterococcus faecium",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Enterococci are intrinsically resistant to cephalosporins",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "Enterococci are intrinsically resistant to cephalosporins",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "PBP5 confers high-level resistance in hospital Enterococcus faecium",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "PBP5 confers high-level resistance in hospital Enterococcus faecium",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "ceftazidime-avibactam": {
+   "v": "none",
+   "r": "Enterococci are intrinsically resistant to cephalosporins",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "aztreonam-avibactam": {
+   "v": "none",
+   "r": "No Gram-positive activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Enterococci are intrinsically resistant to cephalosporins",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "cefiderocol": {
+   "v": "none",
+   "r": "No Gram-positive activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "PBP5 confers high-level resistance in hospital Enterococcus faecium",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "PBP5 confers high-level resistance in hospital Enterococcus faecium",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "amikacin": {
+   "v": "none",
+   "r": "Chromosomal AAC(6')-I and poor uptake; no synergy",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "polymyxin-b": {
+   "v": "none",
+   "r": "No Gram-positive activity",
+   "s": "EUCAST intrinsic resistance",
+   "c": "high"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Active in vitro, but serum levels too low for bacteraemia",
+   "s": "Cairns 2023 VRE review PMC10283489",
+   "c": "high"
+  },
+  "levofloxacin": {
+   "v": "none",
+   "r": "Hospital strains almost uniformly resistant",
+   "s": "general knowledge",
+   "c": "medium"
+  },
+  "co-trimoxazole": {
+   "v": "trap",
+   "r": "May look active in vitro; enterococci use exogenous folate",
+   "s": "CLSI intrinsic resistance; general knowledge",
+   "c": "medium"
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "VanA alters the D-Ala-D-Ala target to D-Ala-D-Lac",
+   "s": "general knowledge",
+   "c": "high"
+  },
+  "linezolid": {
+   "v": "first",
+   "r": "Only approved agent for this indication; watch platelets",
+   "s": "Cairns 2023 VRE review PMC10283489",
+   "c": "high"
+  },
+  "daptomycin": {
+   "v": "first",
+   "r": "High dose, at least 10 mg/kg; off-label",
+   "s": "Cairns 2023 VRE review PMC10283489",
+   "c": "medium"
+  }
+ }
+}

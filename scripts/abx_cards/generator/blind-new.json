@@ -1,0 +1,3324 @@
+{
+ "eco-ndm": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "PBP3 insertion plus co-produced serine beta-lactamases",
+   "q": "3.5",
+   "partner": "ceftazidime-avibactam (only if the pair tests active)"
+  },
+  "ceftazidime-avibactam": {
+   "v": "none",
+   "r": "Avibactam does not inhibit NDM; PBP3 insertion weakens aztreonam pairing too",
+   "q": "3.5",
+   "partner": "aztreonam (only if the pair tests active)"
+  },
+  "aztreonam-avibactam": {
+   "v": "test",
+   "r": "Preferred for NDM, but PBP3 insertion raises MIC",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Tazobactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefiderocol": {
+   "v": "test",
+   "r": "Preferred for NDM, but PBP3 insertion raises MIC",
+   "q": "3.5",
+   "partner": null
+  },
+  "sulbactam-durlobactam": {
+   "v": "unsure",
+   "r": "Acinetobacter drug; no Enterobacterales breakpoint or clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Vaborbactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "none",
+   "r": "Relebactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Enmetazobactam does not inhibit NDM",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "PBP2 enhancer keeps activity despite NDM and PBP3 insertion; limited clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "NDM strains often carry 16S methylase; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "NDM strains often carry 16S methylase; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "polymyxin-b": {
+   "v": "test",
+   "r": "Last line if aztreonam-avibactam and cefiderocol fail; only in combination",
+   "q": "3.5",
+   "partner": "IV fosfomycin and/or tigecycline"
+  },
+  "colistin": {
+   "v": "test",
+   "r": "Polymyxin last line only, in combination; polymyxin B preferred",
+   "q": "3.5",
+   "partner": "IV fosfomycin and/or tigecycline"
+  },
+  "fosfomycin-iv": {
+   "v": "test",
+   "r": "Last-line option if beta-lactams fail; never alone",
+   "q": "3.8",
+   "partner": "tigecycline and/or polymyxin B"
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Low serum levels; only within last-line combination",
+   "q": "3.7",
+   "partner": "IV fosfomycin and/or polymyxin B"
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Low serum levels; less active than tigecycline; not for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Low serum levels; not for bloodstream infection",
+   "q": "3.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Effluxed; no useful Gram-negative activity",
+   "q": "none",
+   "partner": null
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "No Gram-negative activity; also inactivated by surfactant in lung",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "kpn-esbl": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "trap",
+   "r": "May test susceptible; not suggested for ESBL bacteraemia",
+   "q": "1.3",
+   "partner": null
+  },
+  "ampicillin-sulbactam": {
+   "v": "trap",
+   "r": "May test susceptible; inhibitor unreliable against ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "piperacillin-tazobactam": {
+   "v": "trap",
+   "r": "Lower survival than meropenem, even when susceptible",
+   "q": "1.4",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "trap",
+   "r": "May test susceptible; same inhibitor concerns as piperacillin-tazobactam",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime": {
+   "v": "trap",
+   "r": "Avoid even if susceptible; hydrolysed and MIC unreliable",
+   "q": "1.5",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "ertapenem": {
+   "v": "works",
+   "r": "Active and preferred if stable; meropenem or imipenem when critically ill",
+   "q": "1.3",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "first",
+   "r": "IDSA preferred for critically ill ESBL infection",
+   "q": "1.3",
+   "partner": null
+  },
+  "meropenem": {
+   "v": "first",
+   "r": "IDSA preferred for critically ill ESBL infection",
+   "q": "1.3",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime-avibactam": {
+   "v": "works",
+   "r": "Active against ESBL; reserve for carbapenem-resistant organisms",
+   "q": "1.7",
+   "partner": null
+  },
+  "aztreonam-avibactam": {
+   "v": "works",
+   "r": "Active against ESBL; reserve for carbapenem-resistant organisms",
+   "q": "1.7",
+   "partner": null
+  },
+  "ceftolozane-tazobactam": {
+   "v": "works",
+   "r": "Active against ESBL; reserve for carbapenem-resistant organisms",
+   "q": "1.7",
+   "partner": null
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "Active against ESBL; reserve for carbapenem-resistant organisms",
+   "q": "1.7",
+   "partner": null
+  },
+  "sulbactam-durlobactam": {
+   "v": "unsure",
+   "r": "Acinetobacter drug; no Enterobacterales breakpoint or clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "meropenem-vaborbactam": {
+   "v": "works",
+   "r": "Active against ESBL; reserve for carbapenem-resistant organisms",
+   "q": "1.7",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "works",
+   "r": "Active against ESBL; reserve for carbapenem-resistant organisms",
+   "q": "1.7",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "works",
+   "r": "IDSA alternative outside the urinary tract",
+   "q": "1.3",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Active against ESBL producers; reserve; IDSA silent",
+   "q": "none",
+   "partner": null
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "Not an ESBL substrate, but co-resistance common; confirm susceptibility",
+   "q": "1.2",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "Not an ESBL substrate, but co-resistance common; confirm susceptibility",
+   "q": "1.2",
+   "partner": null
+  },
+  "polymyxin-b": {
+   "v": "trap",
+   "r": "Active in vitro but toxic, inferior and unnecessary here",
+   "q": "none",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Active in vitro but toxic, inferior and unnecessary here",
+   "q": "none",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "fosA in Klebsiella; IDSA alternative only for urinary infection",
+   "q": "1.2",
+   "partner": null
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Tests susceptible but serum levels too low for bacteraemia",
+   "q": "none",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "May test susceptible, but serum levels inadequate for bacteraemia",
+   "q": "1.3",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "May test susceptible, but serum levels inadequate for bacteraemia",
+   "q": "1.3",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "Good step-down if susceptible; co-resistance common",
+   "q": "1.3",
+   "partner": null
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Good step-down if susceptible; co-resistance common",
+   "q": "1.3",
+   "partner": null
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Effluxed; no useful Gram-negative activity",
+   "q": "none",
+   "partner": null
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "No Gram-negative activity; also inactivated by surfactant in lung",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "Good step-down if susceptible; co-resistance common",
+   "q": "1.3",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "kpn-ndm-oxa48": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Escapes NDM, but co-produced ESBL hydrolyses it",
+   "q": "3.5",
+   "partner": "ceftazidime-avibactam"
+  },
+  "ceftazidime-avibactam": {
+   "v": "none",
+   "r": "Avibactam does not inhibit NDM; needs aztreonam",
+   "q": "3.5",
+   "partner": "aztreonam"
+  },
+  "aztreonam-avibactam": {
+   "v": "first",
+   "r": "IDSA preferred for NDM Enterobacterales",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Tazobactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefiderocol": {
+   "v": "first",
+   "r": "IDSA preferred for NDM; about 85 percent active, confirm",
+   "q": "3.5",
+   "partner": null
+  },
+  "sulbactam-durlobactam": {
+   "v": "unsure",
+   "r": "Acinetobacter drug; no Enterobacterales breakpoint or clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Vaborbactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "none",
+   "r": "Relebactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Enmetazobactam does not inhibit NDM",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Zidebactam binds PBP2, active despite NDM; IDSA silent, clinical data limited",
+   "q": "none",
+   "partner": null
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "NDM strains often carry 16S methylase; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "NDM strains often carry 16S methylase; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "polymyxin-b": {
+   "v": "trap",
+   "r": "Active in vitro; inferior survival versus beta-lactam regimens",
+   "q": "3.5",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Active in vitro; inferior survival versus beta-lactam regimens",
+   "q": "3.5",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "fosA inactivates it and resistance emerges; not for bacteraemia alone",
+   "q": "3.8",
+   "partner": null
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Tests susceptible but serum levels too low for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Low serum levels; less active than tigecycline; not for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Low serum levels; not for bloodstream infection",
+   "q": "3.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Effluxed; no useful Gram-negative activity",
+   "q": "none",
+   "partner": null
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "No Gram-negative activity; also inactivated by surfactant in lung",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "kpn-ncp": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "ESBL plus porin loss defeats weak inhibitor combinations",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "ESBL plus porin loss defeats weak inhibitor combinations",
+   "q": "none",
+   "partner": null
+  },
+  "piperacillin-tazobactam": {
+   "v": "trap",
+   "r": "ESBL plus porin loss; unreliable even when susceptible",
+   "q": "1.4",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Hydrolysed by ESBL; porin loss reduces entry",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Hydrolysed by ESBL; porin loss reduces entry",
+   "q": "none",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "trap",
+   "r": "ESBL plus porin loss; susceptible result unreliable",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime": {
+   "v": "trap",
+   "r": "ESBL hydrolyses it; avoid even if susceptible",
+   "q": "1.5",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Hydrolysed by ESBL; porin loss reduces entry",
+   "q": "none",
+   "partner": null
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Resistant by definition: porin loss plus ESBL",
+   "q": "3.3",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "first",
+   "r": "Extended infusion suggested when MIC is 1 or less",
+   "q": "3.3",
+   "partner": null
+  },
+  "meropenem": {
+   "v": "first",
+   "r": "Extended infusion suggested when MIC is 1 or less",
+   "q": "3.3",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime-avibactam": {
+   "v": "works",
+   "r": "Active; preferred only once all carbapenems fail, or critically ill",
+   "q": "3.3",
+   "partner": null
+  },
+  "aztreonam-avibactam": {
+   "v": "works",
+   "r": "Active; preferred only once all carbapenems fail, or critically ill",
+   "q": "3.3",
+   "partner": null
+  },
+  "ceftolozane-tazobactam": {
+   "v": "test",
+   "r": "Porin loss and ESBL level vary activity; not listed",
+   "q": "none",
+   "partner": null
+  },
+  "cefiderocol": {
+   "v": "works",
+   "r": "IDSA alternative when all carbapenems fail",
+   "q": "3.3",
+   "partner": null
+  },
+  "sulbactam-durlobactam": {
+   "v": "unsure",
+   "r": "Acinetobacter drug; no Enterobacterales breakpoint or clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "meropenem-vaborbactam": {
+   "v": "works",
+   "r": "Active; preferred only once all carbapenems fail, or critically ill",
+   "q": "3.3",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "works",
+   "r": "Active; preferred only once all carbapenems fail, or critically ill",
+   "q": "3.3",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "test",
+   "r": "Blocks ESBL, but porin loss may raise MIC; not listed",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Active against ESBL producers; reserve; IDSA silent",
+   "q": "none",
+   "partner": null
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "Often active; confirm susceptibility. IDSA lists for urinary infection only",
+   "q": "3.2",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "Modifying enzymes vary by isolate; confirm susceptibility",
+   "q": "3.2",
+   "partner": null
+  },
+  "polymyxin-b": {
+   "v": "trap",
+   "r": "Active in vitro, no susceptible category, toxic, inferior outcomes alone",
+   "q": "3.8",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Active in vitro, no susceptible category, toxic, inferior outcomes alone",
+   "q": "3.8",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "fosA inactivates it and resistance emerges; not for bacteraemia alone",
+   "q": "3.8",
+   "partner": null
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Tests susceptible but serum levels too low for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Low serum levels; less active than tigecycline; not for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Low serum levels; not for bloodstream infection",
+   "q": "3.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "Co-resistance common; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Co-resistance common; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Effluxed; no useful Gram-negative activity",
+   "q": "none",
+   "partner": null
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "No Gram-negative activity; also inactivated by surfactant in lung",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "Co-resistance common; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "kpn-cre-pmbr": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "trap",
+   "r": "Stable to NDM, but co-produced serine enzymes hydrolyse it",
+   "q": "3.5",
+   "partner": "ceftazidime-avibactam"
+  },
+  "ceftazidime-avibactam": {
+   "v": "none",
+   "r": "Avibactam does not inhibit NDM; needs aztreonam",
+   "q": "3.5",
+   "partner": "aztreonam"
+  },
+  "aztreonam-avibactam": {
+   "v": "first",
+   "r": "IDSA preferred for NDM Enterobacterales",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Tazobactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefiderocol": {
+   "v": "first",
+   "r": "IDSA preferred for NDM; about 85 percent active, confirm",
+   "q": "3.5",
+   "partner": null
+  },
+  "sulbactam-durlobactam": {
+   "v": "unsure",
+   "r": "Acinetobacter drug; no Enterobacterales breakpoint or clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Vaborbactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "none",
+   "r": "Relebactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Enmetazobactam does not inhibit NDM",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Zidebactam binds PBP2, active despite NDM; IDSA silent, clinical data limited",
+   "q": "none",
+   "partner": null
+  },
+  "amikacin": {
+   "v": "test",
+   "r": "NDM strains often carry 16S methylase; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "NDM strains often carry 16S methylase; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "polymyxin-b": {
+   "v": "none",
+   "r": "Lipid A modification defeats both polymyxins",
+   "q": "none",
+   "partner": null
+  },
+  "colistin": {
+   "v": "none",
+   "r": "Lipid A modification defeats both polymyxins",
+   "q": "none",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "fosA inactivates it and resistance emerges; not for bacteraemia alone",
+   "q": "3.8",
+   "partner": null
+  },
+  "tigecycline": {
+   "v": "trap",
+   "r": "Tests susceptible but serum levels too low for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Low serum levels; less active than tigecycline; not for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Low serum levels; not for bloodstream infection",
+   "q": "3.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Effluxed; no useful Gram-negative activity",
+   "q": "none",
+   "partner": null
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "No Gram-negative activity; also inactivated by surfactant in lung",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "pae-mbl": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "Metallo-beta-lactamase hydrolyses it",
+   "q": "4.4",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Metallo-beta-lactamase hydrolyses it",
+   "q": "4.4",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "Metallo-beta-lactamase hydrolyses it",
+   "q": "4.4",
+   "partner": null
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "Metallo-beta-lactamase hydrolyses it",
+   "q": "4.4",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "Metallo-beta-lactamase hydrolyses carbapenems",
+   "q": "4.4",
+   "partner": null
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "Metallo-beta-lactamase hydrolyses carbapenems",
+   "q": "4.4",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "test",
+   "r": "MBL-stable, but AmpC and efflux often defeat it",
+   "q": "4.4",
+   "partner": null
+  },
+  "ceftazidime-avibactam": {
+   "v": "none",
+   "r": "Avibactam does not inhibit MBL; pair only if cefiderocol fails",
+   "q": "4.4",
+   "partner": "aztreonam"
+  },
+  "aztreonam-avibactam": {
+   "v": "trap",
+   "r": "Limited activity from efflux; no breakpoint; not suggested",
+   "q": "4.4",
+   "partner": "ceftazidime (as ceftazidime-avibactam plus aztreonam)"
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Tazobactam does not inhibit MBL",
+   "q": "4.4",
+   "partner": null
+  },
+  "cefiderocol": {
+   "v": "first",
+   "r": "IDSA preferred for MBL Pseudomonas",
+   "q": "4.4",
+   "partner": null
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "No useful Pseudomonas activity",
+   "q": "none",
+   "partner": null
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Vaborbactam does not inhibit MBL",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "none",
+   "r": "Relebactam does not inhibit MBL",
+   "q": "4.4",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Enmetazobactam does not inhibit MBL",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "test",
+   "r": "Zidebactam PBP2 binding helps, but MICs vary; IDSA silent",
+   "q": "none",
+   "partner": null
+  },
+  "amikacin": {
+   "v": "trap",
+   "r": "Monotherapy outside urine not suggested; poor lung levels",
+   "q": "4.6",
+   "partner": "an active beta-lactam"
+  },
+  "gentamicin": {
+   "v": "trap",
+   "r": "No current Pseudomonas breakpoint; poor lung levels, not alone",
+   "q": "4.6",
+   "partner": "an active beta-lactam"
+  },
+  "polymyxin-b": {
+   "v": "trap",
+   "r": "Poor lung levels and toxic; only with a beta-lactam",
+   "q": "4.6",
+   "partner": "a newer beta-lactam"
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Poor lung levels; polymyxin B preferred, never alone",
+   "q": "4.6",
+   "partner": "a newer beta-lactam"
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "Intrinsic fosA and rapid resistance; no breakpoint",
+   "q": "none",
+   "partner": "an active beta-lactam"
+  },
+  "tigecycline": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "Usually co-resistant; use only if susceptible",
+   "q": "none",
+   "partner": null
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Usually co-resistant; use only if susceptible",
+   "q": "none",
+   "partner": null
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Effluxed; no useful Gram-negative activity",
+   "q": "none",
+   "partner": null
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "No Gram-negative activity; also inactivated by surfactant in lung",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "co-trimoxazole": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  }
+ },
+ "aba-ndm": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses sulbactam; IDSA prefers non-sulbactam regimens",
+   "q": "5.1",
+   "partner": null
+  },
+  "piperacillin-tazobactam": {
+   "v": "none",
+   "r": "Carbapenemase and ADC cephalosporinase defeat it",
+   "q": "none",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftriaxone": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Carbapenemase and ADC cephalosporinase defeat it",
+   "q": "none",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses both components",
+   "q": "5.1",
+   "partner": null
+  },
+  "cefepime": {
+   "v": "none",
+   "r": "Carbapenemase and ADC cephalosporinase defeat it",
+   "q": "none",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "ertapenem": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "OXA-23 (and NDM if present) hydrolyses it alone",
+   "q": "5.1",
+   "partner": null
+  },
+  "meropenem": {
+   "v": "none",
+   "r": "OXA-23 (and NDM if present) hydrolyses it alone",
+   "q": "5.1",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime-avibactam": {
+   "v": "none",
+   "r": "Inhibitor does not block Acinetobacter OXA-23 or NDM",
+   "q": "none",
+   "partner": null
+  },
+  "aztreonam-avibactam": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "ceftolozane-tazobactam": {
+   "v": "none",
+   "r": "Inhibitor does not block Acinetobacter OXA-23 or NDM",
+   "q": "none",
+   "partner": null
+  },
+  "cefiderocol": {
+   "v": "test",
+   "r": "Only about 60 percent of NDM strains susceptible; combine",
+   "q": "5.3",
+   "partner": "minocycline or polymyxin B"
+  },
+  "sulbactam-durlobactam": {
+   "v": "none",
+   "r": "Durlobactam does not inhibit NDM",
+   "q": "5.1",
+   "partner": null
+  },
+  "meropenem-vaborbactam": {
+   "v": "none",
+   "r": "Inhibitor does not block Acinetobacter OXA-23 or NDM",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "none",
+   "r": "Inhibitor does not block Acinetobacter OXA-23 or NDM",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Carbapenemase and ADC cephalosporinase defeat it",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "unsure",
+   "r": "IDSA silent; high MICs, limited Acinetobacter clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "amikacin": {
+   "v": "trap",
+   "r": "Methylases and modifying enzymes common; poor lung levels alone",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "trap",
+   "r": "Methylases and modifying enzymes common; poor lung levels alone",
+   "q": "none",
+   "partner": null
+  },
+  "polymyxin-b": {
+   "v": "trap",
+   "r": "Poor lung killing and narrow window; never alone",
+   "q": "5.5",
+   "partner": "cefiderocol or minocycline"
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Poor lung killing, low survival alone; polymyxin B preferred",
+   "q": "5.5",
+   "partner": "cefiderocol or minocycline"
+  },
+  "fosfomycin-iv": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "tigecycline": {
+   "v": "test",
+   "r": "High dose, MIC-dependent, no breakpoint; only in combination",
+   "q": "5.4",
+   "partner": "cefiderocol or polymyxin B"
+  },
+  "minocycline": {
+   "v": "test",
+   "r": "Fewer than half susceptible; combine",
+   "q": "5.4",
+   "partner": "cefiderocol or polymyxin B"
+  },
+  "doxycycline": {
+   "v": "test",
+   "r": "Efflux resistance common; minocycline is the preferred tetracycline",
+   "q": "none",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "Usually resistant by gyrase mutation and efflux; susceptible report only",
+   "q": "none",
+   "partner": null
+  },
+  "levofloxacin": {
+   "v": "test",
+   "r": "Usually resistant by gyrase mutation and efflux; susceptible report only",
+   "q": "none",
+   "partner": null
+  },
+  "vancomycin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "linezolid": {
+   "v": "none",
+   "r": "Effluxed; no useful Gram-negative activity",
+   "q": "none",
+   "partner": null
+  },
+  "daptomycin": {
+   "v": "none",
+   "r": "No Gram-negative activity; also inactivated by surfactant in lung",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "co-trimoxazole": {
+   "v": "test",
+   "r": "Usually resistant; use only on a susceptible report",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  }
+ },
+ "eco-esbl": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "trap",
+   "r": "May test susceptible; not suggested for ESBL bacteraemia",
+   "q": "1.3",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "trap",
+   "r": "May test susceptible; same inhibitor concerns as piperacillin-tazobactam",
+   "q": "none",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "first",
+   "r": "IDSA preferred for critically ill ESBL infection",
+   "q": "1.3",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Hydrolysed by CTX-M ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "works",
+   "r": "Active against ESBL; reserve for carbapenem-resistant organisms",
+   "q": "1.7",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "works",
+   "r": "IDSA alternative outside the urinary tract",
+   "q": "1.3",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Active against ESBL producers; reserve; IDSA silent",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "Not an ESBL substrate, but co-resistance common; confirm susceptibility",
+   "q": "1.2",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Active in vitro but toxic, inferior and unnecessary here",
+   "q": "none",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "Tests susceptible, but missed noninferiority in bacteraemic urinary infection",
+   "q": "1.2",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "May test susceptible, but serum levels inadequate for bacteraemia",
+   "q": "1.3",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "May test susceptible, but serum levels inadequate for bacteraemia",
+   "q": "1.3",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "Good step-down if susceptible; co-resistance common",
+   "q": "1.3",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "kpn-oxa48": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Carbapenemase not blocked by the old inhibitor",
+   "q": "none",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Hydrolysed by the KPC or co-produced ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "Carbapenemase not blocked by the old inhibitor",
+   "q": "none",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Hydrolysed by the KPC or co-produced ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "trap",
+   "r": "MIC may look low; OXA-48 still hydrolyses it, failures occur",
+   "q": "3.6",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Spared by OXA-48, but the ESBL hydrolyses it",
+   "q": "3.6",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "trap",
+   "r": "Relebactam barely inhibits OXA-48; avoid even if susceptible",
+   "q": "3.6",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "test",
+   "r": "Cefepime weak OXA-48 substrate; activity variable; IDSA does not list it",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Zidebactam PBP2 binding keeps activity; IDSA silent, limited clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "Modifying enzymes vary by isolate; confirm susceptibility",
+   "q": "3.2",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Polymyxin-based regimens did worse than ceftazidime-avibactam",
+   "q": "3.6",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "fosA inactivates it and resistance emerges; not for bacteraemia alone",
+   "q": "3.8",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Low serum levels; less active than tigecycline; not for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Low serum levels; not for bloodstream infection",
+   "q": "3.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "kpn-ndm": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "NDM hydrolyses it; old inhibitors do not block NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "NDM hydrolyses all cephalosporins of this type",
+   "q": "3.5",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "NDM hydrolyses carbapenems",
+   "q": "3.5",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "trap",
+   "r": "Stable to NDM, but co-produced serine enzymes hydrolyse it",
+   "q": "3.5",
+   "partner": "ceftazidime-avibactam"
+  },
+  "imipenem-relebactam": {
+   "v": "none",
+   "r": "Relebactam does not inhibit NDM",
+   "q": "3.5",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Enmetazobactam does not inhibit NDM",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Zidebactam binds PBP2, active despite NDM; IDSA silent, clinical data limited",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "NDM strains often carry 16S methylase; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Active in vitro; inferior survival versus beta-lactam regimens",
+   "q": "3.5",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "fosA inactivates it and resistance emerges; not for bacteraemia alone",
+   "q": "3.8",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Low serum levels; less active than tigecycline; not for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Low serum levels; not for bloodstream infection",
+   "q": "3.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "kpn-kpc": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Carbapenemase not blocked by the old inhibitor",
+   "q": "none",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Hydrolysed by the KPC or co-produced ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "Carbapenemase not blocked by the old inhibitor",
+   "q": "none",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Hydrolysed by the KPC or co-produced ESBL",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "KPC hydrolyses imipenem",
+   "q": "3.4",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "KPC hydrolyses aztreonam",
+   "q": "3.4",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "first",
+   "r": "IDSA preferred for KPC",
+   "q": "3.4",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Enmetazobactam does not reliably inhibit KPC",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Zidebactam PBP2 binding keeps activity; IDSA silent, limited clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "Modifying enzymes vary by isolate; confirm susceptibility",
+   "q": "3.2",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Beta-lactam/inhibitors gave better outcomes and less toxicity than polymyxins",
+   "q": "3.4",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "fosA inactivates it and resistance emerges; not for bacteraemia alone",
+   "q": "3.8",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Low serum levels; less active than tigecycline; not for bacteraemia",
+   "q": "3.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Low serum levels; not for bloodstream infection",
+   "q": "3.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "CRE susceptibility is low; use only if susceptible",
+   "q": "3.2",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "ecl-ampc": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Basal AmpC gives intrinsic resistance; clavulanate not protective",
+   "q": "2.1",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "trap",
+   "r": "May test susceptible; AmpC resistance emerges on therapy",
+   "q": "2.4",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "trap",
+   "r": "Sulbactam poorly inhibits AmpC; resistance emerges on therapy",
+   "q": "none",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "trap",
+   "r": "AmpC substrate like ceftriaxone; resistance emerges",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "works",
+   "r": "Stable to AmpC; broader than cefepime, the preferred drug",
+   "q": "2.2",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "trap",
+   "r": "May test susceptible; hydrolysed once AmpC is raised",
+   "q": "2.2",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "works",
+   "r": "Active; reserve for carbapenem-resistant organisms",
+   "q": "2.6",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "works",
+   "r": "Active; reserve for ESBL or ESBL plus AmpC",
+   "q": "2.3",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Cefepime is AmpC-stable; inhibitor unnecessary; IDSA silent",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "Not an AmpC substrate; effective if it tests susceptible",
+   "q": "2.7",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Heteroresistance common in E. cloacae; toxic and unnecessary",
+   "q": "none",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "Chromosomal fosA; no outcome data for bacteraemia",
+   "q": "none",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Not an AmpC substrate, but serum levels too low for bacteraemia",
+   "q": "2.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Not an AmpC substrate, but serum levels too low for bacteraemia",
+   "q": "2.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "Not an AmpC substrate; effective when susceptible",
+   "q": "2.7",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "trap",
+   "r": "May test susceptible; no useful blood levels, urine only",
+   "q": "1.3",
+   "partner": null
+  }
+ },
+ "sma-wt": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Basal AmpC gives intrinsic resistance",
+   "q": "2.2",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "works",
+   "r": "Low AmpC risk; reasonable when susceptible",
+   "q": "2.2",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "test",
+   "r": "Usually active, no strong data; confirm susceptibility",
+   "q": "none",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "test",
+   "r": "MICs run higher in Serratia; activity variable",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "works",
+   "r": "AmpC-stable; broader than needed",
+   "q": "2.2",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "works",
+   "r": "Low AmpC risk; reasonable when susceptible",
+   "q": "2.2",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "works",
+   "r": "Imipenem already active; reserve",
+   "q": "2.6",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "works",
+   "r": "Cefepime alone is active; inhibitor unnecessary",
+   "q": "2.3",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Cefepime alone is active; inhibitor unnecessary",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "test",
+   "r": "Usually active in Serratia; use on susceptible report",
+   "q": "2.7",
+   "partner": null
+  },
+  "colistin": {
+   "v": "none",
+   "r": "Serratia is intrinsically polymyxin resistant",
+   "q": "none",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "Chromosomal fosA; no outcome data for bacteraemia",
+   "q": "none",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "trap",
+   "r": "Not an AmpC substrate, but serum levels too low for bacteraemia",
+   "q": "2.7",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "trap",
+   "r": "Not an AmpC substrate, but serum levels too low for bacteraemia",
+   "q": "2.7",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "Choose by susceptibility report; not an AmpC substrate",
+   "q": "2.1",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "none",
+   "r": "Serratia is intrinsically resistant",
+   "q": "none",
+   "partner": null
+  }
+ },
+ "pae-wt": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "first",
+   "r": "Traditional antipseudomonal beta-lactam preferred; extended infusion",
+   "q": "4.1",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "test",
+   "r": "Cefoperazone antipseudomonal; no CLSI Pseudomonas standing; confirm susceptibility",
+   "q": "none",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "works",
+   "r": "Active, but non-carbapenem preferred; resistance emerges most often",
+   "q": "4.1",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "first",
+   "r": "Listed traditional antipseudomonal beta-lactam when susceptible",
+   "q": "4.1",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "works",
+   "r": "Active; reserve for resistant isolates",
+   "q": "4.1",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "works",
+   "r": "Cefepime component is active; inhibitor adds nothing",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "works",
+   "r": "Active; reserve for resistant isolates",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "trap",
+   "r": "No current Pseudomonas breakpoint; poor lung levels, not alone",
+   "q": "4.6",
+   "partner": "an active beta-lactam"
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Tests active, but poor lung levels and toxic; unnecessary",
+   "q": "none",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "Intrinsic fosA and rapid resistance; no breakpoint",
+   "q": "none",
+   "partner": "an active beta-lactam"
+  },
+  "minocycline": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "works",
+   "r": "Active when susceptible, high dose; favoured over carbapenems",
+   "q": "4.1",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  }
+ },
+ "pae-dtr": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Nonsusceptible by the definition of DTR",
+   "q": "4.1",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "none",
+   "r": "Derepressed AmpC and efflux defeat it",
+   "q": "none",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Intrinsic Pseudomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "Nonsusceptible by the definition of DTR",
+   "q": "4.1",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Nonsusceptible by the definition of DTR",
+   "q": "4.1",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "first",
+   "r": "IDSA preferred if susceptible; ceftolozane-tazobactam leads in pneumonia",
+   "q": "4.3",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Cefepime-resistant by definition; inhibitor does not restore it",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "test",
+   "r": "Zidebactam PBP2 binding helps, but MICs vary; IDSA silent",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "trap",
+   "r": "No current Pseudomonas breakpoint; poor lung levels, not alone",
+   "q": "4.6",
+   "partner": "an active beta-lactam"
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Poor lung levels; polymyxin B preferred, never alone",
+   "q": "4.6",
+   "partner": "a newer beta-lactam"
+  },
+  "fosfomycin-iv": {
+   "v": "trap",
+   "r": "Intrinsic fosA and rapid resistance; no breakpoint",
+   "q": "none",
+   "partner": "an active beta-lactam"
+  },
+  "minocycline": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  },
+  "doxycycline": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "none",
+   "r": "Nonsusceptible by the definition of DTR",
+   "q": "4.1",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "none",
+   "r": "Intrinsic resistance, mainly efflux",
+   "q": "none",
+   "partner": null
+  }
+ },
+ "aba-oxa23": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "none",
+   "r": "Carbapenemase and ADC cephalosporinase defeat it",
+   "q": "none",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "trap",
+   "r": "OXA-23 hydrolyses sulbactam; susceptible result unreliable",
+   "q": "5.2",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "OXA-23 hydrolyses it; only as partner",
+   "q": "5.1",
+   "partner": "sulbactam-durlobactam"
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "imipenem-relebactam": {
+   "v": "none",
+   "r": "Inhibitor does not block Acinetobacter OXA-23 or NDM",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "Carbapenemase and ADC cephalosporinase defeat it",
+   "q": "none",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "unsure",
+   "r": "IDSA silent; high MICs, limited Acinetobacter clinical data",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "trap",
+   "r": "Methylases and modifying enzymes common; poor lung levels alone",
+   "q": "none",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Poor lung killing, low survival alone; polymyxin B preferred",
+   "q": "5.5",
+   "partner": "cefiderocol, minocycline or high-dose ampicillin-sulbactam"
+  },
+  "fosfomycin-iv": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "test",
+   "r": "Fewer than half susceptible; combine",
+   "q": "5.4",
+   "partner": "high-dose ampicillin-sulbactam, cefiderocol or polymyxin B"
+  },
+  "doxycycline": {
+   "v": "test",
+   "r": "Efflux resistance common; minocycline is the preferred tetracycline",
+   "q": "none",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "test",
+   "r": "Usually resistant by gyrase mutation and efflux; susceptible report only",
+   "q": "none",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "none",
+   "r": "Intrinsic Acinetobacter resistance",
+   "q": "none",
+   "partner": null
+  }
+ },
+ "stm-wt": {
+  "benzylpenicillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "ampicillin": {
+   "v": "none",
+   "r": "Hydrolysed by intrinsic or acquired beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "cloxacillin": {
+   "v": "none",
+   "r": "Intrinsic resistance: poor entry and beta-lactamase",
+   "q": "none",
+   "partner": null
+  },
+  "amoxicillin-clavulanate": {
+   "v": "none",
+   "r": "L1 and L2 beta-lactamases hydrolyse it",
+   "q": "6.2",
+   "partner": null
+  },
+  "cefazolin": {
+   "v": "none",
+   "r": "Hydrolysed; first-generation cephalosporin has no activity here",
+   "q": "none",
+   "partner": null
+  },
+  "ceftazidime": {
+   "v": "trap",
+   "r": "Can test susceptible; L1/L2 inactivate it, breakpoint withdrawn",
+   "q": "6.6",
+   "partner": null
+  },
+  "cefoperazone-sulbactam": {
+   "v": "trap",
+   "r": "May look susceptible; L1 and L2 hydrolyse it",
+   "q": "6.2",
+   "partner": null
+  },
+  "ceftaroline": {
+   "v": "none",
+   "r": "L1 and L2 beta-lactamases hydrolyse it",
+   "q": "6.2",
+   "partner": null
+  },
+  "imipenem": {
+   "v": "none",
+   "r": "L1 metallo-beta-lactamase gives intrinsic resistance",
+   "q": "6.2",
+   "partner": null
+  },
+  "aztreonam": {
+   "v": "none",
+   "r": "Escapes L1, but L2 hydrolyses it",
+   "q": "6.2",
+   "partner": "avibactam (aztreonam-avibactam)"
+  },
+  "imipenem-relebactam": {
+   "v": "none",
+   "r": "Relebactam does not inhibit L1",
+   "q": "6.2",
+   "partner": null
+  },
+  "cefepime-enmetazobactam": {
+   "v": "none",
+   "r": "L1 hydrolyses cefepime; enmetazobactam does not block L1",
+   "q": "6.2",
+   "partner": null
+  },
+  "cefepime-zidebactam": {
+   "v": "unsure",
+   "r": "IDSA silent; in vitro activity variable, no breakpoint",
+   "q": "none",
+   "partner": null
+  },
+  "gentamicin": {
+   "v": "none",
+   "r": "Chromosomal acetyltransferase and efflux: intrinsic resistance",
+   "q": "none",
+   "partner": null
+  },
+  "colistin": {
+   "v": "trap",
+   "r": "Unreliable testing, heteroresistance, poor lung levels",
+   "q": "none",
+   "partner": null
+  },
+  "fosfomycin-iv": {
+   "v": "none",
+   "r": "Intrinsic Stenotrophomonas resistance",
+   "q": "none",
+   "partner": null
+  },
+  "minocycline": {
+   "v": "works",
+   "r": "About 90 percent susceptible; IDSA alternative within combination",
+   "q": "6.4",
+   "partner": "a second active agent (levofloxacin, co-trimoxazole or aztreonam-avibactam)"
+  },
+  "doxycycline": {
+   "v": "unsure",
+   "r": "No breakpoint or target data; minocycline is the studied tetracycline",
+   "q": "6.4",
+   "partner": null
+  },
+  "ciprofloxacin": {
+   "v": "trap",
+   "r": "No breakpoint, weaker than levofloxacin; resistance emerges quickly",
+   "q": "6.3",
+   "partner": null
+  },
+  "teicoplanin": {
+   "v": "none",
+   "r": "Glycopeptide cannot cross the Gram-negative outer membrane",
+   "q": "none",
+   "partner": null
+  },
+  "clindamycin": {
+   "v": "none",
+   "r": "Intrinsic Gram-negative resistance",
+   "q": "none",
+   "partner": null
+  },
+  "azithromycin": {
+   "v": "none",
+   "r": "No reliable bactericidal activity against this Gram-negative",
+   "q": "none",
+   "partner": null
+  },
+  "metronidazole": {
+   "v": "none",
+   "r": "Anaerobes only; aerobic Gram-negatives are resistant",
+   "q": "none",
+   "partner": null
+  },
+  "nitrofurantoin": {
+   "v": "none",
+   "r": "Intrinsic Stenotrophomonas resistance",
+   "q": "none",
+   "partner": null
+  }
+ }
+}

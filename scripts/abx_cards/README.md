@@ -1,0 +1,30 @@
+# Antibiotic card generator
+
+Source of the cards behind the Antibiotics page. The content is in the Python files; the JSON beside them is output.
+A hand edit to a JSON file is lost at the next build.
+
+```bash
+python scripts/abx_cards/build.py          # rebuild and copy the four portal files into antibiotic_cards/
+python scripts/test_abx.py                 # check them
+```
+
+| File | Holds |
+| --- | --- |
+| `generator/data.py` | The 12 pilot cards and their drugs; rulings and source patches at the end |
+| `generator/newbugs.py`, `newbugs2.py`, `pilotext.py`, `base.py` | The 28 later bugs and 24 later drugs |
+| `generator/build.py`, `build_full.py` | Write the pilot files, then the later ones (`build_full.py` holds the later rulings) |
+| `generator/blind-pilot.json`, `blind-new.json` | Answers of the blind second check |
+| `*.json` | Output. `bugs-new.json` must stay committed: the CLSI table reads it before the build rewrites it |
+
+## Two files that are not in git
+
+`generator/clsi_table.py` and `generator/clsipatch.py` come from a licensed copy of CLSI M100 (Appendix B), so they
+are ignored by git and the build stops without them. The only lasting copy is in the owner's private
+"Antibiotic roulette hand-off" artifact (`generator/clsi_table.py.txt`, `clsipatch.py.txt`; drop the `.txt`).
+Cite CLSI on cards; do not reproduce its tables.
+
+## Rules
+
+- No card is signed until `signoff.by` and `signoff.on` are filled, on the owner's own word.
+- No invented figure, source or verdict. A pair with no source stays ungraded.
+- No hedge wording on cards; the only caveat is "Confirm with local protocol". No doses.
