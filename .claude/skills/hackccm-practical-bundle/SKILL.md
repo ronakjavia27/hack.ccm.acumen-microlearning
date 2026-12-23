@@ -14,18 +14,22 @@ A Practical page is a normal **note bundle** (same two files, same validator, sa
 | `tiles.md` | tile names, `order` bands, slug conventions, the current page list |
 | `examples/crrt-instrument/` | a full instrument page: 7 numbered points, flowchart, tables |
 | `examples/mcs-comparison/` | a comparison page: one section, one table |
+| `examples/flotrac-elaborated/` | **the depth to aim for**: an instrument page with At a glance, cited points, figure, examiner Q&A and references |
 
 ## Depth and evidence standard (approved by the owner on the pilot pages)
 
-Worked example: `practical_bundles/7xc274ge/topic.md` (FloTrac); a second with a timing figure and trial table: `practical_bundles/w62ac3da/topic.md` (IABP).
+Worked example: `examples/flotrac-elaborated/` (the FloTrac page). In the repo, `practical_bundles/w62ac3da/topic.md` (IABP) shows a timing figure and a trial table.
 
 * **Instrument page**, about 1,400-1,800 words before references: `At a glance`, the 7 numbered points (each about 250 words at most), `## Examiner questions {#viva-questions toc="Viva Q&A"}` with 6-8 `::: ask` blocks, `## References {#refs toc="Refs"}` with `::: refs`.
 * Per point: mechanism; part -> function; the reason behind each important indication or contraindication; value plus why; problem -> cause -> action table; complications split into insertion / in use / removal with prevention and management; key trials (design, n, result, take-home) and the guideline position.
 * 1-2 diagrams where a picture teaches (`::: figure` SVG or `grid flow`).
 * **Comparison / part-intro page**, about 500-900 words: why each option wins, a "which one when" flowchart, Q&A, references.
-* **Viva Toolkit page**: fact-check and cite only.
+* **Viva Toolkit page**: fact-check and cite only. A sheet must not contradict its instrument page: where the page was corrected or annotated, add the same point beside the sheet line.
 * **Evidence**: cite only records you have looked up (PubMed or the guideline itself), with PMID and DOI link. A number, trial result or guideline statement you cannot verify is left out when new, or kept and reported to the owner when it came from the owner's source. Never change the owner's number silently. No record from memory.
 * Tables: at most 3 columns with `{: .fit}` wherever possible. No soft hyphens or other invisible characters.
+* **Cite only what you read.** Check the abstract or text states the claim, not just that the trial exists. A composite end point is not evidence for each of its parts. A document with no abstract may only name its source.
+* A figure or flowchart teaches as much as the text: view it in light and dark, and check no branch or arrow says something unsafe or different from the text.
+* In the repo, record what was changed, what the literature disputes, what was read only as an abstract and what stays unverified in `docs/PRACTICAL_REVIEW.md`.
 * Editing an existing page: export it, edit the copy (keep header, frontmatter, section ids), validate, ingest through `DROP_FOLDER`; then `python scripts/practical_noloss.py <slug>` (numbers and bold terms only: reread reworded claims yourself).
 
 ## Rules that matter most

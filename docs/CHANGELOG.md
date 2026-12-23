@@ -25,7 +25,7 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Files:** `practical_bundles/` (82 pages; 85 with the 3 pilot pages in the entry below), `docs/PRACTICAL_REVIEW.md` (new)
 - **Dependencies checked:** content only; no code, portal API, KV or progress-key change
 - **Verification:** bundle validator passes on every page; `scripts/practical_noloss.py` reports no lost number or bold term; `scripts/test_note_bundle.py` 112/112; 390 px light and dark: every citation resolves, page width holds, original wide tables scroll sideways as before
-- **Docs updated:** this file, PRACTICAL_REVIEW
+- **Docs updated:** this file, PRACTICAL_REVIEW, FEATURES, PROJECT_STATUS, AGENTS, FILE_INDEX, `hackccm-practical-bundle` SKILL.md and its new worked example `examples/flotrac-elaborated/` (DEPENDENCY_MAP and ARCHITECTURE unchanged: no contract or topology change)
 - **Follow-ups:** owner's clinical review; not on `main`
 
 ## 2026-12-22 — Practical elaboration pilot: collapsible examiner Q&A, phone-fit tables, 3 cited pages
