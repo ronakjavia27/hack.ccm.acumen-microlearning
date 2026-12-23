@@ -46,7 +46,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 
 import revamped_webapp as legacy
 from acumen_core.config import PORTAL_STATIC_DIR, THEORY_MDS_DIR as _THEORY_BASE
-from portal import practical
+from portal import abx, practical
 
 app = FastAPI(title="hack.CCM — redefined UI")
 
@@ -433,6 +433,13 @@ async def redefined_related(request: Request, ref: str, limit: int = 12):
                     "type": c.get("type"), "reason": edge.get("reason"), "weight": edge.get("weight", 0)})
     out.sort(key=lambda x: -float(x.get("weight") or 0))
     return {"items": out[: max(1, min(limit, 40))]}
+
+
+@app.get("/api/redefined/abx")
+async def redefined_abx(request: Request):
+    """Antibiotic roulette cards. Admin-only while they await sign-off; the files are not public assets."""
+    _admin_or_403(request)
+    return abx.payload(include_unsigned=True)
 
 
 @app.get("/api/redefined/guideline")
@@ -825,6 +832,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>(function(){var t=localStorage.getItem('hc2-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;var f=localStorage.getItem('hc2-fs');if(f)document.documentElement.style.setProperty('--read-fs',f+'px')})();</script>
 <link rel="stylesheet" href="/assets/redefined.css?v=__CSS_V__">
+<meta name="abx-css" content="/assets/abx.css?v=__ABX_CSS_V__">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -938,6 +946,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 
 <script defer src="/assets/calculators.js?v=__CALC_V__"></script>
 <script src="/assets/practical-art.js?v=__ART_V__"></script>
+<script src="/assets/abx.js?v=__ABX_V__"></script>
 <script src="/assets/redefined.js?v=__JS_V__"></script>
 </body>
 </html>
@@ -947,7 +956,8 @@ PAGE_HTML = r"""<!DOCTYPE html>
 # Page CSS/JS live in portal_static/ so browsers and Vercel's edge can cache them.
 # The ?v= content hash changes whenever a file changes, so the long cache is safe.
 _ASSET_TYPES = {"redefined.css": "text/css; charset=utf-8", "redefined.js": "text/javascript; charset=utf-8",
-                "calculators.js": "text/javascript; charset=utf-8", "practical-art.js": "text/javascript; charset=utf-8"}
+                "calculators.js": "text/javascript; charset=utf-8", "practical-art.js": "text/javascript; charset=utf-8",
+                "abx.js": "text/javascript; charset=utf-8", "abx.css": "text/css; charset=utf-8"}
 _ASSETS = {}
 for _name, _ctype in _ASSET_TYPES.items():
     with open(os.path.join(PORTAL_STATIC_DIR, _name), "rb") as _f:
@@ -956,7 +966,9 @@ for _name, _ctype in _ASSET_TYPES.items():
 PAGE_HTML = (PAGE_HTML.replace("__CSS_V__", _ASSETS["redefined.css"][2])
              .replace("__JS_V__", _ASSETS["redefined.js"][2])
              .replace("__CALC_V__", _ASSETS["calculators.js"][2])
-             .replace("__ART_V__", _ASSETS["practical-art.js"][2]))
+             .replace("__ART_V__", _ASSETS["practical-art.js"][2])
+             .replace("__ABX_V__", _ASSETS["abx.js"][2])
+             .replace("__ABX_CSS_V__", _ASSETS["abx.css"][2]))
 
 
 @app.get("/assets/{name}")

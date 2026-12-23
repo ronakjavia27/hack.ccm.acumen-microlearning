@@ -344,6 +344,10 @@ AUTHORING NEW NOTES (since the 2026-12-12 archive the library starts empty; arch
   2. Drop both files in DROP_FOLDER (outside the repo); python ingest_watcher.py (INGEST_MODE=bundle) validates, writes note_bundles/<uid>/, projects cards/MCQs/pearls.
   3. Rejected by E-CARD-MEGA / E-META? Split the card / remove the 'source note' wording and re-drop.
 
+ANTIBIOTICS PAGE (admin preview, ?v=abx)
+  python scripts/test_abx.py                               # card checks + admin/learner access (needs httpx)
+  node --check portal_static/abx.js
+
 CALCULATORS (portal overlay, static)
   node scripts/test_calculators.js                         # 25 tests, no dependencies
   node --check portal_static/calculators.js portal_static/redefined.js

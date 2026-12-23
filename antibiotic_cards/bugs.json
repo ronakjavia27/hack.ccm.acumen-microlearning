@@ -1,0 +1,885 @@
+[
+ {
+  "id": "eco-esbl",
+  "organism": "Escherichia coli",
+  "short": "E. coli, ESBL",
+  "group": "enterobacterales",
+  "resistance": [
+   "esbl-ctx-m"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "urine"
+  ],
+  "mechanism": "CTX-M enzymes break penicillins, cephalosporins and aztreonam. Carbapenems survive.",
+  "lab_clue": {
+   "text": "Ceftriaxone MIC of 4 µg/mL or more.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "section 1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "india": {
+   "text": "18.4% of E. coli tested susceptible to cefotaxime in 2025.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 2.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "At what ceftriaxone MIC is ESBL production presumed in E. coli?",
+   "options": [
+    "1 µg/mL",
+    "2 µg/mL",
+    "4 µg/mL",
+    "8 µg/mL"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "section 1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "A susceptible piperacillin-tazobactam report does not make it safe in ESBL bacteraemia.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-oxa48",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, OXA-48-like",
+  "group": "enterobacterales",
+  "resistance": [
+   "oxa-48-like",
+   "esbl-ctx-m"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen"
+  ],
+  "mechanism": "OXA-48-like enzymes break carbapenems slowly and resist the older inhibitors. An ESBL usually travels with them and takes out the cephalosporins.",
+  "lab_clue": {
+   "text": "mCIM positive, eCIM negative. The meropenem MIC can still read low.",
+   "src": [
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "boyd22",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "india": {
+   "text": "OXA-48-like enzymes account for 24 to 34% of carbapenem-resistant isolates.",
+   "src": [
+    {
+     "id": "isccm26",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "if_unavailable": {
+   "text": "Cefiderocol or aztreonam-avibactam.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.6",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "pairs": [],
+  "why": {
+   "stem": "Which inhibitor blocks OXA-48?",
+   "options": [
+    "Avibactam",
+    "Relebactam",
+    "Tazobactam",
+    "Vaborbactam"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.6",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "inhib20",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "In OXA-48, a susceptible meropenem or meropenem-vaborbactam report is not a green light.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-ndm",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, NDM",
+  "group": "enterobacterales",
+  "resistance": [
+   "mbl-ndm"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen"
+  ],
+  "mechanism": "NDM is a metallo-β-lactamase. It uses zinc to break every traditional β-lactam except aztreonam.",
+  "lab_clue": {
+   "text": "mCIM positive, eCIM positive.",
+   "src": [
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "india": {
+   "text": "NDM accounts for 32.5 to 56% of carbapenem-resistant isolates.",
+   "src": [
+    {
+     "id": "isccm26",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam plus aztreonam, given together.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.5",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Which feature of NDM lets it escape avibactam?",
+   "options": [
+    "Loss of the OmpK36 porin",
+    "Serine-based active site",
+    "Zinc-dependent active site",
+    "Altered PBP3 target"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "inhib20",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Ask the lab which carbapenemase it is before you choose the β-lactam.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "kpn-kpc",
+  "organism": "Klebsiella pneumoniae",
+  "short": "K. pneumoniae, KPC",
+  "group": "enterobacterales",
+  "resistance": [
+   "kpc"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "abdomen"
+  ],
+  "mechanism": "KPC is a serine carbapenemase. The newer inhibitors block it, and that rescues the β-lactam.",
+  "lab_clue": {
+   "text": "mCIM positive, eCIM negative. A gene test separates KPC from OXA-48-like.",
+   "src": [
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "india": {
+   "text": "NDM and OXA-48-like are the two commonest carbapenemases in India, ahead of KPC.",
+   "src": [
+    {
+     "id": "boyd22",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "if_unavailable": {
+   "text": "Aztreonam-avibactam or cefiderocol.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q3.4",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "pairs": [],
+  "why": {
+   "stem": "KPC belongs to which Ambler class?",
+   "options": [
+    "Class A",
+    "Class B",
+    "Class C",
+    "Class D"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "inhib20",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "For KPC choose meropenem-vaborbactam or ceftazidime-avibactam, and recheck susceptibility if the patient relapses.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "ecl-ampc",
+  "organism": "Enterobacter cloacae complex",
+  "short": "E. cloacae complex, AmpC",
+  "group": "enterobacterales",
+  "resistance": [
+   "ampc-inducible"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "mechanism": "AmpC sits on the chromosome and switches on when certain β-lactams are present. A susceptible report on day 1 can turn resistant during treatment.",
+  "lab_clue": {
+   "text": "The species name is the clue. Suspect AmpC even when ceftriaxone reads susceptible.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q2.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which drug strongly induces AmpC yet stays stable to it?",
+   "options": [
+    "Cefepime",
+    "Ceftriaxone",
+    "Imipenem",
+    "Piperacillin-tazobactam"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q2.2",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "take_home": "Four organisms carry the moderate risk: E. cloacae complex, K. aerogenes, C. freundii and Hafnia alvei.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "sma-wt",
+  "organism": "Serratia marcescens",
+  "short": "Serratia marcescens",
+  "group": "enterobacterales",
+  "resistance": [
+   "polymyxin-intrinsic"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "mechanism": "Serratia is born resistant to polymyxins. Its AmpC rarely matters in practice.",
+  "lab_clue": {
+   "text": "Resistant to colistin and polymyxin B, while ceftriaxone reads susceptible.",
+   "src": [
+    {
+     "id": "poirel17",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "idsa26",
+     "at": "Q2.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Why does polymyxin B fail against Serratia?",
+   "options": [
+    "Modified lipid A",
+    "Porin loss",
+    "Drug hydrolysis",
+    "AcrAB-TolC efflux"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "poirel17",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Proteus, Providencia, Morganella, Serratia and Burkholderia are intrinsically polymyxin-resistant.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "pae-wt",
+  "organism": "Pseudomonas aeruginosa",
+  "short": "P. aeruginosa, susceptible",
+  "group": "non-fermenters",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "mechanism": "Efflux pumps, a tight outer membrane and its own AmpC keep many common drugs out before any resistance is acquired.",
+  "lab_clue": {
+   "text": "Susceptible to piperacillin-tazobactam, ceftazidime, cefepime and meropenem.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q4.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "india": {
+   "text": "In 2025, 67.9% of P. aeruginosa were susceptible to meropenem, and 52.5% of ICU isolates.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 3.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which pump makes P. aeruginosa intrinsically resistant to tigecycline?",
+   "options": [
+    "AcrAB-TolC",
+    "MexAB-OprM",
+    "MexCD-OprJ",
+    "MexXY-OprM"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "dean03",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Ertapenem and ceftriaxone miss Pseudomonas, even the susceptible kind.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "pae-dtr",
+  "organism": "Pseudomonas aeruginosa",
+  "short": "P. aeruginosa, DTR",
+  "group": "non-fermenters",
+  "resistance": [
+   "dtr",
+   "ampc-derepressed",
+   "oprd-loss",
+   "efflux-mex"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "mechanism": "AmpC overproduction, loss of the OprD porin and efflux pumps add up until every first-line drug fails.",
+  "lab_clue": {
+   "text": "Non-susceptible to piperacillin-tazobactam, ceftazidime, cefepime, aztreonam, meropenem, imipenem, ciprofloxacin and levofloxacin.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "section 4",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "india": {
+   "text": "In 2025, ceftazidime-avibactam was active against 57.2% of all P. aeruginosa tested, and 44.2% from ICUs.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 3.1",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "if_unavailable": {
+   "text": "Ceftazidime-avibactam or imipenem-relebactam, then cefiderocol, on a susceptible report.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q4.3",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "pairs": [],
+  "why": {
+   "stem": "Loss of which outer membrane protein drives imipenem resistance in P. aeruginosa?",
+   "options": [
+    "OmpK36",
+    "OprD",
+    "OprJ",
+    "OprM"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "pa23",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Ceftolozane-tazobactam leads in DTR Pseudomonas pneumonia, unless the bug carries a metallo-β-lactamase.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "aba-oxa23",
+  "organism": "Acinetobacter baumannii",
+  "short": "A. baumannii, OXA-23 (CRAB)",
+  "group": "non-fermenters",
+  "resistance": [
+   "oxa-23"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "mechanism": "OXA-23 breaks carbapenems. Sulbactam kills Acinetobacter directly, and durlobactam protects it.",
+  "lab_clue": {
+   "text": "Meropenem and imipenem both resistant. OXA-23 was found in 91.7% of 133 Indian isolates.",
+   "src": [
+    {
+     "id": "amar25",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "india": {
+   "text": "Only 12.8% of A. baumannii were susceptible to meropenem in 2025. ISCCM strongly recommends a sulbactam-based regimen.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 3.4",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "isccm26",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "if_unavailable": {
+   "text": "High-dose ampicillin-sulbactam plus polymyxin B or minocycline.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q5.2",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "isccm26",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "pairs": [
+   [
+    "sulbactam-durlobactam",
+    "meropenem"
+   ],
+   [
+    "sulbactam-durlobactam",
+    "imipenem"
+   ],
+   [
+    "ampicillin-sulbactam",
+    "polymyxin-b"
+   ]
+  ],
+  "why": {
+   "stem": "What does sulbactam bind to kill Acinetobacter?",
+   "options": [
+    "PBP1 and PBP3",
+    "PBP2a",
+    "Lipid A",
+    "The 30S ribosome"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "xacduro",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "In CRAB, sulbactam is the antibiotic and not just the inhibitor.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "stm-wt",
+  "organism": "Stenotrophomonas maltophilia",
+  "short": "S. maltophilia",
+  "group": "non-fermenters",
+  "resistance": [
+   "l1-mbl",
+   "l2-serine"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "mechanism": "Two chromosomal enzymes, L1 and L2, take out carbapenems and most other β-lactams from birth.",
+  "lab_clue": {
+   "text": "A non-fermenter that resists meropenem but reads susceptible to co-trimoxazole.",
+   "src": [
+    {
+     "id": "mojica22",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "clsi34",
+     "at": "Table B2",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "india": {
+   "text": "In 2025, 87% of isolates were susceptible to levofloxacin and 85.6% to minocycline.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 3.7",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "if_unavailable": {
+   "text": "Co-trimoxazole with levofloxacin or minocycline.",
+   "src": [
+    {
+     "id": "idsa26",
+     "at": "Q6.3",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "idsa26",
+     "at": "Q6.5",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "pairs": [
+   [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ]
+  ],
+  "why": {
+   "stem": "Which enzyme lets S. maltophilia destroy meropenem?",
+   "options": [
+    "L1",
+    "L2",
+    "OXA-23",
+    "SmQnr"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "mojica22",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "steno21",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Meropenem never covers Stenotrophomonas. Think of it when a non-fermenter grows on a carbapenem.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "sau-mrsa",
+  "organism": "Staphylococcus aureus",
+  "short": "MRSA",
+  "group": "gram-positive",
+  "resistance": [
+   "pbp2a-meca"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung",
+   "blood"
+  ],
+  "mechanism": "mecA makes PBP2a, a target that ordinary β-lactams cannot bind.",
+  "lab_clue": {
+   "text": "Oxacillin-resistant, with mecA or PBP2a detected.",
+   "src": [
+    {
+     "id": "pbp2a19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "india": {
+   "text": "56.8% of S. aureus in tertiary hospitals was MRSA in 2025.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "page 166",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "What lets ceftaroline work where ceftriaxone fails?",
+   "options": [
+    "Binding to D-Ala-D-Ala",
+    "High affinity for PBP2a",
+    "Inhibition of MurA",
+    "Stability to penicillinase"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "pbp2a19",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Daptomycin is an option for MRSA in blood and never for MRSA in lung.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "efm-vana",
+  "organism": "Enterococcus faecium",
+  "short": "E. faecium, vanA (VRE)",
+  "group": "gram-positive",
+  "resistance": [
+   "vana-d-ala-d-lac",
+   "pbp5"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "mechanism": "vanA rebuilds the vancomycin target as D-Ala-D-Lac, and PBP5 already shuts out the β-lactams.",
+  "lab_clue": {
+   "text": "Vancomycin and teicoplanin both resistant. With vanB, teicoplanin stays susceptible.",
+   "src": [
+    {
+     "id": "ent12",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "vre23",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "india": {
+   "text": "33% of E. faecium were vancomycin-resistant in 2025, against 4.4% of E. faecalis.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "page 187",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "What does vanA place at the end of the cell-wall precursor?",
+   "options": [
+    "D-Ala-D-Ala",
+    "D-Ala-D-Glu",
+    "D-Ala-D-Lac",
+    "D-Ala-D-Ser"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "ent12",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "For VRE in blood, choose between linezolid and high-dose daptomycin.",
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ }
+]

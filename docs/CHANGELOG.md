@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-23 — Antibiotics page: roulette and coverage grid (admin preview)
+- **Type:** feature (portal UI, one admin-only API route, new card data folder)
+- **Features:** P-31 (new), P-05 (Today gains a tile)
+- **Summary:** Today shows an **Antibiotics** tile under Daily digest, for admins only. It opens `?v=abx`: a wheel of 12 resistant bacteria, a bet on which of eight antibiotics cover the one it lands on, each verdict with its reason and source, one mechanism question, and a grid comparing one to four antibiotics against all bugs by site; bug of the day, rounds of 3 or 10 and a mastery board (scores in `localStorage`, nothing in KV). The 12 cards are **not signed**; the screen says so. Card rulings of 2026-12-23 are in the data (polymyxins a trap where a β-lactam works, in carbapenem-resistant Enterobacterales and in DTR Pseudomonas; six former blanks graded; tigecycline stays a trap in the lung) and India lines were checked against the ICMR AMR report for 2025. Six pairs still read "No data".
+- **Files:** `portal_static/abx.js`, `portal_static/abx.css` (new), `portal/abx.py` (new), `antibiotic_cards/*.json` (new, generator output), `scripts/test_abx.py` (new), `portal_static/redefined.js` (tile, view, search entry, unmount in `render`), `portal_static/redefined.css` (`.abx-host` colours), `redefined_ui.py` (`GET /api/redefined/abx`, assets), `acumen_core/config.py` (`ABX_CARDS_DIR`)
+- **Dependencies checked:** `render()` now calls `ABX.unmount()` before every view. The screen lives in a shadow root, so portal and prototype styles do not reach each other; portal theme tokens pass through. No KV key, progress field, bookmark, id or feature flag is added.
+- **Verification:** `scripts/test_abx.py` (card integrity; admin 200, signed out 401, learner 403); Playwright at 360, 390, 768 and 1280 px, light and dark: full round, compare grid, picker, no overflow or cut-off column, sticky headers below the top bar, Back mid-spin, keyboard, touch swipe, learner sees no tile. Not tested: real phones, Safari, the Vercel runtime, Google sign-in.
+- **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS, AGENTS, FILE_INDEX, HOW_TO_RUN
+- **Follow-ups:** clinical sign-off of the cards (R21) before learners get access; next bugs and drugs after the live test
+
 ## 2026-12-22 — Activity strip: height no longer jumps when the Today button appears
 - **Type:** fix (portal CSS/JS)
 - **Features:** P-27, P-28
