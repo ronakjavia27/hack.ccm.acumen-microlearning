@@ -35,7 +35,19 @@ for c in CARDS:
 assert set(RUL)-dis-set(R23)=={("pae-wt","AMK"),("pae-dtr","AMK"),("aba-oxa23","AMK")} and not dis-set(RUL)
 O=DATA
 J=lambda n,o: json.dump(o,open(O+n,'w'),ensure_ascii=False,indent=1)
-J('bugs.json',cards);J('cells.json',cells);J('drugs.json',[dict(id=a,name=b,**{"class":c_},target=t,aware=w) for a,b,c_,t,w in D]);J('sources.json',{k:{"title":a,"url":b or None} for k,(a,b) in SRC.items()})
+# What the portal shows in the grid and on the wheel: the row label and tag, and the column name in two lines.
+LABEL={"eco-esbl":("E. coli","ESBL"),"kpn-oxa48":("K. pneumoniae","OXA-48-like"),"kpn-ndm":("K. pneumoniae","NDM"),
+"kpn-kpc":("K. pneumoniae","KPC"),"ecl-ampc":("E. cloacae","AmpC"),"sma-wt":("S. marcescens","Wild type"),
+"pae-wt":("P. aeruginosa","Susceptible"),"pae-dtr":("P. aeruginosa","DTR"),"aba-oxa23":("A. baumannii","OXA-23"),
+"stm-wt":("S. maltophilia","L1 and L2"),"sau-mrsa":("S. aureus","MRSA"),"efm-vana":("E. faecium","vanA VRE")}
+COLUMN={"ampicillin-sulbactam":"Amp-|sulb","piperacillin-tazobactam":"Pip-|taz","ceftriaxone":"Ceftri-|axone",
+"cefepime":"Cef-|epime","ertapenem":"Erta-|penem","meropenem":"Mero-|penem","ceftazidime-avibactam":"Ceftaz-|avi",
+"aztreonam-avibactam":"Aztreo-|avi","ceftolozane-tazobactam":"Ceftol-|tazo","cefiderocol":"Cefide-|rocol",
+"sulbactam-durlobactam":"Sulb-|durlo","meropenem-vaborbactam":"Mero-|vabor","amikacin":"Ami-|kacin",
+"polymyxin-b":"Poly-|myxin B","tigecycline":"Tige-|cycline","levofloxacin":"Levo-|floxacin",
+"co-trimoxazole":"Co-tri-|moxazole","vancomycin":"Vanco-|mycin","linezolid":"Line-|zolid","daptomycin":"Dapto-|mycin"}
+for c in cards: c['label'],c['tag']=LABEL[c['id']]
+J('bugs.json',cards);J('cells.json',cells);J('drugs.json',[dict(id=a,name=b,**{"class":c_},target=t,aware=w,column=COLUMN[a].split("|")) for a,b,c_,t,w in D]);J('sources.json',{k:{"title":a,"url":b or None} for k,(a,b) in SRC.items()})
 NM={d[0]:d[1] for d in D};SY=dict(F="● First choice",W="○ Works",T="◐ Test first",P="▲ Trap",N="✕ No cover")
 SS={"m-ag":"Merck","m-acin":"Merck","m-fq":"Merck","m-staph":"Merck","m-sxt":"Merck","idsa26":"IDSA 2026","ed26":"Editorial 2026","idsa22":"IDSA 2022","isccm26":"ISCCM 2026","isccm24":"ISCCM 2024","merino":"MERINO","ct-cza26":"CID 2026","boyd22":"Boyd 2022","pitout19":"Pitout 2019","inhib20":"Inhibitor review 2020","yahav20":"Yahav 2020","doi16":"Doi 2016","arma19":"India 2015 series","amar25":"Puducherry 2025","sfeir19":"Sfeir 2019","poirel17":"Poirel 2017","dean03":"Dean 2003","kohler96":"Köhler 1996","pa23":"Antibiotics 2023","mojica22":"Mojica 2022","steno21":"Steno review 2021","clsi-tab":"CLSI table","benac19":"Belgian committee 2019","m-pen":"Merck","m-ceph":"Merck","m-carb":"Merck","m-poly":"Merck","m-dap":"Merck","m-ent":"Merck","xacduro":"US label","tygacil":"US label","pbp2a19":"AAC 2019","vre23":"CMR 2023","ent12":"Virulence 2012","icmr-press":"ICMR 2025 via press","icmr25":"ICMR 2025","clsi34":"CLSI M100 Ed34"}
 def ss(s):

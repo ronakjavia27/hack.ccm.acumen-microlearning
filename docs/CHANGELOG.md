@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-23 — Antibiotics: deck rack, a wheel per deck, verdict ladder, bug library
+- **Type:** change (portal UI, admin preview; one payload addition)
+- **Features:** P-31
+- **Summary:** The page now opens on the bug of the day and a rack of decks. Each deck has its own wheel; decks under four bugs are joined as "Mixed ICU bugs", so today's 12 cards show two. Verdicts are a ladder from First choice to No cover, with the reason under the tapped drug; a wrongly picked drug says "Wrong pick" instead of "Missed". New: a bug library with a page per bug (hidden while that bug is being bet on) and a mastery board view. Bug of the day goes straight to the bet.
+- **Files:** `portal_static/abx.js`, `abx.css`, `portal/abx.py` (`decks`, `play`; `_BUG`/`_DRUG` maps removed), `scripts/abx_cards/generator/build.py` (labels and column names now in the cards), `antibiotic_cards/bugs.json` and `drugs.json`, `scripts/test_abx.py`
+- **Dependencies checked:** only `abx.js` reads the payload. Device scores keep the same `abx-pilot-1` shape. Compare and picker are unchanged.
+- **Verification:** `scripts/test_abx.py`; Playwright at 360, 390, 768 and 1280 px, light and dark: the wedge under the pointer matched the announced bug after every spin, deck resume, board and bug-page "spin this bug", day bug, round end, library masking, no overflow. Not tried on a real phone or Safari.
+- **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, AGENTS, FILE_INDEX
+- **Follow-ups:** next commit sizes the grid, picker and sites for 40 bugs and 44 drugs
+
 ## 2026-12-23 — Antibiotics: card generator moved into the repo, two card texts corrected
 - **Type:** infra and content (admin preview)
 - **Features:** P-31

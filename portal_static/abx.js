@@ -20,7 +20,7 @@ const EASY={"Gram-positives":["polymyxin-b","sulbactam-durlobactam","aztreonam-a
 const PASS=7,MAX=4,KEY="abx-pilot-1";
 let D,B={},R={},timers=[],anims=0;
 const mq=typeof matchMedia==="function"?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
-let S={view:"game",phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],rot:0,sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"],site:"main",diff:false,open:null,unfold:false,pin:null,calm:null,pick:null,len:3,day:"",gain:0,tip:null,cell:null,swiped:false};
+let S={view:"home",deck:null,page:null,phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],rot:0,sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"],site:"main",diff:false,open:null,unfold:false,pin:null,calm:null,pick:null,len:3,day:"",gain:0,tip:null,cell:null,swiped:false};
 // Kept on this device only: each day's bug and the best score for every bug.
 let P={days:{},best:{}},wipe=false;
 const calm=()=>S.calm??mq.matches;
@@ -49,7 +49,16 @@ const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 const recall=(o)=>{try{o??=JSON.parse(localStorage.getItem(KEY)||"{}");
   for(const[k,v]of Object.entries(o.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&B[v.b])P.days[k]={b:v.b,t:+v.t||0};
   for(const[k,v]of Object.entries(o.best||{}))if(B[k])P.best[k]=+v||0}catch{}};
-const mastered=()=>D.bugs.filter(b=>P.best[b.id]>=PASS).length;
+const mastered=(list=playable())=>list.filter(b=>P.best[b.id]>=PASS).length;
+const playable=()=>D.bugs.filter(b=>b.play);
+const deck=()=>D.decks.find(d=>d.id===S.deck)||D.decks[0];
+const deckOf=b=>D.decks.find(d=>d.bugs.includes(b));
+// The bugs on the wheel: the chosen deck, or the deck of the bug in hand when that one is from another (the day's bug).
+const wheelBugs=()=>(S.bug&&!deck().bugs.includes(S.bug)&&deckOf(S.bug)||deck()).bugs.map(b=>B[b]);
+// A small deck goes round more than once, so the wheel always has at least six wedges.
+const wedges=()=>{const l=wheelBugs();return Array.from({length:l.length*Math.ceil(6/l.length)},(_,i)=>l[i%l.length])};
+const inHand=()=>["bet","verdict","why"].includes(S.phase);
+function freshSpin(){S.phase="spin";S.bug=null;S.day="";S.pin=null;S.tip=null;S.open=null;S.cell=null;if(S.hist.length>=S.len)S.hist=[]}
 /* the day: one bug and one set of eight drugs, worked out from the date, so everyone gets the same */
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const dayNo=k=>{const[y,m,d]=k.split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
@@ -57,7 +66,7 @@ const dayOf=n=>new Date(n*864e5).toISOString().slice(0,10); // n is a plain day 
 let rnd=Math.random;
 function seeded(seed,f){let a=seed*2654435761>>>0;rnd=()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   try{return f()}finally{rnd=Math.random}}
-function dayBug(k){const n=dayNo(k),len=D.bugs.length,c=Math.floor(n/len),ids=D.bugs.map(b=>b.id).sort(),deck=x=>seeded(x+11,()=>mix(ids));
+function dayBug(k){const n=dayNo(k),len=playable().length,c=Math.floor(n/len),ids=playable().map(b=>b.id).sort(),deck=x=>seeded(x+11,()=>mix(ids));
   const now=deck(c),before=deck(c-1);if(now[0]===before[len-1])[now[0],now[1]]=[now[1],now[0]];return now[n-c*len]}
 function streak(){let n=dayNo(dayKey()),c=0;if(!P.days[dayOf(n)])n--;while(P.days[dayOf(n)]){c++;n--}return c}
 const masked=b=>b===S.bug&&S.phase==="bet";
@@ -82,11 +91,12 @@ function scoreOf(b,opts,marks,star){
 }
 const result=()=>scoreOf(S.bug,S.opts,S.marks,S.star);
 function nextBug(){
-  const due=(S.due||[]).filter(b=>B[b]);if(due.length){const id=due[0];S.due=due.slice(1);return id}
-  const seen=S.hist.map(h=>h.b),missed=S.hist.filter((h,i)=>h.t<7&&S.hist.length-i>=3&&seen.lastIndexOf(h.b)===i).map(h=>h.b);
+  const mine=deck().bugs,due=(S.due||[]).find(b=>mine.includes(b));
+  if(due){S.due=S.due.filter(b=>b!==due);return due}
+  const seen=S.hist.map(h=>h.b),missed=S.hist.filter((h,i)=>h.t<7&&mine.includes(h.b)&&S.hist.length-i>=3&&seen.lastIndexOf(h.b)===i).map(h=>h.b);
   if(missed.length&&Math.random()<.5)return mix(missed)[0];
-  const fresh=D.bugs.filter(b=>!seen.includes(b.id));
-  return mix(fresh.length?fresh:D.bugs.filter(b=>b.id!==seen[seen.length-1]))[0].id;
+  const fresh=mine.filter(b=>!seen.includes(b));
+  return mix(fresh.length?fresh:mine.filter(b=>b!==seen[seen.length-1]))[0];
 }
 // What the round hands to the grid: the star, the first choice, what was misjudged, then other marks.
 function handOver(){
@@ -157,19 +167,20 @@ function mic(id){
 let spinNow=null;
 const pt=(r,a)=>{a=a*Math.PI/180;return(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)};
 function wheel(mini){
-  const n=D.bugs.length,step=360/n,hit=S.phase==="landed"&&!mini?S.bug:null;
+  const list=wedges(),n=list.length,step=360/n,hit=S.phase==="landed"&&!mini?S.bug:null;
   const col={"Enterobacterales":"gn","Non-fermenters":"nf","Gram-positives":"gp"};
-  return`<div class="wheel${mini?" mini":""}" data-f="wheel" data-z="1"><svg class="disc" viewBox="-104 -104 208 208" style="transform:rotate(${S.rot}deg)" role="img" aria-label="Wheel of ${n} bacteria">
-  <circle r="103" fill="var(--hub)"/>${D.bugs.map((b,i)=>{const a=i*step,h=step/2;
+  return`<div class="wheel${mini?" mini":""}" data-f="wheel" data-z="1"><svg class="disc" viewBox="-104 -104 208 208" style="transform:rotate(${S.rot}deg)" role="img" aria-label="Wheel of ${new Set(list.map(b=>b.id)).size} bacteria">
+  <circle r="103" fill="var(--hub)"/>${list.map((b,i)=>{const a=i*step,h=step/2;
   return`<g class="${hit&&hit!==b.id?"off":""}"><path d="M0 0L${pt(99,a-h)}A99 99 0 0 1 ${pt(99,a+h)}Z" fill="var(--${col[b.g]}${i%2+1})" stroke="var(--bg)" stroke-width="1"/><g transform="rotate(${a})" fill="var(--wt)"><text x="88" y="-1.200" text-anchor="end" font-size="8.500" font-style="italic">${esc(b.n)}</text><text x="88" y="8.400" text-anchor="end" font-size="8.400" style="font-weight:400">${esc(b.t)}</text></g></g>`}).join("")}
-  ${D.bugs.map((b,i)=>`<circle cx="${pt(100,i*step+step/2).split(" ")[0]}" cy="${pt(100,i*step+step/2).split(" ")[1]}" r="2.600" fill="var(--bg)"/>`).join("")}</svg>
+  ${list.map((b,i)=>`<circle cx="${pt(100,i*step+step/2).split(" ")[0]}" cy="${pt(100,i*step+step/2).split(" ")[1]}" r="2.600" fill="var(--bg)"/>`).join("")}</svg>
   <svg class="ptr" viewBox="0 0 44 36" aria-hidden="true"><path d="M2 18L42 3V33Z" fill="var(--ac)" stroke="var(--bg)" stroke-width="2"/></svg>
   ${mini||hit?`<span class="field">${mic(S.bug)}</span>`:`<button class="hub" data-a="spin" data-k="spin" aria-label="Spin the wheel">Spin</button>`}</div>`;
 }
 function spin(){
   if(S.phase==="spinning"){spinNow?.();return}
   if(S.phase!=="spin")return;
-  const id=S.day?dayBug(S.day):nextBug(),i=D.bugs.findIndex(b=>b.id===id),step=360/D.bugs.length,from=S.rot;
+  S.bug=null;
+  const id=nextBug(),list=wedges(),at=mix(list.map((b,i)=>b.id===id?i:-1).filter(i=>i>=0)),i=at[0],step=360/list.length,from=S.rot;
   const end=from+1440+(((-i*step-from)%360)+360)%360+(Math.random()-.5)*step*.5;
   S.phase="spinning";S.bug=id;say("Spinning");
   const disc=$(".disc",app),ptr=$(".ptr",app),mine=gen;let over_=false,t0=null;const T=2100;
@@ -191,7 +202,7 @@ function doShow(){
   const t=result().total,had=P.best[S.bug]||0;S.phase="verdict";S.tip=null;S.gain=t>=PASS&&had<PASS?1:0;P.best[S.bug]=Math.max(had,t);
   if(S.day)P.days[S.day]={b:S.bug,t};else S.hist.push({b:S.bug,t});
 }
-function doAgain(){S.view="game";S.pick=null;S.day="";S.phase=S.hist.length>=S.len?"sum":"spin";if(S.phase==="spin")S.bug=null;S.pin=null;S.open=null;S.cell=null;S.tip=null}
+function doAgain(){S.view=S.day?"home":"game";S.pick=null;S.day="";S.phase=S.hist.length>=S.len?"sum":"spin";if(S.phase==="spin")S.bug=null;S.pin=null;S.open=null;S.cell=null;S.tip=null}
 function doCompare(){S.view="compare";S.open=null;S.cell=null;if(isDone()&&S.pin!==S.bug){S.sel=handOver();S.pin=S.bug;S.site="main";S.diff=false}}
 const isDone=()=>["verdict","why"].includes(S.phase);
 function show(){
@@ -206,12 +217,12 @@ function toCompare(){
 /* ---------- swipe: the next or previous section follows the finger ---------- */
 // What a swipe leads to: 1 is forward, -1 is back. Null where there is nothing that way.
 function hop(dir){
-  if(S.pick)return null;
+  if(S.pick||!["game","compare"].includes(S.view))return null;
   if(S.view==="compare")return dir<0?()=>{S.view="game";if(isDone())S.phase="why"}:isDone()?doAgain:null;
   if(dir>0)return{spin:doCompare,bet:S.star?doShow:null,verdict:()=>{S.phase="why"},why:doCompare}[S.phase]||null;
   return S.phase==="why"?()=>{S.phase="verdict"}:null;
 }
-const screen=()=>S.view==="compare"?compare():`<section class="game">${GAME[S.phase]()}</section>`;
+const screen=()=>S.view==="game"?`<section class="game">${GAME[S.phase]()}</section>`:VIEW[S.view]();
 function preview(change){
   const s=S,p=P;S=JSON.parse(JSON.stringify(S));P=JSON.parse(JSON.stringify(P));
   try{change();return{html:screen(),wide:S.view==="compare"}}finally{S=s;P=p}
@@ -258,7 +269,6 @@ function turn(change){
 const swipeTip=t=>S.swiped||!t?"":`<p class="swipe">${t}<svg viewBox="0 0 22 22" fill="none" stroke="var(--ac)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11H4M10 5l-6 6 6 6"/></svg></p>`;
 
 /* ---------- roulette screens ---------- */
-const tile=(c,key,i)=>`<div class="v ${c.v}" ${key?`data-f="${key}" data-v="${c.v}" data-i="${i}"`:""}>${ico(c.v)}<span class="sr">${WORD[c.v]}</span></div>`;
 const CHEV='<svg class="chev" viewBox="0 0 22 22" fill="none" stroke="var(--mut)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6 6-6"/></svg>';
 const keyRow=(more="")=>`<div class="key">${Object.keys(WORD).map(v=>`<span>${ico(v)}${WORD[v]}</span>`).join("")}${more}</div>`;
 const drugName=p=>R[p]?R[p].n:cap(p);
@@ -269,31 +279,73 @@ function session(){
   if(!S.hist.length||S.day)return"";
   return`<div class="sess" aria-label="This round">${S.hist.map(h=>`<s class="${h.t>=7?"g":"r"}" title="${esc(B[h.b].n)} ${esc(B[h.b].t)}">${h.t}</s>`).join("")}${Array.from({length:Math.max(0,S.len-S.hist.length)},()=>'<s class="e"></s>').join("")}${S.phase!=="bet"&&S.phase!=="sum"?'<button class="link" data-a="end" data-k="end">End round</button>':""}</div>`;
 }
-const nextWord=()=>S.hist.length>=S.len?"See the round":S.day?"Back to the wheel":"Next spin";
+const nextWord=()=>S.day?"Back to all decks":S.hist.length>=S.len?"See the round":"Next spin";
+const RIGHT='<svg class="chev r" viewBox="0 0 22 22" fill="none" stroke="var(--mut)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l6 6-6 6"/></svg>';
 function dayRow(){
-  const k=dayKey(),p=P.days[k],n=streak(),run=n>1?`${n} days in a row`:n?"Day 1 of a streak":"";
-  return p?`<div class="day" data-f="day"><span class="pic">${mic(p.b)}</span><span class="tx"><b>Today: ${p.t} out of 10</b><small><i>${esc(B[p.b].n)}</i> ${esc(B[p.b].t)}. ${run}.</small></span></div>`
-    :`<button class="day" data-a="day" data-k="day" data-f="day"><span class="pic"><svg class="cal" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 3v4M16 3v4"/></svg></span><span class="tx"><b>Bug of the day</b><small>One spin, the same bug for everyone.${run?` ${run}.`:""}</small></span><span class="go">Play</span></button>`;
+  const k=dayKey(),p=P.days[k],hand=S.day===k&&inHand(),id=hand?S.bug:p?p.b:dayBug(k),n=streak(),run=n>1?` ${n} days in a row.`:n?" Day 1 of a streak.":"";
+  const inner=`<span class="pic">${mic(id)}</span><span class="tx"><b>${p?`Today: ${p.t} out of 10`:"Bug of the day"}</b><small>${bugName(id)}.${run}</small></span>${hand?'<span class="go">Resume</span>':p?"":'<span class="go">Play</span>'}`;
+  return p&&!hand?`<div class="day" data-f="day">${inner}</div>`:`<button class="day" data-a="day" data-k="day" data-f="day">${inner}</button>`;
 }
+// The names in a deck, for its tile.
+const holds=d=>{const l=[...new Set(d.bugs.map(b=>B[b].n))];return l.slice(0,3).join(", ")+(l.length>3?" and more":"")};
+function home(){
+  const all=playable();
+  return`${dayRow()}<h2 id="gh" tabindex="-1" class="sec">Pick a deck to spin</h2>
+  <ul class="rack">${D.decks.map((d,i)=>{const l=d.bugs.map(b=>B[b]),m=mastered(l);return`<li data-f="deck:${d.id}" data-i="${i}"><button class="glass" data-a="odeck" data-x="${d.id}" data-k="d${d.id}"><span class="end"><span>${mic(d.bugs[0])}</span></span><span class="txt"><b>${esc(d.n)}</b><small>${esc(holds(d))}</small><span class="pips">${l.map(b=>`<s class="${P.best[b.id]>=PASS?"on":""}"></s>`).join("")}<em>${m} of ${l.length}<span class="sr"> mastered</span></em></span></span></button></li>`}).join("")}</ul>
+  <div class="two"><button class="btn" data-a="tocmp" data-k="tocmp">Compare drugs</button><button class="btn" data-a="lib" data-k="lib">Bug library</button></div>
+  <button class="more" data-a="brd" data-k="brd">Mastery board: ${mastered()} of ${all.length}${RIGHT}</button>`;
+}
+function lib(){
+  const row=b=>`<li><button data-a="page" data-x="${b}" data-k="g${b}"><span class="pic">${mic(b)}</span><span class="tx"><i>${esc(B[b].full)}</i><small>${esc(B[b].t)}, ${B[b].site}</small></span>${RIGHT}</button></li>`;
+  const rest=D.bugs.filter(b=>!b.play).map(b=>b.id);
+  return`<h2 id="gh" tabindex="-1" class="sec">Bug library</h2>${[...D.decks.map(d=>[d.n,d.bugs]),["Not on the wheel",rest]].filter(x=>x[1].length).map(([n,l])=>`<h3 class="shelf">${esc(n)}</h3><ul class="lib">${l.map(row).join("")}</ul>`).join("")}`;
+}
+function bugPage(){
+  const b=B[S.page],head=`<div class="head"><span class="pic">${mic(b.id)}</span><div><h2 id="gh" tabindex="-1"><span class="bug">${esc(b.full)}</span></h2><div class="tags"><span class="tag">${esc(b.t)}</span><span class="tag">${cap(b.site)}</span></div></div></div>`;
+  // no peeking at the bug being bet on
+  if(masked(b.id))return`${head}<p class="ask">This bug is in play. Place your bet first.</p><div class="acts"><button class="btn p" data-a="game" data-k="game">Back to your bet</button></div>`;
+  const rows=D.drugs.map(d=>({d:d.id,c:look(b.id,d.id,b.site)})).filter(x=>x.c.v!=="ungraded");
+  const extra=[["If not available",b.alt],["India",b.india]].filter(m=>m[1]).map(([h,x])=>`<div><h3>${h}</h3><p>${esc(x)}</p></div>`).join("");
+  return`${head}<div class="facts"><div><h3>Mechanism</h3><p>${esc(b.mech)}</p></div><div><h3>Lab clue</h3><p>${esc(b.lab)}</p></div></div>
+  <h3 class="shelf">Antibiotics, ${b.site}</h3>${ladder(rows)}
+  <div class="facts"><p class="take">${esc(b.take)}</p>${extra}</div>
+  <div class="acts">${b.play?`<button class="btn p" data-a="aim" data-x="${b.id}" data-k="aim">Spin this bug</button>`:""}<button class="btn" data-a="lib" data-k="lib">Back to the library</button></div>`;
+}
+const brd=()=>`<h2 id="gh" tabindex="-1" class="sr">Mastery board</h2>${board(true,playable())}`;
+const VIEW={home,compare:()=>compare(),lib,bug:bugPage,brd};
+
+/* ---------- the verdicts as a ladder, best rung first ---------- */
+// rows: {d, c} in a bug's page; after a bet also m (marked) and ok (judged right), with mine and spare from the score.
+function ladder(rows,r){
+  let at=0;
+  const item=x=>{
+    const on=S.tip===x.d,mine=r&&x.d===S.star,needs=usable(x.c)&&(x.c.p?"needs a partner":x.c.if?"has a condition":"");
+    return`<li><button class="rd${x.m?" bet":""}" data-a="tip" data-x="${x.d}" data-k="t${x.d}" data-i="${at++}" aria-expanded="${on}"><span class="nm"><b data-f="d:${x.d}">${esc(R[x.d].n)}</b>${needs?`<small>${needs}</small>`:""}${x.m?'<span class="sr">, you marked it</span>':""}</span><span class="st_">${mine?`<span class="mine" role="img" aria-label="Your first choice">${STAR.replace('fill="none"','fill="var(--ac)"')}</span>`:""}${r&&!x.ok?`<em class="miss">${x.m?"Wrong pick":"Missed"}</em>`:""}</span></button>
+    ${on?`<div class="tip" data-f="tip:${x.d}" data-open="1"><p><b>${WORD[x.c.v]}.</b> ${esc(x.c.r)}${terms(x.c)}</p>${r?`<p class="you">${mine?`Your first choice, ${r.bonus?"+"+r.bonus:"0"}. `:""}${x.m?"You marked it":"You left it out"}, ${x.ok?"+1":"0"}.${mine&&r.spare?" A first choice outside Reserve was on the board, so −1.":""}</p>`:""}${srcs(x.c.src)}</div>`:""}</li>`};
+  const rung=v=>{const l=rows.filter(x=>x.c.v===v);return`<div class="rung"><div class="lab ${v}">${ico(v)}<span>${WORD[v]}</span></div><ul>${l.length?l.map(item).join(""):`<li class="empty">${r?"None of your eight":"None"}</li>`}</ul></div>`};
+  const partner=rows.some(x=>usable(x.c)&&x.c.p);
+  return`<div class="ladder">${rung("first")}${rung("works")}<p class="coverline">${partner?"Cover stops here. Check the partner named.":"Only the two rungs above count as cover"}</p>${rung("test")}${rung("trap")}${rung("none")}</div>`;
+}
+
 const lenRow=()=>`<div class="len" data-f="len"><span id="lenl">Round</span><div class="sites" role="group" aria-labelledby="lenl">${[3,10].map(n=>`<button data-a="len" data-x="${n}" data-k="len${n}" aria-pressed="${S.len===n}">${S.len===n?'<em data-f="lenmark"></em>':""}<span>${n} spins</span></button>`).join("")}</div></div>`;
-function board(tap=true){
-  const n=mastered(),any=Object.keys(P.best).length;
-  return`<section class="board"><div class="top"><h3>Mastery board: ${n} of ${D.bugs.length}</h3>${any?`<button class="link" data-a="wipe" data-k="wipe">${wipe?"Tap again to clear":"Clear my scores"}</button>`:""}</div>
+function board(tap=true,list=wheelBugs()){
+  const n=mastered(list),any=Object.keys(P.best).length;
+  return`<section class="board"><div class="top"><h3>Mastery board: ${n} of ${list.length}</h3>${any?`<button class="link" data-a="wipe" data-k="wipe">${wipe?"Tap again to clear":"Clear my scores"}</button>`:""}</div>
   <p class="note">A bug fills in at ${PASS} out of 10.${tap?" Tap one to spin it.":""}</p>
-  <ul>${D.bugs.map((b,i)=>{const t=P.best[b.id],c=t>=PASS?"won":t!=null?"try":"";return`<li class="${c}"><button data-a="aim" data-x="${b.id}" data-k="aim${b.id}" aria-label="${esc(b.full)}, ${esc(b.t)}: ${t!=null?`best ${t} out of 10`:"not played"}. Spin this bug" ${tap?"":"disabled"}><span class="pic">${mic(b.id)}</span><i>${esc(b.n)}</i><small>${esc(b.t)}${t!=null?`<br>Best ${t}`:""}</small></button></li>`}).join("")}</ul></section>`;
+  <ul>${list.map((b,i)=>{const t=P.best[b.id],c=t>=PASS?"won":t!=null?"try":"";return`<li class="${c}"><button data-a="aim" data-x="${b.id}" data-k="aim${b.id}" aria-label="${esc(b.full)}, ${esc(b.t)}: ${t!=null?`best ${t} out of 10`:"not played"}. Spin this bug" ${tap?"":"disabled"}><span class="pic">${mic(b.id)}</span><i>${esc(b.n)}</i><small>${esc(b.t)}${t!=null?`<br>Best ${t}`:""}</small></button></li>`}).join("")}</ul></section>`;
 }
+const deckRow=()=>D.decks.length>1?`<div class="decks" role="group" aria-label="Deck">${D.decks.map(d=>`<button data-a="deck" data-x="${d.id}" data-k="c${d.id}" aria-pressed="${deck().id===d.id}">${esc(d.n)}</button>`).join("")}</div>`:"";
 const GAME={
-  spin(){const b=S.phase==="landed"&&B[S.bug];
-    return`<div class="wheelbox"><h2 id="gh" tabindex="-1" ${b?'class="sr"':""}>Antibiotic roulette</h2>${b?"":dayRow()}${wheel()}
-    ${b?`<div class="landed"><span class="bug" data-f="b:${b.id}" style="display:inline-block">${esc(b.full)}</span><br><span data-f="t" style="display:inline-block"><span class="tag">${esc(b.t)}</span> <span class="tag">${cap(b.site)}</span></span></div>`:`${S.hist.length?"":lenRow()}<p class="note">Violet wedges are Gram-positive, the rest are Gram-negative.</p>`}</div>${session()}${b?"":board()}`},
+  spin(){const b=S.phase==="landed"&&B[S.bug],l=wheelBugs();
+    return`<div class="wheelbox"><h2 id="gh" tabindex="-1" class="sr">Antibiotic roulette, ${esc(deck().n)}</h2>${b?"":deckRow()}${wheel()}
+    ${b?`<div class="landed"><span class="bug" data-f="b:${b.id}" style="display:inline-block">${esc(b.full)}</span><br><span data-f="t" style="display:inline-block"><span class="tag">${esc(b.t)}</span> <span class="tag">${cap(b.site)}</span></span></div>`:`<p class="note">${l.length} bugs in this deck. ${mastered(l)} mastered.${l.some(x=>x.g==="Gram-positives")?" Violet wedges are Gram-positive.":""}</p>${S.hist.length?"":lenRow()}`}</div>${session()}${b?"":board()}`},
   bet(){return`${bugHead()}<p class="ask">Which of these cover it? Star the one you would give first.</p>
     <div class="chips">${S.opts.map((d,i)=>{const on=S.marks.includes(d),st=S.star===d;return`<div class="chip${on?" on":""}" data-f="d:${d}" data-i="${i}"><button class="m" data-a="mark" data-x="${d}" data-k="m${d}" aria-pressed="${on}">${esc(R[d].n)}</button>${on?`<button class="st" data-a="star" data-x="${d}" data-k="s${d}" aria-pressed="${st}" aria-label="First choice: ${esc(R[d].n)}">${STAR}</button>`:""}</div>`}).join("")}</div>
     <div class="acts"><button class="btn p" data-a="show" data-k="show" aria-disabled="${!S.star}">Show verdicts</button></div><p class="note" id="hint" style="margin-top:8px">${S.star?`${S.marks.length} marked. First choice: ${esc(R[S.star].n)}.`:"Tap a drug to mark it, then tap its star."}</p>${session()}`},
-  verdict(){const r=result(),b=B[S.bug],rows=[...r.row].sort((p,q)=>RANK[p.c.v]-RANK[q.c.v]);
+  verdict(){const r=result(),b=B[S.bug];
     return`${bugHead(`<div class="score" data-f="score"><div><b>${r.total}</b> <span>/ 10</span></div></div>`)}
-    ${S.gain?`<div class="gain" data-f="gain"><span class="pic">${mic(S.bug)}</span><span>New on your mastery board: ${mastered()} of ${D.bugs.length}</span></div>`:""}<ul class="vl">${rows.map((x,i)=>{const on=S.tip===x.d,mine=x.d===S.star;return`<li><button class="vrow" data-a="tip" data-x="${x.d}" data-k="t${x.d}" aria-expanded="${on}">${tile(x.c,`c:${S.bug}:${x.d}`,i*2)}<b data-f="d:${x.d}">${esc(R[x.d].n)}</b><span data-f="r:${x.d}" data-i="${i*2}">${mine?`<span class="mine" role="img" aria-label="Your first choice">${STAR.replace('fill="none"','fill="var(--ac)"')}</span>`:x.ok?"":'<span class="miss">Missed</span>'}</span>${CHEV}</button>
-      ${on?`<div class="tip" data-f="tip:${x.d}" data-open="1"><p><b>${WORD[x.c.v]}.</b> ${esc(x.c.r)}${terms(x.c)}</p><p class="you">${mine?`Your first choice, ${r.bonus?"+"+r.bonus:"0"}. `:""}${x.m?"You marked it":"You left it out"}, ${x.ok?"+1":"0"}.${mine&&r.spare?" A first choice outside Reserve was on the board, so −1.":""}</p>${srcs(x.c.src)}</div>`:""}</li>`}).join("")}</ul>
-    <div data-f="vmore">${keyRow()}</div>
+    ${S.gain?`<div class="gain" data-f="gain"><span class="pic">${mic(S.bug)}</span><span>New on your mastery board: ${mastered()} of ${playable().length}</span></div>`:""}
+    <p class="note how">Thick outline: you marked it. Tap a drug for the reason.</p>${ladder(r.row,r)}
     ${[["alt","If not available",b.alt],["india","India",b.india]].filter(m=>m[2]).map(([k,t,x])=>`<button class="more" data-a="tip" data-x="${k}" data-k="t${k}" data-f="m:${k}" aria-expanded="${S.tip===k}" ${k==="alt"?'style="margin-top:14px"':""}>${t}${CHEV}</button>${S.tip===k?`<div class="tip w" data-f="tip:${k}" data-open="1"><p>${esc(x)}</p></div>`:""}`).join("")}
     <div data-f="vfoot"><div class="acts"><button class="btn p" data-a="why" data-k="why">One question on why</button><button class="btn" data-a="cmp" data-k="cmp">Compare these drugs</button></div>${swipeTip("Swipe left for the next section")}${session()}</div>`},
   why(){const b=B[S.bug],w=b.why,a=S.ans;
@@ -391,6 +443,7 @@ const msg=t=>{const m=$("#msg")||$("#pmsg");if(m)m.textContent=t;say(t)};
 const rePick=()=>{const k=ROOT.activeElement?.dataset?.k,y=$(".sheet",over)?.scrollTop;over.innerHTML=picker();const s=$(".sheet",over);if(s&&y)s.scrollTop=y;$$("[data-k]",over).find(e=>e.dataset.k===k)?.focus({preventScroll:true})};
 
 /* ---------- draw ---------- */
+const LEFT='<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l-6 6 6 6"/></svg>';
 function steps(){
   const p=S.phase,done=["verdict","why"].includes(p),cur=S.view==="compare"?4:{spin:0,spinning:0,landed:0,bet:1,verdict:2,why:3,sum:0}[p];
   const it=[["Spin","again",p==="bet"],["Bet","game",p!=="bet"],["Verdicts","verd",!done],["Why","why",!done],["Compare","tocmp",false]];
@@ -401,8 +454,9 @@ function draw(){
   topH=document.querySelector(".topbar")?.offsetHeight||0;
   app.parentNode.style.setProperty("--abx-top",topH+"px");app.style.setProperty("--head",(topH+45)+"px");
   paneW=app.clientWidth||Math.min(innerWidth,1240)-32;
-  const game=()=>`<section class="game">${GAME[S.phase]()}</section>`;
-  app.innerHTML=steps()+`<div class="stage"><div class="pane flow${S.view==="compare"?" wideflow":""}">${S.view==="compare"?compare():game()}</div></div>`;
+  const round=["game","compare"].includes(S.view);
+  const back=S.view==="home"?"":`<button class="back" data-a="${S.view==="bug"?"lib":"home"}" data-k="back">${LEFT}${S.view==="bug"?"Bug library":"All decks"}</button>`;
+  app.innerHTML=back+(round?steps():"")+`<div class="stage"><div class="pane flow${S.view==="compare"?" wideflow":""}">${screen()}</div></div>`;
   flashNeed();
 }
 // Flash the partner warnings when they appear or change: not on every redraw, and not while the picker covers them.
@@ -416,9 +470,21 @@ function flashNeed(){
 const A={
   calm(){S.calm=!calm();draw();$('[data-k="calm"]')?.focus()},
   spin,show,again,cmp:toCompare,
-  day(){if(S.phase!=="spin"||P.days[dayKey()])return;S.day=dayKey();$("#gh")?.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});spin()},
+  day(){const k=dayKey();
+    if(S.day===k&&inHand()){go(()=>{S.view="game"},{top:true,focus:"#gh"});return}
+    if(P.days[k])return;
+    stop();S.day=k;S.bug=dayBug(k);S.view="game";S.phase="landed";S.ans=null;S.tip=null;deal()},
+  home(){stop();go(()=>{if(["spinning","landed"].includes(S.phase))freshSpin();S.view="home"},{top:true,focus:"#gh"})},
+  // A deck tile: the bug already in hand from that deck carries on, anything else starts at the wheel.
+  odeck(x){go(()=>{const same=!S.day&&(S.phase==="sum"?S.deck===x:inHand()&&deckOf(S.bug)?.id===x);if(S.deck!==x)S.rot=0;S.deck=x;S.view="game";if(!same)freshSpin()},{top:true,focus:"#gh"})},
+  deck(x){if(S.phase!=="spin")return;go(()=>{S.deck=x;S.rot=0},{say:deck().n})},
+  lib(){go(()=>{S.view="lib";S.tip=null},{top:true,focus:"#gh"})},
+  page(x){go(()=>{S.view="bug";S.page=x;S.tip=null},{top:true,focus:"#gh"})},
+  brd(){go(()=>{S.view="brd"},{top:true,focus:"#gh"})},
   len(x){go(()=>{S.len=+x},{say:x+" spins"})},
-  aim(x){if(S.phase!=="spin")return;S.due=[x,...(S.due||[]).filter(b=>b!==x)];$("#gh")?.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});spin()},
+  aim(x){if(S.view==="game"&&S.phase!=="spin")return;const d=deckOf(x);if(!d)return;
+    go(()=>{if(d.id!==deck().id)S.rot=0;S.deck=d.id;S.view="game";freshSpin();S.due=[x,...(S.due||[]).filter(b=>b!==x)]});
+    $("#gh")?.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});spin()},
   wipe(){if(!wipe){go(()=>{wipe=true},{say:"Tap again to clear your scores"});later(()=>{wipe=false;const b=$('[data-a="wipe"]');if(b)b.textContent="Clear my scores"},4000);return}
     go(()=>{wipe=false;P={days:{},best:{}};keep()},{say:"Scores cleared",focus:"#gh"})},
   tocmp(){if(["spinning","landed"].includes(S.phase)){stop();S.phase="spin";S.bug=null;S.day=""}
@@ -453,7 +519,7 @@ const A={
 };
 /* ---------- the portal mounts this under its own header and takes it down on leaving ---------- */
 const onClick=e=>{if(Date.now()<noTap&&e.detail){noTap=0;return}const t=e.target.closest?.("[data-a]");
-  if(S.phase==="spinning"&&(!t||["spin","day","aim","len","wipe"].includes(t.dataset.a))){spinNow?.();return}
+  if(S.phase==="spinning"&&(!t||["spin","aim","len","wipe","deck"].includes(t.dataset.a))){spinNow?.();return}
   if(!t||t.disabled)return;
   if(t.classList.contains("veil")&&e.target!==t)return;
   A[t.dataset.a]?.(t.dataset.x)};
@@ -481,6 +547,8 @@ function mount(host,data,css){
   // Anything left from before must still exist in the cards just loaded.
   if((S.bug&&!B[S.bug])||![...S.sel,...S.opts,...S.marks].every(x=>R[x])||!S.hist.every(h=>B[h.b])){S={...S,view:"game",phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],pin:null,open:null,cell:null,day:"",due:[],sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"].filter(x=>R[x])}}
   if(!S.sel.length)S.sel=D.drugs.slice(0,3).map(d=>d.id);
+  if(!D.decks.some(d=>d.id===S.deck)){S.deck=D.decks[0].id;S.rot=0}
+  S.view="home";S.page=null;
   ROOT=host.shadowRoot||host.attachShadow({mode:"open"});
   ROOT.innerHTML=SHELL(css);
   app=$("#app");live=$("#live");over=$("#over");rw=innerWidth;

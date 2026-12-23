@@ -9,22 +9,31 @@ import os
 
 from acumen_core import config as _cfg
 
-# Display fields the grid needs and the card files do not hold: row label, tag, column name in two lines.
-_BUG = {
-    "eco-esbl": ("E. coli", "ESBL"), "kpn-oxa48": ("K. pneumoniae", "OXA-48-like"), "kpn-ndm": ("K. pneumoniae", "NDM"),
-    "kpn-kpc": ("K. pneumoniae", "KPC"), "ecl-ampc": ("E. cloacae", "AmpC"), "sma-wt": ("S. marcescens", "Wild type"),
-    "pae-wt": ("P. aeruginosa", "Susceptible"), "pae-dtr": ("P. aeruginosa", "DTR"), "aba-oxa23": ("A. baumannii", "OXA-23"),
-    "stm-wt": ("S. maltophilia", "L1 and L2"), "sau-mrsa": ("S. aureus", "MRSA"), "efm-vana": ("E. faecium", "vanA VRE"),
-}
-_DRUG = {
-    "ampicillin-sulbactam": "Amp-|sulb", "piperacillin-tazobactam": "Pip-|taz", "ceftriaxone": "Ceftri-|axone",
-    "cefepime": "Cef-|epime", "ertapenem": "Erta-|penem", "meropenem": "Mero-|penem", "ceftazidime-avibactam": "Ceftaz-|avi",
-    "aztreonam-avibactam": "Aztreo-|avi", "ceftolozane-tazobactam": "Ceftol-|tazo", "cefiderocol": "Cefide-|rocol",
-    "sulbactam-durlobactam": "Sulb-|durlo", "meropenem-vaborbactam": "Mero-|vabor", "amikacin": "Ami-|kacin",
-    "polymyxin-b": "Poly-|myxin B", "tigecycline": "Tige-|cycline", "levofloxacin": "Levo-|floxacin",
-    "co-trimoxazole": "Co-tri-|moxazole", "vancomycin": "Vanco-|mycin", "linezolid": "Line-|zolid", "daptomycin": "Dapto-|mycin",
-}
 _GROUP = {"enterobacterales": "Enterobacterales", "non-fermenters": "Non-fermenters", "gram-positive": "Gram-positives"}
+
+# The wheel spins one deck at a time. Every playable bug the generator knows belongs to exactly one deck,
+# so a new card needs no change here; test_abx.py checks that.
+_DECKS = [
+    ("everyday", "Everyday", ["eco-wt", "sma-wt", "pmp-wt", "pae-wt", "sau-mssa", "efa-wt", "spn-s", "spy-wt", "bfr-wt", "cdi-wt"]),
+    ("enterobacterales", "Resistant Enterobacterales", ["eco-esbl", "eco-ndm", "kpn-esbl", "kpn-oxa48", "kpn-ndm", "kpn-kpc",
+                                                        "kpn-ndm-oxa48", "kpn-ncp", "kpn-cre-pmbr", "ecl-ampc"]),
+    ("nonfermenters", "Non-fermenters", ["pae-dtr", "pae-mbl", "aba-wt", "aba-oxa23", "aba-ndm", "stm-wt"]),
+    ("grampositive", "ICU Gram-positives", ["sau-mrsa", "efm-vana", "cns-mr", "spn-r", "lmo-wt"]),
+    ("atypical", "Atypical and tropical", ["sty-cipr", "bps-wt", "nme-wt", "leg-wt", "mpn-wt", "ots-wt", "lep-wt", "noc-spp"]),
+]
+_SMALL = 4  # a deck with fewer bugs than this shares one "Mixed ICU bugs" wheel until it fills
+
+
+def decks(bug_ids):
+    """[{id, n, bugs}] for the bugs given: empty decks are left out and, when two or more are small, they are joined."""
+    have = set(bug_ids)
+    out = [{"id": key, "n": name, "bugs": [b for b in ids if b in have]} for key, name, ids in _DECKS]
+    out = [d for d in out if d["bugs"]]
+    small = [d for d in out if len(d["bugs"]) < _SMALL]
+    if len(small) < 2:
+        return out
+    mixed = {"id": "mixed", "n": "Mixed ICU bugs", "bugs": [b for d in small for b in d["bugs"]]}
+    return [d for d in out if d not in small] + [mixed]
 
 
 def _load(name):
@@ -37,7 +46,7 @@ def _src(refs):
 
 
 def payload(include_unsigned=False):
-    """{bugs, drugs, cells: {bug: {drug: [row]}}, src}. Ungraded pairs are left out."""
+    """{bugs, drugs, cells: {bug: {drug: [row]}}, decks, src}. Ungraded pairs are left out."""
     bugs, cells, drugs, sources = (_load(n) for n in ("bugs.json", "cells.json", "drugs.json", "sources.json"))
     if not include_unsigned:
         bugs = [b for b in bugs if b["signoff"]["by"] and b["signoff"]["on"]]
@@ -55,18 +64,18 @@ def payload(include_unsigned=False):
         used.update(x[0] for x in row["src"])
     rows = []
     for b in bugs:
-        name, tag = _BUG[b["id"]]
         why = {"q": b["why"]["stem"], "o": b["why"]["options"], "k": b["why"]["key"], "src": _src(b["why"]["src"])}
         used.update(x[0] for x in why["src"])
-        rows.append({"id": b["id"], "n": name, "t": tag, "full": b["organism"], "g": _GROUP[b["group"]],
+        rows.append({"id": b["id"], "n": b["label"], "t": b["tag"], "play": b.get("playable", True), "full": b["organism"], "g": _GROUP[b["group"]],
                      "site": b["lead_site"], "mech": b["mechanism"], "lab": b["lab_clue"]["text"],
                      "india": (b["india"] or {}).get("text", ""), "alt": (b["if_unavailable"] or {}).get("text", ""),
                      "pairs": b["pairs"], "why": why, "take": b["take_home"],
                      "signed": bool(b["signoff"]["by"] and b["signoff"]["on"])})
     return {
         "bugs": rows,
-        "drugs": [{"id": d["id"], "n": d["name"], "s": _DRUG[d["id"]].split("|"), "c": d["class"], "a": d["aware"] or ""}
+        "drugs": [{"id": d["id"], "n": d["name"], "s": d["column"], "c": d["class"], "a": d["aware"] or ""}
                   for d in drugs],
         "cells": out,
+        "decks": decks(b["id"] for b in rows),
         "src": {k: {"t": sources[k]["title"], "u": sources[k]["url"] or ""} for k in sorted(used)},
     }

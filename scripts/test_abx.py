@@ -43,6 +43,17 @@ def check_cards():
     for b in data["bugs"]:
         assert len(b["why"]["o"]) == 4 and 0 <= b["why"]["k"] < 4, b["id"]
         assert set(data["cells"][b["id"]]) <= drug_ids, b["id"]
+    for b in data["bugs"]:
+        assert b["n"] and b["t"], b["id"]
+    assert all(len(d["s"]) == 2 for d in data["drugs"]), "drug column name"
+    listed = [b for d in data["decks"] for b in d["bugs"]]
+    assert sorted(listed) == sorted(b["id"] for b in data["bugs"] if b["play"]), "every playable bug sits in one deck"
+    assert all(len(d["bugs"]) >= 2 for d in data["decks"]), "a wheel needs two bugs"
+    # the drafts too, so that adding one never leaves it off the wheel
+    with open(os.path.join(ROOT, "scripts", "abx_cards", "bugs-new.json"), encoding="utf-8") as f:
+        every = bug_ids | {b["id"] for b in json.load(f) if b.get("playable", True)}
+    deck_ids = [b for _, _, ids in abx._DECKS for b in ids]
+    assert len(deck_ids) == len(set(deck_ids)) and set(deck_ids) == every, set(deck_ids) ^ every
     signed = {b["id"] for b in bugs if b["signoff"]["by"] and b["signoff"]["on"]}
     public = abx.payload()
     assert {b["id"] for b in public["bugs"]} == signed and set(public["cells"]) <= signed, "unsigned card in the signed-only payload"

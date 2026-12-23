@@ -103,7 +103,7 @@ portal_static/calculators.js
   - Purpose: Static clinical calculators registry + engine (window.HC_CALCS; also require()d by the Node tests). Served at /assets/calculators.js, content-hashed.
 
 portal_static/abx.js, portal_static/abx.css
-  - Purpose: Antibiotics page (roulette + coverage grid), admin preview; window.ABX.mount/unmount inside a shadow root.
+  - Purpose: Antibiotics page (deck rack, roulette, verdict ladder, coverage grid, bug library), admin preview; window.ABX.mount/unmount inside a shadow root.
 
 portal/abx.py, antibiotic_cards/{bugs,cells,drugs,sources}.json
   - Purpose: Card payload for GET /api/redefined/abx (admin only). The JSON is generator output; do not hand-edit.
