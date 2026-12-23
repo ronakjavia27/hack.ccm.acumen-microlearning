@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-airway-cuff | uid: hfdmpe96 | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-airway-cuff | uid: hfdmpe96 | rev: 2 | dialect: 1 -->
 ---
 title: "Cuff pressure manometer"
 h1: "Cuff pressure manometer"
@@ -23,7 +23,7 @@ Tracheal cuff 20–30 cmH₂O (aim ~25) · supraglottic cuff ≤60 · 1 mmHg = 1
 ::: card gl2
 #### Must-quote
 
-"Above about 30 cmH₂O the tracheal mucosa loses blood flow; below 20 secretions leak past the cuff."
+"Above about 30 cmH₂O tracheal mucosal blood flow is impaired; below 20 secretions leak past the cuff."
 :::
 
 ::: card gl3
@@ -77,27 +77,20 @@ Trusting the feel of the pilot balloon. Measure it.
 :::
 :::
 
-::: grid flow
-::: card fs hd
-Audible leak
-:::
+| When to check | Why |
+| --- | --- |
+| After insertion | Filling by feel is unreliable |
+| Each shift, after moves | Pressure drifts and position changes |
+| Flight, nitrous oxide | Gas in the cuff expands |
+{: .fit}
 
-::: card fs
-Check tube depth at the teeth first
-:::
-
-::: card fs
-Then measure cuff pressure
-:::
-
-::: card fs q
-Leak persists at 30 cmH₂O?
-:::
-
-::: card fs go
-Think: cuff at the cords, damaged cuff, or tube too small
-:::
-:::
+| Do not · caution | Why |
+| --- | --- |
+| Inflating a foam cuff | It fills itself through the open pilot |
+| Gauge on a water-filled cuff | Follow the maker's fill volume instead |
+| Damaged pilot or valve | The reading may not reflect the cuff |
+| Needless repeat checks | Each connection loses a little air |
+{: .fit}
 
 ## 4 · Settings & normal values {#settings-normal-values toc="4 Settings"}
 
@@ -153,6 +146,15 @@ Deflate to 25 → if leak appears below 30: tube too small, tracheomegaly/malaci
 Rising over time: N₂O diffusion, temperature, altitude · Gauge not zeroing → replace
 :::
 :::
+
+| Problem | Cause | Action |
+| --- | --- | --- |
+| Audible leak | Tube moved, cuff low | Check depth at teeth, then pressure |
+| Leak persists at 30 | Cuff at cords, damaged, tube too small | Check position, exchange tube |
+| Pressure keeps falling | Pilot or valve leak, torn cuff | Plan tube exchange |
+| Pressure keeps rising | Nitrous oxide, altitude, heat | Recheck, release to 25 |
+| No zero on gauge | Faulty gauge | Replace it |
+{: .fit}
 
 ## 6 · Complications (of wrong pressure) {#complications-of-wrong-pressure toc="6 Complications (of"}
 

@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-airway-cric | uid: vt5mg3ps | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-airway-cric | uid: vt5mg3ps | rev: 2 | dialect: 1 -->
 ---
 title: "Surgical cricothyroidotomy kit (scalpel–bougie–tube)"
 h1: "Surgical cricothyroidotomy kit (scalpel–bougie–tube)"
@@ -90,19 +90,21 @@ Delaying the decision. Say "cannot intubate, cannot oxygenate" and cut.
 :::
 :::
 
-::: grid flow
-::: card fs hd
-Which trigger?
-:::
+| Indication | Why |
+| --- | --- |
+| CICO | No other route left to oxygenate |
+| Facial trauma, obstruction | The route from above is blocked |
+{: .fit}
 
-::: card fs
-DAS 2015: cannot oxygenate despite relaxation after failed intubation and supraglottic airway[^1]
-:::
+| Contraindication | Why |
+| --- | --- |
+| Small child | Tiny membrane, soft cartilage |
+| Laryngeal fracture or transection | Risk of false passage or completing the tear |
+| Tumour or infection at site | Bleeding; obstruction may lie below |
+| Distorted anatomy | Landmarks lost: use a vertical incision |
+{: .fit}
 
-::: card fs
-AIDAA 2025: complete ventilation failure; surgical technique[^2]
-:::
-:::
+**Trigger**: DAS 2015 defines CICO as failure of tracheal intubation, face-mask ventilation **and** supraglottic airway: declare it and start Plan D.[^1] AIDAA 2025: complete ventilation failure, surgical technique.[^2]
 
 ## 4 · Settings & steps {#settings-steps toc="4 Settings"}
 
@@ -178,7 +180,7 @@ Pre-identify the CTM with **ultrasound** in predicted difficult airways (mark be
 | Bougie: no clicks/hold-up, no ETCO₂ | False (pretracheal) passage | Remove, re-insert along blade |
 | Tube won't pass | Tight track | Rotate, smaller tube (5.0–5.5), dilator |
 | High pressures / unilateral air entry | Endobronchial | Withdraw |
-| No ETCO₂ in cardiac arrest | Very low flow; trace may be very small | Look for chest rise/FOB confirmation |
+| No ETCO₂ in cardiac arrest | Trace may be very small, but CPR does not explain a flat trace[^6] | Treat flat as misplaced; check chest rise and FOB, remove if not confirmed |
 {: .fit}
 
 ## 6 · Complications {#complications toc="6 Complications"}
@@ -257,4 +259,5 @@ Myatra SN, Shah AP, Ramkumar V, et al. All India Difficult Airway Association 20
 You-Ten KE, Desai D, Postonogova T, Siddiqui N. Accuracy of conventional digital palpation and ultrasound of the cricothyroid membrane in obese women in labour. Anaesthesia 2015;70:1230-4. PMID 26186092. [doi:10.1111/anae.13167](https://doi.org/10.1111/anae.13167)
 Lamb A, Zhang J, Hung O, et al. Accuracy of identifying the cricothyroid membrane by anesthesia trainees and staff in a Canadian institution. Can J Anaesth 2015;62:495-503. PMID 25637060. [doi:10.1007/s12630-015-0326-y](https://doi.org/10.1007/s12630-015-0326-y)
 Higgs A, McGrath BA, Goddard C, et al. Guidelines for the management of tracheal intubation in critically ill adults. Br J Anaesth 2018;120:323-52. PMID 29406182. [doi:10.1016/j.bja.2017.10.021](https://doi.org/10.1016/j.bja.2017.10.021)
+Chrimes N, Higgs A, Hagberg CA, et al. Preventing unrecognised oesophageal intubation: a consensus guideline from the Project for Universal Management of Airways and international airway societies. Anaesthesia 2022;77:1395-415. PMID 35977431. [doi:10.1111/anae.15817](https://doi.org/10.1111/anae.15817)
 :::

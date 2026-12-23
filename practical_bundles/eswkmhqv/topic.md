@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-airway-aintree | uid: eswkmhqv | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-airway-aintree | uid: eswkmhqv | rev: 2 | dialect: 1 -->
 ---
 title: "Aintree intubation catheter (AIC)"
 h1: "Aintree intubation catheter (AIC)"
@@ -59,6 +59,15 @@ Insufflating oxygen down the catheter with no way out → barotrauma.
 | Scope loaded | Yes | No | No |
 {: noclass}
 
+| Part | What it does |
+| --- | --- |
+| Wide lumen | Carries the bronchoscope |
+| 15 mm adaptor | Connects bag or circuit |
+| Luer-lock adaptor | Connects jet source: use with great care |
+| Depth marks | Show position at the teeth |
+| Radio-opaque wall | Visible on X-ray |
+{: .fit}
+
 ## 3 · Indications & contraindications {#indications-contraindications toc="3 Indications"}
 
 ::: grid g2
@@ -80,6 +89,22 @@ Insufflating oxygen down the catheter with no way out → barotrauma.
 - Deteriorating oxygenation → wake/FONA instead
 :::
 :::
+
+| Indication | Why |
+| --- | --- |
+| After rescue with a supraglottic airway | The device is not a definitive airway |
+| Known difficult airway on a device | Avoids more laryngoscopy |
+| Tube exchange with scope | Keeps a path into the trachea |
+{: .fit}
+
+| Contraindication | Why |
+| --- | --- |
+| No ≤4 mm scope or skill | Larger scope will not fit; blind passage injures |
+| Glottis not visible | Catheter cannot be placed under vision |
+| Obstruction, blood | No passage and no view |
+| Tube under 7.0 needed | Will not pass over the catheter |
+| Falling oxygenation | Takes time: secure oxygen first |
+{: .fit}
 
 ::: grid flow
 ::: card fs hd

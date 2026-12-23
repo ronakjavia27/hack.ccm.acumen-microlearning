@@ -80,7 +80,10 @@ Troubleshooting on the Miller and McCoy pages was turned from bullets into table
 
 ## Airway Adjuncts
 
-Troubleshooting on the cricothyroidotomy and Aintree pages was turned from bullets into tables. No viva-file wording was otherwise rewritten.
+Troubleshooting on the cricothyroidotomy and Aintree pages was turned from bullets into tables.
+
+**Please check first**
+- Cricothyroidotomy, "No ETCO₂ in cardiac arrest": the viva file said the trace may be very small and to look for chest rise. The page now adds that CPR does not explain a flat trace, so treat flat as misplaced ([DOI](https://doi.org/10.1111/anae.15817)).
 
 **Kept, but the literature differs**
 - Cuff: Nseir VAP "9.8% vs 26.3%"; the abstract says 26.2% ([DOI](https://doi.org/10.1164/rccm.201104-0630OC)).
@@ -90,6 +93,6 @@ Troubleshooting on the cricothyroidotomy and Aintree pages was turned from bulle
 **Unverified (kept from the viva file)**
 - NAP4 "cannula cricothyroidotomy failed in ~60%": not in the abstract that was read.
 - Cuff: blood flow "abolished around 50 cmH₂O"; foam and silicone cuff handling.
-- Bronchoscope sizes, BAL volumes, culture thresholds and cytology; awake intubation "≤3 attempts".
+- Bronchoscope sizes, BAL volumes, culture thresholds and cytology.
 - Aintree and exchange-catheter dimensions; kit specifications.
 - "Why" wording, part functions, complication prevention/management and most Q&A explanations are written from standard knowledge without a citation.

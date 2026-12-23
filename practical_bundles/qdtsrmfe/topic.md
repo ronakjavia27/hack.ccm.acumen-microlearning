@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-airway-fob | uid: qdtsrmfe | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-airway-fob | uid: qdtsrmfe | rev: 2 | dialect: 1 -->
 ---
 title: "Flexible fibreoptic / video bronchoscope"
 h1: "Flexible fibreoptic / video bronchoscope"
@@ -102,6 +102,23 @@ Rule: **ETT ID ≥ scope OD + 2 mm**. A 5.7 mm scope occupies ~50% of an 8.0 tub
 :::
 :::
 
+| Indication | Why |
+| --- | --- |
+| Lavage, brushing | Samples the distal airway |
+| Haemoptysis | Shows the bleeding side |
+| Collapse, plugs | Removal under vision |
+| Awake intubation | Breathing and reflexes are kept |
+{: .fit}
+
+| Contraindication | Why |
+| --- | --- |
+| Refractory hypoxaemia, high PEEP | Scope and suction cost ventilation and lung volume |
+| Severe bronchospasm | Stimulation worsens it |
+| Unstable rhythm, recent MI | Hypoxaemia and catecholamine surge |
+| Raised ICP | Coughing raises it further |
+| Coagulopathy, uraemia | Bleeding, mainly with biopsy |
+{: .fit}
+
 ::: grid flow
 ::: card fs hd
 Predicted difficult airway, cooperative patient
@@ -127,7 +144,7 @@ Choose another route and have front of neck ready
 - **BAL**: wedge in subsegment, instil 100–150 mL saline in 20–50 mL aliquots; return >30% adequate.
 - **Quantitative culture thresholds**: BAL ≥10⁴ CFU/mL · PSB ≥10³ · ETA ≥10⁵–10⁶.
 - **Normal BAL cytology**: macrophages >85%, lymphocytes 10–15%, neutrophils ≤3%, eosinophils ≤1%.
-- **Awake intubation (DAS ATI 2020, "sTOP")**: sedation (optional, minimal) · topicalisation (lidocaine max **9 mg/kg lean body weight**)[^1] · oxygenation (HFNO) · performance (≤3 attempts).
+- **Awake intubation (DAS ATI 2020, "sTOP")**: sedation (optional, minimal) · topicalisation (lidocaine max **9 mg/kg lean body weight**)[^1] · oxygenation (HFNO) · performance (≤3 attempts, plus one by a more experienced operator).[^1]
 
 | Setting | Why |
 | --- | --- |
