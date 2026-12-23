@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-impella | uid: d7hac275 | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-impella | uid: d7hac275 | rev: 2 | dialect: 1 -->
 ---
 title: "Impella (microaxial flow pump)"
 h1: "Impella (microaxial flow pump)"
@@ -23,7 +23,7 @@ CP: 14 Fr, about 3.5 to 4.3 L/min · inlet about 3.5 cm below the annulus · nev
 ::: card gl2
 #### Must-quote
 
-Benefit is shown in selected STEMI with cardiogenic shock, with more bleeding, limb ischaemia, haemolysis and renal replacement.[^1]
+Benefit is shown in selected STEMI with cardiogenic shock, with more device complications (composite 24.0% vs 6.2%) and more renal replacement.[^1]
 :::
 
 ::: card gl3
@@ -55,7 +55,9 @@ The pump sits across the aortic valve: inlet in the LV, outlet in the aorta.
 <line x1="188" y1="120" x2="188" y2="225" stroke="var(--teal)" stroke-width="12" stroke-linecap="round"/>
 <circle cx="188" cy="225" r="9" fill="var(--amber)"/>
 <circle cx="188" cy="118" r="9" fill="var(--green)"/>
-<path d="M174,108 L150,70" stroke="var(--red)" stroke-width="4" marker-end="url(#im-a)"/>
+<path d="M174,114 L174,86" stroke="var(--red)" stroke-width="3" marker-end="url(#im-a)"/>
+<path d="M158,204 L177,219" stroke="var(--red)" stroke-width="3" marker-end="url(#im-a)"/>
+<line x1="112" y1="66" x2="180" y2="115" stroke="var(--line)" stroke-width="1"/>
 <text x="20" y="62" font-size="13" font-weight="700" fill="var(--ink)">outlet (aorta)</text>
 <text x="10" y="170" font-size="13" fill="var(--muted)">aortic valve</text>
 <text x="10" y="232" font-size="13" font-weight="700" fill="var(--ink)">inlet (LV)</text>
@@ -141,7 +143,7 @@ The pump sits across the aortic valve: inlet in the LV, outlet in the aorta.
 | --- | --- |
 | == Insertion |
 | **limb ischaemia**, vascular injury | Image the vessel, smallest suitable sheath → check limb, remove or add bypass perfusion |
-| tamponade (LV perforation, rare) | FDA Class I correction (129 serious injuries, 49 deaths reported): position with imaging, care in high-risk patients and during CPR[^6] → echo, surgical call |
+| tamponade (LV perforation, rare) | FDA Class I correction (129 serious injuries reported, including 49 deaths): position with imaging, care in high-risk patients and during CPR[^6] → echo, surgical call |
 | == In use |
 | **Haemolysis** | Correct position and filling, lowest adequate P-level → reposition, check free Hb |
 | **bleeding** (access site, GI) | Monitor anticoagulation and purge → compress, lower or hold heparin |

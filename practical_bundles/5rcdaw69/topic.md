@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-ecmo | uid: 5rcdaw69 | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-ecmo | uid: 5rcdaw69 | rev: 2 | dialect: 1 -->
 ---
 title: "ECMO circuit — VV and VA (pump, oxygenator, cannulae, sweep gas)"
 h1: "ECMO circuit — VV and VA (pump, oxygenator, cannulae, sweep gas)"
@@ -180,7 +180,8 @@ Peripheral VA-ECMO with a recovering heart and bad lungs: the mixing zone decide
 <text x="115" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">LV</text>
 <text x="10" y="300" font-size="13" fill="var(--muted)">blood from sick lungs</text>
 <text x="196" y="95" text-anchor="middle" font-size="13" fill="var(--ink)">mixing zone</text>
-<text x="40" y="20" font-size="13" font-weight="700" fill="var(--ink)">right arm: check here</text>
+<text x="30" y="24" font-size="13" font-weight="700" fill="var(--ink)">right arm:</text>
+<text x="30" y="42" font-size="13" font-weight="700" fill="var(--ink)">check here</text>
 <text x="275" y="250" font-size="13" fill="var(--ink)">ECMO return</text>
 <text x="275" y="268" font-size="13" fill="var(--muted)">(femoral artery)</text>
 </svg>
@@ -249,7 +250,7 @@ Ask what has failed. Lungs alone with a working heart: VV. Heart, with or withou
 :::
 
 ::: ask How do you recognise recirculation, and what do you do?
-Drainage blood looks bright and pre-oxygenator saturation is high while the patient stays desaturated, sometimes worse when flow is raised. Image the cannulae, move the tips apart or change configuration, and use the lowest flow that gives adequate delivery.[^2]
+Drainage blood looks bright and pre-oxygenator saturation is high while the patient stays desaturated, sometimes worse when flow is raised.[^2] Image the cannulae, move the tips apart or change configuration, and use the lowest flow that gives adequate delivery.
 :::
 
 ::: ask Day 2 on VA-ECMO: the pulse pressure has gone and the lungs are filling. Why, and what next?

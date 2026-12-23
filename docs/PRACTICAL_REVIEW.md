@@ -349,7 +349,7 @@ The complication lists on all three pages and the PAC evidence list were turned 
 
 **Please check first**
 - Impella in protected high-risk PCI is still listed as an indication. CHIP-BCIS3 found no benefit and more deaths in the pump group (47 vs 33; HR 1.54, CI 0.99–2.41) ([DOI](https://doi.org/10.1056/NEJMoa2515704)). The line is kept, with a pointer to the trial.
-- LV perforation: the page said "rare". An FDA Class I correction to the instructions for use (129 serious injuries, 49 deaths reported) is now beside it. Read from a search excerpt only ([FDA](https://www.fda.gov/medical-devices/medical-device-recalls/abiomed-recalls-instructions-use-impella-left-sided-blood-pumps-due-perforation-risks)).
+- LV perforation: the page said "rare". An FDA Class I correction to the instructions for use (129 serious injuries reported, including 49 deaths) is now beside it. Read from a search excerpt only ([FDA](https://www.fda.gov/medical-devices/medical-device-recalls/abiomed-recalls-instructions-use-impella-left-sided-blood-pumps-due-perforation-risks)).
 - Access insufficiency: the page put volume first. It now says lower the RPM first, then find the cause and give volume with care, as ELSO advises ([DOI](https://doi.org/10.1097/MAT.0000000000001432)).
 
 **Kept, but the literature differs**
@@ -367,7 +367,7 @@ The complication lists on all three pages and the PAC evidence list were turned 
 
 **Unverified (kept from the viva file)**
 - DanGer Shock moderate or severe bleeding 21.8% vs 11.9%: not in the abstract.
-- Circuit pressure limits, P1/P2/P3 values, oxygenator thresholds, cannula sizes, VA flow 50–60 mL/kg/min, transfusion and haemolysis thresholds, LVOT VTI and LVEF wording for weaning.
+- Circuit pressure limits, P1/P2/P3 values, oxygenator thresholds, cannula sizes, VA flow 50–60 mL/kg/min, transfusion and haemolysis thresholds.
 - Impella sizes, flows, purge recipe, positions, ACT range, P-level weaning steps; the overview table of support flows and sheath sizes.
 - "Why" lines, prevention and management steps, flowchart steps and some Q&A answers are written from standard knowledge without a citation.
 

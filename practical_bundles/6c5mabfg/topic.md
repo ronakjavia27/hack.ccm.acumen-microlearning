@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-ecmo-mcs | uid: 6c5mabfg | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: pr-ecmo-mcs | uid: 6c5mabfg | rev: 2 | dialect: 1 -->
 ---
 title: "MCS devices compared"
 h1: "MCS devices compared"
@@ -33,7 +33,7 @@ SCAI shock stages A–E (at risk, beginning, classic, deteriorating, extremis) g
 | Device | Wins when | Price you pay |
 | --- | --- | --- |
 | IABP | Modest help, small catheter, bridge to repair of a mechanical complication | Little flow; needs native output; no survival benefit in infarct shock[^2] |
-| Impella CP | LV failure with a working RV and lungs; unloads the LV; survival benefit in selected STEMI shock[^3] | Bleeding, limb ischaemia, haemolysis, more renal replacement[^3] |
+| Impella CP | LV failure with a working RV and lungs; unloads the LV; survival benefit in selected STEMI shock[^3] | More device complications (bleeding, limb ischaemia, haemolysis among them) and renal replacement[^3] |
 | VA-ECMO | Both ventricles, gas exchange or circulation lost; fast full flow | Raises LV afterload; routine early use did not save lives in infarct shock[^4][^5] |
 {: .fit}
 
@@ -46,6 +46,10 @@ Cardiogenic shock despite drugs: which support?
 
 ::: card fs q
 Is there a way out (recovery, revascularisation, repair, VAD or transplant)? If not, no device
+:::
+
+::: card fs q
+Mechanical complication (acute MR, VSD)? Balloon pump as a bridge to repair
 :::
 
 ::: card fs
@@ -62,9 +66,17 @@ Selected patient → microaxial flow pump[^6]
 :::
 
 ::: card
+[LV, NOT STEMI]{.lab}
+
+::: card fs
+No routine device; heart-team decision
+:::
+:::
+
+::: card
 [BOTH SIDES, LUNGS OR ARREST]{.lab}
 
-::: card fs st
+::: card fs
 Selected patient → VA-ECMO; vent the LV if it distends
 :::
 :::
@@ -78,9 +90,6 @@ Right-sided pump (e.g. Impella RP)
 :::
 :::
 
-::: card fs q
-Mechanical complication (acute MR, VSD)? Balloon pump as a bridge to repair
-:::
 :::
 
 None of these is routine: 2025 ACC/AHA rates routine IABP or VA-ECMO in infarct shock Class 3.[^6]
@@ -90,11 +99,11 @@ None of these is routine: 2025 ACC/AHA rates routine IABP or VA-ECMO in infarct 
 ## Examiner questions {#viva-questions toc="Viva Q&A"}
 
 ::: ask STEMI, blood pressure 75 systolic, lactate 6, LV failure. Which device?
-Revascularise first. In a selected patient, a microaxial flow pump has randomised support.[^3] Do not use a balloon pump or VA-ECMO routinely.[^2][^4]
+Revascularise urgently. In a selected patient, a microaxial flow pump has randomised support.[^3] Do not use a balloon pump or VA-ECMO routinely.[^2][^4]
 :::
 
 ::: ask Why did VA-ECMO not reduce mortality despite giving the most flow?
-Flow is not the only problem. It raises LV afterload, and it brought more bleeding and vascular complications.[^4][^5]
+Possible reasons: it raises LV afterload, and it brought more bleeding and vascular complications.[^4][^5] The trials did not establish why.
 :::
 
 ::: ask When is a balloon pump still the right choice?
