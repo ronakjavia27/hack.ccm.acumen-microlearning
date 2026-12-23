@@ -1587,24 +1587,24 @@
   "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "This Klebsiella resists ertapenem and is mCIM negative. Up to what meropenem MIC, in µg/mL, does it still count as susceptible?",
+   "stem": "This Klebsiella resists ertapenem but is mCIM negative. Along with porin loss, what breaks the drug?",
    "options": [
-    "0.5",
-    "1",
-    "2",
-    "4"
+    "KPC",
+    "NDM",
+    "OXA-48-like",
+    "ESBL or AmpC"
    ],
-   "key": 1,
+   "key": 3,
    "src": [
-    {
-     "id": "clsi34",
-     "at": null,
-     "checked": "2026-12-23"
-    },
     {
      "id": "idsa26",
      "at": null,
      "checked": "2026-12-23"
+    },
+    {
+     "id": "sfeir19",
+     "at": null,
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -1761,12 +1761,12 @@
    ]
   ],
   "why": {
-   "stem": "Which drug is the backbone for Pseudomonas with a metallo-β-lactamase?",
+   "stem": "A metallo-β-lactamase cannot break aztreonam. What usually defeats it in this Pseudomonas?",
    "options": [
-    "Aztreonam-avibactam",
-    "Cefiderocol",
-    "Ceftolozane-tazobactam",
-    "Imipenem-relebactam"
+    "Loss of OprD",
+    "AmpC and efflux pumps",
+    "An OXA-48-like enzyme",
+    "A 16S rRNA methylase"
    ],
    "key": 1,
    "src": [
@@ -1922,7 +1922,7 @@
    "key": 2,
    "src": [
     {
-     "id": "odonnell23",
+     "id": "mcleod24",
      "at": null,
      "checked": "2026-12-23"
     },

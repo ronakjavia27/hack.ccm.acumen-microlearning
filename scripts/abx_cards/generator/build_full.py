@@ -176,10 +176,11 @@ _LUNG=[ov("MEM","lung",("F","Stable to ESBL, and preferred over ertapenem in the
        ov("IPM","lung",("F","Stable to ESBL, and preferred with meropenem in the critically ill.",["idsa26:Q1.3"])),
        ov("ETP","lung",("W","Stable to ESBL. Meropenem is preferred in critical illness or low albumin.",["idsa26:Q1.3"]))]
 by["kpn-esbl"]['o']+=_LUNG
-# two questions whose old answer could be read off the bug's tag, which stays on screen
-SRC["odonnell23"]=("Durlobactam pharmacokinetics review, Clin Infect Dis 2023","https://doi.org/10.1093/cid/ciad096")
-by["aba-ndm"]['q']=("Durlobactam blocks β-lactamases of which Ambler classes?",["A only","A and C only","A, C and D","A, B and C"],2,["odonnell23","idsa26:Q5.1"])
-by["kpn-ncp"]['q']=("This Klebsiella resists ertapenem and is mCIM negative. Up to what meropenem MIC, in µg/mL, does it still count as susceptible?",["0.5","1","2","4"],1,["clsi34","idsa26"])
+# questions rewritten: two answers could be read off the bug's tag (it stays on screen), one off the verdict ladder
+SRC["mcleod24"]=("Sulbactam-durlobactam review, Future Microbiol 2024","https://doi.org/10.2217/fmb-2023-0248")
+by["aba-ndm"]['q']=("Durlobactam blocks β-lactamases of which Ambler classes?",["A only","A and C only","A, C and D","A, B and C"],2,["mcleod24","idsa26:Q5.1"])
+by["kpn-ncp"]['q']=("This Klebsiella resists ertapenem but is mCIM negative. Along with porin loss, what breaks the drug?",["KPC","NDM","OXA-48-like","ESBL or AmpC"],3,["idsa26","sfeir19"])
+by["pae-mbl"]['q']=("A metallo-β-lactamase cannot break aztreonam. What usually defeats it in this Pseudomonas?",["Loss of OprD","AmpC and efflux pumps","An OXA-48-like enzyme","A 16S rRNA methylase"],1,["idsa26:Q4.4"])
 # every row the two graders differed on, or only the second one graded: the owner has ruled on each
 RULED1={("sau-mssa",k,"blood") for k in("PEN","AMP","CAZ","CZA","CRO","AMK","LVX")}|{("spn-s",k,"lung") for k in("SXT","TGC","NIT","AMP","CFZ","CLX","CT")}|\
  {("bfr-wt",k,"abdomen") for k in("IPM","MEM","LVX")}|{("efm-vana",k,"blood") for k in("AMP","PEN","AMC")}|\
@@ -200,7 +201,7 @@ def waits(bug,t):
     ids={x.split(':')[0] for x in t[2]}
     if t[0] not in "U" and ids and ids&{"clsi-tab","benac19"}: w.append("eucast-clsi")
     return sorted(set(w))
-def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","odonnell23")) else CHK} for x in s]
+def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
 S3=json.load(open(HERE+'/blind-batch1.json'))  # batch 1 blind check: {bug: {drug: {site: answer}}}, site rows included
 def sp(bug,k,v,site,lead):
