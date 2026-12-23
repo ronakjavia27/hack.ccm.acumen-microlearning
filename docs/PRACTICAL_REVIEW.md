@@ -284,3 +284,33 @@ The IAP troubleshooting and complication lists and the cooling complications car
 - Pads "~40% BSA"; endovascular cooling "~1.5–2 °C/h"; magnesium target "3–4 mg/dL"; the "30–60 s" wait before reading IAP.
 - The drug order in the shivering ladder (the Columbia abstract read does not list the steps).
 - "Why" tables, part functions, prevention/management and some Q&A explanations are written from standard knowledge without a citation.
+
+## Invasive Pressure Monitoring
+
+The complication lists on all three pages and the PAC evidence list were turned into tables.
+
+**Please check first**
+- PAC, injection timing: the page and an examiner trap say inject at end-expiration. The review read advises spacing injections evenly through the breathing cycle (added beside both) ([DOI](https://doi.org/10.1007/BF03011312)).
+- CVC skin prep: ">0.5% chlorhexidine–alcohol". The 2022 SHEA/IDSA/APIC update asks for at least 2% (added beside) ([DOI](https://doi.org/10.1017/ice.2022.87)).
+- CVC infection: the line list said remove for septic shock, *S. aureus* or *Candida*. IDSA 2009 also lists gram-negative bacilli, enterococci and mycobacteria for short-term catheters (added) ([DOI](https://doi.org/10.1086/599376)).
+- Arterial line: the damping cards said "MAP ok"; now "MAP less affected", because under-damped systems differed from the cuff by 7.4 vs 2.3 mmHg in mean pressure ([DOI](https://doi.org/10.1186/s13054-014-0644-4)).
+
+**Kept, but the literature differs**
+- Arterial catheter infection "comparable to CVCs per catheter-day": the meta-analysis figure (0.96 per 1000 catheter-days) is added beside; a like-for-like CVC comparison was not read ([DOI](https://doi.org/10.1097/CCM.0000000000000166)). The same paper found femoral higher than radial (RR 1.93); the older complication review found similar rates.
+- Radial to femoral pressure gap: both studies found one, and differ on whether noradrenaline dose predicts it. One found femoral MAP 3.3 mmHg higher, more on high doses ([DOI](https://doi.org/10.3389/fmed.2022.1019752)), the other found 75.4% of paired readings differed by at least 5 mmHg, unrelated to dose, and judged the sites interchangeable for most ([DOI](https://doi.org/10.1097/MBP.0000000000000363)). Both are on the page. The page still says radial "under-reads in vasoplegia".
+- PA rupture "~50% fatal": the series read had 0.031% incidence and 7 of 10 deaths ([DOI](https://doi.org/10.1378/chest.108.5.1349)).
+- PAPi "<0.9": the source says ≤0.9, in 20 patients with inferior MI ([DOI](https://doi.org/10.1002/ccd.23309)).
+- CPO "<0.6 W": supported by a protocol study ([DOI](https://doi.org/10.1002/ccd.28307)); the SHOCK registry abstract gives no cut-off ([DOI](https://doi.org/10.1016/j.jacc.2004.03.060)).
+
+**Read only as an abstract or a search excerpt**
+- ESICM 2025 (abstract only; it does not mention PAC versus thermodilution). The 2014 ESICM consensus was read in full and is cited for PAC use ([DOI](https://doi.org/10.1007/s00134-014-3525-z)).
+- ESC/ERS 2022 pulmonary hypertension definition and the PACCS trial status (search excerpts). PACCS: listed as recruiting, no results found.
+- SSC 2026 (no abstract): the blood pressure monitoring, peripheral vasopressor and MAP 60–65 statements were checked against web search excerpts only.
+- Most trials and studies: abstracts only. Gardner 1981 and Swan 1970 have no abstract and are cited only to name the source.
+- Published corrections not read: Pronovost 2006 (NEJM 2007;356:2660), IDSA 2009 (two corrections), ESC HF 2021 and ESC/ERS 2022.
+
+**Unverified (kept from the viva file)**
+- ESC HF 2021 "IIb" for invasive monitoring in cardiogenic shock; the ESICM 2025 "TPTD or PAC, PAC preferred for RV function" wording.
+- EVERDAC "more puncture attempts" and uncertainty above 1 µg/kg/min (not in the abstract).
+- "Under-damped overestimates SBP by 10–30 mmHg"; the RAP/PAOP 0.63–0.8 range; PAC normal values and insertion depths; "infection rises after 72–96 h".
+- "Why" tables, shock-type profiles, prevention and management steps (including air embolism on line removal) and some Q&A answers are written from standard knowledge without a citation.

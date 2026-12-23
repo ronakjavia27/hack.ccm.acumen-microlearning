@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-haemo-cvc | uid: f3f4c3jc | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: pr-haemo-cvc | uid: f3f4c3jc | rev: 1 | dialect: 1 -->
 ---
 title: "Central venous catheter (CVC)"
 h1: "Central venous catheter (CVC)"
@@ -11,10 +11,32 @@ kind: "practical"
 order: 1102
 ---
 
+## At a glance {#glance toc="Glance"}
+
+::: grid glance
+::: card gl1
+#### Key numbers
+
+Tip at lower SVC/cavo-atrial junction ≈ carina · CVP 2 to 8 mmHg · ScvO₂ 70 to 75% · Pv–aCO₂ <6 · 3SITES 1.5 / 3.6 / 4.6 per 1000 catheter-days (SC / IJ / femoral)
+:::
+
+::: card gl2
+#### Must-quote
+
+CVP does not predict fluid responsiveness: area under the curve 0.56 across 43 studies.[^1]
+:::
+
+::: card gl3
+#### Classic trap
+
+Dilating before proving the needle or wire is in the vein. A dilated artery: leave the device in and call vascular.
+:::
+:::
+
 ## 1 · Working principle {#working-principle toc="1 Working principle"}
 
 - Large central vein → high flow dilutes irritant/vasoactive drugs; separate lumens allow incompatible infusions.
-- **Seldinger technique**: needle → guidewire → dilator → catheter over wire. **Real-time ultrasound guidance** is standard (IJ, femoral; increasingly SC/axillary).
+- **Seldinger technique**: needle → guidewire → dilator → catheter over wire. **Real-time ultrasound guidance** is standard (IJ, femoral; increasingly SC/axillary).[^2]
 - **CVP** ≈ RA pressure ≈ RV end-diastolic pressure (in absence of TV disease): an index of the interaction between venous return and cardiac function — **not a measure of volume status or fluid responsiveness**.
 - **Flow ∝ r⁴/L (Poiseuille)**: a 20 cm 16G CVC lumen flows far less than a short 16G peripheral cannula → not for rapid volume.
 
@@ -55,13 +77,15 @@ Distal 16G (CVP monitoring/large flows, blood) · medial 18G (TPN) · proximal 1
 | Femoral | Highest (older data) | **Highest** | None | Fast in CPR/coagulopathy; immobility |
 {: noclass}
 
+**Site choice**: the 2022 SHEA/IDSA/APIC strategy prefers the **subclavian** vein in ICU to reduce infection.[^2] Balance that against pneumothorax, bleeding that cannot be compressed, and future dialysis access.
+
 ## 3 · Indications & contraindications {#indications-contraindications toc="3 Indications"}
 
 ::: grid g2
 ::: card
 #### Indications
 
-- Prolonged/high-dose vasopressors, inotropes (peripheral start acceptable — SSC 2026)
+- Prolonged/high-dose vasopressors, inotropes (peripheral start acceptable — SSC 2026)[^3]
 - Irritant/vesicant drugs: TPN, concentrated KCl, chemotherapy, hypertonic saline, calcium chloride
 - Poor peripheral access; frequent sampling
 - Monitoring: CVP, **ScvO₂**, **Pv–aCO₂ gap**, TPTD injection (PiCCO)
@@ -77,12 +101,25 @@ Distal 16G (CVP monitoring/large flows, blood) · medial 18G (TPN) · proximal 1
 :::
 :::
 
+**Why**: a central vein dilutes irritant and vasoconstrictor drugs at once, so extravasation and vein injury are less likely; the tip near the heart gives CVP and central venous blood.
+
+**Why not**: infected or thrombosed sites spread infection or clot; with SVC obstruction an upper line cannot drain to the heart; coagulopathy matters most where you cannot press.
+
 ## 4 · Settings & normal values {#settings-normal-values toc="4 Settings"}
 
 - **Tip position**: lower SVC / cavo-atrial junction, above pericardial reflection; on CXR ≈ at or just below the level of the carina; femoral tip in IVC. Confirm: USG (bubble test in RA, wire in IVC/SVC), ECG-guided (P-wave peaks at junction), CXR (also excludes pneumothorax).
 - **CVP normal** 2–8 mmHg (spontaneous breathing), measured at **end-expiration**, at the base of the c wave (or mean of a wave), transducer at phlebostatic axis. On PPV, PEEP raises measured CVP.
 - **ScvO₂** normal ~70–75%; **Pv–aCO₂ gap** normal <6 mmHg (>6 → inadequate flow).
-- **CLABSI bundle**: hand hygiene · maximal sterile barrier · **>0.5% chlorhexidine–alcohol** skin prep · USG guidance · avoid femoral when feasible (adults) · CHG dressing · daily review and prompt removal · scrub the hub.
+- **CLABSI bundle**: hand hygiene · maximal sterile barrier · **>0.5% chlorhexidine–alcohol** skin prep (the 2022 SHEA/IDSA/APIC strategy asks for **at least 2%**, left to dry[^2]) · USG guidance · avoid femoral when feasible (adults) · CHG dressing · daily review and prompt removal · scrub the hub.
+
+| Value | Why |
+| --- | --- |
+| Read at end-expiration | Pleural pressure is then closest to its resting value, so it adds least |
+| Transducer at the phlebostatic axis | A small height error is large next to a low pressure |
+| Tip at the lower SVC/cavo-atrial junction | High flow; less erosion than against the wall, less arrhythmia and perforation than in the atrium |
+{: .fit}
+
+**Ultrasound for position**: pooled specificity 98.9% but sensitivity only 68.2% for misplacement and pneumothorax, so **a normal scan does not exclude malposition**.[^4]
 
 ## 5 · Troubleshooting {#troubleshooting toc="5 Troubleshooting"}
 
@@ -114,25 +151,118 @@ Needle/wire only → remove, compress 10 min · **Dilated or catheterised artery
 | --- | --- |
 | Wire won't pass | Flatten angle, rotate J tip, check needle still in lumen (USG); never force |
 | Ectopics/VT during wire | Wire in RV → withdraw to ~15–18 cm |
-| No blood return / sluggish | Kink, tip against wall, fibrin sheath, thrombus → reposition, flush; **alteplase 2 mg** lock for occlusion |
+| No blood return / sluggish | Kink, tip against wall, fibrin sheath, thrombus → reposition, flush; **alteplase 2 mg** lock for occlusion[^5] |
 | Damped CVP / odd waveform | Air/clot/kink; arterial trace → arterial placement |
 | Malposition (SC → IJ, contralateral) | Reposition/re-site (CXR) |
 | Sudden dyspnoea, hypotension after insertion | Pneumothorax, tamponade, air embolism → USG/CXR |
-| Fever without source | CLABSI → paired cultures (catheter + peripheral; DTP ≥2 h), remove if septic shock/S. aureus/Candida |
+| Fever without source | CLABSI → paired cultures (catheter + peripheral; DTP ≥2 h), remove if septic shock/S. aureus/Candida, and see the fuller list below |
 {: noclass}
+
+**Occlusion**: in 149 patients (dialysis catheters excluded), 2 mg alteplase left for 2 hours restored blood withdrawal in 74% vs 17% with placebo.[^5]
+
+::: grid flow
+::: card fs q
+Fever or sepsis with a central line, no other source
+:::
+
+::: card fs
+Cultures from the catheter hub and a peripheral vein, then antibiotics
+:::
+
+::: grid fork
+::: card
+[SEPTIC SHOCK OR UNSTABLE]{.lab}
+
+::: card fs st
+Do not wait for culture timing: antibiotics now and remove the line
+:::
+:::
+
+::: card
+[STABLE]{.lab}
+
+::: card fs go
+Same organism, hub sample positive ≥2 h earlier = catheter-related → remove a short-term line for the organisms listed below
+:::
+:::
+:::
+:::
+
+**Differential time to positivity**: a lead of 120 minutes or more was 91% specific and 94% sensitive in a cancer ICU.[^6]
+
+**Remove a short-term catheter** for catheter-related bloodstream infection with *S. aureus*, gram-negative bacilli, enterococci, fungi or mycobacteria (IDSA 2009).[^7] Also remove it in septic shock.
 
 ## 6 · Complications {#complications toc="6 Complications"}
 
-| Mechanical (immediate) | Infectious | Thrombotic / late |
-| --- | --- | --- |
-| Arterial puncture/cannulation, haematoma (airway compression in IJ), pneumo/haemothorax, arrhythmia, **air embolism** (Trendelenburg; if suspected: left lateral head-down (Durant), aspirate, 100% O₂), guidewire loss/retention, thoracic duct injury (left IJ/SC → chylothorax), nerve injury, cardiac perforation/tamponade | Exit-site infection, **CLABSI**, septic thrombophlebitis, endocarditis | Catheter-related DVT, occlusion, fibrin sheath, SVC stenosis, catheter fracture/embolisation, vessel erosion (left-sided catheter abutting SVC wall) |
-{: noclass}
+| Phase · complication | Prevent → manage |
+| --- | --- |
+| == Insertion (mechanical, immediate) |
+| Arterial puncture or cannulation; haematoma (airway compression in IJ) | Real-time ultrasound, confirm the vein before dilating → see the flowchart above |
+| Pneumo/haemothorax (subclavian most) | Ultrasound, one skilled operator → CXR or lung ultrasound, drain |
+| Arrhythmia; guidewire loss or retention | Watch the ECG, never let go of the wire, count it out → withdraw; retrieve |
+| Thoracic duct injury (left IJ/SC → chylothorax) · nerve injury · cardiac perforation/tamponade | Prefer the right side; keep the tip out of the atrium → echo, drain |
+| == In use: infection |
+| Exit-site infection · **CLABSI** · septic thrombophlebitis · endocarditis | Bundle, daily review → paired cultures, antibiotics, remove |
+| == In use: thrombosis and late |
+| Catheter-related DVT, occlusion, fibrin sheath, SVC stenosis | Smallest catheter, fewest lumens → ultrasound, anticoagulate as indicated |
+| Catheter fracture or embolisation; vessel erosion (left-sided catheter abutting the SVC wall) | Secure, image the tip → re-site, retrieve |
+| == Any time, above all removal |
+| **Air embolism** | Trendelenburg for insertion and removal, occlusive dressing after → if suspected: left lateral head-down (Durant), aspirate, 100% O₂ |
+| Bleeding after removal | Correct coagulopathy when possible, firm pressure → check the site |
+{: .fit}
 
 ## 7 · Limitations & key evidence {#limitations-key-evidence toc="7 Limitations"}
 
-- CVP poorly predicts fluid responsiveness (Marik, Chest 2008 & CCM 2013 meta-analyses); influenced by PEEP, IAP, RV function, TR. ESICM 2025 still advises measuring CVP when a CVC is in place (very high CVP = venous congestion, a safety signal).
-- **3SITES (Parienti, NEJM 2015; n=3471)**: subclavian lowest composite of infection + symptomatic DVT (1.5 vs 3.6 IJ vs 4.6 femoral per 1000 catheter-days) but more pneumothorax (1.5%).
-- **Keystone ICU (Pronovost, NEJM 2006)**: bundle ↓ CRBSI from 2.7 to 0 per 1000 catheter-days (median).
-- **Timsit (JAMA 2009; AJRCCM 2012)**: CHG-impregnated dressings ↓ catheter infections.
-- **Cochrane (Brass 2015)**: USG-guided IJ cannulation ↓ complications and failed attempts vs landmark.
-- Peripheral norepinephrine is acceptable short-term (low extravasation rates in meta-analyses) → SSC 2026: start peripherally if no central access.
+- CVP poorly predicts fluid responsiveness (Marik, Chest 2008[^8] & CCM 2013[^1] meta-analyses); influenced by PEEP, IAP, RV function, TR. ESICM 2025 still advises measuring CVP when a CVC is in place[^9] (very high CVP = venous congestion, a safety signal).
+- **3SITES (Parienti, NEJM 2015; n=3471)** catheters, in 3027 patients: subclavian lowest composite of bloodstream infection + symptomatic DVT (1.5 vs 3.6 IJ vs 4.6 femoral per 1000 catheter-days) but more pneumothorax needing a chest tube (1.5% vs 0.5% IJ).[^10]
+- **Keystone ICU (Pronovost, NEJM 2006)**: bundle ↓ CRBSI from 2.7 to 0 per 1000 catheter-days (median); a before-and-after cohort, not randomised.[^11]
+- **Timsit (JAMA 2009; AJRCCM 2012)**: CHG-impregnated dressings ↓ catheter infections: major infection 1.4 → 0.6,[^12] then 2.1 → 0.7 per 1000 catheter-days.[^13]
+- **Cochrane (Brass 2015)**: USG-guided IJ cannulation ↓ complications and failed attempts vs landmark (total complications RR 0.29, arterial puncture RR 0.28; evidence mostly very low to moderate).[^14] For **subclavian** it cut arterial puncture and haematoma but not total complications or first-time success.[^15]
+- Peripheral norepinephrine is acceptable short-term (low extravasation rates in meta-analyses: 3.4% of 1382 patients on any vasopressor, no tissue necrosis[^16]) → SSC 2026: start peripherally if no central access.[^3]
+
+## Examiner questions {#viva-questions toc="Viva Q&A"}
+
+::: ask Which site would you choose, and why?
+Subclavian has the least infection and thrombosis but the most pneumothorax.[^10] Right IJ gives the best ultrasound view and a straight path. Femoral is quick and compressible. Choose by patient: coagulopathy, lung disease, kidney disease, burns.
+:::
+
+::: ask If CVP does not predict fluid responsiveness, why measure it?
+It shows right-sided filling and venous congestion. A high or rising value warns against more fluid and prompts an echo for RV failure, tamponade or tension pneumothorax. ESICM 2025 advises measuring it when a central line is in.[^9]
+:::
+
+::: ask You have dilated and bright pulsatile blood appears. What now?
+The artery is dilated. **Leave the dilator or catheter in place**, cap or occlude it, call vascular surgery or interventional radiology, and check neurology if it is the carotid. Pulling it out can cause uncontrolled bleeding or stroke.
+:::
+
+::: ask Can ultrasound replace the chest film after insertion?
+Not by itself. It is fast and very specific, but it missed about a third of problems in the pooled studies.[^4] Use local policy; image whenever the path or position is in doubt.
+:::
+
+::: ask Ventricular tachycardia starts as the wire goes in. Why, and what do you do?
+The wire is irritating the right ventricle. Pull it back to about 15 to 18 cm while watching the ECG; treat the rhythm if it does not settle.
+:::
+
+::: ask A patient gasps and drops their pressure as the line is pulled. Diagnosis and action?
+Air embolism until shown otherwise. Cover the site, give 100% O₂, place left lateral head-down, aspirate through any central line left in, and support the circulation.
+:::
+
+## References {#refs toc="Refs"}
+
+::: refs
+Marik PE, Cavallazzi R. Does the central venous pressure predict fluid responsiveness? An updated meta-analysis. Crit Care Med 2013;41:1774-81. PMID 23774337. [doi:10.1097/CCM.0b013e31828a25fd](https://doi.org/10.1097/CCM.0b013e31828a25fd)
+Buetti N et al. Strategies to prevent central line-associated bloodstream infections: 2022 update. Infect Control Hosp Epidemiol 2022;43:553-69. PMID 35437133. [doi:10.1017/ice.2022.87](https://doi.org/10.1017/ice.2022.87)
+Prescott HC et al. Surviving Sepsis Campaign adult guidelines 2026. Crit Care Med 2026;54:725-812. PMID 41869847. [doi:10.1097/CCM.0000000000007075](https://doi.org/10.1097/CCM.0000000000007075)
+Smit JM et al. Bedside ultrasound to detect central venous catheter misplacement: meta-analysis. Crit Care 2018;22:65. PMID 29534732. [doi:10.1186/s13054-018-1989-x](https://doi.org/10.1186/s13054-018-1989-x)
+Ponec D et al. Alteplase for occluded central venous access devices (COOL). J Vasc Interv Radiol 2001;12:951-5. PMID 11487675. [doi:10.1016/s1051-0443(07)61575-9](https://doi.org/10.1016/s1051-0443%2807%2961575-9)
+Blot F et al. Diagnosis of catheter-related bacteraemia: differential time to positivity. Lancet 1999;354:1071-7. PMID 10509498. [doi:10.1016/s0140-6736(98)11134-0](https://doi.org/10.1016/s0140-6736%2898%2911134-0)
+Mermel LA et al. IDSA guidelines for diagnosis and management of intravascular catheter-related infection: 2009 update. Clin Infect Dis 2009;49:1-45. PMID 19489710. [doi:10.1086/599376](https://doi.org/10.1086/599376)
+Marik PE et al. Does central venous pressure predict fluid responsiveness? Chest 2008;134:172-8. PMID 18628220. [doi:10.1378/chest.07-2331](https://doi.org/10.1378/chest.07-2331)
+Monnet X et al. ESICM guidelines on circulatory shock and hemodynamic monitoring 2025. Intensive Care Med 2025;51:1971-2012. PMID 41236566. [doi:10.1007/s00134-025-08137-z](https://doi.org/10.1007/s00134-025-08137-z)
+Parienti JJ et al. Intravascular complications of central venous catheterization by insertion site (3SITES). N Engl J Med 2015;373:1220-9. PMID 26398070. [doi:10.1056/NEJMoa1500964](https://doi.org/10.1056/NEJMoa1500964)
+Pronovost P et al. An intervention to decrease catheter-related bloodstream infections in the ICU. N Engl J Med 2006;355:2725-32. PMID 17192537. [doi:10.1056/NEJMoa061115](https://doi.org/10.1056/NEJMoa061115)
+Timsit JF et al. Chlorhexidine-impregnated sponges and less frequent dressing changes. JAMA 2009;301:1231-41. PMID 19318651. [doi:10.1001/jama.2009.376](https://doi.org/10.1001/jama.2009.376)
+Timsit JF et al. Chlorhexidine dressing and highly adhesive dressing: randomized trial. Am J Respir Crit Care Med 2012;186:1272-8. PMID 23043083. [doi:10.1164/rccm.201206-1038OC](https://doi.org/10.1164/rccm.201206-1038OC)
+Brass P et al. Ultrasound guidance versus landmarks for internal jugular vein catheterization. Cochrane Database Syst Rev 2015;1:CD006962. PMID 25575244. [doi:10.1002/14651858.CD006962.pub2](https://doi.org/10.1002/14651858.CD006962.pub2)
+Brass P et al. Ultrasound guidance versus landmarks for subclavian or femoral vein catheterization. Cochrane Database Syst Rev 2015;1:CD011447. PMID 25575245. [doi:10.1002/14651858.CD011447](https://doi.org/10.1002/14651858.CD011447)
+Tian DH et al. Safety of peripheral administration of vasopressor medications: systematic review. Emerg Med Australas 2020;32:220-7. PMID 31698544. [doi:10.1111/1742-6723.13406](https://doi.org/10.1111/1742-6723.13406)
+:::

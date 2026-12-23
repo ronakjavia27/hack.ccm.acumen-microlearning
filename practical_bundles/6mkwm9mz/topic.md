@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-haemo-pac | uid: 6mkwm9mz | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: pr-haemo-pac | uid: 6mkwm9mz | rev: 1 | dialect: 1 -->
 ---
 title: "Pulmonary artery (Swan-Ganz) catheter"
 h1: "Pulmonary artery (Swan-Ganz) catheter"
@@ -11,9 +11,31 @@ kind: "practical"
 order: 1103
 ---
 
+## At a glance {#glance toc="Glance"}
+
+::: grid glance
+::: card gl1
+#### Key numbers
+
+Balloon 1.5 mL · from right IJ: RA 20 to 25, RV 30 to 35, PA 40 to 45, wedge 45 to 55 cm · PH: mPAP >20; pre-capillary PAWP ≤15, PVR >2 WU[^1] · CPO <0.6 W is poor
+:::
+
+::: card gl2
+#### Must-quote
+
+No randomised trial showed lower mortality with a PAC in general ICU, surgery, heart failure or lung injury; cardiogenic shock data are observational.[^2] [^3] [^4] [^5] [^6]
+:::
+
+::: card gl3
+#### Classic trap
+
+Inflating or wedging for too long, or withdrawing with the balloon up. **Advance inflated, withdraw deflated.**
+:::
+:::
+
 ## 1 · Working principle {#working-principle toc="1 Working principle"}
 
-- **Flow-directed**: inflated balloon is carried by blood flow RA → RV → PA → wedges in a branch.
+- **Flow-directed**: inflated balloon is carried by blood flow RA → RV → PA → wedges in a branch.[^7]
 - **PAOP**: inflated balloon stops flow → static column from catheter tip to the LA (via pulmonary capillaries and veins) → PAOP ≈ LAP ≈ LVEDP (if valid conditions: **West zone 3**, no MS, no high PEEP, normal LV compliance).
 - **Thermodilution CO (Stewart–Hamilton)**: known volume of cold saline injected into RA; thermistor ~4 cm from tip records temperature–time curve; **CO ∝ 1 / area under the curve**. **Continuous CO (CCO)**: thermal filament emits pulsed heat, averaged over minutes.
 - **SvO₂**: true mixed venous blood (from distal port or fibreoptic reflectance oximetry) → global O₂ supply–demand balance.
@@ -55,7 +77,7 @@ Add ~5–10 cm from left IJ/SC, ~15–20 cm from femoral. **If RV not entered wi
 
 - **Cardiogenic shock** (esp. SCAI C–E, to phenotype LV/RV/biventricular failure and titrate MCS/inotropes)
 - **RV failure / pulmonary hypertension**; PH diagnosis & vasoreactivity; transplant/LVAD work-up
-- Complex shock not responding to therapy when CO monitoring needed (ESICM 2025: TPTD *or* PAC)
+- Complex shock not responding to therapy when CO monitoring needed (ESICM 2025: TPTD *or* PAC; the 2014 consensus said the same for severe shock[^8])
 - Complex cardiac surgery; differentiation of oedema mechanism; continuous SvO₂
 :::
 
@@ -64,6 +86,42 @@ Add ~5–10 cm from left IJ/SC, ~15–20 cm from femoral. **If RV not entered wi
 
 - **Absolute**: RA/RV mass or thrombus, tricuspid or pulmonary valve endocarditis or **mechanical prosthesis**, refusal
 - **Relative**: **LBBB** (catheter may cause RBBB → complete heart block; have pacing ready), severe coagulopathy, recent pacemaker/ICD leads, severe ventricular arrhythmias, Ebstein's anomaly, lack of expertise to interpret
+:::
+:::
+
+**Why these help**: the PAC separates left from right failure, measures pulmonary pressures and resistance, and tracks the effect of drugs or mechanical support.
+
+**Why not**: a mass or thrombus can be dislodged; a mechanical valve can trap the catheter or be held open by it; in LBBB a catheter-induced RBBB leaves no conducting bundle.
+
+::: grid flow
+::: card fs q
+Shock not answering first treatment
+:::
+
+::: card fs
+Echocardiography first: what type of shock?[^9]
+:::
+
+::: card fs q
+RV failure, pulmonary hypertension, or a mixed picture still unclear?
+:::
+
+::: grid fork
+::: card
+[YES]{.lab}
+
+::: card fs go
+PAC, with someone able to read it
+:::
+:::
+
+::: card
+[NO]{.lab}
+
+::: card fs
+Less invasive CO monitor or TPTD
+:::
+:::
 :::
 :::
 
@@ -80,37 +138,80 @@ Add ~5–10 cm from left IJ/SC, ~15–20 cm from femoral. **If RV not entered wi
 | VO₂I | 120–160 mL/min/m² | RAP/PAOP | >0.63–0.8 suggests RV dysfunction |
 {: noclass}
 
-- **PH (ESC/ERS 2022)**: mPAP >20 mmHg; pre-capillary = PAWP ≤15 + PVR >2 WU.
+- **PH (ESC/ERS 2022)**: mPAP >20 mmHg; pre-capillary = PAWP ≤15 + PVR >2 WU.[^1]
 - **Measuring PAOP**: end-expiration (ventilated: just before the inspiratory rise; spontaneous: just before inspiratory fall), mean of a wave; balloon inflated ≤ 2 respiratory cycles (~15 s). Valid if PAOP < PADP, catheter tip below LA on lateral CXR (zone 3), respiratory swing in PAOP < half of airway pressure swing.
-- **TD CO**: 10 mL cold or room-temperature saline, rapid (<4 s) injection at end-expiration; average 3 readings within **10%**.
+- **TD CO**: 10 mL cold or room-temperature saline, rapid (<4 s) injection at end-expiration; average 3 readings within **10%**. A review advises spacing the injections evenly through the breathing cycle instead, and 0.15 mL/kg in children.[^10]
 - **Fick**: SvO₂ = SaO₂ − VO₂ / (CO × Hb × 1.34 × 10).
+
+| Shock type | CO | PAOP | SVR |
+| --- | --- | --- | --- |
+| Hypovolaemic | Low | Low | High |
+| Cardiogenic (LV) | Low | High | High |
+| Distributive | Normal or high | Low or normal | Low |
+| RV failure / PE | Low | Low or normal; RAP and PA high | High |
+| Tamponade | Low | High; RAP ≈ PADP ≈ PAOP | High |
+{: .fit}
+
+**Cardiac power output**: MAP × CO / 451. In the SHOCK registry it was the strongest haemodynamic correlate of death (odds ratio 0.60 per 0.20 W higher).[^11] A value under 0.6 W predicted mortality in a protocol study of 171 patients.[^12]
+
+**PAPi**: the cut-off ≤0.9 comes from 20 patients with inferior MI, where it predicted death or need for RV support.[^13]
 
 ## 5 · Troubleshooting {#troubleshooting toc="5 Troubleshooting"}
 
 | Observation | Meaning | Action |
 | --- | --- | --- |
-| Spontaneous wedge trace | Catheter migrated distally | Withdraw 1–2 cm until PA trace (risk of infarction) |
+| Spontaneous wedge trace | Catheter migrated distally | Balloon deflated, withdraw 1–2 cm until PA trace (risk of infarction) |
 | Pressure keeps rising on inflation ("overwedge") | Balloon occluding catheter tip / too distal | Deflate, withdraw, re-inflate slowly |
 | RV trace at PA depth | Catheter slipped back | Re-float with balloon up (through sleeve) |
-| Wedge needs <1.25 mL | Too distal | Withdraw |
+| Wedge needs <1.25 mL | Too distal | Deflate, then withdraw |
 | No resistance, no wedge, blood in balloon lumen | **Balloon rupture** | Do not re-inflate; label; replace if needed |
 | Noisy, spiky trace ("catheter whip/fling") | Hyperdynamic circulation | Use mean values; check damping |
 | Can't float | Low CO, dilated RV, TR | Deep inspiration, head-up/right-tilt, fluoroscopy; stiffer catheter |
 | TD CO falsely high | Small/warm injectate, slow injection | Check volume/temperature/technique |
-| TD CO unreliable | TR, intracardiac shunt, arrhythmia, rapid IV infusions | Use Fick/echo |
-| Haemoptysis | **PA rupture** | Leave catheter, bleeding side down, lung isolation (DLT/blocker), reverse anticoagulation, IR/surgery |
+| TD CO unreliable | TR, very low CO, intracardiac shunt, rapid IV infusions;[^10] arrhythmia | Use Fick/echo |
+| Haemoptysis | **PA rupture** | Leave catheter, bleeding side down, lung isolation (DLT/blocker), reverse anticoagulation, IR/surgery; **haemothorax → urgent thoracotomy**[^14] |
 {: noclass}
 
 ## 6 · Complications {#complications toc="6 Complications"}
 
-- All CVC complications + **arrhythmias** (commonest; VPCs/VT during RV transit — usually transient), **RBBB → CHB in LBBB** · knotting/coiling · **PA rupture** (rare, ~50% fatal; risk: PH, age, anticoagulation, over-wedging) · pulmonary infarction (persistent wedge) · thrombosis, thrombocytopenia (heparin-bonded → HIT) · **infection/endocarditis** (↑ after 72–96 h) · valve damage · balloon rupture/air embolism.
+| Phase · complication | Prevent → manage |
+| --- | --- |
+| == Insertion |
+| All CVC complications | As for a central line |
+| **Arrhythmias** (commonest; VPCs/VT during RV transit, usually transient) | Watch the ECG, pass the RV briskly, balloon up → deflate and pull back if sustained |
+| **RBBB → CHB in LBBB** | Pacing ready before floating |
+| Knotting or coiling | Respect the depth limits → deflate, stop, image; never pull a knot through by force |
+| == In use |
+| **PA rupture** (rare, ~50% fatal; risk: pulmonary hypertension, age, anticoagulation, over-wedging) | Short, gentle inflation → see the haemoptysis row above |
+| Pulmonary infarction (persistent wedge) | Watch the PA trace → deflate, withdraw |
+| Thrombosis, thrombocytopenia (heparin-bonded → HIT) | Check platelets → remove, treat as HIT if suspected |
+| **Infection/endocarditis** (rises after 72 to 96 h) | Sterile sleeve, review daily → remove |
+| Valve damage · balloon rupture/air embolism | Deflate before every withdrawal; test with the stated volume only |
+| == Removal |
+| Valve or chordal injury, arrhythmia | **Balloon deflated**, ECG on, never pull against resistance |
+{: .fit}
+
+In 32,442 patients, PA rupture followed **0.031%** of insertions; all 10 had haemoptysis and 7 died.[^14] In PAC-Man, insertion complications occurred in 46 of 486 catheter placements, none fatal.[^3]
 
 ## 7 · Limitations & key evidence {#limitations-key-evidence toc="7 Limitations"}
 
 - Invasive, interpretation errors common, PAOP poor predictor of preload/fluid responsiveness, no RCT mortality benefit in general ICU populations.
-- **Connors/SUPPORT (JAMA 1996)**: observational ↑ mortality with PAC → triggered RCTs.
-- **Sandham (NEJM 2003)** high-risk surgery · **PAC-Man (Lancet 2005)** general ICU · **ESCAPE (JAMA 2005)** advanced HF · **FACTT (NEJM 2006)** ALI: PAC vs CVC — **no mortality benefit**, more catheter complications.
-- **Cardiogenic shock**: CSWG registry (Garan, JACC HF 2020) — complete PAC profiling before MCS associated with lower mortality; CCCTN (Kadosh, JACC HF 2023; n=3827 shock) OR 0.79 for mortality with PAC (observational). **PACCS RCT** ongoing. ESC HF 2021: invasive monitoring may be considered (IIb) in CS.
+
+| Study | Who and what | Result (PAC vs no PAC) and take-home |
+| --- | --- | --- |
+| **Connors/SUPPORT (JAMA 1996)** | 5735 critically ill, observational | 30-day mortality OR 1.24 with PAC → triggered RCTs[^15] |
+| **Sandham (NEJM 2003)** | 1994 high-risk surgical, aged ≥60 | Hospital death 7.8% vs 7.7%; more pulmonary embolism[^2] |
+| **PAC-Man (Lancet 2005)** | 1041 general ICU | 68% vs 66% hospital mortality[^3] |
+| **ESCAPE (JAMA 2005)** | 433 advanced heart failure | Days alive out of hospital 133 vs 135; more adverse events[^4] |
+| **FACTT (NEJM 2006)** | 1000 acute lung injury, PAC vs CVC | 60-day death 27.4% vs 26.3%; more catheter complications[^5] |
+{: noclass}
+
+In the four randomised trials there was **no mortality benefit**.
+
+- **Cardiogenic shock**: CSWG registry (Garan, JACC HF 2020): no PAC data vs complete profiling before mechanical support, mortality OR 1.57;[^16] CCCTN (Kadosh, JACC HF 2023; n=3827 shock) OR 0.79 for mortality with PAC (observational).[^6] A 2026 meta-analysis of 14 observational studies found OR 0.70, with very high heterogeneity and more sepsis.[^17]
+- **PACCS RCT** ongoing, still recruiting (registry, December 2026).[^18]
+- ESC HF 2021: invasive monitoring may be considered (IIb) in CS.[^19]
+- **ESICM consensus 2014**: routine PAC in shock not recommended (Level 1, high quality); suggested for refractory shock with RV dysfunction, and PAC or transpulmonary thermodilution in severe shock, especially with ARDS (Level 2, low quality).[^8]
 - **ESICM 2025**: TPTD or PAC may be considered when CO monitoring is required; PAC preferred when RV function/PA pressures matter.
 
 ## Examiner traps {#examiner-traps toc="Examiner traps"}
@@ -118,4 +219,54 @@ Add ~5–10 cm from left IJ/SC, ~15–20 cm from femoral. **If RV not entered wi
 > [!warn]
 > - PAOP **overestimates** LVEDP in: mitral stenosis/regurgitation (large v), high PEEP / zone 1–2, tachycardia, COPD; **underestimates** in: aortic regurgitation, stiff LV (LVEDP > PAOP).
 > - "Large v waves on wedge" → acute MR or VSD (look for step-up in O₂ saturation RA → PA for VSD).
-> - Why inject at end-expiration? Respiratory variation in PA blood temperature/flow affects the curve.
+> - Why inject at end-expiration? Respiratory variation in PA blood temperature/flow affects the curve. (The other view: spread injections evenly through the cycle and average.)
+
+## Examiner questions {#viva-questions toc="Viva Q&A"}
+
+::: ask How do you know the wedge is a true wedge?
+The trace becomes atrial in shape with a mean below the PA mean and at or below PA diastolic; it needs close to the full balloon volume; the PA trace returns on deflation. Read it at end-expiration.
+:::
+
+::: ask You have advanced well past the expected depth and still see an RV trace. What now?
+The catheter is coiling. **Deflate**, pull back to the RA, re-inflate and float again. Forcing it risks a knot.
+:::
+
+::: ask Haemoptysis after a balloon inflation. What do you do?
+Call for help, leave the catheter, put the bleeding lung down, secure the airway and isolate the lung, reverse anticoagulation, and involve radiology or surgery. A haemothorax needs thoracotomy.[^14]
+:::
+
+::: ask When is thermodilution cardiac output wrong?
+Tricuspid or pulmonary regurgitation, intracardiac shunt, very low output, fast infusions running or a drifting baseline temperature.[^10] Wrong injectate volume or temperature and slow injection also mislead. Less injectate or warmer fluid reads falsely high.
+:::
+
+::: ask Should the PAC be used routinely in shock?
+No. Trials in high-risk surgery, general ICU, heart failure and lung injury showed no survival gain.[^2] [^5] The 2014 consensus keeps it for refractory shock with RV dysfunction and for severe shock;[^8] working up pulmonary hypertension is a separate use.
+:::
+
+::: ask What do CPO and PAPi tell you in cardiogenic shock?
+CPO is the pumping power of the whole heart: under 0.6 W is grave.[^12] PAPi is pulse pressure in the PA divided by RA pressure: a low value points to a failing right ventricle.[^13]
+:::
+
+## References {#refs toc="Refs"}
+
+::: refs
+Humbert M et al. 2022 ESC/ERS guidelines for pulmonary hypertension. Eur Heart J 2022;43:3618-731. PMID 36017548. [doi:10.1093/eurheartj/ehac237](https://doi.org/10.1093/eurheartj/ehac237)
+Sandham JD et al. Pulmonary-artery catheters in high-risk surgical patients. N Engl J Med 2003;348:5-14. PMID 12510037. [doi:10.1056/NEJMoa021108](https://doi.org/10.1056/NEJMoa021108)
+Harvey S et al. PAC-Man: pulmonary artery catheters in intensive care. Lancet 2005;366:472-7. PMID 16084255. [doi:10.1016/S0140-6736(05)67061-4](https://doi.org/10.1016/S0140-6736%2805%2967061-4)
+Binanay C et al. ESCAPE: pulmonary artery catheterization in heart failure. JAMA 2005;294:1625-33. PMID 16204662. [doi:10.1001/jama.294.13.1625](https://doi.org/10.1001/jama.294.13.1625)
+Wheeler AP et al. Pulmonary-artery versus central venous catheter in acute lung injury (FACTT). N Engl J Med 2006;354:2213-24. PMID 16714768. [doi:10.1056/NEJMoa061895](https://doi.org/10.1056/NEJMoa061895)
+Kadosh BS et al. Pulmonary artery catheter use and mortality in the cardiac ICU. JACC Heart Fail 2023;11:903-14. PMID 37318422. [doi:10.1016/j.jchf.2023.04.007](https://doi.org/10.1016/j.jchf.2023.04.007)
+Swan HJ et al. Catheterization of the heart in man with a flow-directed balloon-tipped catheter. N Engl J Med 1970;283:447-51. PMID 5434111. [doi:10.1056/NEJM197008272830902](https://doi.org/10.1056/NEJM197008272830902)
+Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring (ESICM). Intensive Care Med 2014;40:1795-815. PMID 25392034. [doi:10.1007/s00134-014-3525-z](https://doi.org/10.1007/s00134-014-3525-z)
+Monnet X et al. ESICM guidelines on circulatory shock and hemodynamic monitoring 2025. Intensive Care Med 2025;51:1971-2012. PMID 41236566. [doi:10.1007/s00134-025-08137-z](https://doi.org/10.1007/s00134-025-08137-z)
+Nishikawa T, Dohi S. Errors in the measurement of cardiac output by thermodilution. Can J Anaesth 1993;40:142-53. PMID 8443853. [doi:10.1007/BF03011312](https://doi.org/10.1007/BF03011312)
+Fincke R et al. Cardiac power and mortality in cardiogenic shock (SHOCK registry). J Am Coll Cardiol 2004;44:340-8. PMID 15261929. [doi:10.1016/j.jacc.2004.03.060](https://doi.org/10.1016/j.jacc.2004.03.060)
+Basir MB et al. Shock protocols: the National Cardiogenic Shock Initiative. Catheter Cardiovasc Interv 2019;93:1173-83. PMID 31025538. [doi:10.1002/ccd.28307](https://doi.org/10.1002/ccd.28307)
+Korabathina R et al. Pulmonary artery pulsatility index in acute inferior myocardial infarction. Catheter Cardiovasc Interv 2012;80:593-600. PMID 21954053. [doi:10.1002/ccd.23309](https://doi.org/10.1002/ccd.23309)
+Kearney TJ, Shabot MM. Pulmonary artery rupture associated with the Swan-Ganz catheter. Chest 1995;108:1349-52. PMID 7587440. [doi:10.1378/chest.108.5.1349](https://doi.org/10.1378/chest.108.5.1349)
+Connors AF et al. Right heart catheterization in the initial care of critically ill patients. JAMA 1996;276:889-97. PMID 8782638. [doi:10.1001/jama.276.11.889](https://doi.org/10.1001/jama.276.11.889)
+Garan AR et al. Complete hemodynamic profiling with pulmonary artery catheters in cardiogenic shock. JACC Heart Fail 2020;8:903-13. PMID 33121702. [doi:10.1016/j.jchf.2020.08.012](https://doi.org/10.1016/j.jchf.2020.08.012)
+Ortega-Hernández JA et al. PAC monitoring in cardiogenic shock: systematic review and meta-analysis. Shock 2026;65:648-59. PMID 41894663. [doi:10.1097/SHK.0000000000002784](https://doi.org/10.1097/SHK.0000000000002784)
+ClinicalTrials.gov. The Pulmonary Artery Catheter in Cardiogenic Shock Trial (PACCS), NCT05485376. [link](https://clinicaltrials.gov/study/NCT05485376)
+McDonagh TA et al. 2021 ESC guidelines for acute and chronic heart failure. Eur Heart J 2021;42:3599-726. PMID 34447992. [doi:10.1093/eurheartj/ehab368](https://doi.org/10.1093/eurheartj/ehab368)
+:::
