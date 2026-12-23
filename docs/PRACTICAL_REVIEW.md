@@ -209,3 +209,28 @@ Complication and troubleshooting lists were turned into tables.
 - Platelet threshold of 50 and the 1–1.5 L drainage limit as BTS wording; suction pressures; underwater seal depth and bottle height; MIST-2 doses and clamp time (from the viva file and web search, not the trial abstract).
 - Sengstaken-Blakemore balloon volumes, traction weight, oesophageal pressure and the 24 h limit; the "~6% mortality" figure.
 - "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Vascular, Neuraxial & Enteral Access
+
+Complication and some troubleshooting lists were turned into tables.
+
+**Please check first**
+- PEG: bolster clearance "0.5–1 cm". ESGE suggests 1–2 cm (added beside) ([DOI](https://doi.org/10.1055/a-1331-8080)).
+- PEG: haemodynamic instability/sepsis is listed as an absolute contraindication. ESGE calls haemodynamic or respiratory instability relative (added beside) ([DOI](https://doi.org/10.1055/a-1303-7449)).
+- Intraosseous: 25 mm needle "≥40 kg". The maker's pocket guide lists it from 3 kg (added beside).
+- Intraosseous: flow "~5 L/h humerus, ~1 L/h tibia". A review quotes about 60–165 mL/min (4–10 L/h) under pressure at both sites (added beside) ([DOI](https://doi.org/10.1186/s13054-016-1277-6)).
+
+**Kept, but the literature differs**
+- Intraosseous humerus "highest" flow: the measurements in the same review show similar flow at humerus and tibia (not changed in your site table).
+- Intraosseous distal tibia landmark "~3 cm above medial malleolus"; the same review says 2 cm (not changed on the page).
+- Intraosseous "≤24 h": the maker's label agrees, but one of its guides advertises 48 h.
+- PEG after stroke (FOOD): "non-significant trend". The confidence interval starts at 0.0 with P=0.05 (figures added beside) ([DOI](https://doi.org/10.1016/S0140-6736%2805%2917983-5)).
+
+**Unverified (kept from the viva file)**
+- LP: ASRA timings, platelet and INR limits. The CT-before-LP list merges guidelines; the IDSA, ESCMID and INS documents have no abstract and their text was not read (references identify the documents only).
+- ERC 2025 "similar approach" on intraosseous access: the ERC wording could not be found.
+- PARAMEDIC-3 sustained return of circulation 21.7% vs 24.6% (not in the abstract).
+- PICC: the eGFR <45 cut-off as MAGIC wording, 3 months of anticoagulation, sizes and pressure ratings.
+- PEG: 30-day mortality 10–25%, tract maturation and closure times.
+- Unread published corrections: IDSA catheter infection guideline (two, one a dosing error) and ERC 2025 advanced life support.
+- "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
