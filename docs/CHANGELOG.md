@@ -16,6 +16,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-23 — Antibiotics: blind second check of the batch 1 rows
+- **Type:** data (draft card data; nothing visible on the page changes)
+- **Features:** P-31
+- **Summary:** A separate agent, given the bug, how the lab identifies it, site and drug but no verdicts, graded the 180 unchecked rows: 157 agree, 18 differ, 5 are rows the card leaves "No data" (it graded all five as Trap, mostly from general knowledge). No card verdict was changed; the differences wait for the owner's ruling.
+- **Files:** `scripts/abx_cards/generator/blind-batch1.json` (new), `generator/build_full.py` (reads it, for site rows too), `cells-new.json`, `antibiotic_cards/cells.json`
+- **Verification:** `scripts/test_abx.py`; `build.py --check`; the agent's transcript shows the input file as the only file it read.
+
 ## 2026-12-23 — Antibiotics: batch 1, five common bugs and nine drugs (17 bugs, 29 drugs)
 - **Type:** feature (draft card data, portal UI, admin preview). All cards unsigned.
 - **Features:** P-31

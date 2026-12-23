@@ -173,15 +173,16 @@ def waits(bug,t):
     return sorted(set(w))
 def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
-def sp(bug,k,v,site):
-    y=None if site else S2.get(bug,{}).get(ID[k])
+S3=json.load(open(HERE+'/blind-batch1.json'))  # batch 1 blind check: {bug: {drug: {site: answer}}}, site rows included
+def sp(bug,k,v,site,lead):
+    y=S3.get(bug,{}).get(ID[k],{}).get(site or lead) or (None if site else S2.get(bug,{}).get(ID[k]))
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
     return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":None,"ruled_on":None}
 def cell(bug,lead,k,t,site=None):
     v=t[0]
     return dict(bug=bug,drug=ID[k],site=site or("any" if v=="N" else lead),sites_checked=[site] if site else (["blood","lung","urine"] if v=="N" and lead in("blood","lung") else [] if v=="U" else [lead]),
       verdict=V[v],reason=t[1] or None,src=src(t[2]),needs_partner=PART.get((bug,k)) if not site else None,only_if="not critically ill and no bacteraemia" if (bug,k,site)==("kpn-esbl","PTZ","urine") else None,
-      second_pass=sp(bug,k,v,site),waits_for=waits(bug,t))
+      second_pass=sp(bug,k,v,site,lead),waits_for=waits(bug,t))
 LEAD={c['id']:c['site'] for c in P.CARDS}
 cells=[]
 for b,d in PX.X.items():
