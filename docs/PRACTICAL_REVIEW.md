@@ -234,3 +234,31 @@ Complication and some troubleshooting lists were turned into tables.
 - PEG: 30-day mortality 10–25%, tract maturation and closure times.
 - Unread published corrections: IDSA catheter infection guideline (two, one a dosing error) and ERC 2025 advanced life support.
 - "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Point-of-Care Lab & Metabolic Monitoring
+
+Troubleshooting and complication lists were partly turned into tables. The meta-analysis journal for Pertzov was corrected from "Clin Nutr" to "Eur J Clin Nutr".
+
+**Please check first**
+- Viscoelastic tests: flowchart "iCa >1.0 mmol/L". The European trauma guideline says keep 1.1–1.3 mmol/L (added beside) ([DOI](https://doi.org/10.1186/s13054-023-04327-7)).
+- Viscoelastic tests: the Cochrane 2016 review you quote has a 2026 update (mortality RR 0.76, very low certainty) ([DOI](https://doi.org/10.1002/14651858.CD007871.pub4)).
+- ACT: "celite ACT prolonged → use kaolin" with aprotinin. Two studies found aprotinin is itself anticoagulant, so the longer celite ACT is not simply artefact (added beside) ([DOI](https://doi.org/10.1097/00000542-199510000-00006)) ([DOI](https://doi.org/10.1097/00000539-199606000-00005)).
+- ACT: PCI target "250–300 s" matches HemoTec only; 300–350 s for Hemochron (added beside; 2011 guideline as quoted in a review, later guideline figures not checked) ([DOI](https://doi.org/10.7603/s40602-014-0007-z)).
+- Calorimetry: "CRRT makes readings wrong". A 10-patient study of citrate haemofiltration found REE changed 2–3% (added beside; the At a glance line now says so) ([DOI](https://doi.org/10.1016/j.clnu.2020.04.017)).
+- Calorimetry: invalid above "FiO₂ 0.6–0.7". One review puts the limit at 0.8 ([DOI](https://doi.org/10.3390/jcm8091387)).
+
+**Kept, but the literature differs (added beside)**
+- ROTEM normal ranges differ from a multi-centre reference study; use the analyser's ranges ([DOI](https://doi.org/10.1097/01.mbc.0000169225.31173.19)).
+- Calorimetry steady state "CV <10%": the validation study defines it as VO₂ and VCO₂ changing by <10% over 5 minutes ([DOI](https://doi.org/10.1177/014860710302700116)).
+- Calorimetry RQ for over/underfeeding: low sensitivity and specificity in 263 patients ([DOI](https://doi.org/10.1177/014860710302700121)).
+
+**Read only as an abstract or a search excerpt** (society websites are blocked from here)
+- STS/SCA/AmSECT 2018 (ACT 480 s, protamine ratio) and the 2021 blood management update (antithrombin); the ISTH anti-Xa range; ESPEN's 70% / 80–100% figures; SSC 2026 on serial lactate; protamine product labels. The ESAIC abstract has no viscoelastic detail.
+- Cited only to identify the named source (no abstract): Hattersley 1966, Severinghaus 1958, Clark 1953, Winters (Albert 1967).
+- Published corrections not read: ISTH ECMO guidance (Helms), the blood gas review (Baird), EFFORT Protein, SSC 2026, the infant alpha-stat trial (Bellinger).
+
+**Unverified (kept from the viva file)**
+- Heparin resistance threshold ">500 U/kg"; ACT targets on ECMO and low-intensity ECMO as general standards; protamine "about 10% of baseline".
+- TICACOS "more infections"; "equations err by ±20–30%"; protein "~1.3 g/kg/day"; propofol 1.1 kcal/mL.
+- Alpha-stat "preserves autoregulation"; pseudohyponatraemia with high lipid or protein (the study read covers low protein only).
+- "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
