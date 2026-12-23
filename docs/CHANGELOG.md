@@ -16,6 +16,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-23 — Antibiotics: owner's rulings on the batch 1 blind check
+- **Type:** change (draft card data, visible on the admin preview). All cards still unsigned.
+- **Features:** P-31
+- **Summary:** MSSA with benzylpenicillin and pneumococcus with co-trimoxazole go from Trap to Test first. The B. fragilis imipenem and meropenem reason now reads "Reliable cover, kept back to spare carbapenems". The VRE lab clue now says ampicillin resistant, so its No cover verdicts hold. All other differences keep the card's verdict and the five "No data" pairs stay ungraded. The 24 ruled rows carry `ruling: batch-1`.
+- **Files:** `scripts/abx_cards/generator/build_full.py` (`RULED1`), `data.py`, `bugs.json`, `cells-new.json`, `antibiotic_cards/bugs.json`, `cells.json`
+- **Verification:** `scripts/test_abx.py`; `build.py --check`; every bug played through in Chromium and the deck screens at six sizes.
+
 ## 2026-12-23 — Antibiotics: blind second check of the batch 1 rows
 - **Type:** data (draft card data; nothing visible on the page changes)
 - **Features:** P-31

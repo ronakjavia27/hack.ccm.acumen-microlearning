@@ -159,6 +159,13 @@ by["sau-mssa"]['india']=("56.8% of S. aureus in tertiary hospitals was MRSA in 2
 by["efa-wt"]['india']=("4.4% of E. faecalis from specimens other than urine were vancomycin-resistant in 2025, against 33% of E. faecium.",["icmr25:Table 6.12"])
 by["spn-s"]['india']=("All 66 invasive isolates from outside the meninges were susceptible to penicillin in 2025.",["icmr25:Table 8.3"])
 by["efa-wt"]['q']=("Which of these β-lactams covers ampicillin-susceptible E. faecalis?",["Cefazolin","Ceftriaxone","Ertapenem","Imipenem"],3,["m-carb","clsi34:Appendix B4"])
+# --- rulings of 23 Dec 2026 on the batch 1 blind check
+for _b,_k in(("sau-mssa","PEN"),("spn-s","SXT")): NB(_b)[_k]=("T",)+NB(_b)[_k][1:]
+for _k in("IPM","MEM"): NB("bfr-wt")[_k]=("W","Reliable cover, kept back to spare carbapenems.")+NB("bfr-wt")[_k][2:]
+# every row the two graders differed on, or only the second one graded: the owner has ruled on each
+RULED1={("sau-mssa",k,"blood") for k in("PEN","AMP","CAZ","CZA","CRO","AMK","LVX")}|{("spn-s",k,"lung") for k in("SXT","TGC","NIT","AMP","CFZ","CLX","CT")}|\
+ {("bfr-wt",k,"abdomen") for k in("IPM","MEM","LVX")}|{("efm-vana",k,"blood") for k in("AMP","PEN","AMC")}|\
+ {("efa-wt","CRO","blood"),("efa-wt","NIT","bladder"),("eco-wt","AMK","blood"),("sma-wt","CAZ","blood")}
 # --- partners
 PART={('aba-ndm',k):["second active agent"] for k in("FDC","PMB","MIN")}
 PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('cdi-wt','MTZ'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
@@ -177,7 +184,8 @@ S3=json.load(open(HERE+'/blind-batch1.json'))  # batch 1 blind check: {bug: {dru
 def sp(bug,k,v,site,lead):
     y=S3.get(bug,{}).get(ID[k],{}).get(site or lead) or (None if site else S2.get(bug,{}).get(ID[k]))
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
-    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":None,"ruled_on":None}
+    ruled=(bug,k,site or lead) in RULED1
+    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":"batch-1" if ruled else None,"ruled_on":"2026-12-23" if ruled else None}
 def cell(bug,lead,k,t,site=None):
     v=t[0]
     return dict(bug=bug,drug=ID[k],site=site or("any" if v=="N" else lead),sites_checked=[site] if site else (["blood","lung","urine"] if v=="N" and lead in("blood","lung") else [] if v=="U" else [lead]),

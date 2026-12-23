@@ -319,7 +319,7 @@ EC=("N","E. faecium is intrinsically resistant to cephalosporins.",["ent12","vre
 E5=("N","Low-affinity PBP5 shuts it out.",["ent12","vre23"])
 card(id="efm-vana",organism="Enterococcus faecium",short="E. faecium, vanA (VRE)",group="gram-positive",resistance=["vana-d-ala-d-lac","pbp5"],site="blood",sites=["blood"],scene="bloodstream",
 mech="vanA rebuilds the vancomycin target as D-Ala-D-Lac, and PBP5 already shuts out the β-lactams.",
-lab=("Vancomycin and teicoplanin both resistant. With vanB, teicoplanin stays susceptible.",["ent12","vre23"]),
+lab=("Vancomycin, teicoplanin and ampicillin resistant. With vanB, teicoplanin stays susceptible.",["ent12","vre23"]),
 india=("20% of enterococci were vancomycin-resistant in 2025.",["icmr-press"]),
 ifun=None,
 q=("What does vanA place at the end of the cell-wall precursor?",["D-Ala-D-Ala","D-Ala-D-Glu","D-Ala-D-Lac","D-Ala-D-Ser"],2,["ent12"]),
