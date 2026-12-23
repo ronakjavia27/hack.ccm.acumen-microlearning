@@ -77,3 +77,19 @@ Troubleshooting on the Miller and McCoy pages was turned from bullets into table
 - ASA 2022 and DAS ICU 2018 statements: only abstracts were read.
 - "Commonest anaesthetic claim" for dental injury; neonatal resuscitation guidance on straight blades; Eschmann reuse count; blade and tube size tables; BURP and positioning angles.
 - "Why" wording, part functions, complication prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Airway Adjuncts
+
+Troubleshooting on the cricothyroidotomy and Aintree pages was turned from bullets into tables. No viva-file wording was otherwise rewritten.
+
+**Kept, but the literature differs**
+- Cuff: Nseir VAP "9.8% vs 26.3%"; the abstract says 26.2% ([DOI](https://doi.org/10.1164/rccm.201104-0630OC)).
+- Cricothyroidotomy: palpation inaccurate "especially in obese women". In one study non-obese women had the lowest success (24%) ([DOI](https://doi.org/10.1007/s12630-015-0326-y)).
+- Aintree: "DAS 2015 ... preferred route". DAS 2015 lists it as one of four options (added beside it) ([DOI](https://doi.org/10.1093/bja/aev371)).
+
+**Unverified (kept from the viva file)**
+- NAP4 "cannula cricothyroidotomy failed in ~60%": not in the abstract that was read.
+- Cuff: blood flow "abolished around 50 cmH₂O"; foam and silicone cuff handling.
+- Bronchoscope sizes, BAL volumes, culture thresholds and cytology; awake intubation "≤3 attempts".
+- Aintree and exchange-catheter dimensions; kit specifications.
+- "Why" wording, part functions, complication prevention/management and most Q&A explanations are written from standard knowledge without a citation.
