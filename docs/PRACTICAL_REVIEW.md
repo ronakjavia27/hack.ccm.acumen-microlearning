@@ -371,3 +371,22 @@ The complication lists on all three pages and the PAC evidence list were turned 
 - Impella sizes, flows, purge recipe, positions, ACT range, P-level weaning steps; the overview table of support flows and sheath sizes.
 - "Why" lines, prevention and management steps, flowchart steps and some Q&A answers are written from standard knowledge without a citation.
 
+## Viva Toolkit (revision sheets)
+
+Fact-checked and cited, not expanded. Nine of the ten sheets gained citations; the airway approach sheet has nothing citable and is unchanged.
+
+**Added beside your text, so a sheet does not contradict its instrument page**
+- External pacing: "femoral pulse for capture" now reads electrical capture first, then the pulse ([DOI](https://doi.org/10.1080/10903127.2024.2321287)).
+- Pupil: post-arrest "NPi ≤2" confirms an absent reflex and is not a separate criterion ([DOI](https://doi.org/10.1007/s00134-021-06368-4)).
+- Venturi flow "by up to 50%"; HFNC pressure (one study: about 3 cmH₂O at 50 L/min); VISI published 2020; PART used a laryngeal tube; DAS updated in 2025.
+- ACT for PCI depends on the device; no WSACS recommendation on APP; calcium target 1.1–1.3 mmol/L in the European trauma guideline; NICE 36.5 °C for forced air; PEG bolster 1–2 cm (ESGE); PiCCO agreement may last about 1 h; PAPi cut-off ≤0.9 in the source; Cochrane viscoelastic review updated 2026.
+- DanGer Shock bleeding and limb ischaemia sit within a composite; ECLS-SHOCK randomised 420 and analysed 417; STAR-T missed its primary efficacy end point.
+
+**Unverified (kept from the viva file)**
+- "What's new" figures not in the abstracts read: TARGET Protein delivered doses 1.33 vs 0.84 g/kg/day; ANDROMEDA-SHOCK-2 28-day mortality 26.5% vs 26.6% and "less fluid".
+- BOOST-3 "enrolment closed" and its planned size; STEPCARE and PACCS: no published results found.
+- Who makes each cardiac output device, KDIGO 2026 draft status, the FDA DrugSorb decision.
+- NAP4 "cannula about 60% failure"; defibrillation and cardioversion energies; NICE MTG3; the SOAP-ME mnemonic.
+- The "Sources checked" link lists are yours and were not opened again; several of those sites cannot be reached from here.
+- Citations on the sheets reuse the instrument-page references, so the same limits apply (mostly abstracts).
+
