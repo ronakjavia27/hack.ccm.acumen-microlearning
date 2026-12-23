@@ -150,15 +150,19 @@ button.day{border-color:var(--ac)}
 .pips em{margin-left:4px;font-style:normal;font-size:13px;color:var(--ink2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .chev.r{flex:none;margin-left:auto}
-.decks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
-.decks button{min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--sf);font-size:14.5px;font-weight:600}
+/* on a phone, one row that scrolls sideways (the end margins centre it when it fits); wider screens wrap */
+.decks{position:relative;display:flex;gap:8px;width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0}
+.decks::-webkit-scrollbar{display:none}
+.decks button:first-child{margin-left:auto}.decks button:last-child{margin-right:auto}
+.decks button{flex:none;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--sf);font-size:14.5px;font-weight:600}
 .decks button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .shelf{margin:18px 0 6px;font-size:14px;color:var(--ink2)}
 .lib button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:6px 0;border-bottom:1px solid var(--line)}
 .lib .pic,.head>.pic{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
 .lib .tx{flex:1}.lib i{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.2}.lib small{display:block;font-size:14px;color:var(--ink2)}
 .head>.pic{width:64px;height:64px}
-.decks.left{justify-content:flex-start;margin-bottom:12px}
+.decks.left{margin-bottom:12px}.decks.left button:first-child{margin-left:0}
+@media(min-width:600px){.decks{flex-wrap:wrap;justify-content:center;overflow:visible}.decks.left{justify-content:flex-start}.decks button:first-child,.decks button:last-child{margin:0}}
 .fg{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;font-weight:600}.fg small{font-size:13px;font-weight:400}.fg .chev{width:18px;height:18px;margin-left:auto}
 .gh th{padding-top:4px!important}
 .find{width:100%;min-height:44px;margin-top:14px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--sans)}

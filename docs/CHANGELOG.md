@@ -5,6 +5,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-23 — Antibiotics: two partner rulings; deck chips in one row on a phone
+- **Type:** change (draft card data, portal UI)
+- **Features:** P-31
+- **Summary:** Owner's rulings on two later cards: B. fragilis on metronidazole counts on its own (the mixed-infection advice is in the reason), and A. baumannii NDM drugs count as covering only when a second active drug is also picked. On phones the deck chips are one row that scrolls sideways (a swipe on it no longer changes section); wider screens still wrap.
+- **Files:** `scripts/abx_cards/generator/build_full.py`, `newbugs2.py`, `scripts/abx_cards/cells-new.json`, `portal_static/abx.js`, `abx.css`
+- **Verification:** Playwright touch swipe on the chip row and below the wheel at 360 and 390 px, with two and five decks; chip row at 1280 px.
+
 ## 2026-12-23 — Antibiotics: sized for 40 bugs and 44 drugs
 - **Type:** change (portal UI, admin preview; no new cards)
 - **Features:** P-31

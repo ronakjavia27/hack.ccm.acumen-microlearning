@@ -129,9 +129,12 @@ for _L in [b['o'] for b in by.values()]+list(SITEP.values()):
         _t=_x[2:]
         if len(_t)>3: _L[_n]=_x[:2]+_t[:3]+([y for y in _t[3] if y!="your ruling"],)
 by['aba-wt']['india']=("Only 12.8% of A. baumannii were susceptible to meropenem in 2025, so this card is the minority.",["icmr25:Table 3.4"])
+# --- rulings of 23 Dec 2026 on the two partner wordings
+for _k,_r in (("FDC"," Choose the partner by the report."),("PMB"," Choose the partner by the report."),("MIN"," Choose the partner by the report.")):
+    _t=NB("aba-ndm")[_k]; NB("aba-ndm")[_k]=(_t[0],_t[1]+_r)+_t[2:]
 # --- partners
-PART={('aba-ndm',k):["combination, partner by susceptibility"] for k in("FDC","PMB","MIN")}
-PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('bfr-wt','MTZ'):["a drug for the aerobes"],('cdi-wt','MTZ'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
+PART={('aba-ndm',k):["second active agent"] for k in("FDC","PMB","MIN")}
+PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('cdi-wt','MTZ'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
  ('aba-oxa23','MIN'):["second active agent"],('stm-wt','MIN'):["second active agent"],('lmo-wt','AMP'):["gentamicin"]})
 for k in("IPM","MEM","AMK","LZD"): PART[('noc-spp',k)]=["co-trimoxazole"]
 NF={"pae-wt","pae-dtr","aba-oxa23","stm-wt","pae-mbl","aba-wt","aba-ndm"}

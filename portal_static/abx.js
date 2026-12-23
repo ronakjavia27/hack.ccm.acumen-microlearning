@@ -233,7 +233,7 @@ function preview(change){
 let sw=null,noTap=0;
 const stageTop=()=>{const e=$(".stage",app);return e?e.getBoundingClientRect().top-45-topH:0};
 function swStart(e){
-  if(sw||e.pointerType==="mouse"||!e.isPrimary||!e.target.closest?.(".stage"))return;
+  if(sw||e.pointerType==="mouse"||!e.isPrimary||!e.target.closest?.(".stage")||e.target.closest(".decks"))return;
   sw={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,dx:0,on:false};
 }
 function swMove(e){
@@ -482,6 +482,8 @@ function draw(){
   const round=["game","compare"].includes(S.view);
   const back=S.view==="home"?"":`<button class="back" data-a="${S.view==="bug"?"lib":"home"}" data-k="back">${LEFT}${S.view==="bug"?"Bug library":"All decks"}</button>`;
   app.innerHTML=back+(round?steps():"")+`<div class="stage"><div class="pane flow${S.view==="compare"?" wideflow":""}">${screen()}</div></div>`;
+  // the chosen deck chip sits mid-row, without moving the page
+  for(const row of $$(".decks",app)){const on=$("[aria-pressed=true]",row);if(on)row.scrollLeft=on.offsetLeft-(row.clientWidth-on.offsetWidth)/2}
   flashNeed();
 }
 // Flash the partner warnings when they appear or change: not on every redraw, and not while the picker covers them.
