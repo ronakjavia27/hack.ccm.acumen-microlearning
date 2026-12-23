@@ -6,7 +6,7 @@ window.ABX=(function(){
 "use strict";
 const $=(q,r=ROOT)=>r.querySelector(q),$$=(q,r=ROOT)=>[...r.querySelectorAll(q)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let ROOT=null,app=null,live=null,over=null,topH=0,gen=0;
+let ROOT=null,app=null,live=null,over=null,topH=0,gen=0,needSeen="";
 const EASE="cubic-bezier(.22,1,.36,1)";
 const WORD={first:"First choice",works:"Works",test:"Test first",trap:"Trap",none:"No cover",ungraded:"No data"};
 const RANK={first:0,works:1,test:2,trap:3,none:4,ungraded:5};
@@ -32,13 +32,15 @@ function look(b,d,site){
   const rows=(D.cells[b]||{})[d]||[];
   return rows.find(c=>c.s===site)||rows.find(c=>c.s==="any"&&c.in.includes(site))||{v:"ungraded",r:"",src:[]};
 }
-const partnerOk=(c,sel)=>!c.p||c.p.some(p=>sel.includes(p));
-const covers=(c,sel)=>(c.v==="first"||c.v==="works")&&partnerOk(c,sel);
+const usable=c=>c.v==="first"||c.v==="works";
+// A card may name its partner drugs, or ask for any second active agent: another picked drug that is usable for this bug here.
+const SECOND="second active agent";
+const partnerOk=(c,sel,b,site)=>!c.p||c.p.some(p=>p===SECOND?sel.some(d=>{const o=look(b,d,site);return o!==c&&usable(o)}):sel.includes(p));
 function standing(b,sel,site){
   const cs=sel.map(d=>look(b,d,site));
   if(cs.every(c=>c.v==="ungraded"))return "blank";
-  if(cs.some(c=>covers(c,sel)))return "covered";
-  if(cs.some(c=>c.v==="first"||c.v==="works"))return "partner";
+  if(cs.some(c=>usable(c)&&partnerOk(c,sel,b,site)))return "covered";
+  if(cs.some(usable))return "partner";
   if(cs.some(c=>c.v==="test"))return "test";
   if(cs.some(c=>c.v==="ungraded"))return "part";
   return "gap";
@@ -260,7 +262,8 @@ const tile=(c,key,i)=>`<div class="v ${c.v}" ${key?`data-f="${key}" data-v="${c.
 const CHEV='<svg class="chev" viewBox="0 0 22 22" fill="none" stroke="var(--mut)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6 6-6"/></svg>';
 const keyRow=(more="")=>`<div class="key">${Object.keys(WORD).map(v=>`<span>${ico(v)}${WORD[v]}</span>`).join("")}${more}</div>`;
 const drugName=p=>R[p]?R[p].n:cap(p);
-const terms=c=>`${c.if?` Only if ${esc(c.if)}.`:""}${c.p?` Partner: ${esc(c.p.map((p,i)=>i?drugName(p).toLowerCase():drugName(p)).join(" or "))}.`:""}`;
+const inline=n=>n[0].toLowerCase()+n.slice(1);
+const terms=c=>`${c.if?` Only if ${esc(c.if)}.`:""}${c.p?` Partner: ${esc(c.p.map((p,i)=>i?inline(drugName(p)):drugName(p)).join(" or "))}.`:""}`;
 const bugHead=(right="")=>{const b=B[S.bug];return`<div class="head">${wheel(true)}<div><h2 id="gh" tabindex="-1"><span class="bug" data-f="b:${b.id}" style="display:inline-block">${esc(b.full)}</span></h2><div class="tags" data-f="t"><span class="tag">${esc(b.t)}</span><span class="tag">${cap(b.site)}</span></div></div>${right}</div>`};
 function session(){
   if(!S.hist.length||S.day)return"";
@@ -309,16 +312,29 @@ const srcs=list=>{const ids=[...new Map(list.map(s=>[s[0]+s[1],s])).values()];re
 const bugName=b=>`<i>${esc(B[b].n)}</i> ${esc(B[b].t)}`;
 function gapLines(){
   const on=D.bugs.map(b=>b.id).filter(b=>!masked(b)),by=k=>on.filter(b=>standing(b,S.sel,S.site)===k);
-  const line=(lab,l)=>l.length?`<div><b>${lab}</b> ${l.slice(0,3).map(b=>`<button data-a="jump" data-x="${b}" data-k="j${b}">${bugName(b)}</button>`).join(", ")}${l.length>3?` and ${l.length-3} more`:""}.</div>`:"";
-  const g=by("gap");
-  return`<div class="gaps" aria-live="polite">${g.length?line("Not covered:",g):`<div><b>No gaps</b> among the bugs with data here.</div>`}${line("Only with a partner drug:",by("partner"))}${line("Test first only:",by("test"))}</div>`;
+  const rows=b=>S.sel.map(d=>look(b,d,S.site)).filter(usable);
+  const jump=b=>`<button data-a="jump" data-x="${b}" data-k="j${b}">${bugName(b)}</button>`;
+  const head=(kind,icon,text)=>`<span class="hd ${kind}">${icon}${text}</span>`;
+  const line=(hd,l)=>l.length?`<div class="gl">${hd}<p>${l.slice(0,3).map(jump).join(", ")}${l.length>3?` and ${l.length-3} more`:""}.</p></div>`:"";
+  // what would complete each half of a pair: "imipenem or meropenem", or any second active agent
+  const want=b=>{const p=[...new Set(rows(b).flatMap(c=>c.p||[]))];
+    const n=p.map(x=>inline(drugName(x)));
+    return p.includes(SECOND)?"a second active agent":n.length>1?`${n.slice(0,-1).join(", ")} or ${n[n.length-1]}`:n[0]};
+  const g=by("gap"),part=by("partner");
+  // covered, but only because two active agents are picked together
+  const two=by("covered").filter(b=>rows(b).every(c=>c.p?.includes(SECOND)));
+  const plus='<b aria-hidden="true">+</b>';
+  return`<div class="gaps" aria-live="polite">${g.length?line(head("none",ico("none"),"Not covered"),g):`<div class="gl">${head("works",ico("works"),"No gaps")}<p>Among the bugs with data here.</p></div>`}
+  ${part.length?`<div class="gl">${head("pair",plus,"Only with a partner drug")}${part.map(b=>`<p>${jump(b)} <span class="need">Needs ${esc(want(b))}</span></p>`).join("")}</div>`:""}
+  ${line(head("test",ico("test"),"Test first only"),by("test"))}
+  ${two.map(b=>`<p class="need two">${bugName(b)}: covered by two active agents together. One alone is not enough.</p>`).join("")}</div>`;
 }
 function rowOf(b,wide){
   const bug=B[b],hide=masked(b),op=S.open===b&&!hide,n=S.sel.length;
   const at=S.site==="main"?bug.site:S.site;
   const cells=S.sel.map(d=>{const c=look(b,d,S.site),k=`c:${b}:${d}`;
     if(hide)return`<td><div class="v play" data-f="${k}" data-v="play"><span aria-label="In play">?</span></div></td>`;
-    const need=c.p&&!partnerOk(c,S.sel)?"needs a partner drug":c.if?"has a condition":"";
+    const need=c.p&&!partnerOk(c,S.sel,b,S.site)?"needs a partner drug":c.if?"has a condition":"";
     return`<td><button class="v ${c.v}" data-a="cell" data-x="${b}|${d}" data-k="x${b}${d}" data-f="${k}" data-v="${c.v}" data-i="${rowNo}" aria-expanded="${op&&S.cell===d}" aria-label="${esc(R[d].n)}, ${esc(bug.full)} ${esc(bug.t)}, ${at}: ${WORD[c.v].toLowerCase()}${need?", "+need:""}">${ico(c.v)}${need?"<u>+</u>":""}</button></td>`}).join("");
   rowNo++;
   const lab=`<th scope="row"><button class="rl${wide?" pic2":""}" data-a="open" data-x="${b}" data-k="r${b}" aria-expanded="${op&&!S.cell}" ${hide?"disabled":""}>${wide?`<span class="pic">${mic(b)}</span>`:""}<span data-f="b:${b}" data-i="${rowNo}" style="display:block"><i>${esc(bug.n)}</i><br><small>${esc(bug.t)}${S.site==="main"?`<br>${cap(bug.site)}`:""}</small></span></button></th>`;
@@ -333,7 +349,7 @@ function panel(b,wide){
     return`<div class="panel" data-f="panel:${b}" data-open="1"><div><h3>${esc(R[d].n)}, <i>${esc(bug.n)}</i> ${esc(bug.t)}, ${site}</h3><p style="margin-top:4px"><b>${WORD[c.v]}.</b> ${c.v==="ungraded"?"This site has no card yet.":esc(c.r)}${terms(c)}</p></div>${srcs(c.src)}</div>`}
   return`<div class="panel" data-f="panel:${b}" data-open="1"><div><h3>${esc(bug.full)}, ${cap(site)}</h3><p>${esc(bug.mech)}</p></div>
   <ul>${here.map(([d,c])=>`<li><b>${esc(R[d].n)}: ${WORD[c.v].toLowerCase()}.</b> ${c.v==="ungraded"?"This site has no card yet.":esc(c.r)}${terms(c)}</li>`).join("")}</ul>
-  ${bug.pairs.length?`<div><h3>Given together</h3><p>${bug.pairs.map(p=>esc(p.map((x,i)=>i?nm(x).toLowerCase():nm(x)).join(" with "))).join("; ")}.</p></div>`:""}
+  ${bug.pairs.length?`<div><h3>Given together</h3><p>${bug.pairs.map(p=>esc(p.map((x,i)=>i?inline(nm(x)):nm(x)).join(" with "))).join("; ")}.</p></div>`:""}
   ${also.length?`<div><h3>Also covers it</h3><div class="add">${also.map(([d,c])=>`<button class="pill" data-a="plus" data-x="${d.id}" data-k="p${d.id}">${esc(d.n)} <small>${WORD[c.v].toLowerCase()}</small></button>`).join("")}</div><p class="msg" id="pmsg"></p></div>`:""}
   ${srcs(here.flatMap(([,c])=>c.src))}</div>`;
 }
@@ -370,7 +386,7 @@ function picker(){
 let back=null;
 function openPick(v){back=ROOT.activeElement?.dataset?.k;S.pick=v;over.innerHTML=picker();app.inert=true;$("#ph")?.focus();
   if(!calm()&&over.animate)$(".sheet",over).animate([{transform:"translateY(40px)",opacity:0},{transform:"none",opacity:1}],{duration:260,easing:EASE})}
-function shut(){S.pick=null;over.innerHTML="";app.inert=false;($$("[data-k]",app).find(e=>e.dataset.k===back)||$('[data-a="pick"]',app))?.focus({preventScroll:true})}
+function shut(){S.pick=null;over.innerHTML="";app.inert=false;flashNeed();($$("[data-k]",app).find(e=>e.dataset.k===back)||$('[data-a="pick"]',app))?.focus({preventScroll:true})}
 const msg=t=>{const m=$("#msg")||$("#pmsg");if(m)m.textContent=t;say(t)};
 const rePick=()=>{const k=ROOT.activeElement?.dataset?.k,y=$(".sheet",over)?.scrollTop;over.innerHTML=picker();const s=$(".sheet",over);if(s&&y)s.scrollTop=y;$$("[data-k]",over).find(e=>e.dataset.k===k)?.focus({preventScroll:true})};
 
@@ -387,6 +403,13 @@ function draw(){
   paneW=app.clientWidth||Math.min(innerWidth,1240)-32;
   const game=()=>`<section class="game">${GAME[S.phase]()}</section>`;
   app.innerHTML=steps()+`<div class="stage"><div class="pane flow${S.view==="compare"?" wideflow":""}">${S.view==="compare"?compare():game()}</div></div>`;
+  flashNeed();
+}
+// Flash the partner warnings when they appear or change: not on every redraw, and not while the picker covers them.
+function flashNeed(){
+  if(S.pick)return;
+  const need=$$(".need",app),sig=need.map(e=>e.textContent).join("|");
+  if(sig!==needSeen){needSeen=sig;if(!calm())need.forEach(e=>e.classList.add("flash"))}
 }
 
 /* ---------- actions ---------- */

@@ -134,9 +134,16 @@ button.day{border-color:var(--ac)}
 .tog span{width:38px;height:22px;border-radius:11px;background:var(--mut);position:relative}
 .tog span::after{content:"";position:absolute;width:16px;height:16px;border-radius:8px;background:var(--sf);top:3px;left:3px;transition:left .2s}
 .tog[aria-pressed=true] span{background:var(--ac)}.tog[aria-pressed=true] span::after{left:19px}
-.gaps{border-radius:14px;background:var(--sf);border:1px solid var(--line);padding:10px 14px;margin-bottom:12px;font-size:15px;display:grid;gap:4px}
-.gaps b{font-weight:700}
+.gaps{border-radius:14px;background:var(--sf);border:1px solid var(--line);padding:12px 14px;margin-bottom:12px;font-size:15px;display:grid;gap:12px}
+.gaps .gl{display:grid;gap:4px;justify-items:start}
+.gaps .hd{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 9px;border-radius:99px;font-size:14px;font-weight:700;background:var(--unb)}
+.gaps .hd svg{width:17px;height:17px;flex:none}.gaps .hd b{font-size:17px;line-height:1;color:var(--trap)}
+.gaps .hd.none{background:var(--noneb)}.gaps .hd.pair{background:var(--trapb)}.gaps .hd.test{background:var(--testb)}.gaps .hd.works{background:var(--worksb)}
 .gaps button{text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:4px 0}
+.need{display:inline-block;padding:2px 9px;border-radius:8px;border:1.5px solid var(--trap);background:var(--trapb);font-size:14px;font-weight:700}
+.need.two{display:block;padding:8px 10px}
+.need.flash{animation:needflash .8s ease-out 3}
+@keyframes needflash{0%{box-shadow:0 0 0 0 var(--trap)}100%{box-shadow:0 0 0 9px transparent}}
 table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
 .c0{width:98px}
 thead th{position:sticky;top:var(--head,45px);z-index:3;background:var(--bg);padding:4px 2px 6px;vertical-align:bottom;font-weight:600}

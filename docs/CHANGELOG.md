@@ -5,6 +5,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 **Entry format** (copy for each change):
 
 ```
+## 2026-12-23 — Antibiotics compare: coloured summary headings, partner warnings, second-agent fix
+- **Type:** fix and change (portal UI, admin preview)
+- **Features:** P-31
+- **Summary:** In the box above the grid, "Not covered", "Only with a partner drug" and "Test first only" are now coloured chips. Each bug that needs a partner says what it needs, highlighted and flashed when it first appears (no flash with Less motion). **Bug fixed:** cards asking for "a second active agent" (*S. maltophilia*) could never count as covered; any other picked drug rated First choice or Works for that bug and site now satisfies it, and the box then says the bug is covered by two agents together. Drug names inside a sentence keep their capitals ("polymyxin B").
+- **Files:** `portal_static/abx.js` (`partnerOk`, `standing`, `gapLines`, `flashNeed`), `portal_static/abx.css`
+- **Dependencies checked:** `partnerOk` feeds the grid's "+" marker, the cell label and the summary box. Round scoring does not use partners. No data, API or storage change.
+- **Verification:** `scripts/test_abx.py`; Playwright at 360, 390 and 1280 px, light and dark: four drug picks, flash, no flash on redraw or with Less motion, no overflow; the earlier round, keyboard and swipe checks. Not tested: real phones, Safari.
+- **Docs updated:** this file, FEATURES
+- **Follow-ups:** none
+
 ## 2026-12-23 — Antibiotics page: roulette and coverage grid (admin preview)
 - **Type:** feature (portal UI, one admin-only API route, new card data folder)
 - **Features:** P-31 (new), P-05 (Today gains a tile)
