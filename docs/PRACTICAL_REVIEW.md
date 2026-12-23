@@ -314,3 +314,33 @@ The complication lists on all three pages and the PAC evidence list were turned 
 - EVERDAC "more puncture attempts" and uncertainty above 1 µg/kg/min (not in the abstract).
 - "Under-damped overestimates SBP by 10–30 mmHg"; the RAP/PAOP 0.63–0.8 range; PAC normal values and insertion depths; "infection rises after 72–96 h".
 - "Why" tables, shock-type profiles, prevention and management steps (including air embolism on line removal) and some Q&A answers are written from standard knowledge without a citation.
+
+## Tissue Oxygenation and Ultrasound
+
+**Please check first**
+- ScvO₂ tip position: the page says an RA tip lowers the value (coronary sinus blood) and also lists an RA tip under "spuriously high". Both kept. Walley advises a tip close to or within the RA, against "SVC (not RA)"; the line-safety position is kept ([DOI](https://doi.org/10.1164/rccm.201010-1584CI)).
+- ANDROMEDA-SHOCK: the page said the 2019 and 2025 trials showed CRT strategies "at least as good as lactate-based". Only the 2019 trial compared with lactate; the 2025 trial compared with usual care (added beside) ([DOI](https://doi.org/10.1001/jama.2025.20402)).
+- ScvO₂ sensor: the page says to update Hb and draw with infusions paused. One study found fibreoptic accuracy was not significantly affected by Hb, haematocrit or infusions (added) ([DOI](https://doi.org/10.1007/s00134-004-2337-y)).
+- DVT: the 2-point trial used serial scans plus D-dimer in outpatients, not one ICU scan (added) ([DOI](https://doi.org/10.1001/jama.300.14.1653)).
+- USG subclavian: the line said IJ/SC "↓ complications and failures". For subclavian, Cochrane found fewer arterial punctures and haematomas only ([DOI](https://doi.org/10.1002/14651858.CD011447)).
+
+**Kept, but the literature differs**
+- ScvO₂ against SvO₂: page says 2–3% lower normally and 5–8% higher in shock. ICU studies found 7 ± 4 and 5.2 ± 5.1 higher ([DOI](https://doi.org/10.1378/chest.126.6.1891)).
+- High ScvO₂ ">80%": the study with higher mortality used 90–100% ([DOI](https://doi.org/10.1016/j.annemergmed.2009.08.014)).
+- ONSD ">5–5.8 mm": one meta-analysis favours 5.6–6.3 mm for specificity ([DOI](https://doi.org/10.1016/j.jns.2023.120853)), another reports >5.0 mm (99% sensitive, 73% specific) ([DOI](https://doi.org/10.1177/0284185118776501)).
+- VExUS in mixed ICU patients: two meta-analyses disagree on AKI ([DOI](https://doi.org/10.1186/s13089-025-00413-9)) ([DOI](https://doi.org/10.1097/CCM.0000000000007219)).
+- Ultrasound and outcome: SCCM 2024 suggests its use ([DOI](https://doi.org/10.1097/CCM.0000000000006530)); SHoC-ED found no survival benefit in ED hypotension ([DOI](https://doi.org/10.1016/j.annemergmed.2018.04.002)).
+
+**Read only as an abstract or a search excerpt**
+- SSC 2026: the adult lactate and CRT statements and the children's POCUS suggestion were checked against web search excerpts only.
+- ASE 2025 right-heart and diastolic guidelines: not read (site not reachable); cited only to say newer guidance exists.
+- ProCESS and the original VExUS paper were read in full; other studies as abstracts.
+- Published correction not read: BLUE protocol (Chest 2013;144:721).
+
+**Unverified (kept from the viva file)**
+- SSC 2026 "ScvO₂ only as supporting marker (inotropes)": not found in what was searched.
+- ESICM 2025 "serial echo even when CO monitored": not in the abstract.
+- "≥3 B-lines per space": found only in secondary search excerpts.
+- ScvO₂: the healthy 2–3% and shock 5–8% figures, PreSep 8.5 Fr, 24-hourly recalibration and the >4–5% rule, O₂ extraction ratio, the lower bound 1.0 of the CO₂/O₂ ratio.
+- POCUS: probe frequencies and depths, LVEF, LVOT VTI, TAPSE, S′, RV:LV, E/e′, IVC and RAP values, disinfection levels.
+- "Why" lines, flowchart steps, prevention and management steps and some Q&A answers are written from standard knowledge without a citation.

@@ -18,11 +18,11 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
-## 2026-12-23 — Practical elaboration: Cardiac Output, Renal Replacement, Infusion/Warming, Laryngoscopy, Airway Adjuncts, Supraglottic, Oxygen, Defibrillation/Pacing, Neuromonitoring, Pleural/Airway/GI, Vascular/Neuraxial/Enteral, Point-of-Care Lab, Pressure/Temperature and Invasive Pressure tiles
+## 2026-12-23 — Practical elaboration: Cardiac Output, Renal Replacement, Infusion/Warming, Laryngoscopy, Airway Adjuncts, Supraglottic, Oxygen, Defibrillation/Pacing, Neuromonitoring, Pleural/Airway/GI, Vascular/Neuraxial/Enteral, Point-of-Care Lab, Pressure/Temperature, Invasive Pressure and Tissue Oxygenation tiles
 - **Type:** content
 - **Features:** X-18 (Practical bundles)
-- **Summary:** 5 Cardiac Output, 9 Renal Replacement, 5 Infusion and Warming Devices, 7 Laryngoscopy, 4 Airway Adjuncts, 5 Supraglottic, 6 Oxygen, 3 Defibrillation and Pacing, 7 Neuromonitoring, 4 Pleural, Airway and GI-Bleeding, 4 Vascular, Neuraxial and Enteral, 4 Point-of-Care Lab, 2 Pressure and Temperature and 3 Invasive Pressure pages elaborated to viva depth with cited evidence, diagrams and examiner Q&A; the cardiac output comparison page now notes the 2025 ESICM guideline. Complication-table group rows that showed a stray "==" are fixed, as are reference links broken by brackets in a DOI. Ids unchanged. Items needing clinical review are listed in `docs/PRACTICAL_REVIEW.md`.
-- **Files:** `practical_bundles/` (68 pages; 71 with the 3 pilot pages in the entry below), `docs/PRACTICAL_REVIEW.md` (new)
+- **Summary:** 5 Cardiac Output, 9 Renal Replacement, 5 Infusion and Warming Devices, 7 Laryngoscopy, 4 Airway Adjuncts, 5 Supraglottic, 6 Oxygen, 3 Defibrillation and Pacing, 7 Neuromonitoring, 4 Pleural, Airway and GI-Bleeding, 4 Vascular, Neuraxial and Enteral, 4 Point-of-Care Lab, 2 Pressure and Temperature, 3 Invasive Pressure and 2 Tissue Oxygenation and Ultrasound pages elaborated to viva depth with cited evidence, diagrams and examiner Q&A; the cardiac output comparison page now notes the 2025 ESICM guideline. Complication-table group rows that showed a stray "==" are fixed, as are reference links broken by brackets in a DOI. Ids unchanged. Items needing clinical review are listed in `docs/PRACTICAL_REVIEW.md`.
+- **Files:** `practical_bundles/` (70 pages; 73 with the 3 pilot pages in the entry below), `docs/PRACTICAL_REVIEW.md` (new)
 - **Dependencies checked:** content only; no code, portal API, KV or progress-key change
 - **Verification:** bundle validator passes on every page; `scripts/practical_noloss.py` reports no lost number or bold term; `scripts/test_note_bundle.py` 112/112; 390 px light and dark: every citation resolves, page width holds, original wide tables scroll sideways as before
 - **Docs updated:** this file, PRACTICAL_REVIEW
