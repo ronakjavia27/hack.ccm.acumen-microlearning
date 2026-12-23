@@ -164,3 +164,27 @@ Troubleshooting and complication lists on the defibrillator and external pacing 
 - Transthoracic impedance range; pad size and paddle pressure; transcutaneous pulse width and thresholds; transvenous capture and sensing thresholds.
 - Paediatric pacing rates and settings are not given.
 - "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Neuromonitoring
+
+Complication and troubleshooting lists were turned into tables.
+
+**Please check first (text you wrote that was changed or corrected)**
+- Brain oxygen: the SIBICC type table was lettered differently from the paper. Rows are now A both normal, B high ICP, C low PbtO₂, D both. A, C and D were relabelled; the advice in each row is unchanged ([DOI](https://doi.org/10.1007/s00134-019-05900-x)).
+- ICP tier 3: "(titrate to burst suppression)" was removed. SIBICC lists high-dose propofol for burst suppression as not recommended and titrates barbiturate to ICP ([DOI](https://doi.org/10.1007/s00134-019-05805-9)).
+- EEG: the "titrate coma to burst suppression" line now says it is for refractory seizures, with the same ICP caution added.
+- Pupil, post-arrest flowchart: "NPi ≤2" is no longer a counted criterion. The ERC-ESICM guideline uses pupillometry to confirm the absent pupil reflex ([DOI](https://doi.org/10.1007/s00134-021-06368-4)).
+
+**Kept, but the literature differs (added beside)**
+- ICP monitoring criteria labelled "BTF 4th ed.": the age >40 / posturing / SBP <90 set is usually traced to the 3rd edition. Based on web search results; neither edition's text was read.
+- PbtO₂ "<20 (BTF/SIBICC)": SIBICC uses 20; the BTF 3rd edition figure was 15 (web search results only).
+- TCD brain death specificity "~99%": one meta-analysis gave 98% ([DOI](https://doi.org/10.3174/ajnr.A4548)).
+- ACNS 2021 "main term 1": unilateral independent (UI) was missing and has been added ([DOI](https://doi.org/10.1097/WNP.0000000000000806)).
+- EVD haemorrhage "~5–10%": a meta-analysis gave 5.7%, clinically significant 0.6% ([DOI](https://doi.org/10.1007/s12028-009-9193-0)).
+
+**Unverified (kept from the viva file)**
+- BTF 4th edition recommendation levels and its SjvO₂ and PbtO₂ wording; the NCS EVD bundle details; Cruz 1998; BOOST-3 status (no posted results found).
+- ERC-ESICM 2025 was read through web search results only.
+- The 2023 AHA/ASA class of recommendation for TCD (wording taken from the AHA summary).
+- BIS bands, NPi left-right difference, TCD velocity cut-offs and windows, jugular AVDO₂ and lactate-oxygen index bands, NIRS range, EVD drain height and CSF volumes, probe specifications.
+- "Why" tables, part functions, flowcharts, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
