@@ -188,3 +188,24 @@ Complication and troubleshooting lists were turned into tables.
 - The 2023 AHA/ASA class of recommendation for TCD (wording taken from the AHA summary).
 - BIS bands, NPi left-right difference, TCD velocity cut-offs and windows, jugular AVDO₂ and lactate-oxygen index bands, NIRS range, EVD drain height and CSF volumes, probe specifications.
 - "Why" tables, part functions, flowcharts, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
+
+## Pleural, Airway & GI-Bleeding Procedures
+
+Complication and troubleshooting lists were turned into tables.
+
+**Please check first**
+- Balloon tamponade: "~80–90% initial control". Lower figures were added beside: 47% bleeding control in a 28-patient trial of bleeding already refractory to drugs and endoscopy (not a like-for-like comparison), and 40% control for 24 h in a 1980 series ([DOI](https://doi.org/10.1002/hep.28360), [DOI](https://doi.org/10.1007/BF01308516)).
+- Balloon tamponade: serious complications "up to 15–20%". The same trial recorded serious adverse events in 47% of the balloon group (added beside).
+- Tracheostomy: "less bleeding" than surgical tracheostomy. The Cochrane review found no clear difference in major bleeding (RR 0.70, 95% CI 0.45–1.09, very low quality; added beside) ([DOI](https://doi.org/10.1002/14651858.CD008045.pub2)).
+- Tracheostomy: platelets >50, INR ≤1.5, LMWH/DOAC timings, the absolute and relative contraindications and "v4.0 (March 2026)" are attributed to ANZICS. The statement's full text could not be read; only its PubMed record was checked, which shows journal publication in November 2026 ([DOI](https://doi.org/10.1177/0310057X261500117)).
+
+**Kept, but the literature differs (added beside)**
+- Traumatic haemothorax "less pain" with a pigtail: the two trials measured insertion experience ([DOI](https://doi.org/10.1097/TA.0000000000003180)).
+- Ambulatory pneumothorax device: shorter stay, but more adverse events in the trial ([DOI](https://doi.org/10.1016/S0140-6736%2820%2931043-6)).
+- Chest drain removal "at end-expiration": a trauma trial found end-inspiration equally safe ([DOI](https://doi.org/10.1097/00005373-200104000-00013)).
+
+**Unverified (kept from the viva file)**
+- The BTS guideline and clinical statement themselves could not be opened from here. Guideline points cited on the pages come from a 2023 narrative review of them ([DOI](https://doi.org/10.2174/0118743064286775231128104253)). The clinical statement has a 2026 published correction that was not read. Baveno VII also has a published correction (PMID 35431106) that was not read.
+- Platelet threshold of 50 and the 1–1.5 L drainage limit as BTS wording; suction pressures; underwater seal depth and bottle height; MIST-2 doses and clamp time (from the viva file and web search, not the trial abstract).
+- Sengstaken-Blakemore balloon volumes, traction weight, oesophageal pressure and the 24 h limit; the "~6% mortality" figure.
+- "Why" tables, part functions, prevention/management and most Q&A explanations are written from standard knowledge without a citation.
