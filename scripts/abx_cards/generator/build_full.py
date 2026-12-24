@@ -219,9 +219,13 @@ cells=[]
 for b,d in PX.X.items():
     for k in NEW: cells.append(cell(b,LEAD[b],k,d[k]))
 prop_site=[]
+# SITEP holds the site rows. Those of the pilot drugs waited as proposals until the owner said yes on 24 Dec 2026;
+# they load with the later cards, except the ones the pilot files already carry.
+PILOT={(c['bug'],c['drug'],c['site']) for c in json.load(open(DATA+'cells.json'))}
 for b,o in SITEP.items():
     for x in o:
-        z=cell(b,None,x[0],x[2:],x[1]); (cells if x[0] in NEW else prop_site).append(z)
+        z=cell(b,None,x[0],x[2:],x[1])
+        if (b,z['drug'],z['site']) not in PILOT: cells.append(z)
 for b in N:
     for k in CODES: cells.append(cell(b['id'],b['site'],k,b['c'][k]))
     for x in b['o']: cells.append(cell(b['id'],b['site'],x[0],x[2:],x[1]))

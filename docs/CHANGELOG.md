@@ -16,6 +16,14 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-24 — Antibiotics: urine, lung and bladder rows for the pilot bugs
+- **Type:** data (draft card data, visible on the admin preview). All cards unsigned.
+- **Features:** P-31
+- **Summary:** On the owner's yes, the site rows that had waited in `pilot-proposals.json` now load: 38 new rows (27 urine, 9 lung, 2 bladder) for eight pilot bugs. The other three of the 41 were already on the portal.
+- **Files:** `scripts/abx_cards/generator/build_full.py`, `cells-new.json`, `pilot-proposals.json`, `antibiotic_cards/cells.json`
+- **Verification:** `scripts/test_abx.py`; `build.py --check`; no earlier row changed; every bug played through and the gap box checked at each site in Chromium.
+- **Follow-ups:** blind second check of these and the other unchecked rows.
+
 ## 2026-12-23 — Antibiotics: batch 2, resistant Gram-negatives (25 bugs, 39 drugs)
 - **Type:** feature (draft card data, portal UI, admin preview). All cards unsigned.
 - **Features:** P-31
