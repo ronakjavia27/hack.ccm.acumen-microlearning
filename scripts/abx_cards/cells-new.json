@@ -22073,8 +22073,8 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "first",
-  "reason": "100% of Indian isolates were susceptible, though MICs are creeping up. Best for uncomplicated illness.",
+  "verdict": "works",
+  "reason": "100% of Indian isolates were susceptible, though MICs are creeping up. An alternative to ceftriaxone.",
   "src": [
    {
     "id": "sefi24",
@@ -28115,6 +28115,92 @@
   "waits_for": [
    "source"
   ]
+ },
+ {
+  "bug": "bps-wt",
+  "drug": "ceftazidime",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "First choice for the intravenous phase, for at least 10 to 14 days.",
+  "src": [
+   {
+    "id": "cdc-mel",
+    "at": null,
+    "checked": "2026-12-24"
+   },
+   {
+    "id": "m-mel",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bps-wt",
+  "drug": "meropenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "first",
+  "reason": "The choice in critical illness or brain infection.",
+  "src": [
+   {
+    "id": "cdc-mel",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "bps-wt",
+  "drug": "imipenem",
+  "site": "lung",
+  "sites_checked": [
+   "lung"
+  ],
+  "verdict": "works",
+  "reason": "An accepted substitute for ceftazidime.",
+  "src": [
+   {
+    "id": "m-mel",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
  },
  {
   "bug": "sau-mssa",
@@ -41499,8 +41585,8 @@
   "sites_checked": [
    "lung"
   ],
-  "verdict": "works",
-  "reason": "For mild pneumonia only.",
+  "verdict": "trap",
+  "reason": "Can work in mild pneumonia, but is not relied on in severe disease.",
   "src": [
    {
     "id": "m-leg",
@@ -42904,7 +42990,7 @@
    "lung"
   ],
   "verdict": "trap",
-  "reason": "Lung surfactant inactivates it.",
+  "reason": "Lung surfactant inactivates it, whatever the organism.",
   "src": [
    {
     "id": "m-dap",
@@ -43757,7 +43843,7 @@
    "blood"
   ],
   "verdict": "first",
-  "reason": "The core drug. With azithromycin, treatment failure fell from 47% to 33%.",
+  "reason": "The core drug. In severe disease, beside azithromycin, treatment failure fell from 47% to 33%.",
   "src": [
    {
     "id": "intrest",
@@ -43770,9 +43856,7 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": [
-   "azithromycin"
-  ],
+  "needs_partner": null,
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -43959,7 +44043,7 @@
    "blood"
   ],
   "verdict": "first",
-  "reason": "Beside doxycycline in severe disease. The choice in pregnancy.",
+  "reason": "In severe disease, beside doxycycline. The choice in pregnancy.",
   "src": [
    {
     "id": "intrest",
@@ -43972,9 +44056,7 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": [
-   "doxycycline"
-  ],
+  "needs_partner": null,
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -44210,12 +44292,17 @@
    "blood"
   ],
   "verdict": "first",
-  "reason": "A listed choice for severe disease, given once a day.",
+  "reason": "A listed choice for severe disease, given once a day. Cefotaxime did as well as penicillin G in a randomised trial.",
   "src": [
    {
     "id": "m-lepto",
     "at": null,
     "checked": "2026-12-22"
+   },
+   {
+    "id": "sup04",
+    "at": null,
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -44741,15 +44828,15 @@
    "blood"
   ],
   "verdict": "works",
-  "reason": "For milder disease, and it also covers scrub typhus.",
+  "reason": "A satisfactory alternative to penicillin G in a randomised trial of severe disease.",
   "src": [
    {
-    "id": "m-lepto",
+    "id": "sup04",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    },
    {
-    "id": "m-scrub",
+    "id": "m-lepto",
     "at": null,
     "checked": "2026-12-22"
    }
@@ -44937,18 +45024,10 @@
   "bug": "lep-wt",
   "drug": "azithromycin",
   "site": "blood",
-  "sites_checked": [
-   "blood"
-  ],
-  "verdict": "works",
-  "reason": "For milder disease.",
-  "src": [
-   {
-    "id": "m-lepto",
-    "at": null,
-    "checked": "2026-12-22"
-   }
-  ],
+  "sites_checked": [],
+  "verdict": "ungraded",
+  "reason": null,
+  "src": [],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -44958,7 +45037,9 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": []
+  "waits_for": [
+   "source"
+  ]
  },
  {
   "bug": "lep-wt",
@@ -45734,7 +45815,7 @@
    "lung"
   ],
   "verdict": "test",
-  "reason": "May help on a susceptible report.",
+  "reason": "An alternative on a susceptible report.",
   "src": [
    {
     "id": "m-noc",

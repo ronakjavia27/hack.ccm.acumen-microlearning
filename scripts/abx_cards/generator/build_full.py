@@ -230,6 +230,28 @@ by["spy-wt"]['q']=("Why can penicillin fail when group A streptococci are very m
 by["lmo-wt"]['q']=("Which patient with meningitis most needs cover for Listeria?",["A 40-year-old with otitis media","A 62-year-old on long-term steroids","A 25-year-old with a petechial rash","A 35-year-old with a skull base fracture"],1,["m-list","m-men"])
 by["cdi-wt"]['q']=("Which measure best removes C. difficile spores from hands?",["Alcohol hand rub","Chlorhexidine hand rub","Povidone iodine rub","Soap and water"],3,["cdc-hand"])
 by["nme-wt"]['q']=("A patient has a second episode of meningococcal disease. Which deficiency should you look for?",["Terminal complement components","Immunoglobulin A","Neutrophil oxidative burst","CD4 T cells"],0,["cdc-mrisk"])
+# --- batch 4 (atypical and tropical): wording and scene fixes, a leptospirosis trial, new questions; 24 Dec 2026
+SRC["sup04"]=("Penicillin, doxycycline and cefotaxime in severe leptospirosis, randomised trial, Clin Infect Dis 2004","https://doi.org/10.1086/425001")
+NB("lep-wt").update(DOX=("W","A satisfactory alternative to penicillin G in a randomised trial of severe disease.",["sup04","m-lepto"]),
+    CRO=("F","A listed choice for severe disease, given once a day. Cefotaxime did as well as penicillin G in a randomised trial.",["m-lepto","sup04"]),
+    AZM=UW("source"))
+NB("leg-wt")["DOX"]=("P","Can work in mild pneumonia, but is not relied on in severe disease.",["m-leg"])
+NB("sty-cipr")["AZM"]=("W","100% of Indian isolates were susceptible, though MICs are creeping up. An alternative to ceftriaxone.",["sefi24","m-typh"])
+NB("ots-wt").update(DOX=("F","The core drug. In severe disease, beside azithromycin, treatment failure fell from 47% to 33%.",["intrest","m-scrub"]),
+    AZM=("F","In severe disease, beside doxycycline. The choice in pregnancy.",["intrest","m-scrub"]))
+NB("mpn-wt")["DAP"]=("P","Lung surfactant inactivates it, whatever the organism.",["m-dap"])
+NB("noc-spp")["TGC"]=("T","An alternative on a susceptible report.",["m-noc"])
+by["mpn-wt"]['ifun']=None
+by["bps-wt"]['o']+=[ov("CAZ","lung",("F","First choice for the intravenous phase, for at least 10 to 14 days.",["cdc-mel","m-mel"])),
+    ov("MEM","lung",("F","The choice in critical illness or brain infection.",["cdc-mel"])),ov("IPM","lung",("W","An accepted substitute for ceftazidime.",["m-mel"]))]
+by["pmp-wt"]['q']=("Which enzyme of Proteus raises urine pH and builds struvite stones?",["Urease","Catalase","Coagulase","Oxidase"],0,["m-prot"])
+by["sty-cipr"]['q']=("Mutations in which target make Salmonella Typhi non-susceptible to ciprofloxacin?",["DNA gyrase","Penicillin-binding protein 3","The 30S ribosome","RNA polymerase"],0,["m-typh"])
+by["bcc-wt"]['q']=("What change in the cell envelope of B. cepacia complex blocks the polymyxins?",["Altered lipid A","Loss of the OprD porin","A thicker peptidoglycan wall","Loss of the capsule"],0,["m-poly"])
+by["bps-wt"]['q']=("At least how long should the oral eradication phase of melioidosis last?",["2 weeks","6 weeks","3 months","12 months"],2,["cdc-mel"])
+by["mpn-wt"]['q']=("How is Mycoplasma pneumonia best confirmed when Gram stain shows nothing?",["Gram stain of sputum","PCR","Blood culture at 48 hours","Urine antigen"],1,["cdc-myco"])
+by["ots-wt"]['q']=("Which finding on examination is most characteristic of scrub typhus?",["An eschar","Koplik spots","Rose spots","Janeway lesions"],0,["m-scrub"])
+by["lep-wt"]['q']=("In the randomised trial of severe leptospirosis, doxycycline beat penicillin G in patients with which other infection?",["Rickettsial infection","Dengue","Typhoid","Malaria"],0,["sup04"])
+by["noc-spp"]['q']=("Which investigation should follow a diagnosis of pulmonary nocardiosis?",["Imaging of the brain","An echocardiogram","A bone scan","A colonoscopy"],0,["m-noc"])
 # every row the two graders differed on, or only the second one graded: the owner has ruled on each
 RULED1={("sau-mssa",k,"blood") for k in("PEN","AMP","CAZ","CZA","CRO","AMK","LVX")}|{("spn-s",k,"lung") for k in("SXT","TGC","NIT","AMP","CFZ","CLX","CT")}|\
  {("bfr-wt",k,"abdomen") for k in("IPM","MEM","LVX")}|{("efm-vana",k,"blood") for k in("AMP","PEN","AMC")}|\
@@ -246,7 +268,7 @@ _C={v:k for k,v in ID.items()}
 RULED.update({(b,_C[d],s):"24-dec" for b,d,s in json.load(open(HERE+'/rulings-24dec.json'))})
 # --- partners
 PART={('aba-ndm',k):["second active agent"] for k in("FDC","PMB","MIN")}
-PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('cdi-wt','MTZ'):["vancomycin"],('cdi-wt','TGC'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
+PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('cdi-wt','MTZ'):["vancomycin"],('cdi-wt','TGC'):["vancomycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
  ('aba-oxa23','MIN'):["second active agent"],('stm-wt','MIN'):["second active agent"]})
 # necrotising fasciitis: every cell-wall agent goes with clindamycin; clindamycin goes with any one of them
 for k in "PEN AMP CLX AMC AS PTZ CFZ CRO FEP CPT ETP IPM MEM VAN TEC DAP".split(): PART[('spy-wt',k)]=["clindamycin"]
@@ -259,7 +281,7 @@ def waits(bug,t):
     ids={x.split(':')[0] for x in t[2]}
     if t[0] not in "U" and ids and ids&{"clsi-tab","benac19"}: w.append("eucast-clsi")
     return sorted(set(w))
-def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-24" if x.startswith(("mrsa11","escmid","cdc-","brown21","nelson17","burnett16","kempf24","eucast-dap","babu11","stevens93")) else "2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
+def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-24" if x.startswith(("sup04","mrsa11","escmid","cdc-","brown21","nelson17","burnett16","kempf24","eucast-dap","babu11","stevens93")) else "2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
 S3={}  # per-site blind checks of batches 1 and 2: {bug: {drug: {site: answer}}}, site rows included
 for _f in('blind-batch1.json','blind-batch2.json'):
@@ -316,7 +338,8 @@ assert _done==set(OWNER),set(OWNER)-_done
 # Listeria resists every cephalosporin wherever it sits, so those rows stand for blood too
 for c in cells:
     if c['bug']=="lmo-wt" and c['verdict']=="none" and _C[c['drug']] in("CFZ","CRO","CAZ","FEP","CPT"): c['sites_checked']=["csf","blood"]
-TAG={"eco-wt":("E. coli","Susceptible"),"eco-ndm":("E. coli","NDM"),"kpn-esbl":("K. pneumoniae","ESBL"),"kpn-ndm-oxa48":("K. pneumoniae","NDM and OXA-48"),"kpn-ncp":("K. pneumoniae","Porin loss"),"kpn-cre-pmbr":("K. pneumoniae","NDM, polymyxin R"),"pmp-wt":("Proteus group","Wild type"),"sty-cipr":("S. Typhi","Cipro R"),"pae-mbl":("P. aeruginosa","MBL"),"aba-wt":("A. baumannii","Susceptible"),"aba-ndm":("A. baumannii","NDM"),"bcc-wt":("B. cepacia","Complex"),"bps-wt":("B. pseudomallei","Melioidosis"),"sau-mssa":("S. aureus","MSSA"),"cns-mr":("CoNS","Methicillin R"),"efa-wt":("E. faecalis","Ampicillin S"),"spn-s":("Pneumococcus","Penicillin S"),"spn-r":("Pneumococcus","Reduced β-lactam"),"spy-wt":("S. pyogenes","Group A"),"lmo-wt":("Listeria","Meningitis"),"bfr-wt":("B. fragilis","Anaerobe"),"cdi-wt":("C. difficile","Colitis"),"nme-wt":("Meningococcus","Meningitis"),"leg-wt":("Legionella","Pneumonia"),"mpn-wt":("Mycoplasma","No cell wall"),"ots-wt":("Scrub typhus","Orientia"),"lep-wt":("Leptospira","Severe disease"),"noc-spp":("Nocardia","By species")}
+LIBRARY_ONLY={"bcc-wt","bps-wt","ots-wt","lep-wt"}  # fewer than eight drugs graded at the bug's own site that are not obvious wrong answers: in Compare and the library, not on the wheel
+TAG={"eco-wt":("E. coli","Susceptible"),"eco-ndm":("E. coli","NDM"),"kpn-esbl":("K. pneumoniae","ESBL"),"kpn-ndm-oxa48":("K. pneumoniae","NDM and OXA-48"),"kpn-ncp":("K. pneumoniae","Porin loss"),"kpn-cre-pmbr":("K. pneumoniae","NDM, polymyxin R"),"pmp-wt":("Proteus group","Wild type"),"sty-cipr":("S. Typhi","Cipro R"),"pae-mbl":("P. aeruginosa","MBL"),"aba-wt":("A. baumannii","Susceptible"),"aba-ndm":("A. baumannii","NDM"),"bcc-wt":("B. cepacia","Complex"),"bps-wt":("B. pseudomallei","Melioidosis"),"sau-mssa":("S. aureus","MSSA"),"cns-mr":("CoNS","Methicillin R"),"efa-wt":("E. faecalis","Ampicillin S"),"spn-s":("Pneumococcus","Penicillin S"),"spn-r":("Pneumococcus","Reduced β-lactam"),"spy-wt":("S. pyogenes","Group A"),"lmo-wt":("Listeria","Meningitis"),"bfr-wt":("B. fragilis","Anaerobe"),"cdi-wt":("C. difficile","Colitis"),"nme-wt":("Meningococcus","Meningitis"),"leg-wt":("Legionella","Pneumonia"),"mpn-wt":("Mycoplasma","Pneumonia"),"ots-wt":("Scrub typhus","Orientia"),"lep-wt":("Leptospira","Severe disease"),"noc-spp":("Nocardia","By species")}
 name2={v:k for k,v in ID.items()}
 bugs=[]
 for b in N:
@@ -325,7 +348,7 @@ for b in N:
     g=b['group']
     sites=[b['site']]+[s for s in dict.fromkeys(x[1] for x in b['o']) if s!=b['site']]
     bugs.append(dict(id=b['id'],organism=b['organism'],short=b['short'],label=TAG[b['id']][0],tag=TAG[b['id']][1],group=g,resistance=b['resistance'],lead_site=b['site'],sites=sites,scene=b['scene'],mechanism=b['mech'],lab_clue=pk('lab'),india=pk('india'),if_unavailable=pk('ifun'),pairs=b.get('pairs',[]),
-      why={"stem":b['q'][0],"options":b['q'][1],"key":b['q'][2],"src":src(b['q'][3])},take_home=b['home'],playable=b['id']!="bcc-wt",links={"notes":[],"pearls":[],"guidelines":[]},signoff={"by":None,"on":None,"review_by":None}))
+      why={"stem":b['q'][0],"options":b['q'][1],"key":b['q'][2],"src":src(b['q'][3])},take_home=b['home'],playable=b['id'] not in LIBRARY_ONLY,links={"notes":[],"pearls":[],"guidelines":[]},signoff={"by":None,"on":None,"review_by":None}))
 # --- drugs
 AW={}
 for k in "AMP AMC PEN CFZ CLI CLX DOX GEN MTZ NIT".split(): AW[k]="Access"

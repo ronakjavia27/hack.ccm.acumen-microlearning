@@ -19,6 +19,7 @@ const siteName=s=>SITE[s]||cap(s);
 const SETS=[["Everyday Gram-negative",["piperacillin-tazobactam","cefepime","meropenem","amikacin"]],["Newer agents for CRE",["ceftazidime-avibactam","aztreonam-avibactam","meropenem-vaborbactam","cefiderocol"]],["ESBL question",["piperacillin-tazobactam","cefepime","ertapenem","meropenem"]],["MRSA and VRE",["vancomycin","linezolid","daptomycin"]]];
 const EASY={"Gram-positives":["polymyxin-b","sulbactam-durlobactam","aztreonam-avibactam","cefiderocol","metronidazole","colistin","aztreonam"],
   "Anaerobes":["polymyxin-b","daptomycin","aztreonam-avibactam","sulbactam-durlobactam","amikacin","colistin","aztreonam","gentamicin"],
+  "Nocardia":["polymyxin-b","colistin","aztreonam","aztreonam-avibactam","cefiderocol","sulbactam-durlobactam","metronidazole"],
   gn:["vancomycin","teicoplanin","linezolid","daptomycin","clindamycin","metronidazole","cloxacillin","benzylpenicillin"]};
 const PASS=7,MAX=4,KEY="abx-pilot-1";
 let D,B={},R={},SITES=[],timers=[],anims=0;
@@ -85,7 +86,7 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i
 function pickEight(b){
   const bug=B[b],v=d=>look(b,d.id,bug.site).v,by=k=>mix(D.drugs.filter(d=>v(d)===k));
   const f=by("first"),w=by("works"),t=by("trap"),x=by("test"),n=by("none");
-  const easyIds=EASY[bug.g]||EASY.gn,easy=n.filter(d=>easyIds.includes(d.id)),hard=n.filter(d=>!easyIds.includes(d.id));
+  const easyIds=EASY[bug.n]||EASY[bug.g]||EASY.gn,easy=n.filter(d=>easyIds.includes(d.id)),hard=n.filter(d=>!easyIds.includes(d.id));
   const out=[],add=(a,k)=>{while(k-->0&&a.length&&out.length<8)out.push(a.shift())},r=()=>1+(rnd()<.5);
   add(f,r());add(w,r());add(t,r());add(x,rnd()<.5?1:0);
   const cls=new Set(out.map(d=>d.c));hard.sort((p,q)=>cls.has(q.c)-cls.has(p.c));
@@ -176,18 +177,28 @@ const LOOK={
   "C. difficile":{w:7,l:17,pos:true,spores:[[36,32],[66,49],[34,74]]},
   // kidney-shaped pairs
   "Meningococcus":{dots:[[32,34,0],[41,34,0],[62,30,90],[62,39,90],[47,57,35],[54,62,35],[27,64,-60],[31,56,-60],[68,66,10],[77,68,10]],rad:6,wide:.68},
+  // thin pink rods
+  "Legionella":{w:4,l:17},"B. pseudomallei":{w:6,l:12},"B. cepacia":{w:6.5,l:11},
+  // neutral grey: no cell wall, or not stained by Gram. Rings, small coccobacilli and a spiral.
+  "Mycoplasma":{dots:[[30,34],[44,27],[60,35],[72,30],[36,52],[53,49],[67,55],[28,68],[45,73],[60,69],[73,66],[50,62]],rad:3.9,neutral:1,halo:1},
+  "Scrub typhus":{dots:[[28,36,20],[40,30,-30],[56,34,40],[68,40,-10],[34,54,60],[50,50,0],[64,58,30],[30,70,-40],[46,70,10],[60,74,-20],[72,70,50]],rad:3.1,wide:1.6,neutral:1},
+  "Leptospira":{coil:1,neutral:1},
+  // violet branching filaments
+  "Nocardia":{fil:1,pos:true},
   // pale rods of uneven length
   "B. fragilis":{w:8,l:12,rods:[[30,30,20,1.3],[60,24,-35,.6],[72,48,70,1.1],[44,52,-12,.7],[26,62,80,1],[62,72,25,.55],[40,78,-28,1.2],[50,36,100,.5]]}
 };
 function mic(id){
-  const b=B[id],k=LOOK[b.n]||{w:9,l:12},pos=k.pos??b.g==="Gram-positives",a=pos?"#5B3FA8":"#CF3F76",hi=pos?"#A794E0":"#F19ABB",f=x=>+x.toFixed(1);
+  const b=B[id],k=LOOK[b.n]||{w:9,l:12},pos=k.pos??b.g==="Gram-positives",neu=!!k.neutral,a=neu?"#5E6B73":pos?"#5B3FA8":"#CF3F76",hi=neu?"#AAB5BB":pos?"#A794E0":"#F19ABB",f=x=>+x.toFixed(1);
   const rod=([x,y,g,n],w,c,sh=0)=>{const t=g*Math.PI/180,dx=Math.cos(t)*k.l*n/2,dy=Math.sin(t)*k.l*n/2,q=k.bend||0;
     return`<path d="M${f(x-dx-sh)} ${f(y-dy-sh)}Q${f(x-sh-Math.sin(t)*q)} ${f(y-sh+Math.cos(t)*q)} ${f(x+dx-sh)} ${f(y+dy-sh)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
   const oval=([x,y,g=0],grow,c)=>`<ellipse cx="${x}" cy="${y}" rx="${f(k.rad*(k.wide||1)+grow)}" ry="${f(k.rad+grow)}" fill="${c}"${g?` transform="rotate(${g} ${x} ${y})"`:""}/>`;
-  const body=k.dots?(k.halo?k.dots.map(d=>oval(d,3.5,"#FFFFFF")).join(""):"")+k.dots.map(d=>{const[x,y]=d;return`${oval(d,0,a)}<circle cx="${f(x-k.rad*.3)}" cy="${f(y-k.rad*.35)}" r="${f(k.rad*.32)}" fill="${hi}"/>`}).join("")
+  const wave=(y,p)=>`<path d="M${8+p} ${y}q5.5 -10 11 0t11 0t11 0t11 0t11 0t11 0t11 0t11 0" fill="none" stroke="${a}" stroke-width="3.4" stroke-linecap="round" transform="translate(${-p} 0)"/><path d="M${8+p} ${y-1.4}q5.5 -10 11 0t11 0t11 0t11 0t11 0t11 0t11 0t11 0" fill="none" stroke="${hi}" stroke-width="1" stroke-linecap="round" transform="translate(${-p} 0)"/>`;
+  const fil=[["M16 82C26 66 34 58 46 48S64 34 82 26",4.2],["M46 48C54 58 60 66 76 72",3.6],["M30 62C24 52 20 44 22 32",3.2],["M64 36C68 46 80 50 86 46",3],["M58 40C58 30 54 22 48 16",3]].map(([d,w])=>`<path d="${d}" fill="none" stroke="${a}" stroke-width="${w}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${hi}" stroke-width="${w*.28}" stroke-linecap="round" transform="translate(-.8 -.8)"/>`).join("");
+  const body=k.coil?wave(30,0)+wave(52,5)+wave(74,2):k.fil?fil:k.dots?(k.halo?k.dots.map(d=>oval(d,3.5,"#FFFFFF")).join(""):"")+k.dots.map(d=>{const[x,y]=d;return`${oval(d,0,a)}<circle cx="${f(x-k.rad*.3)}" cy="${f(y-k.rad*.35)}" r="${f(k.rad*.32)}" fill="${hi}"/>`}).join("")
     :(k.rods||RODS).map(q=>(k.halo?rod(q,k.w+9,"#FFFFFF"):"")+rod(q,k.w,a)+rod(q,k.w*.26,hi,k.w*.17)).join("");
   const spores=(k.spores||[]).map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5.5" ry="4" fill="#FFFFFF" stroke="${a}" stroke-width="2.5"/>`).join("");
-  return`<svg class="mic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${pos?"#EDE7FA":"#FBE0E9"}"/>${body}${spores}</svg>`;
+  return`<svg class="mic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${neu?"#E8EDEF":pos?"#EDE7FA":"#FBE0E9"}"/>${body}${spores}</svg>`;
 }
 
 /* ---------- wheel ---------- */

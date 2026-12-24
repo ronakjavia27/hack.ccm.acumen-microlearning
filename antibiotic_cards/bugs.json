@@ -2389,5 +2389,596 @@
    "on": null,
    "review_by": null
   }
+ },
+ {
+  "id": "pmp-wt",
+  "organism": "Proteus, Morganella and Providencia",
+  "short": "Proteus, Morganella, Providencia",
+  "label": "Proteus group",
+  "tag": "Wild type",
+  "group": "enterobacterales",
+  "resistance": [
+   "polymyxin-intrinsic"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "bloodstream",
+  "mechanism": "This group is born resistant to polymyxins, nitrofurantoin and tigecycline. Its AmpC rarely matters in practice.",
+  "lab_clue": {
+   "text": "Swarming growth points to Proteus. Colistin reads resistant from the start.",
+   "src": [
+    {
+     "id": "m-poly",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which enzyme of Proteus raises urine pH and builds struvite stones?",
+   "options": [
+    "Urease",
+    "Catalase",
+    "Coagulase",
+    "Oxidase"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-prot",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Tigecycline and polymyxins, the usual rescue drugs, both miss this group.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "sty-cipr",
+  "organism": "Salmonella Typhi",
+  "short": "Salmonella Typhi, ciprofloxacin-resistant",
+  "label": "S. Typhi",
+  "tag": "Cipro R",
+  "group": "enterobacterales",
+  "resistance": [
+   "gyrase"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "bloodstream, enteric fever",
+  "mechanism": "Gyrase mutations have ended fluoroquinolones for typhoid in India. Drugs must also reach bacteria living inside cells.",
+  "lab_clue": {
+   "text": "Test ciprofloxacin itself. The nalidixic acid screen is no longer recommended.",
+   "src": [
+    {
+     "id": "m-typh",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "99.3% of 1,150 Indian isolates were not susceptible to ciprofloxacin, and 98.4% were susceptible to ceftriaxone (2021 to 2024).",
+   "src": [
+    {
+     "id": "sefi24",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Mutations in which target make Salmonella Typhi non-susceptible to ciprofloxacin?",
+   "options": [
+    "DNA gyrase",
+    "Penicillin-binding protein 3",
+    "The 30S ribosome",
+    "RNA polymerase"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-typh",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "In India, treat typhoid with ceftriaxone or azithromycin and leave ciprofloxacin out.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "bcc-wt",
+  "organism": "Burkholderia cepacia complex",
+  "short": "B. cepacia complex",
+  "label": "B. cepacia",
+  "tag": "Complex",
+  "group": "non-fermenters",
+  "resistance": [
+   "polymyxin-intrinsic",
+   "efflux-rnd"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "bloodstream, often from contaminated fluids",
+  "mechanism": "Changed lipid A blocks polymyxins and pumps clear aminoglycosides. Outbreaks trace back to contaminated solutions.",
+  "lab_clue": {
+   "text": "A non-fermenter that resists polymyxins by nature.",
+   "src": [
+    {
+     "id": "clsi34",
+     "at": "Table B2",
+     "checked": "2026-12-23"
+    },
+    {
+     "id": "m-poly",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "What change in the cell envelope of B. cepacia complex blocks the polymyxins?",
+   "options": [
+    "Altered lipid A",
+    "Loss of the OprD porin",
+    "A thicker peptidoglycan wall",
+    "Loss of the capsule"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-poly",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Neither IDSA nor ESCMID covers Burkholderia, and routine breakpoints have been withdrawn. Involve the lab early.",
+  "playable": false,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "bps-wt",
+  "organism": "Burkholderia pseudomallei",
+  "short": "B. pseudomallei, melioidosis",
+  "label": "B. pseudomallei",
+  "tag": "Melioidosis",
+  "group": "non-fermenters",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "lung"
+  ],
+  "scene": "bloodstream, with abscesses",
+  "mechanism": "Melioidosis relapses unless treated twice: an intravenous phase, then months of oral eradication.",
+  "lab_clue": {
+   "text": "Tell the lab when you suspect it, so the culture is handled safely.",
+   "src": [
+    {
+     "id": "cdc-mel",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "At least how long should the oral eradication phase of melioidosis last?",
+   "options": [
+    "2 weeks",
+    "6 weeks",
+    "3 months",
+    "12 months"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "cdc-mel",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  "take_home": "Ceftazidime or meropenem first, then co-trimoxazole for at least three months.",
+  "playable": false,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "leg-wt",
+  "organism": "Legionella pneumophila",
+  "short": "Legionella",
+  "label": "Legionella",
+  "tag": "Pneumonia",
+  "group": "other",
+  "resistance": [
+   "intracellular"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "severe community-acquired pneumonia",
+  "mechanism": "Legionella lives inside macrophages, so the drug has to get into cells. β-lactams and aminoglycosides stay outside.",
+  "lab_clue": {
+   "text": "Urine antigen, which finds serogroup 1 only. A negative test does not exclude it.",
+   "src": [
+    {
+     "id": "m-leg",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "What does the Legionella urine antigen test miss?",
+   "options": [
+    "Disease in the first week",
+    "Infection in smokers",
+    "Mild pneumonia",
+    "Serogroups other than 1"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "m-leg",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Severe pneumonia on a β-lactam alone has no Legionella cover. Add azithromycin or levofloxacin.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "mpn-wt",
+  "organism": "Mycoplasma pneumoniae",
+  "short": "Mycoplasma pneumoniae",
+  "label": "Mycoplasma",
+  "tag": "Pneumonia",
+  "group": "other",
+  "resistance": [
+   "no-cell-wall"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "community-acquired pneumonia",
+  "mechanism": "It has no cell wall, so every β-lactam and glycopeptide is useless by nature.",
+  "lab_clue": {
+   "text": "Does not show on Gram stain. Confirm by PCR.",
+   "src": [
+    {
+     "id": "cdc-myco",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "How is Mycoplasma pneumonia best confirmed when Gram stain shows nothing?",
+   "options": [
+    "Gram stain of sputum",
+    "PCR",
+    "Blood culture at 48 hours",
+    "Urine antigen"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "cdc-myco",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  "take_home": "No cell wall, no β-lactam.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "ots-wt",
+  "organism": "Orientia tsutsugamushi",
+  "short": "Scrub typhus",
+  "label": "Scrub typhus",
+  "tag": "Orientia",
+  "group": "other",
+  "resistance": [
+   "intracellular"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "fever with shock and organ failure",
+  "mechanism": "It lives inside the cells that line blood vessels. β-lactams never reach it, so sepsis cover misses it.",
+  "lab_clue": {
+   "text": "Look for an eschar. Confirm by IgM serology or PCR, since routine culture stays negative.",
+   "src": [
+    {
+     "id": "m-scrub",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": {
+   "text": "The INTREST trial in 794 patients at seven Indian hospitals set the regimen for severe disease.",
+   "src": [
+    {
+     "id": "intrest",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "doxycycline",
+    "azithromycin"
+   ]
+  ],
+  "why": {
+   "stem": "Which finding on examination is most characteristic of scrub typhus?",
+   "options": [
+    "An eschar",
+    "Koplik spots",
+    "Rose spots",
+    "Janeway lesions"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-scrub",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Sepsis with an eschar, or fever that ignores meropenem: give doxycycline and azithromycin together.",
+  "playable": false,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "lep-wt",
+  "organism": "Leptospira",
+  "short": "Leptospirosis",
+  "label": "Leptospira",
+  "tag": "Severe disease",
+  "group": "other",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood"
+  ],
+  "scene": "jaundice, kidney failure and lung bleeding",
+  "mechanism": "A spirochaete that ordinary β-lactams still kill. The danger is missing it, not resistance.",
+  "lab_clue": {
+   "text": "Blood PCR in the first 4 to 6 days, urine PCR after a week. Serology turns positive later.",
+   "src": [
+    {
+     "id": "m-lepto",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "In the randomised trial of severe leptospirosis, doxycycline beat penicillin G in patients with which other infection?",
+   "options": [
+    "Rickettsial infection",
+    "Dengue",
+    "Typhoid",
+    "Malaria"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "sup04",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  "take_home": "Ceftriaxone covers severe leptospirosis, typhoid and many sepsis mimics while you wait. It does not cover scrub typhus.",
+  "playable": false,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "noc-spp",
+  "organism": "Nocardia species",
+  "short": "Nocardia",
+  "label": "Nocardia",
+  "tag": "By species",
+  "group": "other",
+  "resistance": [
+   "species-dependent"
+  ],
+  "lead_site": "lung",
+  "sites": [
+   "lung"
+  ],
+  "scene": "lung nodules in an immunosuppressed patient",
+  "mechanism": "Resistance depends on the species, so the lab name matters as much as the drug.",
+  "lab_clue": {
+   "text": "Branching, weakly acid-fast Gram-positive rods. Warn the lab, since growth is slow.",
+   "src": [
+    {
+     "id": "m-noc",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "co-trimoxazole",
+    "imipenem"
+   ],
+   [
+    "co-trimoxazole",
+    "amikacin"
+   ]
+  ],
+  "why": {
+   "stem": "Which investigation should follow a diagnosis of pulmonary nocardiosis?",
+   "options": [
+    "Imaging of the brain",
+    "An echocardiogram",
+    "A bone scan",
+    "A colonoscopy"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-noc",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Start with co-trimoxazole and a second drug when disease is disseminated, then scan the brain.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
  }
 ]

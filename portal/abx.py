@@ -18,7 +18,7 @@ _DECKS = [
     ("everyday", "Everyday", ["eco-wt", "sma-wt", "pmp-wt", "pae-wt", "sau-mssa", "efa-wt", "spn-s", "spy-wt", "bfr-wt", "cdi-wt"]),
     ("enterobacterales", "Resistant Enterobacterales", ["eco-esbl", "eco-ndm", "kpn-esbl", "kpn-oxa48", "kpn-ndm", "kpn-kpc",
                                                         "kpn-ndm-oxa48", "kpn-ncp", "kpn-cre-pmbr", "ecl-ampc"]),
-    ("nonfermenters", "Non-fermenters", ["pae-dtr", "pae-mbl", "aba-wt", "aba-oxa23", "aba-ndm", "stm-wt"]),
+    ("nonfermenters", "Non-fermenters", ["pae-dtr", "pae-mbl", "aba-wt", "aba-oxa23", "aba-ndm", "stm-wt", "bcc-wt"]),
     ("grampositive", "ICU Gram-positives", ["sau-mrsa", "efm-vana", "cns-mr", "spn-r", "lmo-wt"]),
     ("atypical", "Atypical and tropical", ["sty-cipr", "bps-wt", "nme-wt", "leg-wt", "mpn-wt", "ots-wt", "lep-wt", "noc-spp"]),
 ]

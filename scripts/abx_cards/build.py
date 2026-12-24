@@ -23,19 +23,20 @@ PRIVATE = ("clsi_table.py", "clsipatch.py")
 BATCH_BUGS = ["eco-wt", "sau-mssa", "efa-wt", "spn-s", "bfr-wt",  # batch 1, common bugs
               "eco-ndm", "kpn-esbl", "kpn-ndm-oxa48", "kpn-ncp", "kpn-cre-pmbr",  # batch 2, resistant Gram-negatives
               "pae-mbl", "aba-wt", "aba-ndm",
-              "cns-mr", "spn-r", "spy-wt", "lmo-wt", "cdi-wt", "nme-wt"]  # batch 3, ICU Gram-positives and syndromes
+              "cns-mr", "spn-r", "spy-wt", "lmo-wt", "cdi-wt", "nme-wt",  # batch 3, ICU Gram-positives and syndromes
+              "pmp-wt", "sty-cipr", "bcc-wt", "bps-wt", "leg-wt", "mpn-wt", "ots-wt", "lep-wt", "noc-spp"]  # batch 4, atypical and tropical
 BATCH_DRUGS = ["benzylpenicillin", "ampicillin", "amoxicillin-clavulanate", "cloxacillin", "cefazolin",
                "ceftazidime", "imipenem", "metronidazole", "nitrofurantoin",
                "cefoperazone-sulbactam", "aztreonam", "imipenem-relebactam", "cefepime-enmetazobactam",
                "cefepime-zidebactam", "gentamicin", "colistin", "fosfomycin-iv", "minocycline", "ciprofloxacin",
-               "ceftaroline", "teicoplanin", "clindamycin"]
+               "ceftaroline", "teicoplanin", "clindamycin", "doxycycline", "azithromycin"]
 # The order drugs are listed in on the page.
 DRUG_ORDER = ["benzylpenicillin", "ampicillin", "cloxacillin", "amoxicillin-clavulanate", "ampicillin-sulbactam",
               "piperacillin-tazobactam", "cefoperazone-sulbactam", "cefazolin", "ceftriaxone", "ceftazidime", "cefepime",
               "cefepime-enmetazobactam", "cefepime-zidebactam", "ceftaroline", "ceftazidime-avibactam", "ceftolozane-tazobactam",
               "cefiderocol", "ertapenem", "imipenem", "meropenem", "imipenem-relebactam", "meropenem-vaborbactam",
               "aztreonam", "aztreonam-avibactam", "sulbactam-durlobactam", "gentamicin", "amikacin", "polymyxin-b",
-              "colistin", "minocycline", "tigecycline", "ciprofloxacin", "levofloxacin", "co-trimoxazole",
+              "colistin", "minocycline", "doxycycline", "tigecycline", "ciprofloxacin", "levofloxacin", "azithromycin", "co-trimoxazole",
               "nitrofurantoin", "fosfomycin-iv", "metronidazole", "clindamycin", "vancomycin", "teicoplanin", "linezolid", "daptomycin"]
 
 

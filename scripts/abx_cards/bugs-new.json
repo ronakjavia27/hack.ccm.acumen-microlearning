@@ -529,17 +529,17 @@
   "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "Which drug loses activity against Proteus by nature?",
+   "stem": "Which enzyme of Proteus raises urine pH and builds struvite stones?",
    "options": [
-    "Cefepime",
-    "Ceftriaxone",
-    "Meropenem",
-    "Tigecycline"
+    "Urease",
+    "Catalase",
+    "Coagulase",
+    "Oxidase"
    ],
-   "key": 3,
+   "key": 0,
    "src": [
     {
-     "id": "m-tgc",
+     "id": "m-prot",
      "at": null,
      "checked": "2026-12-22"
     }
@@ -599,17 +599,17 @@
   "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "What share of Indian Salmonella Typhi isolates was not susceptible to ciprofloxacin in 2021 to 2024?",
+   "stem": "Mutations in which target make Salmonella Typhi non-susceptible to ciprofloxacin?",
    "options": [
-    "About 40%",
-    "About 60%",
-    "About 80%",
-    "About 99%"
+    "DNA gyrase",
+    "Penicillin-binding protein 3",
+    "The 30S ribosome",
+    "RNA polymerase"
    ],
-   "key": 3,
+   "key": 0,
    "src": [
     {
-     "id": "sefi24",
+     "id": "m-typh",
      "at": null,
      "checked": "2026-12-22"
     }
@@ -906,19 +906,19 @@
   "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "Which pair of drugs does B. cepacia complex resist by nature?",
+   "stem": "What change in the cell envelope of B. cepacia complex blocks the polymyxins?",
    "options": [
-    "Ceftazidime and meropenem",
-    "Co-trimoxazole and minocycline",
-    "Ertapenem and polymyxin B",
-    "Levofloxacin and ceftazidime"
+    "Altered lipid A",
+    "Loss of the OprD porin",
+    "A thicker peptidoglycan wall",
+    "Loss of the capsule"
    ],
-   "key": 2,
+   "key": 0,
    "src": [
     {
-     "id": "clsi34",
-     "at": "Table B2",
-     "checked": "2026-12-23"
+     "id": "m-poly",
+     "at": null,
+     "checked": "2026-12-22"
     }
    ]
   },
@@ -947,7 +947,8 @@
   ],
   "lead_site": "blood",
   "sites": [
-   "blood"
+   "blood",
+   "lung"
   ],
   "scene": "bloodstream, with abscesses",
   "mechanism": "Melioidosis relapses unless treated twice: an intravenous phase, then months of oral eradication.",
@@ -968,12 +969,12 @@
   "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "Which drug is first choice for the eradication phase of melioidosis?",
+   "stem": "At least how long should the oral eradication phase of melioidosis last?",
    "options": [
-    "Amoxicillin-clavulanate",
-    "Ceftazidime",
-    "Co-trimoxazole",
-    "Doxycycline"
+    "2 weeks",
+    "6 weeks",
+    "3 months",
+    "12 months"
    ],
    "key": 2,
    "src": [
@@ -985,7 +986,7 @@
    ]
   },
   "take_home": "Ceftazidime or meropenem first, then co-trimoxazole for at least three months.",
-  "playable": true,
+  "playable": false,
   "links": {
    "notes": [],
    "pearls": [],
@@ -1808,7 +1809,7 @@
   "organism": "Mycoplasma pneumoniae",
   "short": "Mycoplasma pneumoniae",
   "label": "Mycoplasma",
-  "tag": "No cell wall",
+  "tag": "Pneumonia",
   "group": "other",
   "resistance": [
    "no-cell-wall"
@@ -1833,25 +1834,15 @@
    ]
   },
   "india": null,
-  "if_unavailable": {
-   "text": "Doxycycline when a macrolide is not working.",
-   "src": [
-    {
-     "id": "cdc-myco",
-     "at": null,
-     "checked": "2026-12-24"
-    }
-   ],
-   "waits_for": []
-  },
+  "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "Why do β-lactams fail against Mycoplasma?",
+   "stem": "How is Mycoplasma pneumonia best confirmed when Gram stain shows nothing?",
    "options": [
-    "Efflux of the drug",
-    "No cell wall",
-    "Plasmid β-lactamase",
-    "Slow growth"
+    "Gram stain of sputum",
+    "PCR",
+    "Blood culture at 48 hours",
+    "Urine antigen"
    ],
    "key": 1,
    "src": [
@@ -1923,24 +1914,24 @@
    ]
   ],
   "why": {
-   "stem": "In INTREST, which regimen did best in severe scrub typhus?",
+   "stem": "Which finding on examination is most characteristic of scrub typhus?",
    "options": [
-    "Azithromycin alone",
-    "Doxycycline alone",
-    "Doxycycline with azithromycin",
-    "Doxycycline with rifampicin"
+    "An eschar",
+    "Koplik spots",
+    "Rose spots",
+    "Janeway lesions"
    ],
-   "key": 2,
+   "key": 0,
    "src": [
     {
-     "id": "intrest",
+     "id": "m-scrub",
      "at": null,
      "checked": "2026-12-22"
     }
    ]
   },
   "take_home": "Sepsis with an eschar, or fever that ignores meropenem: give doxycycline and azithromycin together.",
-  "playable": true,
+  "playable": false,
   "links": {
    "notes": [],
    "pearls": [],
@@ -1983,24 +1974,24 @@
   "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "Which sample is most useful for Leptospira PCR on day 3 of illness?",
+   "stem": "In the randomised trial of severe leptospirosis, doxycycline beat penicillin G in patients with which other infection?",
    "options": [
-    "Blood",
-    "CSF",
-    "Sputum",
-    "Urine"
+    "Rickettsial infection",
+    "Dengue",
+    "Typhoid",
+    "Malaria"
    ],
    "key": 0,
    "src": [
     {
-     "id": "m-lepto",
+     "id": "sup04",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ]
   },
   "take_home": "Ceftriaxone covers severe leptospirosis, typhoid and many sepsis mimics while you wait. It does not cover scrub typhus.",
-  "playable": true,
+  "playable": false,
   "links": {
    "notes": [],
    "pearls": [],
@@ -2054,14 +2045,14 @@
    ]
   ],
   "why": {
-   "stem": "Which drug is the backbone of nocardiosis treatment?",
+   "stem": "Which investigation should follow a diagnosis of pulmonary nocardiosis?",
    "options": [
-    "Amikacin",
-    "Co-trimoxazole",
-    "Imipenem",
-    "Linezolid"
+    "Imaging of the brain",
+    "An echocardiogram",
+    "A bone scan",
+    "A colonoscopy"
    ],
-   "key": 1,
+   "key": 0,
    "src": [
     {
      "id": "m-noc",

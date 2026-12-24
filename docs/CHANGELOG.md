@@ -16,6 +16,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-24 — Antibiotics: batch 4, atypical and tropical bugs
+- **Type:** feature (draft card data and organism drawings)
+- **Features:** P-31
+- **Summary:** Nine bugs (the Proteus group, ciprofloxacin-resistant S. Typhi, B. cepacia complex, B. pseudomallei, Legionella, Mycoplasma, scrub typhus, leptospirosis, Nocardia) and doxycycline and azithromycin are loaded: 40 bugs, 44 drugs. The Atypical and tropical deck now holds five bugs, so the "Mixed ICU bugs" wheel no longer appears (the code stays for decks that fall under four). B. cepacia, melioidosis, scrub typhus and leptospirosis have fewer than eight drugs graded that are not obvious wrong answers, so they sit in the library and Compare only. Scenes fixed where a verdict contradicted its card: leptospirosis doxycycline (randomised trial of severe disease), Legionella doxycycline (Trap in severe pneumonia), typhoid azithromycin (Works), scrub typhus doxycycline and azithromycin no longer require each other, Mycoplasma tag and the "If not available" line. Nine quiz questions rewritten because the verdict screen gave the answer away. New drawings: neutral grey for Mycoplasma, Orientia and Leptospira (a spiral), violet branching filaments for Nocardia, thin rods for Legionella; Nocardia has its own easy-drug list so linezolid is not an easy wrong answer. Long bug names in the Compare row label now wrap (B. pseudomallei was cut off).
+- **Files:** `scripts/abx_cards/build.py`, `generator/build_full.py`, `portal/abx.py` (B. cepacia added to its deck list), `portal_static/abx.js`, rebuilt `antibiotic_cards/*.json`
+- **Verification:** `scripts/test_abx.py` (40 bugs, 1588 graded pairs, 0 signed); `build.py --check`; no row or field of the 31 earlier bugs changed (the only additions there are 62 doxycycline and azithromycin rows); every playable bug played through; Compare checked for the new partner, scene and drawing cases; six screen sizes. Not blind-checked. Not tested on real phones, Safari or Google sign-in.
+
 ## 2026-12-24 — Antibiotics: batch 3, ICU Gram-positives, meningitis and C. difficile
 - **Type:** feature (draft card data and organism drawings)
 - **Features:** P-31
