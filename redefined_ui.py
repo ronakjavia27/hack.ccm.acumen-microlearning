@@ -46,6 +46,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 
 import revamped_webapp as legacy
 from acumen_core.config import PORTAL_STATIC_DIR, THEORY_MDS_DIR as _THEORY_BASE
+from portal import guidelines as guideline_pages
 from portal import practical
 
 app = FastAPI(title="hack.CCM — redefined UI")
@@ -338,6 +339,8 @@ async def redefined_bootstrap(request: Request):
     features["print_notes"] = bool(legacy._user_has_feature(user, "theory"))
 
     articles = _articles() if (features["papers"] or features["guidelines"]) else []
+    if features["guidelines"]:
+        articles = guideline_pages.merge(articles)
     pearls = legacy.load_pearls() if features["pearls"] else []
     pearl_topics = _derived("pearl_topics", pearls, _pearl_topics) if pearls else {}
     pearl_of_day = None
@@ -439,6 +442,10 @@ async def redefined_related(request: Request, ref: str, limit: int = 12):
 async def redefined_guideline(request: Request, file_name: str, system: str = "", type: str = "Guideline"):
     user = _user_or_401(request)
     _require(user, "guidelines")
+    prow = guideline_pages.find(file_name) if type.lower() == "guideline" else None
+    page = guideline_pages.page_html(prow)
+    if page is not None:                             # interactive page; a page that fails to render falls back to the saved summary
+        return {"title": prow["title"], "uid": prow["uid"], "html": page}
     path = _find_summary_json(file_name, system, type)
     if not path:
         return JSONResponse(status_code=404, content={"error": "Guideline not found"})

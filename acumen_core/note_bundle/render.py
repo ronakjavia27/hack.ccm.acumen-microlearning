@@ -312,6 +312,7 @@ class Ctx:
         self.cards = cards or []
         self.allow_raw = allow_raw
         self.figs = []                                   # figure ids seen so far (unique, capped)
+        self.guideline = False                           # `::: numbers` is allowed (kind guideline)
 
 
 def render_blocks(lines, base, ctx):
@@ -495,6 +496,19 @@ def render_container(name, args, spec_, inner, lno, ctx):
             rows.append('<div class="r"><span>%s</span><div class="bar"><i style="%s"></i></div><%s>%s</%s></div>'
                         % (inline_html(label, b), sty, vt, inline_html(value, b), vt))
         el = El("div", "\n" + "\n".join(rows) + "\n", ["dist"])
+    elif name == "numbers":                  # guideline "Numbers to know": g1.js turns each tile into a jump to its recommendation
+        if not ctx.guideline:
+            raise RenderError("E-DIRECTIVE", "`::: numbers` is only for guidelines", lno)
+        rows = []
+        for b, x in _list_items(inner, name, base):
+            parts = [t.strip() for t in x.split(" | ")]
+            if len(parts) != 3 or not all(parts) or not re.match(spec.REC_META_RE, parts[2]):
+                raise RenderError("E-GL-NUM", "numbers line must be `- value | what it is | Rec 12`", b)
+            rows.append('<a href="#%s"><b>%s</b><span>%s</span><em>%s</em></a>'
+                        % (rec_id(parts[2]), inline_html(parts[0], b), inline_html(parts[1], b), e(parts[2])))
+        if not 1 <= len(rows) <= spec.NUMBERS_MAX:
+            raise RenderError("E-GL-NUM", "`::: numbers` holds 1 to %d lines, got %d" % (spec.NUMBERS_MAX, len(rows)), lno)
+        el = El("div", "\n" + "\n".join(rows) + "\n", ["figs"])
     elif name == "steps":
         items = "\n".join('<div class="s">%s</div>' % inline_html(t, b) for b, t in _list_items(inner, name, base))
         el = El("div", "\n" + items + "\n", ["steps"])
@@ -583,6 +597,11 @@ def render_container(name, args, spec_, inner, lno, ctx):
 # ----------------------------------------------------------------------------- document
 
 
+def rec_id(meta):
+    """"Rec 13" -> "rec-13": the id g1.js gives the recommendation card with that `meta:` line."""
+    return re.sub(r"[^a-z0-9]+", "-", meta.strip().lower())
+
+
 def toc_label(title, line=0):
     t = re.sub(r"<[^>]+>", "", inline_html(title, line))
     return t.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
@@ -596,8 +615,9 @@ def render_page(topic, items=None, allow_raw=False, with_template=True):
     fm = topic.fm
     ctx = Ctx(items.cards if items is not None else [], allow_raw)
     toc, sec_html = [], []
-    tv = fm.get("template") or ("p1" if fm.get("kind") == "practical" else spec.DEFAULT_TEMPLATE)
-    numbered = tv != "p1"                    # p1 (practical): the author types the number in the title ("1 · Working principle")
+    ctx.guideline = fm.get("kind") == "guideline"
+    tv = "g1" if ctx.guideline else fm.get("template") or ("p1" if fm.get("kind") == "practical" else spec.DEFAULT_TEMPLATE)
+    numbered = tv not in ("p1", "g1")                    # p1 (practical): the author types the number in the title ("1 · Working principle")
     for k, s in enumerate(topic.sections, 1):
         label = s.attrs["attrs"].get("toc") or toc_label(s.title, s.line)
         if "notoc" not in s.attrs["flags"]:
@@ -607,9 +627,11 @@ def render_page(topic, items=None, allow_raw=False, with_template=True):
                         % (_html.escape(s.id, quote=True), num, inline_html(s.title, s.line), render_blocks(s.lines, s.line + 1, ctx)))
     if with_template:
         css = _read_tpl("topic.css" if tv == "v2" else "topic.%s.css" % tv)
-        if tv == "p1":
+        if tv in ("p1", "g1"):
             css = _read_tpl("topic.css") + "\n" + css
         scripts = "\n".join("<script>\n%s</script>" % _read_tpl("script%d.js" % i) for i in (1, 2, 3))
+        if tv == "g1":
+            scripts += "\n<script>\n%s</script>" % _read_tpl("g1.js")
     else:
         css, scripts = "", ""
     chips = "".join("<span>%s</span>" % inline_html(c, 0) for c in fm.get("chips", []))
@@ -617,6 +639,7 @@ def render_page(topic, items=None, allow_raw=False, with_template=True):
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s</title>\n<style>\n%s</style>\n</head>\n<body>\n'
             '<header class="hero">\n  <button class="hc-theme-toggle" type="button" aria-label="Toggle light or dark colours">Dark</button>\n'
             '  <h1>%s</h1>\n  <p>%s</p>\n  <div class="chips">%s</div>\n</header>\n'
-            '<nav class="toc"><div class="inner">\n  %s\n</div></nav>\n<main>\n\n%s\n\n</main>\n<footer>%s</footer>\n\n%s\n</body>\n</html>\n'
+            '<nav class="toc"><div class="inner">\n  %s\n</div></nav>\n<main%s>\n\n%s\n\n</main>\n<footer>%s</footer>\n\n%s\n</body>\n</html>\n'
             % (e(fm["title"]), css, inline_html(fm["h1"]), inline_html(fm["subtitle"]), chips, "".join(toc),
+               ' data-ex="%s"' % _html.escape(fm["search_hint"], quote=True) if ctx.guideline and fm.get("search_hint") else "",
                "\n\n".join(sec_html), inline_html(fm["footer"]), scripts))

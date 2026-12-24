@@ -101,11 +101,12 @@ def _read(path, default):
 
 def note_info(meta):
     leg = meta.get("legacy") or {}
-    rel = leg.get("rel") or meta["uid"]
+    kind = "guideline" if meta.get("kind") == "guideline" else "theory"
+    rel = (meta.get("source_file") if kind == "guideline" else None) or leg.get("rel") or meta["uid"]   # guideline items point at its source file
     alias_rels = {a.get("rel") for a in (leg.get("aliases") or []) if isinstance(a, dict) and a.get("rel")}
     return {"uid": meta["uid"], "slug": meta.get("slug"), "rev": meta.get("rev", 0), "title": meta.get("title") or meta.get("slug"),
             "system": meta.get("system") or "General", "subtopic": meta.get("subtopic") or "General", "rel": rel,
-            "alias_rels": alias_rels}
+            "alias_rels": alias_rels, "kind": kind}
 
 
 def _same_note_ref(old, info):
@@ -373,7 +374,7 @@ def _plan_mcqs(st, info, items, plan, now):
         m["id"] = qid
         q = {"id": qid, "stem": content["stem"], "options": content["options"], "answer": content["answer"],
              "explanation": content["explanation"], "difficulty": content["difficulty"], "tags": content["tags"],
-             "source": {"kind": "theory", "ref": info["rel"], "title": info["title"]},
+             "source": {"kind": info["kind"], "ref": info["rel"], "title": info["title"]},
              "status": m.get("status") or "published", "created_at": now, "origin": "bundle",
              "bundle_uid": uid, "key": key, "bundle_sha": sha}
         if content["pearl"]:
@@ -428,7 +429,7 @@ def _plan_pearls(st, info, items, plan, now):
         pid = pid or st.next_pearl_id()
         p["id"] = pid
         row = {"id": pid, "timestamp": stamp, "source_paper": info["title"], "doi": "", "author": "", "system": info["system"],
-               "type": "Theory", "pearl": content["pearl"], "remarks": "", "file_name": info["rel"], "topic": content["topic"],
+               "type": "Guideline" if info["kind"] == "guideline" else "Theory", "pearl": content["pearl"], "remarks": "", "file_name": info["rel"], "topic": content["topic"],
                "subtopic": info["subtopic"], "bundle_uid": uid, "key": key, "bundle_sha": sha}
         st.pearls.append(row)
         st.pearl_idx[pid] = row

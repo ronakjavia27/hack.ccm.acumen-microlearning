@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-24 — Guidelines as interactive pages: guideline bundles, template g1, checker rules, skill, 3 pilots
+- **Type:** feature + data
+- **Features:** X-19 (new), P-11, P-06, P-19, G-06, C (Bundles view); skill `hackccm-guideline-bundle` (new)
+- **Summary:** A guideline can now be a note bundle (`kind: "guideline"`), rendered with one shared template so every guideline has the same look and navigation: page head with strength bar, Numbers to know, contents, search and filters, Recommendations | Why swipe, protocol line, drug cards, card deck. It opens from the Guidelines list in the side panel (wider on laptops). Guidelines without a page keep the old view. Pilots: SSC 2026 (99 recommendations), AGA C. difficile 2026 (14), ACG hepatic encephalopathy 2026 (24), with 84 cards, 30 MCQs, 37 pearls.
+- **Files:** `acumen_core/note_bundle/{spec,parse,render,plain,validate,store,ingest,project,read}.py`, `template/{topic.g1.css,g1.js}` (new), `acumen_core/config.py`, `portal/guidelines.py` (new), `portal/content.py`, `redefined_ui.py`, `portal_static/redefined.{js,css}`, `ingest_watcher.py`, `mcq_generator.py`, `dashboard/modules/bundles.py`, `dashboard/static/js/views/bundles.js`, `scripts/{build_skill_validator,test_note_bundle}.py`, `guideline_bundles/` (3 pages), stores (`pearls.json`, `output_files/flashcards`, `output_files/mcqs`)
+- **Dependencies checked:** ledger row ids and file names unchanged (bookmarks, pearls, digest, links resolve); `/api/redefined/guideline` returns `html` only for guidelines with a page and falls back to the saved summary if it does not render; `mcq_generator.py` skips guidelines that have a page; Theory and Practical stores, KV keys, feature flags unchanged
+- **Verification:** `scripts/test_note_bundle.py` 120/120; all 96 Theory and Practical pages render byte-identical; golden snapshot with `NOTE_BUNDLES=0` and `=1`: only the 3 guideline rows and the added decks/MCQs/pearls differ; all 64 saved guidelines drafted with the skill tool, compared (no recommendation lost or reworded) and loaded at 375 and 1366 px without errors or sideways overflow; Playwright in the local portal (390 and 1366 px): open, contents, swipe, search, theme, save, print link, close
+- **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, NOTE_BUNDLE_SPEC, PROJECT_STATUS, AGENTS, FILE_INDEX, HOW_TO_RUN, CLAUDE, `.env.example`
+- **Follow-ups:** PROJECT_STATUS 9c. Not on `main`; no real phone, OAuth, production KV or Vercel test
+
 ## 2026-12-23 — Practical elaboration: Cardiac Output, Renal Replacement, Infusion/Warming, Laryngoscopy, Airway Adjuncts, Supraglottic, Oxygen, Defibrillation/Pacing, Neuromonitoring, Pleural/Airway/GI, Vascular/Neuraxial/Enteral, Point-of-Care Lab, Pressure/Temperature, Invasive Pressure, Tissue Oxygenation, ECMO/Mechanical Support and Viva Toolkit tiles
 - **Type:** content
 - **Features:** X-18 (Practical bundles)

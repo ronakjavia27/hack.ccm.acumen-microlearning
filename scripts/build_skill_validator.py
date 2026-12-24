@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build the chat skill's single-file validator from the repo's own note_bundle sources.
 
-    python scripts/build_skill_validator.py            # (re)write validate_bundle.py + dialect.md in .claude/skills/hackccm-note-bundle/ and hackccm-practical-bundle/
+    python scripts/build_skill_validator.py            # (re)write validate_bundle.py + dialect.md in .claude/skills/hackccm-{note,practical,guideline}-bundle/
     python scripts/build_skill_validator.py --check    # exit 1 if the committed file is stale (CI / pre-commit)
-    python scripts/build_skill_validator.py --zip      # also write dist/hackccm-note-bundle.zip for claude.ai upload
+    python scripts/build_skill_validator.py --zip      # also write dist/hackccm-note-bundle.zip and hackccm-guideline-bundle.zip for claude.ai upload
     python scripts/build_skill_validator.py --plugin-zip   # also write dist/hackccm-notes-bundle-plugin.zip: the plugin layout
                                                        # (.claude-plugin/plugin.json + skills/hackccm-notes-bundle/) that updates
                                                        # the installed "hackccm-notes-bundle" plugin in Claude chat
@@ -29,6 +29,8 @@ SKILL = os.path.join(ROOT, ".claude", "skills", "hackccm-note-bundle")
 OUT = os.path.join(SKILL, "validate_bundle.py")
 PSKILL = os.path.join(ROOT, ".claude", "skills", "hackccm-practical-bundle")     # same validator + dialect, practical guidance
 POUT = os.path.join(PSKILL, "validate_bundle.py")
+GSKILL = os.path.join(ROOT, ".claude", "skills", "hackccm-guideline-bundle")     # same validator + dialect, guideline guidance and tool
+GOUT = os.path.join(GSKILL, "validate_bundle.py")
 ORDER = ("spec", "svg", "parse", "render", "plain", "validate")      # dependency order
 
 TEMPLATE = '''#!/usr/bin/env python3
@@ -153,6 +155,7 @@ def build():
 
 DIALECT_OUT = os.path.join(SKILL, "dialect.md")
 PDIALECT_OUT = os.path.join(PSKILL, "dialect.md")
+GDIALECT_OUT = os.path.join(GSKILL, "dialect.md")
 DIALECT_HEAD = """# HCM-Markdown dialect 1: grammar reference
 
 GENERATED from `docs/NOTE_BUNDLE_SPEC.md` (sections 1-6 and 8) by `scripts/build_skill_validator.py`. Do not edit.
@@ -180,7 +183,7 @@ def main():
     dtext = build_dialect()
     if a.check:
         stale = 0
-        for path, want in ((OUT, text), (DIALECT_OUT, dtext), (POUT, text), (PDIALECT_OUT, dtext)):
+        for path, want in ((OUT, text), (DIALECT_OUT, dtext), (POUT, text), (PDIALECT_OUT, dtext), (GOUT, text), (GDIALECT_OUT, dtext)):
             cur = open(path, encoding="utf-8", newline="").read() if os.path.exists(path) else ""
             if cur != want:
                 print("STALE: %s differs from the repo sources; run python scripts/build_skill_validator.py" % os.path.relpath(path, ROOT))
@@ -195,25 +198,27 @@ def main():
     with open(DIALECT_OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(dtext)
     print("wrote", os.path.relpath(DIALECT_OUT, ROOT))
-    os.makedirs(PSKILL, exist_ok=True)
-    for path, body in ((POUT, text), (PDIALECT_OUT, dtext)):          # the practical skill ships the identical validator + grammar
+    for path, body in ((POUT, text), (PDIALECT_OUT, dtext), (GOUT, text), (GDIALECT_OUT, dtext)):   # identical validator + grammar in every skill
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(body)
         print("wrote", os.path.relpath(path, ROOT))
     if a.zip:
         dist = os.path.join(ROOT, "dist")
         os.makedirs(dist, exist_ok=True)
-        zp = os.path.join(dist, "hackccm-note-bundle.zip")
-        with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-            for dp, dn, fn in os.walk(SKILL):
-                dn[:] = [d for d in dn if d != "__pycache__"]
-                for n in sorted(fn):
-                    p = os.path.join(dp, n)
-                    zi = zipfile.ZipInfo(os.path.join("hackccm-note-bundle", os.path.relpath(p, SKILL)).replace(os.sep, "/"), (2026, 1, 1, 0, 0, 0))
-                    zi.compress_type = zipfile.ZIP_DEFLATED
-                    zi.external_attr = 0o644 << 16
-                    z.writestr(zi, open(p, "rb").read())
-        print("wrote", os.path.relpath(zp, ROOT))
+        for folder in (SKILL, GSKILL):
+            name = os.path.basename(folder)
+            zp = os.path.join(dist, name + ".zip")
+            with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+                for dp, dn, fn in os.walk(folder):
+                    dn[:] = sorted(d for d in dn if d != "__pycache__")
+                    for n in sorted(fn):
+                        p = os.path.join(dp, n)
+                        zi = zipfile.ZipInfo(os.path.join(name, os.path.relpath(p, folder)).replace(os.sep, "/"), (2026, 1, 1, 0, 0, 0))
+                        zi.compress_type = zipfile.ZIP_DEFLATED
+                        zi.external_attr = 0o644 << 16
+                        z.writestr(zi, open(p, "rb").read())
+            print("wrote", os.path.relpath(zp, ROOT))
     if a.plugin_zip:
         print("wrote", os.path.relpath(write_plugin_zip(), ROOT))
     return 0

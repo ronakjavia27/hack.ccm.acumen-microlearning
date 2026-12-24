@@ -124,7 +124,7 @@ def _plain_lines(lines):
             a, b = s[2:].split(" => ", 1)
             out.append("- %s → %s" % (_inl(a), _inl(b)))
             continue
-        if top == "dist" and s.startswith("- "):
+        if top in ("dist", "numbers") and s.startswith("- "):
             parts = [x.strip() for x in re.sub(r"\s*\{[^{}]*\}\s*$", "", s[2:]).split(" | ")]
             out.append("- " + " · ".join(_inl(x) for x in parts if x))
             continue

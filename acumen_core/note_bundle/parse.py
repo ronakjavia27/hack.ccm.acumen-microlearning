@@ -256,6 +256,23 @@ def _check_frontmatter(t, file, line):
     kind = fm.get("kind")
     if "kind" in fm and kind not in spec.KINDS:
         iss.append(Issue("E-KIND", "kind must be %s (or leave it out for a theory note), got %r" % (" / ".join(repr(k) for k in spec.KINDS), kind), file, line))
+    for k in spec.GUIDELINE_KEYS:
+        if k in fm and kind != "guideline":
+            iss.append(Issue("E-FM", "%r is only for guidelines (kind: \"guideline\")" % k, file, line))
+        elif k in fm and k != "year" and not (isinstance(fm[k], str) and fm[k].strip() == fm[k] and fm[k]):
+            iss.append(Issue("E-FM", "%r must be a non-empty JSON string" % k, file, line))
+    if kind == "guideline":
+        for k in spec.GUIDELINE_REQUIRED:
+            if k not in fm:
+                iss.append(Issue("E-GL-SOURCE", "a guideline needs %r in the frontmatter" % k, file, line))
+        y = fm.get("year")
+        if "year" in fm and not (isinstance(y, int) and not isinstance(y, bool) and 1980 <= y <= 2100):
+            iss.append(Issue("E-GL-SOURCE", "`year` must be a number such as 2026, got %r" % (y,), file, line))
+        sf = fm.get("source_file")
+        if isinstance(sf, str) and not re.match(r"^[^/\\]{1,240}\.(pdf|json|docx?|html?)$", sf, re.I):
+            iss.append(Issue("E-GL-SOURCE", "source_file must be a plain file name with its extension (\"name.pdf\"), got %r" % sf, file, line))
+    if isinstance(fm.get("template"), str) and (fm["template"] == "g1") != (kind == "guideline"):
+        iss.append(Issue("E-FM", "template g1 belongs to guidelines only (leave `template` out)", file, line))
     order = fm.get("order")
     if kind == "practical":
         if not (isinstance(order, int) and not isinstance(order, bool) and 0 <= order <= spec.ORDER_MAX):
@@ -368,7 +385,7 @@ def text_units(lines):
                 parts = body.split(" => ", 1)
                 units.extend(inline_plain(x) for x in parts)
                 units.append(inline_plain(" ".join(parts)))
-            elif top == "dist":
+            elif top in ("dist", "numbers"):
                 parts = [x.strip() for x in re.sub(r"\s*\{[^{}]*\}\s*$", "", body).split(" | ")]
                 units.extend(inline_plain(x) for x in parts)
                 units.append(inline_plain(" ".join(parts)))

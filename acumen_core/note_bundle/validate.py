@@ -148,11 +148,19 @@ def validate_bundle(topic_text, items_text, mode="chat", store=None, config=None
         return rep                                       # nothing else is meaningful without the basics
 
     # ---- kind (theory = absent) must match the store this note is ingested into
-    practical = topic.fm.get("kind") == "practical"
-    if store is not None and topic.fm.get("kind") in (None, "practical"):
+    kind = topic.fm.get("kind") or "theory"
+    practical, guideline = kind == "practical", kind == "guideline"
+    if store is not None and kind in ("theory",) + spec.KINDS:
         store_kind = getattr(store, "kind", "theory")
-        if (store_kind == "practical") != practical:
-            iss.append(Issue("E-KIND", "this is a %s note but the store is the %s store" % ("practical" if practical else "theory", store_kind), "topic.md"))
+        if store_kind != kind:
+            iss.append(Issue("E-KIND", "this is a %s note but the store is the %s store" % (kind, store_kind), "topic.md"))
+        elif guideline:
+            sf = source_stem(topic.fm.get("source_file"))
+            for m in store.scan() if hasattr(store, "scan") else ():
+                if sf and m.get("uid") != hdr["uid"] and source_stem(m.get("source_file")) == sf:
+                    iss.append(Issue("E-GL-SOURCE", "source_file %r already belongs to guideline %r (uid %s): export that one and update it" % (topic.fm["source_file"], m.get("slug"), m.get("uid")), "topic.md"))
+    if stored is not None and guideline and source_stem(stored["meta"].get("source_file")) != source_stem(topic.fm.get("source_file")):
+        iss.append(Issue("E-GL-SOURCE", "source_file cannot change on update (stored: %r)" % stored["meta"].get("source_file"), "topic.md"))
     if practical:
         cfg.setdefault("card_count", (0, spec.CARD_COUNT[1]))
         cfg.setdefault("mcq_min", 0)
@@ -185,6 +193,8 @@ def validate_bundle(topic_text, items_text, mode="chat", store=None, config=None
         _check_raw(topic, iss)
     if page is not None:
         _check_figures(topic, iss, rep)
+    if guideline:
+        _check_guideline(topic, iss, rep)
 
     # ---- topic quality
     from . import plain as _plain
@@ -226,6 +236,92 @@ def validate_bundle(topic_text, items_text, mode="chat", store=None, config=None
         _check_identity(rep, items, stored, allow_churn if allow_churn is not None else spec.CHURN_MAX, migrate)
     rep.stats.update({"cards": len(items.cards), "mcqs": len(items.mcqs), "pearls": len(items.pearls)})
     return rep
+
+
+def source_stem(name):
+    """File name without its extension: the key that ties a guideline page to its saved row, pearls and old summary."""
+    return re.sub(r"\.[A-Za-z0-9]+$", "", str(name or "")).strip()
+
+
+def _check_guideline(topic, iss, rep):
+    """Rules of kind guideline: summary first, every recommendation graded and numbered once, key numbers point somewhere."""
+    def bad(code, msg, line=0):
+        iss.append(Issue(code, msg, "topic.md", line))
+
+    first = topic.sections[0] if topic.sections else None
+    if first is None or first.id != spec.SUMMARY_SECTION or not any(re.match(r"^> \[!pearl\]\s*\S", ln) for ln in first.lines):
+        bad("E-GL-SUMMARY", "the first section must be `## Bottom line {#%s toc=\"Bottom line\"}` with a `> [!pearl] ...` summary" % spec.SUMMARY_SECTION,
+            first.line if first else 0)
+    recs, numbers = {}, []
+    for s in topic.sections:
+        k = 0
+        while k < len(s.lines):
+            ln, lno = s.lines[k], s.line + 1 + k
+            if ln.startswith("::: trial") or ln.startswith("::: numbers"):
+                end = next((j for j in range(k + 1, len(s.lines)) if s.lines[j].strip() == ":::"), len(s.lines))
+                body = s.lines[k + 1:end]
+                if ln.startswith("::: numbers"):
+                    numbers += [(lno + 1 + n, [p.strip() for p in x[2:].split(" | ")]) for n, x in enumerate(body) if x.startswith("- ")]
+                    if s.id != spec.SUMMARY_SECTION:
+                        bad("E-GL-NUM", "`::: numbers` belongs in the Bottom line section", lno)
+                else:
+                    _check_rec(body, lno, recs, bad)
+                k = end
+            k += 1
+    if not recs:
+        bad("E-GL-REC", "no recommendation (`::: trial` with `meta: Rec 1`) on the page")
+    if not numbers:
+        bad("W-GL-NUM", "no `::: numbers` block in the Bottom line section: the page shows no Numbers to know")
+    if len(numbers) > spec.NUMBERS_MAX:
+        bad("E-GL-NUM", "%d key numbers; at most %d" % (len(numbers), spec.NUMBERS_MAX))
+    for lno, parts in numbers:
+        if len(parts) != 3:
+            continue                                                  # the trial render already said so
+        if parts[2] not in recs:
+            bad("E-GL-NUM", "key number %r points to %r, which is not a recommendation on this page" % (parts[0], parts[2]), lno)
+            continue
+        miss = _digits(parts[0]) - _digits(recs[parts[2]])
+        if miss:
+            bad("W-GL-NUM", "key number %r: %s is not in the wording of %s" % (parts[0], ", ".join(sorted(miss)), parts[2]), lno)
+    by = {}
+    for r in recs:
+        m = re.match(r"^(\w+) (\d{1,3})[A-Za-z]?$", r)        # plain running numbers only; "4.2.1" schemes have no fixed next number
+        if m:
+            by.setdefault(m.group(1), set()).add(int(m.group(2)))
+    for kind, have in sorted(by.items()):
+        gaps = sorted(set(range(1, max(have) + 1)) - have)
+        if gaps:
+            bad("W-GL-GAP", "%d %s numbers are missing between 1 and %d: %s" % (len(gaps), kind, max(have), ", ".join(map(str, gaps))))
+    rep.stats["recommendations"] = len(recs)
+
+
+def _digits(s):
+    return set(re.findall(r"\d+(?:\.\d+)?", parse.norm_text(parse.inline_plain(s)).replace(",", "")))
+
+
+def _check_rec(body, lno, recs, bad):
+    tags, text, meta = [], "", ""
+    for ln in body:
+        key, _, v = ln.partition(": ")
+        if key.startswith("tag "):
+            tags.append(v.strip())
+        elif key == "t":
+            text = v.strip()
+        elif key == "meta":
+            meta = v.strip()
+    name = meta or "recommendation"
+    if not re.match(spec.REC_META_RE, meta):
+        bad("E-GL-REC", "%s: `meta:` must read `Rec 12`, `Rec 4.2`, `BPA 3`, `GPS 1`, `CQ 2`, `Statement 5` or `Item 7`" % name, lno)
+    elif render.rec_id(meta) in [render.rec_id(r) for r in recs]:
+        bad("E-GL-REC", "%s appears twice" % meta, lno)
+    else:
+        recs[meta] = text
+    if not text:
+        bad("E-GL-REC", "%s has no statement (`t:` line)" % name, lno)
+    grade = re.sub(r",\s*against$", "", tags[0], flags=re.I) if tags else ""
+    if grade.lower() not in [g.lower() for g in spec.REC_STRENGTHS]:
+        bad("E-GL-REC", "%s: the first tag must be its strength (%s; add \", against\" for a recommendation against), got %r"
+            % (name, ", ".join(spec.REC_STRENGTHS), tags[0] if tags else None), lno)
 
 
 def _has_flash_directive(topic):

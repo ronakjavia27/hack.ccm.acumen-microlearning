@@ -13,7 +13,7 @@ UID_LEN = 8
 SLUG_RE = r"^[a-z0-9][a-z0-9-]{2,63}$"
 KEY_RE = r"^[a-z][a-z0-9-]{1,63}$"                    # item keys: c-… q-… p-… by convention, not enforced
 SECTION_ID_RE = r"^[a-z][a-z0-9-]{0,47}$"
-TEMPLATES = ("v1", "v2", "p1")       # p1 = practical pages: topic.css + topic.p1.css addendum
+TEMPLATES = ("v1", "v2", "p1", "g1") # p1 = practical pages: topic.css + topic.p1.css addendum; g1 = guideline pages: topic.css + topic.g1.css + g1.js
 DEFAULT_TEMPLATE = "v2"
 # Taxonomy. Theory notes are filed by classify_theory.py with free-form subtopics (only 14 of the 78 existing notes
 # use acumen_core/subtopics.json), so: the SYSTEM must be a known one (vocabulary systems + these), and the
@@ -22,10 +22,20 @@ EXTRA_SYSTEMS = ("General", "Cardiothoracic")
 # Practical bundles (kind "practical") live in their own store root (PRACTICAL_BUNDLES_DIR). Their `system` is a free tile
 # name (any safe name), `order` is a required integer sort key, a page may be one table (waived thin gate) and items are
 # optional (item minimums waived; any item present still obeys the item rules).
-KINDS = ("practical",)                   # absent kind = theory
+KINDS = ("practical", "guideline")      # absent kind = theory
 PRACTICAL_MIN_WORDS = 50
 PRACTICAL_MIN_SECTIONS = 1
 ORDER_MAX = 999999
+# Guideline bundles (kind "guideline") live in GUIDELINE_BUNDLES_DIR and open from the Guidelines list. `source_file` is the
+# permanent key: the file name of the guideline PDF, matched to the saved ledger row by its stem. Item rules are the theory ones.
+GUIDELINE_REQUIRED = ("source_file", "year")
+GUIDELINE_KEYS = ("source_file", "year", "doi", "search_hint")
+SUMMARY_SECTION = "bottom"               # first section of a guideline: its `> [!pearl]` line is the statement in the page head
+# The number exactly as the guideline prints it ("Rec 13", "Rec 4.2.1", "Rec 10A", "BPA 3", "GPS 2", "CQ 5"). "Item 7" = position on
+# this page, for a guideline that prints no numbers: the label must never look like an official one.
+REC_META_RE = r"^(Rec|BPA|GPS|CQ|Statement|Item) ([0-9A-Z][0-9A-Za-z.-]{0,11})$"
+REC_STRENGTHS = ("Strong", "Conditional", "Weak", "Moderate", "Best practice advice", "Best practice statement", "Ungraded")
+NUMBERS_MAX = 4
 SAFE_NAME_RE = r"^[^\x00-\x1f/\\:*?\"<>|]{2,80}$"
 
 # ---------------------------------------------------------------- size and count limits
@@ -73,12 +83,12 @@ QUESTION_WORDS = ("what", "which", "how", "when", "why", "who", "where", "does",
 
 # ---------------------------------------------------------------- markup
 DIRECTIVES = ("grid", "card", "steps", "algo", "formula", "trial", "refs", "tabs", "tab", "kv", "dist",
-              "div", "flashcards", "html", "figure", "ask")
+              "div", "flashcards", "html", "figure", "ask", "numbers")
 CALLOUTS = ("pearl", "warn", "info", "mnemo")
 # Attribute names an author may put in a `{: ...}` line or a section/table spec. Anything else is E-ATTR.
 ATTR_ALLOW = ("style", "tw-style", "title", "colspan", "toc", "lang")
 URL_SCHEMES = ("http://", "https://", "mailto:", "#")
-FRONTMATTER_KEYS = ("title", "h1", "subtitle", "system", "subtopic", "chips", "footer", "template", "date_added", "kind", "order")
+FRONTMATTER_KEYS = ("title", "h1", "subtitle", "system", "subtopic", "chips", "footer", "template", "date_added", "kind", "order") + GUIDELINE_KEYS
 FRONTMATTER_REQUIRED = ("title", "h1", "subtitle", "system", "subtopic", "chips", "footer")
 
 # ---------------------------------------------------------------- error codes
@@ -89,8 +99,14 @@ CODES = {
     "E-DIALECT": ("E", "unsupported dialect number"),
     "E-JSON": ("E", "items.json is not valid JSON"),
     "E-FM": ("E", "frontmatter grammar (one `key: <JSON>` per line between two --- fences)"),
-    "E-KIND": ("E", "kind must be \"practical\" (or absent for theory) and must match the store the note is ingested into"),
+    "E-KIND": ("E", "kind must be \"practical\" or \"guideline\" (or absent for theory) and must match the store the note is ingested into"),
     "E-ORDER": ("E", "a practical note needs `order` as an integer 0-999999 (sort key inside the Practical area); theory notes have none"),
+    "E-GL-SOURCE": ("E", "a guideline needs `source_file` (the PDF's file name) and `year`; one source_file can belong to one guideline only"),
+    "E-GL-SUMMARY": ("E", "a guideline must start with `## Bottom line {#bottom ...}` holding a `> [!pearl]` summary line"),
+    "E-GL-REC": ("E", "a recommendation (`::: trial`) needs a strength tag, a statement (`t:`) and a unique number (`meta: Rec 12`, `Rec 4.2`, `BPA 3`, `GPS 1`, `CQ 2`, `Statement 5`; `Item 7` when the guideline prints none)"),
+    "E-GL-NUM": ("E", "`::: numbers` lines read `- value | what it is | Rec 12` (at most 4) and must point to a recommendation on the page"),
+    "W-GL-NUM": ("W", "no `::: numbers` block, or a value is not in the recommendation it points to"),
+    "W-GL-GAP": ("W", "recommendation numbers have gaps: check that none was left out of the source"),
     "E-SLUG": ("E", "slug is not lowercase-hyphen 3-64 chars, or already used by another bundle"),
     "E-UID-UNKNOWN": ("E", "uid in the header does not exist in the store (update of an unknown note)"),
     "E-STALE": ("E", "rev in the header is not the stored rev (someone edited since you exported)"),

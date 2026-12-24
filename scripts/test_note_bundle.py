@@ -1356,6 +1356,178 @@ def zz_skill_validator_matches_repo_on_every_case():
     assert not bad, "generated validator disagrees with the repo on %d of %d cases, e.g. %r" % (len(bad), len(todo), bad[0])
 
 
+# ----------------------------------------------------------------------------- guideline pages (kind: guideline)
+
+GEX = os.path.join(ROOT, ".claude", "skills", "hackccm-guideline-bundle", "examples", "aga-cdi-update-2026")
+
+
+def guideline_files():
+    return (open(os.path.join(GEX, "topic.md"), encoding="utf-8").read(), open(os.path.join(GEX, "items.json"), encoding="utf-8").read())
+
+
+def _swap(t, a, b):
+    assert t.count(a) >= 1, a
+    return t.replace(a, b, 1)
+
+
+@test
+def guideline_example_is_clean_and_renders_with_g1():
+    t, i = guideline_files()
+    rep = validate.validate_bundle(t, i)
+    assert rep.ok and not rep.warnings, rep.render()
+    assert rep.stats["recommendations"] == 14
+    html = render.render_page(rep.topic, rep.items)
+    assert html.count('class="trial"') == 14 and '<a href="#bpa-4"><b>200 mg BD</b>' in html
+    assert "g1 = guideline pages. Runs after" in html and ".glwrap" in html and 'data-ex="fidaxomicin, ileus, FMT"' in html
+    assert "claude.ai" not in html and "All guidelines" not in html
+    th, ti = good_files()
+    r2 = validate.validate_bundle(th, ti)
+    other = render.render_page(r2.topic, r2.items)
+    assert "glwrap" not in other and "data-ex" not in other and "<main>" in other, "a theory page must not load the guideline template"
+    assert "200 mg BD" in plain.to_plain(rep.topic) and any("200 mg BD oral fidaxomicin" in u for u in parse.text_units(rep.topic.sections[0].lines))
+
+
+@test
+def neg_guideline_source_and_frontmatter():
+    t, i = guideline_files()
+    line = [x for x in t.split("\n") if x.startswith("source_file:")][0]
+    expect("E-GL-SOURCE", t.replace(line + "\n", ""), i)
+    expect("E-GL-SOURCE", t.replace(line, 'source_file: "folder/x.pdf"'), i)
+    expect("E-GL-SOURCE", t.replace("year: 2026", 'year: "2026"'), i)
+    expect("E-FM", t.replace('kind: "guideline"', 'kind: "guideline"\ntemplate: "v2"'), i)
+    th, ti = good_files()
+    expect("E-FM", th.replace("---\n", '---\nyear: 2026\n', 1), ti)
+    assert "E-FM" in codes(validate.validate_bundle(th.replace("---\n", '---\ntemplate: "g1"\n', 1), ti))
+
+
+@test
+def neg_guideline_summary():
+    t, i = guideline_files()
+    expect("E-GL-SUMMARY", t.replace("> [!pearl] **Bottom line:**", "**Bottom line:**"), i)
+    expect("E-GL-SUMMARY", t.replace("{#bottom ", "{#start "), i)
+
+
+@test
+def neg_guideline_recommendations():
+    t, i = guideline_files()
+    expect("E-GL-REC", _swap(t, "tag neutral: Best practice advice\n", ""), i)                 # no grade
+    expect("E-GL-REC", _swap(t, "tag neutral: Best practice advice\n", "tag neutral: Good idea\n"), i)
+    expect("E-GL-REC", _swap(t, "meta: BPA 2\n", "meta: BPA 1\n"), i)                          # repeated number
+    expect("E-GL-REC", _swap(t, "meta: BPA 2\n", ""), i)
+    expect("E-GL-REC", _swap(t, "meta: BPA 2\n", "meta: number two\n"), i)
+    ok = _swap(t, "tag neutral: Best practice advice\n", "tag neutral: Ungraded\n")             # ungraded is a legal, honest grade
+    assert validate.validate_bundle(ok, i).ok
+    for label in ("Rec 4.2.1", "Rec 10A", "GPS 1", "CQ 2", "Statement 5", "Item 7"):             # the ways the 64 saved guidelines number theirs
+        rep = validate.validate_bundle(_swap(t, "meta: BPA 2\n", "meta: %s\n" % label), i)
+        assert rep.ok, (label, rep.render()[:400])
+
+
+@test
+def neg_guideline_numbers_and_gaps():
+    t, i = guideline_files()
+    expect("E-GL-NUM", _swap(t, "| BPA 3\n", "| BPA 99\n"), i)
+    expect("E-GL-NUM", _swap(t, "::: numbers\n", "::: numbers\n- 5 days | too many lines | BPA 1\n"), i)
+    rep = validate.validate_bundle(_swap(t, "- 200 mg BD |", "- 300 mg BD |"), i)
+    assert rep.ok and any(w.code == "W-GL-NUM" and "300" in w.msg for w in rep.warnings), rep.render()
+    rep = validate.validate_bundle(_swap(t, "meta: BPA 14\n", "meta: BPA 16\n"), i)
+    assert any(w.code == "W-GL-GAP" and "14, 15" in w.msg for w in rep.warnings), rep.render()
+    th, ti = good_files()
+    expect("E-DIRECTIVE", th.rstrip("\n") + "\n\n::: numbers\n- 1 | x | Rec 1\n:::\n", ti)     # guidelines only
+
+
+@test
+def guideline_ingest_roundtrip_projection_and_portal_merge():
+    from acumen_core import config as cfg
+    from acumen_core.note_bundle import ingest, project, read, store as st
+    from portal import guidelines as pg
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as p, tempfile.TemporaryDirectory() as g, tempfile.TemporaryDirectory() as out:
+        ts, ps, gs = st.Store(a), st.Store(p, kind="practical"), st.Store(g, kind="guideline")
+        targets = project.Targets(os.path.join(out, "fc"), os.path.join(out, "mcq"), os.path.join(out, "pearls.json"))
+        t, i = guideline_files()
+        tp, ip = os.path.join(out, "x.topic.md"), os.path.join(out, "x.items.json")
+        open(tp, "w", encoding="utf-8").write(t)
+        open(ip, "w", encoding="utf-8").write(i)
+        ent = {"slug": "aga-cdi-update-2026", "topic": tp, "items": ip}
+        assert ingest.store_for_ent(ent, ts, ps, gs) is gs
+        assert "E-KIND" in ingest.ingest_texts(ent["slug"], t, i, ts, targets).report.codes()
+        o = ingest.ingest_pair(ent, gs, targets)
+        assert o.action == "new", (o, o.report and o.report.render())
+        m = gs.scan()[0]
+        sf = "AGA_Clinical_Practice_Update_on_Management_of_Clostridioides_difficile.pdf"
+        assert (m["kind"], m["template"], m["source_file"], m["year"]) == ("guideline", "g1", sf, 2026)
+        assert ingest.store_for_ent({"topic": None, "items": os.path.join(g, m["uid"], "items.json")}, ts, ps, gs) is gs
+        assert ingest.ingest_pair(ent, gs, targets).action == "noop"
+        pearls = json.load(open(targets.pearls_path, encoding="utf-8"))
+        assert len(pearls) == 11 and all(x["type"] == "Guideline" and x["file_name"] == sf for x in pearls)
+        qs = json.load(open(os.path.join(out, "mcq", "Gastroenterology", "Gastrointestinal Infections.json"), encoding="utf-8"))["questions"]
+        assert len(qs) == 9 and all(q["source"]["kind"] == "guideline" and q["source"]["ref"] == sf for q in qs)
+        # the same source file cannot become a second page, under any extension
+        t2, i2 = t.replace("aga-cdi-update-2026", "aga-other", 1).replace(sf, sf[:-4] + ".json"), i.replace("aga-cdi-update-2026", "aga-other", 1)
+        assert "E-GL-SOURCE" in ingest.ingest_texts("aga-other", t2, i2, gs, targets).report.codes()
+        # portal: the ledger row keeps its id and file name; a page without a row gets its own; nothing without a store
+        keep = cfg.GUIDELINE_BUNDLES_DIR
+        cfg.GUIDELINE_BUNDLES_DIR = g
+        try:
+            rows = [{"id": "0", "type": "Review", "file_name": sf}, {"id": "1", "type": "Guideline", "file_name": sf, "title": "old", "system": "x", "subtopic": "x"}]
+            got = pg.merge(rows)
+            assert len(got) == 2 and got[0] is rows[0] and got[1]["id"] == "1" and got[1]["page"] is True and got[1]["system"] == "Gastroenterology"
+            only = pg.merge([])
+            assert len(only) == 1 and only[0]["id"] == "g-" + m["uid"] and only[0]["file_name"] == sf and only[0]["year"] == "2026"
+            assert pg.page_html(pg.find(sf[:-4] + ".json")) and pg.find("nothing.pdf") is None and pg.find("") is None
+            cfg.GUIDELINE_BUNDLES_DIR = os.path.join(g, "missing")
+            assert pg.merge(rows) is rows
+        finally:
+            cfg.GUIDELINE_BUNDLES_DIR = keep
+        assert read.rows(a) == [] and read.rows(p) == []
+
+
+@test
+def guideline_pages_in_the_repo_validate_and_render():
+    from acumen_core import config as cfg
+    from acumen_core.note_bundle import read, store as st
+    s = st.Store(cfg.GUIDELINE_BUNDLES_DIR, kind="guideline")
+    for m in s.scan():
+        b = s.load(m["uid"])
+        rep = validate.validate_bundle(b["topic"], json.dumps(b["items"], ensure_ascii=False), mode="ingest", store=s)
+        assert rep.ok, "%s: %s" % (m["slug"], rep.render()[:600])
+        assert read.render_html(m["uid"], cfg.GUIDELINE_BUNDLES_DIR), m["slug"]
+
+
+@test
+def guideline_skill_is_current_and_its_tool_works():
+    import contextlib
+    import importlib.util
+    import io
+    def load(name, path):
+        sp = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(mod)
+        return mod
+    b = load("build_skill_validator", os.path.join(ROOT, "scripts", "build_skill_validator.py"))
+    assert open(b.GOUT, encoding="utf-8", newline="").read() == b.build(), "guideline skill validate_bundle.py is stale"
+    assert open(b.GDIALECT_OUT, encoding="utf-8", newline="").read() == b.build_dialect(), "guideline skill dialect.md is stale"
+    tool = load("guideline_tool", os.path.join(b.GSKILL, "guideline_tool.py"))
+    rec = lambda i, s, g, e: {"rec_id": i, "statement": s, "strength": g, "evidence_grade": e}
+    src = {"title": "Test Guideline", "year": 2025, "issuing_bodies": ["ABC"], "doi": "https://doi.org/10.1/x", "one_line_summary": "Give *drug* early.",
+           "key_pearls": ["Point one"], "recommendation_blocks": [{"topic": "Drugs", "narrative": "- Because it works",
+            "recommendations": [rec("R1.1", "We recommend **5 mg/kg** of drug.", "strong", "high"), rec("R1.2", "We suggest against 2*3 mL of other.", "weak", "low"),
+                                rec("R1.3", "Consider this.", None, None)]}]}
+    with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+        j = os.path.join(d, "s.json")
+        json.dump(src, open(j, "w"))
+        tool.draft(j, "test-guideline", "Sepsis", "Septic Shock", "x.pdf", d)
+        tp = os.path.join(d, "test-guideline.topic.md")
+        t = open(tp, encoding="utf-8").read()
+        assert "meta: Rec 1.1" in t and "tag mixed: Weak, against" in t and "tag neutral: Ungraded" in t and 'doi: "10.1/x"' in t
+        errs = codes(validate.validate_bundle(t, open(os.path.join(d, "test-guideline.items.json")).read()))
+        assert not errs - {"E-CARD-COUNT", "E-CARD-PAGE", "E-MCQ-COUNT", "E-PEARL-COUNT", "E-THIN"}, errs
+        assert tool.compare(tp, j) == 0
+        for a, z in (("5 mg/kg", "6 mg/kg"), ("tag benefit: Strong", "tag mixed: Weak"), ("t: Consider this.", "t: Do this.")):
+            open(tp, "w", encoding="utf-8").write(t.replace(a, z))
+            assert tool.compare(tp, j) == 1, a
+        assert tool.numbers_for([rec("", "a", 0, 0), rec("2", "b", 0, 0)]) == (["Item 1", "Item 2"], False)
+
+
 def main():
     only = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "-k" else ""
     failed = []

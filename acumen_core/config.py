@@ -132,6 +132,8 @@ THEORY_MDS_DIR = os.path.join(OUTPUT_DIR, "Theory MDs")                     # th
 NOTE_BUNDLES_DIR = os.getenv("NOTE_BUNDLES_DIR") or os.path.join(PROJECT_DIR, "note_bundles")
 # Practical topics (Topics > Practical): same bundle format, own root so no theory scanner can see them (docs/NOTE_BUNDLE_SPEC.md).
 PRACTICAL_BUNDLES_DIR = os.getenv("PRACTICAL_BUNDLES_DIR") or os.path.join(PROJECT_DIR, "practical_bundles")
+# Interactive guideline pages (Guidelines): same bundle format, own root; `source_file` ties a page to its ledger row.
+GUIDELINE_BUNDLES_DIR = os.getenv("GUIDELINE_BUNDLES_DIR") or os.path.join(PROJECT_DIR, "guideline_bundles")
 
 
 def note_bundles_enabled():

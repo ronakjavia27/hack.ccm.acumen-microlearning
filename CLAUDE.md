@@ -25,6 +25,7 @@ python mcq_generator.py           # MCQs for new/changed theory notes + guidelin
 - Vercel entrypoint is `webapp_redefined.py` (import order matters: `webapp_google` then `redefined_ui`). A push to `main` redeploys production.
 - MCQs auto-publish; reported ones are flagged in the console MCQs section, where reject/restore edits the store file and needs a push.
 - Interactive topics: the portal serves `Name.html`; the generated `Name.md` sidecar (html_to_md, never hand-edited) feeds classify/flashcards/pearls/MCQs/linker. Drop `.html` in `DROP_FOLDER`; contract errors or a thin sidecar block the file until it is edited. Pipeline PC needs `requirements-pipeline.txt` (bs4).
+- Interactive guidelines: `guideline_bundles/` (`kind: guideline`), one shared template (`template/topic.g1.css` + `g1.js`), so change the look there and never in a page; write pages with the `hackccm-guideline-bundle` skill; `source_file` is the permanent key.
 - Only push to the branch you were assigned; never commit `.env`, `local_kv.json` or other secrets.
 
 ## Mandatory workflow for meaningful changes

@@ -140,6 +140,19 @@ Figure 2. DKA management sequence.[^3]
 * template `p1`; the renderer adds **no** automatic section number, so authors type the frame number in the title (`## 1 · Working principle`, `toc="1 Principle"`);
 * the thin-page waiver applies (limits below); cards / MCQs / pearls may be empty (content-only phase), and any present still obey the item rules.
 
+### Guideline pages
+
+`kind: "guideline"` marks an interactive page of the portal's **Guidelines** list. Same files, same ingester, same console editor, but:
+
+* it lives in its own store root (`GUIDELINE_BUNDLES_DIR`, default `guideline_bundles/`), read regardless of `NOTE_BUNDLES`; `E-KIND` if it is dropped into another store;
+* extra frontmatter: `source_file` (required; the PDF's file name, the permanent key that ties the page to its row in `sent_summaries.json` by file stem; unique in the store and fixed on update), `year` (required, a number), `doi`, `search_hint` (words shown as the search example). These keys are refused in other kinds;
+* template `g1` (`topic.css` + `topic.g1.css`, `script1-3.js` + `g1.js`), chosen by the kind; no automatic section numbers;
+* the first section is `## Bottom line {#bottom toc="Bottom line"}` with a `> [!pearl]` summary (`E-GL-SUMMARY`), which becomes the statement in the page head; its `::: kv` becomes "About this guideline" and its first list the key points;
+* `::: numbers` (guidelines only, in the Bottom line section): 1-4 lines `- value | what it is | Rec 12`. Each becomes a tile that opens that recommendation; it must exist on the page (`E-GL-NUM`) and its wording should contain the value (`W-GL-NUM`);
+* a recommendation is a `::: trial` block: `tag <class>: <strength>` first (Strong, Conditional, Weak, Moderate, Best practice advice, Best practice statement or Ungraded; add `, against`), an optional `tag neutral: <certainty>`, `t: <statement, word for word>`, `meta: <number>`. The number is the printed one (`Rec 13`, `Rec 4.2.1`, `Rec 10A`, `BPA 3`, `GPS 1`, `CQ 2`, `Statement 5`); `Item 7` when the guideline prints none. Missing grade, statement or number, or a repeated number, is `E-GL-REC`; holes in plain running numbers are `W-GL-GAP`;
+* recommendations and reasons sit in `::: tabs` as `::: tab recs on "Recommendations (n)"` and `::: tab why "Why"`; the ids `protocol`, `drugs`, `strengths`, `refs`, `cards` get their own layout and place in the contents;
+* cards, MCQs and pearls follow the theory rules and limits. They are filed under the page's `system` / `subtopic`; MCQs get `source.kind: "guideline"`, pearls `type: "Guideline"`, all pointing at `source_file`.
+
 ## 5. Limits
 
 `topic.md` at most 250 KB, `items.json` at most 400 KB; topic at least 150 words and 3 sections (counted on the topic text only, not on card text; practical notes: at least 50 words and 1 section); 15-60 deck cards, at least 6 MCQs, at least 8 pearls (configurable); an update may drop at most 30 percent of an item kind's existing keys unless `allow_churn` is given. All constants live in `acumen_core/note_bundle/spec.py`.
@@ -170,10 +183,16 @@ Validation includes a trial render, so a bundle that validates always renders.
 |---|---|---|
 | `E-HDR` | E | header line missing, malformed, or the two files disagree (slug/uid/rev/dialect) |
 | `E-DIALECT` | E | unsupported dialect number |
-| `E-KIND` | E | `kind` is not `practical` (or absent), or does not match the store (theory vs practical) the note is ingested into |
+| `E-KIND` | E | `kind` is not `practical` or `guideline` (or absent), or does not match the store (theory, practical, guideline) the note is ingested into |
 | `E-ORDER` | E | a practical note needs `order` as an integer 0-999999; a theory note must not have one |
 | `E-JSON` | E | items.json is not valid JSON |
 | `E-FM` | E | frontmatter grammar (one `key: <JSON>` per line between two --- fences) |
+| `E-GL-SOURCE` | E | a guideline needs `source_file` (the PDF's file name) and `year`; one source_file can belong to one guideline only |
+| `E-GL-SUMMARY` | E | a guideline must start with `## Bottom line {#bottom ...}` holding a `> [!pearl]` summary line |
+| `E-GL-REC` | E | a recommendation (`::: trial`) needs a strength tag, a statement (`t:`) and a unique number (`meta: Rec 12`, `Rec 4.2`, `BPA 3`, `GPS 1`, `CQ 2`, `Statement 5`; `Item 7` when the guideline prints none) |
+| `E-GL-NUM` | E | `::: numbers` lines read `- value \| what it is \| Rec 12` (at most 4) and must point to a recommendation on the page |
+| `W-GL-NUM` | W | no `::: numbers` block, or a value is not in the recommendation it points to |
+| `W-GL-GAP` | W | recommendation numbers have gaps: check that none was left out of the source |
 | `E-SLUG` | E | slug is not lowercase-hyphen 3-64 chars, or already used by another bundle |
 | `E-UID-UNKNOWN` | E | uid in the header does not exist in the store (update of an unknown note) |
 | `E-STALE` | E | rev in the header is not the stored rev (someone edited since you exported) |

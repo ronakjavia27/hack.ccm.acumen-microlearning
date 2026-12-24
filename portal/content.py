@@ -78,13 +78,18 @@ async def export_print(request: Request, kind: str = "paper", file_name: str = "
     user = _get_session_user(request)
     if not user:
         raise HTTPException(status_code=401, detail="Login required")
-    feature = "theory" if kind == "note" else "papers"
+    feature = {"note": "theory", "guideline": "guidelines"}.get(kind, "papers")
     _require_feature(user, feature)
     the_title = ""
     meta_html = ""
     content = ""
     kind_label = "Print Friendly"
     try:
+        if kind == "guideline":            # interactive page; sandboxed (no portal cookies) because it carries its own script
+            from portal import guidelines
+            page = guidelines.print_html(guidelines.find(file_name))
+            if page is not None:
+                return HTMLResponse(content=page, headers={"Content-Security-Policy": "sandbox allow-scripts allow-modals allow-popups"})
         if kind == "note":
             note = None
             from portal import bundles
