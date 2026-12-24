@@ -421,7 +421,7 @@ const bugLine=b=>`<i>${esc(B[b].n)}</i> ${esc(B[b].t)}`;
 // The reveal both modes share: best rung first, tap a row for the reason. rows: {k, label, c, ok, note}.
 function reveal(rows){
   return`<ul class="rv">${[...rows].sort((a,b)=>RANK[a.c.v]-RANK[b.c.v]).map((x,i)=>{const on=S.tip===x.k,needs=usable(x.c)&&(x.c.p?"needs a partner":x.c.if?"has a condition":"");
-  return`<li><button class="rd${x.m?" bet":""}" data-a="tip" data-x="${x.k}" data-k="r${x.k}" data-i="${i}" aria-expanded="${on}"><span class="nm"><b>${x.label}</b>${needs?`<small>${needs}</small>`:""}${x.note?`<small>${x.note}</small>`:""}</span><span class="st_"><span class="vw ${x.c.v}">${ico(x.c.v)}${WORD[x.c.v]}</span><em class="${x.ok?"hit":"miss"}">${x.ok?"Right":"Missed"}</em></span></button>
+  return`<li><button class="rd${x.m?" bet":""}" data-a="tip" data-x="${x.k}" data-k="r${x.k}" data-i="${i}" aria-expanded="${on}"><span class="nm"><b>${x.label}</b>${needs?`<small>${needs}</small>`:""}${x.note?`<small>${x.note}</small>`:""}</span><span class="st_"><span class="vw ${x.c.v}">${ico(x.c.v)}${WORD[x.c.v]}</span><em class="${x.ok?"hit":"miss"}">${x.close?"Close":x.ok?"Right":"Missed"}</em></span></button>
   ${on?`<div class="tip" data-open="1"><p><b>${WORD[x.c.v]}.</b> ${esc(x.c.r)}${terms(x.c)}</p>${srcs(x.c.src)}</div>`:""}</li>`}).join("")}</ul>`;
 }
 /* Drug spin: a drug comes up, mark the bugs it covers. */
@@ -462,12 +462,14 @@ function fillStart(){
   const ids=playable().map(b=>b.id),rest=ids.filter(b=>b!==S.fill?.bug),bug=mix(rest.length?rest:ids)[0];
   S.fill={bug,opts:pickEight(bug),ans:{},cur:null,done:false};S.tip=null;
 }
-const fillRows=()=>{const f=S.fill,site=B[f.bug].site;return f.opts.map(d=>{const c=look(f.bug,d,site);return{k:d,label:esc(R[d].n),c,ok:f.ans[d]===c.v,note:f.ans[d]===c.v?"":`You chose ${WORD[f.ans[d]]}`}})};
+// First choice and Works are neighbours: mixing them up still counts, and the reveal says so.
+const near=v=>v==="first"||v==="works";
+const fillRows=()=>{const f=S.fill,site=B[f.bug].site;return f.opts.map(d=>{const c=look(f.bug,d,site);const a=f.ans[d],close=a!==c.v&&near(a)&&near(c.v);return{k:d,label:esc(R[d].n),c,close,ok:a===c.v||close,note:a===c.v?"":`You chose ${WORD[a]}`}})};
 const fillScore=()=>fillRows().filter(r=>r.ok).length;
 function fillView(){
   const f=S.fill,b=B[f.bug];
   const head=`<div class="head"><span class="pic">${mic(b.id)}</span><div><h2 id="gh" tabindex="-1"><span class="bug">${esc(b.full)}</span></h2><div class="tags"><span class="tag">${esc(b.t)}</span><span class="tag">${siteName(b.site)}</span></div></div>${f.done?`<div class="score"><div><b>${fillScore()}</b> <span>/ ${N8}</span></div></div>`:""}</div>`;
-  if(f.done)return`<section class="mode2">${head}${f.gain?`<div class="gain"><span class="pic">${mic(b.id)}</span><span>New on your list: ${fillDone()} of ${playable().length} bugs at ${PASS8} or more</span></div>`:""}<p class="note how">One point for each exact verdict. Tap a drug for the reason.</p>${reveal(fillRows())}
+  if(f.done)return`<section class="mode2">${head}${f.gain?`<div class="gain"><span class="pic">${mic(b.id)}</span><span>New on your list: ${fillDone()} of ${playable().length} bugs at ${PASS8} or more</span></div>`:""}<p class="note how">One point for each verdict. First choice for Works, or the other way round, counts as close. Tap a drug for the reason.</p>${reveal(fillRows())}
     <div class="acts"><button class="btn p" data-a="fnext" data-k="fnext">Next bug</button><button class="btn" data-a="home" data-k="home2">All decks</button></div></section>`;
   const n=Object.keys(f.ans).length;
   return`<section class="mode2">${head}<p class="ask">Fill the board: give each drug its verdict for this bug at this site.</p>

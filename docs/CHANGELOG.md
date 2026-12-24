@@ -19,12 +19,12 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 ## 2026-12-24 — Antibiotics: Drug spin and Fill the board
 - **Type:** feature
 - **Features:** P-31
-- **Summary:** Phase 5, first two modes, on the admin preview. Drug spin: a drug comes up and the learner marks which of eight bugs it covers (three or four covered, up to one that needs a test, the rest not covered), each bug judged at its own site, Test first right either way; the reveal is a ladder with reasons and sources. Fill the board: one bug, eight drugs, a verdict for each from First choice to No cover; one point per exact verdict. Both score out of 8; 6 or more counts as done and is kept on the device. Two tiles under "More ways to play" on the home screen. No card text, payload or server code changed. Bedside bet and start from a syndrome are not built.
+- **Summary:** Phase 5, first two modes, on the admin preview. Drug spin: a drug comes up and the learner marks which of eight bugs it covers (three or four covered, up to one that needs a test, the rest not covered), each bug judged at its own site, Test first right either way; the reveal is a ladder with reasons and sources. Fill the board: one bug, eight drugs, a verdict for each from First choice to No cover; one point per verdict, where First choice for Works (or the reverse) counts as close and says so in the reveal. Both score out of 8; 6 or more counts as done and is kept on the device. Two tiles under "More ways to play" on the home screen. No card text, payload or server code changed. Bedside bet and start from a syndrome are not built.
 - **Files:** `portal_static/abx.js` (`spinPool`, `pickBugs`, `reveal`, `dspin*`, `fill*`, actions `modeD`, `modeF`, `roll`, `dmark`, `dshow`, `dnext`, `fcur`, `fset`, `fcheck`, `fnext`), `portal_static/abx.css`
 - **Dependencies checked:** `look`, `pickEight`, `usable`, `terms`, `srcs` reused unchanged; `localStorage` `abx-pilot-1` gains optional `spin` and `fill` maps (older saved data loads as before); wipe clears them with the rest; roulette, Compare, library and mastery board untouched.
 - **Verification:** 12 rounds of each mode at 360 px, 6 at 1280 px and 3 with motion on at 390 px, answers and scores checked against the card data (0 fails, no page errors); `test_abx` (40 bugs, 1588 graded pairs, 0 signed; 200/401/403); all-bug roulette, gaps, pairs and chips checks 0 fails. Not tested: real phones, Safari, screen reader.
 - **Docs updated:** FEATURES P-31, DEPENDENCY_MAP P-31, this entry
-- **Follow-ups:** the scoring and the 6-of-8 threshold are for the owner to rule on; Bedside bet needs short ICU cases that pass MCQ checks first.
+- **Follow-ups:** 6 of 8 kept and the First choice or Works softening applied on the owner's word (2026-12-24); Bedside bet needs short ICU cases that pass MCQ checks first.
 
 ## 2026-12-24 — Antibiotics: the owner's rulings on the blind check of batches 3 and 4
 - **Type:** data
