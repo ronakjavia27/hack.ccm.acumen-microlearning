@@ -1,4 +1,4 @@
-<!-- hcm-bundle: trend-chest-eit-terminology-2026 | uid: k62mf26q | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: trend-chest-eit-terminology-2026 | uid: k62mf26q | rev: 1 | dialect: 1 -->
 ---
 title: "Updated consensus terminology and definitions in chest electrical impedance tomography"
 h1: "Electrical Impedance Tomography 2026"
