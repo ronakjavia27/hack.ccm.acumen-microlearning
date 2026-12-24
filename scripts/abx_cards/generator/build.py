@@ -8,7 +8,7 @@ for _f in('blind-batch3.json','blind-batch4.json'):
     for _b,_d in json.load(open(HERE+'/'+_f)).items():
         for _k,_s in _d.items(): S4.setdefault(_b,{}).setdefault(_k,{}).update(_s)
 # rows of that check the owner ruled on the same day
-RUL4={("sau-mrsa","SXT","blood"),("sau-mrsa","CLI","blood"),("sau-mssa","CLI","blood")}
+RUL4={("sau-mrsa","SXT","blood"),("sau-mrsa","CLI","blood"),("sau-mssa","CLI","blood"),("eco-esbl","PTZ","urine")}
 def sp4(bug,drug,site,v,code):
     y=S4.get(bug,{}).get(drug,{}).get(site)
     if not y: return {"result":"not in second pass","verdict":None,"reason":None,"ruling":None}
