@@ -214,6 +214,32 @@ tbody tr{height:1px}tbody td{padding:2px;vertical-align:middle;height:inherit}td
 .fold{padding:10px 0;font-size:15px;color:var(--ink2)}
 @media(max-width:379px){.c0{width:92px}.rl{font-size:13px;letter-spacing:-.02em}thead th,tbody td{padding-left:1px;padding-right:1px}.dh{letter-spacing:-.02em;padding-left:0;padding-right:0}}
 @media(max-width:600px){.ctop .btn{padding:8px 12px;font-size:15px}}
+/* more ways to play: Drug spin and Fill the board */
+.modes{align-items:stretch}
+.mode{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-height:104px;padding:12px 14px;border-radius:16px;background:var(--sf);border:1.5px solid var(--line);text-align:left}
+.mode b{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.15}
+.mode small{font-size:14px;color:var(--ink2);line-height:1.3}
+.mode em{font-style:normal;font-size:13px;font-weight:600;color:var(--ac);margin-top:auto;padding-top:4px}
+.dcard{display:grid;place-items:center;min-height:150px;margin:6px 0;padding:16px;border-radius:20px;background:var(--sf);border:1.5px solid var(--line);text-align:center}
+.dcard b{font-family:var(--serif);font-size:clamp(30px,8vw,44px);line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.dcard b.qm{font-size:72px;color:var(--mut)}
+.chip .m small{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.vw{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border-radius:8px;font-size:13px;font-weight:700;line-height:1.2;color:var(--ink);background:var(--unb);white-space:nowrap}
+.vw svg{width:18px;height:18px;flex:none}
+.vw.first{background:var(--firstb)}.vw.works{background:var(--worksb)}.vw.test{background:var(--testb)}.vw.trap{background:var(--trapb)}.vw.none{background:var(--noneb)}
+.rv{display:grid;gap:6px}
+.rd em.hit{font-style:normal;font-size:14px;font-weight:600;color:var(--ink2)}
+.ftiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ft{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;width:100%;min-height:68px;padding:8px 12px;border-radius:14px;background:var(--sf);border:1.5px solid var(--line)}
+.ft b{font-size:15.5px;font-weight:600;line-height:1.2;overflow-wrap:break-word}
+.ft small{font-size:13.5px;color:var(--ink2)}
+.ft.cur{border-color:var(--ac);background:var(--acs)}
+.vpick{position:sticky;bottom:8px;z-index:2;margin-top:12px;padding:12px;border-radius:16px;background:var(--sf);border:1.5px solid var(--ac);box-shadow:var(--sh)}
+@media(max-width:860px){.vpick{bottom:calc(74px + env(safe-area-inset-bottom))}}
+.vpick h3{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.vpick>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
+.vpick .v{flex-direction:row;gap:6px;min-height:46px}
+.vpick .v[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
 /* picker */
 .veil{position:fixed;inset:0;background:rgba(8,10,16,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--sf);width:min(100%,680px);max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 20px;box-shadow:var(--sh)}

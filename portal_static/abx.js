@@ -26,7 +26,7 @@ let D,B={},R={},SITES=[],timers=[],anims=0;
 const mq=typeof matchMedia==="function"?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
 let S={view:"home",deck:null,page:null,phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],rot:0,cdeck:"all",shut:[],q:"",sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"],site:"main",diff:false,open:null,unfold:false,pin:null,calm:null,pick:null,len:3,day:"",gain:0,tip:null,cell:null,swiped:false};
 // Kept on this device only: each day's bug and the best score for every bug.
-let P={days:{},best:{}},wipe=false;
+let P={days:{},best:{},spin:{},fill:{}},wipe=false;
 const calm=()=>S.calm??mq.matches;
 
 /* ---------- data rules ---------- */
@@ -57,7 +57,9 @@ function standing(b,sel,site){
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 const recall=(o)=>{try{o??=JSON.parse(localStorage.getItem(KEY)||"{}");
   for(const[k,v]of Object.entries(o.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&B[v.b])P.days[k]={b:v.b,t:+v.t||0};
-  for(const[k,v]of Object.entries(o.best||{}))if(B[k])P.best[k]=+v||0}catch{}};
+  for(const[k,v]of Object.entries(o.best||{}))if(B[k])P.best[k]=+v||0;
+  for(const[k,v]of Object.entries(o.spin||{}))if(R[k])P.spin[k]=+v||0;
+  for(const[k,v]of Object.entries(o.fill||{}))if(B[k])P.fill[k]=+v||0}catch{}};
 const mastered=(list=playable())=>list.filter(b=>P.best[b.id]>=PASS).length;
 const playable=()=>D.bugs.filter(b=>b.play);
 const deck=()=>D.decks.find(d=>d.id===S.deck)||D.decks[0];
@@ -332,6 +334,7 @@ function home(){
   const all=playable();
   return`${dayRow()}<h2 id="gh" tabindex="-1" class="sec">Pick a deck to spin</h2>
   <ul class="rack">${D.decks.map((d,i)=>{const l=d.bugs.map(b=>B[b]),m=mastered(l);return`<li data-f="deck:${d.id}" data-i="${i}"><button class="glass" data-a="odeck" data-x="${d.id}" data-k="d${d.id}"><span class="end"><span>${mic(face(d))}</span></span><span class="txt"><b>${esc(d.n)}</b><small>${esc(holds(d))}</small><span class="pips">${l.map(b=>`<s class="${P.best[b.id]>=PASS?"on":""}"></s>`).join("")}<em>${m} of ${l.length}<span class="sr"> mastered</span></em></span></span></button></li>`}).join("")}</ul>
+  ${spinPool().length?`<h3 class="shelf">More ways to play</h3><div class="two modes"><button class="mode" data-a="modeD" data-k="modeD"><b>Drug spin</b><small>A drug comes up. Mark the bugs it covers.</small><em>${spinDone()} of ${spinPool().length} drugs at ${PASS8}+</em></button><button class="mode" data-a="modeF" data-k="modeF"><b>Fill the board</b><small>One bug, eight drugs. Give each its verdict.</small><em>${fillDone()} of ${all.length} bugs at ${PASS8}+</em></button></div>`:""}
   <div class="two"><button class="btn" data-a="tocmp" data-k="tocmp">Compare drugs</button><button class="btn" data-a="lib" data-k="lib">Bug library</button></div>
   <button class="more" data-a="brd" data-k="brd">Mastery board: ${mastered()} of ${all.length}${RIGHT}</button>`;
 }
@@ -399,6 +402,83 @@ const GAME={
 };
 GAME.spinning=GAME.landed=GAME.spin;
 const srcs=list=>{const ids=[...new Map(list.map(s=>[s[0]+s[1],s])).values()];return ids.length?`<p class="src">Sources: ${ids.map(([id,at])=>{const s=D.src[id],n=esc(s.t)+(at?", "+esc(at):"");return/^https:\/\//.test(s.u)?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${n}</a>`:n}).join("; ")}.</p>`:""};
+
+/* ---------- more ways to play: Drug spin and Fill the board ---------- */
+// Both read the same cards as the roulette. A bug is judged at its own site; "Test first" counts as right either way in Drug spin.
+const N8=8,PASS8=6;
+const usableAt=(b,d)=>usable(look(b,d,B[b].site));
+// A drug can be spun when enough bugs say yes and enough say no at their own site.
+const spinPool=()=>D.drugs.map(d=>d.id).filter(d=>{const v=playable().map(b=>look(b.id,d,b.site).v);return v.filter(x=>x==="first"||x==="works").length>=3&&v.filter(x=>x==="trap"||x==="none").length>=3});
+// Eight bugs for one drug: three or four it covers, up to one that needs a test, the rest it does not cover.
+function pickBugs(d){
+  const all=mix(playable().map(b=>b.id)),v=b=>look(b,d,B[b].site).v;
+  const yes=all.filter(b=>v(b)==="first"||v(b)==="works"),no=all.filter(b=>v(b)==="trap"||v(b)==="none"),t=all.filter(b=>v(b)==="test");
+  const out=[],add=(a,k)=>{while(k-->0&&a.length&&out.length<N8)out.push(a.shift())};
+  add(yes,3+(rnd()<.5?1:0));add(t,rnd()<.5?1:0);add(no,3);add(no,8);add(yes,8);add(t,8);
+  return mix(out);
+}
+const bugLine=b=>`<i>${esc(B[b].n)}</i> ${esc(B[b].t)}`;
+// The reveal both modes share: best rung first, tap a row for the reason. rows: {k, label, c, ok, note}.
+function reveal(rows){
+  return`<ul class="rv">${[...rows].sort((a,b)=>RANK[a.c.v]-RANK[b.c.v]).map((x,i)=>{const on=S.tip===x.k,needs=usable(x.c)&&(x.c.p?"needs a partner":x.c.if?"has a condition":"");
+  return`<li><button class="rd${x.m?" bet":""}" data-a="tip" data-x="${x.k}" data-k="r${x.k}" data-i="${i}" aria-expanded="${on}"><span class="nm"><b>${x.label}</b>${needs?`<small>${needs}</small>`:""}${x.note?`<small>${x.note}</small>`:""}</span><span class="st_"><span class="vw ${x.c.v}">${ico(x.c.v)}${WORD[x.c.v]}</span><em class="${x.ok?"hit":"miss"}">${x.ok?"Right":"Missed"}</em></span></button>
+  ${on?`<div class="tip" data-open="1"><p><b>${WORD[x.c.v]}.</b> ${esc(x.c.r)}${terms(x.c)}</p>${srcs(x.c.src)}</div>`:""}</li>`}).join("")}</ul>`;
+}
+/* Drug spin: a drug comes up, mark the bugs it covers. */
+function dspinStart(){
+  const pool=spinPool(),rest=pool.filter(d=>d!==S.dsp?.d);
+  S.dsp={d:mix(rest.length?rest:pool)[0],phase:"ready",bugs:[],marks:[]};S.tip=null;
+}
+const dspinRows=()=>S.dsp.bugs.map(b=>{const c=look(b,S.dsp.d,B[b].site),m=S.dsp.marks.includes(b);return{k:b,label:bugLine(b),note:siteName(B[b].site),c,m,ok:c.v==="test"||usable(c)===m}});
+const dspinScore=()=>dspinRows().filter(r=>r.ok).length;
+function dspinRoll(){
+  const s=S.dsp;if(!s||s.phase!=="ready")return;
+  const end=()=>{go(()=>{s.phase="bet";s.bugs=pickBugs(s.d);s.marks=[]},{focus:"#gh",say:`${R[s.d].n}. Mark the bugs it covers.`})};
+  if(calm()||typeof requestAnimationFrame!=="function"){end();return}
+  const names=mix(spinPool()),mine=gen;let i=0;
+  s.phase="rolling";draw();
+  const tick=()=>{if(mine!==gen||S.dsp!==s||s.phase!=="rolling")return;const e=$("#dname");
+    if(i<14){if(e)e.textContent=R[names[i%names.length]].n;i++;later(tick,70+i*14)}
+    else{if(e)e.textContent=R[s.d].n;later(()=>{if(mine===gen&&S.dsp===s&&s.phase==="rolling")end()},380)}};
+  tick();
+}
+function dspinView(){
+  const s=S.dsp,d=R[s.d];
+  if(s.phase==="ready"||s.phase==="rolling")return`<section class="mode2"><h2 id="gh" tabindex="-1" class="sec">Drug spin</h2><p class="ask">A drug comes up. Say which bugs it covers.</p>
+    <div class="dcard" aria-live="off"><b id="dname"${s.phase==="rolling"?"":' class="qm"'}>${s.phase==="rolling"?"":"?"}</b></div>
+    <div class="acts"><button class="btn p" data-a="roll" data-k="roll" ${s.phase==="rolling"?'aria-disabled="true"':""}>${s.phase==="rolling"?"Spinning":"Spin"}</button></div></section>`;
+  const head=`<div class="head"><div><h2 id="gh" tabindex="-1"><span class="bug" style="font-style:normal">${esc(d.n)}</span></h2><div class="tags"><span class="tag">${esc(d.c)}</span></div></div>${s.phase==="verdict"?`<div class="score"><div><b>${dspinScore()}</b> <span>/ ${N8}</span></div></div>`:""}</div>`;
+  if(s.phase==="bet")return`<section class="mode2">${head}<p class="ask">Which of these does it cover? Each bug is judged at the site shown.</p>
+    <div class="chips">${s.bugs.map((b,i)=>{const on=s.marks.includes(b);return`<div class="chip${on?" on":""}" data-i="${i}"><button class="m" data-a="dmark" data-x="${b}" data-k="m${b}" aria-pressed="${on}">${bugLine(b)}<small>${siteName(B[b].site)}</small></button></div>`}).join("")}</div>
+    <div class="acts"><button class="btn p" data-a="dshow" data-k="dshow">Show verdicts</button></div><p class="note" style="margin-top:8px">${s.marks.length} marked.</p></section>`;
+  const had=P.spin[s.d]||0;
+  return`<section class="mode2">${head}${s.gain?`<div class="gain"><span>New on your list: ${spinDone()} of ${spinPool().length} drugs at ${PASS8} or more</span></div>`:""}<p class="note how">Thick outline: you marked it. Tap a bug for the reason.</p>${reveal(dspinRows().map(r=>({...r,label:r.label+(r.m?'<span class="sr">, you marked it</span>':"")})))}
+    <div class="acts"><button class="btn p" data-a="dnext" data-k="dnext">Next drug</button><button class="btn" data-a="home" data-k="home2">All decks</button></div>${had?`<p class="note" style="margin-top:8px">Best on this drug: ${had} out of ${N8}.</p>`:""}</section>`;
+}
+const spinDone=()=>spinPool().filter(d=>P.spin[d]>=PASS8).length;
+/* Fill the board: one bug, eight drugs, a verdict for each. */
+const VERDICTS=["first","works","test","trap","none"];
+function fillStart(){
+  const ids=playable().map(b=>b.id),rest=ids.filter(b=>b!==S.fill?.bug),bug=mix(rest.length?rest:ids)[0];
+  S.fill={bug,opts:pickEight(bug),ans:{},cur:null,done:false};S.tip=null;
+}
+const fillRows=()=>{const f=S.fill,site=B[f.bug].site;return f.opts.map(d=>{const c=look(f.bug,d,site);return{k:d,label:esc(R[d].n),c,ok:f.ans[d]===c.v,note:f.ans[d]===c.v?"":`You chose ${WORD[f.ans[d]]}`}})};
+const fillScore=()=>fillRows().filter(r=>r.ok).length;
+function fillView(){
+  const f=S.fill,b=B[f.bug];
+  const head=`<div class="head"><span class="pic">${mic(b.id)}</span><div><h2 id="gh" tabindex="-1"><span class="bug">${esc(b.full)}</span></h2><div class="tags"><span class="tag">${esc(b.t)}</span><span class="tag">${siteName(b.site)}</span></div></div>${f.done?`<div class="score"><div><b>${fillScore()}</b> <span>/ ${N8}</span></div></div>`:""}</div>`;
+  if(f.done)return`<section class="mode2">${head}${f.gain?`<div class="gain"><span class="pic">${mic(b.id)}</span><span>New on your list: ${fillDone()} of ${playable().length} bugs at ${PASS8} or more</span></div>`:""}<p class="note how">One point for each exact verdict. Tap a drug for the reason.</p>${reveal(fillRows())}
+    <div class="acts"><button class="btn p" data-a="fnext" data-k="fnext">Next bug</button><button class="btn" data-a="home" data-k="home2">All decks</button></div></section>`;
+  const n=Object.keys(f.ans).length;
+  return`<section class="mode2">${head}<p class="ask">Fill the board: give each drug its verdict for this bug at this site.</p>
+    <ul class="ftiles">${f.opts.map((d,i)=>{const v=f.ans[d];return`<li><button class="ft${f.cur===d?" cur":""}${v?" set":""}" data-a="fcur" data-x="${d}" data-k="f${d}" data-i="${i}" aria-pressed="${f.cur===d}"><b>${esc(R[d].n)}</b>${v?`<span class="vw ${v}">${ico(v)}${WORD[v]}</span>`:`<small>Tap to choose</small>`}</button></li>`}).join("")}</ul>
+    ${f.cur?`<div class="vpick" role="group" aria-label="Verdict for ${esc(R[f.cur].n)}"><h3>${esc(R[f.cur].n)}</h3><div>${VERDICTS.map(v=>`<button class="v ${v}" data-a="fset" data-x="${v}" data-k="p${v}" aria-pressed="${f.ans[f.cur]===v}">${ico(v)}${WORD[v]}</button>`).join("")}</div></div>`:""}
+    <div class="acts"><button class="btn p" data-a="fcheck" data-k="fcheck" aria-disabled="${n<N8}">Check the board</button></div><p class="note" id="hint" style="margin-top:8px">${n} of ${N8} filled.${n<N8&&!f.cur?" Tap a drug to choose its verdict.":""}</p></section>`;
+}
+// keep the tile being filled in view above the picker
+const toCur=()=>$(".ft.cur",app)?.scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"});
+const fillDone=()=>playable().filter(b=>P.fill[b.id]>=PASS8).length;
+VIEW.dspin=dspinView;VIEW.fill=fillView;
 
 /* ---------- compare ---------- */
 const bugName=b=>`<i>${esc(B[b].n)}</i> ${esc(B[b].t)}`;
@@ -522,7 +602,7 @@ function draw(){
   app.parentNode.style.setProperty("--abx-top",topH+"px");app.style.setProperty("--head",(topH+45)+"px");
   paneW=app.clientWidth||Math.min(innerWidth,1240)-32;
   const round=["game","compare"].includes(S.view);
-  const back=S.view==="home"?"":`<button class="back" data-a="${S.view==="bug"?"lib":"home"}" data-k="back">${LEFT}${S.view==="bug"?"Bug library":"All decks"}</button>`;
+  const back=S.view==="home"?"":`<button class="back" data-a="${S.view==="bug"?"lib":"home"}" data-k="back">${LEFT}${S.view==="bug"?"Bug library":["dspin","fill"].includes(S.view)?"Home":"All decks"}</button>`;
   app.innerHTML=back+(round?steps():"")+`<div class="stage"><div class="pane flow${S.view==="compare"?" wideflow":""}">${screen()}</div></div>`;
   // the chosen deck chip sits mid-row, without moving the page
   for(const row of $$(".decks",app)){const on=$("[aria-pressed=true]",row);if(on)row.scrollLeft=on.offsetLeft-(row.clientWidth-on.offsetWidth)/2}
@@ -555,7 +635,21 @@ const A={
     go(()=>{if(d.id!==deck().id)S.rot=0;S.deck=d.id;S.view="game";freshSpin();S.due=[x,...(S.due||[]).filter(b=>b!==x)]});
     $("#gh")?.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});spin()},
   wipe(){if(!wipe){go(()=>{wipe=true},{say:"Tap again to clear your scores"});later(()=>{wipe=false;const b=$('[data-a="wipe"]');if(b)b.textContent="Clear my scores"},4000);return}
-    go(()=>{wipe=false;P={days:{},best:{}};keep()},{say:"Scores cleared",focus:"#gh"})},
+    go(()=>{wipe=false;P={days:{},best:{},spin:{},fill:{}};keep()},{say:"Scores cleared",focus:"#gh"})},
+  modeD(){stop();go(()=>{S.view="dspin";dspinStart()},{top:true,focus:"#gh"})},
+  modeF(){stop();go(()=>{S.view="fill";fillStart()},{top:true,focus:"#gh"})},
+  roll:dspinRoll,
+  dmark(x){go(()=>{const m=S.dsp.marks;S.dsp.marks=m.includes(x)?m.filter(b=>b!==x):[...m,x]})},
+  dshow(){const s=S.dsp,t=dspinScore(),had=P.spin[s.d]||0;
+    go(()=>{s.phase="verdict";s.gain=t>=PASS8&&had<PASS8?1:0;P.spin[s.d]=Math.max(had,t);S.tip=null;keep()},{top:true,focus:"#gh",say:`${t} out of ${N8}`})},
+  dnext(){go(()=>{dspinStart()},{top:true,focus:"#gh"})},
+  fcur(x){go(()=>{S.fill.cur=S.fill.cur===x?null:x});toCur()},
+  fset(x){const f=S.fill,name=R[f.cur].n;go(()=>{f.ans[f.cur]=x;f.cur=f.opts.find(d=>!f.ans[d])||null},{say:`${name}: ${WORD[x]}`});toCur()},
+  fcheck(){const f=S.fill;
+    if(Object.keys(f.ans).length<N8){say("Give every drug a verdict first");const h=$("#hint");if(h)h.textContent="Give every drug a verdict first.";return}
+    const t=fillScore(),had=P.fill[f.bug]||0;
+    go(()=>{f.done=true;f.cur=null;f.gain=t>=PASS8&&had<PASS8?1:0;P.fill[f.bug]=Math.max(had,t);S.tip=null;keep()},{top:true,focus:"#gh",say:`${t} out of ${N8}`})},
+  fnext(){go(()=>{fillStart()},{top:true,focus:"#gh"})},
   tocmp(){if(["spinning","landed"].includes(S.phase)){stop();S.phase="spin";S.bug=null;S.day=""}
     go(doCompare,{top:true,focus:"#ch"})},
   game(){go(()=>{S.view="game"},{top:true,focus:"#gh"})},
@@ -623,7 +717,7 @@ function mount(host,data,css){
   SITES=[["main","Main site"],...Object.keys(SITE).filter(k=>used.has(k)).map(k=>[k,SITE[k]])];
   if(!SITES.some(s=>s[0]===S.site))S.site="main";
   if(S.cdeck!=="all"&&!D.decks.some(d=>d.id===S.cdeck))S.cdeck="all";
-  S.view="home";S.page=null;
+  S.view="home";S.page=null;S.dsp=null;S.fill=null;
   ROOT=host.shadowRoot||host.attachShadow({mode:"open"});
   ROOT.innerHTML=SHELL(css);
   app=$("#app");live=$("#live");over=$("#over");rw=innerWidth;
