@@ -16,6 +16,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-24 — Antibiotics: blind check of batches 3 and 4, meningococcal ciprofloxacin
+- **Type:** data
+- **Features:** P-31
+- **Summary:** On the owner's yes, meningococcal ciprofloxacin in CSF changed from Trap to Test first (ESCMID 2016 lists it for penicillin-resistant strains). Two separate agents then graded 437 rows blind, with the scene, site and route condition given. The answers are recorded in `generator/blind-batch3.json` and `blind-batch4.json` and shown on each card as the second check; no verdict was changed by them. 82 rows differ and wait for the owner's ruling. 47 rows could not be graded (searches on some organisms were refused) and stay unchecked.
+- **Files:** `scripts/abx_cards/generator/build_full.py`, `blind-batch3.json`, `blind-batch4.json`, `scripts/abx_cards/README.md`, rebuilt `antibiotic_cards/cells.json`
+- **Verification:** `build.py --check` clean; `scripts/test_abx.py` (40 bugs, 1588 graded pairs, 0 signed); the only verdict changed against the previous commit is meningococcal ciprofloxacin in CSF.
+
 ## 2026-12-24 — Antibiotics: batch 4, atypical and tropical bugs
 - **Type:** feature (draft card data and organism drawings)
 - **Features:** P-31

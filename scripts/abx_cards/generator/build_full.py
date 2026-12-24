@@ -206,6 +206,7 @@ NB("spy-wt").update(TEC=("W","Active, and covers MRSA when that is possible.",["
     DAP=("W","Licensed for streptococcal skin infection. Penicillin is the better drug.",["eucast-dap"]),
     TGC=("P","Serum levels are low and it carries a mortality warning. Not for septic shock.",["m-tgc","tygacil"]),
     CAZ=("P","Weak against streptococci.",["m-ceph"]))
+NB("nme-wt")["CIP"]=("T","Listed as an alternative when the strain resists penicillin. Resistance is reported, so use it on a susceptible report.",["escmid16m","m-nme"])  # owner ruling 24 Dec 2026
 NB("nme-wt")["AMP"]=("T","Only once the report shows it is penicillin susceptible.",["cdc-mening"])
 NB("cdi-wt").update(TGC=("W","ESCMID allows it in the vein beside oral therapy in severe-complicated disease.",["escmid21cd"]))
 NB("efa-wt")["TEC"]=("W","Active like vancomycin, for when ampicillin cannot be used.",["smpc-tec"])
@@ -284,7 +285,7 @@ def waits(bug,t):
 def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-24" if x.startswith(("sup04","mrsa11","escmid","cdc-","brown21","nelson17","burnett16","kempf24","eucast-dap","babu11","stevens93")) else "2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
 S3={}  # per-site blind checks of batches 1 and 2: {bug: {drug: {site: answer}}}, site rows included
-for _f in('blind-batch1.json','blind-batch2.json'):
+for _f in('blind-batch1.json','blind-batch2.json','blind-batch3.json','blind-batch4.json'):
     for _b,_d in json.load(open(HERE+'/'+_f)).items():
         for _k,_s in _d.items(): S3.setdefault(_b,{}).setdefault(_k,{}).update(_s)
 def sp(bug,k,v,site,lead):

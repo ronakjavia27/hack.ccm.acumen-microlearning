@@ -13,7 +13,7 @@ python scripts/test_abx.py                 # check them
 | `generator/data.py` | The 12 pilot cards and their drugs; rulings and source patches at the end |
 | `generator/newbugs.py`, `newbugs2.py`, `pilotext.py`, `base.py` | The 28 later bugs and 24 later drugs |
 | `generator/build.py`, `build_full.py` | Write the pilot files, then the later ones (`build_full.py` holds the later rulings) |
-| `generator/blind-pilot.json`, `blind-new.json`, `blind-batch1.json`, `blind-batch2.json` | Answers of the blind second checks |
+| `generator/blind-pilot.json`, `blind-new.json`, `blind-batch1.json`, `blind-batch2.json`, `blind-batch3.json`, `blind-batch4.json` | Answers of the blind second checks |
 | `generator/rulings-24dec.json` | Rows whose difference the owner ruled on, 24 Dec 2026 (`[bug, drug, site]`) |
 | `*.json` | Output. `bugs-new.json` must stay committed: the CLSI table reads it before the build rewrites it |
 
