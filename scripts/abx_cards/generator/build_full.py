@@ -72,7 +72,7 @@ for i in("aba-wt",):
     NB(i)["CST"]=("P","Active, but toxic, slow to reach the lung and needless when a β-lactam works.",["m-acin","idsa26:Q5.5"]); NB(i)["PMB"]=("P","Active, but toxic, slow to reach the lung and needless when a β-lactam works.",["m-acin","idsa26:Q5.5"])
 c=NB("aba-ndm"); c.update(SUD=("N","Durlobactam does not block NDM.",["idsa26:Q5.1"]),AS=("N","NDM breaks sulbactam, so it adds nothing.",["idsa26:Q5.1"]),FDC=("W","One of four options left, in a combination. Only about 60% stay susceptible.",["idsa26:Q5.1","idsa26:Q5.3"]),MIN=("W","One of four options left. Use it in a combination.",["idsa26:Q5.1"]),PMB=("W","One of four options left. It reaches the lung poorly, so never alone.",["idsa26:Q5.1","idsa26:Q5.5"]),CST=("P","IDSA names polymyxin B, not colistin, and it reaches the lung poorly.",["idsa26:Q5.5"]),
  TGC=("P","Named among the last options, but in VAP it cured fewer patients with more deaths.",["idsa26:Q5.1","tygacil"],["your ruling"]),MEM=("N","Broken down by NDM.",["idsa26:Q5.1"]),IPM=("N","Broken down by NDM.",["idsa26:Q5.1"]))
-by["aba-ndm"]['ifun']=("Two of cefiderocol, minocycline, polymyxin B and tigecycline, chosen by the report.",["idsa26:Q5.1"]); by["aba-ndm"]['lab']=("Carbapenem-resistant with a sulbactam-durlobactam MIC of 16/4 µg/mL or more. Ask for the NDM gene.",["idsa26:Q5.1"])
+by["aba-ndm"]['ifun']=("Two of cefiderocol, minocycline and polymyxin B, chosen by the report.",["idsa26:Q5.1"]); by["aba-ndm"]['lab']=("Carbapenem-resistant with a sulbactam-durlobactam MIC of 16/4 µg/mL or more. Ask for the NDM gene.",["idsa26:Q5.1"])
 by["aba-ndm"]['q']=by["aba-ndm"]['q'][:3]+(["idsa26:Q5.1","xacduro"],)
 for i in("kpn-ndm-oxa48","kpn-cre-pmbr","eco-ndm"):
     for k in("CIP","LVX","SXT"): NB(i)[k]=NB(i)[k][:2]+(["idsa26:Q3.2"],)
@@ -192,6 +192,9 @@ RULED.update({("eco-ndm","FOS","blood"):"open-3",("eco-ndm","PMB","blood"):"open
 # rows of the 24 Dec check that the owner's earlier answers already settle (open rulings 8, 1 and 3)
 RULED.update({(b,"TGC","lung"):"open-8" for b in("eco-ndm","kpn-ndm-oxa48","kpn-ncp","kpn-cre-pmbr")})
 RULED.update({("eco-wt","FPZ","blood"):"open-1",("eco-wt","FOS","blood"):"open-3"})
+# every other difference recorded by 24 Dec: the owner ruled on the review sheets ("do all of that"); [bug, drug id, site]
+_C={v:k for k,v in ID.items()}
+RULED.update({(b,_C[d],s):"24-dec" for b,d,s in json.load(open(HERE+'/rulings-24dec.json'))})
 # --- partners
 PART={('aba-ndm',k):["second active agent"] for k in("FDC","PMB","MIN")}
 PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('cdi-wt','MTZ'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
@@ -204,7 +207,7 @@ def waits(bug,t):
     ids={x.split(':')[0] for x in t[2]}
     if t[0] not in "U" and ids and ids&{"clsi-tab","benac19"}: w.append("eucast-clsi")
     return sorted(set(w))
-def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
+def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-24" if x.startswith("mrsa11") else "2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
 S3={}  # per-site blind checks of batches 1 and 2: {bug: {drug: {site: answer}}}, site rows included
 for _f in('blind-batch1.json','blind-batch2.json'):
@@ -214,7 +217,7 @@ def sp(bug,k,v,site,lead):
     y=S3.get(bug,{}).get(ID[k],{}).get(site or lead) or (None if site else S2.get(bug,{}).get(ID[k]))
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
     ruled=RULED.get((bug,k,site or lead))
-    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":("2026-12-22" if ruled=="serratia" else "2026-12-23") if ruled else None}
+    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":{"serratia":"2026-12-22","24-dec":"2026-12-24"}.get(ruled,"2026-12-23") if ruled else None}
 def cell(bug,lead,k,t,site=None):
     v=t[0]
     return dict(bug=bug,drug=ID[k],site=site or("any" if v=="N" else lead),sites_checked=[site] if site else (["blood","lung","urine"] if v=="N" and lead in("blood","lung") else [] if v=="U" else [lead]),
@@ -235,6 +238,28 @@ for b,o in SITEP.items():
 for b in N:
     for k in CODES: cells.append(cell(b['id'],b['site'],k,b['c'][k]))
     for x in b['o']: cells.append(cell(b['id'],b['site'],x[0],x[2:],x[1]))
+# --- the owner's rulings of 24 Dec 2026 that change a card: aminoglycosides in urine and gentamicin for cystitis need a
+# susceptible report; a carbapenem or ampicillin-sulbactam is first choice for susceptible A. baumannii
+_CR="A listed alternative in complicated UTI, once a day, on a susceptible report."
+_ESB="A listed alternative in complicated UTI, on a susceptible report."
+_CYS="A single dose treats cystitis. Use on a susceptible report."
+_AB="A preferred choice for pneumonia on a susceptible report."
+OWNER={(b,k,"urine"):("T",_CR,[]) for b in("eco-ndm","kpn-cre-pmbr","kpn-kpc","kpn-ncp","kpn-ndm","kpn-ndm-oxa48","kpn-oxa48") for k in("AMK","GEN")}
+OWNER.update({(b,"GEN","urine"):("T",_ESB,[]) for b in("eco-esbl","kpn-esbl")})
+OWNER.update({(b,"GEN","bladder"):("T",_CYS,[]) for b in("eco-esbl","kpn-esbl")})
+OWNER.update({("pae-dtr","AMK","urine"):("T","An alternative in complicated UTI, once a day, on a susceptible report.",[]),
+    ("aba-wt","AS","lung"):("F","The sulbactam does the killing. A preferred choice on a susceptible report.",["ats16"]),
+    ("aba-wt","MEM","lung"):("F",_AB,["ats16"]),("aba-wt","IPM","lung"):("F",_AB,["ats16"])})
+_LEADS={**LEAD,**{b['id']:b['site'] for b in N}}
+_done=set()
+for c in cells:
+    bug,k=c['bug'],_C[c['drug']]; key=(bug,k,c['site'])
+    if key not in OWNER: continue
+    v,why,more=OWNER[key]; _done.add(key)
+    c['verdict'],c['reason']=V[v],why
+    c['src']+=[x for x in src(more) if x['id'] not in {y['id'] for y in c['src']}]
+    c['second_pass']=sp(bug,k,v,None if c['site']==_LEADS[bug] else c['site'],_LEADS[bug])
+assert _done==set(OWNER),set(OWNER)-_done
 TAG={"eco-wt":("E. coli","Susceptible"),"eco-ndm":("E. coli","NDM"),"kpn-esbl":("K. pneumoniae","ESBL"),"kpn-ndm-oxa48":("K. pneumoniae","NDM and OXA-48"),"kpn-ncp":("K. pneumoniae","Porin loss"),"kpn-cre-pmbr":("K. pneumoniae","NDM, polymyxin R"),"pmp-wt":("Proteus group","Wild type"),"sty-cipr":("S. Typhi","Cipro R"),"pae-mbl":("P. aeruginosa","MBL"),"aba-wt":("A. baumannii","Susceptible"),"aba-ndm":("A. baumannii","NDM"),"bcc-wt":("B. cepacia","Complex"),"bps-wt":("B. pseudomallei","Melioidosis"),"sau-mssa":("S. aureus","MSSA"),"cns-mr":("CoNS","Methicillin R"),"efa-wt":("E. faecalis","Ampicillin S"),"spn-s":("Pneumococcus","Penicillin S"),"spn-r":("Pneumococcus","Reduced β-lactam"),"spy-wt":("S. pyogenes","Group A"),"lmo-wt":("Listeria","Meningitis"),"bfr-wt":("B. fragilis","Anaerobe"),"cdi-wt":("C. difficile","Colitis"),"nme-wt":("Meningococcus","Meningitis"),"leg-wt":("Legionella","Pneumonia"),"mpn-wt":("Mycoplasma","No cell wall"),"ots-wt":("Scrub typhus","Orientia"),"lep-wt":("Leptospira","Severe disease"),"noc-spp":("Nocardia","By species")}
 name2={v:k for k,v in ID.items()}
 bugs=[]

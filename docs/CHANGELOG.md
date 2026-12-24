@@ -16,6 +16,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-24 — Antibiotics: owner's rulings on the blind check
+- **Type:** data (card verdicts and one card line)
+- **Features:** P-31
+- **Summary:** Aminoglycosides in urine now read Test first on the resistant Enterobacterales and DTR Pseudomonas cards (17 rows), as does gentamicin for ESBL cystitis (2). Ampicillin-sulbactam, meropenem and imipenem are First choice for susceptible A. baumannii pneumonia (3). Daptomycin is First choice in MRSA bacteraemia and vancomycin has a new blood row (First choice). Tigecycline is off the A. baumannii NDM "If not available" line. All other differences: the card stands, tagged ruled.
+- **Files:** `scripts/abx_cards/generator/build_full.py`, `data.py`, `build.py`, `rulings-24dec.json` (new), rebuilt `antibiotic_cards/{bugs,cells,sources}.json`
+- **Verification:** `scripts/test_abx.py`; `build.py --check`; diff against the previous build shows 23 verdict changes and one added row. The two guideline statements behind the new First choices were checked from search extracts, not the full text.
+
 ## 2026-12-24 — Antibiotics: blind second check of every unchecked row
 - **Type:** data (draft card data; nothing visible on the page changes)
 - **Features:** P-31

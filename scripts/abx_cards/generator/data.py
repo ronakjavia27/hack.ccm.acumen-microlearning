@@ -444,3 +444,7 @@ _india('efm-vana',_by['efm-vana']['india'][0],["icmr25:page 187"])
 _india('stm-wt',_by['stm-wt']['india'][0],["icmr25:Table 3.7"])
 _india('pae-wt',"In 2025, 67.9% of P. aeruginosa were susceptible to meropenem, and 52.5% of ICU isolates.",["icmr25:Table 3.1"])
 _india('pae-dtr',"In 2025, ceftazidime-avibactam was active against 57.2% of all P. aeruginosa tested, and 44.2% from ICUs.",["icmr25:Table 3.1"])
+# ---- Owner's ruling of 24 Dec 2026: in MRSA bacteraemia daptomycin and vancomycin are both first choice
+SRC["mrsa11"]=("IDSA guideline on MRSA infections, Clin Infect Dis 2011","https://doi.org/10.1093/cid/ciq146")
+_by['sau-mrsa']['o']=[("DAP","blood","F","A preferred drug for MRSA bacteraemia, as is vancomycin. There is no surfactant in blood.",["mrsa11","m-dap"]),
+    ("VAN","blood","F","A preferred drug for MRSA bacteraemia, as is daptomycin.",["mrsa11"])]

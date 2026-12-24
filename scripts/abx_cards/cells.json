@@ -6441,13 +6441,43 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "works",
-  "reason": "There is no surfactant in blood.",
+  "verdict": "first",
+  "reason": "A preferred drug for MRSA bacteraemia, as is vancomycin. There is no surfactant in blood.",
   "src": [
+   {
+    "id": "mrsa11",
+    "at": null,
+    "checked": "2026-12-24"
+   },
    {
     "id": "m-dap",
     "at": null,
     "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not in second pass",
+   "verdict": null,
+   "reason": null,
+   "ruling": null
+  }
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "vancomycin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "A preferred drug for MRSA bacteraemia, as is daptomycin.",
+  "src": [
+   {
+    "id": "mrsa11",
+    "at": null,
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
