@@ -189,6 +189,9 @@ RULED=dict.fromkeys(RULED1,"batch-1")
 # rows the owner's earlier answers already settle (open rulings 1, 3, 6, 7 and the Serratia ruling)
 RULED.update({(b,"FPZ","blood"):"open-1" for b in("eco-esbl","kpn-oxa48","kpn-ndm","kpn-kpc","ecl-ampc","eco-ndm","kpn-esbl","kpn-ndm-oxa48","kpn-ncp","kpn-cre-pmbr")})
 RULED.update({("eco-ndm","FOS","blood"):"open-3",("eco-ndm","PMB","blood"):"open-6",("eco-ndm","CST","blood"):"open-6",("pae-dtr","IMR","lung"):"open-7",("sma-wt","ATM","blood"):"serratia"})
+# rows of the 24 Dec check that the owner's earlier answers already settle (open rulings 8, 1 and 3)
+RULED.update({(b,"TGC","lung"):"open-8" for b in("eco-ndm","kpn-ndm-oxa48","kpn-ncp","kpn-cre-pmbr")})
+RULED.update({("eco-wt","FPZ","blood"):"open-1",("eco-wt","FOS","blood"):"open-3"})
 # --- partners
 PART={('aba-ndm',k):["second active agent"] for k in("FDC","PMB","MIN")}
 PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('cdi-wt','MTZ'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
