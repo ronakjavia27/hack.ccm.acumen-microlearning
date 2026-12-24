@@ -1,4 +1,4 @@
-<!-- hcm-bundle: aga-cdi-update-2026 | uid: 8w46mdmg | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: aga-cdi-update-2026 | uid: 8w46mdmg | rev: 1 | dialect: 1 -->
 ---
 title: "AGA Clinical Practice Update on Management of Clostridioides difficile Infection in Adults: Expert Review"
 h1: "AGA C. difficile Update 2026"
