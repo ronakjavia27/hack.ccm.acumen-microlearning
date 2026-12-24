@@ -1016,30 +1016,31 @@ function calcSelect(id){var L=CL(),c=L&&L.byId(id);if(!c)return;CV.id=id;cvPush(
   $$('.calc-row').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.calc===id))})}
 function calcState(c){var v=CV.vals[c.id];if(!v)v=CV.vals[c.id]={raw:{},unit:{}};
   c.inputs.forEach(function(i){if(i.type==='sel'&&i.def!==undefined&&v.raw[i.k]===undefined)v.raw[i.k]=String(i.def)});return v}
-function calcField(i,v){var t=i.type||'num',k=i.k,id='cf-'+k,raw=v.raw[k];
-  if(t==='chk')return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(raw?' checked':'')+'><span>'+esc(i.label)+'</span><em>+'+i.pts+'</em></label>';
+function calcField(i,v,noPts){var t=i.type||'num',k=i.k,id='cf-'+k,raw=v.raw[k],sec=i.sec?'<div class="cf-sec" data-f="'+k+'">'+esc(i.sec)+'</div>':'',hint=i.hint?'<div class="cf-hint">'+esc(i.hint)+'</div>':'';
+  if(t==='chk')return sec+'<label class="chk" data-f="'+k+'"><input type="checkbox" data-k="'+k+'"'+(raw?' checked':'')+'><span>'+esc(i.label)+'</span>'+(noPts?'':'<em>'+(i.minus?'−':'+')+i.pts+'</em>')+'</label>';
   if(t==='sel'){var o=i.options;
-    if(i.ui==='seg')return '<div class="cf"><div class="cl"><span id="'+id+'l">'+esc(i.label)+'</span></div><div class="seg" role="group" aria-labelledby="'+id+'l">'+o.map(function(x){return '<button type="button" data-cs="'+k+'" data-v="'+esc(x.v)+'" aria-pressed="'+(String(raw)===String(x.v))+'">'+esc(x.l)+'</button>'}).join('')+'</div></div>';
-    return '<div class="cf"><label class="cl" for="'+id+'">'+esc(i.label)+'</label><select id="'+id+'" data-k="'+k+'"><option value="">Select…</option>'+o.map(function(x){return '<option value="'+esc(x.v)+'"'+(String(raw)===String(x.v)?' selected':'')+'>'+esc(x.l)+'</option>'}).join('')+'</select></div>'}
+    if(i.ui==='seg')return sec+'<div class="cf" data-f="'+k+'"><div class="cl"><span id="'+id+'l">'+esc(i.label)+'</span></div><div class="seg" role="group" aria-labelledby="'+id+'l">'+o.map(function(x){return '<button type="button" data-cs="'+k+'" data-v="'+esc(x.v)+'" aria-pressed="'+(String(raw)===String(x.v))+'">'+esc(x.l)+'</button>'}).join('')+'</div>'+hint+'</div>';
+    return sec+'<div class="cf" data-f="'+k+'"><label class="cl" for="'+id+'">'+esc(i.label)+'</label><select id="'+id+'" data-k="'+k+'"><option value="">Select…</option>'+o.map(function(x){return '<option value="'+esc(x.v)+'"'+(String(raw)===String(x.v)?' selected':'')+'>'+esc(x.l)+'</option>'}).join('')+'</select>'+hint+'</div>'}
   var u=v.unit[k]&&i.alt?1:0,unit=u?i.alt.unit:i.unit;
-  return '<div class="cf"><label class="cl" for="'+id+'"><span>'+esc(i.label)+(i.req===false?' <span class="muted">(optional)</span>':'')+'</span>'+
+  return sec+'<div class="cf" data-f="'+k+'"><label class="cl" for="'+id+'"><span>'+esc(i.label)+(i.req===false?' <span class="muted">(optional)</span>':'')+'</span>'+
     (i.alt?'<span class="seg u" role="group" aria-label="Unit for '+esc(i.label)+'"><button type="button" data-cu="'+k+'" data-u="0" aria-pressed="'+(!u)+'">'+esc(i.unit)+'</button><button type="button" data-cu="'+k+'" data-u="1" aria-pressed="'+!!u+'">'+esc(i.alt.unit)+'</button></span>':'')+'</label>'+
-    '<div class="input"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" data-k="'+k+'" value="'+esc(raw==null?'':raw)+'">'+(unit?'<span class="unit" id="'+id+'u">'+esc(unit)+'</span>':'')+'</div>'+(i.hint?'<div class="cf-hint">'+esc(i.hint)+'</div>':'')+'</div>'}
+    '<div class="input"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" data-k="'+k+'" value="'+esc(raw==null?'':raw)+'">'+(unit?'<span class="unit" id="'+id+'u">'+esc(unit)+'</span>':'')+'</div>'+hint+'</div>'}
 function calcRefs(c){return c.refs.map(function(r){return '<li>'+esc(r).replace(/PMID (\d+)/g,'<a href="https://pubmed.ncbi.nlm.nih.gov/$1/" target="_blank" rel="noopener noreferrer">PMID $1</a>')+'</li>'}).join('')}
 function calcMain(c){var v=calcState(c);
   $('#calcMain').innerHTML='<header class="calc-h"><button class="icon-btn calc-back" data-act="calcBack" aria-label="Back to calculator list">'+ic('i-left')+'</button><div class="grow"><div class="eyebrow">'+esc(cvGroupsOf(c).join(' · '))+'</div><h2>'+esc(c.title)+'</h2></div><button class="icon-btn calc-x" data-act="calcClose" aria-label="Close calculators">'+ic('i-x')+'</button></header>'+
-    '<div class="calc-body" id="calcBody"><p class="psub">'+esc(c.blurb)+'</p><form id="calcForm" autocomplete="off" novalidate>'+c.inputs.map(function(i){return calcField(i,v)}).join('')+'</form>'+
+    '<div class="calc-body" id="calcBody"><p class="psub">'+esc(c.blurb)+'</p><form id="calcForm" autocomplete="off" novalidate>'+c.inputs.map(function(i){return calcField(i,v,c.noPts)}).join('')+'</form>'+
     '<div class="calc-res" id="calcRes" role="status" aria-live="polite"></div>'+
     '<div class="calc-actions"><button type="button" class="btn sm" data-act="calcReset">Reset</button><button type="button" class="btn sm" data-act="calcCopy">Copy result</button></div>'+
     '<details class="calc-how"><summary>How it is calculated</summary><div>'+c.formula+'<ol>'+calcRefs(c)+'</ol></div></details>'+
     '<p class="calc-note">'+(c.reviewed?'':'<span class="tag warn">Awaiting clinician review</span>')+'Decision support only: check the inputs and the source before acting on a result.</p></div>';
   calcUpdate()}
 function calcUpdate(){var L=CL(),c=L&&L.byId(CV.id);if(!c)return;var v=calcState(c),r=L.run(c,v.raw,v.unit),el=$('#calcRes');if(!el)return;var h='',cls='calc-res';CV.last=null;
+  $$('#calcForm [data-f]').forEach(function(x){x.hidden=!!r.hidden[x.dataset.f]});
   if(r.state==='ok'){var x=r.res;if(x.band.tone&&x.band.tone!=='neu')cls+=' '+x.band.tone;CV.last={c:c,r:r};
     h='<div class="rl">'+esc(x.primary.label)+'</div><div class="rv">'+esc(x.primary.value)+(x.primary.unit?'<small>'+esc(x.primary.unit)+'</small>':'')+'</div><div class="rb">'+esc(x.band.text)+'</div>'+
       (x.lines.length?'<ul>'+x.lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>':'')+x.warnings.map(function(w){return '<div class="rw">'+esc(w)+'</div>'}).join('')}
   else if(r.state==='invalid')h='<div class="rl">Check the entries</div><ul>'+r.invalid.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>';
-  else h='<div class="rmiss">Enter '+r.missing.map(esc).join(', ')+' to see the result.</div>';
+  else{var m=r.missing.length>4?r.missing.slice(0,3).map(esc).join(', ')+' and '+(r.missing.length-3)+' more':r.missing.map(esc).join(', ');h='<div class="rmiss">Enter '+m+' to see the result.</div>'}
   el.className=cls;el.innerHTML=h}
 function calcUnitSwap(c,k,to){var v=calcState(c),i=c.inputs.filter(function(x){return x.k===k})[0],from=v.unit[k]?1:0;if(!i||!i.alt||from===to)return;
   var n=Number(String(v.raw[k]==null?'':v.raw[k]).trim().replace(',','.'));
