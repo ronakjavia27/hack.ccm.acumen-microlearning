@@ -16,6 +16,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-24 — Antibiotics: batch 3, ICU Gram-positives, meningitis and C. difficile
+- **Type:** feature (draft card data and organism drawings)
+- **Features:** P-31
+- **Summary:** Six bugs (methicillin-resistant CoNS, pneumococcus, group A streptococcus, Listeria, C. difficile, meningococcus) and three drugs (ceftaroline, teicoplanin, clindamycin) are on the page: 31 bugs, 42 drugs. Gaps filled where a source supports it, bloodstream rows added for the meningitis bugs, group A streptococcus and MRSA, and five quiz questions rewritten because the verdict screen gave the answer away. C. difficile vancomycin and teicoplanin carry the route as a condition. New organism drawings; Gram stain now follows the organism, not the group. The C. difficile "If not available" line is removed (fidaxomicin is not the drug in fulminant disease).
+- **Files:** `scripts/abx_cards/build.py`, `generator/build_full.py`, `data.py`, `build.py`, `portal_static/abx.js`, rebuilt `antibiotic_cards/*.json`
+- **Verification:** `scripts/test_abx.py` (31 bugs, 1340 graded pairs, 0 signed); `build.py --check`; no existing row or bug field changed; every bug played through; screens checked at 360 and 1280 px. Not blind-checked yet. Not tested on real phones, Safari or Google sign-in.
+
 ## 2026-12-24 — Antibiotics: owner's rulings on the blind check
 - **Type:** data (card verdicts and one card line)
 - **Features:** P-31

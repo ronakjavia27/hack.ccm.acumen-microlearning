@@ -181,6 +181,55 @@ SRC["mcleod24"]=("Sulbactam-durlobactam review, Future Microbiol 2024","https://
 by["aba-ndm"]['q']=("Durlobactam blocks β-lactamases of which Ambler classes?",["A only","A and C only","A, C and D","A, B and C"],2,["mcleod24","idsa26:Q5.1"])
 by["kpn-ncp"]['q']=("This Klebsiella resists ertapenem but is mCIM negative. Along with porin loss, what breaks the drug?",["KPC","NDM","OXA-48-like","ESBL or AmpC"],3,["idsa26","sfeir19"])
 by["pae-mbl"]['q']=("A metallo-β-lactamase cannot break aztreonam. What usually defeats it in this Pseudomonas?",["Loss of OprD","AmpC and efflux pumps","An OXA-48-like enzyme","A 16S rRNA methylase"],1,["idsa26:Q4.4"])
+# --- batch 3 (ICU Gram-positives, meningitis and C. difficile): gaps, bloodstream rows, questions; 24 Dec 2026
+SRC["escmid16m"]=("ESCMID guideline on acute bacterial meningitis, Clin Microbiol Infect 2016","https://doi.org/10.1016/j.cmi.2016.01.007")
+SRC["cdc-mening"]=("CDC, meningococcal disease clinical guidance","https://www.cdc.gov/meningococcal/hcp/clinical-guidance/index.html")
+SRC["cdc-mrisk"]=("CDC, meningococcal disease risk factors","https://www.cdc.gov/meningococcal/risk-factors/")
+SRC["cdc-hand"]=("CDC, hand hygiene for healthcare workers","https://www.cdc.gov/clean-hands/hcp/clinical-safety/index.html")
+SRC["brown21"]=("UK guidelines on treating MRSA, JAC Antimicrob Resist 2021","https://doi.org/10.1093/jacamr/dlaa114")
+SRC["nelson17"]=("Antibiotics for C. difficile diarrhoea, Cochrane review 2017","https://doi.org/10.1002/14651858.CD004610.pub5")
+SRC["escmid21cd"]=("ESCMID guidance on C. difficile infection, Clin Microbiol Infect 2021","https://doi.org/10.1016/j.cmi.2021.09.038")
+SRC["burnett16"]=("Ceftaroline as salvage therapy in MRSA bacteraemia, Ann Pharmacother 2016","https://doi.org/10.1177/1060028016664361")
+SRC["kempf24"]=("Ceftaroline against bloodstream isolates, Infect Drug Resist 2024","https://doi.org/10.2147/IDR.S423004")
+SRC["eucast-dap"]=("EUCAST rationale document, daptomycin","https://www.eucast.org/fileadmin/eucast/pdf/rationale_documents/bacteria/Daptomycin_Rationale_Document_2.0_20210512.pdf")
+SRC["babu11"]=("Staphylococcus lugdunensis, Expert Rev Anti Infect Ther 2011","https://doi.org/10.1586/eri.11.110")
+SRC["stevens93"]=("Penicillin-binding proteins and the inoculum effect, J Infect Dis 1993","https://doi.org/10.1093/infdis/167.6.1401")
+_T61="icmr25:Table 6.1"; _T83="icmr25:Table 8.3"
+NB("cns-mr").update(CPT=("T","Active against most bloodstream isolates in surveillance. Use on a susceptible report.",["kempf24"]),
+    SXT=("T","About a third of isolates were resistant in India in 2025. Use on a susceptible report.",[_T61]),
+    MIN=("T","Most isolates were tetracycline susceptible in India in 2025. Use on a susceptible report.",[_T61]),
+    LVX=("P","Hospital strains are often resistant to fluoroquinolones.",["cons21",_T61]))
+NB("spn-r").update(MEM=("W","A listed alternative while the strain stays susceptible to ceftriaxone.",["escmid16m"]),
+    LZD=("W","A listed alternative when the strain resists ceftriaxone.",["escmid16m"]))
+NB("spy-wt").update(TEC=("W","Active, and covers MRSA when that is possible.",["smpc-tec"]),
+    DAP=("W","Licensed for streptococcal skin infection. Penicillin is the better drug.",["eucast-dap"]),
+    TGC=("P","Serum levels are low and it carries a mortality warning. Not for septic shock.",["m-tgc","tygacil"]),
+    CAZ=("P","Weak against streptococci.",["m-ceph"]))
+NB("nme-wt")["AMP"]=("T","Only once the report shows it is penicillin susceptible.",["cdc-mening"])
+NB("cdi-wt").update(TEC=("W","An oral alternative to vancomycin, with thinner evidence.",["nelson17"]),
+    TGC=("W","ESCMID allows it in the vein beside oral therapy in severe-complicated disease.",["escmid21cd"]))
+NB("efa-wt")["TEC"]=("W","A glycopeptide alternative in penicillin allergy.",["smpc-tec","crbsi09"])
+by["spn-r"]['o']+=[ov("PEN","blood",("W","Outside the meninges it still works. All 66 such isolates were susceptible in India in 2025.",[_T83])),
+    ov("CRO","blood",("W","Reliable outside the meninges. Every such isolate was susceptible to cefotaxime in India in 2025.",[_T83]))]
+by["spy-wt"]['o']+=[ov("PEN","blood",("F","No clinical resistance has ever been reported.",["m-strep"])),
+    ov("AMP","blood",("W","Active wherever penicillin is.",["m-strep","m-pen"])),ov("CRO","blood",("W","Active, but broader than penicillin.",["m-ceph"]))]
+by["lmo-wt"]['o']+=[ov("AMP","blood",("F","The drug of choice, usually with gentamicin.",["m-list"])),
+    ov("PEN","blood",("W","An alternative to ampicillin.",["m-list"])),ov("SXT","blood",("W","The choice in penicillin allergy.",["m-list"]))]
+by["nme-wt"]['o']+=[ov("CRO","blood",("F","The first choice before and after the report.",["cdc-mening"])),
+    ov("PEN","blood",("T","Only once the report shows it is susceptible.",["cdc-mening"])),
+    ov("AMP","blood",("T","Only once the report shows it is susceptible.",["cdc-mening"]))]
+SITEP.setdefault("sau-mrsa",[]).extend([ov("TEC","blood",("W","An alternative when first-line agents cannot be used.",["brown21"])),
+    ov("CLI","blood",("T","Only as an oral step-down on a susceptible report.",["brown21","m-cli"])),
+    ov("CPT","blood",("T","A salvage option for persistent bacteraemia, on a susceptible report.",["burnett16"]))])
+by["spn-r"]['india']=("In 2025, 7 of 29 meningeal isolates were susceptible to penicillin and 22 of 29 to cefotaxime.",[_T83])
+by["cns-mr"]['india']=(by["cns-mr"]['india'][0],[_T61])
+by["cdi-wt"]['ifun']=None
+# the drafted questions gave their answer away on the verdict screen
+by["cns-mr"]['q']=("Which coagulase-negative staphylococcus behaves like S. aureus and is treated as seriously?",["S. epidermidis","S. haemolyticus","S. lugdunensis","S. hominis"],2,["babu11"])
+by["spy-wt"]['q']=("Why can penicillin fail when group A streptococci are very many and have stopped dividing?",["They start making a β-lactamase","They express fewer penicillin-binding proteins","They switch to making spores","They pump penicillin out"],1,["stevens93"])
+by["lmo-wt"]['q']=("Which patient with meningitis most needs cover for Listeria?",["A 40-year-old with otitis media","A 62-year-old on long-term steroids","A 25-year-old with a petechial rash","A 35-year-old with a skull base fracture"],1,["m-list","m-men"])
+by["cdi-wt"]['q']=("Which measure best removes C. difficile spores from hands?",["Alcohol hand rub","Chlorhexidine hand rub","Povidone iodine rub","Soap and water"],3,["cdc-hand"])
+by["nme-wt"]['q']=("A patient has a second episode of meningococcal disease. Which deficiency should you look for?",["Terminal complement components","Immunoglobulin A","Neutrophil oxidative burst","CD4 T cells"],0,["cdc-mrisk"])
 # every row the two graders differed on, or only the second one graded: the owner has ruled on each
 RULED1={("sau-mssa",k,"blood") for k in("PEN","AMP","CAZ","CZA","CRO","AMK","LVX")}|{("spn-s",k,"lung") for k in("SXT","TGC","NIT","AMP","CFZ","CLX","CT")}|\
  {("bfr-wt",k,"abdomen") for k in("IPM","MEM","LVX")}|{("efm-vana",k,"blood") for k in("AMP","PEN","AMC")}|\
@@ -197,7 +246,7 @@ _C={v:k for k,v in ID.items()}
 RULED.update({(b,_C[d],s):"24-dec" for b,d,s in json.load(open(HERE+'/rulings-24dec.json'))})
 # --- partners
 PART={('aba-ndm',k):["second active agent"] for k in("FDC","PMB","MIN")}
-PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('cdi-wt','MTZ'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
+PART.update({('spn-r','CRO'):["vancomycin"],('spn-r','VAN'):["ceftriaxone"],('spy-wt','PEN'):["clindamycin"],('spy-wt','CLI'):["benzylpenicillin"],('spy-wt','PTZ'):["clindamycin"],('spy-wt','IPM'):["clindamycin"],('spy-wt','MEM'):["clindamycin"],('cdi-wt','MTZ'):["vancomycin"],('cdi-wt','TGC'):["vancomycin"],('ots-wt','AZM'):["doxycycline"],('ots-wt','DOX'):["azithromycin"],('aba-wt','LVX'):["second active agent"],('aba-wt','CIP'):["second active agent"],
  ('aba-oxa23','MIN'):["second active agent"],('stm-wt','MIN'):["second active agent"],('lmo-wt','AMP'):["gentamicin"]})
 for k in("IPM","MEM","AMK","LZD"): PART[('noc-spp',k)]=["co-trimoxazole"]
 NF={"pae-wt","pae-dtr","aba-oxa23","stm-wt","pae-mbl","aba-wt","aba-ndm"}
@@ -207,7 +256,7 @@ def waits(bug,t):
     ids={x.split(':')[0] for x in t[2]}
     if t[0] not in "U" and ids and ids&{"clsi-tab","benac19"}: w.append("eucast-clsi")
     return sorted(set(w))
-def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-24" if x.startswith("mrsa11") else "2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
+def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-24" if x.startswith(("mrsa11","escmid","cdc-","brown21","nelson17","burnett16","kempf24","eucast-dap","babu11","stevens93")) else "2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
 S3={}  # per-site blind checks of batches 1 and 2: {bug: {drug: {site: answer}}}, site rows included
 for _f in('blind-batch1.json','blind-batch2.json'):
@@ -218,10 +267,11 @@ def sp(bug,k,v,site,lead):
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
     ruled=RULED.get((bug,k,site or lead))
     return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":{"serratia":"2026-12-22","24-dec":"2026-12-24"}.get(ruled,"2026-12-23") if ruled else None}
+ONLYIF={("kpn-esbl","PTZ","urine"):"not critically ill and no bacteraemia",("cdi-wt","VAN",None):"given by mouth, tube or enema",("cdi-wt","TEC",None):"given by mouth"}
 def cell(bug,lead,k,t,site=None):
     v=t[0]
     return dict(bug=bug,drug=ID[k],site=site or("any" if v=="N" else lead),sites_checked=[site] if site else (["blood","lung","urine"] if v=="N" and lead in("blood","lung") else [] if v=="U" else [lead]),
-      verdict=V[v],reason=t[1] or None,src=src(t[2]),needs_partner=PART.get((bug,k)) if not site else None,only_if="not critically ill and no bacteraemia" if (bug,k,site)==("kpn-esbl","PTZ","urine") else None,
+      verdict=V[v],reason=t[1] or None,src=src(t[2]),needs_partner=PART.get((bug,k)) if not site else None,only_if=ONLYIF.get((bug,k,site)),
       second_pass=sp(bug,k,v,site,lead),waits_for=waits(bug,t))
 LEAD={c['id']:c['site'] for c in P.CARDS}
 cells=[]
@@ -260,6 +310,9 @@ for c in cells:
     c['src']+=[x for x in src(more) if x['id'] not in {y['id'] for y in c['src']}]
     c['second_pass']=sp(bug,k,v,None if c['site']==_LEADS[bug] else c['site'],_LEADS[bug])
 assert _done==set(OWNER),set(OWNER)-_done
+# Listeria resists every cephalosporin wherever it sits, so those rows stand for blood too
+for c in cells:
+    if c['bug']=="lmo-wt" and c['verdict']=="none" and _C[c['drug']] in("CFZ","CRO","CAZ","FEP","CPT"): c['sites_checked']=["csf","blood"]
 TAG={"eco-wt":("E. coli","Susceptible"),"eco-ndm":("E. coli","NDM"),"kpn-esbl":("K. pneumoniae","ESBL"),"kpn-ndm-oxa48":("K. pneumoniae","NDM and OXA-48"),"kpn-ncp":("K. pneumoniae","Porin loss"),"kpn-cre-pmbr":("K. pneumoniae","NDM, polymyxin R"),"pmp-wt":("Proteus group","Wild type"),"sty-cipr":("S. Typhi","Cipro R"),"pae-mbl":("P. aeruginosa","MBL"),"aba-wt":("A. baumannii","Susceptible"),"aba-ndm":("A. baumannii","NDM"),"bcc-wt":("B. cepacia","Complex"),"bps-wt":("B. pseudomallei","Melioidosis"),"sau-mssa":("S. aureus","MSSA"),"cns-mr":("CoNS","Methicillin R"),"efa-wt":("E. faecalis","Ampicillin S"),"spn-s":("Pneumococcus","Penicillin S"),"spn-r":("Pneumococcus","Reduced β-lactam"),"spy-wt":("S. pyogenes","Group A"),"lmo-wt":("Listeria","Meningitis"),"bfr-wt":("B. fragilis","Anaerobe"),"cdi-wt":("C. difficile","Colitis"),"nme-wt":("Meningococcus","Meningitis"),"leg-wt":("Legionella","Pneumonia"),"mpn-wt":("Mycoplasma","No cell wall"),"ots-wt":("Scrub typhus","Orientia"),"lep-wt":("Leptospira","Severe disease"),"noc-spp":("Nocardia","By species")}
 name2={v:k for k,v in ID.items()}
 bugs=[]
@@ -273,7 +326,7 @@ for b in N:
 # --- drugs
 AW={}
 for k in "AMP AMC PEN CFZ CLI CLX DOX GEN MTZ NIT".split(): AW[k]="Access"
-for k in "AZM CAZ CIP IPM".split(): AW[k]="Watch"
+for k in "AZM CAZ CIP IPM TEC".split(): AW[k]="Watch"
 for k in "ATM CPT CST FOS IMR MIN".split(): AW[k]="Reserve"
 AW["CSL"]="Not recommended"
 SHORT=dict(PEN="Benzyl-|penicillin",AMP="Ampi-|cillin",CLX="Cloxa-|cillin",AMC="Amox-|clav",CFZ="Cefa-|zolin",CAZ="Ceftaz-|idime",CSL="Cefop-|sulb",CPT="Cefta-|roline",IPM="Imi-|penem",ATM="Aztre-|onam",IMR="Imi-|rele",FPE="Cefep-|enmeta",FPZ="Cefep-|zideb",GEN="Genta-|micin",CST="Colistin|",FOS="Fosfo-|mycin",MIN="Mino-|cycline",DOX="Doxy-|cycline",CIP="Cipro-|floxacin",TEC="Teico-|planin",CLI="Clinda-|mycin",AZM="Azithro-|mycin",MTZ="Metro-|nidazole",NIT="Nitro-|furantoin")
@@ -289,7 +342,7 @@ tx("ETP MEM MVB",KT,None,[]); tx("IPM IMR",KT,"Seizures, above all at high dose 
 tx("ATM AZA",KT,"Safe in β-lactam allergy, except to ceftazidime or cefiderocol.",["m-atm"]); tx("SUD",KT,None,[])
 tx("AMK GEN",KC,"Kidney injury, permanent hearing or balance loss, and neuromuscular block.",["m-ag"])
 tx("PMB",K0,"Kidney injury that rises with dose, and nerve toxicity.",["m-poly"]); tx("CST",K0,"A prodrug that injures the kidney in about 30%.",["m-poly","idsa26:Q3.1"])
-tx("VAN",KA,"Kidney injury, and an infusion reaction when run too fast.",["m-van"]); tx("TEC",K0,None,[])
+tx("VAN",KA,"Kidney injury, and an infusion reaction when run too fast.",["m-van"]); tx("TEC",KA,"Kidney injury and low platelets, so check levels and blood counts.",["smpc-tec"])
 tx("DAP",KC,"Muscle injury, so check CK weekly. Eosinophilic pneumonia is rare.",["m-dap"]); tx("LZD",K0,"Low platelets after two weeks, serotonin syndrome, lactic acidosis and neuropathy.",["m-lzd"])
 tx("CIP LVX",KC,"Tendon rupture, QT prolongation, neuropathy and aortic aneurysm.",["m-fq"]); tx("CLI",KA,"The classic cause of C. difficile colitis.",["m-cli"])
 tx("SXT",K0,"High potassium, rash, and a creatinine rise.",["m-sxt"]); tx("TGC",KA,"A boxed warning for higher mortality.",["m-tgc","tygacil"]); tx("MIN",KA,"Dizziness from its effect on the inner ear is common.",["m-tet"]); tx("DOX",KA,"Oesophageal erosions if taken without water, and photosensitivity.",["m-tet"])

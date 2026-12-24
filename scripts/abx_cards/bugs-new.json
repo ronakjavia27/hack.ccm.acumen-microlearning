@@ -957,7 +957,7 @@
     {
      "id": "cdc-mel",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ],
    "waits_for": [
@@ -980,7 +980,7 @@
     {
      "id": "cdc-mel",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ]
   },
@@ -1106,7 +1106,7 @@
    "src": [
     {
      "id": "icmr25",
-     "at": "highlights",
+     "at": "Table 6.1",
      "checked": "2026-12-23"
     }
    ],
@@ -1115,19 +1115,19 @@
   "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "Which drug shows variable activity in coagulase-negative staphylococci although vancomycin holds?",
+   "stem": "Which coagulase-negative staphylococcus behaves like S. aureus and is treated as seriously?",
    "options": [
-    "Daptomycin",
-    "Linezolid",
-    "Rifampicin",
-    "Teicoplanin"
+    "S. epidermidis",
+    "S. haemolyticus",
+    "S. lugdunensis",
+    "S. hominis"
    ],
-   "key": 3,
+   "key": 2,
    "src": [
     {
-     "id": "cons21",
+     "id": "babu11",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ]
   },
@@ -1317,7 +1317,8 @@
   ],
   "lead_site": "csf",
   "sites": [
-   "csf"
+   "csf",
+   "blood"
   ],
   "scene": "meningitis",
   "mechanism": "Altered PBPs raise the MIC of every β-lactam. In the meninges the drug level is low, so a small rise matters.",
@@ -1333,11 +1334,11 @@
    "waits_for": []
   },
   "india": {
-   "text": "Only 7 of 29 isolates from CSF were susceptible to penicillin in 2025.",
+   "text": "In 2025, 7 of 29 meningeal isolates were susceptible to penicillin and 22 of 29 to cefotaxime.",
    "src": [
     {
      "id": "icmr25",
-     "at": "highlights",
+     "at": "Table 8.3",
      "checked": "2026-12-23"
     }
    ],
@@ -1392,7 +1393,8 @@
   ],
   "lead_site": "tissue",
   "sites": [
-   "tissue"
+   "tissue",
+   "blood"
   ],
   "scene": "necrotising fasciitis with shock",
   "mechanism": "Penicillin has never lost to it. The danger is the toxin, and a protein-synthesis inhibitor stops that.",
@@ -1426,19 +1428,19 @@
    ]
   ],
   "why": {
-   "stem": "Why is clindamycin added to a β-lactam in group A streptococcal necrotising fasciitis?",
+   "stem": "Why can penicillin fail when group A streptococci are very many and have stopped dividing?",
    "options": [
-    "To cover Clostridium",
-    "To cover MRSA",
-    "To prevent penicillin resistance",
-    "To switch off toxin production"
+    "They start making a β-lactamase",
+    "They express fewer penicillin-binding proteins",
+    "They switch to making spores",
+    "They pump penicillin out"
    ],
-   "key": 3,
+   "key": 1,
    "src": [
     {
-     "id": "m-strep",
+     "id": "stevens93",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ]
   },
@@ -1467,7 +1469,8 @@
   ],
   "lead_site": "csf",
   "sites": [
-   "csf"
+   "csf",
+   "blood"
   ],
   "scene": "meningitis, older or immunosuppressed patient",
   "mechanism": "Listeria lives inside cells and its PBPs ignore every cephalosporin, so standard meningitis cover misses it.",
@@ -1508,14 +1511,14 @@
    ]
   ],
   "why": {
-   "stem": "Which part of empiric meningitis treatment covers Listeria?",
+   "stem": "Which patient with meningitis most needs cover for Listeria?",
    "options": [
-    "Ampicillin",
-    "Ceftriaxone",
-    "Dexamethasone",
-    "Vancomycin"
+    "A 40-year-old with otitis media",
+    "A 62-year-old on long-term steroids",
+    "A 25-year-old with a petechial rash",
+    "A 35-year-old with a skull base fracture"
    ],
-   "key": 0,
+   "key": 1,
    "src": [
     {
      "id": "m-list",
@@ -1523,7 +1526,7 @@
      "checked": "2026-12-22"
     },
     {
-     "id": "m-nme",
+     "id": "m-men",
      "at": null,
      "checked": "2026-12-22"
     }
@@ -1640,17 +1643,7 @@
    ]
   },
   "india": null,
-  "if_unavailable": {
-   "text": "Oral vancomycin where fidaxomicin is not available.",
-   "src": [
-    {
-     "id": "m-cdi",
-     "at": null,
-     "checked": "2026-12-22"
-    }
-   ],
-   "waits_for": []
-  },
+  "if_unavailable": null,
   "pairs": [
    [
     "vancomycin",
@@ -1658,19 +1651,19 @@
    ]
   ],
   "why": {
-   "stem": "What is added to oral vancomycin in fulminant C. difficile colitis?",
+   "stem": "Which measure best removes C. difficile spores from hands?",
    "options": [
-    "Intravenous metronidazole",
-    "Intravenous vancomycin",
-    "Oral clindamycin",
-    "Oral linezolid"
+    "Alcohol hand rub",
+    "Chlorhexidine hand rub",
+    "Povidone iodine rub",
+    "Soap and water"
    ],
-   "key": 0,
+   "key": 3,
    "src": [
     {
-     "id": "m-cdi",
+     "id": "cdc-hand",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ]
   },
@@ -1699,7 +1692,8 @@
   ],
   "lead_site": "csf",
   "sites": [
-   "csf"
+   "csf",
+   "blood"
   ],
   "scene": "meningitis with shock",
   "mechanism": "Still very susceptible to ceftriaxone. Some strains have drifted away from penicillin through altered PBP2.",
@@ -1720,19 +1714,19 @@
   "if_unavailable": null,
   "pairs": [],
   "why": {
-   "stem": "A meningococcal meningitis patient is treated with penicillin. What else is needed before discharge?",
+   "stem": "A patient has a second episode of meningococcal disease. Which deficiency should you look for?",
    "options": [
-    "A drug to clear nasal carriage",
-    "A second lumbar puncture",
-    "Long-term penicillin prophylaxis",
-    "Two more weeks of penicillin"
+    "Terminal complement components",
+    "Immunoglobulin A",
+    "Neutrophil oxidative burst",
+    "CD4 T cells"
    ],
    "key": 0,
    "src": [
     {
-     "id": "m-nme",
+     "id": "cdc-mrisk",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ]
   },
@@ -1831,7 +1825,7 @@
     {
      "id": "cdc-myco",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ],
    "waits_for": [
@@ -1845,7 +1839,7 @@
     {
      "id": "cdc-myco",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ],
    "waits_for": []
@@ -1864,7 +1858,7 @@
     {
      "id": "cdc-myco",
      "at": null,
-     "checked": "2026-12-22"
+     "checked": "2026-12-24"
     }
    ]
   },

@@ -19,7 +19,7 @@ const siteName=s=>SITE[s]||cap(s);
 const SETS=[["Everyday Gram-negative",["piperacillin-tazobactam","cefepime","meropenem","amikacin"]],["Newer agents for CRE",["ceftazidime-avibactam","aztreonam-avibactam","meropenem-vaborbactam","cefiderocol"]],["ESBL question",["piperacillin-tazobactam","cefepime","ertapenem","meropenem"]],["MRSA and VRE",["vancomycin","linezolid","daptomycin"]]];
 const EASY={"Gram-positives":["polymyxin-b","sulbactam-durlobactam","aztreonam-avibactam","cefiderocol","metronidazole","colistin","aztreonam"],
   "Anaerobes":["polymyxin-b","daptomycin","aztreonam-avibactam","sulbactam-durlobactam","amikacin","colistin","aztreonam","gentamicin"],
-  gn:["vancomycin","linezolid","daptomycin","metronidazole","cloxacillin","benzylpenicillin"]};
+  gn:["vancomycin","teicoplanin","linezolid","daptomycin","clindamycin","metronidazole","cloxacillin","benzylpenicillin"]};
 const PASS=7,MAX=4,KEY="abx-pilot-1";
 let D,B={},R={},SITES=[],timers=[],anims=0;
 const mq=typeof matchMedia==="function"?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
@@ -166,17 +166,28 @@ const LOOK={
   "E. faecalis":{dots:[[27,30],[36,27],[60,22],[68,28],[74,36],[40,48],[49,52],[22,58],[28,66],[62,60],[71,57],[44,74],[53,76],[62,78]],rad:5,wide:1.2},
   // pointed pairs inside a capsule
   "Pneumococcus":{dots:[[29,32,30],[39,38,30],[62,25,-40],[71,18,-40],[63,56,75],[66,67,75],[30,65,-15],[41,62,-15],[46,82,10],[57,84,10]],rad:4.4,wide:1.45,halo:1},
+  // small clusters
+  "CoNS":{dots:[[30,32],[38,29],[36,39],[62,30],[70,36],[64,41],[42,60],[50,64],[46,71],[55,56],[68,66],[26,62]],rad:4.6},
+  // chains
+  "S. pyogenes":{dots:[[22,40],[29,35],[36,32],[43,32],[50,35],[57,39],[64,42],[71,42],[28,68],[35,64],[42,62],[49,63],[56,67],[63,71],[70,72],[62,22],[69,24],[76,28]],rad:3.8},
+  // short Gram-positive rods
+  "Listeria":{w:6,l:8,pos:true},
+  // long rods, some with an oval spore near one end
+  "C. difficile":{w:7,l:17,pos:true,spores:[[36,32],[66,49],[34,74]]},
+  // kidney-shaped pairs
+  "Meningococcus":{dots:[[32,34,0],[41,34,0],[62,30,90],[62,39,90],[47,57,35],[54,62,35],[27,64,-60],[31,56,-60],[68,66,10],[77,68,10]],rad:6,wide:.68},
   // pale rods of uneven length
   "B. fragilis":{w:8,l:12,rods:[[30,30,20,1.3],[60,24,-35,.6],[72,48,70,1.1],[44,52,-12,.7],[26,62,80,1],[62,72,25,.55],[40,78,-28,1.2],[50,36,100,.5]]}
 };
 function mic(id){
-  const b=B[id],k=LOOK[b.n]||{w:9,l:12},pos=b.g==="Gram-positives",a=pos?"#5B3FA8":"#CF3F76",hi=pos?"#A794E0":"#F19ABB",f=x=>+x.toFixed(1);
+  const b=B[id],k=LOOK[b.n]||{w:9,l:12},pos=k.pos??b.g==="Gram-positives",a=pos?"#5B3FA8":"#CF3F76",hi=pos?"#A794E0":"#F19ABB",f=x=>+x.toFixed(1);
   const rod=([x,y,g,n],w,c,sh=0)=>{const t=g*Math.PI/180,dx=Math.cos(t)*k.l*n/2,dy=Math.sin(t)*k.l*n/2,q=k.bend||0;
     return`<path d="M${f(x-dx-sh)} ${f(y-dy-sh)}Q${f(x-sh-Math.sin(t)*q)} ${f(y-sh+Math.cos(t)*q)} ${f(x+dx-sh)} ${f(y+dy-sh)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
   const oval=([x,y,g=0],grow,c)=>`<ellipse cx="${x}" cy="${y}" rx="${f(k.rad*(k.wide||1)+grow)}" ry="${f(k.rad+grow)}" fill="${c}"${g?` transform="rotate(${g} ${x} ${y})"`:""}/>`;
   const body=k.dots?(k.halo?k.dots.map(d=>oval(d,3.5,"#FFFFFF")).join(""):"")+k.dots.map(d=>{const[x,y]=d;return`${oval(d,0,a)}<circle cx="${f(x-k.rad*.3)}" cy="${f(y-k.rad*.35)}" r="${f(k.rad*.32)}" fill="${hi}"/>`}).join("")
     :(k.rods||RODS).map(q=>(k.halo?rod(q,k.w+9,"#FFFFFF"):"")+rod(q,k.w,a)+rod(q,k.w*.26,hi,k.w*.17)).join("");
-  return`<svg class="mic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${pos?"#EDE7FA":"#FBE0E9"}"/>${body}</svg>`;
+  const spores=(k.spores||[]).map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5.5" ry="4" fill="#FFFFFF" stroke="${a}" stroke-width="2.5"/>`).join("");
+  return`<svg class="mic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${pos?"#EDE7FA":"#FBE0E9"}"/>${body}${spores}</svg>`;
 }
 
 /* ---------- wheel ---------- */

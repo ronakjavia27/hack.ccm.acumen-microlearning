@@ -448,3 +448,7 @@ _india('pae-dtr',"In 2025, ceftazidime-avibactam was active against 57.2% of all
 SRC["mrsa11"]=("IDSA guideline on MRSA infections, Clin Infect Dis 2011","https://doi.org/10.1093/cid/ciq146")
 _by['sau-mrsa']['o']=[("DAP","blood","F","A preferred drug for MRSA bacteraemia, as is vancomycin. There is no surfactant in blood.",["mrsa11","m-dap"]),
     ("VAN","blood","F","A preferred drug for MRSA bacteraemia, as is daptomycin.",["mrsa11"])]
+SRC["brown21"]=("UK guidelines on treating MRSA, JAC Antimicrob Resist 2021","https://doi.org/10.1093/jacamr/dlaa114")
+_by['sau-mrsa']['o']+=[("LZD","blood","W","The alternative when vancomycin cannot be used.",["brown21"]),
+    ("SXT","blood","T","Not alone as first treatment. An oral step-down on a susceptible report.",["brown21"]),
+    ("TGC","blood","P","Serum levels are too low for bacteraemia.",["m-tgc"])]

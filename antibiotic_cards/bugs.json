@@ -1945,5 +1945,449 @@
    "on": null,
    "review_by": null
   }
+ },
+ {
+  "id": "cns-mr",
+  "organism": "Coagulase-negative staphylococci",
+  "short": "CoNS, methicillin-resistant",
+  "label": "CoNS",
+  "tag": "Methicillin R",
+  "group": "gram-positive",
+  "resistance": [
+   "pbp2a-meca",
+   "biofilm"
+  ],
+  "lead_site": "blood",
+  "sites": [
+   "blood",
+   "lung"
+  ],
+  "scene": "bloodstream, central line",
+  "mechanism": "mecA makes PBP2a, as in MRSA. Biofilm on the catheter then shields the bug from whatever you give.",
+  "lab_clue": {
+   "text": "Two positive sets with the same strain point to infection. One bottle suggests a contaminant.",
+   "src": [
+    {
+     "id": "crbsi09",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": {
+   "text": "About 79% were methicillin-resistant in 2025, and linezolid resistance reached 5.4%.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 6.1",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "Which coagulase-negative staphylococcus behaves like S. aureus and is treated as seriously?",
+   "options": [
+    "S. epidermidis",
+    "S. haemolyticus",
+    "S. lugdunensis",
+    "S. hominis"
+   ],
+   "key": 2,
+   "src": [
+    {
+     "id": "babu11",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  "take_home": "Give vancomycin and deal with the line.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "spn-r",
+  "organism": "Streptococcus pneumoniae",
+  "short": "Pneumococcus, reduced β-lactam susceptibility",
+  "label": "Pneumococcus",
+  "tag": "Reduced β-lactam",
+  "group": "gram-positive",
+  "resistance": [
+   "pbp-altered"
+  ],
+  "lead_site": "csf",
+  "sites": [
+   "csf",
+   "blood"
+  ],
+  "scene": "meningitis",
+  "mechanism": "Altered PBPs raise the MIC of every β-lactam. In the meninges the drug level is low, so a small rise matters.",
+  "lab_clue": {
+   "text": "Penicillin MIC above 0.06 µg/mL counts as resistant in meningitis.",
+   "src": [
+    {
+     "id": "m-spn",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": {
+   "text": "In 2025, 7 of 29 meningeal isolates were susceptible to penicillin and 22 of 29 to cefotaxime.",
+   "src": [
+    {
+     "id": "icmr25",
+     "at": "Table 8.3",
+     "checked": "2026-12-23"
+    }
+   ],
+   "waits_for": []
+  },
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "ceftriaxone",
+    "vancomycin"
+   ]
+  ],
+  "why": {
+   "stem": "Above what penicillin MIC is pneumococcus resistant in meningitis?",
+   "options": [
+    "0.06 µg/mL",
+    "0.5 µg/mL",
+    "1 µg/mL",
+    "2 µg/mL"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "m-spn",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "In pneumococcal meningitis, ceftriaxone and vancomycin go together until the MIC is back.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "spy-wt",
+  "organism": "Streptococcus pyogenes",
+  "short": "Group A streptococcus",
+  "label": "S. pyogenes",
+  "tag": "Group A",
+  "group": "gram-positive",
+  "resistance": [
+   "wild-type"
+  ],
+  "lead_site": "tissue",
+  "sites": [
+   "tissue",
+   "blood"
+  ],
+  "scene": "necrotising fasciitis with shock",
+  "mechanism": "Penicillin has never lost to it. The danger is the toxin, and a protein-synthesis inhibitor stops that.",
+  "lab_clue": {
+   "text": "Penicillin susceptible every time. Check clindamycin and its D-test.",
+   "src": [
+    {
+     "id": "m-strep",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "india": null,
+  "if_unavailable": {
+   "text": "Linezolid in place of clindamycin when the strain is clindamycin-resistant.",
+   "src": [
+    {
+     "id": "m-strep",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "benzylpenicillin",
+    "clindamycin"
+   ]
+  ],
+  "why": {
+   "stem": "Why can penicillin fail when group A streptococci are very many and have stopped dividing?",
+   "options": [
+    "They start making a β-lactamase",
+    "They express fewer penicillin-binding proteins",
+    "They switch to making spores",
+    "They pump penicillin out"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "stevens93",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  "take_home": "Surgery first, then a β-lactam with clindamycin.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "lmo-wt",
+  "organism": "Listeria monocytogenes",
+  "short": "Listeria monocytogenes",
+  "label": "Listeria",
+  "tag": "Meningitis",
+  "group": "gram-positive",
+  "resistance": [
+   "cephalosporin-intrinsic"
+  ],
+  "lead_site": "csf",
+  "sites": [
+   "csf",
+   "blood"
+  ],
+  "scene": "meningitis, older or immunosuppressed patient",
+  "mechanism": "Listeria lives inside cells and its PBPs ignore every cephalosporin, so standard meningitis cover misses it.",
+  "lab_clue": {
+   "text": "Gram-positive rods in CSF that can pass for diphtheroids.",
+   "src": [
+    {
+     "id": "m-men",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": {
+   "text": "Co-trimoxazole in penicillin allergy.",
+   "src": [
+    {
+     "id": "m-men",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-list",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": []
+  },
+  "pairs": [
+   [
+    "ampicillin",
+    "gentamicin"
+   ]
+  ],
+  "why": {
+   "stem": "Which patient with meningitis most needs cover for Listeria?",
+   "options": [
+    "A 40-year-old with otitis media",
+    "A 62-year-old on long-term steroids",
+    "A 25-year-old with a petechial rash",
+    "A 35-year-old with a skull base fracture"
+   ],
+   "key": 1,
+   "src": [
+    {
+     "id": "m-list",
+     "at": null,
+     "checked": "2026-12-22"
+    },
+    {
+     "id": "m-men",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "take_home": "Over 50 or immunosuppressed with meningitis: add ampicillin, because ceftriaxone misses Listeria.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "cdi-wt",
+  "organism": "Clostridioides difficile",
+  "short": "C. difficile",
+  "label": "C. difficile",
+  "tag": "Colitis",
+  "group": "anaerobes",
+  "resistance": [
+   "spores"
+  ],
+  "lead_site": "gut",
+  "sites": [
+   "gut"
+  ],
+  "scene": "fulminant colitis",
+  "mechanism": "The disease is toxin in the colon. The drug must stay in the gut, which is why the route matters more than the spectrum.",
+  "lab_clue": {
+   "text": "Toxin test positive in unformed stool.",
+   "src": [
+    {
+     "id": "m-cdi",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [
+   [
+    "vancomycin",
+    "metronidazole"
+   ]
+  ],
+  "why": {
+   "stem": "Which measure best removes C. difficile spores from hands?",
+   "options": [
+    "Alcohol hand rub",
+    "Chlorhexidine hand rub",
+    "Povidone iodine rub",
+    "Soap and water"
+   ],
+   "key": 3,
+   "src": [
+    {
+     "id": "cdc-hand",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  "take_home": "Vancomycin works here only by mouth, tube or enema. Stop the antibiotic that caused it.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
+ },
+ {
+  "id": "nme-wt",
+  "organism": "Neisseria meningitidis",
+  "short": "Meningococcus",
+  "label": "Meningococcus",
+  "tag": "Meningitis",
+  "group": "other",
+  "resistance": [
+   "penicillin-reduced"
+  ],
+  "lead_site": "csf",
+  "sites": [
+   "csf",
+   "blood"
+  ],
+  "scene": "meningitis with shock",
+  "mechanism": "Still very susceptible to ceftriaxone. Some strains have drifted away from penicillin through altered PBP2.",
+  "lab_clue": {
+   "text": "Gram-negative diplococci in CSF.",
+   "src": [
+    {
+     "id": "m-nme",
+     "at": null,
+     "checked": "2026-12-22"
+    }
+   ],
+   "waits_for": [
+    "source"
+   ]
+  },
+  "india": null,
+  "if_unavailable": null,
+  "pairs": [],
+  "why": {
+   "stem": "A patient has a second episode of meningococcal disease. Which deficiency should you look for?",
+   "options": [
+    "Terminal complement components",
+    "Immunoglobulin A",
+    "Neutrophil oxidative burst",
+    "CD4 T cells"
+   ],
+   "key": 0,
+   "src": [
+    {
+     "id": "cdc-mrisk",
+     "at": null,
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  "take_home": "Penicillin treats the meninges but leaves carriage. Ceftriaxone does both.",
+  "playable": true,
+  "links": {
+   "notes": [],
+   "pearls": [],
+   "guidelines": []
+  },
+  "signoff": {
+   "by": null,
+   "on": null,
+   "review_by": null
+  }
  }
 ]

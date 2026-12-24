@@ -10039,6 +10039,92 @@
   "waits_for": []
  },
  {
+  "bug": "sau-mrsa",
+  "drug": "teicoplanin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "An alternative when first-line agents cannot be used.",
+  "src": [
+   {
+    "id": "brown21",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "clindamycin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Only as an oral step-down on a susceptible report.",
+  "src": [
+   {
+    "id": "brown21",
+    "at": null,
+    "checked": "2026-12-24"
+   },
+   {
+    "id": "m-cli",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "sau-mrsa",
+  "drug": "ceftaroline",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "A salvage option for persistent bacteraemia, on a susceptible report.",
+  "src": [
+   {
+    "id": "burnett16",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
   "bug": "eco-wt",
   "drug": "benzylpenicillin",
   "site": "any",
@@ -27072,7 +27158,7 @@
    {
     "id": "cdc-mel",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    },
    {
     "id": "m-mel",
@@ -27194,7 +27280,7 @@
    {
     "id": "cdc-mel",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    },
    {
     "id": "m-mel",
@@ -27337,7 +27423,7 @@
    {
     "id": "cdc-mel",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -27721,7 +27807,7 @@
    {
     "id": "cdc-mel",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    },
    {
     "id": "m-mel",
@@ -27940,7 +28026,7 @@
    {
     "id": "cdc-mel",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    },
    {
     "id": "m-mel",
@@ -29816,10 +29902,18 @@
   "bug": "cns-mr",
   "drug": "ceftaroline",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Active against most bloodstream isolates in surveillance. Use on a susceptible report.",
+  "src": [
+   {
+    "id": "kempf24",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -29829,9 +29923,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "cns-mr",
@@ -30383,10 +30475,18 @@
   "bug": "cns-mr",
   "drug": "minocycline",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Most isolates were tetracycline susceptible in India in 2025. Use on a susceptible report.",
+  "src": [
+   {
+    "id": "icmr25",
+    "at": "Table 6.1",
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -30396,9 +30496,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "cns-mr",
@@ -30452,10 +30550,23 @@
   "bug": "cns-mr",
   "drug": "levofloxacin",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "trap",
+  "reason": "Hospital strains are often resistant to fluoroquinolones.",
+  "src": [
+   {
+    "id": "cons21",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "icmr25",
+    "at": "Table 6.1",
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -30465,9 +30576,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "cns-mr",
@@ -30613,10 +30722,18 @@
   "bug": "cns-mr",
   "drug": "co-trimoxazole",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "About a third of isolates were resistant in India in 2025. Use on a susceptible report.",
+  "src": [
+   {
+    "id": "icmr25",
+    "at": "Table 6.1",
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -30626,9 +30743,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "cns-mr",
@@ -31816,10 +31931,23 @@
   "bug": "efa-wt",
   "drug": "teicoplanin",
   "site": "blood",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "A glycopeptide alternative in penicillin allergy.",
+  "src": [
+   {
+    "id": "smpc-tec",
+    "at": null,
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -31829,9 +31957,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "efa-wt",
@@ -33666,10 +33792,18 @@
   "bug": "spn-r",
   "drug": "meropenem",
   "site": "csf",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "csf"
+  ],
+  "verdict": "works",
+  "reason": "A listed alternative while the strain stays susceptible to ceftriaxone.",
+  "src": [
+   {
+    "id": "escmid16m",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -33679,9 +33813,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "spn-r",
@@ -34249,10 +34381,18 @@
   "bug": "spn-r",
   "drug": "linezolid",
   "site": "csf",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "csf"
+  ],
+  "verdict": "works",
+  "reason": "A listed alternative when the strain resists ceftriaxone.",
+  "src": [
+   {
+    "id": "escmid16m",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -34262,9 +34402,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "spn-r",
@@ -34409,6 +34547,60 @@
     "id": "m-nit",
     "at": null,
     "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-r",
+  "drug": "benzylpenicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Outside the meninges it still works. All 66 such isolates were susceptible in India in 2025.",
+  "src": [
+   {
+    "id": "icmr25",
+    "at": "Table 8.3",
+    "checked": "2026-12-23"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spn-r",
+  "drug": "ceftriaxone",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Reliable outside the meninges. Every such isolate was susceptible to cefotaxime in India in 2025.",
+  "src": [
+   {
+    "id": "icmr25",
+    "at": "Table 8.3",
+    "checked": "2026-12-23"
    }
   ],
   "needs_partner": null,
@@ -34662,10 +34854,18 @@
   "bug": "spy-wt",
   "drug": "ceftazidime",
   "site": "tissue",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "tissue"
+  ],
+  "verdict": "trap",
+  "reason": "Weak against streptococci.",
+  "src": [
+   {
+    "id": "m-ceph",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -34675,9 +34875,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "spy-wt",
@@ -35216,10 +35414,23 @@
   "bug": "spy-wt",
   "drug": "tigecycline",
   "site": "tissue",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "tissue"
+  ],
+  "verdict": "trap",
+  "reason": "Serum levels are low and it carries a mortality warning. Not for septic shock.",
+  "src": [
+   {
+    "id": "m-tgc",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "tygacil",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -35229,9 +35440,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "spy-wt",
@@ -35372,10 +35581,18 @@
   "bug": "spy-wt",
   "drug": "teicoplanin",
   "site": "tissue",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "tissue"
+  ],
+  "verdict": "works",
+  "reason": "Active, and covers MRSA when that is possible.",
+  "src": [
+   {
+    "id": "smpc-tec",
+    "at": null,
+    "checked": "2026-12-23"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -35385,9 +35602,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "spy-wt",
@@ -35420,10 +35635,18 @@
   "bug": "spy-wt",
   "drug": "daptomycin",
   "site": "tissue",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "tissue"
+  ],
+  "verdict": "works",
+  "reason": "Licensed for streptococcal skin infection. Penicillin is the better drug.",
+  "src": [
+   {
+    "id": "eucast-dap",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -35433,9 +35656,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "spy-wt",
@@ -35569,6 +35790,92 @@
   "src": [
    {
     "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spy-wt",
+  "drug": "benzylpenicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "No clinical resistance has ever been reported.",
+  "src": [
+   {
+    "id": "m-strep",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spy-wt",
+  "drug": "ampicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active wherever penicillin is.",
+  "src": [
+   {
+    "id": "m-strep",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "m-pen",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "spy-wt",
+  "drug": "ceftriaxone",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "Active, but broader than penicillin.",
+  "src": [
+   {
+    "id": "m-ceph",
     "at": null,
     "checked": "2026-12-22"
    }
@@ -35739,7 +36046,8 @@
   "drug": "cefazolin",
   "site": "any",
   "sites_checked": [
-   "csf"
+   "csf",
+   "blood"
   ],
   "verdict": "none",
   "reason": "Cephalosporins have no activity against Listeria.",
@@ -35766,7 +36074,8 @@
   "drug": "ceftriaxone",
   "site": "any",
   "sites_checked": [
-   "csf"
+   "csf",
+   "blood"
   ],
   "verdict": "none",
   "reason": "Cephalosporins have no activity against Listeria.",
@@ -35793,7 +36102,8 @@
   "drug": "ceftazidime",
   "site": "any",
   "sites_checked": [
-   "csf"
+   "csf",
+   "blood"
   ],
   "verdict": "none",
   "reason": "Cephalosporins have no activity against Listeria.",
@@ -35847,7 +36157,8 @@
   "drug": "cefepime",
   "site": "any",
   "sites_checked": [
-   "csf"
+   "csf",
+   "blood"
   ],
   "verdict": "none",
   "reason": "Cephalosporins have no activity against Listeria.",
@@ -35874,7 +36185,8 @@
   "drug": "ceftaroline",
   "site": "any",
   "sites_checked": [
-   "csf"
+   "csf",
+   "blood"
   ],
   "verdict": "none",
   "reason": "Cephalosporins have no activity against Listeria.",
@@ -36701,6 +37013,87 @@
   "src": [
    {
     "id": "m-nit",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "lmo-wt",
+  "drug": "ampicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "The drug of choice, usually with gentamicin.",
+  "src": [
+   {
+    "id": "m-list",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "lmo-wt",
+  "drug": "benzylpenicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "An alternative to ampicillin.",
+  "src": [
+   {
+    "id": "m-list",
+    "at": null,
+    "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "lmo-wt",
+  "drug": "co-trimoxazole",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "works",
+  "reason": "The choice in penicillin allergy.",
+  "src": [
+   {
+    "id": "m-list",
     "at": null,
     "checked": "2026-12-22"
    }
@@ -38629,11 +39022,21 @@
   "bug": "cdi-wt",
   "drug": "tigecycline",
   "site": "gut",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
-  "needs_partner": null,
+  "sites_checked": [
+   "gut"
+  ],
+  "verdict": "works",
+  "reason": "ESCMID allows it in the vein beside oral therapy in severe-complicated disease.",
+  "src": [
+   {
+    "id": "escmid21cd",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
+  "needs_partner": [
+   "vancomycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -38642,9 +39045,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "cdi-wt",
@@ -38774,7 +39175,7 @@
    }
   ],
   "needs_partner": null,
-  "only_if": null,
+  "only_if": "given by mouth, tube or enema",
   "second_pass": {
    "result": "not done",
    "verdict": null,
@@ -38788,12 +39189,20 @@
   "bug": "cdi-wt",
   "drug": "teicoplanin",
   "site": "gut",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "gut"
+  ],
+  "verdict": "works",
+  "reason": "An oral alternative to vancomycin, with thinner evidence.",
+  "src": [
+   {
+    "id": "nelson17",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
   "needs_partner": null,
-  "only_if": null,
+  "only_if": "given by mouth",
   "second_pass": {
    "result": "not done",
    "verdict": null,
@@ -38801,9 +39210,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "cdi-wt",
@@ -39014,10 +39421,18 @@
   "bug": "nme-wt",
   "drug": "ampicillin",
   "site": "csf",
-  "sites_checked": [],
-  "verdict": "ungraded",
-  "reason": null,
-  "src": [],
+  "sites_checked": [
+   "csf"
+  ],
+  "verdict": "test",
+  "reason": "Only once the report shows it is penicillin susceptible.",
+  "src": [
+   {
+    "id": "cdc-mening",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
@@ -39027,9 +39442,7 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": [
-   "source"
-  ]
+  "waits_for": []
  },
  {
   "bug": "nme-wt",
@@ -40047,6 +40460,87 @@
     "id": "m-nit",
     "at": null,
     "checked": "2026-12-22"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "nme-wt",
+  "drug": "ceftriaxone",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "first",
+  "reason": "The first choice before and after the report.",
+  "src": [
+   {
+    "id": "cdc-mening",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "nme-wt",
+  "drug": "benzylpenicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Only once the report shows it is susceptible.",
+  "src": [
+   {
+    "id": "cdc-mening",
+    "at": null,
+    "checked": "2026-12-24"
+   }
+  ],
+  "needs_partner": null,
+  "only_if": null,
+  "second_pass": {
+   "result": "not done",
+   "verdict": null,
+   "reason": null,
+   "ruling": null,
+   "ruled_on": null
+  },
+  "waits_for": []
+ },
+ {
+  "bug": "nme-wt",
+  "drug": "ampicillin",
+  "site": "blood",
+  "sites_checked": [
+   "blood"
+  ],
+  "verdict": "test",
+  "reason": "Only once the report shows it is susceptible.",
+  "src": [
+   {
+    "id": "cdc-mening",
+    "at": null,
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41339,7 +41833,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41368,7 +41862,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41397,7 +41891,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41426,7 +41920,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41455,7 +41949,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41484,7 +41978,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41513,7 +42007,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41542,7 +42036,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41571,7 +42065,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41600,7 +42094,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41629,7 +42123,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41658,7 +42152,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41687,7 +42181,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41716,7 +42210,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41745,7 +42239,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41774,7 +42268,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41803,7 +42297,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41832,7 +42326,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41861,7 +42355,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41890,7 +42384,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41919,7 +42413,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41948,7 +42442,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -41977,7 +42471,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -42006,7 +42500,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -42035,7 +42529,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -42148,7 +42642,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -42229,7 +42723,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    },
    {
     "id": "m-tet",
@@ -42288,7 +42782,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    },
    {
     "id": "m-fq",
@@ -42322,7 +42816,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -42351,7 +42845,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
@@ -42484,7 +42978,7 @@
    {
     "id": "cdc-myco",
     "at": null,
-    "checked": "2026-12-22"
+    "checked": "2026-12-24"
    },
    {
     "id": "m-mac",
