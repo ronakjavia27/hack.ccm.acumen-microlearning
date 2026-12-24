@@ -18,7 +18,10 @@ import unicodedata
 
 # "against" only when the advice itself is negative: "Avoid X", "should not", "suggest against"; not "use Y and avoid X"
 AGAINST = re.compile(r"^\W*(?:(?:strongly |routinely )?(?:avoid|discourage)|do not|don't|never)\b|\bdo(?:es)? not (?:recommend|suggest|advise)\b|\b(?:recommend|suggest|advise)(?:s|ed|ing)?(?: \w+)? (?:against|not)\b"
-                     r"|\bshould (?:\w+ )?not\b|\bnot (?:routinely |generally )?(?:be (?:\w+ )?(?:used|performed|given|administered)|recommended|advised|suggested)\b|^against\b|\bis against\b", re.I)
+                     r"|\bshould (?:\w+ )?not\b|\bnot (?:routinely |generally |probably )?(?:be (?:\w+ )?(?:used|performed|given|administered)|recommended|advised|advisable|indicated|suggested)\b|^against\b|\bis against\b", re.I)
+# double negatives advise FOR something: "should not be denied / delayed / withheld", "should not differ"
+POSITIVE = re.compile(r"\bshould not (?:be (?:denied|delayed|withheld)|delay|differ)\b", re.I)
+NOT_BARE = re.compile(r"certainty|quality|level|evidence|statement|advice|opinion|consensus|agree|grade|class|\bLOE\b|report|recommendation|definition", re.I)
 STRENGTH = {"strong": "Strong", "conditional": "Conditional", "weak": "Weak", "moderate": "Moderate", "expert opinion": "Best practice advice"}
 CLS = {"Strong": "benefit", "Conditional": "mixed", "Weak": "mixed", "Moderate": "mixed"}
 BG = {"Strong": "green", "Conditional": "amber", "Weak": "amber", "Moderate": "amber", "Best practice advice": "blue", "Ungraded": "grey-l"}
@@ -56,9 +59,15 @@ def bullets(s):
 
 def grade(rec):
     lab = STRENGTH.get(str(rec.get("strength") or "").lower().replace("_", " ").strip(), "Ungraded")
-    against = bool(AGAINST.search((rec.get("statement") or "").split(";")[0]))
+    against = bool(AGAINST.search(POSITIVE.sub("", (rec.get("statement") or "").replace("*", "").split(";")[0])))
     cls = CLS.get(lab, "neutral")
     return ("harm" if against and lab == "Strong" else cls), lab + (", against" if against and lab in CLS else ""), lab
+
+
+def certainty(g):
+    """Second tag of a recommendation: 'certainty' is added only to a bare rating such as Moderate or 1A."""
+    g = g.replace("_", " ").strip()
+    return g[0].upper() + g[1:] + ("" if NOT_BARE.search(g) else " certainty")
 
 
 def numbers_for(recs):
@@ -119,8 +128,7 @@ def draft(path, slug, system, subtopic, source_file, outdir):
             cls, lab, _ = grade(r)
             L += ["::: trial", "tag %s: %s" % (cls, lab)]
             if flat(r.get("evidence_grade")):
-                g = flat(r["evidence_grade"])
-                L.append("tag neutral: %s" % (g[0].upper() + g[1:] + ("" if re.search(r"certainty|quality|level|evidence", g, re.I) else " certainty")))
+                L.append("tag neutral: " + certainty(flat(r["evidence_grade"])))
             L += ["t: " + flat(r.get("statement")), "meta: " + labels[n], ":::", ""]
             n += 1
         L += [":::", ""]
@@ -201,7 +209,7 @@ def compare(topic_path, src_path):
             left.remove(hit)
             if hit["tags"][:1] != [grade(r)[1]]:
                 bad.append("%s: strength is %r on the page, %r in the saved data" % (hit["meta"], (hit["tags"] or [""])[0], grade(r)[1]))
-            ev = plain(flat(r.get("evidence_grade"))).lower()
+            ev = re.sub(" certainty$", "", plain(flat(r.get("evidence_grade")).replace("_", " ")).lower())
             if ev and ev not in plain(" ".join(hit["tags"][1:])).lower():
                 bad.append("%s: certainty is %r on the page, %r in the saved data" % (hit["meta"], hit["tags"][1:], ev))
         bad += ["not in the saved data: %s %s" % (x["meta"], plain(x["t"])[:160]) for x in left]

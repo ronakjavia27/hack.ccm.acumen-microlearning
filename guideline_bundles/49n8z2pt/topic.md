@@ -1,4 +1,4 @@
-<!-- hcm-bundle: who-meningitis-manual-2026 | uid: 49n8z2pt | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: who-meningitis-manual-2026 | uid: 49n8z2pt | rev: 2 | dialect: 1 -->
 ---
 title: "WHO practical manual on meningitis diagnosis, treatment and care"
 h1: "Acute Meningitis 2026 (WHO)"
@@ -100,7 +100,7 @@ meta: Item 4
 :::
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 t: Antimicrobial therapy should not be delayed if it is not possible to perform LP or collect blood samples in advance.
 meta: Item 5
 :::
@@ -160,7 +160,7 @@ meta: Item 10
 :::
 
 ::: trial
-tag benefit: Strong
+tag harm: Strong, against
 t: Corticosteroids are not recommended in HIV-associated cryptococcal meningitis during the induction phase of treatment.
 meta: Item 11
 :::
@@ -200,7 +200,7 @@ meta: Item 13
 :::
 
 ::: trial
-tag benefit: Strong
+tag harm: Strong, against
 t: Medicines such as mannitol, acetazolamide, furosemide, or corticosteroids are not recommended for managing raised ICP in cryptococcal meningitis.
 meta: Item 14
 :::

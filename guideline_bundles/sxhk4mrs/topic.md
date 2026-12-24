@@ -1,4 +1,4 @@
-<!-- hcm-bundle: ssc-sepsis-guideline-2026 | uid: sxhk4mrs | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: ssc-sepsis-guideline-2026 | uid: sxhk4mrs | rev: 2 | dialect: 1 -->
 ---
 title: "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026"
 h1: "Surviving Sepsis Campaign 2026"
@@ -61,7 +61,7 @@ search_hint: "vasopressin, lactate, 53"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Moderate (screening), very low (standard operating procedures), moderate (quality improvement) certainty
+tag neutral: Moderate (screening), very low (standard operating procedures), moderate (quality improvement)
 t: For hospitals and health systems, we recommend using a performance improvement program for sepsis, including sepsis screening for acutely ill, high-risk patients; standard operating procedures for treatment; and implementation of sepsis quality improvement strategies.
 meta: Rec 1
 :::

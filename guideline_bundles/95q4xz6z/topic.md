@@ -1,4 +1,4 @@
-<!-- hcm-bundle: aidaa-difficult-airway-2025 | uid: 95q4xz6z | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: aidaa-difficult-airway-2025 | uid: 95q4xz6z | rev: 1 | dialect: 1 -->
 ---
 title: "All India Difficult Airway Association 2025 Guidelines for the management of unanticipated difficult airway in adults under general anaesthesia"
 h1: "Difficult Airway (AIDAA) 2025"
@@ -137,11 +137,11 @@ meta: Item 5
 - The **sniffing position** should be considered as the initial position for tracheal intubation as it provides easier conditions.
 - The **ramped position** or **head elevated laryngoscopy position (HELP)** offers better glottic visualisation in morbidly obese patients.
 - **Propofol** is the most commonly used induction agent and provides **superior** intubating conditions.
-- **Neuromuscular blocking agents (NMBAs)** should be administered to improve mask ventilation when difficulty is encountered; **rocuronium** is preferred as it can be rapidly reversed with **sugammadex 16 mg/kg**.
+- **Neuromuscular blocking agents (NMBAs)** should be administered to improve mask ventilation when difficulty is encountered; **rocuronium** is preferred as it can be rapidly reversed with **sugammadex 16 mg/kg**. In complete ventilation failure, emergency cricothyroidotomy remains the default: reversal takes time, is not always successful, and may be considered only if there is no hypoxemia and the dose is at hand.
 - **Videolaryngoscopy (VL)** is recommended as the primary device or in rescue situations to improve intubation success rate.
 - A **bougie** may be considered to improve intubation success with a Macintosh blade laryngoscope.
 - Use of a **stylet** is beneficial to improve intubation success with hyper-angulated videolaryngoscopes.
-- Confirm tracheal tube position with **continuous waveform capnography**; verify sustained exhaled CO₂ meeting all four PUMA criteria over at least seven breaths.
+- Confirm tracheal tube position with **continuous waveform capnography**; verify sustained exhaled CO₂ meeting all four PUMA criteria: (1) amplitude rises during exhalation and falls during inspiration, (2) consistent or increasing amplitude over at least seven breaths, (3) peak more than 7.5 mmHg above baseline, (4) reading clinically appropriate.
 
 :::
 
@@ -256,7 +256,7 @@ meta: Item 10
 | --- | --- | --- | --- |
 | ! Propofol | Not specified (titrated to effect) | Induction of general anaesthesia; suppresses laryngeal reflexes for superior intubating conditions. | Hypotension, respiratory depression. |
 | ! Rocuronium | ≥1.2 mg/kg IV for rapid sequence induction; standard dose not specified for routine use. | Neuromuscular blockade to facilitate tracheal intubation and improve mask ventilation. | Anaphylaxis (incidence may be higher than other non-depolarising NMBAs). |
-| ! Sugammadex | 16 mg/kg IV for immediate reversal of profound neuromuscular blockade. | Reversal of rocuronium-induced neuromuscular blockade in a 'complete ventilation failure' scenario to restore spontaneous ventilation. | Hypersensitivity reactions, bradycardia. |
+| ! Sugammadex | 16 mg/kg IV for immediate reversal of profound neuromuscular blockade. | Reversal of rocuronium-induced neuromuscular blockade; in complete ventilation failure only if there is no hypoxemia. Emergency cricothyroidotomy is the default. | Hypersensitivity reactions, bradycardia. |
 | ! Succinylcholine | Not specified (standard dose) | Alternative neuromuscular blocker for rapid sequence induction when rocuronium is contraindicated. | Hyperkalemia, malignant hyperthermia, bradycardia, muscle fasciculations. |
 | ! Oxygen | Nasal cannula at 10–15 L/min (NODESAT) or High-Flow Nasal Oxygen (THRIVE) up to 70 L/min. | Apnoeic oxygenation during tracheal intubation and airway rescue to prolong safe apnoea time and prevent desaturation. | Barotrauma (rare with THRIVE), nasal dryness/discomfort. |
 

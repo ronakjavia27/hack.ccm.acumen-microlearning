@@ -1,4 +1,4 @@
-<!-- hcm-bundle: french-sickle-cell-emergencies-2025 | uid: 4sa43e32 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: french-sickle-cell-emergencies-2025 | uid: 4sa43e32 | rev: 2 | dialect: 1 -->
 ---
 title: "Guidelines for the management of emergencies and critical illness in pediatric and adult patients with sickle cell disease"
 h1: "Sickle Cell Emergencies 2025"
@@ -58,7 +58,7 @@ search_hint: "chest syndrome, exchange, DHTR"
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Adults: Admission to ICU should probably be considered in adults with SCD who need red blood cell exchange or are at risk of an unfavourable outcome, such as those with tachypnea, acute kidney injury, or arterial hypotension.
 meta: Rec 1.1
 :::
@@ -102,7 +102,7 @@ meta: Rec 3.1
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Pediatrics: A protocolized analgesic treatment algorithm (Fig. 2) should probably be initiated immediately in children with SCD presenting with a painful crisis.
 meta: Rec 3.2
 :::
@@ -115,14 +115,14 @@ meta: Rec 4
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Incentive spirometry should probably be used to prevent the onset of ACS in adults and children with SCD who experience VOC, especially in cases of chest or back pain in adults.
 meta: Rec 5
 :::
 
 ::: trial
-tag mixed: Conditional
-tag neutral: Grade 2- certainty
+tag mixed: Conditional, against
+tag neutral: Grade 2-
 t: Systematic overhydration is probably not advisable in adults and children with SCD experiencing VOC, due to the potential for serious complications and the lack of demonstrated benefits.
 meta: Rec 6.1
 :::
@@ -161,14 +161,14 @@ meta: Rec 6.3
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Adults: Lung ultrasound should probably be used to improve the diagnosis of ACS in adults with SCD exhibiting clinical signs suggestive of ACS.
 meta: Rec 7.1
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Pediatrics: Either lung ultrasound or standard chest X-ray should probably be used for the diagnosis of ACS in children with SCD exhibiting clinical signs suggestive of ACS.
 meta: Rec 7.2
 :::
@@ -187,7 +187,7 @@ meta: Rec 8.2
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Adults: Right ventricular stress should probably be assessed with echocardiography for prognostic evaluation in adult patients with severe ACS.
 meta: Rec 9.1
 :::
@@ -200,14 +200,14 @@ meta: Rec 9.2
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: Systemic corticosteroid therapy should probably not be used routinely for the management of ACS in adults and children with SCD.
 meta: Rec 10
 :::
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: Adults: Non-invasive ventilation should probably not be used routinely during ACS in adults with SCD.
 meta: Rec 11.1
 :::
@@ -220,35 +220,35 @@ meta: Rec 11.2
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: High-dose nitric oxide should probably not be used routinely for the management of adults and children with SCD developing VOC or ACS.
 meta: Rec 12
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No specific recommendation certainty
+tag neutral: No specific recommendation
 t: Currently available data do not allow a recommendation to be made regarding the use of therapeutic anticoagulation in adult and pediatric patients with ACS without documented deep vein thrombosis or pulmonary artery thrombosis.
 meta: Rec 13
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No specific recommendation certainty
+tag neutral: No specific recommendation
 t: Adults: Thromboprophylaxis is indicated in acutely ill medical patients, including those with ACS.
 meta: Rec 14.1
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Pediatrics: Prophylactic anticoagulation should probably be used in children with SCD with ACS in the following cases: pubertal onset, a history of deep vein thrombosis, central venous catheterization, COVID-19, or Moya-Moya disease (after an individual assessment of the risk-benefit ratio).
 meta: Rec 14.2
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: The panel makes no recommendation on procalcitonin for initiating antibiotic treatment in adult and children with ACS.
 meta: Rec 15
 :::
@@ -261,14 +261,14 @@ meta: Rec 16.1
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Pediatrics: Empirical antibiotic therapy targeting intracellular pathogens should probably be used in combination with an antibiotic targeting pyogenic bacteria in children with ACS.
 meta: Rec 16.2
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: In adult and pediatric patients with SCD experiencing severe or difficult-to-treat infections, and without renal insufficiency, intravenous beta-lactams should probably be administered using a loading dose followed by continuous administration, or an increased number of doses per day, in order to improve their pharmacokinetics and pharmacodynamics.
 meta: Rec 17
 :::
@@ -353,14 +353,14 @@ meta: Rec 19.7
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: Transfusion therapy should probably not be performed in adult and pediatric patients with SCD presenting with Delayed Haemolytic Transfusion Reaction.
 meta: Rec 19.8
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Adults: The Mekontso Dessap nomogram should probably be used to diagnose DHTR in adult patients with SCD.
 meta: Rec 20.1
 :::
@@ -385,7 +385,7 @@ meta: Rec 21.1
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: Pediatrics: The Narbey predictive score should probably not be used in children with SCD to assess the risk of DHTR.
 meta: Rec 21.2
 :::

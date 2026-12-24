@@ -1,4 +1,4 @@
-<!-- hcm-bundle: who-peripheral-catheter-infection-2024 | uid: cc4ejq2t | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: who-peripheral-catheter-infection-2024 | uid: cc4ejq2t | rev: 1 | dialect: 1 -->
 ---
 title: "Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters. Part I: peripheral catheters"
 h1: "Peripheral Catheter Infection Prevention 2024"
@@ -50,35 +50,35 @@ search_hint: "PIVC, PICC, no-touch"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that all clinicians should be appropriately educated in the indications for intravascular catheter (PIVC, PICC, PAC) use, the proper procedures for their use, and the appropriate infection control measures to prevent catheter-related infections in adults, adolescents, children and neonates.
 meta: GPS 1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that clinicians should be regularly assessed for their knowledge and adherence to guidelines related to appropriately managing intravascular catheters in adults, adolescents, children and neonates.
 meta: GPS 2
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that all clinicians should be appropriately trained in hand hygiene procedures in the context of the WHO multimodal improvement strategy for hand hygiene to prevent catheter-related infections in adults, adolescents, children and neonates.
 meta: GPS 3
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that hand hygiene should be performed at any time indicated according to the "Five moments" during catheter insertion, maintenance, access and removal practices, preferably using the WHO hand rub technique with alcohol-based hand rub products (allow hands to dry) or by hand washing with soap and water and using single-use or clean towels to dry hands.
 meta: GPS 4
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that all clinicians should be appropriately trained in the aseptic no-touch technique to prevent catheter-related infections in adults, adolescents, children and neonates.
 meta: GPS 5
 :::
@@ -101,7 +101,7 @@ meta: GPS 5
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends using a sterile technique for the insertion of a PICC and PAC in adults, adolescents, children and neonates.
 meta: GPS 6
 :::
@@ -132,7 +132,7 @@ meta: Rec 1
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that adequate skin disinfection should always be used prior to the insertion of a PIVC, PICC and PAC in adults, adolescents, children and neonates.
 meta: GPS 7
 :::
@@ -187,7 +187,7 @@ meta: Rec 3
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that clinicians inserting a PIVC or PICC in adults, adolescents or children, wear single-use gloves at the time of catheter insertion.
 meta: GPS 8
 :::
@@ -201,7 +201,7 @@ meta: Rec 4
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that clinicians inserting a PICC or PAC use single-use sterile gloves compared to non-sterile gloves in adults, adolescents, children and neonates.
 meta: GPS 9
 :::
@@ -232,7 +232,7 @@ meta: Rec 5
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that clinicians use a standardized insertion pack/kit when inserting a PICC or PAC in adults, adolescents, children and neonates.
 meta: GPS 10
 :::
@@ -384,7 +384,7 @@ meta: Rec 16
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that for all PIVCs, PICCs and PACs the insertion site should be maintained using a formal sterile dressing protocol in adults, adolescents, children and neonates.
 meta: GPS 11
 :::
@@ -398,7 +398,7 @@ meta: Rec 17
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends that after product administration via a PIVC or PICC, the catheter should be flushed with a compatible sterile fluid (saline or other) in adults, adolescents, children and neonates.
 meta: GPS 12
 :::
@@ -436,7 +436,7 @@ meta: Rec 19
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends using a formal sterile or aseptic protocol to access PIVCs, PICCs and PACs in adults, adolescents, children and neonates.
 meta: GPS 13
 :::
@@ -467,7 +467,7 @@ meta: Rec 20
 
 ::: trial
 tag benefit: Strong
-tag neutral: Good practice statement certainty
+tag neutral: Good practice statement
 t: WHO recommends inspecting PIVCs in adults, adolescents, children and neonates at least daily to assess for signs of inflammation and infection at the insertion site and vein to guide whether the catheter should be removed.
 meta: GPS 14
 :::

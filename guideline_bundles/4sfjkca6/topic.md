@@ -1,4 +1,4 @@
-<!-- hcm-bundle: aha-perinatal-heart-failure-2026 | uid: 4sfjkca6 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: aha-perinatal-heart-failure-2026 | uid: 4sfjkca6 | rev: 1 | dialect: 1 -->
 ---
 title: "Heart Failure Occurring in the Perinatal Period: A Scientific Statement From the American Heart Association"
 h1: "Perinatal Heart Failure 2026 (AHA)"
@@ -36,8 +36,7 @@ search_hint: "CMQCC, ARNI, PPCM"
 ### Strength of the recommendations
 
 ::: dist
-- Strong | 65 | 11 {b bg=green}
-- Conditional | 35 | 6 {b bg=amber}
+- Ungraded | 100 | 17 {b bg=grey-l}
 :::
 
 ### Key points
@@ -56,13 +55,15 @@ search_hint: "CMQCC, ARNI, PPCM"
 ::: tab recs on "Recommendations (2)"
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Apply the universal definition of heart failure (symptoms/signs + objective evidence of congestion or elevated natriuretic peptides) to diagnose HF in the perinatal period, with an LVEF threshold of <50%.
 meta: Item 1
 :::
 
 ::: trial
-tag mixed: Conditional
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Interpret natriuretic peptide levels with caution, using BNP <100 pg/mL and NT-proBNP <128 pg/mL as high-negative-predictive-value cutoffs to exclude HF in pregnancy.
 meta: Item 2
 :::
@@ -88,7 +89,8 @@ meta: Item 2
 ::: tab recs on "Recommendations (1)"
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Recognize the significant racial and ethnic disparities in perinatal HF outcomes, with Black women facing higher incidence, later diagnosis, lower recovery rates, and higher mortality.
 meta: Item 3
 :::
@@ -114,19 +116,22 @@ meta: Item 3
 ::: tab recs on "Recommendations (3)"
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Implement the CMQCC CVD Risk Assessment Algorithm universally in pregnancy and postpartum care to screen for HF risk, integrating it into electronic health records.
 meta: Item 4
 :::
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: For patients with a positive CMQCC screen (at least 1 point in each group or total ≥4 points), proceed with ECG, natriuretic peptides, and echocardiogram as initial diagnostic tests.
 meta: Item 5
 :::
 
 ::: trial
-tag mixed: Conditional
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Extend postpartum cardiovascular follow-up beyond the traditional 6-week visit, with earlier and more frequent assessments for high-risk women, continuing through 12 months postpartum.
 meta: Item 6
 :::
@@ -152,37 +157,43 @@ meta: Item 6
 ::: tab recs on "Recommendations (6)"
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Optimize guideline-directed medical therapy to a pregnancy-safe regimen (β-blockers, hydralazine, nitrates, loop diuretics) at confirmation of pregnancy, discontinuing ACE inhibitors, ARBs, ARNIs, and SGLT2 inhibitors.
 meta: Item 7
 :::
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Perform serial transthoracic echocardiograms and natriuretic peptide assessments in each trimester for women with preexisting LVSD, and repeat with any change in symptoms or clinical status.
 meta: Item 8
 :::
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: For acute severe HF with cardiogenic shock, manage in centers with interventional cardiology, advanced HF/transplant, cardiothoracic surgery, and cardio-obstetric team expertise.
 meta: Item 9
 :::
 
 ::: trial
-tag mixed: Conditional
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Prefer vaginal delivery with neuraxial analgesia for patients with LVSD; reserve cesarean delivery for obstetric or fetal indications, and avoid general anesthesia when possible.
 meta: Item 10
 :::
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Initiate early postpartum diuresis and GDMT optimization, with close hemodynamic monitoring during the immediate postpartum period to mitigate cardiac decompensation risk.
 meta: Item 11
 :::
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Counsel women of reproductive age with HF on contraception: recommend long-acting reversible contraceptives (hormonal IUDs); avoid estrogen-containing methods in moderate/severe LV dysfunction.
 meta: Item 12
 :::
@@ -208,19 +219,22 @@ meta: Item 12
 ::: tab recs on "Recommendations (3)"
 
 ::: trial
-tag mixed: Conditional
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Schedule postpartum follow-up visits at short intervals (every 1-2 weeks for the first 6-8 weeks, then every 12 weeks through the first year) for women with perinatal HF, with consideration of extended follow-up for up to 3 years.
 meta: Item 13
 :::
 
 ::: trial
-tag mixed: Conditional
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Consider wearable cardioverter defibrillators rather than early implantable cardioverter defibrillators in newly diagnosed PPCM with severely reduced LVEF, given the potential for LVEF recovery within 3-6 months.
 meta: Item 14
 :::
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Ensure coordinated care transitions from obstetric/maternal-fetal medicine teams to cardiology or primary care, utilizing postpartum transition care clinics or medical home models.
 meta: Item 15
 :::
@@ -245,13 +259,15 @@ meta: Item 15
 ::: tab recs on "Recommendations (2)"
 
 ::: trial
-tag benefit: Strong
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Prioritize research to establish pregnancy-specific echocardiographic reference ranges, natriuretic peptide thresholds, and standardized diagnostic protocols for PPCM.
 meta: Item 16
 :::
 
 ::: trial
-tag mixed: Conditional
+tag neutral: Ungraded
+tag neutral: Scientific statement, no grade
 t: Evaluate and implement AI-guided screening tools (ECG-based deep learning models) in obstetric populations to enhance early detection of LVSD, with validation in larger, diverse cohorts.
 meta: Item 17
 :::

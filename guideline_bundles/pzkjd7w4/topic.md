@@ -1,4 +1,4 @@
-<!-- hcm-bundle: sfmu-srlf-respiratory-distress-ed-2025 | uid: pzkjd7w4 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: sfmu-srlf-respiratory-distress-ed-2025 | uid: pzkjd7w4 | rev: 1 | dialect: 1 -->
 ---
 title: "Guidelines for the Initial Assessment of Respiratory Distress in the Emergency Department"
 h1: "Respiratory Distress in the ED 2025"
@@ -157,7 +157,7 @@ meta: Rec 3.1.3
 :::
 
 ::: trial
-tag benefit: Strong
+tag harm: Strong, against
 tag neutral: GRADE 1, High level of evidence
 t: Venous blood gas (VBG) is NOT recommended for assessing the degree of hypoxemia due to high discordance with arterial values.
 meta: Rec 3.2.1
@@ -184,7 +184,7 @@ meta: Rec 3.2.4
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: There is insufficient evidence to recommend measuring C-Reactive Protein (CRP) or Procalcitonin (PCT) to guide the initiation of antibiotic therapy in ED patients with acute dyspnea and suspected lower respiratory tract infections.
 meta: Rec 3.4.1
 :::

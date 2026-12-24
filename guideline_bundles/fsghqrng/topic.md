@@ -1,8 +1,8 @@
-<!-- hcm-bundle: wfns-ventriculostomy-cisternostomy-tbi-2026 | uid: fsghqrng | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: wfns-ventriculostomy-cisternostomy-tbi-2026 | uid: fsghqrng | rev: 1 | dialect: 1 -->
 ---
 title: "Recommendations for ventriculostomy and cisternostomy in TBI management: Results of the WFNS-Neurotraumatology committee “Cusco consensus”"
 h1: "EVD and Cisternostomy in TBI 2026"
-subtitle: "WFNS · 2026 · 18 recommendations"
+subtitle: "WFNS · 2026 · 21 recommendations"
 system: "Trauma"
 subtopic: "Traumatic Brain Injury"
 chips: ["WFNS", "2026", "Guideline"]
@@ -28,15 +28,14 @@ search_hint: "Kocher, ventriculitis, Liliequist"
 - **About:** An international consensus providing 69 expert-derived statements to standardize the use of ventriculostomy and cisternostomy for managing intracranial hypertension in traumatic brain injury.
 - **Issued by:** WFNS
 - **Year:** 2026
-- **Recommendations:** 18 in 6 sections
+- **Recommendations:** 21 in 6 sections
 - **Method:** A Delphi process involving a systematic literature review, statement formulation, and iterative blinded voting using a 5-point Likert scale with a predefined consensus threshold of ≥75% agreement among 16 expert neurosurgeons.
 :::
 
 ### Strength of the recommendations
 
 ::: dist
-- Strong | 72 | 13 {b bg=green}
-- Conditional | 28 | 5 {b bg=amber}
+- Ungraded | 100 | 21 {b bg=grey-l}
 :::
 
 ### Key points
@@ -55,15 +54,15 @@ search_hint: "Kocher, ventriculitis, Liliequist"
 ::: tab recs on "Recommendations (2)"
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level I-II
+tag neutral: Ungraded
+tag neutral: Evidence-based (Level I-II)
 t: EVD placement in TBI is indicated primarily for CSF diversion to manage intracranial hypertension, including post-traumatic hydrocephalus, intraventricular hemorrhage, and neurological decline from elevated ICP.
 meta: Item 1
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level II-III
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: EVD placement should occur early when indicated, without delaying urgent life-saving procedures.
 meta: Item 2
 :::
@@ -84,34 +83,48 @@ meta: Item 2
 ## Ventriculostomy Surgical Technique and Monitoring {#r2-ventriculostomy-surgical-technique-an toc="EVD: how"}
 
 ::: tabs t2
-::: tab recs on "Recommendations (4)"
+::: tab recs on "Recommendations (6)"
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level II-III
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: Use Kocher's point on the non-dominant side for EVD insertion, directing the catheter perpendicular to the calvarium toward the foramen of Monro, with depth guided by CSF return.
 meta: Item 3
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level II-III
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: Employ long subcutaneous tunneling and secure fixation to reduce catheter displacement and infection.
 meta: Item 4
 :::
 
 ::: trial
-tag mixed: Conditional
-tag neutral: Level II-III
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: Consider combined ICP monitoring strategies (EVD + intraparenchymal sensor) when both CSF drainage and reliable continuous ICP data are required.
 meta: Item 5
 :::
 
 ::: trial
-tag mixed: Conditional
-tag neutral: Level IV/E
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: Individualize CSF drainage strategy (continuous vs. intermittent) based on ICP trends after stabilization.
 meta: Item 6
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Technical table certainty
+t: Set the drainage chamber **10–20 cm H2O** above the anatomical reference (tragus), based on ICP/CPP targets and CT findings.
+meta: Item 19
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Technical table certainty
+t: For CPP calculation, reference MAP to the **tragus**, not the heart, since cardiac reference overestimates CPP. For systemic hemodynamic targets, MAP may be referenced at the heart level.
+meta: Item 20
 :::
 
 :::
@@ -135,41 +148,48 @@ meta: Item 6
 ## Ventriculostomy Infection Prevention and Management {#r3-ventriculostomy-infection-prevention toc="EVD infection"}
 
 ::: tabs t3
-::: tab recs on "Recommendations (5)"
+::: tab recs on "Recommendations (6)"
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level I-II
+tag neutral: Ungraded
+tag neutral: Evidence-based (Level I-II)
 t: Administer preoperative antibiotics for EVD insertion.
 meta: Item 7
 :::
 
 ::: trial
-tag harm: Strong, against
-tag neutral: Level I-II
+tag neutral: Ungraded
+tag neutral: Evidence-based (Level I-II)
 t: Do not use routine postoperative antibiotic prophylaxis or scheduled catheter exchange to prevent infection.
 meta: Item 8
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level I-II
+tag neutral: Ungraded
+tag neutral: Evidence-based (Level I-II)
 t: Remove the EVD as soon as clinically feasible to minimize infection risk.
 meta: Item 9
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level I-II
+tag neutral: Ungraded
+tag neutral: Evidence-based (Level I-II)
 t: Diagnose ventriculitis by integrating clinical signs, CSF culture (≥1 positive), and CSF laboratory parameters (leukocytosis, hypoglycorrhachia, elevated protein).
 meta: Item 10
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level I-II
+tag neutral: Ungraded
+tag neutral: Evidence-based (Level I-II)
 t: Treat EVD-associated infection with prompt catheter removal and appropriate intravenous antimicrobial therapy; consider adjunctive intraventricular antibiotics for refractory cases.
 meta: Item 11
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Technical table certainty
+t: Incubate CSF cultures for up to **10 days** to detect Cutibacterium acnes. A negative Gram stain does not exclude infection.
+meta: Item 21
 :::
 
 :::
@@ -196,15 +216,15 @@ meta: Item 11
 ::: tab recs on "Recommendations (2)"
 
 ::: trial
-tag mixed: Conditional
-tag neutral: Level III-IV/E
-t: Consider cisternostomy as an adjunctive procedure for selected TBI patients with refractory intracranial hypertension and significant traumatic subarachnoid hemorrhage.
+tag neutral: Ungraded
+tag neutral: Consensus statement
+t: Consider cisternostomy as an adjunctive procedure for selected TBI patients with documented intracranial hypertension or refractory brain edema, supported by significant traumatic subarachnoid hemorrhage and obliterated basal cisterns on imaging.
 meta: Item 12
 :::
 
 ::: trial
-tag mixed: Conditional, against
-tag neutral: Level IV/E
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: Do not perform cisternostomy in patients with isolated diffuse axonal injury without intracranial hypertension or with anterior/middle fossa skull base fractures.
 meta: Item 13
 :::
@@ -228,22 +248,22 @@ meta: Item 13
 ::: tab recs on "Recommendations (3)"
 
 ::: trial
-tag mixed: Conditional
-tag neutral: Level IV/E
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: Use a microsurgical frontal approach with magnification for cisternostomy, prioritizing intradural dissection and opening of the Liliequist membrane.
 meta: Item 14
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level II-III
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: Connect all cisternostomy patients to a closed sterile drainage system with gravity-based drainage set at **5–7 cm H2O** above the tragus.
 meta: Item 15
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level II-III
+tag neutral: Ungraded
+tag neutral: Consensus statement
 t: Limit cisternostomy catheter duration to a maximum of **7 days**.
 meta: Item 16
 :::
@@ -271,15 +291,15 @@ meta: Item 16
 ::: tab recs on "Recommendations (2)"
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level I-II
+tag neutral: Ungraded
+tag neutral: Evidence-based (Level I-II)
 t: Apply the same diagnostic criteria for EVD-associated infection to cisternostomy, including CSF culture and laboratory analysis.
 meta: Item 17
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Level I-II
+tag neutral: Ungraded
+tag neutral: Evidence-based (Level I-II)
 t: Manage suspected cisternostomy infection with prompt broad-spectrum antibiotics and catheter removal if the system is involved.
 meta: Item 18
 :::

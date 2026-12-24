@@ -1,4 +1,4 @@
-<!-- hcm-bundle: api-snakebite-acute-kidney-injury-2026 | uid: 8atsn8rh | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: api-snakebite-acute-kidney-injury-2026 | uid: 8atsn8rh | rev: 1 | dialect: 1 -->
 ---
 title: "Clinical Practice Recommendations: Snakebite-envenomation-associated Acute Kidney Injury"
 h1: "Snakebite Kidney Injury 2026"
@@ -56,14 +56,14 @@ search_hint: "antivenom, 20WBCT, VICC"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Immobilize the bitten limb at heart level and immediately transport the patient to an antivenom-capable facility without applying tourniquets, incisions, suction, or ice.
 meta: Rec 1.1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Establish large-bore venous access, initiate hemodynamic resuscitation with **balanced crystalloids**, and maintain target urine output at **≥0.5 mL/kg/h**.
 meta: Rec 1.2
 :::
@@ -90,14 +90,14 @@ meta: Rec 1.2
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Administer **10 vials** of **polyvalent ASV** IV over **30–60 minutes** promptly upon confirming systemic envenomation, using identical initial dosing in adults, children, and pregnant women.
 meta: Rec 2.1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Re-evaluate coagulation parameters every **6 hours** in hemotoxic envenomation and administer additional **ASV** (**2–6 vials** or repeat **10 vials**) if coagulopathy or active bleeding persists.
 meta: Rec 2.2
 :::
@@ -124,14 +124,14 @@ meta: Rec 2.2
 
 ::: trial
 tag harm: Strong, against
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Do not routinely administer blood products for isolated laboratory coagulopathy; reserve **FFP** and **cryoprecipitate** for active life-threatening bleeding or urgent pre-procedural prep following **ASV**.
 meta: Rec 3.1
 :::
 
 ::: trial
 tag harm: Strong, against
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Avoid therapeutic plasma exchange for snakebite-associated TMA unless true thrombotic thrombocytopenic purpura with **ADAMTS13 <10%** is established.
 meta: Rec 3.2
 :::
@@ -158,14 +158,14 @@ meta: Rec 3.2
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Screen all snakebite victims for AKI using KDIGO criteria, eliminate nephrotoxic drugs (**NSAIDs**, **aminoglycosides**, **radiocontrast**), and adjust drug doses according to kidney function.
 meta: Rec 4.1
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Initiate early hydration and consider urine alkalinization for significant pigmenturia from rhabdomyolysis, while closely monitoring for hyperkalemia and fluid overload.
 meta: Rec 4.2
 :::
@@ -191,7 +191,7 @@ meta: Rec 4.2
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Initiate KRT based on absolute clinical indications (KDIGO) rather than isolated serum creatinine thresholds, utilizing **heparin-free dialysis** or **regional citrate anticoagulation** in patients with coagulopathy.
 meta: Rec 5.1
 :::
@@ -216,7 +216,7 @@ meta: Rec 5.1
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Perform percutaneous kidney biopsy under ultrasound guidance only after resolving coagulopathy in patients with unexplained AKI or non-recovery beyond **2–3 weeks**.
 meta: Rec 6.1
 :::
@@ -241,7 +241,7 @@ meta: Rec 6.1
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Establish a structured post-discharge follow-up protocol at **2–4 weeks**, **3 months**, and **12 months** for all SAKI survivors to detect and manage progression to chronic kidney disease.
 meta: Rec 7.1
 :::

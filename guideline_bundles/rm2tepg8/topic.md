@@ -1,4 +1,4 @@
-<!-- hcm-bundle: acg-hepatic-encephalopathy-2026 | uid: rm2tepg8 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: acg-hepatic-encephalopathy-2026 | uid: rm2tepg8 | rev: 1 | dialect: 1 -->
 ---
 title: "ACG Clinical Guideline: Hepatic Encephalopathy"
 h1: "ACG Hepatic Encephalopathy 2026"
@@ -79,7 +79,7 @@ meta: Rec 3
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: Insufficient evidence certainty
+tag neutral: Insufficient evidence
 t: There is insufficient evidence to recommend for or against routine treatment of MHE/CHE for prevention of OHE.
 meta: Rec 4
 :::

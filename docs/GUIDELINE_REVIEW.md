@@ -1,52 +1,48 @@
 # Guideline pages: open points for the owner
 
-63 pages, one for each saved guideline. Pages repeat the saved summaries word for word; the checker proves wording and structure against that saved data, **not** against the PDFs. Points below were seen while writing the cards, MCQs and pearls. Remove a line once it is settled.
+60 pages, one for each saved guideline. Pages marked "checked against the source" below were compared with the PDF or the journal text; every other page repeats the saved summary word for word, and the checker proves wording and structure against that saved data, **not** against the paper. Remove a line once it is settled.
 
-## PDFs needed
+## Checked against the source (2026-12-24)
 
-### A. Content is missing or was reworded
+| Guideline | Source | Result |
+|---|---|---|
+| Surviving Sepsis Campaign 2026 | PDF | all 129 recommendations (was 99) |
+| Acute Pancreatitis 2026 (iLATAM-AP) | PDF | 56 printed statements replace 45 paraphrased ones |
+| Infective Endocarditis 2026 (JCS) | PDF | 95 recommendations with class and level (was 19) |
+| Acute Pulmonary Embolism 2026 | PDF | 139 graded recommendations (was 32); breastfeeding advice corrected; doses that the guideline does not give removed |
+| Controlled DCD in Adults 2026 (ESOT) | PDF | 39 recommendations; missing section 3 added |
+| COPD (GOLD) | PDF of the 2027 report | page moved to the 2027 report, 38 statements in our own words (watermarked source) |
+| Care After ECPR 2026 (CARES) | PMC13055803 | all 42 position statements; year corrected; ventilator and sweep settings that the paper does not give removed |
+| Interventional Radiology in Trauma 2026 | PMC13282293 | 9 organ-specific statements added |
+| EVD and Cisternostomy in TBI 2026 | PMC13316618 | invented strengths removed, one item corrected, 3 added; the full 69-statement table is an image and is still not on the page |
+| Sickle Cell Emergencies 2025 | PMC12123041 | all 45 recommendations were already there; Rec 6.1 now "against" |
+| Lower GI Bleeding 2026 (JTACS) | PMC13412330 | no grades in the paper; the Oakland gap at 111-119 mmHg is in the paper itself; year corrected |
+| Carbapenem-Resistant GNB 2026 | PMC13407482 | figures match the paper, which prints two sets itself and gives no doses |
+| AKI and Renal Replacement 2022 | PMC9989875 | Item 12 reworded as printed; the paper prints the ionized calcium target in mg/dL, the page gives mmol/L and says so |
+| Antibiotics in the Critically Ill 2024 | PMC11369928 | the paper prints both voriconazole doses (3 and 4 mg/kg); the drug table now says so |
+| Difficult Airway (AIDAA) 2025 | PMC12643155 | limits of sugammadex rescue and the four PUMA criteria added |
+| Perinatal Heart Failure 2026 (AHA) | PMC13841011 | no graded recommendations in the paper; strengths removed |
+
+## Removed from the portal (2026-12-24)
+
+Content was missing and no source could be obtained, so the owner approved removing them entirely (page, cards, MCQs, pearls, saved summary, ledger row). To bring one back, drop its PDF or a new bundle.
+
+- Acute Ischemic Stroke 2026 (AHA/ASA), doi 10.1161/STR.0000000000000513
+- Pulmonary Hypertension and VTE 2025 (JCS), doi 10.1253/circj.CJ-25-1144
+- Shock and Hemodynamic Monitoring 2025 (ESICM), doi 10.1007/s00134-025-08137-z
+
+## PDFs still needed
 
 | Guideline | File | Why |
 |---|---|---|
-| Surviving Sepsis Campaign 2026 | `SUrviving Sepsis Campaign Guidelines 2026.pdf` | 29 recommendation numbers missing |
-| Upper GI Hemorrhage 2026 (JTACS) | `evidence_based,_cost_effective_management_of_upper.3.pdf` | only 3 summary statements saved |
-| Acute Pancreatitis 2026 (iLATAM-AP) | `UEG Journal - 2026 - Cárdenas‐Jaén - AEG‐AESPANC‐OPGE‐SIED‐SPG Ibero‐Latin American Guidelines on Acute Pancreatitis .pdf` | 20 recommendations became 45 paraphrased ones |
-| Infective Endocarditis 2026 (JCS) | `advpub_CJ-25-0987.pdf` | 14 of 19 ungraded; outpatient antibiotic criteria; timing conflicts |
-| Interventional Radiology in Trauma 2026 | `s00330-026-12440-8.pdf` | organ-specific advice missing |
-| Controlled DCD in Adults 2026 | `ti-39-16284.pdf` | section 3 missing |
-| Sickle Cell Emergencies 2025 | `Sickle cell emergencies.pdf` | 9 recommendation numbers missing |
-| Acute Pulmonary Embolism 2026 | `creager-et-al-2026-2026-aha-acc-accp-acep-chest-scai-shm-sir-svm-svn-guideline-for-the-evaluation-and-management-of_1.pdf` | reperfusion and discharge recommendations missing; warfarin while breastfeeding contradicts itself |
-| EVD and Cisternostomy in TBI 2026 | `1-s2.0-S2772529426002183-main.pdf` | 18 of 69 statements |
-| Pulmonary Hypertension and VTE 2025 | `advpub_CJ-25-1144.pdf` | Items 20-37 look like study summaries |
-| Shock and Hemodynamic Monitoring 2025 | `xavier-monnet-esicm-guidelines-on-circulatory-shock (1).pdf` | 6 of 50 recommendations missing |
-| COPD (GOLD) 2026 | `GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV2.pdf` | the full GOLD report (only the pocket guide was saved) |
-| Acute Ischemic Stroke 2026 | `prabhakaran-et-al-2026-2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke-a-guideline-from (1).pdf` | 50 recommendations saved, many more printed; classes |
-
-### B. A dose, unit, score or figure must be confirmed
-
-| Guideline | File | Why |
-|---|---|---|
-| Lower GI Bleeding 2024 (JTACS) | `evidence_based,_cost_effective_management_of_lower.1388.pdf` | no strengths; Oakland score gap at 111-119 mmHg |
-| Care After ECPR 2025 (CARES) | `dennis-et-al-2026-recommendations-in-extracorporeal-cardiopulmonary-resuscitation-post-resuscitation-care-via-an.pdf` | no strengths; platelet unit |
-| Carbapenem-Resistant GNB 2026 | `ISCCM guidelines for CRE CRAB and CRPA.pdf` | two sets of cure and adverse event figures; no doses |
-| HAP and VAP 2016 | `hap-vap-guidelines-2016.pdf` | colistin dose; risk factor tables |
-| AKI and Renal Replacement 2022 | `ijccm-26-S13.pdf` | ionized calcium target in mg/dL or mmol/L |
-| Antibiotics in the Critically Ill 2024 | `ISCCM GUIDELINES 2024.pdf` | voriconazole 3 or 4 mg/kg |
+| Upper GI Hemorrhage 2026 (JTACS) | `evidence_based,_cost_effective_management_of_upper.3.pdf` | only 3 summary statements saved; the file sent held only disclosure forms |
+| HAP and VAP 2016 | `hap-vap-guidelines-2016.pdf` | colistin dose (taken off the page until confirmed); risk factor tables |
 | Difficult Intubation (DAS) 2025 | `PIIS0007091225006932.pdf` | front-of-neck steps and algorithm missing |
-| Difficult Airway (AIDAA) 2025 | `IJA-69-1117.pdf` | sugammadex rescue, PUMA criteria |
-
-### C. Grades or tags must be confirmed
-
-| Guideline | File | Why |
-|---|---|---|
-| Perinatal Heart Failure 2026 (AHA) | `adedinsewo-et-al-2026-heart-failure-occurring-in-the-perinatal-period-a-scientific-statement-from-the-american-heart.pdf` | grades in a scientific statement |
 | Anemia in Cardiac Surgery 2026 | `howard-quijano-et-al-2026-perioperative-anemia-and-patient-blood-management-in-cardiac-surgery-a-scientific-statement.pdf` | grades and added evidence labels |
 | Secondary Prevention After CABG 2026 | `ruel-et-al-2026-secondary-prevention-after-coronary-artery-bypass-graft-surgery-2026-update-a-scientific-statement-from.pdf` | grades; Rec 1.3; ICD criteria |
 | Universal Definition of Heart Failure 2026 | `walsh-et-al-2026-aha-acc-esc-whf-expert-consensus-document-second-universal-definition-of-heart-failure-(2026).pdf` | unnumbered summaries |
 | Antiplatelet Therapy in ASCVD 2026 | `kumbhani-et-al-2026-antiplatelet-therapy-in-the-management-of-atherosclerotic-cardiovascular-disease-2026-acc.pdf` | aspirin class 2a or 2b |
 | Postoperative Atrial Fibrillation 2026 | `PIIS0003497526003449.pdf` | Class III shown as ungraded |
-| Critically Ill Cancer Patients 2026 | `PIIS0959804926007057.pdf` | "against" tags on positive statements |
-| Central Line Infection Prevention 2026 | `WHO guidelines on Central venous catheters.pdf` | 4 extra recommendations |
 
 ## Old pearls: settled on 2026-12-24
 
@@ -57,35 +53,15 @@ The owner approved deleting the unsafe or misfiled pearls and correcting the res
 - **Source label only:** "ISCCM 2023" is now 2022 in 2105-2110 and 2112-2119; "DSA 2025" is now "DAS 2025" in the other pearls of 2342-2361.
 - **Duplicate stroke guideline removed;** its 25 pearls (1400-1424) now belong to the copy that stays.
 
-Still to check against the PDFs: 2074-2077, 2081 and 2082 against the full GOLD report. Old guideline pearls not listed here were compared with the source by a number and word check only.
+2074-2077, 2081 and 2082 agree with the GOLD 2027 report. Pearls of the three removed guidelines went with them. Old guideline pearls not listed here were compared with the source by a number and word check only.
 
 ## Points by guideline
-
-### Lower GI Bleeding 2024 (JTACS)
-`evidence_based,_cost_effective_management_of_lower.1388.pdf` · 29 recommendations
-
-- No strength or certainty is recorded for any of the 29 recommendations.
-- Oakland Score, systolic BP bands: the saved data reads "90-110 (4)" and then "120-129 (3)", so 111-119 mmHg has no score. Check the table.
 
 ### Upper GI Hemorrhage 2026 (JTACS)
 `evidence_based,_cost_effective_management_of_upper.3.pdf` · 3 recommendations
 
 - Only 3 broad summary statements were saved (one per section), so the page has no individual recommendations, strengths or certainty. The PDF is needed to do this page properly.
 - "Child-Pugh B > 7 with active bleeding" and "calcium 1 g for every 4 units" need a check against the PDF. The year was missing; 2026 taken from PubMed.
-
-### Acute Pancreatitis 2026 (iLATAM-AP)
-`UEG Journal - 2026 - Cárdenas‐Jaén - AEG‐AESPANC‐OPGE‐SIED‐SPG Ibero‐Latin American Guidelines on Acute Pancreatitis .pdf` · 45 recommendations
-
-- PubMed's abstract says the guideline has 20 recommendations; 45 were saved. The saved ones look like the 20 split up and paraphrased, so wording, strength and certainty need the PDF.
-- Failed oral feeding: the key point said 72 hours, the recommendation says 3-4 days.
-
-### Infective Endocarditis 2026 (JCS)
-`advpub_CJ-25-0987.pdf` · 19 recommendations
-
-- 14 of 19 recommendations have no strength, and only 4 carry a number (CQ1, CQ2).
-- The saved outpatient antibiotic criteria listed "No negative blood cultures", which must be a mistake (it should be negative cultures). Removed from the page until the PDF confirms the criteria.
-- Surgery after cerebral hemorrhage: the recommendation says within 4 weeks, the text says within 2 weeks. The page shows both.
-- Persistent sepsis as a trigger is 3-5 days in the recommendation but 7 days in the key points and protocol.
 
 ### Cardiogenic Shock 2026 (French societies)
 `3.5flash_1-s2.0-S1875213626000513.pdf` · 41 recommendations
@@ -110,25 +86,12 @@ Still to check against the PDFs: 2074-2077, 2081 and 2082 against the full GOLD 
 - Tragus zeroing: the saved reason said it prevents "underestimation" of cerebral perfusion. Zeroing at the heart with the head raised overestimates it. The phrase was removed from the page.
 - Protocol doses (levetiracetam 500-1500 mg, 3% saline 150 mL, mannitol 0.5-1.0 g/kg) and PaCO2 35-40 mmHg are not in any recommendation. Phenytoin is listed as to be avoided, as saved.
 
-### Care After ECPR 2025 (CARES)
-`dennis-et-al-2026-recommendations-in-extracorporeal-cardiopulmonary-resuscitation-post-resuscitation-care-via-an.pdf` · 28 recommendations
-
-- No strength is recorded for any of the 28 recommendations, and none has a number.
-- The saved protocol listed "consistent aortic valve opening" as a reason to unload the left ventricle. The page now says "persistent aortic valve closure", in line with recommendation 13.
-- Platelet threshold is saved as 50,000/mL; it is probably 50,000 per microliter. PEEP, sweep and rate settings in the protocol are not in the recommendations. File name says 2026, saved year is 2025.
-
 ### Community-Acquired Pneumonia 2025 (ATS)
 `rccm.202507-1692st.pdf` · 10 recommendations
 
 - The 10 recommendations have no printed numbers in the saved data, and Rec 8 is graded strong but worded "suggest".
 - The steroid protocol lists pregnancy, uncontrolled diabetes and Aspergillus as absolute contraindications, and CRP above 150 as a selection criterion. These look like CAPE COD trial criteria, not guideline recommendations.
 - The follow-up at 24 hours and the list needing 5 to 7 days (S. aureus, Pseudomonas, Legionella) need checking.
-
-### Perinatal Heart Failure 2026 (AHA)
-`adedinsewo-et-al-2026-heart-failure-occurring-in-the-perinatal-period-a-scientific-statement-from-the-american-heart.pdf` · 17 recommendations
-
-- The document is a scientific statement without graded recommendations, yet the saved data shows "Strong" and "Conditional". The grades, and whether these 17 are printed recommendations, need the PDF.
-- Anticoagulation for LVEF below 30% through 8 weeks postpartum is in the text but not among the recommendations.
 
 ### Anemia in Cardiac Surgery 2026
 `howard-quijano-et-al-2026-perioperative-anemia-and-patient-blood-management-in-cardiac-surgery-a-scientific-statement.pdf` · 12 recommendations
@@ -142,45 +105,20 @@ Still to check against the PDFs: 2074-2077, 2081 and 2082 against the full GOLD 
 - This is a scientific statement with "practical considerations"; most strengths shown were not printed with a class. Rec 1.3 mixes two messages ("routine DAPT is not indicated", "can be considered").
 - Numbers to confirm: ticagrelor "reduced mortality by 50%" (PLATO CABG subgroup), and the ICD criteria in Rec 5.5 (LVEF below 35% or 35% and below).
 
-### Interventional Radiology in Trauma 2026
-`s00330-026-12440-8.pdf` · 3 recommendations
-
-- Only 3 summary recommendations were saved. The organ-specific advice (liver, spleen, kidney, pelvis by AAST grade) that the summary mentions is missing: the PDF is needed.
-- Rec 1 is tagged Conditional because of "Strength B". Confirm how CIRSE words it.
-
 ### Resuscitative Thoracotomy 2026
 `s00508-026-02771-3.pdf` · 28 recommendations
 
 Nothing open.
 
 
-### Controlled DCD in Adults 2026
-`ti-39-16284.pdf` · 28 recommendations
-
-- Section 3 is missing: numbers jump from 2.5 to 4.1. It probably covers medical suitability and ante-mortem interventions. The PDF is needed.
-
 ### Thrombectomy for Distal Vessels 2026
 `Endovascular_Thrombectomy_in_Medium_and_Distal_Vessel_Occlusions.pdf` · 9 recommendations
 
 - ORIENTAL-MeVO and DISTALS were unpublished when the guideline appeared; the figures need checking later.
 
-### Sickle Cell Emergencies 2025
-`Sickle cell emergencies.pdf` · 45 recommendations
-
-- Saved key point 6 and the text give drug names and doses (etilefrine, phenylephrine, morphine) that no recommendation contains; check against the PDF figures.
-- Rec 6.1 reads "probably not advisable" but was saved without the "against" direction.
-
-### Carbapenem-Resistant GNB 2026
-`ISCCM guidelines for CRE CRAB and CRPA.pdf` · 4 recommendations
-
-- Figures disagree inside the saved summary: CRE clinical cure is 58.7% vs 48.9% in the key points but 59.67% vs 28.5% in the text (adverse events 10.3% vs 13.3% against 8.7% vs 15.3%). The key point was removed from the page; the PDF must settle it.
-- CRE cure "OR 0.34 ... 66% lower odds of clinical cure failure" is worded the wrong way round, and several odds ratios are above or below 1 without a stated direction.
-- No doses are saved for any regimen.
-
 ### Central Line Infection Prevention 2026
-`WHO guidelines on Central venous catheters.pdf` · 45 recommendations
+`WHO guidelines on Central venous catheters.pdf` · 41 recommendations
 
-- WHO counts 25 recommendations and 16 good practice statements (41). The saved data adds 4 more (Items 42-45) with grades of their own; they look like summary text, not recommendations. Confirm and remove.
 - The DOI field holds the ISBN 978-92-4-012180-5. Haemodialysis and ECMO catheters are outside the scope.
 
 ### Peripheral Catheter Infection Prevention 2024
@@ -223,30 +161,10 @@ Nothing open.
 - The protocol adds numbers that no recommendation has: norepinephrine above 0.2 ug/kg/min, lactate 2 and 3 mmol/L, 20 mL/h steps, metoclopramide and erythromycin doses, 12-hourly oxygenator checks (Rec 11 says daily). Check them.
 - "Dietitian within 24 hours" (key point, protocol) differs from "assessment within 72 hours of ICU admission" (Rec 2). Rec 18 says "<50-75%", the text "between 50% and 75%".
 
-### Acute Pulmonary Embolism 2026
-`creager-et-al-2026-2026-aha-acc-accp-acep-chest-scai-shm-sir-svm-svn-guideline-for-the-evaluation-and-management-of_1.pdf` · 32 recommendations
-
-- No recommendation on systemic thrombolysis, catheter treatment, thrombectomy, embolectomy or discharge was saved; they appear only in the protocol. The PDF is needed for this major guideline.
-- SAFETY: Item 22 says warfarin must not be used "in pregnancy and breastfeeding", but the text of the same section lists warfarin as preferred over DOACs while breastfeeding. Check the PDF and correct the recommendation.
-- The saved norepinephrine start dose (0.05 ug/kg/min) and the alteplase alternatives (50 mg over 2 h, 25 mg over 6 h) are not in any recommendation. PERC is written without units in part, and most items carry no class.
-
 ### Universal Definition of Heart Failure 2026
 `walsh-et-al-2026-aha-acc-esc-whf-expert-consensus-document-second-universal-definition-of-heart-failure-(2026).pdf` · 7 recommendations
 
 - The 7 statements were saved without numbers. They look like summaries of the consensus text rather than printed recommendations, and "strong" may not be a grade the document gives.
-
-### EVD and Cisternostomy in TBI 2026
-`1-s2.0-S2772529426002183-main.pdf` · 18 recommendations
-
-- The consensus has 69 statements; only 18 merged ones were saved. The PDF is needed for the full list and the vote percentages.
-- The drug table had no doses ("not specified") and was left out of the page.
-
-### Pulmonary Hypertension and VTE 2025
-`advpub_CJ-25-1144.pdf` · 37 recommendations
-
-- Items 20-37 have no level of evidence and overlap with Items 1-19 (PE, prevention and duration appear twice). They look like summaries of cited studies, not printed recommendations. The PDF is needed.
-- The limitations text says "strength of individual recommendations is not formally graded", while the first half quotes classes and levels. Item 11 (DOAC in CTEPH) and Item 26 should be checked.
-- Doses are missing for monteplase and all DOACs.
 
 ### Aspergillus Prophylaxis in Transplant 2026
 `asppx-liver-kidney-pancreas-manuscript.pdf` · 5 recommendations
@@ -266,13 +184,6 @@ Nothing open.
 
 - The publisher year is 2026, the page title says "2025 focused update". Agreement percentages were not saved.
 
-### Surviving Sepsis Campaign 2026
-`SUrviving Sepsis Campaign Guidelines 2026.pdf` · 99 recommendations
-
-- 29 recommendation numbers are missing from the saved data.
-- Key points include results of cited trials, not recommendations. Epinephrine wording differs from Rec 53, and the hydrocortisone dose is in no recommendation.
-- Rec 4: "NEW2" was read as "NEWS2".
-
 ### Fluid Therapy 1: Which Fluid 2024
 `ESICM FLUID 1.pdf` · 11 recommendations
 
@@ -288,37 +199,16 @@ Nothing open.
 
 - The furosemide doses come from separate studies; "25 mg/kg/day IV or 35 mg/kg/day orally" is a historical trial dose and must not be read as advice. Check whether it should stay on the page.
 
-### Shock and Hemodynamic Monitoring 2025
-`xavier-monnet-esicm-guidelines-on-circulatory-shock (1).pdf` · 44 recommendations
-
-- 50 recommendations are announced, 44 were saved. Missing: 2.4.19, 2.4.23, 2.4.24, 2.4.25, 3.2.32 and 3.2.33.
-- Rec 2.4.21 joins spontaneous breathing "and" tidal volume below 8 mL/kg, while the text says "or".
-
-### COPD (GOLD) 2026
-`GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV2.pdf` · 17 recommendations
-
-- The pocket guide has no numbered or graded recommendations. The full 2026 report is needed for ventilation, oxygen targets, drug doses, the ABE table and eosinophil limits; none of these is in the saved text.
-- The protocol is a telephone follow-up checklist, not a bedside protocol for an exacerbation.
-- Drug table without doses left out.
-
 ### HAP and VAP 2016
 `hap-vap-guidelines-2016.pdf` · 46 recommendations
 
 - This guideline is from 2016. Check whether newer IDSA advice on resistant gram-negatives (polymyxins, Acinetobacter) should replace parts of it, and whether the page needs a note.
-- SAFETY: the colistin maintenance dose reads "2.5 mg x (1.5 x CrCl + 30) IV q12h" without saying which form of the drug. Check it against the PDF before anyone uses it.
+- The saved colistin maintenance dose did not say which form of the drug it means. It was taken off the page and out of the saved data; add it back only from the PDF.
 - Which risk factors count for resistance and MRSA is not listed in the saved text (main tables missing). The vancomycin trough of 15-20 mg/L is the 2016 value.
-
-### AKI and Renal Replacement 2022
-`ijccm-26-S13.pdf` · 84 recommendations
-
-- SAFETY: the drug table gives the systemic ionized calcium target on citrate as "1.0-1.4 mg/dL". The unit is almost certainly mmol/L. Check the PDF; do not use the number until corrected.
-- Item 12 reads as if only hypervolemia is to be avoided and needs the original sentence. "UPP" items are practice points, although tagged Strong or Weak.
-- Creatinine and urine limits for the KDIGO stages, citrate dose and catheter lengths were not saved.
 
 ### Antibiotics in the Critically Ill 2024
 `ISCCM GUIDELINES 2024.pdf` · 105 recommendations
 
-- SAFETY: two maintenance doses of voriconazole are saved: 3 mg/kg twice daily (Item 86 and drug table) and 4 mg/kg twice daily (text). Check the PDF.
 - Metronidazole first for C. difficile, and combination with a polymyxin, differ from newer guidelines. Keep as printed or add a note?
 - Febrile neutropenia appears twice (Items 77-79 and 99-105) with different timing (over 3 days against 4-7 days).
 
@@ -331,7 +221,6 @@ Nothing open.
 ### Critically Ill Cancer Patients 2026
 `PIIS0959804926007057.pdf` · 33 recommendations
 
-- Recommendations 5, 9, 17, 18, 23, 27, 30 and 31 are tagged "against" by the saved summary; several of them are positive in meaning ("should not be denied"). Check the tags in the PDF.
 - The method is called "modified Delphi", while the limitations say that a formal Delphi with anonymous rounds was lacking.
 - Evidence codes (IIu, IItu, IIIu) are not explained.
 
@@ -345,12 +234,6 @@ Nothing open.
 
 - The published 19-step technique for front-of-neck airway (blade, bougie and tube size) and the algorithm figure were not saved.
 - Year: title says 2025, publication 2026.
-
-### Difficult Airway (AIDAA) 2025
-`IJA-69-1117.pdf` · 10 recommendations
-
-- Sugammadex 16 mg/kg is listed for complete ventilation failure in the drug table, whereas the algorithm goes to surgical access; DAS 2025 calls it unreliable. Check the exact advice.
-- The four PUMA criteria are not explained in the saved text.
 
 ### Electrical Impedance Tomography 2026
 `Frerichs+et+al_2026_Physiol._Meas._10.1088_1361-6579_ae8b55.pdf` · 4 recommendations
@@ -413,14 +296,6 @@ Nothing open.
 
 - The recommendations carry no grades, and the voting threshold was not saved.
 - The figure for acetaminophen (8–66 times) is the range for analgesics in general. Check it.
-
-### Acute Ischemic Stroke 2026
-`prabhakaran-et-al-2026-2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke-a-guideline-from (1).pdf` · 50 recommendations
-
-- Only 50 recommendations are saved; the paper has many more (extended-window thrombolysis, medium-vessel thrombectomy, dysphagia and others).
-- Class 3 recommendations are marked "Ungraded" or "Strong" (4.3.8, 4.3.10, 4.5.3, 4.6.1.8, 4.6.2.2, 5.4-5, 5.7-2, 5.7-3, 6.2-2, 6.5-2); correct the class from the PDF.
-- Pediatric thrombectomy: Rec 4.7.5.1 is for the first 6 hours (2a), while key point 6 says "6 to 24 hours" and "recommended".
-- Glibenclamide: the recommendation covers ages 18 to 70, the text cites 18 to 85.
 
 ### Acute Liver Failure 2023
 `acute-liver-failure-guidelines.pdf` · 10 recommendations

@@ -1,4 +1,4 @@
-<!-- hcm-bundle: eras-cardiac-ecmo-ethics-2026 | uid: qfw7rgew | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: eras-cardiac-ecmo-ethics-2026 | uid: qfw7rgew | rev: 1 | dialect: 1 -->
 ---
 title: "Ethical Challenges of Extracorporeal Membrane Oxygenation: Enhanced Recovery After Surgery Cardiac Society Consensus on Key Issues and Practical Recommendations"
 h1: "Ethics of ECMO 2026"
@@ -48,21 +48,21 @@ search_hint: "candidacy, palliative care, futility"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: ECMO candidacy decisions should involve an interdisciplinary consult team.
 meta: Rec 1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Programs should use a consistent and equitable patient selection process.
 meta: Rec 2
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Programs should review ECMO candidacy decisions for quality improvement.
 meta: Rec 3
 :::
@@ -93,7 +93,7 @@ meta: Rec 3
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: We recommend early consultation with palliative care and regular interdisciplinary meetings, including palliative care and other supportive care services, tailored to patient needs, such as bioethics, clinical psychology, and pastoral care, both for patients who are making expected progress and for patients who are not making progress during ECMO.
 meta: Rec 4
 :::
@@ -120,7 +120,7 @@ meta: Rec 4
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Programs should develop policies for managing competing interests that may influence ECMO use for reasons distinct from commonly accepted indications, particularly when the therapeutic value is questionable.
 meta: Rec 5
 :::
@@ -147,7 +147,7 @@ meta: Rec 5
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: When recovery milestones are not achieved and exit strategies, such as transplant or durable mechanical circulatory support, are not feasible, an interdisciplinary meeting should be held to consider if recommending discontinuation of ECMO is appropriate.
 meta: Rec 6
 :::

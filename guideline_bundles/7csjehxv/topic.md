@@ -1,4 +1,4 @@
-<!-- hcm-bundle: das-difficult-intubation-2025 | uid: 7csjehxv | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: das-difficult-intubation-2025 | uid: 7csjehxv | rev: 1 | dialect: 1 -->
 ---
 title: "Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults"
 h1: "Difficult Intubation (DAS) 2025"
@@ -431,7 +431,7 @@ meta: Item 38
 :::
 
 ::: trial
-tag benefit: Strong
+tag harm: Strong, against
 t: Blind tracheal intubation through a supraglottic airway device is not recommended.
 meta: Item 39
 :::

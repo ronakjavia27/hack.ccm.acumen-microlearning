@@ -1,15 +1,15 @@
-<!-- hcm-bundle: jtacs-lower-gi-bleeding-2024 | uid: 6q9jwjqg | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: jtacs-lower-gi-bleeding-2024 | uid: 6q9jwjqg | rev: 2 | dialect: 1 -->
 ---
 title: "Evidence-based, cost-effective management of lower gastrointestinal bleeding. An algorithm of the journal of trauma and acute care surgery emergency general surgery algorithms work group"
-h1: "Lower GI Bleeding 2024 (JTACS)"
-subtitle: "JTACS EGS Algorithms Work Group · 2024 · 29 recommendations"
+h1: "Lower GI Bleeding 2026 (JTACS)"
+subtitle: "JTACS EGS Algorithms Work Group · 2026 · 29 recommendations"
 system: "Gastroenterology"
 subtopic: "Gastrointestinal Bleeding"
-chips: ["JTACS EGS Algorithms Work Group", "2024", "Guideline"]
-footer: "Source: Evidence-based, cost-effective management of lower gastrointestinal bleeding. An algorithm of the journal of trauma and acute care surgery emergency general surgery algorithms work group (JTACS EGS Algorithms Work Group, 2024), doi 10.1097/TA.0000000000005074 · Educational summary, confirm with local protocol."
+chips: ["JTACS EGS Algorithms Work Group", "2026", "Guideline"]
+footer: "Source: Evidence-based, cost-effective management of lower gastrointestinal bleeding. An algorithm of the journal of trauma and acute care surgery emergency general surgery algorithms work group (JTACS EGS Algorithms Work Group, 2026), doi 10.1097/TA.0000000000005074 · Educational summary, confirm with local protocol."
 kind: "guideline"
 source_file: "evidence_based,_cost_effective_management_of_lower.1388.pdf"
-year: 2024
+year: 2026
 doi: "10.1097/TA.0000000000005074"
 search_hint: "Oakland, CTA, DAPT"
 ---
@@ -28,7 +28,7 @@ search_hint: "Oakland, CTA, DAPT"
 ::: kv
 - **About:** **Algorithm** provides an **evidence‑based framework** for **acute lower GI bleeding** management; Stratifies patients by **hemodynamic stability** to guide: **triage**; **diagnostics**; **interventions**; Aims for **cost‑effective care**
 - **Issued by:** JTACS EGS Algorithms Work Group
-- **Year:** 2024
+- **Year:** 2026
 - **Recommendations:** 29 in 8 sections
 :::
 
@@ -86,7 +86,7 @@ meta: Item 5
 
 ::: tab why "Why"
 
-- Initial assessment must focus on the depth of hypoperfusion using vital signs, shock index, lactate, and base deficit. Biochemical markers of shock (lactate/base deficit) may be less pronounced in elderly cohorts. Physical examination must include direct inspection and digital rectal examination to rule out local anorectal pathology (hemorrhoids, fissures, rectal ulcers). Sigmoidoscopy in an unprepared colon is not supported unless overt local bleeding is visible. For risk stratification in stable patients, the Oakland Score identifies patients safe for emergency department (ED) discharge; a score of <= 8 predicts a 95% probability of safe discharge (defined as the absence of rebleeding, transfusion, therapeutic intervention, 28-day readmission, or death). The Oakland Score components are: Age (years): <= 39 (0), 40-69 (1), >= 70 (2); Sex: Female (0), Male (1); Prior LGI Bleed Admission: No (0), Yes (1); Heart Rate (bpm): <= 69 (0), 70-89 (1), 90-109 (2), >= 110 (3); Systolic BP (mmHg): 50-89 (5), 90-110 (4), 120-129 (3), 130-159 (2), >= 160 (0); Hemoglobin (g/dL): 3.6-6.9 (22), 7.0-8.9 (17), 9.0-10.9 (13), 11.0-12.9 (8), 13.0-15.9 (4), >= 16.0 (0). The SHA2PE Score predicts low risk of hospital-based intervention (transfusion, endoscopy, embolization, surgery); a score of <= 1 indicates hospital-based intervention is highly unlikely. SHA2PE variables (1 point each, except Hb): SBP **< 100 mmHg** (1); Hb **< 10.5 g/dL** (2) or **10.5-12.0 g/dL** (1); Antiplatelet therapy (1); Anticoagulant therapy (1); Pulse rate > 100 bpm (1); ED active bleeding (1).
+- Initial assessment must focus on the depth of hypoperfusion using vital signs, shock index, lactate, and base deficit. Biochemical markers of shock (lactate/base deficit) may be less pronounced in elderly cohorts. Physical examination must include direct inspection and digital rectal examination to rule out local anorectal pathology (hemorrhoids, fissures, rectal ulcers). Sigmoidoscopy in an unprepared colon is not supported unless overt local bleeding is visible. For risk stratification in stable patients, the Oakland Score identifies patients safe for emergency department (ED) discharge; a score of <= 8 predicts a 95% probability of safe discharge (defined as the absence of rebleeding, transfusion, therapeutic intervention, 28-day readmission, or death). The Oakland Score components are: Age (years): <= 39 (0), 40-69 (1), >= 70 (2); Sex: Female (0), Male (1); Prior LGI Bleed Admission: No (0), Yes (1); Heart Rate (bpm): <= 69 (0), 70-89 (1), 90-109 (2), >= 110 (3); Systolic BP (mmHg): 50-89 (5), 90-110 (4; the paper gives no score for 111-119), 120-129 (3), 130-159 (2), >= 160 (0); Hemoglobin (g/dL): 3.6-6.9 (22), 7.0-8.9 (17), 9.0-10.9 (13), 11.0-12.9 (8), 13.0-15.9 (4), >= 16.0 (0). The SHA2PE Score predicts low risk of hospital-based intervention (transfusion, endoscopy, embolization, surgery); a score of <= 1 indicates hospital-based intervention is highly unlikely. SHA2PE variables (1 point each, except Hb): SBP **< 100 mmHg** (1); Hb **< 10.5 g/dL** (2) or **10.5-12.0 g/dL** (1); Antiplatelet therapy (1); Anticoagulant therapy (1); Pulse rate > 100 bpm (1); ED active bleeding (1).
 
 :::
 
@@ -374,7 +374,7 @@ Risk scores (Oakland, SHA2PE) lack prospective, multicenter validation in the em
 ## References {#refs toc="Refs"}
 
 ::: refs
-1. JTACS EGS Algorithms Work Group. Evidence-based, cost-effective management of lower gastrointestinal bleeding. An algorithm of the journal of trauma and acute care surgery emergency general surgery algorithms work group 2024. doi: [10.1097/TA.0000000000005074](https://doi.org/10.1097/TA.0000000000005074)
+1. JTACS EGS Algorithms Work Group. Evidence-based, cost-effective management of lower gastrointestinal bleeding. An algorithm of the journal of trauma and acute care surgery emergency general surgery algorithms work group 2026. doi: [10.1097/TA.0000000000005074](https://doi.org/10.1097/TA.0000000000005074)
 :::
 
 ## Flashcards {#cards toc="Cards"}

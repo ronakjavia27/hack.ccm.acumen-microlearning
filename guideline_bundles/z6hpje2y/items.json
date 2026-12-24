@@ -1,7 +1,7 @@
 {
  "_bundle": "cares-post-ecpr-care-2025",
  "uid": "z6hpje2y",
- "rev": 0,
+ "rev": 2,
  "dialect": 1,
  "cards": [
   {
@@ -116,7 +116,7 @@
    "key": "c-temperature-strategy-ecpr",
    "id": "1eab7e8c-9b76-4dac-b0ac-bd988be51849",
    "front": "What is the temperature strategy after ECPR?",
-   "back": "Strict normothermia, 36.0 to 37.5 degrees Celsius, and no fever.",
+   "back": "Avoid any fever above 37.5 °C, using the heater-cooler of the circuit.",
    "tier": "recall",
    "section": "r5-temperature-and-complication-manageme",
    "page": true
@@ -142,8 +142,8 @@
   {
    "key": "c-flow-va-ecmo-reduced",
    "id": "203ca67a-b4cd-4007-b101-f5261032923a",
-   "front": "To what flow is VA-ECMO reduced during a weaning trial?",
-   "back": "Gradually to 1.5 to 2.0 L/min, with hemodynamic and echocardiographic monitoring.",
+   "front": "How is ECMO flow handled as the heart recovers after ECPR?",
+   "back": "It is reduced stepwise under a standardized weaning protocol, with echocardiography, as long as perfusion stays adequate.",
    "tier": "recall",
    "section": "r6-weaning-from-ecmo-support",
    "page": true
@@ -194,7 +194,7 @@
    "explanation": "Pulse pressure below 5 mmHg and echo contrast despite medical optimization are triggers for mechanical unloading. Higher flow or more vasoconstriction would add afterload.",
    "difficulty": "medium",
    "section": "r3-hemodynamic-management-left-ventricul",
-   "evidence": "Consider mechanical LV unloading (IABP, Impella, surgical vents) for persistent AV closure"
+   "evidence": "Mechanical LV unloading/venting should be considered when there is persistent AV closure"
   },
   {
    "key": "q-dual-circulation",
@@ -222,7 +222,7 @@
    "explanation": "The oxygenator works, but the right radial artery receives poorly oxygenated blood ejected by the native heart. This is why both sites are sampled together.",
    "difficulty": "medium",
    "section": "r2-ventilation-oxygenation-and-carbon",
-   "evidence": "Mandatory simultaneous monitoring of both right radial arterial blood gases and post-oxygenator blood gases to detect dual circulation"
+   "evidence": "Oxygen and carbon dioxide management should take into account the risk of dual circulations"
   },
   {
    "key": "q-raise-slowly-stepwise",
@@ -250,7 +250,7 @@
    "explanation": "PaCO2 is brought towards 35 to 45 mmHg gradually, avoiding a fall above 20 mmHg in the first 24 hours, which can cause cerebral vasoconstriction.",
    "difficulty": "medium",
    "section": "r2-ventilation-oxygenation-and-carbon",
-   "evidence": "avoiding rapid drops (greater than 20 mmHg within the first 24 hours) to prevent acute cerebral vasoconstriction."
+   "evidence": "should be avoided by gradual titration of the sweep gas flows based on regular arterial blood gases."
   },
   {
    "key": "q-wait-until-72-hours",
@@ -278,7 +278,7 @@
    "explanation": "Formal prognostication waits at least 72 hours and combines examination, EEG, SSEP and imaging. Early neurological findings must not drive the decision.",
    "difficulty": "medium",
    "section": "r7-neuroprognostication-and-withdrawal-o",
-   "evidence": "Delay formal neuroprognostication until at least 72 hours post-arrest"
+   "evidence": "Neuroprognostication should be delayed until at least 72 h in ECPR patients"
   },
   {
    "key": "q-distal-perfusion-cannula",
@@ -306,7 +306,7 @@
    "explanation": "A distal perfusion cannula is placed routinely in all ECPR patients. NIRS is an adjunct and must not be the only check for ischemia.",
    "difficulty": "medium",
    "section": "r5-temperature-and-complication-manageme",
-   "evidence": "Routinely place a distal perfusion cannula (DPC) in the superficial femoral artery of the cannulated limb for all ECPR patients"
+   "evidence": "A distal perfusion cannula should be considered for all ECPR patients."
   },
   {
    "key": "q-duplex-dvt-no-routine",
@@ -368,7 +368,7 @@
    "text": "Brain death can be determined on VA-ECMO; the circuit is no reason to postpone testing when criteria are met.",
    "topic": "brain death on ECMO",
    "section": "r7-neuroprognostication-and-withdrawal-o",
-   "evidence": "Brain death determination is possible on VA-ECMO"
+   "evidence": "Brain death determination is possible on ECMO and should follow local guidelines."
   },
   {
    "key": "p-organ-donation",

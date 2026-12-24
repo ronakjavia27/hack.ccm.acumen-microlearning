@@ -1,4 +1,4 @@
-<!-- hcm-bundle: isccm-aki-rrt-2022 | uid: jgyqdvny | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: isccm-aki-rrt-2022 | uid: jgyqdvny | rev: 1 | dialect: 1 -->
 ---
 title: "ISCCM Guidelines on Acute Kidney Injury and Renal Replacement Therapy"
 h1: "AKI and Renal Replacement 2022"
@@ -171,7 +171,7 @@ meta: Item 11
 ::: trial
 tag benefit: Strong
 tag neutral: 1A certainty
-t: We recommend an individualized approach to volume expansion in the initial management of shock and hypervolemia be avoided.
+t: We recommend an individualized approach to volume expansion in the initial management of shock; hypervolemia be avoided.
 meta: Item 12
 :::
 
@@ -941,7 +941,7 @@ meta: Item 84
 | ! Norepinephrine | Not specified, titrated to MAP target | First-line vasopressor for circulatory shock to achieve blood pressure targets and prevent AKI progression | Not detailed in this guideline |
 | ! Terlipressin | Not specified | Vasopressor of choice in patients with hepatorenal syndrome (HRS) | Not detailed in this guideline |
 | ! Unfractionated Heparin (UFH) | Not specified, titrated to aPTT target (e.g., 45-60 seconds) | Anticoagulation for intermittent RRT modalities and for CRRT when RCA expertise is lacking | Bleeding complications, heparin-induced thrombocytopenia (HIT) |
-| ! Sodium Citrate (Regional Citrate Anticoagulation - RCA) | Infused into inflow limb of CRRT circuit, titrated to systemic ionized calcium target of 1.0-1.4 mg/dL | Anticoagulation for CRRT to prolong filter life and reduce bleeding risk | Electrolyte imbalances (hypocalcemia, hypercalcemia, hypernatremia), metabolic alkalosis, citrate accumulation |
+| ! Sodium Citrate (Regional Citrate Anticoagulation - RCA) | Infused into inflow limb of CRRT circuit, titrated to a systemic ionized calcium of 1.0-1.4 mmol/L (the paper prints mg/dL, which is a unit error) | Anticoagulation for CRRT to prolong filter life and reduce bleeding risk | Electrolyte imbalances (hypocalcemia, hypercalcemia, hypernatremia), metabolic alkalosis, citrate accumulation |
 | ! Argatroban | Not specified | Anticoagulation for RRT in patients with heparin-induced thrombocytopenia (HIT) | Bleeding; monitor aPTT |
 | ! Fondaparinux | Not specified | Anticoagulation for RRT in patients with heparin-induced thrombocytopenia (HIT) | Bleeding |
 | ! Aminoglycosides | Single daily dose for minimal duration, with therapeutic drug monitoring | Should be avoided in AKI if less nephrotoxic alternatives are available; use only when essential | Nephrotoxicity (up to 25% increased risk), ototoxicity |

@@ -1,4 +1,4 @@
-<!-- hcm-bundle: isccm-antibiotic-prescription-2024 | uid: 6ne66ev8 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: isccm-antibiotic-prescription-2024 | uid: 6ne66ev8 | rev: 1 | dialect: 1 -->
 ---
 title: "Guidelines for Antibiotics Prescription in Critically Ill Patients"
 h1: "Antibiotics in the Critically Ill 2024"
@@ -409,7 +409,7 @@ meta: Item 39
 :::
 
 ::: trial
-tag mixed: Weak
+tag mixed: Weak, against
 tag neutral: 2A certainty
 t: Probiotics are not recommended as an adjunct for the treatment of CDI/CDAD.
 meta: Item 40
@@ -432,7 +432,7 @@ meta: Item 40
 ::: tab recs on "Recommendations (3)"
 
 ::: trial
-tag benefit: Strong
+tag harm: Strong, against
 tag neutral: 1A certainty
 t: Routine use of prophylactic antibiotics to prevent pancreatic infection following acute pancreatitis of any severity is not recommended.
 meta: Item 41
@@ -703,7 +703,7 @@ meta: Item 62
 ::: tab recs on "Recommendations (4)"
 
 ::: trial
-tag benefit: Strong
+tag harm: Strong, against
 tag neutral: 1A certainty
 t: Routine use of empirical antifungals in non-neutropenic patients in ICU is not recommended.
 meta: Item 63
@@ -1159,7 +1159,7 @@ meta: Item 105
 | ! Hydrocortisone | 200 mg infusion over 24 hours for 5 to 7 days | Severe CAP in ICU | Not specified in this context |
 | ! Valganciclovir | Oral 900 mg once daily (prophylaxis); 900 mg twice daily (treatment) | CMV prophylaxis and treatment in SOT recipients | Hematologic toxicity (neutropenia), renal toxicity |
 | ! Ganciclovir | 5 mg/kg IV once daily (prophylaxis); 5 mg/kg 12th hourly IV (treatment) | CMV prophylaxis and treatment in SOT recipients | Hematologic toxicity (neutropenia), renal toxicity |
-| ! Voriconazole | 6 mg/kg IV BD for 1 day, then 3 mg/kg IV BD | Invasive aspergillosis in immunocompromised patients | Hepatotoxicity, visual disturbances, drug interactions; requires TDM |
+| ! Voriconazole | 6 mg/kg IV BD for 1 day, then 3 mg/kg IV BD in the graded recommendation; the text of the same guideline gives 4 mg/kg BD for invasive pulmonary aspergillosis | Invasive aspergillosis in immunocompromised patients | Hepatotoxicity, visual disturbances, drug interactions; requires TDM |
 | ! Trimethoprim-Sulfamethoxazole (TMP-SMX) | 15-20 mg/kg/day (TMP component) in 3-4 divided doses | Treatment of Pneumocystis jirovecii pneumonia (PJP) | Rash, hyperkalemia, renal impairment, myelosuppression |
 | ! Metronidazole | Not specified | Mild to moderate Clostridium difficile infection (CDI) | Not specified in this context |
 | ! Vancomycin | 125 mg PO QID (CDI); IV dosing not specified | Severe Clostridium difficile infection (CDI); MRSA infections | Nephrotoxicity (IV), thrombocytopenia |

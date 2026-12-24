@@ -1,8 +1,8 @@
-<!-- hcm-bundle: who-central-venous-catheter-infection-2026 | uid: 49zrkbq2 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: who-central-venous-catheter-infection-2026 | uid: 49zrkbq2 | rev: 2 | dialect: 1 -->
 ---
 title: "Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters. Part 2: central venous catheters"
 h1: "Central Line Infection Prevention 2026"
-subtitle: "WHO · 2026 · 45 recommendations"
+subtitle: "WHO · 2026 · 41 recommendations"
 system: "Infectious Diseases"
 subtopic: "Device-Related Infections"
 chips: ["WHO", "2026", "Guideline"]
@@ -28,16 +28,15 @@ search_hint: "chlorhexidine, subclavian, lock-off"
 - **About:** **WHO** evidence‑based guidelines providing: **25 recommendations**; **16 good practice statements**; Aim: preventing **central line‑associated bloodstream infections (CLABSI)** and other infections associated with **central venous catheters** in: **adults**; **adolescents**; **children**; **neonates**
 - **Issued by:** WHO
 - **Year:** 2026
-- **Recommendations:** 45 in 12 sections
+- **Recommendations:** 41 in 8 sections
 - **Method:** GRADE evidence-to-decision framework with Guideline Development Group (GDG) consensus; conditional recommendations required >70% vote for strong recommendations.
 :::
 
 ### Strength of the recommendations
 
 ::: dist
-- Strong | 42 | 19 {b bg=green}
-- Conditional | 56 | 25 {b bg=amber}
-- Best practice advice | 2 | 1 {b bg=blue}
+- Strong | 39 | 16 {b bg=green}
+- Conditional | 61 | 25 {b bg=amber}
 :::
 
 ### Key points
@@ -57,35 +56,35 @@ search_hint: "chlorhexidine, subclavian, lock-off"
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that clinicians be appropriately educated and formally trained about the indications for CVC insertion, maintenance, access, replacement and removal, the proper procedures for their use, and the appropriate infection control measures to prevent catheter-related infections in adults, adolescents, children and neonates.
 meta: Item 1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that clinicians be regularly assessed for their knowledge of and adherence to guidelines for appropriately managing CVCs in adults, adolescents, children and neonates.
 meta: Item 2
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that clinicians be appropriately trained in an aseptic technique to prevent CVC-related infections in adults, adolescents, children and neonates.
 meta: Item 3
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that clinicians be appropriately trained in hand hygiene procedures in the context of the WHO multimodal improvement strategy for hand hygiene to prevent CVC-related infections in adults, adolescents, children and neonates.
 meta: Item 4
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that clinicians perform hand hygiene at any time indicated according to the 'Five moments' during catheter insertion, maintenance, access, replacement and removal, preferably using the WHO hand rubbing technique with alcohol-based hand rub products or by handwashing with soap and water and using single-use or clean towels.
 meta: Item 5
 :::
@@ -138,21 +137,21 @@ meta: Item 6
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that clinicians use a standardized insertion pack/kit when inserting a CVC in adults, adolescents, children and neonates.
 meta: Item 7
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends using a sterile technique for the insertion of all CVCs in adults, adolescents, children and neonates.
 meta: Item 8
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that clinicians use sterile single-use gloves compared to non-sterile gloves when inserting a CVC in adults, adolescents, children and neonates.
 meta: Item 9
 :::
@@ -166,7 +165,7 @@ meta: Item 10
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that skin disinfection should always be used prior to insertion of all CVCs in adults, adolescents, children, and neonates.
 meta: Item 11
 :::
@@ -226,7 +225,7 @@ meta: Item 15
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends using a sterile dressing protocol at the insertion site of a CVC in adults, adolescents, children and neonates.
 meta: Item 16
 :::
@@ -261,7 +260,7 @@ meta: Item 20
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends flushing a CVC with a compatible sterile fluid (saline or other) after product administration in adults, adolescents, children and neonates.
 meta: Item 21
 :::
@@ -304,7 +303,7 @@ meta: Item 23
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends using an aseptic technique to access CVCs in adults, adolescents, children and neonates.
 meta: Item 24
 :::
@@ -334,14 +333,14 @@ meta: Item 25
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends inspecting the insertion site of CVCs in adults, adolescents, children and neonates at least daily to assess for signs of inflammation and infection in order to guide whether the catheter should be removed.
 meta: Item 26
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends promptly removing any CVC no longer essential for patient care.
 meta: Item 27
 :::
@@ -462,14 +461,14 @@ meta: Item 38
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that HAI surveillance (including CLABSI or related BSI and to detect AMR and outbreaks) should be performed to guide IPC interventions, combined with timely feedback of results to health care workers and stakeholders, including through national networks.
 meta: Item 39
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: NA (Good practice statement) certainty
+tag neutral: NA (Good practice statement)
 t: WHO recommends that national HAI surveillance programmes and networks that include mechanisms for timely data feedback and with the potential to be used for benchmarking purposes should be established to reduce HAI and AMR.
 meta: Item 40
 :::
@@ -493,102 +492,6 @@ meta: Item 41
 - **GPS 15:** WHO recommends that HAI surveillance (including CLABSI or related BSI and to detect AMR and outbreaks) should be performed to guide IPC interventions, combined with timely feedback of results to health care workers and stakeholders, including through national networks.
 - **GPS 16:** WHO recommends that national HAI surveillance programmes and networks that include mechanisms for timely data feedback and with the potential to be used for benchmarking purposes should be established to reduce HAI and AMR.
 - **REC 25:** WHO suggests using CVC practice bundles in adults, adolescents, children and neonates (Conditional recommendation, very low certainty of evidence).
-
-:::
-
-:::
-
-## Good Practice Statements and Recommendations for Prevention of BSI and Other Infections Associated with Central Venous Catheters {#r9-good-practice-statements-and toc="Overall strategy"}
-
-::: tabs t9
-::: tab recs on "Recommendations (1)"
-
-::: trial
-tag benefit: Strong
-tag neutral: Moderate certainty
-t: Implement multimodal infection prevention and control (IPC) strategies, including minimum requirements at national and facility levels, to reduce central line-associated bloodstream infections (CLABSI).
-meta: Item 42
-:::
-
-:::
-
-::: tab why "Why"
-
-- Table 1 summarizes the complete set of good practice statements and evidence-based recommendations for CVC-related infection prevention.
-- Recommendations address the continuum from insertion to maintenance and removal of central venous catheters.
-- Interventions evaluated include antimicrobial agents, antiseptic preparations, catheter lock solutions, dressing types, insertion site selection, and bundle approaches.
-- Evidence profiles incorporate both RCT and observational data, with explicit grading of certainty.
-
-:::
-
-:::
-
-## WHO Evidence-Based Recommendations on Multimodal Improvement Strategies (MMIS) for IPC Interventions {#r10-who-evidence-based-recommendations toc="Multimodal strategy"}
-
-::: tabs t10
-::: tab recs on "Recommendations (1)"
-
-::: trial
-tag benefit: Strong
-tag neutral: Moderate certainty
-t: Adopt a multimodal improvement strategy (MMIS) for the implementation of IPC interventions to prevent CLABSI.
-meta: Item 43
-:::
-
-:::
-
-::: tab why "Why"
-
-- Table 2 details the WHO recommendations on MMIS for IPC interventions.
-- MMIS includes integrated bundles of evidence-based practices, education and training, monitoring and feedback, and culture of safety.
-- Implementation should be adapted to local context, resources, and epidemiology.
-
-:::
-
-:::
-
-## Minimum Requirements for IPC Programmes at National and Facility Level Related to MMIS Implementation {#r11-minimum-requirements-for-ipc toc="Program needs"}
-
-::: tabs t11
-::: tab recs on "Recommendations (1)"
-
-::: trial
-tag benefit: Strong
-tag neutral: Low certainty
-t: Ensure national and facility-level IPC programmes meet minimum structural and process requirements to enable effective MMIS implementation.
-meta: Item 44
-:::
-
-:::
-
-::: tab why "Why"
-
-- Table 3 outlines minimum requirements for IPC programmes to support MMIS.
-- National-level requirements include policies, guidelines, and surveillance systems.
-- Facility-level requirements include dedicated IPC staff, training, supplies, and infrastructure.
-
-:::
-
-:::
-
-## Research Needs and Related Domains for Prevention of CLABSI {#r12-research-needs-and-related toc="Research"}
-
-::: tabs t12
-::: tab recs on "Recommendations (1)"
-
-::: trial
-tag neutral: Best practice advice
-t: Prioritize research on comparative effectiveness of antiseptic agents, optimal dressing change intervals, and novel lock solutions, especially in low-resource settings.
-meta: Item 45
-:::
-
-:::
-
-::: tab why "Why"
-
-- Table 4 identifies key research gaps across domains: epidemiology, pathogenesis, and risk factors; surveillance and diagnosis; prevention strategies; implementation science; and health economics.
-- Priority areas include comparative effectiveness of antiseptic agents, optimal dressing change intervals, and novel lock solutions.
-- Research is needed in low-resource settings to assess feasibility and cost-effectiveness.
 
 :::
 

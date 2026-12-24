@@ -1,4 +1,4 @@
-<!-- hcm-bundle: dach-invasive-ventilation-2025 | uid: cbwrjt6a | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: dach-invasive-ventilation-2025 | uid: cbwrjt6a | rev: 1 | dialect: 1 -->
 ---
 title: "Clinical Guideline for Treating Acute Respiratory Insufficiency with Invasive Ventilation and Extracorporeal Membrane Oxygenation: Updated Evidence-Based Recommendations for Choosing Modes and Setting Parameters of Mechanical Ventilation"
 h1: "Invasive Ventilation 2025 (DACH S3)"
@@ -55,7 +55,7 @@ search_hint: "PEEP, driving pressure, NAVA"
 ::: tab recs on "Recommendations (3)"
 
 ::: trial
-tag benefit: Strong
+tag harm: Strong, against
 tag neutral: CoE +++ certainty
 t: Routine early neuromuscular blockade (NMB) is not recommended in patients with moderate-to-severe ARDS.
 meta: Item 1
@@ -171,14 +171,14 @@ meta: Item 10
 
 ::: trial
 tag harm: Strong, against
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Avoid maintaining an SpO2 of 100% under supplemental oxygen, as this masks clinical deterioration and prevents early detection of worsening shunt fraction.
 meta: Item 11
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Maintain a strict lower PaO2 threshold of **70 mmHg** to prevent subclinical tissue hypoxia.
 meta: Item 12
 :::
@@ -250,14 +250,14 @@ meta: Item 17
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Adjust the inspiratory-to-expiratory (I:E) ratio according to patient mechanics (e.g., 1:1 to 1:1.5 in hypoxemic failure; maximized expiratory time in hypercapnic flow limitation).
 meta: Item 18
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Continuously monitor SpO2, ECG, and blood pressure in invasively ventilated patients.
 meta: Item 19
 :::

@@ -1,4 +1,4 @@
-<!-- hcm-bundle: acc-antiplatelet-therapy-2026 | uid: ktt2c32x | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: acc-antiplatelet-therapy-2026 | uid: ktt2c32x | rev: 1 | dialect: 1 -->
 ---
 title: "Antiplatelet Therapy in the Management of Atherosclerotic Cardiovascular Disease: 2026 ACC Scientific Statement"
 h1: "Antiplatelet Therapy in ASCVD 2026"
@@ -89,14 +89,14 @@ meta: Item 2
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class 2a (ACC/AHA) certainty
+tag neutral: Class 2a (ACC/AHA)
 t: Low-dose aspirin might be considered for primary prevention of ASCVD events among adults aged 40-70 years who have a higher cardiovascular risk without an increased bleeding risk.
 meta: Item 3
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Class 1 (ACC/AHA) certainty
+tag neutral: Class 1 (ACC/AHA)
 t: Routine use of aspirin for prevention in those over age 70 years should be avoided.
 meta: Item 4
 :::
@@ -128,28 +128,28 @@ meta: Item 5
 
 ::: trial
 tag benefit: Strong
-tag neutral: Class 1 (ACC/AHA ACS) certainty
+tag neutral: Class 1 (ACC/AHA ACS)
 t: In patients with ACS undergoing PCI, prasugrel or ticagrelor are preferred as the P2Y12 inhibitor of choice, with some data favoring prasugrel.
 meta: Item 6
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Class 1 (ACC/AHA) certainty
+tag neutral: Class 1 (ACC/AHA)
 t: The default DAPT duration post-PCI is 6 months for CCD and 12 months for ACS. Aspirin should be maintained in the peri-PCI period.
 meta: Item 7
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class 2a (ACC/AHA ACS) certainty
+tag neutral: Class 2a (ACC/AHA ACS)
 t: Shortened DAPT (1-3 months) followed by P2Y12 inhibitor monotherapy can reduce bleeding without increasing ischemic events. This approach is mainly applicable to ticagrelor or prasugrel, not clopidogrel or aspirin unless the patient is HBR.
 meta: Item 8
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class 2b (ACC/AHA ACS) certainty
+tag neutral: Class 2b (ACC/AHA ACS)
 t: Guided or unguided de-escalation from either ticagrelor or prasugrel to clopidogrel 1 month after ACS treated with PCI may be an option in selected patients to lower bleeding risk.
 meta: Item 9
 :::
@@ -188,7 +188,7 @@ meta: Item 11
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class 2a (ACC/AHA CCD) certainty
+tag neutral: Class 2a (ACC/AHA CCD)
 t: Rivaroxaban **2.5 mg** twice daily with aspirin **81 mg** daily can be considered for long-term use in select high-risk patients with stable CAD or PAD who do not have a history of previous major bleeding or cerebrovascular accident.
 meta: Item 12
 :::
@@ -213,7 +213,7 @@ meta: Item 12
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class 2a (ACC/AHA PAD) certainty
+tag neutral: Class 2a (ACC/AHA PAD)
 t: Antiplatelet therapy has an important role in the acute and chronic management of PAD and cerebrovascular disease, similar to CAD. However, compared with CAD, shorter durations of DAPT (1-6 months) are typically recommended postrevascularization.
 meta: Item 13
 :::
@@ -232,7 +232,7 @@ meta: Item 15
 
 ::: trial
 tag benefit: Strong
-tag neutral: Class 1 (ACC/AHA ACS) certainty
+tag neutral: Class 1 (ACC/AHA ACS)
 t: Triple therapy among patients needing OAC and antiplatelet therapy should be avoided. Aspirin can typically be discontinued within 1 month of PCI; clopidogrel and DOACs are the favored agents for antithrombotic therapy in these patients.
 meta: Item 16
 :::
@@ -264,7 +264,7 @@ meta: Item 17
 
 ::: trial
 tag benefit: Strong
-tag neutral: Class 1 (AHA/ACC) certainty
+tag neutral: Class 1 (AHA/ACC)
 t: The 2024 AHA/ACC guideline for perioperative cardiovascular management for noncardiac surgery recommends strategies of deferring elective surgery ≥6 months after PCI for CCS and 12 months after PCI for ACS.
 meta: Item 18
 :::
@@ -308,7 +308,7 @@ meta: Item 21
 
 ::: trial
 tag benefit: Strong
-tag neutral: Class 1 (ACC/AHA ACS) certainty
+tag neutral: Class 1 (ACC/AHA ACS)
 t: Routine PPI therapy is recommended for patients at high risk of bleeding or for those requiring concomitant anticoagulant use.
 meta: Item 22
 :::

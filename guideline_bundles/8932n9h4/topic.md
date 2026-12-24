@@ -1,4 +1,4 @@
-<!-- hcm-bundle: aha-anemia-cardiac-surgery-2026 | uid: 8932n9h4 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: aha-anemia-cardiac-surgery-2026 | uid: 8932n9h4 | rev: 1 | dialect: 1 -->
 ---
 title: "Perioperative Anemia and Patient Blood Management in Cardiac Surgery: A Scientific Statement From the American Heart Association"
 h1: "Anemia in Cardiac Surgery 2026"
@@ -57,14 +57,14 @@ search_hint: "ferritin, IV iron, cell salvage"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert Consensus (modified RAND Delphi) certainty
+tag neutral: Expert Consensus (modified RAND Delphi)
 t: All cardiac surgery patients should be screened for iron deficiency, whether or not anemia is present, within a preoperative time interval that allows for adequate treatment with intravenous iron.
 meta: Item 1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert Consensus certainty
+tag neutral: Expert Consensus
 t: Routine preoperative testing should include serum ferritin, transferrin saturation, and C-reactive protein, in addition to a complete blood count.
 meta: Item 2
 :::
@@ -109,7 +109,7 @@ meta: Item 4
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Expert Consensus certainty
+tag neutral: Expert Consensus
 t: Reassessment of hemoglobin levels 1 to 2 weeks after initial treatment is reasonable to understand early response trends; full reassessment should occur at 6 to 8 weeks post-treatment.
 meta: Item 5
 :::
@@ -189,7 +189,7 @@ meta: Item 9
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert Consensus certainty
+tag neutral: Expert Consensus
 t: A thorough individual patient discussion, carefully documented using a structured worksheet, regarding consent or refusal of each blood product or procedure should be conducted for patients declining transfusion.
 meta: Item 10
 :::
@@ -214,7 +214,7 @@ meta: Item 10
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Expert Consensus certainty
+tag neutral: Expert Consensus
 t: Preoperative hemoglobin targets for female cardiac surgery patients should be increased to **13.0 g/dL**, and sex-specific RBC transfusion triggers should be used to more effectively optimize and treat perioperative anemia.
 meta: Item 11
 :::

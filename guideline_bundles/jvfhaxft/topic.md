@@ -1,4 +1,4 @@
-<!-- hcm-bundle: cerebral-microdialysis-consensus-2026 | uid: jvfhaxft | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: cerebral-microdialysis-consensus-2026 | uid: jvfhaxft | rev: 1 | dialect: 1 -->
 ---
 title: "Consensus statement from the 2025 Delphi panel on cerebral microdialysis in critical care"
 h1: "Cerebral Microdialysis 2026"
@@ -215,7 +215,7 @@ meta: Rec 4.6
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No Consensus (73.5% agreement) certainty
+tag neutral: No Consensus (73.5% agreement)
 t: Increased cerebral glutamate is associated with poor clinical outcome.
 meta: Rec 4.7
 :::
@@ -280,7 +280,7 @@ meta: Rec 5.6
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No Consensus (60.6% agreement) certainty
+tag neutral: No Consensus (60.6% agreement)
 t: In patients undergoing ICH resection, CMD may be considered as an adjunct to standard monitoring to assess the metabolic response to surgery. With the catheter tip placed in the perihematomal zone, worsening or non-recovering metabolic derangements despite resection may signal an evolving secondary injury, prompting further investigation to identify potential causes.
 meta: Rec 5.7
 :::

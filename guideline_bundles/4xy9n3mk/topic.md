@@ -1,4 +1,4 @@
-<!-- hcm-bundle: idsa-ats-hap-vap-2016 | uid: 4xy9n3mk | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: idsa-ats-hap-vap-2016 | uid: 4xy9n3mk | rev: 1 | dialect: 1 -->
 ---
 title: "Management of Adults With Hospital-acquired and Ventilator-associated Pneumonia: 2016 Clinical Practice Guidelines by the Infectious Diseases Society of America and the American Thoracic Society"
 h1: "HAP and VAP 2016"
@@ -538,7 +538,7 @@ meta: Rec XXV.1
 | ! Amikacin | 15-20 mg/kg IV q24h | Alternative gram-negative coverage for VAP/HAP when other agents not available | Nephrotoxicity; ototoxicity; lower clinical response rates |
 | ! Gentamicin | 5-7 mg/kg IV q24h | Alternative gram-negative coverage for VAP/HAP when other agents not available | Nephrotoxicity; ototoxicity; lower clinical response rates |
 | ! Tobramycin | 5-7 mg/kg IV q24h | Alternative gram-negative coverage for VAP/HAP when other agents not available | Nephrotoxicity; ototoxicity; lower clinical response rates |
-| ! Colistin | IV: 5 mg/kg x 1 (loading dose) followed by 2.5 mg x (1.5 x CrCl + 30) IV q12h (maintenance dose). Inhaled: dose not standardized. | Empiric therapy in units with high MDR prevalence; definitive therapy for carbapenem-resistant pathogens sensitive only to polymyxins | Nephrotoxicity (19-33%); neurotoxicity |
+| ! Colistin | IV: loading dose, then maintenance by renal function. Take the dose and its units (colistin base activity or IU) from the local protocol. Inhaled: dose not standardized. | Empiric therapy in units with high MDR prevalence; definitive therapy for carbapenem-resistant pathogens sensitive only to polymyxins | Nephrotoxicity (19-33%); neurotoxicity |
 | ! Polymyxin B | 2.5-3.0 mg/kg/day divided in 2 daily IV doses | Empiric therapy in units with high MDR prevalence; definitive therapy for carbapenem-resistant pathogens sensitive only to polymyxins | Nephrotoxicity; neurotoxicity |
 | ! Aztreonam | 2 g IV q8h | Adjunctive gram-negative coverage, especially in severe penicillin allergy | Standard beta-lactam risks (lower cross-reactivity in penicillin allergy) |
 | ! Ampicillin-sulbactam | Not specified in guideline | Definitive therapy for Acinetobacter species if susceptible | Standard beta-lactam risks |

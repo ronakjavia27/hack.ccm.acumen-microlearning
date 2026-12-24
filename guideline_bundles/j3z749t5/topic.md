@@ -1,4 +1,4 @@
-<!-- hcm-bundle: eans-wses-tbi-pregnancy-2026 | uid: j3z749t5 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: eans-wses-tbi-pregnancy-2026 | uid: j3z749t5 | rev: 1 | dialect: 1 -->
 ---
 title: "The management of severe isolated traumatic brain injury in pregnancy: A joint consensus statement from the European Association of Neurosurgical Societies (EANS) and the World Society of Emergency Surgery (WSES)"
 h1: "Severe TBI in Pregnancy 2026"
@@ -56,35 +56,35 @@ search_hint: "tilt, levetiracetam, hysterotomy"
 
 ::: trial
 tag benefit: Strong
-tag neutral: 98.2% agreement certainty
+tag neutral: 98.2% agreement
 t: Admit pregnant patients with severe isolated TBI exclusively to tertiary care facilities with 24/7 neurosurgical, MFM, and NICU capabilities.
 meta: Item 1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 99.1% agreement certainty
+tag neutral: 99.1% agreement
 t: Activate a multidisciplinary 'brain-obstetric' team immediately upon admission.
 meta: Item 2
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 99.1% agreement certainty
+tag neutral: 99.1% agreement
 t: Maintain awareness of pregnancy-specific physiology during management.
 meta: Item 3
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 99.1% agreement certainty
+tag neutral: 99.1% agreement
 t: Employ a multidisciplinary and ethical approach to controversial clinical scenarios.
 meta: Item 4
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 98.2% agreement certainty
+tag neutral: 98.2% agreement
 t: Implement specific hospital protocols for the management of severe TBI in pregnancy.
 meta: Item 5
 :::
@@ -106,21 +106,21 @@ meta: Item 5
 
 ::: trial
 tag benefit: Strong
-tag neutral: 95.6% agreement certainty
+tag neutral: 95.6% agreement
 t: Perform immediate brain CT scanning, with or without intravenous contrast, identical to non-pregnant patients.
 meta: Item 6
 :::
 
 ::: trial
 tag harm: Strong, against
-tag neutral: 91.2% agreement certainty
+tag neutral: 91.2% agreement
 t: Do not use abdominal shielding during brain CT scanning.
 meta: Item 7
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 93.9% agreement certainty
+tag neutral: 93.9% agreement
 t: Prefer non-contrast brain MRI for non-acute phases; avoid gadolinium-based contrast agents unless maternal benefit absolutely outweighs fetal risk.
 meta: Item 8
 :::
@@ -150,42 +150,42 @@ meta: Item 8
 
 ::: trial
 tag benefit: Strong
-tag neutral: 100% agreement certainty
+tag neutral: 100% agreement
 t: Utilize invasive ICP monitoring in pregnant patients with indications identical to non-pregnant patients (e.g., GCS <= 8 with abnormal brain CT).
 meta: Item 9
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 96.5% agreement certainty
+tag neutral: 96.5% agreement
 t: Target ICP **< 20-22 mmHg** and CPP between **60-70 mmHg**, ideally guided by cerebral autoregulation testing.
 meta: Item 10
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 95.6% agreement certainty
+tag neutral: 95.6% agreement
 t: Zero the arterial blood pressure transducer at the level of the tragus for accurate CPP calculations.
 meta: Item 11
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 91.2% agreement certainty
+tag neutral: 91.2% agreement
 t: In patients without ICP monitoring, target SABP >= **110 mmHg** or MAP >= **80 mmHg** to prevent secondary ischemic brain injury.
 meta: Item 12
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 88.6% agreement certainty
+tag neutral: 88.6% agreement
 t: Utilize non-invasive neuromonitoring tools (TCD, ONSD, pupillometry) as screening adjuncts, but not as replacements for invasive monitors.
 meta: Item 13
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 92.1% agreement certainty
+tag neutral: 92.1% agreement
 t: Employ the B-ICONIC multimodal framework, requiring at least two concordant non-invasive modalities for screening.
 meta: Item 14
 :::
@@ -207,21 +207,21 @@ meta: Item 14
 
 ::: trial
 tag benefit: Strong
-tag neutral: 98.2% agreement certainty
+tag neutral: 98.2% agreement
 t: Maintain the head of the bed at 30 to 45 degrees.
 meta: Item 15
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 100% agreement certainty
+tag neutral: 100% agreement
 t: Keep the head strictly in the midline position to prevent jugular vein compression.
 meta: Item 16
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 97.4% agreement certainty
+tag neutral: 97.4% agreement
 t: After mid-pregnancy (>= 20-24 weeks gestation), position the patient with a left lateral tilt of approximately 15 degrees or perform manual left uterine displacement.
 meta: Item 17
 :::
@@ -243,14 +243,14 @@ meta: Item 17
 
 ::: trial
 tag benefit: Strong
-tag neutral: 99.1% agreement certainty
+tag neutral: 99.1% agreement
 t: Target an arterial partial pressure of oxygen (PaO2) of **80-120 mmHg** (adjusted for altitude).
 meta: Item 18
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 96.5% agreement certainty
+tag neutral: 96.5% agreement
 t: Individualize PaCO2 targets based on invasive ICP monitoring, PbtO2, and fetal heart rate monitoring; avoid aggressive hyperventilation (PaCO2 **< 32 mmHg**) without advanced neuromonitoring.
 meta: Item 19
 :::
@@ -272,42 +272,42 @@ meta: Item 19
 
 ::: trial
 tag benefit: Strong
-tag neutral: 97.4% agreement certainty
+tag neutral: 97.4% agreement
 t: Mirror transfusion thresholds of non-pregnant patients (Hb **> 7-9 g/dL**), guided by maternal cardiorespiratory status and fetal well-being.
 meta: Item 20
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 92.1% agreement certainty
+tag neutral: 92.1% agreement
 t: Maintain a platelet count > 75,000/mm3 in patients requiring neurosurgery, ICP monitoring, or with evolving hemorrhagic lesions.
 meta: Item 21
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 96.5% agreement certainty
+tag neutral: 96.5% agreement
 t: Maintain PT/aPTT < 1.5 times the normal control.
 meta: Item 22
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 96.5% agreement certainty
+tag neutral: 96.5% agreement
 t: Utilize viscoelastic point-of-care tests (TEG or ROTEM) to guide targeted factor replacement.
 meta: Item 23
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 98.2% agreement certainty
+tag neutral: 98.2% agreement
 t: Initiate mechanical VTE prophylaxis with intermittent pneumatic compression (IPC) devices immediately upon admission.
 meta: Item 24
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 94.7% agreement certainty
+tag neutral: 94.7% agreement
 t: Consider pharmacological thromboprophylaxis (LMWH) within 24-72 hours post-injury if head imaging is stable and multidisciplinary consensus is reached.
 meta: Item 25
 :::
@@ -329,14 +329,14 @@ meta: Item 25
 
 ::: trial
 tag benefit: Strong
-tag neutral: 97.4% agreement certainty
+tag neutral: 97.4% agreement
 t: Use hypertonic saline or mannitol for ICP control, but keep serum sodium **< 155 mEq/L** and serum osmolality < 320 mOsm/kg to avoid fetal dehydration.
 meta: Item 26
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 93% agreement certainty
+tag neutral: 93% agreement
 t: Maintain maternal blood glucose levels between 100 and **180 mg/dL**, avoiding overly aggressive insulin therapy.
 meta: Item 27
 :::
@@ -358,28 +358,28 @@ meta: Item 27
 
 ::: trial
 tag benefit: Strong
-tag neutral: 99.1% agreement certainty
+tag neutral: 99.1% agreement
 t: Employ a stepwise therapeutic escalation for refractory intracranial hypertension.
 meta: Item 28
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 96.5% agreement certainty
+tag neutral: 96.5% agreement
 t: Maintain normothermia (core body temperature between 36.0 and 37.5 degrees C).
 meta: Item 29
 :::
 
 ::: trial
 tag harm: Strong, against
-tag neutral: 97.4% agreement certainty
+tag neutral: 97.4% agreement
 t: Avoid barbiturate coma; strongly prefer secondary decompressive craniectomy (DC) for refractory ICP if first- and second-tier therapies fail.
 meta: Item 30
 :::
 
 ::: trial
 tag harm: Strong, against
-tag neutral: 86.8% agreement certainty
+tag neutral: 86.8% agreement
 t: Avoid targeted temperature management below 36.0 degrees C due to risk of fetal bradycardia; if unavoidable, continuous fetal heart rate monitoring is **mandatory**.
 meta: Item 31
 :::
@@ -401,14 +401,14 @@ meta: Item 31
 
 ::: trial
 tag benefit: Strong
-tag neutral: 90.4% agreement certainty
+tag neutral: 90.4% agreement
 t: Initiate seizure prophylaxis in pregnant patients with severe TBI using the same clinical indications as non-pregnant cohorts (typically for 7 days).
 meta: Item 32
 :::
 
 ::: trial
 tag harm: Strong, against
-tag neutral: 97.4% agreement certainty
+tag neutral: 97.4% agreement
 t: Avoid teratogenic AEDs (valproic acid, phenobarbital, phenytoin); prefer levetiracetam as the first-line agent.
 meta: Item 33
 :::
@@ -439,14 +439,14 @@ meta: Item 33
 
 ::: trial
 tag benefit: Strong
-tag neutral: 95.6% agreement certainty
+tag neutral: 95.6% agreement
 t: Perform resuscitative hysterotomy immediately at the bedside within 4-5 minutes of maternal cardiac arrest if gestational age is >= 20-24 weeks or the uterus is above the umbilicus.
 meta: Item 34
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: 98.2% agreement certainty
+tag neutral: 98.2% agreement
 t: Ensure immediate MFM involvement for fetal monitoring.
 meta: Item 35
 :::

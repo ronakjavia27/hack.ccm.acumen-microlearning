@@ -1,4 +1,4 @@
-<!-- hcm-bundle: svin-medium-distal-thrombectomy-2026 | uid: vtwbeqc3 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: svin-medium-distal-thrombectomy-2026 | uid: vtwbeqc3 | rev: 1 | dialect: 1 -->
 ---
 title: "Endovascular Thrombectomy in Medium and Distal Vessel Occlusions: A Focused Guideline From the Society of Vascular and Interventional Neurology Guidelines and Practice Standards Committee"
 h1: "Thrombectomy for Distal Vessels 2026"
@@ -54,21 +54,21 @@ search_hint: "M2, ACA, PCA"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Class IIa; LOE B-NR certainty
+tag neutral: Class IIa; LOE B-NR
 t: EVT is reasonable for patients with disabling stroke due to proximal and/or dominant M2 occlusions, particularly when associated with moderate-to-severe deficits and imaging evidence of salvageable brain tissue.
 meta: Rec 1
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class IIb; LOE B-R certainty
+tag neutral: Class IIb; LOE B-R
 t: EVT may be considered in distal, codominant, or nondominant M2 occlusions who present with disabling deficits and an NIHSS score ≥6.
 meta: Rec 2
 :::
 
 ::: trial
-tag benefit: Strong
-tag neutral: Class III: No Benefit; LOE A certainty
+tag harm: Strong, against
+tag neutral: Class III: No Benefit; LOE A
 t: Routine EVT is not recommended for patients with distal or nondominant M2 occlusions presenting with low stroke severity and nondisabling symptoms.
 meta: Rec 3
 :::
@@ -100,15 +100,15 @@ meta: Rec 3
 ::: tab recs on "Recommendations (2)"
 
 ::: trial
-tag benefit: Strong
-tag neutral: Class III: No Benefit; LOE B-R certainty
+tag harm: Strong, against
+tag neutral: Class III: No Benefit; LOE B-R
 t: EVT with mechanical devices is not recommended as a standard treatment for occlusions of the M3/M4 MCA branches.
 meta: Rec 4
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class IIb; LOE C-LD certainty
+tag neutral: Class IIb; LOE C-LD
 t: It is reasonable to enroll patients with M3/M4 occlusions and disabling deficit in future RCTs examining the safety and efficacy of EVT using aspiration technique, small/adjustable stentrievers, or intra-arterial thrombolysis compared with best medical management.
 meta: Rec 5
 :::
@@ -136,15 +136,15 @@ meta: Rec 5
 ::: tab recs on "Recommendations (2)"
 
 ::: trial
-tag benefit: Strong
-tag neutral: Class III: No Benefit; LOE B-NR certainty
+tag harm: Strong, against
+tag neutral: Class III: No Benefit; LOE B-NR
 t: In acute ischemic stroke due to an occlusion of the distal ACA (A2/A3 segments), routine EVT is not recommended due to insufficient evidence demonstrating clear benefit.
 meta: Rec 6
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class IIb; LOE B-NR certainty
+tag neutral: Class IIb; LOE B-NR
 t: In patients with ACA occlusion with disabling deficits, large territory at risk, favorable imaging, and good baseline functional status, EVT may be considered on a case-by-case basis.
 meta: Rec 7
 :::
@@ -173,15 +173,15 @@ meta: Rec 7
 ::: tab recs on "Recommendations (2)"
 
 ::: trial
-tag benefit: Strong
-tag neutral: Class III: No Benefit; LOE B-NR certainty
+tag harm: Strong, against
+tag neutral: Class III: No Benefit; LOE B-NR
 t: EVT is not recommended as a routine treatment for isolated PCA occlusions.
 meta: Rec 8
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Class IIb; LOE B-R certainty
+tag neutral: Class IIb; LOE B-R
 t: EVT for isolated PCA occlusions (P1, P2, or P3 segments) may be considered in selected patients who present early, exhibit severe neurological deficits significantly impacting quality of life, or who are ineligible for intravenous thrombolysis.
 meta: Rec 9
 :::

@@ -1,4 +1,4 @@
-<!-- hcm-bundle: esicm-fluid-volume-2025 | uid: nsyq2nxq | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: esicm-fluid-volume-2025 | uid: nsyq2nxq | rev: 1 | dialect: 1 -->
 ---
 title: "European Society of Intensive Care Medicine (ESICM) 2025 clinical practice guideline on fluid therapy in adult critically ill patients: part 2—the volume of resuscitation fluids"
 h1: "Fluid Therapy 2: How Much 2025"
@@ -180,7 +180,7 @@ meta: Rec Q5
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Ungraded Best Practice Statement certainty
+tag neutral: Ungraded Best Practice Statement
 t: In adults with hemorrhagic shock of non-traumatic origin, fluid administration should be guided by hemodynamic and biochemical parameters in the context of the primary disease state prior to definitive hemorrhage control.
 meta: Rec Q6
 :::
@@ -204,7 +204,7 @@ meta: Rec Q6
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Ungraded Best Practice Statement certainty
+tag neutral: Ungraded Best Practice Statement
 t: In adult patients with circulatory failure due to acute pulmonary embolism, clinicians should be cautious about administering fluids and should base their decision on measured surrogate markers of right heart congestion.
 meta: Rec Q7
 :::
@@ -229,7 +229,7 @@ meta: Rec Q7
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Ungraded Best Practice Statement certainty
+tag neutral: Ungraded Best Practice Statement
 t: In adult patients with circulatory failure due to cardiac tamponade, fluid should be given cautiously as a temporary measure until definitive management can be undertaken.
 meta: Rec Q8
 :::
@@ -254,7 +254,7 @@ meta: Rec Q8
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Ungraded Best Practice Statement certainty
+tag neutral: Ungraded Best Practice Statement
 t: In adults with circulatory failure due to left-sided cardiogenic shock, fluid resuscitation should not be the primary treatment. If fluids are administered, the patient should be monitored closely, especially for pulmonary edema.
 meta: Rec Q9
 :::

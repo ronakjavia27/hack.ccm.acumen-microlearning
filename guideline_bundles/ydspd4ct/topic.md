@@ -1,4 +1,4 @@
-<!-- hcm-bundle: isccm-potential-organ-donor-2024 | uid: ydspd4ct | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: isccm-potential-organ-donor-2024 | uid: ydspd4ct | rev: 1 | dialect: 1 -->
 ---
 title: "Management of Potential Organ Donor: Indian Society of Critical Care Medicine—Position Statement"
 h1: "Potential Organ Donor 2024"
@@ -57,14 +57,14 @@ search_hint: "apnea test, THOA, donor care"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends that trained critical care personnel be involved in the early identification, assessment, evaluation, and management of potential organ donors.
 meta: Rec 1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends that an intensivist along with procurement team members evaluate the organ donor meticulously using detailed history, physical examination, biochemical/microbiological testing, and organ-specific diagnostics (HRCT, bronchoscopy, TEE, organ biopsy).
 meta: Rec 13
 :::
@@ -88,21 +88,21 @@ meta: Rec 13
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends that for the declaration of brainstem death, there should be a potential irreversible cause of catastrophic brain injury (supported radiologically), confounding factors ruled out, and precondition criteria strictly checked.
 meta: Rec 2
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends a thorough evaluation of potential deceased organ donors including proximate cause determination, detailed medical history, clinical neurological reflex examination, and apnea testing.
 meta: Rec 4
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends that intensivists be aware of compatible (spinal reflexes, sweating, blushing, normotension, absence of diabetes insipidus) and incompatible (decerebrate/decorticate posturing, seizures, true motor responses) observations in brainstem death.
 meta: Rec 6
 :::
@@ -126,14 +126,14 @@ meta: Rec 6
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends that apnea testing is **mandatory** to confirm brainstem death and must be performed following strict protocolized steps using oxygen insufflation, PEEP valve, T-piece, Bains circuit, or ventilator CPAP mode once prerequisites are satisfied.
 meta: Rec 5
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: In patients on ECMO, clinical examination should be performed and sweep gas flow decreased to **0.5–1 L/min** during apnea testing. In patients treated with targeted temperature management (TTM), brain death evaluation must not be initiated until at least 24 hours after complete rewarming.
 meta: Rec 8
 :::
@@ -159,7 +159,7 @@ meta: Rec 8
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends that ancillary tests are not **mandatory** for diagnosing brainstem death and should only be conducted if clinical examination cannot be fully performed, confounders persist, or the medical panel is in doubt.
 meta: Rec 7
 :::
@@ -183,42 +183,42 @@ meta: Rec 7
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM describes the administrative network of NOTTO, ROTTO, and SOTTO for coordinating national organ donation, retrieval, and allocation.
 meta: Rec 3
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends strict adherence to THOA regulations requiring brainstem death certification by a 4-doctor panel with two examinations 6 hours apart, recorded using standardized Form 10.
 meta: Rec 9
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends stepwise communication with the next of kin regarding prognosis and brainstem death state, involving transplant coordinators to obtain formal consent.
 meta: Rec 10
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM mandates the certification and formal notification of brainstem death in all cases, irrespective of whether organ donation takes place.
 meta: Rec 11
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends establishing a critical pathway for sequential tasks in deceased organ donation programs to maintain protocol uniformity and prevent conflicts of interest.
 meta: Rec 12
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends seamless coordination between Non-Transplant Organ Retrieval Centers (NTORCs) and transplant centers via SOTTO/ROTTO/NOTTO to minimize cold ischemia times and prevent organ wastage.
 meta: Rec 16
 :::
@@ -243,14 +243,14 @@ meta: Rec 16
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends screening to exclude absolute contraindications for organ donation categorized under metastatic malignancy, active high-risk infections, and chronic end-stage organ failure.
 meta: Rec 14
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends utilizing standard and expanded criteria (ECD) for organ selection as defined by NOTTO/SOTTO guidelines to safely expand the donor pool.
 meta: Rec 15
 :::
@@ -274,70 +274,70 @@ meta: Rec 15
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends multimodal physiological management of potential organ donors to optimize organ perfusion, function, and post-transplant graft **survival**.
 meta: Rec 17
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends routine general supportive care including hand hygiene, 30-45° head elevation, eye taping, stress ulcer prophylaxis, DVT prophylaxis, and upper-extremity invasive lines.
 meta: Rec 18
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends continuous monitoring of hemodynamic parameters, blood pressure, continuous ECG, core temperature, and urine output, utilizing bedside echocardiography and dynamic measures (PPV/SVV) to guide fluid responsiveness.
 meta: Rec 19
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends aggressive hemodynamic management to maintain normovolemia, MAP 60–65 mm Hg, and optimal cardiac output using the minimum vasoactive support.
 meta: Rec 22
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends that routine use of antihypertensives during the transient autonomic storm should generally be avoided; short-acting agents may be used if transiently required.
 meta: Rec 23
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends managing hypotension using a structured VIP/VIPPS approach combining volume expansion, vasopressors/inotropes, and hormonal replacement.
 meta: Rec 24
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends fluid resuscitation with balanced isotonic crystalloids and transfusion of packed RBCs to maintain hematocrit > 30%, while strictly avoiding hydroxyethyl starch colloids.
 meta: Rec 25
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends vasopressors (low-dose vasopressin and/or norepinephrine) to maintain MAP > 60–65 mm Hg and SBP > 100 mm Hg following or alongside adequate fluid resuscitation.
 meta: Rec 26
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends initiation of hormonal replacement therapy with T4 and methylprednisolone in hemodynamically unstable donors who remain refractory to fluid resuscitation and vasopressors.
 meta: Rec 27
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends prompt detection, prevention, and treatment of cardiac arrhythmias using standard antiarrhythmics (amiodarone) or cardioversion; atropine is ineffective for bradycardia following brainstem death.
 meta: Rec 28
 :::
@@ -363,28 +363,28 @@ meta: Rec 28
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends monitoring arterial blood gases, lactate, electrolytes, and blood glucose every 2–4 hours, alongside routine blood, urine, and tracheal secretion cultures.
 meta: Rec 20
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends allowing adequate time (up to 20–50 hours for kidneys, or procurement within 30 hours of brainstem death) for donor resuscitation and recovery from autonomic storm injury.
 meta: Rec 21
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends aggressive management of serum sodium to maintain values **< 160 mEq/L** (target **135–155 mEq/L**) and maintenance of blood glucose between **80–150 mg/dL** with IV insulin.
 meta: Rec 29
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends hormonal replacement therapy consisting of vasopressin/desmopressin, IV high-dose methylprednisolone, insulin infusion, and T4/T3 thyroid supplementation in potential organ donors.
 meta: Rec 34
 :::
@@ -409,28 +409,28 @@ meta: Rec 34
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends protective mechanical ventilation using low tidal volumes (**6–8 mL/kg**), plateau pressure < 30 cm H2O, PEEP >= 5 cm H2O, and minimum FiO2 to maintain PaO2 > 70 mm Hg.
 meta: Rec 30
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends active prevention and treatment of hypothermia to maintain donor core temperature between 35–36°C.
 meta: Rec 31
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends packed red blood cell transfusion if hematocrit drops below 30% and continuation of LMWH thromboprophylaxis in patients with normal coagulation.
 meta: Rec 32
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends continuing enteral nutrition in potential organ donors to maintain intestinal mucosal integrity, prevent translocation, and optimize allograft glycogen stores.
 meta: Rec 33
 :::
@@ -455,28 +455,28 @@ meta: Rec 33
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends adopting strict infection control measures and microbiological screening protocols to minimize infectious transmission to recipients.
 meta: Rec 35
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends that donor bacteremia or sepsis is not a contraindication to organ donation, provided pathogen-specific antibiotics are administered for at least 48 hours before procurement and recipients receive 7–10 days of targeted antibiotic therapy.
 meta: Rec 36
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends systematic documentation of reasons for organ donation refusal and implementation of corrective measures (coordinator training, public education, legal simplification) to overcome hurdles in India.
 meta: Rec 37
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: The ISCCM recommends the implementation and legislative enablement of Donation after Circulatory Determination of Death (DCDD) in India to expand the deceased donor pool.
 meta: Rec 38
 :::

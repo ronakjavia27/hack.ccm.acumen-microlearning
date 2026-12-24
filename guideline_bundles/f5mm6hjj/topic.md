@@ -1,4 +1,4 @@
-<!-- hcm-bundle: austrian-resuscitative-thoracotomy-2026 | uid: f5mm6hjj | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: austrian-resuscitative-thoracotomy-2026 | uid: f5mm6hjj | rev: 1 | dialect: 1 -->
 ---
 title: "Resuscitative thoracotomy in traumatic cardiac arrest: Multisociety consensus recommendations for settings with a low prevalence of penetrating injuries"
 h1: "Resuscitative Thoracotomy 2026"
@@ -57,7 +57,7 @@ search_hint: "cardiac box, clamshell, tamponade"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We recommend that systematic implementation of RT should only be considered in healthcare systems that fulfil all of the following criteria: a relevant caseload of patients with penetrating injuries within a geographic region accessible by EMS within **15 min**; a major trauma center with 24/7 thoracic or cardiac surgical capabilities; a structured, physician-led prehospital EMS; availability of sufficient human, material, and financial resources to implement, maintain, and provide quality assurance for the practice of RT.
 meta: Rec 1
 :::
@@ -136,7 +136,7 @@ meta: Rec 1.7
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We suggest against categorically withholding RT in the event of multiple casualties; however, we recommend a critical evaluation in eligible patients, ensuring that sufficient human and material resources are available in both the prehospital and hospital settings to support the procedure and subsequent care.
 meta: Rec 1.8
 :::
@@ -181,7 +181,7 @@ meta: Rec 2.1
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We recommend that RT should only be performed by specialized physicians who are experienced in emergency medicine and specifically trained in this procedure.
 meta: Rec 2.2
 :::
@@ -239,14 +239,14 @@ meta: Rec 2.5
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: As penetrating injuries are often caused by violent crimes, we suggest that RT should only be performed once scene safety has been ascertained.
 meta: Rec 3.1a
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We suggest ensuring patient privacy by using visual shielding (e.g., privacy screens) and controlling scene access during the procedure.
 meta: Rec 3.1b
 :::
@@ -260,28 +260,28 @@ meta: Rec 3.2
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We recommend that hospitals receiving patients following prehospital RT must be major trauma centers with 24/7 thoracic or cardiac surgical capabilities.
 meta: Rec 3.3a
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We suggest that both the receiving hospital and the EMS performing prehospital RT adhere to coordinated treatment and communication protocols.
 meta: Rec 3.3b
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We suggest that the emergency control center serves as a critical link in the operational process of prehospital RT. Its role includes identifying eligible patients, rapidly dispatching and coordinating specialized resources, and facilitating early communication with the receiving hospital.
 meta: Rec 3.4
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We suggest that other emergency organizations, particularly the police, should be briefed on the operational requirements of prehospital RT and encouraged to participate in joint simulations to optimize scene management and interagency coordination.
 meta: Rec 3.5
 :::
@@ -329,7 +329,7 @@ meta: Rec 4.1b
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We suggest that nonphysician healthcare professionals involved in the RT process should also undergo structured education and training. This training should focus on procedural assistance, equipment familiarity and coordinated team dynamics during RT.
 meta: Rec 4.2
 :::
@@ -366,7 +366,7 @@ meta: Rec 5.1
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We suggest that systems performing RT provide easily accessible, low-threshold support mechanisms (e.g., peer support programs, professional psychological counselling) for all healthcare professionals who performed or witnessed RT.
 meta: Rec 5.2
 :::
@@ -401,7 +401,7 @@ meta: Rec 6.1
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Best practice statement certainty
+tag neutral: Best practice statement
 t: We recommend that physicians performing RT adhere to the established legal framework and professional statutes governing life-saving emergency procedures in their respective jurisdiction.
 meta: Rec 6.2
 :::

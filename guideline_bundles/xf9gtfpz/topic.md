@@ -1,4 +1,4 @@
-<!-- hcm-bundle: aha-acc-acute-pulmonary-embolism-2026 | uid: xf9gtfpz | rev: 1 | dialect: 1 -->
+<!-- hcm-bundle: aha-acc-acute-pulmonary-embolism-2026 | uid: xf9gtfpz | rev: 2 | dialect: 1 -->
 ---
 title: "2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines"
 h1: "Acute Pulmonary Embolism 2026"
@@ -516,7 +516,7 @@ meta: Item 59
 :::
 
 ::: trial
-tag benefit: Strong
+tag harm: Strong, against
 tag neutral: Class 3: No Benefit, LOE A
 t: In most patients with acute PE treated with weight-based LMWH, laboratory monitoring of anti-Xa level and dose adjustment is not indicated to reduce recurrent VTE or bleeding.
 meta: Item 60

@@ -1,8 +1,8 @@
-<!-- hcm-bundle: cirse-esr-trauma-interventional-radiology-2026 | uid: xgyd6gd5 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: cirse-esr-trauma-interventional-radiology-2026 | uid: xgyd6gd5 | rev: 1 | dialect: 1 -->
 ---
 title: "ESR Essentials: trauma team and the role of Interventional Radiology — practice recommendations by the Cardiovascular and Interventional Radiological Society of Europe"
 h1: "Interventional Radiology in Trauma 2026"
-subtitle: "CIRSE/ESR · 2026 · 3 recommendations"
+subtitle: "CIRSE/ESR · 2026 · 12 recommendations"
 system: "Trauma"
 subtopic: "Trauma Imaging"
 chips: ["CIRSE/ESR", "2026", "Guideline"]
@@ -26,15 +26,16 @@ search_hint: "embolization, REBOA, CT"
 - **About:** Practice recommendations from **CIRSE** and **ESR** defining the **24/7 integration** of **Interventional Radiology** into trauma teams; Standardized **whole-body CT-guided embolization protocols**; Material readiness for **non-compressible hemorrhage control** across European trauma centers
 - **Issued by:** CIRSE, ESR
 - **Year:** 2026
-- **Recommendations:** 3 in 3 sections
+- **Recommendations:** 12 in 4 sections
 - **Method:** Practice recommendations based on selected literature searches, current European guidelines, and expert consensus; graded using WSES and AAST systems (Level of Evidence and Strength of Recommendation).
 :::
 
 ### Strength of the recommendations
 
 ::: dist
-- Strong | 33 | 1 {b bg=green}
-- Conditional | 67 | 2 {b bg=amber}
+- Strong | 8 | 1 {b bg=green}
+- Conditional | 17 | 2 {b bg=amber}
+- Ungraded | 75 | 9 {b bg=grey-l}
 :::
 
 ### Key points
@@ -129,6 +130,87 @@ meta: Rec 3
 
 :::
 
+:::
+
+## Pelvic, Organ and Vessel Injuries {#r4-injuries toc="By injury"}
+
+::: tabs t4
+::: tab recs on "Recommendations (9)"
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Pelvis:** In hemodynamically stable pelvic fractures without evidence of major arterial bleeding, orthopedic stabilization with compressive pelvic binders can be sufficient to control venous or cancellous bone hemorrhage.
+meta: Item 4
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Pelvis, unstable:** Patients who remain unstable despite mechanical stabilization, or in whom imaging demonstrates active arterial extravasation, require urgent endovascular management. Surgical pelvic packing should be considered only when IR is unavailable or has failed to achieve hemostasis.
+meta: Item 5
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Liver, stable:** Patients with low- to moderate-grade injuries (AAST Grade I-III) and without active bleeding can typically be managed conservatively. If a contrast blush or vascular abnormality is identified, transarterial embolization is indicated as a first-line treatment.
+meta: Item 6
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Liver, unstable:** In hemodynamically unstable patients (AAST Grades IV–V), immediate surgical intervention is required. Damage-control surgery with hepatic packing is recommended as the initial operative step; REBOA may be used as a last-resort measure.
+meta: Item 7
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Spleen:** Minor injuries (AAST I–II): conservative management with clinical and imaging follow-up. Active extravasation or pseudoaneurysm: angiography with transcatheter embolization is recommended as first-line therapy. Surgery is reserved for hemodynamically unstable patients or extensive splenic disruption.
+meta: Item 8
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Kidney:** In hemodynamically stable patients with CT-confirmed renal injuries (AAST I–V), conservative management is generally recommended. If active bleeding is present, selective embolization is the preferred treatment. If initial embolization fails, a second attempt is advised before considering surgery.
+meta: Item 9
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Renal artery:** Stent placement or thrombectomy can be considered in stable or stabilized patients when imaging shows flow limitation or perfusion impairment, optimally within approximately **4–6 h** after injury.
+meta: Item 10
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Aorta:** SVS Grades I–II (intimal tear, intramural hematoma) are managed non-operatively with blood-pressure control and serial imaging. Grades III–IV (pseudoaneurysm, rupture) require urgent endovascular repair (TEVAR) when anatomically feasible, while ascending aortic injuries are treated surgically.
+meta: Item 11
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Text certainty
+t: **Extremities:** IR is reserved for bleeding that persists despite direct compression, tourniquet or surgical repair, or where the injured vessel is deep or inaccessible.
+meta: Item 12
+:::
+
+:::
+
+::: tab why "Why"
+
+- Embolization controls pelvic hemorrhage in more than 85% when performed promptly; bilateral embolization may be needed. Mortality of open pelvic fractures reaches 50%.
+- In stable patients with high-grade liver injury, embolization achieves hemostasis in over 90%.
+- **Spleen:** proximal embolization of the main splenic artery lowers pressure and keeps collateral flow; distal embolization closes the bleeding branch itself. Splenic bleeding can stop and recur, so surveillance continues after success.
+- **Kidney:** repeat embolization works about as often as the first (63-100%).
+- Traumatic aortic injury sits at the isthmus in about 90%.
+
+:::
 :::
 
 ## Bedside protocol {#protocol toc="Protocol"}

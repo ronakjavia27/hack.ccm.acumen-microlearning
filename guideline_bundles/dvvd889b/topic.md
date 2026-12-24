@@ -1,4 +1,4 @@
-<!-- hcm-bundle: aha-secondary-prevention-cabg-2026 | uid: dvvd889b | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: aha-secondary-prevention-cabg-2026 | uid: dvvd889b | rev: 1 | dialect: 1 -->
 ---
 title: "Secondary Prevention After Coronary Artery Bypass Graft Surgery: 2026 Update: A Scientific Statement From the American Heart Association"
 h1: "Secondary Prevention After CABG 2026"
@@ -69,7 +69,7 @@ meta: Rec 1.2
 :::
 
 ::: trial
-tag mixed: Conditional
+tag mixed: Conditional, against
 t: In patients with chronic coronary disease, routine DAPT is not indicated. DAPT with aspirin and clopidogrel or ticagrelor can be considered for 1 year to prevent graft failure in patients who are not at high bleeding risk.
 meta: Rec 1.3
 :::

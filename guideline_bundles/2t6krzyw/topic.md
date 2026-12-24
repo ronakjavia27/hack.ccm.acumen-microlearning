@@ -1,4 +1,4 @@
-<!-- hcm-bundle: sccm-esicm-refractory-septic-shock-2026 | uid: 2t6krzyw | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: sccm-esicm-refractory-septic-shock-2026 | uid: 2t6krzyw | rev: 1 | dialect: 1 -->
 ---
 title: "Clinical criteria for the definition of refractory septic shock: a joint Delphi consensus from the Society of Critical Care Medicine (SCCM) and European Society of Intensive Care Medicine (ESICM)"
 h1: "Refractory Septic Shock 2026"
@@ -51,14 +51,14 @@ search_hint: "NEE, lactate, capillary refill"
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: A comprehensive consensus definition for refractory septic shock is needed to standardize clinical care, research, provider communication, and guideline development.
 meta: Statement 1
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Broad domain criteria for defining refractory septic shock must include markers of tissue perfusion, organ dysfunction, fluid resuscitation status, and vasoactive drug dosage.
 meta: Statement 2
 :::
@@ -81,14 +81,14 @@ meta: Statement 2
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Serum lactate concentration and capillary refill time (CRT) should be utilized as key tissue perfusion markers to define refractory septic shock.
 meta: Statement 3
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Central venous oxygen saturation (ScvO2) and urine output should be excluded from the clinical definition criteria for refractory septic shock.
 meta: Statement 4
 :::
@@ -112,7 +112,7 @@ meta: Statement 4
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Following initial fluid resuscitation, additional fluid challenges must be guided by formal assessment of fluid responsiveness status prior to declaring refractory septic shock.
 meta: Statement 5
 :::
@@ -135,14 +135,14 @@ meta: Statement 5
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Vasopressor exposure in refractory septic shock should be standardized and reported using Norepinephrine Base **Equivalent** Dose (NEE).
 meta: Statement 6
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: A threshold vasopressor requirement of Norepinephrine Base **Equivalent** Dose (NEE) > 0.5 µg/kg/min is required to define refractory septic shock.
 meta: Statement 7
 :::
@@ -166,7 +166,7 @@ meta: Statement 7
 
 ::: trial
 tag benefit: Strong
-tag neutral: Expert_opinion certainty
+tag neutral: Expert opinion
 t: Critical care ultrasonography (CCUS) should be performed to assess for alternative or concurrent causes of shock (e.g., cardiogenic or obstructive shock) before confirming refractory septic shock.
 meta: Statement 8
 :::

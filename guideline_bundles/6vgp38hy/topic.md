@@ -1,4 +1,4 @@
-<!-- hcm-bundle: french-cardiogenic-shock-2026 | uid: 6vgp38hy | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: french-cardiogenic-shock-2026 | uid: 6vgp38hy | rev: 1 | dialect: 1 -->
 ---
 title: "Experts’ recommendations for the management of adult patients with cardiogenic shock"
 h1: "Cardiogenic Shock 2026 (French societies)"
@@ -58,14 +58,14 @@ search_hint: "Impella, norepinephrine, culprit"
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: CS patients should probably be managed by a multidisciplinary CS team
 meta: Rec 1
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Experts suggest discussing and managing patients with CS through a structured regional network centered on specialized shock expert centers with a multidisciplinary shock team
 meta: Rec 2
 :::
@@ -87,91 +87,91 @@ meta: Rec 2
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Suggest discontinuing chronic HF treatments at the time of CS diagnosis
 meta: Rec 3
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Suggest not initiating diuretics in patients with CS and significant hemodynamic instability characterized by the need for high-dose vasopressors and/or inadequate cardiac output
 meta: Rec 4
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Grade 1+ certainty
+tag neutral: Grade 1+
 t: Norepinephrine should be used as a first-line vasopressor in CS patients
 meta: Rec 5A
 :::
 
 ::: trial
 tag harm: Strong, against
-tag neutral: Grade 1- certainty
+tag neutral: Grade 1-
 t: Dopamine should not be used in CS patients requiring vasopressors unless it is the only vasopressor available
 meta: Rec 5B
 :::
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: Epinephrine should probably not be used in CS patients requiring vasopressors
 meta: Rec 5C
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: There is no evidence to recommend the use of vasopressin or angiotensin II in CS patients
 meta: Rec 5D
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Inotropes should probably be used in CS patients
 meta: Rec 6A
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Either Dobutamine or Milrinone should probably be used as first-line inotrope in CS patients
 meta: Rec 6B
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: Insufficient data to favor one inotrope over another as first-line choice, including in patients receiving beta-blocker therapy
 meta: Rec 6C
 :::
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: Epinephrine should probably not be used as an inotrope in CS patients
 meta: Rec 6D
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: No recommendation regarding the interest of sedation analgesia to decrease myocardial oxygen consumption in CS patients without respiratory or neurological failure
 meta: Rec 7
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Suggest considering homologous red blood cell transfusion when hemoglobin level is less than **8 g/dL**
 meta: Rec 8
 :::
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: Therapeutic hypothermia should probably not be used in CS patients
 meta: Rec 9
 :::
@@ -193,77 +193,77 @@ meta: Rec 9
 
 ::: trial
 tag benefit: Strong
-tag neutral: Grade 1+ certainty
+tag neutral: Grade 1+
 t: In AMI-CS patients, coronary angiography should be performed as soon as feasible
 meta: Rec 10A
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Grade 1+ certainty
+tag neutral: Grade 1+
 t: In AMI (STEMI/NSTEMI) CS patients, revascularization of the culprit lesion by PCI should be performed as soon as possible
 meta: Rec 10B
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Grade 1+ certainty
+tag neutral: Grade 1+
 t: In AMI-CS patients with multivessel disease, revascularization by PCI of the infarct-related artery only at the time of primary angiography, with postponed PCI of non-culprit lesions, should be preferred
 meta: Rec 10C
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: In AMI-CS, experts suggest limiting fibrinolysis to STEMI with no rapid access to coronary revascularization (delay greater than **120 min**) after initial diagnosis and if the onset of chest pain is less than 6 hours
 meta: Rec 11A
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: In AMI-CS patients, if PCI is not feasible, revascularization of the culprit lesion by CABG should probably be performed as soon as possible
 meta: Rec 11B
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: For patients presenting with CS related to aortic stenosis, the expert panel suggests performing urgent valvular intervention when negative triggers have been reversed
 meta: Rec 12A
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: In CS patients, TAVR should probably be preferred over SAVR as a first-line option, when suitable
 meta: Rec 12B
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: For patients presenting with CS related to aortic regurgitation, experts suggest activating the CS team to discuss and decide on the timing and choice of the best strategy (percutaneous vs. surgical)
 meta: Rec 13
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: For patients presenting with CS related to mitral regurgitation, experts suggest discussing urgent valvular intervention when acute/reversible negative triggers have been reversed
 meta: Rec 14A
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: For patients presenting with CS related to severe mitral regurgitation, experts suggest considering urgent M-TEER after heart team discussion
 meta: Rec 14B
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: In the absence of data in the literature, the panel makes no recommendation regarding increasing the heart rate in CS patients
 meta: Rec 15
 :::
@@ -285,35 +285,35 @@ meta: Rec 15
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: Invasive mechanical ventilation should probably be initiated in patients with CS and acute hypoxemic respiratory failure
 meta: Rec 16A
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: Given insufficient evidence, the experts cannot make a recommendation regarding noninvasive ventilation as first-line treatment in patients with CS and acute hypoxemic respiratory failure
 meta: Rec 16B
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: If noninvasive ventilation is attempted as first-line treatment, this should be done cautiously by an experienced team, with frequent reassessment and discussion with the intensivist so as not to delay intubation
 meta: Rec 16C
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Experts suggest not using high-flow nasal cannula in patients with CS and acute hypoxemic respiratory failure
 meta: Rec 16D
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: Experts make no recommendation regarding the early use of renal replacement therapy for patients with CS requiring fluid removal
 meta: Rec 17
 :::
@@ -335,56 +335,56 @@ meta: Rec 17
 
 ::: trial
 tag harm: Strong, against
-tag neutral: Grade 1- certainty
+tag neutral: Grade 1-
 t: The IABP should not be used as a routine temporary mechanical support in CS patients with AMI
 meta: Rec 18A
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Experts suggest using IABP as the initial temporary mechanical support in CS patients with mechanical complications of AMI as a bridge to surgical or transcatheter repair
 meta: Rec 18B
 :::
 
 ::: trial
 tag harm: Strong, against
-tag neutral: Grade 1- certainty
+tag neutral: Grade 1-
 t: IABP should not be used as a routine temporary mechanical support in acute decompensated heart failure-CS
 meta: Rec 18C
 :::
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Grade 2+ certainty
+tag neutral: Grade 2+
 t: An Impella CP should probably be considered in AMI-CS patients after discussion with CS expert team
 meta: Rec 19A
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Experts suggest considering Impella 5+ (5.0 or 5.5) support for CS patients due to predominant left ventricular failure
 meta: Rec 19B
 :::
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Grade 2- certainty
+tag neutral: Grade 2-
 t: VA-ECMO should probably not be routinely used in AMI-CS patients
 meta: Rec 20A
 :::
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Experts suggest considering VA-ECMO in selected non-AMI-CS patients after discussion with CS expert team
 meta: Rec 20B
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: There is no evidence to recommend implantation of temporary mechanical circulatory support before rather than after percutaneous coronary intervention in AMI-CS patients
 meta: Rec 21
 :::
@@ -406,14 +406,14 @@ meta: Rec 21
 
 ::: trial
 tag neutral: Best practice advice
-tag neutral: Expert opinion certainty
+tag neutral: Expert opinion
 t: Experts suggest the initiation of guidelines regarding long-term cardiovascular treatments after the resolution of shock and before hospital discharge
 meta: Rec 22
 :::
 
 ::: trial
 tag neutral: Ungraded
-tag neutral: No recommendation certainty
+tag neutral: No recommendation
 t: There is no evidence to recommend early mobilization in CS patients
 meta: Rec 23
 :::

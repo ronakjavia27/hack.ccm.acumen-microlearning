@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-24 — Guidelines corrected from their sources; three removed
+- **Type:** data + fix
+- **Features:** X-19, P-06, P-08, P-11
+- **Summary:** 16 guideline pages (and their saved summaries, cards, MCQs, pearls) were compared with the owner's PDFs or the open-access journal text and corrected; table in `docs/GUIDELINE_REVIEW.md`. GOLD now follows the 2027 report (slug and `source_file` unchanged). Three guidelines with missing content and no obtainable source were removed entirely with the owner's approval: AHA/ASA stroke 2026, JCS PH/VTE 2025, ESICM shock 2025 (3 pages, 46 cards, 18 MCQs, 93 pearls). WHO central line page: 4 extra items removed that WHO does not list. HAP/VAP: unclear colistin dose removed. Now 60 guidelines, 60 pages, 280 ledger rows. Tool fix: "is not recommended" in bold, "not advisable" and "not indicated" are now shown as "against" (15 recommendations were not marked as against), "should not be denied/delayed" is no longer "against" (7 were), and "certainty" is added only to a bare rating.
+- **Files:** `guideline_bundles/`, `output_files/*/Guideline/`, `output_files/{flashcards,mcqs}/`, `pearls.json`, `sent_summaries.json`, `subtopic_mapping.json`, `.claude/skills/hackccm-guideline-bundle/guideline_tool.py`
+- **Dependencies checked:** article ids in the bootstrap are list positions and move; bookmarks use the file name or item id, so only bookmarks on removed or replaced items are lost. Theory and practical pages do not link to the removed guidelines
+- **Verification:** see the commit; `scripts/test_note_bundle.py` 120/120, all 60 pages and print views 200, Theory and Practical pages byte-identical, Playwright at 390 and 1366 px
+- **Docs updated:** this file, GUIDELINE_REVIEW, PROJECT_STATUS, FEATURES
+- **Follow-ups:** PDFs still needed for 8 guidelines (PROJECT_STATUS 9c)
+
 ## 2026-12-24 — Old guideline pearls cleaned up; duplicate stroke guideline removed
 - **Type:** data
 - **Features:** P-06, P-11, X-19

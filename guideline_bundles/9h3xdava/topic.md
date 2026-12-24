@@ -1,4 +1,4 @@
-<!-- hcm-bundle: acg-acute-liver-failure-2023 | uid: 9h3xdava | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: acg-acute-liver-failure-2023 | uid: 9h3xdava | rev: 1 | dialect: 1 -->
 ---
 title: "Acute Liver Failure Guidelines"
 h1: "Acute Liver Failure 2023"
@@ -54,7 +54,7 @@ search_hint: "NAC, CRRT for ammonia, KCC"
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Very_low certainty
+tag neutral: Very low certainty
 t: In patients with ALF and grade 2 or higher encephalopathy, we suggest early CRRT for management of hyperammonemia even in the absence of conventional RRT indications.
 meta: Rec 1
 :::
@@ -80,7 +80,7 @@ meta: Rec 1
 
 ::: trial
 tag mixed: Conditional, against
-tag neutral: Very_low certainty
+tag neutral: Very low certainty
 t: In patients with ALF, in the absence of active bleeding or impending high-risk procedure, we recommend against routine correction of coagulopathy.
 meta: Rec 2
 :::
@@ -219,7 +219,7 @@ meta: Rec 8
 
 ::: trial
 tag mixed: Conditional
-tag neutral: Very_low certainty
+tag neutral: Very low certainty
 t: In patients with ALF due to mushroom poisoning, we recommend initiation of IV silibinin as soon as possible. IV penicillin G may be used if IV silibinin is unavailable.
 meta: Rec 9
 :::

@@ -1,4 +1,4 @@
-<!-- hcm-bundle: ichop-critically-ill-cancer-patients-2026 | uid: mp8z2cte | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: ichop-critically-ill-cancer-patients-2026 | uid: mp8z2cte | rev: 1 | dialect: 1 -->
 ---
 title: "Management of critically ill cancer patients. Expert consensus statement of the “Intensive Care for Hematology and Oncology Patients” (iCHOP) Working Group of the German Society of Hematology and Oncology (DGHO), Austrian Society of Hematology and Oncology (OeGHO), German Society for Medical Intensive Care Medicine and Emergency Medicine (DGIIN), and Austrian Society of Medical and General Intensive Care and Emergency Medicine (ÖGIAIN)"
 h1: "Critically Ill Cancer Patients 2026"
@@ -105,7 +105,7 @@ meta: Item 8
 :::
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 tag neutral: IIu certainty
 t: ICU admission of cancer patients should not be delayed by prolonged care on general wards or the emergency department.
 meta: Item 9
@@ -183,7 +183,7 @@ meta: Item 16
 ::: tab recs on "Recommendations (10)"
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 tag neutral: IIu certainty
 t: In cancer patients with hypoxic ARF, common indications and timing of intubation should not differ from general recommendations for patients without malignant diseases.
 meta: Item 17
@@ -225,7 +225,7 @@ meta: Item 22
 :::
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 tag neutral: III certainty
 t: Diagnostic work-up procedures should not delay the initiation of appropriate management of respiratory failure, particularly anti-infective treatment.
 meta: Item 23
@@ -274,7 +274,7 @@ meta: Item 26
 ::: tab recs on "Recommendations (7)"
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 tag neutral: IIu certainty
 t: Given their generally favorable prognosis, patients who have received high-dose chemotherapy and autologous SCT should not be denied admission and initial full code treatment in the ICU.
 meta: Item 27
@@ -295,14 +295,14 @@ meta: Item 29
 :::
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 tag neutral: IIu certainty
 t: In allogeneic SCT recipients with treatment-sensitive or controlled acute GvHD, ICU admission should not be denied in general.
 meta: Item 30
 :::
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 tag neutral: III certainty
 t: Given their generally favorable prognosis, patients who received CAR T-cell therapy should not be denied admission to ICU and initial full code treatment is justified.
 meta: Item 31
