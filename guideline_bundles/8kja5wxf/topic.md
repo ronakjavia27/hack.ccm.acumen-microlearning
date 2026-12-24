@@ -1,8 +1,8 @@
-<!-- hcm-bundle: ilatam-acute-pancreatitis-2026 | uid: 8kja5wxf | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: ilatam-acute-pancreatitis-2026 | uid: 8kja5wxf | rev: 1 | dialect: 1 -->
 ---
 title: "AEG-AESPANC-OPGE-SIED-SPG Ibero-Latin American Guidelines on Acute Pancreatitis (iLATAM-AP)"
 h1: "Acute Pancreatitis 2026 (iLATAM-AP)"
-subtitle: "iLATAM-AP · 2026 · 45 recommendations"
+subtitle: "iLATAM-AP · 2026 · 56 recommendations"
 system: "Gastroenterology"
 subtopic: "Acute Pancreatitis"
 chips: ["iLATAM-AP", "2026", "Guideline"]
@@ -19,16 +19,16 @@ search_hint: "WATERFALL, ERCP, cholecystectomy"
 > [!pearl] **Bottom line:** Give **moderate fluids** with lactated Ringer's, **feed within 24-48 hours**, and give no prophylactic antibiotics. Reserve **urgent ERCP for cholangitis**. Remove the gallbladder in the **same admission** if biliary pancreatitis is mild, and delay drainage of collections for **4 weeks** when possible.[^1]
 
 ::: numbers
-- 1.5 mL/kg/h | lactated Ringer's; 10 mL/kg bolus only if hypovolemic | Item 13
-- 24-48 hours | to start oral feeding | Item 23
-- 24 hours | to ERCP when cholangitis is present | Item 26
-- 4 weeks | delay before invasive drainage of collections | Item 35
+- 1.5 mL/kg/h | lactated Ringer's; 10 mL/kg bolus only if hypovolemic | Item 16
+- 24-48 hours | to start oral feeding | Item 26
+- 24 hours | to ERCP when cholangitis is present | Item 28
+- 4 weeks | delay before invasive drainage of collections | Item 39
 :::
 
 ::: kv
 - **About:** **iLATAM-AP guidelines** offer evidence‑based recommendations for **acute pancreatitis** in **Ibero‑Latin America**, advocating: **moderate fluid resuscitation**; **restricted early ERCP**; **same‑admission cholecystectomy** for **mild biliary AP**; a **step‑up approach** for **local complications**
 - **Issued by:** AEG, AESPANC, OPGE, SIED, SPG
-- **Recommendations:** 45 in 20 sections
+- **Recommendations:** 56 in 20 sections
 - **Year:** 2026
 - **Method:** GRADE methodology
 :::
@@ -36,17 +36,16 @@ search_hint: "WATERFALL, ERCP, cholecystectomy"
 ### Strength of the recommendations
 
 ::: dist
-- Strong | 71 | 32 {b bg=green}
-- Conditional | 27 | 12 {b bg=amber}
-- Weak | 2 | 1 {b bg=amber}
+- Strong | 59 | 33 {b bg=green}
+- Conditional | 41 | 23 {b bg=amber}
 :::
 
 ### Key points
 
 - Use moderate fluid resuscitation (**1.5 mL/kg/h**) with Lactated Ringer's; a **10 mL/kg** bolus is only for hypovolemia. Reassess every 4-6 hours and reduce fluids if overload signs appear.
 - Avoid prophylactic antibiotics; use broad-spectrum agents (e.g., Meropenem) only for confirmed/suspected infection, guided by procalcitonin <1.0 ng/mL for discontinuation.
-- Monitor IAP in ICU AP patients; for IAH (**>12 mmHg**), use medical management (sedation, cisatracurium, NG suction, neostigmine, CVVH); for ACS (**>20 mmHg** with organ failure), consider decompressive laparotomy if other measures fail.
-- Initiate oral feeding within 24-48 hours for all AP patients; if not tolerated after 3-4 days, use nasogastric enteral nutrition, avoiding parenteral nutrition unless completely **contraindicated**.
+- Monitor IAP in ICU AP patients; for IAH (**>12 mmHg**), use medical management (sedation, cisatracurium, NG suction, neostigmine, CVVH); for ACS (**>20 mmHg** with organ failure), decompressive laparotomy is the step after medical and percutaneous measures fail.
+- Initiate oral feeding within 24-48 hours for all AP patients; if not tolerated after 3-4 days, use nasogastric enteral nutrition, keeping parenteral nutrition for when all other routes fail.
 - Urgent ERCP is only for biliary AP with acute cholangitis. Perform cholecystectomy for mild biliary AP during index hospitalization (48-72h); delay for moderate-to-severe AP until 8 weeks post-discharge.
 
 ## Definition and Pathophysiology of Acute Pancreatitis {#r1-definition-and-pathophysiology-of toc="Definition"}
@@ -57,7 +56,7 @@ search_hint: "WATERFALL, ERCP, cholecystectomy"
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Understand acute pancreatitis as an acute inflammatory process with variable clinical courses, from mild to severe, involving acinar cell injury, premature trypsinogen activation, and systemic inflammatory response.
+t: AP is a sudden inflammation of the pancreas that can range from mild cases to more severe forms with necrosis and systemic complications, presenting a wide clinical spectrum with significant risk of morbidity and mortality.
 meta: Item 1
 :::
 
@@ -90,14 +89,14 @@ meta: Item 1
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Diagnose acute pancreatitis using at least two of three criteria: characteristic abdominal pain, serum amylase/lipase >3x ULN, or characteristic imaging findings.
+t: Diagnosis of acute pancreatitis requires at least two of three criteria: Typical abdominal pain, elevated serum pancreatic enzymes (more than 3 times the upper limit of normality), or characteristic imaging.
 meta: Item 2
 :::
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 tag neutral: Low-quality evidence
-t: Do not routinely perform imaging at admission if clinical and laboratory criteria are met; reserve imaging for atypical presentations or diagnostic uncertainty.
+t: It is mainly a clinical and laboratory diagnosis; imaging is used when presentation is atypical.
 meta: Item 3
 :::
 
@@ -114,13 +113,27 @@ meta: Item 3
 ## Etiological Assessment {#r3-etiological-assessment toc="Etiology"}
 
 ::: tabs t3
-::: tab recs on "Recommendations (1)"
+::: tab recs on "Recommendations (3)"
 
 ::: trial
 tag benefit: Strong
 tag neutral: Low-quality evidence
-t: Perform an initial etiological workup within 24-48 hours, including history, physical exam, LFTs, serum triglycerides, serum calcium, and a first transabdominal ultrasound.
+t: Initial assessment includes clinical history, physical examination, liver profile, triglycerides, calcium, and abdominal ultrasound. Contrast-enhanced CT is recommended if malignancy is suspected.
 meta: Item 4
+:::
+
+::: trial
+tag benefit: Strong
+tag neutral: Low-quality evidence
+t: If the cause is unclear, follow-up may include repeat ultrasound, labs, EUS and/or MRCP; contrast-enhanced CT is a secondary option.
+meta: Item 5
+:::
+
+::: trial
+tag benefit: Strong
+tag neutral: Low-quality evidence
+t: Genetic and/or immunological testing may be considered for recurrent idiopathic cases.
+meta: Item 6
 :::
 
 :::
@@ -136,13 +149,20 @@ meta: Item 4
 ## Definitions of Idiopathic and Recurrent Acute Pancreatitis {#r4-definitions-of-idiopathic-and toc="Idiopathic, recurrent"}
 
 ::: tabs t4
-::: tab recs on "Recommendations (1)"
+::: tab recs on "Recommendations (2)"
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Define idiopathic acute pancreatitis as AP with no identifiable cause after comprehensive workup, and recurrent acute pancreatitis as two or more distinct episodes separated by >3 months of complete resolution.
-meta: Item 5
+t: Idiopathic AP is defined as AP with no identifiable cause after thorough history, lab workup, and at least one advanced imaging test (EUS and/or MRCP).
+meta: Item 7
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: RAP is defined as two or more distinct AP episodes, separated by over 3 months of complete resolution.
+meta: Item 8
 :::
 
 :::
@@ -163,34 +183,27 @@ meta: Item 5
 ## Diagnosis and Management of Hypertriglyceridemia-Induced AP {#r5-diagnosis-and-management-of toc="Triglycerides"}
 
 ::: tabs t5
-::: tab recs on "Recommendations (4)"
+::: tab recs on "Recommendations (3)"
 
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Confirm hypertriglyceridemia-induced AP with serum TG levels **>1000 mg/dL** (or **>500 mg/dL** if no other cause) at admission.
-meta: Item 6
-:::
-
-::: trial
-tag benefit: Strong
-tag neutral: Low-quality evidence
-t: Rapidly lower TG levels to **<1000 mg/dL** using fasting and insulin infusion (0.1 UI/kg/h for diabetics; 1-2 UI/kg/day for non-diabetics).
-meta: Item 7
-:::
-
-::: trial
-tag benefit: Strong
-tag neutral: Moderate-quality evidence
-t: Consider blood purification (e.g., plasmapheresis) for triglyceride levels **>5000 mg/dL** unresponsive to insulin, acknowledging no proven reduction in organ failure or mortality.
-meta: Item 8
-:::
-
-::: trial
-tag mixed: Weak
-tag neutral: Low-quality evidence
-t: Initiate oral fibrates for long-term prevention once oral feeding is tolerated, combined with omega-3 fatty acids, lifestyle changes, and alcohol abstinence.
+t: Diagnosis: Levels > 1000 mg/dL confirm AP cause if no other etiology is found; > 500 mg/dL indicates high likelihood.
 meta: Item 9
+:::
+
+::: trial
+tag benefit: Strong
+tag neutral: Low-quality evidence
+t: Treatment: Lower TG levels rapidly with fasting and insulin; blood purification may be considered if TG > 5000 mg/dL.
+meta: Item 10
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: Start oral fibrates once feeding resumes.
+meta: Item 11
 :::
 
 :::
@@ -211,15 +224,15 @@ meta: Item 9
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Classify acute pancreatitis severity using the Revised Atlanta Classification (RAC) into mild, moderately severe, and severe based on organ failure duration and complications.
-meta: Item 10
+t: Severity of acute pancreatitis should be classified using Revised Atlanta Classification, based on OF and local and systemic complications.
+meta: Item 12
 :::
 
 ::: trial
 tag benefit: Strong
 tag neutral: Low-quality evidence
-t: Use the Bedside Index for Severity in Acute Pancreatitis (BISAP) score and persistent SIRS (>48 hours) for early severity prediction due to their simplicity and high negative predictive value.
-meta: Item 11
+t: For early prediction, BISAP and persistent SIRS are recommended due to their simplicity despite limited accuracy.
+meta: Item 13
 :::
 
 :::
@@ -235,20 +248,27 @@ meta: Item 11
 ## Intensive and Intermediate Care Admission Criteria {#r7-intensive-and-intermediate-care toc="ICU admission"}
 
 ::: tabs t7
-::: tab recs on "Recommendations (1)"
+::: tab recs on "Recommendations (2)"
 
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Admit patients to the ICU for persistent organ failure (>48 hours), organ failure unresponsive to initial fluid resuscitation, or infected pancreatic necrosis with systemic compromise.
-meta: Item 12
+t: Early ICU admission is recommended for patients with OF unresponsive to initial resuscitation or with IPN and systemic compromise. Patients with persistent (> 48 h) single or multiple OF should also be managed in the ICU.
+meta: Item 14
+:::
+
+::: trial
+tag benefit: Strong
+tag neutral: Moderate-quality evidence
+t: Intermediate care admission is recommended for predicted severe AP (BISAP ≥ 3, persistent SIRS), isolated organ failure responsive to treatment, or early IAH. If unavailable, close monitoring is advised.
+meta: Item 15
 :::
 
 :::
 
 ::: tab why "Why"
 
-- ICU Admission: Indicated for patients with persistent (greater than 48 hours) single or multiple organ failure, organ failure unresponsive to initial fluid resuscitation, or those with infected pancreatic necrosis (IPN) accompanied by systemic compromise. Intermediate Care Admission: Recommended for patients with predicted severe AP (BISAP score greater than or equal to 3, persistent SIRS), isolated organ failure that is responsive to initial treatment, or early signs of intra-abdominal hypertension (IAH). If intermediate care is unavailable, close bedside monitoring is **mandatory**.
+- ICU Admission: Indicated for patients with persistent (greater than 48 hours) single or multiple organ failure, organ failure unresponsive to initial fluid resuscitation, or those with infected pancreatic necrosis (IPN) accompanied by systemic compromise. Intermediate Care Admission: Recommended for patients with predicted severe AP (BISAP score greater than or equal to 3, persistent SIRS), isolated organ failure that is responsive to initial treatment, or early signs of intra-abdominal hypertension (IAH). If intermediate care is unavailable, close monitoring is advised.
 
 :::
 
@@ -262,15 +282,15 @@ meta: Item 12
 ::: trial
 tag benefit: Strong
 tag neutral: High-quality evidence
-t: Implement moderate fluid resuscitation at **1.5 mL/kg/h**, using Lactated Ringer's solution, and administer an initial **10 mL/kg** bolus only for clinical hypovolemia at admission.
-meta: Item 13
+t: Moderate fluid resuscitation (1.5 mL/kg/h) is recommended, with optional 10 mL/kg bolus in hypovolemic patients.
+meta: Item 16
 :::
 
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Prefer Lactated Ringer's solution over normal saline due to its anti-inflammatory properties and association with reduced SIRS, CRP, local complications, and ICU admissions.
-meta: Item 14
+t: Lactated Ringer's solution is preferred due to potential anti-inflammatory benefits.
+meta: Item 17
 :::
 
 :::
@@ -291,22 +311,22 @@ meta: Item 14
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Tailor multimodal analgesia to pain intensity and AP severity, using paracetamol/NSAIDs for mild pain and strong opioids/epidural analgesia for moderate-to-severe pain with a 'Step-Down' approach.
-meta: Item 15
+t: Pain management should be multimodal, using NSAIDs and/or opioids based on pain severity and patient factors.
+meta: Item 18
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Low-quality evidence
-t: Use NSAIDs with extreme caution or avoid them entirely in patients with acute or chronic renal failure.
-meta: Item 16
+tag neutral: Moderate-quality evidence
+t: Mild cases may respond to NSAIDs and paracetamol, while moderately severe to severe pain may require strong opioids or epidural analgesia, with gradual de-escalation.
+meta: Item 19
 :::
 
 :::
 
 ::: tab why "Why"
 
-- Multimodal Analgesia: Pain management must be tailored to pain intensity, AP severity, and patient comorbidities. Mild AP / Low-Intensity Pain: Managed with paracetamol and NSAIDs (opioid-sparing regimen). Moderate-to-Severe AP / High-Intensity Pain: Managed with bolus or continuous infusions of NSAIDs, strong opioids (e.g., buprenorphine, fentanyl, morphine), or epidural analgesia. A "Step-Down" approach is recommended, gradually de-escalating analgesics as pain control improves. Renal Impairment Caution: NSAIDs must be used with extreme caution or avoided entirely in patients with acute or chronic renal failure. Epidural Analgesia: Thoracic epidural analgesia (TEA) provides **superior** pain control in the first 24 hours and may improve splanchnic perfusion, redistributing blood flow to ischemic pancreatic tissue. It is highly recommended for patients requiring high opioid doses or those at risk of opioid-induced respiratory depression. Disapproved Therapies: Parenteral local anesthetics (e.g., procaine infusions) are not recommended.
+- Multimodal Analgesia: Pain management must be tailored to pain intensity, AP severity, and patient comorbidities. Mild AP / Low-Intensity Pain: Managed with paracetamol and NSAIDs (opioid-sparing regimen). Moderate-to-Severe AP / High-Intensity Pain: Managed with bolus or continuous infusions of NSAIDs, strong opioids (e.g., buprenorphine, fentanyl, morphine), or epidural analgesia. A "Step-Down" approach is recommended, gradually de-escalating analgesics as pain control improves. Renal Impairment Caution: NSAIDs must be used with extreme caution or avoided entirely in patients with acute or chronic renal failure. Epidural Analgesia: Thoracic epidural analgesia (TEA) provides **superior** pain control in the first 24 hours and may improve splanchnic perfusion, redistributing blood flow to ischemic pancreatic tissue. It should be considered as an alternative or adjunct to intravenous analgesia, especially in patients requiring high opioid doses or at risk of opioid-related adverse events. There is no evidence supporting parenteral local anesthetics (e.g., procaine).
 
 :::
 
@@ -315,34 +335,27 @@ meta: Item 16
 ## Antibiotic and Antifungal Therapy {#r10-antibiotic-and-antifungal-therapy toc="Antibiotics"}
 
 ::: tabs t10
-::: tab recs on "Recommendations (4)"
+::: tab recs on "Recommendations (3)"
 
 ::: trial
 tag harm: Strong, against
 tag neutral: High-quality evidence
-t: Strongly discourage routine prophylactic antibiotics in necrotizing pancreatitis; reserve antibiotics for confirmed or highly suspected infected pancreatic necrosis, acute cholangitis, or documented extrapancreatic infections.
-meta: Item 17
-:::
-
-::: trial
-tag benefit: Strong
-tag neutral: High-quality evidence
-t: Select antibiotics with high pancreatic tissue penetration, such as carbapenems (e.g., imipenem, meropenem), high-dose third-generation cephalosporins, or quinolones combined with metronidazole.
-meta: Item 18
+t: Antibiotics are not recommended prophylactically in necrotizing pancreatitis; use only for confirmed or suspected bacterial infections. If needed, use high-dose broad-spectrum antibiotics.
+meta: Item 20
 :::
 
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Utilize procalcitonin-guided algorithms (threshold 1.0 ng/mL) to reduce unnecessary antibiotic exposure.
-meta: Item 19
+t: Procalcitonin can guide antibiotic use.
+meta: Item 21
 :::
 
 ::: trial
-tag harm: Strong, against
+tag benefit: Strong
 tag neutral: Low-quality evidence
-t: Do not use prophylactic antifungal therapy; reserve antifungals for confirmed or highly suspected fungal infections.
-meta: Item 20
+t: Antifungals should be used only if fungal infection is suspected or confirmed.
+meta: Item 22
 :::
 
 :::
@@ -358,20 +371,27 @@ meta: Item 20
 ## Venous Thromboembolism (VTE) Prophylaxis {#r11-venous-thromboembolism-vte-prophylax toc="VTE prophylaxis"}
 
 ::: tabs t11
-::: tab recs on "Recommendations (2)"
+::: tab recs on "Recommendations (3)"
 
 ::: trial
 tag benefit: Strong
 tag neutral: Low-quality evidence
-t: Recommend pharmacological VTE prophylaxis (LMWH, UFH, or fondaparinux) for moderately severe to severe AP or high thrombotic risk (Padua score ≥4) with limited mobility, provided no active bleeding.
-meta: Item 21
+t: Pharmacological thromboprophylaxis is recommended in moderate/severe AP or in case of high thrombotic risk without bleeding risk.
+meta: Item 23
 :::
 
 ::: trial
 tag mixed: Conditional, against
 tag neutral: Low-quality evidence
-t: Do not routinely recommend pharmacological thromboprophylaxis for mild AP in the absence of specific thrombotic risk factors.
-meta: Item 22
+t: It is not routinely advised in mild AP.
+meta: Item 24
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: Mechanical methods may be used if bleeding risk is high, switching to pharmacological once safe.
+meta: Item 25
 :::
 
 :::
@@ -387,27 +407,20 @@ meta: Item 22
 ## Nutritional Support {#r12-nutritional-support toc="Nutrition"}
 
 ::: tabs t12
-::: tab recs on "Recommendations (3)"
+::: tab recs on "Recommendations (2)"
 
 ::: trial
 tag benefit: Strong
-tag neutral: High-quality evidence
-t: Initiate early oral feeding within 24-48 hours for all AP patients who tolerate it, starting with a soft or solid low-fat diet for mild AP.
-meta: Item 23
-:::
-
-::: trial
-tag benefit: Strong
-tag neutral: High-quality evidence
-t: If oral intake is not tolerated after 3-4 days, initiate enteral nutrition via nasogastric tube, reserving nasojejunal for specific indications, and avoid total parenteral nutrition unless completely unfeasible.
-meta: Item 24
+tag neutral: Moderate-quality evidence
+t: Early oral feeding (< 24–48 h) is recommended in all cases if tolerated; in mild AP, it may be started immediately with a soft or solid diet.
+meta: Item 26
 :::
 
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Contraindicate probiotics in severe acute pancreatitis due to documented increases in bowel ischemia and mortality.
-meta: Item 25
+t: If oral intake is not tolerated after 3–4 days, initiate enteral nutrition via nasogastric tube (or nasojejunal tube if gastric outlet obstruction is present); reserve parenteral nutrition for when all other routes fail.
+meta: Item 27
 :::
 
 :::
@@ -415,6 +428,7 @@ meta: Item 25
 ::: tab why "Why"
 
 - Early Oral Feeding: Recommended within the first 24 to 48 hours for both mild and predicted severe AP if the patient feels able to eat. In mild AP, oral feeding can be started immediately with a soft or solid low-fat diet; there is no clinical benefit to starting with a clear liquid diet. Enteral Nutrition (EN): If oral intake is not tolerated after 3 to 4 days, enteral nutrition via a nasogastric (NG) tube should be initiated. A nasojejunal (NJ) tube is reserved for patients with gastric outlet obstruction, proximal mechanical obstruction, or a high risk of aspiration. EN maintains gut mucosal barrier integrity, preventing bacterial translocation and reducing infectious complications. Parenteral Nutrition (PN): Total parenteral nutrition should be reserved strictly as a last resort when oral and enteral routes are completely unfeasible or failed. Probiotics: Probiotics are **contraindicated** in severe AP due to documented increases in bowel ischemia and mortality.
+- Probiotics are not recommended, as one RCT reported increased mortality with their use.
 
 :::
 
@@ -428,15 +442,15 @@ meta: Item 25
 ::: trial
 tag benefit: Strong
 tag neutral: High-quality evidence
-t: Perform urgent ERCP (within 24 hours) for acute biliary pancreatitis with concurrent acute cholangitis.
-meta: Item 26
+t: Urgent ERCP (≤ 24 h) is recommended in acute cholangitis complicating AP.
+meta: Item 28
 :::
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Moderate-quality evidence
-t: Delay ERCP in patients with biliary AP and choledocholithiasis without cholangitis, as early ERCP does not reduce mortality or major complications.
-meta: Item 27
+t: In patients with choledocholithiasis without acute cholangitis, ERCP can be delayed, as early intervention does not improve outcomes.
+meta: Item 29
 :::
 
 :::
@@ -452,27 +466,20 @@ meta: Item 27
 ## Diagnosis and Management of Abdominal Compartment Syndrome {#r14-diagnosis-and-management-of toc="Compartment syndrome"}
 
 ::: tabs t14
-::: tab recs on "Recommendations (3)"
+::: tab recs on "Recommendations (2)"
 
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Monitor intra-abdominal pressure (IAP) using a transvesical catheter in all ICU-admitted AP patients, defining IAH as **>12 mmHg** and ACS as **>20 mmHg** with new-onset organ failure.
-meta: Item 28
-:::
-
-::: trial
-tag benefit: Strong
-tag neutral: Moderate-quality evidence
-t: Manage IAH with a step-up medical approach including sedation, analgesia, neuromuscular blockade (e.g., cisatracurium **0.15 mg/kg**), intraluminal content evacuation, fluid balance optimization, and maintaining abdominal perfusion pressure **>60 mmHg**.
-meta: Item 29
-:::
-
-::: trial
-tag benefit: Strong
-tag neutral: Moderate-quality evidence
-t: Utilize percutaneous catheter drainage or paracentesis as the preferred first-line intervention for large intra-abdominal fluid collections or ascites, reserving surgical decompression for refractory ACS with progressive organ dysfunction.
+t: IAH is defined as IAP > 12 mmHg; abdominal compartment syndrome is defined as IAP > 20 mmHg with new onset OF.
 meta: Item 30
+:::
+
+::: trial
+tag benefit: Strong
+tag neutral: Moderate-quality evidence
+t: ICU patients with AP should undergo IAP monitoring; management includes medical measures (sedation, nasogastric and rectal tubes, prokinetics), percutaneous drainage, and even decompressive laparotomy if abdominal compartment syndrome persists.
+meta: Item 31
 :::
 
 :::
@@ -488,27 +495,41 @@ meta: Item 30
 ## Diagnosis and Management of Disconnected Pancreatic Duct Syndrome (DPDS) {#r15-diagnosis-and-management-of toc="Disconnected duct"}
 
 ::: tabs t15
-::: tab recs on "Recommendations (3)"
+::: tab recs on "Recommendations (5)"
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Diagnose Disconnected Pancreatic Duct Syndrome (DPDS) using secretin-enhanced MRCP as the first-line modality, or by drained fluid amylase levels >3 times the serum level.
-meta: Item 31
-:::
-
-::: trial
-tag benefit: Strong
-tag neutral: Low-quality evidence
-t: Manage DPDS with EUS-guided endoscopic transmural drainage, preferring long-term (often indefinite) double-pigtail plastic stents, and perform secretin-enhanced MRCP before stent removal.
+t: MRCP is recommended as the first-line diagnostic modality for suspected DPDS; secretin-enhanced MRCP is preferable, when available, due to its higher diagnostic sensitivity. Besides, amylase measurement in drained fluid helps detect DPDS.
 meta: Item 32
 :::
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Reserve surgical management (cystojejunostomy or distal pancreatectomy) for refractory DPDS cases after endoscopic options have failed.
+t: Endoscopic transluminal drainage is favored over ERCP in complete duct disruption.
 meta: Item 33
+:::
+
+::: trial
+tag benefit: Strong
+tag neutral: Low-quality evidence
+t: Long-term plastic stent placement is advised in symptomatic cases.
+meta: Item 34
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: MRCP is recommended before stent removal to assess duct integrity.
+meta: Item 35
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: Surgical timing in DPDS is unclear; a step-up approach is generally preferred, reserving surgery for refractory cases.
+meta: Item 36
 :::
 
 :::
@@ -524,34 +545,48 @@ meta: Item 33
 ## Diagnosis and Management of Sterile and Infected Pancreatic/Peripancreatic Collections (PPPC) {#r16-diagnosis-and-management-of toc="Collections"}
 
 ::: tabs t16
-::: tab recs on "Recommendations (4)"
+::: tab recs on "Recommendations (6)"
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Classify pancreatic/peripancreatic collections using the Revised Atlanta Classification and use CECT as the primary diagnostic tool, noting gas within a collection as pathognomonic for infection.
-meta: Item 34
+t: Contrast-enhanced CT is effective for diagnosing PPPC, while MRI provides superior characterization of their contents when necessary.
+meta: Item 37
+:::
+
+::: trial
+tag harm: Strong, against
+tag neutral: High-quality evidence
+t: Broad-spectrum antibiotic therapy should be reserved for confirmed or suspected infections, with prophylactic use not recommended.
+meta: Item 38
 :::
 
 ::: trial
 tag benefit: Strong
 tag neutral: High-quality evidence
-t: Delay any invasive intervention for at least 4 weeks to allow collection maturation, unless early percutaneous drainage is required for septic, unstable infected pancreatic necrosis.
-meta: Item 35
+t: When intervention is required, delaying it for at least 4 weeks is preferred.
+meta: Item 39
 :::
 
 ::: trial
 tag benefit: Strong
 tag neutral: Moderate-quality evidence
-t: Consider early percutaneous drainage for septic, unstable patients with infected pancreatic necrosis.
-meta: Item 36
+t: Percutaneous drainage is indicated when early drainage (< 4 weeks) is needed, endoscopy or surgery is not feasible, collections are inaccessible by other means or as a combination treatment with endoscopic drainage.
+meta: Item 40
 :::
 
 ::: trial
 tag benefit: Strong
 tag neutral: High-quality evidence
-t: Follow a step-up approach for drainage, preferring EUS-guided endoscopic transmural drainage, followed by endoscopic necrosectomy, percutaneous drainage, and minimally invasive surgical necrosectomy as needed.
-meta: Item 37
+t: Endoscopic drainage and/or necrosectomy is preferred when technically feasible.
+meta: Item 41
+:::
+
+::: trial
+tag benefit: Strong
+tag neutral: High-quality evidence
+t: Minimally invasive surgical necrosectomy is recommended if percutaneous or endoscopic approaches fail.
+meta: Item 42
 :::
 
 :::
@@ -567,20 +602,34 @@ meta: Item 37
 ## Management of Splanchnic Vein Thrombosis (SVT) and Left Portal Hypertension {#r17-management-of-splanchnic-vein toc="Vein thrombosis"}
 
 ::: tabs t17
-::: tab recs on "Recommendations (2)"
+::: tab recs on "Recommendations (4)"
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Initiate therapeutic anticoagulation for acute portal vein thrombosis, multi-vessel splanchnic thrombosis, or progressive splenic vein thrombosis, but not routinely for isolated, stable, asymptomatic splenic vein thrombosis.
-meta: Item 38
+t: Therapeutic anticoagulation may be considered in acute portal vein thrombosis, multi-vessel splanchnic vein thrombosis, or progressive splenic vein thrombosis.
+meta: Item 43
 :::
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Administer LMWH followed by oral anticoagulants (warfarin or DOACs) for 3-6 months, and consider thrombophilia evaluation after the acute episode.
-meta: Item 39
+t: Thrombophilia testing is recommended post-acute episode to guide recurrence risk and treatment duration.
+meta: Item 44
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: Treatment involves LMWH followed by oral anticoagulants for 3–6 months; discontinue after resolution or absent recanalization, except in thrombophilia.
+meta: Item 45
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: Current evidence does not support beta-blockers or endoscopic therapy for primary or secondary bleeding prevention in left-sided non-cirrhotic portal hypertension.
+meta: Item 46
 :::
 
 :::
@@ -600,16 +649,16 @@ meta: Item 39
 
 ::: trial
 tag benefit: Strong
-tag neutral: High-quality evidence
-t: Perform laparoscopic cholecystectomy for mild biliary AP during the index hospitalization (ideally within 48-72 hours of admission).
-meta: Item 40
+tag neutral: Moderate-quality evidence
+t: In mild AP, laparoscopic cholecystectomy should be performed during the index hospitalization.
+meta: Item 47
 :::
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Delay cholecystectomy for moderate-to-severe biliary AP until at least 8 weeks post-discharge or after complete resolution of local collections and inflammatory changes.
-meta: Item 41
+t: In moderately severe to severe cases, cholecystectomy should be delayed until 8 weeks post-discharge or after resolution of local complications.
+meta: Item 48
 :::
 
 :::
@@ -625,20 +674,27 @@ meta: Item 41
 ## Strategies for Detecting and Ruling Out Choledocholithiasis {#r19-strategies-for-detecting-and toc="CBD stones"}
 
 ::: tabs t19
-::: tab recs on "Recommendations (2)"
+::: tab recs on "Recommendations (3)"
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Defer evaluation for choledocholithiasis for up to 1 week in stable patients without cholangitis, and if liver function tests normalize and the common bile duct is not dilated, no further diagnostic testing is required.
-meta: Item 42
+t: In mild or predicted severe AP without cholangitis but with persistent cholestasis or duct dilation, testing may be delayed up to 1 week if the patient is clinically stable. If cholestasis resolves and ducts are non-dilated, no further testing is needed.
+meta: Item 49
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: In mild biliary ap with high suspicion choledocholithiasis scheduled for early cholecystectomy, preoperative biliary exploration is advised when one of the following criteria are met: bilirubin > 70 μmol/L (4 mg/dL); common bile duct > 6 mm with bilirubin 30–70 μmol/L (1.75–4 mg/dL); signs of cholangitis.
+meta: Item 50
 :::
 
 ::: trial
 tag benefit: Strong
-tag neutral: Moderate-quality evidence
-t: Utilize EUS or MRCP as highly accurate modalities for detecting choledocholithiasis, reserving ERCP strictly for therapeutic stone extraction.
-meta: Item 43
+tag neutral: Low-quality evidence
+t: MRCP or EUS should be used in uncertain cases due to their high accuracy to detect lithiasis.
+meta: Item 51
 :::
 
 :::
@@ -654,20 +710,41 @@ meta: Item 43
 ## Assessment and Management of Pancreatic Exocrine and Endocrine Insufficiency {#r20-assessment-and-management-of toc="Insufficiency"}
 
 ::: tabs t20
-::: tab recs on "Recommendations (2)"
+::: tab recs on "Recommendations (5)"
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Screen for pancreatic exocrine and endocrine insufficiency during follow-up in at-risk patients (e.g., necrotizing AP, alcohol-induced AP, recurrent AP, post-necrosectomy, or metabolic risk factors).
-meta: Item 44
+t: Assessment of pancreatic function is recommended in patients with necrotizing AP, alcoholic etiology, recurrent forms, patients undergoing necrosectomy or with metabolic risk factors.
+meta: Item 52
 :::
 
 ::: trial
 tag mixed: Conditional
 tag neutral: Low-quality evidence
-t: Initiate empirical pancreatic enzyme replacement therapy (PERT) when oral feeding resumes for patients with extensive pancreatic necrosis, post-necrosectomy, or clinical maldigestion symptoms, following chronic pancreatitis dosing guidelines.
-meta: Item 45
+t: Fecal elastase is suitable for PEI screening, while endocrine function should be evaluated with fasting glucose, HbA1c, and/or C-peptide.
+meta: Item 53
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: Empirical PERT may be considered, when resuming oral feeding, in extensive necrosis or necrosectomy and in patients with symptoms of maldigestion.
+meta: Item 54
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: Treatment includes PERT for PEI and standard diabetes therapy for endocrine insufficiency.
+meta: Item 55
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low-quality evidence
+t: Follow-up is advised at 3, 6, and 12 months, and then every 6–12 months if disfunction persist, through laboratory and clinical monitoring.
+meta: Item 56
 :::
 
 :::

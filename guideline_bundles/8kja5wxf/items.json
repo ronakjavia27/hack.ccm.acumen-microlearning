@@ -1,7 +1,7 @@
 {
  "_bundle": "ilatam-acute-pancreatitis-2026",
  "uid": "8kja5wxf",
- "rev": 0,
+ "rev": 1,
  "dialect": 1,
  "cards": [
   {
@@ -197,6 +197,30 @@
    "back": "Fecal elastase-1, because it is simple and accessible.",
    "tier": "recall",
    "section": "r20-assessment-and-management-of"
+  },
+  {
+   "key": "c-patients-acute-pancreatitis-go",
+   "id": "63339970-4f31-40d7-94b3-8183b496756a",
+   "front": "Which patients with acute pancreatitis go to intermediate care rather than the ICU?",
+   "back": "Predicted severe disease (BISAP 3 or more, persistent SIRS), organ failure that responds to treatment, or early intra-abdominal hypertension.",
+   "tier": "recall",
+   "section": "r7-intensive-and-intermediate-care"
+  },
+  {
+   "key": "c-bile-duct-checked-early",
+   "id": "5072085c-48fd-48d5-a344-9de0ad1ba794",
+   "front": "When is the bile duct checked before early cholecystectomy in mild biliary pancreatitis?",
+   "back": "With bilirubin above 4 mg/dL, a common bile duct over 6 mm with bilirubin 1.75-4 mg/dL, or signs of cholangitis.",
+   "tier": "recall",
+   "section": "r19-strategies-for-detecting-and"
+  },
+  {
+   "key": "c-pancreatic-function-followed-up",
+   "id": "32d776eb-46e8-4e39-ae3d-b31cb9282ec9",
+   "front": "How is pancreatic function followed up after acute pancreatitis?",
+   "back": "At 3, 6 and 12 months, then every 6-12 months if dysfunction persists.",
+   "tier": "recall",
+   "section": "r20-assessment-and-management-of"
   }
  ],
  "mcqs": [
@@ -226,7 +250,7 @@
    "explanation": "Moderate resuscitation with lactated Ringer's at 1.5 mL/kg/h is recommended. The 3 mL/kg/h regimen in WATERFALL increased fluid overload, and saline and starch are both less favored.",
    "difficulty": "medium",
    "section": "r8-fluid-resuscitation-type-and",
-   "evidence": "Implement moderate fluid resuscitation at 1.5 mL/kg/h, using Lactated Ringer's solution"
+   "evidence": "Moderate fluid resuscitation (1.5 mL/kg/h) is recommended, with optional 10 mL/kg bolus in hypovolemic patients."
   },
   {
    "key": "q-delay-ercp",
@@ -254,7 +278,7 @@
    "explanation": "Without cholangitis, early ERCP does not reduce mortality or major complications, so it is delayed. Urgent ERCP within 24 hours is for concurrent acute cholangitis.",
    "difficulty": "medium",
    "section": "r13-indications-for-early-ercp",
-   "evidence": "Delay ERCP in patients with biliary AP and choledocholithiasis without cholangitis, as early ERCP does not reduce mortality or major complications."
+   "evidence": "In patients with choledocholithiasis without acute cholangitis, ERCP can be delayed, as early intervention does not improve outcomes."
   },
   {
    "key": "q-admission",
@@ -282,7 +306,7 @@
    "explanation": "Mild biliary pancreatitis is treated with cholecystectomy during the index hospitalization, which lowers recurrent biliary events. The 8-week delay applies to moderate-to-severe disease.",
    "difficulty": "medium",
    "section": "r18-timing-of-cholecystectomy",
-   "evidence": "Perform laparoscopic cholecystectomy for mild biliary AP during the index hospitalization"
+   "evidence": "In mild AP, laparoscopic cholecystectomy should be performed during the index hospitalization."
   },
   {
    "key": "q-early-percutaneous-drainage",
@@ -310,7 +334,7 @@
    "explanation": "Drainage normally waits 4 weeks, but a septic, unstable patient with infected necrosis needs early percutaneous drainage. Necrosectomy is a later step of the step-up approach.",
    "difficulty": "medium",
    "section": "r16-diagnosis-and-management-of",
-   "evidence": "Consider early percutaneous drainage for septic, unstable patients with infected pancreatic necrosis."
+   "evidence": "Percutaneous drainage is indicated when early drainage (< 4 weeks) is needed"
   },
   {
    "key": "q-insulin-infusion",
@@ -338,7 +362,7 @@
    "explanation": "Fasting plus insulin infusion lowers triglycerides quickly. Blood purification is considered above 5000 mg/dL when insulin fails, heparin is controversial, and fibrates start once oral feeding is tolerated.",
    "difficulty": "medium",
    "section": "r5-diagnosis-and-management-of",
-   "evidence": "Rapidly lower TG levels to <1000 mg/dL using fasting and insulin infusion"
+   "evidence": "Lower TG levels rapidly with fasting and insulin; blood purification may be considered if TG > 5000 mg/dL."
   },
   {
    "key": "q-no-antibiotics-now",
@@ -366,7 +390,7 @@
    "explanation": "Prophylactic antibiotics and antifungals are not used in necrotizing pancreatitis. Antibiotics are reserved for confirmed or highly suspected infection, with procalcitonin 1.0 ng/mL as a guide.",
    "difficulty": "medium",
    "section": "r10-antibiotic-and-antifungal-therapy",
-   "evidence": "Strongly discourage routine prophylactic antibiotics in necrotizing pancreatitis"
+   "evidence": "Antibiotics are not recommended prophylactically in necrotizing pancreatitis; use only for confirmed or suspected bacterial infections."
   },
   {
    "key": "q-paracentesis-catheter-drainage",
@@ -394,7 +418,7 @@
    "explanation": "This is abdominal compartment syndrome with drainable fluid, for which percutaneous drainage or paracentesis is the preferred first intervention. Laparotomy is reserved for refractory compartment syndrome.",
    "difficulty": "medium",
    "section": "r14-diagnosis-and-management-of",
-   "evidence": "Utilize percutaneous catheter drainage or paracentesis as the preferred first-line intervention for large intra-abdominal fluid collections or ascites"
+   "evidence": "management includes medical measures (sedation, nasogastric and rectal tubes, prokinetics), percutaneous drainage, and even decompressive laparotomy if abdominal compartment syndrome persists."
   },
   {
    "key": "q-swap-plastic-stents-4",
@@ -445,10 +469,10 @@
   {
    "key": "p-probiotics",
    "id": "3490",
-   "text": "Never add probiotics in severe acute pancreatitis; they increase bowel ischemia and mortality.",
+   "text": "Do not add probiotics in acute pancreatitis: one trial reported higher mortality with them.",
    "topic": "probiotics",
    "section": "r12-nutritional-support",
-   "evidence": "Probiotics are contraindicated in severe AP due to documented increases in bowel ischemia and mortality."
+   "evidence": "Probiotics are not recommended, as one RCT reported increased mortality with their use."
   },
   {
    "key": "p-infected-walled-off-necrosis",

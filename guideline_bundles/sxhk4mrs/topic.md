@@ -1,8 +1,8 @@
-<!-- hcm-bundle: ssc-sepsis-guideline-2026 | uid: sxhk4mrs | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: ssc-sepsis-guideline-2026 | uid: sxhk4mrs | rev: 1 | dialect: 1 -->
 ---
 title: "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026"
 h1: "Surviving Sepsis Campaign 2026"
-subtitle: "SCCM, ESICM · 2026 · 99 recommendations"
+subtitle: "SCCM, ESICM · 2026 · 129 recommendations"
 system: "Sepsis"
 subtopic: "Septic Shock"
 chips: ["SCCM, ESICM", "2026", "Guideline"]
@@ -29,16 +29,16 @@ search_hint: "vasopressin, lactate, 53"
 - **About:** The 2026 Surviving Sepsis Campaign guidelines provide evidence-based recommendations for the management of adult patients with sepsis and septic shock, focusing on screening, infection, hemodynamics, respiratory support, and long-term outcomes.
 - **Issued by:** SCCM, ESICM
 - **Year:** 2026
-- **Recommendations:** 99 in 8 sections
+- **Recommendations:** 129 in 8 sections
 - **Method:** GRADE methodology with Evidence to Decision framework; minimum 75% response rate and 80% agreement required for consensus.
 :::
 
 ### Strength of the recommendations
 
 ::: dist
-- Strong | 17 | 17 {b bg=green}
-- Conditional | 74 | 73 {b bg=amber}
-- Ungraded | 9 | 9 {b bg=grey-l}
+- Strong | 14 | 18 {b bg=green}
+- Conditional | 62 | 80 {b bg=amber}
+- Ungraded | 24 | 31 {b bg=grey-l}
 :::
 
 ### Key points
@@ -51,17 +51,13 @@ search_hint: "vasopressin, lactate, 53"
 - For adults with sepsis and ARDS, recommend a **low tidal volume ventilation strategy (6 mL/kg)** and an upper limit goal for plateau pressure of **30 cm H2O**.
 - Suggest using **IV corticosteroids** for adults with septic shock, as they may result in a small reduction in mortality and increase shock reversal.
 - Post-Intensive Care Syndrome (PICS) encompasses new or worsening impairments in physical, cognitive, or mental health status arising after critical illness and persisting beyond acute care hospitalization.
-- Time-limited trials (TLTs) are a structured approach to manage prognostic uncertainty and reduce nonbeneficial ICU treatments, defined by clear treatment goals and a predetermined timeframe for reevaluation.
-- A pharmacy-based electronic handoff tool can significantly reduce the discharge prescribing of atypical antipsychotics initiated in the ICU.
-- A multicomponent sepsis transition and recovery program (IMPACTS) demonstrated a reduction in 30-day mortality and readmissions in a randomized clinical trial.
-- Nurse-led preventive psychological interventions, such as the POPPI trial, did not show a significant reduction in PTSD symptom severity at 6 months compared to usual care.
-- Early combined cognitive and physical therapy (ACT-ICU) is feasible and safe for critically ill patients, showing promise for improving cognitive outcomes.
-- Home-based exercise training programs can improve health-related quality of life and functional capacity in survivors of severe/critical COVID-19.
+- With concomitant **cardiac dysfunction**, either norepinephrine or epinephrine can be first-line. If hypoperfusion persists, add **dobutamine** to norepinephrine or use epinephrine alone; levosimendan and terlipressin are suggested against.
+- There is **insufficient evidence** for a recommendation on methylene blue, oral midodrine, minimally invasive cardiac output monitoring or rapid host response tests.
 
 ## Screening and Early Management {#r1-screening-and-early-management toc="Screening"}
 
 ::: tabs t1
-::: tab recs on "Recommendations (14)"
+::: tab recs on "Recommendations (15)"
 
 ::: trial
 tag benefit: Strong
@@ -95,6 +91,13 @@ meta: Rec 4
 tag neutral: Ungraded
 t: Sepsis is a clinical diagnosis and should not be ruled in or ruled out using a single biomarker or diagnostic test.
 meta: Rec 5
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: There is insufficient evidence to make a recommendation regarding use of novel rapid host response diagnostics.
+meta: Rec 6
 :::
 
 ::: trial
@@ -184,7 +187,7 @@ meta: Rec 15
 ## Infection {#r2-infection toc="Infection"}
 
 ::: tabs t2
-::: tab recs on "Recommendations (21)"
+::: tab recs on "Recommendations (26)"
 
 ::: trial
 tag benefit: Strong
@@ -208,6 +211,20 @@ meta: Rec 18
 :::
 
 ::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: Clinicians should perform a rapid assessment of the likelihood of infectious vs. non-infectious causes of acute illness in adults with possible sepsis without shock.
+meta: Rec 19
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Very low certainty
+t: For adults with a low likelihood of infection and without shock, we suggest deferring antimicrobial therapy while continuing to closely monitor the patient.
+meta: Rec 20
+:::
+
+::: trial
 tag mixed: Conditional
 tag neutral: Very low certainty
 t: For adults with definite or probable sepsis and hypotension (i.e., septic shock) and who have an anticipated time to in-hospital medical evaluation of over **60 min**, we suggest administering antimicrobial therapy in ambulance or flight.
@@ -219,6 +236,13 @@ tag mixed: Conditional
 tag neutral: Very low certainty
 t: For adults with possible or probable sepsis or septic shock, we suggest using clinical evaluation alone over procalcitonin plus clinical evaluation to decide whether to start antimicrobial therapy.
 meta: Rec 22
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: Adults with sepsis or septic shock should be rapidly evaluated for specific anatomical diagnoses or sources of infection that require emergent source control.
+meta: Rec 23
 :::
 
 ::: trial
@@ -264,6 +288,13 @@ meta: Rec 29
 :::
 
 ::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: There is insufficient evidence to make a recommendation regarding use of departmental (i.e., ICU-wide) microbiological surveillance samples of the upper respiratory tract to guide empirical antimicrobial therapy.
+meta: Rec 30
+:::
+
+::: trial
 tag mixed: Conditional
 tag neutral: Low certainty
 t: For adults with sepsis or septic shock, we suggest using pathogen-specific rapid diagnostic tests on a case-by-case basis in selected patients based on clinical features, local pathogen- and resistance patterns, seasonality, and availability of tests and antibiotic stewardship guidance.
@@ -289,6 +320,13 @@ tag mixed: Conditional
 tag neutral: Very low certainty
 t: For adults with sepsis or septic shock, we suggest using antimicrobial therapeutic drug monitoring (TDM) on a case-by-case basis in selected patients, based on clinical features, local pathogen- and resistance patterns, drug class, and availability of TDM.
 meta: Rec 34
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: Clinicians should continuously reevaluate patients, search for alternative diagnoses, and discontinue empiric antimicrobial therapy if an alternative cause of illness is demonstrated or strongly suspected in adults with suspected sepsis or septic shock but unconfirmed infection.
+meta: Rec 35
 :::
 
 ::: trial
@@ -361,7 +399,7 @@ meta: Rec 41
 ## Hemodynamic Management {#r3-hemodynamic-management toc="Haemodynamics"}
 
 ::: tabs t3
-::: tab recs on "Recommendations (16)"
+::: tab recs on "Recommendations (23)"
 
 ::: trial
 tag mixed: Conditional
@@ -420,6 +458,13 @@ meta: Rec 49
 :::
 
 ::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: For adults with septic shock, there is insufficient evidence to make a recommendation on using minimally invasive or noninvasive cardiac output monitoring in addition to usual care.
+meta: Rec 50
+:::
+
+::: trial
 tag mixed: Conditional
 tag neutral: Low certainty
 t: For adults with sepsis and elevated lactate or septic shock, we suggest using serial lactate measurements to guide resuscitation.
@@ -438,6 +483,13 @@ tag benefit: Strong
 tag neutral: High (dopamine), low (epinephrine, selepressin) certainty
 t: For adults with septic shock, we recommend using norepinephrine as the first-line agent over dopamine, epinephrine, or selepressin.
 meta: Rec 53
+:::
+
+::: trial
+tag mixed: Conditional, against
+tag neutral: Low certainty
+t: For adults with septic shock, we suggest against using terlipressin.
+meta: Rec 54
 :::
 
 ::: trial
@@ -464,8 +516,43 @@ meta: Rec 57
 ::: trial
 tag mixed: Conditional
 tag neutral: Very low certainty
+t: For adults with septic shock with concomitant cardiac dysfunction, we suggest using either norepinephrine or epinephrine as first-line vasopressor.
+meta: Rec 58
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: For adults with refractory septic shock and escalating vasopressor requirements, there is insufficient evidence to make a recommendation on IV methylene blue.
+meta: Rec 59
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Very low certainty
 t: For adults with septic shock and cardiac dysfunction with persistent hypoperfusion despite adequate fluid status and arterial blood pressure, we suggest using inotropes over no inotropes.
 meta: Rec 60
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Very low certainty
+t: For adults with septic shock with persistent hypoperfusion and cardiac dysfunction despite adequate fluid resuscitation and arterial blood pressure, we suggest adding dobutamine to norepinephrine or using epinephrine alone.
+meta: Rec 61
+:::
+
+::: trial
+tag mixed: Conditional, against
+tag neutral: Low certainty
+t: For adults with septic shock and cardiac dysfunction with persistent hypoperfusion despite adequate volume status and arterial blood pressure, we suggest against using levosimendan.
+meta: Rec 62
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: For adults with septic shock and ongoing requirement for vasopressors, there is insufficient evidence to make a recommendation on use of oral midodrine.
+meta: Rec 63
 :::
 
 ::: trial
@@ -497,7 +584,7 @@ meta: Rec 64
 ## Respiratory Support {#r4-respiratory-support toc="Respiratory"}
 
 ::: tabs t4
-::: tab recs on "Recommendations (13)"
+::: tab recs on "Recommendations (14)"
 
 ::: trial
 tag mixed: Conditional
@@ -570,6 +657,13 @@ meta: Rec 74
 :::
 
 ::: trial
+tag harm: Strong, against
+tag neutral: Moderate certainty
+t: For adults with sepsis and moderate-severe ARDS, we recommend against using an incremental PEEP titration strategy.
+meta: Rec 75
+:::
+
+::: trial
 tag mixed: Conditional
 tag neutral: Moderate certainty
 t: For adults with sepsis and moderate-severe ARDS, we suggest using prone ventilation for greater than **12 hr** daily.
@@ -609,7 +703,7 @@ meta: Rec 78
 ## Adjunctive Therapies {#r5-adjunctive-therapies toc="Adjuncts"}
 
 ::: tabs t5
-::: tab recs on "Recommendations (7)"
+::: tab recs on "Recommendations (8)"
 
 ::: trial
 tag mixed: Conditional
@@ -648,6 +742,13 @@ meta: Rec 83
 
 ::: trial
 tag mixed: Conditional, against
+tag neutral: Low certainty
+t: For adults with sepsis or septic shock, we suggest against using polymyxin B hemoperfusion.
+meta: Rec 84
+:::
+
+::: trial
+tag mixed: Conditional, against
 tag neutral: Very low certainty
 t: For adults with sepsis and septic shock, we suggest against using Vitamin D therapy for sepsis treatment.
 meta: Rec 85
@@ -669,6 +770,7 @@ meta: Rec 86
 - **Suggest against** IV vitamin C (conditional, low certainty), IVIG (conditional, low certainty), and blood purification techniques (conditional, very low certainty).
 - **Suggest against** Vitamin D therapy for sepsis treatment (conditional, very low certainty).
 - **Suggest against** XueBiJing injection outside of regulatory-approved jurisdictions (conditional, very low certainty).
+- Hydrocortisone dose: 90% of panelists who use corticosteroids prescribe 200 mg hydrocortisone-equivalent per 24 h, 86% as intermittent doses. This is panel practice, not a graded recommendation.
 
 :::
 
@@ -677,7 +779,7 @@ meta: Rec 86
 ## Additional Supportive Therapies {#r6-additional-supportive-therapies toc="Supportive care"}
 
 ::: tabs t6
-::: tab recs on "Recommendations (12)"
+::: tab recs on "Recommendations (13)"
 
 ::: trial
 tag mixed: Conditional
@@ -726,6 +828,13 @@ tag mixed: Conditional, against
 tag neutral: Moderate certainty
 t: For adults with sepsis or septic shock and acute kidney injury, with no definitive indication for renal replacement therapy, we suggest against using renal replacement therapy.
 meta: Rec 93
+:::
+
+::: trial
+tag mixed: Conditional
+tag neutral: Low certainty
+t: For adults with sepsis or septic shock and acute kidney injury warranting renal replacement therapy, we suggest either continuous or intermittent renal replacement therapy.
+meta: Rec 94
 :::
 
 ::: trial
@@ -784,7 +893,7 @@ meta: Rec 99
 ## Goals of Care and Transitions of Care {#r7-goals-of-care-and toc="Goals of care"}
 
 ::: tabs t7
-::: tab recs on "Recommendations (11)"
+::: tab recs on "Recommendations (24)"
 
 ::: trial
 tag neutral: Ungraded
@@ -801,8 +910,29 @@ meta: Rec 101
 
 ::: trial
 tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: For adult patients with sepsis or septic shock, there is insufficient evidence to issue a recommendation regarding the use of a specific standardized criterion to identify patients for goals of care discussions.
+meta: Rec 102
+:::
+
+::: trial
+tag neutral: Ungraded
 t: Health systems should implement strategies to ensure that patients being discharged from hospital after sepsis or septic shock have the opportunity to execute advanced directives.
 meta: Rec 103
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: For adults with sepsis or septic shock, there is insufficient evidence to issue a recommendation on the systematic establishment of advanced care directives before hospital discharge.
+meta: Rec 104
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: For adults with sepsis or septic shock, there is insufficient evidence to issue a recommendation regarding formal time-limited trials (TLTs) of critical care.
+meta: Rec 105
 :::
 
 ::: trial
@@ -834,6 +964,13 @@ meta: Rec 109
 
 ::: trial
 tag neutral: Ungraded
+tag neutral: Good practice statement
+t: Hospitals and health systems should screen patients with sepsis or septic shock for economic and social support needs (including housing, nutritional, financial, and spiritual support), and make referrals where available to meet these needs.
+meta: Rec 110
+:::
+
+::: trial
+tag neutral: Ungraded
 t: For adults with sepsis or septic shock, comprehensive medication reconciliation should be performed at transitions in care, including at ICU and hospital discharge.
 meta: Rec 111
 :::
@@ -852,10 +989,73 @@ meta: Rec 113
 :::
 
 ::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: For adult survivors of sepsis or septic shock and their families, clinicians should provide information about the hospital stay, sepsis and related diagnoses, treatments, and common impairments after sepsis in the written and verbal discharge summary.
+meta: Rec 114
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: For adults with sepsis or septic shock who developed new impairments, hospital discharge plans should include follow-up with clinicians able to support and manage new and long-term sequelae.
+meta: Rec 115
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: Healthcare systems should implement strategies to ensure that patients, their families, and their primary care providers are provided with adequate information to navigate the transition out of hospital.
+meta: Rec 116
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: For adults who survive hospitalization with sepsis or septic shock, there is insufficient evidence to issue a recommendation regarding a specific structured multicomponent discharge planning process.
+meta: Rec 117
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: For adult survivors of sepsis or septic shock and their families, clinicians should provide information about the hospital stay, sepsis and related diagnoses, treatments, and common impairments after sepsis in the written and verbal discharge summary.
+meta: Rec 118
+:::
+
+::: trial
 tag mixed: Conditional
 tag neutral: Very low certainty
 t: For adults with sepsis and septic shock and their families, we suggest offering written and verbal sepsis education (diagnosis, treatment, post-ICU/sepsis syndrome) before hospital discharge and in the follow-up setting.
 meta: Rec 119
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: Health systems should implement strategies to ensure clinicians have the knowledge and competency to support sepsis survivors and their families during the post-hospital recovery.
+meta: Rec 120
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: There is insufficient evidence to issue a recommendation regarding providing sepsis-focused educational material to primary care providers as compared with usual care.
+meta: Rec 121
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Good practice statement
+t: Health systems should implement strategies to support sepsis survivors and their families during the post-hospital recovery.
+meta: Rec 122
+:::
+
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: There is insufficient evidence to make a recommendation on early post-hospital discharge follow-up vs. routine post-hospital discharge follow-up.
+meta: Rec 123
 :::
 
 :::
@@ -877,7 +1077,7 @@ meta: Rec 119
 ## Long-Term Outcomes and Recovery {#r8-longterm-outcomes-and-recovery toc="Recovery"}
 
 ::: tabs t8
-::: tab recs on "Recommendations (5)"
+::: tab recs on "Recommendations (6)"
 
 ::: trial
 tag neutral: Ungraded
@@ -912,6 +1112,13 @@ t: Adult survivors of hospitalization for sepsis or septic shock who demonstrate
 meta: Rec 128
 :::
 
+::: trial
+tag neutral: Ungraded
+tag neutral: Insufficient evidence
+t: For adult survivors of hospitalization for sepsis or septic shock, there is insufficient evidence to issue a recommendation regarding cognition-targeted therapies vs. usual care.
+meta: Rec 129
+:::
+
 :::
 
 ::: tab why "Why"
@@ -933,7 +1140,7 @@ meta: Rec 128
 - **2 · Antimicrobial Timing** Administer antimicrobial therapy **immediately, ideally within 1 hour** for septic shock or probable/definite sepsis. For possible sepsis without shock, investigate and administer within **3 hours** if concern persists.
 - **3 · Hemodynamic Support** Start **norepinephrine** as first-line vasopressor if hypotension persists after fluids. Target an initial **MAP of 65 mm Hg** (or **60-65 mm Hg** for patients ≥65 years). Add **vasopressin** on escalating norepinephrine doses, then **epinephrine** if needed.
 - **4 · Respiratory Support** For ARDS, use **low tidal volume ventilation (6 mL/kg)** and maintain plateau pressure **≤30 cm H2O**. Use **higher PEEP** and consider **prone ventilation >12 hr daily** for moderate-severe ARDS.
-- **5 · Adjunctive Therapies** Consider **IV corticosteroids** (e.g., hydrocortisone **200 mg/day**) for septic shock. Avoid routine use of IV vitamin C, IVIG, or blood purification.
+- **5 · Adjunctive Therapies** Consider **IV corticosteroids** for septic shock; most panelists use hydrocortisone **200 mg/day**. Avoid routine use of IV vitamin C, IVIG, or blood purification.
 :::
 
 ## Drugs and doses {#drugs toc="Drugs"}
@@ -943,7 +1150,7 @@ meta: Rec 128
 | ! norepinephrine | Titrated to MAP target (initial 65 mm Hg); first-line vasopressor | Septic shock | Tachyarrhythmias, peripheral ischemia |
 | ! vasopressin | Added to norepinephrine at a median dose of 0.3 μg/kg/min of norepinephrine | Septic shock with escalating norepinephrine doses | Digital ischemia |
 | ! epinephrine | Added to norepinephrine and vasopressin; initiated at a median norepinephrine dose of 0.8 μg/kg/min | Septic shock with inadequate MAP despite norepinephrine and vasopressin; also an option for first-line with cardiac dysfunction | Tachyarrhythmias, increased lactate production |
-| ! hydrocortisone | 200 mg IV per 24-hour period, typically as intermittent doses | Septic shock | Hyperglycemia, hypernatremia, potential neuromuscular weakness |
+| ! hydrocortisone | 200 mg IV per 24-hour period, typically as intermittent doses (panel practice) | Septic shock | Hyperglycemia, hypernatremia, potential neuromuscular weakness |
 | ! balanced crystalloids | At least 30 mL/kg IV for initial resuscitation | Sepsis-induced hypoperfusion or septic shock | Fluid overload, edema |
 | ! proton-pump inhibitors | - | Stress ulcer prophylaxis in patients with risk factors for GI bleeding | Potential increased risk of C. difficile infection, pneumonia |
 | ! low molecular weight heparin | - | VTE prophylaxis | Bleeding |

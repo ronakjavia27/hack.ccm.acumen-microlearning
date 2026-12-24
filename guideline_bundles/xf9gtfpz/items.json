@@ -1,7 +1,7 @@
 {
  "_bundle": "aha-acc-acute-pulmonary-embolism-2026",
  "uid": "xf9gtfpz",
- "rev": 0,
+ "rev": 1,
  "dialect": 1,
  "cards": [
   {
@@ -71,7 +71,7 @@
    "key": "c-separates-category-e1-e2",
    "id": "ab763cad-1fbd-4fa4-bdff-7f9cc516d68b",
    "front": "What separates category E1 from E2 in acute PE?",
-   "back": "E1: persistent hypotension with cardiogenic shock. E2: refractory shock or cardiac arrest.",
+   "back": "E1: recurrent or persistent hypotension with cardiogenic shock. E2: refractory shock or cardiac arrest.",
    "tier": "recall",
    "section": "r3-the-aha-acc-acute",
    "page": true
@@ -80,7 +80,7 @@
    "key": "c-modifier-r-add-pe",
    "id": "4ccd71e8-2291-49c9-bf0c-a401124541ff",
    "front": "What does the modifier \"R\" add to a PE category?",
-   "back": "Significant respiratory impairment, for example a saturation below 90% on room air in categories B and C.",
+   "back": "Respiratory compromise in category C, D or E. In C: saturation below 90%, respiratory rate 30 or more, or need for oxygen.",
    "tier": "recall",
    "section": "r3-the-aha-acc-acute",
    "page": true
@@ -98,7 +98,7 @@
    "key": "c-patients-pe-get-warfarin",
    "id": "89876aec-9aef-4f60-a6df-a13b5e4104e9",
    "front": "Which patients with PE get warfarin instead of a DOAC?",
-   "back": "Those with thrombotic antiphospholipid syndrome that is triple-positive or has caused arterial thrombosis.",
+   "back": "Those with established thrombotic antiphospholipid syndrome. Breastfeeding women may also take warfarin.",
    "tier": "recall",
    "section": "r4-acute-medical-management-and",
    "page": true
@@ -147,6 +147,62 @@
    "tier": "recall",
    "section": "r5-hemodynamic-pharmacotherapy-and-venti",
    "page": true
+  },
+  {
+   "key": "c-pe-categories-systemic-thrombolysis",
+   "id": "9e02f60e-0b37-4a31-89fa-dd26965139e7",
+   "front": "In which PE categories is systemic thrombolysis reasonable, and in which is it harmful?",
+   "back": "Reasonable in E1-2 with acceptable bleeding risk. Harmful in A1 to C2, because major and intracranial bleeding outweigh any gain.",
+   "tier": "recall",
+   "section": "r6-reperfusion"
+  },
+  {
+   "key": "c-reperfusion-options-reasonable-categ",
+   "id": "3fcbef66-64df-4ef6-9c4c-f12263130c1d",
+   "front": "Which reperfusion options are reasonable in category E1 pulmonary embolism?",
+   "back": "Systemic lysis, catheter-directed lysis, mechanical thrombectomy and surgical embolectomy.",
+   "tier": "recall",
+   "section": "r6-reperfusion"
+  },
+  {
+   "key": "c-inferior-vena-cava-filter",
+   "id": "625895ca-ec1a-438b-b223-712c90efb15c",
+   "front": "When is an inferior vena cava filter useful in acute PE?",
+   "back": "When anticoagulation is not tolerated; use a retrievable filter. It is not placed routinely in anticoagulated patients.",
+   "tier": "recall",
+   "section": "r6-reperfusion"
+  },
+  {
+   "key": "c-unstable-category-e-patient",
+   "id": "03885801-35b9-45f5-9cbd-991bb29a511e",
+   "front": "Should an unstable category E patient be transferred at once for advanced therapy?",
+   "back": "No. Transfer before stabilization is classed as harm.",
+   "tier": "recall",
+   "section": "r5-hemodynamic-pharmacotherapy-and-venti"
+  },
+  {
+   "key": "c-long-anticoagulation-given-first",
+   "id": "9512cc2b-e8d5-400e-99c2-f0d82ee5bb22",
+   "front": "How long is anticoagulation given after a first PE caused by a major reversible risk factor?",
+   "back": "Stop at the end of the initial phase, 3-6 months.",
+   "tier": "recall",
+   "section": "r7-follow-up"
+  },
+  {
+   "key": "c-continue-anticoagulation-beyond-6",
+   "id": "5ee6f71a-ee5b-4c19-96d8-9a483d95a70a",
+   "front": "Why continue anticoagulation beyond 6 months when a first PE had no reversible cause?",
+   "back": "Without treatment about 30-40% recur within 10 years. Half-dose apixaban or rivaroxaban lowers the bleeding cost of continuing.",
+   "tier": "recall",
+   "section": "r7-follow-up"
+  },
+  {
+   "key": "c-checked-patient-still-breathless",
+   "id": "7e911249-6124-4ed9-ac53-99056a7378f0",
+   "front": "What is checked in a patient still breathless after 3 months of anticoagulation for PE?",
+   "back": "Chronic thromboembolic disease, with an echocardiogram plus a lung perfusion scan.",
+   "tier": "recall",
+   "section": "r7-follow-up"
   }
  ],
  "mcqs": [
@@ -176,7 +232,7 @@
    "explanation": "Above 50 years, the threshold is age x 10, here 780 micrograms/L. A value of 700 is below it, so PE is excluded.",
    "difficulty": "medium",
    "section": "r1-clinical-assessment-pretest-probabili",
-   "evidence": "adjust the D-dimer threshold using the formula: Age x 10 micrograms/L (for FEU assays)."
+   "evidence": "an age-adjusted D-dimer value below the threshold (age × 10 μg/L for fibrinogen equivalent units assays) effectively excludes PE"
   },
   {
    "key": "q-d2",
@@ -232,7 +288,7 @@
    "explanation": "LMWH is recommended over unfractionated heparin for categories C1 to E1.",
    "difficulty": "medium",
    "section": "r4-acute-medical-management-and",
-   "evidence": "strongly recommend Low-Molecular-Weight Heparin (LMWH) over Unfractionated Heparin (UFH)."
+   "evidence": "LMWH is recommended over UFH to reduce recurrent VTE and major bleeding."
   },
   {
    "key": "q-norepinephrine",
@@ -260,7 +316,7 @@
    "explanation": "Norepinephrine raises systemic pressure and contractility with little effect on pulmonary resistance up to 15 micrograms/min. Vasopressin is added if hypotension persists.",
    "difficulty": "medium",
    "section": "r5-hemodynamic-pharmacotherapy-and-venti",
-   "evidence": "Recommend Norepinephrine as the vasopressor of choice to restore systemic blood pressure and coronary perfusion pressure"
+   "evidence": "Norepinephrine is recommended to restore systemic blood pressure and coronary perfusion pressure."
   },
   {
    "key": "q-warfarin",
@@ -288,7 +344,7 @@
    "explanation": "DOACs carry a higher rate of recurrent arterial events in thrombotic antiphospholipid syndrome, so a vitamin K antagonist is recommended.",
    "difficulty": "medium",
    "section": "r4-acute-medical-management-and",
-   "evidence": "Strictly recommend VKAs (warfarin) over DOACs for patients with thrombotic Antiphospholipid Syndrome (APS)"
+   "evidence": "a VKA is recommended in preference to a DOAC for the prevention of venous and arterial thrombosis."
   },
   {
    "key": "q-low-molecular-weight-heparin-2",
@@ -316,7 +372,7 @@
    "explanation": "LMWH or unfractionated heparin is recommended in pregnancy. DOACs and warfarin cross the placenta.",
    "difficulty": "medium",
    "section": "r4-acute-medical-management-and",
-   "evidence": "Recommend LMWH or UFH for anticoagulation in pregnancy and breastfeeding."
+   "evidence": "either LMWH or UFH are recommended to prevent recurrent VTE."
   }
  ],
  "pearls": [
@@ -334,7 +390,7 @@
    "text": "Above a BMI of 40, full weight-based enoxaparin can overshoot; consider 0.8 mg/kg twice daily.",
    "topic": "class III obesity",
    "section": "r4-acute-medical-management-and",
-   "evidence": "Consider a dose reduction for weight-based LMWH (e.g., enoxaparin 0.8 mg/kg twice daily) in class III obesity"
+   "evidence": "a dose reduction (e.g., enoxaparin 0.8 mg/kg twice daily instead of 1.0 mg/kg twice daily) may be considered"
   },
   {
    "key": "p-brain-tumors",
@@ -342,7 +398,7 @@
    "text": "A brain tumor does not rule out a DOAC; intracranial bleeding was less frequent than with LMWH.",
    "topic": "brain tumors",
    "section": "r4-acute-medical-management-and",
-   "evidence": "Consider DOACs over LMWH for patients with primary or metastatic brain tumors."
+   "evidence": "a DOAC may be considered over LMWH to reduce the risk of ICH."
   },
   {
    "key": "p-mr-angiography",
@@ -355,10 +411,10 @@
   {
    "key": "p-clinical-score",
    "id": "3677",
-   "text": "Write down the Wells or Geneva score; the later steps depend on it, and gestalt is not enough.",
+   "text": "Write down the pretest probability (Wells or Geneva score); below 50% a D-dimer can exclude PE, above it go to imaging.",
    "topic": "clinical score",
    "section": "r1-clinical-assessment-pretest-probabili",
-   "evidence": "Use structured clinical decision tools (Wells Score or Revised Geneva Score) over unstructured clinical gestalt"
+   "evidence": "Tools such as the Wells score, the revised Geneva score and PERC, or clinical gestalt, are used to estimate the pretest probability."
   },
   {
    "key": "p-pregnancy-years",
@@ -369,20 +425,28 @@
    "evidence": "safely avoids CTPA in up to 65% of patients presenting in the first trimester."
   },
   {
-   "key": "p-lines",
-   "id": "3679",
-   "text": "If thrombolysis is possible, avoid routine arterial and central punctures, or use ultrasound.",
-   "topic": "lines",
-   "section": "protocol",
-   "evidence": "avoid routine central/arterial lines unless ultrasound-guided"
-  },
-  {
    "key": "p-rv-lv-threshold",
    "id": "3680",
    "text": "An RV/LV ratio of 0.9 finds more patients at risk (sensitivity 92%), and 1.0 is more specific.",
    "topic": "RV/LV threshold",
    "section": "r2-diagnostic-testing-and-imaging",
    "evidence": "an RV/LV ratio >= 0.9 has a sensitivity of 92% and specificity of 56%."
+  },
+  {
+   "key": "p-breastfeeding",
+   "id": "3937",
+   "text": "A breastfeeding mother with PE can take warfarin, LMWH or UFH; it is the DOACs that are avoided.",
+   "topic": "Breastfeeding",
+   "section": "r4-acute-medical-management-and",
+   "evidence": "LMWH, UFH, or warfarin are recommended over a DOAC, to prevent potential bleeding in the infant."
+  },
+  {
+   "key": "p-rescue-lysis",
+   "id": "3938",
+   "text": "Do not lyse a stable PE early to be safe: up to category C2 it is harmful. Watch closely and keep lysis for deterioration.",
+   "topic": "Rescue lysis",
+   "section": "r6-reperfusion",
+   "evidence": "systemic thrombolysis should not be used over anticoagulation alone due to increased risk of major bleeding and ICH."
   }
  ]
 }

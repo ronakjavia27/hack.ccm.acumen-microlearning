@@ -1,7 +1,7 @@
 {
  "_bundle": "jcs-infective-endocarditis-2026",
  "uid": "k6c8njgm",
- "rev": 0,
+ "rev": 1,
  "dialect": 1,
  "cards": [
   {
@@ -26,7 +26,7 @@
    "key": "c-most-common-serious-complication",
    "id": "e94cd370-6c21-4bb8-95a5-59cff41edc54",
    "front": "What is the most common serious complication of left-sided infective endocarditis?",
-   "back": "Heart failure, in about 40% of native valve cases, mainly from acute valve destruction.",
+   "back": "Heart failure, present in about 40% of patients. It drives early death and early surgery.",
    "tier": "recall",
    "section": "r2-diagnosis-and-evaluation-of",
    "page": true
@@ -34,8 +34,8 @@
   {
    "key": "c-patient-left-sided-endocarditis",
    "id": "d6014c01-3853-4313-a34f-86d09ebfaee7",
-   "front": "Why should a patient with left-sided endocarditis have a brain MRI even without neurological symptoms?",
-   "back": "Neurological events occur in 20-50% of patients, and many emboli are subclinical. MRI with DWI and SWI detects these microemboli and microhemorrhages, which bear on the timing of surgery.",
+   "front": "Why should a patient with suspected endocarditis have a brain MRI even without neurological symptoms?",
+   "back": "Symptoms occur in only 10-35% of patients, but MRI finds brain lesions in 65-80%. Those lesions matter because bleeding or a large infarct changes when surgery can be done.",
    "tier": "concept",
    "section": "r2-diagnosis-and-evaluation-of",
    "page": true
@@ -61,8 +61,8 @@
   {
    "key": "c-usual-antibiotic-duration-native",
    "id": "dc34f8fb-6773-4027-b8be-319ceb3d7448",
-   "front": "What is the usual antibiotic duration for native and for prosthetic valve endocarditis?",
-   "back": "4-6 weeks for a native valve and 6-8 weeks for a prosthetic valve.",
+   "front": "How long is cefazolin given for MSSA endocarditis on a native and on a prosthetic valve?",
+   "back": "4-6 weeks on a native valve; 6-8 weeks on a prosthetic valve, with gentamicin for the first 2 weeks.",
    "tier": "recall",
    "section": "r3-antimicrobial-therapy-principles-and",
    "page": true
@@ -89,7 +89,7 @@
    "key": "c-emergency-surgery-within-24",
    "id": "32111a43-5570-4fb7-b1b7-6fe52be984e1",
    "front": "When is emergency surgery (within 24 hours) indicated in endocarditis?",
-   "back": "For cardiogenic shock or refractory pulmonary edema caused by severe valvular regurgitation or an intracardiac fistula.",
+   "back": "For cardiogenic shock from acute severe valve dysfunction or shunt, severe pulmonary edema, or newly developed severe heart failure.",
    "tier": "recall",
    "section": "r4-surgical-treatment-risk-assessment",
    "page": true
@@ -98,7 +98,7 @@
    "key": "c-stroke-change-timing-surgery",
    "id": "2373d274-9b7c-4836-accb-cefaeda4206f",
    "front": "How does a stroke change the timing of surgery for endocarditis?",
-   "back": "An ischemic stroke without severe deficit does not delay indicated surgery. With an extensive stroke or a severe deficit (NIHSS above 11), surgery waits at least 1-2 weeks.",
+   "back": "A small infarct without severe findings does not delay indicated surgery. With an extensive infarct, surgery waits for neurological stabilization and antibiotics.",
    "tier": "concept",
    "section": "r4-surgical-treatment-risk-assessment",
    "page": true
@@ -107,7 +107,7 @@
    "key": "c-can-cardiac-surgery-go",
    "id": "4d746cdd-2e7d-4e2a-9ac9-004c1f4595d9",
    "front": "When can cardiac surgery go ahead after an intracranial hemorrhage in endocarditis?",
-   "back": "Within 4 weeks if there is an urgent surgical indication and confirmed neurological stability. An expanding hematoma or neurological instability means a delay of at least 4 weeks.",
+   "back": "Within 2 weeks if surgery is urgently indicated, the patient is neurologically stable and imaging shows no hematoma expansion. With expansion it waits at least 4 weeks of antibiotics.",
    "tier": "concept",
    "section": "r4-surgical-treatment-risk-assessment",
    "page": true
@@ -115,8 +115,8 @@
   {
    "key": "c-done-about-intracranial-mycotic",
    "id": "f6db2cfd-8f90-43ad-b283-ec3635732d17",
-   "front": "What should be done about an intracranial mycotic aneurysm larger than 5 mm before urgent cardiac surgery?",
-   "back": "Treat it first, by an endovascular or neurosurgical approach.",
+   "front": "Which infectious intracranial aneurysms need surgical or endovascular treatment in endocarditis?",
+   "back": "Ruptured, large unruptured, or enlarging despite appropriate antibiotics. Small ones that do not enlarge are treated conservatively.",
    "tier": "recall",
    "section": "r4-surgical-treatment-risk-assessment",
    "page": true
@@ -143,7 +143,7 @@
    "key": "c-surgery-considered-right-sided",
    "id": "074163e9-78e6-4cb8-add9-6f7ce5f16403",
    "front": "When is surgery considered for right-sided endocarditis?",
-   "back": "For vegetations above 20 mm with recurrent pulmonary embolism, severe refractory respiratory failure, acute right ventricular dysfunction, or persistent sepsis.",
+   "back": "For tricuspid vegetations of 20 mm or more after recurrent septic emboli, ventilatory failure from emboli, right heart failure not responding to diuretics, or bacteremia persisting after 1 week of antibiotics.",
    "tier": "recall",
    "section": "r6-special-conditions-pediatrics-devices",
    "page": true
@@ -156,6 +156,38 @@
    "tier": "recall",
    "section": "r6-special-conditions-pediatrics-devices",
    "page": true
+  },
+  {
+   "key": "c-anticoagulants-antiplatelets-started",
+   "id": "b70da57b-0991-4049-95ee-7b3147158889",
+   "front": "Why are anticoagulants and antiplatelets not started to prevent emboli in endocarditis?",
+   "back": "They give no benefit and the brain lesions can bleed. Antibiotics and, when indicated, early surgery are what lower embolic risk.",
+   "tier": "recall",
+   "section": "r2-diagnosis-and-evaluation-of"
+  },
+  {
+   "key": "c-two-drugs-avoided-mssa",
+   "id": "35e1bf3c-5e4a-4f18-a048-4d1da12eeaa6",
+   "front": "Which two drugs are avoided for MSSA endocarditis on a native valve?",
+   "back": "Ceftriaxone (no benefit) and an added aminoglycoside (harm).",
+   "tier": "recall",
+   "section": "r3-antimicrobial-therapy-principles-and"
+  },
+  {
+   "key": "c-five-conditions-allow-2",
+   "id": "598493d8-0968-4bb9-9897-a291975ffc30",
+   "front": "Which five conditions allow a 2-week streptococcal endocarditis course?",
+   "back": "Vegetation 10 mm or smaller, no emboli or distant infection, no surgical indication, no conduction block, and no hepatic or renal impairment.",
+   "tier": "recall",
+   "section": "r3-antimicrobial-therapy-principles-and"
+  },
+  {
+   "key": "c-can-cardiac-device-reimplanted",
+   "id": "b198528a-88fc-4a60-abf3-f43adf61938d",
+   "front": "When can a cardiac device be reimplanted after extraction for endocarditis?",
+   "back": "At a distant site, once cultures are negative for at least 72 hours, or at least 2 weeks if vegetations were seen.",
+   "tier": "recall",
+   "section": "r6-special-conditions-pediatrics-devices"
   }
  ],
  "mcqs": [
@@ -182,10 +214,10 @@
     }
    ],
    "answer": "C",
-   "explanation": "Refractory pulmonary edema from severe regurgitation is an emergency indication, with surgery within 24 hours. NYHA class III/IV failure without refractory edema is an urgent indication, within days.",
+   "explanation": "Severe pulmonary edema from acute valve failure is an emergency indication, with surgery within 24 hours. Refractory heart failure without this picture is an urgent indication, within days.",
    "difficulty": "medium",
    "section": "r4-surgical-treatment-risk-assessment",
-   "evidence": "Perform emergency cardiac surgery (within 24 hours) for cardiogenic shock or refractory pulmonary edema"
+   "evidence": "Early surgery is recommended for cardiogenic shock due to acute severe valve dysfunction or shunt formation, severe pulmonary edema"
   },
   {
    "key": "q-urgent-transesophageal-echo",
@@ -238,10 +270,10 @@
     }
    ],
    "answer": "D",
-   "explanation": "Complete removal of the entire system, preferably by percutaneous transvenous extraction, is the cornerstone of treatment, followed by antibiotics. Partial removal leaves infected hardware behind.",
+   "explanation": "Prompt removal of the entire system, including the leads, together with antibiotics is the core of treatment. Management without complete extraction has worse outcomes.",
    "difficulty": "medium",
    "section": "r6-special-conditions-pediatrics-devices",
-   "evidence": "ensure complete removal of the entire system (generator and leads), preferably by percutaneous transvenous extraction"
+   "evidence": "administration of antimicrobial agents and prompt removal of the entire system, including the lead, are recommended."
   },
   {
    "key": "q-continue-medical-treatment",
@@ -266,10 +298,10 @@
     }
    ],
    "answer": "A",
-   "explanation": "Right-sided endocarditis has clinical cure rates around 90% with medical treatment. Surgery is for vegetations above 20 mm with recurrent emboli, severe respiratory failure, right ventricular dysfunction or persistent sepsis.",
+   "explanation": "Right-sided endocarditis is treated with antibiotics first while the response is observed. Surgery is for large vegetations (20 mm or more) after recurrent septic emboli, respiratory failure, refractory right heart failure or persistent bacteremia after 1 week.",
    "difficulty": "medium",
    "section": "r6-special-conditions-pediatrics-devices",
-   "evidence": "with clinical cure rates around 90% with medical treatment alone."
+   "evidence": "For right-sided IE, it is recommended to initiate appropriate antimicrobial therapy and observe the response to the therapy."
   },
   {
    "key": "q-amoxicillin-2-g-1",
@@ -297,7 +329,7 @@
    "explanation": "A prosthetic valve is high risk, so prophylaxis is strongly recommended: amoxicillin 2 g orally 1 hour before. Clindamycin is an option in beta-lactam allergy.",
    "difficulty": "medium",
    "section": "r5-prevention-and-prophylaxis-stratifica",
-   "evidence": "Administer Amoxicillin 2 g orally 1 hour before invasive dental procedures"
+   "evidence": "Oral regimen: amoxicillin 2 g 1 hour before treatment."
   },
   {
    "key": "q-least-1-2-weeks",
@@ -310,7 +342,7 @@
     },
     {
      "key": "B",
-     "text": "After at least 1-2 weeks"
+     "text": "Once neurologically stable"
     },
     {
      "key": "C",
@@ -322,10 +354,10 @@
     }
    ],
    "answer": "B",
-   "explanation": "A severe deficit (NIHSS above 11) delays surgery for at least 1-2 weeks. With a mild deficit, early surgery would be recommended.",
+   "explanation": "With an extensive infarct or severe deficit (such as NIHSS above 11), antibiotics come first at least until the neurological state stabilizes. With a small infarct or mild deficit, surgery without delay would be recommended.",
    "difficulty": "medium",
    "section": "r4-surgical-treatment-risk-assessment",
-   "evidence": "For extensive stroke or severe deficit (NIHSS >11), delay surgery for at least 1-2 weeks."
+   "evidence": "surgery should be considered after neurological stabilization and antimicrobial therapy."
   }
  ],
  "pearls": [
@@ -348,26 +380,26 @@
   {
    "key": "p-surgical-risk-scores",
    "id": "3499",
-   "text": "Do not refuse surgery on a risk score alone: conventional scores lack infection-specific variables and mislead in active endocarditis. Take each case to the endocarditis team.",
+   "text": "Do not refuse surgery on a general risk score alone: JapanSCORE, STS and EuroSCORE II lack infection-specific factors. Take each case to the endocarditis team.",
    "topic": "surgical risk scores",
    "section": "r4-surgical-treatment-risk-assessment",
-   "evidence": "with traditional risk scores underestimating mortality due to lack of infection-specific variables."
+   "evidence": "lack infection-specific factors such as the organism and perivalvular infection"
   },
   {
    "key": "p-fungal-endocarditis",
    "id": "3500",
-   "text": "Fungal endocarditis usually needs surgery and long-term oral azole suppression after liposomal amphotericin B with an echinocandin.",
+   "text": "Fungal endocarditis is an indication for early surgery and needs long-term oral azole after the initial drugs.",
    "topic": "fungal endocarditis",
    "section": "r3-antimicrobial-therapy-principles-and",
-   "evidence": "often requiring surgery and long-term oral azole suppression"
+   "evidence": "then long-term oral azole (at least 6 months to 1 year, or lifelong)."
   },
   {
    "key": "p-renal-monitoring",
    "id": "3501",
-   "text": "Check creatinine, electrolytes and blood count at least twice weekly while a glycopeptide or aminoglycoside is running.",
+   "text": "Check blood count, creatinine and liver tests once or twice a week during endocarditis treatment.",
    "topic": "renal monitoring",
    "section": "protocol",
-   "evidence": "Monitor serum creatinine, electrolytes, and complete blood count (CBC) at least twice weekly during glycopeptide or aminoglycoside use."
+   "evidence": "Monitor serum creatinine, electrolytes, and complete blood count (CBC) once or twice a week during treatment."
   },
   {
    "key": "p-back-pain",
@@ -380,10 +412,10 @@
   {
    "key": "p-children",
    "id": "3503",
-   "text": "In a child with endocarditis, ask for valve repair: a prosthesis does not grow with the patient.",
+   "text": "In a child with endocarditis, ask for valve repair rather than replacement where possible.",
    "topic": "children",
    "section": "r6-special-conditions-pediatrics-devices",
-   "evidence": "prioritize valvular preservation and repair over prosthetic valve replacement due to growth considerations."
+   "evidence": "valve repair is preferred over replacement where possible."
   },
   {
    "key": "p-end-treatment-echo",
