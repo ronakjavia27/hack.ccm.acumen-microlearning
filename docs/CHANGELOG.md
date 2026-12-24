@@ -16,6 +16,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-24 — Antibiotics: blind second check of every unchecked row
+- **Type:** data (draft card data; nothing visible on the page changes)
+- **Features:** P-31
+- **Summary:** A separate agent, given the bug, how the lab identifies it, site and drug but no verdicts, graded 225 rows: 148 agree and 77 differ. Most differences are aminoglycosides (lung: card Trap; urine: card Works, grader Test first) and tigecycline. No card verdict was changed; the differences wait for the owner's ruling. Eight of the 225 are older pilot rows whose file is written by another script, so their answers are kept only in `blind-batch2.json` (all eight differ).
+- **Files:** `scripts/abx_cards/generator/blind-batch2.json` (new), `generator/build_full.py` (reads it), `cells-new.json`, `antibiotic_cards/cells.json`, `scripts/abx_cards/README.md`
+- **Verification:** `scripts/test_abx.py`; `build.py --check`; no verdict or reason changed; the agent's transcript shows the input file as the only project file it read. It could not open the primary guidelines, so its guideline attributions are secondhand.
+
 ## 2026-12-24 — Antibiotics: urine, lung and bladder rows for the pilot bugs
 - **Type:** data (draft card data, visible on the admin preview). All cards unsigned.
 - **Features:** P-31

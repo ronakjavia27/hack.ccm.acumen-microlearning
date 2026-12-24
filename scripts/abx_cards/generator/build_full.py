@@ -203,7 +203,10 @@ def waits(bug,t):
     return sorted(set(w))
 def src(s): return [{"id":x.split(':')[0],"at":x.split(':')[1] if ':' in x else None,"checked":"2026-12-23" if x.startswith(("idsa26","icmr25","clsi34","lzd-pi","smpc-tec","aspect-np","markowitz92","hale18","aac20","ats16","idsa-cyst","heil16","mcleod24")) else CHK} for x in s]
 S2=json.load(open(HERE+'/blind-new.json'))
-S3=json.load(open(HERE+'/blind-batch1.json'))  # batch 1 blind check: {bug: {drug: {site: answer}}}, site rows included
+S3={}  # per-site blind checks of batches 1 and 2: {bug: {drug: {site: answer}}}, site rows included
+for _f in('blind-batch1.json','blind-batch2.json'):
+    for _b,_d in json.load(open(HERE+'/'+_f)).items():
+        for _k,_s in _d.items(): S3.setdefault(_b,{}).setdefault(_k,{}).update(_s)
 def sp(bug,k,v,site,lead):
     y=S3.get(bug,{}).get(ID[k],{}).get(site or lead) or (None if site else S2.get(bug,{}).get(ID[k]))
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
