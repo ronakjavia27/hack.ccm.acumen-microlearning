@@ -16,7 +16,9 @@ import re
 import sys
 import unicodedata
 
-AGAINST = re.compile(r"\b(against|should not|not be used|not recommended|do not|avoid|not advised|not perform)\b", re.I)
+# "against" only when the advice itself is negative: "Avoid X", "should not", "suggest against"; not "use Y and avoid X"
+AGAINST = re.compile(r"^\W*(?:(?:strongly |routinely )?(?:avoid|discourage)|do not|don't|never)\b|\bdo(?:es)? not (?:recommend|suggest|advise)\b|\b(?:recommend|suggest|advise)(?:s|ed|ing)?(?: \w+)? (?:against|not)\b"
+                     r"|\bshould (?:\w+ )?not\b|\bnot (?:routinely |generally )?(?:be (?:\w+ )?(?:used|performed|given|administered)|recommended|advised|suggested)\b|^against\b|\bis against\b", re.I)
 STRENGTH = {"strong": "Strong", "conditional": "Conditional", "weak": "Weak", "moderate": "Moderate", "expert opinion": "Best practice advice"}
 CLS = {"Strong": "benefit", "Conditional": "mixed", "Weak": "mixed", "Moderate": "mixed"}
 BG = {"Strong": "green", "Conditional": "amber", "Weak": "amber", "Moderate": "amber", "Best practice advice": "blue", "Ungraded": "grey-l"}
@@ -54,7 +56,7 @@ def bullets(s):
 
 def grade(rec):
     lab = STRENGTH.get(str(rec.get("strength") or "").lower().replace("_", " ").strip(), "Ungraded")
-    against = bool(AGAINST.search(rec.get("statement") or ""))
+    against = bool(AGAINST.search((rec.get("statement") or "").split(";")[0]))
     cls = CLS.get(lab, "neutral")
     return ("harm" if against and lab == "Strong" else cls), lab + (", against" if against and lab in CLS else ""), lab
 

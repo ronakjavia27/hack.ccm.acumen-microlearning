@@ -1525,6 +1525,9 @@ def guideline_skill_is_current_and_its_tool_works():
         for a, z in (("5 mg/kg", "6 mg/kg"), ("tag benefit: Strong", "tag mixed: Weak"), ("t: Consider this.", "t: Do this.")):
             open(tp, "w", encoding="utf-8").write(t.replace(a, z))
             assert tool.compare(tp, j) == 1, a
+        ag = lambda x: tool.grade(rec("1", x, "strong", None))[1].endswith("against")
+        assert ag("We do not recommend rFVIIa.") and ag("We suggest not using X.") and ag("X should probably not be used.") and ag("Avoid X.")
+        assert not ag("Add an agent active against MRSA.") and not ag("Benefit should be weighed against risk.") and not ag("Use Y and avoid X if possible.")
         assert tool.numbers_for([rec("", "a", 0, 0), rec("2", "b", 0, 0)]) == (["Item 1", "Item 2"], False)
 
 
