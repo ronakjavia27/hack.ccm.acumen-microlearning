@@ -2,6 +2,18 @@ import os; HERE=os.path.dirname(os.path.abspath(__file__)); DATA=os.path.dirname
 import sys,json,re;sys.path.insert(0,HERE)
 from data import *
 B=json.load(open(HERE+'/blind-pilot.json'))
+# the blind check of 24 Dec 2026 also graded the site rows of the pilot cards: {bug: {drug: {site: answer}}}
+S4={}
+for _f in('blind-batch3.json','blind-batch4.json'):
+    for _b,_d in json.load(open(HERE+'/'+_f)).items():
+        for _k,_s in _d.items(): S4.setdefault(_b,{}).setdefault(_k,{}).update(_s)
+# rows of that check the owner ruled on the same day
+RUL4={("sau-mrsa","SXT","blood"),("sau-mrsa","CLI","blood"),("sau-mssa","CLI","blood")}
+def sp4(bug,drug,site,v,code):
+    y=S4.get(bug,{}).get(drug,{}).get(site)
+    if not y: return {"result":"not in second pass","verdict":None,"reason":None,"ruling":None}
+    ruled=(bug,code,site) in RUL4
+    return {"result":"agree" if y['v']==v else "differs","verdict":y['v'],"reason":y['r'],"ruling":"24-dec-blind" if ruled else None,"ruled_on":"2026-12-24" if ruled else None}
 RUL={}
 def r(n,bug,*ks):
     for k in ks: RUL[(bug,k)]=n
@@ -28,7 +40,7 @@ for c in CARDS:
           verdict=V[v],reason=why or None,src=src(s),needs_partner=PART.get((c['id'],k)),only_if=ONLY.get((c['id'],k)),
           second_pass={"result":"ruled" if (c['id'],k) in R23 else "not graded in first pass" if v=='U' else "agree" if ag else "differs","verdict":b['v'],"reason":b['r'],"ruling":RUL.get((c['id'],k)),"ruled_on":("2026-12-23" if (c['id'],k) in R23 else "2026-12-22") if (c['id'],k) in RUL else None}))
     for k,st,v,why,s in c['o']:
-        cells.append(dict(bug=c['id'],drug=SH[k],site=st,sites_checked=[st],verdict=V[v],reason=why,src=src(s),needs_partner=None,only_if=ONLY.get((c['id'],k,st)),second_pass={"result":"not in second pass","verdict":None,"reason":None,"ruling":None}))
+        cells.append(dict(bug=c['id'],drug=SH[k],site=st,sites_checked=[st],verdict=V[v],reason=why,src=src(s),needs_partner=None,only_if=ONLY.get((c['id'],k,st)),second_pass=sp4(c['id'],SH[k],st,V[v],k)))
     pk=lambda t: None if not c[t] else {"text":c[t][0],"src":src(c[t][1])}
     cards.append(dict(id=c['id'],organism=c['organism'],short=c['short'],group=c['group'],resistance=c['resistance'],lead_site=c['site'],sites=c['sites'],mechanism=c['mech'],lab_clue=pk('lab'),india=pk('india'),if_unavailable=pk('ifun'),pairs=PAIR.get(c['id'],[]),
       why={"stem":c['q'][0],"options":c['q'][1],"key":c['q'][2],"src":src(c['q'][3])},take_home=c['home'],links={"notes":[],"pearls":[],"guidelines":[]},signoff={"by":None,"on":None,"review_by":None}))

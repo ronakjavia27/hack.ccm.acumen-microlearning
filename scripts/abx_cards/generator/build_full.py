@@ -292,7 +292,7 @@ def sp(bug,k,v,site,lead):
     y=S3.get(bug,{}).get(ID[k],{}).get(site or lead) or (None if site else S2.get(bug,{}).get(ID[k]))
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
     ruled=RULED.get((bug,k,site or lead))
-    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":{"serratia":"2026-12-22","24-dec":"2026-12-24"}.get(ruled,"2026-12-23") if ruled else None}
+    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":{"serratia":"2026-12-22","24-dec":"2026-12-24","24-dec-blind":"2026-12-24"}.get(ruled,"2026-12-23") if ruled else None}
 ONLYIF={("kpn-esbl","PTZ","urine"):"not critically ill and no bacteraemia",("cdi-wt","VAN",None):"given by mouth, tube or enema"}
 def cell(bug,lead,k,t,site=None):
     v=t[0]
@@ -326,6 +326,18 @@ OWNER.update({(b,"GEN","bladder"):("T",_CYS,[]) for b in("eco-esbl","kpn-esbl")}
 OWNER.update({("pae-dtr","AMK","urine"):("T","An alternative in complicated UTI, once a day, on a susceptible report.",[]),
     ("aba-wt","AS","lung"):("F","The sulbactam does the killing. A preferred choice on a susceptible report.",["ats16"]),
     ("aba-wt","MEM","lung"):("F",_AB,["ats16"]),("aba-wt","IPM","lung"):("F",_AB,["ats16"])})
+# --- the owner's rulings of 24 Dec 2026 on the blind check of batches 3 and 4
+_NOTB="Not among the drugs listed for a bloodstream infection with this bug."
+OWNER.update({(b,k,"blood"):("P",_NOTB,["crbsi09"]) for b,k in
+    (("sau-mrsa","CLI"),("sau-mssa","CLI"),("cns-mr","GEN"),("cns-mr","MIN"),("cns-mr","CLI"),("cns-mr","SXT"))})
+OWNER.update({("lmo-wt","PEN","csf"):("F","Penicillin G or ampicillin is the drug of choice, usually with gentamicin.",["m-list","m-men"]),
+    ("lmo-wt","PEN","blood"):("F","Penicillin G or ampicillin is the drug of choice.",["m-list"]),
+    ("bcc-wt","SUD","blood"):("N","Built and licensed for Acinetobacter alone.",["xacduro"]),
+    ("bps-wt","IPM","blood"):("F","One of the three intravenous drugs for the intensive phase.",["cdc-mel","m-mel"]),
+    ("bps-wt","IPM","lung"):("F","One of the three intravenous drugs for the intensive phase.",["cdc-mel","m-mel"])})
+RULED.update({(b,k,s):"24-dec-blind" for b,k,s in OWNER if (b,k,s) not in RULED and (b,k,s) in
+    {(x,y,"blood") for x,y in (("sau-mrsa","CLI"),("sau-mrsa","SXT"),("sau-mssa","CLI"),("cns-mr","GEN"),("cns-mr","MIN"),("cns-mr","CLI"),("cns-mr","SXT"),("lmo-wt","PEN"),("bcc-wt","SUD"),("bps-wt","IPM"))}
+    | {("lmo-wt","PEN","csf"),("bps-wt","IPM","lung")}})
 _LEADS={**LEAD,**{b['id']:b['site'] for b in N}}
 _done=set()
 for c in cells:

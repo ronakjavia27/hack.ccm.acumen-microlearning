@@ -10072,8 +10072,8 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "test",
-  "reason": "Needs a susceptible report and a negative D-test. Not the drug for blood.",
+  "verdict": "trap",
+  "reason": "Not among the drugs listed for a bloodstream infection with this bug.",
   "src": [
    {
     "id": "m-staph",
@@ -10084,16 +10084,21 @@
     "id": "m-cli",
     "at": null,
     "checked": "2026-12-22"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
    }
   ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "trap",
    "reason": "Clindamycin is bacteriostatic with inducible resistance and is not a listed option for MRSA bacteraemia.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -26459,11 +26464,16 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "test",
-  "reason": "Potent in the lab, with no clinical data.",
+  "verdict": "none",
+  "reason": "Built and licensed for Acinetobacter alone.",
   "src": [
    {
     "id": "bcc26",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "xacduro",
     "at": null,
     "checked": "2026-12-22"
    }
@@ -26471,11 +26481,11 @@
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "none",
    "reason": "Licensed only for Acinetobacter baumannii-calcoaceticus complex pneumonia and has no Bcc role.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -27390,23 +27400,28 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "works",
-  "reason": "An accepted substitute for ceftazidime.",
+  "verdict": "first",
+  "reason": "One of the three intravenous drugs for the intensive phase.",
   "src": [
    {
     "id": "m-mel",
     "at": null,
     "checked": "2026-12-22"
+   },
+   {
+    "id": "cdc-mel",
+    "at": null,
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "first",
    "reason": "Intravenous ceftazidime, meropenem or imipenem form the intensive phase of treatment.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -28182,23 +28197,28 @@
   "sites_checked": [
    "lung"
   ],
-  "verdict": "works",
-  "reason": "An accepted substitute for ceftazidime.",
+  "verdict": "first",
+  "reason": "One of the three intravenous drugs for the intensive phase.",
   "src": [
    {
     "id": "m-mel",
     "at": null,
     "checked": "2026-12-22"
+   },
+   {
+    "id": "cdc-mel",
+    "at": null,
+    "checked": "2026-12-24"
    }
   ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "first",
    "reason": "Intravenous ceftazidime, meropenem or imipenem form the intensive phase of treatment.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -29254,8 +29274,8 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "test",
-  "reason": "Needs a susceptible report and a negative D-test. Not the drug for blood.",
+  "verdict": "trap",
+  "reason": "Not among the drugs listed for a bloodstream infection with this bug.",
   "src": [
    {
     "id": "m-staph",
@@ -29266,16 +29286,21 @@
     "id": "m-cli",
     "at": null,
     "checked": "2026-12-22"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
    }
   ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "trap",
    "reason": "Clindamycin is bacteriostatic with inducible resistance and is not a listed option for S. aureus bacteraemia.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -30421,11 +30446,16 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "test",
-  "reason": "Resistance is common. Use on a susceptible report.",
+  "verdict": "trap",
+  "reason": "Not among the drugs listed for a bloodstream infection with this bug.",
   "src": [
    {
     "id": "cons21",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "crbsi09",
     "at": null,
     "checked": "2026-12-22"
    }
@@ -30433,11 +30463,11 @@
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "trap",
    "reason": "Gentamicin alone does not treat CoNS bacteraemia and is only a synergy partner in prosthetic-device infection.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -30564,23 +30594,28 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "test",
-  "reason": "Most staphylococci other than S. aureus were tetracycline susceptible in India in 2025. Use on a susceptible report.",
+  "verdict": "trap",
+  "reason": "Not among the drugs listed for a bloodstream infection with this bug.",
   "src": [
    {
     "id": "icmr25",
     "at": "Table 6.1",
     "checked": "2026-12-23"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
    }
   ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "trap",
    "reason": "Minocycline is bacteriostatic and is not among the listed options for CoNS bloodstream infection.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -30784,11 +30819,16 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "test",
-  "reason": "Resistance is common. Use on a susceptible report.",
+  "verdict": "trap",
+  "reason": "Not among the drugs listed for a bloodstream infection with this bug.",
   "src": [
    {
     "id": "cons21",
+    "at": null,
+    "checked": "2026-12-22"
+   },
+   {
+    "id": "crbsi09",
     "at": null,
     "checked": "2026-12-22"
    }
@@ -30796,11 +30836,11 @@
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "trap",
    "reason": "Clindamycin is bacteriostatic and resistance is common in methicillin-resistant CoNS, so it is not a listed option for bacteraemia.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -30811,23 +30851,28 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "test",
-  "reason": "About a third of staphylococci other than S. aureus were resistant in India in 2025. Use on a susceptible report.",
+  "verdict": "trap",
+  "reason": "Not among the drugs listed for a bloodstream infection with this bug.",
   "src": [
    {
     "id": "icmr25",
     "at": "Table 6.1",
     "checked": "2026-12-23"
+   },
+   {
+    "id": "crbsi09",
+    "at": null,
+    "checked": "2026-12-22"
    }
   ],
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "trap",
    "reason": "Co-trimoxazole is not among the listed options for CoNS bloodstream infection.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -36008,8 +36053,8 @@
   "sites_checked": [
    "csf"
   ],
-  "verdict": "works",
-  "reason": "An alternative to ampicillin for susceptible strains.",
+  "verdict": "first",
+  "reason": "Penicillin G or ampicillin is the drug of choice, usually with gentamicin.",
   "src": [
    {
     "id": "m-list",
@@ -36025,11 +36070,11 @@
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "first",
    "reason": "Penicillin G or ampicillin is the named backbone for Listeria meningitis.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },
@@ -37170,8 +37215,8 @@
   "sites_checked": [
    "blood"
   ],
-  "verdict": "works",
-  "reason": "An alternative to ampicillin.",
+  "verdict": "first",
+  "reason": "Penicillin G or ampicillin is the drug of choice.",
   "src": [
    {
     "id": "m-list",
@@ -37182,11 +37227,11 @@
   "needs_partner": null,
   "only_if": null,
   "second_pass": {
-   "result": "differs",
+   "result": "agree",
    "verdict": "first",
    "reason": "Penicillin G or ampicillin is the named backbone for Listeria bacteraemia.",
-   "ruling": null,
-   "ruled_on": null
+   "ruling": "24-dec-blind",
+   "ruled_on": "2026-12-24"
   },
   "waits_for": []
  },

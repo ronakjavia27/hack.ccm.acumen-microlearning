@@ -450,5 +450,5 @@ _by['sau-mrsa']['o']=[("DAP","blood","F","A preferred drug for MRSA bacteraemia,
     ("VAN","blood","F","A preferred drug for MRSA bacteraemia, as is daptomycin.",["mrsa11"])]
 SRC["brown21"]=("UK guidelines on treating MRSA, JAC Antimicrob Resist 2021","https://doi.org/10.1093/jacamr/dlaa114")
 _by['sau-mrsa']['o']+=[("LZD","blood","W","The alternative when vancomycin cannot be used.",["brown21"]),
-    ("SXT","blood","T","Not alone as first treatment. An oral step-down on a susceptible report.",["brown21"]),
+    ("SXT","blood","P","Not among the drugs listed for a bloodstream infection with this bug.",["brown21"]),
     ("TGC","blood","P","Serum levels are too low for bacteraemia.",["m-tgc"])]

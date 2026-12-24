@@ -16,6 +16,13 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-24 — Antibiotics: the owner's rulings on the blind check of batches 3 and 4
+- **Type:** data
+- **Features:** P-31
+- **Summary:** Twelve rows changed on the owner's word: clindamycin and co-trimoxazole for MRSA in blood, clindamycin for MSSA, and gentamicin, minocycline, clindamycin and co-trimoxazole for CoNS are Trap, because no guideline lists them for a bloodstream infection; benzylpenicillin for Listeria is First choice in CSF and blood; sulbactam-durlobactam for B. cepacia is No cover (licensed for Acinetobacter alone); imipenem for melioidosis is First choice in blood and lung. The pilot cards' site rows now carry the blind answers too, so no row reads "not in second pass". 70 recorded differences stand unruled, with the card's verdict unchanged.
+- **Files:** `scripts/abx_cards/generator/build_full.py`, `generator/build.py`, `data.py`, rebuilt `antibiotic_cards/cells.json`, `PROJECT_STATUS.md`
+- **Verification:** `build.py --check` clean; `scripts/test_abx.py` (40 bugs, 1588 graded pairs, 0 signed); 10 verdicts changed against the previous commit plus two new-card rows; every playable bug played through; gap and partner checks pass.
+
 ## 2026-12-24 — Antibiotics: blind check of batches 3 and 4, meningococcal ciprofloxacin
 - **Type:** data
 - **Features:** P-31
