@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-24 — Calculators Phase 2: 47 more (54 in total, 19 groups)
+- **Type:** feature
+- **Features:** P-29
+- **Summary:** Added the owner's full list: sepsis and shock (SOFA-2, qSOFA, shock index, MAP, lactate clearance, LVOT stroke volume), status epilepticus (STESS, EMSE, 2HELPS2B, corrected phenytoin), DKA/HHS (osmolality, 2024 consensus severity, free water deficit), acid-base (Winter, delta ratio, osmolar gap, A-a gradient), ventilation (predicted body weight and tidal volume, driving pressure with compliance, ROX), stroke/SAH/ICH (NIHSS, ASPECTS, mRS, Hunt-Hess, WFNS, modified Fisher, ICH score), electrolytes and renal (corrected calcium, sodium correction limit, FENa, KDIGO, ideal/adjusted weight), liver (MELD 3.0/MELD-Na/MELD, SAAG, Maddrey, King's College), pancreatitis (Ranson, revised Atlanta), VTE/AF/pneumonia (Wells PE and DVT, sPESI, CHA2DS2-VASc, HAS-BLED, CURB-65), burns and dosing (Parkland, maintenance fluids, mcg/kg/min to mL/h; arithmetic only, no doses recommended). Engine: inputs may be conditional (`when`), `compute` may reject contradictory entries (`{error}`). Overlay: section headings, hidden fields, subtracting items, shorter "still needed" message; with more than 30 calculators the groups start collapsed. All entries are `reviewed:false`.
+- **Files:** `portal_static/calculators.js`, `portal_static/redefined.js` (`calcField`, `calcUpdate`), `portal_static/redefined.css`, `scripts/test_calculators.js`
+- **Dependencies checked:** client only. No route, bootstrap key, KV key, flag or stored format changed; existing 7 calculator ids unchanged (Cockcroft-Gault also listed under the new dosing group).
+- **Verification:** `node scripts/test_calculators.js` 72/72 (worked examples, band edges, MELD against the worked cases in Kim 2021 Table 4, 400 random entries per calculator); `node --check`; Playwright (Chromium, `KV_LOCAL=1`): all 54 filled and giving a result at 1280 px and 360 px with no horizontal overflow, overlay checks pass, other views and shortcuts unaffected (the local data has no theory notes, so Topics > Theory is empty both here and on unmodified `main`). Cited PubMed records cross-checked for author, year, volume and pages (one wrong Ranson ID and one mismatched phenytoin source fixed). Not tested: production build, real phones, screen readers. Not verified against full text: see R20.
+- **Docs updated:** FEATURES, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS, AGENTS, HOW_TO_RUN
+- **Follow-ups:** R20 (clinician review).
+
 ## 2026-12-23 — Practical elaboration: Cardiac Output, Renal Replacement, Infusion/Warming, Laryngoscopy, Airway Adjuncts, Supraglottic, Oxygen, Defibrillation/Pacing, Neuromonitoring, Pleural/Airway/GI, Vascular/Neuraxial/Enteral, Point-of-Care Lab, Pressure/Temperature, Invasive Pressure, Tissue Oxygenation, ECMO/Mechanical Support and Viva Toolkit tiles
 - **Type:** content
 - **Features:** X-18 (Practical bundles)
