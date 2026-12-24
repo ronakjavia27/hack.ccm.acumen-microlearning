@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-24 — All saved guidelines are interactive pages (60 more)
+- **Type:** content + data
+- **Features:** X-19, P-11, P-06, P-19, G-06
+- **Summary:** The remaining saved guidelines were converted in batches of 3, so 63 pages now cover all 64 rows; the 2026 AHA/ASA stroke guideline is saved twice, and its second row (`prabhakaran...from.pdf`, without "(1)") keeps the old view until the owner decides. All pages together: 1,855 recommendations word for word from the saved data, 1,030 cards, 393 MCQs, 518 pearls. Many rows moved to a more fitting system or subtopic (set in the page). `guideline_tool.py` reads "against" more strictly. Three near-duplicate SSC/AGA/ACG pearls were replaced. No old pearl was deleted.
+- **Files:** `guideline_bundles/` (60 new), `output_files/flashcards`, `output_files/mcqs`, `pearls.json`, `docs/GUIDELINE_REVIEW.md` (new: PDFs needed, wrong old pearls, open points per guideline), `.claude/skills/hackccm-guideline-bundle/guideline_tool.py`, `scripts/test_note_bundle.py`
+- **Dependencies checked:** ledger row ids and file names unchanged; no code, API, KV or flag change in the portal
+- **Verification:** each batch: validator and word-for-word compare against the saved data without errors, pages loaded at 375 and 1366 px without errors or sideways overflow, `scripts/test_note_bundle.py` 120/120. At the end: Theory and Practical pages byte-identical, all 63 pages and print views return 200, the remaining old guideline still opens, Playwright in the local portal at 390 and 1366 px
+- **Docs updated:** this file, GUIDELINE_REVIEW, FEATURES, PROJECT_STATUS, AGENTS, FILE_INDEX
+- **Follow-ups:** PROJECT_STATUS 9c. Pages were checked against the saved summaries, not against the PDFs
+
 ## 2026-12-24 — Guidelines as interactive pages: guideline bundles, template g1, checker rules, skill, 3 pilots
 - **Type:** feature + data
 - **Features:** X-19 (new), P-11, P-06, P-19, G-06, C (Bundles view); skill `hackccm-guideline-bundle` (new)
