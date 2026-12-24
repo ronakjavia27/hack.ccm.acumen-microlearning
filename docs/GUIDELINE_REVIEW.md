@@ -1,6 +1,6 @@
 # Guideline pages: open points for the owner
 
-63 pages for the 64 saved guidelines (the 2026 stroke guideline is saved twice). Pages repeat the saved summaries word for word; the checker proves wording and structure against that saved data, **not** against the PDFs. Points below were seen while writing the cards, MCQs and pearls. Remove a line once it is settled.
+63 pages, one for each saved guideline. Pages repeat the saved summaries word for word; the checker proves wording and structure against that saved data, **not** against the PDFs. Points below were seen while writing the cards, MCQs and pearls. Remove a line once it is settled.
 
 ## PDFs needed
 
@@ -48,27 +48,16 @@
 | Critically Ill Cancer Patients 2026 | `PIIS0959804926007057.pdf` | "against" tags on positive statements |
 | Central Line Infection Prevention 2026 | `WHO guidelines on Central venous catheters.pdf` | 4 extra recommendations |
 
-## Old pearls to delete or correct
+## Old pearls: settled on 2026-12-24
 
-They were in the store before this work and are still published. Nothing was deleted.
+The owner approved deleting the unsafe or misfiled pearls and correcting the rest.
 
-| Pearl ids | Filed under | Problem | Proposal |
-|---|---|---|---|
-| 2046 | Fluid Therapy 2 | **Unsafe:** reversed advice (fluid in pulmonary embolism only if CVP is high or the right ventricle is large) | delete |
-| 2120-2139 | Antibiotics (ISCCM) | **Unsafe in part:** cite "SSC 2026", add doses and combinations not in the source | delete |
-| 67-78 | iLATAM pancreatitis | about septic shock, ventilation and brain bleeds; 74 and 75 give unsafe targets | delete |
-| 388-395, 683-688 | DCD; thoracotomy | about septic shock; 391 names a drug that does not exist | delete |
-| 2405 | AIDAA | **Unsafe:** "20 mL/kg water" and ranitidine before induction | delete |
-| 2327 | ACG encephalopathy | rifaximin 200 mg twice daily is not in the source | correct |
-| 2482, 2485, 2487-2489, 2492, 2493, 2498 | EIT | invented thresholds | delete |
-| 1839, 1840, 1842, 1843, 1846, 1849, 1856, 1857 | Heart failure definition | treatment effects and cut-offs not in the source | delete |
-| 2074-2077, 2081, 2082 | COPD (GOLD) | figures and doses not in the saved text | correct from the full report |
-| 2342, 2343, 2358-2360; 2391, 2392, 2394, 2395, 2398, 2400-2403, 2406 | DAS; AIDAA | figures not in the source; 2391 states a wrong trigger | correct or delete |
-| 2065, 2068, 2069, 2071, 2035, 2057, 2058, 2027 | ESICM shock and fluid | added limits, wrong direction or wording | correct |
-| 2105-2119 | AKI (ISCCM) | cite 2023, the guideline is from 2022 | correct year |
-| 881, 969, 984, 1026, 1036, 1039, 1487, 1909, 1947, 1961, 1962, 2007, 2099, 2141, 2308, 2533, 2856 | various | one wrong word, grade, source or figure each (see below) | correct |
+- **Deleted (48):** 67-78, 388-395, 683-688, 2046, 2120-2139, 2405.
+- **Rewritten from the saved guideline text, same id (64):** 881, 969, 984, 1026, 1036, 1039, 1487, 1839, 1840, 1842, 1843, 1846, 1849, 1856, 1857, 1909, 1947, 1961, 1962, 2007, 2027, 2035, 2057, 2058, 2065, 2068, 2069, 2071, 2074-2077, 2081, 2082, 2099, 2111, 2141, 2308, 2327, 2342, 2343, 2358-2360, 2391, 2392, 2394, 2395, 2398, 2400-2403, 2406, 2482, 2485, 2487-2489, 2492, 2493, 2498, 2533, 2856.
+- **Source label only:** "ISCCM 2023" is now 2022 in 2105-2110 and 2112-2119; "DSA 2025" is now "DAS 2025" in the other pearls of 2342-2361.
+- **Duplicate stroke guideline removed;** its 25 pearls (1400-1424) now belong to the copy that stays.
 
-Old guideline pearls not listed here were compared with the source by a number and word check only, not read against the PDFs.
+Still to check against the PDFs: 2074-2077, 2081 and 2082 against the full GOLD report. Old guideline pearls not listed here were compared with the source by a number and word check only.
 
 ## Points by guideline
 
@@ -88,7 +77,6 @@ Old guideline pearls not listed here were compared with the source by a number a
 `UEG Journal - 2026 - Cárdenas‐Jaén - AEG‐AESPANC‐OPGE‐SIED‐SPG Ibero‐Latin American Guidelines on Acute Pancreatitis .pdf` · 45 recommendations
 
 - PubMed's abstract says the guideline has 20 recommendations; 45 were saved. The saved ones look like the 20 split up and paraphrased, so wording, strength and certainty need the PDF.
-- Old pearls 67-78 are filed under this guideline but are about septic shock, ventilation and brain bleeds. Some give unsafe or wrong targets (75: MAP goal below 100 in ICH called normotension; 74: permissive hypercapnia in hemorrhagic shock). They should probably be deleted.
 - Failed oral feeding: the key point said 72 hours, the recommendation says 3-4 days.
 
 ### Infective Endocarditis 2026 (JCS)
@@ -114,7 +102,6 @@ Old guideline pearls not listed here were compared with the source by a number a
 `1-s2.0-S2110582025020199-main.pdf` · 20 recommendations
 
 - Question 3.3 has no recommendation in the saved data (numbers jump from 3.2.4 to 3.4.1).
-- Rec 3.1.3: a "4.29-fold" risk applies to not following the algorithm. Old pearl 1487 states it the wrong way round (adherence "reduces the risk by 4.29-fold").
 
 ### Severe TBI in Pregnancy 2026
 `1-s2.0-S2772529426000470.pdf` · 35 recommendations
@@ -164,18 +151,17 @@ Old guideline pearls not listed here were compared with the source by a number a
 ### Resuscitative Thoracotomy 2026
 `s00508-026-02771-3.pdf` · 28 recommendations
 
-- Old pearls 683-688 filed under this guideline are about septic shock and are not in this document. Recommend deleting them.
+Nothing open.
+
 
 ### Controlled DCD in Adults 2026
 `ti-39-16284.pdf` · 28 recommendations
 
 - Section 3 is missing: numbers jump from 2.5 to 4.1. It probably covers medical suitability and ante-mortem interventions. The PDF is needed.
-- Old pearls 388-395 filed under this guideline are about septic shock, not donation, and one names a drug that does not exist ("sevdipine"). Recommend deleting them.
 
 ### Thrombectomy for Distal Vessels 2026
 `Endovascular_Thrombectomy_in_Medium_and_Distal_Vessel_Occlusions.pdf` · 9 recommendations
 
-- Old pearl 881 reads "large infarct burden" as a reason for thrombectomy in M3/M4 occlusion. The source lists infarct burden only as something to weigh, and a limited core is preferred. Correct it.
 - ORIENTAL-MeVO and DISTALS were unpublished when the guideline appeared; the figures need checking later.
 
 ### Sickle Cell Emergencies 2025
@@ -189,7 +175,7 @@ Old guideline pearls not listed here were compared with the source by a number a
 
 - Figures disagree inside the saved summary: CRE clinical cure is 58.7% vs 48.9% in the key points but 59.67% vs 28.5% in the text (adverse events 10.3% vs 13.3% against 8.7% vs 15.3%). The key point was removed from the page; the PDF must settle it.
 - CRE cure "OR 0.34 ... 66% lower odds of clinical cure failure" is worded the wrong way round, and several odds ratios are above or below 1 without a stated direction.
-- No doses are saved for any regimen. Old pearl 969 calls non-polymyxin therapy for CRAB "strongly" recommended; Rec 2.1 is weak (the strong one is Rec 3.1, sulbactam-based).
+- No doses are saved for any regimen.
 
 ### Central Line Infection Prevention 2026
 `WHO guidelines on Central venous catheters.pdf` · 45 recommendations
@@ -201,7 +187,6 @@ Old guideline pearls not listed here were compared with the source by a number a
 `WHO guidelines on Peripheral Catheters.pdf` · 38 recommendations
 
 - The summary counts 23 recommendations, but 24 are numbered here, with 14 good practice statements.
-- Old pearls that misstate the source: 1026 ("do not use gloves for PIVC": WHO only drops STERILE gloves), 1036 (WHO suggests closed OR open hubs), 1039 ("multi-lumen catheter" for under 14 days: the source says MVC, a midline catheter). Correct or delete.
 - The DOI field holds the ISBN 978-92-4-009382-9.
 
 ### Acute Meningitis 2026 (WHO)
@@ -214,7 +199,7 @@ Old guideline pearls not listed here were compared with the source by a number a
 ### Pulmonary Aspergillosis in the ICU 2025
 `MYC-68-e70132.pdf` · 20 recommendations
 
-- The nebulized amphotericin dose (25-50 mg) is marked "not specified" in the source and looks added by the summary. "NBR" samples were expanded in old pearl 984 as "nasal-bronchial-wash"; it probably means non-directed bronchial lavage or similar. Confirm.
+- The nebulized amphotericin dose (25-50 mg) is marked "not specified" in the source and looks added by the summary. "NBR" samples are never spelled out (pearl 984 now says "NBR samples"). Confirm both.
 
 ### Cerebral Microdialysis 2026
 `s13054-026-05993-z.pdf` · 62 recommendations
@@ -249,7 +234,6 @@ Old guideline pearls not listed here were compared with the source by a number a
 `walsh-et-al-2026-aha-acc-esc-whf-expert-consensus-document-second-universal-definition-of-heart-failure-(2026).pdf` · 7 recommendations
 
 - The 7 statements were saved without numbers. They look like summaries of the consensus text rather than printed recommendations, and "strong" may not be a grade the document gives.
-- Old pearls 1839, 1840, 1842, 1843, 1846, 1849, 1856 and 1857 contain figures and treatment advice (risk reductions, BNP cut-offs, de-escalation after 6 months) that are not in the saved guideline text.
 
 ### EVD and Cisternostomy in TBI 2026
 `1-s2.0-S2772529426002183-main.pdf` · 18 recommendations
@@ -262,7 +246,6 @@ Old guideline pearls not listed here were compared with the source by a number a
 
 - Items 20-37 have no level of evidence and overlap with Items 1-19 (PE, prevention and duration appear twice). They look like summaries of cited studies, not printed recommendations. The PDF is needed.
 - The limitations text says "strength of individual recommendations is not formally graded", while the first half quotes classes and levels. Item 11 (DOAC in CTEPH) and Item 26 should be checked.
-- Old pearl 1909 defines high-risk PAH as "any parameter outside the low-risk set", which is not in the source.
 - Doses are missing for monteplase and all DOACs.
 
 ### Aspergillus Prophylaxis in Transplant 2026
@@ -276,13 +259,12 @@ Old guideline pearls not listed here were compared with the source by a number a
 
 - The Strong tag on every recommendation is not explained; the panel used surveys and discussion only.
 - Tables 1 and 2 (case template, decision policy) are named but were not saved.
-- The advice on routine ethics consultation (72 hours, 2 and 4 weeks) describes some large centers and is not a recommendation; key point 5 and old pearl 1947 present it as one.
+- The advice on routine ethics consultation (72 hours, 2 and 4 weeks) describes some large centers and is not a recommendation; key point 5 presents it as one.
 
 ### Point-of-Care Lung Ultrasound 2025
 `ICM_26_Internationalevidence-basedrecommendationsforpoint-of-carelungultrasound.pdf` · 113 recommendations
 
 - The publisher year is 2026, the page title says "2025 focused update". Agreement percentages were not saved.
-- SAFETY: old pearl 1961 credits "SSC 2025, strong recommendation"; the source is this lung ultrasound consensus. Pearl 1962 speaks of "effusion size" where pneumothorax is meant.
 
 ### Surviving Sepsis Campaign 2026
 `SUrviving Sepsis Campaign Guidelines 2026.pdf` · 99 recommendations
@@ -290,40 +272,33 @@ Old guideline pearls not listed here were compared with the source by a number a
 - 29 recommendation numbers are missing from the saved data.
 - Key points include results of cited trials, not recommendations. Epinephrine wording differs from Rec 53, and the hydrocortisone dose is in no recommendation.
 - Rec 4: "NEW2" was read as "NEWS2".
-- Old pearl 2007 calls corticosteroids in septic shock a "strong recommendation"; the source says "suggest".
 
 ### Fluid Therapy 1: Which Fluid 2024
 `ESICM FLUID 1.pdf` · 11 recommendations
 
 - Priority for balanced solutions when supply is short (key point 6) and "avoid Ringer's lactate in TBI" (key point 7) are not in any recommendation.
-- Old pearl 2027 says balanced fluids "delay graft dysfunction"; the source says they reduce delayed graft function.
 
 ### Fluid Therapy 2: How Much 2025
 `ESICM FLUID 2.pdf` · 10 recommendations
 
-- SAFETY: old pearl 2046 says to give fluid in pulmonary embolism "only if CVP > 10 mmHg or right ventricle larger than left". This is reversed: these are signs of congestion that speak against fluid. Please approve its correction or deletion.
 - Pressure targets (SBP 80-90, MAP 50-60, with TBI SBP 100-110 or MAP 80 mmHg) are in the text, not in the recommendations. Dextran in the drug table is a study fluid, not advice.
-- Old pearl 2035 says to limit fluid to 30 ml/kg in low-resource settings, which the source does not say.
 
 ### Fluid Therapy 3: Removal 2025
 `ESICM FLUID 3.pdf` · 3 recommendations
 
 - The furosemide doses come from separate studies; "25 mg/kg/day IV or 35 mg/kg/day orally" is a historical trial dose and must not be read as advice. Check whether it should stay on the page.
-- Old pearl 2058 (ultrafiltration limit of 1.5 mL/kg/h) is not in the source. Old pearl 2057 says diuretics cause hyponatremia by removing water, which is the wrong direction.
 
 ### Shock and Hemodynamic Monitoring 2025
 `xavier-monnet-esicm-guidelines-on-circulatory-shock (1).pdf` · 44 recommendations
 
 - 50 recommendations are announced, 44 were saved. Missing: 2.4.19, 2.4.23, 2.4.24, 2.4.25, 3.2.32 and 3.2.33.
 - Rec 2.4.21 joins spontaneous breathing "and" tidal volume below 8 mL/kg, while the text says "or".
-- Old pearls add values that are not in the source: MAP up to 80-85 mmHg (2065), CVP above 12 mmHg (2069), PVPI above 3 and VExUS III (2071); 2068 says "extracellular" for extravascular lung water.
 
 ### COPD (GOLD) 2026
 `GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV2.pdf` · 17 recommendations
 
 - The pocket guide has no numbered or graded recommendations. The full 2026 report is needed for ventilation, oxygen targets, drug doses, the ABE table and eosinophil limits; none of these is in the saved text.
 - The protocol is a telephone follow-up checklist, not a bedside protocol for an exacerbation.
-- Old pearls state facts not in the source: B/C/D groups and eosinophils above 300 (2074, 2077), prednisone 40 mg and "shorter courses are less effective" (2075), amoxicillin (2076), 30 pack-years (2081), 30% more cardiovascular events (2082).
 - Drug table without doses left out.
 
 ### HAP and VAP 2016
@@ -332,20 +307,18 @@ Old guideline pearls not listed here were compared with the source by a number a
 - This guideline is from 2016. Check whether newer IDSA advice on resistant gram-negatives (polymyxins, Acinetobacter) should replace parts of it, and whether the page needs a note.
 - SAFETY: the colistin maintenance dose reads "2.5 mg x (1.5 x CrCl + 30) IV q12h" without saying which form of the drug. Check it against the PDF before anyone uses it.
 - Which risk factors count for resistance and MRSA is not listed in the saved text (main tables missing). The vancomycin trough of 15-20 mg/L is the 2016 value.
-- Old pearl 2099 says antibiotics in tracheobronchitis have no mortality benefit; the cited randomized trial showed lower ICU mortality.
 
 ### AKI and Renal Replacement 2022
 `ijccm-26-S13.pdf` · 84 recommendations
 
 - SAFETY: the drug table gives the systemic ionized calcium target on citrate as "1.0-1.4 mg/dL". The unit is almost certainly mmol/L. Check the PDF; do not use the number until corrected.
 - Item 12 reads as if only hypervolemia is to be avoided and needs the original sentence. "UPP" items are practice points, although tagged Strong or Weak.
-- Creatinine and urine limits for the KDIGO stages, citrate dose and catheter lengths were not saved. Old pearls date the guideline 2023 instead of 2022.
+- Creatinine and urine limits for the KDIGO stages, citrate dose and catheter lengths were not saved.
 
 ### Antibiotics in the Critically Ill 2024
 `ISCCM GUIDELINES 2024.pdf` · 105 recommendations
 
 - SAFETY: two maintenance doses of voriconazole are saved: 3 mg/kg twice daily (Item 86 and drug table) and 4 mg/kg twice daily (text). Check the PDF.
-- SAFETY: old pearls 2120-2139 all cite "SSC 2026" instead of ISCCM 2024 and add doses that are not in the source, for example piperacillin-tazobactam plus cefepime (two beta-lactams), cefepime 2 g over 24 hours and vancomycin 1 g over 24 hours. Please approve deletion.
 - Metronidazole first for C. difficile, and combination with a polymyxin, differ from newer guidelines. Keep as printed or add a note?
 - Febrile neutropenia appears twice (Items 77-79 and 99-105) with different timing (over 3 days against 4-7 days).
 
@@ -354,33 +327,28 @@ Old guideline pearls not listed here were compared with the source by a number a
 
 - This is a scientific statement. Its classes are quoted from other guidelines and mix with untagged statements; aspirin for primary prevention is given Class 2a, although "might be considered" is the wording of 2b. Check it.
 - Prasugrel is "preferred" with "some data favoring prasugrel". Bridging doses for eptifibatide and tirofiban are missing.
-- Old pearl 2141 adds HR 0.73 from ISAR-REACT 5, which is not in the saved source.
 
 ### Critically Ill Cancer Patients 2026
 `PIIS0959804926007057.pdf` · 33 recommendations
 
 - Recommendations 5, 9, 17, 18, 23, 27, 30 and 31 are tagged "against" by the saved summary; several of them are positive in meaning ("should not be denied"). Check the tags in the PDF.
 - The method is called "modified Delphi", while the limitations say that a formal Delphi with anonymous rounds was lacking.
-- Evidence codes (IIu, IItu, IIIu) are not explained. Old pearl 2308 says routine VV-ECMO "is not recommended", but the source makes no recommendation either way.
+- Evidence codes (IIu, IItu, IIIu) are not explained.
 
 ### ACG Hepatic Encephalopathy 2026
 `acg-clinical-guideline-hepatic-encephalopathy.pdf` · 24 recommendations
 
 - Rec 10 and Rec 18 grades.
-- Old pearl 2327 gives rifaximin 200 mg twice daily, a dose the source does not state (the usual dose is 550 mg twice daily).
 
 ### Difficult Intubation (DAS) 2025
 `PIIS0007091225006932.pdf` · 62 recommendations
 
 - The published 19-step technique for front-of-neck airway (blade, bougie and tube size) and the algorithm figure were not saved.
 - Year: title says 2025, publication 2026.
-- Old pearls quote figures that are not in the source: 2342 (20-30%, 50%), 2343 (60 L/min, 10 min), 2358 (15%), 2360 (reversal over 2 min), 2359 (lidocaine); they also say "DSA" for DAS.
 
 ### Difficult Airway (AIDAA) 2025
 `IJA-69-1117.pdf` · 10 recommendations
 
-- SAFETY: old pearl 2405 advises "20 mL/kg water and ranitidine" to empty the stomach, which is not in the source and unsafe. Please approve deletion.
-- Old pearl 2391 says that more than 3 attempts trigger cricothyroidotomy; in the source the trigger is failure of all three devices. Pearls 2392, 2394, 2398, 2400-2403 and 2406 contain figures not in the source.
 - Sugammadex 16 mg/kg is listed for complete ventilation failure in the drug table, whereas the algorithm goes to surgical access; DAS 2025 calls it unreliable. Check the exact advice.
 - The four PUMA criteria are not explained in the saved text.
 
@@ -388,12 +356,11 @@ Old guideline pearls not listed here were compared with the source by a number a
 `Frerichs+et+al_2026_Physiol._Meas._10.1088_1361-6579_ae8b55.pdf` · 4 recommendations
 
 - This is a terminology paper; the four recommendations are summaries made for the saved text. The equations and tables are missing.
-- Old pearls contain thresholds that are not in the source: 2482 (10 kHz and 100-250 kHz by purpose), 2485 (GI above 0.3), 2487 (V/D below 0.8), 2488 (20% perfusion), 2489 (0.5 s), 2492 (5 kOhm), 2493 (10-15 s), 2498 (10 and 100 kHz). Please approve deletion or correction.
 
 ### Acute Pancreatitis (ACG) 2024
 `american-college-of-gastroenterology-guidelines-management.pdf` · 34 recommendations
 
-- Fluid rates (1.5 mL/kg/hr, bolus 10 mL/kg) are in the text, not in Rec 3. CRP is printed as "150 mg/dL"; the usual unit is mg/L, and old pearl 2533 repeats it. Check both.
+- Fluid rates (1.5 mL/kg/hr, bolus 10 mL/kg) are in the text, not in Rec 3. CRP is printed as "150 mg/dL"; the usual unit is mg/L. Pearl 2533 no longer quotes CRP. Check both.
 - The portal now has three pancreatitis guidelines (ACG 2024, IAP 2025, iLATAM 2026) that differ in the timing of ERCP (24 or 72 hours), indomethacin (high-risk or all) and delay of intervention (4, or 3 to 4 weeks). Should each page carry a note?
 
 ### Acute Pancreatitis (IAP) 2025
@@ -408,7 +375,6 @@ Old guideline pearls not listed here were compared with the source by a number a
 
 - Doses in the protocol and drug table are not in a recommendation; check them against the trial regimens in the PDF.
 - Key point 1 says corticosteroids reduce short-term mortality in septic shock; the pooled figure covers sepsis and septic shock.
-- Old pearl 2856 says corticosteroids "are not recommended" in non-severe CAP; the source makes no recommendation. Please correct.
 
 ### Potential Organ Donor 2024
 `ijccm-28-s249.pdf` · 38 recommendations
@@ -451,7 +417,6 @@ Old guideline pearls not listed here were compared with the source by a number a
 ### Acute Ischemic Stroke 2026
 `prabhakaran-et-al-2026-2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke-a-guideline-from (1).pdf` · 50 recommendations
 
-- DUPLICATE: this guideline is saved twice (two copies of the same PDF). This page comes from the copy with printed recommendation numbers. The other copy still shows the old layout. May it be deleted?
 - Only 50 recommendations are saved; the paper has many more (extended-window thrombolysis, medium-vessel thrombectomy, dysphagia and others).
 - Class 3 recommendations are marked "Ungraded" or "Strong" (4.3.8, 4.3.10, 4.5.3, 4.6.1.8, 4.6.2.2, 5.4-5, 5.7-2, 5.7-3, 6.2-2, 6.5-2); correct the class from the PDF.
 - Pediatric thrombectomy: Rec 4.7.5.1 is for the first 6 hours (2a), while key point 6 says "6 to 24 hours" and "recommended".

@@ -18,6 +18,15 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-24 — Old guideline pearls cleaned up; duplicate stroke guideline removed
+- **Type:** data
+- **Features:** P-06, P-11, X-19
+- **Summary:** With the owner's approval: 48 unsafe or misfiled pearls deleted, 64 rewritten from the saved guideline text (ids kept, so bookmarks still work), source label corrected in 29 more (ISCCM 2022, DAS 2025). The second copy of the 2026 AHA/ASA stroke guideline (`prabhakaran...from.pdf`, ledger row and summary JSON) is gone; its 25 pearls were moved to the copy that stays, which also took over its authors and journal. Every saved guideline now has an interactive page (63 of 63).
+- **Files:** `pearls.json`, `sent_summaries.json`, `output_files/Neurology/Guideline/`, `docs/GUIDELINE_REVIEW.md` (lists all ids)
+- **Dependencies checked:** article ids in `GET /api/redefined/bootstrap` are list positions, so later ones move by one; bookmarks use the file name or pearl id and are not affected, except bookmarks on the removed copy or on deleted pearls. A saved bookmark keeps a copy of the pearl text in KV: the Saved list refreshes it for corrected pearls, but a deleted pearl stays readable there for users who saved it
+- **Verification:** no duplicate pearl ids or texts, every guideline still has pearls; all 63 pages and print views return 200; Theory and Practical pages byte-identical; `scripts/test_note_bundle.py` 120/120; Playwright in the local portal at 390 and 1366 px (one stroke guideline, its page opens, its older pearls link to it). No code change
+- **Docs updated:** this file, GUIDELINE_REVIEW, PROJECT_STATUS
+
 ## 2026-12-24 — All saved guidelines are interactive pages (60 more)
 - **Type:** content + data
 - **Features:** X-19, P-11, P-06, P-19, G-06
