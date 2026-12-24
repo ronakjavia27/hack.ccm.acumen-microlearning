@@ -16588,12 +16588,12 @@
    "blood"
   ],
   "verdict": "test",
-  "reason": "Only as an oral step-down on a susceptible report.",
+  "reason": "Needs a susceptible report and a negative D-test. Not the drug for blood.",
   "src": [
    {
-    "id": "brown21",
+    "id": "m-staph",
     "at": null,
-    "checked": "2026-12-24"
+    "checked": "2026-12-22"
    },
    {
     "id": "m-cli",
@@ -32012,7 +32012,7 @@
    "blood"
   ],
   "verdict": "test",
-  "reason": "Most isolates were tetracycline susceptible in India in 2025. Use on a susceptible report.",
+  "reason": "Most staphylococci other than S. aureus were tetracycline susceptible in India in 2025. Use on a susceptible report.",
   "src": [
    {
     "id": "icmr25",
@@ -32238,7 +32238,7 @@
    "blood"
   ],
   "verdict": "test",
-  "reason": "About a third of isolates were resistant in India in 2025. Use on a susceptible report.",
+  "reason": "About a third of staphylococci other than S. aureus were resistant in India in 2025. Use on a susceptible report.",
   "src": [
    {
     "id": "icmr25",
@@ -33399,17 +33399,12 @@
    "blood"
   ],
   "verdict": "works",
-  "reason": "A glycopeptide alternative in penicillin allergy.",
+  "reason": "Active like vancomycin, for when ampicillin cannot be used.",
   "src": [
    {
     "id": "smpc-tec",
     "at": null,
     "checked": "2026-12-23"
-   },
-   {
-    "id": "crbsi09",
-    "at": null,
-    "checked": "2026-12-22"
    }
   ],
   "needs_partner": null,
@@ -35075,9 +35070,14 @@
   "sites_checked": [
    "csf"
   ],
-  "verdict": "works",
-  "reason": "Reaches the CSF, with activity like cefotaxime.",
+  "verdict": "test",
+  "reason": "A listed alternative only when the strain tests susceptible to ceftriaxone.",
   "src": [
+   {
+    "id": "escmid16m",
+    "at": null,
+    "checked": "2026-12-24"
+   },
    {
     "id": "m-ceph",
     "at": null,
@@ -35171,8 +35171,8 @@
   "sites_checked": [
    "csf"
   ],
-  "verdict": "works",
-  "reason": "A listed alternative while the strain stays susceptible to ceftriaxone.",
+  "verdict": "test",
+  "reason": "A listed alternative only when the strain tests susceptible to ceftriaxone.",
   "src": [
    {
     "id": "escmid16m",
@@ -35986,7 +35986,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36015,7 +36017,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36042,7 +36046,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36071,7 +36077,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36134,7 +36142,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36161,7 +36171,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36236,7 +36248,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36263,7 +36277,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36290,7 +36306,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36861,7 +36879,9 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36888,7 +36908,9 @@
     "checked": "2026-12-23"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36942,7 +36964,9 @@
     "checked": "2026-12-24"
    }
   ],
-  "needs_partner": null,
+  "needs_partner": [
+   "clindamycin"
+  ],
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -36970,7 +36994,7 @@
    }
   ],
   "needs_partner": [
-   "benzylpenicillin"
+   "second active agent"
   ],
   "only_if": null,
   "second_pass": {
@@ -37207,9 +37231,7 @@
     "checked": "2026-12-22"
    }
   ],
-  "needs_partner": [
-   "gentamicin"
-  ],
+  "needs_partner": null,
   "only_if": null,
   "second_pass": {
    "result": "not done",
@@ -40329,20 +40351,12 @@
   "bug": "cdi-wt",
   "drug": "teicoplanin",
   "site": "gut",
-  "sites_checked": [
-   "gut"
-  ],
-  "verdict": "works",
-  "reason": "An oral alternative to vancomycin, with thinner evidence.",
-  "src": [
-   {
-    "id": "nelson17",
-    "at": null,
-    "checked": "2026-12-24"
-   }
-  ],
+  "sites_checked": [],
+  "verdict": "ungraded",
+  "reason": null,
+  "src": [],
   "needs_partner": null,
-  "only_if": "given by mouth",
+  "only_if": null,
   "second_pass": {
    "result": "not done",
    "verdict": null,
@@ -40350,7 +40364,9 @@
    "ruling": null,
    "ruled_on": null
   },
-  "waits_for": []
+  "waits_for": [
+   "source"
+  ]
  },
  {
   "bug": "cdi-wt",
