@@ -599,7 +599,7 @@ function steps(){
   return`<ol class="steps" aria-label="Steps">${it.map(([t,a,off],i)=>`<li><button data-a="${a}" data-k="step${i}" ${off&&i!==cur?"disabled":""} ${i===cur?'aria-current="step"':""}>${t}</button>${i===cur?'<em data-f="stepmark"></em>':""}</li>`).join("")}</ol>`;
 }
 function draw(){
-  $("#strip").innerHTML=`<p>${D.bugs.every(b=>b.signed)?"Pilot.":`Pilot. ${D.bugs.filter(b=>!b.signed).length} cards awaiting sign-off.`}</p><button class="rm" data-a="calm" data-k="calm" aria-pressed="${calm()}"><span></span>Less motion</button>`;
+  $("#strip").innerHTML=`<p>${D.bugs.every(b=>b.signed)?"Pilot.":`Pilot. ${(n=>`${n} card${n>1?"s":""}`)(D.bugs.filter(b=>!b.signed).length)} awaiting sign-off.`}</p><button class="rm" data-a="calm" data-k="calm" aria-pressed="${calm()}"><span></span>Less motion</button>`;
   topH=document.querySelector(".topbar")?.offsetHeight||0;
   app.parentNode.style.setProperty("--abx-top",topH+"px");app.style.setProperty("--head",(topH+45)+"px");
   paneW=app.clientWidth||Math.min(innerWidth,1240)-32;

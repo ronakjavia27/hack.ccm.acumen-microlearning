@@ -16,6 +16,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-25 — Antibiotics: 39 of 40 cards signed, B. cepacia held
+- **Type:** data
+- **Features:** P-31
+- **Summary:** On the owner's word after the card review sheet ("sign all except B. cepacia, hold that one"), 39 bugs are signed as Dr Ronak on 2026-12-25 and B. cepacia stays unsigned. The sign-off is kept in `scripts/abx_cards/signoff.json` and applied by `build.py`, so a rebuild keeps it; the draft files stay unsigned and the old "signed by hand only" assert became "the draft files stay unsigned". No verdict, reason or source changed. The admin strip now reads "Pilot. 1 card awaiting sign-off." (singular fixed). The endpoint still serves every card to admins only; learners are not let in yet.
+- **Files:** `scripts/abx_cards/signoff.json`, `scripts/abx_cards/build.py`, `antibiotic_cards/bugs.json`, `portal_static/abx.js`
+- **Dependencies checked:** `portal/abx.payload` (signed-only filter for non-admin use), `redefined_ui` endpoint (`include_unsigned=True`, admin only), `scripts/test_abx.py` (signed set equals the signed-only payload).
+- **Verification:** `build.py --check` clean after the build; cells unchanged; `test_abx` 40 bugs, 1588 graded pairs, 39 signed; admin 200, signed out 401, learner 403.
+- **Docs updated:** PROJECT_STATUS R21, FEATURES P-31, DEPENDENCY_MAP P-31, scripts/abx_cards/README.md
+- **Follow-ups:** R21 (B. cepacia ruling); learner access is phase 3.
+
 ## 2026-12-24 — Antibiotics: Drug spin and Fill the board
 - **Type:** feature
 - **Features:** P-31

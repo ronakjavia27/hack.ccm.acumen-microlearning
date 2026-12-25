@@ -32,6 +32,6 @@ Cite CLSI on cards; do not reproduce its tables.
 
 ## Rules
 
-- No card is signed until `signoff.by` and `signoff.on` are filled, on the owner's own word.
+- No card is signed until `signoff.by` and `signoff.on` are filled, on the owner's own word. Sign-offs live in `signoff.json` (name, date, signed ids, held ids) and `build.py` applies them to the card files, so a rebuild keeps them; the draft files stay unsigned.
 - No invented figure, source or verdict. A pair with no source stays ungraded.
 - No hedge wording on cards; the only caveat is "Confirm with local protocol". No doses.

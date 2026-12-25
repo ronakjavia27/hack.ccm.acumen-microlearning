@@ -71,6 +71,16 @@ def pick(rows, ids):
     return [have[i] for i in ids]
 
 
+def apply_signoff(bugs):
+    """Fill signoff.by and signoff.on for the bugs the owner signed (signoff.json); held bugs stay unsigned."""
+    with open(os.path.join(HERE, "signoff.json"), encoding="utf-8") as f:
+        s = json.load(f)
+    ids = {b["id"] for b in bugs}
+    assert s["by"] and s["on"], "signoff.json needs a name and a date"
+    assert set(s["bugs"]) <= ids and not set(s["bugs"]) & set(s["held"]), "signoff.json names a bug that is not loaded, or both signs and holds one"
+    return [dict(b, signoff=dict(b["signoff"], by=s["by"], on=s["on"])) if b["id"] in s["bugs"] else b for b in bugs]
+
+
 def portal_files():
     """{file name: content} for the portal: the pilot cards plus the loaded batches."""
     bugs = read("bugs.json") + pick(read("bugs-new.json"), BATCH_BUGS)
@@ -82,7 +92,8 @@ def portal_files():
     assert len(keys) == len(set(keys)), "a bug, drug and site is in both the pilot and the later cards"
     missing = {(b, d) for b in bug_ids for d in drug_ids} - {(b, d) for b, d, _ in keys}
     assert not missing, "no card row for %s" % sorted(missing)[:5]
-    assert not any(b["signoff"]["by"] for b in bugs if b["id"] in BATCH_BUGS), "batch cards are signed by hand only"
+    assert not any(b["signoff"]["by"] for b in bugs), "the draft files stay unsigned; sign-offs come from signoff.json"
+    bugs = apply_signoff(bugs)
     pilot, later = read("sources.json"), read("sources-new.json")
     clash = sorted(i for i in set(pilot) & set(later) if pilot[i]["url"] != later[i]["url"])
     assert not clash, "one source id, two links: %s" % clash
