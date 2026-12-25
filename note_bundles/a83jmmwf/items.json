@@ -1,0 +1,811 @@
+{
+ "_bundle": "cytokine-storm-icu",
+ "uid": "a83jmmwf",
+ "rev": 0,
+ "dialect": 1,
+ "cards": [
+  {
+   "key": "c-def",
+   "id": "02db2fa0-a4e6-491a-9626-8e45b5e5880d",
+   "front": "Which three elements define a cytokine storm in the Fajgenbaum-June definition?",
+   "back": "Raised circulating cytokines, acute systemic inflammatory symptoms, and secondary organ dysfunction beyond a normal response to any pathogen present.",
+   "tier": "recall",
+   "section": "overview",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-trans",
+   "id": "53ff7c6b-bcdb-4a44-bf04-31fb74b2da9b",
+   "front": "Why does IL-6 cause capillary leak in cells that lack its membrane receptor?",
+   "back": "Trans-signalling. IL-6 binds its soluble receptor, and that complex activates cells without the membrane receptor, including endothelium. This is why receptor blockade with tocilizumab can reverse vasoplegia and leak as well as fever.",
+   "tier": "concept",
+   "section": "biology",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-toci-silt",
+   "id": "ceb15fb4-98d1-4284-a2fd-62b86fbe98d4",
+   "front": "How do tocilizumab and siltuximab differ in target?",
+   "back": "Tocilizumab blocks the IL-6 receptor, both membrane-bound and soluble. Siltuximab binds the IL-6 molecule itself.",
+   "tier": "recall",
+   "section": "biology",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-crp",
+   "id": "9aafcbc1-321d-4dd7-b3d0-9dbc8010b842",
+   "front": "Why is CRP unreliable after tocilizumab?",
+   "back": "IL-6 drives hepatic CRP synthesis, so blocking its receptor lowers CRP whatever the cause of inflammation. A low CRP therefore cannot exclude a new infection, and cultures, haemodynamics and imaging must take over. **Pitfall:** stopping antibiotics because the CRP normalised.",
+   "tier": "concept",
+   "section": "biology",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-ifng",
+   "id": "447de046-37d9-400d-90a3-d7aca1e0f13f",
+   "front": "Which cytokine drives macrophage activation and haemophagocytosis?",
+   "back": "IFN-γ from T cells and NK cells. It is the target of emapalumab.",
+   "tier": "recall",
+   "section": "biology",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-groups",
+   "id": "0463c023-736c-4148-be43-ef54b6765e9c",
+   "front": "What are the five trigger groups of cytokine storm?",
+   "back": "Therapies, pathogens, cancers, autoimmune conditions and monogenic disorders.",
+   "tier": "recall",
+   "section": "causes",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-onset",
+   "id": "bbf547e6-666f-4b2d-954e-1856b5b1f7bc",
+   "front": "When does CRS usually start after CAR-T infusion?",
+   "back": "Usually 2 to 7 days after infusion.",
+   "tier": "recall",
+   "section": "ddx",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-sepsis-crs",
+   "id": "1047ac08-b20d-48c2-8e06-8ad8266dd87c",
+   "front": "Why must a febrile neutropenic patient receive antibiotics even when CRS after CAR-T is likely?",
+   "back": "CRS and neutropenic sepsis look identical at the bedside and often coexist. No test separates them in the first hours, so cultures and broad-spectrum antibiotics start together with CRS therapy. Waiting for cultures before treating risks fatal septic shock.",
+   "tier": "concept",
+   "section": "ddx",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-g2",
+   "id": "adedb508-50d4-45f6-b77a-52b94fc9a773",
+   "front": "What defines ASTCT grade 2 CRS?",
+   "back": "Fever with hypotension not needing a vasopressor, and/or hypoxia corrected by low-flow nasal cannula at 6 L/min or less.",
+   "tier": "recall",
+   "section": "crs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-g3",
+   "id": "b5da7471-1a42-4ae7-a71a-fb274368920c",
+   "front": "What defines ASTCT grade 3 CRS?",
+   "back": "Fever with one vasopressor (with or without vasopressin), and/or high-flow cannula, face mask, non-rebreather or Venturi mask.",
+   "tier": "recall",
+   "section": "crs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-g4",
+   "id": "0cabcd81-5e3f-4293-a65b-1af0534027a8",
+   "front": "What defines ASTCT grade 4 CRS?",
+   "back": "Fever with multiple vasopressors, not counting vasopressin, and/or positive pressure ventilation including CPAP and BiPAP.",
+   "tier": "recall",
+   "section": "crs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-vaso",
+   "id": "89385601-203f-4abc-aa36-33605fa6ace7",
+   "front": "Why is a patient with CRS on noradrenaline plus vasopressin graded 3 and not 4?",
+   "back": "ASTCT excludes vasopressin when counting vasopressors. It is often added early to spare noradrenaline rather than because shock is escalating. A second agent such as adrenaline does signal escalation and makes the grade 4.",
+   "tier": "concept",
+   "section": "crs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-fever",
+   "id": "b9cba349-713e-4a0b-a917-2b41e1635fc5",
+   "front": "How is CRS graded when the fever has resolved after tocilizumab?",
+   "back": "Fever is no longer required once antipyretics, anti-cytokine therapy or corticosteroids have been given. The grade is then set by the worse of hypotension or hypoxia. A settled temperature alone does not mean the CRS has downgraded.",
+   "tier": "concept",
+   "section": "crs",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-toci-dose",
+   "id": "e43e7fb2-222f-4b0c-bab1-06a7ae119ce9",
+   "front": "What is the tocilizumab dose for CRS?",
+   "back": "8 mg/kg IV over 1 hour, maximum 800 mg, repeated after at least 8 hours if there is no improvement.",
+   "tier": "recall",
+   "section": "crs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-toci-max",
+   "id": "4646fdf4-a6e9-47a8-abce-785ead633ca2",
+   "front": "What is the maximum number of tocilizumab doses in CRS?",
+   "back": "3 doses in 24 hours and 4 doses in total.",
+   "tier": "recall",
+   "section": "crs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-g3-rx",
+   "id": "7c825dd9-4373-4848-b077-201175dc9cbc",
+   "front": "What is added to tocilizumab in grade 3 CRS?",
+   "back": "Dexamethasone 10 mg IV every 6 hours, with anakinra if there is no response in 24 hours.",
+   "tier": "recall",
+   "section": "crs",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-ice",
+   "id": "77a24b75-fe8d-496f-b76a-499d03e54a59",
+   "front": "How are the 10 points of the ICE score divided?",
+   "back": "Orientation 4, naming three objects 3, command 1, writing 1, attention 1.",
+   "tier": "recall",
+   "section": "icans",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-icans-toci",
+   "id": "6871b447-9719-455c-8b39-63de63e5c884",
+   "front": "Why does tocilizumab not treat isolated ICANS?",
+   "back": "It crosses the blood-brain barrier poorly and can raise circulating IL-6 by blocking receptor-mediated clearance. Corticosteroids are the treatment. Tocilizumab is given only when CRS coexists with the neurotoxicity.",
+   "tier": "concept",
+   "section": "icans",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-icans-g2",
+   "id": "97c161fe-0ff4-4cfd-8daf-6b826c1c9934",
+   "front": "Which ICE score range is ICANS grade 2?",
+   "back": "ICE 3 to 6, in a patient who awakens to voice.",
+   "tier": "recall",
+   "section": "icans",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-icans-sz",
+   "id": "984fa60f-1162-4875-aa90-645f50a0d641",
+   "front": "What ICANS grade is a single seizure that resolves rapidly?",
+   "back": "Grade 3, whatever the ICE score. Prolonged or repetitive seizures without recovery make it grade 4.",
+   "tier": "recall",
+   "section": "icans",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-iechs",
+   "id": "1409c7ea-36f1-434d-b30d-a44002b8d584",
+   "front": "What pattern distinguishes IEC-HS from CRS after CAR-T?",
+   "back": "IEC-HS appears as CRS is resolving. Ferritin climbs again while fibrinogen and counts fall and transaminases rise. A second inflammatory wave after CRS has improved should trigger this diagnosis once infection and disease progression are excluded.",
+   "tier": "concept",
+   "section": "iechs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-iechs-ferr",
+   "id": "d81f0d09-2542-4110-86eb-5c500c1cf0d9",
+   "front": "Which laboratory finding is required for IEC-HS?",
+   "back": "Ferritin above 2 times the upper limit of normal, or rapidly rising.",
+   "tier": "recall",
+   "section": "iechs",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-iechs-rx",
+   "id": "2853267e-e6ad-451c-967e-b614cfcf0b64",
+   "front": "What is first-line treatment for IEC-HS?",
+   "back": "Anakinra 100 to 200 mg every 6 to 12 hours, with or without dexamethasone. Ruxolitinib is second line.",
+   "tier": "recall",
+   "section": "iechs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-mals-def",
+   "id": "64be1ffc-53bc-4aa0-8bc0-3f45d8a18e49",
+   "front": "How is MALS defined in sepsis?",
+   "back": "A positive HScore, or co-existing hepatobiliary dysfunction and DIC.",
+   "tier": "recall",
+   "section": "sepsis",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-mals-ferr",
+   "id": "ec239444-7d97-42c0-9c24-1d426efda18e",
+   "front": "Which ferritin threshold identifies MALS in sepsis?",
+   "back": "Above 4420 ng/mL, with 97.1% specificity and a 98% negative predictive value.",
+   "tier": "recall",
+   "section": "sepsis",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-mals-anak",
+   "id": "0bfa9bbf-e5eb-4cb6-b424-a894e2bd6cfd",
+   "front": "Why did anakinra fail in unselected sepsis yet appear to help in MALS?",
+   "back": "Only a small minority of septic patients, about 4%, have the macrophage-driven IL-1 phenotype, so any effect is diluted in an all-comer trial. In patients with hepatobiliary dysfunction plus DIC, reanalysis showed 28-day survival of 65.4% versus 35.3%. The biomarker decides who can benefit.",
+   "tier": "concept",
+   "section": "sepsis",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-paralysis",
+   "id": "1c740e4c-2c76-4c96-a2c1-5d80bacac9d0",
+   "front": "Which drug did ImmunoSep use for sepsis-induced immunoparalysis?",
+   "back": "Subcutaneous recombinant interferon gamma, for patients with low monocyte HLA-DR.",
+   "tier": "recall",
+   "section": "sepsis",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-dex-noox",
+   "id": "390cd034-0c7c-469d-8c6e-50bbfde51862",
+   "front": "Why is dexamethasone withheld in COVID-19 without an oxygen requirement?",
+   "back": "Early disease is driven by viral replication, so immunosuppression has little to suppress and may slow clearance. In RECOVERY, 28-day mortality without respiratory support was 17.8% with dexamethasone and 14.0% with usual care. Benefit appears only once hypoxaemia marks the inflammatory phase.",
+   "tier": "concept",
+   "section": "covid",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-toci-covid",
+   "id": "434fbd53-15ee-43fc-950b-bcd258cf2408",
+   "front": "Which COVID-19 patients qualified for tocilizumab in RECOVERY?",
+   "back": "Hypoxic patients with CRP 75 mg/L or more, most of them already on corticosteroids.",
+   "tier": "recall",
+   "section": "covid",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-screen",
+   "id": "b4b51776-7c58-479a-9991-8ba910669606",
+   "front": "Which infections are screened for before IL-6 or JAK blockade?",
+   "back": "Tuberculosis, hepatitis B and strongyloides.",
+   "tier": "recall",
+   "section": "covid",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-anak-inf",
+   "id": "b01a309c-e0bb-4908-b919-389a9521368c",
+   "front": "Why is anakinra preferred when infection cannot be excluded in a hyperinflamed patient?",
+   "back": "Its short half-life means the effect disappears within hours of stopping, and it adds little immunosuppression. That allows rapid titration while cultures are pending. Because it is renally cleared, the dosing interval needs review in AKI.",
+   "tier": "concept",
+   "section": "drugs",
+   "page": true,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  },
+  {
+   "key": "c-steroid-bx",
+   "id": "04539748-fb55-4a1d-aeec-36d03a11cb0f",
+   "front": "Why should marrow or node sampling precede corticosteroids when a patient with cytokine storm can wait?",
+   "back": "Corticosteroids are lympholytic and can make lymphoma disappear from the biopsy. Lymphoma is a leading adult trigger, and missing it leaves the driver untreated. An unstable patient is treated first and sampled as soon as possible.",
+   "tier": "concept",
+   "section": "drugs",
+   "page": false,
+   "deck": true,
+   "subtopic": null,
+   "tags": []
+  }
+ ],
+ "mcqs": [
+  {
+   "key": "q-grade",
+   "id": "61107ab3-207f-4433-b936-2348010ce96b",
+   "stem": "Day 4 after CAR-T infusion, a 48-year-old man has a temperature of 39.4 °C. He needs noradrenaline 0.12 µg/kg/min with vasopressin 0.03 U/min, and SpO₂ is 95% on nasal cannula at 4 L/min. What is his ASTCT CRS grade?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Grade 1"
+    },
+    {
+     "key": "B",
+     "text": "Grade 2"
+    },
+    {
+     "key": "C",
+     "text": "Grade 3"
+    },
+    {
+     "key": "D",
+     "text": "Grade 4"
+    }
+   ],
+   "answer": "C",
+   "explanation": "One vasopressor with or without vasopressin is grade 3, because vasopressin is not counted. Grade 4 would need a second agent such as adrenaline, or positive pressure ventilation. The oxygen requirement alone would only be grade 2, and the worse parameter sets the grade.",
+   "pearl": "Vasopressin never raises the CRS grade.",
+   "difficulty": "medium",
+   "section": "crs",
+   "evidence": "Noradrenaline plus vasopressin is grade 3; noradrenaline plus adrenaline is grade 4.",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-icans",
+   "id": "b65dd6f2-6bf1-4495-ac84-fea5f4a5df44",
+   "stem": "Day 7 after CAR-T, a patient is afebrile, on room air and normotensive. She cannot write a sentence, names one object of three and has an ICE score of 4. She awakens to voice. What is the best treatment?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Dexamethasone"
+    },
+    {
+     "key": "B",
+     "text": "Tocilizumab"
+    },
+    {
+     "key": "C",
+     "text": "Siltuximab"
+    },
+    {
+     "key": "D",
+     "text": "Levetiracetam"
+    },
+    {
+     "key": "E",
+     "text": "Ruxolitinib"
+    }
+   ],
+   "answer": "A",
+   "explanation": "This is isolated ICANS grade 2 (ICE 3 to 6), and corticosteroid is the treatment. Tocilizumab is for coexisting CRS, which she does not have. Levetiracetam is supportive seizure prophylaxis and does not treat the neuroinflammation.",
+   "pearl": "No CRS, no tocilizumab: isolated ICANS needs corticosteroids.",
+   "difficulty": "medium",
+   "section": "icans",
+   "evidence": "dexamethasone 10 mg IV every 6 hours for grade 2 to 3",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-ice",
+   "id": "4ef40337-c18c-4aba-844d-f611b2fa740e",
+   "stem": "A patient after CAR-T gives the correct year, month and city but not the hospital. He names two of three objects, follows a command, cannot write a sentence and cannot count backwards. He awakens to voice and has had no seizure. What are his ICE score and ICANS grade?",
+   "options": [
+    {
+     "key": "A",
+     "text": "ICE 7, grade 1"
+    },
+    {
+     "key": "B",
+     "text": "ICE 6, grade 2"
+    },
+    {
+     "key": "C",
+     "text": "ICE 5, grade 2"
+    },
+    {
+     "key": "D",
+     "text": "ICE 6, grade 3"
+    }
+   ],
+   "answer": "B",
+   "explanation": "Orientation 3 of 4, naming 2 of 3, command 1, writing 0 and attention 0 give 3 + 2 + 1 + 0 + 0 = 6. ICE 3 to 6 is grade 2, which matches awakening to voice. Grade 3 would need ICE 0 to 2, a seizure or focal oedema.",
+   "pearl": "Add the five ICE domains, then check for a seizure or oedema that would override the score.",
+   "difficulty": "medium",
+   "section": "icans",
+   "evidence": "2 | 3 to 6 | Awakens to voice",
+   "tags": [],
+   "status": null,
+   "calc": true
+  },
+  {
+   "key": "q-iechs",
+   "id": "233fce8a-73e5-4ffe-ab3b-6a73c1559a48",
+   "stem": "CRS after CAR-T settled on day 6. On day 11 the patient is febrile again: ferritin has risen from 3000 to 28 000 ng/mL, fibrinogen is 110 mg/dL, AST is 9 times normal and platelets are 12 × 10⁹/L. Cultures and imaging are negative, and he is normotensive on room air. What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Recurrent CRS"
+    },
+    {
+     "key": "B",
+     "text": "Tumour lysis"
+    },
+    {
+     "key": "C",
+     "text": "IEC-HS"
+    },
+    {
+     "key": "D",
+     "text": "ICANS"
+    },
+    {
+     "key": "E",
+     "text": "DRESS"
+    }
+   ],
+   "answer": "C",
+   "explanation": "A second wave of hyperferritinaemia with low fibrinogen, transaminitis and cytopenias as CRS resolves is IEC-HS. Recurrent CRS would be expected to bring hypotension or hypoxia rather than this HLH-like laboratory pattern. ICANS is a neurological diagnosis.",
+   "pearl": "Rising ferritin with falling fibrinogen after CRS has settled is IEC-HS.",
+   "difficulty": "hard",
+   "section": "iechs",
+   "evidence": "a hyperinflammatory state separate from CRS and ICANS that usually declares itself as CRS is resolving",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-immunosep-p",
+   "id": "3a9e63df-6ead-4910-9841-305de7938a96",
+   "stem": "In the ImmunoSep trial, which drug was given to septic patients with ferritin above 4420 ng/mL?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Tocilizumab"
+    },
+    {
+     "key": "B",
+     "text": "Anakinra"
+    },
+    {
+     "key": "C",
+     "text": "Emapalumab"
+    },
+    {
+     "key": "D",
+     "text": "Baricitinib"
+    },
+    {
+     "key": "E",
+     "text": "Interferon gamma"
+    }
+   ],
+   "answer": "B",
+   "explanation": "ImmunoSep matched IL-1 blockade with anakinra to macrophage activation-like syndrome. Interferon gamma was the arm for the opposite phenotype, immunoparalysis with low HLA-DR.",
+   "pearl": "ImmunoSep: anakinra for MALS, interferon gamma for immunoparalysis.",
+   "difficulty": "easy",
+   "section": "evidence",
+   "evidence": "anakinra for MALS or interferon gamma for immunoparalysis, versus placebo",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-immunosep-r",
+   "id": "bee56e89-49aa-4472-8c5c-457c43f26fba",
+   "stem": "What did the ImmunoSep trial show for biomarker-guided immunotherapy compared with placebo in sepsis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Lower 28-day mortality"
+    },
+    {
+     "key": "B",
+     "text": "No effect on any organ"
+    },
+    {
+     "key": "C",
+     "text": "Shorter ventilation time"
+    },
+    {
+     "key": "D",
+     "text": "Improved SOFA by day 9"
+    }
+   ],
+   "answer": "D",
+   "explanation": "The primary endpoint, a SOFA fall of at least 1.4 points by day 9, was met in 35.1% versus 17.9%. Mortality at 28 days did not differ significantly, so the benefit shown is in organ dysfunction.",
+   "pearl": "ImmunoSep improved organ function, not mortality.",
+   "difficulty": "medium",
+   "section": "evidence",
+   "evidence": "SOFA fell by at least 1.4 points by day 9 in 35.1% versus 17.9%",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-recovery-dex",
+   "id": "576da48e-8a63-4559-8f02-9a47ab0be752",
+   "stem": "A 60-year-old man is admitted with COVID-19 and myalgia. SpO₂ is 97% on room air and CRP is 40 mg/L. Based on the RECOVERY dexamethasone trial, what is the most appropriate use of dexamethasone?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Withhold it for now"
+    },
+    {
+     "key": "B",
+     "text": "Give 6 mg for 10 days"
+    },
+    {
+     "key": "C",
+     "text": "Give 20 mg for 5 days"
+    },
+    {
+     "key": "D",
+     "text": "Give it with baricitinib"
+    }
+   ],
+   "answer": "A",
+   "explanation": "RECOVERY showed no benefit without respiratory support: mortality was 17.8% with dexamethasone and 14.0% with usual care. It is started if he becomes hypoxaemic. The 6 mg dose is right only for patients on oxygen or ventilation.",
+   "pearl": "Oxygen requirement is the trigger for dexamethasone in COVID-19.",
+   "difficulty": "easy",
+   "section": "covid",
+   "evidence": "Patients without respiratory support had 28-day mortality of 17.8% with dexamethasone versus 14.0% with usual care.",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-recovery-toci",
+   "id": "d5d4ea74-bab6-4df2-ab75-e752aa357549",
+   "stem": "Which patients with COVID-19 formed the population of the RECOVERY tocilizumab trial?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ventilated with ARDS"
+    },
+    {
+     "key": "B",
+     "text": "Any with high ferritin"
+    },
+    {
+     "key": "C",
+     "text": "Hypoxic with raised CRP"
+    },
+    {
+     "key": "D",
+     "text": "Ward patients on no O₂"
+    }
+   ],
+   "answer": "C",
+   "explanation": "RECOVERY enrolled patients with hypoxia and CRP 75 mg/L or more, and 28-day mortality fell from 35% to 31%. Ventilation was not required and ferritin was not an entry criterion.",
+   "pearl": "RECOVERY tocilizumab: hypoxia plus CRP 75 mg/L or more.",
+   "difficulty": "easy",
+   "section": "evidence",
+   "evidence": "hypoxia with CRP 75 mg/L or more",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-mals",
+   "id": "327a90e1-d35c-45e1-832c-ce56359c6cbc",
+   "stem": "A 58-year-old woman with pneumococcal septic shock is deteriorating on day 3 despite effective antibiotics and no undrained focus. Bilirubin is 5 mg/dL, she has DIC, and ferritin is 11 200 ng/mL. Which cytokine is the best-supported therapeutic target?",
+   "options": [
+    {
+     "key": "A",
+     "text": "IL-6"
+    },
+    {
+     "key": "B",
+     "text": "IL-1"
+    },
+    {
+     "key": "C",
+     "text": "IL-17"
+    },
+    {
+     "key": "D",
+     "text": "TNF-α"
+    },
+    {
+     "key": "E",
+     "text": "IFN-γ"
+    }
+   ],
+   "answer": "B",
+   "explanation": "DIC plus hepatobiliary dysfunction and ferritin above 4420 ng/mL define MALS. IL-1 blockade with anakinra was linked to better survival in this subgroup on reanalysis and improved SOFA in ImmunoSep. IL-6 blockade is established for CRS and COVID-19, not for bacterial MALS.",
+   "pearl": "DIC plus jaundice in sepsis: send a ferritin and think IL-1.",
+   "difficulty": "hard",
+   "section": "sepsis",
+   "evidence": "MALS is a positive HScore, or co-existing hepatobiliary dysfunction and DIC, in a patient with sepsis.",
+   "tags": [],
+   "status": null
+  },
+  {
+   "key": "q-crp",
+   "id": "4264dd97-9055-4fa7-9efe-a38b88cac960",
+   "stem": "Three days after tocilizumab for CRS, a neutropenic patient has new rigors and a rising noradrenaline dose. CRP is 4 mg/L and temperature is 37.4 °C. What is the best next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Repeat tocilizumab"
+    },
+    {
+     "key": "B",
+     "text": "Start anakinra alone"
+    },
+    {
+     "key": "C",
+     "text": "Watch and repeat CRP"
+    },
+    {
+     "key": "D",
+     "text": "Culture and antibiotics"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Tocilizumab suppresses CRP and fever, so neither excludes sepsis. New shock in neutropenia is infection until proven otherwise and needs cultures and broad-spectrum antibiotics now. Repeating the CRP adds nothing while the receptor is blocked.",
+   "pearl": "After tocilizumab, trust haemodynamics and cultures, not CRP.",
+   "difficulty": "medium",
+   "section": "biology",
+   "evidence": "a low CRP after the drug does not exclude new infection",
+   "tags": [],
+   "status": null
+  }
+ ],
+ "pearls": [
+  {
+   "key": "p-refractory",
+   "id": "3976",
+   "text": "If CRS has not responded to two doses of tocilizumab, add or switch class (corticosteroid, then anakinra) instead of repeating IL-6 blockade.",
+   "topic": "CRS",
+   "section": "crs",
+   "evidence": "If two doses have not worked, change class rather than repeating the drug."
+  },
+  {
+   "key": "p-handwriting",
+   "id": "3977",
+   "text": "Ask every CAR-T patient to write the same sentence each shift: deteriorating handwriting and word-finding difficulty are among the first signs of ICANS.",
+   "topic": "ICANS",
+   "section": "icans",
+   "evidence": "Early signs are word-finding difficulty, tremor and deteriorating handwriting."
+  },
+  {
+   "key": "p-ich",
+   "id": "3978",
+   "text": "Intracranial haemorrhage in a thrombocytopenic CAR-T patient is not ICANS. Image before escalating corticosteroids for new focal weakness.",
+   "topic": "ICANS",
+   "section": "icans",
+   "evidence": "intracranial haemorrhage is excluded from ICANS grading"
+  },
+  {
+   "key": "p-fib",
+   "id": "3979",
+   "text": "In IEC-HS replace fibrinogen to above 150 mg/dL if the patient bleeds, and to above 100 mg/dL if not.",
+   "topic": "IEC-HS",
+   "section": "iechs",
+   "evidence": "fibrinogen above 100 mg/dL without bleeding and above 150 mg/dL with bleeding"
+  },
+  {
+   "key": "p-48h",
+   "id": "3980",
+   "text": "Give each immunosuppressant in IEC-HS about 48 hours to work before stacking the next one, unless organ failure is accelerating.",
+   "topic": "IEC-HS",
+   "section": "iechs",
+   "evidence": "Allow about 48 hours to judge each step before adding another agent."
+  },
+  {
+   "key": "p-ferritin",
+   "id": "3981",
+   "text": "Send a ferritin in any septic patient with DIC and jaundice; it is cheap, and it identifies the minority who may respond to IL-1 blockade.",
+   "topic": "MALS",
+   "section": "sepsis",
+   "evidence": "Ferritin is the cheapest immunophenotyping test in the ICU."
+  },
+  {
+   "key": "p-paralysis",
+   "id": "3982",
+   "text": "Do not give immunosuppression to a septic patient on suspicion alone: immunoparalysis is the opposite phenotype and needs immune stimulation.",
+   "topic": "Sepsis immunology",
+   "section": "sepsis",
+   "evidence": "It needs immune stimulation, not suppression."
+  },
+  {
+   "key": "p-strongy",
+   "id": "3983",
+   "text": "In strongyloides-endemic regions, give empirical ivermectin when high-dose corticosteroids or IL-6 blockade cannot wait for serology.",
+   "topic": "Screening",
+   "section": "covid",
+   "evidence": "In endemic areas give ivermectin empirically when corticosteroids cannot wait for serology."
+  },
+  {
+   "key": "p-biopsy",
+   "id": "3984",
+   "text": "Stable patient with an unexplained cytokine storm: biopsy first, corticosteroid second. Steroids can hide lymphoma.",
+   "topic": "Diagnosis",
+   "section": "drugs",
+   "evidence": "Take marrow or node samples first when the patient can wait."
+  },
+  {
+   "key": "p-label",
+   "id": "3985",
+   "text": "Naming the syndrome (HLH, MAS, CRS) matters less than finding the trigger, the dominant cytokine and the failing organs, because those choose the drug.",
+   "topic": "Approach",
+   "section": "overview",
+   "evidence": "the label matters less than the trigger, the dominant cytokine and the organs failing"
+  },
+  {
+   "key": "p-perf",
+   "id": "3986",
+   "text": "New abdominal pain after tocilizumab needs imaging even without fever or a raised CRP, because perforation is a known complication and both signs are masked.",
+   "topic": "Tocilizumab",
+   "section": "drugs",
+   "evidence": "Masked CRP and fever, transaminitis, neutropenia, bowel perforation"
+  }
+ ]
+}
