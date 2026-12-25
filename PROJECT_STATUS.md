@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-25 (Back button, instant loading, card motion; Papers removed, Guidelines moved into Topics) · previously 2026-12-23 (Practical elaboration complete on the working branch: 85 of 86 pages cited, merged to `main` with the owner's approval; the owner's clinical review is still pending) · previously 2026-12-22 (pilot, 3 pages) · previously 2026-12-17 (Practical topics as note bundles, local, not pushed) · previously 2026-12-07 · docs synced after HTML topics, table viewer, Serendipity and specialty-first landings (on `main`)_
+_Last updated: 2026-12-25 (Screen motion, Back button, instant loading, card motion; Papers removed, Guidelines moved into Topics) · previously 2026-12-23 (Practical elaboration complete on the working branch: 85 of 86 pages cited, merged to `main` with the owner's approval; the owner's clinical review is still pending) · previously 2026-12-22 (pilot, 3 pages) · previously 2026-12-17 (Practical topics as note bundles, local, not pushed) · previously 2026-12-07 · docs synced after HTML topics, table viewer, Serendipity and specialty-first landings (on `main`)_
 
 ## Snapshot
 

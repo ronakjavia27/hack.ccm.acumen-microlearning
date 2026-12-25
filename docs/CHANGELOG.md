@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-25 — Screen motion, pull to close, small rewards
+- **Type:** feature
+- **Features:** P-34 (new), P-05, P-07, P-08, P-09, P-11, P-13, P-29
+- **Summary:** (1) Screens slide in briefly from the side they belong to: deeper or a later tab from the right, back or earlier from the left. The highlight in the menu, bottom bar and segmented controls glides to the new choice. (2) On phones, a guideline, trial or pearl closes by pulling its header down; so do calculators and short sheets, and the menu closes with a swipe left. A short pull springs back. (3) MCQ answers respond (the right letter pops, a wrong pick shakes once, the explanation rises), the score counts up as its ring closes, reading rings fill from the old value to the new one, and today's spike on the strip is drawn when today's count has grown
+- **Files:** `portal_static/redefined.js` (`enter`, `placeOf`, `marksSlide`, `pullClose`, `tween`, `ringsFill`, `scoreUp`, `spike`), `redefined.css`, docs
+- **Dependencies checked:** all callers of `render` and `renderNav`; P-33 history (pull-to-close uses the normal close functions, so Back stays in step); every `.seg` control, whose highlight is now the pressed button's `::before`. No API, KV, progress or scoring change
+- **Verification:** Playwright with real touch input at 360, 390 and 1440 px, light and dark: 32 new checks, including reduced motion (no animation, pull still works); the Back, card, device-copy and 131 + 57 older checks. Tab switches 54 to 142 ms to first paint on a 4x slowed CPU
+- **Docs updated:** this entry, FEATURES, DEPENDENCY_MAP, PROJECT_STATUS, design-system MASTER
+- **Follow-ups:** try on real phones, iPhone Safari above all. Not tested: production KV, Vercel runtime
+
 ## 2026-12-25 — Back button everywhere, instant loading, cards that flip and swipe
 - **Type:** feature | fix
 - **Features:** P-33 (new), P-04, P-08, P-09, P-10, P-11, P-13, P-28, P-29, P-31
