@@ -16,6 +16,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-25 — Antibiotics: aztreonam-avibactam for Pseudomonas, after a literature check
+- **Type:** data
+- **Features:** P-31
+- **Summary:** On the owner's question about DTR Pseudomonas, a PubMed search found that aztreonam-avibactam keeps part of its activity against MBL-producing P. aeruginosa (69.2% of 39 isolates susceptible against 53.8% for aztreonam alone, in vitro), is listed as a limited-evidence option beside cefiderocol in two 2025-2026 reviews and the 2026 German guideline, and was weaker than ceftazidime-avibactam plus aztreonam in 38 MDR isolates. So the MBL card's aztreonam-avibactam row changed from Trap ("not suggested") to Test first ("a listed option when cefiderocol cannot be used, on a susceptible report only"); the unverified "no breakpoint" clause was dropped. The DTR card keeps Trap (no source lists it where four preferred agents exist) with the reason reworded to "avibactam restores it in only some isolates". Three sources added (`horca25`, `awmf26`, `lt22`). The signed-off record notes both edits (`amended` in `signoff.json`). The IDSA 2026 text itself could not be read (host blocked), so Q4.4 is unchecked.
+- **Files:** `scripts/abx_cards/generator/data.py`, `build_full.py`, `build.py` (short label), `antibiotic_cards/cells.json`, `sources.json`, `scripts/abx_cards/signoff.json`
+- **Dependencies checked:** only these two rows and the three new sources changed (compared against the previous cards); Compare standing for the MBL card now reads Test first for aztreonam-avibactam alone.
+- **Verification:** `build.py --check` clean after build; `test_abx` 40 bugs, 1588 graded pairs, 39 signed (200/401/403).
+- **Docs updated:** this entry, signoff.json
+- **Follow-ups:** the IDSA 2026 Q4.4 wording; the second reader said Trap on the MBL row, recorded as ruled 2026-12-25.
+
 ## 2026-12-25 — Antibiotics: 39 of 40 cards signed, B. cepacia held
 - **Type:** data
 - **Features:** P-31

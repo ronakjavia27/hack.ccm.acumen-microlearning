@@ -240,7 +240,7 @@ c={"AS":PAN,"PTZ":("N","Resistant by the definition of DTR.",["idsa22:DTR defini
 "ETP":("N","The carbapenem that misses Pseudomonas.",["clsi-tab","m-carb"]),
 "MEM":("N","Resistant by the definition of DTR.",["idsa22:DTR definition"]),
 "CZA":("W","Active when susceptible. In pneumonia, clinical cure was higher with ceftolozane-tazobactam.",["ed26","ct-cza26"]),
-"AZA":("P","Aztreonam is already lost in DTR, and avibactam does not reliably bring it back.",["ed26","idsa22:DTR definition"]),
+"AZA":("P","Aztreonam is already lost in DTR, and avibactam restores it in only some isolates.",["ed26","idsa22:DTR definition","lt22"]),
 "CT":("F","Stable to Pseudomonas AmpC and unaffected by OprD loss. Favoured in pneumonia.",["ed26","ct-cza26"]),
 "FDC":("W","Enters through iron transport. The choice when a metallo-β-lactamase is present.",["ed26","pa23"]),
 "SUD":SUDN,
@@ -340,6 +340,9 @@ c={"AS":("N","Low-affinity PBP5 shuts out ampicillin, and sulbactam does not hel
 "DAP":("F","Acts on the membrane, untouched by vanA. Needs high dosing and a susceptible report.",["vre23","m-ent"])},o=[])
 
 # ---- IDSA 2026 full text (DOI 10.1093/cid/ciag481), checked 23 Dec 2026. No verdict changes.
+SRC["horca25"]=("How do I manage difficult-to-treat Pseudomonas aeruginosa infections? Clin Microbiol Infect 2025","https://doi.org/10.1016/j.cmi.2025.08.018")
+SRC["awmf26"]=("Antibiotic treatment of severe infections with multiresistant bacteria, AWMF guideline, Dtsch Arztebl Int 2026","https://doi.org/10.3238/arztebl.m2026.0154")
+SRC["lt22"]=("Aztreonam with new inhibitors against MBL-producing Enterobacterales and P. aeruginosa, J Antimicrob Chemother 2022","https://doi.org/10.1093/jac/dkac360")
 SRC["idsa26"]=("IDSA 2026 guidance on resistant Gram-negative infections, Clin Infect Dis 2026","https://doi.org/10.1093/cid/ciag481")
 _by={c['id']:c for c in CARDS}
 def _s(b,k,src,why=None):
@@ -366,7 +369,7 @@ _by['pae-wt']['lab']=(_by['pae-wt']['lab'][0],G('Q4.1'))
 # 8 DTR
 for k in('PTZ','FEP','MEM','LVX'): _s('pae-dtr',k,G('section 4'))
 _s('pae-dtr','CZA',G('Q4.3')+["ct-cza26"],"A preferred agent when susceptible, but in pneumonia clinical cure was higher with ceftolozane-tazobactam.")
-_s('pae-dtr','CT',G('Q4.3')+["ct-cza26"]); _s('pae-dtr','AZA',G('section 4')+G('Q4.4'))
+_s('pae-dtr','CT',G('Q4.3')+["ct-cza26"]); _s('pae-dtr','AZA',G('section 4')+G('Q4.4')+["lt22"])
 _s('pae-dtr','FDC',G('Q4.3')+G('Q4.4'),"The alternative outside the urine. The first choice when a metallo-β-lactamase is present.")
 _s('pae-dtr','AMK',["m-ag"]+G('Table 2'),AMKP)
 _s('pae-dtr','PMB',G('Q4.6')+["isccm26"],"A last resort beside a β-lactam, when no β-lactam is active and tobramycin is out.")

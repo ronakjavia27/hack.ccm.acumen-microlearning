@@ -63,7 +63,7 @@ NB("pmp-wt")["ATM"]=("T","Significant AmpC occurs in under 5%, so a susceptible 
 NB("pmp-wt")["FEP"]=("W","Stable to low-level AmpC.",["idsa26:Q2.2"]); NB("pmp-wt")["IPM"]=("P","Binds the penicillin-binding proteins of this group weakly. Choose meropenem.",["idsa26:section 3","m-carb"])
 NB("pmp-wt")["IMR"]=("P","Imipenem is the weak half here.",["idsa26:section 3","m-carb"])
 c=NB("pae-mbl"); c.update(CT=("N","Tazobactam does not block metallo-β-lactamases.",["idsa26:Q4.4"]),CZA=("N","Avibactam does not block metallo-β-lactamases.",["idsa26:Q4.4"]),IMR=("N","Relebactam does not block metallo-β-lactamases.",["idsa26:Q4.4"]),FDC=("F","The preferred drug. Resistance is reported, so test it.",["idsa26:Q4.4"]),
- AZA=("P","Not suggested. Pumps still keep aztreonam out, and no breakpoint exists.",["idsa26:Q4.4"]),ATM=("P","The enzyme spares it, but pumps and AmpC usually do not.",["idsa26:Q4.4","m-atm"]),PMB=("T","A last resort. ISCCM favours a non-polymyxin regimen.",["isccm26","idsa26:Q4.6"],["your ruling"]),CST=("T","A last resort. Polymyxin B is preferred outside the urine.",["idsa26:Q4.6","isccm26"],["your ruling"]))
+ AZA=("T","A listed option when cefiderocol cannot be used, on a susceptible report only. Evidence is limited.",["horca25","awmf26","lt22"]),ATM=("P","The enzyme spares it, but pumps and AmpC usually do not.",["idsa26:Q4.4","m-atm"]),PMB=("T","A last resort. ISCCM favours a non-polymyxin regimen.",["isccm26","idsa26:Q4.6"],["your ruling"]),CST=("T","A last resort. Polymyxin B is preferred outside the urine.",["idsa26:Q4.6","isccm26"],["your ruling"]))
 b=by["pae-mbl"]; b['lab']=("Resistant to ceftazidime-avibactam, ceftolozane-tazobactam and imipenem-relebactam together.",["idsa26:Q4.4"]); b['ifun']=("Ceftazidime-avibactam plus aztreonam, only when resistance rules out cefiderocol.",["idsa26:Q4.4"]); b['pairs']=[["ceftazidime-avibactam","aztreonam"]]; b['q']=(b['q'][0],b['q'][1],b['q'][2],["idsa26:Q4.4"])
 b['home']="If all three newer inhibitor combinations fail together, think of a metallo-β-lactamase."
 for k in("PTZ","CAZ","FEP","MEM","IPM"): c[k]=("N","Broken down by the metallo-β-lactamase.",["idsa26:Q4.4","pa23"])
@@ -262,6 +262,8 @@ RULED=dict.fromkeys(RULED1,"batch-1")
 RULED.update({(b,"FPZ","blood"):"open-1" for b in("eco-esbl","kpn-oxa48","kpn-ndm","kpn-kpc","ecl-ampc","eco-ndm","kpn-esbl","kpn-ndm-oxa48","kpn-ncp","kpn-cre-pmbr")})
 RULED.update({("eco-ndm","FOS","blood"):"open-3",("eco-ndm","PMB","blood"):"open-6",("eco-ndm","CST","blood"):"open-6",("pae-dtr","IMR","lung"):"open-7",("sma-wt","ATM","blood"):"serratia"})
 # rows of the 24 Dec check that the owner's earlier answers already settle (open rulings 8, 1 and 3)
+# the owner ruled on 2026-12-25 after a literature check: aztreonam-avibactam for MBL Pseudomonas is Test first
+RULED[("pae-mbl","AZA","lung")]="25-dec-lit"
 RULED.update({(b,"TGC","lung"):"open-8" for b in("eco-ndm","kpn-ndm-oxa48","kpn-ncp","kpn-cre-pmbr")})
 RULED.update({("eco-wt","FPZ","blood"):"open-1",("eco-wt","FOS","blood"):"open-3"})
 # every other difference recorded by 24 Dec: the owner ruled on the review sheets ("do all of that"); [bug, drug id, site]
@@ -292,7 +294,7 @@ def sp(bug,k,v,site,lead):
     y=S3.get(bug,{}).get(ID[k],{}).get(site or lead) or (None if site else S2.get(bug,{}).get(ID[k]))
     if not y: return {"result":"not done","verdict":None,"reason":None,"ruling":None,"ruled_on":None}
     ruled=RULED.get((bug,k,site or lead))
-    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":{"serratia":"2026-12-22","24-dec":"2026-12-24","24-dec-blind":"2026-12-24"}.get(ruled,"2026-12-23") if ruled else None}
+    return {"result":"not graded in first pass" if v=="U" else "agree" if y["v"]==V[v] else "differs","verdict":y["v"],"reason":y["r"],"ruling":ruled,"ruled_on":{"serratia":"2026-12-22","24-dec":"2026-12-24","24-dec-blind":"2026-12-24","25-dec-lit":"2026-12-25"}.get(ruled,"2026-12-23") if ruled else None}
 ONLYIF={("kpn-esbl","PTZ","urine"):"not critically ill and no bacteraemia",("cdi-wt","VAN",None):"given by mouth, tube or enema"}
 def cell(bug,lead,k,t,site=None):
     v=t[0]
