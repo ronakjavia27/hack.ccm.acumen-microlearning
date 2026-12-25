@@ -1,11 +1,13 @@
 """Antibiotics page (read path): the card files in `ABX_CARDS_DIR` turned into what `portal_static/abx.js` draws.
 
 The files are generator output, so edit the generator and copy them in again rather than editing them by hand.
-Cards without a signature are only ever sent to the caller that asks for them (the route is admin-only).
+Cards without a signature are sent to admins only; everyone else with Topics access gets the signed cards.
+Per-user scores (`progress`) and wrong-verdict reports are validated and merged here; the routes are in `redefined_ui.py`.
 """
 
 import json
 import os
+import re
 
 from acumen_core import config as _cfg
 
@@ -89,3 +91,89 @@ def payload(include_unsigned=False):
         "decks": decks(b["id"] for b in rows if b["play"]),
         "src": {k: {"t": sources[k]["title"], "u": sources[k]["url"] or ""} for k in sorted(used)},
     }
+
+
+# ---------------------------------------------------------------------------
+# Per-user progress and wrong-verdict reports (stored in the KV by redefined_ui.py)
+# ---------------------------------------------------------------------------
+
+PROGRESS_KEY = "abx_progress"
+_DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_DAYS_KEPT = 400
+_DUE_KEPT = 12
+_SCORE_MAX = {"best": 10, "days": 10, "spin": 8, "fill": 8}
+_SITE_RE = re.compile(r"^[a-z]{2,20}$")
+
+
+def known_ids():
+    """({every bug id in the card files}, {every drug id}, {signed bug ids})."""
+    bugs = _load("bugs.json")
+    return ({b["id"] for b in bugs}, {d["id"] for d in _load("drugs.json")},
+            {b["id"] for b in bugs if b["signoff"]["by"] and b["signoff"]["on"]})
+
+
+def empty_progress():
+    return {"best": {}, "days": {}, "spin": {}, "fill": {}, "due": []}
+
+
+def _score(v, top):
+    try:
+        return max(0, min(int(v), top))
+    except (TypeError, ValueError):
+        return None
+
+
+def clean_progress(data):
+    """A stored or incoming progress dict cut down to known ids, whole-number scores and sane sizes."""
+    bugs, drugs, _ = known_ids()
+    data = data if isinstance(data, dict) else {}
+    out = empty_progress()
+    for key, ids in (("best", bugs), ("fill", bugs), ("spin", drugs)):
+        for k, v in (data.get(key) if isinstance(data.get(key), dict) else {}).items():
+            s = _score(v, _SCORE_MAX[key])
+            if k in ids and s is not None:
+                out[key][k] = s
+    days = data.get("days") if isinstance(data.get("days"), dict) else {}
+    for k, v in days.items():
+        if isinstance(k, str) and _DAY_RE.match(k) and isinstance(v, dict):
+            s = _score(v.get("t"), _SCORE_MAX["days"])
+            if v.get("b") in bugs and s is not None:
+                out["days"][k] = {"b": v["b"], "t": s}
+    for k in sorted(out["days"])[:-_DAYS_KEPT]:
+        out["days"].pop(k)
+    due = data.get("due") if isinstance(data.get("due"), list) else []
+    out["due"] = list(dict.fromkeys(b for b in due if b in bugs))[:_DUE_KEPT]
+    return out
+
+
+def merge_progress(stored, body):
+    """Scores keep the higher value, days are added (the first result for a date stands), the missed-bug list is replaced
+    when the body carries one, and {"reset": true} starts again."""
+    if isinstance(body, dict) and body.get("reset") is True:
+        return empty_progress()
+    cur, inc = clean_progress(stored), clean_progress(body)
+    for key in ("best", "fill", "spin"):
+        for k, v in inc[key].items():
+            cur[key][k] = max(cur[key].get(k, 0), v)
+    for k, v in inc["days"].items():
+        cur["days"].setdefault(k, v)
+    for k in sorted(cur["days"])[:-_DAYS_KEPT]:
+        cur["days"].pop(k)
+    if isinstance(body, dict) and isinstance(body.get("due"), list):
+        cur["due"] = inc["due"]
+    return cur
+
+
+def report_row(bug, drug, site, signed_only):
+    """The card row a learner is reporting, or None when no such row exists (or the bug is unsigned and the caller
+    may only see signed ones). Only graded rows can be reported."""
+    bugs, drugs, signed = known_ids()
+    if bug not in bugs or drug not in drugs or not isinstance(site, str) or not _SITE_RE.match(site):
+        return None
+    if signed_only and bug not in signed:
+        return None
+    for c in _load("cells.json"):
+        if c["bug"] == bug and c["drug"] == drug and c["verdict"] != "ungraded" and (
+                c["site"] == site or (c["site"] == "any" and site in c["sites_checked"])):
+            return c
+    return None

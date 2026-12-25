@@ -16,6 +16,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+## 2026-12-25 — Antibiotics: open to learners, scores follow the account, wrong-verdict reports (phase 3)
+- **Type:** feature
+- **Features:** P-31
+- **Summary:** `GET /api/redefined/abx` now serves anyone with Topics access (the `theory` flag, on by default) and only the signed cards (39 of 40); admins still get all 40. The tile and the palette jump show for them too. Scores sync to the account: `GET`/`PATCH /api/redefined/abx/progress` keep best per bug, day results, Drug spin and Fill the board bests and the list of bugs scored under 7; a device merges up (higher score wins), so no device loses what another earned. Missed bugs now return on later visits (about every other spin). A "Report a wrong verdict" link under each reason (ladder, spin and fill reveals, Compare cell) posts `POST /api/redefined/abx/report`, one report per user and row, stored as `abxreport:*`; admins see the list on the Antibiotics home ("Wrong-verdict reports: N open") and close or reopen each. "Clear scores" also clears the account copy.
+- **Files:** `portal/abx.py`, `redefined_ui.py`, `portal_static/abx.js`, `abx.css`, `redefined.js`, `scripts/test_abx.py`, docs
+- **Dependencies checked:** feature flag copies (the new check calls `_has_feature`, no new flag); unsigned cards are not sent to learners (test: payload ids equal the signed ids, and reporting an unsigned bug returns 404); reports and progress ids are checked against the card files; progress is separate from `user:{email}:progress`, so the portal's own progress and admin reset are untouched (an admin reset does not clear Antibiotics scores).
+- **Verification:** `test_abx` (admin 200, signed out 401, learner signed cards only, progress merge and caps, report row checks, learner 403 on admin routes and without Topics); browser run on 390 px with a learner and an admin: tile shown, scores reached a fresh device, a missed bug returned there, the report appeared for the admin and closed; `allbugs_real`, `gaps`, `pairs`, `chips`, `modes` clean; deck e2e rerun with account scores reset between sizes.
+- **Docs updated:** this entry, FEATURES P-31, DEPENDENCY_MAP P-31, ARCHITECTURE (KV keys), PROJECT_STATUS R21, AGENTS.md
+- **Follow-ups:** merge to main is the owner's call (production redeploys); after it, a week live with no open report. Not tested: Upstash KV, real Google sign-in, phones, Safari.
+
 ## 2026-12-25 — Antibiotics: aztreonam-avibactam for Pseudomonas, after a literature check
 - **Type:** data
 - **Features:** P-31

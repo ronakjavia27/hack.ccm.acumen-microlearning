@@ -1117,16 +1117,17 @@ function markDigest(kind){var st=digestState();if(st.done[kind])return;st.done[k
 function digestCardHTML(){var it=digestItems();if(!it.length)return '';var st=digestState();
   return '<button class="card digest" data-go="digest"><span class="dg-t"><span class="dg-h">Daily digest</span><span class="muted">'+it.length+' items · '+digestDone()+' of '+it.length+' done</span></span>'+
     '<span class="dg-dots" aria-hidden="true">'+it.map(function(k){return '<i class="'+(st.done[k.kind]?'on':'')+'"></i>'}).join('')+'</span>'+ic('i-arrow','color:var(--accent)')+'</button>'}
-/* ---------------- Antibiotics (admins only while the cards await sign-off) ---------------- */
-function abxCardHTML(){if(!D.user.is_admin)return '';
+/* ---------------- Antibiotics (admins see every card, learners with Topics access the signed ones) ---------------- */
+function abxOpen(){return !!(D.user.is_admin||D.features.theory)}
+function abxCardHTML(){if(!abxOpen())return '';
   return '<button class="card digest" data-go="abx"><span class="dg-t"><span class="dg-h">Antibiotics</span><span class="muted">Roulette, bug of the day and coverage grid</span></span>'+ic('i-arrow','color:var(--accent);margin-left:auto')+'</button>'}
 var ABXD=null;
-VIEWS.abx=function(){return '<h1 class="pt">Antibiotics</h1>'+(D.user.is_admin?'<div class="abx-host" id="abxHost" aria-busy="true"></div>':'<p class="psub">This page is not open yet.</p>')};
+VIEWS.abx=function(){return '<h1 class="pt">Antibiotics</h1>'+(abxOpen()?'<div class="abx-host" id="abxHost" aria-busy="true"></div>':'<p class="psub">This page is not open for your account.</p>')};
 AFTER.abx=function(){var host=$('#abxHost');if(!host)return;
   function fail(){if(host.isConnected){host.removeAttribute('aria-busy');host.innerHTML='<div class="card skelerr" role="alert"><p class="muted" style="margin:0">The cards did not load.</p><button class="btn primary" data-go="abx">Try again</button></div>'}}
   (ABXD?Promise.resolve(ABXD):api('/api/redefined/abx')).then(function(d){
     if(!d||!d.bugs||!d.bugs.length||!window.ABX)return fail();
-    ABXD=d;if(!host.isConnected)return;host.removeAttribute('aria-busy');ABX.mount(host,d,$('meta[name="abx-css"]').content)},fail)};
+    ABXD=d;if(!host.isConnected)return;host.removeAttribute('aria-busy');ABX.mount(host,d,$('meta[name="abx-css"]').content,{admin:!!D.user.is_admin})},fail)};
 function dgTop(label,st,kind){return '<span class="dg-top"><span class="lb">'+label+'</span>'+(st.done[kind]?'<span class="dn" title="Done">'+ic('i-check')+'</span>':'')+'</span>'}
 function digestCard(kind,st){
   if(kind==='paper'){var a=st.paper;return '<button class="card dg-item" data-dg="paper">'+dgTop('Paper of the day',st,'paper')+'<span class="tt serif">'+esc(a.title)+'</span><span class="m"><span class="tag neu">'+esc(a.type)+'</span><span>'+esc(a.system)+'</span>'+(a.year?'<span>'+esc(a.year)+'</span>':'')+'</span></button>'}
@@ -1158,7 +1159,7 @@ VIEWS.pending=function(){var due=totalDue(),wrong=wrongMcqIds(),decks=D.decks.ma
 ACT.reviewDue=function(){startCards(D.decks,'due')};
 ACT.reviewDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'due')};
 ACT.retryWrong=function(){startMcq(shuffle(wrongMcqIds()).slice(0,20),'tutor')};
-function extraJumps(){var o=[{t:'Calculators',s:'',run:function(){calcOpen(null,$('#calcBtn'))}}];if(digestItems().length)o.push({t:'Daily digest',s:'',run:function(){go('digest')}});if(D.features.theory)o.push({t:'Pending repetition',s:'',run:function(){go('pending')}});if(D.user.is_admin)o.push({t:'Antibiotics',s:'Admin',run:function(){go('abx')}});if(D.user.is_admin)o.push({t:'Users',s:'Admin',run:function(){go('users')}});return o}
+function extraJumps(){var o=[{t:'Calculators',s:'',run:function(){calcOpen(null,$('#calcBtn'))}}];if(digestItems().length)o.push({t:'Daily digest',s:'',run:function(){go('digest')}});if(D.features.theory)o.push({t:'Pending repetition',s:'',run:function(){go('pending')}});if(abxOpen())o.push({t:'Antibiotics',s:D.user.is_admin?'Admin':'',run:function(){go('abx')}});if(D.user.is_admin)o.push({t:'Users',s:'Admin',run:function(){go('users')}});return o}
 
 var artStem=null;
 function stemOf(f){return String(f||'').replace(/\.[A-Za-z0-9]+$/,'')}

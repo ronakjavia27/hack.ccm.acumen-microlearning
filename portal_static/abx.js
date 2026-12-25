@@ -1,7 +1,8 @@
 /* Antibiotics: the roulette and the coverage grid, ported from the "One flow" prototype.
    Loaded on every portal page, idle until redefined.js calls ABX.mount(host, cards, stylesheet).
    It draws inside a shadow root, so portal styles and this screen's styles cannot reach each other.
-   Cards come from GET /api/redefined/abx (portal/abx.py). Scores stay in localStorage on this device. */
+   Cards come from GET /api/redefined/abx (portal/abx.py). Scores stay in localStorage on this device and are also saved to the
+   signed-in account (GET/PATCH /api/redefined/abx/progress), so they follow the learner between devices. */
 window.ABX=(function(){
 "use strict";
 const $=(q,r=ROOT)=>r.querySelector(q),$$=(q,r=ROOT)=>[...r.querySelectorAll(q)];
@@ -26,7 +27,7 @@ let D,B={},R={},SITES=[],timers=[],anims=0;
 const mq=typeof matchMedia==="function"?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
 let S={view:"home",deck:null,page:null,phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],rot:0,cdeck:"all",shut:[],q:"",sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"],site:"main",diff:false,open:null,unfold:false,pin:null,calm:null,pick:null,len:3,day:"",gain:0,tip:null,cell:null,swiped:false};
 // Kept on this device only: each day's bug and the best score for every bug.
-let P={days:{},best:{},spin:{},fill:{}},wipe=false;
+let P={days:{},best:{},spin:{},fill:{},due:[]},wipe=false,ADMIN=false;
 const calm=()=>S.calm??mq.matches;
 
 /* ---------- data rules ---------- */
@@ -54,12 +55,33 @@ function standing(b,sel,site){
   if(pair||cs.some(c=>c.v==="ungraded"))return "part";
   return "gap";
 }
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}push()};
+/* ---------- the account copy: scores merge up (the higher one wins), so no device loses what another earned ---------- */
+const PROG="/api/redefined/abx/progress";
+const call=(url,method,body)=>fetch(url,{method,credentials:"same-origin",keepalive:true,headers:body?{"Content-Type":"application/json"}:undefined,body:body?JSON.stringify(body):undefined}).then(r=>r.ok?r.json():Promise.reject(r.status));
+let pushT=null,sent="";
+const snap=()=>JSON.stringify({best:P.best,days:P.days,spin:P.spin,fill:P.fill,due:P.due});
+function adopt(m,union){
+  for(const k of["best","fill","spin"])for(const[id,v]of Object.entries(m[k]||{}))if((k==="spin"?R:B)[id])P[k][id]=Math.max(P[k][id]||0,+v||0);
+  for(const[d,v]of Object.entries(m.days||{}))if(!P.days[d]&&B[v&&v.b])P.days[d]={b:v.b,t:+v.t||0};
+  const due=(m.due||[]).filter(b=>B[b]);P.due=(union?[...new Set([...P.due,...due])]:due).slice(0,12);
+}
+function push(now){clearTimeout(pushT);pushT=setTimeout(flush,now?0:1200)}
+function flush(){
+  clearTimeout(pushT);const s=snap();if(s===sent)return;
+  call(PROG,"PATCH",JSON.parse(s)).then(m=>{sent=s;adopt(m,false);try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}},()=>{pushT=setTimeout(flush,30000)});
+}
+// On opening: take the account's scores in, then send back whatever this device has that the account lacks.
+function pull(mine){
+  call(PROG,"GET").then(m=>{if(mine!==gen)return;adopt(m,true);try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}
+    if(ROOT&&!S.pick&&["home","brd"].includes(S.view))draw();flush()},()=>{})}
 const recall=(o)=>{try{o??=JSON.parse(localStorage.getItem(KEY)||"{}");
   for(const[k,v]of Object.entries(o.days||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&B[v.b])P.days[k]={b:v.b,t:+v.t||0};
   for(const[k,v]of Object.entries(o.best||{}))if(B[k])P.best[k]=+v||0;
   for(const[k,v]of Object.entries(o.spin||{}))if(R[k])P.spin[k]=+v||0;
-  for(const[k,v]of Object.entries(o.fill||{}))if(B[k])P.fill[k]=+v||0}catch{}};
+  for(const[k,v]of Object.entries(o.fill||{}))if(B[k])P.fill[k]=+v||0;
+  P.due=[...new Set([...(P.due||[]),...(Array.isArray(o.due)?o.due:[])].filter(b=>B[b]))].slice(0,12)}catch{}};
+const addDue=(b,ok)=>{P.due=ok?P.due.filter(x=>x!==b):[b,...P.due.filter(x=>x!==b)].slice(0,12)};
 const mastered=(list=playable())=>list.filter(b=>P.best[b.id]>=PASS).length;
 const playable=()=>D.bugs.filter(b=>b.play);
 const deck=()=>D.decks.find(d=>d.id===S.deck)||D.decks[0];
@@ -108,6 +130,9 @@ function nextBug(){
   if(due){S.due=S.due.filter(b=>b!==due);return due}
   const seen=S.hist.map(h=>h.b),missed=S.hist.filter((h,i)=>h.t<7&&mine.includes(h.b)&&S.hist.length-i>=3&&seen.lastIndexOf(h.b)===i).map(h=>h.b);
   if(missed.length&&Math.random()<.5)return mix(missed)[0];
+  // a bug scored under 7 on an earlier visit comes back, about every other spin
+  const back=P.due.filter(b=>mine.includes(b)&&b!==seen[seen.length-1]);
+  if(back.length&&Math.random()<.5)return mix(back)[0];
   const fresh=mine.filter(b=>!seen.includes(b));
   return mix(fresh.length?fresh:mine.filter(b=>b!==seen[seen.length-1]))[0];
 }
@@ -239,7 +264,7 @@ function deal(){
   go(()=>{S.phase="bet";S.opts=S.day?seeded(dayNo(S.day),()=>pickEight(S.bug)):pickEight(S.bug);S.gain=0;S.marks=[];S.star=null;S.ans=null;S.pin=null;if(S.open===S.bug)S.open=null},{top:S.view==="game",focus:S.view==="game"?"#gh":null});
 }
 function doShow(){
-  const t=result().total,had=P.best[S.bug]||0;S.phase="verdict";S.tip=null;S.gain=t>=PASS&&had<PASS?1:0;P.best[S.bug]=Math.max(had,t);
+  const t=result().total,had=P.best[S.bug]||0;S.phase="verdict";S.tip=null;S.gain=t>=PASS&&had<PASS?1:0;P.best[S.bug]=Math.max(had,t);addDue(S.bug,t>=PASS);
   if(S.day)P.days[S.day]={b:S.bug,t};else S.hist.push({b:S.bug,t});
 }
 function doAgain(){S.view=S.day?"home":"game";S.pick=null;S.day="";S.phase=S.hist.length>=S.len?"sum":"spin";if(S.phase==="spin")S.bug=null;S.pin=null;S.open=null;S.cell=null;S.tip=null}
@@ -336,7 +361,7 @@ function home(){
   <ul class="rack">${D.decks.map((d,i)=>{const l=d.bugs.map(b=>B[b]),m=mastered(l);return`<li data-f="deck:${d.id}" data-i="${i}"><button class="glass" data-a="odeck" data-x="${d.id}" data-k="d${d.id}"><span class="end"><span>${mic(face(d))}</span></span><span class="txt"><b>${esc(d.n)}</b><small>${esc(holds(d))}</small><span class="pips">${l.map(b=>`<s class="${P.best[b.id]>=PASS?"on":""}"></s>`).join("")}<em>${m} of ${l.length}<span class="sr"> mastered</span></em></span></span></button></li>`}).join("")}</ul>
   ${spinPool().length?`<h3 class="shelf">More ways to play</h3><div class="two modes"><button class="mode" data-a="modeD" data-k="modeD"><b>Drug spin</b><small>A drug comes up. Mark the bugs it covers.</small><em>${spinDone()} of ${spinPool().length} drugs at ${PASS8}+</em></button><button class="mode" data-a="modeF" data-k="modeF"><b>Fill the board</b><small>One bug, eight drugs. Give each its verdict.</small><em>${fillDone()} of ${all.length} bugs at ${PASS8}+</em></button></div>`:""}
   <div class="two"><button class="btn" data-a="tocmp" data-k="tocmp">Compare drugs</button><button class="btn" data-a="lib" data-k="lib">Bug library</button></div>
-  <button class="more" data-a="brd" data-k="brd">Mastery board: ${mastered()} of ${all.length}${RIGHT}</button>`;
+  <button class="more" data-a="brd" data-k="brd">Mastery board: ${mastered()} of ${all.length}${RIGHT}</button>${ADMIN?`<button class="more" data-a="reports" data-k="reports">Wrong-verdict reports${REPS?`: ${repsOpen()} open`:""}${RIGHT}</button>`:""}`;
 }
 function lib(){
   const row=b=>`<li><button data-a="page" data-x="${b}" data-k="g${b}"><span class="pic">${mic(b)}</span><span class="tx"><i>${esc(B[b].full)}</i><small>${esc(B[b].t)}, ${siteName(B[b].site)}</small></span>${RIGHT}</button></li>`;
@@ -364,7 +389,7 @@ function ladder(rows,r){
   const item=x=>{
     const on=S.tip===x.d,mine=r&&x.d===S.star,needs=usable(x.c)&&(x.c.p?"needs a partner":x.c.if?"has a condition":"");
     return`<li><button class="rd${x.m?" bet":""}" data-a="tip" data-x="${x.d}" data-k="t${x.d}" data-i="${at++}" aria-expanded="${on}"><span class="nm"><b data-f="d:${x.d}">${esc(R[x.d].n)}</b>${needs?`<small>${needs}</small>`:""}${x.m?'<span class="sr">, you marked it</span>':""}</span><span class="st_">${mine?`<span class="mine" role="img" aria-label="Your first choice">${STAR.replace('fill="none"','fill="var(--ac)"')}</span>`:""}${r&&!x.ok?`<em class="miss">${x.m?"Wrong pick":"Missed"}</em>`:""}</span></button>
-    ${on?`<div class="tip" data-f="tip:${x.d}" data-open="1"><p><b>${WORD[x.c.v]}.</b> ${esc(x.c.r)}${terms(x.c)}</p>${r?`<p class="you">${mine?`Your first choice, ${r.bonus?"+"+r.bonus:"0"}. `:""}${x.m?"You marked it":"You left it out"}, ${x.ok?"+1":"0"}.${mine&&r.spare?" A first choice outside Reserve was on the board, so −1.":""}</p>`:""}${srcs(x.c.src)}</div>`:""}</li>`};
+    ${on?`<div class="tip" data-f="tip:${x.d}" data-open="1"><p><b>${WORD[x.c.v]}.</b> ${esc(x.c.r)}${terms(x.c)}</p>${r?`<p class="you">${mine?`Your first choice, ${r.bonus?"+"+r.bonus:"0"}. `:""}${x.m?"You marked it":"You left it out"}, ${x.ok?"+1":"0"}.${mine&&r.spare?" A first choice outside Reserve was on the board, so −1.":""}</p>`:""}${srcs(x.c.src)}${repBtn(S.view==="bug"?S.page:S.bug,x.d,B[S.view==="bug"?S.page:S.bug].site)}</div>`:""}</li>`};
   const rung=v=>{const l=rows.filter(x=>x.c.v===v);return`<div class="rung"><div class="lab ${v}">${ico(v)}<span>${WORD[v]}</span></div><ul>${l.length?l.map(item).join(""):`<li class="empty">${r?"None of your eight":"None"}</li>`}</ul></div>`};
   const partner=rows.some(x=>usable(x.c)&&x.c.p);
   return`<div class="ladder">${rung("first")}${rung("works")}<p class="coverline">${partner?"Cover stops here. Check the partner named.":"Only the two rungs above count as cover"}</p>${rung("test")}${rung("trap")}${rung("none")}</div>`;
@@ -422,14 +447,14 @@ const bugLine=b=>`<i>${esc(B[b].n)}</i> ${esc(B[b].t)}`;
 function reveal(rows){
   return`<ul class="rv">${[...rows].sort((a,b)=>RANK[a.c.v]-RANK[b.c.v]).map((x,i)=>{const on=S.tip===x.k,needs=usable(x.c)&&(x.c.p?"needs a partner":x.c.if?"has a condition":"");
   return`<li><button class="rd${x.m?" bet":""}" data-a="tip" data-x="${x.k}" data-k="r${x.k}" data-i="${i}" aria-expanded="${on}"><span class="nm"><b>${x.label}</b>${needs?`<small>${needs}</small>`:""}${x.note?`<small>${x.note}</small>`:""}</span><span class="st_"><span class="vw ${x.c.v}">${ico(x.c.v)}${WORD[x.c.v]}</span><em class="${x.ok?"hit":"miss"}">${x.close?"Close":x.ok?"Right":"Missed"}</em></span></button>
-  ${on?`<div class="tip" data-open="1"><p><b>${WORD[x.c.v]}.</b> ${esc(x.c.r)}${terms(x.c)}</p>${srcs(x.c.src)}</div>`:""}</li>`}).join("")}</ul>`;
+  ${on?`<div class="tip" data-open="1"><p><b>${WORD[x.c.v]}.</b> ${esc(x.c.r)}${terms(x.c)}</p>${srcs(x.c.src)}${repBtn(...x.rep)}</div>`:""}</li>`}).join("")}</ul>`;
 }
 /* Drug spin: a drug comes up, mark the bugs it covers. */
 function dspinStart(){
   const pool=spinPool(),rest=pool.filter(d=>d!==S.dsp?.d);
   S.dsp={d:mix(rest.length?rest:pool)[0],phase:"ready",bugs:[],marks:[]};S.tip=null;
 }
-const dspinRows=()=>S.dsp.bugs.map(b=>{const c=look(b,S.dsp.d,B[b].site),m=S.dsp.marks.includes(b);return{k:b,label:bugLine(b),note:siteName(B[b].site),c,m,ok:c.v==="test"||usable(c)===m}});
+const dspinRows=()=>S.dsp.bugs.map(b=>{const c=look(b,S.dsp.d,B[b].site),m=S.dsp.marks.includes(b);return{k:b,label:bugLine(b),note:siteName(B[b].site),c,m,ok:c.v==="test"||usable(c)===m,rep:[b,S.dsp.d,B[b].site]}});
 const dspinScore=()=>dspinRows().filter(r=>r.ok).length;
 function dspinRoll(){
   const s=S.dsp;if(!s||s.phase!=="ready")return;
@@ -464,7 +489,7 @@ function fillStart(){
 }
 // First choice and Works are neighbours: mixing them up still counts, and the reveal says so.
 const near=v=>v==="first"||v==="works";
-const fillRows=()=>{const f=S.fill,site=B[f.bug].site;return f.opts.map(d=>{const c=look(f.bug,d,site);const a=f.ans[d],close=a!==c.v&&near(a)&&near(c.v);return{k:d,label:esc(R[d].n),c,close,ok:a===c.v||close,note:a===c.v?"":`You chose ${WORD[a]}`}})};
+const fillRows=()=>{const f=S.fill,site=B[f.bug].site;return f.opts.map(d=>{const c=look(f.bug,d,site);const a=f.ans[d],close=a!==c.v&&near(a)&&near(c.v);return{k:d,label:esc(R[d].n),c,close,rep:[f.bug,d,site],ok:a===c.v||close,note:a===c.v?"":`You chose ${WORD[a]}`}})};
 const fillScore=()=>fillRows().filter(r=>r.ok).length;
 function fillView(){
   const f=S.fill,b=B[f.bug];
@@ -481,6 +506,20 @@ function fillView(){
 const toCur=()=>$(".ft.cur",app)?.scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"});
 const fillDone=()=>playable().filter(b=>P.fill[b.id]>=PASS8).length;
 VIEW.dspin=dspinView;VIEW.fill=fillView;
+
+/* ---------- wrong-verdict reports: a learner flags one verdict, the admin closes it once the card is settled ---------- */
+const REPORTED=new Set();
+const repBtn=(b,d,site)=>{const k=[b,d,site].join("|");
+  return REPORTED.has(k)?'<p class="src rep" role="status">Reported. Thank you.</p>':`<button class="link rep" data-a="rep" data-x="${esc(k)}" data-k="rep${esc(d)}">Report a wrong verdict</button>`};
+let REPS=null;
+const loadReps=()=>call("/api/redefined/abx/reports","GET").then(r=>{REPS=r.reports||[];if(ROOT&&S.view==="home"&&!S.pick)draw()},()=>{});
+const repsOpen=()=>REPS?REPS.filter(r=>r.status==="open").length:0;
+function repsView(){
+  const l=REPS||[];
+  return`<h2 id="gh" tabindex="-1" class="sec">Wrong-verdict reports</h2><p class="note">${repsOpen()} open. Close a report once the card is settled.</p>
+  <ul class="reps">${l.length?l.map((r,i)=>`<li class="${r.status==="open"?"":"shut"}"><span><b>${B[r.bug]?bugName(r.bug):esc(r.bug)}</b>, ${R[r.drug]?esc(R[r.drug].n):esc(r.drug)}, ${esc(siteName(r.site))}<small>The card said ${esc(WORD[r.shown]||r.shown)}. ${esc((r.at||"").slice(0,10))}, ${esc(r.email||"")}${r.note?". "+esc(r.note):""}</small></span><button class="btn" data-a="repst" data-x="${i}" data-k="rs${i}">${r.status==="open"?"Close":"Reopen"}</button></li>`).join(""):'<li class="empty">No reports yet.</li>'}</ul>`;
+}
+VIEW.reports=repsView;
 
 /* ---------- compare ---------- */
 const bugName=b=>`<i>${esc(B[b].n)}</i> ${esc(B[b].t)}`;
@@ -527,7 +566,7 @@ function panel(b,wide){
   const also=D.drugs.filter(d=>!S.sel.includes(d.id)).map(d=>[d,look(b,d.id,S.site)]).filter(([,c])=>c.v==="first"||c.v==="works").sort((p,q)=>RANK[p[1].v]-RANK[q[1].v]);
   const nm=p=>R[p]?R[p].n:cap(p);
   if(S.cell&&S.sel.includes(S.cell)){const d=S.cell,c=look(b,d,S.site);
-    return`<div class="panel" data-f="panel:${b}" data-open="1"><div><h3>${esc(R[d].n)}, <i>${esc(bug.n)}</i> ${esc(bug.t)}, ${site}</h3><p style="margin-top:4px"><b>${WORD[c.v]}.</b> ${c.v==="ungraded"?"This site has no card yet.":esc(c.r)}${terms(c)}</p></div>${srcs(c.src)}</div>`}
+    return`<div class="panel" data-f="panel:${b}" data-open="1"><div><h3>${esc(R[d].n)}, <i>${esc(bug.n)}</i> ${esc(bug.t)}, ${site}</h3><p style="margin-top:4px"><b>${WORD[c.v]}.</b> ${c.v==="ungraded"?"This site has no card yet.":esc(c.r)}${terms(c)}</p></div>${srcs(c.src)}${c.v==="ungraded"?"":repBtn(b,d,S.site==="main"?bug.site:S.site)}</div>`}
   return`<div class="panel" data-f="panel:${b}" data-open="1"><div><h3>${esc(bug.full)}, ${site}</h3><p>${esc(bug.mech)}</p></div>
   <ul>${here.map(([d,c])=>`<li><b>${esc(R[d].n)}: ${WORD[c.v].toLowerCase()}.</b> ${c.v==="ungraded"?"This site has no card yet.":esc(c.r)}${terms(c)}</li>`).join("")}</ul>
   ${bug.pairs.length?`<div><h3>Given together</h3><p>${bug.pairs.map(p=>esc(p.map((x,i)=>i?inline(nm(x)):nm(x)).join(" with "))).join("; ")}.</p></div>`:""}
@@ -637,7 +676,7 @@ const A={
     go(()=>{if(d.id!==deck().id)S.rot=0;S.deck=d.id;S.view="game";freshSpin();S.due=[x,...(S.due||[]).filter(b=>b!==x)]});
     $("#gh")?.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});spin()},
   wipe(){if(!wipe){go(()=>{wipe=true},{say:"Tap again to clear your scores"});later(()=>{wipe=false;const b=$('[data-a="wipe"]');if(b)b.textContent="Clear my scores"},4000);return}
-    go(()=>{wipe=false;P={days:{},best:{},spin:{},fill:{}};keep()},{say:"Scores cleared",focus:"#gh"})},
+    go(()=>{wipe=false;P={days:{},best:{},spin:{},fill:{},due:[]};S.due=[];try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}clearTimeout(pushT);call(PROG,"PATCH",{reset:true}).then(()=>{sent=snap()},()=>{})},{say:"Scores cleared",focus:"#gh"})},
   modeD(){stop();go(()=>{S.view="dspin";dspinStart()},{top:true,focus:"#gh"})},
   modeF(){stop();go(()=>{S.view="fill";fillStart()},{top:true,focus:"#gh"})},
   roll:dspinRoll,
@@ -652,6 +691,11 @@ const A={
     const t=fillScore(),had=P.fill[f.bug]||0;
     go(()=>{f.done=true;f.cur=null;f.gain=t>=PASS8&&had<PASS8?1:0;P.fill[f.bug]=Math.max(had,t);S.tip=null;keep()},{top:true,focus:"#gh",say:`${t} out of ${N8}`})},
   fnext(){go(()=>{fillStart()},{top:true,focus:"#gh"})},
+  rep(x){const[b,d,s]=x.split("|");if(REPORTED.has(x))return;
+    call("/api/redefined/abx/report","POST",{bug:b,drug:d,site:s}).then(()=>{REPORTED.add(x);go(()=>{},{say:"Reported. Thank you."})},()=>{say("The report did not send. Try again.")})},
+  reports(){go(()=>{S.view="reports"},{top:true,focus:"#gh"});loadReps().then(()=>{if(ROOT&&S.view==="reports")draw()})},
+  repst(i){const r=REPS[+i];if(!r)return;const status=r.status==="open"?"closed":"open";
+    call("/api/redefined/abx/reports/status","POST",{key:r.key,status}).then(()=>{r.status=status;go(()=>{},{say:status==="closed"?"Report closed":"Report reopened"})},()=>say("That did not save. Try again."))},
   tocmp(){if(["spinning","landed"].includes(S.phase)){stop();S.phase="spin";S.bug=null;S.day=""}
     go(doCompare,{top:true,focus:"#ch"})},
   game(){go(()=>{S.view="game"},{top:true,focus:"#gh"})},
@@ -702,14 +746,14 @@ const WINDOW=[["pointermove",swMove],["pointerup",swEnd],["pointercancel",swEnd]
 const SHELL=css=>`<link rel="stylesheet" href="${css}"><div class="abx"><div class="strip" id="strip"></div><div id="app"></div><div class="sr" id="live" aria-live="polite"></div><div id="over"></div><p class="caveat">For learning, not prescribing. Confirm with local protocol.</p></div>`;
 function unmount(){
   if(!ROOT)return;
-  gen++;stop();sw=null;wipe=false;noTap=0;
+  flush();gen++;stop();sw=null;wipe=false;noTap=0;
   if(["spinning","landed"].includes(S.phase)){S.phase="spin";S.bug=null;S.day=""}
   S.pick=null;S.tip=null;
   WINDOW.forEach(([t,f])=>removeEventListener(t,f));
   ROOT=app=live=over=null;
 }
-function mount(host,data,css){
-  unmount();
+function mount(host,data,css,opts){
+  unmount();ADMIN=!!(opts&&opts.admin);
   D=data;B={};R={};D.bugs.forEach(b=>B[b.id]=b);D.drugs.forEach(x=>R[x.id]=x);recall();
   // Anything left from before must still exist in the cards just loaded.
   if((S.bug&&!B[S.bug])||![...S.sel,...S.opts,...S.marks].every(x=>R[x])||!S.hist.every(h=>B[h.b])){S={...S,view:"game",phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],pin:null,open:null,cell:null,day:"",due:[],sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"].filter(x=>R[x])}}
@@ -726,6 +770,7 @@ function mount(host,data,css){
   ROOT.addEventListener("click",onClick);ROOT.addEventListener("pointerdown",swStart);ROOT.addEventListener("input",sift);ROOT.addEventListener("keydown",ownKeys);
   WINDOW.forEach(([t,f])=>addEventListener(t,f));
   const mine=gen,sheet=$("link");let done=false;
+  pull(mine);if(ADMIN)loadReps();
   const ready=()=>{if(done||mine!==gen)return;done=true;draw()};
   sheet.onload=sheet.onerror=ready;setTimeout(ready,1500);
 }

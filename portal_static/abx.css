@@ -240,6 +240,13 @@ tbody tr{height:1px}tbody td{padding:2px;vertical-align:middle;height:inherit}td
 .vpick>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
 .vpick .v{flex-direction:row;gap:6px;min-height:46px}
 .vpick .v[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+/* wrong-verdict reports */
+.rep{display:inline-block;margin-top:2px;font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+p.rep{text-decoration:none}
+.reps{display:grid;gap:8px;margin-top:12px}
+.reps li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sf)}
+.reps li.shut{opacity:.65}.reps small{display:block;font-size:13.5px;color:var(--ink2)}
+.reps .btn{flex:none;min-height:44px;padding:6px 14px}
 /* picker */
 .veil{position:fixed;inset:0;background:rgba(8,10,16,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--sf);width:min(100%,680px);max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 20px;box-shadow:var(--sh)}

@@ -115,7 +115,9 @@ Hard rules that exist because of how this is wired:
 | `user:{email}:progress` | `PATCH /api/redefined/progress`, admin reset | `{cards, mcq, notes, activity, last}` |
 | `user:{email}:history` | `PATCH /api/redefined/progress` (`history_add`), admin reset/edit of activity | `{date: {entryKey: {k,t,n,c?,at}}}`: what was done each day; read per day by `GET /api/redefined/history?day=`; separate from progress so `GET progress` stays small |
 | `user:{email}:bookmarks` | `portal/bookmarks.py` | `{items, folders}` (≤500 items, ≤10 folders) |
+| `user:{email}:abx_progress` | `PATCH /api/redefined/abx/progress` | `{best, days, spin, fill, due}`: Antibiotics scores per bug or drug (higher score wins on merge), day results, missed-bug list; ids checked against the card files |
 | `mcqreport:{qid}:{userhash}` | `POST /api/redefined/mcqs/report` | one open report per user per question |
+| `abxreport:{bug}:{drug}:{site}:{userhash}` | `POST /api/redefined/abx/report` | one wrong-verdict report per user per card row; admin closes it via `POST …/abx/reports/status` |
 | `admin:audit` | `redefined_ui._admin_audit` | last 200 admin edits |
 
 `data/auth_kv.json` is a stale committed dump of test accounts (see R5).
@@ -139,7 +141,7 @@ Hard rules that exist because of how this is wired:
 | **MCQ scoring / accuracy** | `redefined.js` `record()`, `mcqResults()`, `mcqTotals()` | answers → `{n,c,a,t}` per question | Admin summary re-sums `n`,`c`,`a` server-side |
 | **Activity streak** | `redefined.js` `streak()` (local-date) | `activity{YYYY-MM-DD:n}` (shown in the profile menu) | `redefined_admin_user` streak loop (**UTC date**) — different day boundary |
 | **Clinical calculators** | `portal_static/calculators.js` `CALCS`/`run()` (client only) | typed values, alternate units converted to base units, bounds checked, then each calculator's `compute()` → value, band, notes | **Only here**; no server copy. Each formula is cited and `reviewed:false` until the owner signs it off |
-| **Antibiotic cover verdicts** | `antibiotic_cards/cells.json` (written by `python scripts/abx_cards/build.py`; do not hand-edit) | one row per bug, drug and site: verdict, reason, sources; `portal_static/abx.js` derives cover, partner needs and scores from them, and pair cover from each bug's `pairs` and `if_unavailable` text in `bugs.json` | **Only here**. Cards are unsigned until `signoff.by` and `signoff.on` are filled; the route that serves them is admin-only |
+| **Antibiotic cover verdicts** | `antibiotic_cards/cells.json` (written by `python scripts/abx_cards/build.py`; do not hand-edit) | one row per bug, drug and site: verdict, reason, sources; `portal_static/abx.js` derives cover, partner needs and scores from them, and pair cover from each bug's `pairs` and `if_unavailable` text in `bugs.json` | **Only here**. Cards are unsigned until `signoff.by` and `signoff.on` are filled; the route serves them to admins only; learners with Topics access get signed cards |
 | **Daily digest selection** | `redefined.js` `digestState()`, `pickDay`, `seededShuffle`, `hashStr` | date hash → paper/trial/guideline + 5 cards + 5 MCQs | Server `pearl_of_day` uses `utcnow().toordinal() % n` — separate scheme |
 | **Reading progress** (`p`, `r` at ≥92 %) | `redefined.js` `saveReading()` | scroll position | — |
 | **Feature gating** | `portal.auth._user_has_feature`; `redefined_ui._has_feature`; `dashboard.modules.accounts` | user.features + KV defaults | **Three copies**, defaults differ for `theory` (see R4) |

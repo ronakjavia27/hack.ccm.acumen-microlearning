@@ -435,11 +435,80 @@ async def redefined_related(request: Request, ref: str, limit: int = 12):
     return {"items": out[: max(1, min(limit, 40))]}
 
 
+def _abx_user(request):
+    """Admins, and anyone with Topics access (the same flag as Topics, on by default for learners)."""
+    user = _user_or_401(request)
+    if not (user.get("is_admin") or _has_feature(user, "theory")):
+        raise HTTPException(status_code=403, detail="Topics access is needed for Antibiotics")
+    return user
+
+
 @app.get("/api/redefined/abx")
 async def redefined_abx(request: Request):
-    """Antibiotic roulette cards. Admin-only while they await sign-off; the files are not public assets."""
+    """Antibiotic roulette cards. Admins get every card; learners get the signed ones only.
+    The files are not public assets."""
+    user = _abx_user(request)
+    return abx.payload(include_unsigned=bool(user.get("is_admin")))
+
+
+@app.get("/api/redefined/abx/progress")
+async def redefined_abx_progress_get(request: Request):
+    user = _abx_user(request)
+    return abx.clean_progress(legacy._user_data(user["email"], abx.PROGRESS_KEY))
+
+
+@app.patch("/api/redefined/abx/progress")
+async def redefined_abx_progress_patch(request: Request, body: dict):
+    """Merge this device's scores into the account's: best scores keep the higher value, days are added, the missed-bug
+    list is replaced when sent, {"reset": true} clears everything. Returns the merged progress."""
+    user = _abx_user(request)
+    merged = abx.merge_progress(legacy._user_data(user["email"], abx.PROGRESS_KEY), body)
+    legacy._save_user_data(user["email"], abx.PROGRESS_KEY, merged)
+    return merged
+
+
+@app.post("/api/redefined/abx/report")
+async def redefined_abx_report(request: Request, body: dict):
+    """Flag one verdict as wrong. One open report per user and pair (reporting again overwrites it)."""
+    user = _abx_user(request)
+    bug, drug, site = (str(body.get(k) or "")[:60] for k in ("bug", "drug", "site"))
+    row = abx.report_row(bug, drug, site, signed_only=not user.get("is_admin"))
+    if not row:
+        raise HTTPException(404, "Unknown verdict")
+    uh = hashlib.sha256(user["email"].lower().encode()).hexdigest()[:12]
+    legacy._kv_set(f"abxreport:{bug}:{drug}:{site}:{uh}", {
+        "bug": bug, "drug": drug, "site": site, "shown": row["verdict"], "email": user["email"],
+        "note": str(body.get("note") or "")[:300], "status": "open",
+        "at": datetime.utcnow().isoformat(timespec="seconds"),
+    })
+    return {"ok": True}
+
+
+@app.get("/api/redefined/abx/reports")
+async def redefined_abx_reports(request: Request):
+    """Admin: every wrong-verdict report, open ones first, newest first."""
     _admin_or_403(request)
-    return abx.payload(include_unsigned=True)
+    out = []
+    for key in legacy._kv_scan("abxreport:*") or []:
+        r = legacy._kv_get(key)
+        if isinstance(r, dict):
+            out.append(dict(r, key=key))
+    out.sort(key=lambda r: r.get("at", ""), reverse=True)
+    out.sort(key=lambda r: r.get("status") != "open")
+    return {"reports": out}
+
+
+@app.post("/api/redefined/abx/reports/status")
+async def redefined_abx_report_status(request: Request, body: dict):
+    """Admin: close or reopen one report."""
+    _admin_or_403(request)
+    key, status = str(body.get("key") or ""), str(body.get("status") or "")
+    r = legacy._kv_get(key) if key.startswith("abxreport:") else None
+    if not isinstance(r, dict) or status not in ("open", "closed"):
+        raise HTTPException(404, "Unknown report")
+    r["status"] = status
+    legacy._kv_set(key, r)
+    return {"ok": True}
 
 
 @app.get("/api/redefined/guideline")
