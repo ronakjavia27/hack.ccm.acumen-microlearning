@@ -27,6 +27,8 @@ AI-powered clinical microlearning platform. Ingests medical PDFs, extracts struc
 | `generator.py` | PDF ingestion pipeline (Pass 1: summaries, Pass 2: pearls) |
 | `maintainer.py` | Health checks, schema validation, repairs, error reports |
 | `syncer.py` | Git sync, email dispatch, subscriber sync |
+| `scripts/sign_out_everyone.py` | Deletes login sessions only (`--yes`; without it, counts). Uses the KV keys in `.env` |
+| `scripts/test_security.py` | Checks database access, sign-in and failed reads against a fake database and fake Google |
 | `flashcards.py` | Single script for ALL flashcard work: generate (md decks + raw files), watch, theory notes, tag, fronts, status |
 | `esbicm_parser.py` | Parses ESBICM trial PDF (~400 trials) into structured JSON |
 | `condense_trials.py` | Condenses scraped trial JSON into hack.CCM schema |
@@ -295,7 +297,7 @@ Gemini-profile calls for flashcards/fronts/mcqs/classify go through Gemini's Ope
 ```
 
 **Email:**
-- SMTP: Gmail (hardcoded user/pass in `syncer.py`)
+- SMTP: Gmail; `SMTP_USER`, `SMTP_PASS` (app password), `SMTP_HOST`, `SMTP_PORT` from `.env`. Without the first two no email is sent
 - Subscribers from `emails.csv` (synced from Google Sheets)
 - Reads `sent_summaries.xlsx` column `email_pushed` to find pending articles
 - Supports interactive selection or `--send-all`

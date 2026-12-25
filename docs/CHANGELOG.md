@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-25 — Database access, Google sign-in and failed reads made safe
+- **Type:** security | fix
+- **Features:** P-01, P-02, P-16, P-20, P-21, P-31, C-03 and C-07 (error handling only), G-09
+- **Summary:** (1) Database commands are sent as data in the request body, never in the web address. Key names and stored format are unchanged. (2) A database that does not answer now gives 503 "try again" (`KVUnavailable`) instead of looking like "no data", so a failed read can no longer overwrite progress, bookmarks, accounts or default access. (3) Google sign-in accepts only tokens issued for this app to a verified email, returns only to this site, is tied to the browser that started it, and no longer puts the session id in a link or in page code. (4) The browser keeps unsaved progress and sends it again while the page is open; the portal does not start without the user's progress. (5) The digest's mail login comes from `.env`
+- **Files:** `acumen_core/kv.py`, `portal/auth.py`, `webapp_google.py`, `redefined_ui.py`, `revamped_webapp.py`, `dashboard_app.py`, `portal_static/redefined.js`, `syncer.py`, `acumen_core/config.py`, `.env.example`, `scripts/test_security.py` (new), `scripts/sign_out_everyone.py` (new)
+- **Dependencies checked:** every `kv_*` / `_user_data` caller in `portal/`, `redefined_ui.py`, `webapp_google.py`, `dashboard/`, `scripts/`; none used the old `False` return of a failed write. `scripts/clear_auth_kv.py` has its own access code and is unchanged
+- **Verification:** `scripts/test_security.py` (fake database and fake Google) passes, and stops at its first check on the old code; bootstrap, MCQs, pearls, antibiotics, a note, `/ecmo` identical before and after; `test_abx`, `test_note_bundle` 120/120, `test_calculators` 72/72; console accounts and MCQs 200, 503 with the database down; Playwright at 390 and 1366 px: failed saves are resent, failed bookmark and note loads are explained
+- **Docs updated:** this entry, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS, AGENTS.md, FILE_INDEX, HOW_TO_RUN, `.env.example`, CLAUDE.md
+- **Follow-ups:** owner: replace the mail app password (R1); after the deploy run `python scripts/sign_out_everyone.py --yes` and review the admin list. Unsaved progress is still lost when the page is closed. Not tested: real Upstash, real Google, Vercel runtime, sending a real email
+
 ## 2026-12-25 — Guidelines tab in Topics; Papers removed
 - **Type:** feature | data
 - **Features:** P-07, P-11, P-12 (removed), P-06, P-16, P-18, P-19, P-21, C-02, C-03, C-07, G-03

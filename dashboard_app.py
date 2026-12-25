@@ -19,10 +19,12 @@ _env_path = Path(__file__).parent / ".env"
 if _env_path.exists():
     load_dotenv(_env_path)
 
+from acumen_core.kv import KVUnavailable, kv_unavailable_handler
 from dashboard.app import router
 
 app = FastAPI(title="hack.CCM Dashboard", description="Admin console for managing hack.CCM content")
 app.include_router(router)
+app.add_exception_handler(KVUnavailable, kv_unavailable_handler)
 
 
 @app.get("/")

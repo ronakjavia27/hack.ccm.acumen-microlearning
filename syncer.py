@@ -34,6 +34,7 @@ from datetime import datetime
 from email.message import EmailMessage
 
 from acumen_core.config import (
+    SMTP_USER, SMTP_PASS, SMTP_HOST, SMTP_PORT,
     PROJECT_DIR, EXCEL_TRACKER_FILE, JSON_TRACKER_FILE,
     OUTPUT_DIR, PEARLS_JSON, WEB_APP_FILES,
 )
@@ -72,12 +73,6 @@ UNSUBSCRIBE_SHEET_ID = "1oD0oR7lW7mhDBRWuNPH5Z3fjtbwwZS8kHQT9qOj1dQA"
 SUBSCRIBE_CSV_URL = f"https://docs.google.com/spreadsheets/d/{SUBSCRIBE_SHEET_ID}/export?format=csv"
 UNSUBSCRIBE_CSV_URL = f"https://docs.google.com/spreadsheets/d/{UNSUBSCRIBE_SHEET_ID}/export?format=csv"
 LOCAL_EMAILS_FILE = os.path.join(PROJECT_DIR, "emails.csv")
-
-# --- Email SMTP (hardcoded credentials) ---
-HARDCODED_SMTP_USER = "ronakjavia27@gmail.com"
-HARDCODED_SMTP_PASS = "yioonbrhnnlhfhmz"
-HARDCODED_SMTP_HOST = "smtp.gmail.com"
-HARDCODED_SMTP_PORT = 587
 
 # --- Email visual colors ---
 COLOR_BG = "#FDFBF7"
@@ -324,21 +319,21 @@ def convert_markdown_to_html(markdown_text, doi_url=None):
 
 def send_email(subject, html_content, recipient):
     """Send one email via SMTP."""
-    if not HARDCODED_SMTP_USER or not HARDCODED_SMTP_PASS or "@" not in HARDCODED_SMTP_USER:
+    if not SMTP_USER or not SMTP_PASS or "@" not in SMTP_USER:
         print("  [X] SMTP credentials missing")
         return False
 
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = f"{EMAIL_SUBJECT_PREFIX} <{HARDCODED_SMTP_USER}>"
+    msg["From"] = f"{EMAIL_SUBJECT_PREFIX} <{SMTP_USER}>"
     msg["To"] = recipient
     msg.set_content("Please switch to an HTML-supported client to view this brief.")
     msg.add_alternative(html_content, subtype="html")
 
     try:
-        with smtplib.SMTP(HARDCODED_SMTP_HOST, HARDCODED_SMTP_PORT, timeout=15) as server:
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
             server.starttls()
-            server.login(HARDCODED_SMTP_USER, HARDCODED_SMTP_PASS)
+            server.login(SMTP_USER, SMTP_PASS)
             server.send_message(msg)
         return True
     except Exception as e:
@@ -349,6 +344,10 @@ def send_email(subject, html_content, recipient):
 def dispatch_emails(dry_run=False, verbose=False, send_all=False):
     """Dispatch pending emails (where email_pushed != 'Yes')."""
     print("\n  [EMAIL] Dispatching pending articles...")
+
+    if not dry_run and not (SMTP_USER and SMTP_PASS):
+        print("  [X] Set SMTP_USER and SMTP_PASS in .env first. No email was sent and nothing was marked as sent.")
+        return 0
 
     if not os.path.exists(EXCEL_TRACKER_FILE):
         print(f"  [X] Excel tracker not found: {EXCEL_TRACKER_FILE}")

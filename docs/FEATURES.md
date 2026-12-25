@@ -9,8 +9,8 @@ SPA views are in `redefined.js` (`VIEWS` map, URL `?v=<view>`).
 
 | ID | Feature | View / route | Gate | Data read | User data written | Key code |
 |---|---|---|---|---|---|---|
-| P-01 | Sign-in / sign-up (password) | landing HTML, `POST /api/signup`, `/api/login`, `/api/logout`, `GET /api/me` | – | KV `auth:users` | KV `auth:users`, `auth:session` | `portal/auth.py` |
-| P-02 | Google sign-in | `/api/auth/google` (GET+POST), `/api/auth/google/callback` | – | Google tokeninfo / token endpoint | KV users, sessions, oauth state | `webapp_google.py` |
+| P-01 | Sign-in / sign-up (password) | landing HTML, `POST /api/signup`, `/api/login`, `/api/logout`, `GET /api/me` | – | KV `auth:users` | KV `auth:users`, `auth:session` | `portal/auth.py`; 503 when the database is down |
+| P-02 | Google sign-in (tokens for this app and verified emails only; returns only to this site; state cookie `hackccm_oauth`) | `/api/auth/google` (GET+POST), `/api/auth/google/callback` | – | Google tokeninfo / token endpoint | KV users, sessions, oauth state | `webapp_google.py` |
 | P-03 | Local-dev auto-login (admin) | any request when `VERCEL != "1"` | – | – | KV `auth:users:admin@gmail.com` | `portal.auth._get_session_user` |
 | P-04 | Bootstrap catalog | `GET /api/redefined/bootstrap` | all flags | ledger, pearls, trials, decks, notes, MCQ index | – | `redefined_ui.redefined_bootstrap` |
 | P-05 | Today dashboard (suggested note, activity monitor, due counts, pearl of the day; the streak is shown as the first row of the profile menu since 2026-12-14). Since 2026-12-22 the strip is full width under the heading. | `?v=today` | – | bootstrap, progress | – | `redefined.js` `weekTraceHTML`, `suggestNote`, `streak` |

@@ -115,6 +115,14 @@ scripts/abx_cards/ (build.py, generator/, *.json, README.md)
   - Purpose: Source of the antibiotic cards. Writes drafts here, then writes the pilot plus loaded batches to antibiotic_cards/.
   - Usage: python scripts/abx_cards/build.py [--check]  (needs two gitignored CLSI files, see README.md)
 
+scripts/sign_out_everyone.py
+  - Purpose: Sign everyone out by deleting login sessions only (accounts and progress stay).
+  - Usage: python scripts/sign_out_everyone.py [--yes]
+
+scripts/test_security.py
+  - Purpose: Database access, sign-in and failed-read checks (fake database, fake Google).
+  - Usage: python scripts/test_security.py  (portal requirements + httpx)
+
 scripts/test_abx.py
   - Purpose: Card integrity and access checks for the Antibiotics page (local KV only).
   - Usage: python scripts/test_abx.py  (portal requirements + httpx)

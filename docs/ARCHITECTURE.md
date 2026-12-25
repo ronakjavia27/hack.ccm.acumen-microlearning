@@ -108,6 +108,8 @@ Hard rules that exist because of how this is wired:
 
 ### 5.2 KV store (not in git) **(verified)**
 
+Commands go to Upstash as a JSON body, never in the URL. `kv_get` returns None only when the key does not exist; a failed read or write raises `KVUnavailable`, which every app turns into 503 (`kv_unavailable_handler`). Never catch it and carry on with empty data: that is how records get overwritten.
+
 | Key | Writer | Content |
 |---|---|---|
 | `auth:users:{email}` | `portal.auth`, `webapp_google`, console accounts | profile, `password_hash` (`$sha256$salt$hash`), `features`, `is_admin` |
@@ -177,7 +179,7 @@ Hard rules that exist because of how this is wired:
 
 - **Build:** none. Vercel installs `requirements.txt`; `.vercelignore` strips pipeline/console/data folders from the bundle.
 - **Deploy:** push to `main` ⇒ Vercel redeploy. Pipelines and the console are the normal pushers.
-- **Tests:** **none automated.** `scripts/test_auth.py` is a manual diagnostic that re-implements hashing inline and does not import the portal's auth code. No CI (`.github/` absent). Verification today = import the app and exercise endpoints (see CLAUDE.md "Verification").
+- **Tests:** run by hand, no CI: `scripts/test_security.py` (database access, sign-in, failed reads), `test_abx.py`, `test_note_bundle.py`, `test_calculators.js`. `scripts/test_auth.py` is a manual diagnostic that re-implements hashing inline and does not import the portal's auth code. No CI (`.github/` absent). Verification today = import the app and exercise endpoints (see CLAUDE.md "Verification").
 - **Container:** `Dockerfile` is stale (R2).
 
 ## 11. Architectural risks

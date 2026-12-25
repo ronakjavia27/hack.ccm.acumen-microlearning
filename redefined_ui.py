@@ -46,11 +46,13 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
 import revamped_webapp as legacy
 from acumen_core.config import PORTAL_STATIC_DIR, THEORY_MDS_DIR as _THEORY_BASE
+from acumen_core.kv import KVUnavailable, kv_unavailable_handler
 from portal import abx
 from portal import guidelines as guideline_pages
 from portal import practical
 
 app = FastAPI(title="hack.CCM — redefined UI")
+app.add_exception_handler(KVUnavailable, kv_unavailable_handler)
 
 # Re-use every legacy route except the old home page (the old UI was removed).
 for _route in legacy.app.router.routes:
@@ -711,10 +713,12 @@ async def redefined_progress_patch(request: Request, body: dict):
     if isinstance(body.get("last"), dict):
         last = {k: str(v)[:300] for k, v in body["last"].items() if k in ("note", "deck", "at")}
         data["last"].update(last)
-    legacy._save_user_data(user["email"], PROGRESS_KEY, data)
+    # Both reads happen before the first write: a failed read must leave nothing half saved, because the browser resends.
     evs = body.get("history_add")
-    if isinstance(evs, list) and evs:
-        hist = legacy._user_data(user["email"], HISTORY_KEY)
+    evs = evs if isinstance(evs, list) else []
+    hist = legacy._user_data(user["email"], HISTORY_KEY) if evs else {}
+    legacy._save_user_data(user["email"], PROGRESS_KEY, data)
+    if evs:
         legacy._save_user_data(user["email"], HISTORY_KEY, _history_merge(hist, evs))
     return {"ok": True, "activity": data["activity"]}
 

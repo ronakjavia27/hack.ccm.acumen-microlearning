@@ -1,5 +1,7 @@
 import os, sys, json, secrets
 from datetime import datetime
+from html import escape
+from urllib.parse import urlsplit, urlunsplit
 from fastapi import FastAPI, Request, Response, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 
@@ -22,6 +24,7 @@ COOKIE_SECURE = revamped_webapp.COOKIE_SECURE
 GOOGLE_CLIENT_ID = os.environ.get("OAUTH_CLIENT_ID", "")
 GOOGLE_CLIENT_SECRET = os.environ.get("OAUTH_CLIENT_SECRET", "")
 PRODUCTION_DOMAIN = "hackccm.vercel.app"
+STATE_COOKIE_NAME = "hackccm_oauth"
 
 # Save the original dashboard HTML before we override LANDING_HTML
 ORIGINAL_DASHBOARD_HTML = revamped_webapp.LANDING_HTML
@@ -124,10 +127,7 @@ if (IS_PRODUCTION && HAS_GOOGLE_CLIENT) {{
       if (!r.ok) return r.json().then(function(d) {{ throw new Error(d.detail || 'Google auth failed'); }});
       return r.json();
     }}).then(function(data) {{
-      if (data.sid) {{
-        document.cookie = '{SESSION_COOKIE_NAME}=' + data.sid + ';path=/;max-age={SESSION_MAX_AGE}';
-        window.location.reload();
-      }}
+      if (data.ok) window.location.reload();
     }}).catch(function(err) {{
       errEl.textContent = err.message;
     }});
@@ -143,15 +143,6 @@ if (IS_PRODUCTION && HAS_GOOGLE_CLIENT) {{
   }} catch(e) {{
     document.getElementById('googleButtonWrapper').innerHTML = '<a href="' + location.origin + '/api/auth/google?redirect=' + encodeURIComponent(location.href) + '" style="display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border:1px solid #3A3226;border-radius:8px;color:#F1E4CE;text-decoration:none;font-size:14px;background:#1F1B14"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.6-5.9 8-11.3 8-6.4 0-11.6-5.2-11.6-11.6S17.6 12.8 24 12.8c3 0 5.7 1.1 7.8 2.9l5.7-5.7C34.1 6.7 29.4 4.5 24 4.5 12.7 4.5 3.5 13.7 3.5 25S12.7 45.5 24 45.5 44.5 36.3 44.5 25c0-1.6-.2-3.2-.5-4.7l-.4-.2z"/><path fill="#FF3D00" d="M4.9 14.7l6.6 4.9C13 15 18 12.8 24 12.8c3 0 5.7 1.1 7.8 2.9l5.7-5.7C34.1 6.7 29.4 4.5 24 4.5 16.1 4.5 9.2 8.6 5.7 14.5l-.8.2z"/><path fill="#4CAF50" d="M24 45.5c5.5 0 10.5-2 14.3-5.3l-6.6-5.6c-2.2 1.5-5 2.4-7.7 2.4-5.5 0-10.2-3.6-11.8-8.6l-6.8 5.3C9.2 41.4 16.1 45.5 24 45.5z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4.1 5.7l6.6 5.6c-.1.1 7.7-6 7.7-18.5 0-1.6-.2-3.2-.5-4.7l-.4-.1z"/></svg> Sign in with Google</a>';
   }}
-}}
-
-// Handle session param from redirect flow
-var params = new URLSearchParams(location.search);
-var sidParam = params.get('hackccm_sess');
-if (sidParam) {{
-  document.cookie = '{SESSION_COOKIE_NAME}=' + sidParam + ';path=/;max-age={SESSION_MAX_AGE}';
-  history.replaceState(null, '', location.pathname);
-  location.reload();
 }}
 
 function switchTab(t){{document.querySelectorAll('.tab').forEach(function(el){{el.classList.toggle('active',el.id==='tab'+t.charAt(0).toUpperCase()+t.slice(1))}});document.getElementById('loginForm').classList.toggle('hidden',t!=='login');document.getElementById('signupForm').classList.toggle('hidden',t!=='signup')}}
@@ -180,10 +171,6 @@ async def google_auth_redirect(request: Request, redirect: str = ""):
     hostname = request.url.hostname
     is_production = hostname == PRODUCTION_DOMAIN
     has_client = bool(GOOGLE_CLIENT_ID)
-
-    state = secrets.token_urlsafe(16)
-    if redirect:
-        _kv_set(f"auth:oauth:state:{state}", {"redirect": redirect, "created_at": datetime.utcnow().isoformat()}, ttl=600)
 
     if not is_production or not has_client:
         if not is_production:
@@ -214,6 +201,9 @@ p{{color:#C4B18C;font-size:14px;margin-bottom:16px;line-height:1.5}}
 </body>
 </html>"""
         return HTMLResponse(content=html)
+
+    state = secrets.token_urlsafe(16)
+    _kv_set(f"auth:oauth:state:{state}", {"redirect": _safe_redirect(redirect), "created_at": datetime.utcnow().isoformat()}, ttl=600)
 
     # Production: render GSI button + server-side redirect fallback
     from urllib.parse import urlencode
@@ -278,10 +268,7 @@ function handleCredentialResponse(response) {{
     if (!r.ok) return r.json().then(function(d) {{ throw new Error(d.detail || 'Auth failed'); }});
     return r.json();
   }}).then(function(data) {{
-    if (data.sid) {{
-      document.cookie = '{SESSION_COOKIE_NAME}=' + data.sid + ';path=/;max-age={SESSION_MAX_AGE}';
-      window.location.href = data.redirect || '/';
-    }}
+    if (data.ok) window.location.href = '/';
   }}).catch(function(err) {{
     errEl.textContent = err.message;
     document.getElementById('fallbackSection').style.display = 'block';
@@ -302,159 +289,131 @@ try {{
 </script>
 </body>
 </html>"""
-    return HTMLResponse(content=html)
+    resp = HTMLResponse(content=html)
+    # The callback accepts this state only from the browser that holds this cookie.
+    resp.set_cookie(key=STATE_COOKIE_NAME, value=state, max_age=600, path="/api/auth/google",
+                    httponly=True, samesite="lax", secure=COOKIE_SECURE)
+    return resp
 
 # =====================================================================
 # GOOGLE OAUTH — credential handler
 # =====================================================================
 
-@app.post("/api/auth/google")
-async def google_auth_handler(body: dict, response: Response):
+def _safe_redirect(url):
+    """A path on this site, or "/". Never another host, so a crafted link can not send a signed-in user away."""
     try:
-        credential = body.get("credential", "")
-        if not credential:
-            raise HTTPException(400, "Missing credential")
+        u = urlsplit(str(url or ""))
+        host = u.hostname
+    except ValueError:
+        return "/"
+    if (u.scheme or u.netloc) and not (u.scheme == "https" and host == PRODUCTION_DOMAIN):
+        return "/"
+    path = urlunsplit(("", "", u.path or "/", u.query, u.fragment))
+    if not path.startswith("/") or path.startswith("//") or "\\" in path or not path.isprintable():
+        return "/"
+    return path
 
-        import requests as http
-        verify = http.get(f"https://oauth2.googleapis.com/tokeninfo?id_token={credential}", timeout=10)
-        if not verify.ok:
-            raise HTTPException(401, "Invalid Google credential")
 
-        info = verify.json()
-        email = str(info.get("email", "")).strip().lower()
-        if not email or not info.get("email_verified"):
-            raise HTTPException(401, "Email not verified")
+def _google_identity(id_token):
+    """Claims of a Google ID token issued for this app to a verified email; HTTPException otherwise."""
+    if not GOOGLE_CLIENT_ID:
+        raise HTTPException(503, "Google Sign-In is not configured")
+    import requests as http
+    try:
+        verify = http.get("https://oauth2.googleapis.com/tokeninfo", params={"id_token": id_token}, timeout=10)
+        info = verify.json() if verify.ok else None
+    except (http.RequestException, ValueError):
+        raise HTTPException(503, "Google did not answer. Please try again.")
+    if not isinstance(info, dict) or info.get("aud") != GOOGLE_CLIENT_ID:
+        raise HTTPException(401, "Invalid Google credential")
+    if info.get("iss") not in ("accounts.google.com", "https://accounts.google.com"):
+        raise HTTPException(401, "Invalid Google credential")
+    # tokeninfo sends "true"/"false" as text, and the text "false" is truthy
+    if not info.get("email") or str(info.get("email_verified")).lower() != "true":
+        raise HTTPException(401, "Email not verified")
+    return info
 
-        google_uid = info.get("sub", "")
-        given_name = str(info.get("given_name", "") or "")
-        family_name = str(info.get("family_name", "") or "")
-        full_name = str(info.get("name", "") or "")
 
-        now = datetime.utcnow().isoformat()
+def _google_login(info):
+    """Create or update the account for a verified Google identity; returns a new session id."""
+    email = str(info["email"]).strip().lower()
+    given_name = str(info.get("given_name", "") or "")
+    family_name = str(info.get("family_name", "") or "")
+    full_name = str(info.get("name", "") or "")
+    now = datetime.utcnow().isoformat()
+    user = _kv_get(f"auth:users:{email}")       # raises when the database is down, so a real account is never replaced
+    if isinstance(user, dict):
+        user.pop("password_hash", None)
+        user["first_name"] = user.get("first_name") or given_name or full_name
+        user["last_name"] = user.get("last_name") or family_name
+    else:
+        user = {"email": email, "first_name": given_name or full_name, "last_name": family_name,
+                "created_at": now, "features": {}}
+    user.update(google_uid=info.get("sub", ""), auth_provider="google", last_login=now)
+    _kv_set(f"auth:users:{email}", user)
+    sid = _session_id()
+    _kv_set(f"auth:session:{sid}", {"email": email, "created_at": now}, ttl=SESSION_MAX_AGE)
+    return sid
 
-        # Check if user exists by email — overwrite with Google data
-        existing = _kv_get(f"auth:users:{email}")
-        if existing and isinstance(existing, dict):
-            existing["google_uid"] = google_uid
-            existing["auth_provider"] = "google"
-            existing.pop("password_hash", None)
-            existing["first_name"] = existing.get("first_name") or given_name or full_name
-            existing["last_name"] = existing.get("last_name") or family_name
-            existing["last_login"] = now
-            user = existing
-        else:
-            user = {
-                "email": email,
-                "google_uid": google_uid,
-                "auth_provider": "google",
-                "first_name": given_name or full_name,
-                "last_name": family_name,
-                "created_at": now,
-                "last_login": now,
-                "features": {},
-            }
 
-        _kv_set(f"auth:users:{email}", user)
+def _set_session_cookie(response, sid):
+    response.set_cookie(key=SESSION_COOKIE_NAME, value=sid, max_age=SESSION_MAX_AGE, httponly=True, samesite="lax", secure=COOKIE_SECURE)
 
-        sid = _session_id()
-        _kv_set(f"auth:session:{sid}", {"email": email, "created_at": now}, ttl=SESSION_MAX_AGE)
-        response.set_cookie(key=SESSION_COOKIE_NAME, value=sid, max_age=SESSION_MAX_AGE, httponly=True, samesite="lax", secure=COOKIE_SECURE)
 
-        # Resolve redirect from state
-        state_key = body.get("state", "")
-        redirect_to = None
-        if state_key:
-            state_data = _kv_get(f"auth:oauth:state:{state_key}")
-            if state_data and isinstance(state_data, dict):
-                redirect_to = state_data.get("redirect", "")
-            _kv_delete(f"auth:oauth:state:{state_key}")
-
-        return {"ok": True, "sid": sid, "redirect": redirect_to}
-    except HTTPException:
-        raise
-    except Exception as e:
-        import traceback
-        return JSONResponse(500, {"error": type(e).__name__, "detail": str(e), "traceback": traceback.format_exc()})
+@app.post("/api/auth/google")
+async def google_auth_handler(request: Request, body: dict, response: Response):
+    origin = request.headers.get("origin")
+    if origin and urlsplit(origin).netloc != request.headers.get("host"):
+        raise HTTPException(403, "Sign-in must start on this site")
+    credential = str(body.get("credential", "") or "")
+    if not credential:
+        raise HTTPException(400, "Missing credential")
+    _set_session_cookie(response, _google_login(_google_identity(credential)))
+    return {"ok": True}
 
 # =====================================================================
 # GOOGLE OAUTH — server-side redirect callback
 # =====================================================================
 
+def _callback_page(title, detail="", status=200):
+    note = f"<p style='color:#f55;margin:12px 0'>{escape(str(detail))}</p>" if detail else ""
+    return HTMLResponse(f"<html><body style='background:#1F1B14;color:#F1E4CE;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh'><div style='text-align:center'><h2>{escape(title)}</h2>{note}<a href='/' style='color:#E8B778'>Back to home</a></div></body></html>", status_code=status)
+
+
 @app.get("/api/auth/google/callback")
 async def google_oauth_callback(request: Request, code: str = "", state: str = "", error: str = ""):
     if error or not code:
-        return HTMLResponse(f"<html><body style='background:#1F1B14;color:#F1E4CE;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh'><div style='text-align:center'><h2>Sign-in cancelled or failed</h2><p style='color:#f55;margin:12px 0'>{error or 'No authorization code received'}</p><a href='/' style='color:#E8B778'>Back to home</a></div></body></html>")
+        return _callback_page("Sign-in cancelled or failed", error or "No authorization code received")
 
-    # Verify state
+    own_state = request.cookies.get(STATE_COOKIE_NAME, "")
+    if not state or not secrets.compare_digest(own_state.encode(), state.encode()):
+        return _callback_page("Invalid or expired state", status=403)
     state_data = _kv_get(f"auth:oauth:state:{state}")
-    if not state_data or not isinstance(state_data, dict):
-        return HTMLResponse("<html><body style='background:#1F1B14;color:#F1E4CE;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh'><div style='text-align:center'><h2>Invalid or expired state</h2><a href='/' style='color:#E8B778'>Back to home</a></div></body></html>", status_code=403)
-    redirect_to = state_data.get("redirect", "/")
+    if not isinstance(state_data, dict):
+        return _callback_page("Invalid or expired state", status=403)
     _kv_delete(f"auth:oauth:state:{state}")
 
     # Exchange code for tokens
     import requests as http
-    token_resp = http.post("https://oauth2.googleapis.com/token", data={
-        "code": code,
-        "client_id": GOOGLE_CLIENT_ID,
-        "client_secret": GOOGLE_CLIENT_SECRET,
-        "redirect_uri": f"https://{PRODUCTION_DOMAIN}/api/auth/google/callback",
-        "grant_type": "authorization_code",
-    }, timeout=10)
-    if not token_resp.ok:
-        return HTMLResponse(f"<html><body style='background:#1F1B14;color:#F1E4CE;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh'><div style='text-align:center'><h2>Token exchange failed</h2><p style='color:#f55;margin:12px 0'>{token_resp.status_code}</p><a href='/' style='color:#E8B778'>Back to home</a></div></body></html>", status_code=502)
-
-    tokens = token_resp.json()
-    id_token = tokens.get("id_token", "")
+    try:
+        token_resp = http.post("https://oauth2.googleapis.com/token", data={
+            "code": code,
+            "client_id": GOOGLE_CLIENT_ID,
+            "client_secret": GOOGLE_CLIENT_SECRET,
+            "redirect_uri": f"https://{PRODUCTION_DOMAIN}/api/auth/google/callback",
+            "grant_type": "authorization_code",
+        }, timeout=10)
+        id_token = token_resp.json().get("id_token", "") if token_resp.ok else ""
+    except (http.RequestException, ValueError):
+        id_token = ""
     if not id_token:
-        return HTMLResponse("<html><body style='background:#1F1B14;color:#F1E4CE;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh'><div style='text-align:center'><h2>No ID token received</h2><a href='/' style='color:#E8B778'>Back to home</a></div></body></html>", status_code=502)
+        return _callback_page("Token exchange failed", status=502)
+    try:
+        sid = _google_login(_google_identity(id_token))
+    except HTTPException as e:
+        return _callback_page("Sign-in failed", e.detail, e.status_code)
 
-    # Verify the ID token via Google's tokeninfo endpoint
-    verify = http.get(f"https://oauth2.googleapis.com/tokeninfo?id_token={id_token}", timeout=10)
-    if not verify.ok:
-        return HTMLResponse("<html><body style='background:#1F1B14;color:#F1E4CE;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh'><div style='text-align:center'><h2>Token verification failed</h2><a href='/' style='color:#E8B778'>Back to home</a></div></body></html>", status_code=502)
-
-    info = verify.json()
-    email = str(info.get("email", "")).strip().lower()
-    if not email or not info.get("email_verified"):
-        return HTMLResponse("<html><body style='background:#1F1B14;color:#F1E4CE;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh'><div style='text-align:center'><h2>Email not verified</h2><a href='/' style='color:#E8B778'>Back to home</a></div></body></html>", status_code=403)
-
-    google_uid = info.get("sub", "")
-    given_name = str(info.get("given_name", "") or "")
-    family_name = str(info.get("family_name", "") or "")
-    now = datetime.utcnow().isoformat()
-
-    existing = _kv_get(f"auth:users:{email}")
-    if existing and isinstance(existing, dict):
-        existing["google_uid"] = google_uid
-        existing["auth_provider"] = "google"
-        existing.pop("password_hash", None)
-        existing["first_name"] = existing.get("first_name") or given_name or family_name
-        existing["last_name"] = existing.get("last_name") or family_name
-        existing["last_login"] = now
-        user = existing
-    else:
-        user = {
-            "email": email,
-            "google_uid": google_uid,
-            "auth_provider": "google",
-            "first_name": given_name or info.get("name", ""),
-            "last_name": family_name,
-            "created_at": now,
-            "last_login": now,
-            "features": {},
-        }
-
-    _kv_set(f"auth:users:{email}", user)
-
-    sid = _session_id()
-    _kv_set(f"auth:session:{sid}", {"email": email, "created_at": now}, ttl=SESSION_MAX_AGE)
-
-    # Redirect back with session cookie
-    sep = "&" if "?" in redirect_to else "?"
-    redirect_url = f"{redirect_to}{sep}hackccm_sess={sid}"
-    resp = HTMLResponse(status_code=302)
-    resp.headers["Location"] = redirect_url
-    resp.set_cookie(key=SESSION_COOKIE_NAME, value=sid, max_age=SESSION_MAX_AGE, httponly=True, samesite="lax", secure=COOKIE_SECURE)
+    resp = Response(status_code=302, headers={"Location": _safe_redirect(state_data.get("redirect"))})
+    _set_session_cookie(resp, sid)
+    resp.delete_cookie(STATE_COOKIE_NAME, path="/api/auth/google")
     return resp
-

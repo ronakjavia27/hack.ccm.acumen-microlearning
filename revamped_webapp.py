@@ -22,6 +22,7 @@ UI itself is served by redefined_ui.py.
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import HTMLResponse
 
+from acumen_core.kv import KVUnavailable, kv_unavailable_handler
 from portal import auth as _auth, bookmarks as _bookmarks, content as _content
 from portal import bundles as bundles, loaders as _loaders, render as _render, settings as _settings
 
@@ -32,6 +33,7 @@ for _mod in (_settings, _auth, _loaders, _render, _bookmarks, _content):
 del _mod
 
 app = FastAPI()
+app.add_exception_handler(KVUnavailable, kv_unavailable_handler)
 
 # ---- Landing page HTML ----
 LANDING_HTML = """<!DOCTYPE html>

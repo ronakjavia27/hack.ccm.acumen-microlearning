@@ -53,43 +53,58 @@ def _save(data):
     os.replace(tmp, _KV_FILE)
 
 
-def kv_get(key: str):
-    if _use_upstash():
-        import requests
+class KVUnavailable(RuntimeError):
+    """The database did not answer. Not the same as "no such key" (kv_get returns None for that):
+    a caller that treats a failed read as empty data would save that emptiness over the real record."""
+
+
+def _command(*args, timeout=5):
+    """Run one Upstash command. Arguments travel as a JSON array in the body, never in the URL, so a
+    key or value can not change which command runs. One retry; GET/SET/DEL/KEYS are safe to repeat."""
+    import requests
+    err = None
+    for _ in range(2):
         try:
-            r = requests.get(f"{KV_URL}/get/{key}", headers={"Authorization": f"Bearer {KV_TOKEN}"}, timeout=5)
-            if r.ok:
-                res = r.json().get("result")
-                if res is not None:
-                    if isinstance(res, str):
-                        parsed = json.loads(res)
-                        if isinstance(parsed, dict) and "value" in parsed:
-                            raw = parsed["value"]
-                            return json.loads(raw) if raw and isinstance(raw, str) else raw
-                        return parsed
-                    if isinstance(res, dict):
-                        raw = res.get("value")
-                        return json.loads(raw) if raw and isinstance(raw, str) else raw
-                    return res
+            r = requests.post(KV_URL, json=[str(a) for a in args],
+                              headers={"Authorization": f"Bearer {KV_TOKEN}"}, timeout=timeout)
+            data = r.json()
+            if r.ok and isinstance(data, dict) and "result" in data:
+                return data["result"]
+            err = f"HTTP {r.status_code}"
+        except (requests.RequestException, ValueError) as e:
+            err = type(e).__name__
+    print(f"[kv] {args[0]} failed: {err}")      # command name only: keys hold emails and session ids
+    raise KVUnavailable(f"database unavailable ({err})")
+
+
+def kv_get(key: str):
+    """The stored value, or None when the key does not exist. Raises KVUnavailable when the read failed."""
+    if _use_upstash():
+        res = _command("GET", key)
+        if res is None:
             return None
-        except Exception:
-            return None
+        try:
+            parsed = json.loads(res) if isinstance(res, str) else res
+            if isinstance(parsed, dict) and "value" in parsed:
+                raw = parsed["value"]
+                return json.loads(raw) if raw and isinstance(raw, str) else raw
+            return parsed
+        except ValueError as e:
+            raise KVUnavailable("stored value is not readable") from e
     with _lock:
         data = _load()
         return data.get(key)
 
 
 def kv_set(key: str, value, ttl=None):
+    """Store a value. Raises KVUnavailable when it was not saved."""
     if _use_upstash():
-        import requests
-        try:
-            url = f"{KV_URL}/set/{key}"
-            if ttl:
-                url += f"?EX={int(ttl)}"
-            r = requests.post(url, json={"key": key, "value": json.dumps(value)}, headers={"Authorization": f"Bearer {KV_TOKEN}"}, timeout=5)
-            return r.ok
-        except Exception:
-            return False
+        # {"key","value"} envelope: the format every stored record already has
+        args = ["SET", key, json.dumps({"key": key, "value": json.dumps(value)})]
+        if ttl:
+            args += ["EX", int(ttl)]
+        _command(*args)
+        return True
     with _lock:
         data = _load()
         data[key] = value
@@ -99,12 +114,8 @@ def kv_set(key: str, value, ttl=None):
 
 def kv_delete(key: str):
     if _use_upstash():
-        import requests
-        try:
-            r = requests.post(f"{KV_URL}/del/{key}", headers={"Authorization": f"Bearer {KV_TOKEN}"}, timeout=5)
-            return r.ok
-        except Exception:
-            return False
+        _command("DEL", key)
+        return True
     with _lock:
         data = _load()
         data.pop(key, None)
@@ -114,18 +125,22 @@ def kv_delete(key: str):
 
 def kv_scan(pattern: str):
     if _use_upstash():
-        import requests
-        try:
-            r = requests.get(f"{KV_URL}/keys/{pattern}", headers={"Authorization": f"Bearer {KV_TOKEN}"}, timeout=10)
-            if r.ok:
-                res = r.json().get("result")
-                if isinstance(res, list):
-                    return res
-                return []
-            return []
-        except Exception:
-            return []
+        res = _command("KEYS", pattern, timeout=10)
+        return res if isinstance(res, list) else []
     with _lock:
         data = _load()
         regex = re.escape(pattern).replace(r"\*", ".*")
         return [k for k in data if re.match(regex, k)]
+
+
+async def kv_unavailable_handler(request, exc):
+    """FastAPI handler for KVUnavailable: 503 and "try again", as JSON for API calls and a small page otherwise."""
+    from fastapi.responses import HTMLResponse, JSONResponse
+    headers = {"Cache-Control": "no-store", "Retry-After": "5"}
+    msg = "The database did not answer, so nothing was changed. Please try again in a moment."
+    if "/api/" in request.url.path or "text/html" not in request.headers.get("accept", ""):
+        return JSONResponse(status_code=503, content={"detail": msg}, headers=headers)
+    return HTMLResponse(status_code=503, headers=headers, content=(
+        '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>hack.CCM</title><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:20vh auto;padding:0 20px">'
+        f'<h1 style="font-size:1.4rem">Could not load hack.CCM</h1><p>{msg}</p><p><a href="">Try again</a></p></body></html>'))

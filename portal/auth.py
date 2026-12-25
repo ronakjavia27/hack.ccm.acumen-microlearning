@@ -2,6 +2,7 @@
 and the /api/signup|login|logout|me|debug + /api/admin/users* routes."""
 
 import os
+import re
 import secrets
 import hashlib
 from datetime import datetime
@@ -18,10 +19,11 @@ router = APIRouter()
 # =====================================================================
 
 SESSION_COOKIE_NAME = "hackccm_sess"
+_EMAIL_RE = re.compile(r"[^\s@/\\]+@[^\s@/\\]+")
 SESSION_MAX_AGE = 2592000  # 30 days
 COOKIE_SECURE = os.environ.get("VERCEL", "").lower() == "1"
 
-from acumen_core.kv import kv_get as _kv_get, kv_set as _kv_set, kv_delete as _kv_delete, kv_scan as _kv_scan
+from acumen_core.kv import kv_get as _kv_get, kv_set as _kv_set, kv_delete as _kv_delete, kv_scan as _kv_scan, KVUnavailable
 
 # =====================================================================
 
@@ -196,7 +198,7 @@ async def api_signup(body: dict, response: Response):
     try:
         email = str(body.get("email", "")).strip().lower()
         password = body.get("password", "")
-        if not email or "@" not in email:
+        if len(email) > 254 or not _EMAIL_RE.fullmatch(email):
             raise HTTPException(400, "Valid email required")
         if len(password) < 8:
             raise HTTPException(400, "Password must be at least 8 characters")
@@ -217,11 +219,11 @@ async def api_signup(body: dict, response: Response):
         _kv_set(f"auth:session:{sid}", {"email": email, "created_at": datetime.utcnow().isoformat()}, ttl=SESSION_MAX_AGE)
         response.set_cookie(key=SESSION_COOKIE_NAME, value=sid, max_age=SESSION_MAX_AGE, httponly=True, samesite="lax", secure=COOKIE_SECURE)
         return {"ok": True, "email": email}
-    except HTTPException:
+    except (HTTPException, KVUnavailable):
         raise
     except Exception as e:
-        import traceback
-        return JSONResponse(500, {"error": type(e).__name__, "detail": str(e), "traceback": traceback.format_exc()})
+        print(f"[auth] signup failed: {type(e).__name__}")
+        return JSONResponse(status_code=500, content={"detail": "Something went wrong. Please try again."})
 
 @router.post("/api/login")
 async def api_login(body: dict, response: Response):
@@ -242,11 +244,11 @@ async def api_login(body: dict, response: Response):
         _kv_set(f"auth:session:{sid}", {"email": email, "created_at": datetime.utcnow().isoformat()}, ttl=SESSION_MAX_AGE)
         response.set_cookie(key=SESSION_COOKIE_NAME, value=sid, max_age=SESSION_MAX_AGE, httponly=True, samesite="lax", secure=COOKIE_SECURE)
         return {"ok": True, "email": email}
-    except HTTPException:
+    except (HTTPException, KVUnavailable):
         raise
     except Exception as e:
-        import traceback
-        return JSONResponse(500, {"error": type(e).__name__, "detail": str(e), "traceback": traceback.format_exc()})
+        print(f"[auth] login failed: {type(e).__name__}")
+        return JSONResponse(status_code=500, content={"detail": "Something went wrong. Please try again."})
 
 @router.post("/api/logout")
 async def api_logout(request: Request, response: Response):

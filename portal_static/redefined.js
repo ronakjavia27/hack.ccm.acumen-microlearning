@@ -13,7 +13,9 @@ var color=function(s){return (D&&D.colors&&D.colors[s])||hashColor(s||'')};
 function md(src){return window.marked?marked.parse(String(src||'')):'<pre style="white-space:pre-wrap">'+esc(src)+'</pre>'}
 function mdi(src){return window.marked?marked.parseInline(esc(src)):esc(src)}
 function mathify(el){if(window.renderMathInElement&&el){try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}}
-function api(url,opts){return fetch(url,Object.assign({credentials:'same-origin'},opts||{})).then(function(r){if(r.status===401){location.reload()}return r.json()})}
+function api(url,opts){return fetch(url,Object.assign({credentials:'same-origin'},opts||{})).then(function(r){if(r.status===401){location.reload()}if(r.status===503)return dbDown();return r.json()})}
+/* 503 = the database did not answer: say so and reject, so no view mistakes the error for empty data */
+function dbDown(){toast('The database did not answer. Please try again.');$$('.empty').forEach(function(e){if(e.textContent==='Loading…')e.textContent='Could not load this. Go back and try again.'});return Promise.reject(new Error('503'))}
 function trunc(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s}
 function count(arr,key){var m={};arr.forEach(function(x){var k=x[key]||'Other';m[k]=(m[k]||0)+1});return m}
 function keysBy(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]||a.localeCompare(b)})}
@@ -37,18 +39,31 @@ function hist(ev){var d=today(),h=pending.hist,e=null;for(var i=0;i<h.length;i++
 function bump(n,ev){var t=today();if(pending.activity_inc&&pending.act_d&&pending.act_d!==t)flush();pending.activity_inc+=n||1;pending.act_d=t;PR.activity[t]=(PR.activity[t]||0)+(n||1);if(ev)hist(ev);later();renderStreak()}
 function setLast(o){pending.last=Object.assign(pending.last||{},o);PR.last=Object.assign(PR.last||{},o);later()}
 function later(){clearTimeout(flushT);flushT=setTimeout(flush,1200)}
-function flush(){
+function flush(leaving){
   var body={},any=false;
   ['cards','mcq','notes'].forEach(function(k){if(Object.keys(pending[k]).length){body[k]=pending[k];any=true}});
   if(pending.activity_inc){body.activity_inc=pending.activity_inc;body.activity_date=pending.act_d||today();any=true}
   if(pending.hist.length){body.history_add=pending.hist;any=true}
   if(pending.last){body.last=pending.last;any=true}
-  if(!any)return Promise.resolve();
+  if(!any)return drain(leaving);
   pending={cards:{},mcq:{},notes:{},activity_inc:0,act_d:'',hist:[],last:null};
-  return fetch('/api/redefined/progress',{method:'PATCH',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(function(){});
+  outbox.push({body:body,busy:false});return drain(leaving);
 }
-window.addEventListener('pagehide',flush);
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+/* Saves wait in outbox until the server confirms them; a failed one is sent again, oldest first, while the page is open */
+var outbox=[],retryT=null,warned=false;
+function drain(leaving){
+  if(leaving)return Promise.all(outbox.filter(function(b){return !b.busy}).map(send));
+  if(!outbox.length||outbox[0].busy)return Promise.resolve();
+  return send(outbox[0]).then(function(ok){if(ok)return drain()});
+}
+function send(b){b.busy=true;
+  return fetch('/api/redefined/progress',{method:'PATCH',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(b.body)}).then(function(r){
+    if([429,502,503,504].indexOf(r.status)>-1)throw r.status;
+    outbox=outbox.filter(function(x){return x!==b});warned=false;return true;
+  }).catch(function(){b.busy=false;clearTimeout(retryT);retryT=setTimeout(drain,15000);if(!warned){warned=true;toast('Not saved yet. Trying again shortly.')}return false});
+}
+window.addEventListener('pagehide',function(){flush(true)});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush(true)});
 function streak(){var n=0,d=new Date();if(!(PR.activity[today()]>0))d.setDate(d.getDate()-1);
   for(var g=0;g<400;g++){var k=ymd(d);if(PR.activity[k]>0){n++;d.setDate(d.getDate()-1)}else break}return n}
 function streakRow(){var n=streak();return ic('i-flame')+'<span>'+(n?n+' day streak':'Start a streak today')+'</span>'}
@@ -125,7 +140,7 @@ document.addEventListener('click',function(e){
 var ACT={
   about:function(){modal(md(D.disclaimer),[['Close','']])},
   feedback:function(){window.open(D.links.feedback,'_blank','noopener')},
-  logout:function(){flush();try{idbSet('pearls',null)}catch(e){}fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(function(){location.href='/'})},
+  logout:function(){flush();try{idbSet('pearls',null)}catch(e){}fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(function(r){if(r.ok)location.href='/';else toast('Could not sign out. Please try again.')})},
   palette:function(){openPalette()},
   closeReader:function(){closeReader()}
 };
@@ -952,8 +967,8 @@ function loadBM(){if(!D.features.bookmarks)return Promise.resolve();return api('
   /* saved papers cannot be opened any more (removed 2026-12-25): left out here, still in the account */
   Object.keys(BM.items).forEach(function(k){var i=BM.items[k];if(i.kind!=='paper')return;
     if(guidelines().some(function(a){return 'paper:'+a.file_name===k}))i.kind='guideline';else delete BM.items[k]})}).catch(function(){})}
-function toggleBM(ref,meta){if(BM.items[ref])return fetch('/api/bookmarks?ref='+encodeURIComponent(ref),{method:'DELETE',credentials:'same-origin'}).then(function(){delete BM.items[ref];toast('Removed from Saved')});
-  return fetch('/api/bookmarks',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({ref:ref},meta))}).then(function(r){return r.json()}).then(function(r){if(r.item){BM.items[ref]=r.item;toast('Saved')}})}
+function toggleBM(ref,meta){if(BM.items[ref])return fetch('/api/bookmarks?ref='+encodeURIComponent(ref),{method:'DELETE',credentials:'same-origin'}).then(function(r){if(!r.ok)return toast('Could not remove it. Please try again.');delete BM.items[ref];toast('Removed from Saved')});
+  return fetch('/api/bookmarks',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({ref:ref},meta))}).then(function(r){return r.json()}).then(function(r){if(r.item){BM.items[ref]=r.item;toast('Saved')}else toast(r.detail||'Could not save it. Please try again.')})}
 
 /* ---------------- Command palette ---------------- */
 var palSel=0,palItems=[],palT=null;
@@ -1296,7 +1311,7 @@ $('#acctMenu').addEventListener('click',function(e){if(e.target.closest('.acct-i
 syncTheme();
 var slowT=setTimeout(function(){var n=$('#skelNote');if(n)n.textContent='Waking the server, this can take a few seconds…'},6000);
 function bootFail(){clearTimeout(slowT);var v=$('#view');v.removeAttribute('aria-busy');v.innerHTML='<div class="card skelerr" role="alert"><h2 class="serif" style="margin:0">Could not load hack.CCM</h2><p class="muted" style="margin:0">The server did not answer. Check your connection and try again.</p><button class="btn primary" id="bootRetry">Try again</button></div>';$('#bootRetry').onclick=function(){location.reload()}}
-Promise.all([api('/api/redefined/bootstrap'),api('/api/redefined/progress').catch(function(){return null})]).then(function(r){if(!r[0]||!r[0].user)throw new Error('bootstrap');return r}).then(function(r){
+Promise.all([api('/api/redefined/bootstrap'),api('/api/redefined/progress')]).then(function(r){if(!r[0]||!r[0].user||!r[1]||!r[1].cards)throw new Error('bootstrap');return r}/* no progress = no start: studying from a blank state would overwrite real card schedules */).then(function(r){
   clearTimeout(slowT);$('#view').removeAttribute('aria-busy');
   D=r[0];D.pnotes=[];((D.practical&&D.practical.tiles)||[]).forEach(function(t){t.topics.forEach(function(x){D.pnotes.push({id:x.id,rel:x.id,title:x.title,system:t.title,subtopic:x.subtopic||'',words:x.words,fmt:'html',kind:'practical',order:x.order})})});if(r[1])PR=Object.assign(PR,r[1]);
   if(D.local_dev){$('#logoutBtn').style.display='none';$('#logoutBtn2').style.display='none'}
