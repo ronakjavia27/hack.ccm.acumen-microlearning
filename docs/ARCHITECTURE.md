@@ -24,7 +24,7 @@ A clinical-microlearning platform for critical care. Three cooperating programs 
 ## 2. Technology stack **(verified)**
 
 - **Backend:** Python 3.11, FastAPI (+uvicorn locally), `requests`, `python-dotenv`, `openpyxl` (imported at module top by `acumen_core.tracking`, so required even by the portal).
-- **Portal frontend:** one vanilla-JS SPA (`portal_static/redefined.js`, 847 lines, no build step) + `redefined.css`; CDN `marked`, `KaTeX`, Google Fonts; IndexedDB (`hc2`) for the pearl cache; `localStorage` for theme/digest.
+- **Portal frontend:** one vanilla-JS SPA (`portal_static/redefined.js`, no build step) + `redefined.css`; CDN `marked`, `KaTeX`, Google Fonts; IndexedDB (`hc2`) for the pearl cache and the last catalogue + progress (`boot`, `prog`: drawn first on the next visit, then refreshed; same account and script version only; deleted at sign-out); `localStorage` for theme/digest.
 - **Console frontend:** vanilla ES modules (`dashboard/static/`), installable PWA (`sw.js`).
 - **LLMs:** OpenRouter (default) and Google Gemini via `acumen_core/llm.py`; OpenAI-compatible direct calls via `execute_openai_compat`.
 - **Storage:** JSON files in git; Upstash REST KV (`acumen_core/kv.py`) with a local-file fallback.
@@ -128,7 +128,7 @@ Hard rules that exist because of how this is wired:
 
 1. `GET /` → `redefined_ui.redefined_home`: no session → `LANDING_HTML` (Google landing); session → `PAGE_HTML` shell that loads `/assets/redefined.{css,js}?v=<sha256[:12]>` (immutable cache).
 2. SPA calls `GET /api/redefined/bootstrap` once. It returns the **whole catalog**: articles, pearl topics, trials, decks **including all card text**, note index (no markdown bodies), MCQ index (no answers), colours, feature flags. Per-feature gating happens here (`_has_feature`).
-3. Heavy bodies are lazy: `/api/redefined/note`, `/guideline`, `/mcqs?ids=` (returns full questions **with answers**), `/pearls/all` (cached in IndexedDB keyed by `pearl_ver`), `/api/trial/{slug}` (unified `hackccm.trial/v1` record; accepts legacy ESBICM slugs).
+3. `abx.js` and `calculators.js` load on demand (`loadJs`). Heavy bodies are lazy, started on touch or hover (`warm`) and kept in memory for 10 minutes (`grab`): `/api/redefined/note`, `/guideline`, `/mcqs?ids=` (returns full questions **with answers**), `/pearls/all` (cached in IndexedDB keyed by `pearl_ver`), `/api/trial/{slug}` (unified `hackccm.trial/v1` record; accepts legacy ESBICM slugs).
 4. All progress is computed **client-side** and synced with a debounced `PATCH /api/redefined/progress` (1.2 s, `keepalive` on `pagehide`). The same PATCH carries `activity_date` (client local date for the day count) and `history_add` events; `flush()` returns its promise so the day sheet can flush before reading. The server stores whatever fits the size caps; it does not recompute scores.
 5. Every 200 GET passes `_RevalidateMiddleware` (weak ETag, `private, no-cache`, `Vary: Cookie`; 304 on match).
 6. HTML topics: the SPA fetches the note (`html` field), builds `srcdoc` with an injected bridge and renders it in `<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox">` (no `allow-same-origin`); the frame posts height, headings and anchor clicks to the portal with a per-mount token, and the portal posts the theme back. The Expand viewer (`#tblView`, `<iframe sandbox="">`) re-parses the stored HTML with `DOMParser`. Cards and Topics are URL-driven by `spec`; Serendipity seen sets live in `localStorage` only (per user, per device).

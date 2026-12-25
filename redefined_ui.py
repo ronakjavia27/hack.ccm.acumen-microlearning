@@ -890,9 +890,12 @@ async def redefined_admin_user_progress(request: Request, body: dict):
 
 @app.get("/", response_class=HTMLResponse)
 async def redefined_home(request: Request):
-    if not legacy._get_session_user(request):
+    user = legacy._get_session_user(request)
+    if not user:
         return HTMLResponse(content=legacy.LANDING_HTML)
-    return HTMLResponse(content=PAGE_HTML)
+    # The browser keeps the last catalogue on the device; this key says whose it is, so nobody is shown another person's copy.
+    key = hashlib.sha256(("hc2-device|" + str(user.get("email", "")).lower()).encode("utf-8")).hexdigest()[:20]
+    return HTMLResponse(content=PAGE_HTML.replace("__USER_KEY__", key))
 
 
 # ECMO console trainer: one self-contained page (own nav, full screen, hash routing), so it is not an SPA view.
@@ -923,6 +926,10 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <script>(function(){var t=localStorage.getItem('hc2-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t;var f=localStorage.getItem('hc2-fs');if(f)document.documentElement.style.setProperty('--read-fs',f+'px')})();</script>
 <link rel="stylesheet" href="/assets/redefined.css?v=__CSS_V__">
 <meta name="abx-css" content="/assets/abx.css?v=__ABX_CSS_V__">
+<meta name="js-abx" content="/assets/abx.js?v=__ABX_V__">
+<meta name="js-calc" content="/assets/calculators.js?v=__CALC_V__">
+<meta name="hc-user" content="__USER_KEY__">
+<link rel="preload" href="/api/redefined/bootstrap" as="fetch" crossorigin>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1033,9 +1040,7 @@ PAGE_HTML = r"""<!DOCTYPE html>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script defer src="/assets/calculators.js?v=__CALC_V__"></script>
 <script src="/assets/practical-art.js?v=__ART_V__"></script>
-<script src="/assets/abx.js?v=__ABX_V__"></script>
 <script src="/assets/redefined.js?v=__JS_V__"></script>
 </body>
 </html>

@@ -27,7 +27,9 @@ let D,B={},R={},SITES=[],timers=[],anims=0;
 const mq=typeof matchMedia==="function"?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
 let S={view:"home",deck:null,page:null,phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],rot:0,cdeck:"all",shut:[],q:"",sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"],site:"main",diff:false,open:null,unfold:false,pin:null,calm:null,pick:null,len:3,day:"",gain:0,tip:null,cell:null,swiped:false};
 // Kept on this device only: each day's bug and the best score for every bug.
-let P={days:{},best:{},spin:{},fill:{},due:[]},wipe=false,ADMIN=false;
+let P={days:{},best:{},spin:{},fill:{},due:[]},wipe=false,ADMIN=false,NAV=null;
+// Which screen is up, for the portal's Back button; the picker sheet counts as one.
+const spot=()=>S.view+(S.view==="bug"?":"+S.page:"")+(S.pick?"+pick":"");
 const calm=()=>S.calm??mq.matches;
 
 /* ---------- data rules ---------- */
@@ -624,9 +626,9 @@ function sift(e){
 // The portal's one-letter shortcuts must not fire while someone types here.
 const ownKeys=e=>{if(e.target.id==="find"&&!["Escape","Tab"].includes(e.key))e.stopPropagation()};
 let back=null;
-function openPick(v){back=ROOT.activeElement?.dataset?.k;S.pick=v;S.q="";over.innerHTML=picker();app.inert=true;$("#ph")?.focus();
+function openPick(v){const was=S.pick;setTimeout(()=>{if(!was&&S.pick)NAV?.(spot())});back=ROOT.activeElement?.dataset?.k;S.pick=v;S.q="";over.innerHTML=picker();app.inert=true;$("#ph")?.focus();
   if(!calm()&&over.animate)$(".sheet",over).animate([{transform:"translateY(40px)",opacity:0},{transform:"none",opacity:1}],{duration:260,easing:EASE})}
-function shut(){S.pick=null;over.innerHTML="";app.inert=false;flashNeed();($$("[data-k]",app).find(e=>e.dataset.k===back)||$('[data-a="pick"]',app))?.focus({preventScroll:true})}
+function shut(){const was=S.pick;setTimeout(()=>{if(was&&!S.pick&&ROOT)NAV?.(spot())});S.pick=null;over.innerHTML="";app.inert=false;flashNeed();($$("[data-k]",app).find(e=>e.dataset.k===back)||$('[data-a="pick"]',app))?.focus({preventScroll:true})}
 const msg=t=>{const m=$("#msg")||$("#pmsg");if(m)m.textContent=t;say(t)};
 const rePick=()=>{const k=ROOT.activeElement?.dataset?.k,y=$(".sheet",over)?.scrollTop;over.innerHTML=picker();const s=$(".sheet",over);if(s&&y)s.scrollTop=y;$$("[data-k]",over).find(e=>e.dataset.k===k)?.focus({preventScroll:true})};
 
@@ -647,7 +649,7 @@ function draw(){
   app.innerHTML=back+(round?steps():"")+`<div class="stage"><div class="pane flow${S.view==="compare"?" wideflow":""}">${screen()}</div></div>`;
   // the chosen deck chip sits mid-row, without moving the page
   for(const row of $$(".decks",app)){const on=$("[aria-pressed=true]",row);if(on)row.scrollLeft=on.offsetLeft-(row.clientWidth-on.offsetWidth)/2}
-  flashNeed();
+  flashNeed();NAV?.(spot());
 }
 // Flash the partner warnings when they appear or change: not on every redraw, and not while the picker covers them.
 function flashNeed(){
@@ -750,11 +752,20 @@ function unmount(){
   if(["spinning","landed"].includes(S.phase)){S.phase="spin";S.bug=null;S.day=""}
   S.pick=null;S.tip=null;
   WINDOW.forEach(([t,f])=>removeEventListener(t,f));
-  ROOT=app=live=over=null;
+  ROOT=app=live=over=NAV=null;
 }
+// Put a screen back (Back, Forward, reload). One whose round is gone falls back to the deck rack.
+function place_(at){
+  const[v,x]=String(at||"home").replace("+pick","").split(":");
+  if(["spinning","landed"].includes(S.phase))freshSpin();
+  S.tip=null;
+  if(v==="bug"&&B[x]){S.view="bug";S.page=x}
+  else S.view=["game","compare","lib","brd"].includes(v)||(v==="dspin"&&S.dsp)||(v==="fill"&&S.fill)||(v==="reports"&&ADMIN)?v:"home";
+}
+function show_(at){if(!ROOT)return;if(S.pick)shut();stop();go(()=>place_(at),{top:true})}
 function mount(host,data,css,opts){
   unmount();ADMIN=!!(opts&&opts.admin);
-  D=data;B={};R={};D.bugs.forEach(b=>B[b.id]=b);D.drugs.forEach(x=>R[x.id]=x);recall();
+  NAV=opts?.nav||null;D=data;B={};R={};D.bugs.forEach(b=>B[b.id]=b);D.drugs.forEach(x=>R[x.id]=x);recall();
   // Anything left from before must still exist in the cards just loaded.
   if((S.bug&&!B[S.bug])||![...S.sel,...S.opts,...S.marks].every(x=>R[x])||!S.hist.every(h=>B[h.b])){S={...S,view:"game",phase:"spin",bug:null,opts:[],marks:[],star:null,ans:null,hist:[],pin:null,open:null,cell:null,day:"",due:[],sel:["meropenem","piperacillin-tazobactam","ceftazidime-avibactam"].filter(x=>R[x])}}
   if(!S.sel.length)S.sel=["ampicillin-sulbactam","piperacillin-tazobactam","ceftriaxone"].filter(d=>R[d]);
@@ -763,7 +774,7 @@ function mount(host,data,css,opts){
   SITES=[["main","Main site"],...Object.keys(SITE).filter(k=>used.has(k)).map(k=>[k,SITE[k]])];
   if(!SITES.some(s=>s[0]===S.site))S.site="main";
   if(S.cdeck!=="all"&&!D.decks.some(d=>d.id===S.cdeck))S.cdeck="all";
-  S.view="home";S.page=null;S.dsp=null;S.fill=null;
+  S.view="home";S.page=null;S.dsp=null;S.fill=null;place_(opts?.at);
   ROOT=host.shadowRoot||host.attachShadow({mode:"open"});
   ROOT.innerHTML=SHELL(css);
   app=$("#app");live=$("#live");over=$("#over");rw=innerWidth;
@@ -774,5 +785,5 @@ function mount(host,data,css,opts){
   const ready=()=>{if(done||mine!==gen)return;done=true;draw()};
   sheet.onload=sheet.onerror=ready;setTimeout(ready,1500);
 }
-return{mount,unmount};
+return{mount,unmount,show:show_};
 })();

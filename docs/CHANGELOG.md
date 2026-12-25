@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-25 — Back button everywhere, instant loading, cards that flip and swipe
+- **Type:** feature | fix
+- **Features:** P-33 (new), P-04, P-08, P-09, P-10, P-11, P-13, P-28, P-29, P-31
+- **Summary:** (1) Back now closes whatever was opened last. Before, only calculators and full-screen tables were in the browser history, so Back with a guideline open changed the page underneath it. Pages, reader items (guideline, trial, pearl, admin user), card and MCQ sets and Antibiotics screens are real entries; menu, search, sheets, account menu, calculators and full-screen views close with Back. An MCQ set left with Back can be resumed, with its clock stopped. (2) The last catalogue and progress are kept on the device, so a returning learner sees the site at once while the server answers behind it. Notes, guidelines and trials start loading when a row is touched or hovered, and recent ones reopen from memory. `abx.js` and `calculators.js` load on demand. (3) The answer turns over in place in review, the rated card slides away, and on touch screens swiping right is Good and left is Again (quick-fire pearls: Knew it / Didn't know). Buttons and keys are unchanged; reduced motion gets no animation
+- **Files:** `portal_static/redefined.js`, `redefined.css`, `abx.js` (`show`, `at`, `nav`), `redefined_ui.py` (page shell: `js-abx`, `js-calc`, `hc-user`, bootstrap preload), docs
+- **Dependencies checked:** every overlay opener and closer, every `S.cards.session` and `S.mcq.run` start, digest, Serendipity, palette, saved rows, guideline iframe Esc, topic bridge (height message restores scroll). No API, KV, progress or bookmark change; SM-2 and MCQ scoring untouched. `/api/redefined/note` and `/guideline` record nothing, so fetching early has no side effect
+- **Verification:** Playwright with real touch input at 360, 390 and 1440 px, light and dark: Back sequences, card and pearl swipes, device copy (slow server, changed catalogue, unreachable server, other account, sign-out); the 131 + 57 older browser checks; `test_note_bundle` 120/120, `test_abx`, `test_calculators` 72/72. Repeat visit with a server 2 s late, 4x slowed CPU: 0.3 s to the page (2.5 s without the copy)
+- **Docs updated:** this entry, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS (R24), AGENTS.md, FILE_INDEX, design-system MASTER
+- **Follow-ups:** try on real phones, iPhone Safari above all. The ECMO page keeps its own history. Not tested: production KV, Vercel runtime
+
 ## 2026-12-25 — Guidelines tab in Topics; Papers removed
 - **Type:** feature | data
 - **Features:** P-07, P-11, P-12 (removed), P-06, P-16, P-18, P-19, P-21, C-02, C-03, C-07, G-03
