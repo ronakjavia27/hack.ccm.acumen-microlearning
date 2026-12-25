@@ -44,7 +44,8 @@ def merge(articles):
         r = pages.get(stem(a.get("file_name"))) if str(a.get("type", "")).lower() == "guideline" else None
         if r:
             seen.add(stem(r["source_file"]))
-            a = dict(a, page=True, title=r["title"], system=r["system"], subtopic=r["subtopic"])
+            a = dict(a, page=True, title=r["title"], system=r["system"], subtopic=r["subtopic"],
+                     year=a.get("year") or str(r["year"] or ""), short=r["short"], brief=r["brief"])
         out.append(a)
     for s, r in sorted(pages.items()):
         if s in seen:
@@ -53,7 +54,8 @@ def merge(articles):
         out.append({"id": "g-" + r["uid"], "title": r["title"], "authors": "", "journal": r["issued_by"], "year": str(r["year"] or ""),
                     "system": r["system"], "subtopic": r["subtopic"], "type": "Guideline",
                     "doi": doi if not doi or doi.startswith("http") else "https://doi.org/" + doi,
-                    "file_name": r["source_file"], "date_added": str(r.get("date_added") or ""), "page": True})
+                    "file_name": r["source_file"], "date_added": str(r.get("date_added") or ""), "page": True,
+                    "short": r["short"], "brief": r["brief"]})
     return out
 
 

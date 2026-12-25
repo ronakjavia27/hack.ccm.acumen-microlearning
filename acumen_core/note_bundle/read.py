@@ -59,7 +59,8 @@ def _row(root, meta):
         row["order"] = meta.get("order") if isinstance(meta.get("order"), int) else 0
     if meta.get("kind") == "guideline":
         row.update({"kind": "guideline", "source_file": meta.get("source_file") or "", "year": meta.get("year") or "",
-                    "doi": meta.get("doi") or "", "issued_by": (topic.fm.get("chips") or [""])[0]})
+                    "doi": meta.get("doi") or "", "issued_by": (topic.fm.get("chips") or [""])[0],
+                    "short": topic.fm.get("h1") or "", "brief": topic.fm.get("subtitle") or ""})
     return row
 
 

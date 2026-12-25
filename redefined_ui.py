@@ -8,8 +8,8 @@ serves a study-first single-page UI at `/`.
 
     uvicorn redefined_ui:app --port 8000      # new UI at  /
 
-Focus: Theory topics -> Flashcards (spaced repetition) -> MCQs -> Pearls ->
-Guidelines. Papers and trials live in a secondary "Evidence" group.
+Focus: Topics (Theory | Practical | Guidelines) -> Flashcards (spaced repetition) ->
+MCQs -> Pearls. Saved and Trials sit in the "Reference" group.
 
 Design system (from ui-ux-pro-max, clinician profile: Minimalism / Swiss):
   * Atkinson Hyperlegible for interface and body, Source Serif 4 for long-form
@@ -199,8 +199,11 @@ def _doi_url(raw):
 
 
 def _articles():
+    """Guideline rows of the ledger. Papers were removed on 2026-12-25; a stray non-guideline row is never served."""
     out = []
     for idx, e in enumerate(legacy.load_approved_ledger() or []):
+        if str(e.get("type", "")).strip().lower() != "guideline":
+            continue
         system = str(e.get("system", "General")).strip() or "General"
         out.append({
             "id": str(idx),
@@ -339,9 +342,7 @@ async def redefined_bootstrap(request: Request):
     # The legacy print route still applies the legacy theory flag.
     features["print_notes"] = bool(legacy._user_has_feature(user, "theory"))
 
-    articles = _articles() if (features["papers"] or features["guidelines"]) else []
-    if features["guidelines"]:
-        articles = guideline_pages.merge(articles)
+    articles = guideline_pages.merge(_articles()) if features["guidelines"] else []
     pearls = legacy.load_pearls() if features["pearls"] else []
     pearl_topics = _derived("pearl_topics", pearls, _pearl_topics) if pearls else {}
     pearl_of_day = None
@@ -931,7 +932,6 @@ PAGE_HTML = r"""<!DOCTYPE html>
 <symbol id="i-quiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8.5l1.5 1.5L11 7.5M7 15.5l1.5 1.5L11 14.5M14 9h3M14 16h3"/></symbol>
 <symbol id="i-pearl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="9.5" r="2"/></symbol>
 <symbol id="i-guide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 4v3h6V4M9 12l2 2 4-4M9 17h6"/></symbol>
-<symbol id="i-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></symbol>
 <symbol id="i-trial" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
 <symbol id="i-bm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
 <symbol id="i-bmf" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>

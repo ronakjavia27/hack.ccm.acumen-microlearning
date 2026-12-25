@@ -2,7 +2,8 @@
 """
 generator.py - hack.CCM Unified Ingestion Pipeline
 ====================================================
-Processes medical PDFs into structured JSON summaries + clinical pearls.
+Processes guideline PDFs into structured JSON summaries + clinical pearls.
+Papers are refused after Pass 1 (removed from the project on 2026-12-25).
 
 TWO PASSES (separate API calls for quality):
   PASS 1 - Full Schema Extraction (model from .env per provider)
@@ -48,7 +49,7 @@ EXAMPLES:
   python generator.py --mode pearls --max 20            # cap at 20 pearls files
   python generator.py --mode summary_pearls --once      # both passes, no loop
   python generator.py --status                          # quick dashboard
-  python generator.py --reprocess input_pdfs/articles/paper.pdf
+  python generator.py --reprocess input_pdfs/guidelines/guideline.pdf
   python generator.py --extract-pearls output_files/Cardiology/Review/paper.json
   python generator.py --llm gemini                       # use Gemini for both passes
 """
@@ -112,7 +113,9 @@ SKIP_FILES_WITH_PEARLS = True
 INCLUDE_PREVIOUSLY_FAILED = True
 
 # --- Watch directories (keys must match SUB_DIRS in config.py) ---
-CATEGORIES = ["articles", "guidelines", "other"]
+# Papers were removed from the project on 2026-12-25: only guideline PDFs are ingested.
+CATEGORIES = ["guidelines"]
+_REFUSED = set()                       # file names refused in this run (not a guideline), so watch mode does not retry them
 
 # --- Processing behavior ---
 POLL_INTERVAL = 5                     # seconds between polling cycles (watch mode)
@@ -410,7 +413,7 @@ def process_single_pdf(file_path, category, processed_history, ocr_enabled=False
                        llm_choice="openrouter"):
     """Process one PDF through Pass 1 (and optionally Pass 2)."""
     file_name = os.path.basename(file_path)
-    if file_name in processed_history:
+    if file_name in processed_history or file_name in _REFUSED:
         if verbose:
             print(f"  SKIP (already processed): {file_name}")
         return False, 0, 0
@@ -429,6 +432,16 @@ def process_single_pdf(file_path, category, processed_history, ocr_enabled=False
         print(f"  [X] Pass 1 failed: {err1}")
         if QUARANTINE_AFTER_FAILURE:
             move_to_quarantine(file_path, category, error=True)
+        return False, 0, 0
+
+    doc_type = normalize_type(payload, get_allowed_types())
+    if doc_type != "Guideline":
+        print(f"  [X] Refused: {file_name} was read as '{doc_type}', not a guideline. Nothing was saved.")
+        write_error(file_name=file_name, stage="extraction", pass_number=1,
+                    error=f"Not a guideline (read as {doc_type}); papers are no longer ingested", action="log_only")
+        _REFUSED.add(file_name)
+        if QUARANTINE_AFTER_PROCESS:
+            move_to_quarantine(file_path, "not_guideline")
         return False, 0, 0
 
     try:
@@ -1085,7 +1098,7 @@ def reprocess_file(file_path, ocr_enabled=False, llm_choice="openrouter"):
     if not os.path.exists(file_path):
         print(f"  File not found: {file_path}")
         return
-    category = "articles"
+    category = "guidelines"
     for cat, folder in SUB_DIRS.items():
         if os.path.commonpath([os.path.abspath(folder), os.path.abspath(file_path)]) == os.path.abspath(folder):
             category = cat
@@ -1167,7 +1180,7 @@ EXAMPLES:
   python generator.py --mode summary --ocr               # summaries with OCR
   python generator.py --mode pearls --max 20            # cap pearls at 20 files
   python generator.py --status                          # quick dashboard
-  python generator.py --reprocess input_pdfs/articles/paper.pdf
+  python generator.py --reprocess input_pdfs/guidelines/guideline.pdf
   python generator.py --extract-pearls output_files/Cardiology/Review/paper.json
   python generator.py --llm gemini                       # use Gemini for both passes
         """,

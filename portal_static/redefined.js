@@ -4,7 +4,7 @@
 var D=null, BM={items:{},folders:{}}, PR={cards:{},mcq:{},notes:{},activity:{},last:{}};
 var S={view:'today', params:{}, topics:{spec:'',q:''}, topic:null, cards:{session:null}, mcq:{run:null, cfg:{spec:'',topic:'',n:10,mode:'tutor',filter:'all'}},
        pearls:{mode:'grid',q:'',system:'',subtopic:'',page:1,items:[],total:0,pages:1,qf:null},
-       gl:{q:'',spec:''}, lib:{spec:'',type:'',q:'',sort:'new',limit:40}, trials:{q:'',spec:'',res:'',sort:'new',limit:40}};
+       trials:{q:'',spec:'',res:'',sort:'new',limit:40}};
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var ic=function(id,st){return '<svg class="i" aria-hidden="true"'+(st?' style="'+st+'"':'')+'><use href="#'+id+'"/></svg>'};
@@ -23,7 +23,7 @@ function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return ymd(d)}
 function pill(s,extra){var t=esc(s)+(extra?' · '+esc(extra):'');return '<span class="pill" title="'+t+'"><span class="dot" style="--c:'+color(s)+'"></span><span class="pl">'+t+'</span></span>'}
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1800)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-var isGuideline=function(a){return (a.type||'').toLowerCase()==='guideline'}, isPaper=function(a){return !isGuideline(a)};
+var isGuideline=function(a){return (a.type||'').toLowerCase()==='guideline'};
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 
 /* =========================================================== progress */
@@ -72,33 +72,32 @@ function totalDue(){var n=0;D.decks.forEach(function(d){n+=deckStats(d).due});re
 function totalNew(){return D.decks.reduce(function(a,d){return a+deckStats(d).neu},0)}
 
 /* =========================================================== nav */
-var NAV=[{sep:'Study'},{id:'today',label:'Today',icon:'i-home'},{id:'topics',label:'Topics',icon:'i-book',feat:'theory'},
+var NAV=[{sep:'Study'},{id:'today',label:'Today',icon:'i-home'},{id:'topics',label:'Topics',icon:'i-book',feat:['theory','guidelines']},
   {id:'cards',label:'Flashcards',icon:'i-cards',feat:'theory'},{id:'mcq',label:'MCQs',icon:'i-quiz',feat:'theory'},
-  {id:'pearls',label:'Pearls',icon:'i-pearl',feat:'pearls'},{sep:'Reference'},{id:'guidelines',label:'Guidelines',icon:'i-guide',feat:'guidelines'},
-  {id:'saved',label:'Saved',icon:'i-bm',feat:'bookmarks'},{sep:'Evidence',ev:true},{id:'papers',label:'Papers',icon:'i-paper',feat:'papers'},
+  {id:'pearls',label:'Pearls',icon:'i-pearl',feat:'pearls'},{sep:'Reference'},
+  {id:'saved',label:'Saved',icon:'i-bm',feat:'bookmarks'},
   {id:'trials',label:'Trials',icon:'i-trial',feat:'trials'}];
 var TABS=['today','topics','cards','mcq','pearls'];
+/* `feat` is one flag or a list of which any is enough */
+function navOn(n){return !n.feat||[].concat(n.feat).some(function(f){return D.features[f]})}
 function navMeta(id){
-  if(id==='topics')return '<span class="count">'+D.notes.length+'</span>';
+  if(id==='topics')return '<span class="count">'+(D.features.theory?D.notes:guidelines()).length+'</span>';
   if(id==='cards'){var n=totalDue();return n?'<span class="due" title="cards due">'+n+'</span>':'<span class="count">'+D.decks.reduce(function(a,d){return a+d.cards.length},0)+'</span>'}
   if(id==='mcq')return '<span class="count">'+D.mcqs.length+'</span>';
   if(id==='pearls')return '<span class="count">'+D.pearl_count+'</span>';
-  if(id==='guidelines')return '<span class="count">'+D.articles.filter(isGuideline).length+'</span>';
-  if(id==='papers')return '<span class="count">'+D.articles.filter(isPaper).length+'</span>';
   if(id==='trials')return '<span class="count">'+D.trials.length+'</span>';
   if(id==='saved'){var k=Object.keys(BM.items||{}).length;return k?'<span class="count">'+k+'</span>':''}
   return ''}
 function curNav(){return S.view==='topic'?'topics':S.view==='digest'?'today':S.view==='pending'?'cards':S.view==='abx'?'today':S.view}
 function renderNav(){
-  var h='',t='',ev=false;
+  var h='',t='';
   NAV.forEach(function(n){
-    if(n.sep){if(n.ev){h+='<div class="nav-evidence">';ev=true}h+='<div class="rail-label">'+n.sep+'</div>';return}
-    if(n.feat&&!D.features[n.feat])return;
+    if(n.sep){h+='<div class="rail-label">'+n.sep+'</div>';return}
+    if(!navOn(n))return;
     var cur=curNav()===n.id?' aria-current="page"':'';
     h+='<button class="nav-btn" data-go="'+n.id+'"'+cur+'>'+ic(n.icon)+'<span>'+n.label+'</span>'+navMeta(n.id)+'</button>';
     if(TABS.indexOf(n.id)>-1)t+='<button data-go="'+n.id+'"'+cur+'>'+ic(n.icon)+'<span>'+(n.id==='cards'?'Cards':n.label)+'</span></button>';
   });
-  if(ev)h+='</div>';
   $('#nav').removeAttribute('aria-busy');$('#nav').innerHTML=h;$('#drawerNav').innerHTML=h;$('#tabbar').innerHTML=t}
 function setURL(view,params){var u=new URL(location);u.search='';u.searchParams.set('v',view);
   if(params)Object.keys(params).forEach(function(k){if(params[k]!=null&&params[k]!=='')u.searchParams.set(k,params[k])});history.pushState(null,'',u)}
@@ -106,7 +105,10 @@ function go(view,params){
   if(S.view==='topic'&&view!=='topic')saveReading();
   S.view=view;S.params=params||{};setURL(view,params);renderNav();render();window.scrollTo(0,0);$('#view').focus({preventScroll:true})}
 window.addEventListener('popstate',function(){if(CV.skip){CV.skip=false;return}if(CV.open){calcClose(true);return}if(TV.open){closeTableView(true);return}if(TV.skip){TV.skip=false;return}if(S.view==='topic')saveReading();readURL();renderNav();render()});
-function readURL(){var u=new URL(location);S.view=u.searchParams.get('v')||'today';S.params={};u.searchParams.forEach(function(v,k){if(k!=='v')S.params[k]=v})}
+function readURL(){var u=new URL(location);S.view=u.searchParams.get('v')||'today';S.params={};u.searchParams.forEach(function(v,k){if(k!=='v')S.params[k]=v});
+  /* old addresses: Guidelines is a Topics tab, Papers was removed (2026-12-25) */
+  if(S.view==='guidelines'){S.view='topics';u.search='?v=topics&kind=guidelines'}else if(S.view==='papers'){S.view='today';u.search='?v=today'}else return;
+  S.params={};history.replaceState(null,'',u)}
 
 document.addEventListener('click',function(e){
   if(acctOpen&&!e.target.closest('#acctMenu')&&!e.target.closest('#avatar'))closeAcct();
@@ -114,7 +116,6 @@ document.addEventListener('click',function(e){
   var a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();if(['menu','closeDrawer','theme'].indexOf(a.dataset.act)<0){closeDrawer();closeAcct()}ACT[a.dataset.act](a);return}
   var b=e.target.closest('[data-bm]');if(b){var ref=b.dataset.bm,icon=b.classList.contains('save');toggleBM(ref,JSON.parse(b.dataset.meta)).then(function(){var on=!!BM.items[ref];b.classList.toggle(icon?'on':'saved',on);b.innerHTML=ic(on?'i-bmf':'i-bm')+(icon?'':(on?'Saved':'Save'));renderNav()});return}
   var o;
-  if((o=e.target.closest('[data-article]'))){openArticle(D.articles.find(function(x){return x.id===o.dataset.article}));return}
   if((o=e.target.closest('[data-guideline]'))){openGuideline(D.articles.find(function(x){return x.id===o.dataset.guideline}));return}
   if((o=e.target.closest('[data-trial]'))){openTrial(o.dataset.trial);return}
   if((o=e.target.closest('[data-ref]'))){openRef(o.dataset.ref);return}
@@ -167,7 +168,7 @@ function traceScroll(dx){var s=$('#mScroll');if(!s)return;var rm=matchMedia('(pr
 ACT.traceBack=function(){traceScroll(-7*TRSTEP)};
 ACT.traceFwd=function(){traceScroll(7*TRSTEP)};
 ACT.traceToday=function(){traceScroll(null)};
-var HKIND={note:'Topics read',cards:'Flashcards',mcq:'MCQs',pearls:'Pearls',read:'Papers, guidelines and trials'};
+var HKIND={note:'Topics read',cards:'Flashcards',mcq:'MCQs',pearls:'Pearls',read:'Guidelines and trials'};
 function daySheet(d,n,items,err){var dt=new Date(d+'T00:00:00'),h='<div class="dsh"><h2 class="serif" style="margin:0 0 4px">'+esc(dt.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</h2><p class="muted" style="margin:0 0 12px">'+(n?n+' item'+(n===1?'':'s')+' done':'Nothing logged')+'</p>';
   if(err)return h+'<p class="muted">The details could not be loaded.</p></div>';
   if(!items)return h+'<p class="muted">Loading…</p></div>';
@@ -218,7 +219,7 @@ VIEWS.today=function(){
   if(pod)h+='<h2 class="sec">Pearl of the day</h2><div class="card pod">'+pill(pod.system,pod.subtopic&&pod.subtopic!==pod.system?trunc(pod.subtopic,28):'')+'<blockquote>“'+mdi(pod.pearl)+'”</blockquote>'+
       '<div class="muted" style="font-size:13.5px">'+esc(trunc(pod.source_paper,120))+'</div><div style="margin-top:14px"><button class="btn sm" data-go="pearls" data-pmode="quick">'+ic('i-bolt')+'Quick-fire pearls</button></div></div>';
   var gls=D.articles.filter(isGuideline).sort(function(a,b){return (b.date_added||'').localeCompare(a.date_added||'')}).slice(0,5);
-  if(gls.length&&D.features.guidelines)h+='<h2 class="sec">Latest guidelines <a class="link" href="?v=guidelines" data-go="guidelines">All →</a></h2><div class="card list">'+gls.map(guidelineRow).join('')+'</div>';
+  if(gls.length&&D.features.guidelines)h+='<h2 class="sec">Latest guidelines <a class="link" href="?v=topics&kind=guidelines" data-go="topics" data-pkind="guidelines">All →</a></h2><div class="card list">'+gls.map(guidelineRow).join('')+'</div>';
   h+='</div></section>';
   return h};
 /* a progress bar is only drawn once there is progress: an empty one reads as a divider */
@@ -240,13 +241,16 @@ function sysTile(s,specs,sp){var n=specs[s],ns=D.notes.filter(function(x){return
    '<span class="tnames">'+ns.slice(0,more?TILE_MAX:ns.length).map(function(x){return '<span class="tn">'+ringHTML(x,true)+'<span>'+esc(shortTitle(x.title))+'</span></span>'}).join('')+(more?'<span class="tn more">'+more+' more</span>':'')+'</span>'+
    '<span class="nums">'+(sp.cards[s]?'<span><b>'+sp.cards[s]+'</b> cards</span>':'')+(sp.mcq[s]?'<span><b>'+sp.mcq[s]+'</b> MCQs</span>':'')+'</span></button>'}
 function kindSwitch(kind,spec){
-  var b=[['theory','Theory'],['practical','Practical']].map(function(k){
-    return '<button data-go="topics"'+(k[0]==='practical'?' data-pkind="practical"':(spec?' data-pspec="'+esc(spec)+'"':''))+' aria-pressed="'+(kind===k[0])+'">'+k[1]+'</button>'}).join('');
+  var F=D.features,b=[['theory','Theory',F.theory],['practical','Practical',F.theory],['guidelines','Guidelines',F.guidelines]].filter(function(k){return k[2]}).map(function(k){
+    return '<button data-go="topics"'+(k[0]!=='theory'?' data-pkind="'+k[0]+'"':(spec?' data-pspec="'+esc(spec)+'"':''))+' aria-pressed="'+(kind===k[0])+'">'+k[1]+'</button>'}).join('');
   return '<div class="seg kindsw" role="group" aria-label="Topic type">'+b+'</div>'}
+/* which Topics tab the address asks for, kept to what the account may open */
+function tKind(){var u=new URL(location),k=u.searchParams.get('v')==='topics'?u.searchParams.get('kind'):'',F=D.features;
+  if(F.guidelines&&(k==='guidelines'||!F.theory))return 'guidelines';
+  return k==='practical'?'practical':'theory'}
 /* Practical topics: tile = bundle system, sub-tile = one bundle page (portal/practical.py). Content only: no cards/MCQs/pearls. */
 function pTiles(){return (D.practical&&D.practical.tiles)||[]}
 function pRead(t){return t.topics.filter(function(x){return PR.notes[x.id]&&PR.notes[x.id].r}).length}
-function pKind(){var u=new URL(location);return u.searchParams.get('v')==='topics'&&u.searchParams.get('kind')==='practical'}
 function pTile(){var u=new URL(location),n=u.searchParams.get('spec')||'';return pTiles().filter(function(t){return t.title===n})[0]||null}
 function pRowHTML(n){return '<button class="trow pr" data-go="topic" data-pid="'+esc(n.id)+'">'+ringHTML(n,true)+'<span class="tbody"><span class="tt" title="'+esc(n.title)+'">'+esc(n.title)+'</span></span><span class="n">'+readMins(n)+' min</span></button>'}
 /* instrument drawing for a tile (portal_static/practical-art.js); unknown titles get the neutral tray */
@@ -270,10 +274,11 @@ function pList(){
   el.innerHTML=rows.length?'<div class="card list">'+rows.map(function(n){return pRowHTML(n).replace('</span></span><span class="n">','</span><span class="mm"><span class="s">'+esc(n.system)+'</span></span></span><span class="n">')}).join('')+'</div>':'<div class="card empty">No topics match.</div>'}
 VIEWS.topics=function(){
   var T=S.topics;S.params={};
-  if(pKind()){T.spec='';var pt=pTile();return pt?pTilePage(pt):pLanding()}
+  var kind=tKind();
+  if(kind==='guidelines'){T.spec='';var gs=gSpec();return gs?gSpecPage(gs):gLanding()}
+  if(kind==='practical'){T.spec='';var pt=pTile();return pt?pTilePage(pt):pLanding()}
   if(!T.view){try{T.view=localStorage.getItem('hc2-tview')}catch(e){}if(['list','outline','tiles'].indexOf(T.view)<0)T.view='list';T.status='all';T.sort='sub';T.open={}}
   var specs=count(D.notes,'system'),u=new URL(location);T.spec=u.searchParams.get('v')==='topics'?(u.searchParams.get('spec')||''):'';if(T.spec&&!specs[T.spec])T.spec='';
-  var kind=u.searchParams.get('v')==='topics'&&u.searchParams.get('kind')==='practical'?'practical':'theory';
   if(!T.spec){var sp=specSummary();
     return kindSwitch(kind)+
      '<div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search all topics" value="'+esc(T.q)+'" aria-label="Search topics"></label></div>'+
@@ -293,7 +298,7 @@ VIEWS.topics=function(){
     '<div class="tbar2"><div class="chips not-m" role="group" aria-label="Reading status">'+stats.map(function(x){return '<button class="chip" data-tst="'+x[0]+'" aria-pressed="'+(T.status===x[0])+'">'+x[1]+' <span class="mono" style="opacity:.6;font-size:12px">'+sc[x[0]]+'</span></button>'}).join('')+'</div>'+extra+'</div>'+
     '<p class="count-line" id="tcount"></p><div id="tlist"></div></div></div>'};
 AFTER.topics=function(){var T=S.topics;
-  if(pKind()){var pq=$('#tq');if(pq){pq.addEventListener('input',function(e){T.q=e.target.value;pList()});pList()}return}
+  var k=tKind();if(k!=='theory'){var list=k==='guidelines'?gList:pList,kq=$('#tq');if(kq){kq.addEventListener('input',function(e){T.q=e.target.value;list()});list()}return}
   var sm=$('#tspecm');if(sm)sm.onchange=function(){go('topics',sm.value?{spec:sm.value}:null)};
   var st=$('#tstm');if(st)st.onchange=function(){T.status=st.value;render()};
   $$('[data-tvw]').forEach(function(b){b.onclick=function(){T.view=b.dataset.tvw;try{localStorage.setItem('hc2-tview',T.view)}catch(e){}render()}});
@@ -468,7 +473,7 @@ AFTER.topic=function(){
     if((r.pearls||[]).length)pearlBox(r.pearls,'');else api('/api/redefined/pearls?system='+encodeURIComponent(n.system)+'&limit=4&shuffle='+(new Date().getDate()+1)).then(function(r2){pearlBox(r2.pearls||[],n.system)})});
   else{var tp=$('#tPearls');if(tp)tp.remove()}
   api('/api/redefined/related?ref='+encodeURIComponent('theory:'+n.rel)+'&limit=8').then(function(r){var el=$('#tRel');if(!el)return;var it=r.items||[];
-    var lbl={guideline:'Guideline',paper:'Paper',theory:'Topic',flashcard_deck:'Deck'};
+    var lbl={guideline:'Guideline',theory:'Topic',flashcard_deck:'Deck'};
     el.innerHTML='<h2>Related</h2>'+(it.length?it.map(function(x){return '<button class="rel" data-ref="'+esc(x.ref)+'">'+esc(trunc(x.title,90))+'<small>'+(lbl[x.kind]||x.kind)+' · '+esc(x.reason||'')+'</small></button>'}).join(''):'<p class="muted">No linked content yet.</p>')})};
 function buildToc(el){var hs=$$('h2,h3',el),toc=$('#toc');if(!toc)return;if(hs.length<3){toc.innerHTML='';return}
   toc.innerHTML='<div class="eyebrow" style="margin-bottom:10px">On this page</div>'+hs.map(function(h,i){h.id='s'+i;return '<a href="#s'+i+'" class="'+h.tagName.toLowerCase()+'" data-toc="s'+i+'">'+esc(trunc(h.textContent.replace(/\*/g,''),60))+'</a>'}).join('');
@@ -747,15 +752,29 @@ ACT.qfNo=function(){var Q=S.pearls.qf,it=Q.items[Q.i];if(Q.sg)sgAdd('p',String(i
 ACT.qfAgain=function(){S.pearls.qf=null;qfLoad()};
 
 /* ---------------- Guidelines ---------------- */
-function guidelineRow(a){return '<button class="row" style="--c:'+color(a.system)+'" data-guideline="'+esc(a.id)+'"><span class="stripe"></span><span><div class="t serif">'+esc(a.title)+'</div><div class="m"><span>'+esc(a.system)+(a.subtopic&&a.subtopic!==a.system?' › '+esc(a.subtopic):'')+'</span>'+(a.year?'<span>'+esc(a.year)+'</span>':'')+'</div></span><span class="r">'+(BM.items['guideline:'+a.file_name]?ic('i-bmf','color:var(--accent)'):'')+ic('i-right','color:var(--muted)')+'</span></button>'}
-VIEWS.guidelines=function(){var G=S.gl,all=D.articles.filter(isGuideline),specs=count(all,'system');
-  return '<span class="eyebrow">Reference</span><h1 class="pt">Guidelines</h1><p class="psub">Society and consensus guidelines distilled into recommendation cards you can scan at the bedside.</p>'+
-   '<div class="toolbar"><label class="input">'+ic('i-search')+'<input id="gQ" placeholder="Search guidelines" value="'+esc(G.q)+'" aria-label="Search guidelines"></label></div>'+
-   '<div class="chips" style="margin-bottom:22px"><button class="chip" data-gs="" aria-pressed="'+(!G.spec)+'">All · '+all.length+'</button>'+keysBy(specs).map(function(s){return '<button class="chip" data-gs="'+esc(s)+'" aria-pressed="'+(G.spec===s)+'"><span class="dot" style="--c:'+color(s)+'"></span>'+esc(s)+' · '+specs[s]+'</button>'}).join('')+'</div><div id="gList"></div>'};
-AFTER.guidelines=function(){$$('[data-gs]').forEach(function(b){b.onclick=function(){S.gl.spec=b.dataset.gs;render()}});$('#gQ').addEventListener('input',function(e){S.gl.q=e.target.value;gList()});gList()};
-function gList(){var G=S.gl,q=norm(G.q),rows=D.articles.filter(isGuideline).filter(function(a){return (!G.spec||a.system===G.spec)&&(!q||q.split(' ').every(function(w){return norm(a.title+' '+a.subtopic+' '+a.journal).indexOf(w)>-1}))});
-  var by={};rows.forEach(function(a){(by[a.system]=by[a.system]||[]).push(a)});
-  $('#gList').innerHTML=rows.length?keysBy(count(rows,'system')).map(function(s){return '<section class="gl-spec"><h3><span class="dot" style="--c:'+color(s)+'"></span>'+esc(s)+' <span class="mono muted" style="font-size:12px">'+by[s].length+'</span></h3><div class="card list">'+by[s].sort(function(a,b){return (b.year||'').localeCompare(a.year||'')}).map(guidelineRow).join('')+'</div></section>'}).join(''):'<div class="card empty">No guidelines match.</div>'}
+/* A tab of Topics (?v=topics&kind=guidelines): specialty tiles naming their guidelines, then one specialty (&spec=). `short` and `brief`
+   are the page's own heading and issuer line (portal/guidelines.py); the full title stays searchable and is the row's tooltip. */
+function guidelines(){return D.articles.filter(isGuideline)}
+function gName(a){return a.short||a.title}
+function gSort(a,b){return gName(a).localeCompare(gName(b))}
+function guidelineRow(a,inSpec){return '<button class="row" style="--c:'+color(a.system)+'" data-guideline="'+esc(a.id)+'" title="'+esc(a.title)+'"><span class="stripe"></span><span class="rb"><div class="t serif">'+esc(gName(a))+'</div><div class="m"><span>'+(inSpec===true?esc(a.subtopic||a.system):esc(a.system)+(a.subtopic&&a.subtopic!==a.system?' › '+esc(a.subtopic):''))+'</span>'+(a.brief||a.year?'<span>'+esc(a.brief||a.year)+'</span>':'')+'</div></span><span class="r">'+(BM.items['guideline:'+a.file_name]?ic('i-bmf','color:var(--accent)'):'')+ic('i-right','color:var(--muted)')+'</span></button>'}
+function gSpec(){var s=new URL(location).searchParams.get('spec')||'';return guidelines().some(function(a){return a.system===s})?s:''}
+function gTile(s,rows){var n=rows.length,more=n-TILE_MAX;if(more<2)more=0;rows=rows.slice().sort(gSort);
+  return '<button class="sys names" style="--c:'+color(s)+'" data-go="topics" data-pkind="guidelines" data-pspec="'+esc(s)+'" aria-label="'+esc(s)+', '+n+' guideline'+(n===1?'':'s')+'"><span class="hd"><span class="sw"></span>'+esc(s)+'</span>'+
+   '<span class="tnames plain">'+rows.slice(0,more?TILE_MAX:n).map(function(a){return '<span class="tn">'+esc(gName(a))+'</span>'}).join('')+(more?'<span class="tn more">'+more+' more</span>':'')+'</span>'+
+   '<span class="nums"><span><b>'+n+'</b> guideline'+(n===1?'':'s')+'</span></span></button>'}
+function gLanding(){var all=guidelines();
+  return kindSwitch('guidelines')+(all.length?'<div class="toolbar"><label class="input">'+ic('i-search')+'<input id="tq" placeholder="Search guidelines" value="'+esc(S.topics.q)+'" aria-label="Search guidelines"></label></div>'+
+   '<div class="sysgrid notes" id="tsys"'+(norm(S.topics.q)?' hidden':'')+'>'+keysBy(count(all,'system')).map(function(s){return gTile(s,all.filter(function(a){return a.system===s}))}).join('')+'</div><p class="count-line" id="tcount"></p><div id="tlist"></div>':
+   '<div class="card empty">No guidelines yet.</div>')}
+function gSpecPage(s){var rows=guidelines().filter(function(a){return a.system===s}).sort(gSort);
+  return kindSwitch('guidelines')+'<div class="crumbs"><button data-go="topics" data-pkind="guidelines">Guidelines</button>›<span>'+esc(s)+'</span></div><h1 class="pt">'+esc(s)+'</h1><p class="psub">'+rows.length+' guideline'+(rows.length===1?'':'s')+'</p>'+
+   '<div class="card list">'+rows.map(function(a){return guidelineRow(a,true)}).join('')+'</div>'}
+function gList(){var q=norm(S.topics.q),el=$('#tlist'),ts=$('#tsys');if(!el)return;if(ts)ts.hidden=!!q;
+  if(!q){el.innerHTML='';$('#tcount').textContent='';return}
+  var rows=guidelines().filter(function(a){return q.split(' ').every(function(w){return norm(gName(a)+' '+a.title+' '+a.system+' '+a.subtopic+' '+(a.brief||'')+' '+a.journal).indexOf(w)>-1})}).sort(gSort);
+  $('#tcount').textContent=rows.length+' guideline'+(rows.length===1?'':'s');
+  el.innerHTML=rows.length?'<div class="card list">'+rows.map(guidelineRow).join('')+'</div>':'<div class="card empty">No guidelines match.</div>'}
 function strengthTag(s){return /strong|^1|high|recommend(ed)? for/i.test(s)?'ok':/weak|cond|^2|low|suggest/i.test(s)?'warn':'neu'}
 /* Interactive guideline page (guideline_bundles/): fills the slide-over and scrolls itself, so its own sticky bars, contents sheet and
    swipe work as designed. Sandboxed without allow-same-origin like the topic frame; hcBridge is NOT used (its #anchor handling would fight the page). */
@@ -769,7 +788,7 @@ function postGuidelineTheme(){if(GF.el&&GF.el.contentWindow)try{GF.el.contentWin
 window.addEventListener('message',function(e){if(GF.el&&e.source===GF.el.contentWindow&&e.data&&e.data.glEsc)closeReader()});
 function openGuideline(a){if(!a)return;var ref='guideline:'+a.file_name,tok=GF.n+1;
   var top=bmBtn(ref,{kind:'guideline',title:a.title,system:a.system,type:a.type,locator:{file_name:a.file_name,system:a.system,type:a.type}})+(a.doi?'<a class="btn sm" href="'+esc(a.doi)+'" target="_blank" rel="noopener">'+ic('i-ext')+'Source</a>':'')+
-   '<a class="btn sm" href="/export/print?kind='+(a.page?'guideline':'paper')+'&file_name='+encodeURIComponent(a.file_name)+'&title='+encodeURIComponent(a.title)+'" target="_blank" rel="noopener">'+ic('i-print')+'Print</a>';
+   '<a class="btn sm" href="/export/print?kind=guideline&file_name='+encodeURIComponent(a.file_name)+'&title='+encodeURIComponent(a.title)+'" target="_blank" rel="noopener">'+ic('i-print')+'Print</a>';
   var head=pill(a.system,a.subtopic!==a.system?a.subtopic:'')+' <span class="tag acc">Guideline</span><h1 class="rt">'+esc(a.title)+'</h1>';
   openReader(top,head+'<div class="empty">Loading…</div>');if(a.page)$('#reader').classList.add('gl');
   api('/api/redefined/guideline?file_name='+encodeURIComponent(a.file_name)+'&system='+encodeURIComponent(a.system)+'&type='+encodeURIComponent(a.type)).then(function(d){
@@ -792,9 +811,9 @@ function openGuideline(a){if(!a)return;var ref='guideline:'+a.file_name,tok=GF.n
 
 /* ---------------- Saved ---------------- */
 VIEWS.saved=function(){var items=Object.keys(BM.items||{}).map(function(k){return BM.items[k]}).sort(function(a,b){return (b.added_at||'').localeCompare(a.added_at||'')});
-  var label={note:'Theory topics',flashcard:'Flashcards',pearl:'Pearls',guideline:'Guidelines',paper:'Papers',trial:'Trials',condensed:'Condensed trials'};
+  var label={note:'Theory topics',flashcard:'Flashcards',pearl:'Pearls',guideline:'Guidelines',trial:'Trials',condensed:'Condensed trials'};
   var h='<span class="eyebrow">Your library</span><h1 class="pt">Saved</h1><p class="psub">'+items.length+' item'+(items.length===1?'':'s')+', synced to your account</p>';
-  if(!items.length)return h+'<div class="card empty">Nothing saved yet. Use the bookmark button on any topic, card, pearl, paper or trial</div>';
+  if(!items.length)return h+'<div class="card empty">Nothing saved yet. Use the bookmark button on any topic, card, pearl, guideline or trial</div>';
   Object.keys(label).forEach(function(k){var g=items.filter(function(i){return i.kind===k});if(!g.length)return;
     h+='<h2 class="sec">'+label[k]+' <span class="mono muted" style="font-size:13px">'+g.length+'</span></h2><div class="card list">'+g.map(savedRow).join('')+'</div>'});
   return h};
@@ -803,21 +822,7 @@ AFTER.saved=function(){var ids=Object.keys(BM.items||{}).filter(function(k){retu
 function savedRow(i){return '<div class="srow"><button class="row" style="--c:'+color(i.system)+'" data-ref="'+esc(i.ref)+'"><span class="stripe"></span><span class="rb"><div class="t'+(i.kind==='pearl'?' serif':'')+'">'+esc(i.title)+'</div><div class="m"><span>'+esc(i.system||'')+'</span></div></span><span class="r">'+ic('i-right','color:var(--muted)')+'</span></button>'+
   '<button class="unsave" data-unsave="'+esc(i.ref)+'" aria-label="Remove from Saved" title="Remove from Saved">'+ic('i-bmf')+'</button></div>'}
 
-/* ---------------- Evidence: papers + trials (secondary) ---------------- */
-function articleRow(a){return '<button class="row" style="--c:'+color(a.system)+'" data-article="'+esc(a.id)+'"><span class="stripe"></span><span class="rb"><div class="t serif clamp">'+esc(a.title)+'</div><div class="m"><span class="tag neu">'+esc(a.type)+'</span><span>'+esc(a.system)+(a.subtopic&&a.subtopic!==a.system?'<span class="x-m"> › '+esc(a.subtopic)+'</span>':'')+'</span><span class="x-m">'+esc(trunc(a.journal,46))+'</span>'+(a.year?'<span>'+esc(a.year)+'</span>':'')+'</div></span><span class="r">'+ic('i-right','color:var(--muted)')+'</span></button>'}
-VIEWS.papers=function(){var L=S.lib,base=D.articles.filter(isPaper),specs=count(base,'system'),types=count(base,'type');
-  return '<span class="eyebrow">Evidence</span><h1 class="pt">Papers</h1><p class="psub">Reviews, RCTs and meta-analyses behind the topics — for when you want the primary source.</p>'+
-   '<div class="toolbar"><label class="input">'+ic('i-search')+'<input id="lQ" placeholder="Search papers" value="'+esc(L.q)+'" aria-label="Filter papers"></label>'+
-   '<select class="sel" id="lSpec" aria-label="Specialty"><option value="">All specialties</option>'+keysBy(specs).map(function(s){return '<option value="'+esc(s)+'"'+(L.spec===s?' selected':'')+'>'+esc(s)+' ('+specs[s]+')</option>'}).join('')+'</select>'+
-   '<select class="sel" id="lType" aria-label="Study type"><option value="">All types</option>'+keysBy(types).map(function(s){return '<option value="'+esc(s)+'"'+(L.type===s?' selected':'')+'>'+esc(s)+' ('+types[s]+')</option>'}).join('')+'</select>'+
-   '<select class="sel" id="lSort" aria-label="Sort"><option value="new">Newest</option><option value="az">A–Z</option><option value="year">Year</option></select></div><div id="lList"></div>'};
-AFTER.papers=function(){var L=S.lib;$('#lSort').value=L.sort;
-  $('#lQ').addEventListener('input',function(e){L.q=e.target.value;L.limit=40;lList()});
-  [['lSpec','spec'],['lType','type'],['lSort','sort']].forEach(function(x){$('#'+x[0]).onchange=function(e){L[x[1]]=e.target.value;L.limit=40;lList()}});lList()};
-function lList(){var L=S.lib,q=norm(L.q),rows=D.articles.filter(isPaper).filter(function(a){return (!L.spec||a.system===L.spec)&&(!L.type||a.type===L.type)&&(!q||q.split(' ').every(function(w){return norm(a.title+' '+a.journal+' '+a.authors+' '+a.subtopic).indexOf(w)>-1}))});
-  rows.sort(L.sort==='az'?function(a,b){return a.title.localeCompare(b.title)}:L.sort==='year'?function(a,b){return (b.year||'').localeCompare(a.year||'')}:function(a,b){return (b.date_added||'').localeCompare(a.date_added||'')});
-  $('#lList').innerHTML='<p class="count-line">'+rows.length+' papers</p>'+(rows.length?'<div class="card list">'+rows.slice(0,L.limit).map(articleRow).join('')+'</div>':'<div class="card empty">Nothing matches.</div>')+(rows.length>L.limit?'<div style="display:flex;justify-content:center;padding:16px"><button class="btn" id="lMore">Show more</button></div>':'');
-  var m=$('#lMore');if(m)m.onclick=function(){L.limit+=40;lList()}}
+/* ---------------- Trials ---------------- */
 /* Unified trials (hackccm.trial/v1): list rows with a result pip (A), reader with visual abstract (B),
    outcome forest plot (C) and applies-to / does-not-mean (G). */
 function trName(t){return t.acronym||t.trial_name||t.title||t.name||''}
@@ -919,7 +924,7 @@ function sourceNote(d){var c=d.citation||{},pv=d.provenance||{},chk={pubmed:'Out
   return '<footer class="tr-src"><span class="eyebrow">Source</span>'+(c.text?'<p>'+esc(c.text)+'</p>':'')+(c.doi?'<p><a href="'+esc(doi(c.doi))+'" target="_blank" rel="noopener">doi:'+esc(c.doi)+'</a></p>':'')+
     '<p class="muted">'+chk+'.'+(pv.note?' '+esc(pv.note):'')+' Summaries are for study, not clinical decisions; check the original paper.</p></footer>'}
 
-/* ---------------- Reader (slide-over for guidelines/papers/trials) ---------------- */
+/* ---------------- Reader (slide-over for guidelines/trials) ---------------- */
 function openReader(top,body){GF.n++;GF.el=null;$('#reader').classList.remove('gl');$('#readerTop').innerHTML=top+'<button class="icon-btn" data-act="closeReader" aria-label="Close" style="margin-left:auto">'+ic('i-x')+'</button>';
   $('#readerBody').innerHTML=body;$('#readerBody').scrollTop=0;$('#reader').classList.add('on');$('#scrim').classList.add('on');setTimeout(function(){var b=$('#readerTop [data-act=closeReader]');if(b)b.focus()},50)}
 function closeReader(){var was=$('#reader').classList.contains('on');GF.n++;$('#reader').classList.remove('on');if(was&&(S.view==='saved'||S.view==='digest'))render();if(!$('#palette').classList.contains('on')&&!$('#drawer').classList.contains('on'))$('#scrim').classList.remove('on')}
@@ -932,15 +937,9 @@ function bmBtn(ref,meta){var on=!!BM.items[ref];return '<button class="btn sm'+(
 function renderAny(v){if(v==null||v==='')return '';if(typeof v==='string')return md(v);if(Array.isArray(v))return '<ul>'+v.map(function(x){return '<li>'+(typeof x==='object'?renderAny(x):mdi(x))+'</li>'}).join('')+'</ul>';
   if(typeof v==='object')return Object.keys(v).map(function(k){var x=v[k];if(x==null||x===''||(Array.isArray(x)&&!x.length))return '';return '<h4>'+esc(k.replace(/_/g,' '))+'</h4>'+renderAny(x)}).join('');return '<p>'+esc(v)+'</p>'}
 function setReaderTop(btns){$('#readerTop').innerHTML=btns+'<button class="icon-btn" data-act="closeReader" aria-label="Close" style="margin-left:auto">'+ic('i-x')+'</button>'}
-function openArticle(a){if(!a)return;if(isGuideline(a)){openGuideline(a);return}var ref='paper:'+a.file_name;
-  var top=bmBtn(ref,{kind:'paper',title:a.title,system:a.system,type:a.type,locator:{file_name:a.file_name,system:a.system,type:a.type}})+(a.doi?'<a class="btn sm" href="'+esc(a.doi)+'" target="_blank" rel="noopener">'+ic('i-ext')+'Source</a>':'')+'<a class="btn sm" href="/export/print?kind=paper&file_name='+encodeURIComponent(a.file_name)+'&title='+encodeURIComponent(a.title)+'" target="_blank" rel="noopener">'+ic('i-print')+'Print</a>';
-  var head=pill(a.system,a.subtopic!==a.system?a.subtopic:'')+' <span class="tag neu">'+esc(a.type)+'</span><h1 class="rt">'+esc(a.title)+'</h1><div class="rmeta"><span>'+esc(a.journal)+'</span>'+(a.year?'<span>'+esc(a.year)+'</span>':'')+'<span>'+esc(a.authors)+'</span></div>';
-  openReader(top,head+'<div class="empty">Loading…</div>');
-  api('/api/summary?file_name='+encodeURIComponent(a.file_name)+'&system='+encodeURIComponent(a.system)+'&type='+encodeURIComponent(a.type)).then(function(d){if(d.error||d.detail){$('#readerBody').innerHTML=head+'<div class="card empty">'+esc(d.error||d.detail)+'</div>';return}
-    var kp=(d.key_pearls||[]).filter(Boolean);$('#readerBody').innerHTML=head+(kp.length?'<div class="callout"><span class="eyebrow">Key pearls</span><ul>'+kp.slice(0,5).map(function(p){return '<li>'+mdi(p)+'</li>'}).join('')+'</ul></div>':'')+'<div class="prose">'+md(d.content)+'</div>';mathify($('#readerBody'))})}
 function doi(x){x=String(x||'');return /^https?:/.test(x)?x:'https://doi.org/'+x}
 function openRef(ref){var i=ref.indexOf(':'),k=ref.slice(0,i),v=ref.slice(i+1);
-  if(k==='paper'||k==='guideline'){var a=D.articles.find(function(x){return x.file_name===v});if(a)openArticle(a);else toast('Not available');return}
+  if(k==='paper'||k==='guideline'){var a=D.articles.find(function(x){return x.file_name===v});if(a)openGuideline(a);else toast('Not available');return}
   if(k==='theory'||k==='note'){var n=D.notes.find(function(x){return x.rel===v||x.id===v})||D.pnotes.find(function(x){return x.id===v});if(n){closeReader();go('topic',{id:n.id})}else toast('Not available');return}
   if(k==='deck'){var d=D.decks.find(function(x){return x.id===v});if(d)startCards([d],'review');return}
   if(k==='trial'){openTrial(v);return}
@@ -949,7 +948,10 @@ function openRef(ref){var i=ref.indexOf(':'),k=ref.slice(0,i),v=ref.slice(i+1);
   if(k==='flashcard'){var loc=(BM.items[ref]||{}).locator||{},dk=D.decks.find(function(x){return x.id===loc.deck});if(dk){var c=dk.cards.find(function(x){return x.id===v})||dk.cards[0];closeReader();S.cards.session={mode:'browse',queue:[{deck:dk,card:c}],i:0,flipped:false,done:false,stats:{1:0,2:0,3:0,4:0},n:0};S.view='cards';setURL('cards');renderNav();render()}}}
 
 /* ---------------- Bookmarks ---------------- */
-function loadBM(){if(!D.features.bookmarks)return Promise.resolve();return api('/api/bookmarks').then(function(r){BM=r&&r.items?r:{items:{},folders:{}}}).catch(function(){})}
+function loadBM(){if(!D.features.bookmarks)return Promise.resolve();return api('/api/bookmarks').then(function(r){BM=r&&r.items?r:{items:{},folders:{}};
+  /* saved papers cannot be opened any more (removed 2026-12-25): left out here, still in the account */
+  Object.keys(BM.items).forEach(function(k){var i=BM.items[k];if(i.kind!=='paper')return;
+    if(guidelines().some(function(a){return 'paper:'+a.file_name===k}))i.kind='guideline';else delete BM.items[k]})}).catch(function(){})}
 function toggleBM(ref,meta){if(BM.items[ref])return fetch('/api/bookmarks?ref='+encodeURIComponent(ref),{method:'DELETE',credentials:'same-origin'}).then(function(){delete BM.items[ref];toast('Removed from Saved')});
   return fetch('/api/bookmarks',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({ref:ref},meta))}).then(function(r){return r.json()}).then(function(r){if(r.item){BM.items[ref]=r.item;toast('Saved')}})}
 
@@ -961,16 +963,15 @@ $('#palInput').addEventListener('input',function(e){clearTimeout(palT);var q=e.t
 function score(h,w){h=norm(h);var s=0;for(var i=0;i<w.length;i++){var k=h.indexOf(w[i]);if(k<0)return 0;s+=k===0?3:1}return s}
 function palSearch(q){var w=norm(q).split(' ').filter(Boolean),G=[];
   var take=function(arr,fn,lim){return arr.map(function(x){return [score(fn(x),w),x]}).filter(function(p){return p[0]}).sort(function(a,b){return b[0]-a[0]}).slice(0,lim).map(function(p){return p[1]})};
-  if(!w.length){G.push({g:'Jump to',items:NAV.filter(function(n){return n.id&&(!n.feat||D.features[n.feat])}).map(function(n){return {t:n.label,s:'',run:function(){go(n.id)}}}).concat(extraJumps())})}
+  if(!w.length){G.push({g:'Jump to',items:NAV.filter(function(n){return n.id&&navOn(n)}).map(function(n){return {t:n.label,s:'',run:function(){go(n.id)}}}).concat(extraJumps())})}
   else{var nt=take(D.notes,function(n){return n.title+' '+n.subtopic+' '+n.system},6);if(nt.length)G.push({g:'Topics',items:nt.map(function(n){return {t:n.title,s:n.system,run:function(){go('topic',{id:n.id})}}})});
   var pn=take(D.pnotes,function(n){return n.title+' '+n.system},4);if(pn.length)G.push({g:'Practical',items:pn.map(function(n){return {t:n.title,s:n.system,run:function(){go('topic',{id:n.id})}}})});
     if(take([ECMOJ],function(x){return x.t+' simulator crrt'},1).length)G.push({g:'Trainer',items:[ECMOJ]});
     var L=CL();if(L){var cc=take(L.CALCS,function(c){return c.title+' '+c.blurb+' '+cvGroupsOf(c).join(' ')},5);if(cc.length)G.push({g:'Calculators',items:cc.map(function(c){return {t:c.title,s:cvGroupsOf(c)[0],run:function(){calcOpen(c.id,$('#calcBtn'))}}})})}
     var dk=take(D.decks,function(d){return d.title+' '+d.specialty+' '+(d.subtopics||[]).join(' ')},3);if(dk.length)G.push({g:'Flashcard decks',items:dk.map(function(d){return {t:d.title,s:d.cards.length+' cards',run:function(){startCards([d],'review')}}})});
     var mt={};D.mcqs.forEach(function(x){var k=x.s+'|'+x.t;mt[k]=(mt[k]||0)+1});var mk=take(Object.keys(mt),function(k){return k.replace('|',' ')},3);if(mk.length)G.push({g:'MCQs',items:mk.map(function(k){var p=k.split('|');return {t:p[1],s:mt[k]+' MCQs',run:function(){startMcq(pickMcqs({spec:p[0],topic:p[1],n:20,filter:'all'}),'tutor')}}})});
-    var gl=take(D.articles.filter(isGuideline),function(a){return a.title+' '+a.subtopic},4);if(gl.length)G.push({g:'Guidelines',items:gl.map(function(a){return {t:a.title,s:a.system,run:function(){openGuideline(a)}}})});
+    var gl=take(guidelines(),function(a){return gName(a)+' '+a.title+' '+a.subtopic},4);if(gl.length)G.push({g:'Guidelines',items:gl.map(function(a){return {t:gName(a),s:a.system,run:function(){openGuideline(a)}}})});
     if(D.features.pearls)G.push({g:'Pearls',items:[{t:'Search pearls for “'+q+'”',s:'↵',run:function(){S.pearls.q=q;S.pearls.mode='grid';S.pearls.items=[];go('pearls')}}]});
-    var pp=take(D.articles.filter(isPaper),function(a){return a.title+' '+a.subtopic},3);if(pp.length)G.push({g:'Papers',items:pp.map(function(a){return {t:a.title,s:a.type,run:function(){openArticle(a)}}})});
     var tr=take(D.trials,function(t){return trName(t)+' '+(t.title||'')+' '+(t.one_liner||'')+' '+(t.kw||t.keywords_str||'')},3);if(tr.length)G.push({g:'Trials',items:tr.map(function(t){return {t:trName(t)+(t.year?' ('+t.year+')':''),s:t.result?resLab(t.result):t.result_category,run:function(){openTrial(trKey(t))}}})})}
   palItems=[];var h='';G.forEach(function(g){h+='<div class="pal-group">'+g.g+'</div>';g.items.forEach(function(it){h+='<button class="pal-item" role="option" data-pi="'+palItems.length+'"><span class="pt">'+esc(it.t)+'</span><span class="ps">'+esc(it.s)+'</span></button>';palItems.push(it)})});
   $('#palRes').innerHTML=h||'<div class="empty">No matches.</div>';palSel=0;palMark()}
@@ -1113,7 +1114,6 @@ function digestState(){var day=today();if(S.digest&&S.digest.day===day)return S.
   var st={cards:null,mcqs:null,done:{}};try{var raw=localStorage.getItem('hc2-digest-'+day);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
   try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('hc2-digest-')===0&&k!=='hc2-digest-'+day)localStorage.removeItem(k)})}catch(e){}
   st.day=day;st.done=st.done||{};
-  st.paper=D.features.papers?pickDay(D.articles.filter(isPaper),'paper',function(a){return a.file_name}):null;
   var tl=D.trials;
   st.trial=tl.length?pickDay(tl,'trial',trKey):null;
   st.guideline=D.features.guidelines?pickDay(D.articles.filter(isGuideline),'guideline',function(a){return a.file_name}):null;
@@ -1125,11 +1125,11 @@ function digestState(){var day=today();if(S.digest&&S.digest.day===day)return S.
       st.mcqs=seededShuffle(unseen,day+'mu').concat(seededShuffle(wrong,day+'mw'),seededShuffle(rest2,day+'mr')).slice(0,5)}}
   digestSave();return st}
 function digestItems(){var st=digestState(),o=[];
-  if(st.paper)o.push({kind:'paper'});if(st.trial)o.push({kind:'trial'});if(st.guideline)o.push({kind:'guideline'});
+  if(st.trial)o.push({kind:'trial'});if(st.guideline)o.push({kind:'guideline'});
   if(st.cards&&st.cards.filter(function(id){return cardIndex()[id]}).length)o.push({kind:'cards'});
   if(st.mcqs&&st.mcqs.length)o.push({kind:'mcqs'});return o}
 function digestDone(){var it=digestItems(),st=digestState();return it.filter(function(k){return st.done[k.kind]}).length}
-function markDigest(kind){var st=digestState();if(st.done[kind])return;st.done[kind]=1;digestSave();if(kind==='paper'||kind==='trial'||kind==='guideline')bump(1,{k:'read',key:'read:'+kind,t:{paper:'Papers',trial:'Trials',guideline:'Guidelines'}[kind],n:1})}
+function markDigest(kind){var st=digestState();if(st.done[kind])return;st.done[kind]=1;digestSave();if(kind==='trial'||kind==='guideline')bump(1,{k:'read',key:'read:'+kind,t:{trial:'Trials',guideline:'Guidelines'}[kind],n:1})}
 function digestCardHTML(){var it=digestItems();if(!it.length)return '';var st=digestState();
   return '<button class="card digest" data-go="digest"><span class="dg-t"><span class="dg-h">Daily digest</span><span class="muted">'+it.length+' items · '+digestDone()+' of '+it.length+' done</span></span>'+
     '<span class="dg-dots" aria-hidden="true">'+it.map(function(k){return '<i class="'+(st.done[k.kind]?'on':'')+'"></i>'}).join('')+'</span>'+ic('i-arrow','color:var(--accent)')+'</button>'}
@@ -1149,18 +1149,16 @@ AFTER.abx=function(){var host=$('#abxHost');if(!host)return;
     ABXD=d;if(!host.isConnected)return;host.removeAttribute('aria-busy');ABX.mount(host,d,$('meta[name="abx-css"]').content,{admin:!!D.user.is_admin})},fail)};
 function dgTop(label,st,kind){return '<span class="dg-top"><span class="lb">'+label+'</span>'+(st.done[kind]?'<span class="dn" title="Done">'+ic('i-check')+'</span>':'')+'</span>'}
 function digestCard(kind,st){
-  if(kind==='paper'){var a=st.paper;return '<button class="card dg-item" data-dg="paper">'+dgTop('Paper of the day',st,'paper')+'<span class="tt serif">'+esc(a.title)+'</span><span class="m"><span class="tag neu">'+esc(a.type)+'</span><span>'+esc(a.system)+'</span>'+(a.year?'<span>'+esc(a.year)+'</span>':'')+'</span></button>'}
   if(kind==='trial'){var t=st.trial,sp=t.area;return '<button class="card dg-item" data-dg="trial">'+dgTop('Trial of the day',st,'trial')+'<span class="tt">'+esc(trName(t))+'</span>'+(t.one_liner?'<span class="one">'+esc(t.one_liner)+'</span>':'')+'<span class="m"><span class="tag '+uResTag(t.result)+'">'+esc(resLab(t.result))+'</span><span>'+esc(sp||'')+'</span>'+(t.year?'<span>'+t.year+'</span>':'')+'</span></button>'}
-  if(kind==='guideline'){var g=st.guideline;return '<button class="card dg-item" data-dg="guideline">'+dgTop('Guideline of the day',st,'guideline')+'<span class="tt serif">'+esc(g.title)+'</span><span class="m"><span>'+esc(g.system)+'</span>'+(g.year?'<span>'+esc(g.year)+'</span>':'')+'</span></button>'}
+  if(kind==='guideline'){var g=st.guideline;return '<button class="card dg-item" data-dg="guideline">'+dgTop('Guideline of the day',st,'guideline')+'<span class="tt serif">'+esc(gName(g))+'</span><span class="m"><span>'+esc(g.system)+'</span>'+(g.year?'<span>'+esc(g.year)+'</span>':'')+'</span></button>'}
   if(kind==='cards'){var ids=st.cards.filter(function(id){return cardIndex()[id]}),due=ids.filter(isDue).length,neu=ids.filter(function(i){return !cardState(i)}).length;return '<button class="card dg-item" data-dg="cards">'+dgTop('Flashcards',st,'cards')+'<span class="tt">'+ids.length+' cards to review</span><span class="m"><span>'+due+' due</span><span>'+neu+' new</span></span></button>'}
   var n=st.mcqs.length,un=st.mcqs.filter(function(i){return !PR.mcq[i]}).length;return '<button class="card dg-item" data-dg="mcqs">'+dgTop('MCQs',st,'mcqs')+'<span class="tt">'+n+' questions</span><span class="m"><span>'+un+' unseen</span><span>Tutor mode</span></span></button>'}
 VIEWS.digest=function(){var it=digestItems(),st=digestState(),done=digestDone();
   var h='<span class="eyebrow">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span><h1 class="pt">Daily digest</h1><p class="psub">'+(it.length?done+' of '+it.length+' done':'Nothing to show yet')+'</p>';
-  if(!it.length)return h+'<div class="card empty">The digest fills in once papers, trials, guidelines or theory are available</div>';
+  if(!it.length)return h+'<div class="card empty">The digest fills in once trials, guidelines or theory are available</div>';
   return h+'<div class="dgrid">'+it.map(function(k){return digestCard(k.kind,st)}).join('')+'</div>'};
 function openDigest(kind){var st=digestState();
-  if(kind==='paper'){markDigest('paper');openArticle(st.paper)}
-  else if(kind==='trial'){markDigest('trial');openTrial(trKey(st.trial))}
+  if(kind==='trial'){markDigest('trial');openTrial(trKey(st.trial))}
   else if(kind==='guideline'){markDigest('guideline');openGuideline(st.guideline)}
   else if(kind==='cards')startCardSet(st.cards,true);
   else if(kind==='mcqs')startMcq(st.mcqs,'tutor',true)}
@@ -1192,7 +1190,7 @@ function openPearl(id,saved){openReader('','<div class="empty">Loading…</div>'
 function renderPearl(p){var ref='pearl:'+p.id,art=pearlArticle(p),note=pearlNote(p),
     meta={kind:'pearl',title:trunc(p.pearl,600),system:p.system||'',type:p.type||'',locator:{file_name:p.file_name||'',subtopic:p.subtopic||''}},acts='';
   setReaderTop(bmBtn(ref,meta));
-  if(art)acts+='<button class="btn" data-article="'+esc(art.id)+'">'+ic(isGuideline(art)?'i-guide':'i-paper')+'Open source '+(isGuideline(art)?'guideline':'paper')+'</button>';
+  if(art)acts+='<button class="btn" data-guideline="'+esc(art.id)+'">'+ic('i-guide')+'Open source guideline</button>';
   else if(p.doi)acts+='<a class="btn" href="'+esc(doi(p.doi))+'" target="_blank" rel="noopener">'+ic('i-ext')+'Source (DOI)</a>';
   if(note)acts+='<button class="btn" data-go="topic" data-pid="'+esc(note.id)+'">'+ic('i-book')+'Open topic</button>';
   acts+='<button class="btn" data-go="pearls" data-pmode="quick" data-psystem="'+esc(p.system||'')+'" data-psubtopic="'+esc(p.subtopic||'')+'">'+ic('i-bolt')+'More pearls</button>';

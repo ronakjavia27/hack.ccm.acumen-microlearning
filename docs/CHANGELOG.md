@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-25 — Guidelines tab in Topics; Papers removed
+- **Type:** feature | data
+- **Features:** P-07, P-11, P-12 (removed), P-06, P-16, P-18, P-19, P-21, C-02, C-03, C-07, G-03
+- **Summary:** Topics has a third tab, Guidelines: specialty tiles that name their guidelines by the page's own short heading, then a list per specialty, with search over all 60. The separate Guidelines menu item is gone and Trials sits next to Saved. On the owner's request all 220 papers were deleted with their 2,316 pearls (no MCQ or flashcard came from a paper). Kept: 60 guidelines, 1,428 pearls (1,301 guideline, 127 theory), 495 MCQs, 1,422 cards, 326 trials
+- **Files:** `portal_static/redefined.js`, `redefined.css`, `redefined_ui.py`, `portal/guidelines.py`, `portal/content.py` (`GET /api/summary` removed), `portal/auth.py` and `dashboard/modules/accounts.py` (`papers` flag retired), `acumen_core/note_bundle/read.py` (guideline rows gain `short`, `brief`), `generator.py` (guidelines only), `acumen_core/tracking.py` (new ledger rows get the highest serial + 1, so a console id is never reused), `sent_summaries.json`, `pearls.json`, `subtopic_mapping.json`, `output_files/<System>/<paper types>/`, docs
+- **Dependencies checked:** a pearl was deleted only if its file or title belongs to a paper and it is not bundle-owned; the highest pearl id is kept, so ids are not reused; `maintainer.py --reconcile` adds only files on disk; `syncer.py` skips rows without a summary file; trials do not read paper files; `paper:` stays as the related-link prefix of guidelines
+- **Verification:** before/after comparison of the bootstrap, the 60 guideline pages, MCQs and every kept pearl: identical; `test_note_bundle` 120/120, `test_abx`; generator refusal tested with a stubbed model; access per flag; Playwright at 320, 360, 390 and 1440 px, light and dark: 131 new checks and the 57 older ones, 0 failed
+- **Docs updated:** this entry, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS (9d, R23), AGENTS.md, FILE_INDEX, HOW_TO_RUN, `.env.example`, design-system MASTER
+- **Follow-ups:** `git pull` on the pipeline PC (9d). To recover a paper: `git show 85f3070:<path>`. Not tested: production KV, a real model run of the generator, real phones, Safari
+
 ## 2026-12-25 — ECMO console trainer
 - **Type:** feature
 - **Features:** P-32 (new), P-05 (Today gains a card)

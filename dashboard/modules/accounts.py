@@ -10,7 +10,6 @@ from typing import Any, Dict, List, Optional
 from acumen_core.kv import kv_get, kv_set, kv_delete, kv_scan
 
 FEATURE_FLAGS = [
-    "papers",
     "guidelines",
     "pearls",
     "trials",
@@ -20,7 +19,6 @@ FEATURE_FLAGS = [
 ]
 
 FEATURE_LABELS = {
-    "papers": "Papers",
     "guidelines": "Guidelines",
     "pearls": "Pearls",
     "trials": "Trials",

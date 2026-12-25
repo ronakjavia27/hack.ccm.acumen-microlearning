@@ -10,7 +10,7 @@ and the console use `revamped_webapp.<name>` / `legacy.<name>`):
                          /api/admin/users*
     portal/loaders.py    data loaders + in-memory loader cache
     portal/bookmarks.py  /api/bookmarks*
-    portal/content.py    /api/summary, /export/print, /api/search, /api/pearls,
+    portal/content.py    /export/print, /api/search, /api/pearls,
                          /api/trial/{id-or-legacy-slug}, /favicon.ico
     portal/render.py     markdown / print / search-text helpers
 

@@ -84,7 +84,7 @@ def build_entry_from_metadata(file_name, metadata, parsing_notes="Success", subt
 def log_transaction_to_json(file_name, metadata, parsing_notes="Success", subtopic=None):
     """Append one entry to sent_summaries.json atomically."""
     entries = load_all_entries_from_json()
-    next_serial = len(entries) + 1
+    next_serial = max((int(e.get("serial_number") or 0) for e in entries), default=0) + 1    # the console uses it as the row id
     entry = build_entry_from_metadata(file_name, metadata, parsing_notes, subtopic=subtopic)
     entry["serial_number"] = next_serial
     entries.append(entry)

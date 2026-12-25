@@ -74,7 +74,7 @@ def _local_dev_login():
     return user, sid
 
 # ---- Auth helpers ----
-FEATURE_FLAGS = ["papers", "guidelines", "pearls", "trials", "trials_detail", "search", "bookmarks", "theory"]
+FEATURE_FLAGS = ["guidelines", "pearls", "trials", "trials_detail", "search", "bookmarks", "theory"]
 
 DEFAULT_FEATURE_STATES = {
     "theory": False,
@@ -127,7 +127,7 @@ def _require_admin(user):
 # ---- Per-user data (bookmarks now; history/notes/prefs later) ----
 BOOKMARKS_MAX_ITEMS = 500
 BOOKMARKS_MAX_FOLDERS = 10
-BOOKMARK_KINDS = ("paper", "guideline", "pearl", "trial", "condensed", "flashcard", "note")
+BOOKMARK_KINDS = ("guideline", "pearl", "trial", "condensed", "flashcard", "note")
 
 def _user_data(email, key, default=None):
     data = _kv_get(f"user:{email}:{key}")

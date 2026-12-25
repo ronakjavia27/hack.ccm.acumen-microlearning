@@ -10,7 +10,7 @@
 QUICK START
 -----------
 1. Copy .env.example to .env and fill in your API keys
-2. Place PDF files inside input_pdfs/articles/ or input_pdfs/guidelines/
+2. Place PDF files inside input_pdfs/guidelines/ (guidelines only: papers are refused since 2026-12-25)
 3. Run:    python generator.py
    This watches the input folder and processes PDFs one by one
 
@@ -163,7 +163,7 @@ COMMON COMMANDS:
   python maintainer.py --error-priority             # See what needs attention
   python maintainer.py --auto-fix                   # Fix everything
   python maintainer.py --reprocess-pearls           # Re-run failed pearl extractions
-  python maintainer.py --reset-pearls output_files/Cardiology/Review/paper.json
+  python maintainer.py --reset-pearls output_files/Cardiology/Guideline/guideline.json
   python maintainer.py --error-priority --since 2026-06-01
   python maintainer.py --dry-run --auto-fix         # Preview auto-fix without changes
 
@@ -409,11 +409,11 @@ PORTAL (redefined UI): digest, saved, admin users
   uvicorn webapp_redefined:app --port 8000     (Google OAuth + redefined UI, as on Vercel)
   uvicorn redefined_ui:app --port 8010         (local dev; auto-signs in as admin@gmail.com)
 
-  Daily digest   ?v=digest   paper/trial/guideline by date hash (same for all users),
+  Daily digest   ?v=digest   trial/guideline by date hash (same for all users),
                  5 flashcards + 5 MCQs per user; picks and done flags are kept per day
                  in the browser (localStorage hc2-digest-YYYY-MM-DD).
   Pending        ?v=pending  cards due + MCQs answered wrong.
-  Saved          ?v=saved    full pearl reader (source paper, topic, more pearls); unsave
+  Saved          ?v=saved    full pearl reader (source, topic, more pearls); unsave
                  from the row or the reader.
   Users (admin)  ?v=users    avatar menu -> Users: accounts, access defaults, per-user
                  profile / admin / feature switches, delete, and a progress panel to

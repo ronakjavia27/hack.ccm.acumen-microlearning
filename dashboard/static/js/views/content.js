@@ -51,7 +51,7 @@ async function cascade(id, r) {
     const n = prev.total_pearls || 0;
     if (!n) return;
     const o = r.old || {}, nw = r.new || {};
-    if (confirm(`${n} linked pearl(s) share this paper.\nReclassify ${o.system || '?'}/${o.subtopic || '?'} → ${nw.system || '?'}/${nw.subtopic || '?'}?`)) {
+    if (confirm(`${n} linked pearl(s) share this guideline.\nReclassify ${o.system || '?'}/${o.subtopic || '?'} → ${nw.system || '?'}/${nw.subtopic || '?'}?`)) {
       const row = (store.cache.summaries || []).find(s => String(s.id) === String(id)) || {};
       const res = await post('/update-pearls-bulk', { file_name: row.file_name, system: nw.system, subtopic: nw.subtopic });
       markDirty('pearls', 'cascade', res.affected_paths);
@@ -69,7 +69,7 @@ function wireSystemSubtopic(root) {
 export function summaries(el) {
   loadSubtopics();
   mountList(el, {
-    kind: 'summaries', title: 'Summaries', sub: 'Paper summaries shown on the portal',
+    kind: 'summaries', title: 'Summaries', sub: 'Guideline summaries behind the Guidelines pages',
     grid: '1fr 230px 170px 100px', headers: ['Title', 'System · status', 'Subtopic', 'Added'],
     main: r => `<div class="t">${esc(r.title)}</div><div class="s">${esc(trunc(r.authors, 70))}</div>`,
     meta: r => `<span class="tag">${esc(r.system || '—')}</span>${pill(statusOf(r))}`,
@@ -115,7 +115,7 @@ async function openSummary(r, reload) {
 export function pearls(el) {
   loadSubtopics();
   mountList(el, {
-    kind: 'pearls', title: 'Pearls', sub: 'Clinical pearls extracted from papers',
+    kind: 'pearls', title: 'Pearls', sub: 'Clinical pearls from guidelines and theory notes',
     grid: '1fr 230px 110px', headers: ['Pearl', 'System · status', 'Type'],
     main: r => `<div class="t" style="font-weight:600">${esc(trunc(r.pearl, 170))}</div><div class="s">${esc(trunc(r.source_paper, 80))}</div>`,
     meta: r => `<span class="tag">${esc(r.system || '—')}</span>${pill(statusOf(r))}`,
