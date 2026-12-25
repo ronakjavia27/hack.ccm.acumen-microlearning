@@ -1,6 +1,6 @@
 """Note-bundle console module (kind "bundles"): list / edit / preview / export / re-project note bundles.
 
-A bundle is `note_bundles/<uid>/{topic.md, items.json, meta.json, history.jsonl}` (docs/NOTE_BUNDLE_SPEC.md).
+A bundle is `note_bundles/<uid>/{topic.md, items.json, meta.json, history.jsonl}` (Practical: `practical_bundles/`, Guidelines: `guideline_bundles/`) (docs/NOTE_BUNDLE_SPEC.md).
 The console never writes a bundle-owned flashcard / MCQ / pearl straight into the stores: every edit goes
 through `acumen_core.note_bundle.ingest.ingest_texts` (the same validation + projection the drop-folder ingester
 runs), so the console and the watcher cannot disagree about what a bundle may contain.
@@ -45,10 +45,17 @@ def _pstore() -> Store:
     return Store(_practical_root(), kind="practical")
 
 
+def _guideline_root() -> str:
+    return os.path.abspath(os.environ.get("GUIDELINE_BUNDLES_DIR") or _cfg.GUIDELINE_BUNDLES_DIR)
+
+
+def _gstore() -> Store:
+    return Store(_guideline_root(), kind="guideline")
+
+
 def _store_for(uid: Any) -> Store:
-    """The store that holds this uid: the practical store when it has it, else the theory store (uids never collide)."""
-    p = _pstore()
-    return p if p.exists(str(uid)) else _store()
+    """The store that holds this uid: practical or guideline when one has it, else the theory store (uids never collide)."""
+    return next((s for s in (_pstore(), _gstore()) if s.exists(str(uid))), None) or _store()
 
 
 def _targets() -> project.Targets:
@@ -120,7 +127,7 @@ def _texts(b: Dict[str, Any], fields: Dict[str, Any]):
 # ---------------------------------------------------------------- list / get
 def list_items(filters: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
     rows = []
-    for m in list(_store().scan()) + list(_pstore().scan()):
+    for m in list(_store().scan()) + list(_pstore().scan()) + list(_gstore().scan()):
         leg = m.get("legacy") or {}
         c = m.get("counts") or {}
         rows.append({
@@ -131,7 +138,7 @@ def list_items(filters: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]
             "seed": bool(m.get("seed")),
             "kind": m.get("kind") or "theory", "order": m.get("order") if isinstance(m.get("order"), int) else 0,
         })
-    rows.sort(key=lambda r: (r["kind"] == "practical", r["order"] if r["kind"] == "practical" else 0, r["system"], r["subtopic"], str(r["title"]).lower()))
+    rows.sort(key=lambda r: ({"theory": 0, "practical": 1}.get(r["kind"], 2), r["order"] if r["kind"] == "practical" else 0, r["system"], r["subtopic"], str(r["title"]).lower()))
     f = filters or {}
     if f.get("system"):
         rows = [r for r in rows if r["system"] == f["system"]]

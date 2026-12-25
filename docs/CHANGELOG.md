@@ -16,6 +16,8 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Follow-ups:** open items, migrations, risks (IDs from PROJECT_STATUS.md)
 ```
 
+---
+
 ## 2026-12-25 — Antibiotics: open to learners, scores follow the account, wrong-verdict reports (phase 3)
 - **Type:** feature
 - **Features:** P-31
@@ -193,6 +195,75 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 - **Verification:** `scripts/test_abx.py` (card integrity; admin 200, signed out 401, learner 403); Playwright at 360, 390, 768 and 1280 px, light and dark: full round, compare grid, picker, no overflow or cut-off column, sticky headers below the top bar, Back mid-spin, keyboard, touch swipe, learner sees no tile. Not tested: real phones, Safari, the Vercel runtime, Google sign-in.
 - **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS, AGENTS, FILE_INDEX, HOW_TO_RUN
 - **Follow-ups:** clinical sign-off of the cards (R21) before learners get access; next bugs and drugs after the live test
+
+## 2026-12-24 — Guidelines corrected from their sources; three removed
+- **Type:** data + fix
+- **Features:** X-19, P-06, P-08, P-11
+- **Summary:** 16 guideline pages (and their saved summaries, cards, MCQs, pearls) were compared with the owner's PDFs or the open-access journal text and corrected; table in `docs/GUIDELINE_REVIEW.md`. GOLD now follows the 2027 report (slug and `source_file` unchanged). Three guidelines with missing content and no obtainable source were removed entirely with the owner's approval: AHA/ASA stroke 2026, JCS PH/VTE 2025, ESICM shock 2025 (3 pages, 46 cards, 18 MCQs, 93 pearls). WHO central line page: 4 extra items removed that WHO does not list. HAP/VAP: unclear colistin dose removed. Now 60 guidelines, 60 pages, 280 ledger rows. Tool fix: "is not recommended" in bold, "not advisable" and "not indicated" are now shown as "against" (15 recommendations were not marked as against), "should not be denied/delayed" is no longer "against" (7 were), and "certainty" is added only to a bare rating.
+- **Files:** `guideline_bundles/`, `output_files/*/Guideline/`, `output_files/{flashcards,mcqs}/`, `pearls.json`, `sent_summaries.json`, `subtopic_mapping.json`, `.claude/skills/hackccm-guideline-bundle/guideline_tool.py`
+- **Dependencies checked:** article ids in the bootstrap are list positions and move; bookmarks use the file name or item id, so only bookmarks on removed or replaced items are lost. Theory and practical pages do not link to the removed guidelines
+- **Verification:** see the commit; `scripts/test_note_bundle.py` 120/120, all 60 pages and print views 200, Theory and Practical pages byte-identical, Playwright at 390 and 1366 px
+- **Docs updated:** this file, GUIDELINE_REVIEW, PROJECT_STATUS, FEATURES
+- **Follow-ups:** PDFs still needed for 8 guidelines (PROJECT_STATUS 9c)
+
+## 2026-12-24 — Old guideline pearls cleaned up; duplicate stroke guideline removed
+- **Type:** data
+- **Features:** P-06, P-11, X-19
+- **Summary:** With the owner's approval: 48 unsafe or misfiled pearls deleted, 64 rewritten from the saved guideline text (ids kept, so bookmarks still work), source label corrected in 29 more (ISCCM 2022, DAS 2025). The second copy of the 2026 AHA/ASA stroke guideline (`prabhakaran...from.pdf`, ledger row and summary JSON) is gone; its 25 pearls were moved to the copy that stays, which also took over its authors and journal. Every saved guideline now has an interactive page (63 of 63).
+- **Files:** `pearls.json`, `sent_summaries.json`, `output_files/Neurology/Guideline/`, `docs/GUIDELINE_REVIEW.md` (lists all ids)
+- **Dependencies checked:** article ids in `GET /api/redefined/bootstrap` are list positions, so later ones move by one; bookmarks use the file name or pearl id and are not affected, except bookmarks on the removed copy or on deleted pearls. A saved bookmark keeps a copy of the pearl text in KV: the Saved list refreshes it for corrected pearls, but a deleted pearl stays readable there for users who saved it
+- **Verification:** no duplicate pearl ids or texts, every guideline still has pearls; all 63 pages and print views return 200; Theory and Practical pages byte-identical; `scripts/test_note_bundle.py` 120/120; Playwright in the local portal at 390 and 1366 px (one stroke guideline, its page opens, its older pearls link to it). No code change
+- **Docs updated:** this file, GUIDELINE_REVIEW, PROJECT_STATUS
+
+## 2026-12-24 — All saved guidelines are interactive pages (60 more)
+- **Type:** content + data
+- **Features:** X-19, P-11, P-06, P-19, G-06
+- **Summary:** The remaining saved guidelines were converted in batches of 3, so 63 pages now cover all 64 rows; the 2026 AHA/ASA stroke guideline is saved twice, and its second row (`prabhakaran...from.pdf`, without "(1)") keeps the old view until the owner decides. All pages together: 1,855 recommendations word for word from the saved data, 1,030 cards, 393 MCQs, 518 pearls. Many rows moved to a more fitting system or subtopic (set in the page). `guideline_tool.py` reads "against" more strictly. Three old AGA pearls were replaced by their page versions, as the owner decided. No other old pearl was changed.
+- **Files:** `guideline_bundles/` (60 new), `output_files/flashcards`, `output_files/mcqs`, `pearls.json`, `docs/GUIDELINE_REVIEW.md` (new: PDFs needed, wrong old pearls, open points per guideline), `.claude/skills/hackccm-guideline-bundle/guideline_tool.py`, `scripts/test_note_bundle.py`
+- **Dependencies checked:** ledger row ids and file names unchanged; no code, API, KV or flag change in the portal
+- **Verification:** each batch: validator and word-for-word compare against the saved data without errors, pages loaded at 375 and 1366 px without errors or sideways overflow, `scripts/test_note_bundle.py` 120/120. At the end: Theory and Practical pages byte-identical, all 63 pages and print views return 200, the remaining old guideline still opens, Playwright in the local portal at 390 and 1366 px
+- **Docs updated:** this file, GUIDELINE_REVIEW, FEATURES, PROJECT_STATUS, AGENTS, FILE_INDEX
+- **Follow-ups:** PROJECT_STATUS 9c. Pages were checked against the saved summaries, not against the PDFs
+
+## 2026-12-24 — Guidelines as interactive pages: guideline bundles, template g1, checker rules, skill, 3 pilots
+- **Type:** feature + data
+- **Features:** X-19 (new), P-11, P-06, P-19, G-06, C (Bundles view); skill `hackccm-guideline-bundle` (new)
+- **Summary:** A guideline can now be a note bundle (`kind: "guideline"`), rendered with one shared template so every guideline has the same look and navigation: page head with strength bar, Numbers to know, contents, search and filters, Recommendations | Why swipe, protocol line, drug cards, card deck. It opens from the Guidelines list in the side panel (wider on laptops). Guidelines without a page keep the old view. Pilots: SSC 2026 (99 recommendations), AGA C. difficile 2026 (14), ACG hepatic encephalopathy 2026 (24), with 84 cards, 30 MCQs, 37 pearls.
+- **Files:** `acumen_core/note_bundle/{spec,parse,render,plain,validate,store,ingest,project,read}.py`, `template/{topic.g1.css,g1.js}` (new), `acumen_core/config.py`, `portal/guidelines.py` (new), `portal/content.py`, `redefined_ui.py`, `portal_static/redefined.{js,css}`, `ingest_watcher.py`, `mcq_generator.py`, `dashboard/modules/bundles.py`, `dashboard/static/js/views/bundles.js`, `scripts/{build_skill_validator,test_note_bundle}.py`, `guideline_bundles/` (3 pages), stores (`pearls.json`, `output_files/flashcards`, `output_files/mcqs`)
+- **Dependencies checked:** ledger row ids and file names unchanged (bookmarks, pearls, digest, links resolve); `/api/redefined/guideline` returns `html` only for guidelines with a page and falls back to the saved summary if it does not render; `mcq_generator.py` skips guidelines that have a page; Theory and Practical stores, KV keys, feature flags unchanged
+- **Verification:** `scripts/test_note_bundle.py` 120/120; all 96 Theory and Practical pages render byte-identical; golden snapshot with `NOTE_BUNDLES=0` and `=1`: only the 3 guideline rows and the added decks/MCQs/pearls differ; all 64 saved guidelines drafted with the skill tool, compared (no recommendation lost or reworded) and loaded at 375 and 1366 px without errors or sideways overflow; Playwright in the local portal (390 and 1366 px): open, contents, swipe, search, theme, save, print link, close
+- **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, NOTE_BUNDLE_SPEC, PROJECT_STATUS, AGENTS, FILE_INDEX, HOW_TO_RUN, CLAUDE, `.env.example`
+- **Follow-ups:** PROJECT_STATUS 9c. Not on `main`; no real phone, OAuth, production KV or Vercel test
+
+## 2026-12-24 — Calculators Phase 2: 47 more (54 in total, 19 groups)
+- **Type:** feature
+- **Features:** P-29
+- **Summary:** Added the owner's full list: sepsis and shock (SOFA-2, qSOFA, shock index, MAP, lactate clearance, LVOT stroke volume), status epilepticus (STESS, EMSE, 2HELPS2B, corrected phenytoin), DKA/HHS (osmolality, 2024 consensus severity, free water deficit), acid-base (Winter, delta ratio, osmolar gap, A-a gradient), ventilation (predicted body weight and tidal volume, driving pressure with compliance, ROX), stroke/SAH/ICH (NIHSS, ASPECTS, mRS, Hunt-Hess, WFNS, modified Fisher, ICH score), electrolytes and renal (corrected calcium, sodium correction limit, FENa, KDIGO, ideal/adjusted weight), liver (MELD 3.0/MELD-Na/MELD, SAAG, Maddrey, King's College), pancreatitis (Ranson, revised Atlanta), VTE/AF/pneumonia (Wells PE and DVT, sPESI, CHA2DS2-VASc, HAS-BLED, CURB-65), burns and dosing (Parkland, maintenance fluids, mcg/kg/min to mL/h; arithmetic only, no doses recommended). Engine: inputs may be conditional (`when`), `compute` may reject contradictory entries (`{error}`). Overlay: section headings, hidden fields, subtracting items, shorter "still needed" message; with more than 30 calculators the groups start collapsed. All entries are `reviewed:false`.
+- **Files:** `portal_static/calculators.js`, `portal_static/redefined.js` (`calcField`, `calcUpdate`), `portal_static/redefined.css`, `scripts/test_calculators.js`
+- **Dependencies checked:** client only. No route, bootstrap key, KV key, flag or stored format changed; existing 7 calculator ids unchanged (Cockcroft-Gault also listed under the new dosing group).
+- **Verification:** `node scripts/test_calculators.js` 72/72 (worked examples, band edges, MELD against the worked cases in Kim 2021 Table 4, 400 random entries per calculator); `node --check`; Playwright (Chromium, `KV_LOCAL=1`): all 54 filled and giving a result at 1280 px and 360 px with no horizontal overflow, overlay checks pass, other views and shortcuts unaffected (the local data has no theory notes, so Topics > Theory is empty both here and on unmodified `main`). Cited PubMed records cross-checked for author, year, volume and pages (one wrong Ranson ID and one mismatched phenytoin source fixed). Not tested: production build, real phones, screen readers. Not verified against full text: see R20.
+- **Docs updated:** FEATURES, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS, AGENTS, HOW_TO_RUN
+- **Follow-ups:** R20 (clinician review).
+
+## 2026-12-23 — Practical elaboration: Cardiac Output, Renal Replacement, Infusion/Warming, Laryngoscopy, Airway Adjuncts, Supraglottic, Oxygen, Defibrillation/Pacing, Neuromonitoring, Pleural/Airway/GI, Vascular/Neuraxial/Enteral, Point-of-Care Lab, Pressure/Temperature, Invasive Pressure, Tissue Oxygenation, ECMO/Mechanical Support and Viva Toolkit tiles
+- **Type:** content
+- **Features:** X-18 (Practical bundles)
+- **Summary:** 5 Cardiac Output, 9 Renal Replacement, 5 Infusion and Warming Devices, 7 Laryngoscopy, 4 Airway Adjuncts, 5 Supraglottic, 6 Oxygen, 3 Defibrillation and Pacing, 7 Neuromonitoring, 4 Pleural, Airway and GI-Bleeding, 4 Vascular, Neuraxial and Enteral, 4 Point-of-Care Lab, 2 Pressure and Temperature, 3 Invasive Pressure and 2 Tissue Oxygenation and Ultrasound and 3 ECMO and Mechanical Circulatory Support pages elaborated to viva depth with cited evidence, diagrams and examiner Q&A; 9 Viva Toolkit revision sheets fact-checked and cited (the airway approach sheet is unchanged), with short additions where a sheet would have contradicted its instrument page; the cardiac output comparison page now notes the 2025 ESICM guideline. Complication-table group rows that showed a stray "==" are fixed, as are reference links broken by brackets in a DOI. Ids unchanged. Items needing clinical review are listed in `docs/PRACTICAL_REVIEW.md`.
+- **Files:** `practical_bundles/` (82 pages; 85 with the 3 pilot pages in the entry below), `docs/PRACTICAL_REVIEW.md` (new)
+- **Dependencies checked:** content only; no code, portal API, KV or progress-key change
+- **Verification:** bundle validator passes on every page; `scripts/practical_noloss.py` reports no lost number or bold term; `scripts/test_note_bundle.py` 112/112; 390 px light and dark: every citation resolves, page width holds, original wide tables scroll sideways as before; portal (`webapp_redefined`, `KV_LOCAL=1`, `TestClient`): bootstrap lists 17 tiles and 86 pages, `/api/redefined/note` returns 200 for all 86 (85 with references, 76 with Q&A)
+- **Docs updated:** this file, PRACTICAL_REVIEW, FEATURES, PROJECT_STATUS, AGENTS, FILE_INDEX, `hackccm-practical-bundle` SKILL.md and its new worked example `examples/flotrac-elaborated/` (DEPENDENCY_MAP and ARCHITECTURE unchanged: no contract or topology change)
+- **Follow-ups:** owner's clinical review (the pages are live: merged to `main` 2026-12-23 with the owner's approval, including the pilot entry below)
+
+## 2026-12-22 — Practical elaboration pilot: collapsible examiner Q&A, phone-fit tables, 3 cited pages
+- **Type:** feature (note-bundle dialect) + content (3 practical pages) + dev tooling
+- **Features:** X-18 (Practical bundles), skill `hackccm-practical-bundle`
+- **Summary:** New directive `::: ask <question>` (answer collapsed, opens on tap; question and answer stay in search/word text). New opt-in table class `{: .fit}` in the practical stylesheet so a 2-3 column table wraps inside a phone screen instead of scrolling. Pilot pages rewritten to viva depth with numbered references, examiner Q&A and diagrams: FloTrac, cardiac output monitors compared, IABP (ids unchanged; FloTrac and IABP rev 2, comparison rev 1). Awaiting owner review before the other pages. `scripts/practical_noloss.py` lists any number or bold term a rewrite dropped; `viva_to_hcm.py --update` now skips pages that have been edited (rev > 0).
+- **Files:** `acumen_core/note_bundle/{spec,parse,render,plain}.py`, `acumen_core/note_bundle/template/topic.p1.css`, `scripts/practical_noloss.py` (new), `scripts/migrate/viva_to_hcm.py`, `scripts/test_note_bundle.py`, `docs/NOTE_BUNDLE_SPEC.md`, both bundle skills (regenerated validator and dialect; practical SKILL.md), `practical_bundles/{7xc274ge,5fvc8r5q,w62ac3da}`
+- **Dependencies checked:** the CSS is loaded only for template `p1`, so Theory pages are unaffected; no portal API, KV or progress-key change. The Theory skill's validator copy changed, so the plugin zip needs a re-upload.
+- **Verification:** `scripts/test_note_bundle.py` 112/112; `build_skill_validator.py --check` up to date; golden snapshot against `bbe9742` with `NOTE_BUNDLES=0` and `=1` identical (run before the content and CSS edits); no-loss check clean on the 3 pages; Playwright 390 px light and dark: Q&A opens and the frame resizes, figures render, every citation resolves; only the pre-existing 6-column comparison table scrolls sideways; examiner answers are visible under print media
+- **Docs updated:** this file, FEATURES, DEPENDENCY_MAP, PROJECT_STATUS, AGENTS, FILE_INDEX, HOW_TO_RUN, NOTE_BUNDLE_SPEC
+- **Follow-ups:** clinical accuracy needs the owner's review; some viva-file values were carried over unverified; not on `main`; no production KV or Vercel test
 
 ## 2026-12-22 — Activity strip: height no longer jumps when the Today button appears
 - **Type:** fix (portal CSS/JS)

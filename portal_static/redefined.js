@@ -588,14 +588,15 @@ function mcqQuestion(){var R=S.mcq.run,q=R.qs[R.i],a=R.ans[q.id],tutor=R.mode===
     if(revealed){if(o.key===q.answer){cls=' right';fb='<span class="fb" style="color:var(--ok)">Correct</span>'}else if(o.key===a){cls=' wrong';fb='<span class="fb" style="color:var(--bad)">Your pick</span>'}}else if(o.key===a)cls=' sel';
     h+='<button class="opt'+cls+'" data-act="mPick" data-k="'+esc(o.key)+'" role="radio" aria-checked="'+(o.key===a)+'"'+(revealed?' disabled':'')+'><span class="k">'+L[i]+'</span><span>'+mdi(o.text)+'</span>'+fb+'</button>'});
   h+='</div>';
-  if(revealed){var ok=a===q.answer,n=noteFromSrc(q),ci=q.shown.findIndex(function(o){return o.key===q.answer});
+  if(revealed){var ok=a===q.answer,n=noteFromSrc(q),gs=guidelineFromSrc(q),ci=q.shown.findIndex(function(o){return o.key===q.answer});
     h+='<div class="explain '+(ok?'ok':'bad')+'" aria-live="polite"><div class="verdict">'+ic(ok?'i-check':'i-x')+(ok?'Correct':'Incorrect · answer '+L[ci])+'</div><p>'+mdi(q.explanation)+'</p>'+(q.pearl?'<p class="pearl-line" style="margin:10px 0 0"><b>Pearl:</b> '+mdi(q.pearl)+'</p>':'')+
-    (n?'<div style="margin-top:12px"><button class="btn sm" data-go="topic" data-pid="'+esc(n.id)+'">'+ic('i-book')+'Read: '+esc(trunc(n.title,50))+'</button></div>':'')+'</div>'}
+    (n?'<div style="margin-top:12px"><button class="btn sm" data-go="topic" data-pid="'+esc(n.id)+'">'+ic('i-book')+'Read: '+esc(trunc(n.title,50))+'</button></div>':'')+(gs?'<div style="margin-top:12px"><button class="btn sm" data-guideline="'+esc(gs.id)+'">'+ic('i-guide')+'Read: '+esc(trunc(gs.title,50))+'</button></div>':'')+'</div>'}
   h+='</div><div class="qnav"><button class="btn" data-act="mPrev"'+(R.i?'':' disabled')+'>'+ic('i-left')+'Back</button>'+
    (R.mode==='exam'?'<button class="btn'+(R.flag[q.id]?' saved':'')+'" data-act="mFlag" aria-pressed="'+!!R.flag[q.id]+'">'+ic('i-flag')+(R.flag[q.id]?'Flagged':'Flag')+'</button>':'')+
    '<button class="btn" data-act="mReport" title="Report a problem with this question">'+ic('i-flag')+'Report</button>'+'<div class="right">'+(R.i<R.qs.length-1?'<button class="btn primary" data-act="mNext"'+(tutor&&a==null?' disabled':'')+'>Next'+ic('i-right')+'</button>':'<button class="btn primary" data-act="mFinish"'+(tutor&&a==null?' disabled':'')+'>Finish'+ic('i-check')+'</button>')+'</div></div>';
   if(R.mode==='exam')h+='<div class="qdots" aria-label="Jump to question">'+R.qs.map(function(x,i){return '<button data-act="mJump" data-i="'+i+'" class="'+(i===R.i?'cur ':'')+(R.ans[x.id]!=null?'ans ':'')+(R.flag[x.id]?'flag':'')+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>'}).join('')+'</div>';
   return h+'<p class="keys"><span class="kbd">A</span>–<span class="kbd">E</span> answer · <span class="kbd">Enter</span> next</p></div>'}
+function guidelineFromSrc(q){var s=q.source||{};if(s.kind!=='guideline'||!D.features.guidelines)return null;return D.articles.find(function(a){return isGuideline(a)&&stemOf(a.file_name)===stemOf(s.ref)})||null}
 function noteFromSrc(q){var s=q.source||{};if(s.kind!=='theory')return null;return D.notes.find(function(n){return n.rel===s.ref})}
 ACT.mPick=function(b){var R=S.mcq.run,q=R.qs[R.i];if(R.mode==='tutor'&&R.ans[q.id]!=null)return;R.ans[q.id]=b.dataset.k;if(R.mode==='tutor')record(q,b.dataset.k);render()};
 function record(q,k){var p=PR.mcq[q.id]||{n:0,c:0},ok=k===q.answer;queue('mcq',q.id,{n:(p.n||0)+1,c:(p.c||0)+(ok?1:0),a:ok?1:0,t:today()});bump(1,{k:'mcq',key:'mcq:'+(q.system||'MCQs'),t:q.system||'MCQs',n:1,c:ok?1:0})}
@@ -756,12 +757,25 @@ function gList(){var G=S.gl,q=norm(G.q),rows=D.articles.filter(isGuideline).filt
   var by={};rows.forEach(function(a){(by[a.system]=by[a.system]||[]).push(a)});
   $('#gList').innerHTML=rows.length?keysBy(count(rows,'system')).map(function(s){return '<section class="gl-spec"><h3><span class="dot" style="--c:'+color(s)+'"></span>'+esc(s)+' <span class="mono muted" style="font-size:12px">'+by[s].length+'</span></h3><div class="card list">'+by[s].sort(function(a,b){return (b.year||'').localeCompare(a.year||'')}).map(guidelineRow).join('')+'</div></section>'}).join(''):'<div class="card empty">No guidelines match.</div>'}
 function strengthTag(s){return /strong|^1|high|recommend(ed)? for/i.test(s)?'ok':/weak|cond|^2|low|suggest/i.test(s)?'warn':'neu'}
-function openGuideline(a){if(!a)return;var ref='guideline:'+a.file_name;
+/* Interactive guideline page (guideline_bundles/): fills the slide-over and scrolls itself, so its own sticky bars, contents sheet and
+   swipe work as designed. Sandboxed without allow-same-origin like the topic frame; hcBridge is NOT used (its #anchor handling would fight the page). */
+var GF={el:null,n:0};
+function mountGuidelinePage(html,title){
+  var th=document.documentElement.dataset.theme==='dark'?'dark':'light',f=document.createElement('iframe'),
+  doc=String(html).replace(/<html([^>]*)>/i,function(m,a){return '<html'+a+' data-theme="'+th+'" data-embedded="">'}).replace(/<head[^>]*>/i,function(m){return m+NOTE_FONTS});
+  f.className='glframe';f.title=title||'Guideline';f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','no-referrer');
+  var b=$('#readerBody');b.innerHTML='';b.appendChild(f);GF.el=f;f.srcdoc=doc}
+function postGuidelineTheme(){if(GF.el&&GF.el.contentWindow)try{GF.el.contentWindow.postMessage({hcTheme:document.documentElement.dataset.theme==='dark'?'dark':'light'},'*')}catch(e){}}
+window.addEventListener('message',function(e){if(GF.el&&e.source===GF.el.contentWindow&&e.data&&e.data.glEsc)closeReader()});
+function openGuideline(a){if(!a)return;var ref='guideline:'+a.file_name,tok=GF.n+1;
   var top=bmBtn(ref,{kind:'guideline',title:a.title,system:a.system,type:a.type,locator:{file_name:a.file_name,system:a.system,type:a.type}})+(a.doi?'<a class="btn sm" href="'+esc(a.doi)+'" target="_blank" rel="noopener">'+ic('i-ext')+'Source</a>':'')+
-   '<a class="btn sm" href="/export/print?kind=paper&file_name='+encodeURIComponent(a.file_name)+'&title='+encodeURIComponent(a.title)+'" target="_blank" rel="noopener">'+ic('i-print')+'Print</a>';
+   '<a class="btn sm" href="/export/print?kind='+(a.page?'guideline':'paper')+'&file_name='+encodeURIComponent(a.file_name)+'&title='+encodeURIComponent(a.title)+'" target="_blank" rel="noopener">'+ic('i-print')+'Print</a>';
   var head=pill(a.system,a.subtopic!==a.system?a.subtopic:'')+' <span class="tag acc">Guideline</span><h1 class="rt">'+esc(a.title)+'</h1>';
-  openReader(top,head+'<div class="empty">Loading…</div>');
+  openReader(top,head+'<div class="empty">Loading…</div>');if(a.page)$('#reader').classList.add('gl');
   api('/api/redefined/guideline?file_name='+encodeURIComponent(a.file_name)+'&system='+encodeURIComponent(a.system)+'&type='+encodeURIComponent(a.type)).then(function(d){
+    if(tok!==GF.n)return;                       /* something else was opened (or the panel closed) meanwhile */
+    if(d.html){mountGuidelinePage(d.html,a.title);return}
+    $('#reader').classList.remove('gl');
     if(d.error||d.detail){$('#readerBody').innerHTML=head+'<div class="card empty">'+esc(d.error||d.detail)+'</div>';return}
     var meta=[];if(d.issuing_bodies&&d.issuing_bodies.length)meta.push(d.issuing_bodies.join(', '));if(d.year||a.year)meta.push(d.year||a.year);if(d.consensus_method)meta.push(trunc(d.consensus_method,60));
     var h=head+'<div class="rmeta">'+meta.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>';
@@ -906,9 +920,9 @@ function sourceNote(d){var c=d.citation||{},pv=d.provenance||{},chk={pubmed:'Out
     '<p class="muted">'+chk+'.'+(pv.note?' '+esc(pv.note):'')+' Summaries are for study, not clinical decisions; check the original paper.</p></footer>'}
 
 /* ---------------- Reader (slide-over for guidelines/papers/trials) ---------------- */
-function openReader(top,body){$('#readerTop').innerHTML=top+'<button class="icon-btn" data-act="closeReader" aria-label="Close" style="margin-left:auto">'+ic('i-x')+'</button>';
+function openReader(top,body){GF.n++;GF.el=null;$('#reader').classList.remove('gl');$('#readerTop').innerHTML=top+'<button class="icon-btn" data-act="closeReader" aria-label="Close" style="margin-left:auto">'+ic('i-x')+'</button>';
   $('#readerBody').innerHTML=body;$('#readerBody').scrollTop=0;$('#reader').classList.add('on');$('#scrim').classList.add('on');setTimeout(function(){var b=$('#readerTop [data-act=closeReader]');if(b)b.focus()},50)}
-function closeReader(){var was=$('#reader').classList.contains('on');$('#reader').classList.remove('on');if(was&&(S.view==='saved'||S.view==='digest'))render();if(!$('#palette').classList.contains('on')&&!$('#drawer').classList.contains('on'))$('#scrim').classList.remove('on')}
+function closeReader(){var was=$('#reader').classList.contains('on');GF.n++;$('#reader').classList.remove('on');if(was&&(S.view==='saved'||S.view==='digest'))render();if(!$('#palette').classList.contains('on')&&!$('#drawer').classList.contains('on'))$('#scrim').classList.remove('on')}
 function openDrawer(){$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#menuBtn').setAttribute('aria-expanded','true');setTimeout(function(){$('#drawerClose').focus()},30)}
 function closeDrawer(){var d=$('#drawer');if(!d.classList.contains('on'))return;d.classList.remove('on');$('#menuBtn').setAttribute('aria-expanded','false');if(!$('#reader').classList.contains('on')&&!$('#palette').classList.contains('on'))$('#scrim').classList.remove('on')}
 ACT.menu=function(){if($('#drawer').classList.contains('on')){closeDrawer();$('#menuBtn').focus()}else openDrawer()};
@@ -1002,30 +1016,31 @@ function calcSelect(id){var L=CL(),c=L&&L.byId(id);if(!c)return;CV.id=id;cvPush(
   $$('.calc-row').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.calc===id))})}
 function calcState(c){var v=CV.vals[c.id];if(!v)v=CV.vals[c.id]={raw:{},unit:{}};
   c.inputs.forEach(function(i){if(i.type==='sel'&&i.def!==undefined&&v.raw[i.k]===undefined)v.raw[i.k]=String(i.def)});return v}
-function calcField(i,v){var t=i.type||'num',k=i.k,id='cf-'+k,raw=v.raw[k];
-  if(t==='chk')return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(raw?' checked':'')+'><span>'+esc(i.label)+'</span><em>+'+i.pts+'</em></label>';
+function calcField(i,v,noPts){var t=i.type||'num',k=i.k,id='cf-'+k,raw=v.raw[k],sec=i.sec?'<div class="cf-sec" data-f="'+k+'">'+esc(i.sec)+'</div>':'',hint=i.hint?'<div class="cf-hint">'+esc(i.hint)+'</div>':'';
+  if(t==='chk')return sec+'<label class="chk" data-f="'+k+'"><input type="checkbox" data-k="'+k+'"'+(raw?' checked':'')+'><span>'+esc(i.label)+'</span>'+(noPts?'':'<em>'+(i.minus?'−':'+')+i.pts+'</em>')+'</label>';
   if(t==='sel'){var o=i.options;
-    if(i.ui==='seg')return '<div class="cf"><div class="cl"><span id="'+id+'l">'+esc(i.label)+'</span></div><div class="seg" role="group" aria-labelledby="'+id+'l">'+o.map(function(x){return '<button type="button" data-cs="'+k+'" data-v="'+esc(x.v)+'" aria-pressed="'+(String(raw)===String(x.v))+'">'+esc(x.l)+'</button>'}).join('')+'</div></div>';
-    return '<div class="cf"><label class="cl" for="'+id+'">'+esc(i.label)+'</label><select id="'+id+'" data-k="'+k+'"><option value="">Select…</option>'+o.map(function(x){return '<option value="'+esc(x.v)+'"'+(String(raw)===String(x.v)?' selected':'')+'>'+esc(x.l)+'</option>'}).join('')+'</select></div>'}
+    if(i.ui==='seg')return sec+'<div class="cf" data-f="'+k+'"><div class="cl"><span id="'+id+'l">'+esc(i.label)+'</span></div><div class="seg" role="group" aria-labelledby="'+id+'l">'+o.map(function(x){return '<button type="button" data-cs="'+k+'" data-v="'+esc(x.v)+'" aria-pressed="'+(String(raw)===String(x.v))+'">'+esc(x.l)+'</button>'}).join('')+'</div>'+hint+'</div>';
+    return sec+'<div class="cf" data-f="'+k+'"><label class="cl" for="'+id+'">'+esc(i.label)+'</label><select id="'+id+'" data-k="'+k+'"><option value="">Select…</option>'+o.map(function(x){return '<option value="'+esc(x.v)+'"'+(String(raw)===String(x.v)?' selected':'')+'>'+esc(x.l)+'</option>'}).join('')+'</select>'+hint+'</div>'}
   var u=v.unit[k]&&i.alt?1:0,unit=u?i.alt.unit:i.unit;
-  return '<div class="cf"><label class="cl" for="'+id+'"><span>'+esc(i.label)+(i.req===false?' <span class="muted">(optional)</span>':'')+'</span>'+
+  return sec+'<div class="cf" data-f="'+k+'"><label class="cl" for="'+id+'"><span>'+esc(i.label)+(i.req===false?' <span class="muted">(optional)</span>':'')+'</span>'+
     (i.alt?'<span class="seg u" role="group" aria-label="Unit for '+esc(i.label)+'"><button type="button" data-cu="'+k+'" data-u="0" aria-pressed="'+(!u)+'">'+esc(i.unit)+'</button><button type="button" data-cu="'+k+'" data-u="1" aria-pressed="'+!!u+'">'+esc(i.alt.unit)+'</button></span>':'')+'</label>'+
-    '<div class="input"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" data-k="'+k+'" value="'+esc(raw==null?'':raw)+'">'+(unit?'<span class="unit" id="'+id+'u">'+esc(unit)+'</span>':'')+'</div>'+(i.hint?'<div class="cf-hint">'+esc(i.hint)+'</div>':'')+'</div>'}
+    '<div class="input"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" data-k="'+k+'" value="'+esc(raw==null?'':raw)+'">'+(unit?'<span class="unit" id="'+id+'u">'+esc(unit)+'</span>':'')+'</div>'+hint+'</div>'}
 function calcRefs(c){return c.refs.map(function(r){return '<li>'+esc(r).replace(/PMID (\d+)/g,'<a href="https://pubmed.ncbi.nlm.nih.gov/$1/" target="_blank" rel="noopener noreferrer">PMID $1</a>')+'</li>'}).join('')}
 function calcMain(c){var v=calcState(c);
   $('#calcMain').innerHTML='<header class="calc-h"><button class="icon-btn calc-back" data-act="calcBack" aria-label="Back to calculator list">'+ic('i-left')+'</button><div class="grow"><div class="eyebrow">'+esc(cvGroupsOf(c).join(' · '))+'</div><h2>'+esc(c.title)+'</h2></div><button class="icon-btn calc-x" data-act="calcClose" aria-label="Close calculators">'+ic('i-x')+'</button></header>'+
-    '<div class="calc-body" id="calcBody"><p class="psub">'+esc(c.blurb)+'</p><form id="calcForm" autocomplete="off" novalidate>'+c.inputs.map(function(i){return calcField(i,v)}).join('')+'</form>'+
+    '<div class="calc-body" id="calcBody"><p class="psub">'+esc(c.blurb)+'</p><form id="calcForm" autocomplete="off" novalidate>'+c.inputs.map(function(i){return calcField(i,v,c.noPts)}).join('')+'</form>'+
     '<div class="calc-res" id="calcRes" role="status" aria-live="polite"></div>'+
     '<div class="calc-actions"><button type="button" class="btn sm" data-act="calcReset">Reset</button><button type="button" class="btn sm" data-act="calcCopy">Copy result</button></div>'+
     '<details class="calc-how"><summary>How it is calculated</summary><div>'+c.formula+'<ol>'+calcRefs(c)+'</ol></div></details>'+
     '<p class="calc-note">'+(c.reviewed?'':'<span class="tag warn">Awaiting clinician review</span>')+'Decision support only: check the inputs and the source before acting on a result.</p></div>';
   calcUpdate()}
 function calcUpdate(){var L=CL(),c=L&&L.byId(CV.id);if(!c)return;var v=calcState(c),r=L.run(c,v.raw,v.unit),el=$('#calcRes');if(!el)return;var h='',cls='calc-res';CV.last=null;
+  $$('#calcForm [data-f]').forEach(function(x){x.hidden=!!r.hidden[x.dataset.f]});
   if(r.state==='ok'){var x=r.res;if(x.band.tone&&x.band.tone!=='neu')cls+=' '+x.band.tone;CV.last={c:c,r:r};
     h='<div class="rl">'+esc(x.primary.label)+'</div><div class="rv">'+esc(x.primary.value)+(x.primary.unit?'<small>'+esc(x.primary.unit)+'</small>':'')+'</div><div class="rb">'+esc(x.band.text)+'</div>'+
       (x.lines.length?'<ul>'+x.lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>':'')+x.warnings.map(function(w){return '<div class="rw">'+esc(w)+'</div>'}).join('')}
   else if(r.state==='invalid')h='<div class="rl">Check the entries</div><ul>'+r.invalid.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>';
-  else h='<div class="rmiss">Enter '+r.missing.map(esc).join(', ')+' to see the result.</div>';
+  else{var m=r.missing.length>4?r.missing.slice(0,3).map(esc).join(', ')+' and '+(r.missing.length-3)+' more':r.missing.map(esc).join(', ');h='<div class="rmiss">Enter '+m+' to see the result.</div>'}
   el.className=cls;el.innerHTML=h}
 function calcUnitSwap(c,k,to){var v=calcState(c),i=c.inputs.filter(function(x){return x.k===k})[0],from=v.unit[k]?1:0;if(!i||!i.alt||from===to)return;
   var n=Number(String(v.raw[k]==null?'':v.raw[k]).trim().replace(',','.'));
@@ -1084,7 +1099,7 @@ function modal(html,buttons){$('#modalBody').innerHTML=html;$('#modalFoot').inne
 function closeModal(){$('#modal').classList.remove('on')}
 $('#modalBody').addEventListener('click',function(e){if(e.target.closest('[data-go],[data-act]'))closeModal()});
 function syncTheme(){var dark=document.documentElement.dataset.theme==='dark',b2=$('#themeBtn2');if(b2)b2.innerHTML=ic(dark?'i-sun':'i-moon')+(dark?'Light mode':'Dark mode');$('#themeBtn').innerHTML=ic(dark?'i-sun':'i-moon');$('#themeBtn').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
-function toggleTheme(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hc2-theme',t);syncTheme();postFrameTheme();if(acctOpen)buildAcct()}
+function toggleTheme(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hc2-theme',t);syncTheme();postFrameTheme();postGuidelineTheme();if(acctOpen)buildAcct()}
 $('#themeBtn').onclick=toggleTheme;ACT.theme=toggleTheme;
 /* ---------------- Daily digest, pending, pearl reader, account menu ---------------- */
 function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}

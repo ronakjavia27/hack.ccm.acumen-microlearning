@@ -151,12 +151,15 @@ def theory_sources(args):
 def guideline_sources(args):
     out = []
     entries = load_json(TRACKER_FILE, [])
+    from acumen_core.note_bundle.store import Store
+    stem_of = lambda f: os.path.splitext(str(f or ""))[0].strip()
+    paged = {stem_of(m.get("source_file")) for m in Store(_cfg.GUIDELINE_BUNDLES_DIR, kind="guideline").scan()}   # a guideline page brings its own MCQs
     for e in entries:
         if str(e.get("type", "")).lower() != "guideline":
             continue
         system = str(e.get("system", "General")).strip() or "General"
         stem = os.path.splitext(str(e.get("file_name", "")))[0]
-        if not stem:
+        if not stem or stem.strip() in paged:
             continue
         path = os.path.join(OUTPUT_DIR, system, "Guideline", stem + ".json")
         if not os.path.exists(path):

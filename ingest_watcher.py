@@ -461,9 +461,14 @@ def _practical_store():
     return Store(cfg.PRACTICAL_BUNDLES_DIR, kind="practical")
 
 
+def _guideline_store():
+    from acumen_core.note_bundle.store import Store
+    return Store(cfg.GUIDELINE_BUNDLES_DIR, kind="guideline")
+
+
 def _store_for_ent(ent):
-    """Theory pairs go to NOTE_BUNDLES_DIR; a pair whose topic says `kind: "practical"` goes to PRACTICAL_BUNDLES_DIR."""
-    return _bundle_ing().store_for_ent(ent, _bundle_store(), _practical_store())
+    """Theory pairs go to NOTE_BUNDLES_DIR; `kind: "practical"` goes to PRACTICAL_BUNDLES_DIR, `kind: "guideline"` to GUIDELINE_BUNDLES_DIR."""
+    return _bundle_ing().store_for_ent(ent, _bundle_store(), _practical_store(), _guideline_store())
 
 
 def _bundle_targets():
@@ -643,7 +648,7 @@ def publish_paths():
         os.path.join(cfg.OUTPUT_DIR, "mcqs"), cfg.RELATED_LINKS_FILE, cfg.PEARLS_JSON,
         cfg.FLASHCARDS_LEDGER_FILE, os.path.join(PROJECT_DIR, "mcq_ledger.json"),
         cfg.THEORY_PEARLS_LEDGER_FILE, cfg.LINKS_LEDGER_FILE,
-        cfg.NOTE_BUNDLES_DIR, cfg.PRACTICAL_BUNDLES_DIR,
+        cfg.NOTE_BUNDLES_DIR, cfg.PRACTICAL_BUNDLES_DIR, cfg.GUIDELINE_BUNDLES_DIR,
     ]
     return [os.path.relpath(p, PROJECT_DIR).replace("\\", "/") for p in cands if os.path.exists(p)]
 

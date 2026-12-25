@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-mon-vha | uid: erzf974w | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: pr-mon-vha | uid: erzf974w | rev: 2 | dialect: 1 -->
 ---
 title: "Viscoelastic haemostatic assays — TEG and ROTEM"
 h1: "Viscoelastic haemostatic assays — TEG and ROTEM"
@@ -23,7 +23,7 @@ TEG R 4–8 min · α 47–74° · MA 55–73 mm · LY30 <8% (>3% trauma) · FIB
 ::: card gl2
 #### Must-quote
 
-Cochrane (Wikkelsø 2016) · ITACTIC 2021 · Gonzalez 2016 · European trauma 2023
+Cochrane (Wikkelsø 2016,[^1] updated 2026[^2]) · ITACTIC 2021[^3] · Gonzalez 2016[^4] · European trauma 2023[^5]
 :::
 
 ::: card gl3
@@ -88,6 +88,8 @@ Amplitude falls after MA → tranexamic acid
 :::
 :::
 
+**Why not just PT and aPTT?** They use plasma and stop at the first fibrin strands. A viscoelastic test uses whole blood with platelets and follows the clot on to its full strength and its breakdown, so it can say *which* part is failing.
+
 ## 2 · Components {#components toc="2 Components"}
 
 | ROTEM assay | Reagent | Tells you |
@@ -101,6 +103,16 @@ Amplitude falls after MA → tranexamic acid
 
 **TEG** assays: kaolin TEG, **rapid TEG** (tissue factor), heparinase TEG, **functional fibrinogen** (FF, platelet inhibitor), **platelet mapping** (ADP and arachidonic acid — antiplatelet effect). Analyser at 37 °C, citrated or native whole blood, pipettes/cartridges, QC material.
 {: .small}
+
+| Part | What it does |
+| --- | --- |
+| Cup and pin | Hold the blood; movement between them measures how stiff the clot is |
+| Torsion wire (TEG) or optical detector (ROTEM) | Turns that movement into the trace |
+| Activator reagent | Speeds and standardises clot start; the choice decides which pathway is tested |
+| Blocking reagents | Cytochalasin D removes platelets, aprotinin/TXA stops lysis, heparinase removes heparin |
+| Calcium | Reverses the citrate so clotting can start |
+| Heated holder | Runs the test at 37 °C |
+{: .fit}
 
 ## 3 · Indications & contraindications {#indications-contraindications toc="3 Indications"}
 
@@ -124,6 +136,16 @@ Amplitude falls after MA → tranexamic acid
 :::
 :::
 
+| Setting | What the test changes |
+| --- | --- |
+| Trauma | Shows fibrinogen lack and hyperfibrinolysis early |
+| Postpartum haemorrhage | FIBTEM A5 >12 mm: fibrinogen not needed[^6] |
+| Cardiac surgery, liver transplant | Separates heparin, platelets, fibrinogen and factors |
+| Cirrhosis before a procedure | PT/INR overstate bleeding risk; avoids needless FFP[^7] |
+{: .fit}
+
+Antiplatelet drugs need a different tool; for trauma patients the European guideline advises against routine point-of-care platelet function testing.[^5]
+
 ## 4 · Settings & normal values {#settings-normal-values toc="4 Settings"}
 
 | Parameter | TEG (kaolin) | ROTEM equivalent | Normal (ROTEM) | If abnormal |
@@ -140,7 +162,7 @@ Amplitude falls after MA → tranexamic acid
 
 ::: grid flow
 ::: card fs hd
-Bleeding + correct basics: temperature >35 °C, pH >7.2, iCa >1.0 mmol/L, Hb, surgical control · TXA early (trauma ≤3 h)
+Bleeding + correct basics: temperature >35 °C, pH >7.2, iCa >1.0 mmol/L, Hb, surgical control · TXA early (trauma ≤3 h), without waiting for this test[^5]
 :::
 
 ::: card fs q
@@ -152,7 +174,7 @@ EXTEM ML >15% (or LY30 >3%)?
 [YES]{.lab}
 
 ::: card fs
-Tranexamic acid
+Tranexamic acid (trauma: within 3 h of injury)
 :::
 :::
 
@@ -206,22 +228,99 @@ Repeat test after treatment (every 30–60 min while bleeding)
 :::
 :::
 
+| Published figure | Value |
+| --- | --- |
+| == Reference ranges from a multi-centre study[^8] (use your analyser's) |
+| EXTEM | CT 42–74 s · CFT 46–148 s · MCF 49–71 mm |
+| INTEM | CT 137–246 s · CFT 40–100 s · MCF 52–72 mm |
+| FIBTEM | MCF 9–25 mm |
+| == Trauma trigger values from observational data[^9] |
+| FIBTEM A5 below about 10 mm | Picks up low fibrinogen (<2.0 g/L) |
+| EXTEM A5 − FIBTEM A5 below about 30 mm | Picks up low platelets |
+| EXTEM Li30 below 85% | Hyperfibrinolysis (more than 15% lost) |
+| == Trauma guideline targets[^5] |
+| Fibrinogen | Give if VEM deficit or Clauss ≤1.5 g/L; start with 3–4 g |
+| Platelets | Keep >50 × 10⁹/L; >100 in brain injury |
+| PCC | For delayed clot start when fibrinogen is normal |
+| Ionised calcium | Keep normal, **1.1–1.3 mmol/L**, using calcium chloride |
+{: noclass}
+
+- **Why time matters**: A5 is ready within minutes; maximum firmness and lysis take much longer. Act on the early value.
+- **Why lysis is not a gatekeeper in trauma**: give tranexamic acid early. Started more than 3 h after injury it may increase death from bleeding.[^10]
+
 ## 5 · Troubleshooting {#troubleshooting toc="5 Troubleshooting"}
 
-- **Pre-analytical**: fill citrate tube correctly (9:1), avoid heparinised lines (or use heparinase), run within ~2 h (citrated) / 4–6 min (native), avoid haemolysis/clots, gentle mixing.
-- QC failure/"no clot" → check reagent, cup/cartridge, temperature, sample.
-- Flat line in heparinised patient → use heparinase/HEPTEM.
-- Discordance with labs → remember different measures (whole blood vs plasma); interpret clinically.
+| Problem | Cause | What to do |
+| --- | --- | --- |
+| Clotted or short sample | Under-filled or badly mixed citrate tube (**pre-analytical**) | Fill the citrate tube to the mark (9:1), mix gently, avoid haemolysis and clots |
+| Long CT / R only in a line sample | Heparin from a flushed line | Sample away from heparinised lines, or use heparinase |
+| Drifting values | Sample left too long | Run within about 2 h (citrated) or 4–6 min (native) |
+| "No clot" or QC failure | Reagent, cup/cartridge, temperature, sample | Check each, repeat with a fresh sample |
+| Flat line in a heparinised patient | Heparin effect | Run heparinase TEG or HEPTEM |
+| Disagrees with PT/aPTT | Whole blood vs plasma measure different things | Interpret with the bleeding, not the number alone |
+{: noclass}
 
 ## 6 · Complications {#complications toc="6 Complications"}
 
 - No patient complications; risks are **misinterpretation** → inappropriate products (over-transfusion, thrombosis) or false reassurance (antiplatelet effect missed); blood loss from repeated sampling.
 
+| Risk | Prevent → manage |
+| --- | --- |
+| Normal trace taken to mean normal haemostasis | Remember the blind spots: antiplatelets, vWD, DOACs, cold patient |
+| Over-transfusion from chasing numbers | Treat only a bleeding patient, or a defined pre-procedure threshold |
+| Delay while waiting for the full trace | Act on early amplitudes; keep empirical transfusion running |
+| Thrombosis after excess concentrates | Small doses, then repeat the test |
+{: .fit}
+
 ## 7 · Limitations & key evidence {#limitations-key-evidence toc="7 Limitations"}
 
 - No endothelium, no flow, run at 37 °C; poor at detecting hypercoagulability and antiplatelet drugs; device-specific reference ranges; cost; training.
-- **Cochrane** (Wikkelsø 2016): VHA-guided transfusion ↓ bleeding and products; possible mortality reduction (low-certainty, mainly cardiac surgery).
-- **Gonzalez** (Ann Surg 2016; n=111 trauma): TEG-guided MTP ↓ mortality vs conventional tests (single centre).
-- **ITACTIC** (Baksaas-Aasen, ICM 2021; n=396): VHA- vs CCT-augmented MTP — no difference in alive and free of massive transfusion at 24 h.
-- **De Pietri** (Hepatology 2016): TEG-guided pre-procedure transfusion in cirrhosis ↓ products without more bleeding.
-- Guidelines: **European trauma guideline 2023** (labs and/or VEM, goal-directed); **ESA perioperative bleeding 2023** (VEM-guided algorithms in cardiac surgery and liver transplant).
+- **Cochrane** (Wikkelsø 2016): VHA-guided transfusion ↓ bleeding and products; possible mortality reduction (low-certainty, mainly cardiac surgery).[^1]
+- **Cochrane update 2026** (35 trials, 3096 patients): mortality RR 0.76, less FFP, platelets and re-operation, no clear change in red cells; **all very low certainty**, mostly elective cardiac surgery.[^2]
+- **Gonzalez** (Ann Surg 2016; n=111 trauma): TEG-guided MTP ↓ mortality vs conventional tests (single centre): 19.6% vs 36.4% deaths at 28 days, with less plasma and platelets early.[^4]
+- **ITACTIC** (Baksaas-Aasen, ICM 2021; n=396): VHA- vs CCT-augmented MTP — no difference in alive and free of massive transfusion at 24 h (67% vs 64%); both arms had empirical balanced transfusion and tranexamic acid.[^3]
+- **De Pietri** (Hepatology 2016): TEG-guided pre-procedure transfusion in cirrhosis ↓ products without more bleeding (60 patients; FFP only if r >40 min, platelets only if MA <30 mm; the authors say these thresholds need re-evaluation).[^7]
+- **OBS2** (Br J Anaesth 2017): in postpartum haemorrhage, fibrinogen was not needed when FIBTEM A5 was >12 mm; an effect below that level could not be excluded.[^6]
+- Guidelines: **European trauma guideline 2023** (labs and/or VEM, goal-directed);[^5] **ESA perioperative bleeding 2023** (VEM-guided algorithms in cardiac surgery and liver transplant).[^11]
+
+## Examiner questions {#viva-questions toc="Viva Q&A"}
+
+::: ask What is the basic difference between TEG and ROTEM?
+In classic TEG the cup oscillates and a pin on a torsion wire follows as the clot links them. In ROTEM the cup is fixed, the pin rotates to and fro and the clot resists it, read optically, so it tolerates vibration better.
+:::
+
+::: ask EXTEM amplitude is low. How do you tell fibrinogen from platelets?
+Look at FIBTEM, where platelets are blocked. Low FIBTEM means fibrinogen is short. Normal FIBTEM with low EXTEM points to platelets.[^9]
+:::
+
+::: ask How do you prove hyperfibrinolysis and heparin effect?
+Lysis: the trace narrows on EXTEM and corrects on APTEM. Heparin: INTEM CT is long and HEPTEM, which has heparinase, is normal.
+:::
+
+::: ask Should trauma tranexamic acid wait for a lysis value?
+No. Give 1 g over 10 min as early as possible and within 3 h, then 1 g over 8 h; do not wait for viscoelastic results.[^5]
+:::
+
+::: ask Does viscoelastic-guided transfusion save lives?
+Uncertain. The 2026 Cochrane update suggests lower mortality and less plasma and platelet use, at very low certainty, mostly from elective cardiac surgery.[^2] ITACTIC found no overall benefit in trauma.[^3]
+:::
+
+::: ask Why can the test be normal while the patient oozes?
+It has no vessel wall and no flow and runs at 37 °C. It misses aspirin and P2Y12 effect and von Willebrand disease, and a surgical vessel bleeds whatever the trace shows.
+:::
+
+## References {#refs toc="Refs"}
+
+::: refs
+Wikkelsø A et al. TEG/ROTEM-guided haemostatic treatment. Cochrane Database Syst Rev 2016;CD007871 (pub3). PMID 27552162. [doi:10.1002/14651858.CD007871.pub3](https://doi.org/10.1002/14651858.CD007871.pub3)
+Kvisselgaard AD et al. TEG/ROTEM-guided haemostatic treatment: update. Cochrane Database Syst Rev 2026;5:CD007871 (pub4). PMID 42145275. [doi:10.1002/14651858.CD007871.pub4](https://doi.org/10.1002/14651858.CD007871.pub4)
+Baksaas-Aasen K et al. ITACTIC: viscoelastic-augmented major haemorrhage protocols. Intensive Care Med 2021;47:49-59. PMID 33048195. [doi:10.1007/s00134-020-06266-1](https://doi.org/10.1007/s00134-020-06266-1)
+Gonzalez E et al. TEG vs conventional assays in trauma massive transfusion. Ann Surg 2016;263:1051-9. PMID 26720428. [doi:10.1097/SLA.0000000000001608](https://doi.org/10.1097/SLA.0000000000001608)
+Rossaint R et al. European guideline on major bleeding and coagulopathy following trauma, 6th edition. Crit Care 2023;27:80. PMID 36859355. [doi:10.1186/s13054-023-04327-7](https://doi.org/10.1186/s13054-023-04327-7)
+Collins PW et al. OBS2: viscoelastometry-guided fibrinogen in postpartum haemorrhage. Br J Anaesth 2017;119:411-21. PMID 28969312. [doi:10.1093/bja/aex181](https://doi.org/10.1093/bja/aex181)
+De Pietri L et al. TEG-guided transfusion before invasive procedures in cirrhosis. Hepatology 2016;63:566-73. PMID 26340411. [doi:10.1002/hep.28148](https://doi.org/10.1002/hep.28148)
+Lang T et al. Multi-centre reference ranges for ROTEM. Blood Coagul Fibrinolysis 2005;16:301-10. PMID 15870552. [doi:10.1097/01.mbc.0000169225.31173.19](https://doi.org/10.1097/01.mbc.0000169225.31173.19)
+Baksaas-Aasen K et al. Data-driven ROTEM and TEG algorithms for trauma haemorrhage. Ann Surg 2019;270:1178-85. PMID 29794847. [doi:10.1097/SLA.0000000000002825](https://doi.org/10.1097/SLA.0000000000002825)
+CRASH-2 collaborators. Early treatment with tranexamic acid: exploratory analysis. Lancet 2011;377:1096-101. PMID 21439633. [doi:10.1016/S0140-6736(11)60278-X](https://doi.org/10.1016/S0140-6736%2811%2960278-X)
+Kietaibl S et al. Management of severe peri-operative bleeding: ESAIC guideline, second update. Eur J Anaesthesiol 2023;40:226-304. PMID 36855941. [doi:10.1097/EJA.0000000000001803](https://doi.org/10.1097/EJA.0000000000001803)
+:::

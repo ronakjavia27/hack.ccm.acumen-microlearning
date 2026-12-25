@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-neuro-icp | uid: 63v6zryx | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: pr-neuro-icp | uid: 63v6zryx | rev: 2 | dialect: 1 -->
 ---
 title: "ICP monitors — EVD, parenchymal, bolt"
 h1: "ICP monitors — EVD, parenchymal, bolt"
@@ -69,6 +69,8 @@ P2 > P1 → about to decompensate
 | C | 4–8/min, low amplitude | Traube–Hering–Mayer waves; little clinical significance |
 {: noclass}
 
+**Why the waveform changes**: each heartbeat adds a small volume of blood to a closed box. When the box is compliant the pulse is damped and P1 leads; when it is stiff the same volume produces a bigger pulse and the tidal wave (P2) overtakes P1. A rising pulse amplitude is an early warning even while the mean is still acceptable.
+
 ## 2 · Components {#components toc="2 Components"}
 
 | Feature | EVD (ventriculostomy) | Parenchymal (intraparenchymal) | Bolt system |
@@ -82,13 +84,23 @@ P2 > P1 → about to decompensate
 | Cost | Low | High | High |
 {: noclass}
 
+| Part | What it does |
+| --- | --- |
+| Ventricular catheter | Transmits CSF pressure and drains CSF |
+| Three-way tap | Chooses between draining and measuring |
+| Drip chamber | Its height sets the pressure at which CSF leaves |
+| Transducer | Turns pressure into a signal; levelled, then zeroed to air |
+| Parenchymal sensor | Measures at its own tip, so no fluid column |
+| Bolt | Holds probes firmly and seals the entry |
+{: .fit}
+
 ## 3 · Indications & contraindications {#indications-contraindications toc="3 Indications"}
 
 ::: grid g2
 ::: card
 #### Indications
 
-- **Severe TBI** (BTF 4th ed.): GCS 3–8 with abnormal CT; or normal CT + ≥2 of age >40, motor posturing, SBP <90
+- **Severe TBI** (BTF 4th ed.): GCS 3–8 with abnormal CT; or normal CT + ≥2 of age >40, motor posturing, SBP <90 (usually traced to the 3rd edition)
 - **EVD**: hydrocephalus (SAH, IVH, posterior fossa lesion), need for CSF drainage, intraventricular thrombolysis (CLEAR III protocol)
 - Poor-grade SAH, large ICH/stroke with mass effect (selected), fulminant liver failure (selected), CNS infection with raised ICP
 - When clinical exam is unavailable (sedated) and ICP likely raised
@@ -104,6 +116,21 @@ P2 > P1 → about to decompensate
 - Slit ventricles (EVD hard → parenchymal)
 :::
 :::
+
+| Indication | Why |
+| --- | --- |
+| **Severe TBI, abnormal CT** | Raised ICP is likely and sedation hides it |
+| Hydrocephalus (SAH, IVH) | The EVD treats as well as measures |
+| No usable clinical exam | Nothing else shows early deterioration |
+{: .fit}
+
+| Contraindication | Why |
+| --- | --- |
+| Coagulopathy | Tract or ventricular haematoma |
+| Infection at site | Organisms carried into brain or CSF |
+| Unsecured aneurysm (EVD) | Sudden drainage raises the pressure across the wall |
+| Slit ventricles (EVD) | Nothing to cannulate |
+{: .fit}
 
 ## 4 · Settings & normal values {#settings-normal-values toc="4 Settings"}
 
@@ -139,12 +166,43 @@ ICP >22 mmHg sustained?
 :::
 
 ::: card fs st
-**Tier 3**: **barbiturate/propofol coma** (titrate to burst suppression) · secondary **decompressive craniectomy** · mild hypothermia 35–36 °C
+**Tier 3**: **barbiturate/propofol coma** · secondary **decompressive craniectomy** · mild hypothermia 35–36 °C. Titrate barbiturate to ICP, not to burst suppression; SIBICC advises against high-dose propofol for burst suppression[^1]
 :::
 :::
 
-At every tier: re-image if new deterioration (surgical lesion?). Avoid prophylactic hyperventilation <25 mmHg (BTF). Steroids contraindicated in TBI (CRASH).
+At every tier: re-image if new deterioration (surgical lesion?). Avoid prophylactic hyperventilation <25 mmHg (BTF). Steroids contraindicated in TBI (CRASH).[^2]
 {: .small}
+
+| Setting | Why |
+| --- | --- |
+| Level at the tragus | Approximates the foramen of Monro |
+| Drain height | CSF leaves only when ICP exceeds that column |
+| Clamp to read | An open drain vents pressure and reads falsely |
+| CPP 60–70 | Low risks ischaemia; forcing it higher costs lungs |
+| Same level for MAP | A height difference falsifies CPP |
+{: .fit}
+
+::: grid flow
+::: card fs hd
+High ICP on the screen
+:::
+
+::: card fs
+Level, zero and tap position correct? EVD clamped?
+:::
+
+::: card fs
+Waveform present and pulsatile?
+:::
+
+::: card fs
+Head, neck, ventilation, temperature, seizures, pain
+:::
+
+::: card fs go
+Real and sustained: climb the tiers, consider CT
+:::
+:::
 
 ## 5 · Troubleshooting & alarms {#troubleshooting-alarms toc="5 Troubleshooting"}
 
@@ -163,14 +221,84 @@ At every tier: re-image if new deterioration (surgical lesion?). Avoid prophylac
 
 ## 6 · Complications {#complications toc="6 Complications"}
 
-- **Infection**: EVD ventriculitis/meningitis (risk ↑ with duration >5–7 days, frequent sampling, leaks, IVH); parenchymal low.
-- **Haemorrhage** (tract, intraventricular, subdural) · malposition (non-ventricular placement) · obstruction · **over-drainage** (subdural haematoma, upward herniation in posterior fossa lesions, aneurysm rebleed) · under-drainage (hydrocephalus) · seizures · zero drift and inaccurate readings · CSF leak · pneumocephalus.
+| Phase · complication | Prevent → manage |
+| --- | --- |
+| == Insertion |
+| **Haemorrhage** (tract, intraventricular, subdural) | Correct coagulation, fewest passes → CT, neurosurgeon |
+| Malposition (non-ventricular placement) | Landmarks or image guidance → CT, resite |
+| == In use |
+| **Infection**: EVD ventriculitis/meningitis (risk ↑ with duration >5–7 days, frequent sampling, leaks, IVH); parenchymal low | Closed sterile system, minimal sampling → CSF studies, antibiotics |
+| Obstruction (clot, debris) | Watch waveform and output → neurosurgical flush |
+| **Over-drainage** (subdural haematoma, upward herniation in posterior fossa lesions, aneurysm rebleed) | Re-level after every move → clamp, CT |
+| Under-drainage (hydrocephalus) | Hourly volume check → check level and patency, CT |
+| Zero drift and inaccurate readings | Re-zero EVD; compare parenchymal value with exam and CT |
+| CSF leak, pneumocephalus, seizures | Secure sutures and connections → treat |
+| == Removal |
+| Recurrent hydrocephalus, CSF leak, tract bleed | Wean or clamp trial first → CT, replace drain |
+{: .fit}
 
 ## 7 · Limitations & key evidence {#limitations-key-evidence toc="7 Limitations"}
 
 - A single global number — compartmental gradients exist (e.g., temporal lesions herniate at "normal" ICP); thresholds are population-based.
-- **BEST-TRIP** (Chesnut, NEJM 2012; n=324, Bolivia/Ecuador): ICP-guided management vs imaging + clinical exam — no difference in 6-month outcome (tested a *protocol*, not the value of information).
-- **SYNAPSE-ICU** (Robba, Lancet Neurol 2021): ICP monitoring associated with lower 6-month mortality in patients with at least one unreactive pupil.
+- **BEST-TRIP** (Chesnut, NEJM 2012; n=324, Bolivia/Ecuador): ICP-guided management vs imaging + clinical exam — no difference in 6-month outcome (tested a *protocol*, not the value of information; the target was ≤20 mmHg).[^3]
+- **SYNAPSE-ICU** (Robba, Lancet Neurol 2021): ICP monitoring associated with lower 6-month mortality in patients with at least one unreactive pupil.[^4]
 - **BTF 4th ed. (2016)**: ICP monitoring recommended to reduce in-hospital and 2-week mortality (Level IIB); treat ICP >22.
-- **RESCUEicp** (Hutchinson, NEJM 2016): secondary DC ↓ mortality but more vegetative/severe disability; **DECRA** (NEJM 2011): early bifrontal DC worse outcome.
-- **NCS 2016 EVD guideline** (Fried): bundle (sterile insertion, minimal sampling, no routine exchange), antibiotic-impregnated catheters; periprocedural antibiotics only. **CLEAR III** (Lancet 2017): intraventricular alteplase for IVH — no overall functional benefit, lower mortality.
+- **RESCUEicp** (Hutchinson, NEJM 2016): secondary DC ↓ mortality but more vegetative/severe disability;[^5] **DECRA** (NEJM 2011): early bifrontal DC worse outcome.[^6]
+- **NCS 2016 EVD guideline** (Fried): bundle (sterile insertion, minimal sampling, no routine exchange), antibiotic-impregnated catheters; periprocedural antibiotics only. **CLEAR III** (Lancet 2017): intraventricular alteplase for IVH — no overall functional benefit, lower mortality.[^7]
+
+| Study | What it showed |
+| --- | --- |
+| BEST-TRIP 2012, 324 | 6-month mortality 39% monitored vs 41% not[^3] |
+| SYNAPSE-ICU 2021 | Mortality 34% vs 49%; observational, so not proof[^4] |
+| RESCUEicp 2016 | 12-month death 30.4% surgery vs 52.0% medical; more dependency[^5] |
+| DECRA 2011 | Similar deaths (19% vs 18%), worse function[^6] |
+| CLEAR III 2017 | 180-day death 18% vs 29%; more left severely disabled[^7] |
+{: .fit}
+
+- **Guideline position**: SIBICC takes the thresholds from the BTF guideline, 22 mmHg for ICP and at least 60 mmHg for CPP, and builds a consensus tier system on them (expert opinion, low-level evidence).[^1]
+- **EVD bleeding**: pooled tract haemorrhage 5.7%, clinically significant under 1%.[^8]
+- **EVD infection**: risk rises with duration over the first 10 days; routine catheter exchange does not lower it.[^9]
+
+## Examiner questions {#viva-questions toc="Viva Q&A"}
+
+::: ask Why is the EVD the reference standard?
+It reads ventricular pressure, can be re-zeroed at any time, and drains CSF to treat what it finds. The price is more infection and bleeding than a parenchymal probe.
+:::
+
+::: ask ICP reads 12 with the drain open. Do you believe it?
+No. With the drain open the system vents, so the number can reflect the chamber height. Clamp to drain, open to the transducer, wait, then read the mean.
+:::
+
+::: ask P2 is higher than P1. What does it mean?
+Compliance is poor. A small added volume (suction, hypercapnia, head turn) may now cause a large rise, even if the mean looks acceptable.
+:::
+
+::: ask How do you calculate CPP, and where do you level the arterial line?
+CPP = MAP − ICP. Level the arterial transducer at the tragus as well, otherwise head-up positioning makes CPP look better than it is.
+:::
+
+::: ask Does ICP monitoring save lives?
+Unproven. One randomised trial found no gain from an ICP protocol over imaging and examination.[^3] A large observational study linked monitoring with lower mortality in the most severe patients.[^4]
+:::
+
+::: ask The EVD stops draining. What do you do?
+Check taps, clamps and tubing, look for a waveform, briefly lower the chamber to see a drip, and call the neurosurgeon. Do not flush unless you are trained and the protocol allows it. Get a CT if the patient changes.
+:::
+
+::: ask ICP stays high on tier 2. May you use propofol to burst suppression?
+Not high-dose propofol: SIBICC lists it as not recommended. Barbiturate coma is a tier 3 option, given after a test dose and titrated to ICP.[^1]
+:::
+
+## References {#refs toc="Refs"}
+
+::: refs
+Hawryluk GWJ, Aguilera S, Buki A, et al. A management algorithm for patients with intracranial pressure monitoring: SIBICC. Intensive Care Med 2019;45:1783-94. PMID 31659383. [doi:10.1007/s00134-019-05805-9](https://doi.org/10.1007/s00134-019-05805-9)
+Roberts I, Yates D, Sandercock P, et al. Effect of intravenous corticosteroids on death within 14 days in 10008 adults with head injury (CRASH). Lancet 2004;364:1321-8. PMID 15474134. [doi:10.1016/S0140-6736(04)17188-2](https://doi.org/10.1016/S0140-6736%2804%2917188-2)
+Chesnut RM, Temkin N, Carney N, et al. A trial of intracranial-pressure monitoring in traumatic brain injury. N Engl J Med 2012;367:2471-81. PMID 23234472. [doi:10.1056/NEJMoa1207363](https://doi.org/10.1056/NEJMoa1207363)
+Robba C, Graziano F, Rebora P, et al. Intracranial pressure monitoring in patients with acute brain injury (SYNAPSE-ICU). Lancet Neurol 2021;20:548-58. PMID 34146513. [doi:10.1016/S1474-4422(21)00138-1](https://doi.org/10.1016/S1474-4422%2821%2900138-1)
+Hutchinson PJ, Kolias AG, Timofeev IS, et al. Trial of decompressive craniectomy for traumatic intracranial hypertension (RESCUEicp). N Engl J Med 2016;375:1119-30. PMID 27602507. [doi:10.1056/NEJMoa1605215](https://doi.org/10.1056/NEJMoa1605215)
+Cooper DJ, Rosenfeld JV, Murray L, et al. Decompressive craniectomy in diffuse traumatic brain injury. N Engl J Med 2011;364:1493-502. PMID 21434843. [doi:10.1056/NEJMoa1102077](https://doi.org/10.1056/NEJMoa1102077)
+Hanley DF, Lane K, McBee N, et al. Thrombolytic removal of intraventricular haemorrhage (CLEAR III). Lancet 2017;389:603-11. PMID 28081952. [doi:10.1016/S0140-6736(16)32410-2](https://doi.org/10.1016/S0140-6736%2816%2932410-2)
+Binz DD, Toussaint LG, Friedman JA. Hemorrhagic complications of ventriculostomy placement: a meta-analysis. Neurocrit Care 2009;10:253-6. PMID 19224404. [doi:10.1007/s12028-009-9193-0](https://doi.org/10.1007/s12028-009-9193-0)
+Lozier AP, Sciacca RR, Romagnoli MF, Connolly ES. Ventriculostomy-related infections: a critical review. Neurosurgery 2002;51:170-81. PMID 12182415. [doi:10.1097/00006123-200207000-00024](https://doi.org/10.1097/00006123-200207000-00024)
+:::

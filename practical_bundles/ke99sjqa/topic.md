@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-neuro-sjvo2 | uid: ke99sjqa | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: pr-neuro-sjvo2 | uid: ke99sjqa | rev: 2 | dialect: 1 -->
 ---
 title: "Jugular bulb oximetry (SjvO₂)"
 h1: "Jugular bulb oximetry (SjvO₂)"
@@ -39,12 +39,22 @@ Tip too low → extracerebral (facial vein) contamination → falsely **high** S
 - SjvO₂ reflects **global** (hemispheric) supply–demand; ~97% of jugular bulb blood is cerebral (when tip correctly placed).
 - Continuous fibreoptic oximetry (reflectance spectrophotometry) or intermittent co-oximetry samples.
 
+**Arithmetic**: AVDO₂ is the arterial oxygen content minus the jugular content. Because content is dominated by haemoglobin and saturation, a fall in SjvO₂ with stable arterial saturation means the brain is extracting more: supply has fallen or demand has risen.
+
 ## 2 · Components {#components toc="2 Components"}
 
 - Retrograde catheter (4–5.5 Fr; fibreoptic or simple single lumen) via IJ puncture directed **cephalad**, Seldinger, USG.
 - Side: **dominant jugular** (usually right) — larger jugular foramen on CT, or the side whose compression raises ICP more; ipsilateral to lesion in focal injury (debated).
 - Tip: jugular bulb — on lateral neck X-ray **at or above the lower border of C1** (cranial to C2), close to mastoid.
 - Pressurised flush (saline), oximetry monitor (calibrate in vivo with co-oximetry).
+
+| Part | What it does |
+| --- | --- |
+| Retrograde catheter | Sits in the bulb, samples brain venous blood |
+| Fibreoptic bundle | Reads saturation continuously |
+| Pressurised flush | Keeps the lumen open |
+| Co-oximeter | Gives the true value for calibration |
+{: .fit}
 
 ## 3 · Indications & contraindications {#indications-contraindications toc="3 Indications"}
 
@@ -66,6 +76,20 @@ Tip too low → extracerebral (facial vein) contamination → falsely **high** S
 :::
 :::
 
+| Indication | Why |
+| --- | --- |
+| **Severe TBI** | Detects global under-supply |
+| Planned hyperventilation | Shows if vasoconstriction has gone too far |
+| Autoregulation testing | Shows the flow response to pressure or CO₂ |
+{: .fit}
+
+| Contraindication | Why |
+| --- | --- |
+| Coagulopathy, local infection | Haematoma, infection |
+| Venous thrombosis, poor drainage | Catheter can raise ICP |
+| Cervical spine injury | Neck positioning not safe |
+{: .fit}
+
 ## 4 · Settings & normal values {#settings-normal-values toc="4 Settings"}
 
 | Value | Normal | Interpretation |
@@ -77,6 +101,14 @@ Tip too low → extracerebral (facial vein) contamination → falsely **high** S
 
 Sampling: withdraw slowly (**<2 mL/min**) to avoid drawing extracerebral blood. Calibrate fibreoptic catheters at least 12–24-hourly.
 {: .small}
+
+| Setting | Why |
+| --- | --- |
+| Tip in the jugular bulb | Lower tips mix in face and scalp blood |
+| Slow sampling | Fast aspiration draws blood back from below |
+| Regular calibration | Fibreoptic values drift |
+| Arterial gas with each sample | Needed to calculate AVDO₂ |
+{: .fit}
 
 ## 5 · Troubleshooting {#troubleshooting toc="5 Troubleshooting"}
 
@@ -111,12 +143,75 @@ Reposition/flush catheter, recalibrate
 - High value with good clinical picture → check tip position (X-ray), sampling speed.
 - Head turning or catheter against wall → spuriously low.
 
+| Cause | Action |
+| --- | --- |
+| == Poor light signal |
+| Tip against the wall or clot | Reposition head, flush, pull back slightly |
+| == Unexpectedly high value |
+| Extracerebral blood | Check tip on X-ray, sample slowly |
+| == Value disagrees with co-oximeter |
+| Calibration drift | Recalibrate in vivo |
+| == Sudden rise with dilated pupils |
+| Brain no longer extracting oxygen | Urgent examination and CT |
+{: .fit}
+
 ## 6 · Complications {#complications toc="6 Complications"}
 
-- Carotid puncture, haematoma · **IJ thrombosis**, impaired cerebral venous drainage (↑ ICP) · infection · pneumothorax (rare) · thoracic duct injury (left).
+| Phase · complication | Prevent → manage |
+| --- | --- |
+| == Insertion |
+| Carotid puncture, haematoma | Ultrasound guidance → compress |
+| Pneumothorax (rare), thoracic duct injury (left) | Stay high in the neck → image, drain |
+| == In use |
+| **IJ thrombosis**, impaired cerebral venous drainage (↑ ICP) | Small catheter, flush → ultrasound, remove |
+| Infection | Asepsis, shortest duration → remove |
+| == Removal |
+| Bleeding, air embolism | Flat or head-down if ICP allows, pressure |
+{: .fit}
 
 ## 7 · Limitations & key evidence {#limitations-key-evidence toc="7 Limitations"}
 
 - **Global** measure — insensitive to focal ischaemia (needs ≥13% of brain ischaemic to fall); frequent artefacts; time-consuming calibration; largely replaced by PbtO₂ in many centres.
-- **Robertson** (1995) & Gopinath (JNNP 1994): multiple desaturations associated with poor outcome. Cruz (CCM 1998): CEO₂-guided management.
+- **Robertson** (1995) & Gopinath (JNNP 1994): multiple desaturations associated with poor outcome.[^1][^2] Cruz (CCM 1998): CEO₂-guided management.
 - BTF 4th ed.: SjvO₂ <50% may be a threshold to avoid (Level III).
+
+| Study | What it showed |
+| --- | --- |
+| Gopinath 1994, 116 | Poor outcome 55% with no desaturation, 74% with one, 90% with several[^1] |
+| Robertson 1995, 177 | 39% had at least one desaturation; about half from raised ICP, half systemic[^2] |
+{: .fit}
+
+- **How to quote it**: desaturation means below 50% for more than 10 minutes.[^1] The link with outcome is observational; treating it has not been proven to help.
+
+## Examiner questions {#viva-questions toc="Viva Q&A"}
+
+::: ask Why the dominant jugular vein?
+It drains the larger share of cerebral blood, so it represents the brain better.
+:::
+
+::: ask Where should the tip lie and how do you check?
+In the jugular bulb: on a lateral neck film at or above the lower border of C1, close to the mastoid.
+:::
+
+::: ask SjvO₂ 45% on a hyperventilated patient. What now?
+Confirm with co-oximetry, then let PaCO₂ rise towards normal and check CPP, oxygenation, haemoglobin and temperature.
+:::
+
+::: ask SjvO₂ 85%. Good news?
+Not necessarily: hyperaemia, dead or deeply suppressed tissue that no longer extracts, or contamination from outside the brain.
+:::
+
+::: ask Why can a normal SjvO₂ miss ischaemia?
+It is a mixed venous value from a whole hemisphere or more, so a small ischaemic region is diluted.
+:::
+
+::: ask What is the lactate–oxygen index for?
+A rising jugular lactate relative to oxygen use suggests anaerobic metabolism.
+:::
+
+## References {#refs toc="Refs"}
+
+::: refs
+Gopinath SP, Robertson CS, Contant CF, et al. Jugular venous desaturation and outcome after head injury. J Neurol Neurosurg Psychiatry 1994;57:717-23. PMID 8006653. [doi:10.1136/jnnp.57.6.717](https://doi.org/10.1136/jnnp.57.6.717)
+Robertson CS, Gopinath SP, Goodman JC, et al. SjvO2 monitoring in head-injured patients. J Neurotrauma 1995;12:891-6. PMID 8594216. [doi:10.1089/neu.1995.12.891](https://doi.org/10.1089/neu.1995.12.891)
+:::

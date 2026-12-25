@@ -24,7 +24,8 @@ _HTML = {}    # (root, uid) -> (sig, html)
 
 def _sig(meta):
     return (meta.get("topic_sha"), meta.get("items_sha"), meta.get("template"), meta.get("rev"), meta.get("title"),
-            meta.get("system"), meta.get("subtopic"), meta.get("date_added"), str(meta.get("legacy")), meta.get("kind"), meta.get("order"))
+            meta.get("system"), meta.get("subtopic"), meta.get("date_added"), str(meta.get("legacy")), meta.get("kind"), meta.get("order"),
+            meta.get("source_file"), meta.get("year"), meta.get("doi"))
 
 
 def _read(root, uid, name):
@@ -56,6 +57,9 @@ def _row(root, meta):
     if meta.get("kind") == "practical":               # theory rows stay exactly as before (golden-snapshot invariance)
         row["kind"] = "practical"
         row["order"] = meta.get("order") if isinstance(meta.get("order"), int) else 0
+    if meta.get("kind") == "guideline":
+        row.update({"kind": "guideline", "source_file": meta.get("source_file") or "", "year": meta.get("year") or "",
+                    "doi": meta.get("doi") or "", "issued_by": (topic.fm.get("chips") or [""])[0]})
     return row
 
 

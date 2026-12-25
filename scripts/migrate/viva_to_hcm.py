@@ -731,6 +731,9 @@ def ingest_all(pages, out, update):
                 print("  [skip] %s already in the store (use --update)" % p.slug)
                 continue
             b = store.load(old)
+            if b["meta"]["rev"] > 0:          # edited or elaborated since the conversion: topic.md is now the source of truth
+                print("  [keep] %s is at rev %s (edited in the store); not overwritten" % (p.slug, b["meta"]["rev"]))
+                continue
             topic = topic.replace("uid: - | rev: 0", "uid: %s | rev: %s" % (old, b["meta"]["rev"]), 1)
             d = json.loads(items)
             d.update({"uid": old, "rev": b["meta"]["rev"]})

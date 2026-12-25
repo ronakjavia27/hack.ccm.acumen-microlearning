@@ -1,4 +1,4 @@
-<!-- hcm-bundle: pr-haemo-aline | uid: qa8btpq8 | rev: 0 | dialect: 1 -->
+<!-- hcm-bundle: pr-haemo-aline | uid: qa8btpq8 | rev: 1 | dialect: 1 -->
 ---
 title: "Arterial line — transducer, zeroing, damping"
 h1: "Arterial line — transducer, zeroing, damping"
@@ -10,6 +10,28 @@ footer: "Normal ranges are typical adult values; device specifications vary by m
 kind: "practical"
 order: 1101
 ---
+
+## At a glance {#glance toc="Glance"}
+
+::: grid glance
+::: card gl1
+#### Key numbers
+
+fn ≥~20 Hz · ζ ≈0.64 (0.6 to 0.7) · bag 300 mmHg, ≈3 mL/h · every 10 cm of height = 7.4 mmHg · MAP target ~65
+:::
+
+::: card gl2
+#### Must-quote
+
+EVERDAC 2025 (shock, 1010 randomised): managing without an early arterial line was non-inferior for 28-day death, 34.3% vs 36.9%.[^1]
+:::
+
+::: card gl3
+#### Classic trap
+
+A sharp, lively trace can be **under-damped**: SBP reads falsely high. Do the fast-flush test.
+:::
+:::
 
 ## 1 · Working principle {#working-principle toc="1 Working principle"}
 
@@ -55,13 +77,15 @@ Arterial cannula: radial **20G** (22G small adults), femoral/axillary long 18–
 | Dorsalis pedis | Alternative | Highest SBP amplification, thrombosis |
 {: noclass}
 
+Major complications are under 1% and similar for radial, femoral and axillary lines (review of 19,617, 3899 and 1989 cannulations). It found no brain embolism reported from axillary lines and very few brachial complications.[^2] Infection may differ: a later meta-analysis found more bloodstream infection with femoral than radial lines (RR 1.93).[^3]
+
 ## 3 · Indications & contraindications {#indications-contraindications toc="3 Indications"}
 
 ::: grid g2
 ::: card
 #### Indications
 
-- Shock unresponsive to initial therapy or on vasopressors (ESICM 2025); escalating vasopressor doses (SSC 2026)
+- Shock unresponsive to initial therapy or on vasopressors (ESICM 2025);[^4] escalating vasopressor doses (SSC 2026)[^5]
 - Need for tight BP control: TBI, SAH, aortic dissection, hypertensive emergency, post-thrombolysis
 - Frequent ABG sampling (ARDS, DKA)
 - Unreliable NIBP: obesity, arrhythmia, burns, extremes of BP
@@ -76,6 +100,10 @@ Arterial cannula: radial **20G** (22G small adults), femoral/axillary long 18–
 - **Relative**: coagulopathy/antithrombotics (prefer compressible site), atherosclerosis, previous surgery at site, recent cannulation attempts
 :::
 :::
+
+**Why**: shock and vasoactive drugs change pressure faster than an intermittent cuff can show, and one line replaces repeated arterial stabs for sampling.
+
+**Why not**: infection at the site can seed the blood; poor collateral flow or a fistula limb risks the hand or the dialysis access; a full-thickness burn cannot be made sterile; coagulopathy bleeds, so pick a compressible site. Judge collateral flow clinically and with ultrasound, not by the Allen result alone.
 
 ## 4 · Settings & normal values {#settings-normal-values toc="4 Settings"}
 
@@ -99,7 +127,7 @@ Pull the flush actuator 1–2 s, release, and look at the oscillations after the
 
 **Natural frequency** = paper speed ÷ distance between successive peaks (e.g. 25 mm/s ÷ 1 mm = 25 Hz).
 
-**Damping** from ratio of successive amplitudes (Gardner chart).
+**Damping** from ratio of successive amplitudes (Gardner chart).[^6]
 :::
 :::
 
@@ -119,7 +147,7 @@ Under-damped
 <svg viewBox="0 0 206.7 182.9"><g transform="scale(1.59)"><line stroke-dasharray="3 3" style="stroke:var(--line)" x1="5" x2="125" y1="87" y2="87"></line><path d="M5.0,87.0 L5.2,87.0 L5.5,87.0 L5.7,87.0 L6.0,87.0 L6.2,87.0 L6.4,87.0 L6.7,87.0 L6.9,87.0 L7.2,87.0 L7.4,87.0 L7.6,87.0 L7.9,87.0 L8.1,87.0 L8.4,87.0 L8.6,87.0 L8.8,87.0 L9.1,87.0 L9.3,87.0 L9.6,87.0 L9.8,87.0 L10.0,87.0 L10.3,87.0 L10.5,87.0 L10.8,87.0 L11.0,87.0 L11.2,87.0 L11.5,87.0 L11.7,87.0 L12.0,87.0 L12.2,87.0 L12.4,87.0 L12.7,87.0 L12.9,87.0 L13.2,87.0 L13.4,87.0 L13.6,87.0 L13.9,87.0 L14.1,87.0 L14.4,87.0 L14.6,87.0 L14.8,87.0 L15.1,87.0 L15.3,87.0 L15.6,87.0 L15.8,87.0 L16.0,87.0 L16.3,87.0 L16.5,87.0 L16.8,87.0 L17.0,87.0 L17.2,87.0 L17.5,87.0 L17.7,87.0 L18.0,87.0 L18.2,87.0 L18.4,87.0 L18.7,87.0 L18.9,87.0 L19.2,87.0 L19.4,87.0 L19.6,87.0 L19.9,87.0 L20.1,87.0 L20.4,87.0 L20.6,87.0 L20.8,87.0 L21.1,87.0 L21.3,87.0 L21.6,87.0 L21.8,87.0 L22.0,87.0 L22.3,87.0 L22.5,87.0 L22.8,87.0 L23.0,87.0 L23.2,87.0 L23.5,24.0 L23.7,24.0 L24.0,24.0 L24.2,24.0 L24.4,24.0 L24.7,24.0 L24.9,24.0 L25.2,24.0 L25.4,24.0 L25.6,24.0 L25.9,24.0 L26.1,24.0 L26.4,24.0 L26.6,24.0 L26.8,24.0 L27.1,24.0 L27.3,24.0 L27.6,24.0 L27.8,24.0 L28.0,24.0 L28.3,24.0 L28.5,24.0 L28.8,24.0 L29.0,24.0 L29.2,24.0 L29.5,24.0 L29.7,24.0 L30.0,24.0 L30.2,24.0 L30.4,24.0 L30.7,24.0 L30.9,24.0 L31.2,24.0 L31.4,24.0 L31.6,24.0 L31.9,24.0 L32.1,24.0 L32.4,24.0 L32.6,24.0 L32.8,24.0 L33.1,24.0 L33.3,24.0 L33.6,24.0 L33.8,24.0 L34.0,24.0 L34.3,24.0 L34.5,24.0 L34.8,24.0 L35.0,24.0 L35.2,24.0 L35.5,24.0 L35.7,24.0 L36.0,24.0 L36.2,24.0 L36.4,24.0 L36.7,24.0 L36.9,24.0 L37.2,24.0 L37.4,24.0 L37.6,24.0 L37.9,24.0 L38.1,24.0 L38.4,24.0 L38.6,24.0 L38.8,24.0 L39.1,24.0 L39.3,24.0 L39.6,24.0 L39.8,24.0 L40.0,24.0 L40.3,24.0 L40.5,24.0 L40.8,24.0 L41.0,24.0 L41.2,24.0 L41.5,24.0 L41.7,24.0 L42.0,24.0 L42.2,24.0 L42.4,24.0 L42.7,24.0 L42.9,24.0 L43.2,24.0 L43.4,24.0 L43.6,24.0 L43.9,24.0 L44.1,24.0 L44.4,24.0 L44.6,24.0 L44.8,24.0 L45.1,24.0 L45.3,24.0 L45.6,24.0 L45.8,24.0 L46.0,24.0 L46.3,24.0 L46.5,24.0 L46.8,24.0 L47.0,24.0 L47.2,24.0 L47.5,24.0 L47.7,24.0 L48.0,24.0 L48.2,24.0 L48.4,24.0 L48.7,24.0 L48.9,24.0 L49.2,24.0 L49.4,24.0 L49.6,24.0 L49.9,24.0 L50.1,24.0 L50.4,24.0 L50.6,24.0 L50.8,24.0 L51.1,24.0 L51.3,25.2 L51.6,28.0 L51.8,32.2 L52.0,37.6 L52.3,43.9 L52.5,51.0 L52.8,58.7 L53.0,66.8 L53.2,75.1 L53.5,83.3 L53.7,91.4 L54.0,99.0 L54.2,106.1 L54.4,112.5 L54.7,118.0 L54.9,122.6 L55.2,126.1 L55.4,128.6 L55.6,130.1 L55.9,130.4 L56.1,129.7 L56.4,128.0 L56.6,125.4 L56.8,121.9 L57.1,117.8 L57.3,113.1 L57.6,107.9 L57.8,102.4 L58.0,96.8 L58.3,91.1 L58.5,85.5 L58.8,80.2 L59.0,75.3 L59.2,70.8 L59.5,66.8 L59.7,63.5 L60.0,60.8 L60.2,58.9 L60.4,57.7 L60.7,57.3 L60.9,57.6 L61.2,58.6 L61.4,60.2 L61.6,62.4 L61.9,65.1 L62.1,68.2 L62.4,71.7 L62.6,75.4 L62.8,79.2 L63.1,83.1 L63.3,86.9 L63.6,90.6 L63.8,94.1 L64.0,97.3 L64.3,100.1 L64.5,102.5 L64.8,104.4 L65.0,105.9 L65.2,106.8 L65.5,107.3 L65.7,107.2 L66.0,106.7 L66.2,105.7 L66.4,104.3 L66.7,102.5 L66.9,100.5 L67.2,98.2 L67.4,95.7 L67.6,93.1 L67.9,90.4 L68.1,87.8 L68.4,85.2 L68.6,82.8 L68.8,80.6 L69.1,78.6 L69.3,76.8 L69.6,75.4 L69.8,74.3 L70.0,73.6 L70.3,73.2 L70.5,73.1 L70.8,73.4 L71.0,74.0 L71.2,74.9 L71.5,76.0 L71.7,77.4 L72.0,78.9 L72.2,80.6 L72.4,82.3 L72.7,84.1 L72.9,85.9 L73.2,87.7 L73.4,89.4 L73.6,91.0 L73.9,92.4 L74.1,93.6 L74.4,94.7 L74.6,95.5 L74.8,96.1 L75.1,96.4 L75.3,96.5 L75.6,96.4 L75.8,96.0 L76.0,95.5 L76.3,94.8 L76.5,93.9 L76.8,92.9 L77.0,91.7 L77.2,90.5 L77.5,89.3 L77.7,88.1 L78.0,86.8 L78.2,85.7 L78.4,84.6 L78.7,83.6 L78.9,82.7 L79.2,81.9 L79.4,81.3 L79.6,80.9 L79.9,80.6 L80.1,80.5 L80.4,80.5 L80.6,80.7 L80.8,81.1 L81.1,81.5 L81.3,82.1 L81.6,82.8 L81.8,83.5 L82.0,84.3 L82.3,85.2 L82.5,86.0 L82.8,86.9 L83.0,87.7 L83.2,88.4 L83.5,89.2 L83.7,89.8 L84.0,90.3 L84.2,90.8 L84.4,91.1 L84.7,91.3 L84.9,91.4 L85.2,91.4 L85.4,91.3 L85.6,91.1 L85.9,90.8 L86.1,90.5 L86.4,90.0 L86.6,89.5 L86.8,89.0 L87.1,88.4 L87.3,87.8 L87.6,87.3 L87.8,86.7 L88.0,86.2 L88.3,85.7 L88.5,85.2 L88.8,84.8 L89.0,84.5 L89.2,84.3 L89.5,84.1 L89.7,84.0 L90.0,84.0 L90.2,84.0 L90.4,84.1 L90.7,84.3 L90.9,84.6 L91.2,84.8 L91.4,85.2 L91.6,85.5 L91.9,85.9 L92.1,86.3 L92.4,86.7 L92.6,87.1 L92.8,87.5 L93.1,87.8 L93.3,88.1 L93.6,88.4 L93.8,88.6 L94.0,88.8 L94.3,89.0 L94.5,89.1 L94.8,89.1 L95.0,89.1 L95.2,89.0 L95.5,88.9 L95.7,88.7 L96.0,88.5 L96.2,88.3 L96.4,88.1 L96.7,87.8 L96.9,87.5 L97.2,87.3 L97.4,87.0 L97.6,86.7 L97.9,86.5 L98.1,86.3 L98.4,86.1 L98.6,85.9 L98.8,85.8 L99.1,85.7 L99.3,85.6 L99.6,85.6 L99.8,85.6 L100.0,85.6 L100.3,85.7 L100.5,85.8 L100.8,85.9 L101.0,86.1 L101.2,86.2 L101.5,86.4 L101.7,86.6 L102.0,86.8 L102.2,86.9 L102.4,87.1 L102.7,87.3 L102.9,87.5 L103.2,87.6 L103.4,87.7 L103.6,87.8 L103.9,87.9 L104.1,87.9 L104.4,88.0 L104.6,88.0 L104.8,88.0 L105.1,87.9 L105.3,87.9 L105.6,87.8 L105.8,87.7 L106.0,87.6 L106.3,87.5 L106.5,87.3 L106.8,87.2 L107.0,87.1 L107.2,86.9 L107.5,86.8 L107.7,86.7 L108.0,86.6 L108.2,86.5 L108.4,86.5 L108.7,86.4 L108.9,86.4 L109.2,86.3 L109.4,86.3 L109.6,86.3 L109.9,86.4 L110.1,86.4 L110.4,86.5 L110.6,86.5 L110.8,86.6 L111.1,86.7 L111.3,86.8 L111.6,86.8 L111.8,86.9 L112.0,87.0 L112.3,87.1 L112.5,87.2 L112.8,87.2 L113.0,87.3 L113.2,87.4 L113.5,87.4 L113.7,87.4 L114.0,87.4 L114.2,87.5 L114.4,87.5 L114.7,87.4 L114.9,87.4 L115.2,87.4 L115.4,87.3 L115.6,87.3 L115.9,87.2 L116.1,87.2 L116.4,87.1 L116.6,87.1 L116.8,87.0 L117.1,87.0 L117.3,86.9 L117.6,86.8 L117.8,86.8 L118.0,86.8 L118.3,86.7 L118.5,86.7 L118.8,86.7 L119.0,86.7 L119.2,86.7 L119.5,86.7 L119.7,86.7 L120.0,86.7 L120.2,86.8 L120.4,86.8 L120.7,86.8 L120.9,86.9 L121.2,86.9 L121.4,86.9 L121.6,87.0 L121.9,87.0 L122.1,87.1 L122.4,87.1 L122.6,87.1 L122.8,87.2 L123.1,87.2 L123.3,87.2 L123.6,87.2 L123.8,87.2 L124.0,87.2 L124.3,87.2 L124.5,87.2 L124.8,87.2 L125.0,87.2" fill="none" stroke-width="2.2" style="stroke:var(--red)"></path></g></svg>
 :::
 
-≥3 oscillations · SBP ↑, DBP ↓ (overshoot) · MAP ok
+≥3 oscillations · SBP ↑, DBP ↓ (overshoot) · MAP less affected
 :::
 
 ::: card
@@ -128,7 +156,7 @@ Over-damped
 <svg viewBox="0 0 206.7 182.9"><g transform="scale(1.59)"><line stroke-dasharray="3 3" style="stroke:var(--line)" x1="5" x2="125" y1="87" y2="87"></line><path d="M5.0,87.0 L5.2,87.0 L5.5,87.0 L5.7,87.0 L6.0,87.0 L6.2,87.0 L6.4,87.0 L6.7,87.0 L6.9,87.0 L7.2,87.0 L7.4,87.0 L7.6,87.0 L7.9,87.0 L8.1,87.0 L8.4,87.0 L8.6,87.0 L8.8,87.0 L9.1,87.0 L9.3,87.0 L9.6,87.0 L9.8,87.0 L10.0,87.0 L10.3,87.0 L10.5,87.0 L10.8,87.0 L11.0,87.0 L11.2,87.0 L11.5,87.0 L11.7,87.0 L12.0,87.0 L12.2,87.0 L12.4,87.0 L12.7,87.0 L12.9,87.0 L13.2,87.0 L13.4,87.0 L13.6,87.0 L13.9,87.0 L14.1,87.0 L14.4,87.0 L14.6,87.0 L14.8,87.0 L15.1,87.0 L15.3,87.0 L15.6,87.0 L15.8,87.0 L16.0,87.0 L16.3,87.0 L16.5,87.0 L16.8,87.0 L17.0,87.0 L17.2,87.0 L17.5,87.0 L17.7,87.0 L18.0,87.0 L18.2,87.0 L18.4,87.0 L18.7,87.0 L18.9,87.0 L19.2,87.0 L19.4,87.0 L19.6,87.0 L19.9,87.0 L20.1,87.0 L20.4,87.0 L20.6,87.0 L20.8,87.0 L21.1,87.0 L21.3,87.0 L21.6,87.0 L21.8,87.0 L22.0,87.0 L22.3,87.0 L22.5,87.0 L22.8,87.0 L23.0,87.0 L23.2,87.0 L23.5,24.0 L23.7,24.0 L24.0,24.0 L24.2,24.0 L24.4,24.0 L24.7,24.0 L24.9,24.0 L25.2,24.0 L25.4,24.0 L25.6,24.0 L25.9,24.0 L26.1,24.0 L26.4,24.0 L26.6,24.0 L26.8,24.0 L27.1,24.0 L27.3,24.0 L27.6,24.0 L27.8,24.0 L28.0,24.0 L28.3,24.0 L28.5,24.0 L28.8,24.0 L29.0,24.0 L29.2,24.0 L29.5,24.0 L29.7,24.0 L30.0,24.0 L30.2,24.0 L30.4,24.0 L30.7,24.0 L30.9,24.0 L31.2,24.0 L31.4,24.0 L31.6,24.0 L31.9,24.0 L32.1,24.0 L32.4,24.0 L32.6,24.0 L32.8,24.0 L33.1,24.0 L33.3,24.0 L33.6,24.0 L33.8,24.0 L34.0,24.0 L34.3,24.0 L34.5,24.0 L34.8,24.0 L35.0,24.0 L35.2,24.0 L35.5,24.0 L35.7,24.0 L36.0,24.0 L36.2,24.0 L36.4,24.0 L36.7,24.0 L36.9,24.0 L37.2,24.0 L37.4,24.0 L37.6,24.0 L37.9,24.0 L38.1,24.0 L38.4,24.0 L38.6,24.0 L38.8,24.0 L39.1,24.0 L39.3,24.0 L39.6,24.0 L39.8,24.0 L40.0,24.0 L40.3,24.0 L40.5,24.0 L40.8,24.0 L41.0,24.0 L41.2,24.0 L41.5,24.0 L41.7,24.0 L42.0,24.0 L42.2,24.0 L42.4,24.0 L42.7,24.0 L42.9,24.0 L43.2,24.0 L43.4,24.0 L43.6,24.0 L43.9,24.0 L44.1,24.0 L44.4,24.0 L44.6,24.0 L44.8,24.0 L45.1,24.0 L45.3,24.0 L45.6,24.0 L45.8,24.0 L46.0,24.0 L46.3,24.0 L46.5,24.0 L46.8,24.0 L47.0,24.0 L47.2,24.0 L47.5,24.0 L47.7,24.0 L48.0,24.0 L48.2,24.0 L48.4,24.0 L48.7,24.0 L48.9,24.0 L49.2,24.0 L49.4,24.0 L49.6,24.0 L49.9,24.0 L50.1,24.0 L50.4,24.0 L50.6,24.0 L50.8,24.0 L51.1,24.0 L51.3,25.0 L51.6,26.4 L51.8,27.8 L52.0,29.2 L52.3,30.6 L52.5,31.9 L52.8,33.1 L53.0,34.4 L53.2,35.6 L53.5,36.8 L53.7,37.9 L54.0,39.1 L54.2,40.2 L54.4,41.3 L54.7,42.3 L54.9,43.4 L55.2,44.4 L55.4,45.4 L55.6,46.3 L55.9,47.3 L56.1,48.2 L56.4,49.1 L56.6,50.0 L56.8,50.8 L57.1,51.6 L57.3,52.5 L57.6,53.3 L57.8,54.0 L58.0,54.8 L58.3,55.6 L58.5,56.3 L58.8,57.0 L59.0,57.7 L59.2,58.4 L59.5,59.0 L59.7,59.7 L60.0,60.3 L60.2,60.9 L60.4,61.5 L60.7,62.1 L60.9,62.7 L61.2,63.3 L61.4,63.8 L61.6,64.3 L61.9,64.9 L62.1,65.4 L62.4,65.9 L62.6,66.4 L62.8,66.8 L63.1,67.3 L63.3,67.8 L63.6,68.2 L63.8,68.6 L64.0,69.1 L64.3,69.5 L64.5,69.9 L64.8,70.3 L65.0,70.7 L65.2,71.0 L65.5,71.4 L65.7,71.8 L66.0,72.1 L66.2,72.5 L66.4,72.8 L66.7,73.1 L66.9,73.5 L67.2,73.8 L67.4,74.1 L67.6,74.4 L67.9,74.7 L68.1,75.0 L68.4,75.2 L68.6,75.5 L68.8,75.8 L69.1,76.0 L69.3,76.3 L69.6,76.5 L69.8,76.8 L70.0,77.0 L70.3,77.2 L70.5,77.5 L70.8,77.7 L71.0,77.9 L71.2,78.1 L71.5,78.3 L71.7,78.5 L72.0,78.7 L72.2,78.9 L72.4,79.1 L72.7,79.3 L72.9,79.5 L73.2,79.6 L73.4,79.8 L73.6,80.0 L73.9,80.1 L74.1,80.3 L74.4,80.4 L74.6,80.6 L74.8,80.7 L75.1,80.9 L75.3,81.0 L75.6,81.2 L75.8,81.3 L76.0,81.4 L76.3,81.6 L76.5,81.7 L76.8,81.8 L77.0,81.9 L77.2,82.0 L77.5,82.2 L77.7,82.3 L78.0,82.4 L78.2,82.5 L78.4,82.6 L78.7,82.7 L78.9,82.8 L79.2,82.9 L79.4,83.0 L79.6,83.1 L79.9,83.2 L80.1,83.3 L80.4,83.3 L80.6,83.4 L80.8,83.5 L81.1,83.6 L81.3,83.7 L81.6,83.8 L81.8,83.8 L82.0,83.9 L82.3,84.0 L82.5,84.0 L82.8,84.1 L83.0,84.2 L83.2,84.2 L83.5,84.3 L83.7,84.4 L84.0,84.4 L84.2,84.5 L84.4,84.5 L84.7,84.6 L84.9,84.7 L85.2,84.7 L85.4,84.8 L85.6,84.8 L85.9,84.9 L86.1,84.9 L86.4,85.0 L86.6,85.0 L86.8,85.1 L87.1,85.1 L87.3,85.1 L87.6,85.2 L87.8,85.2 L88.0,85.3 L88.3,85.3 L88.5,85.4 L88.8,85.4 L89.0,85.4 L89.2,85.5 L89.5,85.5 L89.7,85.5 L90.0,85.6 L90.2,85.6 L90.4,85.6 L90.7,85.7 L90.9,85.7 L91.2,85.7 L91.4,85.8 L91.6,85.8 L91.9,85.8 L92.1,85.8 L92.4,85.9 L92.6,85.9 L92.8,85.9 L93.1,85.9 L93.3,86.0 L93.6,86.0 L93.8,86.0 L94.0,86.0 L94.3,86.1 L94.5,86.1 L94.8,86.1 L95.0,86.1 L95.2,86.1 L95.5,86.2 L95.7,86.2 L96.0,86.2 L96.2,86.2 L96.4,86.2 L96.7,86.3 L96.9,86.3 L97.2,86.3 L97.4,86.3 L97.6,86.3 L97.9,86.3 L98.1,86.4 L98.4,86.4 L98.6,86.4 L98.8,86.4 L99.1,86.4 L99.3,86.4 L99.6,86.4 L99.8,86.5 L100.0,86.5 L100.3,86.5 L100.5,86.5 L100.8,86.5 L101.0,86.5 L101.2,86.5 L101.5,86.5 L101.7,86.5 L102.0,86.6 L102.2,86.6 L102.4,86.6 L102.7,86.6 L102.9,86.6 L103.2,86.6 L103.4,86.6 L103.6,86.6 L103.9,86.6 L104.1,86.6 L104.4,86.6 L104.6,86.7 L104.8,86.7 L105.1,86.7 L105.3,86.7 L105.6,86.7 L105.8,86.7 L106.0,86.7 L106.3,86.7 L106.5,86.7 L106.8,86.7 L107.0,86.7 L107.2,86.7 L107.5,86.7 L107.7,86.7 L108.0,86.8 L108.2,86.8 L108.4,86.8 L108.7,86.8 L108.9,86.8 L109.2,86.8 L109.4,86.8 L109.6,86.8 L109.9,86.8 L110.1,86.8 L110.4,86.8 L110.6,86.8 L110.8,86.8 L111.1,86.8 L111.3,86.8 L111.6,86.8 L111.8,86.8 L112.0,86.8 L112.3,86.8 L112.5,86.8 L112.8,86.8 L113.0,86.8 L113.2,86.9 L113.5,86.9 L113.7,86.9 L114.0,86.9 L114.2,86.9 L114.4,86.9 L114.7,86.9 L114.9,86.9 L115.2,86.9 L115.4,86.9 L115.6,86.9 L115.9,86.9 L116.1,86.9 L116.4,86.9 L116.6,86.9 L116.8,86.9 L117.1,86.9 L117.3,86.9 L117.6,86.9 L117.8,86.9 L118.0,86.9 L118.3,86.9 L118.5,86.9 L118.8,86.9 L119.0,86.9 L119.2,86.9 L119.5,86.9 L119.7,86.9 L120.0,86.9 L120.2,86.9 L120.4,86.9 L120.7,86.9 L120.9,86.9 L121.2,86.9 L121.4,86.9 L121.6,86.9 L121.9,86.9 L122.1,86.9 L122.4,86.9 L122.6,86.9 L122.8,86.9 L123.1,86.9 L123.3,86.9 L123.6,86.9 L123.8,86.9 L124.0,86.9 L124.3,86.9 L124.5,87.0 L124.8,87.0 L125.0,87.0" fill="none" stroke-width="2.2" style="stroke:var(--purple)"></path></g></svg>
 :::
 
-no oscillation, slow return · SBP ↓, DBP ↑ · MAP ok
+no oscillation, slow return · SBP ↓, DBP ↑ · MAP less affected
 :::
 :::
 
@@ -140,6 +168,17 @@ no oscillation, slow return · SBP ↓, DBP ↑ · MAP ok
 - Normal values: SBP 100–140, DBP 60–90, **MAP = DBP + ⅓ PP** (70–105); **PPV <10–12%** (ventilated, sinus rhythm). Target MAP ~65 (60–65 if ≥65 y, SSC 2026).
 - Pressure bag 300 mmHg; flush ≈ 3 mL/h; alarm limits set and on.
 
+| Setting | Why |
+| --- | --- |
+| Bag at 300 mmHg | Stays above arterial pressure, so blood cannot back up and the flush device runs at its rate |
+| Level at the reference point | Removes the column of fluid from the reading |
+| Zero to air | Removes atmospheric pressure |
+{: .fit}
+
+**Under-damping is common**: 92 of 300 cardiac and vascular surgery patients (30.7%). In them invasive SBP was 28.5 mmHg above the cuff (4.1 without resonance), and MAP differed by 7.4 vs 2.3 mmHg.[^7]
+
+**PPV**: in 40 ventilated septic patients a pulse pressure variation of 13% separated fluid responders from non-responders.[^8]
+
 ## 5 · Troubleshooting & alarms {#troubleshooting-alarms toc="5 Troubleshooting"}
 
 | Problem | Cause | Fix |
@@ -147,7 +186,7 @@ no oscillation, slow return · SBP ↓, DBP ↑ · MAP ok
 | Flattened/damped trace | Air, clot, kink, wrist flexion, catheter on wall, empty pressure bag | Aspirate & flush, de-air, reposition wrist (dorsiflex), re-pressurise; check with fast-flush |
 | Spiky trace, very high SBP | Under-damping, catheter whip | Remove extra stopcocks/tubing, shorter stiffer tubing, damping device |
 | Sudden change in all values | Transducer height changed, not zeroed | Re-level, re-zero |
-| A-line MAP ≪ cuff MAP on high-dose vasopressor | Radial–central gradient (vasoconstriction) | Femoral line |
+| A-line MAP ≪ cuff MAP on high-dose vasopressor | Radial–central gradient (vasoconstriction) | Check level and damping, then consider a femoral line |
 | "No pulse"/flat line | Disconnection (haemorrhage!), stopcock closed to patient, occlusion, arrest | Check patient first, then circuit |
 | Cold, pale hand | Thrombosis/ischaemia | **Remove catheter immediately**, vascular review |
 {: noclass}
@@ -155,17 +194,56 @@ no oscillation, slow return · SBP ↓, DBP ↑ · MAP ok
 **Never flush with a syringe forcefully** (retrograde air/clot to cerebral circulation, esp. axillary/brachial). Label the line clearly to prevent intra-arterial drug injection.
 {: .small}
 
+::: grid flow
+::: card fs q
+Number or trace looks wrong
+:::
+
+::: card fs st
+Look at the patient and the circuit: pulse, disconnection, bleeding
+:::
+
+::: card fs
+Re-level, re-zero
+:::
+
+::: card fs
+Fast-flush test: over-damped, under-damped or optimal?
+:::
+
+::: card fs go
+Fix the cause; compare MAP with a cuff
+:::
+:::
+
+**Both studies found a radial to femoral gap; they differ on dose**: in 80 patients with septic shock MAP averaged 81 femoral vs 78 radial, more so on high-dose noradrenaline.[^9] In 71 patients 75.4% of paired readings differed by at least 5 mmHg, but the noradrenaline dose did not determine the gap and the authors judged the sites interchangeable for most.[^10]
+
 ## 6 · Complications {#complications toc="6 Complications"}
 
-- **Thrombosis/occlusion** (radial temporary occlusion common; permanent ischaemia <0.1%) · distal ischaemia/necrosis · haematoma, bleeding, **disconnection haemorrhage** · **catheter-related bloodstream infection** (comparable to CVCs per catheter-day) · pseudoaneurysm, AV fistula · nerve injury (median—brachial; brachial plexus—axillary) · air/clot embolism (retrograde cerebral) · inadvertent intra-arterial injection · iatrogenic anaemia from sampling · retroperitoneal haematoma (femoral, high puncture).
+| Phase · complication | Prevent → manage |
+| --- | --- |
+| == Insertion |
+| Haematoma, bleeding; retroperitoneal haematoma (femoral, high puncture) | Ultrasound; keep the femoral puncture below the inguinal ligament → pressure; image if the femoral patient drops BP or haemoglobin |
+| Nerve injury (median with brachial; brachial plexus with axillary) | Ultrasound, avoid repeated blind passes → remove if symptoms |
+| == In use |
+| **Thrombosis/occlusion** (radial temporary occlusion common; permanent ischaemia <0.1%) · distal ischaemia or necrosis | Small cannula, continuous flush, check the hand → remove, vascular review |
+| **Disconnection haemorrhage** | Luer-lock, line visible, pressure alarms on → clamp, press, replace blood |
+| **Catheter-related bloodstream infection** (comparable to CVCs per catheter-day; pooled arterial rate 0.96 per 1000 catheter-days[^3]) | Asepsis, closed sampling, daily review → cultures, remove |
+| Air or clot embolism (retrograde to brain); inadvertent intra-arterial injection | Gentle flush, label the line, no drugs → stop, aspirate, call for help |
+| Iatrogenic anaemia from sampling | Closed blood-sampling system, sample only when needed |
+| == Removal and after |
+| Pseudoaneurysm, AV fistula, late bleeding | Firm pressure until dry, then check the puncture and pulse → ultrasound, vascular review |
+{: .fit}
+
+In a review of 19,617 radial lines, temporary occlusion averaged 19.7% (range 1.5 to 35%) and permanent ischaemia 0.09%; occlusion rose when the cannula stayed beyond 48 to 72 hours.[^2] **Do not change the line on a timer**: the 2022 SHEA/IDSA/APIC strategy advises against routine replacement of arterial or central lines.[^11] Review it daily and remove it when no longer needed.
 
 ## 7 · Limitations & key evidence {#limitations-key-evidence toc="7 Limitations"}
 
 - Accuracy depends on levelling, zeroing, dynamic response; radial under-reads in vasoplegia; PPV invalid with arrhythmia, spontaneous breathing, low Vt, open chest.
-- **EVERDAC (Muller, NEJM 2025; n=1010)**: deferring arterial catheterisation (non-invasive first + rescue criteria) **non-inferior** for 28-day mortality (34.3% vs 36.9%); haematoma 1.0% vs 8.2%; more puncture attempts and discomfort; uncertainty in very high vasopressor doses (>1 µg/kg/min).
-- **SSC 2026**: invasive or non-invasive BP (conditional); **ESICM 2025**: arterial catheter in shock unresponsive to initial therapy / on vasopressors.
-- **Modified Allen's test** has poor predictive value for ischaemia — not mandatory; use ultrasound and watch the hand.
-- Ultrasound-guided radial cannulation ↑ first-pass success and ↓ complications (meta-analyses/Cochrane).
+- **EVERDAC (Muller, NEJM 2025; n=1010)**: deferring arterial catheterisation (non-invasive first + rescue criteria) **non-inferior** for 28-day mortality (34.3% vs 36.9%); haematoma 1.0% vs 8.2%, but pain or discomfort from the device was commoner without the catheter (13.1% vs 9.0%); only 14.7% of the deferred group had one inserted.[^1] Also noted: more puncture attempts, and uncertainty at very high vasopressor doses (>1 µg/kg/min).
+- **SSC 2026**: invasive or non-invasive BP (conditional);[^5] **ESICM 2025**: arterial catheter in shock unresponsive to initial therapy / on vasopressors.[^4]
+- **Modified Allen's test** has poor predictive value for ischaemia — not mandatory; use ultrasound and watch the hand. In 203 patients having transradial **coronary** procedures no hand ischaemia occurred whatever the result;[^12] indwelling ICU lines were not studied there.
+- Ultrasound-guided radial cannulation ↑ first-pass success and ↓ complications (meta-analyses/Cochrane): in 7 trials of 546 patients, first-attempt success RR 1.55 and haematoma RR 0.17, all at high risk of bias.[^13]
 
 ## Examiner traps {#examiner-traps toc="Examiner traps"}
 
@@ -173,3 +251,47 @@ no oscillation, slow return · SBP ↓, DBP ↑ · MAP ok
 > - Zeroing ≠ levelling. Zeroing is done to air; levelling is done to the patient.
 > - Damping changes SBP and DBP but MAP is relatively preserved.
 > - Why is a "Gardner/fast-flush" test needed even if the trace looks fine? Because an under-damped trace looks "good" but overestimates SBP by 10–30 mmHg.
+
+## Examiner questions {#viva-questions toc="Viva Q&A"}
+
+::: ask Why can radial systolic pressure exceed aortic pressure while the mean barely changes?
+As the wave travels out it meets narrower, stiffer vessels and reflections. Systolic rises, diastolic falls and the wave narrows. The mean stays nearly constant, which is why vasopressors are titrated to MAP.
+:::
+
+::: ask How do you find natural frequency and damping at the bedside?
+Fast-flush and release. **Natural frequency** = paper speed ÷ distance between two peaks. **Damping** comes from the ratio of successive amplitudes (Gardner chart).[^6] One or two oscillations is the target.
+:::
+
+::: ask The transducer is 20 cm below the right atrium. What does the monitor show?
+It reads about **15 mmHg too high** (7.4 mmHg for every 10 cm). Re-level to the phlebostatic axis and re-zero.
+:::
+
+::: ask Arterial MAP is 55 and the cuff says 72 on high-dose noradrenaline. What now?
+Check the patient and the circuit, then level, zero and fast-flush. If the system is sound, a radial to central gradient is possible; a femoral line settles it. Do not raise the drug on a doubtful number.
+:::
+
+::: ask Must you do an Allen test before a radial line?
+It predicts ischaemia poorly. The evidence that an abnormal result is harmless comes from coronary procedures, not ICU lines.[^12] Assess the circulation, use ultrasound, and keep looking at the hand.
+:::
+
+::: ask Does every patient in shock need an arterial line?
+ESICM 2025 advises one for shock not responding to initial therapy or needing vasopressors.[^4] EVERDAC found that starting with a cuff and adding a line by set criteria was non-inferior for 28-day death.[^1]
+:::
+
+## References {#refs toc="Refs"}
+
+::: refs
+Muller G et al. Deferring arterial catheterization in critically ill patients with shock (EVERDAC). N Engl J Med 2025;393:1875-88. PMID 41159885. [doi:10.1056/NEJMoa2502136](https://doi.org/10.1056/NEJMoa2502136)
+Scheer B et al. Complications and risk factors of peripheral arterial catheters. Crit Care 2002;6:199-204. PMID 12133178. [doi:10.1186/cc1489](https://doi.org/10.1186/cc1489)
+O'Horo JC et al. Arterial catheters as a source of bloodstream infection: meta-analysis. Crit Care Med 2014;42:1334-9. PMID 24413576. [doi:10.1097/CCM.0000000000000166](https://doi.org/10.1097/CCM.0000000000000166)
+Monnet X et al. ESICM guidelines on circulatory shock and hemodynamic monitoring 2025. Intensive Care Med 2025;51:1971-2012. PMID 41236566. [doi:10.1007/s00134-025-08137-z](https://doi.org/10.1007/s00134-025-08137-z)
+Prescott HC et al. Surviving Sepsis Campaign adult guidelines 2026. Crit Care Med 2026;54:725-812. PMID 41869847. [doi:10.1097/CCM.0000000000007075](https://doi.org/10.1097/CCM.0000000000007075)
+Gardner RM. Direct blood pressure measurement: dynamic response requirements. Anesthesiology 1981;54:227-36. PMID 7469106. [doi:10.1097/00000542-198103000-00010](https://doi.org/10.1097/00000542-198103000-00010)
+Romagnoli S et al. Accuracy of invasive arterial pressure monitoring in cardiovascular patients. Crit Care 2014;18:644. PMID 25433536. [doi:10.1186/s13054-014-0644-4](https://doi.org/10.1186/s13054-014-0644-4)
+Michard F et al. Respiratory changes in arterial pulse pressure and fluid responsiveness. Am J Respir Crit Care Med 2000;162:134-8. PMID 10903232. [doi:10.1164/ajrccm.162.1.9903035](https://doi.org/10.1164/ajrccm.162.1.9903035)
+Bhaskar B et al. Arterial site selection in septic shock on high-dose norepinephrine. Front Med 2022;9:1019752. PMID 36619630. [doi:10.3389/fmed.2022.1019752](https://doi.org/10.3389/fmed.2022.1019752)
+Antal O et al. Norepinephrine dose and the femoral-to-radial pressure gradient. Blood Press Monit 2019;24:74-7. PMID 30681421. [doi:10.1097/MBP.0000000000000363](https://doi.org/10.1097/MBP.0000000000000363)
+Buetti N et al. Strategies to prevent central line-associated bloodstream infections: 2022 update. Infect Control Hosp Epidemiol 2022;43:553-69. PMID 35437133. [doi:10.1017/ice.2022.87](https://doi.org/10.1017/ice.2022.87)
+Valgimigli M et al. Transradial catheterization across the spectrum of Allen test results (RADAR). J Am Coll Cardiol 2014;63:1833-41. PMID 24583305. [doi:10.1016/j.jacc.2013.12.043](https://doi.org/10.1016/j.jacc.2013.12.043)
+Gu WJ et al. Ultrasound-guided radial artery catheterization: meta-analysis. Crit Care 2014;18:R93. PMID 24887241. [doi:10.1186/cc13862](https://doi.org/10.1186/cc13862)
+:::

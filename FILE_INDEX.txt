@@ -332,6 +332,22 @@ acumen_core/note_bundle/template/topic.p1.css
   - Purpose: the single practical stylesheet (template p1), loaded after topic.css: at-a-glance cards, g2 mini-cards, flowcharts, side notes. Variables only.
 portal/practical.py
   - Purpose: Practical topics read path (tiles for bootstrap, one page); separate store root practical_bundles/ (PRACTICAL_BUNDLES_DIR), independent of NOTE_BUNDLES.
+portal/guidelines.py
+  - Purpose: interactive guideline pages read path (marks ledger rows, renders one page, print page); store root guideline_bundles/ (GUIDELINE_BUNDLES_DIR), independent of NOTE_BUNDLES.
+guideline_bundles/
+  - Purpose: guideline pages stored as bundles (kind: guideline); key = source_file.
+acumen_core/note_bundle/template/topic.g1.css, g1.js
+  - Purpose: the shared guideline template (look and behaviour of every guideline page).
+.claude/skills/hackccm-guideline-bundle/
+  - Purpose: skill for new/edited guideline pages (SKILL.md, guideline_tool.py draft/compare, example; validate_bundle.py and dialect.md are generated).
+docs/GUIDELINE_REVIEW.md
+  - Purpose: guideline pages: PDFs needed, wrong old pearls, open points per guideline.
+docs/PRACTICAL_REVIEW.md
+  - Purpose: per-tile list of Practical-page points awaiting the owner's clinical review (changed, disputed in the literature, abstract-only, unverified).
+
+scripts/practical_noloss.py
+  - Purpose: after rewriting a practical page, list any number or bold term it dropped. Usage: python scripts/practical_noloss.py [slug ...] [--ref bbe9742]
+
 scripts/migrate/viva_to_hcm.py + viva_parity.py
   - Purpose: dev-only converter of DrNB-viva HTML (practical/source/) into practical bundles, and a parity checker. Usage: python scripts/migrate/viva_to_hcm.py --src practical/source [--ingest|--update]
 .claude/skills/hackccm-practical-bundle/

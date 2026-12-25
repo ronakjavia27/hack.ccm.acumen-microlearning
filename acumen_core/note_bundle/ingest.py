@@ -98,22 +98,24 @@ def scan(drop_folder):
     return pairs
 
 
-def store_for_ent(ent, theory_store, practical_store):
-    """Which store a dropped pair belongs to: the topic's frontmatter `kind` ("practical" -> practical store, else
+def store_for_ent(ent, theory_store, practical_store, guideline_store=None):
+    """Which store a dropped pair belongs to: the topic's frontmatter `kind` (practical / guideline -> that store, else
     theory); an items-only drop is routed by the uid in its header (whichever store holds it). Never raises."""
+    by_kind = {"practical": practical_store, "guideline": guideline_store}
     tp = ent.get("topic")
     if tp:
         try:
             kind = parse.parse_topic(_read_text(tp), "topic.md").fm.get("kind")
-            return practical_store if kind == "practical" else theory_store
+            return (by_kind.get(kind) if isinstance(kind, str) else None) or theory_store
         except OSError:
             pass
     ip = ent.get("items")
     if ip:
         h = _header_of(ip, "items")
         if h and h["uid"]:
-            if practical_store.exists(h["uid"]):
-                return practical_store
+            for st in by_kind.values():
+                if st is not None and st.exists(h["uid"]):
+                    return st
     return theory_store
 
 
@@ -210,8 +212,10 @@ def _meta_for(rep, slug, uid, rev, stored_meta, today=None):
                  "system": fm.get("system"), "subtopic": fm.get("subtopic")})
     if fm.get("kind") == "practical":
         meta.update({"kind": "practical", "order": fm.get("order")})
+    if fm.get("kind") == "guideline":
+        meta.update({"kind": "guideline", "source_file": fm.get("source_file"), "year": fm.get("year"), "doi": fm.get("doi") or ""})
     if not stored_meta:
-        meta.update({"template": "p1" if fm.get("kind") == "practical" else "v2", "shape": "html", "legacy": None,
+        meta.update({"template": {"practical": "p1", "guideline": "g1"}.get(fm.get("kind"), "v2"), "shape": "html", "legacy": None,
                      "date_added": (today or date.today()).isoformat()})
     return meta
 

@@ -86,6 +86,8 @@ def _plain_lines(lines):
         if m and s.startswith("::: "):
             name = m.group(1)
             stack.append(name)
+            if name == "ask" and m.group(2):
+                out += ["", "**%s**" % _inl(m.group(2)), ""]
             if name == "tab":
                 lab = _tab_label(s)
                 if lab:
@@ -122,7 +124,7 @@ def _plain_lines(lines):
             a, b = s[2:].split(" => ", 1)
             out.append("- %s → %s" % (_inl(a), _inl(b)))
             continue
-        if top == "dist" and s.startswith("- "):
+        if top in ("dist", "numbers") and s.startswith("- "):
             parts = [x.strip() for x in re.sub(r"\s*\{[^{}]*\}\s*$", "", s[2:]).split(" | ")]
             out.append("- " + " · ".join(_inl(x) for x in parts if x))
             continue
