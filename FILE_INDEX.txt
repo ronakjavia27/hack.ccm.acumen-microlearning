@@ -105,6 +105,9 @@ portal_static/calculators.js
 portal_static/abx.js, portal_static/abx.css
   - Purpose: Antibiotics page (deck rack, roulette, verdict ladder, coverage grid, bug library), admin preview; window.ABX.mount/unmount inside a shadow root.
 
+portal_static/ecmo.html
+  - Purpose: ECMO console trainer, one self-contained page served at /ecmo to signed-in users (not under /assets/).
+
 portal/abx.py, antibiotic_cards/{bugs,cells,drugs,sources}.json
   - Purpose: Card payload for GET /api/redefined/abx (admin only). The JSON is generator output; do not hand-edit.
 

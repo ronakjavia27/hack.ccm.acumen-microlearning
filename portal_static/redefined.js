@@ -192,7 +192,7 @@ VIEWS.today=function(){
   var h='<section class="hello"><div class="hello-h"><div><span class="eyebrow">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span>'+
     '<h1>Today</h1></div><p class="muted">'+(sk?sk+'-day study streak':'No study logged yet today')+'</p></div>'+
     weekTraceHTML()+'</section>';
-  h+=digestCardHTML()+abxCardHTML();
+  h+=digestCardHTML()+abxCardHTML()+ecmoCardHTML();
   if(th){
     h+='<section class="actions">';
     if(pick){var p=PR.notes[pick.id]||{};
@@ -964,6 +964,7 @@ function palSearch(q){var w=norm(q).split(' ').filter(Boolean),G=[];
   if(!w.length){G.push({g:'Jump to',items:NAV.filter(function(n){return n.id&&(!n.feat||D.features[n.feat])}).map(function(n){return {t:n.label,s:'',run:function(){go(n.id)}}}).concat(extraJumps())})}
   else{var nt=take(D.notes,function(n){return n.title+' '+n.subtopic+' '+n.system},6);if(nt.length)G.push({g:'Topics',items:nt.map(function(n){return {t:n.title,s:n.system,run:function(){go('topic',{id:n.id})}}})});
   var pn=take(D.pnotes,function(n){return n.title+' '+n.system},4);if(pn.length)G.push({g:'Practical',items:pn.map(function(n){return {t:n.title,s:n.system,run:function(){go('topic',{id:n.id})}}})});
+    if(take([ECMOJ],function(x){return x.t+' simulator crrt'},1).length)G.push({g:'Trainer',items:[ECMOJ]});
     var L=CL();if(L){var cc=take(L.CALCS,function(c){return c.title+' '+c.blurb+' '+cvGroupsOf(c).join(' ')},5);if(cc.length)G.push({g:'Calculators',items:cc.map(function(c){return {t:c.title,s:cvGroupsOf(c)[0],run:function(){calcOpen(c.id,$('#calcBtn'))}}})})}
     var dk=take(D.decks,function(d){return d.title+' '+d.specialty+' '+(d.subtopics||[]).join(' ')},3);if(dk.length)G.push({g:'Flashcard decks',items:dk.map(function(d){return {t:d.title,s:d.cards.length+' cards',run:function(){startCards([d],'review')}}})});
     var mt={};D.mcqs.forEach(function(x){var k=x.s+'|'+x.t;mt[k]=(mt[k]||0)+1});var mk=take(Object.keys(mt),function(k){return k.replace('|',' ')},3);if(mk.length)G.push({g:'MCQs',items:mk.map(function(k){var p=k.split('|');return {t:p[1],s:mt[k]+' MCQs',run:function(){startMcq(pickMcqs({spec:p[0],topic:p[1],n:20,filter:'all'}),'tutor')}}})});
@@ -1132,6 +1133,9 @@ function markDigest(kind){var st=digestState();if(st.done[kind])return;st.done[k
 function digestCardHTML(){var it=digestItems();if(!it.length)return '';var st=digestState();
   return '<button class="card digest" data-go="digest"><span class="dg-t"><span class="dg-h">Daily digest</span><span class="muted">'+it.length+' items · '+digestDone()+' of '+it.length+' done</span></span>'+
     '<span class="dg-dots" aria-hidden="true">'+it.map(function(k){return '<i class="'+(st.done[k.kind]?'on':'')+'"></i>'}).join('')+'</span>'+ic('i-arrow','color:var(--accent)')+'</button>'}
+/* ECMO console trainer: a separate full page at /ecmo (portal_static/ecmo.html), open to every signed-in user */
+var ECMOJ={t:'ECMO console trainer',s:'Simulator',run:function(){location.href='/ecmo'}};
+function ecmoCardHTML(){return '<a class="card digest" href="/ecmo"><span class="dg-t"><span class="dg-h">ECMO console trainer</span><span class="muted">Live simulator, evolving cases, viva and emergencies</span></span>'+ic('i-arrow','color:var(--accent);margin-left:auto')+'</a>'}
 /* ---------------- Antibiotics (admins see every card, learners with Topics access the signed ones) ---------------- */
 function abxOpen(){return !!(D.user.is_admin||D.features.theory)}
 function abxCardHTML(){if(!abxOpen())return '';
@@ -1174,7 +1178,7 @@ VIEWS.pending=function(){var due=totalDue(),wrong=wrongMcqIds(),decks=D.decks.ma
 ACT.reviewDue=function(){startCards(D.decks,'due')};
 ACT.reviewDeck=function(b){startCards([D.decks.find(function(d){return d.id===b.dataset.deck})],'due')};
 ACT.retryWrong=function(){startMcq(shuffle(wrongMcqIds()).slice(0,20),'tutor')};
-function extraJumps(){var o=[{t:'Calculators',s:'',run:function(){calcOpen(null,$('#calcBtn'))}}];if(digestItems().length)o.push({t:'Daily digest',s:'',run:function(){go('digest')}});if(D.features.theory)o.push({t:'Pending repetition',s:'',run:function(){go('pending')}});if(abxOpen())o.push({t:'Antibiotics',s:D.user.is_admin?'Admin':'',run:function(){go('abx')}});if(D.user.is_admin)o.push({t:'Users',s:'Admin',run:function(){go('users')}});return o}
+function extraJumps(){var o=[{t:'Calculators',s:'',run:function(){calcOpen(null,$('#calcBtn'))}}];if(digestItems().length)o.push({t:'Daily digest',s:'',run:function(){go('digest')}});if(D.features.theory)o.push({t:'Pending repetition',s:'',run:function(){go('pending')}});if(abxOpen())o.push({t:'Antibiotics',s:D.user.is_admin?'Admin':'',run:function(){go('abx')}});o.push(ECMOJ);if(D.user.is_admin)o.push({t:'Users',s:'Admin',run:function(){go('users')}});return o}
 
 var artStem=null;
 function stemOf(f){return String(f||'').replace(/\.[A-Za-z0-9]+$/,'')}

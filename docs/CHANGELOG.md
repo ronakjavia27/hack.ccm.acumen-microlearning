@@ -18,6 +18,16 @@ Chronological record of **meaningful** changes (features, behaviour, data contra
 
 ---
 
+## 2026-12-25 — ECMO console trainer
+- **Type:** feature
+- **Features:** P-32 (new), P-05 (Today gains a card)
+- **Summary:** The owner's ECMO console trainer is now a page of the site at `/ecmo`, opened from a card on Today below Daily digest and Antibiotics, or from search. Content and model are unchanged. Added: a back link and the portal's light/dark setting. Removed: read aloud, dictation and AI marking in the viva, which need the Claude app
+- **Files:** `portal_static/ecmo.html` (new), `redefined_ui.py` (`/ecmo`), `portal_static/redefined.js`, `portal_static/redefined.css`, docs
+- **Dependencies checked:** `/ecmo` is a page of its own because it brings its own bottom menu, full screen, hash links and global styles. No KV, progress, flag or API change
+- **Verification:** `/ecmo` 200 signed in, 302 signed out, 304 on revalidate; bootstrap, progress, abx and `/` 200; `scripts/test_abx.py`; Playwright at 390 and 1366 px in both themes: card order, all 19 sections open without sideways scroll or script errors, quiz, viva and case scores survive a reload, back link, search
+- **Docs updated:** this entry, FEATURES, DEPENDENCY_MAP, ARCHITECTURE, PROJECT_STATUS R22, AGENTS.md, FILE_INDEX
+- **Follow-ups:** clinical source check; scores could sync to the account. Not tested: real Google sign-in, Vercel runtime, real phones, Safari
+
 ## 2026-12-25 — Antibiotics: open to learners, scores follow the account, wrong-verdict reports (phase 3)
 - **Type:** feature
 - **Features:** P-31

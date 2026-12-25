@@ -42,7 +42,7 @@ import re
 from datetime import datetime, timedelta
 
 from fastapi import FastAPI, HTTPException, Request, Response
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
 import revamped_webapp as legacy
 from acumen_core.config import PORTAL_STATIC_DIR, THEORY_MDS_DIR as _THEORY_BASE
@@ -892,6 +892,18 @@ async def redefined_home(request: Request):
     if not legacy._get_session_user(request):
         return HTMLResponse(content=legacy.LANDING_HTML)
     return HTMLResponse(content=PAGE_HTML)
+
+
+# ECMO console trainer: one self-contained page (own nav, full screen, hash routing), so it is not an SPA view.
+with open(os.path.join(PORTAL_STATIC_DIR, "ecmo.html"), encoding="utf-8") as _f:
+    _ECMO_HTML = _f.read()
+
+
+@app.get("/ecmo", response_class=HTMLResponse)
+async def ecmo_trainer(request: Request):
+    if not legacy._get_session_user(request):
+        return RedirectResponse("/", status_code=302)
+    return HTMLResponse(content=_ECMO_HTML)
 
 
 PAGE_HTML = r"""<!DOCTYPE html>
