@@ -1,0 +1,839 @@
+{
+ "_bundle": "solid-organ-trauma",
+ "uid": "dv277rsz",
+ "rev": 0,
+ "dialect": 1,
+ "cards": [
+  {
+   "key": "c-rule",
+   "id": "ffda3deb-6f5c-46c0-89ae-c23be162e4a7",
+   "front": "What decides between surgery and observation in solid organ injury: haemodynamics or CT grade?",
+   "back": "Haemodynamics. An unstable patient goes to theatre whatever the grade, and a stable patient without peritonitis is observed whatever the grade. The grade tells you how closely to watch and who may need angiography. **Pitfall:** a main pancreatic duct injury needs treatment even in a stable patient.",
+   "tier": "concept",
+   "section": "overview",
+   "page": true
+  },
+  {
+   "key": "c-instability",
+   "id": "7a270e52-b515-4bff-8fc5-ffda3a54738f",
+   "front": "Which shock index and base deficit mark haemodynamic instability in the WSES trauma guidelines?",
+   "back": "Shock index above 1 or base deficit greater than 5 mmol/L, as well as systolic pressure below 90 mmHg with poor perfusion.",
+   "tier": "recall",
+   "section": "overview",
+   "page": false
+  },
+  {
+   "key": "c-transient",
+   "id": "3a2f4fa1-8e56-4577-b1fc-964295d9f294",
+   "front": "What is a transient responder in trauma?",
+   "back": "A patient who improves with initial fluid and then deteriorates again, which means bleeding is continuing. WSES groups this with haemodynamic instability.",
+   "tier": "recall",
+   "section": "overview",
+   "page": false
+  },
+  {
+   "key": "c-wses-class",
+   "id": "bf70620a-7973-4d64-8450-0de684771507",
+   "front": "How does the WSES class differ from the AAST grade in solid organ injury?",
+   "back": "The AAST grade describes anatomy only, whereas the WSES class adds haemodynamic status. A grade II injury in shock is therefore WSES class IV and needs an operation, while a stable grade V injury is class III and can be observed in a capable centre.",
+   "tier": "concept",
+   "section": "classes",
+   "page": true
+  },
+  {
+   "key": "c-pseudo-vs-bleed",
+   "id": "6a827265-f775-4a72-9d82-06a3cb40efcc",
+   "front": "How does delayed-phase CT separate a pseudoaneurysm from active bleeding?",
+   "back": "A pseudoaneurysm or arteriovenous fistula is a contained collection that fades with the blood pool on the delayed phase. Active bleeding grows or becomes denser because contrast keeps leaking into the tissue.",
+   "tier": "concept",
+   "section": "classes",
+   "page": true
+  },
+  {
+   "key": "c-excretory",
+   "id": "da58a1c6-af50-4351-afef-7470f8d3bd53",
+   "front": "Which CT phase is needed to find a urine leak after renal trauma, and when is it acquired?",
+   "back": "The delayed (excretory) phase, 5 to 15 min after contrast. It has to be requested, because the arterial and portal venous phases miss the leak.",
+   "tier": "recall",
+   "section": "imaging",
+   "page": true
+  },
+  {
+   "key": "c-lipase",
+   "id": "e08a1bc3-f1ab-447c-82c8-01e1cf21b408",
+   "front": "When are serum amylase and lipase most useful in suspected pancreatic trauma?",
+   "back": "When repeated from 3 to 6 h after injury. A rising level calls for further pancreatic imaging even if the first CT was normal.",
+   "tier": "recall",
+   "section": "imaging",
+   "page": false
+  },
+  {
+   "key": "c-nom-needs",
+   "id": "8fa04645-ddc2-4098-9438-5c208e2c4658",
+   "front": "What must a hospital have before observing a high-grade solid organ injury?",
+   "back": "Continuous ICU or HDU monitoring, and a surgeon, theatre, angiography and blood available at all hours.",
+   "tier": "recall",
+   "section": "nom",
+   "page": true
+  },
+  {
+   "key": "c-nom-contra",
+   "id": "9a4c250f-c37d-412c-96cc-3f5271e25d63",
+   "front": "Which findings rule out non-operative management of solid organ injury?",
+   "back": "Haemodynamic instability, peritonitis, evisceration, impalement or a hollow organ injury.",
+   "tier": "recall",
+   "section": "nom",
+   "page": true
+  },
+  {
+   "key": "c-nom-fail",
+   "id": "e348b533-03a3-4b40-b762-1a7205243da7",
+   "front": "When do most failures of non-operative splenic management occur?",
+   "back": "About 95% occur within 72 h. The overall failure rate is about 4 to 12%.",
+   "tier": "recall",
+   "section": "nom",
+   "page": true
+  },
+  {
+   "key": "c-spleen-iv",
+   "id": "e3c3aa30-94c6-4dbe-9631-cdd978c73e05",
+   "front": "What AAST 2018 grade is a small splenic laceration with a pseudoaneurysm?",
+   "back": "Grade IV. Any splenic vascular injury, or active bleeding confined within the capsule, makes the grade at least IV.",
+   "tier": "recall",
+   "section": "spleen",
+   "page": true
+  },
+  {
+   "key": "c-spleen-v",
+   "id": "df1d8976-ef5e-4bbb-858c-3dac5a92decc",
+   "front": "Which findings define an AAST grade V splenic injury?",
+   "back": "A shattered spleen, or active bleeding extending beyond the spleen into the peritoneum.",
+   "tier": "recall",
+   "section": "spleen",
+   "page": false
+  },
+  {
+   "key": "c-spleen-sae",
+   "id": "b88d6b77-a8bc-4395-97d7-1010738d8b5a",
+   "front": "Which stable adults with splenic injury should go to angiography according to WSES?",
+   "back": "Those with an arterial blush at any grade, and all with grade IV to V injury even without a blush.",
+   "tier": "recall",
+   "section": "spleen",
+   "page": true
+  },
+  {
+   "key": "c-sae-risk",
+   "id": "471509a4-98a7-44af-9709-1a1851a5cd2e",
+   "front": "Which factors raise the risk of failed non-operative management of splenic injury?",
+   "back": "Age above 55 years, high ISS, early transfusion, anticoagulant therapy and cirrhosis. They lower the threshold for embolising a grade III spleen without blush.",
+   "tier": "recall",
+   "section": "spleen",
+   "page": false
+  },
+  {
+   "key": "c-prox-distal",
+   "id": "f1ba917e-3292-4d27-bcf7-bdb34394f332",
+   "front": "How does proximal splenic artery embolisation preserve the spleen?",
+   "back": "It lowers perfusion pressure so that bleeding stops, while short gastric and other collaterals keep the parenchyma alive. Distal embolisation treats a single focal lesion but infarcts the tissue beyond the coil.",
+   "tier": "concept",
+   "section": "spleen",
+   "page": true
+  },
+  {
+   "key": "c-prone",
+   "id": "0869ea0e-67bf-40e9-b128-58586f5a32d4",
+   "front": "Why embolise a high-grade spleen before prone spinal surgery?",
+   "back": "Turning the patient prone can dislodge the splenic clot and cause rebleeding when the abdomen is inaccessible. WSES therefore favours embolisation first, even without a blush.",
+   "tier": "concept",
+   "section": "spleen",
+   "page": false
+  },
+  {
+   "key": "c-spleen-tbi",
+   "id": "3529d388-7584-4aa9-ad68-02669116fc3d",
+   "front": "How does severe TBI change the management of a grade III to V splenic injury?",
+   "back": "Observation risks a hypotensive episode that worsens secondary brain injury. It is reasonable only when theatre or embolisation is immediately available; otherwise splenectomy is safer.",
+   "tier": "concept",
+   "section": "spleen",
+   "page": false
+  },
+  {
+   "key": "c-opsi",
+   "id": "9a3c7cb1-8d45-420d-908b-61465b8f5599",
+   "front": "Which organism causes about half of overwhelming post-splenectomy infections?",
+   "back": "*Streptococcus pneumoniae* (pneumococcus), followed by *Haemophilus influenzae* and meningococcus.",
+   "tier": "recall",
+   "section": "spleen",
+   "page": true
+  },
+  {
+   "key": "c-vaccine-time",
+   "id": "ccc5e606-81c9-406f-b5f6-ecebe1efb7c0",
+   "front": "When are vaccines given after an emergency splenectomy?",
+   "back": "From 14 days after surgery, or before discharge if the patient may not return.",
+   "tier": "recall",
+   "section": "spleen",
+   "page": true
+  },
+  {
+   "key": "c-vaccine-sae",
+   "id": "8ee2c520-91e8-4048-8aae-ab784da8a8de",
+   "front": "Does a patient need post-splenectomy vaccines after splenic artery embolisation?",
+   "back": "Not routinely. EAST and WSES suggest against it because embolised spleens keep most of their immune function. Consider vaccination when half or more of the spleen is lost or the injury was grade V.",
+   "tier": "concept",
+   "section": "spleen",
+   "page": true
+  },
+  {
+   "key": "c-menb",
+   "id": "e5a58d98-662a-44a3-8aa5-729a2f2a5408",
+   "front": "What meningococcal ACWY schedule is used after splenectomy?",
+   "back": "Two doses at least 8 weeks apart, with a booster every 5 years. Meningococcal B is a separate vaccine.",
+   "tier": "recall",
+   "section": "spleen",
+   "page": false
+  },
+  {
+   "key": "c-liver-blush",
+   "id": "ec27df8c-7520-49b6-be1b-827287bdd9a5",
+   "front": "What AAST 2018 grade is a liver injury with active bleeding contained in the parenchyma?",
+   "back": "Grade III. It becomes grade IV when active bleeding extends into the peritoneum.",
+   "tier": "recall",
+   "section": "liver",
+   "page": true
+  },
+  {
+   "key": "c-liver-v",
+   "id": "17f3fdb9-0f42-49cf-83a8-e03ad9171b26",
+   "front": "Which vascular injury defines AAST grade V liver trauma?",
+   "back": "Juxtahepatic venous injury, meaning the retrohepatic vena cava or central major hepatic veins.",
+   "tier": "recall",
+   "section": "liver",
+   "page": false
+  },
+  {
+   "key": "c-pringle",
+   "id": "5534df49-dacf-4566-9490-e68e49d402ae",
+   "front": "What does continued liver bleeding during a Pringle manoeuvre tell the surgeon?",
+   "back": "The Pringle clamps portal vein and hepatic artery inflow, so bleeding that continues comes from the hepatic veins or retrohepatic cava, or from an aberrant hepatic artery. The safest response is to repack rather than explore behind the liver.",
+   "tier": "concept",
+   "section": "liver",
+   "page": true
+  },
+  {
+   "key": "c-packing-liver",
+   "id": "7a8e58fe-14a6-4a7c-862f-4c1584d7dba4",
+   "front": "Why are packs placed around the liver and not inside the laceration?",
+   "back": "Packs above and below compress the torn surfaces together and tamponade venous bleeding. Packs pushed into the wound hold it open and extend the tear.",
+   "tier": "concept",
+   "section": "liver",
+   "page": false
+  },
+  {
+   "key": "c-hemobilia",
+   "id": "76771832-3d08-4838-9d7f-23d6ab6ceffa",
+   "front": "Why does upper GI bleeding weeks after liver trauma suggest haemobilia, and how is it treated?",
+   "back": "A hepatic artery pseudoaneurysm can rupture into a bile duct, so blood reaches the duodenum through the ampulla, often with jaundice and right upper pain. Angioembolisation is the treatment of choice.",
+   "tier": "concept",
+   "section": "liver",
+   "page": true
+  },
+  {
+   "key": "c-bilhemia",
+   "id": "28db199f-bc37-430b-85a7-134cb259107f",
+   "front": "What is bilhaemia after liver trauma?",
+   "back": "Bile entering the hepatic veins, giving a very high bilirubin with near-normal enzymes. It is treated by ERCP with a stent.",
+   "tier": "recall",
+   "section": "liver",
+   "page": false
+  },
+  {
+   "key": "c-rha",
+   "id": "a1f6f9e3-839c-42d1-9b77-245c0c930648",
+   "front": "What must be done after ligating the right hepatic artery for liver trauma?",
+   "back": "Cholecystectomy, to prevent gallbladder necrosis.",
+   "tier": "recall",
+   "section": "liver",
+   "page": false
+  },
+  {
+   "key": "c-kidney-2025",
+   "id": "433ab55e-ef4e-4987-b705-52b6f1706b66",
+   "front": "What are the two main changes in the 2025 AAST kidney injury scale?",
+   "back": "Active bleeding now drives the high grades (IV and V), because it predicts intervention. An isolated urine leak or collecting system laceration moved down from grade IV to grade III, because most heal without surgery.",
+   "tier": "concept",
+   "section": "kidney",
+   "page": true
+  },
+  {
+   "key": "c-kidney-cut",
+   "id": "618abe73-8c0a-4948-a272-0d8d89f44c3f",
+   "front": "Which laceration length and haematoma rim distance separate grade II from grade III in the 2025 kidney scale?",
+   "back": "Laceration 2.5 cm or more, or haematoma rim distance 3.5 cm or more, makes the injury grade III.",
+   "tier": "recall",
+   "section": "kidney",
+   "page": true
+  },
+  {
+   "key": "c-kidney-angio",
+   "id": "e59843b2-83e7-4c5c-9710-28def8af421a",
+   "front": "When is angioembolisation used in a stable patient with renal trauma?",
+   "back": "For arterial extravasation, pseudoaneurysm, arteriovenous fistula or gross haematuria that does not settle.",
+   "tier": "recall",
+   "section": "kidney",
+   "page": false
+  },
+  {
+   "key": "c-zone2",
+   "id": "acb2587e-6ccb-4db6-a9b5-f6fb482511ee",
+   "front": "How should a stable zone II haematoma found at trauma laparotomy be managed according to EAST?",
+   "back": "Leave it unopened. Exploration is for an expanding or pulsatile haematoma, and the kidney is preserved where possible.",
+   "tier": "recall",
+   "section": "kidney",
+   "page": true
+  },
+  {
+   "key": "c-page",
+   "id": "bcbe467b-6bb4-4e62-9244-0092b33c6627",
+   "front": "How can a renal injury cause hypertension months later?",
+   "back": "A subcapsular haematoma compresses the kidney (Page kidney), or a segment is left ischaemic. Either lowers renal perfusion and activates the renin-angiotensin system, so blood pressure is checked at follow-up.",
+   "tier": "concept",
+   "section": "kidney",
+   "page": false
+  },
+  {
+   "key": "c-panc-duct",
+   "id": "f2b1d368-e6b4-4407-b2d9-2ff69f4c8059",
+   "front": "Why does the main pancreatic duct decide the management of pancreatic trauma?",
+   "back": "With an intact duct the injury usually settles with observation or drainage. A duct disruption leaks enzymes and presents later as fistula, pseudocyst or abscess, so it needs resection, stenting or drainage in a planned way.",
+   "tier": "concept",
+   "section": "pancreas",
+   "page": true
+  },
+  {
+   "key": "c-panc-2024",
+   "id": "0a02d32f-0948-477c-a653-2d21f0465af6",
+   "front": "What happened to pancreatic head lacerations without duct injury in the AAST 2024 revision?",
+   "back": "They moved from grade IV to grade II, because outcome follows duct integrity more than location.",
+   "tier": "recall",
+   "section": "pancreas",
+   "page": true
+  },
+  {
+   "key": "c-mrcp",
+   "id": "02f338e4-2114-4a8d-bef1-a3dcf04ffa91",
+   "front": "How reliable is MRCP for main pancreatic duct injury after trauma?",
+   "back": "Sensitivity was only 37% with a specificity of 94% in a 33-centre series, so a normal MRCP does not exclude duct injury.",
+   "tier": "recall",
+   "section": "pancreas",
+   "page": true
+  },
+  {
+   "key": "c-panc-iii",
+   "id": "3aa31b88-171e-46da-b8d8-b36da2b0d39e",
+   "front": "What is the usual operation for a grade III pancreatic injury in the body or tail?",
+   "back": "Distal pancreatectomy, with or without splenectomy.",
+   "tier": "recall",
+   "section": "pancreas",
+   "page": false
+  },
+  {
+   "key": "c-lmwh",
+   "id": "49eebbb3-2fa8-4735-94f1-3435bcc687e9",
+   "front": "When should thromboprophylaxis start in non-operatively managed blunt solid organ injury?",
+   "back": "LMWH within 48 h once haemoglobin is stable, with pneumatic compression from admission.",
+   "tier": "recall",
+   "section": "icu",
+   "page": true
+  },
+  {
+   "key": "c-lmwh-why",
+   "id": "17bb353a-1322-4c27-8d75-333ff45558b3",
+   "front": "What is the evidence for starting LMWH early in blunt solid organ injury?",
+   "back": "In the AAST multicentre study, venous thromboembolism was 3% when prophylaxis started within 48 h and 7% when later. Failure of non-operative management was not increased, so delay adds clots without preventing bleeding.",
+   "tier": "concept",
+   "section": "icu",
+   "page": false
+  },
+  {
+   "key": "c-sport",
+   "id": "f885a8f4-bf24-45ea-b98a-a10f9be06c0b",
+   "front": "When can an adult return to contact sport after a grade III to V splenic injury?",
+   "back": "After 2 to 4 months, with imaging that confirms healing. Grade I to II injuries need 3 to 5 weeks.",
+   "tier": "recall",
+   "section": "icu",
+   "page": false
+  },
+  {
+   "key": "c-delayed-rupture",
+   "id": "597e8d9e-2043-422f-ac37-eb9a6da70777",
+   "front": "When is delayed splenic rupture most frequent, and what is its mortality?",
+   "back": "Days 4 to 10 after injury, with a mortality of 5 to 15% against about 1% for acute rupture.",
+   "tier": "recall",
+   "section": "timeline",
+   "page": true
+  },
+  {
+   "key": "c-child-blush",
+   "id": "2fbaf29c-8d97-408c-b277-99273c5eaa3c",
+   "front": "Is a contrast blush on CT an indication for splenic embolisation in a stable child?",
+   "back": "No, not by itself. Non-operative management succeeds in most children, and physiology guides intervention.",
+   "tier": "recall",
+   "section": "special",
+   "page": false
+  },
+  {
+   "key": "c-splash",
+   "id": "ca1d193e-9dc0-41f2-9eea-5fd512e4cec0",
+   "front": "What did SPLASH show for prophylactic splenic embolisation versus surveillance?",
+   "back": "Spleen salvage at 1 month was similar (98.2% versus 93.3%), with fewer pseudoaneurysms and fewer later embolisations after prophylactic embolisation.",
+   "tier": "recall",
+   "section": "evidence",
+   "page": true
+  }
+ ],
+ "mcqs": [
+  {
+   "key": "q-unstable-low",
+   "id": "a12ed941-bbe6-4325-9810-87771663d29c",
+   "stem": "A 24-year-old has BP 78/40 mmHg despite 3 units of red cells after a fall. A CT done before transfer shows a grade II splenic laceration with a large haemoperitoneum. Which WSES class is this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Class I"
+    },
+    {
+     "key": "B",
+     "text": "Class II"
+    },
+    {
+     "key": "C",
+     "text": "Class III"
+    },
+    {
+     "key": "D",
+     "text": "Class IV"
+    }
+   ],
+   "answer": "D",
+   "explanation": "Any AAST grade with haemodynamic instability is WSES class IV and needs operative management. Class I describes a grade I to II injury only when the patient is stable, so the low CT grade is misleading here.",
+   "difficulty": "medium",
+   "section": "classes",
+   "evidence": "IV (severe) | Any grade | Unstable | Operative management"
+  },
+  {
+   "key": "q-spleen-grade",
+   "id": "d2b76311-ee04-40f2-9acc-efdbb8a69a56",
+   "stem": "A stable cyclist has a 2 cm deep splenic laceration. CT shows a 9 mm focal contrast collection within the spleen that fades on the delayed phase. What is the AAST 2018 grade?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Grade II"
+    },
+    {
+     "key": "B",
+     "text": "Grade III"
+    },
+    {
+     "key": "C",
+     "text": "Grade IV"
+    },
+    {
+     "key": "D",
+     "text": "Grade V"
+    }
+   ],
+   "answer": "C",
+   "explanation": "A collection that fades on the delayed phase is a pseudoaneurysm, and any splenic vascular injury makes the grade at least IV. The laceration alone (1 to 3 cm deep) would be grade II, and grade V needs a shattered spleen or bleeding into the peritoneum.",
+   "difficulty": "hard",
+   "section": "spleen",
+   "evidence": "Any splenic vascular injury makes the grade at least IV, however small the laceration."
+  },
+  {
+   "key": "q-spleen-v-stable",
+   "id": "a6777155-7ad3-4b82-b40c-b158965ea843",
+   "stem": "A 45-year-old man is stable after a road crash. CT shows a grade IV splenic injury without contrast blush and no other abdominal injury. Angiography is available. What is the best management?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Splenectomy in theatre"
+    },
+    {
+     "key": "B",
+     "text": "Angiography, embolisation"
+    },
+    {
+     "key": "C",
+     "text": "Ward-level observation"
+    },
+    {
+     "key": "D",
+     "text": "Repeat CT in one week"
+    }
+   ],
+   "answer": "B",
+   "explanation": "WSES suggests angiography with embolisation in stable adults with grade IV to V splenic injury even without a blush, where it is rapidly available. Splenectomy is for instability or failure of non-operative management, and ward observation is unsafe for this grade.",
+   "difficulty": "medium",
+   "section": "spleen",
+   "evidence": "Grade IV to V, no blush | Angiography with embolisation where rapidly available"
+  },
+  {
+   "key": "q-vaccine",
+   "id": "47f4cf9e-cef4-4455-92a4-fea780fa9d70",
+   "stem": "A 30-year-old undergoes proximal splenic artery embolisation for a grade III injury. CT at one month shows a well-perfused spleen. What is the advice about post-splenectomy vaccines?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Vaccinate at two weeks"
+    },
+    {
+     "key": "B",
+     "text": "Pneumococcal vaccine only"
+    },
+    {
+     "key": "C",
+     "text": "Vaccinate at six months"
+    },
+    {
+     "key": "D",
+     "text": "No routine vaccination"
+    }
+   ],
+   "answer": "D",
+   "explanation": "EAST and WSES suggest against routine vaccination after splenic embolisation because splenic immune function is largely preserved. Vaccination is considered when half or more of the spleen is lost or in grade V injury, neither of which applies here.",
+   "difficulty": "medium",
+   "section": "spleen",
+   "evidence": "After embolisation, vaccination is not routine."
+  },
+  {
+   "key": "q-pringle",
+   "id": "501a2b89-0d48-4365-8790-54abb85c5c87",
+   "stem": "During laparotomy for a blunt liver injury, packing fails. A Pringle manoeuvre is applied, but dark blood keeps welling up from behind the right lobe. What is the most likely source?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Portal vein trunk"
+    },
+    {
+     "key": "B",
+     "text": "Right hepatic artery"
+    },
+    {
+     "key": "C",
+     "text": "Retrohepatic cava"
+    },
+    {
+     "key": "D",
+     "text": "Cystic artery stump"
+    }
+   ],
+   "answer": "C",
+   "explanation": "The Pringle manoeuvre stops inflow from the portal vein and hepatic artery, so continued dark bleeding from behind the liver points to the retrohepatic cava or hepatic veins. Portal vein and right hepatic artery bleeding would stop with the clamp.",
+   "difficulty": "hard",
+   "section": "liver",
+   "evidence": "Hepatic vein or retrohepatic cava, or an aberrant hepatic artery: pack again, consider vascular exclusion"
+  },
+  {
+   "key": "q-hemobilia",
+   "id": "356b7e1f-72ba-4313-8957-1ce234737817",
+   "stem": "Two weeks after non-operative management of a grade IV liver injury, a man has right upper pain, jaundice and melaena. Haemoglobin has fallen by 3 g/dL and he is stable. Which treatment is indicated?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hepatic angioembolisation"
+    },
+    {
+     "key": "B",
+     "text": "Omeprazole and observation"
+    },
+    {
+     "key": "C",
+     "text": "Right hepatic lobectomy"
+    },
+    {
+     "key": "D",
+     "text": "Percutaneous biliary drain"
+    }
+   ],
+   "answer": "A",
+   "explanation": "The triad of upper GI bleeding, jaundice and right upper pain after liver injury is haemobilia, usually from a hepatic artery pseudoaneurysm, and angioembolisation is the treatment. A biliary drain treats a biloma or obstruction, not arterial bleeding.",
+   "difficulty": "medium",
+   "section": "liver",
+   "evidence": "Haemobilia | Upper GI bleeding, jaundice and right upper pain | Angioembolisation"
+  },
+  {
+   "key": "q-kidney-grade",
+   "id": "0c802cca-0803-49c2-b817-eeacd756ac26",
+   "stem": "A stable patient has a 3 cm renal laceration. The delayed CT phase shows contrast leaking from the collecting system, and there is no active bleeding. What is the AAST 2025 grade?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Grade II"
+    },
+    {
+     "key": "B",
+     "text": "Grade III"
+    },
+    {
+     "key": "C",
+     "text": "Grade IV"
+    },
+    {
+     "key": "D",
+     "text": "Grade V"
+    }
+   ],
+   "answer": "B",
+   "explanation": "In the 2025 kidney scale, laceration into the collecting system or urine leak without active bleeding is grade III. The 2018 scale called it grade IV, which is the usual trap; grade IV now needs active bleeding, pararenal extension, or complete infarction or fragmentation.",
+   "difficulty": "hard",
+   "section": "kidney",
+   "evidence": "an isolated urine leak moved down to grade III from grade IV in the 2018 scale"
+  },
+  {
+   "key": "q-zone2",
+   "id": "33ac1c09-8e27-475d-b691-e6f4b3ac062f",
+   "stem": "At laparotomy for a ruptured spleen, a non-pulsatile, non-expanding haematoma is seen over the left kidney (zone II). The spleen has been removed and bleeding has stopped. What should be done with the haematoma?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Leave it undisturbed"
+    },
+    {
+     "key": "B",
+     "text": "Open Gerota's fascia"
+    },
+    {
+     "key": "C",
+     "text": "Clamp the renal hilum"
+    },
+    {
+     "key": "D",
+     "text": "Perform a nephrectomy"
+    }
+   ],
+   "answer": "A",
+   "explanation": "EAST conditionally recommends no exploration of a stable zone II haematoma, because opening it releases the tamponade and raises the risk of nephrectomy. Exploration is for a pulsatile or expanding haematoma.",
+   "difficulty": "medium",
+   "section": "kidney",
+   "evidence": "EAST suggests leaving a stable zone II haematoma unopened"
+  },
+  {
+   "key": "q-pancreas",
+   "id": "c15fc5d4-ea4f-4412-bba0-a4b493229a22",
+   "stem": "After a handlebar injury, a stable 19-year-old has persistent epigastric pain and rising lipase at 24 h. Repeat CT shows a deep laceration of the pancreatic neck. MRCP is reported as normal. What is the next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Start oral feeding"
+    },
+    {
+     "key": "B",
+     "text": "Discharge with review"
+    },
+    {
+     "key": "C",
+     "text": "Octreotide for five days"
+    },
+    {
+     "key": "D",
+     "text": "ERCP of the main duct"
+    }
+   ],
+   "answer": "D",
+   "explanation": "MRCP sensitivity for main duct injury was only 37% in a multicentre trauma series, so a normal scan does not exclude it. ERCP is the next test when suspicion stays high, and it can place a stent at the same time.",
+   "difficulty": "hard",
+   "section": "pancreas",
+   "evidence": "Use ERCP when suspicion stays high."
+  },
+  {
+   "key": "q-lmwh",
+   "id": "c91c46f4-6214-40b5-96af-53028120dcb6",
+   "stem": "A 35-year-old with a grade III liver injury is stable at 36 h. Haemoglobin has been unchanged for 24 h and there is no head injury. What is the best thromboprophylaxis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Stockings alone"
+    },
+    {
+     "key": "B",
+     "text": "LMWH after day 7"
+    },
+    {
+     "key": "C",
+     "text": "Start LMWH now"
+    },
+    {
+     "key": "D",
+     "text": "Retrievable IVC filter"
+    }
+   ],
+   "answer": "C",
+   "explanation": "LMWH within 48 h is appropriate once haemoglobin is stable; starting later raised venous thromboembolism from 3% to 7% without fewer failures of non-operative management. A prophylactic filter is not a substitute when heparin can be given.",
+   "difficulty": "medium",
+   "section": "icu",
+   "evidence": "LMWH within 48 h when haemoglobin is stable; pneumatic compression from admission"
+  },
+  {
+   "key": "q-delayed",
+   "id": "117b40aa-49b8-439a-b40a-0feae236e358",
+   "stem": "A 50-year-old was discharged on day 4 after observation of a grade III splenic injury. On day 7 he collapses with BP 70/40 mmHg and a distended abdomen. What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Delayed splenic rupture"
+    },
+    {
+     "key": "B",
+     "text": "Pulmonary embolism"
+    },
+    {
+     "key": "C",
+     "text": "Overwhelming sepsis"
+    },
+    {
+     "key": "D",
+     "text": "Splenic vein thrombosis"
+    }
+   ],
+   "answer": "A",
+   "explanation": "Delayed rupture is most frequent between days 4 and 10, and collapse with abdominal distension in this window is rupture until proved otherwise. Pulmonary embolism can cause collapse but does not explain the distended abdomen.",
+   "difficulty": "easy",
+   "section": "timeline",
+   "evidence": "Delayed splenic rupture is most frequent between days 4 and 10."
+  },
+  {
+   "key": "q-splash",
+   "id": "3985eb20-3836-4bb1-96d0-04620bcf2b58",
+   "stem": "The SPLASH trial compared prophylactic splenic artery embolisation with surveillance in blunt splenic injury at high risk of splenectomy. What was the result for spleen salvage at one month?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Better with embolisation"
+    },
+    {
+     "key": "B",
+     "text": "Better with surveillance"
+    },
+    {
+     "key": "C",
+     "text": "No significant difference"
+    },
+    {
+     "key": "D",
+     "text": "Worse after embolisation"
+    }
+   ],
+   "answer": "C",
+   "explanation": "A viable spleen at one month was seen in 98.2% after prophylactic embolisation and 93.3% with surveillance, which was not a significant difference. Embolisation did reduce pseudoaneurysms and the need for later embolisation.",
+   "difficulty": "medium",
+   "section": "evidence",
+   "evidence": "Take-home: both strategies save the spleen."
+  }
+ ],
+ "pearls": [
+  {
+   "key": "p-active",
+   "id": "4032",
+   "text": "Non-operative management means a monitored bed, serial examination and angiography on call. Without those, a stable high-grade injury should be transferred.",
+   "topic": "Approach",
+   "section": "overview",
+   "evidence": "It is not the absence of treatment."
+  },
+  {
+   "key": "p-responder",
+   "id": "4033",
+   "text": "Treat a transient responder as unstable: a pressure that improves with fluid and falls again means the bleeding has not stopped.",
+   "topic": "Haemodynamics",
+   "section": "overview",
+   "evidence": "improves with fluid, then deteriorates again"
+  },
+  {
+   "key": "p-blush-delayed",
+   "id": "4034",
+   "text": "Read the blush on the delayed phase before calling the angiographer: fading means a contained vascular injury, growing means active bleeding.",
+   "topic": "CT reading",
+   "section": "classes",
+   "evidence": "Contrast collection that grows or becomes denser on the delayed phase"
+  },
+  {
+   "key": "p-haematuria",
+   "id": "4035",
+   "text": "Absent haematuria does not clear the ureter or the renal pedicle; mechanism decides who gets a delayed-phase CT.",
+   "topic": "Kidney",
+   "section": "imaging",
+   "evidence": "Haematuria may be absent in ureteric and pedicle injury."
+  },
+  {
+   "key": "p-repeat-ct",
+   "id": "4036",
+   "text": "Repeat contrast imaging at 48 to 72 h in grade III or higher splenic injury, because pseudoaneurysms often appear after a clean first scan.",
+   "topic": "Follow-up",
+   "section": "nom",
+   "evidence": "Repeat contrast imaging in splenic injury of grade III or above, looking for pseudoaneurysm."
+  },
+  {
+   "key": "p-asplenic-fever",
+   "id": "4037",
+   "text": "Fever in an asplenic patient gets IV ceftriaxone immediately, before cultures are back and before the history is complete.",
+   "topic": "Asplenia",
+   "section": "spleen",
+   "evidence": "give IV ceftriaxone at once"
+  },
+  {
+   "key": "p-tail",
+   "id": "4038",
+   "text": "Persistent fever with a left pleural effusion after splenectomy is a subphrenic abscess or pancreatic tail leak until imaging shows otherwise; check drain amylase.",
+   "topic": "Splenectomy",
+   "section": "spleen",
+   "evidence": "Fever, left pleural effusion and rising drain amylase suggest subphrenic abscess or pancreatic tail injury."
+  },
+  {
+   "key": "p-liver-ct",
+   "id": "4039",
+   "text": "Do not schedule routine repeat CT in liver injury. Scan for symptoms: fever, jaundice, pain or falling haemoglobin.",
+   "topic": "Liver follow-up",
+   "section": "liver",
+   "evidence": "Routine follow-up CT is not needed."
+  },
+  {
+   "key": "p-silent-psa",
+   "id": "4040",
+   "text": "An asymptomatic hepatic artery pseudoaneurysm is still embolised, because it can rupture into the bile duct or peritoneum.",
+   "topic": "Liver",
+   "section": "liver",
+   "evidence": "Embolise even when asymptomatic"
+  },
+  {
+   "key": "p-urine-leak",
+   "id": "4041",
+   "text": "A urine leak is not an indication for laparotomy. Most seal, and a ureteric stent or percutaneous drain handles the rest.",
+   "topic": "Kidney",
+   "section": "kidney",
+   "evidence": "A urine leak alone is not a reason to operate"
+  },
+  {
+   "key": "p-renal-vein",
+   "id": "4042",
+   "text": "Angiography cannot fix a bleeding main renal vein. Send that patient to theatre.",
+   "topic": "Kidney",
+   "section": "kidney",
+   "evidence": "Main renal vein bleeding needs surgery, not embolisation."
+  },
+  {
+   "key": "p-panc-early",
+   "id": "4043",
+   "text": "The pancreas can look normal on the admission CT. Persistent pain or a rising lipase earns a second scan at 12 to 24 h.",
+   "topic": "Pancreas",
+   "section": "pancreas",
+   "evidence": "Early CT can look normal. Repeat it at 12 to 24 h if pain persists or enzymes rise."
+  },
+  {
+   "key": "p-unreliable-abdomen",
+   "id": "4044",
+   "text": "In a ventilated or head-injured patient the abdomen cannot be examined reliably, so follow haemoglobin trend, lactate and bladder pressure and re-image earlier.",
+   "topic": "ICU",
+   "section": "special",
+   "evidence": "Abdominal examination is unreliable; rely on haemoglobin trend, lactate, bladder pressure and earlier repeat imaging"
+  }
+ ]
+}
